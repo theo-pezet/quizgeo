@@ -68,6 +68,8 @@ const BASE_WORLDS: World[] = [
   w('ia', 5, '🧰', '#0891B2', 'Everyday AI', 'Tools, images, automations', []),
   // De vibe coder à ingénieur agentique : API, outils, contexte, agents de code, evals, sécurité.
   w('ia', 6, '🛠️', '#4338CA', 'Agentic engineering', 'APIs, tools, context, coding agents, evals', ['ia-agents-1']),
+  // Les chapitres experts : les décisions d'un responsable IA.
+  w('ia', 7, '🧭', '#0F766E', 'Leading AI projects', 'Value, choices, production, proof, governance', []),
 
   // ---------------------------------------------------------------- Python
   // Les unités « premiers pas » (units.extra.json) ouvrent le chemin, avant py-1.

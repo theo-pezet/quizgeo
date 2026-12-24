@@ -1,0 +1,1314 @@
+{
+ "unit": {
+  "id": "ia-value-1",
+  "subjectId": "ia",
+  "topic": "strategie-ia",
+  "world": "ia-w7",
+  "title": "Choosing profitable AI projects",
+  "description": "Expert level: costly problems, real gains, full cost, errors, honest pilots, stop rules, portfolio and presenting uncertainty"
+ },
+ "cards": [
+  {
+   "slug": "costly-problem-first",
+   "level": "avance",
+   "term": "Costly problem first",
+   "definition": "Start from a problem that someone already pays for, in time, money, delay or lost customers, and name that person. \"Where could we use AI?\" produces demos; \"what hurts, and how much?\" produces projects.",
+   "example": "Not \"an AI for the legal team\", but \"contracts wait 9 days, and 1 deal in 12 is lost meanwhile\".",
+   "alts": [
+    "Choosing a project from an existing pain with a price and an owner, rather than from a technology."
+   ]
+  },
+  {
+   "slug": "measured-starting-point",
+   "level": "avance",
+   "term": "Measured starting point",
+   "definition": "Time, cost, errors and volume of today’s work, recorded before anything changes. Afterwards it is too late, and impressions mislead: people often feel faster than they are.",
+   "example": "In a 2025 trial with the tools of that time, 16 experienced developers felt 20% faster with AI. The clock said 19% slower.",
+   "alts": [
+    "Recording the present performance of a task so that a later gain can be proven."
+   ]
+  },
+  {
+   "slug": "simpler-fix-first",
+   "level": "avance",
+   "term": "Simpler fix first",
+   "definition": "Before a model, try removing the task, fixing the form, writing a rule or using a search. The simple version often brings a good share of the gain, and becomes the score that AI has to beat.",
+   "example": "Half of the emails ask \"where is my parcel?\" A tracking link removes them. No model needed.",
+   "alts": [
+    "Checking whether a rule, a better process or no task at all would solve the problem without a model."
+   ]
+  },
+  {
+   "slug": "value-feasibility-risk",
+   "level": "avance",
+   "term": "Value, feasibility, risk",
+   "definition": "Three separate scores for each idea: what it brings, whether data and models can do it today, what happens when it fails. Do not average them: a serious risk is not offset by a high value.",
+   "example": "Automatic loan refusals: high value, feasible, and a risk that rules it out as a first project.",
+   "alts": [
+    "Comparing AI ideas on three axes kept apart, one of which can eliminate an idea alone."
+   ]
+  },
+  {
+   "slug": "unforgiving-task",
+   "level": "avance",
+   "term": "Unforgiving task",
+   "definition": "A task where one error is serious, hard to notice and hard to undo. A good average score does not help there. Keep AI for preparing the work, or choose a task whose errors are visible and cheap.",
+   "example": "A wrong product tag is corrected in a click. A wrong dose is discovered in the emergency room.",
+   "alts": [
+    "Spotting work in which mistakes are severe, silent and irreversible, whatever the average accuracy."
+   ]
+  },
+  {
+   "slug": "time-capacity-cash",
+   "level": "avance",
+   "term": "Time, capacity, cash",
+   "definition": "Three different gains. Time: a task is shorter. Capacity: that time produces something else. Cash: an expense disappears or a sale appears. Only the third one reaches the accounts.",
+   "example": "900 hours freed. 500 used to answer faster. €8,000 less in overtime: that is the cash.",
+   "alts": [
+    "Separating minutes saved, extra work made possible and money really gained or not spent."
+   ]
+  },
+  {
+   "slug": "full-project-cost",
+   "level": "avance",
+   "term": "Full project cost",
+   "definition": "The model’s bill is often the small part. Add integration, data preparation, tests, human review, training, monitoring and updates, over the whole life of the system and not only the first year.",
+   "example": "Model: €6,000 a year. Integration: €70,000. Review: €45,000 a year. Upkeep: €25,000 a year.",
+   "alts": [
+    "Counting everything a system requires for years, far beyond the price of its calls."
+   ]
+  },
+  {
+   "slug": "human-review-cost",
+   "level": "avance",
+   "term": "Cost of human review",
+   "definition": "Checking an answer takes time, sometimes as much as producing it. Subtract it from the gain, and aim it where it is useful: doubtful cases, serious consequences, and a random sample of the rest.",
+   "example": "Writing: 10 minutes. Correcting a draft: 7. The gain is 3 minutes, not 10.",
+   "alts": [
+    "Deducting from the gain the time spent verifying outputs, and reserving it for the cases that deserve it."
+   ]
+  },
+  {
+   "slug": "expected-error-cost",
+   "level": "avance",
+   "term": "Expected cost of errors",
+   "definition": "Number of cases × error rate × average cost of one error, computed by type of error. A model that is wrong less often can still cost more, if its errors are the expensive ones.",
+   "example": "10,000 cases. 3% of errors at €10 = €3,000. 1% of errors at €50 = €5,000.",
+   "alts": [
+    "Multiplying how often a system fails by what each kind of failure costs."
+   ]
+  },
+  {
+   "slug": "paid-seats-real-use",
+   "level": "avance",
+   "term": "Paid seats and real use",
+   "definition": "A license costs the same whether it is used or not. Divide the bill by regular users, not by accounts, and give back the unused seats before negotiating the price of the others.",
+   "example": "500 seats at €25, 125 regular users: each real user costs €100 a month.",
+   "alts": [
+    "Relating the subscription bill to the people who truly work with the tool."
+   ]
+  },
+  {
+   "slug": "break-even-volume",
+   "level": "avance",
+   "term": "Break-even volume",
+   "definition": "Fixed cost of the year ÷ gain on each case. Below this number of cases, automating loses money even if it works perfectly. Rare tasks are therefore poor candidates, however tedious.",
+   "example": "€48,000 fixed, €4 gained per file: 12,000 files a year just to get back to zero.",
+   "alts": [
+    "The number of cases from which automation starts to pay for its fixed cost."
+   ]
+  },
+  {
+   "slug": "fragile-assumption",
+   "level": "avance",
+   "term": "Most fragile assumption",
+   "definition": "Change one assumption at a time and look at the result. The one that turns a gain into a loss with a small, plausible change is what the pilot must measure first.",
+   "example": "Price of the model doubled: still profitable. Use at 40% instead of 60%: loss. Measure use.",
+   "alts": [
+    "Finding which hypothesis would overturn a business case if it were slightly wrong."
+   ]
+  },
+  {
+   "slug": "pilot-that-can-fail",
+   "level": "avance",
+   "term": "Pilot that can fail",
+   "definition": "A pilot answers one question whose answer could be no. Write the figure to reach, the duration and the decision tied to each result. Without that, it is a demo that lasts three months.",
+   "example": "\"Under 8 minutes per file with no more errors, by June 30: we extend. Otherwise we stop.\"",
+   "alts": [
+    "Designing a trial with a threshold, a deadline and a decision, so that a negative result is possible."
+   ]
+  },
+  {
+   "slug": "fair-comparison-group",
+   "level": "avance",
+   "term": "Fair comparison group",
+   "definition": "Similar people or cases handled without the tool, during the same period, chosen by a draw if possible. Otherwise a quiet month, a new hire or simple practice takes credit for the gain.",
+   "example": "With the tool: 18% faster. Without it, over the same weeks: 6% faster. Effect: 12 points.",
+   "alts": [
+    "Keeping a comparable part of the work without the tool to isolate its real effect."
+   ]
+  },
+  {
+   "slug": "stop-rule-in-advance",
+   "level": "avance",
+   "term": "Stop rule set in advance",
+   "definition": "Before the start, write which result ends the project, on which date, and who decides. Written with a cool head, it protects from \"one more quarter\" when everyone has become attached to it.",
+   "example": "\"If the forecast does not beat the current spreadsheet by the end of June, we stop. Decision: Nadia.\"",
+   "alts": [
+    "Fixing before the launch the conditions under which a project will be ended."
+   ]
+  },
+  {
+   "slug": "flattering-pilot",
+   "level": "avance",
+   "term": "Flattering pilot",
+   "definition": "Motivated volunteers, easy cases, clean data, the supplier’s engineer nearby: each one raises the result and disappears later. List them, then test again with ordinary people and real cases.",
+   "example": "92% on 200 files chosen by the supplier. 71% on the first 200 of Monday morning.",
+   "alts": [
+    "Recognizing a trial whose conditions make the system look better than it will be."
+   ]
+  },
+  {
+   "slug": "pilot-to-daily-use",
+   "level": "avance",
+   "term": "From pilot to daily use",
+   "definition": "A pilot proves that it can work, not that it will hold. Before extending, plan access rights, rare cases, higher volumes, outages, support and an owner. This stage often costs more than the pilot.",
+   "example": "Pilot: 3 weeks, €15,000. Connecting it to the real order system: 5 months, €80,000.",
+   "alts": [
+    "Anticipating everything a successful trial does not include but real operation requires."
+   ]
+  },
+  {
+   "slug": "balanced-ai-portfolio",
+   "level": "avance",
+   "term": "Balanced AI portfolio",
+   "definition": "Several projects judged together: most of them modest and likely, a few ambitious and uncertain. Give the uncertain ones a small budget to remove the main doubt, not the full budget.",
+   "example": "Three projects that pay for themselves, and €15,000 to find out whether the big one is possible.",
+   "alts": [
+    "Spreading resources between safe improvements and cheap tests of bolder ideas."
+   ]
+  },
+  {
+   "slug": "money-already-spent",
+   "level": "avance",
+   "term": "Money already spent",
+   "definition": "What has been spent is gone whatever you decide. Compare only what remains to be paid with what it will bring. \"We have put €400,000 into it\" is a regret, not a reason to continue.",
+   "example": "Spent: €400,000. Left to pay: €120,000. Expected gain: €60,000. Stop.",
+   "alts": [
+    "Ignoring past expenses, which no decision can recover, when choosing to go on or to stop."
+   ]
+  },
+  {
+   "slug": "range-not-a-promise",
+   "level": "avance",
+   "term": "A range, not a promise",
+   "definition": "Present a low, a central and a high result, what separates them, and how you will know. A single figure looks confident until it is wrong, and then nobody believes the next ones.",
+   "example": "\"Between −€28,000 and +€92,000, depending on use. We will know in eight weeks for €15,000.\"",
+   "alts": [
+    "Telling decision makers how uncertain a result is, what it depends on and when it will be known."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "An assistant saves 4 minutes per ticket, but checking its answer takes 1.5. You handle 60,000 tickets a year, at €30 an hour. What is the time freed worth at most?",
+   "choices": [
+    "€75,000",
+    "€120,000",
+    "€45,000",
+    "€165,000"
+   ],
+   "explain": "4 − 1.5 = 2.5 minutes, × 60,000 = 2,500 hours, × 30 = €75,000. This is a value of time: it is cash only if an expense goes down or sales go up.",
+   "variants": [
+    {
+     "prompt": "An assistant frees 2.5 net minutes per ticket: up to €75,000 a year if all tickets went through it. It is used on 60% of them, and costs €50,000 a year. What is the balance?",
+     "choices": [
+      "A loss of €5,000",
+      "A gain of €25,000",
+      "A gain of €45,000",
+      "A loss of €20,000"
+     ],
+     "explain": "75,000 × 60% = 45,000, − 50,000 = −€5,000. The tool works, and the project loses money: use makes the difference."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A file costs €5 by hand and €1 with AI. The system costs €48,000 a year, whatever the volume. From how many files a year does it pay for itself?",
+   "choices": [
+    "12,000",
+    "9,600",
+    "48,000",
+    "8,000"
+   ],
+   "explain": "48,000 / (5 − 1) = 12,000. The €5 is not the gain: the €1 must still be paid on each file.",
+   "variants": [
+    {
+     "prompt": "A file costs €5 by hand and €1 with AI, plus €1.60 of human checking. The system costs €48,000 a year. From how many files does it pay for itself?",
+     "choices": [
+      "20,000",
+      "12,000",
+      "30,000",
+      "18,500"
+     ],
+     "explain": "5 − 1 − 1.60 = 2.40 gained per file. 48,000 / 2.40 = 20,000, against 12,000 without checking. Forgetting it makes a project look profitable much too early."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "100,000 invoices a year, 2% read wrongly. One error in ten costs €400, the others €5. What do the errors cost?",
+   "choices": [
+    "€89,000",
+    "€10,000",
+    "€80,000",
+    "€800,000"
+   ],
+   "explain": "2,000 errors: 200 × 400 = 80,000, and 1,800 × 5 = 9,000. The rare ones make up 90% of the bill: they are the ones to detect.",
+   "variants": [
+    {
+     "prompt": "Over 10,000 cases, model A is wrong 3% of the time, at €10 per error. Model B is wrong 1% of the time, at €50 per error. Which one costs less in errors?",
+     "choices": [
+      "A: €3,000, against €5,000 for B",
+      "B: it makes three times fewer errors",
+      "Both the same, as the two effects cancel out",
+      "B: €1,000, against €3,000 for model A"
+     ],
+     "explain": "300 × 10 = 3,000 and 100 × 50 = 5,000. \"Three times fewer errors\" was true, and misleading. Always ask which errors."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Someone rereads each of the 20,000 replies written by AI every year: 1 minute each, at €36 an hour. What does this checking cost?",
+   "choices": [
+    "€12,000",
+    "€720,000",
+    "€7,200",
+    "€20,000"
+   ],
+   "explain": "20,000 minutes = 333 hours, × 36 = €12,000. One minute seems like nothing, until it is multiplied.",
+   "variants": [
+    {
+     "prompt": "Rereading 20,000 AI replies costs €12,000 a year. 1% are wrong, at €40 per error, and rereading finds 80% of them. What do you conclude?",
+     "choices": [
+      "It avoids €6,400: check only some of them",
+      "It avoids €8,000: it is worth continuing it",
+      "It avoids €64,000: go on rereading them all",
+      "It avoids nothing: remove all of the checking"
+     ],
+     "explain": "200 errors × 80% × 40 = 6,400 avoided, for 12,000 spent. Check the doubtful or sensitive replies, plus a random sample so that you notice any deterioration."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You pay for 500 seats at €25 a month. 125 people use the tool regularly. What does each real user cost?",
+   "choices": [
+    "€100 a month",
+    "€25 a month",
+    "€6.25 a month",
+    "€125 a month"
+   ],
+   "explain": "500 × 25 = 12,500, / 125 = 100. That is the figure to compare with what a user gains.",
+   "variants": [
+    {
+     "prompt": "500 seats at €25 a month, 125 regular users, each gaining €90 of useful work a month. What do you do first?",
+     "choices": [
+      "Go down to about 150 seats, then help use grow",
+      "Buy 200 more seats, to spread the use of the tool",
+      "Stop the tool, since it loses €1,250 every month",
+      "Do nothing: 125 × 90 already exceeds the bill"
+     ],
+     "explain": "125 × 90 = 11,250 against 12,500: a loss of €1,250. With 150 seats, the bill falls to 3,750, and the balance becomes +€7,500 without convincing anyone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Expected benefit: €200,000. Cost: €140,000, fixed. Use turns out 20% lower than planned, and the benefit follows. What remains of the €60,000 profit?",
+   "choices": [
+    "€20,000",
+    "€48,000",
+    "€40,000",
+    "€12,000"
+   ],
+   "explain": "200,000 × 80% = 160,000, − 140,000 = 20,000. A 20% miss removes two thirds of the profit, because the cost does not move.",
+   "variants": [
+    {
+     "prompt": "Expected benefit: €200,000. Cost: €140,000, fixed. By how much can the benefit fall before the project loses money?",
+     "choices": [
+      "30%",
+      "60%",
+      "43%",
+      "70%"
+     ],
+     "explain": "140,000 / 200,000 = 70% is needed, so there are 30% of margin. Compare this with your doubt about use: is a miss of 30% plausible?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "With the AI tool, files are handled 18% faster than last quarter. In the comparison group, without the tool: 6% faster. What can be credited to the tool?",
+   "choices": [
+    "About 12 points",
+    "18%, as measured",
+    "About 24 points",
+    "6%, at the most"
+   ],
+   "explain": "18 − 6 = 12. Something else sped everyone up: easier files, practice, a quieter period. It assumes that both groups were progressing alike beforehand.",
+   "variants": [
+    {
+     "prompt": "With the tool, a file goes from 20 to 15 minutes. In a similar team without it, from 20 to 18. How much time does the tool save per file?",
+     "choices": [
+      "About 3 minutes",
+      "About 5 minutes",
+      "About 2 minutes",
+      "About 7 minutes"
+     ],
+     "explain": "5 − 2 = 3. Announcing 5 would mean promising 40% of the gain that would have come anyway."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A project costs €90,000 to build and then brings in €7,500 net each month, from the first month. How long after the launch is the money recovered?",
+   "choices": [
+    "12 months",
+    "8 months",
+    "15 months",
+    "6 months"
+   ],
+   "explain": "90,000 / 7,500 = 12. That assumes full use from the first day, which is rarely the case.",
+   "variants": [
+    {
+     "prompt": "Same project: €90,000, €7,500 net a month. But it takes 4 months to build, and the first 3 months of use bring in only half. When is the money recovered, counting from the very start?",
+     "choices": [
+      "After about 17.5 months",
+      "After about 12 months",
+      "After about 16 months",
+      "After about 13.5 months"
+     ],
+     "explain": "4 months of building, 3 at 3,750 = 11,250, then 78,750 / 7,500 = 10.5. Total: 17.5. The delay and the slow start cost five and a half months."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The CEO says: \"Our competitors have AI. Find us a use.\" What do you bring back to the next meeting?",
+   "choices": [
+    "Three problems, with their cost and their owner",
+    "A comparison of the best models on the market",
+    "A demo that will impress the whole committee",
+    "A plan to train all of the employees in AI"
+   ],
+   "explain": "The question becomes \"which of these three pains do we want to remove?\" AI may be the answer to one of them, or to none.",
+   "variants": [
+    {
+     "prompt": "Which of these projects starts best?",
+     "choices": [
+      "Quotes take 6 days, and we lose 1 in 5 meanwhile",
+      "We want to be the first in our sector to have an agent",
+      "Our data must be worth something, so let us use it",
+      "The new model is impressive, let us find it a role"
+     ],
+     "explain": "A delay, a loss, and probably a sales director who will fight for the project. The other three are looking for a problem."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two months after the launch, the team says it is \"about 30% faster\". Nothing was measured before. What do you know?",
+   "choices": [
+    "That people feel faster, which proves little",
+    "That the gain is 30%, give or take a few points",
+    "That the tool does not work, for lack of proof",
+    "That the gain is at least 15%, to be careful"
+   ],
+   "explain": "In a 2025 trial, experienced developers felt 20% faster and were 19% slower, with the tools of that time. Rebuild a starting point: old files, timestamps, a team without the tool.",
+   "variants": [
+    {
+     "prompt": "You are launching a pilot on Monday and nobody has measured the current work. What do you do?",
+     "choices": [
+      "Time 50 files this week, and launch afterward",
+      "Launch, and ask the team for its impressions",
+      "Launch, and use the figures of the supplier",
+      "Give up the pilot, since there are no data"
+     ],
+     "explain": "One week of measuring makes three months of pilot usable. Take ordinary files, in the order in which they arrive."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A model sorts requests with 91% accuracy. A list of 40 keywords reaches 86%. What do you ask?",
+   "choices": [
+    "What are 5 points worth, against the added cost?",
+    "How can we reach 95% with a larger model?",
+    "Why was a list of keywords tested at all?",
+    "Which supplier offers the model at 91%?"
+   ],
+   "explain": "If each error costs little, the list wins: free, instant, explainable. If each point is worth €30,000, the model wins. The score alone does not decide.",
+   "variants": [
+    {
+     "prompt": "Customer service wants an AI to answer the 8,000 monthly requests. 45% ask where their parcel is. What do you propose first?",
+     "choices": [
+      "Send the tracking link before they ask",
+      "Train a model on the 8,000 old requests",
+      "Buy an assistant that covers all requests",
+      "Recruit, since AI is not reliable enough yet"
+     ],
+     "explain": "The best automated request is the one that no longer arrives. Then see what the remaining 55% contain, and whether they still justify a project."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An idea scores 9 for value, 9 for feasibility, and 2 for safety: a mistake could deprive someone of care. Its average is the best on the list. What do you do?",
+   "choices": [
+    "Set it aside or reframe it: the risk decides",
+    "Launch it: 6.7 is the highest of the averages",
+    "Launch it, with a warning message on the screen",
+    "Give more weight to value, to settle the matter"
+   ],
+   "explain": "An average hides the one reason to say no. Reframed as \"prepare the file for the doctor\", the idea may become acceptable.",
+   "variants": [
+    {
+     "prompt": "For a first AI project, which profile do you look for?",
+     "choices": [
+      "Medium value, easy to do, visible and mild errors",
+      "Highest value, even if the data do not exist yet",
+      "Highest visibility, right in front of all customers",
+      "Lowest cost, even if nobody is waiting for the result"
+     ],
+     "explain": "The first project must also teach: measuring, reviewing, maintaining. Learn it where a mistake costs an apology."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An assistant is right 98% of the time on drug interactions. Why is that not enough to let it answer patients directly?",
+   "choices": [
+    "One silent error in 50 can harm someone",
+    "98% is a result obtained on too few cases",
+    "Patients prefer talking to a human being",
+    "Competitors have already announced 99%"
+   ],
+   "explain": "Serious, invisible to the patient, irreversible: all three at once. The same tool can help a pharmacist, who has the training and the responsibility to check.",
+   "variants": [
+    {
+     "prompt": "Which task best tolerates an AI that is wrong 5% of the time?",
+     "choices": [
+      "Suggesting tags that an editor sees and corrects",
+      "Sending payment orders to the bank every evening",
+      "Deciding which job applicants will not be called",
+      "Deleting the accounts considered to be inactive"
+     ],
+     "explain": "The error is seen, mild and corrected in a click. In the others, it is discovered too late, or never: a rejected applicant will not come to tell you."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"The tool saves 6,000 hours a year, so €180,000.\" Costs have not changed, nor have sales. Where is the money?",
+   "choices": [
+    "Nowhere yet: the time has not been turned into anything",
+    "In the accounts, but only at the end of the year",
+    "With the supplier, who has invoiced the 6,000 hours",
+    "In the salaries, which have become more profitable"
+   ],
+   "explain": "Hours scattered ten minutes at a time tend to disappear. Decide what they become: fewer temporary workers, shorter deadlines, more customers handled.",
+   "variants": [
+    {
+     "prompt": "A service saves 2,000 hours. Which decision turns them into cash?",
+     "choices": [
+      "Ending the €50,000 contract with a subcontractor",
+      "Asking everyone to use the free time as they wish",
+      "Noting the 2,000 hours in the report of the project",
+      "Congratulating the team on its productivity gain"
+     ],
+     "explain": "An expense disappears: it can be seen in the accounts. The other uses may be excellent, but call them capacity or comfort, not savings."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A supplier quotes \"€500 a month of model usage, that is all\". What is probably missing?",
+   "choices": [
+    "Integration, checking, monitoring, updates",
+    "The price of the electricity used by the model",
+    "A discount for paying for a full year at once",
+    "The number of parameters of the model used"
+   ],
+   "explain": "The usage price is easy to quote because it is small. Ask who will connect it, who will reread, and who will repair it in 18 months.",
+   "variants": [
+    {
+     "prompt": "Two years after its launch, a system that nobody has touched gives worse answers. Which budget line was missing?",
+     "choices": [
+      "Upkeep: tests, data and model updates",
+      "A bigger model from the very first day",
+      "Advertising the system inside the company",
+      "Insurance against the errors of the model"
+     ],
+     "explain": "Products, documents and customers change, and the model’s version is retired. A system without upkeep ages even if no one modifies it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A draft by AI: 1 minute. Correcting it: 9 minutes. Writing by hand: 10 minutes. The team is delighted. What do you say?",
+   "choices": [
+    "The time gain is zero; look for another benefit",
+    "The gain is 9 minutes, since AI writes in only 1",
+    "The gain is 90%, as the first draft is instant",
+    "The team is wrong to be delighted with the tool"
+   ],
+   "explain": "1 + 9 = 10. There may be less fatigue, or better texts: both can be measured. But do not sell hours that do not exist.",
+   "variants": [
+    {
+     "prompt": "Each AI answer is checked by a person, who approves 99.5% of them in 4 seconds. What do you suspect?",
+     "choices": [
+      "The checking has become a click, not a reading",
+      "The AI is now reliable enough to work alone",
+      "The person is highly skilled at quick reading",
+      "The threshold for approval is set much too high"
+     ],
+     "explain": "Slip in a few known errors, and count how many are caught. If it is one in five, you are paying for a control that does not exist."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An invoice reader has 97% accuracy. What do you still need to know before deciding?",
+   "choices": [
+    "What the 3% of errors are, and what each costs",
+    "Whether other readers on the market reach 98%",
+    "How many parameters the model behind it has",
+    "Whether the 97% will rise with the next version"
+   ],
+   "explain": "A comma in the comments, or a zero in the amount? The same percentage may mean a few euros or a disaster.",
+   "variants": [
+    {
+     "prompt": "A system can fail in two ways: block a good customer (€60 lost) or let a fraud through (€900 lost). How do you compare two versions of it?",
+     "choices": [
+      "Count each type of error, times its own cost",
+      "Take the version with the fewest errors in all",
+      "Take the one that lets the fewest frauds through",
+      "Take the one that blocks the fewest customers"
+     ],
+     "explain": "The three other methods each forget one half of the bill. Fifteen blocked customers cost as much as one fraud."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Dashboard: \"500 accounts created: a success.\" What do you replace this figure with?",
+   "choices": [
+    "Weekly users, and what they do with it",
+    "Accounts created in each of the departments",
+    "The number of messages sent since the launch",
+    "The satisfaction score given by the supplier"
+   ],
+   "explain": "An account is a purchase, not a use. Then look at which tasks bring them back: that is where the value is.",
+   "variants": [
+    {
+     "prompt": "The contract is up for renewal: 400 seats, 90 regular users. The supplier offers a 20% discount for 600 seats. What do you do?",
+     "choices": [
+      "Renew around 100 seats, with an option to add more",
+      "Accept: the price of each seat falls by a full 20%",
+      "Renew the 400 seats, because the use will increase",
+      "Refuse any contract, as 90 users is a failure"
+     ],
+     "explain": "600 seats at 80% of the price is 20% more expensive than 400 at full price, for the same 90 people. A discount on what is useless is still an expense."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A tedious task takes 3 hours, once a quarter. The team wants an agent to do it. What do you answer?",
+   "choices": [
+    "12 hours a year: too little to repay a project",
+    "Yes: the most tedious tasks should come first",
+    "Yes: an agent costs nothing once it is created",
+    "No: an agent cannot carry out a quarterly task"
+   ],
+   "explain": "Building, testing and maintaining would take far more than 12 hours. A checklist, or a one-time prompt in an ordinary assistant, will do.",
+   "variants": [
+    {
+     "prompt": "Volume is just below break-even. What would change the calculation the most sensibly?",
+     "choices": [
+      "Reuse the same system for a neighboring task",
+      "Announce a higher volume than the one expected",
+      "Leave the checking time out of the calculation",
+      "Spread the fixed cost over the next ten years"
+     ],
+     "explain": "Two tasks share the fixed cost, and each one becomes profitable. The three others change the spreadsheet, not reality."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your calculation shows +€120,000. Doubling the price of the model: +€110,000. Use at 45% instead of 60%: −€10,000. What must the pilot measure?",
+   "choices": [
+    "Real use, since it can reverse the result",
+    "The price of the model, which might double",
+    "Both to the same degree, to remain fair",
+    "Neither: the initial result is comfortable"
+   ],
+   "explain": "Negotiating the model’s price would be the wrong battle. Ask rather: who uses it in week 8, without being reminded?",
+   "variants": [
+    {
+     "prompt": "The business case of a project rests on nine assumptions, all \"realistic\". The result is excellent. What is your reaction?",
+     "choices": [
+      "Vary each one, and see which one breaks it",
+      "Trust it, since every one of them is realistic",
+      "Lower the final result by a flat rate of 10%",
+      "Ask for a tenth assumption, to be complete"
+     ],
+     "explain": "Nine small optimisms multiply. Often one or two of them carry everything: those are worth a test, the others are not."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"We are running a pilot to see what AI can do.\" What will happen in three months?",
+   "choices": [
+    "Nothing decisive: no result can lead to a no",
+    "A clear answer, since three months is enough",
+    "A refusal, because pilots are often too short",
+    "A launch, as soon as the users are satisfied"
+   ],
+   "explain": "Everyone will have seen something interesting. Before the start, write: this figure, on this date, and then this decision.",
+   "variants": [
+    {
+     "prompt": "Which sentence describes a real pilot?",
+     "choices": [
+      "Under 8 minutes with no more errors: we extend",
+      "We will collect feedback, then take stock of it",
+      "The teams will discover the tool at their own pace",
+      "We will show the best results to the committee"
+     ],
+     "explain": "It can fail, so it can also convince. The three others will always be called a success."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How do you choose who will use the tool during the trial, to know its real effect?",
+   "choices": [
+    "A draw among comparable people",
+    "Those who ask for it with most energy",
+    "The best ones, who learn more quickly",
+    "The team that is the most behind"
+   ],
+   "explain": "The enthusiasts, the best and the latecomers would have changed differently from the others anyway. A draw spreads these differences over both groups.",
+   "variants": [
+    {
+     "prompt": "It is impossible to draw people: they all share the same files. What can you draw instead?",
+     "choices": [
+      "The files: some with the tool, the others without",
+      "The names of those who will judge the final result",
+      "The day on which the results will be published",
+      "Nothing: without a draw, no trial has any value"
+     ],
+     "explain": "The same people handle files with and without, assigned at random. It is even more precise, as each person is compared with themselves. Watch out for habits passing from one kind of file to the other."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A project misses its target. The sponsor says: \"The target was arbitrary, let us look at the big picture.\" What do you reply?",
+   "choices": [
+    "It was set together, beforehand, for this moment",
+    "You are right, a figure can never sum up a project",
+    "Then let us set a new target that we can reach",
+    "Let us extend by three months to calm things down"
+   ],
+   "explain": "A target can be debated before the race. If a new fact really justifies changing it, write the fact, the new limit and the new date, once only.",
+   "variants": [
+    {
+     "prompt": "Who should decide to stop an AI project?",
+     "choices": [
+      "A person named beforehand, outside the team",
+      "The project team, who know the subject best",
+      "The supplier, who knows the limits of the tool",
+      "Everyone, by a vote at the end of the project"
+     ],
+     "explain": "The team brings the facts, but it has put its heart into it. The decision belongs to someone with nothing to defend."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Supplier’s test: 92% on 200 files that it selected. What do you ask for?",
+   "choices": [
+    "A test on our 200 most recent files, unsorted",
+    "A test on 2,000 files, chosen by the supplier",
+    "The method that was used to compute the 92%",
+    "A price reduction, as 8% of the files fail"
+   ],
+   "explain": "Real files are crooked, incomplete, in the wrong language. Let the calendar choose: the first 200 of Monday morning.",
+   "variants": [
+    {
+     "prompt": "During a pilot, the supplier’s engineer corrects the settings every evening. The results are excellent. What do you write in your report?",
+     "choices": [
+      "Result obtained with daily help: test without it",
+      "Excellent result, to be extended without waiting",
+      "Result invalid: the whole pilot must be thrown out",
+      "Excellent result, thanks to a very good supplier"
+     ],
+     "explain": "Either you buy this help and count it in the cost, or you measure without it. Leaving it out promises something you have not seen."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The pilot succeeded on 300 files, exported by hand. Management wants to open it to everyone on Monday. What is missing?",
+   "choices": [
+    "Connections, rights, rare cases, an owner",
+    "A second pilot, with 300 other files again",
+    "A press release announcing the success",
+    "A new, more powerful model for everyone"
+   ],
+   "explain": "In the pilot, someone exported the files, answered questions and noticed failures. On Monday, who will do it, for 30,000 files?",
+   "variants": [
+    {
+     "prompt": "Which question best reveals that a system is not ready for daily use?",
+     "choices": [
+      "Who gets a call when it breaks down on Sunday?",
+      "How many people attended the presentation?",
+      "Which model gave the best score in the pilot?",
+      "Has the supplier signed the renewal contract?"
+     ],
+     "explain": "A silence means that nobody owns it. Without an owner, an outage lasts until someone happens to notice."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your list: eight small projects that are nearly certain, none ambitious. What is the risk?",
+   "choices": [
+    "Improving everywhere while missing a major change",
+    "None: only what is certain should ever be funded",
+    "Having too many successes to be able to present",
+    "Going over budget, given the number of projects"
+   ],
+   "explain": "Keep the small ones, which pay and teach. Add one or two cheap tests of what would change the business if it worked.",
+   "variants": [
+    {
+     "prompt": "An ambitious project: €400,000 if it works, one chance in five, €100,000 to build. A €15,000 test would tell you whether it is feasible. What do you fund?",
+     "choices": [
+      "The test alone, then decide with its result",
+      "The project, as €400,000 far exceeds €100,000",
+      "Neither, since four chances in five are lost",
+      "The project and the test, to gain some time"
+     ],
+     "explain": "Building at once: 80,000 − 100,000 = −€20,000 on average. Testing first: you pay for the big project only if it is feasible. The value lies in the right to give up."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A project has cost €400,000. €50,000 more is needed to finish it, for a gain of €90,000. What do you decide?",
+   "choices": [
+    "Finish: 50,000 to pay, 90,000 to be gained",
+    "Stop: 450,000 spent in all, for only 90,000",
+    "Stop: a project like that has already failed",
+    "Finish, because we have spent too much to stop"
+   ],
+   "explain": "Ignoring the past works both ways. The project was a mistake, and finishing it is still the right decision, provided the two figures are solid this time.",
+   "variants": [
+    {
+     "prompt": "\"If we stop now, the €300,000 will have been for nothing.\" What do you answer?",
+     "choices": [
+      "They are spent either way; what does the rest bring?",
+      "That is right: we must at least recover that amount",
+      "Then let us continue, but with a smaller budget",
+      "Let us sell the project to another department"
+     ],
+     "explain": "What can be saved is something else: clean data, lessons learned, a measurement. List it, then compare only the future costs and gains."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The director insists: \"Give me one figure, not a range.\" What do you do?",
+   "choices": [
+    "Give the central one, and what would change it",
+    "Give the highest, as they want to be convinced",
+    "Give the lowest, so as to be sure to exceed it",
+    "Refuse: giving one figure would be dishonest"
+   ],
+   "explain": "\"€44,000, if 60 people out of 100 use it. Below 42, we lose money. We will know in week 8.\" One figure, and its condition in the same sentence.",
+   "variants": [
+    {
+     "prompt": "Your forecast was +€80,000. Halfway through, the likely result is between −€10,000 and +€40,000. When do you say so?",
+     "choices": [
+      "Now, with the cause and the decision to be taken",
+      "At the end, when the figure will be definitive",
+      "At the end of the quarter, in the usual report",
+      "If someone asks, so as not to worry anyone early"
+     ],
+     "explain": "Bad news given early leaves choices: reduce, correct, stop. Given at the end, it only leaves someone to blame."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Seventy percent automated",
+   "scenario": "Teloria receives 10,000 requests a month. An assistant answers all of them first.\n\n- Requests it closes: 7,000\n- Of these, customers who call back within a week and are then handled by a person: 2,500\n- Cost of a request handled by a person: €6\n- Cost of the assistant: €0.50 per request, plus €9,000 a month\n\nThe project manager announces: \"70% of requests automated.\"",
+   "steps": [
+    {
+     "prompt": "How many requests has the assistant really spared the team?",
+     "choices": [
+      "4,500",
+      "7,000",
+      "9,500",
+      "2,500"
+     ],
+     "feedback": "7,000 − 2,500 = 4,500, that is 45% and not 70%. A closed request is not a solved one."
+    },
+    {
+     "prompt": "What is the monthly balance, compared with a team handling everything?",
+     "choices": [
+      "About +€13,000",
+      "About +€28,000",
+      "About +€27,000",
+      "About −€2,000"
+     ],
+     "feedback": "4,500 × 6 = 27,000 of requests avoided, − 5,000 − 9,000 = 13,000. With \"70%\", €28,000 would have been announced."
+    },
+    {
+     "prompt": "What do you do next?",
+     "choices": [
+      "Read the 2,500 returns, and fix the main causes",
+      "Prevent customers from calling back too quickly",
+      "Aim for 80% of closed requests by next quarter",
+      "Stop, because too many of the customers call back"
+     ],
+     "feedback": "They probably concern a few subjects: teach it these, or send them straight to a person. Aiming for more closures would push it to close too fast."
+    }
+   ],
+   "explain": "Count what customers no longer need to ask, not what the machine considers finished.",
+   "variants": [
+    {
+     "scenario": "Teloria receives 10,000 requests a month. An assistant answers all of them first.\n\n- Requests it closes: 7,000\n- Of these, customers who call back within a week and are then handled by a person: 5,000\n- Cost of a request handled by a person: €6\n- Cost of the assistant: €0.50 per request, plus €9,000 a month\n\nThe project manager announces: \"70% of requests automated.\"",
+     "steps": [
+      {
+       "prompt": "How many requests has the assistant really spared the team?",
+       "choices": [
+        "2,000",
+        "7,000",
+        "5,000",
+        "3,500"
+       ],
+       "feedback": "7,000 − 5,000 = 2,000, that is 20%. Seven closed requests out of ten, and five of them come back."
+      },
+      {
+       "prompt": "What is the monthly balance, compared with a team handling everything?",
+       "choices": [
+        "About −€2,000",
+        "About +€28,000",
+        "About +€12,000",
+        "About −€14,000"
+       ],
+       "feedback": "2,000 × 6 = 12,000, − 5,000 − 9,000 = −2,000. And this does not count the annoyance of 5,000 people who had to ask twice."
+      },
+      {
+       "prompt": "What do you do next?",
+       "choices": [
+        "Limit it to the subjects that it truly solves",
+        "Give it time: it will improve on its own",
+        "Add a second assistant, for the 5,000 returns",
+        "Announce 70%, while waiting for better results"
+       ],
+       "feedback": "It must avoid more than 2,333 requests a month to break even, for the same bill. Keep the subjects with few returns, and give the others to a person at once."
+      }
+     ],
+     "explain": "The same \"70% automated\" can hide a gain or a loss. The figure that counts is found a week later."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Reading 40,000 invoices",
+   "scenario": "Brumel processes 40,000 invoices a year.\n\n- By hand: €4 per invoice, with almost no errors\n- AI reading: €0.30 per invoice, on all of them\n- Handled without a person: 80%. The remaining 20% still go through a person, at €4\n- Errors among the invoices handled without a person: 0.5%\n- Average cost of an error: €120\n- Fixed cost of the system: €35,000 a year",
+   "steps": [
+    {
+     "prompt": "What do errors cost each year?",
+     "choices": [
+      "€19,200",
+      "€24,000",
+      "€160",
+      "€96,000"
+     ],
+     "feedback": "32,000 × 0.5% = 160 errors, × 120 = 19,200. Only the invoices handled without a person are concerned."
+    },
+    {
+     "prompt": "What is the yearly balance, compared with everything by hand?",
+     "choices": [
+      "About +€62,000",
+      "About +€81,000",
+      "About +€97,000",
+      "About +€113,000"
+     ],
+     "feedback": "Avoided: 32,000 × 4 = 128,000. Paid: 12,000 of reading, 19,200 of errors, 35,000 fixed. That leaves 61,800."
+    },
+    {
+     "prompt": "You launch. Which safeguard do you keep?",
+     "choices": [
+      "Check a random sample each week, forever",
+      "Check all invoices again for one more year",
+      "Check nothing, since only 0.5% are wrong",
+      "Check only when a supplier complains to us"
+     ],
+     "feedback": "The 0.5% is today’s figure. A new invoice format can make it jump without a sound: the sample is your smoke detector."
+    }
+   ],
+   "explain": "A low error rate, multiplied by volume and cost, still weighs. Here, the project absorbs it easily.",
+   "variants": [
+    {
+     "scenario": "Brumel processes 40,000 invoices a year.\n\n- By hand: €4 per invoice, with almost no errors\n- AI reading: €0.30 per invoice, on all of them\n- Handled without a person: 80%. The remaining 20% still go through a person, at €4\n- Errors among the invoices handled without a person: 3%\n- Average cost of an error: €120\n- Fixed cost of the system: €35,000 a year",
+     "steps": [
+      {
+       "prompt": "What do errors cost each year?",
+       "choices": [
+        "€115,200",
+        "€144,000",
+        "€960",
+        "€19,200"
+       ],
+       "feedback": "32,000 × 3% = 960 errors, × 120 = 115,200. \"97% correct\" looked reassuring."
+      },
+      {
+       "prompt": "What is the yearly balance, compared with everything by hand?",
+       "choices": [
+        "About −€34,000",
+        "About +€81,000",
+        "About +€13,000",
+        "About −€22,000"
+       ],
+       "feedback": "128,000 avoided, − 12,000 − 115,200 − 35,000 = −34,200. Errors eat up almost all the work avoided."
+      },
+      {
+       "prompt": "With a stricter setting, only 50% are handled without a person, but with 0.6% of errors. What do you conclude?",
+       "choices": [
+        "Better: automating less brings in €18,600",
+        "Worse: we lose 30 points of automation",
+        "The same: the errors are only moved around",
+        "Better, but the project still loses money"
+       ],
+       "feedback": "20,000 × 4 = 80,000, − 12,000 − 14,400 (120 errors) − 35,000 = +18,600. The machine keeps what it is sure of, and passes on the rest."
+      }
+     ],
+     "explain": "The right automation rate is not the highest one. It is the one where errors do not cost more than the work avoided."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The sales team’s pilot",
+   "scenario": "Alvea’s sales team writes 4,000 proposals a year, about 3 hours each. An assistant has been tested for 6 weeks.\n\n- People: 10 volunteers, who had asked for the tool\n- Time per proposal: −40%, according to their own estimate\n- Comparison: none\n- Quality: \"better\", according to them\n\nA salesperson’s hour: €45. Tool and upkeep: €30,000 a year.",
+   "steps": [
+    {
+     "prompt": "What does this pilot prove?",
+     "choices": [
+      "That enthusiasts like it; the gain is unknown",
+      "That the tool saves 40% of the time",
+      "That the tool saves at least 20% of the time",
+      "That the tool has no effect on the sales team"
+     ],
+     "feedback": "Volunteers, an estimate, no comparison: three reasons to doubt. It does not prove the opposite either: we simply do not know."
+    },
+    {
+     "prompt": "What do you suggest?",
+     "choices": [
+      "A second trial: a draw, a timer, a comparison",
+      "A launch for everyone, given the enthusiasm",
+      "Stopping there, since the method was poor",
+      "The same trial again, with 20 other volunteers"
+     ],
+     "feedback": "Four to six weeks more, for a reliable answer. The ten volunteers will be useful: they can help the others get started."
+    },
+    {
+     "prompt": "The director wants to announce \"40% saved\" to the board. What do you answer?",
+     "choices": [
+      "Not yet: it is an impression, not a measurement",
+      "Yes, adding \"according to the first users\"",
+      "Yes, but let us say 30%, to be on the safe side",
+      "No, let us never mention this pilot to anyone"
+     ],
+     "feedback": "Once announced, the 40% will be written into next year’s budget. Cutting an invented figure by a quarter does not make it a measured one."
+    }
+   ],
+   "explain": "A pilot of enthusiasts measures enthusiasm. That is useful to know, but it is not the question.",
+   "variants": [
+    {
+     "scenario": "Alvea’s sales team writes 4,000 proposals a year, about 3 hours each. An assistant has been tested for 6 weeks.\n\n- People: 60, drawn at random: 30 with the tool, 30 without\n- Time per proposal: −15%, timed\n- Comparison: −3% in the group without the tool\n- Quality: same score, given by managers who did not know which group it came from\n\nA salesperson’s hour: €45. Tool and upkeep: €30,000 a year.",
+     "steps": [
+      {
+       "prompt": "What effect can be credited to the tool?",
+       "choices": [
+        "About 12 points of time, for equal quality",
+        "15%, as shown by the timer in the first group",
+        "About 18 points of time, adding up both groups",
+        "None, because the quality has not improved"
+       ],
+       "feedback": "15 − 3 = 12. The draw, the timer and the blind scoring make this modest figure much more solid than a \"40%\"."
+      },
+      {
+       "prompt": "Extended to all proposals, what is the potential value after paying for the tool?",
+       "choices": [
+        "About €35,000 a year",
+        "About €65,000 a year",
+        "About €510,000 a year",
+        "About €51,000 a year"
+       ],
+       "feedback": "3 hours × 12% × 4,000 = 1,440 hours, × 45 = 64,800, − 30,000 = 34,800. This assumes that everybody uses it, and that the hours are used for something."
+      },
+      {
+       "prompt": "How do you turn these 1,440 hours into results?",
+       "choices": [
+        "Decide now: more proposals, or faster replies",
+        "Trust each person to use them for the best",
+        "Count them as savings in next year’s budget",
+        "Remove one position before the tool is extended"
+       ],
+       "feedback": "21 minutes per proposal vanish on their own. \"Every request answered within 48 hours\" is a goal that can be tracked, and that customers will notice."
+      }
+     ],
+     "explain": "An honest 12% that can be repeated is worth more than a 40% that nobody can defend."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One more quarter",
+   "scenario": "Nordane has been building a demand forecast for a year. Money spent: €400,000.\n\nRule written at the start: \"Average error under 15% by June 30, or we stop.\"\n\n- Error over the last three quarters: 24%, 23%, 22%\n- Error of the simple method used today: 20%\n- Main cause of the remaining errors: unknown\n- Requested to continue: €120,000, for two more quarters\n- Gain expected if the target is reached: €150,000 a year\n\nThe sponsor: \"We cannot throw away €400,000.\"",
+   "steps": [
+    {
+     "prompt": "What role should the €400,000 play in the decision?",
+     "choices": [
+      "None: they are spent whatever we decide",
+      "A major one: we must make them profitable",
+      "A minor one: count half of them in the total",
+      "A decisive one: 120,000 is little beside them"
+     ],
+     "feedback": "Whether you stop or continue, they will not come back. Only the €120,000 and what they would really bring still depend on you."
+    },
+    {
+     "prompt": "What does the trend say?",
+     "choices": [
+      "One point per quarter: 15% is out of reach by then",
+      "The error is falling: the target will soon be met",
+      "Nothing, since three quarters are never enough",
+      "The model already does better than the old method"
+     ],
+     "feedback": "22 − 2 = 20% in two quarters, at best the level of the simple method, with an unknown cause. The project has not yet caught up with the spreadsheet."
+    },
+    {
+     "prompt": "What do you decide?",
+     "choices": [
+      "Stop, and keep the cleaned data and lessons",
+      "Continue, since the error falls every quarter",
+      "Continue with half the budget, as a compromise",
+      "Stop, and look for the person responsible for it"
+     ],
+     "feedback": "This is what the rule was written for. Half a budget for an unknown cause would only buy a slower failure. Without blame, the next team will dare to report bad news."
+    }
+   ],
+   "explain": "Stopping a project that does not work is not losing €400,000. It is keeping the next €120,000.",
+   "variants": [
+    {
+     "scenario": "Nordane has been building a demand forecast for a year. Money spent: €400,000.\n\nRule written at the start: \"Average error under 15% by June 30, or we stop.\"\n\n- Error over the last three quarters: 28%, 21%, 16%\n- Error of the simple method used today: 20%\n- Main cause of the remaining errors: promotions, missing from the data; the file exists\n- Requested to continue: €40,000, for one more quarter\n- Gain expected if the target is reached: €150,000 a year\n\nThe sponsor: \"We cannot throw away €400,000.\"",
+     "steps": [
+      {
+       "prompt": "What role should the €400,000 play in the decision?",
+       "choices": [
+        "None, even if this time continuing looks good",
+        "A major one: this time, they justify going on",
+        "A major one: with 440,000 it is too expensive",
+        "A minor one, as the project is nearly finished"
+       ],
+       "feedback": "The reasoning does not change with the result you hope for. Look at €40,000 to pay, against a possible €150,000 a year."
+      },
+      {
+       "prompt": "What does the trend say?",
+       "choices": [
+        "It already beats the 20%, and the cause is known",
+        "It misses the 15%, so the model is of no use",
+        "It will reach 10% by the end of next quarter",
+        "It proves nothing, since the target was missed"
+       ],
+       "feedback": "16% is already better than today’s method. And the rest has a name, promotions, and a file to correct it."
+      },
+      {
+       "prompt": "What do you decide?",
+       "choices": [
+        "One quarter only: 15%, written, a last deadline",
+        "Stop: the rule says 15%, and we are now at 16%",
+        "Continue until it works, now that we are close",
+        "Continue, and raise the target from 15% to 16%"
+       ],
+       "feedback": "Departing from a rule takes a new fact, in writing, with a limit. \"Until it works\" is not a limit, and moving the target would hide the gap instead of explaining it."
+      }
+     ],
+     "explain": "The amount already spent is the same in both versions. What differs is the trend, the known cause and what remains to be paid."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three projects, one budget",
+   "scenario": "You have €100,000 for this year’s AI projects at Kelvo. Each project succeeds fully or brings in nothing.\n\n- Sorting emails: brings in €90,000, 80% chance of success, costs €30,000\n- Contract checking: brings in €150,000, 60% chance, costs €50,000\n- The big assistant: brings in €400,000, 20% chance, costs €100,000\n\nNothing makes it possible to know in advance whether the assistant will work.\n\nThe CEO: \"Let us think big: the assistant.\"",
+   "steps": [
+    {
+     "prompt": "What does the assistant bring in on average, after its cost?",
+     "choices": [
+      "It loses €20,000",
+      "It gains €300,000",
+      "It gains €80,000",
+      "It loses €100,000"
+     ],
+     "feedback": "400,000 × 20% = 80,000, − 100,000 = −20,000. The CEO sees the €400,000; four times out of five, the €100,000 is lost."
+    },
+    {
+     "prompt": "Which choice do you defend?",
+     "choices": [
+      "Emails and contracts: about +€82,000 on average",
+      "The assistant: the highest amount if it works",
+      "Emails only: the project with the best chances",
+      "The assistant and emails, for a balanced choice"
+     ],
+     "feedback": "Emails: 72 − 30 = 42. Contracts: 90 − 50 = 40. Together 82, for €80,000. The assistant with emails would cost €130,000: the budget does not allow it."
+    },
+    {
+     "prompt": "What do you do with the remaining €20,000?",
+     "choices": [
+      "Keep it for overruns, or for a small test",
+      "Spend it on the assistant, to begin it anyway",
+      "Spread it equally between the two projects",
+      "Give it back, as the two projects are covered"
+     ],
+     "feedback": "One fifth of an assistant is of no use. Projects often cost more than planned, and a good test question may come up during the year."
+    }
+   ],
+   "explain": "An average does not predict what will happen this year. It prevents you from choosing a project for its most beautiful line.",
+   "variants": [
+    {
+     "scenario": "You have €100,000 for this year’s AI projects at Kelvo. Each project succeeds fully or brings in nothing.\n\n- Sorting emails: brings in €90,000, 80% chance of success, costs €30,000\n- Contract checking: brings in €150,000, 60% chance, costs €50,000\n- The big assistant: brings in €400,000, 20% chance, costs €100,000\n\nA €15,000 test, included in the €100,000 of the assistant, would tell you for certain whether it will work.\n\nThe CEO: \"Let us think big: the assistant.\"",
+     "steps": [
+      {
+       "prompt": "Test first, then build only if it works: what does the assistant bring in on average?",
+       "choices": [
+        "It gains €48,000",
+        "It loses €20,000",
+        "It gains €65,000",
+        "It loses €35,000"
+       ],
+       "feedback": "You always pay 15,000. One time in five you continue: 400,000 − 85,000 = 315,000. 315,000 × 20% = 63,000, − 15,000 = 48,000. Same project, but with a way out."
+      },
+      {
+       "prompt": "How do you use the €100,000?",
+       "choices": [
+        "Emails, contracts, and the assistant’s test",
+        "The whole assistant, since it now gains money",
+        "The test, then wait for its result to do the rest",
+        "Emails and contracts, without any test at all"
+       ],
+       "feedback": "30 + 50 + 15 = 95. The two likely projects move forward while the big question is answered."
+      },
+      {
+       "prompt": "What do you agree on with the CEO before the test?",
+       "choices": [
+        "The result expected, and the €85,000 if it works",
+        "That the assistant will be built in any case",
+        "That the test will be repeated until it succeeds",
+        "That the subject is closed for the whole year"
+       ],
+       "feedback": "Without the €85,000, a successful test leads nowhere. Without a written result, any test will be \"encouraging\". Both are settled beforehand."
+      }
+     ],
+     "explain": "Thinking big is not building big at once. It is paying a little to find out whether the big thing is possible."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One figure, please",
+   "scenario": "At Sorano, 100 people could use a document assistant.\n\n- Value for each regular user, checking deducted: €2,400 a year (measured in a pilot)\n- Fixed cost: €100,000 a year\n- Regular users expected: between 30 and 80, probably 60\n\nThe committee meets tomorrow. The financial director: \"One figure, please.\"",
+   "steps": [
+    {
+     "prompt": "What are the low, central and high results?",
+     "choices": [
+      "−€28,000, +€44,000, +€92,000",
+      "+€72,000, +€144,000, +€192,000",
+      "−€28,000, +€140,000, +€92,000",
+      "+€12,000, +€84,000, +€132,000"
+     ],
+     "feedback": "30 × 2,400 = 72,000, − 100,000 = −28,000. With 60 users: +44,000. With 80: +92,000."
+    },
+    {
+     "prompt": "What do you say to the committee?",
+     "choices": [
+      "\"€44,000 with 60 users. Under 42, we lose money.\"",
+      "\"€92,000, if everyone makes an effort to use it.\"",
+      "\"€44,000\", without adding anything that might worry",
+      "\"It is impossible to say before the end of the year.\""
+     ],
+     "feedback": "100,000 / 2,400 = 41.7 users. One figure, its condition, and the point where everything changes: that is what lets them decide."
+    },
+    {
+     "prompt": "What decision do you ask for?",
+     "choices": [
+      "Eight weeks with a small group, to measure use",
+      "The full budget, since the central result is good",
+      "To give up, because the low result is negative",
+      "To postpone it until the supplier lowers its price"
+     ],
+     "feedback": "The doubt concerns only one thing, use, and it is cheap to measure. Decide beforehand: at which share of regular users do you extend?"
+    }
+   ],
+   "explain": "When the low result is a loss, the useful question is not \"which figure?\" but \"what would let us know?\"",
+   "variants": [
+    {
+     "scenario": "At Sorano, 100 people could use a document assistant.\n\n- Value for each regular user, checking deducted: €2,400 a year (measured in a pilot)\n- Fixed cost: €60,000 a year\n- Regular users expected: between 30 and 80, probably 60\n\nThe committee meets tomorrow. The financial director: \"One figure, please.\"",
+     "steps": [
+      {
+       "prompt": "What are the low, central and high results?",
+       "choices": [
+        "+€12,000, +€84,000, +€132,000",
+        "−€28,000, +€44,000, +€92,000",
+        "+€72,000, +€144,000, +€192,000",
+        "+€12,000, +€60,000, +€132,000"
+       ],
+       "feedback": "72,000 − 60,000 = +12,000. With 60 users: +84,000. With 80: +132,000. This time, even the low result is a gain."
+      },
+      {
+       "prompt": "What do you say to the committee?",
+       "choices": [
+        "\"€84,000 with 60 users. Under 25, we lose money.\"",
+        "\"€132,000, since the project cannot lose money.\"",
+        "\"€12,000\", so as to have a pleasant surprise later",
+        "\"Between 12,000 and 132,000\", without any comment"
+       ],
+       "feedback": "60,000 / 2,400 = 25 users, below your low estimate. Giving only €12,000 would make them reject a good project, or fund a better-presented one."
+      },
+      {
+       "prompt": "What decision do you ask for?",
+       "choices": [
+        "Launch, with a check on use after two months",
+        "Eight weeks of testing before doing anything at all",
+        "The launch, with no follow-up: it always gains",
+        "To double the budget, as the results are positive"
+       ],
+       "feedback": "A test only has value if it can change the decision. Here, even the low case says yes: launch, and make sure that you are not below it."
+      }
+     ],
+     "explain": "A range is not a sign of hesitation. It shows whether you need to know more, or can already decide."
+    }
+   ]
+  }
+ ]
+}
