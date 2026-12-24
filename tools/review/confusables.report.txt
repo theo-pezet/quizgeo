@@ -353,6 +353,7 @@ term:affiliate	marketing-affiliate-marketing	marketing-x-affiliate-creators
 term:affiliate	marketing-affiliate-commission	marketing-affiliate-network
 term:affiliate	marketing-affiliate-commission	marketing-x-affiliate-creators
 term:affiliate	marketing-affiliate-network	marketing-x-affiliate-creators
+term:after	js-x-answer-first-work-after	js-x-code-after-return
 term:after	python-x-after-return	python-x-retry-after
 term:after	python-x-after-return	python-x-try-else
 term:after	python-x-retry-after	python-x-try-else
@@ -802,7 +803,10 @@ term:assistant	ia-x-assistant-de-code-vibe-coding	ia-x-base-model-vs-assistant
 term:assistant	ia-x-assistant-de-code-vibe-coding	ia-x-assistant-ia-generaliste
 term:assisted	marketing-assisted-conversion	marketing-x-ai-content-review
 term:async	web-x-asynchrone-async-await	web-x-script-async-defer
+term:async	js-x-async-is-not-free	web-x-asynchrone-async-await
 term:async	js-x-async-await-gestion-erreur	web-x-script-async-defer
+term:async	js-x-async-is-not-free	web-x-script-async-defer
+term:async	js-x-async-await-gestion-erreur	js-x-async-is-not-free
 term:async,await	js-x-async-await-gestion-erreur	web-x-asynchrone-async-await
 term:attack	secu-x-attack-surface	secu-x-timing-attack
 term:attention	marketing-x-attention-by-format	marketing-x-attention-ratio
@@ -1098,6 +1102,7 @@ term:back	marketing-x-back-button-hijacking	marketing-x-prepared-way-back
 term:back	marketing-x-back-margin-and-front-margin	marketing-x-win-back-timing
 term:back	marketing-x-prepared-way-back	marketing-x-win-back-timing
 term:back	marketing-x-back-margin-and-front-margin	marketing-x-prepared-way-back
+term:back	js-x-give-the-thread-back	js-x-page-that-comes-back
 term:back,win	marketing-customer-win-back-campaign	marketing-x-win-back-timing
 term:background	css-x-background-color	css-x-background-image-and-size
 term:backpropagation	ia-backpropagation	ia-x-backpropagation-revival
@@ -2248,6 +2253,7 @@ term:category	marketing-x-category-buyer-base	marketing-x-store-category
 term:category,primary	marketing-x-primary-gbp-category	marketing-x-store-category
 term:cause	marketing-x-cause-of-underperformance	marketing-x-upstream-cause
 term:cause	ia-x-causes-not-culprits	ia-x-clue-not-cause
+term:cause	js-x-error-cause	js-x-lab-for-the-cause
 term:cdp	marketing-composable-cdp	marketing-x-cdp-vs-crm
 term:center	marketing-merchant-center	marketing-preference-center
 term:certificate	js-x-automatic-certificate-renewal	web-ssl-certificate
@@ -2297,6 +2303,7 @@ term:change	python-x-compatible-change	python-x-where-it-changes
 term:change	python-x-changing-columns	python-x-where-it-changes
 term:change	css-x-change-that-breaks-a-page	css-x-space-changes-the-meaning
 term:change,one	python-x-one-change	python-x-reason-to-change
+term:changed	js-x-visitors-who-changed	js-x-world-changed-meanwhile
 term:changing	ia-x-changing-mix-effect	ia-x-changing-requests
 term:channel	marketing-x-ai-assistant-channel	marketing-x-channel-margin
 term:channel	marketing-x-acquisition-channel-fit	marketing-x-ai-assistant-channel
@@ -4182,6 +4189,7 @@ term:event	js-x-customevent-delegation	js-x-event-loop
 term:event,loop	js-x-blocking-the-event-loop	js-x-event-loop-order
 term:event,loop	js-x-event-loop	js-x-event-loop-order
 term:evergreen	marketing-evergreen-content	marketing-evergreen-funnel
+term:everything	js-x-everything-in-env-is-text	js-x-everything-is-urgent
 term:evidence	marketing-x-evidence-based-journey	marketing-x-evidence-hierarchy
 term:example	ia-x-example-selection	ia-x-few-perfect-examples
 term:example	ia-x-example-selection	ia-x-useful-next-example
@@ -4708,6 +4716,7 @@ term:format	python-x-format-2f	python-x-format-percent
 term:formula	marketing-ltv-formula-simple	marketing-payback-period-formula
 term:formula	marketing-headline-formula	marketing-ltv-formula-simple
 term:formula	marketing-headline-formula	marketing-payback-period-formula
+term:found	js-x-element-not-found-null	js-x-image-found-too-late
 term:framework	marketing-aarrr-framework	marketing-pas-framework
 term:france	marketing-x-green-claims-in-france	marketing-x-sales-periods-soldes
 term:france	marketing-x-cookie-consent-france	marketing-x-sales-periods-soldes
@@ -5092,6 +5101,8 @@ term:image	html-x-image-decorative-alt-vide	html-x-image-inside-a-link
 term:image	html-x-image-inside-a-link	html-x-img
 term:image	html-x-image-decorative-alt-vide	html-x-img
 term:image	js-x-docker	js-x-main-image-must-not-be-lazy
+term:image	js-x-image-found-too-late	js-x-main-image-must-not-be-lazy
+term:image	js-x-docker	js-x-image-found-too-late
 term:image	css-x-background-image-and-size	css-x-image-that-does-not-arrive
 term:image,right	marketing-x-image-rights	marketing-x-music-and-image-rights
 term:impact	ia-x-dpia	ia-x-measuring-ai-marketing-impact
@@ -6659,6 +6670,8 @@ term:new	python-x-load-only-the-new	python-x-new-code-beside
 term:new	css-x-entering-a-new-feature	css-x-variant-or-new-component
 term:next	marketing-next-best-action	marketing-x-call-to-action-in-one-line
 term:next	ia-x-next-token-prediction	ia-x-useful-next-example
+term:next	js-x-nextjs-ssr-ssg	js-x-old-now-fresh-next
+term:nobody	js-x-pixels-nobody-sees	js-x-promise-nobody-holds
 term:node	js-x-no-dom-in-node	js-x-node-js-runtime
 term:node	js-x-node-js-runtime	js-x-node-release-lines-lts
 term:node	js-x-node-js-runtime	js-x-node-path-and-file-locations
@@ -6760,6 +6773,7 @@ term:offer	marketing-x-paid-rank-promise	marketing-x-several-equivalent-offers
 term:offer	marketing-x-making-the-first-offer	marketing-x-several-equivalent-offers
 term:okr	marketing-kpi-vs-okr	marketing-okr
 term:old	marketing-x-hidden-cost-of-range	marketing-x-switching-off-the-old-way
+term:old	js-x-old-now-fresh-next	js-x-var-the-old-way
 term:omnichannel	marketing-omnichannel	marketing-x-coherence-omnicanale-marque
 term:one	marketing-omtm	marketing-x-one-page-per-variation
 term:one	marketing-omtm	marketing-x-one-click-unsubscribe
@@ -7127,6 +7141,7 @@ term:parameter	python-x-param-py	python-x-path-param
 term:parameter	python-x-param-py	python-x-query-param
 term:parent	html-x-parent-and-child	html-x-parent-folder-path
 term:parenthese	js-x-function-without-parentheses	js-x-length-has-no-parentheses
+term:part	js-x-four-parts-of-the-lcp	js-x-three-parts-of-a-response
 term:partner	marketing-x-partner-complementarity	marketing-x-partner-review
 term:party	ia-first-party-data	ia-zero-party-data
 term:party	ia-zero-party-data	marketing-first-party-cookies
@@ -8145,6 +8160,7 @@ term:react	js-x-list-keys-in-react	js-x-react-components-jsx
 term:react	js-x-react-compiler	js-x-react-components-jsx
 term:read	marketing-x-elasticity-from-history	marketing-x-host-read-podcast-ad
 term:read	js-x-day-read-as-an-instant	js-x-read-above-write-here
+term:read	js-x-day-read-as-an-instant	js-x-read-then-write
 term:read	python-pd-read-csv	python-pd-read-excel
 term:read	python-pd-read-csv	python-x-read-bottom
 term:read	python-pd-read-csv	python-x-file-read
@@ -8166,6 +8182,7 @@ term:read	python-x-file-read	python-x-read-fewer-columns
 term:read	python-x-connect-read-timeout	python-x-pandas-read-sql
 term:read	python-x-connect-read-timeout	python-x-read-fewer-columns
 term:read	python-x-pandas-read-sql	python-x-read-fewer-columns
+term:read,write	js-x-read-above-write-here	js-x-read-then-write
 term:reading	js-x-reading-documentation-mdn	js-x-reading-the-line-number
 term:reading	js-x-reading-an-input-value	js-x-reading-the-line-number
 term:reading	js-x-reading-an-input-value	js-x-reading-documentation-mdn
@@ -8372,6 +8389,7 @@ term:response	marketing-x-app-review-reply	marketing-x-segment-price-response
 term:response	ia-x-tool-response-size	ia-x-truncated-response
 term:response	ia-x-slowest-responses	ia-x-truncated-response
 term:response	ia-x-slowest-responses	ia-x-tool-response-size
+term:response	js-x-http-request	js-x-three-parts-of-a-response
 term:response	python-response-json	python-response-status-code
 term:response	python-response-status-code	python-x-http-req-res
 term:response	python-response-status-code	python-x-response-text
@@ -9990,6 +10008,7 @@ term:testing	marketing-x-creative-testing	marketing-x-research-before-testing
 term:testing	marketing-x-creative-testing	marketing-x-user-testing
 term:testing	marketing-x-research-before-testing	marketing-x-user-testing
 term:testing	python-x-is-none	python-x-mutation-testing
+term:then	js-x-promise-then-catch-all	js-x-read-then-write
 term:then	python-x-check-then-act	python-x-write-then-rename
 term:then	python-x-check-then-act	python-x-expand-then-contract
 term:then	python-x-expand-then-contract	python-x-write-then-rename
@@ -10184,6 +10203,7 @@ term:token	secu-x-csrf-token	secu-x-token-revocation
 term:token	secu-x-bearer-token	secu-x-where-to-store-a-token
 term:token	secu-x-csrf-token	secu-x-where-to-store-a-token
 term:token	secu-x-bearer-token	secu-x-csrf-token
+term:too	js-x-constructor-that-calls-too-early	js-x-image-found-too-late
 term:too	python-x-early-abstraction	python-x-too-many-params
 term:top	python-x-top-k-selection	python-x-top-to-bottom
 term:top	secu-x-cwe-top-25	secu-x-owasp-top10
@@ -10897,6 +10917,7 @@ term:visible	html-x-client-code-is-visible	html-x-visible-focus
 term:vision	ia-vision-language-model	ia-x-vision-transformer
 term:vision	ia-vision-language-model	ia-x-vision-par-ordinateur
 term:vision	ia-x-vision-par-ordinateur	ia-x-vision-transformer
+term:visitor	js-x-slow-visitors-count	js-x-visitors-who-changed
 term:vital	marketing-core-web-vitals	marketing-x-android-vitals
 term:voice	marketing-brand-voice	marketing-voice-search-optimization
 term:voice	marketing-share-of-voice-sov	marketing-voice-search-optimization
@@ -10964,6 +10985,7 @@ term:what	html-x-what-happens-when-a-page-loads	html-x-what-is-really-sent
 term:what	html-x-what-a-native-element-brings	html-x-what-a-score-cannot-see
 term:what	html-x-what-a-native-element-brings	html-x-what-is-really-sent
 term:what	html-x-what-a-score-cannot-see	html-x-what-is-really-sent
+term:what	js-x-drawing-only-what-is-near	js-x-rethrow-what-you-cannot-handle
 term:what	python-x-meaning-of-none	python-x-python-uses
 term:what	python-x-python-uses	python-x-test-oracle
 term:what	python-x-load-only-the-new	python-x-python-uses
@@ -10983,6 +11005,7 @@ term:what	css-x-what-others-may-touch	css-x-what-remains-without-it
 term:what	secu-x-what-https-does-not-hide	secu-x-what-xss-can-do
 term:what	secu-x-what-https-does-not-hide	secu-x-what-not-to-log
 term:what	secu-x-what-not-to-log	secu-x-what-xss-can-do
+term:when	js-x-pause-even-when-ready	js-x-when-to-stop
 term:when	python-x-no-regex	python-x-quand-creer-une-classe
 term:when	python-x-no-regex	python-x-when-to-stop
 term:when	python-x-no-regex	python-x-refuse-when-overloaded
@@ -11056,6 +11079,8 @@ term:without	html-x-login-without-a-memory-test	html-x-said-without-moving
 term:without	html-x-said-without-moving	html-x-sending-without-a-script
 term:without	html-x-login-without-a-memory-test	html-x-sending-without-a-script
 term:without	js-x-function-without-parentheses	js-x-reduce-without-initial-value
+term:without	js-x-function-without-parentheses	js-x-move-without-recalculating
+term:without	js-x-move-without-recalculating	js-x-reduce-without-initial-value
 term:without	python-x-split-no-arg	python-x-update-no-where
 term:without	python-x-index-without-blocking	python-x-split-no-arg
 term:without	python-x-blameless-review	python-x-split-no-arg
@@ -11066,6 +11091,7 @@ term:without	css-x-layout-without-a-breakpoint	css-x-what-remains-without-it
 term:work	marketing-x-work-before-org-chart	marketing-x-work-sample
 term:work	marketing-x-training-on-real-work	marketing-x-work-before-org-chart
 term:work	marketing-x-training-on-real-work	marketing-x-work-sample
+term:work	js-x-answer-first-work-after	js-x-work-sent-elsewhere
 term:work	python-x-compare-working	python-x-repeated-work
 term:workflow	ia-agentic-workflow	ia-x-workflow-vs-agent
 term:working	js-x-git-three-areas	js-x-working-folder

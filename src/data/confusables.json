@@ -7296,6 +7296,10 @@
 "js-x-addeventlistener": [
 "js-x-parameter"
 ],
+"js-x-answer-first-work-after": [
+"js-x-code-after-return",
+"js-x-work-sent-elsewhere"
+],
 "js-x-api-auth": [
 "js-x-list-keys-in-react",
 "js-x-object-keys-values-entries"
@@ -7359,6 +7363,7 @@
 "js-x-ternary-operator"
 ],
 "js-x-async-await-gestion-erreur": [
+"js-x-async-is-not-free",
 "js-x-consistent-error-format",
 "js-x-error-cause",
 "js-x-forgotten-await",
@@ -7366,6 +7371,11 @@
 "js-x-promise-then-catch-all",
 "js-x-sequential-versus-parallel-await",
 "js-x-try-catch-finally-throw",
+"web-x-asynchrone-async-await",
+"web-x-script-async-defer"
+],
+"js-x-async-is-not-free": [
+"js-x-async-await-gestion-erreur",
 "web-x-asynchrone-async-await",
 "web-x-script-async-defer"
 ],
@@ -7492,6 +7502,7 @@
 "js-x-fonction-ordre-superieur"
 ],
 "js-x-code-after-return": [
+"js-x-answer-first-work-after",
 "js-x-early-return",
 "js-x-missing-return-in-map",
 "js-x-no-return",
@@ -7557,6 +7568,7 @@
 "js-x-classe-et-heritage",
 "js-x-early-return",
 "js-x-function-call",
+"js-x-image-found-too-late",
 "js-x-this-et-contexte"
 ],
 "js-x-creating-and-inserting-elements": [
@@ -7583,7 +7595,8 @@
 ],
 "js-x-day-read-as-an-instant": [
 "js-x-day-that-lasts-23-hours",
-"js-x-read-above-write-here"
+"js-x-read-above-write-here",
+"js-x-read-then-write"
 ],
 "js-x-day-that-lasts-23-hours": [
 "js-x-day-read-as-an-instant",
@@ -7661,6 +7674,7 @@
 ],
 "js-x-docker": [
 "js-x-hosting-types",
+"js-x-image-found-too-late",
 "js-x-main-image-must-not-be-lazy"
 ],
 "js-x-dockerfile-layers-and-cache": [
@@ -7679,6 +7693,9 @@
 "js-x-http-methods",
 "js-x-http-request",
 "web-dns"
+],
+"js-x-drawing-only-what-is-near": [
+"js-x-rethrow-what-you-cannot-handle"
 ],
 "js-x-dynamic-types": [
 "web-variable"
@@ -7699,6 +7716,7 @@
 ],
 "js-x-element-not-found-null": [
 "js-x-creating-and-inserting-elements",
+"js-x-image-found-too-late",
 "js-x-non-null-assertion",
 "js-x-null-versus-undefined",
 "js-x-typeof-null-is-object"
@@ -7733,6 +7751,7 @@
 "js-x-error-cause": [
 "js-x-async-await-gestion-erreur",
 "js-x-consistent-error-format",
+"js-x-lab-for-the-cause",
 "js-x-off-by-one-error"
 ],
 "js-x-esm-cjs": [
@@ -7779,7 +7798,11 @@
 "web-x-evenement"
 ],
 "js-x-everything-in-env-is-text": [
-"js-x-env-file"
+"js-x-env-file",
+"js-x-everything-is-urgent"
+],
+"js-x-everything-is-urgent": [
+"js-x-everything-in-env-is-text"
 ],
 "js-x-exhaustive-check-with-never": [
 "js-x-cache-that-never-forgets",
@@ -7900,6 +7923,9 @@
 "js-x-forgotten-await",
 "js-x-let"
 ],
+"js-x-four-parts-of-the-lcp": [
+"js-x-three-parts-of-a-response"
+],
 "js-x-fs-promises": [
 "js-x-promise-allsettled-and-race",
 "js-x-promise-nobody-holds",
@@ -7928,6 +7954,7 @@
 ],
 "js-x-function-without-parentheses": [
 "js-x-length-has-no-parentheses",
+"js-x-move-without-recalculating",
 "js-x-reduce-without-initial-value"
 ],
 "js-x-getters-and-static-methods": [
@@ -8000,6 +8027,9 @@
 "js-x-git-three-areas": [
 "js-x-working-folder"
 ],
+"js-x-give-the-thread-back": [
+"js-x-page-that-comes-back"
+],
 "js-x-health-check": [
 "js-x-empty-text-check",
 "js-x-exhaustive-check-with-never"
@@ -8018,6 +8048,7 @@
 "js-x-http-methods",
 "js-x-preflight-request",
 "js-x-pull-request",
+"js-x-three-parts-of-a-response",
 "js-x-validating-the-request-body"
 ],
 "js-x-hydration": [
@@ -8037,6 +8068,12 @@
 ],
 "js-x-iframe-sandbox": [
 "web-iframe"
+],
+"js-x-image-found-too-late": [
+"js-x-constructor-that-calls-too-early",
+"js-x-docker",
+"js-x-element-not-found-null",
+"js-x-main-image-must-not-be-lazy"
 ],
 "js-x-in-and-object-hasown": [
 "js-x-acces-aux-proprietes",
@@ -8097,6 +8134,9 @@
 "js-x-keyof-and-typeof": [
 "js-x-typeof",
 "js-x-typeof-null-is-object"
+],
+"js-x-lab-for-the-cause": [
+"js-x-error-cause"
 ],
 "js-x-last-item": [
 "js-x-changing-an-item",
@@ -8169,7 +8209,8 @@
 "js-x-fonction-ordre-superieur"
 ],
 "js-x-main-image-must-not-be-lazy": [
-"js-x-docker"
+"js-x-docker",
+"js-x-image-found-too-late"
 ],
 "js-x-map": [
 "js-x-chainage-methodes",
@@ -8231,6 +8272,10 @@
 "js-x-default-versus-named-export",
 "js-x-esm-cjs"
 ],
+"js-x-move-without-recalculating": [
+"js-x-function-without-parentheses",
+"js-x-reduce-without-initial-value"
+],
 "js-x-nan": [
 "js-x-nan-is-not-equal-to-itself"
 ],
@@ -8250,6 +8295,9 @@
 "js-x-exhaustive-check-with-never",
 "js-x-git-merge-rebase",
 "js-x-never-mutate-state"
+],
+"js-x-nextjs-ssr-ssg": [
+"js-x-old-now-fresh-next"
 ],
 "js-x-no-cache-versus-no-store": [
 "js-x-301-versus-302",
@@ -8412,6 +8460,10 @@
 "js-x-one-each-or-one-for-all",
 "js-x-one-function-one-job"
 ],
+"js-x-old-now-fresh-next": [
+"js-x-nextjs-ssr-ssg",
+"js-x-var-the-old-way"
+],
 "js-x-one-each-or-one-for-all": [
 "js-x-off-by-one-error",
 "js-x-one-function-one-job",
@@ -8446,6 +8498,9 @@
 "js-x-package-manager": [
 "js-x-npm-package-json-semver"
 ],
+"js-x-page-that-comes-back": [
+"js-x-give-the-thread-back"
+],
 "js-x-parameter": [
 "js-x-addeventlistener",
 "js-x-argument",
@@ -8468,7 +8523,11 @@
 "js-x-ts-any-unknown"
 ],
 "js-x-pause-even-when-ready": [
-"js-x-even-or-odd"
+"js-x-even-or-odd",
+"js-x-when-to-stop"
+],
+"js-x-pixels-nobody-sees": [
+"js-x-promise-nobody-holds"
 ],
 "js-x-pop-and-shift": [
 "js-x-map-or-foreach"
@@ -8497,6 +8556,7 @@
 "js-x-promise-nobody-holds": [
 "js-x-fs-promises",
 "js-x-listener-that-holds-on",
+"js-x-pixels-nobody-sees",
 "js-x-promise-allsettled-and-race",
 "js-x-promise-then-catch-all",
 "js-x-unhandled-promise-rejection"
@@ -8507,6 +8567,7 @@
 "js-x-one-each-or-one-for-all",
 "js-x-promise-allsettled-and-race",
 "js-x-promise-nobody-holds",
+"js-x-read-then-write",
 "js-x-try-catch-finally-throw",
 "js-x-unhandled-promise-rejection",
 "web-x-asynchrone-async-await"
@@ -8579,7 +8640,13 @@
 "js-x-server-and-client-components"
 ],
 "js-x-read-above-write-here": [
-"js-x-day-read-as-an-instant"
+"js-x-day-read-as-an-instant",
+"js-x-read-then-write"
+],
+"js-x-read-then-write": [
+"js-x-day-read-as-an-instant",
+"js-x-promise-then-catch-all",
+"js-x-read-above-write-here"
 ],
 "js-x-reading-an-input-value": [
 "js-x-reading-documentation-mdn",
@@ -8610,6 +8677,7 @@
 ],
 "js-x-reduce-without-initial-value": [
 "js-x-function-without-parentheses",
+"js-x-move-without-recalculating",
 "js-x-reduce"
 ],
 "js-x-reference-vs-valeur": [
@@ -8641,6 +8709,9 @@
 "js-x-parameter",
 "js-x-query-parameter-or-path",
 "js-x-rest"
+],
+"js-x-rethrow-what-you-cannot-handle": [
+"js-x-drawing-only-what-is-near"
 ],
 "js-x-return": [
 "js-x-code-after-return",
@@ -8805,6 +8876,9 @@
 "js-x-shorthand-properties": [
 "js-x-ts-optional"
 ],
+"js-x-slow-visitors-count": [
+"js-x-visitors-who-changed"
+],
 "js-x-sort": [
 "js-x-const-by-default",
 "js-x-default-parameter",
@@ -8938,6 +9012,10 @@
 "js-x-function-call",
 "web-x-fonction-flechee"
 ],
+"js-x-three-parts-of-a-response": [
+"js-x-four-parts-of-the-lcp",
+"js-x-http-request"
+],
 "js-x-tofixed-returns-text": [
 "js-x-code-after-return",
 "js-x-early-return",
@@ -9063,6 +9141,16 @@
 "js-x-preflight-request",
 "js-x-pull-request"
 ],
+"js-x-var-the-old-way": [
+"js-x-old-now-fresh-next"
+],
+"js-x-visitors-who-changed": [
+"js-x-slow-visitors-count",
+"js-x-world-changed-meanwhile"
+],
+"js-x-when-to-stop": [
+"js-x-pause-even-when-ready"
+],
 "js-x-while-loop": [
 "js-x-blocking-the-event-loop",
 "js-x-event-loop",
@@ -9072,8 +9160,14 @@
 "js-x-infinite-loop",
 "js-x-reset-inside-the-loop"
 ],
+"js-x-work-sent-elsewhere": [
+"js-x-answer-first-work-after"
+],
 "js-x-working-folder": [
 "js-x-git-three-areas"
+],
+"js-x-world-changed-meanwhile": [
+"js-x-visitors-who-changed"
 ],
 "js-x-zero-downtime-deployment": [
 "js-x-deploy-vercel-env",
@@ -28879,6 +28973,7 @@
 ],
 "web-x-asynchrone-async-await": [
 "js-x-async-await-gestion-erreur",
+"js-x-async-is-not-free",
 "js-x-forgotten-await",
 "js-x-promise-then-catch-all",
 "js-x-sequential-versus-parallel-await",
@@ -29118,6 +29213,7 @@
 ],
 "web-x-script-async-defer": [
 "js-x-async-await-gestion-erreur",
+"js-x-async-is-not-free",
 "js-x-click-made-by-a-script",
 "js-x-install-scripts-blocked-by-default",
 "js-x-npm-scripts-vite",
