@@ -7,6 +7,7 @@
 // "chapter:<id>" and "lesson:<id>", for actions starting with "l-", and
 // for the form "item".
 
+import { offerHtml, unsent } from "./unsent.mjs";
 import { CHAPTERS, lessonById, itemOf, lessonSkills, exerciseFor } from "./content/index.mjs";
 import { beginItem, submitItem, nextItem, slotOf, help, helpOf, note, recommendation } from "./progress.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
@@ -203,10 +204,11 @@ export function createLessonsUI(ctx) {
     return `<div class="lesson">
  <h2>Your recommendation</h2>
  <p class="muted tiny">Not graded automatically: several recommendations can be defensible depending on your assumptions. Only clicking <strong>Save my recommendation</strong> stores it on this device (and in backups), with its previous versions.</p>
- <p class="tiny muted" id="missionDraftNotice" role="note">Unsaved edits are kept only in this tab while you navigate; reloading or closing the tab discards them. Save my recommendation stores them on this device and in backups.</p>
+ <p class="tiny muted" id="missionDraftNotice" role="note">Unsaved edits stay in this tab only. If the page reloads, you can bring them back here; closing the tab discards them.</p>
+ ${offerHtml(m.id, savedText)}
  <ul>${rec.prompt.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
  <form id="missionNote" data-mission="${esc(m.id)}"><label for="missionText"><strong>Recommendation</strong> <span class="muted tiny" id="wordCount">${words} words · aim for about ${rec.limit}</span></label>
- <textarea id="missionText" name="text" rows="10" maxlength="4000">${esc(text)}</textarea>
+ <textarea id="missionText" data-unsent="${esc(m.id)}" name="text" rows="10" maxlength="4000">${esc(text)}</textarea>
  <button class="btn primary">Save my recommendation</button> <span class="tiny muted" role="status" id="missionSaved"></span></form>
  <h2>Self-assessment</h2>
  <p class="muted tiny">Tick what your recommendation does. This is for you: it is not evidence in the passport.</p>
@@ -225,6 +227,7 @@ export function createLessonsUI(ctx) {
   // A month is recorded once (playMonth is idempotent) and only if the
   // save succeeds, so a double click or a refresh never plays two months.
   const quarterMsg = {}; // mission id -> message shown once
+  const quarterRefused = {}; // mission id -> what was typed in a month that was not played, shown once
   const eur0 = (n) => (n < 0 ? "−€" : "€") + Math.abs(Math.round(n)).toLocaleString("en-GB");
   const int0 = (n) => Math.round(n).toLocaleString("en-GB");
   const pct1 = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toLocaleString("en-GB", { maximumFractionDigits: 1 }) + "%";
@@ -248,6 +251,26 @@ export function createLessonsUI(ctx) {
     ];
     return table({ caption: "Observed figures (last quarter at last quarter's budgets, then your months)", columns: cols, rows });
   }
+  // The month just played, next to the one before: on a phone the full table
+  // starts at last quarter and hides the newest column.
+  function monthResult(view, results) {
+    if (!results.length) return "";
+    const now = results.at(-1);
+    const before = results.at(-2) ?? view.history.at(-1);
+    const cac = (x, ch) => (x.channels[ch].customers ? eur0(x.channels[ch].spend / x.channels[ch].customers) : "—");
+    const line = (label, f) => [label, f(before), f(now)];
+    return `<section id="monthResult" tabindex="-1" aria-label="Results of month ${now.month}"><h2>Results of month ${now.month}</h2>${table({
+      caption: "Compared with the month before",
+      columns: ["", results.length > 1 ? "Month " + before.month : "Last quarter, final month", "Month " + now.month],
+      rows: [
+        line("New customers", (x) => int0(x.newCustomers)),
+        ...Q.CHANNELS.map((ch) => line(ch + " spend", (x) => eur0(x.channels[ch].spend))),
+        ...Q.CHANNELS.map((ch) => line(ch + " CAC", (x) => cac(x, ch))),
+        line("Operating profit", (x) => eur0(x.operatingProfit)),
+        line("Cash at month end", (x) => (x.cash === undefined ? "—" : eur0(x.cash))),
+      ],
+    })}</section>`;
+  }
   function quarter(m) {
     const games = gamesOf(st(), m.game);
     const game = openGame(st(), m.game) ?? games.at(-1);
@@ -266,19 +289,21 @@ export function createLessonsUI(ctx) {
     const head = `${msg}<p class="tag">${esc(m.title.replace(/^Mission: /, ""))} · game started ${esc(game.startedAt.slice(0, 10))}${past ? ` · ${past} earlier game${past === 1 ? "" : "s"} kept` : ""}</p>`;
     if (state.month < Q.MONTHS) {
       const mo = state.month + 1;
-      const last = game.months.at(-1)?.budgets ?? Q.world(game.seed).reference;
+      const typed = quarterRefused[m.id];
+      delete quarterRefused[m.id];
+      const last = typed ?? game.months.at(-1)?.budgets ?? Q.world(game.seed).reference;
       const lastQ = view.history.reduce((t, h) => t + h.newCustomers, 0);
-      return `<div class="lesson quarter" data-game-id="${esc(game.id)}">${head}<h2>Month ${mo} of ${Q.MONTHS}</h2>
+      return `<div class="lesson quarter" data-game-id="${esc(game.id)}">${head}${monthResult(view, state.results)}<h2>Month ${mo} of ${Q.MONTHS}</h2>
  <div class="kpis"><div><small>Cash now</small><strong>${eur0(view.cash)}</strong></div><div><small>Suppliers due this month</small><strong>${eur0(view.payable)}</strong></div><div><small>New customers so far</small><strong>${int0(state.results.reduce((t, r) => t + r.newCustomers, 0))} <span class="tiny muted">/ last Q ${int0(lastQ)}</span></strong></div></div>
  <p class="muted tiny">Facts you know: first order €${view.firstAov} on average · contribution rate ${Math.round(view.contributionRate * 100)}% · fixed costs ${eur0(view.fixed)} a month · objectives +${view.objectives.newCustomersGrowth}% new customers, cash ≥ ${eur0(view.objectives.cashFloor)}. You do not know the channels' response curves: estimate them from the figures.</p>
  ${monthsTable(view, state.results)}
  ${decided ? `<h3>Your decisions so far</h3><ul>${decided}</ul>` : ""}
  ${ctx.blocked?.() ? `<p class="notice">Saving is disabled in this tab (another tab is active, or storage is unavailable): the quarter can be read here, not played.</p>` : `<form id="quarterMonth" data-mission="${esc(m.id)}" data-game="${esc(game.id)}" data-month="${mo}">
  <fieldset><legend><strong>Budgets for month ${mo}</strong> <span class="tiny muted">(whole euros; total at most ${eur0(Math.min(view.budgetCap, Math.max(0, view.cash)))})</span></legend>
- <div class="fields">${Q.CHANNELS.map((ch) => `<label>${ch} <span class="tiny muted">max ${eur0(view.caps[ch])}</span><input name="${ch}" inputmode="numeric" value="${last[ch]}" data-budget></label>`).join("")}</div>
+ <div class="fields">${Q.CHANNELS.map((ch) => `<label>${ch} <span class="tiny muted">max ${eur0(view.caps[ch])}</span><input name="${ch}" inputmode="numeric" value="${esc(String(last[ch] ?? ""))}" data-budget></label>`).join("")}</div>
  <p class="tiny" role="status" id="quarterTotal"></p></fieldset>
  <label for="quarterWhy"><strong>Why this allocation?</strong> <span class="tiny muted">What you expect, and what would make you change course.</span></label>
- <textarea id="quarterWhy" name="why" rows="4" maxlength="${JUSTIFICATION_LIMIT}" required></textarea>
+ <textarea id="quarterWhy" name="why" rows="4" maxlength="${JUSTIFICATION_LIMIT}" required>${esc(String(typed?.why ?? ""))}</textarea>
  <p class="tiny muted">Validating is final for this month: the decision is saved, then the month's results appear.</p>
  <button class="btn primary">Validate month ${mo}</button></form>`}</div>`;
     }
@@ -303,7 +328,7 @@ export function createLessonsUI(ctx) {
       analysis: ["Analysis after the decisions", "Did I separate luck from decisions and learn something I would apply next time?"],
     };
     const levels = ["Not yet", "Partly", "Mostly", "Fully"];
-    return `<h2>Debrief</h2>
+    return `<h2 id="quarterDebriefTitle" tabindex="-1">Debrief</h2>
  <p>The result of a quarter mixes your decisions and luck. The debrief separates them: <em>expected</em> figures replay your decisions without the random demand swings; the reference strategies faced exactly the same swings as you.</p>
  <div class="kpis"><div><small>New customers vs last quarter</small><strong>${pct1(growth)}</strong> <span class="tiny muted">objective +${view.objectives.newCustomersGrowth}%</span></div><div><small>Lowest cash</small><strong>${eur0(sum.minCash)}</strong> <span class="tiny muted">floor ${eur0(view.objectives.cashFloor)}${sum.minCash < view.objectives.cashFloor ? " · breached" : ""}</span></div><div><small>Operating profit (quarter)</small><strong>${eur0(sum.operatingProfit)}</strong></div></div>
  ${table({ caption: "Decisions vs luck, month by month", columns: ["Month", "Customers", "Expected", "Luck", "Profit", "Expected profit"], rows: state.results.map((r, i) => { const e = expected.results[i]; return ["Month " + r.month, int0(r.newCustomers), int0(e.newCustomers), (r.newCustomers - e.newCustomers >= 0 ? "+" : "−") + int0(Math.abs(r.newCustomers - e.newCustomers)), eur0(r.operatingProfit), eur0(e.operatingProfit)]; }) })}
@@ -321,7 +346,8 @@ export function createLessonsUI(ctx) {
   }
   function quarterSubmit(form) {
     const m = lessonById[form.dataset.mission];
-    const back = () => ctx.go("lesson:" + m.id, form.id === "quarterMonth" ? "#quarterMonth button, .kpis" : "#quarterSaved");
+    let played = false;
+    const back = () => ctx.go("lesson:" + m.id, form.id === "quarterMonth" ? (played ? "#monthResult, #quarterDebriefTitle" : "#quarterMonth input") : "#quarterSaved");
     if (ctx.blocked?.()) {
       quarterMsg[m.id] = "Saving is disabled in this tab, so the quarter cannot continue here (nothing was simulated).";
       return back();
@@ -351,12 +377,15 @@ export function createLessonsUI(ctx) {
       if (r.played && !ctx.save()) {
         game.months.pop(); // not saved: not played
         quarterMsg[m.id] = "Could not save, so the month was not played.";
+        quarterRefused[m.id] = v;
       } else if (r.played) {
         clearFormDraft(form);
-        quarterMsg[m.id] = `Month ${form.dataset.month} played. Read the results before deciding the next one.`;
+        played = true;
+        quarterMsg[m.id] = Number(form.dataset.month) < Q.MONTHS ? `Month ${form.dataset.month} played. Read the results before deciding the next one.` : "Quarter finished. Compare what you decided with what luck did.";
       }
     } catch (e) {
       quarterMsg[m.id] = e.message.replace(/^\w/, (c) => c.toUpperCase()) + ". Nothing was simulated.";
+      quarterRefused[m.id] = v;
     }
     return back();
   }
@@ -1120,6 +1149,8 @@ export function createLessonsUI(ctx) {
       const saved = ctx.save();
       if (saved) {
         delete missionDrafts[m.id];
+        unsent.saved(m.id);
+        document.querySelector("#main .unsent")?.remove();
         clearFormDraft(form);
       }
       document.getElementById("missionSaved").textContent = saved ? (changed ? "Saved." : "No change to save.") : "Not saved.";
@@ -1146,6 +1177,7 @@ export function createLessonsUI(ctx) {
     const form = el.form;
     if (form?.id === "missionNote") {
       missionDrafts[form.dataset.mission] = el.value;
+      unsent.keep(form.dataset.mission, el.value);
       markFormDraft(form);
       const t = el.value.trim();
       document.getElementById("wordCount").textContent = `${t ? t.split(/\s+/).length : 0} words · aim for about ${lessonById[form.dataset.mission].recommendation.limit}`;

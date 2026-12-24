@@ -18,6 +18,7 @@ import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { openGame, simOf } from "./games.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
+import { offerHtml, unsent } from "./unsent.mjs";
 import { createPythonUI } from "./python/ui.mjs";
 import { createAtlasUI } from "./atlas/ui.mjs";
 import { isAtlasHosted, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
@@ -1725,9 +1726,9 @@ function practice(train) {
    train
      ? ""
      : `<h2>Budget decision</h2><p>Would you double ad spend? Cite two KPIs, explain one limitation and propose a test. Your recommendation is for human review only.</p>
- <label>Your recommendation<textarea class="field" id="decision" rows="5" maxlength="4000">${esc(drafts.pro.note ?? recommendation(state, d.id) ?? "")}</textarea></label>
+ <label>Your recommendation<textarea class="field" id="decision" data-unsent="${esc(d.id)}" rows="5" maxlength="4000">${esc(drafts.pro.note ?? recommendation(state, d.id) ?? "")}</textarea></label>
  ${btn("Save recommendation", "note")}<p role="status" id="saved"></p>
- <p class="tiny muted" id="recommendationDraftNotice" role="note">Unsaved recommendation edits stay only in this tab while you navigate; reloading or closing the tab discards them. Click Save recommendation to store them on this device and in backups.</p>
+ <p class="tiny muted" id="recommendationDraftNotice" role="note">Unsaved edits stay in this tab only. If the page reloads, you can bring them back here; closing the tab discards them. Save recommendation stores them on this device and in backups.</p>${offerHtml(d.id, recommendation(state, d.id) ?? "")}
  <details><summary>Self-review checklist</summary>${["Did I connect the figures to a specific budget choice?", "Did I distinguish store results from attributed sales and acknowledge missing costs?", "Did I request retention and marginal acquisition data?", "Did I propose a holdout test and a threshold for scaling?"].map((q) => `<p><label><input type="checkbox"> ${q}</label></p>`).join("")}</details>`
  }`;
 }
@@ -2609,7 +2610,10 @@ document.addEventListener("input", (e) => {
   if (t.id === "globalSearchInput") renderSearchResults(t.value);
   if (t.id === "search" && $("formulaList")) $("formulaList").innerHTML = formulaItems(t.value);
   if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
-  if (t.id === "decision") drafts.pro.note = t.value;
+  if (t.id === "decision") {
+    drafts.pro.note = t.value;
+    unsent.keep(t.dataset.unsent, t.value);
+  }
 });
 document.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -2680,6 +2684,21 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
   if (registry.click(a)) return;
+  if (a.startsWith("unsent-")) {
+    const field = document.querySelector(`#main [data-unsent="${CSS.escape(a.slice("unsent-".length))}"]`);
+    const text = field && unsent.bringBack(field.dataset.unsent, field.value);
+    const box = e.target.closest(".unsent");
+    if (text == null) {
+      const p = box?.querySelector("p");
+      if (p) p.textContent = "Both texts together are too long. Save or shorten the one below first.";
+      return;
+    }
+    field.value = text;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    box?.remove();
+    field.focus();
+    return;
+  }
   if (a.startsWith("passport-goto-")) {
     const h = document.querySelector(`#passport-${a.slice("passport-goto-".length)} h2`);
     h?.setAttribute("tabindex", "-1");
@@ -2813,7 +2832,11 @@ document.addEventListener("click", (e) => {
     }
     case "note": {
       const ok = note();
-      if (ok) delete drafts.pro.note;
+      if (ok) {
+        delete drafts.pro.note;
+        unsent.saved($("decision").dataset.unsent);
+        document.querySelector("#main .unsent")?.remove();
+      }
       $("saved").textContent = ok ? "Saved locally." : "In memory only. Export before leaving.";
       break;
     }

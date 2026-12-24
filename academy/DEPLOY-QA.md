@@ -177,6 +177,13 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Order matters:** the JavaScript Runner goes first. It still serves the QA9 page.
 - **Rollback to QA9:** roll back Academy alone. Module 5 and 6 work stays on the device, and QA9 keeps it without counting it.
 
+## QA11 (prepared, not deployed)
+
+- **Product P11** `697eaa888eba9358c9feebee1e712c2bc6d748c7`: QA10 + the "Run Harbor & Pine" path, a Python project on the shop's orders, instructions at the top of Python projects, a shorter Passport and Python home, unsaved Finance text offered again after a reload, and the results of the month first in "Run a quarter". Same three Workers, same CSP and same limits.
+- **It replaces QA10:** publish one or the other. From QA9, the deployment goes straight to QA11.
+- **Order matters:** the JavaScript Runner goes first. It still serves the QA9 page.
+- **Rollback to QA9:** roll back Academy alone. New work stays on the device, and QA9 keeps it without counting it.
+
 ## Known anomalies
 
 - **CP-014** (open/monitored): the browser test `test_project_workspace` failed once in three full local runs of `academy/tests/browser/test_python.py` (Chromium, 2026-12-16), then passed alone and in two further full runs; CI passed. Cause not established (no assertion text kept). QA5 repeated targeted passes are in `QA5-RELEASE-GATE-REPORT.md`; ten consecutive executions and the full final matrix are in `FORGE-FINAL-GATE-01-REPORT.md`. If it happens again, keep the full pytest output.
