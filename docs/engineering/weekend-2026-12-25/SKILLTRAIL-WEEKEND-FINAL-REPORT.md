@@ -73,6 +73,7 @@ Les 35 décisions, leurs raisons et les solutions écartées sont dans `DECISION
 - **Node :** 505 tests réussis sur la branche QA12.
 - **Navigateur :** 30 fichiers de tests, en CI sur Chromium, Firefox et WebKit. Chromium seul en local.
 - **Correcteur :** pour les Modules 4 à 8, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
+- **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture.
 - **Paquet :** contrôles négatifs et simulation du site hébergé (6 tests).
 - **Accessibilité :** axe-core sur 21 écrans, clair et sombre, sans défaut détecté. Un audit automatique ne remplace pas un lecteur d'écran.
 - **Intermittences :** un échec Chromium sur PR 81 a révélé un vrai défaut (D-035). Sur PR 74, un lot annulé avant le premier test, car l'installation du système dépassait 15 minutes (incident d'infrastructure).
