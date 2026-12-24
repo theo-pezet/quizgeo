@@ -1,0 +1,426 @@
+// ATLAS Module 6 — Quality, security and speed (atlas-quality-curriculum@1).
+//
+// Same engine, storage and freezing rules as Modules 4 and 5, and the same
+// version 2 page contract: the Runner needs nothing new.
+//
+// New here: an exercise may come with shop code (`harness`), added AFTER the
+// learner's code so that line numbers stay right. It provides functions or uses
+// the ones the learner wrote. It holds no expected value: those stay in Academy.
+import { FORMS_LIST_CONTRACT } from "./forms-protocol.mjs";
+import { el, line } from "./forms-page.mjs";
+
+export const QUALITY_POLICY = "atlas-quality-durable@1";
+export const QUALITY_SKILLS = Object.freeze({
+  "web.quality-tests.apply": "Write checks that accept good code and catch mistakes",
+  "web.security-input.apply": "Refuse data that is broken, incomplete or absurd",
+  "web.security-links.apply": "Decide safely whether a link can be opened",
+  "web.security-privacy.apply": "Share only the personal data that is needed",
+  "web.performance-work.apply": "Avoid repeating slow work",
+});
+
+const page = (title, ...content) => ({ contract: FORMS_LIST_CONTRACT, nodes: [el("main", {}, el("h1", {}, title), ...content)] });
+const list = (id, label) => el("ul", { id, "aria-label": label });
+const show = (w, id, lines) => { w[`${id}.items`] = lines.join(" | "); };
+const js = (value) => JSON.stringify(value);
+const shuffle = (r, items) => items.map((item) => [r.int(0, 1e6), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+
+// ---- 1. Checks that catch mistakes --------------------------------------
+
+// Published versions of the shop's function. `good` never leaves Academy.
+const VERSIONS = {
+  plain: { good: true, code: "if (total === 0) { return 0; } return total >= 50 ? 0 : 5;" },
+  other: { good: true, code: "let price = 5; if (total >= 50 || total === 0) { price = 0; } return price;" },
+  always: { good: false, code: "return 5;" },
+  free: { good: false, code: "return 0;" },
+  reversed: { good: false, code: "if (total === 0) { return 0; } return total >= 50 ? 5 : 0;" },
+  over: { good: false, code: "if (total === 0) { return 0; } return total > 50 ? 0 : 5;" },
+  early: { good: false, code: "if (total === 0) { return 0; } return total >= 49 ? 0 : 5;" },
+  empty: { good: false, code: "return total >= 50 ? 0 : 5;" },
+  large: { good: false, code: "if (total === 0 || (total >= 50 && total < 100)) { return 0; } return 5;" },
+};
+
+const checks = {
+  id: "atlas.forms-quality-checks",
+  kind: "activity",
+  title: "Write checks that catch mistakes",
+  summary: "Decide, with code, whether a function can be trusted.",
+  skills: ["web.quality-tests.apply"],
+  document: page("Which version can we publish?", list("report", "Versions")),
+  given: ["plain", "always", "over"],
+  harness: (names) => `var shopVersions = [${names.map((n) => `function (total) { ${VERSIONS[n].code} }`).join(", ")}];
+for (let shopI = 0; shopI < shopVersions.length; shopI = shopI + 1) {
+  const shopLine = document.createElement("li");
+  shopLine.textContent = "Version " + (shopI + 1) + ": " + (check(shopVersions[shopI]) === true ? "accepted" : "refused");
+  document.querySelector("#report").append(shopLine);
+}`,
+  concept: [
+    "A check calls a function with a value whose answer you already know, and compares. If one answer is wrong, the function cannot be trusted.",
+    "One value is not enough. Mistakes hide at the limits: if something changes at 50, test 49, 50 and 51. Test the empty case too, and a very large value.",
+    "A function can be given to another function. Here your check receives the version to test under the name deliveryPrice, and you call it like any other function.",
+  ],
+  example: 'function check(isAdult) {\n  if (isAdult(17) !== false) {\n    return false;\n  }\n  return isAdult(18) === true && isAdult(90) === true;\n}',
+  brief: "Three colleagues each wrote a function that gives the delivery price of an order. Before one goes online, write the check that says which versions are right.",
+  tasks: [
+    "The rule: an order under €50 pays €5 for delivery. From €50, delivery is free (0). An empty order (€0) pays nothing (0). Amounts are whole numbers, however large.",
+    "Write function check(deliveryPrice). It returns true when the version follows the whole rule, and false otherwise.",
+    "The page shows the answer for each version: accepted or refused. The tests use other versions, right and wrong, some wrong for one kind of amount only.",
+  ],
+  starter: "function check(deliveryPrice) {\n  // Call deliveryPrice with amounts you know the answer to.\n  return true;\n}\n",
+  solution: "function check(deliveryPrice) {\n  const cases = [[0, 0], [1, 5], [49, 5], [50, 0], [51, 0], [100, 0], [5000, 0]];\n  for (const one of cases) {\n    if (deliveryPrice(one[0]) !== one[1]) {\n      return false;\n    }\n  }\n  return true;\n}\n",
+  solutionNote: "The cases are a small table: an amount, then the right price. Both sides of the limit are there (49 and 50), as well as the empty order and large ones. Adding a case later takes one line.",
+  hints: [
+    "Begin with one amount: if (deliveryPrice(20) !== 5) { return false; }",
+    "Which amounts are just before and just after a change of price? There are two such places: 0 and 50.",
+    "Some versions are right up to 99. Add a few larger amounts.",
+  ],
+  checks: { "plain-mistakes": "Right versions are accepted, plain mistakes refused", "limits": "Mistakes at the limit are caught", "special-cases": "Mistakes on empty and large orders are caught" },
+  skillChecks: { "web.quality-tests.apply": ["plain-mistakes", "limits", "special-cases"] },
+  model: { load(w, names) { show(w, "report", names.map((n, i) => `Version ${i + 1}: ${VERSIONS[n].good ? "accepted" : "refused"}`)); }, on() {} },
+  scenarios(r) {
+    const see = ["report.items"];
+    return [
+      { check: "plain-mistakes", label: "Two right versions, two wrong ones", see, given: ["plain", "other", "always", "free"] },
+      { check: "plain-mistakes", label: "Other versions", generated: true, see, given: shuffle(r, ["plain", "other", "always", "free", "reversed"]) },
+      { check: "limits", label: "Wrong just before or at €50", see, given: ["over", "plain", "early"] },
+      { check: "special-cases", label: "Wrong for an empty order", see, given: ["empty", "other"] },
+      { check: "special-cases", label: "Wrong for large orders", see, given: ["plain", "large"] },
+      { check: "special-cases", label: "All kinds of versions", generated: true, see, given: shuffle(r, Object.keys(VERSIONS)) },
+    ].map((s) => ({ ...s, actions: [] }));
+  },
+};
+
+// ---- 2. Data from outside -----------------------------------------------
+
+const whole = (n, max) => typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= max;
+const parse = (text) => { try { return JSON.parse(text); } catch { return null; } };
+const received = (text) => `function receivedText() { return ${js(text)}; }`;
+const goodLine = (o) => Boolean(o) && typeof o === "object" && typeof o.name === "string" && o.name.trim() !== "" && whole(o.quantity, 20);
+
+const input = {
+  id: "atlas.forms-quality-input",
+  kind: "activity",
+  title: "Never trust data from outside",
+  summary: "Read a file from a partner without letting bad lines in.",
+  skills: ["web.security-input.apply"],
+  document: page("Orders from a partner", line("message", "Nothing read yet.", { role: "status" }), list("orders", "Accepted orders")),
+  given: js([{ name: "Oak lamp", quantity: 2 }, { name: "", quantity: 1 }, { name: "Pine shelf", quantity: -3 }]),
+  harness: received,
+  concept: [
+    "Data that comes from a file, a form or another company can be cut, wrong or written to cause harm. Check it once, at the entrance, before any other code uses it.",
+    "JSON.parse stops the program when the text is not valid JSON. With try { ... } catch (error) { ... } you decide what happens instead.",
+    'Valid JSON can still hold anything. typeof value === "string" checks the kind of value. Beware: typeof null is "object", so test value !== null before you read value.name.',
+  ],
+  example: 'let settings = null;\ntry {\n  settings = JSON.parse(text);\n} catch (error) {\n  console.log("Not valid JSON");\n}\n\nfunction isAge(value) {\n  return typeof value === "number" && value % 1 === 0 && value >= 0 && value <= 130;\n}',
+  brief: "A partner sends its orders as text. One line out of ten is wrong. Accept the good lines, count the others, and survive a broken file.",
+  tasks: [
+    "receivedText() gives the text of the file. It should be a JSON array of orders like { \"name\": \"Oak lamp\", \"quantity\": 2 }.",
+    "If the text is not valid JSON, or is not an array, write in #message: This file cannot be read. and show no order.",
+    "A line is accepted when it is an object, its name is a text that is not empty (or only spaces), and its quantity is a whole number (not a text) from 1 to 20.",
+    "Show each accepted order in #orders: NAME xQUANTITY, in the order of the file.",
+    "Then write in #message: 2 accepted, 1 refused",
+  ],
+  starter: 'const message = document.querySelector("#message");\nconst list = document.querySelector("#orders");\nconst text = receivedText();\n\nfunction isOrder(value) {\n  // Return true only for an order that can be accepted.\n  return true;\n}\n',
+  solution: 'const message = document.querySelector("#message");\nconst list = document.querySelector("#orders");\nconst text = receivedText();\n\nfunction isOrder(value) {\n  if (typeof value !== "object" || value === null) {\n    return false;\n  }\n  const nameOk = typeof value.name === "string" && value.name.trim() !== "";\n  const quantity = value.quantity;\n  const quantityOk = typeof quantity === "number" && quantity % 1 === 0 && quantity >= 1 && quantity <= 20;\n  return nameOk && quantityOk;\n}\n\nfunction readOrders() {\n  try {\n    const data = JSON.parse(text);\n    return Array.isArray(data) ? data : null;\n  } catch (error) {\n    return null;\n  }\n}\n\nconst orders = readOrders();\nif (orders === null) {\n  message.textContent = "This file cannot be read.";\n} else {\n  let accepted = 0;\n  for (const order of orders) {\n    if (isOrder(order)) {\n      const line = document.createElement("li");\n      line.textContent = order.name + " x" + order.quantity;\n      list.append(line);\n      accepted = accepted + 1;\n    }\n  }\n  message.textContent = accepted + " accepted, " + (orders.length - accepted) + " refused";\n}\n',
+  solutionNote: "isOrder says what is allowed, and everything else is refused. The opposite, a list of known problems, always forgets one. The try block holds only what can fail: reading the text.",
+  hints: [
+    "Put JSON.parse(text) inside try, and write the error message in catch.",
+    "In isOrder, first refuse what is not an object: typeof value !== \"object\" || value === null.",
+    'The text "3" is not the number 3. Check typeof value.quantity === "number" before comparing.',
+  ],
+  checks: { "good-lines": "Good lines are shown and counted", "bad-lines": "Bad lines are refused, good ones kept", "broken-file": "A broken file is explained" },
+  skillChecks: { "web.security-input.apply": ["good-lines", "bad-lines", "broken-file"] },
+  model: {
+    load(w, text) {
+      const data = parse(text);
+      if (!Array.isArray(data)) { w.message = "This file cannot be read."; return; }
+      const good = data.filter(goodLine);
+      show(w, "orders", good.map((o) => `${o.name} x${o.quantity}`));
+      w.message = `${good.length} accepted, ${data.length - good.length} refused`;
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const see = ["message", "orders.items"];
+    const orders = r.products(4).map(({ name }) => ({ name, quantity: r.int(1, 20) }));
+    const bad = r.pick([{ quantity: 2 }, { name: 7, quantity: 2 }, { name: "Oak lamp" }, { name: "Oak lamp", quantity: 0 }, "Oak lamp", 12, true]);
+    const at = r.int(0, 3);
+    const file = (label, check, data, generated = false) => ({ check, label, generated, see, actions: [], given: typeof data === "string" ? data : js(data) });
+    return [
+      file("Three good orders", "good-lines", [{ name: "Oak lamp", quantity: 1 }, { name: "Pine shelf", quantity: 20 }, { name: "Oak box", quantity: 3 }]),
+      file("Another file", "good-lines", orders, true),
+      file("Names that are missing or empty", "bad-lines", [{ name: "", quantity: 1 }, { name: "   ", quantity: 1 }, { quantity: 1 }, { name: "Oak box", quantity: 2 }, { name: null, quantity: 1 }]),
+      file("Quantities that make no sense", "bad-lines", [{ name: "Oak lamp", quantity: 0 }, { name: "Oak lamp", quantity: 21 }, { name: "Oak lamp", quantity: 1.5 }, { name: "Oak lamp", quantity: "3" }, { name: "Oak lamp", quantity: -2 }, { name: "Oak lamp", quantity: 20 }]),
+      file("Lines that are not orders", "bad-lines", [null, "Oak lamp", 4, { name: "Pine shelf", quantity: 1 }, []]),
+      file("One bad line in another file", "bad-lines", [...orders.slice(0, at), bad, ...orders.slice(at)], true),
+      file("A file cut in the middle", "broken-file", '[{"name": "Oak lamp", "quan'),
+      file("Valid JSON, but not a list", "broken-file", '{"name": "Oak lamp", "quantity": 1}'),
+      file("An empty text", "broken-file", ""),
+    ];
+  },
+};
+
+// ---- 3. Links -----------------------------------------------------------
+
+const HOST = "harborpine.example";
+const opens = (address) => {
+  const text = address.toLowerCase();
+  if (!text.startsWith("https://")) return false;
+  const host = text.slice(8).split(/[/?#]/)[0];
+  return /^[a-z0-9.-]+$/.test(host) && (host === HOST || host.endsWith("." + HOST));
+};
+
+const links = {
+  id: "atlas.forms-quality-links",
+  kind: "activity",
+  title: "Which links are safe to open?",
+  summary: "Allow the shop's own addresses, and nothing that only looks like them.",
+  skills: ["web.security-links.apply"],
+  document: page("Links left by customers", list("links", "Links")),
+  given: ["https://harborpine.example/lamps", "http://harborpine.example/lamps", "https://harborpine.example.evil.example/login"],
+  harness: (addresses) => `var shopLinks = ${js(addresses)};
+for (const shopLink of shopLinks) {
+  const shopLine = document.createElement("li");
+  shopLine.textContent = (canOpen(shopLink) === true ? "Open " : "Blocked ") + shopLink;
+  document.querySelector("#links").append(shopLine);
+}`,
+  concept: [
+    "In https://shop.example/lamps?page=2, the host is shop.example: what stands between https:// and the first /, ? or #. Only the host says where you will arrive.",
+    "The host is read from its end. shop.example.evil.example belongs to evil.example. Finding the right name somewhere in the address proves nothing.",
+    "An address can carry other traps: javascript: runs code, http:// can be read on the way, and what stands before an @ is a user name, not a site. Write what is allowed and refuse the rest.",
+  ],
+  example: 'function fileEnding(name) {\n  const dot = name.lastIndexOf(".");\n  return dot === -1 ? "" : name.slice(dot + 1).toLowerCase();\n}\n\nconst allowed = ["png", "jpg"];\nconsole.log(allowed.indexOf(fileEnding("photo.PNG")) !== -1);',
+  brief: "Customers leave links in their messages. The shop opens only its own pages. Some links are traps.",
+  tasks: [
+    `Write function canOpen(address). It returns true only when the address starts with https:// and its host is ${HOST} or ends with .${HOST} (like help.${HOST}).`,
+    "The host stops at the first /, ? or #, or at the end of the address. It may hold only letters, digits, dots and hyphens.",
+    "Capital letters make no difference.",
+  ],
+  starter: `function canOpen(address) {\n  // This finds the name anywhere in the address. Is that enough?\n  return address.indexOf("${HOST}") !== -1;\n}\n`,
+  solution: `const shop = "${HOST}";\nconst allowed = "abcdefghijklmnopqrstuvwxyz0123456789.-";\n\nfunction hostOf(text) {\n  let host = "";\n  for (const letter of text.slice(8)) {\n    if (letter === "/" || letter === "?" || letter === "#") {\n      return host;\n    }\n    host = host + letter;\n  }\n  return host;\n}\n\nfunction canOpen(address) {\n  const text = address.toLowerCase();\n  if (text.indexOf("https://") !== 0) {\n    return false;\n  }\n  const host = hostOf(text);\n  for (const letter of host) {\n    if (allowed.indexOf(letter) === -1) {\n      return false;\n    }\n  }\n  return host === shop || host.slice(-(shop.length + 1)) === "." + shop;\n}\n`,
+  solutionNote: "The dot in \".\" + shop matters: without it, evilharborpine.example would pass. The list of allowed letters stops the @ and the backslash, which browsers read in surprising ways. In a real project, use the browser's own URL object to find the host, then compare it in the same way.",
+  hints: [
+    'Refuse first: if (text.indexOf("https://") !== 0) { return false; }',
+    "Cut out the host letter by letter, and stop at /, ? or #. Log it for each link before you compare.",
+    'Two answers are right: host === shop, or the end of the host is "." + shop. host.slice(-n) gives the last n letters.',
+  ],
+  checks: { "own-pages": "The shop's pages open", "look-alikes": "Look-alike hosts are blocked", "traps": "Other kinds of traps are blocked" },
+  skillChecks: { "web.security-links.apply": ["own-pages", "look-alikes", "traps"] },
+  model: { load(w, addresses) { show(w, "links", addresses.map((a) => `${opens(a) ? "Open" : "Blocked"} ${a}`)); }, on() {} },
+  scenarios(r) {
+    const see = ["links.items"];
+    const word = r.pick(["lamps", "tables", "orders", "news"]);
+    const sub = r.pick(["help", "my", "blog", "shop-2"]);
+    const evil = r.pick(["evil", "free-gifts", "login-now"]);
+    return [
+      { check: "own-pages", label: "Pages of the shop, and one other site", see, given: [`https://${HOST}`, `https://${HOST}/lamps?page=2`, `https://help.${HOST}#top`, "https://pine.example/"] },
+      { check: "own-pages", label: "Capital letters", see, given: ["HTTPS://HarborPine.Example/Lamps", "https://OTHER.example/"] },
+      { check: "own-pages", label: "Other pages", generated: true, see, given: [`https://${sub}.${HOST}/${word}`, `https://${HOST}?q=${word}`, `https://${evil}.example/${word}`] },
+      { check: "look-alikes", label: "The right name in the wrong place", see, given: [`https://${HOST}.evil.example/`, `https://evil${HOST}/`, `https://evil.example/${HOST}`, `https://${HOST}/ok`] },
+      { check: "look-alikes", label: "The right name after ? or #", see, given: [`https://evil.example?.${HOST}`, `https://evil.example#.${HOST}`, `https://a.b.${HOST}/`] },
+      { check: "look-alikes", label: "Other look-alikes", generated: true, see, given: [`https://${sub}.${HOST}.${evil}.example/${word}`, `https://${evil}-${HOST}/`, `https://${sub}.${HOST}/`] },
+      { check: "traps", label: "Not https", see, given: [`javascript:alert("https://${HOST}")`, `http://${HOST}/`, `ftp://${HOST}/`, `https://${HOST}/${word}`] },
+      { check: "traps", label: "A user name or a backslash", see, given: [`https://${HOST}@evil.example/`, `https://evil.example\\.${HOST}`, `https://${HOST}/@help`] },
+    ].map((s) => ({ ...s, actions: [] }));
+  },
+};
+
+// ---- 4. Privacy ---------------------------------------------------------
+
+const maskEmail = (email) => `${email[0]}***${email.slice(email.indexOf("@"))}`;
+
+const privacy = {
+  id: "atlas.forms-quality-privacy",
+  kind: "activity",
+  title: "Share only what is needed",
+  summary: "Prepare a customer's file for the support team without their private data.",
+  skills: ["web.security-privacy.apply"],
+  document: page("File for the support team", list("file", "Shared data"), line("original", "…")),
+  given: [{ name: "Ada", city: "Bergen", email: "ada@example.com", card: "4000 1234 5678 9010" }],
+  harness: (customers) => `var shopCustomers = ${js(customers)};
+var shopBefore = JSON.stringify(shopCustomers);
+for (const shopCustomer of shopCustomers) {
+  const shopShared = forSupport(shopCustomer);
+  const shopLine = document.createElement("li");
+  shopLine.textContent = Object.keys(shopShared).sort().map(function (key) { return key + "=" + shopShared[key]; }).join(", ");
+  document.querySelector("#file").append(shopLine);
+}
+document.querySelector("#original").textContent = JSON.stringify(shopCustomers) === shopBefore ? "Original files: unchanged" : "Original files: damaged";`,
+  concept: [
+    "The best protection for personal data is not to send it. Ask what the other person needs for their work, and share only that.",
+    "Build a new object with the fields you allow. If you copy everything and delete the secret fields, the next secret field that someone adds will leak.",
+    "An object given to a function is not a copy. Changing customer.email inside the function also changes the shop's own file.",
+  ],
+  example: 'function forPrinter(order) {\n  return { number: order.number, lines: order.lines.length };\n}\n\nconst order = { number: 12, lines: ["lamp"], phone: "555 0100" };\nconsole.log(forPrinter(order));',
+  brief: "The support team needs to recognise a customer, not to know everything about them. Prepare what they may see. All customers are fictional.",
+  tasks: [
+    "Write function forSupport(customer). It returns a new object with exactly three fields: name, city and email.",
+    "name and city are copied. email keeps its first letter, then ***, then the part from the @: ada@example.com becomes a***@example.com",
+    "Nothing else is shared, even fields you have never seen. The customer's own file does not change.",
+  ],
+  starter: "function forSupport(customer) {\n  customer.card = \"\";\n  return customer;\n}\n",
+  solution: 'function forSupport(customer) {\n  const at = customer.email.indexOf("@");\n  return {\n    name: customer.name,\n    city: customer.city,\n    email: customer.email.slice(0, 1) + "***" + customer.email.slice(at)\n  };\n}\n',
+  solutionNote: "The new object holds only what is written in it. A password, a birthday or any field added next year stays in the shop. And since customer is only read, the original file is safe.",
+  hints: [
+    "Return a new object: return { name: customer.name, city: customer.city, email: ... };",
+    'customer.email.indexOf("@") gives the position of the @. slice(position) gives the text from there to the end.',
+    "Remove the line that changes customer: the shop still needs the card number in its own file.",
+  ],
+  checks: { "right-fields": "The support team gets the three fields", "nothing-more": "No other field leaks", "file-kept": "The original file does not change" },
+  skillChecks: { "web.security-privacy.apply": ["right-fields", "nothing-more", "file-kept"] },
+  model: {
+    load(w, customers) {
+      show(w, "file", customers.map((c) => `city=${c.city}, email=${maskEmail(c.email)}, name=${c.name}`));
+      w.original = "Original files: unchanged";
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const people = r.people(3).map((p) => ({ ...p, city: r.pick(["Bergen", "Porto", "Nantes"]), card: `4000 ${r.int(1000, 9999)} ${r.int(1000, 9999)}` }));
+    const secret = r.pick(["password", "birthday", "phone", "notes"]);
+    const see = ["file.items"];
+    return [
+      { check: "right-fields", label: "One customer", see, given: [{ name: "Ada", city: "Bergen", email: "ada@example.com", card: "4000 1234 5678 9010" }] },
+      { check: "right-fields", label: "Other customers", generated: true, see, given: people },
+      { check: "nothing-more", label: "Files with a password and an address", see, given: [{ name: "Noor", city: "Porto", email: "n@example.com", password: "blue-lamp-7", address: "4 Quay Road" }] },
+      { check: "nothing-more", label: "A field nobody expected", generated: true, see, given: people.map((p) => ({ ...p, [secret]: String(r.int(1000, 9999)) })) },
+      { check: "file-kept", label: "The shop's files afterwards", see: ["original", "file.items"], given: people },
+    ].map((s) => ({ ...s, actions: [] }));
+  },
+};
+
+// ---- 5. Slow work -------------------------------------------------------
+
+const NAMES = { L1: ["Oak lamp", 24], S2: ["Pine shelf", 35], T3: ["Harbor table", 120], B4: ["Oak box", 12], D5: ["Desk light", 18] };
+const slowShop = (stock) => `var shopLoads;
+function loadProduct(id) {
+  const stock = ${js(Object.fromEntries(Object.entries(stock).map(([id, [name, price]]) => [id, { name, price }])))};
+  shopLoads = (shopLoads || 0) + 1;
+  return Object.keys(stock).indexOf(id) === -1 ? null : stock[id];
+}`;
+const countLoads = 'document.querySelector("#loads").textContent = "Slow loads: " + (shopLoads || 0);';
+
+const speed = {
+  id: "atlas.forms-quality-speed",
+  kind: "activity",
+  title: "Do the slow work only once",
+  summary: "Remember what was already loaded instead of asking again.",
+  skills: ["web.performance-work.apply"],
+  document: page("Orders of the day", list("orders", "Orders"), line("loads", "…")),
+  given: [{ id: "L1", quantity: 2 }, { id: "S2", quantity: 1 }, { id: "L1", quantity: 3 }],
+  harness: (orders) => `${slowShop(NAMES)}\nfunction ordersOfTheDay() { return ${js(orders)}; }\n${countLoads}`,
+  concept: [
+    "Fast code is mostly code that avoids useless work. Reading a value in memory takes almost no time. Asking a server takes a thousand times longer, and customers wait.",
+    "Count before you improve. Here the page shows the number of slow loads. Without a measure, you cannot know whether a change helped.",
+    "To avoid asking twice, keep each answer in an object, under its id. Look there first: if (known[id] === undefined) { known[id] = load(id); }. Programmers call this a cache.",
+  ],
+  example: 'const known = {};\n\nfunction capitalOf(country) {\n  if (known[country] === undefined) {\n    known[country] = askServer(country);\n  }\n  return known[country];\n}',
+  brief: "The page of the day's orders is slow: it loads the same product again for every order. Make each product load only once.",
+  tasks: [
+    "ordersOfTheDay() gives an array of orders like { id: \"L1\", quantity: 2 }. loadProduct(id) gives the product, like { name: \"Oak lamp\", price: 24 }, but it is slow.",
+    "Show each order in #orders, in the same order: NAME xQUANTITY",
+    "Call loadProduct only once for each different id, and only for the ids that are needed. The page writes the number of loads in #loads.",
+  ],
+  starter: 'const list = document.querySelector("#orders");\n\nfor (const order of ordersOfTheDay()) {\n  const line = document.createElement("li");\n  line.textContent = loadProduct(order.id).name + " x" + loadProduct(order.id).quantity;\n  list.append(line);\n}\n',
+  solution: 'const list = document.querySelector("#orders");\nconst known = {};\n\nfunction productOf(id) {\n  if (known[id] === undefined) {\n    known[id] = loadProduct(id);\n  }\n  return known[id];\n}\n\nfor (const order of ordersOfTheDay()) {\n  const line = document.createElement("li");\n  line.textContent = productOf(order.id).name + " x" + order.quantity;\n  list.append(line);\n}\n',
+  solutionNote: "The rest of the code calls productOf and does not know that a cache exists. If the shop's data could change during the day, the cache would also need a rule to forget old answers.",
+  hints: [
+    "First repair the text: the quantity belongs to the order, not to the product.",
+    "Create const known = {}; before the loop. It will hold one product per id.",
+    "Write a function productOf(id) that looks in known first and calls loadProduct only when nothing is there.",
+  ],
+  checks: { "orders-shown": "Every order is shown", "one-load": "Each product is loaded only once" },
+  skillChecks: { "web.performance-work.apply": ["orders-shown", "one-load"] },
+  model: {
+    load(w, orders) {
+      show(w, "orders", orders.map((o) => `${NAMES[o.id][0]} x${o.quantity}`));
+      w.loads = `Slow loads: ${new Set(orders.map((o) => o.id)).size}`;
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const ids = shuffle(r, Object.keys(NAMES)).slice(0, r.int(2, 4));
+    const orders = shuffle(r, [...ids, ...ids, ids[0]]).map((id) => ({ id, quantity: r.int(1, 9) }));
+    return [
+      { check: "orders-shown", label: "Three orders", see: ["orders.items"], given: [{ id: "L1", quantity: 2 }, { id: "S2", quantity: 1 }, { id: "L1", quantity: 3 }] },
+      { check: "orders-shown", label: "Other orders", generated: true, see: ["orders.items"], given: orders },
+      { check: "one-load", label: "Six orders of two products", see: ["loads", "orders.items"], given: ["B4", "T3", "B4", "B4", "T3", "B4"].map((id, i) => ({ id, quantity: i + 1 })) },
+      { check: "one-load", label: "Another busy day", generated: true, see: ["loads", "orders.items"], given: orders },
+    ].map((s) => ({ ...s, actions: [] }));
+  },
+};
+
+// ---- Project ------------------------------------------------------------
+
+const validImport = (o) => Boolean(o) && typeof o === "object" && typeof o.id === "string" && Object.hasOwn(NAMES, o.id) && whole(o.quantity, 20);
+
+const project = {
+  id: "atlas.forms-quality-import",
+  kind: "project",
+  title: "Harbor & Pine import desk",
+  summary: "Read a partner's file safely, quickly, and explain what happened.",
+  skills: ["web.security-input.apply", "web.performance-work.apply", "web.security-privacy.apply"],
+  document: page("Import desk", line("message", "Nothing read yet.", { role: "status" }), list("orders", "Accepted orders"), list("refused", "Refused lines"), line("total", "…"), line("loads", "…")),
+  given: js([{ id: "L1", quantity: 2, email: "ada@example.com" }, { id: "X9", quantity: 1, email: "leo@example.com" }, { id: "L1", quantity: 0, email: "mina@example.com" }]),
+  harness: (text) => `${slowShop(NAMES)}\n${received(text)}\n${countLoads}`,
+  concept: [
+    "This project joins the module: data from outside, slow work and private data. Decide first what a good line is, then write the page.",
+    "Fictional partner, fictional customers: nothing is sent.",
+  ],
+  example: "// A plan that works:\n// 1. read the text, or explain that it cannot be read\n// 2. sort the lines: accepted or refused, with a reason\n// 3. load each product once, then add up the total\n// 4. hide the private part of the emails",
+  brief: "Build the page that imports the orders of a partner. You choose how to organise the code.",
+  tasks: [
+    "receivedText() gives the file: a JSON array of lines like { \"id\": \"L1\", \"quantity\": 2, \"email\": \"ada@example.com\" }. If it is not valid JSON or not an array, write in #message: This file cannot be read. and nothing in the lists; #total says Total: €0",
+    "Refuse a line that is not an object, or whose id is not a text, or whose quantity is not a whole number from 1 to 20. Refuse also an id that the shop does not know: loadProduct(id) then gives null.",
+    "#orders shows the accepted lines: NAME xQUANTITY for EMAIL, with only the first letter of the email before the @: Oak lamp x2 for a***@example.com. The email of a line with a correct id and quantity is always correct.",
+    "#refused shows Line N: wrong format, or Line N: unknown product. Lines are counted from 1.",
+    "#message says: 1 accepted, 2 refused. #total says: Total: €48 (accepted lines only, price × quantity).",
+    "Call loadProduct once at most for each different id, unknown ids included, and never for a line in the wrong format.",
+  ],
+  starter: 'const message = document.querySelector("#message");\nconst orders = document.querySelector("#orders");\nconst refused = document.querySelector("#refused");\nconst total = document.querySelector("#total");\n\n// receivedText() gives the file. loadProduct(id) gives a product or null.\n',
+  solution: 'const message = document.querySelector("#message");\nconst orders = document.querySelector("#orders");\nconst refused = document.querySelector("#refused");\nconst total = document.querySelector("#total");\nconst known = {};\n\nfunction productOf(id) {\n  if (known[id] === undefined) {\n    known[id] = loadProduct(id);\n  }\n  return known[id];\n}\n\nfunction readLines() {\n  try {\n    const data = JSON.parse(receivedText());\n    return Array.isArray(data) ? data : null;\n  } catch (error) {\n    return null;\n  }\n}\n\nfunction hasRightFormat(line) {\n  if (typeof line !== "object" || line === null || typeof line.id !== "string") {\n    return false;\n  }\n  const quantity = line.quantity;\n  return typeof quantity === "number" && quantity % 1 === 0 && quantity >= 1 && quantity <= 20;\n}\n\nfunction hideEmail(email) {\n  return email.slice(0, 1) + "***" + email.slice(email.indexOf("@"));\n}\n\nfunction addLine(list, text) {\n  const item = document.createElement("li");\n  item.textContent = text;\n  list.append(item);\n}\n\nfunction importLines(lines) {\n  let accepted = 0;\n  let sum = 0;\n  for (let i = 0; i < lines.length; i = i + 1) {\n    const line = lines[i];\n    if (!hasRightFormat(line)) {\n      addLine(refused, "Line " + (i + 1) + ": wrong format");\n    } else if (productOf(line.id) === null) {\n      addLine(refused, "Line " + (i + 1) + ": unknown product");\n    } else {\n      const product = productOf(line.id);\n      addLine(orders, product.name + " x" + line.quantity + " for " + hideEmail(line.email));\n      accepted = accepted + 1;\n      sum = sum + product.price * line.quantity;\n    }\n  }\n  message.textContent = accepted + " accepted, " + (lines.length - accepted) + " refused";\n  total.textContent = "Total: €" + sum;\n}\n\nconst lines = readLines();\nif (lines === null) {\n  message.textContent = "This file cannot be read.";\n  total.textContent = "Total: €0";\n} else {\n  importLines(lines);\n}\n',
+  solutionNote: "Each function answers one question: can the file be read, is the format right, is the product known. The cache stores null for unknown products, so even a wrong id is asked for only once.",
+  hints: [
+    "Reuse your work: isOrder from activity 2, the hidden email from activity 4, the cache from activity 5.",
+    "Test the format before you call loadProduct. A line in the wrong format must cost nothing.",
+    "An unknown product gives null, not undefined. With known[id] === undefined, null counts as already asked.",
+  ],
+  checks: { "accepted": "Good lines are imported with the right total", "refused": "Bad lines are refused with the right reason", "broken-file": "A broken file is explained", "private": "Emails stay private", "fast": "No product is loaded twice or for nothing" },
+  skillChecks: { "web.security-input.apply": ["accepted", "refused", "broken-file"], "web.performance-work.apply": ["accepted", "fast"], "web.security-privacy.apply": ["private"] },
+  model: {
+    load(w, text) {
+      const data = parse(text);
+      const lines = Array.isArray(data) ? data : [];
+      const formatOk = (o) => Boolean(o) && typeof o === "object" && typeof o.id === "string" && whole(o.quantity, 20);
+      const good = lines.filter(validImport);
+      show(w, "orders", good.map((o) => `${NAMES[o.id][0]} x${o.quantity} for ${maskEmail(o.email)}`));
+      show(w, "refused", lines.flatMap((o, i) => (validImport(o) ? [] : [`Line ${i + 1}: ${formatOk(o) ? "unknown product" : "wrong format"}`])));
+      w.message = Array.isArray(data) ? `${good.length} accepted, ${lines.length - good.length} refused` : "This file cannot be read.";
+      w.total = `Total: €${good.reduce((n, o) => n + NAMES[o.id][1] * o.quantity, 0)}`;
+      w.loads = `Slow loads: ${new Set(lines.filter(formatOk).map((o) => o.id)).size}`;
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const people = r.people(4);
+    const ids = shuffle(r, Object.keys(NAMES));
+    const good = people.map((p, i) => ({ id: ids[i % 3], quantity: r.int(1, 20), email: p.email }));
+    const mixed = shuffle(r, [...good, { id: "Z" + r.int(1, 9), quantity: 2, email: "x@example.com" }, { id: ids[0], quantity: r.pick([0, 21, 2.5, "4"]), email: "y@example.com" }, r.pick([null, 7, "L1", []])]);
+    const file = (check, label, see, data, generated = false) => ({ check, label, see, generated, actions: [], given: typeof data === "string" ? data : js(data) });
+    const all = ["message", "orders.items", "refused.items", "total"];
+    return [
+      file("accepted", "Two good lines", ["message", "orders.items", "total"], [{ id: "L1", quantity: 2, email: "ada@example.com" }, { id: "T3", quantity: 1, email: "leo@example.com" }]),
+      file("accepted", "Another file", ["message", "orders.items", "total"], good, true),
+      file("refused", "One line of each kind", all, [{ id: "X9", quantity: 1, email: "a@example.com" }, { id: "L1", quantity: 0, email: "b@example.com" }, null, { id: 4, quantity: 1, email: "c@example.com" }, { id: "S2", quantity: 20, email: "d@example.com" }]),
+      file("refused", "A mixed file", all, mixed, true),
+      file("refused", "Only bad lines", all, [{ quantity: 1 }, { id: "L1", quantity: "2", email: "e@example.com" }]),
+      file("broken-file", "A file cut in the middle", all, '[{"id": "L1", "quantity": 2'),
+      file("broken-file", "Valid JSON, but not a list", all, '{"id": "L1"}'),
+      file("private", "Long and short emails", ["orders.items"], [{ id: "B4", quantity: 1, email: "a@example.com" }, { id: "B4", quantity: 2, email: "noor.lund@example.com" }]),
+      file("fast", "The same lamp three times", ["loads", "total"], [1, 2, 3].map((quantity) => ({ id: "L1", quantity, email: "ada@example.com" }))),
+      file("fast", "An unknown product, twice, and a wrong format", ["loads", "total", "refused.items"], [{ id: "X9", quantity: 1, email: "a@example.com" }, { id: "X9", quantity: 2, email: "b@example.com" }, { id: "S2", quantity: 0, email: "c@example.com" }, { id: "B4", quantity: 1, email: "d@example.com" }]),
+      file("fast", "A mixed file", ["loads", "total"], mixed, true),
+    ];
+  },
+};
+
+export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));

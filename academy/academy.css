@@ -3287,7 +3287,48 @@ tr.search-hit td {
   }
 }
 
-/* ATLAS Module 4: forms and interactive apps */
+/* Code shows the characters that were typed: no === drawn as one sign. */
+code,
+pre,
+textarea,
+.cm-host .cm-scroller {
+  font-variant-ligatures: none !important; /* every "font" shorthand resets it */
+}
+
+.atlas-path {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.atlas-path li + li {
+  border-top: 1px solid var(--line);
+}
+.atlas-path button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.atlas-path button:hover span:first-child {
+  text-decoration: underline;
+}
+#atlasPath h3 {
+  margin-top: 20px;
+}
+#main h2[tabindex] {
+  scroll-margin-top: 80px;
+}
+
+/* ATLAS exercise pages (Modules 2 to 5) */
 /* The shared .js-workspace grid is not used here: one column, normal flow. */
 .forms-workspace {
   display: block;
@@ -3360,6 +3401,27 @@ tr.search-hit td {
 }
 .forms-list li {
   margin: 6px 0;
+}
+.forms-workspace .btn {
+  min-height: 44px;
+}
+.lesson-example {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.lesson-example .field {
+  flex: 1 1 0;
+  min-width: 0;
+  contain: paint; /* WebKit: a long option would widen the whole page */
+}
+.lesson-output {
+  margin-left: 0;
+}
+.lesson-diff {
+  overflow-wrap: anywhere;
 }
 /* One column: the page comes right after the editor and its buttons. */
 @media (max-width: 1100px) {

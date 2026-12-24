@@ -1,7 +1,7 @@
-// atlas-js-forms@1 — virtual document with form controls (Worker side).
+// atlas-js-forms@1 and @2 — virtual document with form controls (Worker side).
 // Built from a validated tree; never touches a real DOM. Node references given
 // to the guest are opaque "_nN" tokens, never HTML ids.
-import { FORMS_CONTRACT, FORMS_LIMITS, isFormsClass, sanitizeFormValue } from "/shared/forms-protocol.mjs";
+import { FORMS_CREATE_TAGS, FORMS_LIMITS, FORMS_LIST_CONTRACT, FORMS_LIST_LIMITS, isFormsClass, sanitizeFormValue } from "/shared/forms-protocol.mjs";
 
 export function formsError(name, message) {
   return Object.assign(new Error(message), { name });
@@ -10,7 +10,11 @@ export function formsError(name, message) {
 const CONTROLS = new Set(["input", "select", "button"]);
 
 export function createFormsDom(document) {
+  const lists = document.contract === FORMS_LIST_CONTRACT;
   const refs = new Map();
+  let created = 0; // by the learner, during this step
+  let serial = 0;
+  let stepNumber = 0;
   let focused = null;
 
   function build(raw, parent) {
@@ -45,7 +49,7 @@ export function createFormsDom(document) {
     return null;
   }
   const byId = (id) => find((n) => n.id === id);
-  const get = (ref) => refs.get(ref) ?? (() => { throw formsError("UnknownElementError", "Unknown element. Run your code again."); })();
+  const get = (ref) => refs.get(ref) ?? (() => { throw formsError("UnknownElementError", "This element left the page long ago. Create it again, or run your code again."); })();
   const attached = (node) => { let n = node; while (n.parent) n = n.parent; return n === root; };
   const text = (node) => (node.tag === undefined ? node.text : node.children.map(text).join(""));
   const isText = (node) => node.tag === "input" && node.attrs.type !== "checkbox";
@@ -66,10 +70,74 @@ export function createFormsDom(document) {
 
   function setText(node, value) {
     if (value.length > FORMS_LIMITS.textChars) throw formsError("DomLimitError", `textContent exceeds the ${FORMS_LIMITS.textChars} character limit.`);
-    if (["input", "select", "form", "fieldset"].includes(node.tag)) throw formsError("TypeError", `Setting textContent on <${node.tag}> is not supported here${node.tag === "input" || node.tag === "select" ? "; use value" : ""}.`);
+    if (["input", "select", "form", "fieldset", "script"].includes(node.tag)) throw formsError("TypeError", `Setting textContent on <${node.tag}> is not supported here${node.tag === "input" || node.tag === "select" ? "; use value" : ""}.`);
     // Children are replaced as in a real DOM: earlier references stay usable but detached.
     for (const child of node.children) child.parent = null;
     node.children = value ? [{ text: value, parent: node }] : [];
+  }
+
+  // ---- Version 2: elements made by the learner ----------------------------
+
+  function create(tag) {
+    const name = tag.toLowerCase();
+    if (!FORMS_CREATE_TAGS.includes(name)) throw formsError("UnsupportedApiError", `<${name.slice(0, 20)}> cannot be created in this workspace. Use ${FORMS_CREATE_TAGS.join(", ")}.`);
+    created++;
+    const node = { ref: `_c${++serial}`, seen: stepNumber, tag: name, id: null, classes: [], attrs: name === "button" ? { type: "button" } : {}, parent: null, children: [] };
+    if (name === "button") Object.assign(node, { disabled: false, invalid: null });
+    refs.set(node.ref, node);
+    return node.ref;
+  }
+  // Redrawing a list leaves its old lines behind. A new step forgets the ones
+  // that left the page several steps ago, only when many have piled up: a
+  // program that keeps its lines and puts them back never creates that many.
+  function beginStep() {
+    created = 0;
+    stepNumber++;
+    if (!lists) return [];
+    const mark = (node) => { if (node.tag) { node.seen = stepNumber; node.children.forEach(mark); } };
+    root.children.forEach(mark);
+    const made = [...refs.values()].filter((node) => node.ref.startsWith("_c"));
+    if (made.length <= FORMS_LIST_LIMITS.kept) return [];
+    const old = made.filter((node) => node.seen < stepNumber - 5).map((node) => node.ref);
+    old.forEach((ref) => refs.delete(ref));
+    return old;
+  }
+  const HOLDERS = new Set(["main", "section", "div", "header", "ul", "ol", "li", "p", "h1", "h2", "h3", "span", "strong", "em", "button"]);
+  function detach(node) {
+    if (node.parent) node.parent.children = node.parent.children.filter((c) => c !== node);
+    node.parent = null;
+    if (focused && !attached(focused)) focused = null;
+  }
+  function append(ref, childRef, value) {
+    const node = get(ref);
+    if (!HOLDERS.has(node.tag)) throw formsError("TypeError", `Nothing can be added to <${node.tag}> here.`);
+    const child = childRef === null ? { text: value, parent: null } : get(childRef);
+    if ((node.tag === "ul" || node.tag === "ol") && child.tag !== "li") throw formsError("TypeError", `<${node.tag}> can only hold <li> elements. Create an "li" and append it.`);
+    if (child.tag === undefined) {
+      if (value.length > FORMS_LIMITS.textChars) throw formsError("DomLimitError", `Text exceeds the ${FORMS_LIMITS.textChars} character limit.`);
+      if (!value) return;
+    } else {
+      for (let n = node; n; n = n.parent) if (n === child) throw formsError("HierarchyRequestError", "An element cannot be put inside itself.");
+      detach(child);
+    }
+    child.parent = node;
+    node.children.push(child);
+  }
+  function clear(ref) {
+    const node = get(ref);
+    if (!HOLDERS.has(node.tag)) throw formsError("TypeError", `<${node.tag}> cannot be emptied here.`);
+    for (const child of node.children) child.parent = null;
+    node.children = [];
+    if (focused && !attached(focused)) focused = null;
+  }
+
+  const label = (node) => text(node).replace(/\s+/g, " ").trim();
+  // An item's own words: its buttons are observed by pressing them.
+  const words = (node) => (node.tag === undefined ? node.text : node.tag === "button" ? " " : node.children.map(words).join(""));
+  const itemsOf = (node) => (node.tag === "ul" || node.tag === "ol" ? node.children.filter((c) => c.tag).slice(0, FORMS_LIST_LIMITS.items).map((c) => words(c).replace(/\s+/g, " ").trim().slice(0, FORMS_LIST_LIMITS.itemChars)) : null);
+  function buttonIn(listId, position, name) {
+    const item = byId(listId)?.children.filter((c) => c.tag)[position - 1];
+    return item ? find((n) => n.tag === "button" && label(n) === name, item) : null;
   }
 
   // Every guest property goes through this one table. Returns a string,
@@ -130,7 +198,7 @@ export function createFormsDom(document) {
 
   function reading(id) {
     const node = byId(id);
-    if (!node) return { id, exists: false, text: "", classes: [], value: null, checked: null, disabled: null, invalid: null, focused: false };
+    if (!node) return { id, exists: false, text: "", classes: [], value: null, checked: null, disabled: null, invalid: null, focused: false, ...(lists ? { items: null } : {}) };
     const control = CONTROLS.has(node.tag);
     return {
       id, exists: true,
@@ -141,6 +209,7 @@ export function createFormsDom(document) {
       disabled: control ? node.disabled : null,
       invalid: control ? node.invalid : null,
       focused: focused === node,
+      ...(lists ? { items: itemsOf(node) } : {}),
     };
   }
 
@@ -148,20 +217,25 @@ export function createFormsDom(document) {
     if (node.tag === undefined) return { type: "text", text: node.text };
     const attrs = { ...node.attrs };
     if (node.id) attrs.id = node.id;
+    else if (lists && node.tag === "button") attrs["data-ref"] = node.ref;
     if (node.classes.length) attrs.class = node.classes.join(" ");
     if (node.disabled) attrs.disabled = "";
     if (node.invalid) attrs["aria-invalid"] = node.invalid;
     if (node.tag === "input" || node.tag === "option") attrs.value = node.value;
     if (node.tag === "input" && !isText(node) && node.checked) attrs.checked = "";
     if (node.tag === "option" && node.selected) attrs.selected = "";
-    return { type: "element", tag: node.tag, attrs, children: node.children.map(serialize) };
+    return { type: "element", tag: node.tag, attrs, children: node.children.filter((c) => c.tag !== "script").map(serialize) };
   }
 
   return {
+    lists, beginStep, create, append,
+    tooMany: () => created >= FORMS_LIST_LIMITS.created, clear, buttonIn,
+    byRef: (ref) => { const node = refs.get(ref); return node && attached(node) ? node : null; },
+    remove: (ref) => { const node = get(ref); if (node.tag === "main") throw formsError("TypeError", "The main part of the page cannot be removed."); detach(node); },
     query, op, byId, setValue, path, reading, isText,
     formOf(node) { let n = node; while (n && n.tag !== "form") n = n.parent; return n?.tag === "form" ? n : null; },
     submitButton: (form) => find((n) => n.tag === "button" && n.attrs.type === "submit", form),
-    snapshot: () => ({ contract: FORMS_CONTRACT, nodes: root.children.map(serialize) }),
+    snapshot: () => ({ contract: document.contract, nodes: root.children.filter((c) => c.tag !== "script").map(serialize) }),
     focus: () => (focused && attached(focused) ? focused.id : null),
   };
 }

@@ -52,3 +52,32 @@
 ## D-010 — Ne pas contourner le refus de tag
 - **Problème :** GitHub refuse les tags de cette session (403).
 - **Décision :** aucun autre déclencheur ajouté au workflow de déploiement et aucun déploiement direct. Théo crée le tag depuis son téléphone, puis approuve.
+
+## D-011 — Une page par exercice pour les Modules 2 et 3
+- **Constat :** les deux modules tenaient sur une seule page de 14 000 px, éditeur en bas, avec un vocabulaire d'audit (« JSDOM-PASS-001 eligibility »).
+- **Décision :** nouvelle interface `atlas/js-lessons.mjs`, un exercice par page, comme au Module 4. Elle réutilise le même Runner, le même correcteur et les mêmes données.
+- **Alternative rejetée :** réécrire `js-workspace.mjs`. Une centaine de contrôles existants portent sur ses textes ; il reste accessible comme page de diagnostic.
+- **Différence assumée :** un code impossible à évaluer (syntaxe, boucle infinie) n'enregistre plus de tentative depuis la nouvelle page.
+- **Limite :** les énoncés gardent leurs mots techniques (« synchronous subset ») : les changer demande une nouvelle version des exercices.
+
+## D-012 — Accueil, recherche et parcours connaissent les Modules 2 à 4
+- **Constat :** un travail du Module 3 ou 4 n'était jamais proposé dans « Continue where you left off » ; la page affirmait aussi que le JavaScript ne comptait pas dans le passeport, ce qui était faux.
+- **Décision :** Today, Learn et la recherche lisent les faits enregistrés des trois modules.
+
+## D-013 — Précharger les modules plutôt que compiler le site
+- **Constat :** la page charge 124 fichiers, découverts import après import. Mesure (HTTP/2 local, 4 Mbit/s, 100 ms, processeur ralenti 4 fois) : Today visible en 3,2 s.
+- **Décision :** `index.html` liste tous les modules (`modulepreload`), liste produite par `academy/tools/preload.mjs` et vérifiée par un test. Résultat : 2,6 s (-20 %), mêmes 969 Ko.
+- **Alternatives rejetées pour ce week-end :** compiler ou minifier (le contrôle du paquet compare chaque fichier au commit) ; charger ATLAS et Python à la demande (recherche et accueil en dépendent, risque plus élevé).
+- **Limite :** mesure en laboratoire, pas sur le site ni sur un vrai téléphone.
+
+## D-014 — Module 5 : listes et données, avec un contrat v2
+- **Pourquoi ce module :** construire une page à partir de données est l'étape qui manque entre un formulaire et une vraie application.
+- **Décision :** contrat `atlas-js-forms@2`, choisi par le document. Les pages des modules précédents gardent leur comportement. Menaces et limites : `academy/atlas/LISTS.md`.
+- **Alternative rejetée :** des éléments déjà présents et cachés dans la page, sans toucher au Runner. Plus simple, mais l'apprenant n'aurait pas appris la bonne méthode.
+- **À auditer lundi :** le bloc `<script type="application/json">` dans les pages d'exercice, et l'oubli des anciens éléments en session longue.
+
+## D-015 — Module 6 : du code de la boutique ajouté après celui de l'apprenant
+- **Pourquoi :** écrire un test, refuser une donnée ou éviter un travail lent suppose du code fourni autour de celui de l'apprenant.
+- **Décision :** Academy ajoute ce code à la suite, l'affiche sur la page et ne l'enregistre pas. Le Runner et le contrat ne changent pas.
+- **Alternative rejetée :** de nouvelles fonctions dans le Runner. Plus de surface à protéger pour le même résultat.
+- **Limite :** les deux codes partagent le même programme ; un apprenant peut fausser le compteur. Le passeport n'est pas un certificat. Détails : `academy/atlas/QUALITY.md`.

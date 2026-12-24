@@ -1,0 +1,173 @@
+// ATLAS Module 6: exercises with shop code added after the learner's code.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import test from "node:test";
+import { createNodeFormsRunner } from "../tests/forms-node-runtime.mjs";
+import * as C from "./forms-curriculum.mjs";
+import * as P from "./forms-protocol.mjs";
+import * as S from "./forms-storage.mjs";
+import { QUALITY_ITEMS, QUALITY_SKILLS } from "./quality-curriculum.mjs";
+
+const runner = await createNodeFormsRunner();
+const item = (name) => C.getFormsItem("atlas.forms-quality-" + name);
+const SEEDS = [0, 1, 7919, 123456789, 0xffffffff];
+
+// null when the program could not run at all: a needed function is missing.
+async function grade(exercise, seed, code) {
+  const observations = [];
+  for (const scenario of C.buildFormsPlan(exercise, seed)) {
+    const answer = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
+    assert.equal(answer.type, "result", answer.reason);
+    if (answer.result.status === "out_of_scope") {
+      assert.match(answer.result.validation.message, /^Global identifier "(check|canOpen|forSupport)"/);
+      return null;
+    }
+    observations.push(C.observeFormsResult(scenario, answer.result));
+  }
+  return C.gradeForms(exercise, seed, observations);
+}
+const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
+
+// Frozen once published: any difference needs a new version, not a new value here.
+const FINGERPRINTS = {
+  "atlas.forms-quality-checks@1": "27ff31608a8f50324a38aa93ef53ceb9",
+  "atlas.forms-quality-import@1": "5581639523bf7207a6d1b73bccd0abdc",
+  "atlas.forms-quality-input@1": "3c76e6f81d589dca469f2378a98199d0",
+  "atlas.forms-quality-links@1": "1925f4d88d906ba98f9763584b2f4e33",
+  "atlas.forms-quality-privacy@1": "9be5aab8bccd983da960008d5cdd60e0",
+  "atlas.forms-quality-speed@1": "b579263239a68059e600a362ccaef283",
+};
+function fingerprint(exercise) {
+  const { solution, solutionNote, hints, concept, example, ...frozen } = exercise;
+  const facts = { ...frozen, model: undefined, scenarios: undefined, harness: undefined, plans: SEEDS.map((seed) => C.buildFormsPlan(exercise, seed)) };
+  return createHash("sha256").update(JSON.stringify(facts, (_, v) => (v === undefined ? null : v))).digest("hex").slice(0, 32);
+}
+test("published exercises are frozen: v1 fingerprints", () => {
+  assert.deepEqual(Object.fromEntries(QUALITY_ITEMS.map((i) => [`${i.id}@${i.version}`, fingerprint(i)])), FINGERPRINTS);
+});
+
+test("every exercise is well formed, and every skill can be proven", () => {
+  const covered = new Set();
+  assert.equal(new Set(C.FORMS_ALL_ITEMS.map((i) => i.id)).size, C.FORMS_ALL_ITEMS.length);
+  for (const i of QUALITY_ITEMS) {
+    assert.ok(P.validateFormsDocument(i.document), i.id);
+    assert.deepEqual(Object.keys(i.skillChecks).sort(), [...i.skills].sort());
+    for (const [skill, checks] of Object.entries(i.skillChecks)) {
+      covered.add(skill);
+      assert.ok(checks.length && checks.every((c) => i.checks[c]), `${i.id} ${skill}`);
+    }
+    for (const seed of SEEDS) {
+      const plan = C.buildFormsPlan(i, seed);
+      assert.deepEqual(C.buildFormsPlan(i, seed), plan, "same seed, same plan");
+      assert.deepEqual([...new Set(plan.map((s) => s.check))].sort(), Object.keys(i.checks).sort());
+      assert.ok(plan.some((s) => s.generated));
+      assert.ok(plan.length <= S.FORMS_STORAGE_LIMITS.scenarios);
+      for (const s of plan) {
+        assert.ok(s.see.length <= S.FORMS_STORAGE_LIMITS.seeKeys && s.observeIds.length <= P.FORMS_LIMITS.observeIds, s.id);
+        assert.ok(s.expected.flat().every((v) => typeof v !== "string" || v.length < P.FORMS_LIMITS.valueChars), s.id);
+        assert.ok(s.expected.some((step, n) => !s.untouched[n] || step.some((v, k) => v !== undefined && v !== s.untouched[n][k])), `${s.id} is not already satisfied by the untouched page`);
+      }
+    }
+  }
+  assert.deepEqual([...covered].sort(), Object.keys(QUALITY_SKILLS).sort());
+});
+
+test("every solution passes, every starter earns nothing", async () => {
+  for (const i of QUALITY_ITEMS) for (const seed of SEEDS) {
+    assert.deepEqual(failed(await grade(i, seed, i.solution)), [], `${i.id} seed ${seed}`);
+    for (const code of [i.starter, ""]) {
+      const g = await grade(i, seed, code);
+      if (g || code) assert.deepEqual(failed(g), Object.keys(i.checks), `${i.id} seed ${seed}`);
+    }
+  }
+});
+
+// [exercise, mistake, text in the solution, replacement, checks that must fail]
+const MUTANTS = [
+  ["checks", "refuses everything", "  return true;\n}", "  return false;\n}", ["plain-mistakes", "limits", "special-cases"]],
+  ["checks", "one amount only", "[[0, 0], [1, 5], [49, 5], [50, 0], [51, 0], [100, 0], [5000, 0]]", "[[20, 5]]", ["plain-mistakes", "limits", "special-cases"]],
+  ["checks", "forgets 50", "[50, 0], ", "", ["limits"]],
+  ["checks", "forgets 49", "[49, 5], ", "", ["limits"]],
+  ["checks", "forgets the empty order", "[0, 0], ", "", ["special-cases"]],
+  ["checks", "forgets large orders", ", [100, 0], [5000, 0]", "", ["special-cases"]],
+  ["checks", "wrong rule", "[1, 5]", "[1, 0]", ["plain-mistakes"]],
+  ["input", "null breaks the page", " || value === null", "", ["bad-lines"]],
+  ["input", "a name of spaces", 'value.name.trim() !== ""', 'value.name !== ""', ["bad-lines"]],
+  ["input", "a quantity as text", 'typeof quantity === "number" && ', "", ["bad-lines"]],
+  ["input", "half a lamp", "quantity % 1 === 0 && ", "", ["bad-lines"]],
+  ["input", "no upper limit", " && quantity <= 20", "", ["bad-lines"]],
+  ["input", "20 refused", "quantity <= 20", "quantity < 20", ["good-lines", "bad-lines"]],
+  ["input", "an object is not a list", "Array.isArray(data) ? data : null", "data", ["broken-file"]],
+  ["input", "stops at the first bad line", "    if (isOrder(order)) {", "    if (!isOrder(order)) {\n      break;\n    } else {", ["bad-lines"]],
+  ["links", "name anywhere", 'host === shop || host.slice(-(shop.length + 1)) === "." + shop', "host.indexOf(shop) !== -1", ["look-alikes"]],
+  ["links", "no dot before the name", 'host.slice(-(shop.length + 1)) === "." + shop', "host.slice(-shop.length) === shop", ["look-alikes"]],
+  ["links", "forgets ?", ' || letter === "?"', "", ["own-pages"]],
+  ["links", "forgets #", ' || letter === "#"', "", ["own-pages"]],
+  ["links", "any letter in the host", "allowed.indexOf(letter) === -1", "false", ["traps"]],
+  ["links", "minds capital letters", "address.toLowerCase()", "address", ["own-pages"]],
+  ["links", "any address with //", 'if (text.indexOf("https://") !== 0) {\n    return false;\n  }\n  const host = hostOf(text);', 'const host = hostOf("https://" + text.split("//")[1]);', ["traps"]],
+  ["links", "no other host of the shop", 'host === shop || host.slice(-(shop.length + 1)) === "." + shop', "host === shop", ["own-pages"]],
+  ["privacy", "shares the card", "    city: customer.city,", "    city: customer.city,\n    card: customer.card,", ["right-fields"]],
+  ["privacy", "full email", 'customer.email.slice(0, 1) + "***" + customer.email.slice(at)', "customer.email", ["right-fields"]],
+  ["privacy", "changes the shop's file", '  const at = customer.email.indexOf("@");', '  const at = customer.email.indexOf("@");\n  customer.card = "";', ["file-kept"]],
+  ["speed", "no memory", "known[id] === undefined", "true", ["one-load"]],
+  ["speed", "loads the whole shop", "const known = {};", 'const known = {};\nfor (const id of ["L1", "S2", "T3", "B4", "D5"]) {\n  known[id] = loadProduct(id);\n}', ["one-load"]],
+  ["speed", "each product shown once", "for (const order of ordersOfTheDay()) {", "for (const order of ordersOfTheDay()) {\n  if (known[order.id] !== undefined) {\n    continue;\n  }", ["orders-shown", "one-load"]],
+  ["import", "asks again for unknown ids", "known[id] === undefined", "!known[id]", ["fast"]],
+  ["import", "loads before the format", "    const line = lines[i];", "    const line = lines[i];\n    if (line && line.id) {\n      productOf(line.id);\n    }", ["fast"]],
+  ["import", "lines counted from 0", 'addLine(refused, "Line " + (i + 1) + ": wrong format")', 'addLine(refused, "Line " + i + ": wrong format")', ["refused"]],
+  ["import", "unit price only", "product.price * line.quantity", "product.price", ["accepted"]],
+  ["import", "full emails", "hideEmail(line.email)", "line.email", ["accepted", "private"]],
+  ["import", "crash on a broken file", "return Array.isArray(data) ? data : null;", "return data;", ["broken-file"]],
+];
+test("plausible wrong programs fail the check that targets their mistake", async () => {
+  for (const [name, label, from, to, expected] of MUTANTS) {
+    const exercise = item(name);
+    assert.ok(exercise.solution.includes(from), `${name}: ${label} no longer matches the solution`);
+    for (const seed of SEEDS) {
+      const got = failed(await grade(exercise, seed, exercise.solution.replace(from, to)));
+      for (const check of expected) assert.ok(got.includes(check), `${name}: ${label} should fail ${check} (seed ${seed}), failed ${got}`);
+    }
+  }
+});
+
+test("a field nobody expected must not leak: copying then deleting fails", async () => {
+  const copy = 'function forSupport(customer) {\n  const shared = JSON.parse(JSON.stringify(customer));\n  shared.card = undefined;\n  shared.email = customer.email.slice(0, 1) + "***" + customer.email.slice(customer.email.indexOf("@"));\n  return JSON.parse(JSON.stringify(shared));\n}';
+  for (const seed of SEEDS) assert.deepEqual(failed(await grade(item("privacy"), seed, copy)), ["nothing-more"]);
+});
+
+test("other correct ways of writing the code pass", async () => {
+  const alternatives = [
+    ["checks", "const check = function (price) { return price(0) === 0 && price(1) === 5 && price(49) === 5 && price(50) === 0 && price(500) === 0; };"],
+    ["links", `function canOpen(address) {
+  const parts = address.toLowerCase().split("/");
+  if (parts[0] !== "https:" || parts[1] !== "") { return false; }
+  const host = parts[2].split("?")[0].split("#")[0];
+  const names = host.split(".");
+  if (host.indexOf("@") !== -1 || host.indexOf("\\\\") !== -1) { return false; }
+  return names.slice(-2).join(".") === "harborpine.example";
+}`],
+    ["speed", `const orders = ordersOfTheDay();
+const products = {};
+orders.forEach(function (order) { products[order.id] = products[order.id] || loadProduct(order.id); });
+document.getElementById("orders").replaceChildren();
+orders.map(function (order) {
+  const li = document.createElement("li");
+  li.append(products[order.id].name, " x", order.quantity);
+  document.getElementById("orders").appendChild(li);
+  return li;
+});`],
+  ];
+  for (const [name, code] of alternatives) for (const seed of SEEDS) assert.deepEqual(failed(await grade(item(name), seed, code)), [], name);
+});
+
+test("the shop's code gives no expected value and keeps the learner's line numbers", async () => {
+  const code = item("checks").starter;
+  const joined = C.withHarness(code, item("checks").harness(item("checks").given));
+  assert.ok(joined.startsWith(code));
+  assert.equal(C.withHarness(code, undefined), code);
+  // The learner's page must not say which versions are right.
+  assert.doesNotMatch(joined, /good|expected|solution/);
+  const broken = (await runner.evaluateForm({ code: C.withHarness("function check() {\n  return document.querySelector(\"#nothing\").value;\n}", item("checks").harness(["plain"])), document: item("checks").document, actions: [], observeIds: [] })).result;
+  assert.equal(broken.error.line, 2);
+});

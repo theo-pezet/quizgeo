@@ -4,7 +4,7 @@
 // subset validator first, fresh QuickJS runtime and context, no Promise, no
 // Proxy, no eval, same memory, stack, time and host-call budgets. Free runs use
 // this profile too, so code accepted by Run is accepted by Run tests.
-import { FORMS_LIMITS, FORMS_MESSAGE_VERSION, FORMS_RESULT_KINDS } from "/shared/forms-protocol.mjs";
+import { FORMS_LIMITS, FORMS_LIST_LIMITS, FORMS_MESSAGE_VERSION, FORMS_RESULT_KINDS, validateFormsDocument } from "/shared/forms-protocol.mjs";
 import { createFormsDom, formsError } from "./forms-dom.mjs";
 import { FORMS_GUEST_CODE } from "./forms-guest.mjs";
 
@@ -15,7 +15,7 @@ export function createFormsRuntime(tools) {
   const { LIMITS, intrinsics, lockdownCode, validateSource, describeConsoleArg, classifyFailure, normalizeError, limitError, normalizeValidation } = tools;
   let active = null;
 
-  const newStep = () => ({ deadline: Date.now() + LIMITS.timeoutMs, interruptReason: null, hostCalls: 0, domOps: 0, consoleEntries: [], consoleChars: 0 });
+  const newStep = () => ({ deadline: Date.now() + LIMITS.timeoutMs, interruptReason: null, listeners: 0, hostCalls: 0, domOps: 0, consoleEntries: [], consoleChars: 0 });
 
   function release(result) {
     try { result?.dispose?.(); } catch {}
@@ -25,7 +25,7 @@ export function createFormsRuntime(tools) {
     if (!session) return;
     for (const listener of session.listeners) release(listener.handler);
     session.listeners = [];
-    for (const key of ["dispatchHandle", "describeHandle", "context", "runtime"]) {
+    for (const key of ["dispatchHandle", "describeHandle", "forgetHandle", "context", "runtime"]) {
       release(session[key]);
       session[key] = null;
     }
@@ -35,7 +35,8 @@ export function createFormsRuntime(tools) {
   function guard(session) {
     const { step } = session;
     if (Date.now() > step.deadline) step.interruptReason ??= "timeout";
-    if (++step.hostCalls > LIMITS.maxHostCalls || ++step.domOps > LIMITS.maxDomOperations * 2) step.interruptReason ??= "dom_limit";
+    const [hostCalls, domOps] = session.dom.lists ? [FORMS_LIST_LIMITS.hostCalls, FORMS_LIST_LIMITS.hostCalls] : [LIMITS.maxHostCalls, LIMITS.maxDomOperations * 2];
+    if (++step.hostCalls > hostCalls || ++step.domOps > domOps) step.interruptReason ??= "dom_limit";
     if (step.interruptReason) throw formsError("LimitReachedError", "An execution limit was reached.");
     return step;
   }
@@ -68,13 +69,27 @@ export function createFormsRuntime(tools) {
       const step = guard(session);
       const type = read(typeHandle);
       if (!EVENT_TYPES.has(type)) throw formsError("UnsupportedEventError", `Unsupported event "${String(type).slice(0, 30)}". Use input, change, submit or click.`);
-      if (session.listeners.length >= LIMITS.maxListeners) {
+      const max = dom.lists ? FORMS_LIST_LIMITS.listeners : LIMITS.maxListeners;
+      if ((dom.lists ? step.listeners++ : session.listeners.length) >= max) {
         step.interruptReason ??= "dom_limit";
-        throw formsError("DomLimitError", `Listener limit exceeded (${LIMITS.maxListeners}).`);
+        throw formsError("DomLimitError", `Listener limit exceeded (${max}).`);
       }
       session.listeners.push({ ref: read(refHandle), type, handler: handler.dup() });
       return context.undefined;
     });
+    if (dom.lists) {
+      register("__atlas_forms_create", (tag) => {
+        const step = guard(session);
+        if (dom.tooMany()) {
+          step.interruptReason ??= "dom_limit";
+          throw formsError("DomLimitError", "Too many elements were created.");
+        }
+        return write(dom.create(read(tag)));
+      });
+      register("__atlas_forms_append", (ref, child, text) => { guard(session); dom.append(read(ref), read(child), read(text)); return context.undefined; });
+      register("__atlas_forms_clear", (ref) => { guard(session); dom.clear(read(ref)); return context.undefined; });
+      register("__atlas_forms_remove", (ref) => { guard(session); dom.remove(read(ref)); return context.undefined; });
+    }
     register("__atlas_forms_log", (...args) => {
       const step = guard(session);
       const described = args.slice(0, FORMS_LIMITS.consoleArgs + 1).map((arg) => describeConsoleArg(context, arg));
@@ -90,7 +105,7 @@ export function createFormsRuntime(tools) {
 
   function open(quickjs, id, document) {
     const runtime = quickjs.newRuntime();
-    const session = { id, runtime, context: null, dom: createFormsDom(document), listeners: [], dispatchHandle: null, describeHandle: null, step: newStep(), inspectUntil: 0 };
+    const session = { id, runtime, context: null, dom: createFormsDom(document), listeners: [], dispatchHandle: null, describeHandle: null, forgetHandle: null, step: newStep(), inspectUntil: 0 };
     try {
       runtime.setMemoryLimit(LIMITS.memoryLimitBytes);
       runtime.setMaxStackSize(LIMITS.maxStackBytes);
@@ -106,6 +121,7 @@ export function createFormsRuntime(tools) {
         if (guest.error) throw formsError("RunnerError", "The forms bootstrap failed.");
         session.dispatchHandle = context.getProp(guest.value, "dispatch");
         session.describeHandle = context.getProp(guest.value, "describe");
+        session.forgetHandle = context.getProp(guest.value, "forget");
       } finally {
         release(guest);
       }
@@ -117,6 +133,20 @@ export function createFormsRuntime(tools) {
     } catch (error) {
       dispose(session);
       throw error;
+    }
+  }
+
+  function forgetOld(session) {
+    const old = new Set(session.dom.beginStep());
+    if (!old.size) return;
+    session.listeners = session.listeners.filter((l) => {
+      if (old.has(l.ref)) release(l.handler);
+      return !old.has(l.ref);
+    });
+    for (const ref of old) {
+      const name = session.context.newString(ref);
+      release(session.context.callFunction(session.forgetHandle, session.context.undefined, [name]));
+      name.dispose();
     }
   }
 
@@ -193,7 +223,7 @@ export function createFormsRuntime(tools) {
   // What a user can really do: a missing or disabled control ignores the action.
   function perform(session, { type, target, value }) {
     const { dom } = session;
-    const node = dom.byId(target);
+    const node = type === "press" ? dom.buttonIn(target, value.item, value.button) : dom.byId(target) ?? (dom.lists && type === "click" ? dom.byRef(target) : null);
     if (!node || node.disabled) return null;
     if (type === "focus") {
       dom.op(node.ref, "focus");
@@ -207,7 +237,7 @@ export function createFormsRuntime(tools) {
       const prevented = fire(session, "click", button);
       return prevented || button.disabled ? null : submitForm(session, node);
     }
-    if (type === "click") return node.tag === "button" ? pressButton(session, node) : null;
+    if (type === "click" || type === "press") return node.tag === "button" ? pressButton(session, node) : null;
     if (node.tag !== "input" && node.tag !== "select") return null;
     if (dom.isText(node)) {
       if (typeof value !== "string") return null;
@@ -229,6 +259,14 @@ export function createFormsRuntime(tools) {
     fire(session, "input", node);
     fire(session, "change", node);
     return null;
+  }
+
+  // The page the learner built must itself respect the contract's size limits.
+  function snapshot(session) {
+    const document = session.dom.snapshot();
+    if (validateFormsDocument(document, true)) return document;
+    session.step.interruptReason = "dom_limit";
+    throw new GuestFailure({});
   }
 
   const IN_SCOPE = { ok: true, code: "in-scope", message: "Source accepted by the synchronous subset validator.", line: null, column: null };
@@ -274,7 +312,7 @@ export function createFormsRuntime(tools) {
         steps.push(observe(submitted));
         if (submitted === "unprevented") break; // a real page would have been replaced
       }
-      const done = result(request, started, performance.now() - runStarted, { steps, document: dom.snapshot(), focus: dom.focus(), console: session.step.consoleEntries });
+      const done = result(request, started, performance.now() - runStarted, { steps, document: snapshot(session), focus: dom.focus(), console: session.step.consoleEntries });
       if (request.type === "run-form") active = session;
       else dispose(session);
       return done;
@@ -292,9 +330,10 @@ export function createFormsRuntime(tools) {
       return result(request, started, 0, { status: "error", error: { name: "NoActiveSessionError", message: "This page is no longer running. Run your code again.", line: null, column: null } });
     }
     session.step = newStep();
+    forgetOld(session);
     try {
       const submitted = perform(session, request.action);
-      const done = result(request, started, performance.now() - started, { steps: [{ submitted, readings: [] }], document: session.dom.snapshot(), focus: session.dom.focus(), console: session.step.consoleEntries });
+      const done = result(request, started, performance.now() - started, { steps: [{ submitted, readings: [] }], document: snapshot(session), focus: session.dom.focus(), console: session.step.consoleEntries });
       if (submitted === "unprevented") dispose(session);
       return done;
     } catch (thrown) {

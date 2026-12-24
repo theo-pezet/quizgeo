@@ -155,7 +155,7 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Experimental components:** the hosted Academy bundle keeps `atlas/js-runner-origin.json` exactly `{"runnerOrigin": null}`, retains only the Python Runner in its `frame-src`, and contains no JavaScript Runner, QuickJS, prototype or development artifact; the Runner likewise contains only the Python Runner sources, Pyodide runtime and verified wheels. ATLAS HTML/CSS and experimental JavaScript modules remain in the product behind their existing loopback and explicit opt-in gates (products unchanged); no hosted ATLAS/JavaScript access or new public endpoint is added. JavaScript durable credit remains zero (product unchanged; targeted tests).
 - **QA6 history:** the QA6 deployment section above and the historical tools on `academy/checkpoint-qa` (`e96fda55…`) are unchanged; QA7 packaging does not alter them.
 
-## QA8 packaging candidate (not deployed)
+## QA8 packaging (never deployed on its own; included in QA9)
 
 - **Product P8** `4036c4ce20ed7f1e250c42691ab392e851ef34da`: QA7 + JavaScript Module 2 passport (#57) + DOM Module 3 `@5` (#58) + ATLAS-HOST-01. `qa-fixes.json` stays empty; earlier product pins (QA5, QA6, QA7) are refused.
 - **ATLAS becomes available on the private QA site** (Modules 0–3). The repository keeps `atlas/hosted.mjs` at `null`; only `build-qa.py` writes the two exact https origins, and `verify-qa.py` compares them byte for byte. Any other origin stays disabled.
@@ -163,11 +163,19 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Before deployment:** `deploy/test_qa_hosted_browser.py` runs the built bundle on three local TLS origins with the exact headers. It does not check Cloudflare itself.
 - **Rollback to QA7:** roll back Academy alone. QA7 ignores ATLAS data without deleting it, but cannot import a global v2 backup that contains ATLAS.
 
-## QA9 packaging candidate (not deployed)
+## QA9 (deployed 2026-12-24)
+
+- **Deployed:** tag `academy-qa/deploy-2026-12-24-qa9`, source `d247bf75e773e8d5e12950b0244069484c9e2ac2`, run `51639980010`, approved by the founder, 43/43 external checks. Workers: Academy `ba751ec6-672a-43c9-b715-cfd8d89e6e58`, Python runner `296b5bc7-372c-4bdf-82ea-6a02c7884cc7`, JavaScript runner `96c4880e-9c58-4b74-8186-eb08d48c43ef`. Real use behind Access: not tested yet.
 
 - **Product P9** `478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61`: QA8 + ATLAS Module 4 (forms and interactive apps). Same three Workers, same CSP and same limits.
 - **JavaScript Runner inventory:** four more files (`forms-runtime.mjs`, `forms-dom.mjs`, `forms-guest.mjs`, `shared/forms-protocol.mjs`). The QA8 product pin is refused.
-- **Rollback to QA8:** roll back Academy alone; the QA9 JavaScript Runner still serves QA8. Module 4 work stays on the device. QA8 ignores Module 4 work inside an imported backup: keep the backup file.
+- **Rollback:** the previous deployed version is QA7 (see QA8 section). If a QA8 build is ever used, the QA9 JavaScript Runner still serves it. Module 4 work stays on the device. QA8 ignores Module 4 work inside an imported backup: keep the backup file.
+
+## QA10 (prepared, not deployed)
+
+- **Product P10** `18b8ff41169da9f5c3806012233d61935dfef5d7`: QA9 + one page per exercise for Modules 2 and 3, ATLAS Module 5 (lists and data), Module 6 (quality, security and speed), clearer ATLAS home page, module preloading. Same three Workers, same CSP and same limits. No new file in the JavaScript Runner; three of its files changed (page contract version 2). The QA9 product pin is refused.
+- **Order matters:** the JavaScript Runner goes first. It still serves the QA9 page.
+- **Rollback to QA9:** roll back Academy alone. Module 5 and 6 work stays on the device, and QA9 keeps it without counting it.
 
 ## Known anomalies
 

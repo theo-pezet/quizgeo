@@ -24,7 +24,9 @@ import { isAtlasHosted, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
 import { lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
 import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
 import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
-import { getAtlasJsCurriculumItem, ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
+import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
+import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
+import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
@@ -747,57 +749,30 @@ function atlasCandidates() {
       cta: "Resume activity →",
     });
   }
-  // JavaScript candidates exist only when the experimental workspace is truly
+  // JavaScript candidates exist only when the JavaScript modules are truly
   // available (requested gate AND ready Runner configuration). Preserved JS
   // records stay in storage/backups and are reported honestly by todayPage.
   if (s.jsAvailable === true) {
-    const jsLatest = new Map();
-    for (const a of s.jsAttempts ?? []) {
-      if (!a?.activityId || !isoDate(a.at)) continue;
-      const prev = jsLatest.get(a.activityId);
-      if (!prev || Date.parse(a.at) > Date.parse(prev.at)) jsLatest.set(a.activityId, a);
-    }
-    for (const d of s.jsDrafts ?? []) {
-      if (!d?.id) continue;
-      const item = getAtlasJsCurriculumItem(d.id);
-      if (!item) continue;
-      const att = jsLatest.get(d.id);
-      const draftAt = isoDate(d.updatedAt);
-      const attAt = isoDate(att?.at);
-      const testedCurrent = Boolean(attAt && draftAt && Date.parse(draftAt) <= Date.parse(attAt));
-      const editedSinceTests = Boolean(attAt && draftAt && Date.parse(draftAt) > Date.parse(attAt));
-      const at = [draftAt, attAt].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
-      out.push({
-        rank: testedCurrent ? 1 : 0,
-        at,
-        labOrder: 2,
-        key: "atlas-js:" + d.id,
-        lab: "ATLAS · JavaScript experimental",
-        title: item.title,
-        detail: testedCurrent
-          ? `Saved Module 2 JavaScript draft (experimental, no passport credit).${att?.outcome ? " Last result: " + att.outcome + "." : ""}`
-          : editedSinceTests
-            ? "Saved Module 2 JavaScript draft (experimental, no passport credit) — edited since the last tests, not tested yet."
-            : "Saved Module 2 JavaScript draft (experimental, no passport credit) — not tested yet.",
-        action: "atlas-js-open-activity:" + d.id,
-        cta: "Resume →",
-      });
-    }
-    for (const [id, att] of jsLatest) {
-      if ((s.jsDrafts ?? []).some((d) => d.id === id)) continue;
-      const item = getAtlasJsCurriculumItem(id);
-      if (!item) continue;
-      out.push({
-        rank: 1,
-        at: isoDate(att.at),
-        labOrder: 2,
-        key: "atlas-js:" + id,
-        lab: "ATLAS · JavaScript experimental",
-        title: item.title,
-        detail: "Last JavaScript tests saved (experimental, no passport credit).",
-        action: "atlas-js-open-activity:" + id,
-        cta: "Resume →",
-      });
+    for (const module of s.jsModules ?? []) {
+      for (const item of module.items) {
+        const draftAt = isoDate(item.draftAt);
+        const attemptAt = isoDate(item.attemptAt);
+        if (!draftAt && !attemptAt) continue;
+        const edited = Boolean(draftAt && (!attemptAt || Date.parse(draftAt) > Date.parse(attemptAt)));
+        out.push({
+          rank: edited ? 0 : 1,
+          at: edited ? draftAt : attemptAt,
+          labOrder: 2,
+          key: "atlas-js:" + item.id,
+          lab: `ATLAS · Module ${module.number}`,
+          title: item.title,
+          detail: edited
+            ? `Saved Module ${module.number} JavaScript draft — ${attemptAt ? "edited since the last tests, not tested yet" : "not tested yet"}.`
+            : `Last tests saved on this device · ${item.lastPassed ? "passed" : "not yet complete"}.`,
+          action: item.action,
+          cta: "Resume →",
+        });
+      }
     }
   }
   return out;
@@ -883,9 +858,9 @@ function todayPage() {
     const reason = atlas.jsReason || "The experimental JavaScript workspace is not available in this mode.";
     const disabledHint = !atlas.jsRequested && !isAtlasHosted() ? " Open ?atlas=1&atlas-js=1 on loopback to reopen the JavaScript editor." : "";
     jsUnavailableHtml = `<div class="notice stack" id="todayJsUnavailable" role="status" aria-live="polite">
-      <strong>Saved JavaScript Module 2 work is preserved, but the JavaScript workspace is currently unavailable.</strong>
+      <strong>Saved JavaScript work is preserved, but the JavaScript modules are currently unavailable.</strong>
       <p>${drafts} JavaScript draft${drafts === 1 ? "" : "s"} and ${attempts} evaluated attempt${attempts === 1 ? "" : "s"} are kept in ATLAS storage and included in native ATLAS v2 and global version 2 backups. No resume action is offered while the workspace is unavailable.${disabledHint}</p>
-      <p>${esc(reason)} JavaScript attempts never credit durable passport skills.</p>
+      <p>${esc(reason)}</p>
     </div>`;
   }
   const unavailableCard = `<section class="card hero" id="todayUnavailable" aria-labelledby="today-unavailable-title">
@@ -1012,9 +987,14 @@ function learnAtlasPanel() {
   const summary = todayData.atlas;
   const loaded = todayData.atlasLoaded;
   const passed = new Set((summary?.htmlAttempts ?? []).filter((a) => a?.passed && a?.activityId).map((a) => a.activityId));
+  for (const item of (summary?.jsModules ?? []).flatMap((m) => m.items)) if (item.passed) passed.add(item.id);
   let nowSet = false;
-  const trail = modules.map((m, i) => {
-    const ids = activities.filter((a) => a.moduleId === m.id).map((a) => a.id);
+  const all = [
+    ...modules.map((m) => ({ title: m.title, ids: activities.filter((a) => a.moduleId === m.id).map((a) => a.id) })),
+    ...(summary?.jsModules ?? []).map((m) => ({ title: `Module ${m.number} · ${m.title}`, ids: m.items.map((item) => item.id) })),
+  ];
+  const trail = all.map((m, i) => {
+    const { ids } = m;
     const p = ids.filter((id) => passed.has(id)).length;
     const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet ? ((nowSet = true), "now") : "";
     const meta = !loaded ? (todayData.atlasError ? "Could not be read" : "Opening saved work…") : `${p}/${ids.length} activities passed`;
@@ -1022,7 +1002,7 @@ function learnAtlasPanel() {
   }).join("");
   return `<div class="labpanel">
     <div class="card stack"><div class="row"><h2>ATLAS · Web development</h2><span class="chip exp">Experimental</span><span class="spacer"></span><span class="small muted">${loaded ? `${passed.size} activit${passed.size === 1 ? "y" : "ies"} passed` : todayData.atlasError ? "Could not be read" : "Opening saved work…"}</span></div>
-      <p class="small muted">HTML and CSS first, then responsive design and JavaScript. ${isAtlasHosted() ? "The JavaScript modules open from the ATLAS lab page." : "Only the modules present in this local build are listed; JavaScript is experimental and never credits the durable passport."}</p>
+      <p class="small muted">HTML and CSS first, then responsive design and JavaScript. Each module ends with a project.</p>
       <ol class="trail">${trail}</ol>
       <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">Open ATLAS lab →</button></div>
     </div>
@@ -1296,15 +1276,19 @@ function buildSearchIndex() {
       });
     }
     if (todayData.atlas?.jsAvailable === true) {
-      for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) {
-        if (!item?.id || !item?.title) continue;
+      const found = [
+        ...ATLAS_JS_MODULE2_WORK_ITEMS.map((item) => [2, "atlas-js-open-activity:", item]),
+        ...ATLAS_JS_DOM_WORK_ITEMS.map((item) => [3, "atlas-lesson-open-", item]),
+        ...FORMS_COURSES.flatMap(({ module, items }) => items.map((item) => [module, "atlas-forms-open-", item])),
+      ];
+      for (const [module, action, item] of found) {
         add({
           kind: "atlas-js",
           category: "Experimental JavaScript",
           title: item.title,
-          subtitle: item.summary || "ATLAS experimental JavaScript Module 2",
-          keywords: [item.summary ?? "", item.brief ?? "", item.kind === "project" ? "mini-project project" : "activity", (item.objectives ?? []).join(" "), "atlas javascript module 2 experimental"].join(" "),
-          action: `atlas-js-open-activity:${item.id}`,
+          subtitle: item.summary,
+          keywords: [item.brief, item.kind === "project" ? "mini-project project" : "activity", (item.objectives ?? []).join(" "), `atlas javascript module ${module}`].join(" "),
+          action: action + item.id,
         });
       }
     }

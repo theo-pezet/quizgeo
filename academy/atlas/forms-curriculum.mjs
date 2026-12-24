@@ -9,7 +9,10 @@
 // and are graded again from this file. Changing a page, a rule, a scenario or a
 // generator requires a new item version with the old definition kept
 // (forms.test.mjs pins a fingerprint of every version).
-import { FORMS_CONTRACT, sanitizeFormValue } from "./forms-protocol.mjs";
+import { FORMS_LIMITS, sanitizeFormValue } from "./forms-protocol.mjs";
+import { button, checkbox, choice, click, enter, field, line, page, pick, status, type } from "./forms-page.mjs";
+import { LIST_ITEMS, LIST_POLICY, LIST_SKILLS } from "./lists-curriculum.mjs";
+import { QUALITY_ITEMS, QUALITY_POLICY, QUALITY_SKILLS } from "./quality-curriculum.mjs";
 
 export const FORMS_CURRICULUM_CONTRACT = "atlas-forms-curriculum@1";
 export const FORMS_POLICY = "atlas-forms-durable@1";
@@ -23,22 +26,6 @@ export const FORMS_SKILLS = Object.freeze({
   "web.forms-submit.apply": "Control submission: once, on purpose, and reversible",
   "web.forms-debug.apply": "Find and fix the bugs of a form workflow",
 });
-
-// ---- Page building ------------------------------------------------------
-
-const t = (text) => ({ type: "text", text });
-const el = (tag, attrs = {}, ...children) => ({ type: "element", tag, attrs, children: children.map((c) => (typeof c === "string" ? t(c) : c)) });
-const line = (id, text, attrs = {}) => el("p", { id, ...attrs }, ...(text ? [text] : []));
-const errorLine = (id) => line(id, "", { class: "error" });
-const field = (labelText, id, attrs, error) =>
-  el("div", { class: "field" }, el("label", { for: id }, labelText), el("input", { id, autocomplete: "off", ...attrs, ...(error ? { "aria-describedby": error } : {}) }), ...(error ? [errorLine(error)] : []));
-const checkbox = (labelText, id, error) =>
-  el("div", { class: "field choice" }, el("input", { id, type: "checkbox", ...(error ? { "aria-describedby": error } : {}) }), el("label", { for: id }, labelText), ...(error ? [errorLine(error)] : []));
-const choice = (labelText, id, options) =>
-  el("div", { class: "field" }, el("label", { for: id }, labelText), el("select", { id }, ...options.map(([value, text]) => el("option", { value }, text))));
-const button = (id, text, attrs = {}) => el("button", { id, type: "submit", ...attrs }, text);
-const page = (title, formId, controls, after) => ({ contract: FORMS_CONTRACT, nodes: [el("main", {}, el("h1", {}, title), el("form", { id: formId, novalidate: "" }, ...controls), ...after)] });
-const status = (id, text) => line(id, text, { role: "status" });
 
 const DELIVERY = [["standard", "Standard (€5)"], ["express", "Express (€12)"], ["pickup", "Pick up in store (free)"]];
 const DELIVERY_PRICE = { standard: 5, express: 12, pickup: 0 };
@@ -59,13 +46,6 @@ const orderTotal = (w) => {
   return quantity === null ? null : quantity * UNIT_PRICE + DELIVERY_PRICE[w["delivery.value"]] + (w["gift.checked"] ? GIFT_PRICE : 0);
 };
 const EMAIL_ERROR = "Enter an email like name@example.com.";
-
-// ---- User actions -------------------------------------------------------
-
-const type = (target, value) => ({ type: "input", target, value });
-const pick = (target, value) => ({ type: "change", target, value });
-const click = (target) => ({ type: "click", target, value: null });
-const enter = (target) => ({ type: "submit", target, value: null });
 
 // ---- Work items ---------------------------------------------------------
 // model.load(w) runs once, model.on(event, w) after every action that reaches
@@ -527,7 +507,24 @@ const checkout = {
 export const FORMS_ITEMS = Object.freeze([reading, validating, errors, state, submission, debugging, checkout].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1 })));
 export const FORMS_ITEM_IDS = Object.freeze(FORMS_ITEMS.map((item) => item.id));
 
-export const getFormsItem = (id, version = null) => FORMS_ITEMS.find((item) => item.id === id && (version === null || item.version === version)) ?? null;
+// Modules 5 and 6 share the engine below, the workspace and the storage.
+export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS]);
+export const FORMS_COURSE = Object.freeze({
+  module: 4, title: "Forms and interactive apps", items: FORMS_ITEMS, skills: FORMS_SKILLS, policy: FORMS_POLICY,
+  summary: "Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor & Pine shop.",
+});
+export const LIST_COURSE = Object.freeze({
+  module: 5, title: "Lists and data", items: LIST_ITEMS, skills: LIST_SKILLS, policy: LIST_POLICY,
+  summary: "Build the page from data: draw lists, search, sort, and give every line its own buttons. Ends with a complete shop and its cart.",
+});
+export const QUALITY_COURSE = Object.freeze({
+  module: 6, title: "Quality, security and speed", items: QUALITY_ITEMS, skills: QUALITY_SKILLS, policy: QUALITY_POLICY,
+  summary: "Test code, refuse bad data, block dangerous links, protect customers and avoid slow work. Ends with a safe import desk.",
+});
+export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE]);
+export const courseOf = (item) => FORMS_COURSES.find((course) => course.items.includes(item));
+
+export const getFormsItem = (id, version = null) => FORMS_ALL_ITEMS.find((item) => item.id === id && (version === null || item.version === version)) ?? null;
 export const formsEvaluationRef = (item) => `atlas:${item.id}@${item.version}`;
 
 // ---- Seeded variety -----------------------------------------------------
@@ -553,6 +550,12 @@ function random(seed) {
     int, pick: pickOne,
     people: (count) => some(["Mina", "Theo", "Ines", "Omar", "Yuki", "Paul", "Sana", "Emil", "Rosa", "Hugo"], count).map((name) => ({ name, email: `${name.toLowerCase()}${int(1, 99)}@example.com` })),
     addresses: (count) => some(["Harbor Street", "Pine Lane", "Dock Road", "Mill Way", "Station Square"], count).map((street) => ({ street: `${int(1, 90)} ${street}`, city: pickOne(["Bergen", "Porto", "Gdansk", "Nantes"]) })),
+    // Module 5. Prices are all different unless the caller changes them.
+    products: (count) => {
+      const prices = some(Array.from({ length: 60 }, (_, i) => i + 8), count);
+      return some([["Cedar bench", "tables"], ["Birch desk", "tables"], ["Copper lamp", "lighting"], ["Paper lantern", "lighting"], ["Cork board", "storage"], ["Wine rack", "storage"], ["Walnut shelf", "storage"], ["Reading light", "lighting"], ["Side table", "tables"], ["Linen box", "storage"]], count)
+        .map(([name, category], i) => ({ name, price: prices[i], category, stock: int(1, 4) }));
+    },
     questions: (count) => some(["Do you ship abroad?", "Can I return a shelf?", "Is the varnish safe?", "Do you sell bulbs?", "Are you open on Sunday?"], count),
   };
 }
@@ -574,6 +577,7 @@ function openPage(document) {
     const { id } = node.attrs ?? {};
     if (!id) continue;
     w[id] = textOf(node);
+    if (node.tag === "ul") w[`${id}.items`] = "";
     if (!["input", "select", "button"].includes(node.tag)) continue;
     w[`${id}.disabled`] = node.attrs.disabled !== undefined;
     w[`${id}.invalid`] = false;
@@ -584,13 +588,13 @@ function openPage(document) {
 }
 
 // model = null gives the page of a program that does nothing.
-function trace(item, actions, model) {
-  const nodes = [...walk(item.document.nodes)];
+function trace(document, actions, model, given) {
+  const nodes = [...walk(document.nodes)];
   const byId = (id) => nodes.find((n) => n.attrs?.id === id);
-  const submitButton = nodes.find((n) => n.tag === "button" && n.attrs.type === "submit").attrs.id;
-  const w = openPage(item.document);
+  const submitButton = nodes.find((n) => n.tag === "button" && n.attrs.type === "submit")?.attrs.id;
+  const w = openPage(document);
   const snapshot = (submitted) => ({ submitted, page: { ...w } });
-  if (model?.load) model.load(w);
+  if (model?.load) model.load(w, given);
   const steps = [snapshot(null)];
   for (const action of actions) {
     const { target } = action;
@@ -603,6 +607,8 @@ function trace(item, actions, model) {
         submitted = model ? "prevented" : "unprevented";
         model?.on({ type: "submit", target }, w);
       }
+    } else if (action.type === "press") {
+      model?.on({ type: "press", target, ...action.value }, w);
     } else if (!w[`${target}.disabled`]) {
       const node = byId(target);
       if (action.type === "click") model?.on({ type: "click", target }, w);
@@ -617,19 +623,32 @@ function trace(item, actions, model) {
   return steps;
 }
 
+const withData = (document, data) => ({
+  ...document,
+  nodes: document.nodes.map((node) => (node.tag === "script" ? { ...node, children: [{ type: "text", text: JSON.stringify(data) }] } : node)),
+});
+
+// Module 6: the code really run is the learner's, then the shop's.
+export const withHarness = (code, append) => (append ? `${code}\n${append}` : code);
+
 // A plan is everything one test run needs. `expected[step][i]` belongs to
 // `see[i]`; undefined means "not checked at this step".
 export function buildFormsPlan(item, seed) {
   if (!isFormsSeed(seed)) throw Error("ATLAS forms: invalid seed.");
   return item.scenarios(random(seed)).map((scenario, index) => {
+    // Module 5: a scenario may bring its own data, so the page differs.
+    const own = scenario.data ? withData(item.document, scenario.data) : null;
+    const document = own ?? item.document;
     const row = ({ submitted, page }) => [submitted, ...scenario.see.map((key) => page[key])];
     return {
       id: `${item.id.slice("atlas.forms-".length)}-${index + 1}`,
       check: scenario.check, label: scenario.label, generated: Boolean(scenario.generated),
       actions: scenario.actions, see: scenario.see,
       observeIds: [...new Set(scenario.see.map((key) => key.split(".")[0]))],
-      expected: trace(item, scenario.actions, item.model).map(row),
-      untouched: trace(item, scenario.actions, null).map(row),
+      expected: trace(document, scenario.actions, item.model, scenario.given).map(row),
+      untouched: trace(document, scenario.actions, null).map(row),
+      ...(own ? { document: own } : {}),
+      ...(item.harness ? { append: item.harness(scenario.given) } : {}),
     };
   });
 }
@@ -641,6 +660,7 @@ function readKey(readings, key) {
   const r = readings.find((x) => x.id === id);
   if (!r?.exists) return null;
   if (!property) return r.text;
+  if (property === "items") return r.items === null ? null : r.items.join(" | ").slice(0, FORMS_LIMITS.valueChars);
   if (property === "invalid") return r.invalid === "true";
   if (property === "class") return r.classes.includes(name);
   return r[property];
@@ -676,6 +696,7 @@ export function validateFormsObservation(scenario, observed) {
 const describeAction = (item, action) => {
   const node = [...walk(item.document.nodes)].find((n) => n.attrs?.id === action.target);
   if (action.type === "submit") return "pressing Enter in the form";
+  if (action.type === "press") return `clicking “${action.value.button}” in line ${action.value.item} of #${action.target}`;
   if (action.type === "click") return `clicking “${textOf(node)}”`;
   if (typeof action.value === "boolean") return `${action.value ? "ticking" : "unticking"} #${action.target}`;
   if (node.tag === "select") return `choosing ${action.value} in #${action.target}`;
@@ -686,6 +707,7 @@ const describeValue = (key, value) => {
   const quoted = (v) => (v === null ? "missing from the page" : v === "" ? "empty" : `“${v}”`);
   if (!property) return `#${id} is ${quoted(value)}`;
   if (value === null) return `#${id} is missing from the page`;
+  if (property === "items") return value ? `#${id} shows ${value.split(" | ").map((v) => `“${v}”`).join(", ")}` : `#${id} has no line`;
   if (property === "class") return `#${id} ${value ? "has" : "does not have"} the class ${name}`;
   if (property === "invalid") return `#${id} ${value ? "is" : "is not"} marked aria-invalid`;
   if (property === "focused") return `the focus ${value ? "is" : "is not"} in #${id}`;

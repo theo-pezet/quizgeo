@@ -16,3 +16,20 @@
   - la mise en page de l'espace de travail était cassée, et la page testée trop loin de l'éditeur sur téléphone.
 - Un commit intermédiaire (`a994003`) a été poussé avec un test en échec, que ma commande masquait. Corrigé au commit suivant (`478d2dc`).
 - Packaging QA9 (`1f37bf0`) : build, vérification, contrôles négatifs et test navigateur du bundle réussis.
+- #60 fusionnée (`d247bf7`) après CI verte sur les trois moteurs. Théo a choisi QA9 directement, créé le tag et approuvé.
+- QA9 en ligne à 18:07 UTC. Un contrôle a d'abord échoué (`/forms-dom.mjs` absent, propagation Cloudflare), puis réussi à la nouvelle tentative prévue par l'outil ; 43/43 au final.
+- Modules 2 et 3 : une page par exercice (D-011), page réelle cliquable au Module 3, exemples exécutables au Module 2, erreurs avec le numéro de ligne.
+- Today, Learn et la recherche couvrent les Modules 2 à 4 (D-012). Passeport ATLAS : explications courtes, références techniques en bas.
+- Éditeurs : `===` s'affichait comme un seul signe. La première correction n'agissait pas dans l'éditeur (vu sur une capture) ; corrigée avec le Module 5, avec un test.
+- Test écrit trop vite : il supposait quitter la page avant la fin des tests, alors qu'ils étaient déjà finis. Le test a été corrigé, pas le produit.
+- Accessibilité : axe-core 4.10.2 (WCAG 2.0 à 2.2 A/AA et bonnes pratiques) sur 16 écrans, en clair, sombre et 390 px. Un premier passage, pages d'exercice à l'arrêt, ne trouvait rien. Refait avec les pages en marche : deux repères « main » imbriqués, corrigés. Plus aucune anomalie ensuite. Un défaut ajouté exprès est bien détecté. Lecteur d'écran NON TESTÉ.
+- Chargement : -20 % grâce au préchargement (D-013).
+- Module 5 « Lists and data » : 5 activités, 1 projet (D-014).
+- Défaut trouvé par un test d'endurance avant publication : la page en direct se bloquait après environ 170 frappes. Corrigé, testé sur 1 500 frappes.
+- PR 61 : débordement en largeur sur WebKit (moteur de l'iPhone), invisible sous Chromium et Firefox. En cours d'analyse.
+- Accueil ATLAS : carte « Your next step » et sommaire des six modules avec la progression. La page faisait 12 000 px sur téléphone, sans indication de la suite.
+- Textes faux ou périmés corrigés : « JavaScript never credits the passport », feuille de route qui annonçait les formulaires comme prévus.
+- PR 61, WebKit : aucun élément ne dépasse mais la page mesure 535 px. Hypothèse : contenu interne de la liste déroulante des exemples. Correction envoyée, à confirmer par la CI.
+- Module 6 (qualité, sécurité, vitesse) : 5 activités et 1 projet. Tests isolés : 6 solutions acceptées, 36 programmes faux refusés ; 11 tests dans Chromium.
+- Défaut trouvé par WebKit : à l'import d'une sauvegarde, l'erreur du fichier précédent restait affichée pendant la lecture du suivant. Corrigé dans l'application ; le test publié n'a pas changé.
+- PR 61, WebKit : la première correction du débordement était fausse. Le test cherche maintenant l'élément en cause en les masquant un par un.

@@ -6,7 +6,7 @@
 // the page showed. Verdict, skills and assistance are always computed from
 // those facts, so a stored or imported record cannot claim a result.
 import {
-  FORMS_ITEMS, FORMS_ITEM_IDS, FORMS_LEARNER_FAILURES, FORMS_POLICY, FORMS_SKILLS,
+  FORMS_COURSE, FORMS_LEARNER_FAILURES,
   formsEvaluationRef, getFormsItem, gradeForms, isFormsSeed,
 } from "./forms-curriculum.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
@@ -110,21 +110,23 @@ export function formsVerdict(data, attempt) {
   };
 }
 
-// atlas-forms-durable@1: a skill counts when one attempt passed every check
+// atlas-forms-durable@1 (Module 4) and atlas-lists-durable@1 (Module 5) follow
+// the same rule: a skill counts when one attempt passed every check
 // mapped to it. It is independent when no hint and no solution of that exercise
 // had been opened before. A later failure never removes it, and the project can
 // earn again, without help, four of the skills first practised with help.
-export function formsEvidence(data) {
-  const verdicts = (data?.attempts ?? []).map((a) => formsVerdict(data, a)).sort(byDate);
-  const skills = Object.fromEntries(Object.entries(FORMS_SKILLS).map(([id, label]) => {
-    const workItems = FORMS_ITEMS.filter((item) => item.skills.includes(id)).map((item) => item.id);
+export function formsEvidence(data, course = FORMS_COURSE) {
+  const ids = course.items.map((item) => item.id);
+  const verdicts = (data?.attempts ?? []).filter((a) => ids.includes(a.activityId) || (course === FORMS_COURSE && !getFormsItem(a.activityId))).map((a) => formsVerdict(data, a)).sort(byDate);
+  const skills = Object.fromEntries(Object.entries(course.skills).map(([id, label]) => {
+    const workItems = course.items.filter((item) => item.skills.includes(id)).map((item) => item.id);
     const tried = verdicts.filter((v) => v.known && workItems.includes(v.activityId));
     const earned = tried.filter((v) => v.credits[id]);
     const independent = earned.some((v) => v.credits[id] === "independent");
     return [id, { id, label, workItems, attempts: tried.length, status: independent ? "independent" : earned.length ? "with-help" : tried.length ? "not-yet" : "none", firstEvidenceAt: earned[0]?.at ?? null, lastEvidenceAt: earned.at(-1)?.at ?? null }];
   }));
-  const passedItemIds = FORMS_ITEM_IDS.filter((id) => verdicts.some((v) => v.activityId === id && v.passed));
-  return { policy: FORMS_POLICY, skills, verdicts, passedItemIds, unrecognised: verdicts.filter((v) => !v.known).length };
+  const passedItemIds = ids.filter((id) => verdicts.some((v) => v.activityId === id && v.passed));
+  return { policy: course.policy, skills, verdicts, passedItemIds, unrecognised: verdicts.filter((v) => !v.known).length };
 }
 
 // ---- Changes (each one works on a fresh copy owned by the store) --------
