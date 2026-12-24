@@ -104,7 +104,7 @@ test("MODULE01 curriculum: six new activities + responsive project, explanations
   assert.deepEqual(Object.keys(ATLAS_SKILLS).filter((skill) => MODULE1_SKILLS.includes(skill)).sort(), [...MODULE1_SKILLS].sort());
   const project = ATLAS_PROJECTS.find((p) => p.id === "atlas.storefront-collection");
   assert.ok(project);
-  assert.deepEqual([...project.skills].sort(), Object.keys(ATLAS_SKILLS).sort(), "Module 1 project reuses Module 0 and applies all Module 1 skills");
+  assert.deepEqual([...project.skills].sort(), Object.keys(ATLAS_SKILLS).filter((skill) => !skill.startsWith("web.js-")).sort(), "Module 1 project reuses Module 0 and applies all Module 1 skills");
   // Historical Module 0 referential is untouched; its 16 published checks and 6 skills remain.
   const m0 = getReferential("atlas.company-page", 1);
   assert.equal(m0.checks.length, 16);

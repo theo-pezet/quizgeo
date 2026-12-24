@@ -827,12 +827,14 @@ def test_lot2_atlas_optin_learn_content_and_js_no_durable_credit(sentier_browser
         panel = page.inner_text("#learn-labpanel")
         assert "ATLAS" in panel and "Experimental" in panel
         assert page.locator('#learn-labpanel [data-action^="lab-"]').count() >= 1
-        # Passport keeps real durable ATLAS HTML/CSS section when enabled; JavaScript is never credited.
+        # Passport shows durable HTML/CSS and JavaScript skill rows; with no
+        # confirmed @3 JavaScript attempt every JavaScript skill remains unpractised.
         act(page, "skill")
         page.wait_for_selector("#atlasPassport")
         passport = page.inner_text("#main")
         assert "ATLAS · Web development" in passport
-        assert "JavaScript" not in page.inner_text("#atlasPassport")
+        assert page.locator('#atlasPassport [data-atlas-skill^="web.js-"][data-atlas-evidence="none"]').count() == 6
+        assert "JavaScript durable policy" in page.inner_text("#atlasPassport")
         # Missions still list the historical mission rows and the deep-work entry.
         act(page, "mission")
         assert page.locator('[data-action^="l-lesson-mission."]').count() >= 3

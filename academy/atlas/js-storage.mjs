@@ -3,8 +3,9 @@
 // Pure validation and state-transition helpers for the nested `javascript`
 // section of the `skilltrail.atlas` v2 document. No browser storage is
 // accessed here: storage.mjs serializes every transition in the same
-// dedicated IndexedDB transaction as HTML/CSS work. No function in this module
-// credits skills in the durable passport.
+// dedicated IndexedDB transaction as HTML/CSS work. Validation reproduces
+// frozen @1/@2/@3 referentials; evidence projection lives in contract.mjs and
+// credits only confirmed durable @3 attempts.
 
 import { ATLAS_LIMITS } from "./limits.mjs";
 import {
@@ -20,6 +21,7 @@ import {
   getAtlasJsCurriculumReferential,
 } from "./js-curriculum-content.mjs";
 import { getAtlasJsCurriculumPlan } from "./js-curriculum.mjs";
+import { getAtlasJsCurriculumV2Plan } from "./js-curriculum-history.mjs";
 
 export const ATLAS_JS_STATE_SCHEMA = "skilltrail.atlas.javascript";
 export const ATLAS_JS_STATE_VERSION = 1;
@@ -190,6 +192,31 @@ function validateResultRecord(result, { scenarioIndex, knownCheckIds }) {
   }
 }
 
+function validateAttemptResultsAgainstPlan(attempt, plan) {
+  if (attempt.total !== plan.scenarios.length || attempt.fixedScenarioCount !== plan.fixedScenarioCount || attempt.generatedScenarioCount !== plan.generatedScenarioCount) {
+    throw Error(`ATLAS JavaScript attempt ${attempt.id} scenario counts do not match the frozen referential plan for seed ${attempt.seed}.`);
+  }
+  for (let index = 0; index < plan.scenarios.length; index++) {
+    const scenario = plan.scenarios[index];
+    const result = attempt.results[index];
+    if (result.scenarioId !== scenario.id) {
+      throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${index} scenarioId ${result.scenarioId} does not match expected scenario ${scenario.id} for seed ${attempt.seed}.`);
+    }
+    if (result.label !== scenario.label) {
+      throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${result.scenarioId} label does not match its frozen scenario.`);
+    }
+    if (result.generated !== (scenario.generated === true)) {
+      throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${result.scenarioId} generated flag does not match its frozen scenario.`);
+    }
+    if (result.checkId !== scenario.checkId) {
+      throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${result.scenarioId} checkId does not match its frozen scenario check ${scenario.checkId}.`);
+    }
+    if (result.expectedDisplay !== formatExpectedDisplay(scenario.expectedType, scenario.expectedValue)) {
+      throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${result.scenarioId} expectedDisplay does not match its frozen scenario.`);
+    }
+  }
+}
+
 function validateAttemptRecord(attempt, { revisionsById, assistanceById, seenIds }) {
   if (!isRecord(attempt)) throw Error("ATLAS JavaScript attempt must be an object.");
   const allowed = [
@@ -215,15 +242,16 @@ function validateAttemptRecord(attempt, { revisionsById, assistanceById, seenIds
   if (revision.kind !== "check") throw Error(`ATLAS JavaScript attempt ${attempt.id} must reference a check revision.`);
   if (Date.parse(revision.at) > Date.parse(attempt.at)) throw Error(`ATLAS JavaScript attempt ${attempt.id} is dated before its code revision.`);
 
-  // Resolve the frozen referential from the known item/version. Current @2
+  // Resolve the frozen referential from the known item/version. Current @3
   // referentials are checked against their complete frozen plan for the stored
-  // seed. Historical @1 referentials keep their own edition/policy/counts and
-  // frozen check/skill mapping; unknown historical references stay structural.
+  // seed. Historical @2 attempts are checked against the frozen QA7 @2 plan,
+  // independent of current content. Historical @1 referentials keep their own
+  // edition/policy/counts and frozen check/skill mapping; unknown historical
+  // references stay structural and never credit durable skills (contract.mjs).
   const knownItem = getAtlasJsCurriculumItem(attempt.activityId);
   let referential = null;
   if (knownItem) {
-    if (attempt.version === knownItem.version) referential = getAtlasJsCurriculumReferential(knownItem);
-    else if (attempt.version === 1) referential = getAtlasJsCurriculumReferential(knownItem, 1);
+    referential = getAtlasJsCurriculumReferential(knownItem, attempt.version);
   }
   if (referential) {
     if (attempt.contract !== ATLAS_JS_CURRICULUM_CONTRACT) {
@@ -306,34 +334,20 @@ function validateAttemptRecord(attempt, { revisionsById, assistanceById, seenIds
     throw Error("ATLAS JavaScript attempt fixed/generated counts do not add up to total.");
   }
 
-  if (referential && attempt.version === knownItem.version) {
-    const plan = getAtlasJsCurriculumPlan(knownItem.id, { seed: attempt.seed });
-    if (attempt.total !== plan.scenarios.length || attempt.fixedScenarioCount !== plan.fixedScenarioCount || attempt.generatedScenarioCount !== plan.generatedScenarioCount) {
-      throw Error(`ATLAS JavaScript attempt ${attempt.id} scenario counts do not match the frozen referential plan for seed ${attempt.seed}.`);
+  let plan = null;
+  if (referential && knownItem) {
+    if (attempt.version === 2) {
+      plan = getAtlasJsCurriculumV2Plan(knownItem.id, { seed: attempt.seed });
+    } else if (attempt.version === knownItem.version) {
+      plan = getAtlasJsCurriculumPlan(knownItem.id, { seed: attempt.seed });
     }
-    for (let index = 0; index < plan.scenarios.length; index++) {
-      const scenario = plan.scenarios[index];
-      const result = attempt.results[index];
-      if (result.scenarioId !== scenario.id) {
-        throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${index} scenarioId ${result.scenarioId} does not match expected scenario ${scenario.id} for seed ${attempt.seed}.`);
-      }
-      if (result.label !== scenario.label) {
-        throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${result.scenarioId} label does not match its frozen scenario.`);
-      }
-      if (result.generated !== (scenario.generated === true)) {
-        throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${result.scenarioId} generated flag does not match its frozen scenario.`);
-      }
-      if (result.checkId !== scenario.checkId) {
-        throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${result.scenarioId} checkId does not match its frozen scenario check ${scenario.checkId}.`);
-      }
-      if (result.expectedDisplay !== formatExpectedDisplay(scenario.expectedType, scenario.expectedValue)) {
-        throw Error(`ATLAS JavaScript attempt ${attempt.id} result ${result.scenarioId} expectedDisplay does not match its frozen scenario.`);
-      }
-    }
+  }
+  if (plan) {
+    validateAttemptResultsAgainstPlan(attempt, plan);
   } else if (referential) {
     // Historical @1 referentials: frozen counts/checks/skills are verified,
     // while their legacy scenario list is deliberately not reconstructed from
-    // the current @2 content.
+    // a later edition. These referentials never credit the passport.
     if (attempt.total !== referential.fixedScenarioCount + referential.generatedScenarioCount || attempt.fixedScenarioCount !== referential.fixedScenarioCount || attempt.generatedScenarioCount !== referential.generatedScenarioCount) {
       throw Error(`ATLAS JavaScript attempt ${attempt.id} scenario counts do not match its frozen historical referential.`);
     }
@@ -598,6 +612,53 @@ export function applyAtlasJsDraft(data, { activityId, code, kind = "autosave", a
   return { revision: { ...revision }, ...dropped };
 }
 
+// New attempts must account for every assistance event already known for the
+// same activity before their timestamp. The write boundary is deliberately
+// applyAtlasJsCheck(), not validateAttemptRecord(): historical attempts from
+// another backup/history must stay valid when a later merge adds divergent
+// assistance, and later help never rewrites older facts. This only augments a
+// newly written attempt with known applicable events (non-retroactive).
+function canonicalizeAtlasJsAttemptAssistance(data, activityId, attempt) {
+  if (!Array.isArray(attempt.assistanceEventIds)) return clone(attempt);
+  const events = Array.isArray(data.assistanceEvents) ? data.assistanceEvents : [];
+  const at = Date.parse(attempt.at);
+  const ids = [...attempt.assistanceEventIds];
+  const known = new Set(ids);
+  for (const event of events) {
+    if (!event || event.itemId !== activityId || !isValidDate(event.at) || Date.parse(event.at) > at) continue;
+    if (!known.has(event.id)) {
+      ids.push(event.id);
+      known.add(event.id);
+    }
+  }
+  const byId = new Map(events.filter((event) => event && typeof event.id === "string").map((event) => [event.id, event]));
+  const distinctHints = new Set();
+  let solutionEvents = 0;
+  for (const id of ids) {
+    const event = byId.get(id);
+    if (!event || event.itemId !== activityId || !isValidDate(event.at) || Date.parse(event.at) > at) continue;
+    if (event.kind === ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint) {
+      if (Number.isInteger(event.hintIndex)) distinctHints.add(event.hintIndex);
+    } else if (event.kind === ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.solution) {
+      solutionEvents++;
+    }
+  }
+  const assistance = distinctHints.size > 0 || solutionEvents > 0 ? "with-help" : "independent";
+  let outcome = attempt.outcome;
+  if (attempt.status === "passed") outcome = assistance;
+  else if (attempt.status === "failed") outcome = attempt.passedCount > 0 ? "partial" : "failed";
+  else if (attempt.status === "not-evaluated") outcome = "not-evaluated";
+  return {
+    ...clone(attempt),
+    assistanceEventIds: ids,
+    hintsUsed: distinctHints.size,
+    solutionConsulted: solutionEvents > 0,
+    solutionConsultations: Math.min(99, solutionEvents),
+    assistance,
+    outcome,
+  };
+}
+
 export function applyAtlasJsCheck(data, { activityId, code, attempt, at }) {
   if (typeof activityId !== "string" || !ITEM_IDS.has(activityId)) throw Error("ATLAS JavaScript check: unknown Module 2 activity or mini-project.");
   if (typeof code !== "string") throw Error("ATLAS JavaScript check: code must be a string.");
@@ -617,10 +678,11 @@ export function applyAtlasJsCheck(data, { activityId, code, attempt, at }) {
   const listForItem = (data.revisions[activityId] ??= []);
   const revision = { id: attempt.codeRevisionId, at, kind: "check", code };
   listForItem.push(revision);
-  data.attempts.push(clone(attempt));
+  const storedAttempt = canonicalizeAtlasJsAttemptAssistance(data, activityId, attempt);
+  data.attempts.push(storedAttempt);
   const dropped = pruneAtlasJsHistory(data, activityId);
   const keptRevision = data.revisions[activityId]?.find((r) => r.id === revision.id) ?? null;
-  return { attempt: clone(attempt), revision: keptRevision ? { ...keptRevision } : null, ...dropped };
+  return { attempt: clone(storedAttempt), revision: keptRevision ? { ...keptRevision } : null, ...dropped };
 }
 
 export function appendAtlasJsAssistanceEvent(data, event) {

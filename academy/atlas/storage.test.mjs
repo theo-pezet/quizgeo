@@ -886,8 +886,11 @@ test("JSPERSIST storage: v1 saved document migrates to v2 non-destructively and 
   assert.equal(reopened.jsPreferences().lastActivityId, "atlas.js-variables-types");
   assert.equal(reopened.confirmedSnapshot().attempts[0].id, "html-attempt-1");
   assert.equal(reopened.confirmedSnapshot().javascript.attempts[0].id, "js-attempt-1");
-  assert.deepEqual(creditedSkills(reopened.doc), { "web.html-structure.apply": { independent: false, withHelp: true, attempts: 1 } });
-  assert.equal(atlasEvidence(reopened.doc).totals.attempts, 1, "JavaScript stored attempts stay outside the HTML/CSS passport projection");
+  assert.deepEqual(creditedSkills(reopened.doc), {
+    "web.html-structure.apply": { independent: false, withHelp: true, attempts: 1 },
+    "web.js-variables-types.apply": { independent: false, withHelp: true, attempts: 1 },
+  });
+  assert.equal(atlasEvidence(reopened.doc).totals.attempts, 2, "confirmed HTML/CSS and durable @3 JavaScript attempts are both projected");
   reopened.close();
 });
 

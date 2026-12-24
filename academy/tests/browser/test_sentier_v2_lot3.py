@@ -436,7 +436,7 @@ def test_lot3_atlas_html_css_and_js_layout_states_and_responsive(lot3_browser, l
         wait_until(page, "document.getElementById('atlasStaleResult') !== null")
         assert page.locator("#atlasFeedbackPanel").get_attribute("data-outcome") == "stale"
         assert "Edited since the last check" in page.inner_text("#atlasStaleResult")
-        # JS experimental workspace: distinct banner/header, controls and no durable JS proof.
+        # JS experimental workspace: distinct banner/header and controls; only confirmed saved @3 attempts can feed local passport evidence.
         act(page, "atlas-home")
         wait_until(page, "!!document.querySelector('[data-action=\"atlas-js-open\"]')")
         act(page, "atlas-js-open")

@@ -423,8 +423,8 @@ test("pilot definitions document three experimental exercises and expected value
   assert.equal(ATLAS_JS_EVALUATION_REFERENTIAL, "atlas-js-evaluation-pilot@1");
   assert.equal(ATLAS_JS_PILOTS.length, 3);
   assert.deepEqual(pilotDisplayList().map((p) => p.id), ["pilot-revenue", "pilot-cart-total", "pilot-dom-counter"]);
-  assert.equal(ATLAS_SKILLS && Object.keys(ATLAS_SKILLS).length, 12, "no durable JavaScript skill is added");
-  assert.equal(ATLAS_WORK_ITEMS.length, 14, "no durable curriculum activity is added");
+  assert.equal(ATLAS_SKILLS && Object.keys(ATLAS_SKILLS).length, 18, "six durable JavaScript skills are integrated into the ATLAS skill registry");
+  assert.equal(ATLAS_WORK_ITEMS.length, 14, "the HTML/CSS content registry is unchanged");
   assert.ok(!Object.keys(ATLAS_EVALUATION_REFERENTIALS).some((id) => /javascript|\bjs\b/i.test(id)));
 
   const revenue = getAtlasJsPilot("pilot-revenue");

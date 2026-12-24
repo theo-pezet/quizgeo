@@ -1,0 +1,574 @@
+{
+  "format": "skilltrail.atlas.backup",
+  "version": 2,
+  "exportedAt": "2026-12-22T10:05:00.000Z",
+  "data": {
+    "schema": "skilltrail.atlas",
+    "version": 2,
+    "attempts": [],
+    "helpEvents": [],
+    "drafts": {},
+    "revisions": {},
+    "javascript": {
+      "schema": "skilltrail.atlas.javascript",
+      "version": 1,
+      "drafts": {
+        "atlas.js-order-engine": {
+          "code": "function calculateSubtotal(items) {\n  let subtotal = 0;\n  for (const item of items) {\n    subtotal = subtotal + item.price * item.quantity;\n  }\n  return subtotal;\n}\n\nfunction discountRate(customer, subtotal) {\n  if (customer.member === true) {\n    if (subtotal >= 150) {\n      return 0.15;\n    }\n    return 0.10;\n  }\n  if (subtotal >= 200) {\n    return 0.05;\n  }\n  return 0;\n}\n\nfunction shippingCost(subtotal, customer) {\n  if (subtotal === 0) {\n    return 0;\n  }\n  if (customer.member === true) {\n    return 0;\n  }\n  if (subtotal >= 75) {\n    return 0;\n  }\n  return 9.9;\n}\n\nfunction calculateOrder(order) {\n  const subtotal = calculateSubtotal(order.items);\n  const rate = discountRate(order.customer, subtotal);\n  const discount = subtotal * rate;\n  const shipping = shippingCost(subtotal, order.customer);\n  return Math.round((subtotal - discount + shipping) * 100) / 100;\n}\n\nfunction validateOrder(order) {\n  if (order === null || typeof order !== \"object\" || Array.isArray(order)) {\n    return false;\n  }\n  if (!Array.isArray(order.items)) {\n    return false;\n  }\n  if (order.customer === null || typeof order.customer !== \"object\" || Array.isArray(order.customer)) {\n    return false;\n  }\n  if (typeof order.customer.member !== \"boolean\") {\n    return false;\n  }\n  for (const item of order.items) {\n    if (item === null || typeof item !== \"object\" || Array.isArray(item)) {\n      return false;\n    }\n    if (typeof item.price !== \"number\" || !isFinite(item.price) || item.price < 0) {\n      return false;\n    }\n    if (typeof item.quantity !== \"number\" || !isFinite(item.quantity) || item.quantity <= 0) {\n      return false;\n    }\n    if (Math.floor(item.quantity) !== item.quantity) {\n      return false;\n    }\n  }\n  return true;\n}\n",
+          "updatedAt": "2026-12-22T10:00:01.000Z"
+        }
+      },
+      "revisions": {
+        "atlas.js-order-engine": [
+          {
+            "id": "qa7-check-order-engine-v2",
+            "at": "2026-12-22T10:00:01.000Z",
+            "kind": "check",
+            "code": "function calculateSubtotal(items) {\n  let subtotal = 0;\n  for (const item of items) {\n    subtotal = subtotal + item.price * item.quantity;\n  }\n  return subtotal;\n}\n\nfunction discountRate(customer, subtotal) {\n  if (customer.member === true) {\n    if (subtotal >= 150) {\n      return 0.15;\n    }\n    return 0.10;\n  }\n  if (subtotal >= 200) {\n    return 0.05;\n  }\n  return 0;\n}\n\nfunction shippingCost(subtotal, customer) {\n  if (subtotal === 0) {\n    return 0;\n  }\n  if (customer.member === true) {\n    return 0;\n  }\n  if (subtotal >= 75) {\n    return 0;\n  }\n  return 9.9;\n}\n\nfunction calculateOrder(order) {\n  const subtotal = calculateSubtotal(order.items);\n  const rate = discountRate(order.customer, subtotal);\n  const discount = subtotal * rate;\n  const shipping = shippingCost(subtotal, order.customer);\n  return Math.round((subtotal - discount + shipping) * 100) / 100;\n}\n\nfunction validateOrder(order) {\n  if (order === null || typeof order !== \"object\" || Array.isArray(order)) {\n    return false;\n  }\n  if (!Array.isArray(order.items)) {\n    return false;\n  }\n  if (order.customer === null || typeof order.customer !== \"object\" || Array.isArray(order.customer)) {\n    return false;\n  }\n  if (typeof order.customer.member !== \"boolean\") {\n    return false;\n  }\n  for (const item of order.items) {\n    if (item === null || typeof item !== \"object\" || Array.isArray(item)) {\n      return false;\n    }\n    if (typeof item.price !== \"number\" || !isFinite(item.price) || item.price < 0) {\n      return false;\n    }\n    if (typeof item.quantity !== \"number\" || !isFinite(item.quantity) || item.quantity <= 0) {\n      return false;\n    }\n    if (Math.floor(item.quantity) !== item.quantity) {\n      return false;\n    }\n  }\n  return true;\n}\n"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "id": "qa7-attempt-order-engine-v2",
+          "activityId": "atlas.js-order-engine",
+          "version": 2,
+          "evaluationRef": "atlas:atlas.js-order-engine@2",
+          "contract": "atlas-js-curriculum@1",
+          "moduleVersion": "atlas-js-module2@2",
+          "policy": "atlas-js-module2-experimental@2",
+          "at": "2026-12-22T10:00:01.000Z",
+          "seed": 20261220,
+          "codeRevisionId": "qa7-check-order-engine-v2",
+          "status": "passed",
+          "outcome": "independent",
+          "assistance": "independent",
+          "hintsUsed": 0,
+          "solutionConsulted": false,
+          "solutionConsultations": 0,
+          "assistanceEventIds": [],
+          "passedCount": 37,
+          "failedCount": 0,
+          "notEvaluatedCount": 0,
+          "total": 37,
+          "fixedScenarioCount": 32,
+          "generatedScenarioCount": 5,
+          "reasonCode": null,
+          "gates": {
+            "sync-subset": "passed",
+            "observations-valid": "passed"
+          },
+          "checks": [
+            {
+              "id": "sync-subset",
+              "kind": "gate",
+              "status": "passed"
+            },
+            {
+              "id": "observations-valid",
+              "kind": "gate",
+              "status": "passed"
+            },
+            {
+              "id": "project-subtotal",
+              "kind": "check",
+              "status": "passed"
+            },
+            {
+              "id": "project-discount-rate",
+              "kind": "check",
+              "status": "passed"
+            },
+            {
+              "id": "project-shipping-cost",
+              "kind": "check",
+              "status": "passed"
+            },
+            {
+              "id": "project-order-total",
+              "kind": "check",
+              "status": "passed"
+            },
+            {
+              "id": "project-order-validation",
+              "kind": "check",
+              "status": "passed"
+            }
+          ],
+          "skills": [
+            {
+              "id": "web.js-variables-types.apply",
+              "status": "demonstrated"
+            },
+            {
+              "id": "web.js-operators-metrics.apply",
+              "status": "demonstrated"
+            },
+            {
+              "id": "web.js-conditions.apply",
+              "status": "demonstrated"
+            },
+            {
+              "id": "web.js-functions.apply",
+              "status": "demonstrated"
+            },
+            {
+              "id": "web.js-arrays-objects.apply",
+              "status": "demonstrated"
+            }
+          ],
+          "results": [
+            {
+              "scenarioId": "subtotal-empty",
+              "label": "Project subtotal: empty items array",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0",
+              "observedDisplay": "0",
+              "explanation": "Expected 0, obtained 0.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-subtotal"
+            },
+            {
+              "scenarioId": "subtotal-two-items",
+              "label": "Project subtotal: two product objects",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "205",
+              "observedDisplay": "205",
+              "explanation": "Expected 205, obtained 205.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-subtotal"
+            },
+            {
+              "scenarioId": "discount-regular-small",
+              "label": "Project discount: non-member below 200",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0",
+              "observedDisplay": "0",
+              "explanation": "Expected 0, obtained 0.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-discount-rate"
+            },
+            {
+              "scenarioId": "discount-member-small",
+              "label": "Project discount: member below 150",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0.1",
+              "observedDisplay": "0.1",
+              "explanation": "Expected 0.1, obtained 0.1.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-discount-rate"
+            },
+            {
+              "scenarioId": "discount-nonmember-large",
+              "label": "Project discount: non-member at 200",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0.05",
+              "observedDisplay": "0.05",
+              "explanation": "Expected 0.05, obtained 0.05.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-discount-rate"
+            },
+            {
+              "scenarioId": "discount-member-large",
+              "label": "Project discount: member at 150",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0.15",
+              "observedDisplay": "0.15",
+              "explanation": "Expected 0.15, obtained 0.15.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-discount-rate"
+            },
+            {
+              "scenarioId": "shipping-empty",
+              "label": "Project shipping: empty order",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0",
+              "observedDisplay": "0",
+              "explanation": "Expected 0, obtained 0.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-shipping-cost"
+            },
+            {
+              "scenarioId": "shipping-nonmember-paid",
+              "label": "Project shipping: non-member below 75",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "9.9",
+              "observedDisplay": "9.9",
+              "explanation": "Expected 9.9, obtained 9.9.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-shipping-cost"
+            },
+            {
+              "scenarioId": "shipping-nonmember-free",
+              "label": "Project shipping: non-member at 75",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0",
+              "observedDisplay": "0",
+              "explanation": "Expected 0, obtained 0.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-shipping-cost"
+            },
+            {
+              "scenarioId": "shipping-member-free",
+              "label": "Project shipping: member below 75",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0",
+              "observedDisplay": "0",
+              "explanation": "Expected 0, obtained 0.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-shipping-cost"
+            },
+            {
+              "scenarioId": "order-regular",
+              "label": "Project order total: non-member above 75 with free shipping and no discount",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "83",
+              "observedDisplay": "83",
+              "explanation": "Expected 83, obtained 83.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-total"
+            },
+            {
+              "scenarioId": "order-member",
+              "label": "Project order total: member with large-order discount and free shipping",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "153",
+              "observedDisplay": "153",
+              "explanation": "Expected 153, obtained 153.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-total"
+            },
+            {
+              "scenarioId": "order-small-nonmember",
+              "label": "Project order total: non-member below 75 with paid shipping and a decimal subtotal",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "49.88",
+              "observedDisplay": "49.88",
+              "explanation": "Expected 49.88, obtained 49.88.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-total"
+            },
+            {
+              "scenarioId": "order-large-nonmember",
+              "label": "Project order total: non-member at 200 with 5% discount and free shipping",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "209",
+              "observedDisplay": "209",
+              "explanation": "Expected 209, obtained 209.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-total"
+            },
+            {
+              "scenarioId": "validation-valid",
+              "label": "Project validation: valid non-empty order",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "true",
+              "observedDisplay": "true",
+              "explanation": "Expected true, obtained true.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-empty-cart",
+              "label": "Project validation: empty items array is valid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "true",
+              "observedDisplay": "true",
+              "explanation": "Expected true, obtained true.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-valid-zero-price",
+              "label": "Project validation: valid order with zero price and a non-member customer",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "true",
+              "observedDisplay": "true",
+              "explanation": "Expected true, obtained true.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-null-order",
+              "label": "Project validation: null order is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-missing-customer",
+              "label": "Project validation: missing customer is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-null-customer",
+              "label": "Project validation: null customer is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-member-missing",
+              "label": "Project validation: missing member property is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-member-wrong-type",
+              "label": "Project validation: non-boolean member property is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-items-missing",
+              "label": "Project validation: missing items property is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-items-wrong-type",
+              "label": "Project validation: non-array items object is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-zero-quantity",
+              "label": "Project validation: quantity 0 is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-negative-quantity",
+              "label": "Project validation: negative quantity is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-fractional-quantity",
+              "label": "Project validation: fractional quantity is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-non-numeric-quantity",
+              "label": "Project validation: non-numeric quantity is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-negative-price",
+              "label": "Project validation: negative price is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-non-numeric-price",
+              "label": "Project validation: non-numeric price is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-null-item",
+              "label": "Project validation: null item is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "validation-non-object-item",
+              "label": "Project validation: non-object item is invalid",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": false,
+              "checkId": "project-order-validation"
+            },
+            {
+              "scenarioId": "generated-1",
+              "label": "Generated 1: project subtotal with 5 products",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "373",
+              "observedDisplay": "373",
+              "explanation": "Expected 373, obtained 373.",
+              "technical": "",
+              "generated": true,
+              "checkId": "project-subtotal"
+            },
+            {
+              "scenarioId": "generated-2",
+              "label": "Generated 2: project discount for member with subtotal 233",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0.15",
+              "observedDisplay": "0.15",
+              "explanation": "Expected 0.15, obtained 0.15.",
+              "technical": "",
+              "generated": true,
+              "checkId": "project-discount-rate"
+            },
+            {
+              "scenarioId": "generated-3",
+              "label": "Generated 3: project shipping for member with subtotal 100",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "0",
+              "observedDisplay": "0",
+              "explanation": "Expected 0, obtained 0.",
+              "technical": "",
+              "generated": true,
+              "checkId": "project-shipping-cost"
+            },
+            {
+              "scenarioId": "generated-4",
+              "label": "Generated 4: full order total for 2 products and a member",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "78.3",
+              "observedDisplay": "78.3",
+              "explanation": "Expected 78.3, obtained 78.3.",
+              "technical": "",
+              "generated": true,
+              "checkId": "project-order-total"
+            },
+            {
+              "scenarioId": "generated-5",
+              "label": "Generated 5: invalid order (negative price)",
+              "status": "passed",
+              "reasonCode": null,
+              "expectedDisplay": "false",
+              "observedDisplay": "false",
+              "explanation": "Expected false, obtained false.",
+              "technical": "",
+              "generated": true,
+              "checkId": "project-order-validation"
+            }
+          ]
+        }
+      ],
+      "assistanceEvents": [],
+      "preferences": {
+        "lastActivityId": null
+      }
+    }
+  }
+}

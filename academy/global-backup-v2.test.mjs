@@ -20,6 +20,7 @@ import {
   atlasEvidence,
 } from "./atlas/contract.mjs";
 import {
+  validateAtlasJsData,
   createStoredAtlasJsAssistanceEvent,
   createAtlasJsAttemptFromSummary,
   applyAtlasJsCheck,
@@ -57,6 +58,7 @@ import {
 
 const FINANCE_FIXTURE = JSON.parse(readFileSync(new URL("./tests/fixtures/recovery/finance-state-v3.json", import.meta.url), "utf8"));
 const PYTHON_FIXTURE = JSON.parse(readFileSync(new URL("./tests/fixtures/recovery/python-workspace-v2.json", import.meta.url), "utf8"));
+const QA7_NATIVE_BACKUP = JSON.parse(readFileSync(new URL("./tests/fixtures/atlas-js/qa7-native-backup-v2.json", import.meta.url), "utf8"));
 const AT = "2026-12-19T10:00:00.000Z";
 const T0 = "2026-12-19T09:00:00.000Z";
 const T1 = "2026-12-19T09:30:00.000Z";
@@ -207,6 +209,71 @@ test("GLOBALV2 parser: versions, sections, adapter availability and invalid file
     /ATLAS adapter is not available in this normal mode/i,
   );
   assert.equal(parseGlobalBackup(text, { availableSections: ["finance", "python", "atlas", "preferences"] }).version, 2);
+});
+
+test("REVIEW01 JSP-PASS-001: global v2 accepts authentic QA7 @2 ATLAS backup and refuses mutated history before any write", () => {
+  const env = buildGlobalBackup({
+    version: 2,
+    finance: nativeFinance(),
+    python: nativePython(),
+    atlas: QA7_NATIVE_BACKUP,
+    preferences: { theme: "dark", pythonEditor: "codemirror" },
+    exportedAt: AT,
+  });
+  const text = serializeGlobalBackup(env);
+  assert.ok(text.includes("atlas:atlas.js-order-engine@2"));
+  const parsed = parseGlobalBackup(text);
+  assert.equal(parsed.atlas.sourceVersion, 2);
+  assert.deepEqual(parsed.atlas.backup.data.javascript, QA7_NATIVE_BACKUP.data.javascript);
+  assert.equal(parsed.atlas.counts.javascript.attempts, 1);
+  assert.equal(parsed.atlas.counts.javascript.revisions, 1);
+  assert.equal(parsed.atlas.counts.javascript.drafts, 1);
+  const current = {
+    financeState: emptyFinanceState(),
+    pythonData: emptyPythonData(),
+    atlasState: createAtlasState(),
+    preferenceRaw: { theme: null, pythonEditor: null },
+  };
+  const preview = previewGlobalImport(parsed, current);
+  assert.equal(preview.atlas.javascript.attempts.added, 1);
+  assert.equal(preview.atlas.javascript.revisions.added, 1);
+  assert.equal(preview.atlas.javascript.drafts.added, 1);
+  assert.equal(preview.atlas.javascript.added, 3);
+  const first = mergeAtlasBackup(createAtlasState(), parsed.atlas.backup);
+  assert.equal(first.state.javascript.attempts.length, 1);
+  assert.equal(first.state.javascript.attempts[0].version, 2);
+  assert.equal(first.state.javascript.attempts[0].evaluationRef, "atlas:atlas.js-order-engine@2");
+  assert.equal(validateAtlasJsData(first.state.javascript), true);
+  assert.deepEqual(creditedSkills(first.state), {});
+  const evidence = atlasEvidence(first.state);
+  assert.equal(evidence.totals.experimental, 1);
+  assert.equal(evidence.totals.skillsCredited, 0);
+  const second = mergeAtlasBackup(first.state, parsed.atlas.backup);
+  assert.equal(second.report.totals.added, 0);
+  assert.deepEqual(second.state, first.state, "authentic QA7 global double import is idempotent");
+
+  const mutations = [
+    ["scenario identifier", (payload) => { payload.sections.atlas.data.javascript.attempts[0].results[0].scenarioId = "invented-scenario-not-in-qa7"; }],
+    ["expected result", (payload) => { payload.sections.atlas.data.javascript.attempts[0].results[0].expectedDisplay = "9999"; }],
+    ["scenario order", (payload) => {
+      const results = payload.sections.atlas.data.javascript.attempts[0].results;
+      [results[0], results[1]] = [results[1], results[0]];
+    }],
+    ["scenario check mapping", (payload) => { payload.sections.atlas.data.javascript.attempts[0].results[0].checkId = "project-discount-rate"; }],
+  ];
+  for (const [label, mutate] of mutations) {
+    const mutated = structuredClone(env);
+    mutate(mutated);
+    assert.throws(() => parseGlobalBackup(serializeGlobalBackup(mutated)), /Invalid ATLAS section/, label);
+  }
+
+  // The same invalid ATLAS section inside a global envelope is refused by the
+  // native merge path with the precise scenario error before any write.
+  for (const [label, mutate] of mutations) {
+    const mutatedNative = structuredClone(QA7_NATIVE_BACKUP);
+    mutate({ sections: { atlas: { data: mutatedNative.data } } });
+    assert.throws(() => mergeAtlasBackup(createAtlasState(), mutatedNative), /does not match/i, label);
+  }
 });
 
 test("GLOBALV2 preview/merge: additions, idempotent double import and conflicts kept in every laboratory", () => {
@@ -480,7 +547,7 @@ test("GLOBALV2 preferences and Python v1 native compatibility", () => {
   assert.equal(failing.getItem(PREFERENCES.theme.storageKey), null);
 });
 
-test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through parse, preview and idempotent merge without passport credit", () => {
+test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through parse, preview and idempotent merge with local durable credit", () => {
   const itemId = "atlas.js-variables-types";
   const item = getAtlasJsCurriculumItem(itemId);
   const plan = getAtlasJsCurriculumPlan(itemId);
@@ -551,17 +618,20 @@ test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through p
   assert.deepEqual(merged.state.javascript, state.javascript);
   assert.equal(merged.report.javascript.attempts.added, 1);
   const credited = creditedSkills(merged.state);
-  assert.deepEqual(Object.keys(credited), ["web.html-structure.apply"], "only the HTML/CSS attempt projects skills");
+  assert.deepEqual(Object.keys(credited).sort(), ["web.html-structure.apply", "web.js-variables-types.apply"], "both confirmed HTML/CSS and durable @3 JavaScript attempts project skills");
   assert.equal(credited["web.html-structure.apply"].withHelp, true);
-  assert.equal(Object.keys(credited).some((skill) => skill.startsWith("web.js-")), false, "JavaScript attempts never credit HTML/CSS or JavaScript skills");
+  assert.equal(credited["web.js-variables-types.apply"].withHelp, true);
+  assert.equal(credited["web.js-variables-types.apply"].independent, false, "assistance history prevents independent JavaScript credit");
   const evidence = atlasEvidence(merged.state);
-  assert.equal(evidence.totals.attempts, 1, "the JavaScript attempt stays outside the durable passport evidence projection");
-  assert.equal(evidence.attempts.some((attempt) => attempt.attemptId === "atlas-js-attempt-global-1"), false);
+  assert.equal(evidence.totals.attempts, 2, "the confirmed JavaScript attempt is projected with the HTML/CSS attempt");
+  assert.equal(evidence.attempts.some((attempt) => attempt.id === "atlas-js-attempt-global-1" && attempt.source === "javascript"), true);
+  assert.equal(evidence.skills["web.js-variables-types.apply"].status, "with-help");
   assert.equal(merged.state.javascript.attempts[0].outcome, "with-help");
   const second = mergeAtlasBackup(merged.state, parsed.atlas.backup);
   assert.equal(second.report.totals.added, 0);
   assert.equal(second.report.javascript.totals.duplicates, 4);
   assert.deepEqual(second.state, merged.state, "global v2 JavaScript re-import is idempotent");
+  assert.deepEqual(creditedSkills(second.state), credited, "double import does not double credit");
 
   // A global v2 envelope containing an incoherent JavaScript attempt is refused
   // by validation before any preview/write.

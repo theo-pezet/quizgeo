@@ -72,9 +72,12 @@ test("ATLAS content: two modules, 12 progressive activities, two projects, valid
   const module1Skills = ATLAS_ACTIVITIES.filter((a) => a.moduleId === ATLAS_MODULE_1.id).map((a) => a.skill);
   assert.equal(new Set(module0Skills).size, 6);
   assert.equal(new Set(module1Skills).size, 6);
-  assert.deepEqual([...new Set([...module0Skills, ...module1Skills])].sort(), Object.keys(ATLAS_SKILLS).sort());
+  const htmlCssSkills = Object.keys(ATLAS_SKILLS).filter((skill) => !skill.startsWith("web.js-"));
+  assert.equal(htmlCssSkills.length, 12);
+  assert.deepEqual([...new Set([...module0Skills, ...module1Skills])].sort(), htmlCssSkills.sort());
+  assert.equal(Object.keys(ATLAS_SKILLS).filter((skill) => skill.startsWith("web.js-")).length, 6);
   assert.deepEqual([...ATLAS_PROJECT.skills].sort(), [...module0Skills].sort());
-  assert.deepEqual([...ATLAS_PROJECTS[1].skills].sort(), Object.keys(ATLAS_SKILLS).sort());
+  assert.deepEqual([...ATLAS_PROJECTS[1].skills].sort(), htmlCssSkills.sort());
 });
 
 test("deterministic evaluation: every starter fails, every solution passes, results are stable", () => {

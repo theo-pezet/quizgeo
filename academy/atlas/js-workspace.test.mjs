@@ -173,11 +173,11 @@ test("JS workspace friendly diagnostics cover contract errors and no new skill/r
   assert.match(friendlyJsError({ name: "UnhandledRejectionError", message: "Unhandled promise rejection" }), /Promise\/async are experimental/);
   assert.match(friendlyJsError({ name: "TimeoutError", message: "Execution exceeded" }), /1000 ms execution limit/);
   assert.match(technicalJsError({ name: "TypeError", message: "bad", line: 2, column: 3 }), /TypeError: bad \(line 2, column 3\)/);
-  // No new curriculum/skills/referentials: the JS workspace is an integration
-  // experiment only, not a credited JavaScript module.
-  assert.equal(Object.keys(ATLAS_SKILLS).length, 12);
+  // Six JavaScript skills are now registered for the local durable passport,
+  // while HTML/CSS work items and frozen contract referentials stay separate.
+  assert.equal(Object.keys(ATLAS_SKILLS).length, 18);
   assert.equal(ATLAS_WORK_ITEMS.length, 14);
-  assert.ok(!Object.keys(ATLAS_SKILLS).some((id) => /javascript|\bjs\b/i.test(id)));
+  assert.equal(Object.keys(ATLAS_SKILLS).filter((id) => /^web\.js-/.test(id)).length, 6);
   assert.ok(!Object.keys(ATLAS_EVALUATION_REFERENTIALS).some((id) => /javascript|\bjs\b/i.test(id)));
   const demoSource = readFileSync(new URL("./js-demo.mjs", import.meta.url), "utf8");
   assert.ok(!/\b(?:Promise|async|await)\b/.test(ATLAS_JS_DEMO_SCRIPT), "demo script stays synchronous");

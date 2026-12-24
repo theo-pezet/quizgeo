@@ -909,6 +909,15 @@ export function createAtlasUI(ctx) {
     persistence: jsPersistence,
   });
 
+  // Once the Runner configuration settles, refresh the persisted-work notice
+  // in place if it is visible so an unavailable workspace is never offered as
+  // a live resume link (and a newly ready workspace is offered honestly).
+  jsWorkspace.whenConfigSettled?.().then(() => {
+    if (typeof document === "undefined") return;
+    const notice = document.getElementById("atlasJsPersistenceNotice");
+    if (notice) notice.outerHTML = jsPersistedSummaryHtml();
+  });
+
   function latestAttempt(id) {
     const list = store?.doc.attempts ?? [];
     for (let i = list.length - 1; i >= 0; i--) if (list[i].activityId === id) return list[i];
@@ -983,7 +992,16 @@ export function createAtlasUI(ctx) {
     const attempts = Array.isArray(js.attempts) ? js.attempts.length : 0;
     const assistance = Array.isArray(js.assistanceEvents) ? js.assistanceEvents.length : 0;
     if (!drafts && !revisions && !attempts && !assistance) return "";
-    return `<div class="notice" id="atlasJsPersistenceNotice" role="status"><strong>Saved JavaScript Module 2 work on this device:</strong> ${drafts} draft${drafts === 1 ? "" : "s"}, ${revisions} code revision${revisions === 1 ? "" : "s"}, ${attempts} evaluated attempt${attempts === 1 ? "" : "s"} and ${assistance} assistance event${assistance === 1 ? "" : "s"}. It is kept in the same ATLAS IndexedDB document, preserved even when the JavaScript editor is disabled, and included in native ATLAS v2 and global version 2 backups. ${jsRequested ? "Open the experimental JavaScript workspace to continue." : "Open <code>?atlas=1&amp;atlas-js=1</code> on loopback to open the JavaScript editor again."} Saved JavaScript attempts never credit skills in the durable passport.</div>`;
+    const availability = jsWorkspace?.availability?.() ?? { requested: false, ready: false, status: "disabled", reason: "" };
+    const reloadTarget = "return to a loopback <code>?atlas=1&amp;atlas-js=1</code> page with a valid local Runner configuration to open the editor again.";
+    const reopenText = availability.ready
+      ? "Open the experimental JavaScript workspace to continue."
+      : availability.requested
+        ? availability.status === "loading"
+          ? `Checking the local JavaScript Runner configuration before the experimental JavaScript workspace can open; if it remains unavailable, ${reloadTarget}`
+          : `The experimental JavaScript workspace is not available in this tab${availability.reason ? ` (${esc(availability.reason)})` : ""}; ${reloadTarget}`
+        : "Open <code>?atlas=1&amp;atlas-js=1</code> on loopback to open the JavaScript editor again.";
+    return `<div class="notice" id="atlasJsPersistenceNotice" role="status"><strong>Saved JavaScript Module 2 work on this device:</strong> ${drafts} draft${drafts === 1 ? "" : "s"}, ${revisions} code revision${revisions === 1 ? "" : "s"}, ${attempts} evaluated attempt${attempts === 1 ? "" : "s"} and ${assistance} assistance event${assistance === 1 ? "" : "s"}. It is kept in the same ATLAS IndexedDB document, preserved even when the JavaScript editor is disabled, and included in native ATLAS v2 and global version 2 backups. ${reopenText} Confirmed @3 Module 2 attempts appear as local practice evidence in the Skill passport; experimental @1/@2 history is never credited and stays local practice data, not a certificate.</div>`;
   }
 
   function renderHome() {
@@ -1641,39 +1659,48 @@ export function createAtlasUI(ctx) {
       })
       .join("");
     const projectIds = new Set(ATLAS_PROJECTS.map((project) => project.id));
-    const projectAttempts = evidence.attempts.filter((attempt) => projectIds.has(attempt.activityId)).reverse();
+    const jsOrderProject = getAtlasJsCurriculumItem("atlas.js-order-engine");
+    if (jsOrderProject) projectIds.add(jsOrderProject.id);
+    const projectAttempts = evidence.attempts.filter((attempt) => projectIds.has(attempt.activityId) && !attempt.experimental).reverse();
     const projectHtml = projectAttempts.length
       ? `<div class="tablewrap"><table class="table" id="atlasPassportProjectsTable"><thead><tr><th scope="col">Date</th><th scope="col">Project</th><th scope="col">Result</th><th scope="col">Checks</th><th scope="col">Skills demonstrated</th></tr></thead><tbody>${projectAttempts
           .map((attempt) => {
             const credited = attempt.creditedSkills;
-            const project = ATLAS_PROJECTS.find((entry) => entry.id === attempt.activityId);
+            const project = ATLAS_PROJECTS.find((entry) => entry.id === attempt.activityId)
+              ?? (attempt.activityId === jsOrderProject?.id ? { id: jsOrderProject.id, title: jsOrderProject.title, skills: jsOrderProject.skills } : null);
             const notYet = (project?.skills ?? attempt.creditedSkills).filter((skill) => !credited.includes(skill));
             const skillsCell = credited.length
               ? credited.map((skill) => `<code>${esc(skill)}</code>`).join(", ") + (notYet.length ? `<br><span class="tiny muted">Not yet: ${notYet.map((skill) => `<code>${esc(skill)}</code>`).join(", ")}</span>` : "")
               : "No skill credited";
-            return `<tr data-atlas-project-attempt="${esc(attempt.id)}"><td>${esc(attempt.at.slice(0, 10))}</td><td>${esc(project?.title ?? attempt.activityId)}</td><td>${esc(attempt.outcomeLabel)}</td><td>${attempt.passedChecks} / ${attempt.totalChecks}</td><td class="tiny">${skillsCell}</td></tr>`;
+            return `<tr data-atlas-project-attempt="${esc(attempt.id)}"${attempt.source === "javascript" ? ' data-atlas-project-source="javascript"' : ""}><td>${esc(attempt.at.slice(0, 10))}</td><td>${esc(project?.title ?? attempt.activityId)}</td><td>${esc(attempt.outcomeLabel)}</td><td>${attempt.passedChecks} / ${attempt.totalChecks}${attempt.source === "javascript" ? " tests" : ""}</td><td class="tiny">${skillsCell}</td></tr>`;
           })
           .join("")}</tbody></table></div>`
       : '<p class="muted tiny" id="atlasPassportNoProject">No project attempt recorded yet.</p>';
+    const experimentalRows = evidence.experimental ?? [];
+    const experimentalSummary = experimentalRows.length
+      ? `<div class="notice" id="atlasPassportExperimentalHistory" role="status"><strong>Experimental JavaScript history — not credited.</strong> ${experimentalRows.length} saved attempt${experimentalRows.length === 1 ? "" : "s"} under frozen experimental referentials @1/@2 remain in history and never credit durable JavaScript skills retroactively: ${experimentalRows.map((attempt) => `<code>${esc(attempt.evaluationRef)}</code> (${esc(attempt.at.slice(0, 10))})`).join(", ")}.</div>`
+      : '<p class="tiny muted" id="atlasPassportExperimentalHistory">Experimental JavaScript history (referentials @1/@2): no saved attempts. Such history is never credited.</p>';
     const historyRows = evidence.attempts
       .slice()
       .reverse()
       .map((attempt) => {
-        const work = atlasWorkItem(attempt.activityId);
+        const work = atlasWorkItem(attempt.activityId) ?? getAtlasJsCurriculumItem(attempt.activityId);
         const title = work ? work.title : attempt.activityId;
         const kind = work ? (work.kind === "project" ? "PROJECT" : "ACTIVITY") : "UNKNOWN REFERENCE";
         const creditsText = attempt.known
-          ? attempt.creditedSkills.length
-            ? "Skills credited: " + attempt.creditedSkills.map((skill) => `<code>${esc(skill)}</code>`).join(", ")
-            : "No skill credited"
+          ? attempt.experimental
+            ? "Experimental referential — preserved in history, not credited."
+            : attempt.creditedSkills.length
+              ? "Skills credited: " + attempt.creditedSkills.map((skill) => `<code>${esc(skill)}</code>`).join(", ")
+              : "No skill credited"
           : "Historical evaluation reference not recognised: preserved, not credited.";
-        return `<li data-atlas-attempt="${esc(attempt.id)}" data-atlas-known="${attempt.known ? "true" : "false"}"><strong>${esc(attempt.at.slice(0, 10))}</strong> · ${esc(title)} (${esc(kind)}) · <strong>${esc(attempt.outcomeLabel)}</strong> · ${attempt.passedChecks} / ${attempt.totalChecks} checks · ${attempt.helpCount} hint${attempt.helpCount === 1 ? "" : "s"} · <code>${esc(attempt.evaluationRef)}</code><br><span class="tiny muted">${creditsText}</span></li>`;
+        return `<li data-atlas-attempt="${esc(attempt.id)}" data-atlas-known="${attempt.known ? "true" : "false"}"${attempt.source === "javascript" ? ` data-atlas-attempt-source="javascript"${attempt.durable ? ' data-atlas-durable-credit="true"' : ' data-atlas-experimental-credit="false"'}` : ""}><strong>${esc(attempt.at.slice(0, 10))}</strong> — ${esc(title)} (${esc(kind)}) — <strong>${esc(attempt.outcomeLabel)}</strong> — ${attempt.passedChecks} / ${attempt.totalChecks} ${attempt.source === "javascript" ? "tests" : "checks"} — ${attempt.helpCount} hint${attempt.helpCount === 1 ? "" : "s"} — <code>${esc(attempt.evaluationRef)}</code><br><span class="tiny muted">${creditsText}</span></li>`;
       })
       .join("");
     const historyHtml = evidence.attempts.length
       ? `<ol class="tiny" id="atlasPassportHistory">${historyRows}</ol>`
       : '<p class="muted tiny" id="atlasPassportNoHistory">No ATLAS attempt recorded yet.</p>';
-    return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny">ATLAS evidence is stored on this device in its dedicated IndexedDB database and shown here when ATLAS is enabled. A skill is credited only after a recorded deterministic check: the integrity gates and every check mapped to that skill in its frozen referential must pass. A partially successful project credits only the skills actually demonstrated, never all skills automatically. Drafts, previews and plain runs are not evidence. Local records are practice facts, not a certificate or tamper-proof proof.</p>${storageNotice}${unresolvedNotice}<div class="tablewrap"><table class="table" id="atlasPassportSkills"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">On your own</th><th scope="col">With guidance</th><th scope="col">Not yet complete</th><th scope="col">Retention</th></tr></thead><tbody>${skillRows}</tbody></table></div><p class="tiny muted" id="atlasPassportRetention"><strong>${esc(evidence.retention.label)}.</strong> ${esc(evidence.retention.reason)}</p><p class="tiny muted" id="atlasPassportPolicy">Policy reference: <code>${esc(evidence.policyId)}</code>. ${esc(ATLAS_EVIDENCE_POLICY.executionRule)}</p><h3>Professional project results</h3><div id="atlasPassportProjects">${projectHtml}</div><h3>Attempt history</h3>${historyHtml}<p class="muted tiny">ATLAS is included in the complete global version 2 backup (Finance, Python, ATLAS and preferences); it is not part of the version 1 compatibility export. ${btn("Open the ATLAS module", "atlas-home")}</p></div>`;
+    return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny">ATLAS evidence is stored on this device in its dedicated IndexedDB database and shown here from the last confirmed write. A skill is credited only after a recorded deterministic check: the integrity gates and every check mapped to that skill in its frozen referential must pass. A partially successful project credits only the skills actually demonstrated, never all skills automatically. JavaScript skills can be credited only from confirmed saved @3 Module 2 attempts; experimental @1/@2 history is listed but never credited. Drafts, previews, free runs and diagnostic pilots are not evidence. Local records are pedagogical practice facts persisted locally, never a professional certification or tamper-proof proof; retention is not assessed.</p>${storageNotice}${unresolvedNotice}<div class="tablewrap"><table class="table" id="atlasPassportSkills"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">On your own</th><th scope="col">With guidance</th><th scope="col">Not yet complete</th><th scope="col">Retention</th></tr></thead><tbody>${skillRows}</tbody></table></div><p class="tiny muted" id="atlasPassportRetention"><strong>${esc(evidence.retention.label)}.</strong> ${esc(evidence.retention.reason)}</p><p class="tiny muted" id="atlasPassportPolicy">Policy reference: <code>${esc(evidence.policyId)}</code>. ${esc(ATLAS_EVIDENCE_POLICY.executionRule)}</p><p class="tiny muted" id="atlasPassportJsPolicy">JavaScript durable policy: <code>atlas-js-module2-durable@3</code> — ${esc(ATLAS_EVIDENCE_POLICY.javascriptRule)}</p><h3>Professional project results</h3><div id="atlasPassportProjects">${projectHtml}</div><h3>Experimental JavaScript history (not credited)</h3>${experimentalSummary}<h3>Confirmed attempt history</h3>${historyHtml}<p class="muted tiny">ATLAS is included in the complete global version 2 backup (Finance, Python, ATLAS and preferences); it is not part of the version 1 compatibility export. ${btn("Open the ATLAS module", "atlas-home")}</p></div>`;
   }
 
   // Read-only summary for Today/Learn: counts and identifiers from the last

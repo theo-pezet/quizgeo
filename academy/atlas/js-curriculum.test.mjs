@@ -1,6 +1,6 @@
 // ATLAS Module 2 — JavaScript Fundamentals: permanent Node tests for the
-// experimental curriculum content, versioned referentials, generated plans,
-// host grading, integrity-hardened summaries and absence of durable credit.
+// durable-credit curriculum edition 3, frozen historical referentials,
+// generated plans, host grading and integrity-hardened summaries.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -13,9 +13,11 @@ import {
   ATLAS_JS_MODULE2_ID,
   ATLAS_JS_MODULE2_VERSION,
   ATLAS_JS_MODULE2_SUPERSEDED_VERSION,
+  ATLAS_JS_MODULE2_SUPERSEDED_VERSION_V1,
   ATLAS_JS_CURRICULUM_DEFAULT_SEED,
   ATLAS_JS_CURRICULUM_POLICY,
   ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY,
+  ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY_V1,
   ATLAS_JS_CURRICULUM_DURABLE_CREDIT,
   ATLAS_JS_CURRICULUM_GATES,
   ATLAS_JS_CURRICULUM_OUTCOME_LABELS,
@@ -75,11 +77,13 @@ const EXPECTED_FIXED_COUNTS = {
 test("Module 2 content: six English e-commerce activities and one mini-project, complete and progressive", () => {
   assert.equal(ATLAS_JS_CURRICULUM_CONTRACT, "atlas-js-curriculum@1");
   assert.equal(ATLAS_JS_MODULE2_ID, "module2-javascript-fundamentals");
-  assert.equal(ATLAS_JS_MODULE2_VERSION, "atlas-js-module2@2");
-  assert.equal(ATLAS_JS_MODULE2_SUPERSEDED_VERSION, "atlas-js-module2@1");
-  assert.equal(ATLAS_JS_CURRICULUM_POLICY, "atlas-js-module2-experimental@2");
-  assert.equal(ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY, "atlas-js-module2-experimental@1");
-  assert.equal(ATLAS_JS_CURRICULUM_DURABLE_CREDIT, false);
+  assert.equal(ATLAS_JS_MODULE2_VERSION, "atlas-js-module2@3");
+  assert.equal(ATLAS_JS_MODULE2_SUPERSEDED_VERSION, "atlas-js-module2@2");
+  assert.equal(ATLAS_JS_MODULE2_SUPERSEDED_VERSION_V1, "atlas-js-module2@1");
+  assert.equal(ATLAS_JS_CURRICULUM_POLICY, "atlas-js-module2-durable@3");
+  assert.equal(ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY, "atlas-js-module2-experimental@2");
+  assert.equal(ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY_V1, "atlas-js-module2-experimental@1");
+  assert.equal(ATLAS_JS_CURRICULUM_DURABLE_CREDIT, true);
   assert.equal(Number.isInteger(ATLAS_JS_CURRICULUM_DEFAULT_SEED), true);
   assert.equal(ATLAS_JS_MODULE2_ACTIVITIES.length, 6);
   assert.equal(ATLAS_JS_MODULE2_WORK_ITEMS.length, 7);
@@ -104,10 +108,10 @@ test("Module 2 content: six English e-commerce activities and one mini-project, 
   const codeFields = (item) => [item.starterCode, item.solutionCode, item.guidedExample?.code ?? ""].join("\n");
   for (const [index, item] of ATLAS_JS_MODULE2_WORK_ITEMS.entries()) {
     assert.equal(item.moduleId, ATLAS_JS_MODULE2_ID);
-    assert.equal(item.version, 2);
+    assert.equal(item.version, 3);
     assert.equal(item.number, index + 1);
     assert.match(item.id, /^atlas\.js-[a-z0-9-]+$/);
-    assert.match(item.evaluationRef, /^atlas:atlas\.js-[a-z0-9-]+@2$/);
+    assert.match(item.evaluationRef, /^atlas:atlas\.js-[a-z0-9-]+@3$/);
     assert.equal(item.evaluationRef, `atlas:${item.id}@${item.version}`);
     for (const field of ["title", "summary", "brief", "explanation", "solutionExplanation"]) {
       assert.equal(typeof item[field], "string", `${item.id}.${field}`);
@@ -150,11 +154,11 @@ test("Module 2 content: six English e-commerce activities and one mini-project, 
     assert.deepEqual([...activity.skills], [activity.skill]);
     assert.equal(activity.kind, "activity");
   }
-  // The experimental Module 2 content does not enter durable ATLAS skills,
-  // work items or evidence referentials; persistence is deferred.
-  assert.equal(Object.keys(ATLAS_SKILLS).length, 12);
+  // Module 2 remains separate from the HTML/CSS work-item/referential tables
+  // but its six skills are now registered in the durable Skill passport.
+  assert.equal(Object.keys(ATLAS_SKILLS).length, 18);
   assert.equal(ATLAS_WORK_ITEMS.length, 14);
-  assert.ok(!Object.keys(ATLAS_SKILLS).some((id) => /\bjs\b|javascript/i.test(id)));
+  for (const skill of Object.keys(ATLAS_JS_CURRICULUM_SKILLS)) assert.ok(Object.hasOwn(ATLAS_SKILLS, skill));
   assert.ok(!Object.keys(ATLAS_EVALUATION_REFERENTIALS).some((id) => /\bjs\b|javascript/i.test(id)));
   for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) {
     assert.equal(Object.prototype.hasOwnProperty.call(ATLAS_EVALUATION_REFERENTIALS, item.evaluationRef), false);
@@ -165,12 +169,13 @@ test("Module 2 content: six English e-commerce activities and one mini-project, 
   assert.ok(ATLAS_JS_MODULE2_PROJECT.tasks.some((task) => /Do not use DOM APIs, events/.test(task)));
 });
 
-test("Module 2 referentials: version 2 appended, version 1 kept frozen and superseded, explicit gates without durable credit", () => {
+test("Module 2 referentials: durable version 3 appended, versions 2 and 1 kept frozen, explicit gates and versioned credit", () => {
   const allItemIds = EXPECTED_ACTIVITIES.map(([id]) => id).concat("atlas.js-order-engine");
   const expectedV1Keys = allItemIds.map((id) => `atlas:${id}@1`);
   const expectedV2Keys = allItemIds.map((id) => `atlas:${id}@2`);
-  assert.equal(Object.keys(ATLAS_JS_CURRICULUM_REFERENTIALS).length, 14);
-  assert.deepEqual(Object.keys(ATLAS_JS_CURRICULUM_REFERENTIALS), [...expectedV1Keys, ...expectedV2Keys]);
+  const expectedV3Keys = allItemIds.map((id) => `atlas:${id}@3`);
+  assert.equal(Object.keys(ATLAS_JS_CURRICULUM_REFERENTIALS).length, 21);
+  assert.deepEqual(Object.keys(ATLAS_JS_CURRICULUM_REFERENTIALS), [...expectedV1Keys, ...expectedV2Keys, ...expectedV3Keys]);
   assert.ok(Object.isFrozen(ATLAS_JS_CURRICULUM_REFERENTIALS));
   assert.deepEqual([...ATLAS_JS_CURRICULUM_GATES], ["sync-subset", "observations-valid"]);
   for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) {
@@ -178,31 +183,54 @@ test("Module 2 referentials: version 2 appended, version 1 kept frozen and super
     assert.ok(ref, item.id);
     assert.equal(ref, ATLAS_JS_CURRICULUM_REFERENTIALS[item.evaluationRef]);
     assert.equal(ref.activityId, item.id);
-    assert.equal(ref.version, 2);
+    assert.equal(ref.version, 3);
     assert.equal(ref.moduleId, ATLAS_JS_MODULE2_ID);
     assert.equal(ref.edition, ATLAS_JS_MODULE2_VERSION);
-    assert.equal(ref.edition, "atlas-js-module2@2");
+    assert.equal(ref.edition, "atlas-js-module2@3");
     assert.equal(ref.evaluationRef, item.evaluationRef);
-    assert.equal(ref.evaluationRef, `atlas:${item.id}@2`);
+    assert.equal(ref.evaluationRef, `atlas:${item.id}@3`);
     assert.equal(ref.policy, ATLAS_JS_CURRICULUM_POLICY);
-    assert.equal(ref.policy, "atlas-js-module2-experimental@2");
-    assert.equal(ref.durableCredit, false);
+    assert.equal(ref.policy, "atlas-js-module2-durable@3");
+    assert.equal(ref.durableCredit, true);
     assert.ok(Object.isFrozen(ref) && Object.isFrozen(ref.checks) && Object.isFrozen(ref.gates) && Object.isFrozen(ref.skills) && Object.isFrozen(ref.skillChecks));
     for (const skill of ref.skills) assert.ok(Object.isFrozen(ref.skillChecks[skill]), `${item.id}: frozen skill mapping ${skill}`);
     assert.deepEqual([...ref.checks], item.tests.map((testEntry) => testEntry.id));
     assert.deepEqual([...ref.gates], ["sync-subset", "observations-valid"]);
-    assert.equal(ref.fixedScenarioCount, item.scenarioCounts.fixed);
-    assert.equal(ref.generatedScenarioCount, item.scenarioCounts.generated);
+    assert.equal(ref.fixedScenarioCount, EXPECTED_FIXED_COUNTS[item.id]);
+    assert.equal(ref.generatedScenarioCount, item.kind === "project" ? 5 : 3);
     for (const skill of ref.skills) {
       assert.ok(ATLAS_JS_CURRICULUM_SKILLS[skill]);
       assert.deepEqual([...ref.skillChecks[skill]], [...item.skillChecks[skill]]);
     }
-    assert.equal(getAtlasJsCurriculumReferential(item.id, 2), ref);
-    assert.equal(getAtlasJsCurriculumReferential(item, 2), ref);
-    assert.equal(getAtlasJsCurriculumReferential(item.id, 3), null);
+    assert.equal(getAtlasJsCurriculumReferential(item.id, 3), ref);
+    assert.equal(getAtlasJsCurriculumReferential(item, 3), ref);
+    assert.equal(getAtlasJsCurriculumReferential(item.id, 4), null);
     assert.equal(getAtlasJsCurriculumReferential(item.id, 0), null);
     assert.equal(getAtlasJsCurriculumReferential(item.id, -1), null);
-    assert.equal(getAtlasJsCurriculumReferential(item.id, "2"), null);
+    assert.equal(getAtlasJsCurriculumReferential(item.id, "3"), null);
+
+    // Version 2 stays byte-for-byte the CURRICULUM REVIEW 01 / PERSISTENCE
+    // referential: frozen, queryable, non-durable and with its reviewed counts.
+    const legacy2 = getAtlasJsCurriculumReferential(item.id, 2);
+    assert.ok(legacy2, `${item.id}: legacy @2 retained`);
+    assert.equal(legacy2, ATLAS_JS_CURRICULUM_REFERENTIALS[`atlas:${item.id}@2`]);
+    assert.equal(getAtlasJsCurriculumReferential(item, 2), legacy2);
+    assert.equal(legacy2.activityId, item.id);
+    assert.equal(legacy2.version, 2);
+    assert.equal(legacy2.moduleId, ATLAS_JS_MODULE2_ID);
+    assert.equal(legacy2.edition, "atlas-js-module2@2");
+    assert.equal(legacy2.edition, ATLAS_JS_MODULE2_SUPERSEDED_VERSION);
+    assert.equal(legacy2.policy, "atlas-js-module2-experimental@2");
+    assert.equal(legacy2.policy, ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY);
+    assert.equal(legacy2.evaluationRef, `atlas:${item.id}@2`);
+    assert.equal(legacy2.durableCredit, false);
+    assert.ok(Object.isFrozen(legacy2) && Object.isFrozen(legacy2.checks) && Object.isFrozen(legacy2.gates) && Object.isFrozen(legacy2.skills) && Object.isFrozen(legacy2.skillChecks));
+    assert.deepEqual([...legacy2.checks], [...ref.checks]);
+    assert.deepEqual([...legacy2.skills], [...ref.skills]);
+    assert.deepEqual([...legacy2.gates], ["sync-subset", "observations-valid"]);
+    for (const skill of legacy2.skills) assert.deepEqual([...legacy2.skillChecks[skill]], [...ref.skillChecks[skill]]);
+    assert.equal(legacy2.fixedScenarioCount, EXPECTED_FIXED_COUNTS[item.id]);
+    assert.equal(legacy2.generatedScenarioCount, item.kind === "project" ? 5 : 3);
 
     // Version 1 stays byte-for-byte the CURRICULUM 01 mapping, frozen and
     // queryable, with the superseded edition/policy and original counts.
@@ -214,9 +242,9 @@ test("Module 2 referentials: version 2 appended, version 1 kept frozen and super
     assert.equal(legacy.version, 1);
     assert.equal(legacy.moduleId, ATLAS_JS_MODULE2_ID);
     assert.equal(legacy.edition, "atlas-js-module2@1");
-    assert.equal(legacy.edition, ATLAS_JS_MODULE2_SUPERSEDED_VERSION);
+    assert.equal(legacy.edition, ATLAS_JS_MODULE2_SUPERSEDED_VERSION_V1);
     assert.equal(legacy.policy, "atlas-js-module2-experimental@1");
-    assert.equal(legacy.policy, ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY);
+    assert.equal(legacy.policy, ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY_V1);
     assert.equal(legacy.evaluationRef, `atlas:${item.id}@1`);
     assert.equal(legacy.durableCredit, false);
     assert.ok(Object.isFrozen(legacy) && Object.isFrozen(legacy.checks) && Object.isFrozen(legacy.gates) && Object.isFrozen(legacy.skills) && Object.isFrozen(legacy.skillChecks));
@@ -226,22 +254,20 @@ test("Module 2 referentials: version 2 appended, version 1 kept frozen and super
     for (const skill of legacy.skills) assert.deepEqual([...legacy.skillChecks[skill]], [...ref.skillChecks[skill]]);
     assert.equal(legacy.fixedScenarioCount, item.kind === "project" ? 16 : 4);
     assert.equal(legacy.generatedScenarioCount, item.kind === "project" ? 5 : 3);
-    // Version 1 and version 2 are distinct frozen objects; new semantics never
-    // mutate the superseded referential.
-    assert.notEqual(legacy, ref);
+    assert.notEqual(legacy, legacy2);
+    assert.notEqual(legacy2, ref);
   }
   assert.equal(getAtlasJsCurriculumReferential("atlas.js-variables-types@2"), null);
   assert.equal(getAtlasJsCurriculumReferential([]), null);
   assert.equal(getAtlasJsCurriculumReferential({ id: "unknown" }), null);
   assert.equal(getAtlasJsCurriculumReferential("unknown"), null);
   assert.equal(getAtlasJsCurriculumItem("unknown"), null);
-  // Append-only stability snapshot: version-1 mappings remain unchanged.
   assert.deepEqual([...getAtlasJsCurriculumReferential("atlas.js-order-engine", 1).skillChecks["web.js-arrays-objects.apply"]], ["project-subtotal"]);
-  assert.deepEqual([...getAtlasJsCurriculumReferential("atlas.js-order-engine", 1).skills], EXPECTED_PROJECT_SKILLS);
-  assert.deepEqual([...getAtlasJsCurriculumReferential("atlas.js-order-engine").skillChecks["web.js-arrays-objects.apply"]], ["project-subtotal"]);
-  assert.deepEqual([...getAtlasJsCurriculumReferential("atlas.js-order-engine").skills], EXPECTED_PROJECT_SKILLS);
+  assert.deepEqual([...getAtlasJsCurriculumReferential("atlas.js-order-engine", 2).skillChecks["web.js-arrays-objects.apply"]], ["project-subtotal"]);
+  assert.deepEqual([...getAtlasJsCurriculumReferential("atlas.js-order-engine", 3).skillChecks["web.js-arrays-objects.apply"]], ["project-subtotal"]);
   assert.equal(getAtlasJsCurriculumReferential("atlas.js-order-engine", 1).fixedScenarioCount, 16);
-  assert.equal(getAtlasJsCurriculumReferential("atlas.js-order-engine").fixedScenarioCount, 32);
+  assert.equal(getAtlasJsCurriculumReferential("atlas.js-order-engine", 2).fixedScenarioCount, 32);
+  assert.equal(getAtlasJsCurriculumReferential("atlas.js-order-engine", 3).fixedScenarioCount, 32);
 });
 
 test("Module 2 plans: fixed + bounded generated scenarios, reproducible by seed, expected values host-side and protocol-valid", () => {
@@ -403,7 +429,7 @@ test("Module 2 host grading: accepted expectations, type/value failures, console
     assert.equal(summary.statusLabel, ATLAS_JS_CURRICULUM_STATUS_LABELS.passed);
     assert.equal(summary.passedCount, plan.scenarios.length);
     assert.equal(summary.total, plan.scenarios.length);
-    assert.equal(summary.durableCredit, false);
+    assert.equal(summary.durableCredit, true);
     assert.equal(summary.integrity.ok, true);
     assert.equal(summary.codeRevision, 7);
     assert.equal(summary.hintsUsed, 0);
@@ -413,7 +439,7 @@ test("Module 2 host grading: accepted expectations, type/value failures, console
     assert.equal(summary.skills.length, (item.skills ?? [item.skill]).length);
     assert.ok(summary.skills.every((skill) => skill.status === "demonstrated"));
     assert.deepEqual(summary.demonstratedSkills, [...(item.skills ?? [item.skill])]);
-    assert.match(summary.explanation, /no durable JavaScript credit/i);
+    assert.match(summary.explanation, /confirmed saved|local ATLAS Skill passport|local practice evidence/i);
     assert.equal("passed" in summary, false);
     assert.equal("credit" in summary, false);
   }
@@ -573,7 +599,7 @@ test("Module 2 summaries fail closed on missing, extra, duplicate, unknown, malf
   });
   assert.equal(forced.status, "passed");
   assert.equal(forced.outcome, "with-help");
-  assert.equal(forced.durableCredit, false);
+  assert.equal(forced.durableCredit, true);
   assert.equal(forced.passedCount, plan.scenarios.length);
   assert.equal(forced.hintsUsed, 2);
 });
@@ -617,7 +643,7 @@ test("M2-001: mandatory gates block demonstratedSkills on timeout, Stop, protoco
       assert.equal(summary.results[plan.scenarios.length - 1].reasonCode, failureCase.reason);
       assert.equal(summary.results[plan.scenarios.length - 1].observedDisplay, "not evaluated");
       assert.ok(summary.results.slice(0, -1).every((result) => result.status === "passed" && result.observedDisplay !== "not evaluated" && result.expectedDisplay.length > 0));
-      assert.match(summary.explanation, /No test or skill is considered demonstrated/);
+      assert.match(summary.explanation, /No test or skill is (?:considered )?demonstrated/);
       assert.match(summary.explanation, /sync-subset/);
     }
   }
@@ -631,8 +657,8 @@ test("M2-002: assistance event model and summary keep hints and solution consult
   assert.equal(hintEvent.schema, ATLAS_JS_CURRICULUM_ASSISTANCE_EVENT_SCHEMA);
   assert.equal(hintEvent.moduleId, ATLAS_JS_MODULE2_ID);
   assert.equal(hintEvent.itemId, "atlas.js-variables-types");
-  assert.equal(hintEvent.evaluationRef, "atlas:atlas.js-variables-types@2");
-  assert.equal(hintEvent.itemVersion, 2);
+  assert.equal(hintEvent.evaluationRef, "atlas:atlas.js-variables-types@3");
+  assert.equal(hintEvent.itemVersion, 3);
   assert.equal(hintEvent.edition, ATLAS_JS_MODULE2_VERSION);
   assert.equal(hintEvent.policy, ATLAS_JS_CURRICULUM_POLICY);
   assert.equal(hintEvent.kind, "hint-opened");
@@ -645,7 +671,7 @@ test("M2-002: assistance event model and summary keep hints and solution consult
   assert.equal(solutionEvent.kind, "solution-consulted");
   assert.equal(solutionEvent.hintIndex, null);
   assert.equal(solutionEvent.sequence, 3);
-  assert.equal(solutionEvent.evaluationRef, "atlas:atlas.js-order-engine@2");
+  assert.equal(solutionEvent.evaluationRef, "atlas:atlas.js-order-engine@3");
   assert.equal(solutionEvent.assistance, true);
   assert.equal(solutionEvent.durable, false);
   assert.equal(solutionEvent.persisted, false);
@@ -731,7 +757,7 @@ test("M2-002: assistance event model and summary keep hints and solution consult
   assert.equal(forced.assistance, "with-help");
   assert.equal(forced.solutionConsulted, true);
   assert.equal(forced.solutionConsultations, 2);
-  assert.equal(forced.durableCredit, false);
+  assert.equal(forced.durableCredit, true);
 });
 
 test("M2-003: debugging starter ends with a sample call so free Run reproduces the announced TypeError", () => {

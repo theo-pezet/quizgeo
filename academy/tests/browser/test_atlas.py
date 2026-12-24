@@ -32,7 +32,7 @@ MODULE1_WORK_IDS = [
 ]
 WORK_IDS = MODULE0_WORK_IDS + MODULE1_WORK_IDS
 TOTAL_WORK_ITEMS = len(WORK_IDS)
-TOTAL_SKILLS = 12
+TOTAL_SKILLS = 18
 
 
 @pytest.fixture(scope="module", params=BROWSERS)
@@ -258,6 +258,9 @@ def test_atlas_home_explains_prototype_roadmap_and_limits(apage):
     assert "Module 0 · HTML and CSS foundations" in text
     assert "Module 1 · CSS layout and responsive design" in text
     assert "HTML semantics and accessibility" in text
+    assert "DOM manipulation and browser events" in text
+    assert "Interactive web applications" in text
+    assert "DOM manipulation, events and interactive web applications" not in text
     assert "Professional projects" in text
     assert p.locator('[data-action^="atlas-open-"]').count() == TOTAL_WORK_ITEMS
     assert "0 of 14 work items checked successfully" in p.inner_text("#atlasSessionSummary")
@@ -339,7 +342,7 @@ def test_atlas_skill_passport_evidence_partial_project_history_and_reload(apage)
     def skill_row(skill):
         return p.locator(f'[data-atlas-skill="{skill}"]')
 
-    # No practice: all 12 Module 0 + Module 1 skills shown honestly, no project/history, no retention claim.
+    # No practice: all 18 HTML/CSS/JavaScript skills shown honestly, no project/history, no retention claim.
     open_passport_ready()
     assert p.locator("#atlasPassport [data-atlas-skill]").count() == TOTAL_SKILLS
     for skill in (
