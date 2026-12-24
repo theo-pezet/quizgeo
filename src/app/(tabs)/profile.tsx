@@ -12,6 +12,7 @@ import { openFile, saveFile } from '@/lib/backupFile';
 import { confirm } from '@/lib/confirm';
 import { requestReminderPermission } from '@/lib/notifications';
 import { claudeUrl } from '@/lib/askClaude';
+import { ASSISTANTS, ASSISTANT_IDS, assistantId } from '@/lib/assistants';
 import { versionLabel } from '@/lib/appVersion';
 import { buildReport, isFixed } from '@/lib/reports';
 import { useProgress, useSettings } from '@/store/progress';
@@ -40,6 +41,8 @@ export default function ProfileScreen() {
   const setReminderHour = useSettings((s) => s.setReminderHour);
   const soundOn = useSettings((s) => s.sound);
   const setSound = useSettings((s) => s.setSound);
+  const assistant = assistantId(useSettings((s) => s.assistant));
+  const setAssistant = useSettings((s) => s.setAssistant);
   const tick = useProgress((s) => s.tick);
   const reports = useReports((s) => s.items);
   const removeReports = useReports((s) => s.remove);
@@ -155,6 +158,18 @@ export default function ProfileScreen() {
           </Text>
         </Card>
       )}
+
+      <Card>
+        <Text variant="h2">{t('profile.assistant')}</Text>
+        <View style={styles.choices}>
+          {ASSISTANT_IDS.map((id) => (
+            <Button key={id} label={ASSISTANTS[id].name} size="sm" tone={id === assistant ? 'primary' : 'secondary'} style={styles.choice} onPress={() => setAssistant(id)} />
+          ))}
+        </View>
+        <Text variant="small" secondary>
+          {t(`profile.assistant.${assistant}`)}
+        </Text>
+      </Card>
 
       <Card color={reportList.length > 0 ? colors.danger : undefined}>
         <Text variant="h2">{t('profile.reports.title')}</Text>

@@ -11,6 +11,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { applyTick, emptyProgress, migratePersistedProgress, migrateProgress, setStudyGoal, type Progress } from '@/game';
+import type { AssistantId } from '@/lib/assistants';
 
 interface ProgressStore {
   progress: Progress;
@@ -98,6 +99,8 @@ interface SettingsStore {
   reminders: boolean;
   reminderHour: number;
   sound: boolean;
+  /** L'IA du bouton « Ask … » (à relire avec assistantId). */
+  assistant: AssistantId;
   /** Matière ouverte par défaut sur le parcours. */
   favoriteSubject: string | null;
   /** Matières que l'utilisateur veut voir ; null = toutes. */
@@ -113,6 +116,7 @@ interface SettingsStore {
   setReminders: (on: boolean) => void;
   setReminderHour: (hour: number) => void;
   setSound: (on: boolean) => void;
+  setAssistant: (id: AssistantId) => void;
   setFavoriteSubject: (id: string | null) => void;
   setSubjects: (ids: string[] | null) => void;
   setTutorialDone: (done: boolean) => void;
@@ -130,6 +134,7 @@ export const useSettings = create<SettingsStore>()(
       reminders: false,
       reminderHour: 19,
       sound: true,
+      assistant: 'claude',
       favoriteSubject: null,
       subjects: null,
       tutorialDone: false,
@@ -140,6 +145,7 @@ export const useSettings = create<SettingsStore>()(
       setReminders: (reminders) => set({ reminders }),
       setReminderHour: (reminderHour) => set({ reminderHour }),
       setSound: (sound) => set({ sound }),
+      setAssistant: (assistant) => set({ assistant }),
       setFavoriteSubject: (favoriteSubject) => set({ favoriteSubject }),
       setSubjects: (subjects) => set({ subjects }),
       setTutorialDone: (tutorialDone) => set({ tutorialDone }),
@@ -168,6 +174,7 @@ export const useSettings = create<SettingsStore>()(
         reminders: state.reminders,
         reminderHour: state.reminderHour,
         sound: state.sound,
+        assistant: state.assistant,
         favoriteSubject: state.favoriteSubject,
         subjects: state.subjects,
         tutorialDone: state.tutorialDone,

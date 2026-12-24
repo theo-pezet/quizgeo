@@ -18,10 +18,12 @@ répétition espacée (comme Anki), et des cas pratiques. Interface et contenu
   session (rattrapage), entre dans la file « à revoir » jusqu'à deux bonnes
   réponses d'affilée, et la carte du deck correspondante est replanifiée.
 - **Une explication à chaque réponse**, juste ou fausse, avec un exemple.
-  Pas compris ? **Ask Claude** ouvre Claude (l'app sur Android, un nouvel
+  Pas compris ? **Ask Claude**, **Gemini** ou **ChatGPT** (au choix dans le
+  profil) ouvre l'IA (l'app sur Android, un nouvel
   onglet sur le web) avec la question, ta réponse, la bonne réponse et
   l'explication déjà écrites ; **Share** envoie le même texte ailleurs
-  (`src/lib/askClaude.ts`).
+  (`src/lib/askClaude.ts`, `src/lib/assistants.ts`). Gemini n'accepte pas de
+  lien pré-rempli : la question est copiée, il reste à la coller.
 - **Le deck et le chemin se parlent** : les leçons nourrissent la révision espacée.
 - **Des cas pratiques** à plusieurs décisions, avec un retour à chaque étape.
 - **Cinq couronnes par unité** : la 1re ouvre l'unité suivante (dès une leçon
