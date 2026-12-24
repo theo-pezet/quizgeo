@@ -25,7 +25,7 @@ const REVISIONS = { autosave: "While typing", check: "Tests run", start: "Starte
 
 export const isFormsPage = (page) => typeof page === "string" && page.startsWith(PAGE) && Boolean(getFormsItem(page.slice(PAGE.length)));
 
-export function createFormsWorkspace({ esc, btn, go, requested, store: getStore, now = () => new Date().toISOString(), track, statusHtml, statusChanged }) {
+export function createFormsWorkspace({ esc, btn, go, requested, store: getStore, track, statusHtml, statusChanged }) {
   let client = null;
   let preview = null;
   let timer = null;

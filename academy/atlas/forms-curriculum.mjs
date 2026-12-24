@@ -174,6 +174,7 @@ const validating = {
       { check: "empty-refused", label: "A name made of spaces", see, actions: [type("name", "   "), type("email", "ada@example.com"), click("join")] },
       { check: "email-checked", label: "An email without @", see, actions: [type("name", "Ada"), type("email", "ada.example.com"), click("join")] },
       { check: "email-checked", label: "An email without a dot", see, actions: [type("name", "Ada"), type("email", "ada@example"), click("join")] },
+      { check: "email-checked", label: "Five more wrong emails", see: ["email-error", "confirmation"], actions: [type("name", "Ada"), ...["ada lovelace@example.com", "@example.com", "ada@@example.com", "ada@.com", "ada@example."].flatMap((v) => [type("email", v), enter("signup")])] },
       { check: "email-checked", label: "Another wrong email", generated: true, see, actions: [type("name", a.name), type("email", wrong), enter("signup")] },
       { check: "fixed-accepted", label: "Refused, corrected, then accepted", see, actions: [type("email", "noor@"), click("join"), type("name", " Noor "), type("email", "noor@example.com"), click("join")] },
       { check: "fixed-accepted", label: "Another customer is accepted", generated: true, see, actions: [type("name", a.name), type("email", a.email), click("join")] },
@@ -297,8 +298,9 @@ const state = {
       { check: "total-follows", label: "Tick and untick gift wrap", see: ["total"], actions: [pick("gift", true), type("quantity", "2"), pick("gift", false)] },
       { check: "total-follows", label: "Another order", generated: true, see: ["total"], actions: [pick("delivery", way), pick("gift", true), type("quantity", String(n))] },
       { check: "quantity-guard", label: "Zero, then a correct quantity", see: ["total", "pay.disabled"], actions: [pick("terms", true), type("quantity", "0"), type("quantity", "4")] },
+      { check: "quantity-guard", label: "The limits: 1, 10, 11 and a half lamp", see: ["total", "pay.disabled"], actions: [pick("terms", true), type("quantity", "10"), type("quantity", "11"), type("quantity", "1"), type("quantity", "2.5")] },
       { check: "quantity-guard", label: "Another wrong quantity", generated: true, see: ["total", "pay.disabled"], actions: [pick("terms", true), type("quantity", bad), type("quantity", String(n))] },
-      { check: "button-guard", label: "Accept, then refuse the terms", see: ["pay.disabled"], actions: [pick("terms", true), pick("terms", false), pick("terms", true)] },
+      { check: "button-guard", label: "Change the terms, then the quantity", see: ["pay.disabled"], actions: [pick("terms", true), pick("terms", false), pick("terms", true), type("quantity", "0"), type("quantity", "2")] },
     ];
   },
 };
@@ -508,12 +510,12 @@ const checkout = {
     const way = r.pick(["standard", "express"]);
     const errorKeys = ["name-error", "name.invalid", "email-error", "email.invalid", "address-error", "address.invalid"];
     return [
-      { check: "live-total", label: "Quantity, delivery and gift wrap", see: ["total", "pay.disabled"], actions: [type("quantity", "3"), pick("delivery", "express"), pick("gift", true), type("quantity", "12"), type("quantity", "1")] },
+      { check: "live-total", label: "Quantity, delivery and gift wrap", see: ["total", "pay.disabled"], actions: [type("quantity", "3"), pick("delivery", "express"), pick("gift", true), type("quantity", "11"), type("quantity", "10"), type("quantity", "2.5"), type("quantity", "1"), type("quantity", "0")] },
       { check: "live-total", label: "Another basket", generated: true, see: ["total"], actions: [pick("delivery", way), type("quantity", n), pick("gift", true)] },
       { check: "address-rule", label: "Pickup, then home delivery", see: ["address.disabled", "total"], actions: [pick("delivery", "pickup"), pick("delivery", "standard")] },
       { check: "address-rule", label: "Pickup needs no address", see: ["address-error", "status"], actions: [type("name", "Ada"), type("email", "ada@example.com"), click("pay"), pick("delivery", "pickup"), click("pay")] },
       { check: "errors-shown", label: "Everything is missing", see: [...errorKeys, "status"], actions: [click("pay")] },
-      { check: "errors-shown", label: "The first wrong field gets the focus", see: ["name.focused", "email.focused", "address.focused", "status"], actions: [type("name", a.name), type("email", "wrong"), click("pay"), type("email", a.email), enter("checkout")] },
+      { check: "errors-shown", label: "The first wrong field gets the focus", see: ["name.focused", "email.focused", "address.focused", "status"], actions: [type("name", a.name), type("email", "ada@example"), click("pay"), type("email", a.email), enter("checkout")] },
       { check: "errors-cleared", label: "Fix the fields one by one", see: errorKeys, actions: [click("pay"), type("name", "N"), type("email", "n"), type("address", "4 Quay Road")] },
       { check: "order-placed", label: "Home delivery", see: ["status", "pay.disabled"], actions: [type("name", " Noor "), type("email", "noor@example.com"), type("address", "4 Quay Road"), type("quantity", "2"), click("pay")] },
       { check: "order-placed", label: "Another customer", generated: true, see: ["status", "pay.disabled"], actions: [type("name", a.name), type("email", a.email), pick("delivery", way), type("address", home.street), type("quantity", n), pick("gift", true), enter("checkout")] },

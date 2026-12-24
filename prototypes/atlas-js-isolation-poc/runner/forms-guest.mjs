@@ -15,7 +15,7 @@ export const FORMS_GUEST_CODE = String.raw`
   var TypeErr = TypeError, Err = Error;
   var refs = new WeakMap(), refGet = WeakMap.prototype.get, refSet = WeakMap.prototype.set;
   var cache = Object.create(null);
-  var errorTypes = [[Error.prototype, "Error"], [TypeError.prototype, "TypeError"], [ReferenceError.prototype, "ReferenceError"], [SyntaxError.prototype, "SyntaxError"], [RangeError.prototype, "RangeError"]];
+  var errorTypes = [[Error.prototype, "Error"], [TypeError.prototype, "TypeError"], [ReferenceError.prototype, "ReferenceError"], [SyntaxError.prototype, "SyntaxError"], [RangeError.prototype, "RangeError"], [InternalError.prototype, "InternalError"]];
 
   function refOf(element) {
     var ref = apply(refGet, refs, [element]);
