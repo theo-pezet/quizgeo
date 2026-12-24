@@ -1,0 +1,169 @@
+// ATLAS Module 8: measure visitors, with their agreement, and compare two versions.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import test from "node:test";
+import { createNodeFormsRunner } from "../tests/forms-node-runtime.mjs";
+import * as C from "./forms-curriculum.mjs";
+import * as P from "./forms-protocol.mjs";
+import * as S from "./forms-storage.mjs";
+import { MEASURE_ITEMS, MEASURE_SKILLS } from "./measure-curriculum.mjs";
+
+const runner = await createNodeFormsRunner();
+const item = (name) => C.getFormsItem("atlas.forms-measure-" + name);
+const SEEDS = [0, 1, 7919, 123456789, 0xffffffff];
+
+async function grade(exercise, seed, code) {
+  const observations = [];
+  for (const scenario of C.buildFormsPlan(exercise, seed)) {
+    const answer = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
+    assert.equal(answer.type, "result", answer.reason);
+    assert.notEqual(answer.result.status, "out_of_scope", answer.result.validation?.message);
+    observations.push(C.observeFormsResult(scenario, answer.result));
+  }
+  return C.gradeForms(exercise, seed, observations);
+}
+const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
+
+// Frozen once published: any difference needs a new version, not a new value here.
+const FINGERPRINTS = {
+  "atlas.forms-measure-consent@1": "d8a43330db9fee91af0023aa57e39f63",
+  "atlas.forms-measure-events@1": "fe75fb2f0594c84d9c0088a28c1f27a3",
+  "atlas.forms-measure-funnel@1": "efdddbaa69f56d418a1ba010d2517bde",
+  "atlas.forms-measure-report@1": "83ad02b3768a7acd32fb92efd2dcd654",
+  "atlas.forms-measure-split@1": "e193cf5c570ae659fa25e2359cc0447c",
+};
+function fingerprint(exercise) {
+  const { solution, solutionNote, hints, concept, example, ...frozen } = exercise;
+  const facts = { ...frozen, model: undefined, scenarios: undefined, harness: undefined, plans: SEEDS.map((seed) => C.buildFormsPlan(exercise, seed)) };
+  return createHash("sha256").update(JSON.stringify(facts, (_, v) => (v === undefined ? null : v))).digest("hex").slice(0, 32);
+}
+test("published exercises are frozen: v1 fingerprints", () => {
+  assert.deepEqual(Object.fromEntries(MEASURE_ITEMS.map((i) => [`${i.id}@${i.version}`, fingerprint(i)])), FINGERPRINTS);
+});
+
+test("every exercise is well formed, and every skill can be proven", () => {
+  const covered = new Set();
+  assert.equal(new Set(C.FORMS_ALL_ITEMS.map((i) => i.id)).size, C.FORMS_ALL_ITEMS.length);
+  for (const i of MEASURE_ITEMS) {
+    assert.ok(P.validateFormsDocument(i.document), i.id);
+    assert.deepEqual(Object.keys(i.skillChecks).sort(), [...i.skills].sort());
+    for (const [skill, checks] of Object.entries(i.skillChecks)) {
+      covered.add(skill);
+      assert.ok(checks.length && checks.every((c) => i.checks[c]), `${i.id} ${skill}`);
+    }
+    for (const seed of SEEDS) {
+      const plan = C.buildFormsPlan(i, seed);
+      assert.deepEqual(C.buildFormsPlan(i, seed), plan, "same seed, same plan");
+      assert.deepEqual([...new Set(plan.map((s) => s.check))].sort(), Object.keys(i.checks).sort());
+      assert.ok(plan.some((s) => s.generated));
+      assert.ok(plan.length <= S.FORMS_STORAGE_LIMITS.scenarios);
+      for (const s of plan) {
+        assert.ok(s.see.length <= S.FORMS_STORAGE_LIMITS.seeKeys && s.observeIds.length <= P.FORMS_LIMITS.observeIds, s.id);
+        assert.ok(s.expected.flat().every((v) => typeof v !== "string" || v.length < P.FORMS_LIMITS.valueChars), s.id);
+        assert.ok(s.expected.some((step, n) => !s.untouched[n] || step.some((v, k) => v !== undefined && v !== s.untouched[n][k])), `${s.id} is not already satisfied by the untouched page`);
+      }
+    }
+  }
+  assert.deepEqual([...covered].sort(), Object.keys(MEASURE_SKILLS).sort());
+});
+
+test("every solution passes, every starter earns nothing", async () => {
+  for (const i of MEASURE_ITEMS) for (const seed of SEEDS) {
+    assert.deepEqual(failed(await grade(i, seed, i.solution)), [], `${i.id} seed ${seed}`);
+    for (const code of [i.starter, ""]) {
+      const g = await grade(i, seed, code);
+      if (g || code) assert.deepEqual(failed(g), Object.keys(i.checks), `${i.id} seed ${seed}`);
+    }
+  }
+});
+
+// [exercise, mistake, text in the solution, replacement, checks that must fail]
+const MUTANTS = [
+  ["events", "never says that the page opened", 'record("page_opened", {});', "", ["opened-once"]],
+  ["events", "says it opened at each addition", '  record("added"', '  record("page_opened", {});\n  record("added"', ["adds-recorded"]],
+  ["events", "quantity as text", "quantity: count", "quantity: quantity.value", ["adds-recorded", "order-size"]],
+  ["events", "records the basket instead of the addition", "quantity: count", "quantity: basket", ["adds-recorded", "order-size"]],
+  ["events", "counts refused additions", "  if (count < 1", '  record("added", { quantity: count });\n  if (count < 1', ["refusals-ignored"]],
+  ["events", "counts refused orders", "  if (basket === 0) {", '  if (basket === 0) {\n    record("ordered", { quantity: 0 });', ["refusals-ignored"]],
+  ["events", "empties the basket too early", '  record("ordered", { quantity: basket });\n  basket = 0;', '  basket = 0;\n  record("ordered", { quantity: basket });', ["order-size"]],
+  ["consent", "records before the choice", 'choice === "yes"', 'choice !== "no"', ["waits-for-choice"]],
+  ["consent", "loses what came before", "    waiting.push(name);", "", ["accept-sends"]],
+  ["consent", "sends the old events twice", '    record(name, {});\n  }\n  waiting = [];', "    record(name, {});\n  }", ["accept-sends"]],
+  ["consent", "remembers during a refusal", 'choice === "none"', 'choice !== "yes"', ["mind-changed"]],
+  ["consent", "keeps the old events after a refusal", `  message.textContent = "Nothing is measured.";\n  waiting = [];`, `  message.textContent = "Nothing is measured.";`, ["mind-changed"]],
+  ["consent", "a refusal is final", 'choice = "yes";', 'choice = choice === "no" ? "no" : "yes";', ["mind-changed"]],
+  ["consent", "a refusal after a yes is ignored", 'choice = "no";', 'choice = choice === "yes" ? "yes" : "no";', ["mind-changed"]],
+  ["consent", "does not ask", 'message.textContent = "May we measure your visit?";', "", ["waits-for-choice"]],
+  ["funnel", "counts events, not people", " && people.indexOf(event.visitor) === -1", "", ["people-once"]],
+  ["funnel", "order rate from all visitors", "rate(ordered, added)", "rate(ordered, seen)", ["people-once", "rates-right"]],
+  ["funnel", "cuts instead of rounding", "Math.round(", "Math.floor(", ["rates-right"]],
+  ["funnel", "divides by zero", "before === 0 ? 0 : ", "", ["nobody"]],
+  ["funnel", "wrong step when equal", "orderedRate < addedRate", "orderedRate <= addedRate", ["advice-right", "nobody"]],
+  ["funnel", "always the same advice", "orderedRate < addedRate", "false", ["advice-right"]],
+  ["funnel", "advice for an empty shop", "seen === 0", "false", ["nobody"]],
+  ["split", "versions swapped", '? "A" : "B"', '? "B" : "A"', ["same-version", "seen-once", "ordered-once"]],
+  ["split", "one version, then the other", "return visitor % 2 === 0", "return seen.length % 2 === 0", ["same-version"]],
+  ["split", "counts visits", "seen.indexOf(visitor) === -1", "true", ["seen-once"]],
+  ["split", "counts clicks", "ordered.indexOf(current) !== -1", "false", ["ordered-once"]],
+  ["split", "forgets who ordered", "  current = visitor;\n", "  current = visitor;\n  ordered.pop();\n", ["ordered-once"]],
+  ["split", "a click without a visitor", "current === null || ", "", ["ordered-once"]],
+  ["report", "counts the staff", "visit.staff || ", "", ["clean-count"]],
+  ["report", "counts rows", "people.indexOf(visit.visitor) === -1", "true", ["clean-count"]],
+  ["report", "counts orders, not buyers", " && buyers.indexOf(visit.visitor) === -1", "", ["clean-count"]],
+  ["report", "believes the first row only", "    if (visit.ordered && buyers", "    if (visit.ordered && people[people.length - 1] === visit.visitor && visits[visits.indexOf(visit) - 1] !== undefined && visits[visits.indexOf(visit) - 1].visitor !== visit.visitor && buyers", ["clean-count"]],
+  ["report", "divides by zero", "people.length === 0 ? 0 : ", "", ["clean-count"]],
+  ["report", "looks at version A only", " || b.people < minimum", "", ["too-early"]],
+  ["report", "looks at version B only", "a.people < minimum || ", "", ["too-early"]],
+  ["report", "adds both versions", "a.people < minimum || b.people < minimum", "a.people + b.people < minimum", ["too-early"]],
+  ["report", "one visitor too many", "a.people < minimum", "a.people <= minimum", ["decision-right", "needed-field"]],
+  ["report", "any difference is enough", "Math.abs(gap) < 2", "gap === 0", ["too-close"]],
+  ["report", "a lower B is never clear", "Math.abs(gap) < 2", "gap < 2", ["decision-right"]],
+  ["report", "difference with its sign", "Math.abs(gap).toFixed(1) + \" points lower", "gap.toFixed(1) + \" points lower", ["decision-right"]],
+  ["report", "never updates", 'needed.addEventListener("input", update);', "", ["needed-field"]],
+  ["report", "accepts any number", "minimum < 1 || minimum % 1 !== 0", "false", ["needed-field"]],
+];
+test("plausible wrong programs fail the check that targets their mistake", async () => {
+  for (const [name, label, from, to, expected] of MUTANTS) {
+    const exercise = item(name);
+    assert.ok(exercise.solution.includes(from), `${name}: ${label} no longer matches the solution`);
+    for (const seed of SEEDS) {
+      const got = failed(await grade(exercise, seed, exercise.solution.replace(from, to)));
+      for (const check of expected) assert.ok(got.includes(check), `${name}: ${label} should fail ${check} (seed ${seed}), failed ${got}`);
+    }
+  }
+});
+
+test("other correct ways of writing the code pass", async () => {
+  const alternatives = [
+    // Details in another variable, record before the message.
+    ["consent", `const say = function (text) { document.getElementById("status").textContent = text; };
+let allowed = null, kept = [];
+const measure = function (name) { if (allowed) { record(name); } else if (allowed === null) { kept = kept.concat(name); } };
+[["look", "looked"], ["order", "ordered"]].forEach(function (pair) { document.getElementById(pair[0]).addEventListener("click", function () { measure(pair[1]); }); });
+const choose = function (answer) { return function () { allowed = answer; if (answer) { kept.forEach(function (n) { record(n); }); } kept = []; say(answer ? "Thank you. Your visit is measured." : "Nothing is measured."); }; };
+document.getElementById("accept").addEventListener("click", choose(true));
+document.getElementById("refuse").addEventListener("click", choose(false));
+say("May we measure your visit?");`],
+    // An object as a set, one pass over the events.
+    ["funnel", `const known = {}, n = { seen: 0, added: 0, ordered: 0 };
+readEvents().forEach(function (e) { const k = e.step + "/" + e.visitor; if (!known[k]) { known[k] = true; n[e.step] += 1; } });
+const pc = function (x, y) { return y ? Math.round(x * 100 / y) : 0; };
+const a = pc(n.added, n.seen), o = pc(n.ordered, n.added);
+["Seen: " + n.seen, "Added: " + n.added + " (" + a + "%)", "Ordered: " + n.ordered + " (" + o + "%)"].forEach(function (t) { const li = document.createElement("li"); li.textContent = t; document.querySelector("#steps").append(li); });
+document.querySelector("#status").textContent = !n.seen ? "No visitor yet." : "Look first at: " + (o < a ? "Ordered" : "Added");`],
+    ["split", `const done = {};
+let who = null;
+const v = function () { return ["A", "B"][who % 2]; };
+const first = function (name) { if (!done[name + who]) { done[name + who] = true; record(name, { version: v() }); } };
+onVisitor(function (n) { who = n; document.querySelector("#order").textContent = { A: "Order now", B: "Get my lamp" }[v()]; first("seen"); });
+document.querySelector("#order").addEventListener("click", function () { if (who !== null) { first("ordered"); } });`],
+  ];
+  for (const [name, code] of alternatives) for (const seed of SEEDS) assert.deepEqual(failed(await grade(item(name), seed, code)), [], name);
+});
+
+test("the shop's code fits and says nothing of the expected page", () => {
+  for (const i of MEASURE_ITEMS) for (const seed of SEEDS) for (const s of C.buildFormsPlan(i, seed)) {
+    assert.ok(s.append.length <= 2000, `${i.id} ${s.append.length}`);
+    assert.doesNotMatch(s.append, /#status|#steps|#results|#decision|Look first|Choose version|expected|solution/);
+  }
+});

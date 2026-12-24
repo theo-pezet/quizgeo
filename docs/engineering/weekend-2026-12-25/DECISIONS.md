@@ -195,3 +195,11 @@
 
 **Constat.** Sur téléphone, il fallait lire un écran de règles techniques avant de trouver le bouton de sauvegarde.
 **Décision.** Une phrase dit pourquoi sauvegarder, puis vient le bouton. Les règles exactes restent entières, dans quatre cadres défilants. Les fichiers, formats et contrôles ne changent pas.
+
+## D-034 — Module 8 : mesurer une page et comparer deux versions
+
+**Constat.** ATLAS apprend à construire une page, le lab Finance à lire des chiffres. Rien ne montrait d'où viennent ces chiffres.
+**Décision.** Quatre activités et un projet : événements, consentement, entonnoir, partage entre deux versions, puis rapport d'un test A/B. Les visiteurs sont inventés par le « code de la boutique » (mécanisme D-015).
+**Menaces.** Runner, contrat `atlas-js-forms@2`, limites et CSP inchangés. Rien n'est mesuré ni envoyé : `record()` écrit une ligne dans la page. Aucune donnée personnelle.
+**Limites.** Le projet utilise une règle simple (assez de visiteurs, puis 2 points d'écart), pas un test statistique ; la leçon le dit et renvoie au chapitre Marketing Experimentation. L'exercice sur le consentement n'est pas un avis juridique ; la leçon le dit aussi.
+**Test publié modifié.** `test_atlas_path.py` compte les modules de l'accueil : 8 devient 9, comme à l'ajout des Modules 6 et 7.
