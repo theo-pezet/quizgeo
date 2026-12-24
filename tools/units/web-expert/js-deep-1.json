@@ -257,7 +257,7 @@
    },
    "variants": [
     {
-     "prompt": "Now each step goes through setTimeout. What is printed first?",
+     "prompt": "Each step goes through setTimeout. What is printed first?",
      "choices": [
       "T: each step lets others through",
       "end: the chain still blocks the timer",
@@ -319,7 +319,7 @@
    },
    "variants": [
     {
-     "prompt": "The line has been cut in two. What does this print?",
+     "prompt": "Two amounts are added at the same time, in two lines. What does this print?",
      "choices": [
       "15",
       "5",
@@ -377,7 +377,7 @@
    },
    "variants": [
     {
-     "prompt": "This time, a visitor clicks with the mouse. In which order does this print?",
+     "prompt": "A visitor clicks on the button with the mouse. In which order does this print?",
      "choices": [
       "1, p, 2",
       "1, 2, p",
@@ -501,7 +501,7 @@
    },
    "variants": [
     {
-     "prompt": "The field no longer has a starting value. What does this print?",
+     "prompt": "The field is declared without a starting value. What does this print?",
      "choices": [
       "undefined",
       "a@b.com",
@@ -621,7 +621,7 @@
    "explain": "A WeakMap refuses text as a key, and an object would grow just as much. A cache needs a rule for forgetting: a number of entries, an age, or both.",
    "variants": [
     {
-     "prompt": "A colleague tries a WeakMap for the same cache. What happens?",
+     "prompt": "A colleague tries a WeakMap to keep search results. What happens?",
      "choices": [
       "An error: text cannot be a key",
       "true: the search has been kept",
@@ -768,7 +768,7 @@
    },
    "variants": [
     {
-     "prompt": "Same computer in New York, but with a time. What does this print?",
+     "prompt": "The computer is in New York, and the text contains a time. What does this print?",
      "choices": [
       "14",
       "13",

@@ -37,7 +37,7 @@ Les chapitres 7 et 9 dépassent JavaScript : leur texte le dit. React et Next.js
 - 20 cartes, 19 à 22 questions courtes en 2 versions, 6 cas longs en 2 versions de 3 décisions. Vingt sujets différents, choisis dans ce qu'un expert sait, sans répéter les cartes déjà présentes.
 - Viser le diagnostic et la décision, pas le vocabulaire. Garder des cas dont la bonne réponse est « on ne peut pas encore conclure ».
 - Bonne réponse en premier dans la source (l'app mélange). Elle fait au plus 1,25 fois la plus longue mauvaise, et la part affichée « plus longue » reste sous 0,30. Mauvaises réponses plausibles.
-- Chaque version a sa propre explication. Un cas a du code dans toutes ses versions, ou dans aucune. Lignes de code de 38 caractères au plus. Pas de tableau dans un cas : l'app ne les affiche pas.
+- Chaque version a sa propre explication, et son énoncé se comprend seul : l'app peut montrer la version B sans la A. Un cas a du code dans toutes ses versions, ou dans aucune. Lignes de code de 38 caractères au plus. Pas de tableau dans un cas : l'app ne les affiche pas.
 - Pas de tiret long, de points de suspension ni d'accent grave dans la prose. Pas de lettre accentuée : un test y voit du français.
 - Éviter « always », « impossible », « costs nothing ». Distinguer ce que la norme garantit de ce qu'un navigateur montre. Donner les conditions d'une formule.
 - Sources officielles consultées avant d'écrire, citées dans le compte rendu avec leur lien.

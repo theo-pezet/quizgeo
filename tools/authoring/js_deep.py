@@ -47,7 +47,7 @@ function again() {
 }
 again()
 ''',['end: the chain blocks the timer','T: its 10 ms are over well before','T: timers go in front of promises','end: a timer waits for 200 ms or more'],'For 200 ms, each promise adds another one to the queue, which is never empty. The timer, the clicks and the display wait. Without the end condition, the page would stay frozen.',want='end, T',wait=400),
-  J('Now each step goes through setTimeout. What is printed first?','''
+  J('Each step goes through setTimeout. What is printed first?','''
 const end = Date.now() + 200
 setTimeout(() => console.log("T"), 10)
 function again() {
@@ -85,7 +85,7 @@ async function add(n) {
 Promise.all([add(10), add(5)])
   .then(() => console.log(total))
 ''',['5','15','10','0'],'total is read before the await. Both calls have read 0, then write 0 + 10 and 0 + 5. The last one wins, and 10 is lost.'),
-  J('The line has been cut in two. What does this print?','''
+  J('Two amounts are added at the same time, in two lines. What does this print?','''
 let total = 0
 const price = async n => n
 async function add(n) {
@@ -115,7 +115,7 @@ CL='''
 </script>
 '''
 q(J('The script clicks on the button itself. In which order does this print?',CL%'b.click()',['1, 2, p','1, p, 2','p, 1, 2','2, 1, p'],'The script is still running during b.click(). The promise must wait until it ends, so both listeners pass first.'),
-  JV('This time, a visitor clicks with the mouse. In which order does this print?',CL%'// waiting for a real click',['1, p, 2','1, 2, p','p, 1, 2','2, 1, p'],'After the first listener, no code is running any more: the promise queue is emptied before the second one. A test with b.click() would not have shown this order.'))
+  JV('A visitor clicks on the button with the mouse. In which order does this print?',CL%'// waiting for a real click',['1, p, 2','1, 2, p','p, 1, 2','2, 1, p'],'After the first listener, no code is running any more: the promise queue is emptied before the second one. A test with b.click() would not have shown this order.'))
 q(J('In which order does this print?','''
 const save = async x => {
   await null
@@ -184,7 +184,7 @@ const e = new Email()
 console.log(e.value || "empty")
 '''
 q(J('What does this print?',EM%'value = ""',['empty','a@b.com','undefined','An error in init'],'The parent calls init, which writes the address. Then the fields of the child are created, and value = "" erases it. No error, just a lost value.'),
-  J('The field no longer has a starting value. What does this print?',(EM%'value').replace('e.value || "empty"','e.value'),['undefined','a@b.com','null','An error in init'],'A field that is only declared is created all the same, with undefined, and after the parent constructor. In standard JavaScript, it is not a simple comment about a type.'))
+  J('The field is declared without a starting value. What does this print?',(EM%'value').replace('e.value || "empty"','e.value'),['undefined','a@b.com','null','An error in init'],'A field that is only declared is created all the same, with undefined, and after the parent constructor. In standard JavaScript, it is not a simple comment about a type.'))
 q(J('The array comes from an iframe. What does this print?','''
 <iframe id="f"></iframe>
 <script>
@@ -231,7 +231,7 @@ window.removeEventListener("resize",
   () => draw(data))
 ''',['No: it is another function','Yes: the text is identical','Yes: resize accepts only one','No: window refuses removal'],'Two functions written the same way are two different objects. Keep the function in a variable, or pass a signal and call abort() when closing.',want='1',pre='var N=0,data=1;function draw(){N++}',post='dispatchEvent(new Event("resize"))',expr='String(N)'))
 q(Q('A Map keeps the result of each search, by its text. The tab stays open all day, and its memory rises. What do you do?',['Limit the size, remove the oldest','Replace this Map with a WeakMap','Replace this Map with an object','Declare the Map with const, not let'],'A WeakMap refuses text as a key, and an object would grow just as much. A cache needs a rule for forgetting: a number of entries, an age, or both.'),
-  J('A colleague tries a WeakMap for the same cache. What happens?','''
+  J('A colleague tries a WeakMap to keep search results. What happens?','''
 const cache = new WeakMap()
 cache.set("red shoes", [12, 40])
 console.log(cache.has("red shoes"))
@@ -270,7 +270,7 @@ q(J('The computer is in New York. What does this print?','''
 const d = new Date("2027-03-14")
 console.log(d.getDate())
 ''',['13','14','15','NaN'],'A date alone is read as midnight in UTC. At that moment, it is still the evening of the 13th in New York. The same code prints 14 in Paris, so the author sees nothing.'),
-  J('Same computer in New York, but with a time. What does this print?','''
+  J('The computer is in New York, and the text contains a time. What does this print?','''
 const t = "2027-03-14T00:00"
 const d = new Date(t)
 console.log(d.getDate())

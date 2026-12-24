@@ -291,7 +291,7 @@
    "explain": "1.9 seconds out of 3 pass before the image is even requested. A lighter format would gain a few tenths at best.",
    "variants": [
     {
-     "prompt": "The image is now twice as light. The download loses 0.4 s, but the LCP does not move. What is the likely explanation?",
+     "prompt": "The main image is now twice as light. The download is 0.4 s shorter, but the LCP does not move. What is the likely explanation?",
      "choices": [
       "The image was waiting to be drawn anyway",
       "The LCP does not take images into account",
@@ -387,7 +387,7 @@
    "explain": "Your function was waiting for its turn. Another long task was running: often startup code or an external script. The profile shows its name.",
    "variants": [
     {
-     "prompt": "Another click: 5 ms before, 20 in the function, 400 for the display. What do you suspect?",
+     "prompt": "A click: 5 ms before the function, 20 inside, 400 for the display. What do you suspect?",
      "choices": [
       "Thousands of elements changed at once",
       "An external script during the loading",
@@ -468,10 +468,10 @@
    },
    "variants": [
     {
-     "prompt": "And in this order, what changes?",
+     "prompt": "500 boxes: all the widths are read, then all are written. What is the benefit?",
      "choices": [
       "A single layout serves all the readings",
-      "Nothing: there are two loops instead of one",
+      "None: there are two loops instead of one",
       "The boxes get a width that is less exact",
       "The changes wait for the next visit"
      ],
@@ -499,7 +499,7 @@
    },
    "variants": [
     {
-     "prompt": "And with this one?",
+     "prompt": "The page has no margin, and the menu grows. Where is the top of the text now, in pixels?",
      "choices": [
       "70: the menu pushes the text",
       "50: the text has its own place",
@@ -599,7 +599,7 @@
    "explain": "Unused here does not mean useless: it may serve the payment, or a rare error. Move it to the page or the action that needs it, then check that it arrives in time.",
    "variants": [
     {
-     "prompt": "After cutting, the home page requests A, which requests B, which requests C. Each journey takes 100 ms. What is the danger?",
+     "prompt": "The code has been cut into files. The home page requests A, which requests B, which requests C. Each journey takes 100 ms. What is the danger?",
      "choices": [
       "300 ms of journeys, one after the other",
       "Three files are heavier than a single one",
@@ -622,7 +622,7 @@
    "explain": "async deals with the loading. The execution takes place where the clicks are handled. Block this domain in DevTools and measure again: you will have its real cost.",
    "variants": [
     {
-     "prompt": "This chat is opened by 1 visitor in 100. What do you propose?",
+     "prompt": "A chat slows down every page and is opened by 1 visitor in 100. What do you propose?",
      "choices": [
       "A light button, the chat after a click",
       "The chat first, and the page a little later",
@@ -649,7 +649,7 @@
    },
    "variants": [
     {
-     "prompt": "Same header. Nobody has visited for 10 minutes. What does the next visitor receive?",
+     "prompt": "A shared cache applies this header, and nobody has visited for 10 minutes. What does the next visitor receive?",
      "choices": [
       "A new one, after a wait",
       "The old copy, at once",
@@ -703,7 +703,7 @@
    },
    "variants": [
     {
-     "prompt": "Without an estimated size, what height does it occupy?",
+     "prompt": "This block is far below the screen, without an estimated size. What height does it occupy for the moment?",
      "choices": [
       "0 pixels: nothing represents it",
       "900 pixels: the content counts",
