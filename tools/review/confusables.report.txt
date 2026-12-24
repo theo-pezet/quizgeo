@@ -1103,6 +1103,8 @@ term:back	marketing-x-back-margin-and-front-margin	marketing-x-win-back-timing
 term:back	marketing-x-prepared-way-back	marketing-x-win-back-timing
 term:back	marketing-x-back-margin-and-front-margin	marketing-x-prepared-way-back
 term:back	js-x-give-the-thread-back	js-x-page-that-comes-back
+term:back	js-x-give-the-thread-back	js-x-going-back-without-erasing
+term:back	js-x-going-back-without-erasing	js-x-page-that-comes-back
 term:back,win	marketing-customer-win-back-campaign	marketing-x-win-back-timing
 term:background	css-x-background-color	css-x-background-image-and-size
 term:backpropagation	ia-backpropagation	ia-x-backpropagation-revival
@@ -1166,6 +1168,7 @@ term:before	ia-x-impact-before-launch	ia-x-one-agent-before-several
 term:before	ia-x-preview-before-bulk	ia-x-traces-before-cleaning
 term:before	ia-x-impact-before-launch	ia-x-preview-before-bulk
 term:before	ia-x-impact-before-launch	ia-x-traces-before-cleaning
+term:before	js-x-declare-before-use	js-x-shown-before-certain
 term:before	python-x-and-before-or	python-x-modules-before-services
 term:before	python-x-and-before-or	python-x-feedback-time
 term:before	python-x-and-before-or	python-x-evidence-before-opinion
@@ -2189,6 +2192,7 @@ term:can	python-x-correlated-logs	python-x-idempotent-job
 term:can	python-x-correlated-logs	python-x-replaceable-partition
 term:can,you	ia-x-decision-you-can-contest	ia-x-people-you-can-sway
 term:cannibalization	marketing-market-cannibalization	marketing-x-keyword-cannibalization
+term:cannot	js-x-rethrow-what-you-cannot-handle	js-x-states-that-cannot-exist
 term:canonical	marketing-canonical-conflict	marketing-canonical-tag
 term:capacity	marketing-x-capacity-check	marketing-x-manager-capacity
 term:capital	marketing-venture-capital	marketing-x-working-capital
@@ -2957,6 +2961,7 @@ term:copy	marketing-micro-copy	marketing-x-claim-you-can-own
 term:copy	marketing-x-ai-written-copy	marketing-x-proof-in-copy
 term:copy	marketing-x-claim-you-can-own	marketing-x-proof-in-copy
 term:copy	marketing-x-ai-written-copy	marketing-x-claim-you-can-own
+term:copy	js-x-age-of-a-copy	js-x-string-methods-return-a-copy
 term:copy	python-x-deep-copy	python-x-shallow-copy
 term:copy	python-x-copy-on-write	python-x-shallow-copy
 term:copy	python-x-copy-on-write	python-x-deep-copy
@@ -4912,11 +4917,13 @@ term:guard	python-x-constraint-as-guard	python-x-guard-clause
 term:guardrail	ia-safety-guardrails	ia-x-garde-fous-guardrails
 term:guideline	marketing-x-charte-de-moderation	marketing-x-charte-graphique
 term:halo	marketing-halo-effect	marketing-x-halo-sales
+term:hand	js-x-tracing-by-hand	js-x-version-in-hand
 term:hand	python-x-max-by-hand	python-x-tracing
 term:handover	ia-x-checked-handover	ia-x-handover-to-a-person
 term:handover	ia-x-checked-handover	ia-x-handover-notes
 term:handover	ia-x-handover-notes	ia-x-handover-to-a-person
 term:hard	marketing-hard-bounce	marketing-soft-sell
+term:has	js-x-length-has-no-parentheses	js-x-screen-has-no-authority
 term:hash	secu-x-hash-function	secu-x-slow-hash
 term:hashing	secu-x-encoding-encryption-hashing	secu-x-password-hashing
 term:hat	marketing-black-hat-link-farm	marketing-white-hat-seo
@@ -5586,6 +5593,8 @@ term:last	marketing-last-click-attribution	marketing-x-last-mile
 term:last	marketing-last-click-attribution	marketing-x-marginal-contribution
 term:last	marketing-x-last-mile	marketing-x-marginal-contribution
 term:last	js-x-day-that-lasts-23-hours	js-x-last-item
+term:last	js-x-last-item	js-x-last-moment-to-save
+term:last	js-x-day-that-lasts-23-hours	js-x-last-moment-to-save
 term:last	python-x-getattr-fallback	python-x-last-index
 term:last	python-x-keyset-pagination	python-x-last-index
 term:last	python-x-getattr-fallback	python-x-keyset-pagination
@@ -6569,6 +6578,7 @@ term:multi	marketing-multi-armed-bandit	marketing-multi-touch-attribution
 term:multi	marketing-multi-touch-attribution	marketing-x-multi-location-brand
 term:multi	marketing-multi-armed-bandit	marketing-x-multi-location-brand
 term:multi	ia-x-multi-agents	ia-x-multi-head-attention
+term:must	js-x-main-image-must-not-be-lazy	js-x-what-must-be-read-again
 term:mutable	python-x-mutable-default-trap	python-x-mutable-immuable
 term:myth	marketing-x-chunking-myth	marketing-x-seo-myths
 term:name	marketing-x-business-name-policy	marketing-x-site-name
@@ -6815,7 +6825,14 @@ term:one	html-x-one-main-heading	html-x-two-orders-in-one-page
 term:one	html-x-one-main-heading	html-x-two-clicks-one-order
 term:one	js-x-off-by-one-error	js-x-one-function-one-job
 term:one	js-x-off-by-one-error	js-x-one-each-or-one-for-all
+term:one	js-x-off-by-one-error	js-x-one-owner-per-value
+term:one	js-x-off-by-one-error	js-x-two-tabs-one-notebook
 term:one	js-x-one-each-or-one-for-all	js-x-one-function-one-job
+term:one	js-x-one-function-one-job	js-x-one-owner-per-value
+term:one	js-x-one-function-one-job	js-x-two-tabs-one-notebook
+term:one	js-x-one-each-or-one-for-all	js-x-one-owner-per-value
+term:one	js-x-one-each-or-one-for-all	js-x-two-tabs-one-notebook
+term:one	js-x-one-owner-per-value	js-x-two-tabs-one-notebook
 term:one	python-x-off-by-one	python-x-one-job
 term:one	python-x-off-by-one	python-x-one-change
 term:one	python-x-off-by-one	python-x-one-time-iterator
@@ -7020,6 +7037,7 @@ term:organic	marketing-organic-reach	marketing-x-brand-search-overlap
 term:organic,paid	marketing-x-brand-search-overlap	marketing-x-organic-versus-paid
 term:origin	secu-x-origin-and-sec-fetch-headers	secu-x-same-origin-policy
 term:orm	secu-x-orm	secu-x-raw-sql-inside-an-orm
+term:other	js-x-same-weight-other-cost	js-x-tab-that-tells-the-others
 term:out	marketing-x-query-fan-out	marketing-x-sell-in-and-sell-out
 term:out	marketing-x-out-of-home-advertising	marketing-x-query-fan-out
 term:out	marketing-x-ad-wear-out	marketing-x-query-fan-out
@@ -8037,6 +8055,7 @@ term:question	marketing-x-leading-and-double-questions	marketing-x-research-ques
 term:question	marketing-x-question-behind	marketing-x-research-question
 term:question	marketing-x-leading-and-double-questions	marketing-x-question-behind
 term:question	ia-x-ask-me-questions-first	ia-x-documents-before-the-question
+term:queue	js-x-queue-emptied-in-full	js-x-queue-on-the-device
 term:quote	js-x-apostrophe-inside-quotes	js-x-quotes-in-javascript
 term:quote	js-x-quotes-in-javascript	js-x-quotes-or-variable
 term:quote	js-x-apostrophe-inside-quotes	js-x-quotes-or-variable
@@ -8155,12 +8174,16 @@ term:reach	marketing-engagement-rate-per-reach	marketing-x-additional-reach
 term:reach	marketing-organic-reach	marketing-reach-frequency
 term:reach	marketing-organic-reach	marketing-x-additional-reach
 term:reach	marketing-reach-frequency	marketing-x-additional-reach
+term:reachable	js-x-connected-is-not-reachable	js-x-reachable-therefore-kept
 term:react	js-x-list-keys-in-react	js-x-react-compiler
 term:react	js-x-list-keys-in-react	js-x-react-components-jsx
 term:react	js-x-react-compiler	js-x-react-components-jsx
 term:read	marketing-x-elasticity-from-history	marketing-x-host-read-podcast-ad
 term:read	js-x-day-read-as-an-instant	js-x-read-above-write-here
+term:read	js-x-read-above-write-here	js-x-what-must-be-read-again
 term:read	js-x-day-read-as-an-instant	js-x-read-then-write
+term:read	js-x-day-read-as-an-instant	js-x-what-must-be-read-again
+term:read	js-x-read-then-write	js-x-what-must-be-read-again
 term:read	python-pd-read-csv	python-pd-read-excel
 term:read	python-pd-read-csv	python-x-read-bottom
 term:read	python-pd-read-csv	python-x-file-read
@@ -9527,6 +9550,7 @@ term:signal	ia-x-checkable-doubt-signal	ia-x-signals-left-by-users
 term:signature	secu-x-digital-signature	secu-x-verify-the-signature
 term:signature	secu-x-verify-the-signature	secu-x-webhook-signature-check
 term:signature	secu-x-digital-signature	secu-x-webhook-signature-check
+term:single	js-x-a-single-tab-at-work	js-x-single-page-application
 term:single	python-x-assembly-point	python-x-single-double-equals
 term:single	python-x-follow-one-request	python-x-single-double-equals
 term:single	python-x-assembly-point	python-x-follow-one-request
@@ -9574,6 +9598,7 @@ term:software	secu-x-software-bill-of-materials-sbom	secu-x-software-supply-chai
 term:software	secu-x-software-bill-of-materials-sbom	secu-x-software-or-data-integrity-failures
 term:software	secu-x-software-bill-of-materials-sbom	secu-x-supply-chain
 term:software	secu-x-software-or-data-integrity-failures	secu-x-supply-chain
+term:some	js-x-find-some-every	js-x-some-of-it-worked
 term:sort	js-x-sort	js-x-sort-changes-the-original
 term:sort	python-df-sort-values	python-x-sort-vs-sorted
 term:sorted	python-sorted	python-x-sort-vs-sorted
@@ -9616,6 +9641,8 @@ term:start	python-x-process-start-method	python-x-range-start-stop
 term:start	python-x-range-start-stop	python-x-settings-checked-at-start
 term:start	python-x-process-start-method	python-x-settings-checked-at-start
 term:state	js-x-never-mutate-state	js-x-state-updates-are-not-immediate
+term:state	js-x-state-updates-are-not-immediate	js-x-states-that-cannot-exist
+term:state	js-x-never-mutate-state	js-x-states-that-cannot-exist
 term:state	python-x-impossible-state	python-x-stale-notebook
 term:stated	marketing-x-stated-confidence	marketing-x-stated-versus-observed-behavior
 term:stated	marketing-x-stated-derived-importance	marketing-x-stated-versus-observed-behavior
@@ -9877,6 +9904,9 @@ term:system	css-x-forced-system-colors	css-x-when-a-system-pays
 term:tab	html-x-ordre-de-tabulation	html-x-tab-title
 term:tab	html-x-single-tab-stop	html-x-tab-title
 term:tab	html-x-ordre-de-tabulation	html-x-single-tab-stop
+term:tab	js-x-debugger-points-arret-network	js-x-tab-that-tells-the-others
+term:tab	js-x-a-single-tab-at-work	js-x-debugger-points-arret-network
+term:tab	js-x-a-single-tab-at-work	js-x-tab-that-tells-the-others
 term:table	html-x-table-headers-and-scope	html-x-table-structure
 term:tactic	marketing-x-pressure-tactics	marketing-x-strategy-versus-tactics
 term:tag	marketing-canonical-tag	marketing-hreflang-tag
@@ -10404,6 +10434,7 @@ term:try	python-try-except	python-x-try-else
 term:try	python-x-small-try	python-x-try-else
 term:tuple	python-x-startswith-tuple	python-x-tuple
 term:two	marketing-x-two-feedback-loops	marketing-x-two-win-rates
+term:two	js-x-swapping-two-variables	js-x-two-tabs-one-notebook
 term:two	python-x-swap-values	python-x-write-skew
 term:two	python-x-swap-values	python-x-two-versions-together
 term:two	python-x-two-versions-together	python-x-write-skew
@@ -10986,6 +11017,8 @@ term:what	html-x-what-a-native-element-brings	html-x-what-a-score-cannot-see
 term:what	html-x-what-a-native-element-brings	html-x-what-is-really-sent
 term:what	html-x-what-a-score-cannot-see	html-x-what-is-really-sent
 term:what	js-x-drawing-only-what-is-near	js-x-rethrow-what-you-cannot-handle
+term:what	js-x-rethrow-what-you-cannot-handle	js-x-what-must-be-read-again
+term:what	js-x-drawing-only-what-is-near	js-x-what-must-be-read-again
 term:what	python-x-meaning-of-none	python-x-python-uses
 term:what	python-x-python-uses	python-x-test-oracle
 term:what	python-x-load-only-the-new	python-x-python-uses
@@ -11080,7 +11113,10 @@ term:without	html-x-said-without-moving	html-x-sending-without-a-script
 term:without	html-x-login-without-a-memory-test	html-x-sending-without-a-script
 term:without	js-x-function-without-parentheses	js-x-reduce-without-initial-value
 term:without	js-x-function-without-parentheses	js-x-move-without-recalculating
+term:without	js-x-function-without-parentheses	js-x-going-back-without-erasing
 term:without	js-x-move-without-recalculating	js-x-reduce-without-initial-value
+term:without	js-x-going-back-without-erasing	js-x-reduce-without-initial-value
+term:without	js-x-going-back-without-erasing	js-x-move-without-recalculating
 term:without	python-x-split-no-arg	python-x-update-no-where
 term:without	python-x-index-without-blocking	python-x-split-no-arg
 term:without	python-x-blameless-review	python-x-split-no-arg
@@ -11092,6 +11128,8 @@ term:work	marketing-x-work-before-org-chart	marketing-x-work-sample
 term:work	marketing-x-training-on-real-work	marketing-x-work-before-org-chart
 term:work	marketing-x-training-on-real-work	marketing-x-work-sample
 term:work	js-x-answer-first-work-after	js-x-work-sent-elsewhere
+term:work	js-x-a-single-tab-at-work	js-x-work-sent-elsewhere
+term:work	js-x-a-single-tab-at-work	js-x-answer-first-work-after
 term:work	python-x-compare-working	python-x-repeated-work
 term:workflow	ia-agentic-workflow	ia-x-workflow-vs-agent
 term:working	js-x-git-three-areas	js-x-working-folder

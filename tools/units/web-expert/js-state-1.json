@@ -1,0 +1,1284 @@
+{
+ "unit": {
+  "id": "js-state-1",
+  "subjectId": "js",
+  "topic": "js-pro",
+  "world": "js-w4",
+  "title": "State and data in the browser",
+  "description": "Expert level: who owns each value, answers in disorder, several tabs, conflicts, unstable networks, partial failures and unsaved work"
+ },
+ "cards": [
+  {
+   "slug": "one-owner-per-value",
+   "level": "avance",
+   "term": "One owner per value",
+   "definition": "For each piece of information, name the place that is right when two disagree: the server for an order, the address for a filter, the field for what is being typed. Everything else is a copy, to be renewed or calculated. Two owners end up contradicting each other, and nobody knows which to repair.",
+   "example": "Cart of 3 items, total stored for 2: which one is right?",
+   "alts": [
+    "Naming the place that decides when two versions of the same information differ."
+   ]
+  },
+  {
+   "slug": "states-that-cannot-exist",
+   "level": "avance",
+   "term": "States that cannot exist",
+   "definition": "Three yes-or-no variables, loading, failed, ready, make eight combinations, of which most have no meaning. Use a single status with a short list of values, and keep apart what may accompany it, such as the last known data. What cannot be written does not have to be repaired.",
+   "example": "loading and failed both true: what should be displayed?",
+   "alts": [
+    "Describing a screen with one status rather than a handful of switches."
+   ]
+  },
+  {
+   "slug": "address-that-remembers",
+   "level": "avance",
+   "term": "Address that remembers",
+   "definition": "Filter, page, sort, open tab: what someone would like to share, refresh or find again belongs in the address. Add an entry to the history for a real step, replace the current one for a detail. Nothing private in it: addresses are copied, saved and sent on.",
+   "example": "?color=red&page=2: refreshing gives the same list.",
+   "alts": [
+    "Placing in the link what must survive refreshing and sharing."
+   ]
+  },
+  {
+   "slug": "latest-question-wins",
+   "level": "avance",
+   "term": "Latest question wins",
+   "definition": "Two requests leave in order and may come back in disorder. If each answer is displayed as it arrives, the slowest one wins, not the most recent. Number the requests, or cancel the previous one, and ignore any answer that no longer matches the present question.",
+   "example": "\"par\" arrives after \"paris\" and replaces its results.",
+   "alts": [
+    "Discarding an answer that corresponds to an earlier request."
+   ]
+  },
+  {
+   "slug": "cancelling-is-not-undoing",
+   "level": "avance",
+   "term": "Cancelling is not undoing",
+   "definition": "Aborting a request stops the wait in the browser. The server may already have received it, and finished the work. For a reading, it does not matter. For a writing, the result is unknown: ask for the state before announcing that nothing happened. A deadline has the same limit.",
+   "example": "Payment aborted after 5 seconds: perhaps accepted.",
+   "alts": [
+    "Knowing that giving up waiting does not stop what has begun elsewhere."
+   ]
+  },
+  {
+   "slug": "shown-before-certain",
+   "level": "avance",
+   "term": "Shown before certain",
+   "definition": "Displaying the result before the server agrees makes an application feel immediate. Reserve this for actions which almost never fail and are easily reversed: a favourite, a tick, an order in a list. For a payment or the last seat, show that it is in progress, and wait.",
+   "example": "The star lights up at once; \"Paid\" waits for the answer.",
+   "alts": [
+    "Anticipating success only where a failure would be rare and harmless."
+   ]
+  },
+  {
+   "slug": "going-back-without-erasing",
+   "level": "avance",
+   "term": "Going back without erasing",
+   "definition": "When an anticipated change is refused, putting back a photo of the previous state also erases what happened since. Cancel only the refused action: remove it from the list of pending changes, then recalculate the display from the latest known data. Say what was refused.",
+   "example": "Like refused: 12 becomes 11, not the 10 from the start.",
+   "alts": [
+    "Withdrawing one refused change while keeping the others made since."
+   ]
+  },
+  {
+   "slug": "age-of-a-copy",
+   "level": "avance",
+   "term": "Age of a copy",
+   "definition": "Any data displayed has an age. The right question is not \"is it up to date?\" but \"from what age would a decision be wrong?\". A few seconds for a stock, a day for a list of countries. Show the time when it matters, and read again when the person comes back to the tab.",
+   "example": "\"Updated at 14:02\", in front of an hour-old rate.",
+   "alts": [
+    "Setting how old information may be according to what people decide with it."
+   ]
+  },
+  {
+   "slug": "what-must-be-read-again",
+   "level": "avance",
+   "term": "What must be read again",
+   "definition": "A change makes other copies wrong: the list, the counter, the menu, the search. After each writing, list what depended on it, then update it or read it again. Take the value returned by the server rather than reading at once: a second database may be slightly behind.",
+   "example": "Project renamed: title correct, side menu still old.",
+   "alts": [
+    "Finding all the displays that a modification has made out of date."
+   ]
+  },
+  {
+   "slug": "tab-that-tells-the-others",
+   "level": "avance",
+   "term": "Tab that tells the others",
+   "definition": "Each tab has its own memory. A storage event warns the other tabs of the site when localStorage changes, but not the one that wrote. BroadcastChannel sends any message to the others. A message can be missed: on returning to a tab, check again rather than trusting it.",
+   "example": "Logout in one tab: the others clear the screen too.",
+   "alts": [
+    "Letting several windows of the same site know that something has changed."
+   ]
+  },
+  {
+   "slug": "two-tabs-one-notebook",
+   "level": "avance",
+   "term": "Two tabs, one notebook",
+   "definition": "Two tabs read the same object in localStorage, each changes one line and writes everything back. The second erases the work of the first, without any error. Read again just before writing, use one key per setting, or entrust the matter to a database with transactions.",
+   "example": "Dark theme chosen here, large text there: one of them disappears.",
+   "alts": [
+    "Avoiding that a window rewrites a shared object with its old copy."
+   ]
+  },
+  {
+   "slug": "a-single-tab-at-work",
+   "level": "avance",
+   "term": "A single tab at work",
+   "definition": "Ten tabs open: must the same synchronization run ten times? navigator.locks gives a name to a job, and lets one tab at a time do it. The lock is given back when the job ends or the tab closes. It covers one browser on one device: elsewhere, the server decides.",
+   "example": "locks.request(\"sync\", ...): the others wait or give up.",
+   "alts": [
+    "Reserving a job for one window while the others stand by."
+   ]
+  },
+  {
+   "slug": "version-in-hand",
+   "level": "avance",
+   "term": "Version in hand",
+   "definition": "With each reading, the server gives a version, often an ETag. When writing, send it back with If-Match: if the data has changed since, the server refuses with 412 instead of erasing. The rest is a human choice: merge what does not overlap, show the two versions otherwise.",
+   "example": "Version 7 read, version 8 in place: refused, nothing is lost.",
+   "alts": [
+    "Letting the server detect that a change was prepared on an old basis."
+   ]
+  },
+  {
+   "slug": "connected-is-not-reachable",
+   "level": "avance",
+   "term": "Connected is not reachable",
+   "definition": "navigator.onLine says that there is a network, not that your server answers: hotel wifi, tunnel, breakdown. Use it as a clue for a message, never as a permission to send. The only proof is an answer received within a deadline. So prepare for failure at each request.",
+   "example": "onLine is true, and nothing gets through the wifi page.",
+   "alts": [
+    "Checking real access to the server and not only the presence of a network."
+   ]
+  },
+  {
+   "slug": "queue-on-the-device",
+   "level": "avance",
+   "term": "Queue on the device",
+   "definition": "Without a network, keep each action in a queue stored on the device, with an identifier created there. On return, send them in order, the dependent ones after those they need. Keep aside what the server refuses, visibly. The network may be cut again halfway through.",
+   "example": "Create a report, add a photo, close it: three actions, in that order.",
+   "alts": [
+    "Storing actions done offline to replay them properly later."
+   ]
+  },
+  {
+   "slug": "failure-worth-repeating",
+   "level": "avance",
+   "term": "Failure worth repeating",
+   "definition": "Try again when the cause can pass: cut, overload, 503, 429 after the delay requested. A refusal such as 400, 403 or 422 will give the same answer. Repeat in one place only: three layers that each try three times make 27 requests. And only if doing it twice does no harm.",
+   "example": "422 \"date missing\": correct it, do not send it again.",
+   "alts": [
+    "Distinguishing temporary breakdowns from refusals that will not change."
+   ]
+  },
+  {
+   "slug": "some-of-it-worked",
+   "level": "avance",
+   "term": "Some of it worked",
+   "definition": "A page made of six sources will often have five of them. Display what has arrived, and say what is missing, in its place, with a way to try again. The worst answer is an invented value: a 0 that means \"unknown\" leads to a wrong decision.",
+   "example": "\"Balance unavailable\", rather than \"Balance: 0\".",
+   "alts": [
+    "Showing the available parts while announcing honestly the missing ones."
+   ]
+  },
+  {
+   "slug": "storage-that-can-refuse",
+   "level": "avance",
+   "term": "Storage that can refuse",
+   "definition": "localStorage can be full, blocked by a setting, or emptied by the person or the browser. It only keeps text: a date comes back as text, undefined disappears. Surround the writing with a try, check what you read, and never make it the only copy of important work.",
+   "example": "QuotaExceededError: say so, and do not display \"Saved\".",
+   "alts": [
+    "Expecting local saving to fail, to be erased or to change the data."
+   ]
+  },
+  {
+   "slug": "last-moment-to-save",
+   "level": "avance",
+   "term": "Last moment to save",
+   "definition": "On a phone, people change application, then the system closes the page without a word. beforeunload often does not arrive. The last signal you can count on is visibilitychange, when the page becomes hidden. Better still: save at each pause, so that this moment has little left to do.",
+   "example": "Call received, browser closed: the text is still there.",
+   "alts": [
+    "Saving regularly and when the page leaves the screen, before it is too late."
+   ]
+  },
+  {
+   "slug": "screen-has-no-authority",
+   "level": "avance",
+   "term": "The screen has no authority",
+   "definition": "Everything in the browser can be read and modified by the person who holds it: price, role, hidden button, local data. The page helps, the server decides, at each request. The reverse also matters: on logout, erase or separate the local data, for the next person on this computer.",
+   "example": "role = \"admin\" typed in the console: nothing should happen.",
+   "alts": [
+    "Checking rights and amounts where the visitor cannot change them."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "The total was stored when the cart was opened. What does this print?",
+   "choices": [
+    "15",
+    "35",
+    "20",
+    "undefined"
+   ],
+   "explain": "The total is a copy that nobody has renewed. Calculate it from the items when it is displayed: it can then no longer contradict them.",
+   "code": {
+    "lang": "js",
+    "src": "const cart = {\n  items: [10, 5],\n  total: 15\n}\ncart.items.push(20)\nconsole.log(cart.total)"
+   },
+   "variants": [
+    {
+     "prompt": "The list is renewed after a change of name. What does the detail panel display?",
+     "choices": [
+      "Old",
+      "New",
+      "undefined",
+      "An error: list has changed"
+     ],
+     "explain": "selected has kept the former object. Remember the id of the selected item, then look it up in the list: there is only one owner left for the name.",
+     "code": {
+      "lang": "js",
+      "src": "let list = [{ id: 1, name: \"Old\" }]\nconst selected = list[0]\nlist = list.map(\n  x => ({ ...x, name: \"New\" }))\nconsole.log(selected.name)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A screen uses three yes-or-no variables: loading, failed, ready. How many combinations can the code produce?",
+   "choices": [
+    "8, most of them without meaning",
+    "3, one for each of the variables",
+    "6, as each one has two values",
+    "4, by counting the empty screen"
+   ],
+   "explain": "2 × 2 × 2. Each forgotten combination is a possible strange screen. A single status with \"loading\", \"failed\" or \"ready\" leaves only the cases that you have planned.",
+   "variants": [
+    {
+     "prompt": "Refreshing a list fails, but the old list is still in memory. What do you display?",
+     "choices": [
+      "The old list, and a clear warning",
+      "A full page error, without the list",
+      "The old list, without saying anything",
+      "An empty list, waiting for the next one"
+     ],
+     "explain": "Failing to refresh does not make the data useless. The status says \"failed\", and the last known data stay beside it, with their age."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A customer filters red shoes, size 41, and sends the link to a friend. The friend sees all the shoes. What is missing?",
+   "choices": [
+    "The filters in the address of the page",
+    "The filters in the localStorage of the site",
+    "A cookie shared between both of them",
+    "An account in common on the website"
+   ],
+   "explain": "What is stored in one browser stays there. In the address, the filters survive refreshing, sharing and the Back button.",
+   "variants": [
+    {
+     "prompt": "Each letter typed in the search adds an entry to the history. What does the Back button do?",
+     "choices": [
+      "It removes one letter at a time",
+      "It goes back to the page before",
+      "It empties the field all at once",
+      "It does nothing until the last letter"
+     ],
+     "explain": "Ten letters, ten steps back. Use replaceState while typing, and pushState for a step that the person would recognize as one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "wait(ms) plays the network. What is displayed in the end?",
+   "choices": [
+    "par",
+    "paris",
+    "par, then paris",
+    "nothing"
+   ],
+   "explain": "The first question had the slowest answer: it arrives last and wins. On a fast network, this defect almost never appears during tests.",
+   "code": {
+    "lang": "js",
+    "src": "let shown = \"\"\nasync function search(q, ms) {\n  await wait(ms)\n  shown = q\n}\nsearch(\"par\", 60)\nsearch(\"paris\", 10)"
+   },
+   "variants": [
+    {
+     "prompt": "Each search has a number. wait(ms) plays the network. What is displayed in the end?",
+     "choices": [
+      "paris",
+      "par",
+      "paris, then par",
+      "nothing"
+     ],
+     "explain": "When \"par\" arrives, last is already 2: this answer no longer matches the present question. It is ignored, however late it is.",
+     "code": {
+      "lang": "js",
+      "src": "let last = 0, shown = \"\"\nasync function search(q, ms) {\n  const me = ++last\n  await wait(ms)\n  if (me === last) shown = q\n}\nsearch(\"par\", 60)\nsearch(\"paris\", 10)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An order is sent, then the code calls abort() after 5 seconds without an answer. What do we know?",
+   "choices": [
+    "The order may have been recorded",
+    "The order has been cancelled by abort",
+    "The server has erased this request",
+    "The order will be sent again later"
+   ],
+   "explain": "abort() stops the browser from waiting. If the server had received the request, it may have finished the work. Ask it for the state of this order.",
+   "variants": [
+    {
+     "prompt": "A deadline is set on a request. When it is exceeded, what is the name of the error?",
+     "choices": [
+      "TimeoutError",
+      "AbortError",
+      "NetworkError",
+      "undefined"
+     ],
+     "explain": "By default, a voluntary cancellation gives AbortError. The difference is useful: \"it is too long\" deserves a message, \"the person typed something else\" does not.",
+     "code": {
+      "lang": "js",
+      "src": "const s = AbortSignal.timeout(20)\ns.onabort = () =>\n  console.log(s.reason.name)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "For which action can the result be displayed before the answer of the server?",
+   "choices": [
+    "Adding an article to the favourites",
+    "Paying for the content of the cart",
+    "Reserving the last seat on a train",
+    "Deleting an account for good"
+   ],
+   "explain": "It rarely fails and is easily reversed. For the three others, announcing success too early would lead people to leave, or to believe something false.",
+   "variants": [
+    {
+     "prompt": "The star of a favourite lit up at once, then the server refused. What does the page do?",
+     "choices": [
+      "It turns it off again, and says so",
+      "It leaves it on, to avoid confusion",
+      "It turns it off again, without a word",
+      "It empties the list of all favourites"
+     ],
+     "explain": "A silent return looks like a defect: the person clicks again. Say what was not saved, and offer to try again if the cause can pass."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Ana likes a post, then somebody else does. The server refuses the like of Ana. What is the counter worth?",
+   "choices": [
+    "10: the other like is lost as well",
+    "11: only the like of Ana is removed",
+    "12: nothing has been removed from it",
+    "9: both of the likes are removed"
+   ],
+   "explain": "The photo of the start knows nothing of what followed. The right value was 11.",
+   "code": {
+    "lang": "js",
+    "src": "let likes = 10\nconst before = likes\nlikes++ // Ana, not yet confirmed\nlikes++ // someone else, live\nlikes = before // Ana is refused"
+   },
+   "variants": [
+    {
+     "prompt": "Two likes, and the one of Ana is refused. What is the counter worth?",
+     "choices": [
+      "11: only the like of Ana is removed",
+      "10: the counter returns to the start",
+      "12: a refusal does not change it",
+      "9: both of the likes are removed"
+     ],
+     "explain": "We undo the refused action, not the time that has passed. For richer data, keep the pending changes apart and apply them on top of the latest version received.",
+     "code": {
+      "lang": "js",
+      "src": "let likes = 10\nlikes++ // Ana, not yet confirmed\nlikes++ // someone else, live\nlikes-- // Ana is refused"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A dashboard has stayed in a hidden tab for two hours. The person comes back to it. What is the best reflex?",
+   "choices": [
+    "Read again on return, show the time",
+    "Read again each second while hidden",
+    "Leave the figures without any mention",
+    "Close the page after half an hour"
+   ],
+   "explain": "The person sees at once what they had, with its age, then the fresh figures. Reading all the time for nobody would tire the server and the battery.",
+   "variants": [
+    {
+     "prompt": "2,000 people leave a page open that reads the data again every second. How many requests in one hour?",
+     "choices": [
+      "7.2 million",
+      "120,000",
+      "2,000",
+      "72 million"
+     ],
+     "explain": "2,000 × 3,600. Ask first from what age the decision would be wrong. Every 30 seconds, the same page makes 240,000 requests."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A project is renamed. The title changes, the side menu keeps the old name. What was forgotten?",
+   "choices": [
+    "Finding every copy of this name",
+    "Sending the new name to the server",
+    "Emptying the images from the cache",
+    "Asking for a confirmation beforehand"
+   ],
+   "explain": "The writing succeeded. But the menu, the search and the recent items had their own copy. After each change, list what depended on it.",
+   "variants": [
+    {
+     "prompt": "Just after a successful change, the page reads the data again and receives the old value. What is likely?",
+     "choices": [
+      "It read a copy that is a little late",
+      "The server refused without saying so",
+      "The change is made only once a day",
+      "JavaScript reversed the two requests"
+     ],
+     "explain": "Many systems read from copies of the database that follow with a delay. Use the value returned by the writing itself, or ask to read from the main database."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this page print?",
+   "choices": [
+    "end",
+    "changed, end",
+    "end, changed",
+    "changed"
+   ],
+   "explain": "The event is for the other pages of the site, not for the one that writes. This one must update its own display itself.",
+   "code": {
+    "lang": "js",
+    "src": "addEventListener(\"storage\",\n  () => console.log(\"changed\"))\nlocalStorage.setItem(\n  \"theme\", String(Math.random()))\nconsole.log(\"end\")"
+   },
+   "variants": [
+    {
+     "prompt": "Two tabs show the same page, with this code. The first one writes in localStorage. Which one is warned?",
+     "choices": [
+      "The second one only",
+      "The first one only",
+      "Both of the tabs",
+      "Neither of the two"
+     ],
+     "explain": "The one that writes already knows. Test with two real tabs: with a single one, you would believe that the code does not work.",
+     "code": {
+      "lang": "js",
+      "src": "addEventListener(\"storage\",\n  e => apply(e.newValue))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "a and b are the copies of two tabs. What is the theme in the end?",
+   "choices": [
+    "light",
+    "dark",
+    "undefined",
+    "large"
+   ],
+   "explain": "Tab b wrote its whole copy, old theme included. It never touched the theme, and yet it erased the choice.",
+   "code": {
+    "lang": "js",
+    "src": "let saved = '{\"theme\":\"light\"}'\nconst a = JSON.parse(saved)\nconst b = JSON.parse(saved)\na.theme = \"dark\"\nb.size = \"large\"\nsaved = JSON.stringify(a)\nsaved = JSON.stringify(b)\nconsole.log(JSON.parse(saved).theme)"
+   },
+   "variants": [
+    {
+     "prompt": "Two tabs save their settings in the same object, and choices disappear. What is the simplest repair?",
+     "choices": [
+      "One key per setting",
+      "A larger object for all",
+      "A save every second",
+      "A longer name for the key"
+     ],
+     "explain": "Each tab then only writes what it has changed. For linked data, such as a cart, you must read again just before writing, or use IndexedDB and its transactions."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two tabs ask for the same lock, one after the other. wait(40) waits for 40 ms. What is printed?",
+   "choices": [
+    "1 in, 1 out, 2 in",
+    "1 in, 2 in, 1 out",
+    "2 in, 1 in, 1 out",
+    "1 in, 1 out"
+   ],
+   "explain": "The second waits for the first to give the lock back, then has its turn. A lock is also given back if the tab closes, which a mark in localStorage would not do.",
+   "code": {
+    "lang": "js",
+    "src": "navigator.locks.request(\"sync\",\n  async () => {\n    console.log(\"1 in\")\n    await wait(40)\n    console.log(\"1 out\")\n  })\nnavigator.locks.request(\"sync\",\n  () => console.log(\"2 in\"))"
+   },
+   "variants": [
+    {
+     "prompt": "The second request does not want to wait. wait(40) waits for 40 ms. What is printed?",
+     "choices": [
+      "1 in, no, 1 out",
+      "1 in, 1 out, 2 in",
+      "no, 1 in, 1 out",
+      "1 in, 2 in, 1 out"
+     ],
+     "explain": "With ifAvailable, a busy lock gives null at once. Practical when the work is useless twice: another tab is already doing it.",
+     "code": {
+      "lang": "js",
+      "src": "navigator.locks.request(\"sync2\",\n  async () => {\n    console.log(\"1 in\")\n    await wait(40)\n    console.log(\"1 out\")\n  })\nnavigator.locks.request(\"sync2\",\n  { ifAvailable: true },\n  l => console.log(l ? \"2 in\" : \"no\"))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You send a change with If-Match and the server answers 412. What does this mean?",
+   "choices": [
+    "The data has changed since your reading",
+    "The data that you send is badly written",
+    "You do not have the right to change it",
+    "The server is overloaded for the moment"
+   ],
+   "explain": "Your change was prepared on an old version. Nothing has been erased. Read the present version again, then decide with the person what to keep.",
+   "variants": [
+    {
+     "prompt": "After a 412, a colleague proposes sending again without If-Match, \"because it works\". What do you say?",
+     "choices": [
+      "It would erase the work of someone else",
+      "It is the method provided by the standard",
+      "It is slower, but gives the same result",
+      "It only works with small quantities"
+     ],
+     "explain": "The refusal was protecting something. If the two changes concern different fields, merge them and send with the new version. Otherwise, show both."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "navigator.onLine is true, but nothing is loading. Is it a contradiction?",
+   "choices": [
+    "No: a network is not your server",
+    "Yes: the browser has got it wrong",
+    "No: true means that it is offline",
+    "Yes: the property is only for phones"
+   ],
+   "explain": "Wifi without Internet, tunnel, breakdown of your server: a network exists, and nothing gets through. The value false is more informative: there is probably no point in insisting.",
+   "variants": [
+    {
+     "prompt": "What proves that the server can be reached now?",
+     "choices": [
+      "An answer from it, within a deadline",
+      "The wifi symbol at the top of the screen",
+      "The value true given by navigator.onLine",
+      "A successful request on the day before"
+     ],
+     "explain": "Even this proof only holds for that moment. The code must therefore handle failure at each sending, and not only after a prior check."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Offline: a task is created, renamed, then closed. On return, the three requests are sent at the same time. What is the risk?",
+   "choices": [
+    "Renaming a task that does not exist yet",
+    "Sending three times the same creation",
+    "Losing the connection because of the weight",
+    "Closing all the other tasks on the list"
+   ],
+   "explain": "Together, they may arrive in any order. Send them one after the other, or group the actions in a single request that the server applies in order.",
+   "variants": [
+    {
+     "prompt": "At the end of 2026, Firefox and Safari do not offer Background Sync. What do you plan for the actions waiting?",
+     "choices": [
+      "Sending them when the page opens again",
+      "Refusing any action without a network",
+      "Keeping the page open during the night",
+      "Asking for a different browser at work"
+     ],
+     "explain": "The queue is stored on the device, and is sent on the next opening, or when the network returns if the page is open. Say how many actions are still waiting."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which failure is worth trying again without the person doing anything?",
+   "choices": [
+    "503, after the delay requested",
+    "422, with the same missing date",
+    "403, with the same account",
+    "400, with the same content"
+   ],
+   "explain": "Overload can pass. The three others are refusals: the same request will receive the same answer. Something must be corrected first.",
+   "variants": [
+    {
+     "prompt": "The page tries 3 times, the gateway tries 3 times each time, the service 3 times as well. How many attempts reach the database at worst?",
+     "choices": [
+      "27",
+      "9",
+      "3",
+      "12"
+     ],
+     "explain": "3 × 3 × 3. On a day of breakdown, these repetitions prevent it from recovering. Choose one layer that repeats, and leave the others to report the failure."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A page gathers six sources. The weather one fails. What do you display?",
+   "choices": [
+    "Five blocks, and a note in the sixth",
+    "An error page, with a button to reload",
+    "Nothing, until all six have arrived",
+    "Six blocks, with the weather invented"
+   ],
+   "explain": "The breakdown of a detail must not hide the rest. The note says what is missing, and the button to try again only concerns this block.",
+   "variants": [
+    {
+     "prompt": "The delivery fee could not be loaded. What does the page announce?",
+     "choices": [
+      "Total: 40, as if delivery were free",
+      "Total: 40, with a warning about the fee",
+      "Total: NaN, which stops the order",
+      "Total: undefined, which is honest"
+     ],
+     "explain": "?? 0 turned a breakdown into a gift. Unknown is not zero: write \"Delivery: to be confirmed\" and prevent the payment as long as the amount is not known.",
+     "code": {
+      "lang": "js",
+      "src": "const fee = undefined // failed\nconst total = 40 + (fee ?? 0)\nconsole.log(\"Total: \" + total)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "20 million characters are saved. What does this print?",
+   "choices": [
+    "QuotaExceededError",
+    "Saved",
+    "StorageFullError",
+    "SyntaxError"
+   ],
+   "explain": "The limit is a few megabytes per site. Without a try, the function stops there, and the person loses what followed. IndexedDB accepts much more, but can refuse as well.",
+   "code": {
+    "lang": "js",
+    "src": "try {\n  localStorage.setItem(\"draft\",\n    \"x\".repeat(20_000_000))\n  console.log(\"Saved\")\n} catch (e) {\n  console.log(e.name)\n}"
+   },
+   "variants": [
+    {
+     "prompt": "An object is saved as JSON, then read again. What does this print?",
+     "choices": [
+      "string false",
+      "object true",
+      "object false",
+      "string true"
+     ],
+     "explain": "The date has become a text, and the note has disappeared. On reading, rebuild the dates and check that the fields are there, before the rest of the code counts on them.",
+     "code": {
+      "lang": "js",
+      "src": "const d = {\n  day: new Date(0), note: undefined }\nconst r = JSON.parse(\n  JSON.stringify(d))\nconsole.log(typeof r.day, \"note\" in r)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On a phone, someone writes, switches to another application, and the system closes the browser. Which event could still save the text?",
+   "choices": [
+    "visibilitychange, when the page is hidden",
+    "beforeunload, when the page is destroyed",
+    "unload, once the browser has been closed",
+    "online, when the phone finds a network"
+   ],
+   "explain": "It is the last one that can reasonably be counted on. On phones, the two following ones often do not arrive. online has nothing to do with closing.",
+   "variants": [
+    {
+     "prompt": "When should you ask \"Leave the site? Changes may be lost\"?",
+     "choices": [
+      "Only when something is not yet saved",
+      "Each time that someone leaves a page",
+      "Only on the pages with a long form",
+      "Never: browsers have forbidden it"
+     ],
+     "explain": "Shown without a reason, it is no longer read. Add the beforeunload listener when there is unsaved work, remove it afterwards. And save, so that you hardly ever need it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A page writes \"Saved\" as soon as Enter is pressed. The network is cut. What is the problem?",
+   "choices": [
+    "The person leaves, reassured by mistake",
+    "The message is displayed too quickly to read",
+    "The word is less precise than \"Recorded\"",
+    "The server receives the text a second time"
+   ],
+   "explain": "Three honest messages: \"Saving\", \"Saved on this device\", \"Saved\". Each one says how far the work has gone, and the person knows whether they can leave.",
+   "variants": [
+    {
+     "prompt": "A text is saved on the device but not yet on the server. What does the page say?",
+     "choices": [
+      "\"Saved on this device, not yet sent\"",
+      "\"Saved\": the detail would cause worry",
+      "\"Error\": the server has not answered",
+      "Nothing, until the server has answered"
+     ],
+     "explain": "If the device is lost, so is the text. The person who knows this can wait two minutes before closing the lid. A detail that changes a decision must be said."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Someone types role = \"admin\" in the console, and the button \"Delete all\" appears. What should a click on it do?",
+   "choices": [
+    "Nothing: the server refuses the request",
+    "Delete everything: the role is correct",
+    "Nothing: the button has no color yet",
+    "Delete, but only after a confirmation"
+   ],
+   "explain": "Hiding a button is a courtesy, not a protection. The server knows the role of the account, and checks it at each request, wherever it comes from.",
+   "variants": [
+    {
+     "prompt": "On a library computer, a person logs out. The next one finds their drafts. What was forgotten?",
+     "choices": [
+      "Erasing the local data on logout",
+      "Choosing a longer password at work",
+      "Removing the login page from the cache",
+      "Asking for the name of the next person"
+     ],
+     "explain": "The session was closed, the local copies were not. Link each piece of data to an account, and erase it on logout, after offering to send what is still waiting."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "To avoid deletions by mistake, what helps more than \"Are you sure?\"",
+   "choices": [
+    "A button to undo, for a few seconds",
+    "A second question, written in capitals",
+    "A red button instead of a grey one",
+    "A pause of 5 seconds before the click"
+   ],
+   "explain": "By dint of answering yes, people no longer read. Undoing corrects the mistake once it has been seen. Keep the question for what really cannot be recovered.",
+   "variants": [
+    {
+     "prompt": "The page waits 10 seconds before sending a deletion, to allow an undo. The tab is closed after 3 seconds. What happens?",
+     "choices": [
+      "The deletion is never sent",
+      "The deletion is sent on closing",
+      "The browser finishes the 10 seconds",
+      "The server guesses the intention"
+     ],
+     "explain": "The person thinks the document has been deleted. Better: send at once, and let the server keep it in a bin from which it can be restored."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The search that goes backwards",
+   "scenario": "A site for renting flats. Someone types \"par\" then \"paris\". The first answer takes 900 ms, the second 200 ms.",
+   "steps": [
+    {
+     "prompt": "What does the person see in the end?",
+     "choices": [
+      "The results for \"par\"",
+      "The results for \"paris\"",
+      "A mixture of both lists",
+      "The list, without results"
+     ],
+     "feedback": "\"paris\" is displayed after 200 ms, then the answer for \"par\" replaces it. The field says one thing, the list says another."
+    },
+    {
+     "prompt": "A colleague adds a pause of 300 ms before each request. Is that enough?",
+     "choices": [
+      "No: two answers can still cross",
+      "Yes: the requests are now spaced out",
+      "Yes, if the pause goes up to 500 ms",
+      "No: the pause blocks the answers"
+     ],
+     "feedback": "There are fewer requests, and fewer crossings. But two requests separated by one second can also come back in disorder on a poor network."
+    },
+    {
+     "prompt": "What is the correction that does not depend on the network?",
+     "choices": [
+      "Ignore an answer if the question changed",
+      "Wait for each answer before typing again",
+      "Ask the server to reply in the right order",
+      "Keep the longest list of the two received"
+     ],
+     "feedback": "Compare the text asked for with the present text, or number the requests. Cancelling the previous one also saves work, on condition that you handle the cancellation."
+    }
+   ],
+   "explain": "It is not the order of the answers that counts, but the question they answer.",
+   "code": {
+    "lang": "js",
+    "src": "input.oninput = async () => {\n  const r = await find(input.value)\n  list.textContent = r\n}"
+   },
+   "variants": [
+    {
+     "scenario": "The team now cancels the previous request. Since then, \"Search failed\" flashes at each letter.",
+     "steps": [
+      {
+       "prompt": "Where does the message come from?",
+       "choices": [
+        "The cancellation also goes through catch",
+        "The server refuses requests that are short",
+        "abort() stops the new request as well",
+        "find has forgotten to return the results"
+       ],
+       "feedback": "A cancelled request ends with an error. catch does not distinguish between a breakdown and what the code decided itself."
+      },
+      {
+       "prompt": "What do you change?",
+       "choices": [
+        "Say nothing if the request was cancelled",
+        "Remove the catch, so as to see no errors",
+        "Display the message in a paler shade of red",
+        "Cancel only after three letters are typed"
+       ],
+       "feedback": "If the signal of this request is aborted, leave without a message. Without any catch, a real failure would stay invisible for the person."
+      },
+      {
+       "prompt": "The network really fails. The old results are on the screen. What do you do?",
+       "choices": [
+        "Keep them, say so, offer to try again",
+        "Erase them, and write \"0 results\"",
+        "Leave them, as if they were new",
+        "Reload the whole page without asking"
+       ],
+       "feedback": "\"0 results\" would be false: we do not know. Old results that are announced as such are better than nothing, provided they are not taken for the answer."
+      }
+     ],
+     "explain": "A cancellation that you wanted is not a failure to announce.",
+     "code": {
+      "lang": "js",
+      "src": "let c\ninput.oninput = async () => {\n  c?.abort()\n  c = new AbortController()\n  try {\n    show(await find(c.signal))\n  } catch {\n    show(\"Search failed\")\n  }\n}"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Two tabs, one customer",
+   "scenario": "A shop keeps the cart in the browser. A customer opens two tabs with an empty cart, adds shoes in the first, then a hat in the second.",
+   "steps": [
+    {
+     "prompt": "What is in the saved cart?",
+     "choices": [
+      "The hat only",
+      "The shoes and the hat",
+      "The shoes only",
+      "Nothing at all"
+     ],
+     "feedback": "The second tab had read the cart when it was empty. It adds the hat to its own copy and writes everything back, over the shoes."
+    },
+    {
+     "prompt": "What is the smallest correction?",
+     "choices": [
+      "Read the storage again inside add",
+      "Forbid the opening of a second tab",
+      "Save the cart again every second",
+      "Replace localStorage with a cookie"
+     ],
+     "feedback": "Reading, adding and writing then follow one another without a wait. It makes the loss very unlikely; a lock or a transaction would give a firmer guarantee."
+    },
+    {
+     "prompt": "The customer continues on their phone, and finds an empty cart. What must change?",
+     "choices": [
+      "The server becomes the owner of the cart",
+      "The phone must read the computer storage",
+      "The two devices must stay switched on",
+      "The cart must be sent by email each time"
+     ],
+     "feedback": "localStorage belongs to one browser. If the cart must follow the person, the server keeps it, and each device has only a copy."
+    }
+   ],
+   "explain": "Look for the owner of the data, then for all those who write to it.",
+   "code": {
+    "lang": "js",
+    "src": "const cart = JSON.parse(\n  localStorage.cart ?? \"[]\")\nfunction add(item) {\n  cart.push(item)\n  localStorage.cart =\n    JSON.stringify(cart)\n}"
+   },
+   "variants": [
+    {
+     "scenario": "A mailbox open in three tabs. The person logs out in one of them. So that the others clear the screen:",
+     "steps": [
+      {
+       "prompt": "Which tabs call clear() after the click?",
+       "choices": [
+        "The two others, not this one",
+        "The three tabs, all together",
+        "Only the one that was clicked",
+        "None: a server is needed here"
+       ],
+       "feedback": "A channel does not send the message back to the object which posted it. The clicked tab must therefore also clear its own screen."
+      },
+      {
+       "prompt": "A tab missed the message. What still protects the mailbox?",
+       "choices": [
+        "The server, which refuses the session",
+        "The name of the channel, kept secret",
+        "The screen saver of the computer",
+        "The tab, which will close by itself"
+       ],
+       "feedback": "The messages already displayed remain visible, but nothing more can be read or sent. The server must really have closed the session. When the tab comes back to the front, check it."
+      },
+      {
+       "prompt": "One of the tabs contained a reply not yet sent. What does clear() do with it?",
+       "choices": [
+        "Keep it as a draft, tied to the account",
+        "Send it at once, so as to lose nothing",
+        "Leave it on the screen, for the next one",
+        "Erase it, as security comes before all"
+       ],
+       "feedback": "Sending it would be deciding in place of the person. Draft on the server if the session still allows it, before closing it. Leaving it displayed would show it to the next user."
+      }
+     ],
+     "explain": "Warning the other tabs is a comfort. Closing the session on the server is the protection.",
+     "code": {
+      "lang": "js",
+      "src": "const ch = new BroadcastChannel(\"app\")\nch.onmessage = e => {\n  if (e.data === \"logout\") clear()\n}\nfunction logout() {\n  ch.postMessage(\"logout\")\n}"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The like that jumps",
+   "scenario": "A social network displays a like as soon as the click is made. A user reports that the counter jumps:",
+   "steps": [
+    {
+     "prompt": "Why does the counter fall back to 10 at 1.2 s?",
+     "choices": [
+      "The refresh does not know of the like yet",
+      "The server refused the like, then agreed",
+      "Somebody else removed their like just then",
+      "The browser counted the click a second time"
+     ],
+     "feedback": "The refresh was read before the like was recorded. It is correct for the server, and replaces what the page had anticipated."
+    },
+    {
+     "prompt": "How do you avoid this jump?",
+     "choices": [
+      "Add the pending like to each refresh",
+      "Stop the refreshing of the page for good",
+      "Show the like after 1.5 s, not at once",
+      "Hide the counter until the page is closed"
+     ],
+     "feedback": "Displayed value: latest one from the server, plus the actions still waiting. When the like is confirmed, it leaves the waiting list. Take care not to count it twice at that moment."
+    },
+    {
+     "prompt": "The team wants to do the same everywhere. For which action do you refuse?",
+     "choices": [
+      "\"Transfer made\" at the bank",
+      "\"Read\" on a message received",
+      "\"Pinned\" on a note in a list",
+      "\"Hidden\" on a proposed advert"
+     ],
+     "feedback": "A transfer can be refused, and the person acts according to the message. The three others can be corrected without consequence."
+    }
+   ],
+   "explain": "Anticipate the display, not the truth: keep the two apart.",
+   "code": {
+    "lang": "text",
+    "src": "0.0 s   10    page loaded\n1.0 s   11    click on Like\n1.2 s   10    automatic refresh\n1.5 s   11    answer to the like"
+   },
+   "variants": [
+    {
+     "scenario": "A list of tasks: A, B, C. The person deletes A, then B. The server accepts B and refuses A.",
+     "steps": [
+      {
+       "prompt": "What does the list display?",
+       "choices": [
+        "A, B and C",
+        "A and C",
+        "B and C",
+        "C only"
+       ],
+       "feedback": "before was photographed before both deletions. B comes back on the screen although it has really been deleted."
+      },
+      {
+       "prompt": "What should the refusal of A do?",
+       "choices": [
+        "Put A back, and nothing else",
+        "Put the whole list back as it was",
+        "Delete A again, until it works",
+        "Remove C, so as to be consistent"
+       ],
+       "feedback": "Each action is cancelled separately. In practice: a list from the server, and a list of deletions waiting, from which A is removed."
+      },
+      {
+       "prompt": "A is back in the list. What does the person need to know?",
+       "choices": [
+        "That A was not deleted, and why",
+        "That an error 409 has occurred",
+        "That the list has been refreshed",
+        "Nothing: they can see A again"
+       ],
+       "feedback": "\"A cannot be deleted: Tom is working on it.\" Without a word, they will think that they misclicked, and start again."
+      }
+     ],
+     "explain": "With several actions waiting, a photo of the past is no longer a safe way back.",
+     "code": {
+      "lang": "js",
+      "src": "let tasks = [\"A\", \"B\", \"C\"]\nconst before = tasks\ntasks = tasks.filter(t => t !== \"A\")\ntasks = tasks.filter(t => t !== \"B\")\n// the server refuses A\ntasks = before"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "In the basement",
+   "scenario": "Awa inspects boilers with a tablet, often without a network. The application displays \"Saved\" after each report. The tablet is stolen in the evening:",
+   "steps": [
+    {
+     "prompt": "What was wrong in the display?",
+     "choices": [
+      "\"Saved\" did not say where it was",
+      "\"Saved\" should have been in red",
+      "The reports did not have a number",
+      "The time of saving was missing"
+     ],
+     "feedback": "Awa thought that the reports were at the office. \"On this tablet, not yet sent: 2\" would have led to a stop near a network before going home."
+    },
+    {
+     "prompt": "Another day, on return of the network: report 1 goes through, report 2 is refused (422), report 3 is waiting. What do you do?",
+     "choices": [
+      "Put 2 aside, visibly, and send 3",
+      "Send 2 again until it goes through",
+      "Give up everything after the refusal",
+      "Delete 2, as the server refused it"
+     ],
+     "feedback": "The reports do not depend on one another, so 3 must not wait. Number 2 has to be corrected by Awa: keep it, with the reason. Deleting it would lose the work."
+    },
+    {
+     "prompt": "A photo must be attached to a report created offline, which has no number yet. How do you link them?",
+     "choices": [
+      "An identifier created on the tablet",
+      "The time at which the photo was taken",
+      "The number of the previous report plus 1",
+      "The name of the street of the building"
+     ],
+     "feedback": "crypto.randomUUID() gives an identifier with practically no risk of duplicates. The server keeps it, and recognizes the report if it is sent twice."
+    }
+   ],
+   "explain": "Offline, three questions: where is the work, in what order does it leave, what happens to refusals?",
+   "code": {
+    "lang": "text",
+    "src": "report 1   sent\nreport 2   on the tablet only\nreport 3   on the tablet only"
+   },
+   "variants": [
+    {
+     "scenario": "Awa and Tomas both change the report of the same boiler. The server checks the versions:",
+     "steps": [
+      {
+       "prompt": "What does the server answer at 9:40?",
+       "choices": [
+        "412: the version has changed",
+        "200: Awa read it first of all",
+        "404: version 4 no longer exists",
+        "503: two people at the same time"
+       ],
+       "feedback": "Awa started from version 4, and version 5 is in place. Without this check, the work of Tomas would have disappeared without anyone knowing."
+      },
+      {
+       "prompt": "Tomas changed the pressure, Awa the comment. What do you propose?",
+       "choices": [
+        "Keep both, then send with version 5",
+        "Keep the pressure, and drop the comment",
+        "Keep the comment, and drop the pressure",
+        "Create a second report for this boiler"
+       ],
+       "feedback": "The two changes do not touch each other. The page reads version 5 again, adds the comment, and sends with If-Match: 5. If someone was faster again, it starts over."
+      },
+      {
+       "prompt": "Next time, both have changed the pressure: 1.2 and 2.1. Who decides?",
+       "choices": [
+        "A person, who sees both values",
+        "The most recent one, automatically",
+        "The average of the two: 1.65",
+        "The first one in alphabetical order"
+       ],
+       "feedback": "On a boiler, a wrong value can be dangerous. The program knows that there is a conflict, not which value is true. Show who measured what, and when."
+      }
+     ],
+     "explain": "The server detects the conflict, the program merges what it can, people settle the rest.",
+     "code": {
+      "lang": "text",
+      "src": "9:00   Awa reads version 4\n9:10   Tomas reads version 4\n9:20   Tomas saves: version 5\n9:40   Awa saves, If-Match: 4"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Half a dashboard",
+   "scenario": "The home page of a bank loads three sources. The adverts have broken down.",
+   "steps": [
+    {
+     "prompt": "What do customers see?",
+     "choices": [
+      "An error, without their balance",
+      "Balance and cards, without adverts",
+      "Balance only, as it comes first",
+      "An empty page, without a message"
+     ],
+     "feedback": "Promise.all fails as soon as one source fails. An advert has just hidden the accounts of all the customers."
+    },
+    {
+     "prompt": "What do you change?",
+     "choices": [
+      "Handle each source separately",
+      "Remove the catch around the calls",
+      "Load the adverts before the rest",
+      "Try Promise.all again ten times"
+     ],
+     "feedback": "Promise.allSettled, or a try per block: each one displays its result or its own error. The page reflects what has really arrived."
+    },
+    {
+     "prompt": "This time, the balance does not arrive. What do you write in its place?",
+     "choices": [
+      "\"Balance unavailable\", and try again",
+      "\"0.00\", until the figure has arrived",
+      "The balance of the last month, undated",
+      "Nothing, so as not to worry anyone"
+     ],
+     "feedback": "\"0.00\" could cause a panic or a wrong decision. An old amount with its date can help; without a date, it is a trap."
+    }
+   ],
+   "explain": "Divide the page by importance: a detail must not be able to bring down the essential.",
+   "code": {
+    "lang": "js",
+    "src": "try {\n  const [balance, cards, ads] =\n    await Promise.all([\n      getBalance(), getCards(),\n      getAds()])\n  show(balance, cards, ads)\n} catch {\n  showError()\n}"
+   },
+   "variants": [
+    {
+     "scenario": "The server of a dashboard slows down. The page has 4 blocks. Each one tries 3 times, and the gateway tries 3 times each time:",
+     "steps": [
+      {
+       "prompt": "How many requests can the server receive, instead of 4,000?",
+       "choices": [
+        "36,000",
+        "12,000",
+        "24,000",
+        "4,000"
+       ],
+       "feedback": "1,000 × 4 × 3 × 3. The server was slow, it is now drowning. The repetitions meant to help prevent it from recovering."
+      },
+      {
+       "prompt": "What do you do first?",
+       "choices": [
+        "Reduce the attempts, and space them out",
+        "Add a fourth attempt, for more safety",
+        "Ask the visitors to refresh the page",
+        "Shorten the deadline before each attempt"
+       ],
+       "feedback": "One layer that repeats, a growing delay with some randomness, and respect for Retry-After if the server gives it. A shorter deadline would create still more attempts."
+      },
+      {
+       "prompt": "What does the page display in the meantime?",
+       "choices": [
+        "The latest figures, with their time",
+        "The latest figures, as if they were new",
+        "A wheel that turns until the end",
+        "An error message in the 4 blocks"
+       ],
+       "feedback": "\"Figures from 14:05, update in progress.\" The person can work, and knows what the figures are worth. The wheel gives neither information nor an end."
+      }
+     ],
+     "explain": "During a breakdown, a page that insists becomes part of the breakdown.",
+     "code": {
+      "lang": "text",
+      "src": "visitors                1,000\nblocks per page             4\nattempts by the page        3\nattempts by the gateway     3"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The letter that disappeared",
+   "scenario": "An online editor saves the draft like this. On computers, everything is fine. On phones, texts disappear.",
+   "steps": [
+    {
+     "prompt": "What happens on phones?",
+     "choices": [
+      "The page is closed without this event",
+      "localStorage does not exist on phones",
+      "The text is too long for a small screen",
+      "The keyboard erases the text on leaving"
+     ],
+     "feedback": "People switch to another application, then the system closes the browser to free memory. The page is not told: its only chance to save has not taken place."
+    },
+    {
+     "prompt": "When do you save?",
+     "choices": [
+      "At each pause, and when it is hidden",
+      "At each opening of the application",
+      "Every ten minutes, exactly on time",
+      "When the person thinks of doing it"
+     ],
+     "feedback": "After about a second without typing, then at visibilitychange when the page becomes hidden. The most that can be lost is one sentence, not one hour."
+    },
+    {
+     "prompt": "The editor is also used in a library. What do you add?",
+     "choices": [
+      "A draft tied to the account, then erased",
+      "A draft kept for ten years on the device",
+      "A draft shared by all users of the site",
+      "A window which reads the draft out loud"
+     ],
+     "feedback": "Erase the local copy once the text is on the server, and on logout. Otherwise, the next person opens the letter of the previous one."
+    }
+   ],
+   "explain": "Saving at the end means betting that there will be an end.",
+   "code": {
+    "lang": "js",
+    "src": "addEventListener(\"beforeunload\",\n  () => {\n    localStorage.draft = text.value\n  })"
+   },
+   "variants": [
+    {
+     "scenario": "Automatic saving works perfectly. And yet a message arrives: \"My 2,000 words have gone.\"",
+     "steps": [
+      {
+       "prompt": "What is on the server at 10:07?",
+       "choices": [
+        "1 word: the mistake was saved",
+        "2,000 words: the longest text",
+        "2,001 words: both were added",
+        "Nothing: the tab was closed"
+       ],
+       "feedback": "The saving did its job: it kept the latest state. But the latest state was a mistake, and undoing disappeared with the tab."
+      },
+      {
+       "prompt": "What would have saved this text?",
+       "choices": [
+        "Keeping several versions, with the time",
+        "Saving more often, at every single letter",
+        "Forbidding people to select everything",
+        "Asking \"Are you sure?\" at each letter"
+       ],
+       "feedback": "With versions, the text of 10:00 is still there. Saving more often would only have recorded the mistake faster."
+      },
+      {
+       "prompt": "How do you avoid keeping thousands of versions?",
+       "choices": [
+        "Close together when recent, then rarer",
+        "Only the first one, and only the last",
+        "All of them, as long as there is room",
+        "One per month, on a date that is fixed"
+       ],
+       "feedback": "For example one per minute for an hour, one per hour for a day, one per day after that. State the rule to people: these are also texts that they may want to erase for good."
+      }
+     ],
+     "explain": "Saving protects against breakdowns. Versions protect against mistakes.",
+     "code": {
+      "lang": "text",
+      "src": "10:00   2,000 words saved\n10:05   all selected, \"a\" typed\n10:06   automatic save: 1 word\n10:07   tab closed"
+     }
+    }
+   ]
+  }
+ ]
+}

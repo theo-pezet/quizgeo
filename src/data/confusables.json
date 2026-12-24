@@ -7282,6 +7282,13 @@
 "js-x-fetch-does-not-reject-on-404",
 "web-404-vs-301"
 ],
+"js-x-a-single-tab-at-work": [
+"js-x-answer-first-work-after",
+"js-x-debugger-points-arret-network",
+"js-x-single-page-application",
+"js-x-tab-that-tells-the-others",
+"js-x-work-sent-elsewhere"
+],
 "js-x-acces-aux-proprietes": [
 "js-x-bracket-access-with-a-variable",
 "js-x-in-and-object-hasown",
@@ -7296,7 +7303,11 @@
 "js-x-addeventlistener": [
 "js-x-parameter"
 ],
+"js-x-age-of-a-copy": [
+"js-x-string-methods-return-a-copy"
+],
 "js-x-answer-first-work-after": [
+"js-x-a-single-tab-at-work",
 "js-x-code-after-return",
 "js-x-work-sent-elsewhere"
 ],
@@ -7532,6 +7543,9 @@
 "js-x-index-out-of-range",
 "js-x-order-of-conditions"
 ],
+"js-x-connected-is-not-reachable": [
+"js-x-reachable-therefore-kept"
+],
 "js-x-consistent-error-format": [
 "js-x-async-await-gestion-erreur",
 "js-x-error-cause",
@@ -7596,17 +7610,22 @@
 "js-x-day-read-as-an-instant": [
 "js-x-day-that-lasts-23-hours",
 "js-x-read-above-write-here",
-"js-x-read-then-write"
+"js-x-read-then-write",
+"js-x-what-must-be-read-again"
 ],
 "js-x-day-that-lasts-23-hours": [
 "js-x-day-read-as-an-instant",
-"js-x-last-item"
+"js-x-last-item",
+"js-x-last-moment-to-save"
 ],
 "js-x-debugger-points-arret-network": [
+"js-x-a-single-tab-at-work",
+"js-x-tab-that-tells-the-others",
 "web-x-console-du-navigateur"
 ],
 "js-x-declare-before-use": [
 "js-x-leak-or-normal-use",
+"js-x-shown-before-certain",
 "js-x-top-to-bottom-order"
 ],
 "js-x-default-parameter": [
@@ -7695,7 +7714,8 @@
 "web-dns"
 ],
 "js-x-drawing-only-what-is-near": [
-"js-x-rethrow-what-you-cannot-handle"
+"js-x-rethrow-what-you-cannot-handle",
+"js-x-what-must-be-read-again"
 ],
 "js-x-dynamic-types": [
 "web-variable"
@@ -7867,6 +7887,7 @@
 "js-x-chainage-methodes",
 "js-x-map",
 "js-x-reduce",
+"js-x-some-of-it-worked",
 "web-x-methodes-de-tableau"
 ],
 "js-x-fonction-ordre-superieur": [
@@ -7953,6 +7974,7 @@
 "web-variable"
 ],
 "js-x-function-without-parentheses": [
+"js-x-going-back-without-erasing",
 "js-x-length-has-no-parentheses",
 "js-x-move-without-recalculating",
 "js-x-reduce-without-initial-value"
@@ -8028,7 +8050,15 @@
 "js-x-working-folder"
 ],
 "js-x-give-the-thread-back": [
+"js-x-going-back-without-erasing",
 "js-x-page-that-comes-back"
+],
+"js-x-going-back-without-erasing": [
+"js-x-function-without-parentheses",
+"js-x-give-the-thread-back",
+"js-x-move-without-recalculating",
+"js-x-page-that-comes-back",
+"js-x-reduce-without-initial-value"
 ],
 "js-x-health-check": [
 "js-x-empty-text-check",
@@ -8140,7 +8170,12 @@
 ],
 "js-x-last-item": [
 "js-x-changing-an-item",
-"js-x-day-that-lasts-23-hours"
+"js-x-day-that-lasts-23-hours",
+"js-x-last-moment-to-save"
+],
+"js-x-last-moment-to-save": [
+"js-x-day-that-lasts-23-hours",
+"js-x-last-item"
 ],
 "js-x-leak-or-normal-use": [
 "js-x-declare-before-use"
@@ -8150,7 +8185,8 @@
 ],
 "js-x-length-has-no-parentheses": [
 "js-x-function-without-parentheses",
-"js-x-length"
+"js-x-length",
+"js-x-screen-has-no-authority"
 ],
 "js-x-let": [
 "js-x-const-let-portee-de-bloc",
@@ -8210,7 +8246,8 @@
 ],
 "js-x-main-image-must-not-be-lazy": [
 "js-x-docker",
-"js-x-image-found-too-late"
+"js-x-image-found-too-late",
+"js-x-what-must-be-read-again"
 ],
 "js-x-map": [
 "js-x-chainage-methodes",
@@ -8274,6 +8311,7 @@
 ],
 "js-x-move-without-recalculating": [
 "js-x-function-without-parentheses",
+"js-x-going-back-without-erasing",
 "js-x-reduce-without-initial-value"
 ],
 "js-x-nan": [
@@ -8288,7 +8326,8 @@
 "js-x-cache-that-never-forgets",
 "js-x-exhaustive-check-with-never",
 "js-x-never-rebase-shared-history",
-"js-x-state-updates-are-not-immediate"
+"js-x-state-updates-are-not-immediate",
+"js-x-states-that-cannot-exist"
 ],
 "js-x-never-rebase-shared-history": [
 "js-x-cache-that-never-forgets",
@@ -8458,7 +8497,9 @@
 "js-x-consistent-error-format",
 "js-x-error-cause",
 "js-x-one-each-or-one-for-all",
-"js-x-one-function-one-job"
+"js-x-one-function-one-job",
+"js-x-one-owner-per-value",
+"js-x-two-tabs-one-notebook"
 ],
 "js-x-old-now-fresh-next": [
 "js-x-nextjs-ssr-ssg",
@@ -8467,11 +8508,21 @@
 "js-x-one-each-or-one-for-all": [
 "js-x-off-by-one-error",
 "js-x-one-function-one-job",
-"js-x-promise-then-catch-all"
+"js-x-one-owner-per-value",
+"js-x-promise-then-catch-all",
+"js-x-two-tabs-one-notebook"
 ],
 "js-x-one-function-one-job": [
 "js-x-off-by-one-error",
-"js-x-one-each-or-one-for-all"
+"js-x-one-each-or-one-for-all",
+"js-x-one-owner-per-value",
+"js-x-two-tabs-one-notebook"
+],
+"js-x-one-owner-per-value": [
+"js-x-off-by-one-error",
+"js-x-one-each-or-one-for-all",
+"js-x-one-function-one-job",
+"js-x-two-tabs-one-notebook"
 ],
 "js-x-operator-precedence": [
 "js-x-arithmetic",
@@ -8499,7 +8550,8 @@
 "js-x-npm-package-json-semver"
 ],
 "js-x-page-that-comes-back": [
-"js-x-give-the-thread-back"
+"js-x-give-the-thread-back",
+"js-x-going-back-without-erasing"
 ],
 "js-x-parameter": [
 "js-x-addeventlistener",
@@ -8609,6 +8661,12 @@
 "js-x-rest-parameters",
 "web-query-string"
 ],
+"js-x-queue-emptied-in-full": [
+"js-x-queue-on-the-device"
+],
+"js-x-queue-on-the-device": [
+"js-x-queue-emptied-in-full"
+],
 "js-x-quotes-in-javascript": [
 "js-x-apostrophe-inside-quotes",
 "js-x-quotes-or-variable"
@@ -8629,6 +8687,9 @@
 "js-x-random-integer": [
 "js-x-safe-integers-and-bigint"
 ],
+"js-x-reachable-therefore-kept": [
+"js-x-connected-is-not-reachable"
+],
 "js-x-react-compiler": [
 "js-x-list-keys-in-react",
 "js-x-react-components-jsx",
@@ -8641,12 +8702,14 @@
 ],
 "js-x-read-above-write-here": [
 "js-x-day-read-as-an-instant",
-"js-x-read-then-write"
+"js-x-read-then-write",
+"js-x-what-must-be-read-again"
 ],
 "js-x-read-then-write": [
 "js-x-day-read-as-an-instant",
 "js-x-promise-then-catch-all",
-"js-x-read-above-write-here"
+"js-x-read-above-write-here",
+"js-x-what-must-be-read-again"
 ],
 "js-x-reading-an-input-value": [
 "js-x-reading-documentation-mdn",
@@ -8677,6 +8740,7 @@
 ],
 "js-x-reduce-without-initial-value": [
 "js-x-function-without-parentheses",
+"js-x-going-back-without-erasing",
 "js-x-move-without-recalculating",
 "js-x-reduce"
 ],
@@ -8711,7 +8775,9 @@
 "js-x-rest"
 ],
 "js-x-rethrow-what-you-cannot-handle": [
-"js-x-drawing-only-what-is-near"
+"js-x-drawing-only-what-is-near",
+"js-x-states-that-cannot-exist",
+"js-x-what-must-be-read-again"
 ],
 "js-x-return": [
 "js-x-code-after-return",
@@ -8805,6 +8871,9 @@
 "js-x-safe-integers-and-bigint": [
 "js-x-random-integer"
 ],
+"js-x-same-weight-other-cost": [
+"js-x-tab-that-tells-the-others"
+],
 "js-x-satisfies-operator": [
 "js-x-arithmetic",
 "js-x-assignment",
@@ -8813,6 +8882,9 @@
 "js-x-not-operator",
 "js-x-operator-precedence",
 "js-x-ternary-operator"
+],
+"js-x-screen-has-no-authority": [
+"js-x-length-has-no-parentheses"
 ],
 "js-x-script-tag": [
 "js-x-click-made-by-a-script",
@@ -8876,8 +8948,17 @@
 "js-x-shorthand-properties": [
 "js-x-ts-optional"
 ],
+"js-x-shown-before-certain": [
+"js-x-declare-before-use"
+],
+"js-x-single-page-application": [
+"js-x-a-single-tab-at-work"
+],
 "js-x-slow-visitors-count": [
 "js-x-visitors-who-changed"
+],
+"js-x-some-of-it-worked": [
+"js-x-find-some-every"
 ],
 "js-x-sort": [
 "js-x-const-by-default",
@@ -8903,7 +8984,13 @@
 "js-x-git-merge-rebase"
 ],
 "js-x-state-updates-are-not-immediate": [
-"js-x-never-mutate-state"
+"js-x-never-mutate-state",
+"js-x-states-that-cannot-exist"
+],
+"js-x-states-that-cannot-exist": [
+"js-x-never-mutate-state",
+"js-x-rethrow-what-you-cannot-handle",
+"js-x-state-updates-are-not-immediate"
 ],
 "js-x-static-site-generation-ssg": [
 "js-x-getters-and-static-methods",
@@ -8928,6 +9015,7 @@
 "web-query-string"
 ],
 "js-x-string-methods-return-a-copy": [
+"js-x-age-of-a-copy",
 "js-x-code-after-return",
 "js-x-early-return",
 "js-x-missing-return-in-map",
@@ -8952,11 +9040,17 @@
 "js-x-local-variable",
 "js-x-meaningful-variable-names",
 "js-x-quotes-or-variable",
+"js-x-two-tabs-one-notebook",
 "js-x-valid-variable-names",
 "web-variable"
 ],
 "js-x-switch-and-break": [
 "js-x-break-and-continue"
+],
+"js-x-tab-that-tells-the-others": [
+"js-x-a-single-tab-at-work",
+"js-x-debugger-points-arret-network",
+"js-x-same-weight-other-cost"
 ],
 "js-x-tableau-d-objets": [
 "js-x-acces-aux-proprietes",
@@ -9035,6 +9129,9 @@
 "js-x-middleware-order",
 "js-x-order-of-conditions"
 ],
+"js-x-tracing-by-hand": [
+"js-x-version-in-hand"
+],
 "js-x-truthy-and-falsy-basics": [
 "js-x-browser-console-basics",
 "js-x-empty-array-is-truthy",
@@ -9078,6 +9175,13 @@
 "js-x-ts-what": [
 "js-x-running-typescript-in-node",
 "js-x-typescript-types-interfaces"
+],
+"js-x-two-tabs-one-notebook": [
+"js-x-off-by-one-error",
+"js-x-one-each-or-one-for-all",
+"js-x-one-function-one-job",
+"js-x-one-owner-per-value",
+"js-x-swapping-two-variables"
 ],
 "js-x-type-assertion-as": [
 "js-x-non-null-assertion"
@@ -9144,9 +9248,20 @@
 "js-x-var-the-old-way": [
 "js-x-old-now-fresh-next"
 ],
+"js-x-version-in-hand": [
+"js-x-tracing-by-hand"
+],
 "js-x-visitors-who-changed": [
 "js-x-slow-visitors-count",
 "js-x-world-changed-meanwhile"
+],
+"js-x-what-must-be-read-again": [
+"js-x-day-read-as-an-instant",
+"js-x-drawing-only-what-is-near",
+"js-x-main-image-must-not-be-lazy",
+"js-x-read-above-write-here",
+"js-x-read-then-write",
+"js-x-rethrow-what-you-cannot-handle"
 ],
 "js-x-when-to-stop": [
 "js-x-pause-even-when-ready"
@@ -9161,6 +9276,7 @@
 "js-x-reset-inside-the-loop"
 ],
 "js-x-work-sent-elsewhere": [
+"js-x-a-single-tab-at-work",
 "js-x-answer-first-work-after"
 ],
 "js-x-working-folder": [
