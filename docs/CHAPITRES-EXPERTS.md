@@ -14,9 +14,7 @@
 
 ## Où on en est (24 décembre 2026)
 
-Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`).
-
-**Écrit, pas encore publié : le chapitre 6** (`js-deep-1`, 24 décembre 2026).
+Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 1 en JavaScript (`js-w4` : `js-deep-1`, le chapitre 6).
 
 **À écrire : 4 chapitres JavaScript** (7 à 10), dans le monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
 
@@ -66,6 +64,8 @@ Essayer ensuite un cas entier et une question dans l'app, au format téléphone 
 - Le propriétaire est sur son téléphone : messages courts, une question à la fois, commit et push après chaque étape terminée.
 
 ## Publier, après « Publie »
+
+Depuis le cloud, pousser sur `main` et lancer `gh workflow run update.yml --ref main -f message=…` fonctionnent (essayé le 24 décembre 2026). Le site lui-même n'y est pas joignable : contrôler la branche `gh-pages`.
 
 1. Tout est sauvegardé, `check.sh` passe, et `origin/main` est un ancêtre de la version (`git merge-base --is-ancestor`).
 2. Amener `main` sur cette version, sans jamais forcer. Si la session n'en a pas le droit, ouvrir une pull request et donner le lien au propriétaire, qui la valide.
