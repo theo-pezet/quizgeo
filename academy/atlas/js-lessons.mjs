@@ -42,7 +42,8 @@ export const isLessonPage = (page) => typeof page === "string" && page.startsWit
 
 // What differs, one line per element, from the corrector's explanation.
 export function lessonDifferences(result) {
-  if (result.reasonCode === "runtime-error") return [result.explanation.replace(/^Test failed\s*[—-]\s*/, "")];
+  // The saved sentence calls the learner's code “the solution”.
+  if (result.reasonCode === "runtime-error") return [result.explanation.replace(/^Test failed\s*[—-]\s*(the solution raised an error: )?/, (_, known) => (known ? "Your code stopped with an error. " : ""))];
   return result.explanation.replace(/^Test failed - /, "").replace(/\.$/, "").split(/; (?=#[\w-]+(?::| classes:) )/);
 }
 // A saved attempt counts for the exercise only under its current version.
@@ -236,10 +237,16 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     const checks = summary.checks.filter((c) => c.kind !== "gate");
     const passed = checks.filter((c) => c.status === "passed").length;
     const plan = module.plan(item.id);
+    const told = new Map();
     const rows = checks.map((check) => {
       const ok = check.status === "passed";
       const bad = ok ? null : summary.results.find((r) => r.checkId === check.id && r.status !== "passed");
-      return `<li data-check="${esc(check.id)}" data-passed="${ok}"><strong><span aria-hidden="true">${ok ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${ok ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${whyHtml(bad, plan)}</div>` : ""}</li>`;
+      let why = bad ? whyHtml(bad, plan) : "";
+      // One cause can fail several checks: explain it once.
+      const same = told.get(why);
+      if (why && same) why = `<p>Same problem as “${esc(same)}”. Fix that one first.</p>`;
+      else told.set(why, check.label);
+      return `<li data-check="${esc(check.id)}" data-passed="${ok}"><strong><span aria-hidden="true">${ok ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${ok ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
     const done = summary.status === "passed";
     const next = ITEMS[ITEMS.findIndex((entry) => entry.item === item) + 1]?.item;
@@ -277,6 +284,10 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     if (id !== view.id) {
       reset();
       Object.assign(view, clean(), { id });
+      // Same rule as Modules 4 to 8: a new idea is shown before the code.
+      const { module, item } = lesson();
+      const { attempts = [], drafts = {} } = saved(module);
+      view.lesson = item.kind !== "project" && (item.number === 1 || (!drafts[id] && !attempts.some((a) => a.activityId === id)));
     }
     preview = null;
     queueMicrotask(mount);
@@ -287,7 +298,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${module.number} · ${item.kind === "project" ? "Project" : `Activity ${item.number} of ${module.items.length - 1}`}</span></div><h1>${esc(titleOf(item))}</h1></header>
 ${statusHtml()}
 <div class="panel" id="lessonBrief"><p>${esc(item.brief)}</p><h2>What your code must do</h2><ol>${item.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
-<details${item.number === 1 && item.kind !== "project" ? " open" : ""}><summary>What you need to know</summary><p>${esc(item.explanation)}</p>${example ? `<h3>${esc(example.title)}</h3>${snippet(example.code)}${example.expectedOutput ? `<p class="tiny">Console: <code>${esc(example.expectedOutput)}</code></p>` : ""}<p>${esc(example.note ?? "")}</p>` : ""}</details>
+<details id="lessonConcept"${view.lesson ? " open" : ""}><summary>What you need to know</summary><p>${esc(item.explanation)}</p>${example ? `<h3>${esc(example.title)}</h3>${snippet(example.code)}${example.expectedOutput ? `<p class="tiny">Console: <code>${esc(example.expectedOutput)}</code></p>` : ""}<p>${esc(example.note ?? "")}</p>` : ""}</details>
 ${usesPage() ? `<details><summary>HTML of the page</summary>${snippet(body)}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">
 <div class="panel"><label for="atlasJsCode"><strong>Your JavaScript</strong></label><textarea id="atlasJsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${MAX_CODE}">${esc(codeOf(id))}</textarea><div class="actions" id="lessonActions">${actionsHtml()}</div><p class="tiny muted">Use function, const, let, if, for and objects. Arrow functions and template literals are not supported here yet. Ctrl+Enter runs your code.</p></div>

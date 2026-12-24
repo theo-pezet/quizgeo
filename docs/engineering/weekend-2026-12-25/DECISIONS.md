@@ -241,3 +241,8 @@
 **Constat.** Deux fois dans la soirée, un lot a été annulé : l'installation des trois navigateurs a duré jusqu'à 12 min 30 sur les 15 du lot. Sur PR 84, les 41 tests Python étaient finis et réussis quand GitHub a coupé.
 **Décision.** Chaque lot installe Chromium, dont certains tests ont toujours besoin, et ses propres moteurs. Les tests gardent leur limite de 15 minutes, comptée à part ; le lot entier peut durer 30 minutes.
 **Protections.** Mêmes tests, mêmes moteurs, même verdict final. Un lot annulé reste un échec. Le nombre de tests réussis et sautés est comparé à celui d'avant.
+
+## D-042 — Modules 2 et 3 : même règle que les suivants, et une phrase plus juste
+
+**Décision.** Dans les Modules 2 et 3 aussi, la leçon est ouverte tant que l'exercice n'est pas commencé, et une même cause d'échec n'est expliquée qu'une fois. Les projets s'ouvrent sur la consigne.
+**Texte.** Quand le code de l'élève s'arrêtait, la page disait « the solution raised an error ». Elle dit maintenant « Your code stopped with an error. » La phrase enregistrée ne change pas : le stockage la vérifie à la lecture.
