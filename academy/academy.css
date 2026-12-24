@@ -3471,3 +3471,17 @@ textarea,
 .only-practised .passport-empty + .panel .tablewrap:has(tr[data-practised]) {
   display: none;
 }
+/* Self-assessment of a Python project: comfortable to tick, text beside the box. */
+#pyGrid .check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+}
+#pyGrid .check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
