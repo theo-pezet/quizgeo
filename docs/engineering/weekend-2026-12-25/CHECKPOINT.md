@@ -1,27 +1,28 @@
 # CHECKPOINT
 
-- **Mis à jour :** 2026-12-24, 17:20 UTC
-- **Branche active :** `claude/skilltrail-weekend-2026-12-25`
-- **SHA de départ :** `3d870c9` (tête de #58) ; `academy/checkpoint-qa` = `4edf9a1`
-- **Dernier checkpoint code :** produit `4036c4c`, packaging `5fe5830` et le commit qui contient ce fichier
-- **PR :** #57 et #58 fusionnées ; PR QA8 à ouvrir vers `academy/checkpoint-qa`
+- **Mis à jour :** 2026-12-24, 17:48 UTC
+- **Branche active :** `claude/atlas-module4-forms` (PR QA9 vers `academy/checkpoint-qa`)
+- **`academy/checkpoint-qa` :** `ce8763e` (QA8, CI verte sur Chromium, Firefox et WebKit)
+- **Produit P9 :** `478d2dc` ; packaging QA9 `1f37bf0`
 
 | Mission | État |
 |---|---|
 | Consolidation #57/#58 | Terminée |
-| ATLAS-HOST-01 / QA8 | Prête pour la PR ; non déployée |
-| ATLAS Module 4 | Conçu, code non commencé |
+| ATLAS-HOST-01 / QA8 | Fusionnée (#59) ; **non déployée** : tag à créer par Théo |
+| ATLAS Module 4 / QA9 | Développé et empaqueté ; PR à garder ouverte jusqu'au tag QA8 |
 
-| Contrôle | Résultat |
+| Contrôle (QA9) | Résultat |
 |---|---|
-| Node, suite complète à `3d870c9` | PASS 413/413 |
-| Node, ATLAS et racine à `4036c4c` | PASS 293/293 |
-| `test_qa_packaging.py` | PASS 59 contrôles |
-| Bundle hébergé simulé, Chromium | PASS 5/5 |
-| Suites navigateur complètes à `4036c4c` | CI en cours |
-| Firefox et WebKit sur le bundle hébergé | NOT TESTED |
-| QA8 en ligne | NOT TESTED |
+| Node, Academy et prototype | PASS 453/453 |
+| Module 4 dans Chromium | PASS 19/19 |
+| Sauvegardes et prototype dans Chromium | PASS |
+| Paquet : contrôles négatifs, bundle dans Chromium | PASS ; 6/6 |
+| Suites complètes, Firefox, WebKit | CI de la PR |
+| QA8 et QA9 en ligne | NOT TESTED |
+| Module 4 par un apprenant, ou sur un téléphone physique | NOT TESTED |
 
-**Problèmes connus :** textes ATLAS encore chargés de jargon d'audit (« JSDOM-PASS-001 eligibility »).
+**Blocage :** la session ne peut pas pousser de tag (403). Le tag se crée depuis GitHub → Releases, dans un navigateur mobile.
 
-**Prochaine action :** CI verte sur la PR QA8, fusion, tag `academy-qa/deploy-2026-12-24-qa8`, demande d'approbation à Théo. Ensuite, Module 4.
+**Attention :** le lien donné à Théo pose le tag sur la tête de `academy/checkpoint-qa`. Ne rien y fusionner avant que le tag QA8 existe, sauf si Théo choisit de passer directement à QA9.
+
+**Prochaine action :** CI de la PR QA9 ; après le tag QA8, fusionner la PR et proposer le tag QA9.

@@ -7,3 +7,12 @@
 - Packaging QA8 à trois bundles (`5fe5830`). Build et vérification réussis ; 59 contrôles négatifs réussis.
 - Test navigateur du vrai bundle : 5/5 sous Chromium. Deux premières versions de mes assertions étaient fausses (format de console ; page parente dont la CSP bloquait l'iframe avant le Runner) : tests corrigés, produit inchangé.
 - Le CDN jsDelivr est refusé par le réseau de la session ; les paquets Pyodide viennent de l'archive GitHub officielle, SHA-256 conformes.
+- La CI de #59 a d'abord été annulée par la limite de 15 minutes ; suite découpée (`05964d0`), puis verte. #59 fusionnée (`ce8763e`), CI de nouveau verte.
+- Tag QA8 refusé deux fois par GitHub (403), y compris après une nouvelle demande d'accès en écriture. Non contourné.
+- Module 4 écrit et testé. Défauts trouvés par mes propres tests et corrigés avant publication :
+  - le correcteur acceptait parfois une limite fausse (11 lampes) ou un e-mail mal formé, selon le tirage ;
+  - une récursion sans fin s'affichait comme une erreur ordinaire ;
+  - une aide non enregistrée s'affichait quand même ;
+  - la mise en page de l'espace de travail était cassée, et la page testée trop loin de l'éditeur sur téléphone.
+- Un commit intermédiaire (`a994003`) a été poussé avec un test en échec, que ma commande masquait. Corrigé au commit suivant (`478d2dc`).
+- Packaging QA9 (`1f37bf0`) : build, vérification, contrôles négatifs et test navigateur du bundle réussis.

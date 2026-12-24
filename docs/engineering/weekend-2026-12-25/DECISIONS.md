@@ -30,3 +30,25 @@
 ## D-005 — Tester le vrai bundle dans un navigateur avant publication
 - **Décision :** `academy/deploy/test_qa_hosted_browser.py` sert `qa-dist` sur trois origines TLS locales avec leurs `_headers` exacts. Ajouté à la CI « Academy QA package », désormais lancée aussi sur les PR (sans secret ni déploiement).
 - **Limite :** ne vérifie ni Access, ni la propagation Cloudflare ; `check-qa-live.py` s'en charge après déploiement.
+
+## D-006 — Découper la suite navigateur de la CI
+- **Problème :** la suite dépassait la limite de 15 minutes et était annulée.
+- **Décision :** parties parallèles et un job `test` final, vert seulement si toutes ont réussi. ATLAS passe désormais aussi sur Firefox et WebKit.
+- **Justification :** aucun test retiré ; ni limite rallongée ni nouvelle tentative automatique.
+
+## D-007 — Module 4 : un contrat séparé plutôt qu'une extension du contrat existant
+- **Décision :** `atlas-js-forms@1` a ses propres messages, limites et fichiers. Les Modules 2 et 3 gardent leur chemin d'exécution.
+- **Conséquence :** un ancien Runner refuse proprement. Coût : quelques validations voisines existent deux fois.
+
+## D-008 — Enregistrer des faits, pas des verdicts
+- **Décision :** une tentative du Module 4 garde sa graine et ses observations ; le verdict est recalculé.
+- **Limite :** des observations inventées restent possibles dans un fichier local. Ce n'est pas un certificat.
+
+## D-009 — Mettre à jour deux inventaires de tests existants
+- **Problème :** `vendor.test.mjs` attendait 11 fichiers d'exécution et `test_poc.py` une liste d'adresses fermée. Quatre fichiers s'ajoutent. `academy/AGENTS.md` interdit de modifier un test pour obtenir du vert.
+- **Décision :** déclarer les quatre fichiers par leur nom ; le nombre devient une liste nominative. Tous restent analysés (ni `eval`, ni `Function`, ni adresse externe). Précédent : `5115823`.
+- **À auditer lundi :** c'est la seule modification de tests existants, avec la mise à jour des épingles du packaging.
+
+## D-010 — Ne pas contourner le refus de tag
+- **Problème :** GitHub refuse les tags de cette session (403).
+- **Décision :** aucun autre déclencheur ajouté au workflow de déploiement et aucun déploiement direct. Théo crée le tag depuis son téléphone, puis approuve.
