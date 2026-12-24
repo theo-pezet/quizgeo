@@ -14,9 +14,7 @@
 
 ## Où on en est (24 décembre 2026)
 
-Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 2 en JavaScript (`js-w4` : `js-deep-1` et `js-perf-1`, les chapitres 6 et 7).
-
-**Écrit, pas encore publié : le chapitre 8** (`js-state-1`).
+Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 3 en JavaScript (`js-w4` : `js-deep-1`, `js-perf-1` et `js-state-1`, les chapitres 6 à 8).
 
 **À écrire : 2 chapitres JavaScript** (9 et 10), dans le monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
 
