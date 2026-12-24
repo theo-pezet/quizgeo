@@ -3619,3 +3619,13 @@ textarea,
   margin-top: 4px;
   overflow-wrap: anywhere;
 }
+
+/* Long reference text stays readable without pushing the page down. */
+.reference-box {
+  max-height: 180px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}

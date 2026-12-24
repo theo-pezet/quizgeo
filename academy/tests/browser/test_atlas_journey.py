@@ -74,3 +74,20 @@ def test_learn_page_opens_what_it_lists(jspage):  # noqa: F811
         p.set_viewport_size({"width": width, "height": 844})
         assert p.evaluate("document.documentElement.scrollWidth") <= width
     assert p.errors == []
+
+
+def test_passport_rules_stay_in_a_small_box(jspage):  # noqa: F811
+    p = jspage
+    act(p, "skill")
+    box = p.get_by_role("region", name="Technical reference")
+    box.wait_for()
+    for width in (1000, 390, 320):
+        p.set_viewport_size({"width": width, "height": 844})
+        assert box.bounding_box()["height"] <= 181
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+    # Everything is still there, and the keyboard can reach the end.
+    assert "never a professional certification" in box.inner_text()
+    box.focus()
+    p.keyboard.press("End")
+    p.wait_for_function("(b) => b.scrollTop + b.clientHeight >= b.scrollHeight - 2", arg=box.element_handle())
+    assert p.errors == []
