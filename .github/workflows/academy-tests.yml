@@ -47,8 +47,8 @@ jobs:
           retention-days: 30
 
   # The browser suite takes longer than one 15-minute job. Its parts run side by
-  # side. "pages" is everything the named parts do not take, so a new test file
-  # always runs.
+  # side. "pages" is everything the named parts do not take. The two ATLAS parts
+  # complete each other (j*, then every other name), so a new test file always runs.
   browser:
     name: browser (${{ matrix.part }})
     runs-on: ubuntu-latest
@@ -62,7 +62,10 @@ jobs:
             tests: academy/tests/browser --ignore-glob=*/test_atlas*.py --ignore-glob=*/test_python.py
           - part: atlas
             browsers: chromium
-            tests: academy/tests/browser/test_atlas*.py
+            tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
+          - part: atlas lessons
+            browsers: chromium
+            tests: academy/tests/browser/test_atlas_[!j]*.py
           - part: python
             browsers: chromium
             tests: academy/tests/browser/test_python.py
@@ -73,10 +76,16 @@ jobs:
             tests: academy/tests/browser/test_python.py
           - part: atlas, firefox
             browsers: firefox
-            tests: academy/tests/browser/test_atlas*.py
+            tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
+          - part: atlas lessons, firefox
+            browsers: firefox
+            tests: academy/tests/browser/test_atlas_[!j]*.py
           - part: atlas, webkit
             browsers: webkit
-            tests: academy/tests/browser/test_atlas*.py
+            tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
+          - part: atlas lessons, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_atlas_[!j]*.py
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -184,6 +184,13 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Order matters:** the JavaScript Runner goes first. It still serves the QA9 page.
 - **Rollback to QA9:** roll back Academy alone. New work stays on the device, and QA9 keeps it without counting it.
 
+## QA12 (prepared, not deployed)
+
+- **Product P12** `722d59d8972dd4cc31f0eeaacce116a232d05b28`: QA11 + ATLAS Module 7 "Talk to a server", code keys above the phone keyboard, a short lesson before the first HTML and CSS exercises, JavaScript errors that say what to do, a Learn page that opens what it lists, and a shorter Passport. Same three Workers, same CSP and same limits.
+- **It replaces QA10 and QA11:** publish only the latest one. From QA9, the deployment goes straight to QA12.
+- **Order matters:** the JavaScript Runner goes first. It still serves the QA9 page.
+- **Rollback to QA9:** roll back Academy alone. New work stays on the device, and QA9 keeps it without counting it.
+
 ## Known anomalies
 
 - **CP-014** (open/monitored): the browser test `test_project_workspace` failed once in three full local runs of `academy/tests/browser/test_python.py` (Chromium, 2026-12-16), then passed alone and in two further full runs; CI passed. Cause not established (no assertion text kept). QA5 repeated targeted passes are in `QA5-RELEASE-GATE-REPORT.md`; ten consecutive executions and the full final matrix are in `FORGE-FINAL-GATE-01-REPORT.md`. If it happens again, keep the full pytest output.

@@ -1,4 +1,4 @@
 {
-  "comment": "QA11 packaging: the approved product P11 pinned by build-qa.py and verify-qa.py is 697eaa888eba9358c9feebee1e712c2bc6d748c7 (QA10 product 18b8ff41169da9f5c3806012233d61935dfef5d7 + Harbor & Pine path and project, phone and draft fixes). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA12 packaging: the approved product P12 pinned by build-qa.py and verify-qa.py is 722d59d8972dd4cc31f0eeaacce116a232d05b28 (QA11 product 697eaa888eba9358c9feebee1e712c2bc6d748c7 + ATLAS Module 7, phone code keys, first lessons and error help). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }

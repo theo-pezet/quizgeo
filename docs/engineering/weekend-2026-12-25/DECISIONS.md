@@ -155,3 +155,15 @@
 **Constat.** Les chapitres et modules affichés dans Learn n'étaient pas cliquables. Dans « Your path », trois étapes sur quatre étaient marquées « Planned » alors que leur contenu existe.
 **Décision.** Chaque chapitre ou module ouvre sa place dans le lab. Les étapes du parcours renvoient au bon lab : Finance, ou ATLAS s'il est activé, sinon Python. Les laboratoires sans contenu restent « Planned ».
 **À auditer.** « Web development & AI » mène à ATLAS, qui couvre le web. Aucun contenu dédié à l'IA n'existe encore : le laboratoire AI Engineering reste « Planned ».
+
+## D-027 — Les règles techniques du passeport dans un petit cadre
+
+**Constat.** Sur téléphone, le passeport d'un débutant affichait plus d'un écran d'identifiants et de versions.
+**Décision.** Ce texte reste entier, dans un cadre qui défile, atteignable au clavier, avec une phrase : « You do not need them to learn ». Il n'est pas masqué : des tests publiés vérifient qu'il est lisible sur la page.
+**À auditer.** La règle de rétention cite encore les Modules 0 à 3 seulement. Elle est versionnée (`atlas@1`) et n'a pas été modifiée.
+
+## D-028 — Le lot de tests ATLAS coupé en deux
+
+**Constat.** Sous WebKit, ce lot est passé de 7 min 30 à 9 min en deux modules, pour une limite de 15 minutes. `test_atlas_js.py` en prend près de la moitié.
+**Décision.** Deux lots par moteur : `test_atlas.py` et `test_atlas_j*.py`, puis tous les autres `test_atlas_*.py`. La limite de 15 minutes et le verdict final `test` ne changent pas.
+**Vérification.** Mêmes 177 tests avant et après, sans doublon. Un nouveau fichier `test_atlas_*` tombe toujours dans l'un des deux lots.
