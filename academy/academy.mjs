@@ -27,6 +27,7 @@ import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/
 import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
 import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
+import { focusModule } from "./module-path.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
 import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
@@ -902,12 +903,12 @@ function pathSection() {
   return `<section class="section" id="path" tabindex="-1" aria-labelledby="path-title">
     <div class="page-head"><span class="eyebrow">Your path</span><h2 id="path-title">Marketing director</h2><p class="muted">A progressive pathway from foundational knowledge to real-world decisions and projects.</p></div>
     <div class="rows">${[
-      ["01", "Financial fundamentals", "Learn how revenue, costs and acquisition interact."],
-      ["02", "Acquisition & measurement", "Evaluate channels and experiments."],
-      ["03", "Strategy & leadership", "Allocate resources and defend decisions."],
-      ["04", "Web development & AI", "Build and evaluate useful digital systems."],
+      ["01", "Financial fundamentals", "Learn how revenue, costs and acquisition interact.", "Finance", "l-chapter-business"],
+      ["02", "Acquisition & measurement", "Evaluate channels and experiments.", "Finance", "l-chapter-acquisition"],
+      ["03", "Strategy & leadership", "Allocate resources and defend decisions.", "Finance", "l-chapter-executive"],
+      ["04", "Web development & AI", "Build and evaluate useful digital systems.", atlasUI ? "ATLAS" : "Python", atlasUI ? "learn-tab-atlas" : "learn-tab-python"],
     ]
-      .map((r, i) => `<div class="listrow"><span class="labicon">${r[0]}</span><span class="grow"><strong>${r[1]}</strong><small>${r[2]}</small></span>${i === 0 ? btn("Explore", "start") : '<span class="status">Planned</span>'}</div>`)
+      .map((r) => `<div class="listrow"><span class="labicon">${r[0]}</span><span class="grow"><strong>${r[1]}</strong><small>${r[2]}</small></span><button class="btn small" type="button" data-action="${r[4]}" aria-label="Open ${esc(r[1])} in ${r[3]}">${r[3]}</button></div>`)
       .join("")}</div>
   </section>`;
 }
@@ -927,6 +928,7 @@ function learnTabsHtml() {
     )
     .join("")}</div>`;
 }
+const trailLink = (action, title, state) => `<button type="button" class="t" data-action="${action}">${esc(title)}<span class="sr">${state}</span></button>`;
 function learnFinancePanel() {
   const idx = registry.indexOf("finance");
   const attempts = Array.isArray(state?.attempts) ? state.attempts : [];
@@ -937,7 +939,7 @@ function learnFinancePanel() {
     const done = c.lessons.filter((lid) => practised.has(lid)).length;
     const cls = !c.lessons.length ? "goal" : done === c.lessons.length && c.lessons.length ? "done" : !nowSet ? ((nowSet = true), "now") : "";
     const meta = c.lessons.length ? `${done}/${c.lessons.length} practised` : "Planned";
-    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i + 1}</span><span class="t">${esc(c.title)}<span class="sr">${cls === "done" ? " (done)" : cls === "now" ? " (current)" : cls === "goal" ? " (goal)" : ""}</span></span><span class="small muted">${esc(meta)}</span></li>`;
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i + 1}</span>${trailLink(`l-chapter-${c.id}`, c.title, cls === "done" ? " (done)" : cls === "now" ? " (current)" : cls === "goal" ? " (goal)" : "")}<span class="small muted">${esc(meta)}</span></li>`;
   }).join("");
   return `<div class="labpanel">
     <div class="card stack"><div class="row"><h2>Finance &amp; Analytics</h2><span class="spacer"></span><span class="small muted">${practised.size ? `${practised.size} lesson${practised.size === 1 ? "" : "s"} practised` : "Not started"}</span></div>
@@ -968,7 +970,7 @@ function learnPythonPanel() {
     const t = ids.filter((id) => tried.has(id) || codeIds.has(id)).length;
     const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet && (t > 0 || i === 0) ? ((nowSet = true), "now") : "";
     const meta = !loaded ? (todayData.pythonError ? "Could not be read" : "Opening saved work…") : `${t}/${ids.length} tried · ${p} passed`;
-    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span><span class="t">${esc(m.title)}<span class="sr">${cls === "done" ? " (done)" : cls === "now" ? " (current)" : ""}</span></span><span class="small muted">${esc(meta)}</span></li>`;
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span>${trailLink(`learn-module-python-${i}`, m.title, cls === "done" ? " (done)" : cls === "now" ? " (current)" : "")}<span class="small muted">${esc(meta)}</span></li>`;
   }).join("");
   return `<div class="labpanel">
     <div class="card stack"><div class="row"><h2>Python Workspace</h2><span class="spacer"></span><span class="small muted">${loaded ? (tried.size || projects || codeIds.size ? `${passed.size} passed · ${projects} project${projects === 1 ? "" : "s"}` : "Not started") : todayData.pythonError ? "Could not be read" : "Opening saved work…"}</span></div>
@@ -1001,7 +1003,7 @@ function learnAtlasPanel() {
     const p = ids.filter((id) => passed.has(id)).length;
     const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet ? ((nowSet = true), "now") : "";
     const meta = !loaded ? (todayData.atlasError ? "Could not be read" : "Opening saved work…") : `${p}/${ids.length} activities passed`;
-    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span><span class="t">${esc(m.title)}<span class="sr">${cls === "done" ? " (done)" : cls === "now" ? " (current)" : ""}</span></span><span class="small muted">${esc(meta)}</span></li>`;
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span>${trailLink(`learn-module-atlas-${i}`, m.title, cls === "done" ? " (done)" : cls === "now" ? " (current)" : "")}<span class="small muted">${esc(meta)}</span></li>`;
   }).join("");
   return `<div class="labpanel">
     <div class="card stack"><div class="row"><h2>ATLAS · Web development</h2><span class="chip exp">Experimental</span><span class="spacer"></span><span class="small muted">${loaded ? `${passed.size} activit${passed.size === 1 ? "y" : "ies"} passed` : todayData.atlasError ? "Could not be read" : "Opening saved work…"}</span></div>
@@ -1026,7 +1028,7 @@ function learnPage() {
     ${learnTabsHtml()}
     <section id="learn-labpanel" role="tabpanel" aria-labelledby="learn-tab-${learnTab}" tabindex="0" class="section">${panel}</section>
     ${pathSection()}
-    <section class="section" id="all-labs"><div class="sectionhead"><h2>Laboratories</h2><span class="muted tiny">Available now and planned</span></div><div class="rows">${labRows(registry.all(), true)}</div><p class="muted tiny section-note">${atlasUI ? (isAtlasHosted() ? "ATLAS is in private testing; planned labs have no content or route." : "ATLAS stays conditional on its local experimental activation; planned labs have no content or route.") : "Planned labs have no content or route yet."}</p></section>
+    <section class="section" id="all-labs"><div class="sectionhead"><h2>Laboratories</h2><span class="muted tiny">Available now and planned</span></div><div class="rows">${labRows(registry.all(), true)}</div><p class="muted tiny section-note">${atlasUI ? (isAtlasHosted() ? "ATLAS is in private testing. Planned labs have no content yet." : "ATLAS runs on a local copy only. Planned labs have no content yet.") : "Planned labs have no content yet."}</p></section>
   </div>`;
 }
 function settingsPage() {
@@ -2714,6 +2716,15 @@ document.addEventListener("click", (e) => {
     render();
     document.getElementById("learn-tab-" + learnTab)?.focus();
     return;
+  }
+  if (a.startsWith("learn-module-")) {
+    const [lab, number] = a.slice("learn-module-".length).split("-");
+    go(registry.get(lab).navigation.homePage);
+    // The lab may still be opening its saved work.
+    const seek = (tries) => {
+      if (page === registry.get(lab).navigation.homePage && !focusModule(number) && tries) setTimeout(() => seek(tries - 1), 100);
+    };
+    return seek(50);
   }
   if (a.startsWith("library-tab-")) {
     libraryTab = a.slice("library-tab-".length) === "words" ? "words" : "formulas";

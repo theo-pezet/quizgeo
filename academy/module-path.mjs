@@ -4,4 +4,5 @@ export function focusModule(number) {
   heading?.setAttribute("tabindex", "-1");
   heading?.focus({ preventScroll: true });
   heading?.scrollIntoView({ block: "start" });
+  return Boolean(heading);
 }

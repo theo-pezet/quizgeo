@@ -39,3 +39,38 @@ def test_phone_layout(jspage, width):  # noqa: F811
     p.wait_for_selector("#journey [data-state=new]")
     assert p.evaluate("document.documentElement.scrollWidth") <= width
     assert p.errors == []
+
+
+def test_learn_page_opens_what_it_lists(jspage):  # noqa: F811
+    p = jspage
+
+    def focused(text):
+        p.wait_for_function("(t) => document.activeElement?.tagName === 'H2' && document.activeElement.textContent.startsWith(t)", arg=text)
+
+    act(p, "lab")
+    act(p, "learn-tab-finance")
+    p.get_by_role("button", name="Customer Economics").click()
+    assert "Customer Economics" in p.inner_text("#main h1")
+    act(p, "lab")
+    act(p, "learn-tab-python")
+    p.locator(".trail li").nth(2).locator("button").click()
+    focused("Module 2")
+    act(p, "lab")
+    act(p, "learn-tab-atlas")
+    p.get_by_role("button", name="Talk to a server").click()
+    focused("Module 7")
+    # The suggested path says where each part really is.
+    act(p, "lab")
+    act(p, "route")
+    path = p.locator("#path")
+    assert "Planned" not in path.inner_text()
+    path.get_by_role("button", name="Open Strategy & leadership in Finance").click()
+    assert "Executive Decision-Making" in p.inner_text("#main h1")
+    act(p, "lab")
+    act(p, "route")
+    path.get_by_role("button", name="Open Web development & AI in ATLAS").click()
+    assert p.get_attribute("#learn-tab-atlas", "aria-selected") == "true"
+    for width in (390, 320):
+        p.set_viewport_size({"width": width, "height": 844})
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+    assert p.errors == []

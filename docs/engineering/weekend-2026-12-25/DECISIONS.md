@@ -149,3 +149,9 @@
 **Sécurité.** Le conseil est calculé dans Academy à partir du code et du message ; le Runner ne change pas. Il ne lit jamais la solution et ne compte pas comme un indice.
 **Vérification.** 28 erreurs courantes passent dans le vrai moteur : si ses messages changent, le test le signale.
 **À auditer.** Dans les exercices de réparation, le conseil peut aider à trouver un nom mal écrit. C'est ce que fait un vrai éditeur de code.
+
+## D-026 — La page Learn ouvre ce qu'elle montre
+
+**Constat.** Les chapitres et modules affichés dans Learn n'étaient pas cliquables. Dans « Your path », trois étapes sur quatre étaient marquées « Planned » alors que leur contenu existe.
+**Décision.** Chaque chapitre ou module ouvre sa place dans le lab. Les étapes du parcours renvoient au bon lab : Finance, ou ATLAS s'il est activé, sinon Python. Les laboratoires sans contenu restent « Planned ».
+**À auditer.** « Web development & AI » mène à ATLAS, qui couvre le web. Aucun contenu dédié à l'IA n'existe encore : le laboratoire AI Engineering reste « Planned ».
