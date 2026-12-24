@@ -705,6 +705,7 @@ term:app,store	marketing-x-aso	marketing-x-store-description
 term:app,store	marketing-x-play-store-vs-app-store	marketing-x-store-description
 term:append	python-append	python-x-extend-append
 term:apple	marketing-x-apple-ads	marketing-x-apple-business
+term:application	js-x-one-application-or-several	js-x-single-page-application
 term:application	secu-x-llm-app-risks	secu-x-web-application-firewall-waf
 term:approval	ia-x-approval-fatigue	ia-x-approval-that-is-read
 term:area	marketing-x-price-test-design	marketing-x-service-area-business
@@ -785,6 +786,7 @@ term:array	js-x-array	js-x-for-in-on-an-array
 term:array	js-x-empty-array-is-truthy	js-x-tableau-d-objets
 term:array	js-x-array	js-x-empty-array-is-truthy
 term:array	js-x-array	js-x-tableau-d-objets
+term:arrow	js-x-arrows-in-one-direction	web-x-fonction-flechee
 term:assert	python-x-arrange-act-assert	python-x-assert
 term:assertion	js-x-non-null-assertion	js-x-type-assertion-as
 term:asset	marketing-ad-extensions-assets	marketing-distinctive-brand-assets
@@ -1169,6 +1171,11 @@ term:before	ia-x-preview-before-bulk	ia-x-traces-before-cleaning
 term:before	ia-x-impact-before-launch	ia-x-preview-before-bulk
 term:before	ia-x-impact-before-launch	ia-x-traces-before-cleaning
 term:before	js-x-declare-before-use	js-x-shown-before-certain
+term:before	js-x-declare-before-use	js-x-useful-before-the-script
+term:before	js-x-copy-before-the-abstraction	js-x-declare-before-use
+term:before	js-x-shown-before-certain	js-x-useful-before-the-script
+term:before	js-x-copy-before-the-abstraction	js-x-shown-before-certain
+term:before	js-x-copy-before-the-abstraction	js-x-useful-before-the-script
 term:before	python-x-and-before-or	python-x-modules-before-services
 term:before	python-x-and-before-or	python-x-feedback-time
 term:before	python-x-and-before-or	python-x-evidence-before-opinion
@@ -1278,6 +1285,7 @@ term:boolean	python-x-boolean-argument	python-x-booleen
 term:boolean	python-x-boolean-mask	python-x-sum-booleans
 term:boolean	python-x-boolean-argument	python-x-sum-booleans
 term:boolean	python-x-boolean-argument	python-x-boolean-mask
+term:border	js-x-border-of-the-browser	js-x-what-crosses-the-border
 term:border	css-x-border	web-x-ombre-et-arrondi
 term:border	css-x-border-of-a-component	web-x-ombre-et-arrondi
 term:border	css-x-border	css-x-box-sizing-border-box
@@ -1971,7 +1979,10 @@ term:browser	html-x-browser-differences	web-browser
 term:browser	html-x-browser-that-remembers	web-browser
 term:browser	html-x-browser-differences	html-x-browser-that-remembers
 term:browser	js-x-key-in-the-browser-is-public	web-x-console-du-navigateur
+term:browser	js-x-border-of-the-browser	web-x-console-du-navigateur
 term:browser	js-x-browser-console-basics	js-x-key-in-the-browser-is-public
+term:browser	js-x-border-of-the-browser	js-x-browser-console-basics
+term:browser	js-x-border-of-the-browser	js-x-key-in-the-browser-is-public
 term:browser,console	js-x-browser-console-basics	web-x-console-du-navigateur
 term:budget	marketing-crawl-budget	marketing-x-budget-pacing
 term:budget	marketing-crawl-budget	marketing-x-budget-setting-methods
@@ -2285,6 +2296,8 @@ term:change	marketing-x-accumulated-changes	marketing-x-seo-change-log
 term:change	marketing-x-accumulated-changes	marketing-x-margin-on-a-change
 term:change	ia-x-evaluation-at-every-change	ia-x-one-change-at-a-time
 term:change	js-x-identifier-that-changes	js-x-sort-changes-the-original
+term:change	js-x-cut-along-the-changes	js-x-sort-changes-the-original
+term:change	js-x-cut-along-the-changes	js-x-identifier-that-changes
 term:change	python-x-one-change	python-x-str-immutable
 term:change	python-x-reason-to-change	python-x-str-immutable
 term:change	python-x-next-change-test	python-x-str-immutable
@@ -2962,6 +2975,8 @@ term:copy	marketing-x-ai-written-copy	marketing-x-proof-in-copy
 term:copy	marketing-x-claim-you-can-own	marketing-x-proof-in-copy
 term:copy	marketing-x-ai-written-copy	marketing-x-claim-you-can-own
 term:copy	js-x-age-of-a-copy	js-x-string-methods-return-a-copy
+term:copy	js-x-copy-before-the-abstraction	js-x-string-methods-return-a-copy
+term:copy	js-x-age-of-a-copy	js-x-copy-before-the-abstraction
 term:copy	python-x-deep-copy	python-x-shallow-copy
 term:copy	python-x-copy-on-write	python-x-shallow-copy
 term:copy	python-x-copy-on-write	python-x-deep-copy
@@ -3264,6 +3279,7 @@ term:crm	marketing-x-cdp-vs-crm	marketing-x-plateforme-crm
 term:cros	marketing-cross-device-tracking	marketing-cross-selling
 term:cros	marketing-cross-selling	marketing-x-cross-sell-upsell
 term:cros	marketing-cross-device-tracking	marketing-x-cross-sell-upsell
+term:crosse	js-x-type-that-crosses-a-frame	js-x-what-crosses-the-border
 term:csp	secu-x-csp-nonce	secu-x-csp-report-only
 term:csp	secu-x-csp	secu-x-csp-nonce
 term:csp	secu-x-csp	secu-x-csp-report-only
@@ -3503,6 +3519,7 @@ term:domain	secu-x-domain-account-protection	secu-x-reading-a-domain-name
 term:domain	secu-x-cookie-scope-domain-path	secu-x-lookalike-domain
 term:domain	secu-x-domain-account-protection	secu-x-lookalike-domain
 term:domain	secu-x-cookie-scope-domain-path	secu-x-domain-account-protection
+term:door	js-x-exit-door	js-x-server-function-is-a-door
 term:double	marketing-double-opt-in	marketing-x-leading-and-double-questions
 term:double	marketing-double-opt-in	marketing-x-double-jeopardy
 term:double	marketing-x-double-jeopardy	marketing-x-leading-and-double-questions
@@ -4233,6 +4250,7 @@ term:exit	marketing-exit-intent	marketing-x-exit-clause
 term:exit	marketing-exit-rate	marketing-x-exit-cost-known-early
 term:exit	marketing-exit-rate	marketing-x-exit-clause
 term:exit	marketing-x-exit-clause	marketing-x-exit-cost-known-early
+term:exit	js-x-exit-codes-in-node	js-x-exit-door
 term:expected	ia-x-expected-error-cost	ia-x-misuse-to-be-expected
 term:experiment	marketing-quasi-experiments	marketing-x-growth-experiment
 term:experiment	marketing-quasi-experiments	marketing-x-store-listing-experiments
@@ -4606,6 +4624,7 @@ term:first	ia-x-first-honest-message	ia-x-fix-the-context-first
 term:first	ia-x-failure-imagined-first	ia-x-undoable-first
 term:first	ia-x-first-honest-message	ia-x-undoable-first
 term:first	ia-x-failure-imagined-first	ia-x-first-honest-message
+term:first	js-x-answer-first-work-after	js-x-platform-first
 term:first	python-x-right-side-first	python-x-size-before-the-tool
 term:first	python-x-right-side-first	python-x-stop-the-harm-first
 term:first	python-x-size-before-the-tool	python-x-stop-the-harm-first
@@ -4723,6 +4742,7 @@ term:formula	marketing-headline-formula	marketing-ltv-formula-simple
 term:formula	marketing-headline-formula	marketing-payback-period-formula
 term:found	js-x-element-not-found-null	js-x-image-found-too-late
 term:framework	marketing-aarrr-framework	marketing-pas-framework
+term:framework	js-x-framework-for-a-need	web-framework
 term:france	marketing-x-green-claims-in-france	marketing-x-sales-periods-soldes
 term:france	marketing-x-cookie-consent-france	marketing-x-sales-periods-soldes
 term:france	marketing-x-cookie-consent-france	marketing-x-green-claims-in-france
@@ -6545,6 +6565,8 @@ term:modeling	marketing-media-mix-modeling-mmm	marketing-uplift-modeling
 term:modeling	marketing-marketing-mix-modeling-mmm	marketing-uplift-modeling
 term:modeling	marketing-uplift-modeling	marketing-x-mmm-modern
 term:module	js-x-esm-cjs	js-x-modules-es
+term:module	js-x-module-shared-by-visitors	js-x-modules-es
+term:module	js-x-esm-cjs	js-x-module-shared-by-visitors
 term:module	python-x-module	python-x-shadow-module
 term:module	python-x-math-module	python-x-module
 term:module	python-x-module	python-x-re-search-findall-sub
@@ -6634,6 +6656,7 @@ term:native	marketing-native-ad-unit	marketing-native-advertising
 term:native	html-x-native-validation	html-x-what-a-native-element-brings
 term:need	marketing-x-needs-wants-demand	marketing-x-working-capital
 term:need	ia-x-attention-is-all-you-need	ia-x-needs-before-demos
+term:need	js-x-derived-value-needs-no-effect	js-x-framework-for-a-need
 term:need	css-x-absolute-needs-a-positioned-parent	css-x-zero-needs-no-unit
 term:need	css-x-container-needs-a-type	css-x-zero-needs-no-unit
 term:need	css-x-absolute-needs-a-positioned-parent	css-x-container-needs-a-type
@@ -6827,12 +6850,23 @@ term:one	js-x-off-by-one-error	js-x-one-function-one-job
 term:one	js-x-off-by-one-error	js-x-one-each-or-one-for-all
 term:one	js-x-off-by-one-error	js-x-one-owner-per-value
 term:one	js-x-off-by-one-error	js-x-two-tabs-one-notebook
+term:one	js-x-arrows-in-one-direction	js-x-off-by-one-error
+term:one	js-x-off-by-one-error	js-x-one-application-or-several
 term:one	js-x-one-each-or-one-for-all	js-x-one-function-one-job
 term:one	js-x-one-function-one-job	js-x-one-owner-per-value
 term:one	js-x-one-function-one-job	js-x-two-tabs-one-notebook
+term:one	js-x-arrows-in-one-direction	js-x-one-function-one-job
+term:one	js-x-one-application-or-several	js-x-one-function-one-job
 term:one	js-x-one-each-or-one-for-all	js-x-one-owner-per-value
 term:one	js-x-one-each-or-one-for-all	js-x-two-tabs-one-notebook
+term:one	js-x-arrows-in-one-direction	js-x-one-each-or-one-for-all
+term:one	js-x-one-application-or-several	js-x-one-each-or-one-for-all
 term:one	js-x-one-owner-per-value	js-x-two-tabs-one-notebook
+term:one	js-x-arrows-in-one-direction	js-x-one-owner-per-value
+term:one	js-x-one-application-or-several	js-x-one-owner-per-value
+term:one	js-x-arrows-in-one-direction	js-x-two-tabs-one-notebook
+term:one	js-x-one-application-or-several	js-x-two-tabs-one-notebook
+term:one	js-x-arrows-in-one-direction	js-x-one-application-or-several
 term:one	python-x-off-by-one	python-x-one-job
 term:one	python-x-off-by-one	python-x-one-change
 term:one	python-x-off-by-one	python-x-one-time-iterator
@@ -6876,6 +6910,7 @@ term:only	python-x-load-only-the-new	python-x-read-fewer-columns
 term:open	marketing-open-rate	marketing-x-click-to-open-rate
 term:open	ia-open-source-ai	ia-x-modele-ferme-vs-poids-ouverts
 term:open	ia-open-source-ai	ia-x-open-weights-licence
+term:open	js-x-server-function-is-a-door	web-open-source
 term:open	python-open	python-with-open-as-f
 term:open	python-open	python-x-transaction-left-open
 term:open	python-with-open-as-f	python-x-transaction-left-open
@@ -9103,12 +9138,17 @@ term:script	js-x-script-tag	web-x-script-async-defer
 term:script	js-x-install-scripts-blocked-by-default	web-x-script-async-defer
 term:script	js-x-npm-scripts-vite	web-x-script-async-defer
 term:script	js-x-click-made-by-a-script	web-x-script-async-defer
+term:script	js-x-useful-before-the-script	web-x-script-async-defer
 term:script	js-x-install-scripts-blocked-by-default	js-x-script-tag
 term:script	js-x-npm-scripts-vite	js-x-script-tag
 term:script	js-x-click-made-by-a-script	js-x-script-tag
+term:script	js-x-script-tag	js-x-useful-before-the-script
 term:script	js-x-install-scripts-blocked-by-default	js-x-npm-scripts-vite
 term:script	js-x-click-made-by-a-script	js-x-install-scripts-blocked-by-default
+term:script	js-x-install-scripts-blocked-by-default	js-x-useful-before-the-script
 term:script	js-x-click-made-by-a-script	js-x-npm-scripts-vite
+term:script	js-x-npm-scripts-vite	js-x-useful-before-the-script
+term:script	js-x-click-made-by-a-script	js-x-useful-before-the-script
 term:script	python-x-path-from-script	python-x-script-vs-notebook
 term:script	python-x-script	python-x-script-vs-notebook
 term:script	python-x-path-from-script	python-x-script
@@ -9311,6 +9351,7 @@ term:semicolon	css-x-colon-and-semicolon	css-x-missing-semicolon
 term:sender	marketing-sender-reputation	marketing-x-outlook-bulk-sender-rules
 term:sender	marketing-sender-reputation	marketing-x-bulk-sender-rules
 term:sending	html-x-page-after-the-sending	html-x-sending-without-a-script
+term:sent	js-x-page-sent-in-pieces	js-x-work-sent-elsewhere
 term:seo	marketing-seo	marketing-white-hat-seo
 term:seo	marketing-black-hat-seo	marketing-seo
 term:seo	marketing-negative-seo	marketing-seo
@@ -9417,7 +9458,10 @@ term:server	ia-x-server-side-tools	ia-x-untrusted-mcp
 term:server	html-x-client-and-server	html-x-server-side-tagging
 term:server	js-x-local-development-server	web-server-side-rendering-ssr
 term:server	js-x-server-and-client-components	web-server-side-rendering-ssr
+term:server	js-x-server-function-is-a-door	web-server-side-rendering-ssr
 term:server	js-x-local-development-server	js-x-server-and-client-components
+term:server	js-x-local-development-server	js-x-server-function-is-a-door
+term:server	js-x-server-and-client-components	js-x-server-function-is-a-door
 term:server	secu-x-mcp-server-trust	secu-x-server-side-request-forgery-ssrf
 term:server,side	marketing-server-side-a-b-testing	marketing-server-side-tracking
 term:serving	marketing-x-self-serving-reviews	marketing-x-three-search-stages
@@ -9449,6 +9493,7 @@ term:several	ia-x-one-agent-before-several	ia-x-several-tries-per-case
 term:several	ia-x-several-barriers	ia-x-several-tries-per-case
 term:several	ia-x-one-agent-before-several	ia-x-several-barriers
 term:several	html-x-form-in-several-steps	html-x-several-ways-to-submit
+term:several	js-x-one-application-or-several	js-x-several-values-in-console-log
 term:several	python-x-return-several	python-x-several-ifs
 term:several	python-x-catch-several	python-x-several-ifs
 term:several	python-x-double-brackets	python-x-several-ifs
@@ -9506,6 +9551,7 @@ term:share,voice	marketing-share-of-voice-sov	marketing-x-share-of-voice-rule
 term:share,voice	marketing-x-ai-share-of-voice	marketing-x-esov-excess-share-of-voice
 term:share,voice	marketing-x-ai-share-of-voice	marketing-x-share-of-voice-rule
 term:share,voice	marketing-x-esov-excess-share-of-voice	marketing-x-share-of-voice-rule
+term:shared	js-x-module-shared-by-visitors	js-x-never-rebase-shared-history
 term:shelf	marketing-x-on-shelf-availability	marketing-x-share-of-shelf
 term:shelf	marketing-x-digital-shelf	marketing-x-share-of-shelf
 term:shelf	marketing-x-digital-shelf	marketing-x-on-shelf-availability
@@ -9674,6 +9720,7 @@ term:stop	marketing-x-pre-committed-stop-rule	marketing-x-stop-list
 term:stop	ia-x-stop-reason	ia-x-stop-rule-in-advance
 term:stop	ia-x-stop-reason	ia-x-stop-the-bleeding
 term:stop	ia-x-stop-rule-in-advance	ia-x-stop-the-bleeding
+term:stop	js-x-when-to-stop	js-x-where-types-stop
 term:stop	python-x-range-start-stop	python-x-when-to-stop
 term:stop	python-x-range-start-stop	python-x-stop-the-harm-first
 term:stop	python-x-stop-the-harm-first	python-x-when-to-stop
@@ -10949,6 +10996,8 @@ term:vision	ia-vision-language-model	ia-x-vision-transformer
 term:vision	ia-vision-language-model	ia-x-vision-par-ordinateur
 term:vision	ia-x-vision-par-ordinateur	ia-x-vision-transformer
 term:visitor	js-x-slow-visitors-count	js-x-visitors-who-changed
+term:visitor	js-x-module-shared-by-visitors	js-x-slow-visitors-count
+term:visitor	js-x-module-shared-by-visitors	js-x-visitors-who-changed
 term:vital	marketing-core-web-vitals	marketing-x-android-vitals
 term:voice	marketing-brand-voice	marketing-voice-search-optimization
 term:voice	marketing-share-of-voice-sov	marketing-voice-search-optimization
@@ -11018,7 +11067,14 @@ term:what	html-x-what-a-native-element-brings	html-x-what-is-really-sent
 term:what	html-x-what-a-score-cannot-see	html-x-what-is-really-sent
 term:what	js-x-drawing-only-what-is-near	js-x-rethrow-what-you-cannot-handle
 term:what	js-x-rethrow-what-you-cannot-handle	js-x-what-must-be-read-again
+term:what	js-x-rethrow-what-you-cannot-handle	js-x-what-crosses-the-border
+term:what	js-x-rethrow-what-you-cannot-handle	js-x-test-of-what-is-seen
 term:what	js-x-drawing-only-what-is-near	js-x-what-must-be-read-again
+term:what	js-x-drawing-only-what-is-near	js-x-what-crosses-the-border
+term:what	js-x-drawing-only-what-is-near	js-x-test-of-what-is-seen
+term:what	js-x-what-crosses-the-border	js-x-what-must-be-read-again
+term:what	js-x-test-of-what-is-seen	js-x-what-must-be-read-again
+term:what	js-x-test-of-what-is-seen	js-x-what-crosses-the-border
 term:what	python-x-meaning-of-none	python-x-python-uses
 term:what	python-x-python-uses	python-x-test-oracle
 term:what	python-x-load-only-the-new	python-x-python-uses
@@ -11048,6 +11104,7 @@ term:when	python-x-refuse-when-overloaded	python-x-when-to-stop
 term:where	html-x-where-focus-begins	html-x-where-the-name-comes-from
 term:where	html-x-where-people-leave	html-x-where-the-name-comes-from
 term:where	html-x-where-focus-begins	html-x-where-people-leave
+term:where	js-x-where-is-it-calculated	js-x-where-types-stop
 term:where	python-x-having-where	python-x-patch-where-used
 term:where	python-x-patch-where-used	python-x-update-no-where
 term:where	python-x-patch-where-used	python-x-select-where-order-limit

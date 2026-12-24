@@ -16,7 +16,9 @@
 
 Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 3 en JavaScript (`js-w4` : `js-deep-1`, `js-perf-1` et `js-state-1`, les chapitres 6 à 8).
 
-**À écrire : 2 chapitres JavaScript** (9 et 10), dans le monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
+**Écrit, pas encore publié : le chapitre 9** (`js-arch-1`).
+
+**À écrire : 1 chapitre JavaScript** (10), dans le monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
 
 | Ordre | Chapitre | La décision à savoir prendre | Sujets principaux | Déjà dans l'app, à ne pas répéter |
 |---|---|---|---|---|
@@ -45,7 +47,7 @@ Les chapitres 7 et 9 dépassent JavaScript : leur texte le dit. React et Next.js
 
 - `setup.sh` : machine neuve, installe les dépendances et les deux navigateurs.
 - `lib.py` : cartes, questions, cas, contrôle des longueurs. `csslib.py` : mesures dans Chrome et Firefox (`W` mesuré, `V` non mesuré, `KC` cas avec code). `htmllib.py` : la même chose avec du code HTML et des scripts. `jslib.py` : JavaScript exécuté dans Chrome et Firefox, console relue, vrai clic, mémoire libérée (Node). `pylib.py` : programmes Python.
-- `exemple_html_forms.py` et `exemple_css_robust.py` : deux chapitres publiés, **modèles à imiter**. `js_deep.py`, `js_perf.py` et `js_state.py` : les chapitres JavaScript 6 à 8.
+- `exemple_html_forms.py` et `exemple_css_robust.py` : deux chapitres publiés, **modèles à imiter**. `js_deep.py`, `js_perf.py`, `js_state.py` et `js_arch.py` : les chapitres JavaScript 6 à 9 (le dernier mesure aussi plusieurs fichiers dans Node et les types).
 
 ```
 export PYTHONUTF8=1

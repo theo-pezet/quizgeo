@@ -7304,11 +7304,13 @@
 "js-x-parameter"
 ],
 "js-x-age-of-a-copy": [
+"js-x-copy-before-the-abstraction",
 "js-x-string-methods-return-a-copy"
 ],
 "js-x-answer-first-work-after": [
 "js-x-a-single-tab-at-work",
 "js-x-code-after-return",
+"js-x-platform-first",
 "js-x-work-sent-elsewhere"
 ],
 "js-x-api-auth": [
@@ -7351,6 +7353,15 @@
 "js-x-includes-in-an-array",
 "js-x-tableau-d-objets",
 "web-x-methodes-de-tableau"
+],
+"js-x-arrows-in-one-direction": [
+"js-x-off-by-one-error",
+"js-x-one-application-or-several",
+"js-x-one-each-or-one-for-all",
+"js-x-one-function-one-job",
+"js-x-one-owner-per-value",
+"js-x-two-tabs-one-notebook",
+"web-x-fonction-flechee"
 ],
 "js-x-assigning-inside-an-if": [
 "js-x-apostrophe-inside-quotes",
@@ -7413,6 +7424,12 @@
 "js-x-boolean": [
 "js-x-includes-in-an-array"
 ],
+"js-x-border-of-the-browser": [
+"js-x-browser-console-basics",
+"js-x-key-in-the-browser-is-public",
+"js-x-what-crosses-the-border",
+"web-x-console-du-navigateur"
+],
 "js-x-bracket-access-with-a-variable": [
 "js-x-acces-aux-proprietes",
 "js-x-build-time-or-runtime-variable",
@@ -7429,6 +7446,7 @@
 "js-x-switch-and-break"
 ],
 "js-x-browser-console-basics": [
+"js-x-border-of-the-browser",
 "js-x-console-log",
 "js-x-key-in-the-browser-is-public",
 "js-x-return-versus-console-log",
@@ -7499,6 +7517,7 @@
 "js-x-install-scripts-blocked-by-default",
 "js-x-npm-scripts-vite",
 "js-x-script-tag",
+"js-x-useful-before-the-script",
 "web-x-script-async-defer"
 ],
 "js-x-clone-commit-push-pull": [
@@ -7585,6 +7604,13 @@
 "js-x-image-found-too-late",
 "js-x-this-et-contexte"
 ],
+"js-x-copy-before-the-abstraction": [
+"js-x-age-of-a-copy",
+"js-x-declare-before-use",
+"js-x-shown-before-certain",
+"js-x-string-methods-return-a-copy",
+"js-x-useful-before-the-script"
+],
 "js-x-creating-and-inserting-elements": [
 "js-x-element-not-found-null"
 ],
@@ -7594,6 +7620,10 @@
 "js-x-event-loop",
 "js-x-event-loop-order",
 "web-x-evenement"
+],
+"js-x-cut-along-the-changes": [
+"js-x-identifier-that-changes",
+"js-x-sort-changes-the-original"
 ],
 "js-x-database-migration-order": [
 "js-x-argument-order",
@@ -7624,9 +7654,11 @@
 "web-x-console-du-navigateur"
 ],
 "js-x-declare-before-use": [
+"js-x-copy-before-the-abstraction",
 "js-x-leak-or-normal-use",
 "js-x-shown-before-certain",
-"js-x-top-to-bottom-order"
+"js-x-top-to-bottom-order",
+"js-x-useful-before-the-script"
 ],
 "js-x-default-parameter": [
 "js-x-const-by-default",
@@ -7672,7 +7704,8 @@
 "web-variable"
 ],
 "js-x-derived-value-needs-no-effect": [
-"js-x-effect-dependencies-and-cleanup"
+"js-x-effect-dependencies-and-cleanup",
+"js-x-framework-for-a-need"
 ],
 "js-x-destructuring-et-spread": [
 "js-x-fonction-pure-immutabilite",
@@ -7715,6 +7748,8 @@
 ],
 "js-x-drawing-only-what-is-near": [
 "js-x-rethrow-what-you-cannot-handle",
+"js-x-test-of-what-is-seen",
+"js-x-what-crosses-the-border",
 "js-x-what-must-be-read-again"
 ],
 "js-x-dynamic-types": [
@@ -7775,6 +7810,7 @@
 "js-x-off-by-one-error"
 ],
 "js-x-esm-cjs": [
+"js-x-module-shared-by-visitors",
 "js-x-modules-es"
 ],
 "js-x-even-or-odd": [
@@ -7832,12 +7868,17 @@
 "js-x-never-rebase-shared-history"
 ],
 "js-x-exit-codes-in-node": [
+"js-x-exit-door",
 "js-x-no-dom-in-node",
 "js-x-node-js-runtime",
 "js-x-node-path-and-file-locations",
 "js-x-node-release-lines-lts",
 "js-x-nodejs-runtime",
 "js-x-running-typescript-in-node"
+],
+"js-x-exit-door": [
+"js-x-exit-codes-in-node",
+"js-x-server-function-is-a-door"
 ],
 "js-x-fast-forward-merge": [
 "js-x-git-conflict",
@@ -7946,6 +7987,10 @@
 ],
 "js-x-four-parts-of-the-lcp": [
 "js-x-three-parts-of-a-response"
+],
+"js-x-framework-for-a-need": [
+"js-x-derived-value-needs-no-effect",
+"web-framework"
 ],
 "js-x-fs-promises": [
 "js-x-promise-allsettled-and-race",
@@ -8091,6 +8136,7 @@
 "js-x-key-in-the-browser-is-public"
 ],
 "js-x-identifier-that-changes": [
+"js-x-cut-along-the-changes",
 "js-x-sort-changes-the-original"
 ],
 "js-x-if-else": [
@@ -8149,6 +8195,7 @@
 "js-x-npm-scripts-vite",
 "js-x-script-tag",
 "js-x-sort",
+"js-x-useful-before-the-script",
 "web-x-script-async-defer"
 ],
 "js-x-json-parse-and-json-stringify": [
@@ -8157,6 +8204,7 @@
 "web-x-objet-et-json"
 ],
 "js-x-key-in-the-browser-is-public": [
+"js-x-border-of-the-browser",
 "js-x-browser-console-basics",
 "js-x-idempotency-key",
 "web-x-console-du-navigateur"
@@ -8211,6 +8259,7 @@
 "js-x-local-development-server": [
 "js-x-local-variable",
 "js-x-server-and-client-components",
+"js-x-server-function-is-a-door",
 "web-server-side-rendering-ssr"
 ],
 "js-x-local-variable": [
@@ -8305,9 +8354,17 @@
 "js-x-string-methods-return-a-copy",
 "js-x-tofixed-returns-text"
 ],
+"js-x-module-shared-by-visitors": [
+"js-x-esm-cjs",
+"js-x-modules-es",
+"js-x-never-rebase-shared-history",
+"js-x-slow-visitors-count",
+"js-x-visitors-who-changed"
+],
 "js-x-modules-es": [
 "js-x-default-versus-named-export",
-"js-x-esm-cjs"
+"js-x-esm-cjs",
+"js-x-module-shared-by-visitors"
 ],
 "js-x-move-without-recalculating": [
 "js-x-function-without-parentheses",
@@ -8333,6 +8390,7 @@
 "js-x-cache-that-never-forgets",
 "js-x-exhaustive-check-with-never",
 "js-x-git-merge-rebase",
+"js-x-module-shared-by-visitors",
 "js-x-never-mutate-state"
 ],
 "js-x-nextjs-ssr-ssg": [
@@ -8454,6 +8512,7 @@
 "js-x-lock-file-and-npm-ci",
 "js-x-npm-package-json-semver",
 "js-x-script-tag",
+"js-x-useful-before-the-script",
 "web-x-script-async-defer"
 ],
 "js-x-null-versus-undefined": [
@@ -8493,9 +8552,11 @@
 "web-x-objet-et-json"
 ],
 "js-x-off-by-one-error": [
+"js-x-arrows-in-one-direction",
 "js-x-async-await-gestion-erreur",
 "js-x-consistent-error-format",
 "js-x-error-cause",
+"js-x-one-application-or-several",
 "js-x-one-each-or-one-for-all",
 "js-x-one-function-one-job",
 "js-x-one-owner-per-value",
@@ -8505,21 +8566,37 @@
 "js-x-nextjs-ssr-ssg",
 "js-x-var-the-old-way"
 ],
-"js-x-one-each-or-one-for-all": [
+"js-x-one-application-or-several": [
+"js-x-arrows-in-one-direction",
 "js-x-off-by-one-error",
+"js-x-one-each-or-one-for-all",
+"js-x-one-function-one-job",
+"js-x-one-owner-per-value",
+"js-x-several-values-in-console-log",
+"js-x-single-page-application",
+"js-x-two-tabs-one-notebook"
+],
+"js-x-one-each-or-one-for-all": [
+"js-x-arrows-in-one-direction",
+"js-x-off-by-one-error",
+"js-x-one-application-or-several",
 "js-x-one-function-one-job",
 "js-x-one-owner-per-value",
 "js-x-promise-then-catch-all",
 "js-x-two-tabs-one-notebook"
 ],
 "js-x-one-function-one-job": [
+"js-x-arrows-in-one-direction",
 "js-x-off-by-one-error",
+"js-x-one-application-or-several",
 "js-x-one-each-or-one-for-all",
 "js-x-one-owner-per-value",
 "js-x-two-tabs-one-notebook"
 ],
 "js-x-one-owner-per-value": [
+"js-x-arrows-in-one-direction",
 "js-x-off-by-one-error",
+"js-x-one-application-or-several",
 "js-x-one-each-or-one-for-all",
 "js-x-one-function-one-job",
 "js-x-two-tabs-one-notebook"
@@ -8548,6 +8625,9 @@
 ],
 "js-x-package-manager": [
 "js-x-npm-package-json-semver"
+],
+"js-x-page-sent-in-pieces": [
+"js-x-work-sent-elsewhere"
 ],
 "js-x-page-that-comes-back": [
 "js-x-give-the-thread-back",
@@ -8580,6 +8660,9 @@
 ],
 "js-x-pixels-nobody-sees": [
 "js-x-promise-nobody-holds"
+],
+"js-x-platform-first": [
+"js-x-answer-first-work-after"
 ],
 "js-x-pop-and-shift": [
 "js-x-map-or-foreach"
@@ -8777,6 +8860,8 @@
 "js-x-rethrow-what-you-cannot-handle": [
 "js-x-drawing-only-what-is-near",
 "js-x-states-that-cannot-exist",
+"js-x-test-of-what-is-seen",
+"js-x-what-crosses-the-border",
 "js-x-what-must-be-read-again"
 ],
 "js-x-return": [
@@ -8890,6 +8975,7 @@
 "js-x-click-made-by-a-script",
 "js-x-install-scripts-blocked-by-default",
 "js-x-npm-scripts-vite",
+"js-x-useful-before-the-script",
 "web-x-script-async-defer"
 ],
 "js-x-secret-pushed-by-mistake": [
@@ -8921,6 +9007,14 @@
 "js-x-server-and-client-components": [
 "js-x-local-development-server",
 "js-x-react-components-jsx",
+"js-x-server-function-is-a-door",
+"web-server-side-rendering-ssr"
+],
+"js-x-server-function-is-a-door": [
+"js-x-exit-door",
+"js-x-local-development-server",
+"js-x-server-and-client-components",
+"web-open-source",
 "web-server-side-rendering-ssr"
 ],
 "js-x-sessionstorage-vs-localstorage": [
@@ -8939,6 +9033,7 @@
 "js-x-several-values-in-console-log": [
 "js-x-browser-console-basics",
 "js-x-console-log",
+"js-x-one-application-or-several",
 "js-x-return-versus-console-log",
 "web-x-console-du-navigateur"
 ],
@@ -8949,12 +9044,16 @@
 "js-x-ts-optional"
 ],
 "js-x-shown-before-certain": [
-"js-x-declare-before-use"
+"js-x-copy-before-the-abstraction",
+"js-x-declare-before-use",
+"js-x-useful-before-the-script"
 ],
 "js-x-single-page-application": [
-"js-x-a-single-tab-at-work"
+"js-x-a-single-tab-at-work",
+"js-x-one-application-or-several"
 ],
 "js-x-slow-visitors-count": [
+"js-x-module-shared-by-visitors",
 "js-x-visitors-who-changed"
 ],
 "js-x-some-of-it-worked": [
@@ -8968,6 +9067,7 @@
 "js-x-sort-changes-the-original"
 ],
 "js-x-sort-changes-the-original": [
+"js-x-cut-along-the-changes",
 "js-x-identifier-that-changes",
 "js-x-sort"
 ],
@@ -9017,6 +9117,7 @@
 "js-x-string-methods-return-a-copy": [
 "js-x-age-of-a-copy",
 "js-x-code-after-return",
+"js-x-copy-before-the-abstraction",
 "js-x-early-return",
 "js-x-missing-return-in-map",
 "js-x-no-return",
@@ -9086,6 +9187,12 @@
 "js-x-not-operator",
 "js-x-operator-precedence",
 "js-x-satisfies-operator"
+],
+"js-x-test-of-what-is-seen": [
+"js-x-drawing-only-what-is-near",
+"js-x-rethrow-what-you-cannot-handle",
+"js-x-what-crosses-the-border",
+"js-x-what-must-be-read-again"
 ],
 "js-x-textcontent-versus-innerhtml": [
 "js-x-301-versus-302",
@@ -9177,7 +9284,9 @@
 "js-x-typescript-types-interfaces"
 ],
 "js-x-two-tabs-one-notebook": [
+"js-x-arrows-in-one-direction",
 "js-x-off-by-one-error",
+"js-x-one-application-or-several",
 "js-x-one-each-or-one-for-all",
 "js-x-one-function-one-job",
 "js-x-one-owner-per-value",
@@ -9185,6 +9294,9 @@
 ],
 "js-x-type-assertion-as": [
 "js-x-non-null-assertion"
+],
+"js-x-type-that-crosses-a-frame": [
+"js-x-what-crosses-the-border"
 ],
 "js-x-typeof": [
 "js-x-keyof-and-typeof",
@@ -9226,6 +9338,16 @@
 "js-x-updating-from-itself": [
 "js-x-nan-is-not-equal-to-itself"
 ],
+"js-x-useful-before-the-script": [
+"js-x-click-made-by-a-script",
+"js-x-copy-before-the-abstraction",
+"js-x-declare-before-use",
+"js-x-install-scripts-blocked-by-default",
+"js-x-npm-scripts-vite",
+"js-x-script-tag",
+"js-x-shown-before-certain",
+"web-x-script-async-defer"
+],
 "js-x-using-declaration": [
 "js-x-function-declaration"
 ],
@@ -9252,8 +9374,17 @@
 "js-x-tracing-by-hand"
 ],
 "js-x-visitors-who-changed": [
+"js-x-module-shared-by-visitors",
 "js-x-slow-visitors-count",
 "js-x-world-changed-meanwhile"
+],
+"js-x-what-crosses-the-border": [
+"js-x-border-of-the-browser",
+"js-x-drawing-only-what-is-near",
+"js-x-rethrow-what-you-cannot-handle",
+"js-x-test-of-what-is-seen",
+"js-x-type-that-crosses-a-frame",
+"js-x-what-must-be-read-again"
 ],
 "js-x-what-must-be-read-again": [
 "js-x-day-read-as-an-instant",
@@ -9261,10 +9392,20 @@
 "js-x-main-image-must-not-be-lazy",
 "js-x-read-above-write-here",
 "js-x-read-then-write",
-"js-x-rethrow-what-you-cannot-handle"
+"js-x-rethrow-what-you-cannot-handle",
+"js-x-test-of-what-is-seen",
+"js-x-what-crosses-the-border"
 ],
 "js-x-when-to-stop": [
-"js-x-pause-even-when-ready"
+"js-x-pause-even-when-ready",
+"js-x-where-types-stop"
+],
+"js-x-where-is-it-calculated": [
+"js-x-where-types-stop"
+],
+"js-x-where-types-stop": [
+"js-x-when-to-stop",
+"js-x-where-is-it-calculated"
 ],
 "js-x-while-loop": [
 "js-x-blocking-the-event-loop",
@@ -9277,7 +9418,8 @@
 ],
 "js-x-work-sent-elsewhere": [
 "js-x-a-single-tab-at-work",
-"js-x-answer-first-work-after"
+"js-x-answer-first-work-after",
+"js-x-page-sent-in-pieces"
 ],
 "js-x-working-folder": [
 "js-x-git-three-areas"
@@ -29026,6 +29168,7 @@
 "js-x-domain-https"
 ],
 "web-framework": [
+"js-x-framework-for-a-need",
 "web-library",
 "web-sdk"
 ],
@@ -29048,6 +29191,7 @@
 "web-sdk"
 ],
 "web-open-source": [
+"js-x-server-function-is-a-door",
 "js-x-source-map"
 ],
 "web-query-string": [
@@ -29062,6 +29206,7 @@
 "web-server-side-rendering-ssr": [
 "js-x-local-development-server",
 "js-x-server-and-client-components",
+"js-x-server-function-is-a-door",
 "web-client-side-rendering-csr"
 ],
 "web-source-code": [
@@ -29162,6 +29307,7 @@
 "html-x-consent-before-tags"
 ],
 "web-x-console-du-navigateur": [
+"js-x-border-of-the-browser",
 "js-x-browser-console-basics",
 "js-x-console-log",
 "js-x-debugger-points-arret-network",
@@ -29202,6 +29348,7 @@
 "js-x-node-fetch"
 ],
 "web-x-fonction-flechee": [
+"js-x-arrows-in-one-direction",
 "js-x-this-et-contexte"
 ],
 "web-x-formulaire": [
@@ -29334,6 +29481,7 @@
 "js-x-install-scripts-blocked-by-default",
 "js-x-npm-scripts-vite",
 "js-x-script-tag",
+"js-x-useful-before-the-script",
 "web-x-asynchrone-async-await"
 ],
 "web-x-selecteur": [
