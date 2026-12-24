@@ -15,6 +15,7 @@ import { openIdbStorage } from "./idb.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
 import { loadDataFiles } from "./datafiles.mjs";
+import { PROJECT_GOALS, filesToWrite, instructionsHtml, writtenAnswer } from "./project-brief.mjs";
 import { PRACTICE_TEMPLATES } from "./content/harbor-pine.mjs";
 import { PROJECT_TEMPLATES } from "./content/projects.mjs";
 import { lessonById } from "../content/index.mjs";
@@ -224,7 +225,7 @@ export function createPythonUI(ctx) {
     if (check) {
       check.disabled = busy || loading || runnerState !== "ready";
       if (busy && operationKind === "check") check.textContent = "Checking…";
-      else if (!check.dataset.keepLabel) check.textContent = "Check my answer";
+      else if (!check.dataset.keepLabel) check.textContent = checkLabel();
     }
     const status = document.getElementById("pyStatus");
     if (status) status.dataset.state = phase;
@@ -261,9 +262,11 @@ export function createPythonUI(ctx) {
       check.classList.toggle("primary", !nextPrimary);
       check.dataset.keepLabel = kind === "pass" ? "1" : "";
       if (kind === "pass") check.textContent = "Check again";
-      else check.textContent = "Check my answer";
+      else check.textContent = checkLabel();
     }
   }
+  // A project is checked by its own tests, an exercise by ours.
+  const checkLabel = () => (document.getElementById("pyCode")?.dataset.project ? "Check my tests" : "Check my answer");
   function resetResult() {
     const el = document.getElementById("pyResult");
     if (el) {
@@ -275,17 +278,17 @@ export function createPythonUI(ctx) {
     const check = document.getElementById("pyCheck");
     if (check) {
       check.classList.add("primary");
-      check.textContent = "Check my answer";
+      check.textContent = checkLabel();
       check.dataset.keepLabel = "";
     }
   }
   function markResultStale() {
     const el = document.getElementById("pyResult");
     if (!el || el.hidden || !el.dataset.result || el.dataset.result === "none" || el.dataset.result === "stale") return;
-    showResult("stale", "Draft changed since the last check", "Run Check my answer again; the previous result no longer applies to the current code. Nothing new was recorded.");
+    showResult("stale", "Draft changed since the last check", `Use “${checkLabel()}” again; the previous result no longer applies to the current code. Nothing new was recorded.`);
     const tests = document.getElementById("pyTests");
     // Only replace real test verdicts; a refusal/not-run notice (li.muted) already says to run again.
-    if (tests && tests.querySelector("li.pass, li.fail")) tests.innerHTML = '<li class="muted">Draft changed since the last check. Check my answer again for this code.</li>';
+    if (tests && tests.querySelector("li.pass, li.fail")) tests.innerHTML = `<li class="muted">Draft changed since the last check. Use “${checkLabel()}” again for this code.</li>`;
   }
 
   // ---------- Operation identity (SNT-WS-002/003) ----------
@@ -1129,8 +1132,8 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
       `<div class="section"><div class="rows">${list.length ? list.map((p) => `<button class="listrow" data-action="py-pjopen-${esc(p.id)}"><span class="grow"><strong>${esc(p.id)}</strong><small>${Object.keys(p.files).length} files · runs ${esc(p.entry)}</small></span><span aria-hidden="true">›</span></button>`).join("") : `<p class="muted">No project yet.</p>`}</div></div>` +
       `<div class="section"><h2>Editor</h2><label class="check"><input type="checkbox" id="pyEditorPref"${editorPref() ? " checked" : ""}> Use CodeMirror in projects (beta): syntax colours, line numbers, search. About 135 kB more, loaded only when this is on.</label><p class="tiny muted" id="pyEditorNote">The simple editor stays available: untick to go back.</p></div>` +
-      `<div class="section"><h2>New project</h2><div class="actions"><label>Name <input id="pyNewName" maxlength="40" autocomplete="off" placeholder="campaign-report"></label><label>Start from <select id="pyNewTemplate">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join("")}</select></label>${btn("Create", "py-pjnew", true)}</div>` +
-      `<h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .html, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label>` +
+      `<div class="section"><h2>New project</h2><div class="actions"><label>Name <input id="pyNewName" maxlength="40" autocomplete="off" placeholder="campaign-report"></label><label>Start from <select id="pyNewTemplate">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join("")}</select></label>${btn("Create", "py-pjnew", true)}</div></div>` +
+      `<div class="section"><h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .html, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label>` +
       `<p class="tiny" id="pyProjectResult" role="status">${esc(pj.message)}</p></div>`;
   }
 
@@ -1153,8 +1156,9 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
  </header>
  ${wsPanesHtml()}
  <section class="ws-brief pybrief" aria-labelledby="pyTitle">
+  ${projectBrief(p)}
   <h2>Files</h2>
-  <div class="rows" role="list">${paths.map((x) => `<div role="listitem" class="between"><button class="linkish${x === pj.path ? " current" : ""}" data-action="py-pjfile-${esc(x)}" aria-current="${x === pj.path}">${esc(x)}</button><span class="tiny muted">${x === p.entry ? "entry point" : esc(p.files[x].type)}</span></div>`).join("")}</div>
+  <div class="rows pyfiles" role="list">${paths.map((x) => `<div role="listitem" class="between"><button class="linkish${x === pj.path ? " current" : ""}" data-action="py-pjfile-${esc(x)}" aria-current="${x === pj.path}">${esc(x)}</button><span class="tiny muted">${x === p.entry ? "entry point" : esc(p.files[x].type)}</span></div>`).join("")}</div>
   <div class="actions"><label class="tiny">New file <input id="pyNewFile" maxlength="120" autocomplete="off" placeholder="cleaner.py, data/x.csv, tests/test_x.py"></label>${btn("Add", "py-pjadd")}</div>
   ${p.deleted?.length ? `<details class="pydocs"><summary>Deleted files (${p.deleted.length})</summary>${p.deleted.map((d, i) => `<p class="between"><span>${esc(d.path)} <span class="tiny muted">${esc(d.at.slice(0, 16).replace("T", " "))}</span></span>${btn("Restore", "py-pjrestore-" + i)}</p>`).join("")}</details>` : ""}
   <details class="pydocs"><summary>History of ${esc(pj.path)}</summary>${history.map((r) => `<p class="between"><span class="tiny">${esc(r.at.slice(0, 16).replace("T", " "))} · ${esc(r.kind)}${r.id === f.head ? " · current" : ""}</span>${r.id === f.head ? "" : btn("Put back", "py-pjrev-" + r.id)}</p>`).join("")}<p class="tiny muted">Putting a version back adds it on top: nothing is erased.</p></details>
@@ -1182,6 +1186,24 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   ${templateReview(p)}
  </section>
 </div>`;
+  }
+
+  // What to do, for a project made from a template.
+  function projectBrief(p) {
+    const t = p.template && TEMPLATES[p.template];
+    if (!t || !PROJECT_GOALS[p.template]) return "";
+    const files = filesToWrite(t, (path) => p.files[path] && headOf(p.files[path]));
+    const answer = writtenAnswer(t);
+    const open = (path, action) => (p.files[path] ? btn("Open " + path, action) : `<span>${esc(path)}</span>`);
+    return `<div class="pytodo" id="pyTodo"><h2>What to do</h2><p>${esc(PROJECT_GOALS[p.template])}</p>
+<ol>
+ <li>Write the missing code:<ul>${files.map((f) => `<li data-todo="${f.state === "written" ? "done" : "open"}">${open(f.path, "py-pjtodo-" + f.path)} <span class="tiny muted">${f.state}</span></li>`).join("")}</ul></li>
+ <li>Use “Check my tests” after each function.</li>
+ <li>When they pass, use Run and read the report in the console.</li>
+ ${answer ? `<li>Write your conclusions:<ul><li>${open(answer, "py-pjtodo-" + answer)}</li></ul></li>` : ""}
+ <li>Compare with the self-assessment, under the console.</li>
+</ol>
+<details class="pydocs" id="pyInstructions"><summary>Full instructions and rules</summary>${instructionsHtml(t.files["README.md"])}</details></div>`;
   }
 
   // Template projects with a review grid (Project 2): self-assessment, then a
@@ -1501,6 +1523,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         return ctx.go("python:projects", "#pyTitle");
       case "pjopen":
         pj.message = "";
+        pyPane = "brief"; // a project opens on what to do
         return ctx.go("python:project:" + arg, "#pyTitle");
       case "pjnew": {
         const name = slug(document.getElementById("pyNewName")?.value ?? "");
@@ -1515,10 +1538,13 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
           return (pj.message = "Not created: " + e.message), ctx.go("python:projects");
         }
         pj.message = "";
+        pyPane = "brief";
         return ctx.go("python:project:" + name, "#pyCode");
       }
       case "pjfile":
+      case "pjtodo":
         saveProjectNow();
+        pyPane = "main"; // on a phone, show the file that was just chosen
         editRevision++;
         Object.assign(pj, { path: arg, confirmDelete: null, message: "" });
         return projectRerender();

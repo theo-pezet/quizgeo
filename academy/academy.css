@@ -3485,3 +3485,60 @@ textarea,
   height: 24px;
   margin: 0;
 }
+/* Python project: what to do first, then its files as rows to touch. */
+.pytodo ol,
+.pytodo ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.pytodo ol > li {
+  margin: 8px 0;
+}
+.pytodo li li {
+  margin: 6px 0;
+}
+.pytodo .btn {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+}
+.pyfiles > div {
+  padding-right: 12px;
+}
+.pyfiles > div + div {
+  border-top: 1px solid var(--line);
+}
+.pyfiles .linkish {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.pyfiles .linkish.current {
+  font-weight: 700;
+}
+#pyNewName,
+#pyNewTemplate,
+#pyNewFile {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+.rows > p {
+  margin: 0;
+  padding: 16px;
+}
