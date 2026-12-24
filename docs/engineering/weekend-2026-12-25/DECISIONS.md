@@ -230,3 +230,14 @@
 
 **Constat.** Dans les Modules 4 à 8, la leçon n'était ouverte que pour l'activité 1. Les autres demandaient une notion nouvelle sans la montrer. Et une seule erreur pouvait être décrite quatre fois, mot pour mot, sous quatre contrôles.
 **Décision.** La leçon est ouverte tant que l'activité n'est pas commencée, puis repliée. Un projet s'ouvre toujours sur la consigne. Un contrôle qui échoue pour la même raison renvoie au premier. Aucun exercice ni correcteur modifié.
+
+## D-040 — En Python, la documentation accompagne la consigne
+
+**Constat.** Un exercice demandait par exemple « whole-number division, remainder », et l'explication était repliée plus bas, après les indices. Un débutant qui n'a pas suivi l'application mobile ne la voyait pas.
+**Décision.** « Documentation (free to use) » passe juste après la consigne. Elle est ouverte tant que l'exercice n'est pas commencé, et fermée pendant une révision. Elle ne compte pas comme une aide, comme avant : les preuves ne changent pas.
+
+## D-041 — La CI n'installe que les navigateurs utiles
+
+**Constat.** Deux fois dans la soirée, un lot a été annulé : l'installation des trois navigateurs a duré jusqu'à 12 min 30 sur les 15 du lot. Sur PR 84, les 41 tests Python étaient finis et réussis quand GitHub a coupé.
+**Décision.** Chaque lot installe Chromium, dont certains tests ont toujours besoin, et ses propres moteurs. Les tests gardent leur limite de 15 minutes, comptée à part ; le lot entier peut durer 30 minutes.
+**Protections.** Mêmes tests, mêmes moteurs, même verdict final. Un lot annulé reste un échec. Le nombre de tests réussis et sautés est comparé à celui d'avant.

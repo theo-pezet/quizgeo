@@ -360,6 +360,8 @@ export function createPythonUI(ctx) {
   function exercisePage(ex) {
     const s = st();
     const v = (view[ex.id] ??= { hints: s.helpOf(ex.id).filter((h) => h.type.startsWith("hint")).length, solution: s.helpOf(ex.id).some((h) => h.type === "solution"), confirmReset: false });
+    // The words a new exercise needs are shown with its task, until work starts.
+    v.docs ??= s.code(ex.id) === undefined && status(s, ex.id).level === "new";
     const m = moduleOf(ex.id);
     const list = m.exercises;
     const i = list.findIndex((e) => e.id === ex.id);
@@ -387,10 +389,10 @@ export function createPythonUI(ctx) {
   ${ex.files || ex.dataFiles ? `<h2>Files</h2><ul>${Object.keys({ ...(ex.files ?? {}), ...(ex.dataFiles ?? {}) }).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>` : ""}
   ${ex.mobile.length ? `<p class="tiny muted">Seen on mobile: ${ex.mobile.map((u) => `<span class="tag">${esc(MOBILE_TITLES[u] ?? u)}</span>`).join(" ")}</p>` : `<p class="tiny muted">Not on mobile: an Academy extension.</p>`}
   ${ex.summit?.length ? `<p class="tiny muted">In the Finance Lab: ${ex.summit.map((l) => `<span class="tag">${esc(lessonById[l]?.title ?? l)}</span>`).join(" ")}</p>` : ""}
+  <details class="pydocs" id="pyDocs"${v.docs && !reviewing[ex.id] ? " open" : ""}><summary>Documentation (free to use)</summary>${ex.docs.map(([t, d]) => `<p><strong>${esc(t)}</strong> — ${esc(d)}</p>`).join("")}</details>
   <h2>Help</h2>
   <ol class="pyhints">${ex.hints.slice(0, v.hints).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
   ${v.hints < 3 ? btn(["I need a hint", "Another hint", "Last hint"][v.hints], "py-hint-" + ex.id) : ""}
-  <details class="pydocs"><summary>Documentation (free to use)</summary>${ex.docs.map(([t, d]) => `<p><strong>${esc(t)}</strong> — ${esc(d)}</p>`).join("")}</details>
   <details class="pydocs"><summary>See the tests</summary><p class="tiny muted">Tests marked “new data” draw different values at every test run.</p><pre class="pycode">${esc(ex.tests)}</pre></details>
   <div class="pysolution">${v.solution ? `<h2>Solution</h2><pre class="pycode">${esc(ex.solution)}</pre><p class="tiny muted">${esc(ex.takeaway)}</p>` : btn("Show the solution", "py-solution-" + ex.id)}</div>
  </section>

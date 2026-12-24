@@ -83,3 +83,26 @@ def test_small_screen_details(jspage):  # noqa: F811
         assert chip[0] <= chip[1] + 1 and chip[2] <= width, chip
         assert p.evaluate("document.documentElement.scrollWidth") <= width
     assert p.errors == []
+
+
+def test_a_new_python_exercise_shows_the_words_it_needs(jspage):  # noqa: F811
+    p = jspage
+    docs = lambda: p.get_attribute("#pyDocs", "open") is not None  # noqa: E731
+
+    def visit():
+        act(p, "lab")
+        p.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+        act(p, "py-open-py0.pacing")
+        p.wait_for_selector("#pyCode")
+
+    visit()
+    assert docs() and "remainder" in p.inner_text("#pyDocs")
+    # Before the hints, and free: nothing is recorded as help.
+    assert p.locator("#pyDocs").bounding_box()["y"] < p.locator("[data-action='py-hint-py0.pacing']").bounding_box()["y"]
+    p.fill("#pyCode", "print('started')")
+    p.wait_for_function("() => document.querySelector('#pySaved').textContent.includes('Saved')")
+    p.reload()
+    p.wait_for_selector("#nav button")
+    visit()
+    assert not docs(), "work already started opens on the task alone"
+    assert p.errors == []
