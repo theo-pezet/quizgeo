@@ -141,3 +141,11 @@
 **Contrainte respectée.** Les exercices publiés, leurs contrôles et leurs versions ne changent pas : la leçon est à côté, pas dedans. Un test vérifie qu'aucun exemple ne résout l'exercice.
 **À auditer.** Une réussite obtenue avant et après l'arrivée des leçons a la même valeur dans le Passeport. Les leçons sont une lecture, pas un indice.
 **Reste.** Quelques phrases techniques sont exigées par des tests publiés (« deterministic checks passed », « global version 2 backup »). Je les ai gardées, en petit ou en bas de page.
+
+## D-025 — Une erreur JavaScript dit quoi faire
+
+**Constat.** Une faute de frappe (`mesage`) affichait « outside the allowed synchronous subset globals ». Un débutant ne peut rien en faire.
+**Décision.** ATLAS ajoute une phrase de conseil en tête : nom proche (« Did you mean message? »), guillemets courbes, élément absent de la page, parenthèse ouverte, etc. Le message du moteur reste visible en petit. Quand la cause n'est pas claire, rien n'est ajouté.
+**Sécurité.** Le conseil est calculé dans Academy à partir du code et du message ; le Runner ne change pas. Il ne lit jamais la solution et ne compte pas comme un indice.
+**Vérification.** 28 erreurs courantes passent dans le vrai moteur : si ses messages changent, le test le signale.
+**À auditer.** Dans les exercices de réparation, le conseil peut aider à trouver un nom mal écrit. C'est ce que fait un vrai éditeur de code.

@@ -77,3 +77,26 @@ def test_phone_layout(js_browser, js_origins, width):  # noqa: F811
         assert p.errors == []
     finally:
         context.close()
+
+
+def test_an_error_says_what_to_do(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "server-states")
+    error = p.locator("#formsError")
+    # A name misspelled, a curly quote from a chat, and a name of the shop's code.
+    for code, advice in [
+        ('const message = document.querySelector("#status");\nmesage.textContent = "a";', "Did you mean message?"),
+        ("const a = “hello”;", "straight ones"),
+        ('askServr("/products", function () {});', "Did you mean askServer?"),
+        ('document.querySelector("#stauts").textContent = "a";', "no such element"),
+    ]:
+        write(p, code)
+        p.click("#formsRun")
+        error.filter(has_text=advice).wait_for()
+    # The engine's own words stay visible, and the line can be opened.
+    assert "null" in p.inner_text("#formsError .error-raw")
+    p.locator("#formsError button", has_text="Go to line 1").click()
+    # Same advice when the failure appears during the tests.
+    p.click("#formsTest")
+    p.locator("#formsResults .forms-why", has_text="no such element").first.wait_for()
+    assert p.errors == []

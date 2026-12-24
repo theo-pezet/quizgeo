@@ -52,3 +52,4 @@
 - Modules 0 et 1 : page d'exercice simplifiée ; leçon ajoutée aux 6 activités et au projet du Module 0, qui n'en avaient pas (D-024). 30 tests ATLAS historiques inchangés et verts dans Chromium.
 - PR 73 : contrôle « package » rouge attendu. La PR a été ouverte avant la fusion de QA11, donc le garde-fou a refusé un produit plus récent que la version figée.
 - Accueil ATLAS : textes techniques remplacés (sauvegarde, contrôles, feuille de route) et liste des codes de compétences retirée, déjà lisible dans le Passeport. Sur le site hébergé, l'ancien espace JavaScript devient « JavaScript workbench ».
+- Erreurs JavaScript expliquées en une phrase dans ATLAS, Modules 2 à 7 (D-025).

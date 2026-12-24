@@ -3597,3 +3597,9 @@ textarea,
   font: 600 18px var(--font-mono);
   cursor: pointer;
 }
+
+.error-raw {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}

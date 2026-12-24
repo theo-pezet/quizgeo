@@ -5,6 +5,7 @@
 // presents one exercise at a time, in the learner's words.
 import { createAtlasJsClient, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import { friendlyJsError } from "./js-diagnostics.mjs";
+import { errorHtml, jsHelp } from "./js-help.mjs";
 import { buildAtlasJsDocument } from "./js-document.mjs";
 import {
   ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS as HELP, ATLAS_JS_MODULE2_WORK_ITEMS, createAtlasJsCurriculumSkippedResult, evaluateAtlasJsCurriculumScenario,
@@ -100,14 +101,14 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     return mine;
   }
   const lostAnswer = () => stopWith("The JavaScript engine did not answer correctly and was restarted. Nothing was recorded. Try again.");
-  function showFailure(result) {
+  function showFailure(result, code) {
     view.run = null;
     if (result.status === "stopped") return stopWith("Stopped.");
     if (result.status === "out_of_scope") {
-      view.error = { name: result.validation.code === "syntax-error" ? "Syntax error" : "Not supported here", message: result.validation.message, line: result.validation.line };
+      view.error = { name: result.validation.code === "syntax-error" ? "Syntax error" : "Not supported here", message: result.validation.message, line: result.validation.line, help: jsHelp(code, result.validation) };
       return stopWith("Your code was not run.");
     }
-    view.error = { name: result.error?.name ?? "Error", message: RUN_FAILURES[result.status] ?? friendlyJsError(result.error), line: result.error?.line };
+    view.error = { name: result.error?.name ?? "Error", message: RUN_FAILURES[result.status] ?? friendlyJsError(result.error), line: result.error?.line, help: jsHelp(code, result.error ?? {}) };
     return stopWith("Your code stopped on an error.");
   }
 
@@ -123,13 +124,14 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     if (answer.type !== "result") return lostAnswer();
     const { result } = answer;
     view.console = result.console;
-    if (result.status !== "ok") { preview?.show(ATLAS_JS_DOM_DOCUMENT); return showFailure(result); }
+    if (result.status !== "ok") { preview?.show(ATLAS_JS_DOM_DOCUMENT); return showFailure(result, code); }
     if (scenario) {
       const { type, value } = result.observation;
       view.output = { call: callText(scenario), returned: type === "string" ? JSON.stringify(value) : type === "null" || type === "undefined" ? type : String(value), expected: JSON.stringify(scenario.expectedValue) };
       return stopWith("Your function ran with this example.");
     }
     view.run = result.id;
+    view.ranCode = code;
     showPage(result);
     stopWith("Your code is running. Use the buttons of the page.");
   }
@@ -145,7 +147,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     if (mine !== ticket) return;
     if (answer.type !== "result") { view.run = null; return lostAnswer(); }
     view.console = [...view.console, ...answer.result.console].slice(-100);
-    if (answer.result.status !== "ok") return showFailure(answer.result);
+    if (answer.result.status !== "ok") return showFailure(answer.result, view.ranCode);
     showPage(answer.result);
     stopWith(view.message);
   }
@@ -173,7 +175,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
       if (graded.status === "not-evaluated") {
         // Nothing to grade: say why, and keep the history to real test runs.
         if (answer.result.status === "ok") return lostAnswer();
-        showFailure(answer.result);
+        showFailure(answer.result, code);
         return stopWith(answer.result.status === "stopped" ? "Tests stopped. Nothing was recorded." : "Tests stopped: your code could not be tested. Nothing was recorded.");
       }
       results.push(graded);
@@ -219,7 +221,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
   function outputHtml() {
     const { error, output } = view;
     const entries = view.console.map((entry) => `<li>${esc(entry.args.map(consoleValue).join(" "))}</li>`).join("");
-    return `${error ? `<p class="notice" id="lessonError" role="alert"><strong>${esc(error.name)}:</strong> ${esc(error.message)}${lineButton(error.line)}</p>` : ""}${output ? `<div class="forms-why lesson-output" id="lessonOutput"><p><code>${esc(output.call)}</code></p><dl><dt>Expected</dt><dd>${esc(output.expected)}</dd><dt>Returned</dt><dd>${esc(output.returned)}</dd></dl></div>` : ""}${entries ? `<h3>Console</h3><ol class="forms-console" id="lessonConsole">${entries}</ol>` : ""}`;
+    return `${error ? `<p class="notice" id="lessonError" role="alert">${errorHtml(esc, error)}${lineButton(error.line)}</p>` : ""}${output ? `<div class="forms-why lesson-output" id="lessonOutput"><p><code>${esc(output.call)}</code></p><dl><dt>Expected</dt><dd>${esc(output.expected)}</dd><dt>Returned</dt><dd>${esc(output.returned)}</dd></dl></div>` : ""}${entries ? `<h3>Console</h3><ol class="forms-console" id="lessonConsole">${entries}</ol>` : ""}`;
   }
 
   function whyHtml(result, plan) {

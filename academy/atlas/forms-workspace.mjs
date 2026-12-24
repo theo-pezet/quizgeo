@@ -10,6 +10,7 @@ import {
 import { formsEvidence, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
+import { errorHtml, jsHelp, namesIn } from "./js-help.mjs";
 
 const PAGE = "atlas:forms:";
 const DRAFT_KEY = "skilltrail.atlas.forms.drafts";
@@ -166,9 +167,12 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       failed(result);
     }
   }
+  // One sentence on what to do, when the cause is clear and in the learner's code.
+  const helpFor = (code, problem) => (problem?.line && problem.line <= code.split("\n").length ? jsHelp(code, problem, namesIn(item().harness?.(item().given) ?? "").filter((name) => !name.startsWith("shop"))) : "");
   function failed(result) {
     view.run = null;
     view.error = result.status === "out_of_scope" ? scopeMessage(result.validation) : result.status === "stopped" ? null : { ...result.error, line: ownLine(result.error.line), message: RUN_FAILURES[result.status] ?? result.error.message };
+    if (view.error) view.error.help = helpFor(view.busy === "test" ? codeOf(view.id) : (view.ranCode ?? codeOf(view.id)), result.status === "out_of_scope" ? result.validation : result.error);
     stopWith(result.status === "stopped" ? "Stopped." : result.status === "out_of_scope" ? "Your code was not run." : "Your code stopped on an error. The page no longer reacts.");
   }
 
@@ -274,7 +278,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 
   function outputHtml() {
     const entries = view.console.map((entry) => `<li>${esc(entry.args.map(consoleValue).join(" "))}</li>`).join("");
-    const error = view.error ? `<p class="notice" id="formsError" role="alert"><strong>${esc(view.error.name)}:</strong> ${esc(view.error.message)}${lineButton(view.error.line)}</p>` : "";
+    const error = view.error ? `<p class="notice" id="formsError" role="alert">${errorHtml(esc, view.error)}${lineButton(view.error.line)}</p>` : "";
     return `${error}${entries ? `<h3>Console</h3><ol class="forms-console" id="formsConsole">${entries}</ol>` : ""}`;
   }
 
@@ -285,7 +289,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const rows = grade.checks.map((check) => {
       const bad = grade.results.find((r) => r.check === check.id && !r.passed);
       let why = "";
-      if (bad?.failure) why = `<p>${esc(RUN_FAILURES[bad.failure.status] ?? `${bad.failure.name}: ${bad.failure.message}`)}${lineButton(bad.failure.line)}</p>`;
+      if (bad?.failure) why = `<p>${RUN_FAILURES[bad.failure.status] ? esc(RUN_FAILURES[bad.failure.status]) : errorHtml(esc, { ...bad.failure, help: helpFor(view.resultCode, bad.failure) })}${lineButton(bad.failure.line)}</p>`;
       else if (bad) why = `<p>${esc(bad.where)}:</p><dl><dt>Expected</dt><dd>${esc(bad.expected)}</dd><dt>Your page</dt><dd>${esc(bad.actual)}</dd></dl>`;
       return `<li data-check="${esc(check.id)}" data-passed="${check.passed}"><strong><span aria-hidden="true">${check.passed ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${check.passed ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
