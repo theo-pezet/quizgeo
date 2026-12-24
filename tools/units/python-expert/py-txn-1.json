@@ -1,0 +1,1106 @@
+{
+ "unit": {
+  "id": "py-txn-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "Databases and transactions",
+  "description": "Expert level: lost updates, isolation, locks, constraints, outbox, pools, indexes, pagination and migrations without interruption"
+ },
+ "cards": [
+  {
+   "slug": "transaction-boundary",
+   "level": "avance",
+   "term": "Extent of a transaction",
+   "definition": "Put together what must succeed or fail together, and nothing else. Too small: the money leaves one account without reaching the other. Too large: it keeps locks and blocks everyone. The right extent follows a rule of the business, not a function.",
+   "example": "Create the order and its lines: one transaction. Send the email: outside.",
+   "alts": [
+    "Deciding which writes form an inseparable whole."
+   ]
+  },
+  {
+   "slug": "lost-update",
+   "level": "avance",
+   "term": "Lost update",
+   "definition": "Two people read the same value, each calculates, each writes: the second erases the first. A transaction alone does not always prevent it: at the usual level of PostgreSQL, reading then writing a value calculated in Python remains dangerous.",
+   "example": "Stock 10. Two sales read 10, both write 9.",
+   "alts": [
+    "One write silently erased by another that was based on the same old reading."
+   ]
+  },
+  {
+   "slug": "calculate-in-the-update",
+   "level": "avance",
+   "term": "Let the database calculate",
+   "definition": "The simplest protection: a single UPDATE that calculates from the present value, with its condition. The database makes simultaneous writers pass one after the other on this row. The number of rows modified tells whether it worked.",
+   "example": "UPDATE stock SET n = n - 1 WHERE id = 7 AND n > 0",
+   "alts": [
+    "Reading, checking and writing in one single statement rather than in the program."
+   ]
+  },
+  {
+   "slug": "version-number",
+   "level": "avance",
+   "term": "Version number",
+   "definition": "The row carries a number. On writing, we require that it has not changed since the reading, and we increase it. If no row is modified, someone passed before: read again, or show both versions. Without a lock, so suitable for a form left open for an hour.",
+   "example": "UPDATE page SET body = ?, v = 6 WHERE id = 3 AND v = 5",
+   "alts": [
+    "Detecting at write time that the data changed since it was read, without having locked it."
+   ]
+  },
+  {
+   "slug": "select-for-update",
+   "level": "avance",
+   "term": "SELECT FOR UPDATE",
+   "definition": "Reads rows and reserves them until the end of the transaction: the others who want to modify or reserve them wait. Useful when the calculation cannot be written in one UPDATE. Keep it short. SKIP LOCKED makes it possible to pass over the rows already taken.",
+   "example": "Ten workers each take a different task: FOR UPDATE SKIP LOCKED LIMIT 1",
+   "alts": [
+    "Locking the rows one is about to change, at the moment of reading them."
+   ]
+  },
+  {
+   "slug": "isolation-levels",
+   "level": "avance",
+   "term": "Isolation levels",
+   "definition": "What a transaction sees of the others. In PostgreSQL, Read Committed by default: each query sees what is confirmed at its start. Repeatable Read: the same image for the whole transaction. Serializable: as if they had passed one after the other. The stricter it is, the more refusals to handle.",
+   "example": "Two identical SELECT statements in one transaction can differ in Read Committed.",
+   "alts": [
+    "Settings that define how far simultaneous transactions can influence one another."
+   ]
+  },
+  {
+   "slug": "write-skew",
+   "level": "avance",
+   "term": "Rule broken by two",
+   "definition": "Two transactions read the same rows, each modifies a different one, and each respects the rule by itself. Together they break it. A lock on the modified row does not see it. You need Serializable, or a lock on something common.",
+   "example": "At least one doctor on call: two leave at the same time, each having seen the other.",
+   "alts": [
+    "An anomaly where separate writes, valid one by one, jointly violate a shared rule."
+   ]
+  },
+  {
+   "slug": "retry-the-transaction",
+   "level": "avance",
+   "term": "Retry the transaction",
+   "definition": "At strict levels, or in a mutual block, the database can cancel your transaction: this is normal, not a bug. Run it all again, readings included, a limited number of times. So nothing irreversible must happen inside.",
+   "example": "PostgreSQL code 40001: could not serialize access. Start again.",
+   "alts": [
+    "Planning to replay an entire unit of work that the database had to cancel."
+   ]
+  },
+  {
+   "slug": "mutual-block",
+   "level": "avance",
+   "term": "Mutual block in the database",
+   "definition": "A holds row 1 and wants 2, B holds 2 and wants 1. The database notices it, and cancels one of the two. To avoid it, always modify the rows in the same order, sorted by identifier for example, and keep transactions short.",
+   "example": "Two imports update the same products, one from A to Z, the other from Z to A.",
+   "alts": [
+    "Two transactions waiting for each other, one of which the server sacrifices."
+   ]
+  },
+  {
+   "slug": "constraint-as-guard",
+   "level": "avance",
+   "term": "The constraint as a guard",
+   "definition": "Checking in Python that an email is free, then inserting it, leaves a gap between the two. A UNIQUE constraint does not. The program tries, and translates the refusal into a clear message. CHECK, FOREIGN KEY and NOT NULL also protect against scripts and mistakes.",
+   "example": "UNIQUE (email), then handle the error \"already used\".",
+   "alts": [
+    "Having the database itself refuse invalid rows, whoever writes them."
+   ]
+  },
+  {
+   "slug": "no-call-inside",
+   "level": "avance",
+   "term": "No external call inside",
+   "definition": "A payment or an email in the middle of a transaction creates two problems: the locks last as long as the network, and a cancellation does not take the email back. Do it before or after, and record the intermediate state.",
+   "example": "ROLLBACK erases the order. The customer already has the email \"Thank you\".",
+   "alts": [
+    "Keeping slow or irreversible actions out of an open transaction."
+   ]
+  },
+  {
+   "slug": "outbox",
+   "level": "avance",
+   "term": "Outbox",
+   "definition": "How do you record an order and warn another service, without losing one of the two? Write the message in a table, in the same transaction. A separate program sends it afterwards, and marks it. It can be sent twice: the receiver must accept duplicates.",
+   "example": "Tables orders and outbox, a single COMMIT. The sender passes every second.",
+   "alts": [
+    "Storing messages with the business data, and sending them later from there."
+   ]
+  },
+  {
+   "slug": "connection-pool",
+   "level": "avance",
+   "term": "Connection pool",
+   "definition": "Opening a connection is slow, and each one costs memory to the server. A pool keeps a few, and lends them. Too large, it crushes the database: total = machines × processes × size of the pool. Often, a small number goes faster than a large one.",
+   "example": "6 machines × 4 processes × 10 = 240 connections. The server accepts 100.",
+   "alts": [
+    "Sharing a limited set of open database connections between requests."
+   ]
+  },
+  {
+   "slug": "transaction-left-open",
+   "level": "avance",
+   "term": "Transaction left open",
+   "definition": "A transaction that lasts keeps its locks and, in PostgreSQL, prevents the cleaning of the old versions of rows: the tables swell. Often a program that waits for the user, or forgets COMMIT. Set a time limit on the server.",
+   "example": "State \"idle in transaction\" for 3 hours, because of a debugging session left open.",
+   "alts": [
+    "A unit of work that stays unfinished and harms everyone else."
+   ]
+  },
+  {
+   "slug": "order-of-an-index",
+   "level": "avance",
+   "term": "Order of columns in an index",
+   "definition": "An index on (customer, date) is like a directory sorted by customer, then by date. Excellent for one customer, or one customer and a period. Much less for a date alone. Put first the columns compared with =, then the one used for a range or a sort.",
+   "example": "(customer_id, created_at) serves \"the last 10 orders of customer 7\".",
+   "alts": [
+    "Arranging the columns of a composite index according to the queries it must serve."
+   ]
+  },
+  {
+   "slug": "cost-of-an-index",
+   "level": "avance",
+   "term": "Cost of an index",
+   "definition": "Each index must be updated at each insertion, and takes up disk and memory. Ten indexes: ten more writes per row. Keep those that real queries use, and delete duplicates: (a, b) often makes (a) useless.",
+   "example": "Import of 1 million rows: 1 min without an index, 9 min with eight. To be measured.",
+   "alts": [
+    "What an index makes you pay on each write in exchange for faster reads."
+   ]
+  },
+  {
+   "slug": "keyset-pagination",
+   "level": "avance",
+   "term": "Pagination by the last row",
+   "definition": "OFFSET 100000 makes the database read 100,000 rows and throw them away, and shifts everything if a row arrives in the meantime. Rather ask for what follows the last row seen. It requires an index, and a unique order.",
+   "example": "WHERE (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT 20",
+   "alts": [
+    "Fetching the next page from the last item already displayed rather than by a number of rows to skip."
+   ]
+  },
+  {
+   "slug": "expand-then-contract",
+   "level": "avance",
+   "term": "Expand, then contract",
+   "definition": "To rename a column without stopping: add the new one, write in both, copy the old rows, read the new one, then delete the old one. During deployment, old and new code run together: each step must suit both.",
+   "example": "5 small releases rather than one interruption at night.",
+   "alts": [
+    "Changing the structure in compatible stages while the program keeps running."
+   ]
+  },
+  {
+   "slug": "index-without-blocking",
+   "level": "avance",
+   "term": "Create an index without blocking",
+   "definition": "In PostgreSQL, CREATE INDEX blocks writes on the table until it ends. CREATE INDEX CONCURRENTLY does not, but is slower, cannot run in a transaction, and leaves an invalid index if it fails: check, and delete it.",
+   "example": "80 million rows: 12 minutes without any order, or 30 minutes without anyone noticing.",
+   "alts": [
+    "Adding an access structure on a large table that is in use."
+   ]
+  },
+  {
+   "slug": "sqlite-or-server",
+   "level": "avance",
+   "term": "SQLite or a server?",
+   "definition": "SQLite is a file, without a server: perfect for an application, a tool, a small site on one machine. A single writer at a time. As soon as several machines write, or many people at once, take a server such as PostgreSQL. Foreign keys must be switched on for each connection.",
+   "example": "PRAGMA foreign_keys = ON; otherwise the constraint is ignored.",
+   "alts": [
+    "Choosing between an embedded database in a file and a separate database server."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Two sales read, then write. What stock remains?",
+   "choices": [
+    "9",
+    "8",
+    "10",
+    "7"
+   ],
+   "explain": "Both read 10 and wrote 9. One of the two sales is lost, without any error. In reality, a and b are two people at the same moment.",
+   "code": {
+    "lang": "python",
+    "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE s (n INTEGER)\")\nsql(\"INSERT INTO s VALUES (10)\")\n\ndef read():\n    cur = sql(\"SELECT n FROM s\")\n    return cur.fetchone()[0]\n\na = read()\nb = read()\nsql(\"UPDATE s SET n = ?\", (a - 1,))\nsql(\"UPDATE s SET n = ?\", (b - 1,))\nprint(read())"
+   },
+   "output": "9",
+   "variants": [
+    {
+     "prompt": "The calculation is now done by the database. What stock remains?",
+     "choices": [
+      "8",
+      "9",
+      "10",
+      "7"
+     ],
+     "explain": "Each UPDATE starts from the present value. Even simultaneous, they pass one after the other on this row.",
+     "code": {
+      "lang": "python",
+      "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE s (n INTEGER)\")\nsql(\"INSERT INTO s VALUES (10)\")\n\ndef read():\n    cur = sql(\"SELECT n FROM s\")\n    return cur.fetchone()[0]\n\ntake = \"UPDATE s SET n = n - 1\"\nsql(take)\nsql(take)\nprint(read())"
+     },
+     "output": "8"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Ana and Bo both opened version 5. Bo saves after her. What is displayed?",
+   "choices": [
+    "0",
+    "1",
+    "5",
+    "6"
+   ],
+   "explain": "The version is now 6: no row matches. Nothing is erased, provided that the program looks at this 0 and warns Bo.",
+   "code": {
+    "lang": "python",
+    "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE p (txt TEXT, v INT)\")\nsql(\"INSERT INTO p VALUES ('old', 5)\")\n\nsave = \"\"\"UPDATE p\n          SET txt = ?, v = v + 1\n          WHERE v = ?\"\"\"\nsql(save, (\"Ana\", 5))\ndone = sql(save, (\"Bo\", 5))\nprint(done.rowcount)"
+   },
+   "output": "0",
+   "variants": [
+    {
+     "prompt": "Bo has read the page again, and it now has version 6. What is displayed?",
+     "choices": [
+      "1",
+      "0",
+      "6",
+      "7"
+     ],
+     "explain": "His writing starts from the latest version: it is accepted, and the page becomes version 7. He has seen Ana’s text before replacing it.",
+     "code": {
+      "lang": "python",
+      "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE p (txt TEXT, v INT)\")\nsql(\"INSERT INTO p VALUES ('old', 5)\")\n\nsave = \"\"\"UPDATE p\n          SET txt = ?, v = v + 1\n          WHERE v = ?\"\"\"\nsql(save, (\"Ana\", 5))\ndone = sql(save, (\"Bo\", 6))\nprint(done.rowcount)"
+     },
+     "output": "1"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Customer 99 does not exist. What does this program display?",
+   "choices": [
+    "accepted",
+    "refused",
+    "None",
+    "99"
+   ],
+   "explain": "SQLite does not check foreign keys by default. The constraint is written, and has no effect.",
+   "code": {
+    "lang": "python",
+    "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE c (id INT UNIQUE)\")\nsql(\"\"\"CREATE TABLE o (\n    cid INT REFERENCES c(id))\"\"\")\ntry:\n    sql(\"INSERT INTO o VALUES (99)\")\n    print(\"accepted\")\nexcept sqlite3.IntegrityError:\n    print(\"refused\")"
+   },
+   "output": "accepted",
+   "variants": [
+    {
+     "prompt": "One line has been added. What does it display now?",
+     "choices": [
+      "refused",
+      "accepted",
+      "None",
+      "99"
+     ],
+     "explain": "The check must be switched on for each connection. A script that forgets it can therefore still write anything.",
+     "code": {
+      "lang": "python",
+      "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"PRAGMA foreign_keys = ON\")\nsql(\"CREATE TABLE c (id INT UNIQUE)\")\nsql(\"\"\"CREATE TABLE o (\n    cid INT REFERENCES c(id))\"\"\")\ntry:\n    sql(\"INSERT INTO o VALUES (99)\")\n    print(\"accepted\")\nexcept sqlite3.IntegrityError:\n    print(\"refused\")"
+     },
+     "output": "refused"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The program fails in the middle of the block. What balance remains?",
+   "choices": [
+    "100",
+    "70",
+    "30",
+    "None"
+   ],
+   "explain": "with db confirms if all goes well, and cancels in case of an error. The withdrawal without a deposit never existed.",
+   "code": {
+    "lang": "python",
+    "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE a (eur INT)\")\nsql(\"INSERT INTO a VALUES (100)\")\ndb.commit()\n\ntry:\n    with db:\n        sql(\"UPDATE a SET eur = 70\")\n        raise ValueError\nexcept ValueError:\n    pass\ncur = sql(\"SELECT eur FROM a\")\nprint(cur.fetchone()[0])"
+   },
+   "output": "100",
+   "variants": [
+    {
+     "prompt": "Here, an email leaves inside the block. What is displayed?",
+     "choices": [
+      "100 1",
+      "70 1",
+      "100 0",
+      "70 0"
+     ],
+     "explain": "The database went back, the email did not. The customer reads \"You paid 30\", and has paid nothing.",
+     "code": {
+      "lang": "python",
+      "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE a (eur INT)\")\nsql(\"INSERT INTO a VALUES (100)\")\ndb.commit()\n\nsent = []\ntry:\n    with db:\n        sql(\"UPDATE a SET eur = 70\")\n        sent.append(\"You paid 30\")\n        raise ValueError\nexcept ValueError:\n    pass\ncur = sql(\"SELECT eur FROM a\")\nprint(cur.fetchone()[0], len(sent))"
+     },
+     "output": "100 1"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does the last query display?",
+   "choices": [
+    "2",
+    "3",
+    "1",
+    "0"
+   ],
+   "explain": "The third one is ignored, without an error. Practical for data received twice. To warn the user, on the contrary, let the error come, or look at rowcount.",
+   "code": {
+    "lang": "python",
+    "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE u (m TEXT UNIQUE)\")\nadd = \"\"\"INSERT INTO u VALUES (?)\n         ON CONFLICT DO NOTHING\"\"\"\nfor m in [\"a@x\", \"b@x\", \"a@x\"]:\n    sql(add, (m,))\nn = sql(\"SELECT count(*) FROM u\")\nprint(n.fetchone()[0])"
+   },
+   "output": "2",
+   "variants": [
+    {
+     "prompt": "Without a unique constraint, how many rows are there?",
+     "choices": [
+      "2",
+      "1",
+      "0",
+      "3"
+     ],
+     "explain": "Two registrations check at the same moment, and both see a free email. Only a constraint in the database closes this gap.",
+     "code": {
+      "lang": "python",
+      "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE u (m TEXT)\")\n\ndef free(m):\n    q = \"SELECT 1 FROM u WHERE m = ?\"\n    row = sql(q, (m,)).fetchone()\n    return row is None\n\nok1, ok2 = free(\"a@x\"), free(\"a@x\")\nadd = \"INSERT INTO u VALUES ('a@x')\"\nif ok1: sql(add)\nif ok2: sql(add)\nn = sql(\"SELECT count(*) FROM u\")\nprint(n.fetchone()[0])"
+     },
+     "output": "2"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is the danger of this code?",
+   "choices": [
+    "Locks for 20 s, and a payment that stays",
+    "An order without a total at the beginning",
+    "A payment which is faster than the order",
+    "A transaction that contains three functions"
+   ],
+   "explain": "If mark_paid() fails, the order disappears, not the payment. Record \"awaiting payment\", confirm, pay outside, then record the result.",
+   "code": {
+    "lang": "python",
+    "src": "with db.transaction():\n    order = create_order(cart)\n    card.charge(order.sum)  # 1 to 20 s\n    order.mark_paid()"
+   },
+   "variants": [
+    {
+     "prompt": "This version replaces it. What happens if the program stops between the two blocks?",
+     "choices": [
+      "The order stays pending: it can be resumed",
+      "The order disappears, and the payment remains",
+      "The payment is cancelled by the database",
+      "The second block runs at the next order"
+     ],
+     "explain": "A regular task looks at the old pending ones, and asks the payment service with the same key. The state is known, so it can be repaired.",
+     "code": {
+      "lang": "python",
+      "src": "with db.transaction():\n    order = create(cart, \"pending\")\nr = card.charge(order.sum, order.id)\nwith db.transaction():\n    order.finish(r)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two doctors press \"leave\" at the same time. What can happen, in Read Committed?",
+   "choices": [
+    "Nobody is on call any longer",
+    "Only one of them can leave",
+    "The two requests are refused",
+    "A doctor is on call twice"
+   ],
+   "explain": "Each sees 2, each modifies only their own row. No write is lost, and yet the rule is broken.",
+   "code": {
+    "lang": "python",
+    "src": "with db.transaction():\n    if count_on_call() >= 2:\n        set_off_call(me)"
+   },
+   "variants": [
+    {
+     "prompt": "Which change protects the rule \"at least one on call\"?",
+     "choices": [
+      "Serializable, with a retry if refused",
+      "A second identical check, just after the first",
+      "A version number on the row of each doctor",
+      "A longer transaction, with a pause at the end"
+     ],
+     "explain": "The database then detects that these two could not have followed one another, and cancels one. The version number of each row sees nothing, since they modify different rows. Another way: lock the row of the day.",
+     "code": {
+      "lang": "python",
+      "src": "with db.transaction():\n    if count_on_call() >= 2:\n        set_off_call(me)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "PostgreSQL answers \"could not serialize access\" (40001). What do you do?",
+   "choices": [
+    "Run the whole transaction again",
+    "Run only the last query again",
+    "Switch the database off and on",
+    "Show the error to the user"
+   ],
+   "explain": "The readings are out of date, so everything must be started again, with a limit on the number of attempts. It is an expected answer at this level.",
+   "variants": [
+    {
+     "prompt": "Two imports regularly block each other, and PostgreSQL cancels one of them. How do you avoid it?",
+     "choices": [
+      "Update the rows in the same sorted order",
+      "Give each import a transaction twice as long",
+      "Remove the primary key of the products table",
+      "Launch a third import, to separate the others"
+     ],
+     "explain": "With the same order, one waits for the other, and there is no circle. Smaller batches also shorten the waiting time."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "6 machines, 4 processes on each, a pool of 10 connections per process. The database accepts 100. What happens at peak times?",
+   "choices": [
+    "Up to 240 requested: some are refused",
+    "40 are requested, so there is room left",
+    "60 are requested, so there is room left",
+    "10 are requested: the pool is shared"
+   ],
+   "explain": "6 × 4 × 10 = 240. A pool belongs to one process. With 4 per process, the maximum would be 96: too close to 100, since others also connect.",
+   "variants": [
+    {
+     "prompt": "Requests wait for a connection. The database is already at 100% of its processor. Do you enlarge the pool?",
+     "choices": [
+      "No: more work at once would slow it down",
+      "Yes: each request must have its connection",
+      "Yes, up to the maximum that is accepted",
+      "No: the pool must be removed completely"
+     ],
+     "explain": "The queue only changes place. Look for the queries that use the processor, or for transactions that are too long."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An index exists on (customer_id, created_at). Which query benefits from it the most?",
+   "choices": [
+    "Orders of customer 7, since March",
+    "All orders since March, all customers",
+    "Orders whose amount is above €100",
+    "Orders sorted by the name of the city"
+   ],
+   "explain": "Go directly to customer 7, then to March. For dates alone, the directory is sorted by customer first: it helps little, or not at all.",
+   "variants": [
+    {
+     "prompt": "The table orders has indexes on (customer_id) and on (customer_id, created_at). What do you think?",
+     "choices": [
+      "The first one is probably useless",
+      "The second one is probably useless",
+      "The two together double the speed",
+      "They must be merged into three indexes"
+     ],
+     "explain": "The second one also answers searches by customer only. Check in the statistics that nobody uses the first, then delete it: each write will be lighter."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Page 5,000 of a list is displayed in 6 s, page 1 in 10 ms, with LIMIT 20 OFFSET 99980. Why?",
+   "choices": [
+    "The database reads 99,980 rows for nothing",
+    "The rows of page 5,000 are larger than others",
+    "The connection becomes slower with each page",
+    "LIMIT must always come after OFFSET in SQL"
+   ],
+   "explain": "It cannot jump directly to a position. \"After the last row seen\" goes there through the index, whatever the page.",
+   "variants": [
+    {
+     "prompt": "You paginate by created_at only. Three orders have exactly the same time. What do you risk?",
+     "choices": [
+      "Forgetting one of them between two pages",
+      "Seeing the three of them on every page",
+      "A refusal of the query by the database",
+      "A sort in the reverse order on page 2"
+     ],
+     "explain": "\"After 10:00:00\" skips those that share this time with the last one displayed. Add the identifier to have a unique order: (created_at, id)."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A colleague renames a column on Friday, in the same release as the code. During the 4 minutes of deployment, what happens?",
+   "choices": [
+    "The old code fails, and looks for the old name",
+    "Nothing: the database accepts both of the names",
+    "The new code waits until the old one has stopped",
+    "The database translates the old name by itself"
+   ],
+   "explain": "For a few minutes, both versions run. Add, copy, switch, then delete later: each step suits both.",
+   "variants": [
+    {
+     "prompt": "In \"expand, then contract\", when do you delete the old column?",
+     "choices": [
+      "When no code in production uses it any more",
+      "Immediately after having added the new one",
+      "Before copying the old rows to the new one",
+      "On the same day as the first of the releases"
+     ],
+     "explain": "Including the previous version, to which you may want to return. Look also for reports, exports and scripts that read the table directly."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You must add an index on a table of orders with 80 million rows, during the day, on PostgreSQL. What do you do?",
+   "choices": [
+    "CREATE INDEX CONCURRENTLY, then check it",
+    "CREATE INDEX, since it only reads the table",
+    "DROP TABLE, then a complete import again",
+    "CREATE INDEX, in a very long transaction"
+   ],
+   "explain": "The ordinary form prevents all writes until the end: no more orders. If the CONCURRENTLY form fails, it leaves an invalid index to be deleted.",
+   "variants": [
+    {
+     "prompt": "To load 50 million rows into a new, empty table that has 6 indexes, what is generally the fastest?",
+     "choices": [
+      "Load the rows, then create the indexes",
+      "Create 6 more indexes, before loading",
+      "Load the rows one by one, with a COMMIT",
+      "Create an index after each million rows"
+     ],
+     "explain": "Building an index at once costs less than updating it 50 million times. On a table in use, on the contrary, removing the indexes would slow down everyone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which project is SQLite well suited to?",
+   "choices": [
+    "A tool on one computer, for one user",
+    "A shop on 8 machines that all write",
+    "A service with 2,000 writes at a time",
+    "A database shared through the network"
+   ],
+   "explain": "No server to manage, and a single file to save. In WAL mode, readers do not block the writer, but there is still only one writer at a time.",
+   "variants": [
+    {
+     "prompt": "Ten workers take tasks from the same PostgreSQL table. How do you prevent two of them from taking the same one, without making them wait?",
+     "choices": [
+      "FOR UPDATE SKIP LOCKED, with LIMIT 1",
+      "A longer pause between two of the workers",
+      "ORDER BY random(), then a simple SELECT",
+      "A single worker, ten times faster than now"
+     ],
+     "explain": "Each takes the first row not reserved. If a worker disappears, its transaction is cancelled and the task becomes free again."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The last ticket",
+   "scenario": "Marta’s shop sells 1 remaining lamp to 2 customers, about once a week. The database is PostgreSQL, with its default level.",
+   "steps": [
+    {
+     "prompt": "There is a transaction. Why does it not protect?",
+     "choices": [
+      "Both can read 1 before either one writes",
+      "A transaction only protects against failures",
+      "The two customers are not in the same table",
+      "raise SoldOut closes the transaction too early"
+     ],
+     "feedback": "At this level, a simple reading reserves nothing. The two then write 0, calculated in Python."
+    },
+    {
+     "prompt": "Which is the simplest correction?",
+     "choices": [
+      "UPDATE with n = n - 1 and the condition n > 0",
+      "A second reading of the stock after the order",
+      "A pause of 100 ms before reading the stock",
+      "A higher price when only one lamp remains"
+     ],
+     "feedback": "The second customer waits a moment, then finds n = 0: no row modified, SoldOut. The order is in the same transaction."
+    },
+    {
+     "prompt": "What do you add to the table, just in case?",
+     "choices": [
+      "CHECK (n >= 0)",
+      "An index on n",
+      "A column \"sold\"",
+      "n of type text"
+     ],
+     "feedback": "If other code still forgets the rule, the database refuses. A double protection for one line."
+    }
+   ],
+   "explain": "\"In a transaction\" is not a magic formula: it depends on what it reads, and how it writes.",
+   "code": {
+    "lang": "python",
+    "src": "with db.transaction():\n    n = stock.get(item)\n    if n < 1:\n        raise SoldOut\n    stock.set(item, n - 1)\n    orders.create(item, user)"
+   },
+   "variants": [
+    {
+     "scenario": "Marta’s customers can now book several items at once. Two orders sometimes cancel each other, with \"deadlock detected\".",
+     "steps": [
+      {
+       "prompt": "How does this block come about?",
+       "choices": [
+        "Lamp then table, and table then lamp",
+        "Two customers who buy only one lamp",
+        "A cart that contains too many items",
+        "An order created after taking the stock"
+       ],
+       "feedback": "Each has reserved its first item, and waits for the other’s. PostgreSQL notices it, and sacrifices one of the two."
+      },
+      {
+       "prompt": "Which single line reduces it the most?",
+       "choices": [
+        "for item in sorted(cart):",
+        "for item in set(cart):",
+        "for item in cart[:1]:",
+        "for item in list(cart):"
+       ],
+       "feedback": "All take the items in the same order: whoever comes second waits, without a circle. A set loses the quantities, and guarantees no order."
+      },
+      {
+       "prompt": "What do you do with the few cases that remain?",
+       "choices": [
+        "Start the transaction again, 3 times at most",
+        "Create the order without checking the stock",
+        "Ask the customer to come back the next day",
+        "Raise the time limit of the database to 1 h"
+       ],
+       "feedback": "A cancelled transaction has left nothing behind: starting it again is safe, as long as it contains no payment and no email."
+      }
+     ],
+     "explain": "The first problem came from a reading that was too weak, the second from locks taken in disorder.",
+     "code": {
+      "lang": "python",
+      "src": "with db.transaction():\n    # in the order of the customer\n    for item in cart:\n        take_one(item)\n    orders.create(cart, user)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The migration of Friday evening",
+   "scenario": "Table customers, 60 million rows, PostgreSQL, a site that never closes. Ravi must replace name with first_name and last_name.",
+   "steps": [
+    {
+     "prompt": "What happens if he launches this with the new code?",
+     "choices": [
+      "The names are lost, and the old code fails",
+      "The names are divided in two automatically",
+      "The two columns are filled from the old one",
+      "The site slows down, without any other effect"
+     ],
+     "feedback": "DROP removes the data, and the old version of the code still runs for a few minutes. Going back is then only possible from a backup."
+    },
+    {
+     "prompt": "What is the first step?",
+     "choices": [
+      "Add the two columns, empty and optional",
+      "Copy the 60 million names in a CSV file",
+      "Delete name in the test database only",
+      "Stop the site for the time of the weekend"
+     ],
+     "feedback": "Adding a column without a value is almost instantaneous, and the present code does not see it. Nothing is broken, and going back is easy."
+    },
+    {
+     "prompt": "How do you fill the 60 million rows?",
+     "choices": [
+      "By small batches, with a pause between them",
+      "With one UPDATE on the complete table",
+      "Row by row, at the next login of each one",
+      "Once the column name has been deleted"
+     ],
+     "feedback": "A single UPDATE would keep locks on all the rows and swell the table. Meanwhile, the new code writes in both places. And \"Maria del Carmen Ruiz\" shows that cutting names requires a rule."
+    }
+   ],
+   "explain": "Add, write in both, fill, read the new, then delete. Five calm Fridays.",
+   "code": {
+    "lang": "python",
+    "src": "ALTER TABLE customers\n  DROP COLUMN name,\n  ADD first_name text,\n  ADD last_name text;"
+   },
+   "variants": [
+    {
+     "scenario": "Ravi has finished. Everything has been working on first_name and last_name for a day. He wants to delete name this evening, \"to be done with it\".",
+     "steps": [
+      {
+       "prompt": "What must be checked first?",
+       "choices": [
+        "Who still reads name: reports, exports",
+        "That the two new columns have an index",
+        "That the names are in alphabetical order",
+        "That the new code is shorter than before"
+       ],
+       "feedback": "The program is not the only reader. The monthly export of accounting runs on the 1st: one day of silence proves nothing."
+      },
+      {
+       "prompt": "What would deleting it this evening prevent?",
+       "choices": [
+        "Going back to the previous version",
+        "Adding an index on the last names",
+        "Creating new customers tomorrow",
+        "Reading the first names in the list"
+       ],
+       "feedback": "If a serious bug appears tomorrow, the old code will need this column. Keep it for the time of a complete cycle, a month for example."
+      },
+      {
+       "prompt": "What does he do in the meantime?",
+       "choices": [
+        "Write the date of deletion, and an owner",
+        "Leave it, and mention it to nobody at all",
+        "Rename it name_old in the middle of the day",
+        "Fill it with empty texts, to free up space"
+       ],
+       "feedback": "Otherwise it will still be there in five years, and nobody will dare touch it. Renaming would break the readers just as much as deleting."
+      }
+     ],
+     "explain": "Contracting is the only step that cannot be undone: the last one, and never in a hurry.",
+     "code": {
+      "lang": "python",
+      "src": "-- 24 h after the switch\nALTER TABLE customers\n  DROP COLUMN name;"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One hundred connections",
+   "scenario": "At 10:00, the site displays \"too many connections\". The database accepts 100. The team has just gone from 2 to 8 machines, to absorb the sales.\n\nEach machine: 3 processes, a pool of 5.",
+   "steps": [
+    {
+     "prompt": "How many connections can be opened?",
+     "choices": [
+      "120, compared with 30 before",
+      "40, compared with 10 before",
+      "15, compared with 15 before",
+      "24, compared with 6 before"
+     ],
+     "feedback": "8 × 3 × 5 = 120. Adding machines also added connections, which nobody had counted."
+    },
+    {
+     "prompt": "What do you do immediately?",
+     "choices": [
+      "A pool of 3: 72 connections at most",
+      "A pool of 20, so that nobody waits",
+      "A database that accepts 10,000 of them",
+      "A restart of the site every ten minutes"
+     ],
+     "feedback": "8 × 3 × 3 = 72, with some room for the tools and the administrators. Requests will perhaps wait a few milliseconds."
+    },
+    {
+     "prompt": "With 72 connections, the site is faster than with 100 before. How do you explain it?",
+     "choices": [
+      "Fewer queries compete for the same cores",
+      "Each connection now contains more memory",
+      "The queries are divided between the machines",
+      "The database has deleted its slowest tables"
+     ],
+     "feedback": "A server with 16 cores really works on a few dozen queries at a time. Beyond, it shares its time and they all get longer."
+    }
+   ],
+   "explain": "A pool is not a reserve of speed. It is a limit that protects the database.",
+   "code": {
+    "lang": "python",
+    "src": "engine = create_engine(\n    URL, pool_size=5, max_overflow=0)"
+   },
+   "variants": [
+    {
+     "scenario": "Another day, same message. The number of machines has not changed, the processor of the database is at 5%, and the queries are fast.\n\nThe connections are \"idle in transaction\".",
+     "steps": [
+      {
+       "prompt": "What are these connections doing?",
+       "choices": [
+        "They wait, a transaction being open",
+        "They calculate the total of the orders",
+        "They clean the old rows of the tables",
+        "They have been closed by the server"
+       ],
+       "feedback": "The database has nothing to do: it waits for the program, which itself waits for the payment service."
+      },
+      {
+       "prompt": "The payment service went from 0.5 to 15 s. With 2 checkouts per second, how many connections are taken?",
+       "choices": [
+        "About 30, for the payment alone",
+        "About 2, as there were before it",
+        "About 15, one for each second",
+        "About 100, whatever the traffic"
+       ],
+       "feedback": "2 × 15 = 30 in progress, compared with 1 in normal times. At 5 per second, it would be 75: the rest of the site would no longer have any."
+      },
+      {
+       "prompt": "What is the real repair?",
+       "choices": [
+        "Take the payment out of the transaction",
+        "Accept 500 connections on the database",
+        "Ask the payment service to be faster",
+        "Put the payment first in the transaction"
+       ],
+       "feedback": "Two short transactions, and the call between the two, with a time limit and a unique key. The database no longer depends on the speed of a partner."
+      }
+     ],
+     "explain": "Same message, two causes: too many workers one day, workers who wait the other.",
+     "code": {
+      "lang": "python",
+      "src": "def checkout(cart):\n    with db.transaction():\n        order = create(cart)\n        r = http.post(PAY, order.sum)\n        order.save(r)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The email for an order that does not exist",
+   "scenario": "A customer shows an email \"Order 8812 confirmed\". This order is nowhere in the database.",
+   "steps": [
+    {
+     "prompt": "What happened?",
+     "choices": [
+      "points.add() failed after the email left",
+      "The database deleted an order that was too old",
+      "The email was sent to the wrong customer",
+      "The number 8812 was used for two orders"
+     ],
+     "feedback": "The error cancelled the whole transaction, order included. The email had already gone."
+    },
+    {
+     "prompt": "A colleague sends the email after the transaction. What problem remains?",
+     "choices": [
+      "A stop between the two: no email leaves",
+      "The email is sent before the order exists",
+      "The transaction then lasts much longer",
+      "The order is created a second time instead"
+     ],
+     "feedback": "Better: the order exists, and it is the most important thing. But the message can be lost, without a trace."
+    },
+    {
+     "prompt": "How do you lose neither one nor the other?",
+     "choices": [
+      "Write the message in the same transaction",
+      "Send the email twice, before and after",
+      "Ask the customer whether they received it",
+      "Send the email, then create the order"
+     ],
+     "feedback": "A table outbox, confirmed with the order. A small program reads it, sends and marks. If it stops, it resumes where it was."
+    }
+   ],
+   "explain": "What is in the same database can be confirmed together. An email can never be.",
+   "code": {
+    "lang": "python",
+    "src": "with db.transaction():\n    order = orders.create(cart)\n    text = f\"Order {order.id}\"\n    mail.send(user, text)\n    points.add(user, order.total)"
+   },
+   "variants": [
+    {
+     "scenario": "The outbox works. But some customers receive the same email twice.",
+     "steps": [
+      {
+       "prompt": "How is it possible?",
+       "choices": [
+        "A stop between sending and marking",
+        "The message was written twice at the start",
+        "mark_sent() deletes the wrong message",
+        "The customer has two different addresses"
+       ],
+       "feedback": "On restart, the message is still \"not sent\". It leaves again."
+      },
+      {
+       "prompt": "He suggests marking before sending. What do you think?",
+       "choices": [
+        "A stop would then lose the message",
+        "It is perfect: no more duplicates or losses",
+        "Nothing would change, in either direction",
+        "The emails would be sent in another order"
+       ],
+       "feedback": "You have to choose the defect: twice sometimes, or never sometimes. For a confirmation, twice is better."
+      },
+      {
+       "prompt": "For a payment, how do you make \"twice\" harmless?",
+       "choices": [
+        "A unique key, that the receiver recognizes",
+        "A pause of one second between two messages",
+        "A faster marking, right after the sending",
+        "A second outbox, dedicated to the payments"
+       ],
+       "feedback": "The receiver notes the keys already handled, and gives the same answer again. This is what serious payment services propose."
+      }
+     ],
+     "explain": "\"Exactly once\" is obtained by two people: one who repeats, and one who recognizes.",
+     "code": {
+      "lang": "python",
+      "src": "for m in unsent_messages():\n    mail.send(m.to, m.text)\n    m.mark_sent()"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The page that gets slower and slower",
+   "scenario": "The list of a customer’s orders: 8 ms two years ago, 900 ms today. The table has gone from 200,000 to 40 million rows.\n\nThere is an index on created_at.",
+   "steps": [
+    {
+     "prompt": "Why is the index on the date not enough?",
+     "choices": [
+      "It goes back in time, sorting out customers",
+      "It is only used for the queries with a date",
+      "It is too recent to be used by the database",
+      "It only contains the rows of the last year"
+     ],
+     "feedback": "It goes through the recent orders of everyone, until it finds 20 of customer 7. For a customer who orders rarely, it is long."
+    },
+    {
+     "prompt": "Which index do you create?",
+     "choices": [
+      "(customer_id, created_at)",
+      "(created_at, customer_id)",
+      "(customer_id), and nothing else",
+      "(id, customer_id, created_at)"
+     ],
+     "feedback": "All the orders of customer 7 are together, already sorted by date: read 20, and stop. With (customer_id) alone, they would all have to be sorted."
+    },
+    {
+     "prompt": "How do you check before and after?",
+     "choices": [
+      "EXPLAIN ANALYZE, with true volumes",
+      "A stopwatch, on your test database",
+      "By asking a few customers about it",
+      "By counting the indexes of the table"
+     ],
+     "feedback": "It shows the path chosen and the rows read. On a database of 1,000 rows, the server would read everything, whatever the index."
+    }
+   ],
+   "explain": "An index is designed from a query: first what is equal, then the sort.",
+   "code": {
+    "lang": "python",
+    "src": "SELECT * FROM orders\nWHERE customer_id = 7\nORDER BY created_at DESC\nLIMIT 20;"
+   },
+   "variants": [
+    {
+     "scenario": "Encouraged by this success, a colleague created 14 indexes on the same table. The readings are fast. But the import of the night went from 40 minutes to 4 hours.",
+     "steps": [
+      {
+       "prompt": "Why is the import slow?",
+       "choices": [
+        "Each row must also be put in 14 indexes",
+        "14 indexes lock the table for the readers",
+        "The import reads the 14 indexes beforehand",
+        "The table is copied 14 times on the disk"
+       ],
+       "feedback": "Each insertion updates each index, in several places on the disk."
+      },
+      {
+       "prompt": "Can orders_note be deleted, with its 0 uses?",
+       "choices": [
+        "Yes, after checking the period measured",
+        "No: an index may always be useful one day",
+        "Yes, at once, without looking any further",
+        "No: 0 means that it is the most efficient"
+       ],
+       "feedback": "Since when have we been counting? A yearly report or a copy of the database for readings may use it. An index that guarantees uniqueness is never deleted for that reason."
+      },
+      {
+       "prompt": "Which rule do you give the team?",
+       "choices": [
+        "One index per real query, with its measurement",
+        "One index per column, to be sure to be ready",
+        "No index at all on the tables that are written",
+        "A new index each time that a page seems slow"
+       ],
+       "feedback": "Who uses it, how much we gain, what it costs. With this line of explanation, the next person will know if it can be removed."
+      }
+     ],
+     "explain": "An index is a purchase: a faster reading, paid for at each write.",
+     "code": {
+      "lang": "python",
+      "src": "-- extract of the statistics\n-- index               used\n-- orders_customer_ts  9,120,004\n-- orders_city                 3\n-- orders_note                 0"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The two managers",
+   "scenario": "Rule: the discounts granted to a customer must not exceed €500 in total. Two managers each granted €300 at the same second. Total: 600.\n\nPostgreSQL, default level.",
+   "steps": [
+    {
+     "prompt": "Would a version number on each discount have helped?",
+     "choices": [
+      "No: each one adds a new row",
+      "Yes: the second would be refused",
+      "Yes, if the number is unique",
+      "No: the amounts are different"
+     ],
+     "feedback": "Nobody modifies the same row. Each has read a total which was true, and has become false."
+    },
+    {
+     "prompt": "Which simple solution makes the two pass one after the other?",
+     "choices": [
+      "Lock the customer’s row before the sum",
+      "Calculate the sum twice, then compare",
+      "Add an index on the amount of discounts",
+      "Put the sum outside of the transaction"
+     ],
+     "feedback": "SELECT FOR UPDATE on the customer: the second waits, then calculates with the 300 of the first. All the code that grants discounts must do it."
+    },
+    {
+     "prompt": "And if you choose the Serializable level instead?",
+     "choices": [
+      "Handle the refusals, by starting again",
+      "Nothing else: there is never any refusal",
+      "Lock the complete table by hand as well",
+      "Give up transactions in this program"
+     ],
+     "feedback": "The database cancels one of the two with the code 40001. The program starts again, reads 300, and refuses the second discount properly."
+    }
+   ],
+   "explain": "When a rule concerns several rows, the lock must be placed on what they have in common.",
+   "code": {
+    "lang": "python",
+    "src": "with db.transaction():\n    used = sum_discounts(customer)\n    if used + amount > 500:\n        raise TooMuch\n    add_discount(customer, amount)"
+   },
+   "variants": [
+    {
+     "scenario": "The wiki of the same company. Two people modify the same page for an hour. The last to save erases the other’s work.\n\nA colleague proposes FOR UPDATE when the page is opened.",
+     "steps": [
+      {
+       "prompt": "What do you think of the lock?",
+       "choices": [
+        "One hour of lock, and people who forget it",
+        "It is perfect: the wiki is made for that",
+        "It would only protect against readers",
+        "It has no effect in a wiki application"
+       ],
+       "feedback": "A transaction open for an hour, a closed laptop, and nobody can write any more. A lock is measured in milliseconds."
+      },
+      {
+       "prompt": "What do you propose?",
+       "choices": [
+        "A version number, checked when saving",
+        "A message asking not to write together",
+        "An automatic save every single second",
+        "A copy of the page for each of the users"
+       ],
+       "feedback": "Save only if the version is still the one opened at 10:00. Otherwise, nothing is erased."
+      },
+      {
+       "prompt": "The version has changed. What do you display?",
+       "choices": [
+        "Both texts, so as to put them together",
+        "\"Error\", and the text is thrown away",
+        "The new text, without saying anything",
+        "The old text, without the last hour"
+       ],
+       "feedback": "Refusing is only half of the work: an hour of writing must never disappear. Keep the text, and show the differences."
+      }
+     ],
+     "explain": "Short and frequent conflict: a lock. Long and rare: a version.",
+     "code": {
+      "lang": "python",
+      "src": "page = db.get(id)       # 10:00\n# one hour of writing\ndb.save(id, new_text)   # 11:00"
+     }
+    }
+   ]
+  }
+ ]
+}

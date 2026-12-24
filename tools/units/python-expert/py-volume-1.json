@@ -1,0 +1,1103 @@
+{
+ "unit": {
+  "id": "py-volume-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "Handling large data",
+  "description": "Expert level: memory, columns, pieces, joins, late data, reruns, safe publication, quality barriers and choosing the size of the tool"
+ },
+ "cards": [
+  {
+   "slug": "size-before-the-tool",
+   "level": "avance",
+   "term": "Estimate the size first",
+   "definition": "Before choosing a tool, calculate: rows × columns × bytes per value. A number usually takes 8 bytes, text much more. Then compare with the memory available, keeping room for the copies made by sorts and joins. An hour of thinking can save a cluster.",
+   "example": "50 million rows × 6 numbers × 8 bytes = 2.4 GB.",
+   "alts": [
+    "Working out how much memory data will need, from rows, columns and types."
+   ]
+  },
+  {
+   "slug": "read-fewer-columns",
+   "level": "avance",
+   "term": "Read only the useful columns",
+   "definition": "The least expensive data is the one you do not read. Choose the columns when loading, not afterwards. A Parquet file stores each column separately, so the others are not even read from the disk. A CSV must be read in full, even if you keep little.",
+   "example": "pd.read_parquet(\"sales.parquet\", columns=[\"day\", \"amount\"])",
+   "alts": [
+    "Loading a subset of fields from the start, especially with a columnar format."
+   ]
+  },
+  {
+   "slug": "partitioned-files",
+   "level": "avance",
+   "term": "Files divided by date",
+   "definition": "Arrange the data in folders according to what you filter most often, the day for example. A query on one week then opens 7 folders out of 700. Too many small files slow down in turn: opening each one has a cost.",
+   "example": "sales/day=2026-05-01/part.parquet",
+   "alts": [
+    "Laying out storage so that a filter skips whole folders."
+   ]
+  },
+  {
+   "slug": "compact-types",
+   "level": "avance",
+   "term": "Compact types",
+   "definition": "The type decides the size. A country written as text on each row is expensive; as a category, it becomes a small number and a list of names. An int8 takes 8 times less than an int64, but stops at 127: check the limits.",
+   "example": "10 million times \"France\", as a category: about 10 MB, plus one single copy of the name.",
+   "alts": [
+    "Choosing narrower representations that lose no information."
+   ]
+  },
+  {
+   "slug": "piece-by-piece",
+   "level": "avance",
+   "term": "Piece by piece",
+   "definition": "If each row can be treated separately, or if you only keep totals, read in pieces: the memory used depends on the piece, no longer on the file. This is not suited to everything: a global sort or a median needs to see all of the values, or another method.",
+   "example": "for part in pd.read_csv(\"big.csv\", chunksize=100_000): ...",
+   "alts": [
+    "Processing a file larger than memory by successive blocks."
+   ]
+  },
+  {
+   "slug": "totals-that-combine",
+   "level": "avance",
+   "term": "Totals that combine",
+   "definition": "Sum, count, minimum and maximum can be calculated on each piece, then put together. An average cannot: keep the sum and the count. The number of distinct customers cannot either, since the same one can be in two pieces.",
+   "example": "Average = (10 + 90) / (1 + 9), and not the average of two averages.",
+   "alts": [
+    "Knowing which results on parts can be merged into the result on the whole."
+   ]
+  },
+  {
+   "slug": "approximate-count",
+   "level": "avance",
+   "term": "Approximate count",
+   "definition": "Counting distinct visitors exactly requires remembering them all. HyperLogLog estimates it within about 1 to 2% with a few kilobytes, and the results of several days can be merged. Enough for a trend, never for an invoice.",
+   "example": "80 million visitors: several gigabytes exactly, 12 KB for the estimate.",
+   "alts": [
+    "Accepting a small error on a number of distinct values in exchange for tiny memory."
+   ]
+  },
+  {
+   "slug": "size-of-a-join",
+   "level": "avance",
+   "term": "Size of a join",
+   "definition": "For each key, the number of rows on the left is multiplied by the number on the right. A duplicate in a table that should have none multiplies the amounts without any error. Check uniqueness before, and compare the number of rows after.",
+   "example": "3 orders and 2 addresses for the same customer: 6 rows, and a doubled turnover.",
+   "alts": [
+    "Predicting how many rows a merge will return from the repetitions of the key."
+   ]
+  },
+  {
+   "slug": "uneven-key",
+   "level": "avance",
+   "term": "Uneven key",
+   "definition": "When work is divided by key, one key can hold half of the data: the machine that receives it finishes long after the others. Often an empty value or a giant customer. Treat it separately, or divide it further.",
+   "example": "199 tasks finished in 2 minutes, the last one in 3 hours: country = null.",
+   "alts": [
+    "One value concentrating so much data that dividing the work no longer helps."
+   ]
+  },
+  {
+   "slug": "calculate-in-the-database",
+   "level": "avance",
+   "term": "Calculate where the data are",
+   "definition": "Bringing 40 million rows to Python to keep 12 totals wastes the network and the memory. Ask the database for the sum by month: it filters, groups, and sends 12 rows. Python remains better for what SQL says badly.",
+   "example": "SELECT month, SUM(amount) FROM sales GROUP BY month",
+   "alts": [
+    "Moving filtering and grouping to the database instead of loading raw rows."
+   ]
+  },
+  {
+   "slug": "tool-for-the-size",
+   "level": "avance",
+   "term": "The tool for the size",
+   "definition": "Up to a few gigabytes, pandas on one computer. Up to several hundred, a tool that reads from the disk and uses all the cores, such as DuckDB or Polars. Beyond, or if many people share, a warehouse or a cluster. Going up one step too early costs more than it brings.",
+   "example": "20 GB of Parquet: DuckDB on a laptop, before thinking of ten machines.",
+   "alts": [
+    "Choosing between one machine and many according to volume actually processed."
+   ]
+  },
+  {
+   "slug": "load-only-the-new",
+   "level": "avance",
+   "term": "Load only what is new",
+   "definition": "Reading everything again each night ends up taking all night. Keep a marker, the last modification date processed for example, and only take what follows. Beware of deletions, which leave no trace, and of rows written while you read.",
+   "example": "WHERE updated_at > last_run, then a full comparison every month.",
+   "alts": [
+    "Processing only the rows added or changed since the last run."
+   ]
+  },
+  {
+   "slug": "data-that-arrive-late",
+   "level": "avance",
+   "term": "Data that arrive late",
+   "definition": "A sale of Monday can arrive on Wednesday: a phone was off, a file was late. Distinguish the time of the event from the time of arrival, and calculate the last days again. Say from when a figure is final.",
+   "example": "Each night, the last 3 days are calculated again. Monday is final on Thursday.",
+   "alts": [
+    "Handling events received well after the moment when they occurred."
+   ]
+  },
+  {
+   "slug": "replaceable-partition",
+   "level": "avance",
+   "term": "A day that can be replaced",
+   "definition": "A processing must be able to be run again without counting twice. Rather than adding rows, replace a whole day: delete and write it in one operation. Correcting an old error then becomes: run these 14 days again.",
+   "example": "Overwrite day=2026-05-01, instead of adding to the table.",
+   "alts": [
+    "Writing results by complete slices so that a rerun gives the same state."
+   ]
+  },
+  {
+   "slug": "write-then-rename",
+   "level": "avance",
+   "term": "Write, then rename",
+   "definition": "A program stopped in the middle leaves half a file, which the next one reads as if it were complete. Write under a temporary name, then rename at the end with os.replace(): readers see the old one or the new one, never a half. Same disk required.",
+   "example": "report.csv.tmp, then os.replace(\"report.csv.tmp\", \"report.csv\")",
+   "alts": [
+    "Publishing a file only once it is finished, in a single step."
+   ]
+  },
+  {
+   "slug": "resume-point",
+   "level": "avance",
+   "term": "Resume point",
+   "definition": "In a processing of 6 hours, note regularly what has been done. After a failure, start again from there, and not from zero. The note and the result must be recorded together, or else a piece will be done twice, or forgotten.",
+   "example": "Pieces 1 to 41 done: resume at 42.",
+   "alts": [
+    "Recording progress regularly so as to continue after an interruption."
+   ]
+  },
+  {
+   "slug": "quality-barrier",
+   "level": "avance",
+   "term": "Quality barrier",
+   "definition": "Between the calculation and the publication, automatic checks: enough rows, no duplicate key, few empty values, total close to the usual. If one fails, the old data stay in place and someone is warned. Old and right is better than new and wrong.",
+   "example": "1,200 rows this morning instead of 50,000: nothing is published.",
+   "alts": [
+    "Automatic controls that block the publication of suspicious results."
+   ]
+  },
+  {
+   "slug": "totals-that-must-match",
+   "level": "avance",
+   "term": "Totals that must match",
+   "definition": "Compare the beginning and the end: rows received = rows loaded + rows refused, and the amount of the source = the amount of the table. Any difference must be explained. It is the simplest check, and the one that finds the most losses.",
+   "example": "50,000 received, 49,980 loaded, 20 refused: it matches.",
+   "alts": [
+    "Reconciling counts and sums between the source and the destination."
+   ]
+  },
+  {
+   "slug": "changing-columns",
+   "level": "avance",
+   "term": "Columns that change",
+   "definition": "A supplier renames a column, adds one, or turns a number into text. Declare what you expect, with the types, and compare on arrival. Extra: note it. Missing or of another type: stop before mixing two meanings in the same table.",
+   "example": "\"price\" now contains \"19,90 €\" as text: refused on arrival.",
+   "alts": [
+    "Detecting that the structure of incoming data is no longer the expected one."
+   ]
+  },
+  {
+   "slug": "order-of-additions",
+   "level": "avance",
+   "term": "Additions of decimals",
+   "definition": "With float, each addition rounds a little, and the result can depend on the order, so on the way the work was divided. math.fsum() limits this for a list. For money, use cents or an exact decimal type. And never compare two totals with ==.",
+   "example": "sum([0.1] * 10) == 1.0 is False, math.fsum([0.1] * 10) == 1.0 is True.",
+   "alts": [
+    "Why a floating-point total can vary slightly depending on how it is computed."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Two pieces of a file have been averaged. What is displayed?",
+   "choices": [
+    "15.0\n17.5",
+    "17.5\n17.5",
+    "15.0\n15.0",
+    "17.5\n15.0"
+   ],
+   "explain": "The average of averages gives as much weight to one row as to three. Keep the sum and the count of each piece.",
+   "code": {
+    "lang": "python",
+    "src": "a = [10]\nb = [20, 20, 20]\n\ndef mean(xs):\n    return sum(xs) / len(xs)\n\nprint(mean([mean(a), mean(b)]))\nprint(mean(a + b))"
+   },
+   "output": "15.0\n17.5",
+   "variants": [
+    {
+     "prompt": "Visitors are counted per day, then added. What is displayed?",
+     "choices": [
+      "4\n3",
+      "3\n3",
+      "4\n4",
+      "3\n4"
+     ],
+     "explain": "Bo came twice. Daily counts cannot be added: you have to keep the identifiers, or a structure that merges, such as HyperLogLog.",
+     "code": {
+      "lang": "python",
+      "src": "mon = {\"ana\", \"bo\"}\ntue = {\"bo\", \"cy\"}\n\nprint(len(mon) + len(tue))\nprint(len(mon | tue))"
+     },
+     "output": "4\n3"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Customer 1 has two addresses. What total does this join give?",
+   "choices": [
+    "65",
+    "35",
+    "30",
+    "70"
+   ],
+   "explain": "(10 + 20) × 2 + 5 = 65, against 35 really sold. A join does exactly this, without any error. In pandas, validate=\"many_to_one\" refuses a repeated key.",
+   "code": {
+    "lang": "python",
+    "src": "orders = [(1, 10), (1, 20), (2, 5)]\nhomes = [(1, \"A\"), (1, \"B\"), (2, \"C\")]\n\ntotal = 0\nfor c, eur in orders:\n    for k, city in homes:\n        if c == k:\n            total += eur\nprint(total)"
+   },
+   "output": "65",
+   "variants": [
+    {
+     "prompt": "How many rows does this join give for the empty key?",
+     "choices": [
+      "13",
+      "2",
+      "8",
+      "5"
+     ],
+     "explain": "3 × 4 + 1 = 13. In SQL, NULL is not equal to NULL and these rows would disappear. pandas, on the contrary, matches empty keys: check the rule of your tool.",
+     "code": {
+      "lang": "python",
+      "src": "left = [None] * 3 + [\"a\"]\nright = [None] * 4 + [\"a\"]\n\nrows = [(x, y) for x in left\n        for y in right if x == y]\nprint(len(rows))"
+     },
+     "output": "13"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does Python display?",
+   "choices": [
+    "1.0 1.0\n0.0 1.0",
+    "1.0 1.0\n1.0 1.0",
+    "0.0 1.0\n0.0 1.0",
+    "1.0 1.0\n0.0 0.0"
+   ],
+   "explain": "Same three numbers, in another order. Beside 1e16, 1 is too small to be kept. fsum() keeps track of what is lost.",
+   "code": {
+    "lang": "python",
+    "src": "import math\n\ndef add(v):\n    t = 0.0\n    for x in v:\n        t += x\n    return t\n\nxs = [1e16, 1.0, -1e16]\nys = [1e16, -1e16, 1.0]\nprint(math.fsum(xs), math.fsum(ys))\nprint(add(xs), add(ys))"
+   },
+   "output": "1.0 1.0\n0.0 1.0",
+   "variants": [
+    {
+     "prompt": "A total was computed by two machines. What is displayed?",
+     "choices": [
+      "False True",
+      "True True",
+      "False False",
+      "True False"
+     ],
+     "explain": "The difference is about 0.00000000000000005. Compare with a tolerance that has a meaning for you, one cent for example.",
+     "code": {
+      "lang": "python",
+      "src": "import math\na, b = 0.1 + 0.2, 0.3\nprint(a == b, math.isclose(a, b))"
+     },
+     "output": "False True"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The program stops while writing. What will the next one read?",
+   "choices": [
+    "1",
+    "2",
+    "0",
+    "3"
+   ],
+   "explain": "Opening with \"w\" has emptied the good file, then the failure left it cut. Nothing says that a row is missing.",
+   "code": {
+    "lang": "python",
+    "src": "import os, tempfile\nfolder = tempfile.mkdtemp()\nos.chdir(folder)\n\ndef save(path, stop):\n    with open(path, \"w\") as f:\n        f.write(\"row 1\\n\")\n        if stop:\n            raise OSError\n        f.write(\"row 2\\n\")\n\nsave(\"r.csv\", stop=False)\ntry:\n    save(\"r.csv\", stop=True)\nexcept OSError:\n    pass\nprint(len(open(\"r.csv\").readlines()))"
+   },
+   "output": "1",
+   "variants": [
+    {
+     "prompt": "This time, we write next to it, then we rename. What will the next one read?",
+     "choices": [
+      "2",
+      "1",
+      "0",
+      "3"
+     ],
+     "explain": "os.replace() is never reached: the last complete version stays in place. The file tmp remains to be cleaned up at the next run.",
+     "code": {
+      "lang": "python",
+      "src": "import os, tempfile\nfolder = tempfile.mkdtemp()\nos.chdir(folder)\n\ndef save(path, stop):\n    with open(\"tmp\", \"w\") as f:\n        f.write(\"row 1\\n\")\n        if stop:\n            raise OSError\n        f.write(\"row 2\\n\")\n    os.replace(\"tmp\", path)\n\nsave(\"r.csv\", stop=False)\ntry:\n    save(\"r.csv\", stop=True)\nexcept OSError:\n    pass\nprint(len(open(\"r.csv\").readlines()))"
+     },
+     "output": "2"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A table has 200 million rows and 8 columns of numbers in 8 bytes. How much memory does it need at least?",
+   "choices": [
+    "12.8 GB",
+    "1.6 GB",
+    "128 GB",
+    "1.28 GB"
+   ],
+   "explain": "200,000,000 × 8 × 8. Provide more: a sort or a join often makes a second copy.",
+   "variants": [
+    {
+     "prompt": "Same table of 200 million rows. Your calculation uses only 2 of the 8 columns of 8 bytes. How much do you load?",
+     "choices": [
+      "3.2 GB",
+      "12.8 GB",
+      "6.4 GB",
+      "400 MB"
+     ],
+     "explain": "200,000,000 × 2 × 8. With Parquet, the 6 others are not even read from the disk. Before looking for a bigger machine, read less."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A column contains 40 different countries, written in full on 100 million rows. How do you reduce it without losing anything?",
+   "choices": [
+    "A category: one small number for each row",
+    "Keep only the first letter of each country",
+    "One row out of ten, chosen at random",
+    "A compressed text, decoded for each row"
+   ],
+   "explain": "40 values fit in one byte: about 100 MB, plus the list of names. \"I\" for Italy and India would lose information.",
+   "variants": [
+    {
+     "prompt": "To save memory, a column of quantities was converted to int8. Which check was necessary?",
+     "choices": [
+      "No quantity goes above 127",
+      "No quantity is an even number",
+      "All the quantities are different",
+      "The column has a short name"
+     ],
+     "explain": "int8 goes from -128 to 127. Depending on the tool, 130 raises an error or becomes -126 in silence. Also think of next year’s values."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A CSV of 60 GB must be reduced to a total per shop, on a laptop with 16 GB. What do you try first?",
+   "choices": [
+    "Read by pieces, and add up the subtotals",
+    "Rent a cluster of ten machines for the day",
+    "Load everything, after closing the browser",
+    "Keep the first 16 GB, which are sufficient"
+   ],
+   "explain": "A total per shop combines perfectly. DuckDB also does it in one line, reading the file from the disk.",
+   "variants": [
+    {
+     "prompt": "Which calculation cannot be done simply by combining the results of each piece?",
+     "choices": [
+      "The median amount of all the orders",
+      "The highest amount of all the orders",
+      "The number of orders for each shop",
+      "The total amount for each month"
+     ],
+     "explain": "The median of medians is not the median. You need to sort everything, use a tool that knows how to do it on disk, or accept an estimate."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Each night, a program downloads 40 million rows in order to display 12 monthly totals. What do you change?",
+   "choices": [
+    "Ask the database for the 12 totals",
+    "Download during the day instead",
+    "Add 64 GB of memory to the server",
+    "Download the rows in four threads"
+   ],
+   "explain": "12 rows travel instead of 40 million. If the query weighs on the site, launch it on a copy of the database, or keep the results per day.",
+   "variants": [
+    {
+     "prompt": "Which part is better left to Python than to SQL?",
+     "choices": [
+      "Applying a trained model to each text",
+      "Adding up the sales for every month",
+      "Keeping only the orders from Spain",
+      "Sorting the customers by their amount"
+     ],
+     "explain": "The database filters, sorts and adds up near the data. Python takes over for libraries and rules that SQL expresses badly, on already reduced data."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A distributed calculation shows 199 tasks finished in 2 minutes, and one that has been running for 3 hours. What do you look at?",
+   "choices": [
+    "The number of rows for each key",
+    "The total number of machines",
+    "The size of the final result",
+    "The version of Python installed"
+   ],
+   "explain": "One key probably holds most of the rows. Adding machines would not help: this task cannot be divided as it is.",
+   "variants": [
+    {
+     "prompt": "In this case, the key \"null\" contains 60% of the rows. What do you do?",
+     "choices": [
+      "Treat it apart, after asking what it means",
+      "Double the number of machines in the cluster",
+      "Delete it, since an empty value is useless",
+      "Replace null with a random existing key"
+     ],
+     "explain": "These may be visitors without an account: legitimate, or a bug in the collection. A random key would divide the work well, but would invent false attributions."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You only load the rows modified since yesterday. After six months, the table has 3,000 rows more than the source. Why?",
+   "choices": [
+    "Rows deleted at the source are not seen",
+    "Rows modified twice are loaded two times",
+    "The marker was set in another time zone",
+    "The source counts the rows a different way"
+   ],
+   "explain": "A deleted row has no modification date any more. Ask for a \"deleted\" mark instead of a deletion, or compare all the identifiers from time to time.",
+   "variants": [
+    {
+     "prompt": "Sales sometimes arrive two days late. On Tuesday morning, what do you say about Monday’s turnover?",
+     "choices": [
+      "It is provisional: final on Thursday",
+      "It is final, as the day has ended",
+      "It is wrong, so nobody should see it",
+      "It will be added to that of Wednesday"
+     ],
+     "explain": "Calculate the last three days again each night, and display the status. A figure that moves without warning loses the trust of all its readers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A processing adds the sales of the day to a table. It fails halfway, and you launch it again. What do you fear?",
+   "choices": [
+    "Rows counted twice",
+    "Rows in the wrong order",
+    "A table that is too long",
+    "A slower second attempt"
+   ],
+   "explain": "Part of the rows was already there. Replace the whole day in one single operation: the second attempt then gives the same result as the first.",
+   "variants": [
+    {
+     "prompt": "An error has distorted the figures from May 1 to May 14. What makes the repair simple?",
+     "choices": [
+      "Being able to run and replace each day",
+      "Having kept the emails sent in May",
+      "Knowing how to modify the rows by hand",
+      "Having a faster server than in May"
+     ],
+     "explain": "Provided you have also kept the source data. 14 runs, 14 days replaced, without touching the rest."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Each morning, 50,000 rows arrive. Today, 1,200, without any error. What should the program do?",
+   "choices": [
+    "Publish nothing, and warn someone",
+    "Publish them, since no error occurred",
+    "Copy yesterday’s rows to fill the gap",
+    "Wait until tomorrow without a word"
+   ],
+   "explain": "Yesterday’s table stays in place, with its date displayed. The absence of an error does not mean that the data are complete.",
+   "variants": [
+    {
+     "prompt": "The quality barrier blocks publication one day out of two, for differences without importance. What do you do?",
+     "choices": [
+      "Review the thresholds, with real past data",
+      "Remove the barrier, since it is annoying",
+      "Publish by hand every time that it blocks",
+      "Add more checks, to be on the safe side"
+     ],
+     "explain": "An alarm that always rings is no longer listened to. Look at the usual variations over three months, and keep the checks that would have found a true problem."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "50,000 rows received, 49,200 in the table, 300 refused. What do you conclude?",
+   "choices": [
+    "500 rows have vanished: look for them",
+    "It is correct, given the refused rows",
+    "800 rows must be sent a second time",
+    "The source has counted its rows wrongly"
+   ],
+   "explain": "50,000 - 49,200 - 300 = 500. An inner join, a filter, a duplicate removed? The check does not say where, but it says that there is something.",
+   "variants": [
+    {
+     "prompt": "The counts match: 50,000 on both sides. The amount, however, is 3% higher in the table. What do you suspect?",
+     "choices": [
+      "Some amounts have been converted wrongly",
+      "Some rows have been lost during the loading",
+      "The table was sorted in a different order",
+      "The source has 3% more rows than the table"
+     ],
+     "explain": "Same number of rows, different content: a comma read as a separator, a currency, a unit. This is why we compare both a count and a sum."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How many unique visitors in a year, for a trend curve? Exactly, it takes 40 minutes and 30 GB. What do you suggest?",
+   "choices": [
+    "An estimate, with its margin of error",
+    "The exact calculation, on each display",
+    "The sum of the visitors of each day",
+    "The figure of the month, multiplied by 12"
+   ],
+   "explain": "1 to 2% of error is invisible on a curve. The two last ones count the same person several times: the error would then be enormous, and without a known limit.",
+   "variants": [
+    {
+     "prompt": "For which use must you refuse an approximate count?",
+     "choices": [
+      "The invoice of a customer, per active user",
+      "The evolution of the audience over a year",
+      "The ten pages that are the most visited",
+      "The choice of the size of the next server"
+     ],
+     "explain": "2% too much on an invoice is a dispute. Elsewhere, the decision would be the same with the exact figure."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Sales are in folders by day. Which query will benefit from it?",
+   "choices": [
+    "The sales of last week",
+    "The sales of one customer",
+    "The sales above €1,000",
+    "The sales of blue products"
+   ],
+   "explain": "It opens 7 folders. The others must open them all. We divide according to the most frequent filter, and it can only favor one or two of them.",
+   "variants": [
+    {
+     "prompt": "A colleague divides the same data by day, shop and hour: 4 million files of 5 KB. What will happen?",
+     "choices": [
+      "Opening files will take longer than reading",
+      "Every query will become a thousand times faster",
+      "The files will take up no more room on the disk",
+      "Queries by shop will be the only ones possible"
+     ],
+     "explain": "Each file has an opening cost and its own header. Aim for files of tens or hundreds of megabytes: here, the day is enough."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The cluster that was not needed",
+   "scenario": "Priya must calculate the monthly turnover of each shop. The file: 90 GB in CSV, 1.2 billion rows, 14 columns. Her laptop has 16 GB.\n\nA supplier proposes a cluster of 20 machines at €4,000 per month.",
+   "steps": [
+    {
+     "prompt": "How many columns does the calculation need?",
+     "choices": [
+      "3 out of 14",
+      "14 out of 14",
+      "1 out of 14",
+      "7 out of 14"
+     ],
+     "feedback": "The shop, the date and the amount. The 11 others are read, transported and stored for nothing."
+    },
+    {
+     "prompt": "What do you try before the cluster?",
+     "choices": [
+      "Parquet, 3 columns, and DuckDB on the laptop",
+      "The same code, on a laptop with twice the RAM",
+      "A sample of 1% of the rows, multiplied by 100",
+      "20 threads that read the CSV at the same time"
+     ],
+     "feedback": "A tool that reads from the disk piece by piece keeps in memory only one total per shop and per month. A sample would give an estimate, not a turnover."
+    },
+    {
+     "prompt": "In which case would the cluster become reasonable?",
+     "choices": [
+      "100 times more data, or 50 people at once",
+      "A manager who prefers modern architectures",
+      "A calculation launched once every month",
+      "A result that must be displayed in a table"
+     ],
+     "feedback": "Volume, simultaneity or deadlines that one machine can no longer meet, measured and not assumed. Then count the time spent running it."
+    }
+   ],
+   "explain": "Read less, then read better, then only read with more machines.",
+   "code": {
+    "lang": "python",
+    "src": "df = pd.read_csv(\"sales.csv\")\ng = df.groupby([\"shop\", \"month\"])\ng.eur.sum()"
+   },
+   "variants": [
+    {
+     "scenario": "A year later, Priya’s company has 6 TB per day. 80 analysts launch queries at the same time, and the results must be ready at 7:00.\n\nOn her one server, the night processing now ends at 11:00, although the code reads only what is necessary.",
+     "steps": [
+      {
+       "prompt": "Is it now time to use several machines?",
+       "choices": [
+        "Yes: volume, users and time limit exceeded",
+        "No: one machine is always sufficient in Python",
+        "No: the 80 analysts should be fewer at a time",
+        "Yes, as 6 TB cannot be stored on one computer"
+       ],
+       "feedback": "The simple savings have been made, and the measurements show a real limit. A cluster or a warehouse answers this precise need."
+      },
+      {
+       "prompt": "Which part do you look at first?",
+       "choices": [
+        "The join: 5.5 hours out of 8",
+        "The writing, as it comes last",
+        "The reading, as it comes first",
+        "The three, each in equal shares"
+       ],
+       "feedback": "Even with 20 machines, a badly chosen join stays the longest part. Look at the keys, the duplicates, and the size of the two tables."
+      },
+      {
+       "prompt": "With 20 machines, one task of the join lasts 4 hours, and the 199 others 3 minutes. What does it show?",
+       "choices": [
+        "One key has far too many rows",
+        "The machines are too different",
+        "20 machines are still not enough",
+        "The table is badly sorted by date"
+       ],
+       "feedback": "The work has been divided by key, and one of them is gigantic. Isolate it: more machines would only wait longer for the last one."
+      }
+     ],
+     "explain": "The same question, a year later, another answer. The figures decided both times.",
+     "code": {
+      "lang": "python",
+      "src": "# measured last night\n# read: 2.0 h   join: 5.5 h\n# write: 0.5 h"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The turnover that grew overnight",
+   "scenario": "On Monday, the dashboard shows €1.31 million, against 0.94 the day before for the same month. Nobody has sold more.\n\nOn Sunday, the marketing team added a second address to some customers.",
+   "steps": [
+    {
+     "prompt": "What happened?",
+     "choices": [
+      "Orders of these customers appear twice",
+      "Marketing has added orders to the table",
+      "The addresses contain an amount in euros",
+      "The sum has been calculated in another currency"
+     ],
+     "feedback": "One order, two addresses, two rows. The join did exactly what it was asked."
+    },
+    {
+     "prompt": "Which line would have stopped the program?",
+     "choices": [
+      "merge(.., validate=\"many_to_one\")",
+      "merge(.., how=\"left_and_right\")",
+      "orders.sort_values(\"eur\")",
+      "df.eur.sum().round(2)"
+     ],
+     "feedback": "It requires that each customer appear only once in addresses, and raises an error otherwise. It is a line of documentation that is executed."
+    },
+    {
+     "prompt": "What does this total need from the table of addresses?",
+     "choices": [
+      "Nothing: sum the orders, without a join",
+      "The city, in order to count each sale once",
+      "The first address, to choose the right row",
+      "All the columns, in case they become useful"
+     ],
+     "feedback": "The simplest solution is to remove the join. If a figure by city is requested, choose the delivery address of each order, with one row per order."
+    }
+   ],
+   "explain": "After each join, a question: how many rows before, how many after, and why?",
+   "code": {
+    "lang": "python",
+    "src": "df = orders.merge(\n    addresses, on=\"customer_id\")\ndf.eur.sum()"
+   },
+   "variants": [
+    {
+     "scenario": "Another dashboard shows €0.80 million, instead of €0.94 million. This time, the number of rows went down after the join.",
+     "steps": [
+      {
+       "prompt": "What do you suspect?",
+       "choices": [
+        "Orders from shops missing in shops",
+        "Orders that have been counted twice",
+        "Shops which have several addresses",
+        "Orders whose amount is negative"
+       ],
+       "feedback": "By default, merge() only keeps the keys present on both sides. A new shop that has not been declared disappears, with its sales."
+      },
+      {
+       "prompt": "How do you find the rows concerned?",
+       "choices": [
+        "how=\"left\", then look at the empty shops",
+        "how=\"inner\", with a sort on the amount",
+        "A second identical join, then a comparison",
+        "A sum of the table of shops, by region"
+       ],
+       "feedback": "All the orders stay, and those without a shop have empty columns. The option indicator=True adds a column that says where each row comes from."
+      },
+      {
+       "prompt": "What do you publish while waiting for the correction?",
+       "choices": [
+        "0.94, including 0.14 \"shop unknown\"",
+        "0.80, since the join does not lie",
+        "0.94, without giving any more details",
+        "Nothing until the following month"
+       ],
+       "feedback": "The total is right, and the missing part is visible: someone will add the shop. An \"unknown\" line is worth more than a silent loss."
+      }
+     ],
+     "explain": "A join can add or lose rows, always without an error. Reconcile the totals each time.",
+     "code": {
+      "lang": "python",
+      "src": "df = orders.merge(\n    shops, on=\"shop_id\")   # inner\ndf.eur.sum()"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Monday changes on Wednesday",
+   "scenario": "Oscar publishes the sales of the previous day each morning. The shops’ tablets sometimes send their sales with up to 3 days of delay.\n\nMonday’s figure: 41,200 on Tuesday, and never changed since. The real one: 43,900.",
+   "steps": [
+    {
+     "prompt": "Where did the difference go?",
+     "choices": [
+      "Sales received later match no day treated",
+      "Sales received later were counted on Tuesday",
+      "The tablets have deleted their late sales",
+      "sum() rounds each of the amounts downwards"
+     ],
+     "feedback": "On Wednesday, the program looks for Tuesday’s sales. Monday’s, which have just arrived, are set aside without a word."
+    },
+    {
+     "prompt": "What do you change?",
+     "choices": [
+      "Calculate the last 4 days again each night",
+      "Wait 3 days before publishing anything",
+      "Count sales on the day of their arrival",
+      "Multiply each figure by 1.07 on average"
+     ],
+     "feedback": "From all the sales stored, not only those of the day, and by replacing each day. The figure of the previous day stays available, marked as provisional."
+    },
+    {
+     "prompt": "How do you know that 3 days are enough?",
+     "choices": [
+      "Measure the delays really observed",
+      "Ask the seller of the tablets for it",
+      "Choose 30 days, to be on the safe side",
+      "Look at whether the managers complain"
+     ],
+     "feedback": "If 99.8% arrive in 3 days, say so, and follow the rest: \"0.2% received later\". A tablet repaired after two weeks will exist one day."
+    }
+   ],
+   "explain": "Two times for each event: when it happened, when we learned about it.",
+   "code": {
+    "lang": "python",
+    "src": "day = date.today() - timedelta(days=1)\nrows = [r for r in received_today()\n        if r.sold_on == day]\nsave(day, sum(r.eur for r in rows))"
+   },
+   "variants": [
+    {
+     "scenario": "Oscar now adds, each night, the results of the last 4 days. On Wednesday, the turnover of the week has almost quadrupled.",
+     "steps": [
+      {
+       "prompt": "Why?",
+       "choices": [
+        "Each day is inserted up to four times",
+        "compute() adds up four different days",
+        "last_days(4) goes back over four weeks",
+        "INSERT multiplies the values by four"
+       ],
+       "feedback": "Monday was written on Tuesday, then Wednesday, and so on. The readers add all the rows."
+      },
+      {
+       "prompt": "How do you write a day without a duplicate?",
+       "choices": [
+        "Replace the row of the day, unique key on day",
+        "Delete the whole table before each night",
+        "Check by eye each morning, and delete",
+        "Insert with the time, and let readers choose"
+       ],
+       "feedback": "INSERT with ON CONFLICT (day) DO UPDATE, or deletion and insertion in the same transaction. The unique key prevents a duplicate, even if someone forgets."
+      },
+      {
+       "prompt": "How do you test that the program can be run again?",
+       "choices": [
+        "Run it twice, and compare the table",
+        "Run it once, and read all the logs",
+        "Run it on an empty database only",
+        "Run it faster, with fewer days"
+       ],
+       "feedback": "After the second run, the table must be identical. This test takes a minute, and describes exactly what will happen on the day of an incident."
+      }
+     ],
+     "explain": "Recalculating is only safe if writing replaces.",
+     "code": {
+      "lang": "python",
+      "src": "for day in last_days(4):\n    total = compute(day)\n    db.execute(\n        \"INSERT INTO daily \"\n        \"VALUES (?, ?)\",\n        (day, total))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Twelve hundred rows instead of fifty thousand",
+   "scenario": "At 6:00, Sven’s program receives a file from a supplier, empties the price table, and fills it again. This morning, the transfer was cut: 1,200 products instead of 50,000.\n\nThe site displays \"product unavailable\" almost everywhere.",
+   "steps": [
+    {
+     "prompt": "What was the most dangerous moment?",
+     "choices": [
+      "Emptying before having checked the file",
+      "Reading the file at 6:00 in the morning",
+      "Inserting the rows one after the other",
+      "Keeping the prices in only one table"
+     ],
+     "feedback": "Yesterday’s prices were good. They were destroyed before it was known whether something could replace them."
+    },
+    {
+     "prompt": "In which order should the program work?",
+     "choices": [
+      "Load aside, check, then exchange at once",
+      "Empty, load, check, then empty once more",
+      "Check the table, empty it, load the file",
+      "Load on top of the old ones, without check"
+     ],
+     "feedback": "A second table, checks on the count and the prices, then a replacement in one transaction. The site never sees an intermediate state."
+    },
+    {
+     "prompt": "Which threshold do you set on the number of rows?",
+     "choices": [
+      "Refuse below 90% of the usual number",
+      "Refuse if the number changes by one row",
+      "Refuse only if the file has zero rows",
+      "Refuse above 1,200 rows, as today"
+     ],
+     "feedback": "To be adjusted according to past variations. One row of difference is normal every day; zero only would have let 1,200 through."
+    }
+   ],
+   "explain": "Destroy the old only when the new one has proved itself.",
+   "code": {
+    "lang": "python",
+    "src": "db.execute(\"DELETE FROM prices\")\nfor row in read(\"prices.csv\"):\n    insert(row)"
+   },
+   "variants": [
+    {
+     "scenario": "With the barrier in place, a new incident: 50,000 rows, no error, and yet all prices are multiplied by 100.\n\nThe supplier now sends \"1990\" instead of \"19.90\".",
+     "steps": [
+      {
+       "prompt": "Which check would have seen it?",
+       "choices": [
+        "A comparison with yesterday’s prices",
+        "A higher threshold on the number of rows",
+        "A check that prices are written in digits",
+        "A second reading of the very same file"
+       ],
+       "feedback": "50,000 unique rows with positive prices: all is true. Only a comparison with the usual shows that something is wrong."
+      },
+      {
+       "prompt": "How do you write this check?",
+       "choices": [
+        "Refuse if the median ratio is far from 1",
+        "Refuse if one single price has changed",
+        "Refuse all prices that are above €1,000",
+        "Refuse if the average ends with 2 zeros"
+       ],
+       "feedback": "New price / old price, for each product: the median is usually 1. Here, 100. One changed price is normal, and expensive products exist."
+      },
+      {
+       "prompt": "The supplier says: \"It was announced in our documentation.\" What do you add?",
+       "choices": [
+        "The expected format, checked on arrival",
+        "A division by 100 if the price seems high",
+        "An exclusion of the supplier for a month",
+        "A reading of their site every morning"
+       ],
+       "feedback": "A division by guesswork will be wrong for products that really cost €1,990. Declare the unit, check a field or a version, and stop if it changes."
+      }
+     ],
+     "explain": "A barrier only stops what it describes. Each incident adds one line to it.",
+     "code": {
+      "lang": "python",
+      "src": "checks = [\n    len(rows) > 45_000,\n    unique(r.id for r in rows),\n    all(r.price > 0 for r in rows),\n]"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Six hours, and a failure at the fifth",
+   "scenario": "Bea’s processing converts 72 files, one after the other, in 6 hours. It fails about one night out of three, often towards the end. Then everything starts again from the beginning.",
+   "steps": [
+    {
+     "prompt": "How long does it take per file on average?",
+     "choices": [
+      "5 minutes",
+      "12 minutes",
+      "72 seconds",
+      "30 minutes"
+     ],
+     "feedback": "6 × 60 / 72. It is the most that should be lost in a failure."
+    },
+    {
+     "prompt": "What do you add?",
+     "choices": [
+      "A note of the files done, to resume from there",
+      "Three attempts at the complete processing",
+      "A larger server, so as to finish before failing",
+      "A conversion of the 72 files at the same time"
+     ],
+     "feedback": "On restart, skip what has already been sent. Starting again three times could last 18 hours."
+    },
+    {
+     "prompt": "The failure occurs between upload() and the note \"done\". What happens on restart?",
+     "choices": [
+      "The file is sent a second time",
+      "The file is forgotten for good",
+      "The 72 files are all sent again",
+      "The program refuses to restart"
+     ],
+     "feedback": "So sending twice must be harmless: same destination name, which replaces. Noting before sending would be worse, because a file would then be missing without anyone knowing."
+    }
+   ],
+   "explain": "Notes allow you to resume. Replacing instead of adding makes this resumption safe.",
+   "code": {
+    "lang": "python",
+    "src": "def main():\n    for path in files:   # 72 files\n        data = convert(path)\n        upload(data)"
+   },
+   "variants": [
+    {
+     "scenario": "Same processing, now with resume. Bea looks at the failures: always the same file, number 58, 40 times larger than the others.",
+     "steps": [
+      {
+       "prompt": "Why does it fail one night out of three?",
+       "choices": [
+        "Memory runs out when others also use it",
+        "Number 58 is an unlucky one for this disk",
+        "to_parquet() refuses files that are large",
+        "The note \"done\" is wrong for this one file"
+       ],
+       "feedback": "It passes when the machine is calm. A failure that depends on the hour often reveals a shared resource."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Read this file by pieces, write as you go",
+        "Put this file at the beginning of the list",
+        "Skip it, since the 71 others are correct",
+        "Give this file three additional attempts"
+       ],
+       "feedback": "The memory then depends on the piece. Placed first, it would fail just as much. Three attempts would only be three chances to fall on a calm moment."
+      },
+      {
+       "prompt": "Next year, the files will be 3 times larger. How do you prepare?",
+       "choices": [
+        "Follow the memory and the duration each night",
+        "Rent a machine that is 3 times larger today",
+        "Ask that sales no longer increase next year",
+        "Do nothing: reading by pieces solves it all"
+       ],
+       "feedback": "Pieces fix the memory, not the duration: 6 hours would become 18. A curve will say several months in advance when to act, for example by treating several files at once."
+      }
+     ],
+     "explain": "Resuming helps you to live with failures. Looking at which one comes back helps you to remove it.",
+     "code": {
+      "lang": "python",
+      "src": "def convert(path):\n    df = pd.read_csv(path)  # all of it\n    return df.to_parquet()"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Two totals that do not agree",
+   "scenario": "Accounting finds €2,418,330.17. Ines’s table gives 2,418,329.94. Difference: 23 cents, over 3 million rows. The amounts are stored as float.",
+   "steps": [
+    {
+     "prompt": "Where can such a small difference come from?",
+     "choices": [
+      "Roundings of float, or lines rounded apart",
+      "A sale of 23 cents, forgotten by accounting",
+      "A currency converted at the wrong exchange rate",
+      "A shop that was missing from the source file"
+     ],
+     "feedback": "To be verified, not assumed. float alone gives much smaller differences on this size: rounding each line to the cent is a more likely explanation."
+    },
+    {
+     "prompt": "How do you find out?",
+     "choices": [
+      "Compare by month, then by shop, then by line",
+      "Add 23 cents to the last row of the table",
+      "Recalculate the same total until it matches",
+      "Convert all the amounts to text, then compare"
+     ],
+     "feedback": "Cut the difference in half again and again. If it is in one place, it is a wrong line. If it is spread everywhere, it is a rule of rounding."
+    },
+    {
+     "prompt": "What do you change so that this can no longer happen?",
+     "choices": [
+      "Whole cents, and one written rule of rounding",
+      "float with twice as many digits after the comma",
+      "A tolerance of €1 for every one of the reports",
+      "A total rounded to the nearest thousand euros"
+     ],
+     "feedback": "With whole numbers, the order of the additions no longer matters. And the rule, by line or on the total, must be the same as that of accounting."
+    }
+   ],
+   "explain": "23 cents are not serious. Not knowing where they come from is.",
+   "code": {
+    "lang": "python",
+    "src": "df[\"eur\"].sum()       # float64\nsum_by_shop.sum()     # other result"
+   },
+   "variants": [
+    {
+     "scenario": "Ines also publishes an audience curve: estimated unique visitors, with a margin of 2%. The marketing director finds 1,204,000 in one tool, and 1,221,000 in another. \"Which one is wrong?\"",
+     "steps": [
+      {
+       "prompt": "What is the difference between the two?",
+       "choices": [
+        "About 1.4%",
+        "About 14%",
+        "About 0.1%",
+        "About 17%"
+       ],
+       "feedback": "17,000 / 1,204,000 = 1.4%. Within the margin announced for both."
+      },
+      {
+       "prompt": "What do you answer?",
+       "choices": [
+        "Both agree: about 1.2 million visitors",
+        "The lower one, since it is more careful",
+        "The higher one, since it is more recent",
+        "The average of the two is the exact number"
+       ],
+       "feedback": "Giving seven digits promised a precision that does not exist. Display \"1.2 million\" and the question will no longer be asked."
+      },
+      {
+       "prompt": "The invoice of an advertising partner is calculated on this number. What changes?",
+       "choices": [
+        "An exact count, on a definition they signed",
+        "Nothing: 1.4% is always an acceptable gap",
+        "The higher number, to be sure to be paid",
+        "The two tools, with an average on the invoice"
+       ],
+       "feedback": "Money and a contract: 40 minutes of calculation per month are justified. The definition of a visitor matters even more than the tool."
+      }
+     ],
+     "explain": "23 unexplained cents deserved an investigation, 17,000 visitors did not. It all depends on what was promised.",
+     "code": {
+      "lang": "python",
+      "src": "# tool A: estimate, HyperLogLog\n# tool B: estimate, other settings\n# exact count: 30 GB, 40 minutes"
+     }
+    }
+   ]
+  }
+ ]
+}

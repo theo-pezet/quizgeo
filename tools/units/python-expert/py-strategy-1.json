@@ -1,0 +1,1183 @@
+{
+ "unit": {
+  "id": "py-strategy-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "A useful test strategy",
+  "description": "Expert level: risk, doubles, properties, mutation, unstable tests, references, speed, and what tests cannot prove"
+ },
+ "cards": [
+  {
+   "slug": "risk-first-testing",
+   "level": "avance",
+   "term": "Test where it hurts",
+   "definition": "You cannot test everything with the same care. Multiply the probability of an error by its cost: payments, access rights, data deletion and code modified often come first. A page that nobody opens can wait.",
+   "example": "Refund calculation: 40 tests. \"About us\" page: one, which checks that it opens.",
+   "alts": [
+    "Distributing testing effort according to likelihood and cost of failure."
+   ]
+  },
+  {
+   "slug": "confidence-against-cost",
+   "level": "avance",
+   "term": "Confidence against cost",
+   "definition": "A quick test of one function is cheap, but does not say whether the parts fit together. A test of the entire application does, but it is slow and breaks for many reasons. Have many of the first, enough in the middle, and a few of the last.",
+   "example": "600 quick tests in 8 s, 80 with the database in 40 s, 6 complete journeys in 3 min.",
+   "alts": [
+    "Choosing the level of a test from what it proves and what it costs to run and maintain."
+   ]
+  },
+  {
+   "slug": "test-the-behavior",
+   "level": "avance",
+   "term": "Test the behavior, not the inside",
+   "definition": "A good test describes what the code promises: this input, this result. If it checks which internal function was called, it breaks at each reorganization, and lets real errors through. A useful sign: you can rewrite the inside without touching the tests.",
+   "example": "Check that the basket total is 40, not that _apply_discount() was called once.",
+   "alts": [
+    "Writing assertions on observable results so that refactoring does not break them."
+   ]
+  },
+  {
+   "slug": "fake-instead-of-mock",
+   "level": "avance",
+   "term": "A fake rather than a mock",
+   "definition": "A mock says yes to all and records the calls. A fake is a small real version: a repository that keeps its objects in a dictionary. It reacts like the original, serves many tests, and does not repeat the implementation in each one.",
+   "example": "FakeUsers().add(ana), then get(\"ana\") really gives her back.",
+   "alts": [
+    "Replacing a dependency with a simplified working version rather than scripted answers."
+   ]
+  },
+  {
+   "slug": "autospec",
+   "level": "avance",
+   "term": "autospec",
+   "definition": "An ordinary Mock accepts any method and any argument, including ones that do not exist. With create_autospec() or autospec=True, it copies the signatures of the real object, and refuses a wrong call. It still does not check that the answers are realistic.",
+   "example": "mailer.sendd(\"hi\"): accepted by a Mock, refused with autospec.",
+   "alts": [
+    "Making a test double reject calls that the real object would not accept."
+   ]
+  },
+  {
+   "slug": "double-against-reality",
+   "level": "avance",
+   "term": "Compare the double with the real one",
+   "definition": "A fake drifts away from the real service without anyone noticing. Write one series of tests, and run it on both: often on the fake, once a day on the real one in its test environment. When the partner changes, you learn it before your customers do.",
+   "example": "The same 8 tests for FakePayments and for the test account of the supplier.",
+   "alts": [
+    "Running identical checks on a stand-in and on the actual service to keep them aligned."
+   ]
+  },
+  {
+   "slug": "property-test",
+   "level": "avance",
+   "term": "Property test",
+   "definition": "Instead of choosing examples, write a rule that is always true, and let the tool invent hundreds of inputs. With Hypothesis: decode(encode(x)) == x. Particularly good at finding empty texts, zeros, duplicates and strange characters.",
+   "example": "For any amount and any n, the sum of the shares equals the amount.",
+   "alts": [
+    "Checking a general rule on many generated inputs rather than a few chosen examples."
+   ]
+  },
+  {
+   "slug": "smallest-counterexample",
+   "level": "avance",
+   "term": "Smallest counterexample",
+   "definition": "When a property fails, Hypothesis simplifies the input as long as the failure persists. You receive [0, 0] rather than a list of 300 numbers. Add this case as an ordinary test: it documents the bug and stays after the repair.",
+   "example": "Failure on 187 characters, reduced to a single space.",
+   "alts": [
+    "Reducing a failing input to its simplest form in order to understand it."
+   ]
+  },
+  {
+   "slug": "test-oracle",
+   "level": "avance",
+   "term": "How do we know what is right?",
+   "definition": "A test needs a source of truth other than the code tested. Copying today’s result only proves that it does not move. Sources: a calculation by hand, the rule of the business, a slow but obvious version, a known relation between two results.",
+   "example": "Compare the fast sort with sorted() on 1,000 random lists.",
+   "alts": [
+    "The independent source that tells what the expected result should be."
+   ]
+  },
+  {
+   "slug": "controlled-time-and-chance",
+   "level": "avance",
+   "term": "Time and chance under control",
+   "definition": "A test must give the same result at midnight, on February 29 and on another computer. Give the date as an argument, fix the seed of the random generator, and avoid real pauses. Otherwise it fails one day a year, always the wrong one.",
+   "example": "report(today=date(2028, 2, 29)) and random.Random(7)",
+   "alts": [
+    "Supplying dates and random values yourself so that a test always replays the same way."
+   ]
+  },
+  {
+   "slug": "unstable-test",
+   "level": "avance",
+   "term": "Unstable test",
+   "definition": "It passes, then fails, without any change. Rerunning until it is green teaches the team to ignore red. Take it out of the blocking series, with a name and a date, then look for the cause: order, clock, network, waiting time, shared data. It may also be a real bug.",
+   "example": "2% of failures on 200 tests: nearly every run shows a red for nothing.",
+   "alts": [
+    "A check whose outcome changes at random and that wears out trust in the whole suite."
+   ]
+  },
+  {
+   "slug": "mutation-testing",
+   "level": "avance",
+   "term": "Mutation testing",
+   "definition": "A tool deliberately slips errors into your code: < becomes <=, + becomes -. If no test fails, this line is executed but not checked. Slow, so keep it for critical modules.",
+   "example": "if age >= 18 becomes if age > 18: all the tests pass. The limit was never tested.",
+   "alts": [
+    "Measuring the strength of tests by inserting small bugs and seeing whether they are caught."
+   ]
+  },
+  {
+   "slug": "blind-spot-of-coverage",
+   "level": "avance",
+   "term": "Blind spot of coverage",
+   "definition": "Coverage says which lines were executed, not whether the result was checked, nor whether a case is missing in the code. A low figure reveals a hole, a high figure proves little. Use it to find what is forgotten, not as a target.",
+   "example": "A test without any assert can give 100%.",
+   "alts": [
+    "What the percentage of executed lines does not tell about quality."
+   ]
+  },
+  {
+   "slug": "see-it-fail",
+   "level": "avance",
+   "term": "See the test fail",
+   "definition": "A test that has never been red may check nothing: wrong file, forgotten assert, name that pytest does not collect. For a bug, write the test first, see it fail for the right reason, then correct. Otherwise, break the code for a moment, to see.",
+   "example": "def check_total(): pytest never runs it, since its name does not begin with test.",
+   "alts": [
+    "Confirming that a check really can detect the problem it is meant to detect."
+   ]
+  },
+  {
+   "slug": "real-database-in-tests",
+   "level": "avance",
+   "term": "A real database in tests",
+   "definition": "Replacing PostgreSQL with SQLite or a fake hides precisely what breaks: constraints, types, concurrent access, migrations. For the code that talks to the database, use the same product and the same version, started in a container and cleaned between tests.",
+   "example": "SQLite accepts text in a whole number column by default. PostgreSQL refuses it.",
+   "alts": [
+    "Testing the storage code against the same engine as in production."
+   ]
+  },
+  {
+   "slug": "feedback-time",
+   "level": "avance",
+   "term": "Time before the answer",
+   "definition": "A series that lasts 40 minutes is run once a day, and an error is then lost among ten changes. Aim for a few minutes at each change, the rest at night. Measure the slowest ones first: often, 5% of the tests take most of the time.",
+   "example": "pytest --durations=10 displays the ten slowest.",
+   "alts": [
+    "How long a developer waits to know whether a change broke something."
+   ]
+  },
+  {
+   "slug": "independent-tests",
+   "level": "avance",
+   "term": "Tests independent of one another",
+   "definition": "Each test prepares what it needs and leaves nothing behind. If test B only passes after A, it will fail when run alone, or in parallel. Run them in a random order from time to time: hidden links appear.",
+   "example": "A global cache filled by the first test, and used without knowing it by the second.",
+   "alts": [
+    "Ensuring that the result of a test does not depend on which ones ran before it."
+   ]
+  },
+  {
+   "slug": "reference-output",
+   "level": "avance",
+   "term": "Reference output",
+   "definition": "Store a complete expected result, a report or an email for example, and compare. Practical for a large output, and dangerous if everyone accepts the new version without reading. Keep the files small, readable, and free of dates that change.",
+   "example": "invoice_expected.txt: the difference displays exactly the modified line.",
+   "alts": [
+    "Comparing a whole output with a saved version reviewed by a person."
+   ]
+  },
+  {
+   "slug": "delete-a-test",
+   "level": "avance",
+   "term": "Deleting a test",
+   "definition": "A test has a cost: time, repairs, reading. Delete it if it repeats another, if it checks a detail without a promise, or if its function has disappeared. Not because it is red and annoying: first find out what it protects.",
+   "example": "12 tests that check the same discount through 12 screens: keep one per rule.",
+   "alts": [
+    "Removing a check that no longer brings confidence in proportion to its upkeep."
+   ]
+  },
+  {
+   "slug": "check-in-production",
+   "level": "avance",
+   "term": "Checks in production",
+   "definition": "Tests do not know real data, real traffic or the settings of the server. Complete them: a small journey run every five minutes, a release to 5% of users, and alerts on what matters, such as the number of orders.",
+   "example": "A robot buys a test item every 5 minutes. A failure warns the team at once.",
+   "alts": [
+    "Verifying the running system itself, for what no test beforehand can reproduce."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "The method name is misspelled. What does this program display?",
+   "choices": [
+    "True",
+    "False",
+    "None",
+    "AttributeError"
+   ],
+   "explain": "An ordinary Mock invents everything asked of it. The test passes, and the same line would fail in production.",
+   "code": {
+    "lang": "python",
+    "src": "from unittest.mock import Mock\nm = Mock()\nm.sendd(\"hello\")\nprint(m.sendd.called)"
+   },
+   "output": "True",
+   "variants": [
+    {
+     "prompt": "Same misspelling, with autospec. What is displayed?",
+     "choices": [
+      "refused",
+      "accepted",
+      "None",
+      "hello"
+     ],
+     "explain": "The double only knows the methods of the real class, with their signature. If the class changes its name for a method, the test warns.",
+     "code": {
+      "lang": "python",
+      "src": "from unittest import mock\nclass Mailer:\n    def send(self, text): ...\n\nm = mock.create_autospec(Mailer)\ntry:\n    m.sendd(\"hello\")\nexcept AttributeError:\n    print(\"refused\")\nelse:\n    print(\"accepted\")"
+     },
+     "output": "refused"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "This test is executed. What is displayed?",
+   "choices": [
+    "passed",
+    "AssertionError",
+    "4",
+    "3"
+   ],
+   "explain": "The line is executed, so it counts as covered. But nothing is compared: there is no assert.",
+   "code": {
+    "lang": "python",
+    "src": "def total(xs):\n    return sum(xs) + 1   # bug\n\ndef test_total():\n    total([1, 2])\n\ntest_total()\nprint(\"passed\")"
+   },
+   "output": "passed",
+   "variants": [
+    {
+     "prompt": "Look at the parentheses. What is displayed?",
+     "choices": [
+      "passed",
+      "failed",
+      "wrong",
+      "None"
+     ],
+     "explain": "ok is a tuple of two elements, so it is always true. The same trap exists with assert (condition, \"message\"): Python warns about it with a SyntaxWarning.",
+     "code": {
+      "lang": "python",
+      "src": "def total(xs):\n    return sum(xs) + 1   # bug\n\nok = (total([1, 2]) == 3, \"wrong\")\nif ok:\n    print(\"passed\")\nelse:\n    print(\"failed\")"
+     },
+     "output": "passed"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How many small errors does this test let through?",
+   "choices": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "explain": "The test tries 30 and 5. bad2 is caught, but bad1 is not: only the age of 18 distinguishes it from the right version. This is what mutation testing reveals.",
+   "code": {
+    "lang": "python",
+    "src": "def adult(age): return age >= 18\ndef bad1(age): return age > 18\ndef bad2(age): return age <= 18\n\nmissed = 0\nfor f in (bad1, bad2):\n    if f(30) and not f(5):\n        missed += 1\nprint(missed)"
+   },
+   "output": "1",
+   "variants": [
+    {
+     "prompt": "The age of 18 is added to the test. How many errors get through now?",
+     "choices": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ],
+     "explain": "Limits are where < and <= differ. Testing exactly the limit, just before and just after costs three lines.",
+     "code": {
+      "lang": "python",
+      "src": "def bad1(age): return age > 18\ndef bad2(age): return age <= 18\n\nmissed = 0\nfor f in (bad1, bad2):\n    if f(30) and f(18) and not f(5):\n        missed += 1\nprint(missed)"
+     },
+     "output": "0"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two tests share a list. What do they display, in this order?",
+   "choices": [
+    "True False",
+    "True True",
+    "False True",
+    "False False"
+   ],
+   "explain": "The first one leaves a pen in the list. Give each test its own cart, with a fixture for example.",
+   "code": {
+    "lang": "python",
+    "src": "cart = []\n\ndef test_add():\n    cart.append(\"pen\")\n    return len(cart) == 1\n\ndef test_empty():\n    return len(cart) == 0\n\nprint(test_add(), test_empty())"
+   },
+   "output": "True False",
+   "variants": [
+    {
+     "prompt": "The same tests, in the other order. What do they display?",
+     "choices": [
+      "True True",
+      "True False",
+      "False True",
+      "False False"
+     ],
+     "explain": "All green, and the defect is still there. A random order reveals this kind of link before a colleague adds a test in the middle.",
+     "code": {
+      "lang": "python",
+      "src": "cart = []\n\ndef test_add():\n    cart.append(\"pen\")\n    return len(cart) == 1\n\ndef test_empty():\n    return len(cart) == 0\n\nprint(test_empty(), test_add())"
+     },
+     "output": "True True"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two properties are checked on this function. What is displayed?",
+   "choices": [
+    "True True",
+    "True False",
+    "False True",
+    "False False"
+   ],
+   "explain": "No duplicate, nothing lost: both hold. But the order is not guaranteed by a set, and no property speaks of it. A property test only checks the rules you thought of.",
+   "code": {
+    "lang": "python",
+    "src": "def dedupe(xs):\n    return list(set(xs))\n\nxs = [3, 3, 1]\nys = dedupe(xs)\nsame = set(ys) == set(xs)\nprint(len(ys) == 2, same)"
+   },
+   "output": "True True",
+   "variants": [
+    {
+     "prompt": "This property is checked on three texts. What is displayed?",
+     "choices": [
+      "True False False",
+      "True True False",
+      "True True True",
+      "False False False"
+     ],
+     "explain": "A comma in a word, then the empty list, which gives back a list with an empty text. Hypothesis would find these two cases in a moment.",
+     "code": {
+      "lang": "python",
+      "src": "def pack(words):\n    return \",\".join(words)\n\ndef unpack(text):\n    return text.split(\",\")\n\nfor w in ([\"a\", \"b\"], [\"a,b\"], []):\n    same = unpack(pack(w)) == w\n    print(same, end=\" \")"
+     },
+     "output": "True False False"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this test really check?",
+   "choices": [
+    "That two copies of the formula agree",
+    "That the tax rate of 20% is the right one",
+    "That the gross price is right for the law",
+    "That the price stays right with any number"
+   ],
+   "explain": "If 1.2 is wrong in the code, it is wrong in the test too. Write the result calculated elsewhere: assert p.gross() == 120.",
+   "code": {
+    "lang": "python",
+    "src": "def test_price():\n    p = Product(net=100)\n    expected = p.net * 1.2\n    assert p.gross() == expected"
+   },
+   "variants": [
+    {
+     "prompt": "What does this test really check?",
+     "choices": [
+      "That charge() was called, no more",
+      "That the right amount was charged",
+      "That the payment service works well",
+      "That the customer was charged once"
+     ],
+     "explain": "The amount is not looked at, and the answer was invented by the test. assert_called_once_with(4990, \"EUR\") would already say much more.",
+     "code": {
+      "lang": "python",
+      "src": "def test_checkout():\n    pay = Mock()\n    pay.charge.return_value = \"ok\"\n    checkout(cart, pay)\n    pay.charge.assert_called_once()"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "500 independent tests each fail at random 1 time in 1,000. How often is the whole series red for no reason?",
+   "choices": [
+    "About 39%",
+    "About 0.1%",
+    "About 5%",
+    "About 50%"
+   ],
+   "explain": "1 - 0.999 to the power of 500 = 0.39. Each test seems almost perfect, and more than one run in three wastes the team’s time.",
+   "variants": [
+    {
+     "prompt": "To save time, a colleague automatically reruns each failing test up to three times. What is the risk?",
+     "choices": [
+      "A real bug that appears at random is hidden",
+      "Good tests will begin to fail more frequently",
+      "The series will always last three times longer",
+      "Coverage will be divided by three each time"
+     ],
+     "explain": "A race or a forgotten waiting time also shows itself one time in ten. If you rerun, keep the count of the tests saved this way, and deal with them."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A series lasts 35 minutes. pytest --durations shows that 12 tests out of 900 take 28 minutes. What do you do first?",
+   "choices": [
+    "Study these 12: pauses, network, repeated data",
+    "Delete half of the tests, chosen at random",
+    "Buy a computer that is twice as fast for each",
+    "Run the 900 tests only on Friday evening"
+   ],
+   "explain": "28 of the 35 minutes come from 1% of the tests. Often it is a sleep(), a real network call or a database created again each time.",
+   "variants": [
+    {
+     "prompt": "Even after optimization, 6 complete journeys take 9 minutes. Where do you place them?",
+     "choices": [
+      "After the quick ones, before each release",
+      "Before all the others, at each keystroke",
+      "Nowhere: what is slow has no usefulness",
+      "Only after a customer has complained"
+     ],
+     "explain": "First what is fast and catches most of the errors, in a few minutes. Then the slow ones, on what is ready to leave. Both are useful, but not at the same time."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A coverage of 95% is required to merge. What do you often see appear?",
+   "choices": [
+    "Tests without any real check, just to pass",
+    "Fewer bugs, in proportion to the percentage",
+    "Functions that become shorter and clearer",
+    "Tests that concentrate on the major risks"
+   ],
+   "explain": "A figure that becomes a target ceases to be a good measure. It is better to look at the lines not covered in the change, and ask why.",
+   "variants": [
+    {
+     "prompt": "A module of payments has 100% coverage, and a bug in production: negative amounts are accepted. Why was it not seen?",
+     "choices": [
+      "No line dealt with this case: none was missing",
+      "Coverage only counts the functions, not the lines",
+      "Negative amounts cannot be written in a Python test",
+      "100% is a rounded figure: it was really about 99%"
+     ],
+     "explain": "Coverage measures the code that exists. What was forgotten in the code has no line to color. Requirements, limits and properties are what make it appear."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your FakePayments has been accepting all amounts for two years. The real service now refuses those below €0.50. How would you have known?",
+   "choices": [
+    "By running the same tests on the real one too",
+    "By adding more tests that use the fake one",
+    "By raising the coverage of the fake to 100%",
+    "By replacing the fake with a Mock everywhere"
+   ],
+   "explain": "A daily run on the supplier’s test environment would have turned red. The fake then learns the new rule, and all the other tests with it.",
+   "variants": [
+    {
+     "prompt": "Must every test then use the real service of the supplier?",
+     "choices": [
+      "No: a few are enough to check the double",
+      "Yes: a double always ends up being wrong",
+      "Yes, unless the service answers in 1 second",
+      "No: the real one should never be contacted"
+     ],
+     "explain": "The others stay quick and reliable with the double. A few, outside the blocking series, watch over the difference between the two."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A bug is reported on February 29. What do you write first?",
+   "choices": [
+    "A test with this date, which fails",
+    "A correction, then a test that passes",
+    "A note to run the tests in four years",
+    "A test with today’s date, which passes"
+   ],
+   "explain": "Seeing red proves that the test reproduces the bug. After the correction, green means something. This requires a function that receives the date.",
+   "variants": [
+    {
+     "prompt": "A test has been green since its creation, four years ago. How do you know if it is useful?",
+     "choices": [
+      "Break the code on purpose, and see",
+      "Count the number of its assertions",
+      "Ask its author if it is a good one",
+      "Check that it takes less than 1 s"
+     ],
+     "explain": "Change a sign in the function: if the test stays green, it does not watch this. This is mutation testing, by hand."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You rewrite the inside of a function without changing what it does. 45 tests fail. What does it say?",
+   "choices": [
+    "They check the inside, not the result",
+    "The rewriting necessarily contains 45 bugs",
+    "The function should never be rewritten",
+    "45 tests are not enough for one function"
+   ],
+   "explain": "Check first that the results are truly identical. Then replace them with fewer tests, on inputs and outputs.",
+   "variants": [
+    {
+     "prompt": "Which of these checks will survive a complete reorganization of the code?",
+     "choices": [
+      "The total of the basket is 40 for this list",
+      "_apply_rules() is called before _add_tax()",
+      "The class Basket has exactly 6 attributes",
+      "The variable tmp contains the net price"
+     ],
+     "explain": "The three others describe a way of doing it. The first describes a promise: it will only change if the business decides so."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A team has 2 days to test a new site. Where does it begin?",
+   "choices": [
+    "Payment and access to customer accounts",
+    "The page of legal notices, which is simpler",
+    "The oldest functions, in order of creation",
+    "The colors of the buttons on each screen"
+   ],
+   "explain": "An error there costs money, or exposes data. Then what changes often. Say also what has not been tested: it is part of the result.",
+   "variants": [
+    {
+     "prompt": "Your storage code is tested with SQLite in memory, and runs on PostgreSQL. What escapes you?",
+     "choices": [
+      "Types, constraints and access at the same time",
+      "The Python syntax used in the storage module",
+      "The names of the functions called by the tests",
+      "The speed of your computer during the tests"
+     ],
+     "explain": "SQLite allows only one writer at a time and does not check types in the same way. The queries that pass here may fail there."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which description suits this object?",
+   "choices": [
+    "A small working version, shared by the tests",
+    "A mock that records each of the calls received",
+    "A copy of the database used in production",
+    "A decorator that speeds up the real class"
+   ],
+   "explain": "What is added can be read again, as with the real one. The tests then describe situations, and no longer lists of prepared answers.",
+   "code": {
+    "lang": "python",
+    "src": "class FakeUsers:\n    def __init__(self):\n        self.rows = {}\n\n    def add(self, user):\n        self.rows[user.id] = user\n\n    def get(self, id):\n        return self.rows.get(id)"
+   },
+   "variants": [
+    {
+     "prompt": "What will this test become if get_user() starts using another method of the repository?",
+     "choices": [
+      "It fails, although the result is right",
+      "It passes, and also checks the new method",
+      "It adapts, since a Mock guesses the results",
+      "It becomes slower, but it remains correct"
+     ],
+     "explain": "The prepared answer is attached to find_by_id(). A fake that holds Ana would answer through either method, as long as both exist.",
+     "code": {
+      "lang": "python",
+      "src": "repo = Mock()\nrepo.find_by_id.return_value = ana\nassert get_user(repo, 7) == ana"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "All the tests are green, and the site has been selling nothing since midnight: a key has expired on the server. What would have warned you?",
+   "choices": [
+    "A small test purchase, run regularly in production",
+    "A coverage of 100% on the module of payments",
+    "A more complete series before each new release",
+    "A mock of the payment, checked with autospec"
+   ],
+   "explain": "The code was right, the environment was not. A robot that buys every 5 minutes, or an alert on the number of orders, sees what no test before release can see.",
+   "variants": [
+    {
+     "prompt": "Your robot buys a test item in production every five minutes. Which precaution is essential?",
+     "choices": [
+      "Its orders are recognizable, and excluded",
+      "It buys an expensive item, to be realistic",
+      "It uses the card of one of your customers",
+      "It only runs when nobody is on the site"
+     ],
+     "explain": "Otherwise the warehouse sends parcels, and the sales figures are false. Mark them, filter them, and check that the filter works."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What will happen with this test?",
+   "choices": [
+    "It will fail when the season changes",
+    "It will always pass, whatever the date",
+    "It will fail only on another computer",
+    "It will pass only the very first time"
+   ],
+   "explain": "current_offer() reads the clock. Give it the date: current_offer(date(2027, 1, 1)). And test the first and the last day of the offer.",
+   "code": {
+    "lang": "python",
+    "src": "def test_new_year_offer():\n    offer = current_offer()\n    assert offer.name == \"Winter\""
+   },
+   "variants": [
+    {
+     "prompt": "This test fails once in a while. How do you make it useful?",
+     "choices": [
+      "Check that the elements are the same",
+      "Run it again whenever it is red",
+      "Use a list with only 2 numbers",
+      "Remove the call to shuffle()"
+     ],
+     "explain": "The starting order is one of the 120 possible: it will come out 1 time in 120. What is always true: sorted(xs) gives the starting list. With 2 numbers, it would fail half of the time.",
+     "code": {
+      "lang": "python",
+      "src": "def test_shuffle():\n    xs = list(range(5))\n    random.shuffle(xs)\n    assert xs != [0, 1, 2, 3, 4]"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two tests check the same rule in the same way, in two files. What do you do?",
+   "choices": [
+    "Keep the clearer one, delete the other",
+    "Keep both, because more tests are better",
+    "Delete both, since they are redundant",
+    "Merge the two files into a single one"
+   ],
+   "explain": "Two repairs at each change, for the same information. Check that no detail differs: sometimes the second one covers a particular case.",
+   "variants": [
+    {
+     "prompt": "Hypothesis gives you the failing input [0, 0]. Your original list had 300 numbers. What does it tell you?",
+     "choices": [
+      "A duplicate, or a zero, is probably enough",
+      "The bug only concerns lists of two elements",
+      "The 300 numbers are all of them equal to zero",
+      "The tool has lost a part of the information"
+     ],
+     "explain": "It removed all that was not necessary for the failure. Try [1, 1] and [0]: you will know which of the two is involved."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The suite that nobody believes",
+   "scenario": "At Mirage Travel, 1,200 tests, 25 minutes. One run in three is red for no reason, and people click on \"rerun\".\n\nLast Friday, a red was a real bug. It was rerun, became green, and customers were charged twice.",
+   "steps": [
+    {
+     "prompt": "Why is this test unstable?",
+     "choices": [
+      "One second is sometimes too short",
+      "The city of Rome has several airports",
+      "outbox cannot contain only one email",
+      "assert must not be used after a pause"
+     ],
+     "feedback": "The email leaves in the background. On a busy computer, it takes 1.2 s. And most of the time, we wait for nothing."
+    },
+    {
+     "prompt": "How do you make it reliable?",
+     "choices": [
+      "Wait for the event, with a maximum time",
+      "Wait for ten seconds instead of only one",
+      "Rerun it automatically up to five times",
+      "Accept 0 or 1 email in the final check"
+     ],
+     "feedback": "Check every 10 ms, for 5 s at most: it is quick when all is well, and fails for a true reason. Even better: call the sending directly, without a background."
+    },
+    {
+     "prompt": "What do you change in the rule of the team?",
+     "choices": [
+      "Unstable ones leave the series, with a name",
+      "Any red test is automatically run three times",
+      "Nobody can merge as long as a test is red",
+      "Red tests are examined every Friday evening"
+     ],
+     "feedback": "The blocking series must mean something again. The others are set apart, visible, assigned and dated. Without that, the third rule would block everyone at random."
+    }
+   ],
+   "explain": "A red that is ignored costs more than an absent test: it teaches people to ignore the next one.",
+   "code": {
+    "lang": "python",
+    "src": "def test_booking_email():\n    book(\"Rome\")\n    time.sleep(1)\n    assert len(outbox) == 1"
+   },
+   "variants": [
+    {
+     "scenario": "Mirage has set the unstable tests apart. One of them fails 1 time in 30, always on the same line. A colleague suggests deleting it.",
+     "steps": [
+      {
+       "prompt": "What do you suspect?",
+       "choices": [
+        "A real race: a seat sold twice",
+        "A computer that is a little too slow",
+        "A wrong seat number in this test",
+        "A pause that is missing before assert"
+       ],
+       "feedback": "The test does exactly what two customers will do. Its instability is that of the program."
+      },
+      {
+       "prompt": "1 failure in 30 in the test. What can you say about production?",
+       "choices": [
+        "It can happen there: the rate is unknown",
+        "It happens exactly to 1 sale in every 30",
+        "It never happens there: computers are faster",
+        "It only happens for the seat number 12A"
+       ],
+       "feedback": "The frequency depends on the traffic and on the machines. The possibility itself is proved, and a single case costs a customer."
+      },
+      {
+       "prompt": "What do you do with this test?",
+       "choices": [
+        "Correct the program, and keep the test",
+        "Delete it, since it is sometimes red",
+        "Rerun it until the result is green",
+        "Change the check into buyers >= 1"
+       ],
+       "feedback": "Reserve in a single operation, in the database. Then run the test 1,000 times. The reasoning gives the guarantee, the test watches over it."
+      }
+     ],
+     "explain": "Before deleting an unstable test, ask who is unstable: the test, or the program?",
+     "code": {
+      "lang": "python",
+      "src": "def test_two_buyers():\n    seat = Seat(\"12A\")\n    run_together(seat.book, seat.book)\n    assert seat.buyers == 1"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One hundred percent",
+   "scenario": "Hugo’s module of discounts has 100% coverage and 64 tests. This week, orders of exactly €100 did not get their discount, \"from €100\".",
+   "steps": [
+    {
+     "prompt": "Why did 100% coverage see nothing?",
+     "choices": [
+      "Every line runs, but 100 is never tried",
+      "The module was not included in the count",
+      "Two assertions in one test cancel each other",
+      "64 tests are too few to reach a real 100%"
+     ],
+     "feedback": "200 goes through one branch, 50 through the other. All the lines are green. The error is between the two, at the limit."
+    },
+    {
+     "prompt": "Which tool would have pointed to this line?",
+     "choices": [
+      "Mutation testing, by turning > into >=",
+      "A more precise measure of the coverage",
+      "A checker of types, in its strict mode",
+      "A profiler, run on the 64 present tests"
+     ],
+     "feedback": "The change makes no test fail: the tool reports that this comparison is not checked. It would not have said which of the two is right."
+    },
+    {
+     "prompt": "Who knows whether it is > or >=?",
+     "choices": [
+      "The rule: \"from €100\", so €100 included",
+      "The code, since it has been there longer",
+      "The tests, since they are all of them green",
+      "The tool, since it proposed to change it"
+     ],
+     "feedback": "The source of truth is the sentence written for the customers. Then write three tests: 99.99, 100 and 100.01."
+    }
+   ],
+   "explain": "Coverage says where you have been. It does not say whether you looked.",
+   "code": {
+    "lang": "python",
+    "src": "def discount(total):\n    if total > 100:\n        return total * 0.1\n    return 0\n\ndef test_discount():\n    assert discount(200) == 20\n    assert discount(50) == 0"
+   },
+   "variants": [
+    {
+     "scenario": "Hugo launches mutation testing on the complete site: 1,000 modifications, 9 hours, 120 of them seen by no test.\n\nThe manager asks for 0 before the next release, in a week.",
+     "steps": [
+      {
+       "prompt": "Which of these three do you deal with first?",
+       "choices": [
+        "The test on the role \"admin\"",
+        "The log message removed",
+        "The limit of 30 becoming 31",
+        "All three, in this order"
+       ],
+       "feedback": "Reversing a check of rights makes no test fail: this is a security hole that nobody watches. The two others are of little consequence."
+      },
+      {
+       "prompt": "What do you answer to the manager about \"0\"?",
+       "choices": [
+        "Some are harmless: we sort by risk",
+        "Yes: 120 tests can be written in a week",
+        "No: the tool makes too many mistakes",
+        "Yes, by excluding the 120 from the report"
+       ],
+       "feedback": "Writing a test that requires 30 and not 31 would freeze a detail. Sort the 120, deal with money and rights, and say what remains and why."
+      },
+      {
+       "prompt": "How do you use this tool later?",
+       "choices": [
+        "On critical modules, and on what changes",
+        "On the complete site, at each modification",
+        "Once only, since the work has been done",
+        "On the tests, to check that they are fast"
+       ],
+       "feedback": "9 hours for everything, a few minutes for a file that has just been modified. This is where the information is useful."
+      }
+     ],
+     "explain": "A tool finds places to look at. The risk decides which ones deserve an hour.",
+     "code": {
+      "lang": "python",
+      "src": "# seen by no test:\n#  log.info(\"start\")  -> removed\n#  timeout = 30       -> 31\n#  if role == \"admin\" -> !="
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The perfect double",
+   "scenario": "Lena’s order service has 210 tests, all green, in 3 seconds. Since this morning, no order has gone through in production.\n\nYesterday, the stock team renamed reserve() into hold().",
+   "steps": [
+    {
+     "prompt": "Why are the tests green?",
+     "choices": [
+      "The Mock still accepts the old name",
+      "The tests were not run since yesterday",
+      "place_order() does not call the stock",
+      "hold() and reserve() are the same thing"
+     ],
+     "feedback": "The double says yes to everything. The test describes a world that has not existed since yesterday."
+    },
+    {
+     "prompt": "Which small change would have shown the problem?",
+     "choices": [
+      "create_autospec(Stock)",
+      "Mock(return_value=True)",
+      "A second identical Mock",
+      "A coverage of 100%"
+     ],
+     "feedback": "The double then has the methods of the true class, and reserve() no longer exists: AttributeError. It is one line per test, or one fixture for all."
+    },
+    {
+     "prompt": "And if hold() now returned a dictionary instead of True?",
+     "choices": [
+      "autospec would not see it: try the real one",
+      "autospec would refuse the value returned",
+      "The Mock would adapt to the new value",
+      "All the tests would fail on their own"
+     ],
+     "feedback": "autospec checks names and arguments, not the realism of your answers. A few tests with the real Stock are necessary to see this."
+    }
+   ],
+   "explain": "The more a double obeys, the less it teaches you.",
+   "code": {
+    "lang": "python",
+    "src": "def test_order():\n    stock = Mock()\n    stock.reserve.return_value = True\n    r = place_order(item, stock)\n    assert r == \"ok\""
+   },
+   "variants": [
+    {
+     "scenario": "Scalded by this, Lena removes all the doubles. The 210 tests now use the real stock, the real payment test account and the real email.\n\nDuration: 41 minutes. Yesterday, the payment test account was down for 5 hours, and nobody could release anything.",
+     "steps": [
+      {
+       "prompt": "What does this test need, to check a label?",
+       "choices": [
+        "Neither stock, nor payment, nor email",
+        "The real payment, to know the rate",
+        "The real email, to display the label",
+        "All of them, as they form one whole"
+       ],
+       "feedback": "vat_label(rate) is a calculation. Testing it through the complete order makes it slow, and breaks it for reasons that have nothing to do with it."
+      },
+      {
+       "prompt": "Which distribution do you propose?",
+       "choices": [
+        "Many without network, few with the real ones",
+        "Half and half, so that it is well balanced",
+        "All with the real ones, but only at night",
+        "All with doubles again, but written better"
+       ],
+       "feedback": "Pure rules without anything, the assembly with fakes, and about ten tests with the real services."
+      },
+      {
+       "prompt": "The payment test account is down. Should it block a release?",
+       "choices": [
+        "Not by itself: warn, and let someone decide",
+        "Yes, always: a red test must block everyone",
+        "No: the tests on payment are of no use here",
+        "Yes, as long as the supplier has not replied"
+       ],
+       "feedback": "If the release does not touch payment, the risk is small. If it does, wait. A test that depends on others informs, and a person decides."
+      }
+     ],
+     "explain": "All fake, you see nothing. All real, you can no longer move. The right mix depends on the question asked.",
+     "code": {
+      "lang": "python",
+      "src": "def test_vat_label():\n    order = place_order(\n        item, stock, payment, email)\n    assert order.label == \"VAT 20%\""
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The rule for any number",
+   "scenario": "Tom writes a function that divides an invoice between roommates. He tested 90 between 3, and 100 between 4.",
+   "steps": [
+    {
+     "prompt": "Which property must be true for all inputs?",
+     "choices": [
+      "sum(split(c, n)) == c",
+      "split(c, n)[0] == c / n",
+      "len(split(c, n)) == c",
+      "split(c, n) == [c] * n"
+     ],
+     "feedback": "Nobody pays more or less than the total of the invoice. This rule needs no example."
+    },
+    {
+     "prompt": "Hypothesis finds a counterexample and simplifies it. Which one is plausible?",
+     "choices": [
+      "cents=1, n=2",
+      "cents=100, n=4",
+      "cents=0, n=1",
+      "cents=90, n=3"
+     ],
+     "feedback": "1 cent between 2: round(0.5) is 0, so the sum is 0. The three others work. The simplest failing case says it all."
+    },
+    {
+     "prompt": "Tom corrects it. What does he do with the case 1 and 2?",
+     "choices": [
+      "He adds it as an ordinary, named test",
+      "He forgets it, as it has been corrected",
+      "He removes the property, now useless",
+      "He excludes it from the inputs generated"
+     ],
+     "feedback": "It documents the bug and is always replayed. The property continues to look for others."
+    }
+   ],
+   "explain": "An example checks what you thought of. A property looks for what you did not think of.",
+   "code": {
+    "lang": "python",
+    "src": "def split(cents, n):\n    part = round(cents / n)\n    return [part] * n"
+   },
+   "variants": [
+    {
+     "scenario": "Tom wants to do the same with a function that recommends films. \"But what is the right answer? I cannot calculate it.\"",
+     "steps": [
+      {
+       "prompt": "Which property can be checked without knowing the right answer?",
+       "choices": [
+        "No film already seen is proposed",
+        "The first film is the best of all",
+        "The user will like all the films",
+        "The list is the same for everyone"
+       ],
+       "feedback": "Other examples: no duplicate, all exist in the catalog, no film forbidden at the user’s age. They do not prove the quality, they exclude the absurd."
+      },
+      {
+       "prompt": "Which relation between two results can be checked?",
+       "choices": [
+        "Mixing the order of films changes nothing",
+        "Doubling the films doubles the quality",
+        "Two users always receive different lists",
+        "Removing a user improves the other ones"
+       ],
+       "feedback": "If the list changes when the catalog arrives in another order, there is a bug, whatever the right answer. Provided that ties are decided by a rule."
+      },
+      {
+       "prompt": "What about the quality itself?",
+       "choices": [
+        "Measure it on past choices, then in use",
+        "Check that the function returns in 1 s",
+        "Read the code of the model line by line",
+        "Ask Hypothesis for the best list possible"
+       ],
+       "feedback": "It is an evaluation, with a score and a comparison, not a test that is green or red. Both are necessary."
+      }
+     ],
+     "explain": "Without a known answer, three supports remain: rules, relations between results, and measurement.",
+     "code": {
+      "lang": "python",
+      "src": "def recommend(user, films):\n    ...  # a model, impossible to redo\n         # by hand"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The report that approves itself",
+   "scenario": "A program produces reports of 4,000 lines. The test compares them with a saved version. When it is red, a command replaces the reference.\n\nFor three weeks, the reports have shown negative stocks. The test was green.",
+   "steps": [
+    {
+     "prompt": "What happened?",
+     "choices": [
+      "Someone accepted a wrong reference",
+      "The comparison forgets negative numbers",
+      "The report is too long to be compared",
+      "update_refs.py deleted the stock lines"
+     ],
+     "feedback": "Red, command, green. The error became the expected result, and the test now protects it."
+    },
+    {
+     "prompt": "Why did nobody see it in the review?",
+     "choices": [
+      "The difference had thousands of lines",
+      "The file ref.txt cannot be displayed",
+      "Reviews do not show the text files",
+      "Negative stocks are normal in a report"
+     ],
+     "feedback": "The date and the order of the lines changed as well: everything was modified. Freeze the date, sort, and take 20 lines of data rather than 4,000."
+    },
+    {
+     "prompt": "Which test would have resisted better?",
+     "choices": [
+      "A rule: no stock is below zero",
+      "A second copy of the same reference",
+      "A longer report, with more columns",
+      "A comparison that ignores the numbers"
+     ],
+     "feedback": "A rule cannot be \"updated\" with a command. Keep the reference for the layout, the rules for the meaning."
+    }
+   ],
+   "explain": "A reference is worth the attention of the one who accepts it.",
+   "code": {
+    "lang": "python",
+    "src": "def test_report():\n    out = render(DATA)\n    ref = Path(\"ref.txt\").read_text()\n    assert out == ref\n\n# red? run: python update_refs.py"
+   },
+   "variants": [
+    {
+     "scenario": "Another program sends 9 kinds of emails. Its 9 references are short, 15 lines each, with a fixed date and name.\n\nA colleague finds them \"old-fashioned\", and wants to replace them with 60 assertions.",
+     "steps": [
+      {
+       "prompt": "What does the reference of 15 lines do better?",
+       "choices": [
+        "It shows the whole email as it will be read",
+        "It runs faster than 60 assertions on a text",
+        "It accepts any change without any reaction",
+        "It checks that the email has been delivered"
+       ],
+       "feedback": "A forgotten blank line or a sentence in double is visible at a glance. The 60 assertions check pieces, and would miss them."
+      },
+      {
+       "prompt": "What makes these references healthy, unlike the 4,000 lines?",
+       "choices": [
+        "A person can read the difference in full",
+        "They are written in a more recent format",
+        "They are only compared once every month",
+        "They contain no number, only sentences"
+       ],
+       "feedback": "15 lines, stable data: at each change, the review shows exactly the modified sentence, and someone decides."
+      },
+      {
+       "prompt": "What would you add all the same?",
+       "choices": [
+        "One direct test on the calculated amount",
+        "Nothing: a reference covers all the needs",
+        "The 60 assertions, next to the references",
+        "A reference of 4,000 lines for the emails"
+       ],
+       "feedback": "If 49.90 becomes wrong, a small test of the calculation says why at once. The reference only says that the email has changed."
+      }
+     ],
+     "explain": "The same technique, good or dangerous: it depends on whether someone can still read it.",
+     "code": {
+      "lang": "python",
+      "src": "assert \"Hello Ana\" in text\nassert \"Your order\" in text\nassert \"49.90\" in text\n# and 57 others"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Nine hundred tests to sort",
+   "scenario": "Yara inherits 900 tests. 300 of them check the same tax through 300 screens. The team spends one day a week repairing them.",
+   "steps": [
+    {
+     "prompt": "What does the 300th test add to the first one?",
+     "choices": [
+      "Almost nothing: the rule is the same",
+      "300 times more confidence in the tax",
+      "A verification of all the tax rates",
+      "A faster way of finding the error"
+     ],
+     "feedback": "If the rate is wrong, 300 tests turn red for one cause. If a button is moved, 300 are to be repaired."
+    },
+    {
+     "prompt": "What do you put in their place?",
+     "choices": [
+      "Direct tests of the rule, and a few screens",
+      "300 tests, but written by an automatic tool",
+      "A single test, which opens the 300 screens",
+      "Nothing: the tax has never been wrong yet"
+     ],
+     "feedback": "About ten cases on tax(country, kind), in milliseconds. Then two or three screens, to check that the rule is well connected."
+    },
+    {
+     "prompt": "Before deleting, what do you check?",
+     "choices": [
+      "That each rule is still tested elsewhere",
+      "That the tests have been green for a year",
+      "That their author has agreed in writing",
+      "That the coverage remains above 95%"
+     ],
+     "feedback": "Break the rule on purpose: the new tests must turn red. A screen that handles tax differently, for example for books, keeps its own test."
+    }
+   ],
+   "explain": "Deleting tests can increase confidence, if what they protected remains protected.",
+   "code": {
+    "lang": "python",
+    "src": "def test_screen_117():\n    page = browse(\"/product/117\")\n    page.click(\"#country\")\n    page.click(\"#fr\")\n    assert \"20%\" in page.text"
+   },
+   "variants": [
+    {
+     "scenario": "Encouraged, a colleague deletes 40 other tests: \"they are red, and nobody knows what they are for\".\n\nAll 40 concern the old customers, who have a special price.",
+     "steps": [
+      {
+       "prompt": "What do these 40 red tests perhaps say?",
+       "choices": [
+        "Old customers no longer have their price",
+        "The tests are too old, and must be deleted",
+        "The number 19 was wrong from the beginning",
+        "The year 2014 can no longer be used in Python"
+       ],
+       "feedback": "They all turned red at the same time, on the same subject: it is a signal, not a noise."
+      },
+      {
+       "prompt": "How do you find out?",
+       "choices": [
+        "Find the change, and ask what was promised",
+        "Replace 19 with 29 in each of the 40 tests",
+        "Wait for the first complaint from a customer",
+        "Run the 40 tests again, on another computer"
+       ],
+       "feedback": "The history says when they turned red, and with which change. The contract says whether the old price still applies."
+      },
+      {
+       "prompt": "The old price had been promised for life. What do you do?",
+       "choices": [
+        "Restore the price, then keep a few tests",
+        "Keep 29, since the program has decided it",
+        "Restore the 40 tests, as they were before",
+        "Delete the old customers from the program"
+       ],
+       "feedback": "Then refund those who paid 29. Five well-named tests are enough: \"price promised before 2015\". Their name will explain them next time."
+      }
+     ],
+     "explain": "Repeated is a reason to delete. Red and not understood is a reason to look.",
+     "code": {
+      "lang": "python",
+      "src": "def test_legacy_price():\n    c = Customer(since=2014)\n    assert price(c, \"PRO\") == 19\n    # now returns 29"
+     }
+    }
+   ]
+  }
+ ]
+}

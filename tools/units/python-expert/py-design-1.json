@@ -1,0 +1,1130 @@
+{
+ "unit": {
+  "id": "py-design-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "Designing code that lasts",
+  "description": "Expert level: where to cut, dependencies, pure core, impossible states, abstractions, libraries, services and decision notes"
+ },
+ "cards": [
+  {
+   "slug": "reason-to-change",
+   "level": "avance",
+   "term": "One reason to change",
+   "definition": "Group what changes together, separate what changes for different reasons. A file modified by the tax rules, the layout of the PDF and the email provider will be touched by three teams, for three reasons, and will break three times more often.",
+   "example": "VAT rule in pricing.py, PDF in invoice_pdf.py: a new logo no longer risks changing an amount.",
+   "alts": [
+    "Deciding the boundaries of a module according to who will ask for it to be modified, and why."
+   ]
+  },
+  {
+   "slug": "coupling",
+   "level": "avance",
+   "term": "Coupling",
+   "definition": "What one part must know about another in order to work. The more it knows, the more a change spreads. A function call with three clear values is a light link. Reading the other’s tables or internal attributes is a heavy one.",
+   "example": "Five modules read the orders table directly: renaming one column means changing five modules.",
+   "alts": [
+    "The amount of knowledge about another part that a piece of code depends on."
+   ]
+  },
+  {
+   "slug": "dependency-direction",
+   "level": "avance",
+   "term": "Direction of dependencies",
+   "definition": "The rules of the business should not import the technical details: database, web framework, supplier. The details depend on the rules, and not the reverse. We can then replace a tool, or test a rule, without touching the rest.",
+   "example": "pricing.py imports neither Django nor SQLAlchemy. The Django view imports pricing.py.",
+   "alts": [
+    "Making technical tools point towards business rules, never the opposite."
+   ]
+  },
+  {
+   "slug": "functional-core",
+   "level": "avance",
+   "term": "Calculating core, active shell",
+   "definition": "Put decisions in pure functions: same inputs, same outputs, nothing else. Around them, a thin layer reads, calls the core, then writes. The core is tested in milliseconds, without a database or a mock.",
+   "example": "decide_refund(order, today) returns a decision. The shell loads the order and makes the payment.",
+   "alts": [
+    "Isolating decisions without side effects inside a thin layer that talks to the outside world."
+   ]
+  },
+  {
+   "slug": "injected-dependency",
+   "level": "avance",
+   "term": "Dependency passed as an argument",
+   "definition": "Instead of creating its client or reading the clock itself, a function receives them. The test gives a false one, production gives the real one. An ordinary parameter is enough: no framework is needed for this in Python.",
+   "example": "def expire(session, now): rather than datetime.now() hidden in the middle.",
+   "alts": [
+    "Handing a function the tools it uses rather than letting it build or find them."
+   ]
+  },
+  {
+   "slug": "early-abstraction",
+   "level": "avance",
+   "term": "Abstraction too early",
+   "definition": "A general layer built for a single case guesses the future, and guesses badly. Wait for two or three real cases: they show what truly varies. Until then, simple code is easier to change than a wrong framework.",
+   "example": "An AbstractExporterFactory for a single CSV export.",
+   "alts": [
+    "Generalizing before real examples have shown which parts differ."
+   ]
+  },
+  {
+   "slug": "wrong-abstraction",
+   "level": "avance",
+   "term": "Wrong abstraction",
+   "definition": "Two pieces of code that look alike today are merged, then each new need adds a parameter and an if. Duplication costs less than that. When a shared function is full of special cases, copy it back in each caller, simplify, then look again.",
+   "example": "send(user, is_admin, is_invoice, skip_log, legacy=True)",
+   "alts": [
+    "Shared code that became more expensive than the repetition it was meant to avoid."
+   ]
+  },
+  {
+   "slug": "deep-module",
+   "level": "avance",
+   "term": "Deep module",
+   "definition": "A small interface that hides a lot of work. The opposite, a class whose methods only pass the call on, adds something to learn without hiding anything. Judge an interface by what it saves the reader from knowing.",
+   "example": "open(path) hides disks, buffers and encodings behind one single call.",
+   "alts": [
+    "Offering much functionality behind few things to learn."
+   ]
+  },
+  {
+   "slug": "hidden-decision",
+   "level": "avance",
+   "term": "Hidden decision",
+   "definition": "Each module keeps to itself a choice that could change: file format, supplier, cache. If this choice shows through names, types or errors, everybody depends on it. The question: what could I replace tomorrow without warning anyone?",
+   "example": "find_customer() returns a Customer, not a row from the database driver.",
+   "alts": [
+    "Keeping a replaceable technical choice invisible to the other modules."
+   ]
+  },
+  {
+   "slug": "impossible-state",
+   "level": "avance",
+   "term": "Impossible state",
+   "definition": "Choose data that cannot represent an absurdity, rather than checking everywhere. Three booleans allow eight combinations, of which five have no meaning. One status chosen from three leaves only the real cases.",
+   "example": "Not paid=False with refunded=True, but status = \"refunded\".",
+   "alts": [
+    "Shaping data so that contradictory situations cannot even be written."
+   ]
+  },
+  {
+   "slug": "state-transitions",
+   "level": "avance",
+   "term": "Allowed transitions",
+   "definition": "For an order or a subscription, write in one place the possible statuses and the passages between them. Everything else is refused. Otherwise each screen invents its own rule, and one day an order that has been refunded is shipped.",
+   "example": "paid to shipped, or refunded. From refunded: nothing.",
+   "alts": [
+    "Listing in one table which status can follow which, and rejecting the rest."
+   ]
+  },
+  {
+   "slug": "translate-at-the-border",
+   "level": "avance",
+   "term": "Translate at the border",
+   "definition": "The data of a supplier are converted into your own objects as soon as they arrive, in one place only. Their names, their formats and their oddities do not enter further. If they change, or if you leave, you rewrite one file.",
+   "example": "stripe_adapter.py turns \"succeeded\" and cents into your Payment.",
+   "alts": [
+    "Converting an external format once, on entry, so that it does not spread through the code."
+   ]
+  },
+  {
+   "slug": "value-object",
+   "level": "avance",
+   "term": "Value object",
+   "definition": "A small unchangeable type for a value that has its own rules: an amount with its currency, a period, an address. It is checked at its creation, compares by its content, and prevents euros from being added to dollars.",
+   "example": "@dataclass(frozen=True) class Money: cents: int; currency: str",
+   "alts": [
+    "An immutable type defined by its content, which carries the rules of a value."
+   ]
+  },
+  {
+   "slug": "boolean-argument",
+   "level": "avance",
+   "term": "Boolean argument",
+   "definition": "export(data, True, False): impossible to read, and often the sign of two functions in one. If the flag changes what the function does, make two. If it adjusts a detail, make it keyword-only, with a name that speaks.",
+   "example": "def export(data, *, with_header=True)",
+   "alts": [
+    "A true-or-false parameter that hides two different behaviors behind the same call."
+   ]
+  },
+  {
+   "slug": "assembly-point",
+   "level": "avance",
+   "term": "A single place for assembly",
+   "definition": "Somewhere, real objects must be created and connected: database, clients, settings. Do it in one place, at the start. The rest receives what it needs, and does not know where it comes from. You then read the whole wiring in one page.",
+   "example": "main(): settings, then database, then mailer, then App(database, mailer).",
+   "alts": [
+    "Building and connecting the concrete parts of a program once, at its entry."
+   ]
+  },
+  {
+   "slug": "build-or-library",
+   "level": "avance",
+   "term": "Write it or take a library",
+   "definition": "Compare the whole life, not the first day. A library brings tests and corrections, but also updates, flaws and its own dependencies. Write it yourself if it is small, stable and at the heart of your business. Never your own cryptography.",
+   "example": "12 lines to group a list: write them. Reading PDF files: take a library.",
+   "alts": [
+    "Choosing between owning code and depending on someone else’s, over several years."
+   ]
+  },
+  {
+   "slug": "modules-before-services",
+   "level": "avance",
+   "term": "Modules before services",
+   "definition": "Separate services add the network, partial failures, versions and deployments. A single program divided into clear modules gives most of the order without this cost. Separate when a part needs another pace, another scale or another team.",
+   "example": "4 developers, 11 services: each function changes three deposits.",
+   "alts": [
+    "Preferring clear boundaries inside one program until a real reason to split it appears."
+   ]
+  },
+  {
+   "slug": "reversible-decision",
+   "level": "avance",
+   "term": "Reversible decision",
+   "definition": "If going back is easy, decide quickly and learn. If it is expensive, such as a public format, a database or an identifier seen by customers, take the time, try on a small scale, and keep a way out.",
+   "example": "Name of an internal function: one minute. Format of the public API: one week.",
+   "alts": [
+    "Adjusting the time spent on a choice to the cost of changing one’s mind."
+   ]
+  },
+  {
+   "slug": "decision-note",
+   "level": "avance",
+   "term": "Decision note",
+   "definition": "One page: the context, the choice, what was rejected and why, what would make us change our mind. Written on the day, kept with the code. Two years later, it avoids both blind respect and the repetition of a known error.",
+   "example": "\"PostgreSQL rather than MongoDB: transactions needed. To review beyond 2 TB.\"",
+   "alts": [
+    "A short record of why an architectural choice was made, stored beside the code."
+   ]
+  },
+  {
+   "slug": "next-change-test",
+   "level": "avance",
+   "term": "Test of the next change",
+   "definition": "To judge a structure, take the three most probable requests and count the places to modify. A good structure makes likely changes small. It does not need to be ready for everything, and nobody can be.",
+   "example": "\"Add a means of payment\": 1 file, or 14? This is the real score of the design.",
+   "alts": [
+    "Evaluating a structure by how many places the next likely requests would touch."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "What does this comparison display?",
+   "choices": [
+    "True",
+    "False",
+    "700",
+    "None"
+   ],
+   "explain": "A dataclass compares its content, and addition creates a new object. Two equal amounts are interchangeable, like two equal numbers.",
+   "code": {
+    "lang": "python",
+    "src": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Money:\n    cents: int\n    cur: str\n    def __add__(self, o):\n        if self.cur != o.cur:\n            raise ValueError\n        cents = self.cents + o.cents\n        return Money(cents, self.cur)\n\na = Money(500, \"EUR\")\nb = Money(200, \"EUR\")\nprint(a + b == Money(700, \"EUR\"))"
+   },
+   "output": "True",
+   "variants": [
+    {
+     "prompt": "And with two different currencies?",
+     "choices": [
+      "refused",
+      "700 EUR",
+      "700 USD",
+      "None"
+     ],
+     "explain": "The rule is written once, in the type. With simple numbers, the program would have displayed 7.00 without anyone noticing.",
+     "code": {
+      "lang": "python",
+      "src": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Money:\n    cents: int\n    cur: str\n    def __add__(self, o):\n        if self.cur != o.cur:\n            raise ValueError\n        cents = self.cents + o.cents\n        return Money(cents, self.cur)\n\na = Money(500, \"EUR\")\ntry:\n    a + Money(200, \"USD\")\nexcept ValueError:\n    print(\"refused\")"
+     },
+     "output": "refused"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this table answer?",
+   "choices": [
+    "False",
+    "True",
+    "None",
+    "KeyError"
+   ],
+   "explain": "refunded has no entry, so nothing can follow it. The refusal is the default: forgetting a case blocks it, instead of allowing it.",
+   "code": {
+    "lang": "python",
+    "src": "NEXT = {\n    \"new\": {\"paid\", \"cancelled\"},\n    \"paid\": {\"shipped\", \"refunded\"},\n    \"shipped\": {\"refunded\"},\n}\n\ndef can(now, then):\n    return then in NEXT.get(now, ())\n\nprint(can(\"refunded\", \"shipped\"))"
+   },
+   "output": "False",
+   "variants": [
+    {
+     "prompt": "What does this table answer?",
+     "choices": [
+      "True",
+      "False",
+      "None",
+      "KeyError"
+     ],
+     "explain": "A returned parcel can be refunded. If the business one day forbids it, there is only one line to change, and all the screens follow.",
+     "code": {
+      "lang": "python",
+      "src": "NEXT = {\n    \"new\": {\"paid\", \"cancelled\"},\n    \"paid\": {\"shipped\", \"refunded\"},\n    \"shipped\": {\"refunded\"},\n}\n\ndef can(now, then):\n    return then in NEXT.get(now, ())\n\nprint(can(\"shipped\", \"refunded\"))"
+     },
+     "output": "True"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An order is described by four booleans: paid, shipped, cancelled, refunded. How many combinations can the program store?",
+   "choices": [
+    "16",
+    "10",
+    "8",
+    "5"
+   ],
+   "explain": "2 × 2 × 2 × 2 = 16. Only 5 have a meaning here: new, paid, shipped, cancelled, refunded. The 11 others are bugs waiting to happen.",
+   "variants": [
+    {
+     "prompt": "You replace four booleans with one status out of 5. What do you gain?",
+     "choices": [
+      "Absurd combinations cannot be stored",
+      "The program uses four times less memory",
+      "Tests are no longer needed on orders",
+      "Statuses can be modified by anyone"
+     ],
+     "explain": "No need to check everywhere that an order is not both shipped and cancelled. The passages between statuses remain to be controlled, with a table of transitions."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Why is this function difficult to test?",
+   "choices": [
+    "Its result changes with the day",
+    "It has no loop to go through",
+    "It does not modify the invoice",
+    "It returns a simple boolean"
+   ],
+   "explain": "Today the test passes, in a month perhaps not. Give the date as an argument: is_late(invoice, today). The caller decides, and the test chooses.",
+   "code": {
+    "lang": "python",
+    "src": "def is_late(invoice):\n    today = date.today()\n    return invoice.due < today"
+   },
+   "variants": [
+    {
+     "prompt": "What must be prepared to test this function?",
+     "choices": [
+      "An invoice and two dates, nothing else",
+      "A false clock, installed in the system",
+      "A database that contains the invoice",
+      "A framework that injects dependencies"
+     ],
+     "explain": "This is the whole benefit of an argument. No mock, no waiting, and the case \"due today\" is written in one line.",
+     "code": {
+      "lang": "python",
+      "src": "def is_late(invoice, today):\n    return invoice.due < today"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What do you think of this call?",
+   "choices": [
+    "Unreadable: name these options",
+    "Clear, since it fits on one line",
+    "Fast: booleans are lighter in RAM",
+    "Wrong: a list cannot be exported"
+   ],
+   "explain": "You have to open the definition to understand. With * in the signature, Python requires the names: export(orders, with_header=True).",
+   "code": {
+    "lang": "python",
+    "src": "export(orders, True, False, True)"
+   },
+   "variants": [
+    {
+     "prompt": "What do you do with this function?",
+     "choices": [
+      "Make two functions with clear names",
+      "Add a third value to by_sms",
+      "Move by_sms to first position",
+      "Put by_sms in a global variable"
+     ],
+     "explain": "The two halves share nothing except the name. The caller already knows which one it wants: let it say so.",
+     "code": {
+      "lang": "python",
+      "src": "def notify(user, by_sms):\n    if by_sms:\n        ...  # 30 lines\n    else:\n        ...  # 30 other lines"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is the main weakness of this code?",
+   "choices": [
+    "A business rule depends on two tools",
+    "The function has only one parameter",
+    "A discount should be stored as text",
+    "The two imports are in the wrong order"
+   ],
+   "explain": "To test \"a loyal customer gets 10%\", you need a database and the internet. Separate: the shell finds out whether they are loyal, the core decides the discount.",
+   "code": {
+    "lang": "python",
+    "src": "import stripe\nimport db\n\ndef discount(order):\n    row = db.query(\"...\", order.id)\n    if stripe.is_loyal(row.sid):\n        return 0.1\n    return 0"
+   },
+   "variants": [
+    {
+     "prompt": "This version replaces it. What did we gain?",
+     "choices": [
+      "The rule is tested without any tool",
+      "The program makes fewer calls",
+      "The discount is more accurate",
+      "The database becomes optional"
+     ],
+     "explain": "The same questions are still asked, but elsewhere. The rule can be read, tested and reused. On the other hand, someone must still write the shell and test that it connects well.",
+     "code": {
+      "lang": "python",
+      "src": "def discount(is_loyal):\n    return 0.1 if is_loyal else 0"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A program has a single CSV export. A colleague proposes a base class, a factory and a plugin system, \"for the future\". What do you answer?",
+   "choices": [
+    "Let us wait for a second real format",
+    "Yes: the future always comes in the end",
+    "Yes, but without writing any tests for it",
+    "No: classes are not made for exports"
+   ],
+   "explain": "The second case will show what varies: the columns, the encoding, the sending? Guessing now means building the wrong variation, and having to maintain it.",
+   "variants": [
+    {
+     "prompt": "A third export format arrives, and you see the same 40 lines for the third time. What do you do?",
+     "choices": [
+      "Extract what the three really share",
+      "Copy them a third time, out of habit",
+      "Merge everything in one big function",
+      "Leave the decision to the next person"
+     ],
+     "explain": "Three real cases show the common part and the differences. Do not force: if one of the three has a different logic, leave it apart."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A shared function has received 7 options in two years. Each caller uses a different combination. What do you do first?",
+   "choices": [
+    "Copy it back to callers, and simplify each",
+    "Add an 8th option that combines the others",
+    "Rename the 7 options in alphabetical order",
+    "Forbid anyone from using it from now on"
+   ],
+   "explain": "In each caller, the options are known: whole branches disappear. The common part that remains, if there is any, will be the right function. Do it step by step, with tests.",
+   "variants": [
+    {
+     "prompt": "Two rules are identical today: the age limit for a discount and the one for an account. Do you share the constant?",
+     "choices": [
+      "No: they will change for different reasons",
+      "Yes: the same number must be written once",
+      "Yes, with a comment about the two usages",
+      "No: a constant is slower than a number"
+     ],
+     "explain": "The duplication that is harmful is that of a single piece of knowledge. Here there are two, which happen to be equal. The day one changes, sharing would silently change the other."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A class has 12 methods, each of which only calls the same method on another object. What do you think?",
+   "choices": [
+    "It adds something to learn, and hides nothing",
+    "It is a good protection against future changes",
+    "It is a deep module, as it has 12 methods",
+    "It should have 24 methods to be complete"
+   ],
+   "explain": "A layer must bring something: a simplification, a translation, a rule. Otherwise each change must be made twice.",
+   "variants": [
+    {
+     "prompt": "Which of these two interfaces is deeper? A: mailer.send(to, subject, body). B: connect(), login(), set_headers(), encode(), transmit(), close().",
+     "choices": [
+      "A: one call hides all of these steps",
+      "B: it offers six methods against one",
+      "B: each step is visible to the caller",
+      "Both: the email that leaves is the same"
+     ],
+     "explain": "With B, each caller must know the order of the steps, and will forget close() one day. B can exist, but inside A."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A supplier’s API returns {\"st\": \"OK\", \"amt\": \"1250\"}. Where should these names appear in your program?",
+   "choices": [
+    "In the module that talks to the supplier",
+    "Everywhere, so that it stays consistent",
+    "In the database, exactly as received",
+    "In the templates that display the price"
+   ],
+   "explain": "One place converts \"OK\" into your status, and \"1250\" into an amount. Keeping the raw answer in a log is useful, as long as nobody calculates with it.",
+   "variants": [
+    {
+     "prompt": "You change payment supplier. In a well-divided program, what must be rewritten?",
+     "choices": [
+      "The adapter, and its tests",
+      "All the screens with a price",
+      "The rules for refunding orders",
+      "The structure of the orders table"
+     ],
+     "explain": "If refund rules mention the supplier, the border has leaked. In reality, two suppliers never have quite the same abilities: expect a few adjustments."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A team of 4 wants to split its program into 9 services, \"to be clean\". It deploys once a week and has no load problem. What do you advise?",
+   "choices": [
+    "Clear modules in the same program first",
+    "9 services, as large companies already do",
+    "18 services: the smaller they are, the better",
+    "No division at all, not even in modules"
+   ],
+   "explain": "With 9 services, a function call becomes a network call that can fail, and one request crosses several versions. Modules with clear borders can be separated later, if a reason appears.",
+   "variants": [
+    {
+     "prompt": "Which situation really justifies separating a part into a service?",
+     "choices": [
+      "It needs 40 machines, the rest needs 2",
+      "Its file has just passed 500 lines",
+      "Its author prefers another text editor",
+      "Its name does not go with the others"
+     ],
+     "explain": "A very different scale, pace or team, or an isolation required by security. The size of a file is settled with a second file."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which of these decisions deserves the longest discussion?",
+   "choices": [
+    "The identifiers that customers will store",
+    "The name of a private function in a module",
+    "The library that displays a progress bar",
+    "The folder in which the tests are placed"
+   ],
+   "explain": "Customers will copy these identifiers into their own tools: they can no longer be changed without them. The others are corrected in an hour.",
+   "variants": [
+    {
+     "prompt": "The team has been hesitating for three weeks between two logging libraries. What do you suggest?",
+     "choices": [
+      "Choose one today, behind a small function",
+      "Three more weeks, to be absolutely certain",
+      "Use both at once, throughout the program",
+      "Write a third one, better than both of them"
+     ],
+     "explain": "It is cheap to undo, so the discussion already costs more than an error. A thin function around it makes the way back even easier."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You find a strange choice in the code, two years old. Its author has left. What would have helped you the most?",
+   "choices": [
+    "A note with the reasons and rejected options",
+    "A diagram of all of the classes in the project",
+    "A comment on each line, saying what it does",
+    "The complete list of the author’s old emails"
+   ],
+   "explain": "The code shows what was chosen, never what was ruled out. With \"to review if\", you also know whether the reason still holds.",
+   "variants": [
+    {
+     "prompt": "Which sentence deserves to be in a decision note?",
+     "choices": [
+      "\"No MongoDB: we need transactions\"",
+      "\"PostgreSQL is a popular database\"",
+      "\"The code is in the folder named src\"",
+      "\"Meeting on Tuesday, all were present\""
+     ],
+     "explain": "A choice, an alternative, a reason: it can be discussed again if the reason disappears. The rest is description."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Parsing a date in a format specific to your company: 10 lines, stable for 5 years. A library does it, with 14 dependencies. What do you choose?",
+   "choices": [
+    "Write the 10 lines, with their tests",
+    "The library, since it already exists",
+    "The library, and copy it in your code",
+    "Neither: remove dates from the program"
+   ],
+   "explain": "14 dependencies to watch and update for 10 lines. The calculation would be the opposite for a complex, moving standard, such as time zones.",
+   "variants": [
+    {
+     "prompt": "Your program must check signed login tokens. A colleague offers to write the check himself, \"it is only 30 lines\". What do you say?",
+     "choices": [
+      "No: take a recognized, maintained library",
+      "Yes: 30 lines are easier to understand",
+      "Yes, if he adds plenty of comments to it",
+      "No: remove the check, it is not necessary"
+     ],
+     "explain": "In security, the errors are invisible: everything works, including for the attacker. A widely examined library has already met these cases."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Where should the connection to the database be created?",
+   "choices": [
+    "In the entry point, then passed to others",
+    "In each function that needs to read a row",
+    "At the top of each module, when imported",
+    "In the constructor of each business object"
+   ],
+   "explain": "One place, one moment, one configuration. Tests build another assembly without modifying the modules.",
+   "variants": [
+    {
+     "prompt": "A function receives 9 parameters, of which 7 are only passed on to other functions. What does it suggest?",
+     "choices": [
+      "Assemble elsewhere, and pass ready objects",
+      "Put these 7 parameters in global variables",
+      "Group the 9 parameters in a single string",
+      "Give the 7 parameters a default value"
+     ],
+     "explain": "It carries tools that it does not use. If the entry point builds a ready mailer, the function receives one object, and no longer the server, the port and the password."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two structures are proposed for a shop. How do you compare them concretely?",
+   "choices": [
+    "Count the files touched by likely requests",
+    "Count the total number of classes in each one",
+    "Choose the one that resembles a famous book",
+    "Choose the one whose diagram is prettiest"
+   ],
+   "explain": "\"A new means of payment\", \"a new country\", \"a new kind of discount\": go through each one on paper. The best structure depends on what is going to change here.",
+   "variants": [
+    {
+     "prompt": "Adding a means of payment requires changes in 14 files. What do you look for?",
+     "choices": [
+      "The knowledge repeated in these 14 places",
+      "A tool that modifies the 14 files at once",
+      "A developer who knows the 14 files by heart",
+      "A way to refuse any new means of payment"
+     ],
+     "explain": "Often the same if kind == \"card\" everywhere. One object per means of payment, which carries its rules, turns 14 changes into one new file."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The invoice that nobody dares touch",
+   "scenario": "Zofia’s invoicing function has 380 lines. Three teams modify it. In 6 months, 9 of its 14 bugs appeared in a part that nobody had meant to touch.\n\nComing requests: a new VAT rate, a new logo, another email provider.",
+   "steps": [
+    {
+     "prompt": "What is the main problem of this function?",
+     "choices": [
+      "It changes for several unrelated reasons",
+      "It has a name that is not precise enough",
+      "It is written with too few comments in it",
+      "It uses a multiplication for the total"
+     ],
+     "feedback": "The tax, the drawing and the sending belong to different people. Their only common point is being executed one after the other."
+    },
+    {
+     "prompt": "Which part do you extract first?",
+     "choices": [
+      "The calculation of VAT and of the total",
+      "The sending, because it uses the network",
+      "The logo, because it is the most visible",
+      "The db.get() line, as it is the shortest"
+     ],
+     "feedback": "It is a pure rule, where an error is the most expensive, and the easiest to test: total(net, country). The next request about VAT will then touch only this."
+    },
+    {
+     "prompt": "What becomes of invoice() at the end?",
+     "choices": [
+      "A short sequence: load, calculate, draw, send",
+      "Nothing: it must be deleted entirely",
+      "A class with 380 lines and one method",
+      "The same function, in a file of its own"
+     ],
+     "feedback": "The order of the steps is itself useful information. It can now be read in 6 lines, and each step has its own file, its own tests and its own reasons to change."
+    }
+   ],
+   "explain": "Cut where the requests come from different people, not every 50 lines.",
+   "code": {
+    "lang": "python",
+    "src": "def invoice(order_id):\n    o = db.get(order_id)\n    vat = 0.2 if o.zone == \"FR\" else 0\n    total = o.net * (1 + vat)\n    pdf = draw(o, total, LOGO)\n    smtp.send(o.email, pdf)\n    db.execute(PAID, order_id)"
+   },
+   "variants": [
+    {
+     "scenario": "Zofia has gone too far. The invoice now crosses 11 classes: InvoiceManager, InvoiceHandler, AbstractInvoiceProcessor and others.\n\nTo understand how the total is calculated, a new colleague opened 8 files. Only one class has more than one implementation.",
+     "steps": [
+      {
+       "prompt": "What does this class bring?",
+       "choices": [
+        "Nothing: it only passes on the call",
+        "A protection against wrong orders",
+        "A way of calculating the total faster",
+        "A clear border between two teams"
+       ],
+       "feedback": "If you delete it, and call the processor directly, no behavior changes. It is a good test for a layer."
+      },
+      {
+       "prompt": "What do you do with the 11 classes?",
+       "choices": [
+        "Remove those that hide no decision",
+        "Add diagrams to explain the 11 of them",
+        "Group the 11 classes in the same file",
+        "Give each class a second implementation"
+       ],
+       "feedback": "Keep the borders that serve: the calculation, the drawing, the sending. Inventing a second implementation to justify the first would be building in order to be right."
+      },
+      {
+       "prompt": "How do you recognize that you have removed enough?",
+       "choices": [
+        "The likely requests touch one or two places",
+        "There is only one class left in the program",
+        "Each of the files has exactly 100 lines in it",
+        "No function calls another function any more"
+       ],
+       "feedback": "The criterion does not change: the cost of the next change, and the time to understand. Neither 380 lines in a block nor 11 layers."
+      }
+     ],
+     "explain": "Too few borders, everything breaks together. Too many, and nobody finds anything any more.",
+     "code": {
+      "lang": "python",
+      "src": "class InvoiceHandler:\n    def __init__(self, inner):\n        self.inner = inner\n\n    def handle(self, order):\n        return self.inner.run(order)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The subscription in five booleans",
+   "scenario": "Support regularly finds subscriptions \"active and cancelled\" at once. Each screen decides in its own way who may enter.",
+   "steps": [
+    {
+     "prompt": "How many different situations can be stored?",
+     "choices": [
+      "32",
+      "5",
+      "10",
+      "25"
+     ],
+     "feedback": "2 to the power of 5. The business recognizes only 5. 27 combinations mean nothing, and each piece of code interprets them in its own way."
+    },
+    {
+     "prompt": "What do you suggest?",
+     "choices": [
+      "A single status, chosen from 5 values",
+      "A sixth boolean, named \"is_consistent\"",
+      "A check of the 5 booleans on each screen",
+      "A text field, free for support to fill in"
+     ],
+     "feedback": "The contradiction can no longer be written. Do it in the database too, with a constraint: other programs may write there."
+    },
+    {
+     "prompt": "27 existing subscriptions are contradictory. What do you do?",
+     "choices": [
+      "List them, and decide with the business",
+      "Make them active, to upset nobody at all",
+      "Delete them, since they are not valid",
+      "Convert at random, there are only a few"
+     ],
+     "feedback": "Behind each one, a customer pays, or no longer wants to pay. The code cannot guess. Decide case by case, write down the rule, then migrate."
+    }
+   ],
+   "explain": "If a situation makes no sense, the best check is to be unable to store it.",
+   "code": {
+    "lang": "python",
+    "src": "class Subscription:\n    active: bool\n    trial: bool\n    paused: bool\n    cancelled: bool\n    unpaid: bool"
+   },
+   "variants": [
+    {
+     "scenario": "The status is now unique. But a customer whose subscription was cancelled received a new invoice: an old task switched the status from cancelled to unpaid.",
+     "steps": [
+      {
+       "prompt": "What is still missing?",
+       "choices": [
+        "The passages allowed between statuses",
+        "A sixth status for old subscriptions",
+        "A boolean for each one of the statuses",
+        "A log of the number of subscriptions"
+       ],
+       "feedback": "Each status is valid, but not every passage. From cancelled, no automatic task should be able to leave."
+      },
+      {
+       "prompt": "Where do you write this rule?",
+       "choices": [
+        "In one function, through which all changes go",
+        "In each task, just before modifying the status",
+        "In the documentation of the subscriptions module",
+        "In the query that selects the unpaid invoices"
+       ],
+       "feedback": "change(sub, \"unpaid\") checks the table, then refuses or records. Repeating the rule in each task guarantees that one will be forgotten: that is precisely what has just happened."
+      },
+      {
+       "prompt": "What should happen when a task asks for a forbidden passage?",
+       "choices": [
+        "An error that can be seen, with the two statuses",
+        "Nothing: it is better to ignore it in silence",
+        "The change, followed by an automatic correction",
+        "A deletion of the subscription that is concerned"
+       ],
+       "feedback": "The error reveals that the task selects the wrong subscriptions. Ignored in silence, the problem would come back in another form."
+      }
+     ],
+     "explain": "Two protections: values that cannot be absurd, then passages that cannot be.",
+     "code": {
+      "lang": "python",
+      "src": "def mark_unpaid(sub):\n    sub.status = \"unpaid\"\n\ndef resume(sub):\n    sub.status = \"active\""
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Write it or install it",
+   "scenario": "Mateo’s program must read the PDF invoices of 40 suppliers, all laid out differently. He suggests writing the PDF reader himself, \"so as not to depend on anyone\".\n\n- His estimate: 3 weeks\n- A recognized library exists: 9 years old, one version every two months, 2 dependencies",
+   "steps": [
+    {
+     "prompt": "What does the estimate forget?",
+     "choices": [
+      "Years of strange files and corrections",
+      "The time needed to install the library",
+      "The price of the 40 suppliers’ PDF files",
+      "The fact that Python cannot read bytes"
+     ],
+     "feedback": "The first PDF is read in a week. Scanned, protected, damaged or badly generated ones arrive for ten years. The library has already met them."
+    },
+    {
+     "prompt": "What do you choose?",
+     "choices": [
+      "The library, behind a function of your own",
+      "The homemade reader, for full independence",
+      "The library, called from the whole program",
+      "Both of them, and compare them every day"
+     ],
+     "feedback": "read_invoice(path) returns your object. If the library stops one day, you change one file. The independence that matters is there."
+    },
+    {
+     "prompt": "What do you check before installing it?",
+     "choices": [
+      "Activity, license, known flaws, dependencies",
+      "Number of stars, and nothing else is needed",
+      "That its code is shorter than 1,000 lines",
+      "That it was written by one single person"
+     ],
+     "feedback": "And try it on 20 of your real invoices. Popularity helps, but does not say whether your files are read correctly. A single maintainer is rather a risk."
+    }
+   ],
+   "explain": "PDF is not Mateo’s business. Recognizing the invoices of his suppliers is: that is where his weeks will be useful.",
+   "code": {
+    "lang": "python",
+    "src": "def read_pdf(path):\n    data = open(path, \"rb\").read()\n    ...  # to be written"
+   },
+   "variants": [
+    {
+     "scenario": "To put a list into groups of 100, Mateo installed a library.\n\n- Last version: 4 years ago\n- 11 dependencies, 1 of which has a known flaw\n- The program uses only this function\n- Python 3.11 is used on the server",
+     "steps": [
+      {
+       "prompt": "What do you suggest?",
+       "choices": [
+        "Write the function: about 5 lines",
+        "Update megatools once a month",
+        "Install a second similar library",
+        "Keep it: the import already works"
+       ],
+       "feedback": "A loop with a slice is enough. Since Python 3.12, itertools.batched() does it too, but the server is on 3.11."
+      },
+      {
+       "prompt": "Which cases do you test in your version?",
+       "choices": [
+        "Empty list, exact multiple, and a remainder",
+        "A list of 100 rows, since this is the usual case",
+        "Negative numbers, and texts in capital letters",
+        "The speed, on lists that contain a billion rows"
+       ],
+       "feedback": "0, 200 and 250 rows. The last group, incomplete, is the one that homemade versions forget most often."
+      },
+      {
+       "prompt": "Which rule do you draw from it for the team?",
+       "choices": [
+        "Compare its use with the cost of the dependency",
+        "Never install any library from now on in a project",
+        "Always prefer a library, even for just one line",
+        "Accept only the libraries that have no dependency"
+       ],
+       "feedback": "5 stable lines on one side, 12 packages to watch on the other. For PDF files, the same comparison gave the opposite answer."
+      }
+     ],
+     "explain": "The question is not \"does it exist?\", but \"who will pay for it over five years?\"",
+     "code": {
+      "lang": "python",
+      "src": "from megatools import chunked\n\nfor group in chunked(rows, 100):\n    send(group)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Nine services for four people",
+   "scenario": "A team of 4 divided its shop into 9 services a year ago. A page now goes through 6 of them, one after the other.\n\n- Each service answers correctly 99.5% of the time\n- 7 changes out of 10 touch at least 3 services\n- No part needs more machines than the others",
+   "steps": [
+    {
+     "prompt": "If their failures are independent, how often does the page answer correctly?",
+     "choices": [
+      "About 97%",
+      "About 99.5%",
+      "About 94%",
+      "About 99.9%"
+     ],
+     "feedback": "0.995 to the power of 6 = 0.970. Three pages out of 100 fail, while each service seems excellent. A function call did not have this problem."
+    },
+    {
+     "prompt": "What does \"7 changes out of 10 touch 3 services\" show?",
+     "choices": [
+      "The borders are not in the right place",
+      "The team should have 9 developers instead",
+      "Services must be divided even further",
+      "Changes are too small to be deployed alone"
+     ],
+     "feedback": "What changes together should live together. Here the network runs through the middle of each request."
+    },
+    {
+     "prompt": "What do you suggest?",
+     "choices": [
+      "Bring the closest ones together, in modules",
+      "Rewrite everything, starting from an empty file",
+      "Add a tenth service that checks the 9 others",
+      "Add three attempts to each one of the calls"
+     ],
+     "feedback": "Begin with those that always change together, one at a time. The borders remain, but in the same program. Three attempts would hide the failures and add load."
+    }
+   ],
+   "explain": "Dividing does not remove complexity. It moves it to the network, where it is less visible.",
+   "code": {
+    "lang": "python",
+    "src": "def page(order_id):\n    o = http.get(ORDERS + order_id)\n    c = http.get(CUSTOMERS + o[\"cid\"])\n    p = http.get(PRICES + o[\"pid\"])\n    ...  # 3 other calls"
+   },
+   "variants": [
+    {
+     "scenario": "Another team, 30 people. Its program resizes the photos and displays the shop.\n\n- Photos: 60 machines during sales, 2 the rest of the time\n- Shop: 4 machines, all the time\n- A crash of the resizing brings the whole shop down\n- The photo team waits for the others’ agreement to deploy",
+     "steps": [
+      {
+       "prompt": "Is a separation justified here?",
+       "choices": [
+        "Yes: scale, failure and team differ",
+        "No: services are always a mistake",
+        "No: the function has only 5 lines",
+        "Yes, since 30 people need 30 services"
+       ],
+       "feedback": "Three independent reasons, and measured ones. The previous team had none of them."
+      },
+      {
+       "prompt": "How do the two parts talk to each other?",
+       "choices": [
+        "The shop drops off a request, and does not wait",
+        "The shop calls the service, and waits for the end",
+        "The two share the same tables in the database",
+        "The service reads the memory of the shop directly"
+       ],
+       "feedback": "A queue: the visitor gets \"Thank you\" at once, and a crash of the photos only delays the photos. Sharing tables would link them again by the least visible place."
+      },
+      {
+       "prompt": "What does the shop display while the photo is not ready?",
+       "choices": [
+        "A planned waiting image, then the photo",
+        "An error page, asking to start again",
+        "Nothing: the product is hidden for good",
+        "The original photo of 40 MB, at full size"
+       ],
+       "feedback": "The separation creates a new state, \"not yet ready\". It must be designed, with a time limit beyond which someone is warned."
+      }
+     ],
+     "explain": "Same pattern, two opposite answers. A service is the answer to a measured problem, not a style.",
+     "code": {
+      "lang": "python",
+      "src": "def upload(request):\n    photo = request.files[\"photo\"]\n    for size in SIZES:\n        save(resize(photo, size))\n    return page(\"Thank you\")"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The rule hidden in the tools",
+   "scenario": "The rule: \"a return is refunded if it arrives within 30 days, except sale items\". Testing it takes 40 seconds, and requires a database and a payment account.\n\nThree bugs this year, all on the limit of 30 days.",
+   "steps": [
+    {
+     "prompt": "What prevents the rule from being tested easily?",
+     "choices": [
+      "It is mixed with database, clock and payment",
+      "It is written with the word \"and\" and with a \"not\"",
+      "It is applied to one single return at each call",
+      "It uses the number 30 rather than a constant"
+     ],
+     "feedback": "To check one comparison of dates, you must install half of the company."
+    },
+    {
+     "prompt": "Which separation do you make?",
+     "choices": [
+      "can_refund(sold, arrived, on_sale), and the rest",
+      "refund_1() and refund_2(), with half the lines each",
+      "A class Refund, which contains the same function",
+      "A decorator that repeats the function if it fails"
+     ],
+     "feedback": "The first one decides, with three simple values. The second one loads, asks the question, then acts."
+    },
+    {
+     "prompt": "While extracting, you notice that the code counts up to today, not up to the arrival of the parcel. What do you do?",
+     "choices": [
+      "Ask which date applies, then correct it apart",
+      "Correct it without a word, as it is an error",
+      "Leave it, without mentioning it to anybody",
+      "Refund everyone, so that nobody complains"
+     ],
+     "feedback": "The rule says \"arrives\". Perhaps this is the reason for the three bugs. A move of code and a change of rule are two separate changes, so that each can be checked."
+    }
+   ],
+   "explain": "Once the rule is alone, its limits can be seen. That is often how the bug is found.",
+   "code": {
+    "lang": "python",
+    "src": "def refund(return_id):\n    r = db.get_return(return_id)\n    age = datetime.now() - r.sold\n    if age.days <= 30 and not r.sale:\n        stripe.Refund.create(r.pay)\n        r.refunded = True\n        r.save()"
+   },
+   "variants": [
+    {
+     "scenario": "The rule is now isolated, with 14 tests that take 5 milliseconds. All pass.\n\nYet, this morning, refunds are recorded in the database, and customers receive nothing.",
+     "steps": [
+      {
+       "prompt": "Why did the 14 tests see nothing?",
+       "choices": [
+        "They check the decision, not the connection",
+        "They are too fast to be taken seriously",
+        "They should have been 28, to cover it all",
+        "They use dates that are in the wrong format"
+       ],
+       "feedback": "The core is right. The shell, which links the database and the payment, has no test."
+      },
+      {
+       "prompt": "payments.refund() raises an error after save(). What is the state?",
+       "choices": [
+        "Marked as refunded, and nothing was paid",
+        "Not marked, but the customer was refunded",
+        "Neither marked nor refunded, as if nothing",
+        "Refunded twice, on two different accounts"
+       ],
+       "feedback": "The order of the two lines matters. Reversing them creates the opposite risk: paid, but not marked, so paid again. A status \"in progress\" and a unique key on the payment side make it possible to resume."
+      },
+      {
+       "prompt": "Which test do you add?",
+       "choices": [
+        "A few complete ones, with a payment that fails",
+        "14 other tests, on the rule of the 30 days",
+        "A test that checks that the shell is short",
+        "A test that replaces can_refund() by True"
+       ],
+       "feedback": "Few, because they are slower, but on the connection and its failures. Many quick tests for the core, a handful for the shell."
+      }
+     ],
+     "explain": "A well-isolated core makes the shell thin. It does not make it correct.",
+     "code": {
+      "lang": "python",
+      "src": "def refund(return_id):\n    r = returns.get(return_id)\n    ok = can_refund(r.sold, r.arrived,\n                    r.on_sale)\n    if ok:\n        r.refunded = True\n        returns.save(r)\n        payments.refund(r.payment)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Two years of decisions",
+   "scenario": "Aiko joins a project. She finds this comment, without a date, above a slow function that everyone would like to replace.",
+   "steps": [
+    {
+     "prompt": "What do you do with this comment?",
+     "choices": [
+      "Look for the reason before changing anything",
+      "Obey: three exclamation marks are enough",
+      "Ignore it: it is old, and the code is slow",
+      "Delete it, then see whether anybody reacts"
+     ],
+     "feedback": "History of the file, linked discussion, former author. Ten minutes of search are worth more than obedience, or than courage."
+    },
+    {
+     "prompt": "The history says: \"bulk_create does not call save(), so the stock was not updated\". Is it still true?",
+     "choices": [
+      "Check that save() still does something here",
+      "Yes: a comment in the code is always true",
+      "No: two years have passed since this message",
+      "It does not matter, as the import is slow"
+     ],
+     "feedback": "The reason is precise, so it can be checked. If the stock is now calculated elsewhere, the prohibition no longer has any object."
+    },
+    {
+     "prompt": "The reason still holds. What do you leave to the next person?",
+     "choices": [
+      "The reason, and what would allow the change",
+      "The same comment, with one more exclamation",
+      "Nothing: the history already contains it all",
+      "A longer function, so that it is noticed"
+     ],
+     "feedback": "\"save() updates the stock, bulk_create would skip it. Possible once the stock is calculated by the database.\" The next person can decide in one minute."
+    }
+   ],
+   "explain": "A prohibition without a reason ages badly: it is either feared or ignored.",
+   "code": {
+    "lang": "python",
+    "src": "# DO NOT use bulk_create here!!!\ndef import_rows(rows):\n    for r in rows:\n        Item(**r).save()"
+   },
+   "variants": [
+    {
+     "scenario": "Aiko must choose how to number the orders. The numbers will be printed on invoices, given by customers on the phone, and copied by partners in their tools.\n\nShe also hesitates between two names for an internal function.",
+     "steps": [
+      {
+       "prompt": "Which of the two choices deserves a note and a review?",
+       "choices": [
+        "The number: customers and partners keep it",
+        "The name: it will be read by all the team",
+        "Both of them, with the same level of care",
+        "Neither: a program can always be modified"
+       ],
+       "feedback": "Renaming a function takes one minute with an editor. Changing numbers already printed is almost impossible."
+      },
+      {
+       "prompt": "Simple numbers 1, 2, 3 are proposed. Which defect must be written in the note?",
+       "choices": [
+        "They reveal the number of orders to everybody",
+        "They take up more room than a random code",
+        "They cannot be sorted from old to recent",
+        "They are difficult to dictate on the phone"
+       ],
+       "feedback": "Order 1,204 on Monday and 1,230 on Friday: a competitor can count. It is perhaps acceptable, or even required by accounting rules for invoices: say it and choose."
+      },
+      {
+       "prompt": "What do you add to the note so that it stays useful?",
+       "choices": [
+        "What would make us change our mind",
+        "The list of the people who disagreed",
+        "The exact time when the meeting ended",
+        "A copy of the function, with its tests"
+       ],
+       "feedback": "For example: \"to be reviewed if several shops create orders at once\". A decision is made with the information of a day: say which one would reopen it."
+      }
+     ],
+     "explain": "Speed for what can be undone, care for what others will copy. And a trace of the why.",
+     "code": {
+      "lang": "python",
+      "src": "def new_order_number():\n    ...  # 1, 2, 3? a random code?"
+     }
+    }
+   ]
+  }
+ ]
+}

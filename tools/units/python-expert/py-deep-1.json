@@ -1,0 +1,1253 @@
+{
+ "unit": {
+  "id": "py-deep-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "How Python really works",
+  "description": "Expert level: object lifetime, leaks, attribute lookup, inheritance order, descriptors, imports, and what only CPython does"
+ },
+ "cards": [
+  {
+   "slug": "language-or-implementation",
+   "level": "avance",
+   "term": "Language or implementation",
+   "definition": "Python is a language, described by its reference. CPython is the most common program that runs it. Reuse of small integers, immediate destruction of objects or the size of a list belong to CPython, not to the language. Do not build on them.",
+   "example": "a is b may be True for two small equal integers, and False for larger ones. Compare with ==.",
+   "alts": [
+    "Telling what the reference guarantees from what one interpreter happens to do."
+   ]
+  },
+  {
+   "slug": "reference-counting",
+   "level": "avance",
+   "term": "Reference counting",
+   "definition": "In CPython, each object knows how many references point to it. At zero, it is destroyed at once. Another interpreter may do it later: the language asks you not to depend on it, and to close your files explicitly.",
+   "example": "del x removes a name. The object disappears only if nobody else refers to it.",
+   "alts": [
+    "Freeing an object as soon as nothing points to it any longer, as CPython does."
+   ]
+  },
+  {
+   "slug": "reference-cycle",
+   "level": "avance",
+   "term": "Reference cycle",
+   "definition": "Two objects that refer to each other never fall to zero references. CPython’s garbage collector finds them later, from time to time. The memory comes back, but not immediately, and nobody can say exactly when.",
+   "example": "parent.child = c and c.parent = parent: a cycle.",
+   "alts": [
+    "Objects that keep one another alive until a special pass discovers that nobody uses them."
+   ]
+  },
+  {
+   "slug": "forgotten-reference",
+   "level": "avance",
+   "term": "Forgotten reference",
+   "definition": "In Python, most \"leaks\" are objects still reachable: a global dict that only grows, a subscribed function never removed, an unlimited cache. The collector cannot help, since for it these objects are in use.",
+   "example": "sessions[id] = data on arrival, and no line that removes it on departure.",
+   "alts": [
+    "Memory that grows because something long-lived still points to objects nobody needs."
+   ]
+  },
+  {
+   "slug": "explicit-cleanup",
+   "level": "avance",
+   "term": "Explicit cleanup",
+   "definition": "Close files, connections and locks with with, which acts at a known moment, even after an error. __del__ may run late, or never for objects still alive at exit, and its errors are only displayed. It is not the place to save data.",
+   "example": "with open(path) as f: the file is closed on leaving the block, whatever happens.",
+   "alts": [
+    "Releasing a resource at a precise point of the code instead of hoping for the destruction of an object."
+   ]
+  },
+  {
+   "slug": "weak-reference",
+   "level": "avance",
+   "term": "Weak reference",
+   "definition": "A reference that does not keep the object alive. When the last ordinary reference disappears, the weak one gives None. Useful for an index or a list of subscribers that must not prolong the life of what it follows.",
+   "example": "weakref.WeakValueDictionary(): the entry leaves with its object.",
+   "alts": [
+    "Following an object without preventing it from being freed."
+   ]
+  },
+  {
+   "slug": "attribute-lookup-order",
+   "level": "avance",
+   "term": "Attribute lookup order",
+   "definition": "For obj.x, Python looks first for a data descriptor in the class, such as a property, then in the object, then for the rest in the class and its parents, and lastly calls __getattr__. This order explains most of the surprises.",
+   "example": "A property x wins over obj.__dict__[\"x\"]. An ordinary method does not.",
+   "alts": [
+    "The sequence of places examined to find what follows the dot."
+   ]
+  },
+  {
+   "slug": "method-resolution-order",
+   "level": "avance",
+   "term": "Method resolution order",
+   "definition": "With several parents, Python calculates one single line of classes: each class before its parents, in the order written. The first class of the line that has the attribute wins. It is visible in Class.__mro__.",
+   "example": "class D(B, C), both children of A: D, B, C, A. C comes before A.",
+   "alts": [
+    "The unique list of classes in which attributes are searched when inheritance has several branches."
+   ]
+  },
+  {
+   "slug": "cooperative-super",
+   "level": "avance",
+   "term": "Cooperative super()",
+   "definition": "super() does not mean \"my parent\", but \"the next one in the line of the object\". In a mixin, it may be a class you do not know. Each link must therefore call super(), or it cuts the chain for the following ones.",
+   "example": "A LogMixin whose save() forgets super().save(): nothing is saved, without any error.",
+   "alts": [
+    "Passing the call to the following class of the object’s own line, not simply to the base class."
+   ]
+  },
+  {
+   "slug": "descriptor-object",
+   "level": "avance",
+   "term": "Descriptor",
+   "definition": "An object placed in a class that decides what obj.x returns, through __get__ and __set__. Properties, methods and the fields of many ORMs work like this. There is only one for the whole class: each object’s value must be stored elsewhere.",
+   "example": "A Field that writes self.v = value shares it between all the objects.",
+   "alts": [
+    "One class-level object that takes control of reading and writing an attribute."
+   ]
+  },
+  {
+   "slug": "getattr-fallback",
+   "level": "avance",
+   "term": "__getattr__ as a last resort",
+   "definition": "Called only when the normal search has failed. It must raise AttributeError for a name it does not know. Otherwise a typing error becomes a value, hasattr() always says yes, and copy or serialization behave strangely.",
+   "example": "config.tiemout returns None instead of an error: the bug appears much later.",
+   "alts": [
+    "A hook that answers for missing attributes, and that must know how to say no."
+   ]
+  },
+  {
+   "slug": "slots-tradeoff",
+   "level": "avance",
+   "term": "Fixed attributes with slots",
+   "definition": "__slots__ declares the only attributes allowed, without a dict for each object. It saves some memory on millions of small objects, but less and less in recent CPython versions: measure. In exchange: no new attribute, and a subclass that does not declare its own slots gets the dict back.",
+   "example": "class Point: __slots__ = (\"x\", \"y\")",
+   "alts": [
+    "Giving up free attributes to make a very large number of instances lighter."
+   ]
+  },
+  {
+   "slug": "equality-hash-contract",
+   "level": "avance",
+   "term": "Equality and hash contract",
+   "definition": "Two equal objects must have the same hash, and the hash must not change while the object is in a set or a dict. A class that defines __eq__ alone becomes unhashable. Build the hash only from fields that never change.",
+   "example": "A key whose name changes after being put in a dict can no longer be found.",
+   "alts": [
+    "The rule linking == and hash(), without which sets and dictionaries lose elements."
+   ]
+  },
+  {
+   "slug": "late-binding",
+   "level": "avance",
+   "term": "Late binding",
+   "definition": "A function reads the outside variables when it is called, not when it is created. Functions created in a loop therefore all see the last value. To freeze a value, pass it as a default argument or through functools.partial.",
+   "example": "[lambda: i for i in range(3)]: all three return 2.",
+   "alts": [
+    "Outer names whose value is looked up at the moment of the call."
+   ]
+  },
+  {
+   "slug": "module-loaded-once",
+   "level": "avance",
+   "term": "Module loaded once",
+   "definition": "The first import runs the file, then stores the module in sys.modules. The next ones reuse it. The same file reached under two names is executed twice, with two copies of its variables: this happens with a script launched directly.",
+   "example": "python app.py, and elsewhere import app: __main__ and app are two modules.",
+   "alts": [
+    "Executing a file at its first import only, then sharing the same module object."
+   ]
+  },
+  {
+   "slug": "import-side-effect",
+   "level": "avance",
+   "term": "Side effect at import",
+   "definition": "Connecting, reading a file or starting a thread at the level of the module happens as soon as someone imports it: test, tool or documentation included. An import should only define things. Put the action in a function called by the program.",
+   "example": "db = connect() on line 3: running a simple test now requires a database.",
+   "alts": [
+    "Work done merely because a file was imported, before anyone asked for it."
+   ]
+  },
+  {
+   "slug": "partially-loaded-module",
+   "level": "avance",
+   "term": "Partially loaded module",
+   "definition": "In a circular import, the module is already registered but its code has not finished: the names below are missing. Move the shared part to a third module. Importing inside the function postpones the problem, and sometimes that is enough.",
+   "example": "a imports b, which does from a import total, while total is defined further down in a.",
+   "alts": [
+    "A module visible to others before all of its names exist."
+   ]
+  },
+  {
+   "slug": "class-creation-hooks",
+   "level": "avance",
+   "term": "Acting at class creation",
+   "definition": "To register or check subclasses, use the simplest tool: a class decorator, then __init_subclass__, and a metaclass only if neither is enough. Metaclasses combine badly with each other and surprise the readers.",
+   "example": "__init_subclass__ adds each new export format to a table automatically.",
+   "alts": [
+    "Running code when a subclass is defined, without reaching for the heaviest mechanism."
+   ]
+  },
+  {
+   "slug": "object-overhead",
+   "level": "avance",
+   "term": "Cost of an object",
+   "definition": "Each Python object carries a header, a type and a counter, and each container stores references. Millions of small objects weigh many times their useful data. Change the form first: columns or arrays, before optimizing the details.",
+   "example": "A float: 8 useful bytes, 24 occupied in 64-bit CPython, plus 8 for each reference.",
+   "alts": [
+    "The memory consumed by the wrapping around the values rather than by the values."
+   ]
+  },
+  {
+   "slug": "exception-keeps-frame",
+   "level": "avance",
+   "term": "Exception that retains memory",
+   "definition": "An exception keeps its traceback, which keeps the local variables of each function crossed. Stored in a list \"to look at later\", it can retain gigabytes. Keep the text of the error instead.",
+   "example": "errors.append(exc) in a loop: each large table of the failed calls stays in memory.",
+   "alts": [
+    "A saved error object that prevents the variables of its call chain from being freed."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "What is displayed?",
+   "choices": [
+    "[2, 2, 2]",
+    "[0, 1, 2]",
+    "[3, 3, 3]",
+    "[0, 0, 0]"
+   ],
+   "explain": "The three functions read the same i, once the loop has finished: it is 2. The value is searched at the call, not at the creation.",
+   "code": {
+    "lang": "python",
+    "src": "fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])"
+   },
+   "output": "[2, 2, 2]",
+   "variants": [
+    {
+     "prompt": "What is displayed with this added i=i?",
+     "choices": [
+      "[0, 1, 2]",
+      "[2, 2, 2]",
+      "[3, 3, 3]",
+      "[0, 0, 0]"
+     ],
+     "explain": "A default argument is evaluated when the function is created. Each one therefore keeps its own i.",
+     "code": {
+      "lang": "python",
+      "src": "fs = [lambda i=i: i for i in range(3)]\nprint([f() for f in fs])"
+     },
+     "output": "[0, 1, 2]"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which value does D find?",
+   "choices": [
+    "C",
+    "A",
+    "B",
+    "D"
+   ],
+   "explain": "The line is D, B, C, A. B has nothing of its own, and C comes before A, since a class always precedes its parents.",
+   "code": {
+    "lang": "python",
+    "src": "class A: who = \"A\"\nclass B(A): pass\nclass C(A): who = \"C\"\nclass D(B, C): pass\nprint(D().who)"
+   },
+   "output": "C",
+   "variants": [
+    {
+     "prompt": "In which order are these methods called?",
+     "choices": [
+      "['B', 'C', 'A']",
+      "['B', 'A', 'C']",
+      "['B', 'A']",
+      "['B', 'A', 'C', 'A']"
+     ],
+     "explain": "In B, super() means the next one in the line of the object: here C, which B does not even know. Each class is called only once.",
+     "code": {
+      "lang": "python",
+      "src": "out = []\nclass A:\n    def go(self): out.append(\"A\")\nclass B(A):\n    def go(self):\n        out.append(\"B\")\n        super().go()\nclass C(A):\n    def go(self):\n        out.append(\"C\")\n        super().go()\nclass D(B, C): pass\nD().go()\nprint(out)"
+     },
+     "output": "['B', 'C', 'A']"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A property and a value placed directly in the object have the same name. What is displayed?",
+   "choices": [
+    "1",
+    "2",
+    "(1, 2)",
+    "None"
+   ],
+   "explain": "A property is a data descriptor: it comes before the content of the object. This is what allows it to control access.",
+   "code": {
+    "lang": "python",
+    "src": "class P:\n    @property\n    def x(self): return 1\n\np = P()\np.__dict__[\"x\"] = 2\nprint(p.x)"
+   },
+   "output": "1",
+   "variants": [
+    {
+     "prompt": "This time, x is an ordinary method. What is displayed?",
+     "choices": [
+      "2",
+      "1",
+      "3",
+      "None"
+     ],
+     "explain": "A method is not a data descriptor, so the object’s own attribute wins. Tests use this to replace a method on one single object.",
+     "code": {
+      "lang": "python",
+      "src": "class P:\n    def x(self): return 1\n\np = P()\np.x = lambda: 2\nprint(p.x())"
+     },
+     "output": "2"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is displayed?",
+   "choices": [
+    "2",
+    "1",
+    "None",
+    "[1, 2]"
+   ],
+   "explain": "There is only one Field for the whole class, and it keeps the value in itself. b has overwritten the value of a.",
+   "code": {
+    "lang": "python",
+    "src": "class Field:\n    def __get__(self, obj, cls):\n        return self.v\n    def __set__(self, obj, value):\n        self.v = value\n\nclass P: x = Field()\na, b = P(), P()\na.x = 1\nb.x = 2\nprint(a.x)"
+   },
+   "output": "2",
+   "variants": [
+    {
+     "prompt": "The value is now stored in the object. What is displayed?",
+     "choices": [
+      "1",
+      "2",
+      "None",
+      "[1, 2]"
+     ],
+     "explain": "Each object keeps its own value. The descriptor only controls the passage, for example to check it.",
+     "code": {
+      "lang": "python",
+      "src": "class Field:\n    def __get__(self, obj, cls):\n        return obj.__dict__[\"x\"]\n    def __set__(self, obj, value):\n        obj.__dict__[\"x\"] = value\n\nclass P: x = Field()\na, b = P(), P()\na.x = 1\nb.x = 2\nprint(a.x)"
+     },
+     "output": "1"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What happens?",
+   "choices": [
+    "TypeError",
+    "1",
+    "2",
+    "AttributeError"
+   ],
+   "explain": "Defining __eq__ alone removes the hash. Python prefers an error to a set in which equal objects would be counted twice.",
+   "code": {
+    "lang": "python",
+    "src": "class P:\n    def __init__(self, x): self.x = x\n    def __eq__(self, o):\n        return self.x == o.x\n\ntry:\n    print(len({P(1), P(1)}))\nexcept TypeError:\n    print(\"TypeError\")"
+   },
+   "output": "TypeError",
+   "variants": [
+    {
+     "prompt": "An object is modified after it was put in a set. What is displayed?",
+     "choices": [
+      "False",
+      "True",
+      "None",
+      "2"
+     ],
+     "explain": "The set filed it under hash(1), and now looks under hash(2). The object is inside and cannot be found. Use fields that never change, for example with a frozen dataclass.",
+     "code": {
+      "lang": "python",
+      "src": "class P:\n    def __init__(self, x): self.x = x\n    def __eq__(self, o):\n        return self.x == o.x\n    def __hash__(self):\n        return hash(self.x)\n\np = P(1)\ns = {p}\np.x = 2\nprint(p in s)"
+     },
+     "output": "False"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is displayed?",
+   "choices": [
+    "1 ?",
+    "? ?",
+    "1 None",
+    "1 1"
+   ],
+   "explain": "__getattr__ is called only if the normal search fails. a exists in the class, so the function is not consulted.",
+   "code": {
+    "lang": "python",
+    "src": "class C:\n    a = 1\n    def __getattr__(self, name):\n        return \"?\"\n\nprint(C().a, C().b)"
+   },
+   "output": "1 ?",
+   "variants": [
+    {
+     "prompt": "What does this test answer?",
+     "choices": [
+      "True",
+      "False",
+      "None",
+      "?"
+     ],
+     "explain": "hasattr() tries to read, and says no only if AttributeError is raised. A __getattr__ that never refuses makes this question useless.",
+     "code": {
+      "lang": "python",
+      "src": "class C:\n    a = 1\n    def __getattr__(self, name):\n        return \"?\"\n\nprint(hasattr(C(), \"salary\"))"
+     },
+     "output": "True"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The subclass says nothing about slots. What is displayed?",
+   "choices": [
+    "accepted",
+    "refused",
+    "red",
+    "None"
+   ],
+   "explain": "Without its own __slots__, the subclass gets a dict back: any attribute is allowed again, and most of the memory gain is lost.",
+   "code": {
+    "lang": "python",
+    "src": "class P:\n    __slots__ = (\"x\",)\nclass Q(P): pass\n\nq = Q()\ntry:\n    q.color = \"red\"\n    print(\"accepted\")\nexcept AttributeError:\n    print(\"refused\")"
+   },
+   "output": "accepted",
+   "variants": [
+    {
+     "prompt": "The subclass declares empty slots. What is displayed?",
+     "choices": [
+      "refused",
+      "accepted",
+      "red",
+      "None"
+     ],
+     "explain": "No class of the line offers a dict any longer. Only x is allowed.",
+     "code": {
+      "lang": "python",
+      "src": "class P:\n    __slots__ = (\"x\",)\nclass Q(P): __slots__ = ()\n\nq = Q()\ntry:\n    q.color = \"red\"\n    print(\"accepted\")\nexcept AttributeError:\n    print(\"refused\")"
+     },
+     "output": "refused"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In CPython, with the automatic collector switched off. Has the object disappeared?",
+   "choices": [
+    "False",
+    "True",
+    "None",
+    "Node"
+   ],
+   "explain": "It refers to itself, so its counter never reaches zero. del removed the name, not the object.",
+   "code": {
+    "lang": "python",
+    "src": "import gc, weakref\ngc.disable()\nclass Node: pass\nn = Node()\nn.me = n\nseen = weakref.ref(n)\ndel n\nprint(seen() is None)"
+   },
+   "output": "False",
+   "variants": [
+    {
+     "prompt": "In CPython, the collector is called by hand. Has the object disappeared?",
+     "choices": [
+      "True",
+      "False",
+      "None",
+      "Node"
+     ],
+     "explain": "The collector noticed that nobody outside uses it. In normal operation, it passes by itself, at a moment you do not choose.",
+     "code": {
+      "lang": "python",
+      "src": "import gc, weakref\ngc.disable()\nclass Node: pass\nn = Node()\nn.me = n\nseen = weakref.ref(n)\ndel n\ngc.collect()\nprint(seen() is None)"
+     },
+     "output": "True"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In CPython, how many entries remain?",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "None"
+   ],
+   "explain": "The dictionary did not keep the object alive. With the last ordinary reference gone, CPython destroys it at once, and the entry with it. Another interpreter could do so later.",
+   "code": {
+    "lang": "python",
+    "src": "import weakref\nclass User: pass\nu = User()\nbox = weakref.WeakValueDictionary()\nbox[\"ana\"] = u\ndel u\nprint(len(box))"
+   },
+   "output": "0",
+   "variants": [
+    {
+     "prompt": "Another list also contains the object. How many entries remain?",
+     "choices": [
+      "1",
+      "0",
+      "2",
+      "None"
+     ],
+     "explain": "team holds an ordinary reference: the object lives, so does its entry. The weak dictionary follows, and decides nothing.",
+     "code": {
+      "lang": "python",
+      "src": "import weakref\nclass User: pass\nu = User()\nbox = weakref.WeakValueDictionary()\nbox[\"ana\"] = u\nteam = [u]\ndel u\nprint(len(box))"
+     },
+     "output": "1"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "After config.rate has become 2, what does show() display?",
+   "choices": [
+    "1: rate is a name of its own here",
+    "2: from keeps a link to the module",
+    "2: the module is read again each time",
+    "An error: rate no longer exists here"
+   ],
+   "explain": "from creates a second name for the value of that moment. Changing the one of the module does not affect it.",
+   "code": {
+    "lang": "python",
+    "src": "# config.py contains: rate = 1\n\nfrom config import rate\n\ndef show():\n    print(rate)"
+   },
+   "variants": [
+    {
+     "prompt": "After config.rate has become 2, what does show() display?",
+     "choices": [
+      "2: it is read in the module each time",
+      "1: the value was copied at the import",
+      "1: a module can never be modified",
+      "An error: config is not accessible here"
+     ],
+     "explain": "config is the shared module, and the dot searches inside it at each call. It works, but a value that changes during the run deserves a clearer place than a global.",
+     "code": {
+      "lang": "python",
+      "src": "# config.py contains: rate = 1\n\nimport config\n\ndef show():\n    print(config.rate)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A program keeps 5 million objects, each of about 136 bytes, values included. How much memory is that?",
+   "choices": [
+    "680 MB",
+    "68 MB",
+    "136 MB",
+    "6.8 GB"
+   ],
+   "explain": "5 million × 136 = 680 million bytes. Do this calculation before writing the program, and not after the crash.",
+   "variants": [
+    {
+     "prompt": "5 million objects of 136 bytes, values included. With __slots__, each one falls to 104 bytes. How much do you save?",
+     "choices": [
+      "160 MB",
+      "520 MB",
+      "32 MB",
+      "680 MB"
+     ],
+     "explain": "32 bytes × 5 million = 160 MB, or 24%. Older versions of CPython gained more, since their dicts were heavier. For numbers, an array in columns goes down much further."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A server’s memory grows by 50 MB a day. How do you look for the reason?",
+   "choices": [
+    "Compare two tracemalloc snapshots",
+    "Call gc.collect() after each request",
+    "Reread all of the code from the start",
+    "Add del at the end of every function"
+   ],
+   "explain": "The comparison shows which lines allocated what remains. Often it is a global container. Calling the collector does nothing for objects that are still reachable.",
+   "variants": [
+    {
+     "prompt": "A job releases a large table. The memory seen by the system hardly falls, and no longer rises on the next runs. Is it a leak?",
+     "choices": [
+      "Probably not: the space is kept and reused",
+      "Yes: Python should give back every byte",
+      "Yes: del was certainly forgotten somewhere",
+      "No, because Python can never have any leak"
+     ],
+     "explain": "The allocator may keep the space for the next objects. A leak is a rise that continues from one run to the next."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In the tests, a file written without close() is always complete. Can you do without closing it?",
+   "choices": [
+    "No: that is a habit of CPython, use with",
+    "Yes: Python promises to close it at once",
+    "Yes, provided that the file is a small one",
+    "No, unless del is called just afterwards"
+   ],
+   "explain": "Immediate destruction is a detail of CPython, and a cycle or a saved exception is enough to delay it. The reference explicitly asks you to close files.",
+   "variants": [
+    {
+     "prompt": "A colleague saves the unsent messages in __del__. What do you think?",
+     "choices": [
+      "Risky: it may run late, or not at all",
+      "Good: __del__ is always called at the end",
+      "Good, if the method does not return anything",
+      "Useless: __del__ was removed from Python"
+     ],
+     "explain": "Nothing guarantees that it runs for objects still alive when the program stops, and its errors are only displayed. Use a with block or an explicit close()."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two modules import each other, and one complains that a name does not exist yet. What is the most lasting solution?",
+   "choices": [
+    "Move what they share to a third module",
+    "Put all the imports at the end of the files",
+    "Import the module twice, to complete it",
+    "Put both names in the builtins module"
+   ],
+   "explain": "The circle reveals a poorly placed piece. An import inside a function also works, and remains acceptable when the circle is small and understood.",
+   "variants": [
+    {
+     "prompt": "Importing report.py starts a connection to the production database. What do you do?",
+     "choices": [
+      "Connect in a function that main calls",
+      "Import report.py last, after the others",
+      "Put the import inside a try and except",
+      "Rename the file so that nobody imports it"
+     ],
+     "explain": "An import should define, not act. Otherwise the tests, the editor and the documentation all open this connection without wanting to."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Each class that inherits from Export must be added to a table automatically. What do you choose?",
+   "choices": [
+    "__init_subclass__ in Export",
+    "A metaclass, made for this case",
+    "A search in gc.get_objects()",
+    "__del__ in each of the subclasses"
+   ],
+   "explain": "Three readable lines, called at each new subclass. A metaclass can do it, but would conflict with that of a library.",
+   "variants": [
+    {
+     "prompt": "Only two classes must be recorded in a table. What do you choose?",
+     "choices": [
+      "A dict written by hand, with both classes",
+      "A metaclass, in case there are 100 of them",
+      "__init_subclass__, as a matter of principle",
+      "An automatic scan of all the files on disk"
+     ],
+     "explain": "Two visible lines beat any mechanism. Automatic registration becomes worthwhile when people forget, or when others add classes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A batch keeps each exception in a list, and its memory explodes only when many rows fail. Why?",
+   "choices": [
+    "Each exception retains the local variables",
+    "Python copies the code into the exception",
+    "Failed rows are larger than the other ones",
+    "A list cannot contain exceptions safely"
+   ],
+   "explain": "The traceback holds the frames, with their tables. Keep str(exc), the row number, or the formatted text of the traceback.",
+   "variants": [
+    {
+     "prompt": "You must display the full errors at the end of a batch, without retaining the memory. What do you store?",
+     "choices": [
+      "The formatted text of each traceback",
+      "The exception objects, in a tuple instead",
+      "The exceptions, in a second global list",
+      "The local variables of the failed function"
+     ],
+     "explain": "traceback.format_exc() gives a text without any link to the objects. A tuple would hold exactly the same references as a list."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "x = 256 and y = 256. In your interpreter, x is y gives True. What do you conclude?",
+   "choices": [
+    "Nothing useful: compare numbers with ==",
+    "Equal numbers are always a single object",
+    "is is a faster version of the == operator",
+    "Numbers can be modified through x or y"
+   ],
+   "explain": "CPython reuses certain small integers. The next value, or another interpreter, can say the opposite. Keep is for None and for true questions of identity.",
+   "variants": [
+    {
+     "prompt": "A text says: \"In Python, a list grows by one eighth when it is full.\" How do you correct it?",
+     "choices": [
+      "It is CPython, and it may change one day",
+      "It is false: the size of a list is fixed",
+      "It is true for all of the interpreters",
+      "It is true, but only for lists of numbers"
+     ],
+     "explain": "The language promises a behavior, not this proportion. The precise figure is useful for understanding, not for writing a program that depends on it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The module settings.py is imported by 12 files of the same program. How many times is its code executed?",
+   "choices": [
+    "Once: the others reuse the same module",
+    "12 times: once for each of the files",
+    "Once a minute, to see the changes",
+    "Never: only its functions are read"
+   ],
+   "explain": "The first import fills sys.modules, and the following ones find it there. A slow line at the level of the module is therefore paid once, but always, even by those who only wanted one constant.",
+   "variants": [
+    {
+     "prompt": "You modify settings.py while the program is running. When does the program use the new version?",
+     "choices": [
+      "At its next start, in the general case",
+      "At the next import of the same module",
+      "At the next call of any of its functions",
+      "As soon as the file has been saved on disk"
+     ],
+     "explain": "A new import finds the module already loaded. importlib.reload() exists, but the names already copied elsewhere keep the old objects: handy in a notebook, treacherous in production."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A bug report says: \"copy.copy(client) enters an infinite recursion\". The class defines __getattr__, which reads self._api. What do you suspect?",
+   "choices": [
+    "_api does not exist yet when copy looks for a name",
+    "copy.copy() cannot be used on an object with methods",
+    "_api starts with an underscore, so it cannot be read",
+    "The class should have inherited from a dictionary"
+   ],
+   "explain": "copy creates the object without calling __init__. Reading self._api fails, which calls __getattr__, which reads self._api again. For names with an underscore, raise AttributeError.",
+   "variants": [
+    {
+     "prompt": "In a proxy, __getattr__ passes everything to the real client. What must it do for an unknown name?",
+     "choices": [
+      "Let AttributeError be raised",
+      "Return None, to avoid a crash",
+      "Return an empty string instead",
+      "Create the attribute that is missing"
+     ],
+     "explain": "The other tools of Python question objects by reading attributes: hasattr(), copy, serialization. An honest \"I do not have it\" lets them choose another way."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Memory that never comes down",
+   "scenario": "Taro’s server is restarted by hand every week, \"because of Python\".\n\n- 2,000 new users a day\n- 400 KB per session, on average\n- 6 GB available for the program",
+   "steps": [
+    {
+     "prompt": "Why does the memory grow?",
+     "choices": [
+      "Nothing ever removes a session",
+      "The collector does not know dicts",
+      "load() creates cycles of references",
+      "Global names are copied each time"
+     ],
+     "feedback": "SESSIONS lives as long as the program, and everything it contains is reachable. For the collector, nothing here is waste."
+    },
+    {
+     "prompt": "How long before the memory is full?",
+     "choices": [
+      "About a week",
+      "About a day",
+      "About a month",
+      "About a year"
+     ],
+     "feedback": "2,000 × 0.4 MB = 800 MB a day, and 6 GB / 800 MB = 7.5 days. The weekly restart is explained by a calculation, not by the language."
+    },
+    {
+     "prompt": "What do you change?",
+     "choices": [
+      "Expire idle sessions, and limit the number",
+      "Call gc.collect() every hour on the server",
+      "Replace SESSIONS by a WeakValueDictionary",
+      "Automate the restart, during the weekend"
+     ],
+     "feedback": "A session has an end: write it. With a weak dictionary, sessions would vanish at once, since nobody else holds them. An automatic restart can help while waiting, not replace the repair."
+    }
+   ],
+   "explain": "Everything that is added must have a planned exit. Otherwise it is not a cache, it is a leak.",
+   "code": {
+    "lang": "python",
+    "src": "SESSIONS = {}\n\ndef login(user):\n    SESSIONS[user.id] = load(user)\n\ndef page(user_id):\n    return SESSIONS[user_id]"
+   },
+   "variants": [
+    {
+     "scenario": "Taro’s design tool slows down when windows are opened and closed. Each window subscribes to the changes of the document.\n\n- 300 windows opened since this morning\n- 2 currently open\n- 300 calls to refresh() at each change",
+     "steps": [
+      {
+       "prompt": "What keeps the closed windows alive?",
+       "choices": [
+        "The document, through its list of methods",
+        "The collector, which has not passed yet",
+        "The hide() method, which returns nothing",
+        "The __init__ method, called 300 times"
+       ],
+       "feedback": "self.refresh is a bound method, and it holds its window. The document lives, so its list lives, and so do the windows."
+      },
+      {
+       "prompt": "What is the clearest repair?",
+       "choices": [
+        "Unsubscribe the window in close()",
+        "Call gc.collect() inside of close()",
+        "Write del self at the end of close()",
+        "Create a new document at each change"
+       ],
+       "feedback": "What was opened gets closed, in the place where people will look for it. del self only removes a local name."
+      },
+      {
+       "prompt": "A colleague prefers weak references, to avoid any omission. What do you check?",
+       "choices": [
+        "A bound method requires weakref.WeakMethod",
+        "Weak references work only with numbers",
+        "Weak references prevent windows from closing",
+        "The document must become weak as well"
+       ],
+       "feedback": "self.refresh creates a temporary object: an ordinary weak reference to it would die at once, and nobody would be told of changes. WeakMethod exists for this."
+      }
+     ],
+     "explain": "Subscribing creates a link in the other direction: the one who publishes keeps the one who listens.",
+     "code": {
+      "lang": "python",
+      "src": "class Window:\n    def __init__(self, doc):\n        doc.subs.append(self.refresh)\n\n    def close(self):\n        self.hide()"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The files left open",
+   "scenario": "This script reads 50,000 small files. It works on the author’s computer, and fails on the server: \"Too many open files\".\n\nOn the server, each parsed document keeps a link to its file, and the file object a link to its document.",
+   "steps": [
+    {
+     "prompt": "Why did it seem to work without closing?",
+     "choices": [
+      "CPython often frees at once, here a cycle prevents it",
+      "Python closes each file at the end of a loop turn",
+      "The author’s computer allows any number of open files",
+      "The function yield closes the previous file each time"
+     ],
+     "feedback": "Without a cycle, the counter falls to zero on the next turn. Here, the two objects hold each other until the collector passes."
+    },
+    {
+     "prompt": "What do you change?",
+     "choices": [
+      "with open(p) as f, and keep the path only",
+      "A higher limit of open files on the server",
+      "gc.collect() every 100 files in the loop",
+      "del f, just before the yield instruction"
+     ],
+     "feedback": "The file is closed at a known moment, and the document keeps what it needs. del f removes one name: the document still holds the file."
+    },
+    {
+     "prompt": "Someone stops reading the results after 10 files. What happens with your with block?",
+     "choices": [
+      "Closed when the generator is closed or destroyed",
+      "The file of the 10th document can never be closed",
+      "All of the 50,000 files are read, then closed",
+      "Python raises an error, as a file remains open"
+     ],
+     "feedback": "The generator is suspended inside the block. close() on it, or its destruction, leaves the block. If the yield is placed after the with, the question no longer arises."
+    }
+   ],
+   "explain": "Destruction is a mechanism for memory. For files, write the moment of closing.",
+   "code": {
+    "lang": "python",
+    "src": "def read_all(paths):\n    for p in paths:\n        f = open(p)\n        doc = parse(f)\n        doc.source = f\n        f.doc = doc\n        yield doc.title"
+   },
+   "variants": [
+    {
+     "scenario": "A small library groups messages and sends them by lots. The last lot is sometimes lost when the program stops.",
+     "steps": [
+      {
+       "prompt": "Why is the last lot lost?",
+       "choices": [
+        "__del__ is not guaranteed when the program ends",
+        "__del__ runs before the last add() was called",
+        "flush() refuses the lots of fewer than 100 items",
+        "The list is emptied by the collector beforehand"
+       ],
+       "feedback": "For objects still alive at exit, the language promises nothing. And if flush() fails there, the error is displayed without stopping anything."
+      },
+      {
+       "prompt": "How should the class be used?",
+       "choices": [
+        "with Sender() as s, which flushes on leaving",
+        "s = Sender(), then del s at the very end",
+        "s = Sender(), then a pause of one second",
+        "A global Sender, created during the import"
+       ],
+       "feedback": "__enter__ and __exit__ give a precise moment, errors included. del would depend on the number of references once again."
+      },
+      {
+       "prompt": "And if the machine is switched off suddenly?",
+       "choices": [
+        "Messages must be written down before the lot",
+        "The with block will still have time to flush",
+        "Nothing can be lost, thanks to __exit__",
+        "Lots of 10 rather than 100 solve the problem"
+       ],
+       "feedback": "No code runs after a power cut. If losing a message is serious, it must be saved somewhere durable as soon as it arrives. Smaller lots only reduce the loss."
+      }
+     ],
+     "explain": "with covers errors. It does not cover everything: ask what an abrupt stop would lose.",
+     "code": {
+      "lang": "python",
+      "src": "class Sender:\n    def __init__(self):\n        self.lot = []\n    def add(self, msg):\n        self.lot.append(msg)\n        if len(self.lot) == 100:\n            self.flush()\n    def __del__(self):\n        self.flush()"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The field that mixes customers",
+   "scenario": "To check the ages, Lior created this reusable field. In production, customers receive the age of someone else.",
+   "steps": [
+    {
+     "prompt": "How many Age objects exist for 1,000 customers?",
+     "choices": [
+      "1",
+      "1,000",
+      "2,000",
+      "0"
+     ],
+     "feedback": "age is created with the class, once. The 1,000 customers pass through the same object."
+    },
+    {
+     "prompt": "Why did the unit test pass?",
+     "choices": [
+      "It created only one customer at a time",
+      "It used ages that were too small to fail",
+      "It ran in an interpreter other than CPython",
+      "It did not check that the age was positive"
+     ],
+     "feedback": "With a single customer, sharing is invisible. A test with two objects, a and then b, and a check of a, reveals it."
+    },
+    {
+     "prompt": "Where should the value be stored?",
+     "choices": [
+      "In the customer, for example obj.__dict__",
+      "In a global variable of the same module",
+      "In the class Customer, under another name",
+      "In a list kept by the Age object itself"
+     ],
+     "feedback": "Each object keeps its value; the field keeps only the rule. __set_name__ gives it the name of the attribute, to be used as a key."
+    }
+   ],
+   "explain": "What is written in the body of a class exists once. What is written in __init__ exists for each object.",
+   "code": {
+    "lang": "python",
+    "src": "class Age:\n    def __get__(self, obj, cls):\n        return self.value\n    def __set__(self, obj, value):\n        if value < 0:\n            raise ValueError(value)\n        self.value = value\n\nclass Customer:\n    age = Age()"
+   },
+   "variants": [
+    {
+     "scenario": "Lior now wants to check only one field, the age, in a single class. He hesitates between keeping his descriptor and something simpler.",
+     "steps": [
+      {
+       "prompt": "Is a negative age refused at creation?",
+       "choices": [
+        "Yes: self.age = age goes through the setter",
+        "No: __init__ writes directly in the object",
+        "No: a property acts only on reading values",
+        "Yes, but only if _age has been defined before"
+       ],
+       "feedback": "The property belongs to the class, and it is a data descriptor: any assignment to age passes through it, in __init__ too."
+      },
+      {
+       "prompt": "Is it better than a descriptor here?",
+       "choices": [
+        "Yes: one field in one class, all is visible",
+        "No: a property is much slower to be written",
+        "No: a property shares its value between objects",
+        "Yes: descriptors no longer exist in Python 3"
+       ],
+       "feedback": "A property is a ready-made descriptor. A class of its own pays off when the same rule returns in many fields."
+      },
+      {
+       "prompt": "Someone writes customer._age = -5. What does it mean?",
+       "choices": [
+        "The underscore asks, but does not prevent",
+        "Python raises an error on private fields",
+        "The setter is called with the value of -5",
+        "The value is ignored, as _age is private"
+       ],
+       "feedback": "Python trusts its users. The convention says \"at your own risk\", and the review of code does the rest."
+      }
+     ],
+     "explain": "Take the smallest mechanism that does the job. A descriptor is worth it when the rule is repeated.",
+     "code": {
+      "lang": "python",
+      "src": "class Customer:\n    def __init__(self, age):\n        self.age = age\n\n    @property\n    def age(self):\n        return self._age\n\n    @age.setter\n    def age(self, value):\n        if value < 0:\n            raise ValueError(value)\n        self._age = value"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The format that does not exist",
+   "scenario": "Pdf is decorated with @register in the file pdf.py. Yet the program answers: \"unknown format: pdf\". The unit test of pdf.py passes.",
+   "steps": [
+    {
+     "prompt": "What is the most likely reason?",
+     "choices": [
+      "Nobody imports pdf.py in the program",
+      "The decorator has been applied too late",
+      "FORMATS is copied for each new module",
+      "A class cannot be stored in a dict"
+     ],
+     "feedback": "The decorator acts when the file is executed, so at its import. The test imports pdf.py, the program does not."
+    },
+    {
+     "prompt": "What is the most explicit repair?",
+     "choices": [
+      "A module that imports all of the formats",
+      "A scan of the disk at each conversion",
+      "A second copy of FORMATS inside pdf.py",
+      "A call to gc.collect() before the search"
+     ],
+     "feedback": "One visible list of imports, that the program loads at the start. For plugins supplied by others, packages offer declared entry points."
+    },
+    {
+     "prompt": "A linter wants to delete this import: \"unused\". What do you do?",
+     "choices": [
+      "Say in a comment that it registers the format",
+      "Delete it: a linter knows the program better",
+      "Disable the linter for the whole of the project",
+      "Call a function of pdf.py for no real purpose"
+     ],
+     "feedback": "The import has a hidden effect, so it must be explained. It is the price of automatic registration: count it when choosing."
+    }
+   ],
+   "explain": "A decorator does nothing until its file has been read. Registration depends on who imports what.",
+   "code": {
+    "lang": "python",
+    "src": "# registry.py\nFORMATS = {}\n\ndef register(cls):\n    FORMATS[cls.name] = cls\n    return cls"
+   },
+   "variants": [
+    {
+     "scenario": "Everything is in app.py, launched with python app.py. This file imports pdf.py, which itself does from app import register. In the end, FORMATS is empty in the main program.",
+     "steps": [
+      {
+       "prompt": "Why is FORMATS empty?",
+       "choices": [
+        "app.py is loaded twice, with two dicts",
+        "pdf.py is loaded after the end of app.py",
+        "The decorator returns the class, not a dict",
+        "FORMATS is emptied at each new import of app"
+       ],
+       "feedback": "Launched directly, the file is called __main__. Imported by pdf.py, it is called app, and it is executed again. Pdf has been put in the second dict."
+      },
+      {
+       "prompt": "How do you check it?",
+       "choices": [
+        "Display __name__ at the top of app.py",
+        "Display the size of the pdf.py file",
+        "Compare the version of the interpreter",
+        "Run the program again, more slowly"
+       ],
+       "feedback": "You will see two lines: __main__, and app. It is a quick experiment that turns a guess into proof."
+      },
+      {
+       "prompt": "How do you repair it for good?",
+       "choices": [
+        "Put the registry in a module of its own",
+        "Import app twice, in order to fill both",
+        "Empty sys.modules before each new import",
+        "Rename FORMATS into FORMATS_2 in pdf.py"
+       ],
+       "feedback": "registry.py will only ever have one name. The file that is launched must contain almost nothing: it starts the rest."
+      }
+     ],
+     "explain": "The script you launch is not the module that others import, even if it is the same file.",
+     "code": {
+      "lang": "python",
+      "src": "# app.py\nFORMATS = {}\n\ndef register(cls):\n    FORMATS[cls.name] = cls\n    return cls"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The order that is not saved",
+   "scenario": "Since yesterday, orders are logged but no longer reach the database. No error is displayed.",
+   "steps": [
+    {
+     "prompt": "What happens on order.save()?",
+     "choices": [
+      "LogMixin.save() answers, and Record is not called",
+      "Both are called, one after the other, by Python",
+      "Record.save() is called first, then hides the log",
+      "Python refuses the class, as it has two save()"
+     ],
+     "feedback": "The line is Order, LogMixin, Record. The first save() found is the only one called, unless it passes the call on."
+    },
+    {
+     "prompt": "What is missing?",
+     "choices": [
+      "super().save() in LogMixin",
+      "super().save() in Record",
+      "A call to Record in __init__",
+      "A method save() in object"
+     ],
+     "feedback": "super() will designate Record, because it is next in the line of an Order. Record is the last to have a save(): with super(), it would raise an error."
+    },
+    {
+     "prompt": "Which test would have shown it?",
+     "choices": [
+      "Save an order, then read it again",
+      "Check that LogMixin writes in the log",
+      "Check that Order inherits from Record",
+      "Count the number of the parent classes"
+     ],
+     "feedback": "Each class taken alone was correct. Only the result of the assembly was wrong, and that is what the user cares about."
+    }
+   ],
+   "explain": "A mixin that forgets super() does not fail. It silently removes what comes after it.",
+   "code": {
+    "lang": "python",
+    "src": "class LogMixin:\n    def save(self):\n        log(\"saving\", self)\n\nclass Record:\n    def save(self):\n        db.write(self)\n\nclass Order(LogMixin, Record):\n    pass"
+   },
+   "variants": [
+    {
+     "scenario": "A colleague reversed the two parents, \"to put the most important one first\". This time, orders are saved, but nothing is logged. LogMixin now contains super().save().",
+     "steps": [
+      {
+       "prompt": "Why is there nothing in the log?",
+       "choices": [
+        "Record.save() is found first, and stops there",
+        "LogMixin is ignored when it is written second",
+        "super() calls Record twice, and never the log",
+        "A log can only be written before the database"
+       ],
+       "feedback": "The line is now Order, Record, LogMixin. Record does not call super(), so the chain ends with it."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Put the mixin back first, before Record",
+        "Add super().save() to Record, at the end",
+        "Call both classes by hand from each Order",
+        "Rename the save() method of the LogMixin"
+       ],
+       "feedback": "By convention, mixins come before the base: they add, then pass on. With super() in Record, an Order without a mixin would fail."
+      },
+      {
+       "prompt": "There are now 5 mixins, and nobody can predict the order. What do you suggest?",
+       "choices": [
+        "Plain functions, called in a visible order",
+        "A 6th mixin that sorts the 5 others",
+        "A metaclass that checks the whole order",
+        "A long comment above each of the classes"
+       ],
+       "feedback": "save(order), then log(order): the sequence can be read in one place. Inheritance is convenient with one or two mixins, and becomes a riddle with five."
+      }
+     ],
+     "explain": "With several parents, the order of the words in the class line is part of the program.",
+     "code": {
+      "lang": "python",
+      "src": "class LogMixin:\n    def save(self):\n        log(\"saving\", self)\n        super().save()\n\nclass Record:\n    def save(self):\n        db.write(self)\n\nclass Order(Record, LogMixin):\n    pass"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Twenty million points",
+   "scenario": "A map loads 20 million points, and the computer no longer responds.\n\nIn 64-bit CPython, measured on this version:\n\n- An ordinary object, values included: 136 bytes\n- The same object with slots, values included: 104 bytes\n- Available memory: 2 GB",
+   "steps": [
+    {
+     "prompt": "How much memory does it take today?",
+     "choices": [
+      "About 2.7 GB",
+      "About 270 MB",
+      "About 320 MB",
+      "About 27 GB"
+     ],
+     "feedback": "20 million × 136 bytes = 2.7 GB, for 320 MB of useful numbers. The machine only has 2."
+    },
+    {
+     "prompt": "Would slots be enough?",
+     "choices": [
+      "No: about 2.1 GB, still over the limit",
+      "No: the size would be the same as before",
+      "Yes: it would fall to about 320 MB in all",
+      "Yes: about 1 GB, which leaves some margin"
+     ],
+     "feedback": "20 million × 104 = 2.1 GB. Slots remove a part of the wrapping, not the object nor its two numbers. The measurement avoids a day of useless work."
+    },
+    {
+     "prompt": "The map only calculates distances on all the points. What do you suggest?",
+     "choices": [
+      "Two arrays of numbers, x and y",
+      "A dict for each one of the points",
+      "A set of points, without duplicates",
+      "A generator of Point, read each time"
+     ],
+     "feedback": "8 bytes per number: 320 MB in total, and fast calculations on whole blocks. We lose the comfort of point.x, which this program does not need."
+    }
+   ],
+   "explain": "The useful data weighed 320 MB. The rest was the price of 20 million little boxes.",
+   "code": {
+    "lang": "python",
+    "src": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\npoints = [Point(*row) for row in rows]"
+   },
+   "variants": [
+    {
+     "scenario": "A game follows 200 characters. Marguerite read that __slots__ \"makes Python faster\", and wants to add it everywhere.\n\n- An ordinary object: 136 bytes\n- With slots: 104 bytes\n- Plugins add their own attributes to the characters",
+     "steps": [
+      {
+       "prompt": "How much memory would be saved?",
+       "choices": [
+        "About 6 KB",
+        "About 6 MB",
+        "About 600 KB",
+        "About 60 MB"
+       ],
+       "feedback": "200 × 32 bytes = 6.4 KB: less than a small image. The gain per object matters only when multiplied by millions."
+      },
+      {
+       "prompt": "What would it break?",
+       "choices": [
+        "Plugins could no longer add attributes",
+        "Characters could no longer be compared",
+        "The name could no longer be modified",
+        "Life could no longer fall below zero"
+       ],
+       "feedback": "With slots, only the declared attributes exist. AttributeError for all the plugins that rely on it."
+      },
+      {
+       "prompt": "What do you answer Marguerite?",
+       "choices": [
+        "Not here: nothing to gain, plugins to lose",
+        "Yes: a faster class is always to be preferred",
+        "Yes, but only for the most important characters",
+        "No: slots are forbidden outside of libraries"
+       ],
+       "feedback": "The technique is good, the place is not. The question is always \"how many objects, and who needs the flexibility?\""
+      }
+     ],
+     "explain": "A technique without a measurement is a rumor. Count the objects, then decide.",
+     "code": {
+      "lang": "python",
+      "src": "class Character:\n    def __init__(self, name):\n        self.name = name\n        self.life = 100"
+     }
+    }
+   ]
+  }
+ ]
+}

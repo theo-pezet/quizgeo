@@ -1,0 +1,1164 @@
+{
+ "unit": {
+  "id": "py-parallel-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "Doing several things at once",
+  "description": "Expert level: waiting or computing, GIL, races, locks, queues, async, cancellation, processes and overload"
+ },
+ "cards": [
+  {
+   "slug": "concurrency-and-parallelism",
+   "level": "avance",
+   "term": "Concurrency and parallelism",
+   "definition": "Concurrency: several tasks in progress, which take turns. Parallelism: several calculations at the same instant, on several cores. A single cook can watch three pans; three cooks can cut at the same time. Waiting needs the first, computing needs the second.",
+   "example": "async on one thread: 1,000 requests in progress, a single calculation at a time.",
+   "alts": [
+    "Distinguishing tasks that overlap in time from work executed simultaneously."
+   ]
+  },
+  {
+   "slug": "waiting-or-computing",
+   "level": "avance",
+   "term": "Waiting or computing",
+   "definition": "The first question before any choice. The program waits for the network or the disk: threads or async. It computes in Python: processes, or a compiled library. It does a bit of both and it is fast enough: nothing. Measure CPU time to know.",
+   "example": "200 downloads: threads or async. 200 images to resize in pure Python: processes.",
+   "alts": [
+    "Choosing the tool according to whether time is lost in waits or used by the processor."
+   ]
+  },
+  {
+   "slug": "gil-of-cpython",
+   "level": "avance",
+   "term": "GIL in CPython",
+   "definition": "In the usual CPython, one lock allows only one thread at a time to execute Python code. It is released during input and output, and by certain compiled libraries. Threads therefore help a lot for waiting, and little for calculations in pure Python.",
+   "example": "Four threads that add numbers in Python: hardly faster than one. Four that download: about four times.",
+   "alts": [
+    "The interpreter lock that prevents threads from executing Python code in parallel in standard builds."
+   ]
+  },
+  {
+   "slug": "free-threaded-python",
+   "level": "avance",
+   "term": "Free-threaded build",
+   "definition": "A separate version of CPython without this lock, officially supported since 3.14 but not installed by default. Threads can really compute in parallel. A compiled extension that is not ready may switch the lock back on, with a warning.",
+   "example": "The same code can show in this version a bug that the lock made very rare.",
+   "alts": [
+    "An optional variant of CPython in which several threads run Python code at once."
+   ]
+  },
+  {
+   "slug": "race-between-threads",
+   "level": "avance",
+   "term": "Race between threads",
+   "definition": "The result depends on who passes first. count += 1 reads, adds, then writes: between two of these steps, another thread can do the same, and one addition is lost. The bug can show up once in a million times, so a test that passes proves little.",
+   "example": "Two threads read 10, both write 11. Two sales, only one counted.",
+   "alts": [
+    "An outcome that varies with the interleaving of operations on shared data."
+   ]
+  },
+  {
+   "slug": "check-then-act",
+   "level": "avance",
+   "term": "Check, then act",
+   "definition": "Between the check and the action, the world may have changed: the file has been created, the last seat sold. Do both in a single indivisible operation, or act directly and handle the refusal.",
+   "example": "open(path, \"x\") creates the file or fails, instead of testing if it exists beforehand.",
+   "alts": [
+    "A gap between verifying a condition and relying on it, through which someone else can slip."
+   ]
+  },
+  {
+   "slug": "lock-protects-a-rule",
+   "level": "avance",
+   "term": "A lock protects a rule",
+   "definition": "Protect the whole operation that must remain consistent, not a single line. All those who touch the data must take the same lock. Inside, do the minimum: no network call, no waiting, or everyone waits with you.",
+   "example": "Removing from A and adding to B: one lock around both, not one for each.",
+   "alts": [
+    "Choosing the extent of a critical section from what must stay true, and keeping it short."
+   ]
+  },
+  {
+   "slug": "lock-order",
+   "level": "avance",
+   "term": "Order of the locks",
+   "definition": "Two threads, two locks, taken in opposite orders: each one waits for the other forever. Always take them in the same order everywhere, or have only one. A timeout reveals the blockage, it does not correct it.",
+   "example": "Transfer A to B and B to A at the same time. Rule: lock the smallest account number first.",
+   "alts": [
+    "Avoiding a mutual wait by acquiring several locks in one agreed sequence."
+   ]
+  },
+  {
+   "slug": "pass-messages",
+   "level": "avance",
+   "term": "Pass messages, do not share",
+   "definition": "The simplest way to avoid races: each piece of data has one owner, and the others send it messages through a queue. queue.Queue already contains the necessary locks between threads.",
+   "example": "Ten threads download and put in a queue. Only one writes in the file.",
+   "alts": [
+    "Giving data a single owner and communicating through a queue instead of common variables."
+   ]
+  },
+  {
+   "slug": "bounded-queue",
+   "level": "avance",
+   "term": "Bounded queue",
+   "definition": "If producers are faster than consumers, an unlimited queue grows until the memory is full. With a maximum size, the producer waits: the slowness goes back to its source, where it can be seen. This is called backpressure.",
+   "example": "queue.Queue(maxsize=100): the 101st put() waits for a place.",
+   "alts": [
+    "Limiting a waiting line so that a fast producer is slowed down by its consumer."
+   ]
+  },
+  {
+   "slug": "concurrency-limit",
+   "level": "avance",
+   "term": "Limit on tasks in progress",
+   "definition": "Starting 10,000 requests at once exhausts the connections, or makes the other side block you. A semaphore or a pool allows only a certain number at a time. Look for the best value by measuring: beyond it, everything slows down.",
+   "example": "async with semaphore: at most 20 calls in progress, whatever the length of the list.",
+   "alts": [
+    "Capping how many operations run simultaneously to protect both sides."
+   ]
+  },
+  {
+   "slug": "blocked-event-loop",
+   "level": "avance",
+   "term": "Blocked event loop",
+   "definition": "With asyncio, one single thread makes all the tasks advance, and they give way only on await. A long calculation, time.sleep() or an ordinary network library stops everyone. Use an async library, or send the work to a thread or a process.",
+   "example": "One second of calculation in one request: the 500 others wait one second more.",
+   "alts": [
+    "Freezing every asynchronous task because one of them does not give control back."
+   ]
+  },
+  {
+   "slug": "task-group",
+   "level": "avance",
+   "term": "Task group",
+   "definition": "Tasks born together end together. In asyncio.TaskGroup, if one fails, the others are cancelled, and the block ends only when all have finished. With gather() by default, the others continue in the background after the first error.",
+   "example": "async with asyncio.TaskGroup() as tg: tg.create_task(load(x))",
+   "alts": [
+    "Tying the life of several tasks to a block of code, so that none is forgotten."
+   ]
+  },
+  {
+   "slug": "cooperative-cancellation",
+   "level": "avance",
+   "term": "Cooperative cancellation",
+   "definition": "Cancelling an asyncio task raises CancelledError at its next await. The task can clean up in finally, but must let the exception pass: swallowing it makes the task impossible to stop. An ordinary thread cannot be killed: it must check a signal.",
+   "example": "try: await work() finally: await close()",
+   "alts": [
+    "Asking a task to stop at its next pause, and letting it put things in order first."
+   ]
+  },
+  {
+   "slug": "deadline-for-the-whole",
+   "level": "avance",
+   "term": "Deadline for the whole",
+   "definition": "A limit on each step does not limit the total: five steps of 10 seconds make 50. Set the deadline for the complete request, then give each step what remains. Beyond it, the user has gone anyway.",
+   "example": "async with asyncio.timeout(3): covers the three calls, not each of them.",
+   "alts": [
+    "Bounding the full duration of an operation rather than each of its parts separately."
+   ]
+  },
+  {
+   "slug": "cost-of-crossing-processes",
+   "level": "avance",
+   "term": "Cost of passing data between processes",
+   "definition": "Processes do not share their objects: arguments and results are serialized, sent and rebuilt. For a small calculation on large data, this trip costs more than the work. Send paths or limits, and group small tasks.",
+   "example": "Sending 1 GB to add up one column: slower than doing it on the spot.",
+   "alts": [
+    "Serialization and copying that can cancel the advantage of using several processes."
+   ]
+  },
+  {
+   "slug": "process-start-method",
+   "level": "avance",
+   "term": "How processes start",
+   "definition": "Windows, macOS and, since Python 3.14, Linux no longer simply copy the parent process: the child imports the main module. Hence the rule: launch under if __name__ == \"__main__\", and rely on no global variable modified before.",
+   "example": "Without this guard, each child tries to launch children in its turn.",
+   "alts": [
+    "Why worker processes re-import your script, and what must be protected as a result."
+   ]
+  },
+  {
+   "slug": "requests-in-flight",
+   "level": "avance",
+   "term": "Requests in progress",
+   "definition": "Average number in progress = arrivals per second × average duration (Little’s law). It gives the number of places to plan for. If the duration doubles, so does the number in progress, even without one more visitor. It is an average: plan for peaks.",
+   "example": "50 requests/s × 0.2 s = 10 in progress. If the database slows down to 2 s: 100.",
+   "alts": [
+    "Estimating simultaneous load by multiplying the arrival rate by the time each request takes."
+   ]
+  },
+  {
+   "slug": "refuse-when-overloaded",
+   "level": "avance",
+   "term": "Refusing when overloaded",
+   "definition": "Above its capacity, a system that accepts everything becomes slow for everyone, then falls. Refusing the surplus quickly, with a clear message, saves the others. The queue must be short: an answer that comes after the user has left is wasted work.",
+   "example": "503 at once for 10% of the requests, rather than 30 seconds of waiting for all.",
+   "alts": [
+    "Rejecting excess requests early so that the accepted ones stay fast."
+   ]
+  },
+  {
+   "slug": "result-for-each-task",
+   "level": "avance",
+   "term": "A result for each task",
+   "definition": "Of 1,000 tasks launched together, a few will fail. Decide beforehand: does one failure stop everything, or do we note it and go on? Keep the link between each input and its result, since tasks do not end in the order of departure.",
+   "example": "results[url] = response or error, rather than a list in the order of arrival.",
+   "alts": [
+    "Planning partial failure when many operations are launched at once."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "In which order do the two tasks write?",
+   "choices": [
+    "[1, 2, 1, 2]",
+    "[1, 1, 2, 2]",
+    "[2, 1, 2, 1]",
+    "[1, 2, 2, 1]"
+   ],
+   "explain": "At await, the first task gives way to the second. This is where, and only where, the event loop can change task.",
+   "code": {
+    "lang": "python",
+    "src": "import asyncio as aio\nout = []\n\nasync def job(n):\n    out.append(n)\n    await aio.sleep(0)\n    out.append(n)\n\nasync def main():\n    await aio.gather(job(1), job(2))\n\naio.run(main())\nprint(out)"
+   },
+   "output": "[1, 2, 1, 2]",
+   "variants": [
+    {
+     "prompt": "No await inside the task this time. In which order do they write?",
+     "choices": [
+      "[1, 1, 2, 2]",
+      "[1, 2, 1, 2]",
+      "[2, 2, 1, 1]",
+      "[1, 2, 2, 1]"
+     ],
+     "explain": "Without await, a task never gives way. async in front of def does not make a calculation concurrent.",
+     "code": {
+      "lang": "python",
+      "src": "import asyncio as aio\nout = []\n\nasync def job(n):\n    out.append(n)\n    x = sum(range(1000))\n    out.append(n)\n\nasync def main():\n    await aio.gather(job(1), job(2))\n\naio.run(main())\nprint(out)"
+     },
+     "output": "[1, 1, 2, 2]"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "bad() fails immediately, ok() needs a little time. What has been done in the end?",
+   "choices": [
+    "['ok']",
+    "[]",
+    "['bad']",
+    "['ok', 'ok']"
+   ],
+   "explain": "gather() passes on the first error at once, but does not cancel the others: ok() finishes in the background. Harmless here, dangerous if it writes in a database.",
+   "code": {
+    "lang": "python",
+    "src": "import asyncio as aio\nfrom asyncio import TaskGroup\ndone = []\n\nasync def ok():\n    await aio.sleep(0.05)\n    done.append(\"ok\")\n\nasync def bad():\n    raise ValueError\n\nasync def main():\n    try:\n        await aio.gather(ok(), bad())\n    except ValueError:\n        pass\n    await aio.sleep(0.1)\n\naio.run(main())\nprint(done)"
+   },
+   "output": "['ok']",
+   "variants": [
+    {
+     "prompt": "The same two tasks, in a group. What has been done in the end?",
+     "choices": [
+      "[]",
+      "['ok']",
+      "['bad']",
+      "['ok', 'ok']"
+     ],
+     "explain": "The failure of one cancels the other, and the block does not end before all is finished. The errors arrive grouped, which is why we write except*.",
+     "code": {
+      "lang": "python",
+      "src": "import asyncio as aio\nfrom asyncio import TaskGroup\ndone = []\n\nasync def ok():\n    await aio.sleep(0.05)\n    done.append(\"ok\")\n\nasync def bad():\n    raise ValueError\n\nasync def main():\n    try:\n        async with TaskGroup() as g:\n            g.create_task(ok())\n            g.create_task(bad())\n    except * ValueError:\n        pass\n    await aio.sleep(0.1)\n\naio.run(main())\nprint(done)"
+     },
+     "output": "[]"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The task is cancelled while it waits. What is displayed?",
+   "choices": [
+    "['clean'] True",
+    "['clean', 'end'] True",
+    "[] True",
+    "['end'] False"
+   ],
+   "explain": "finally does the cleaning, then the exception continues on its way: \"end\" is never reached, and the task is recorded as cancelled.",
+   "code": {
+    "lang": "python",
+    "src": "import asyncio\nlog = []\n\nasync def work():\n    try:\n        await asyncio.sleep(10)\n    finally:\n        log.append(\"clean\")\n    log.append(\"end\")\n\nasync def main():\n    t = asyncio.create_task(work())\n    await asyncio.sleep(0)\n    t.cancel()\n    await asyncio.wait([t])\n    print(log, t.cancelled())\n\nasyncio.run(main())"
+   },
+   "output": "['clean'] True",
+   "variants": [
+    {
+     "prompt": "Here, the task catches the cancellation and says nothing. What is displayed?",
+     "choices": [
+      "['caught', 'end'] False",
+      "['caught', 'end'] True",
+      "['caught'] True",
+      "['end'] True"
+     ],
+     "explain": "The task has ignored the request to stop. The caller believes it has been stopped, while it continues. After the cleaning, write raise.",
+     "code": {
+      "lang": "python",
+      "src": "import asyncio\nlog = []\n\nasync def work():\n    try:\n        await asyncio.sleep(10)\n    except asyncio.CancelledError:\n        log.append(\"caught\")\n    log.append(\"end\")\n\nasync def main():\n    t = asyncio.create_task(work())\n    await asyncio.sleep(0)\n    t.cancel()\n    await asyncio.wait([t])\n    print(log, t.cancelled())\n\nasyncio.run(main())"
+     },
+     "output": "['caught', 'end'] False"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two threads execute add(). What can you say about the total?",
+   "choices": [
+    "100,000 at most, and not guaranteed",
+    "Always 100,000, thanks to the GIL",
+    "Always 50,000: one of them is useless",
+    "Always 0, since total is a global name"
+   ],
+   "explain": "+= is made of several steps, and another thread can slip in between. Many versions of CPython give 100,000 on almost every trial. This proves nothing about the next one.",
+   "code": {
+    "lang": "python",
+    "src": "from threading import Thread, Lock\ntotal, ab = 0, \"ab\"\nlock = Lock()\n\ndef add():\n    global total\n    for _ in range(50_000):\n        total += 1\n\nts = [Thread(target=add) for _ in ab]\nfor t in ts: t.start()\nfor t in ts: t.join()\nprint(total)"
+   },
+   "variants": [
+    {
+     "prompt": "Each addition now takes the lock. What is displayed?",
+     "choices": [
+      "100000",
+      "50000",
+      "99999",
+      "0"
+     ],
+     "explain": "Reading, adding and writing form a single block. The result is guaranteed, and slower: adding separately in each thread, then once at the end, would be better.",
+     "code": {
+      "lang": "python",
+      "src": "from threading import Thread, Lock\ntotal, ab = 0, \"ab\"\nlock = Lock()\n\ndef add():\n    global total\n    for _ in range(50_000):\n        with lock:\n            total += 1\n\nts = [Thread(target=add) for _ in ab]\nfor t in ts: t.start()\nfor t in ts: t.join()\nprint(total)"
+     },
+     "output": "100000"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "200 downloads of 0.5 s each, one after the other: 100 s. With 20 threads, what can you hope for, if the network keeps up?",
+   "choices": [
+    "About 5 seconds",
+    "About 20 seconds",
+    "About 0.5 seconds",
+    "About 100 seconds"
+   ],
+   "explain": "200 / 20 = 10 waves of 0.5 s = 5 s. The threads wait at the same time, and the GIL is released during this waiting.",
+   "variants": [
+    {
+     "prompt": "200 calculations of 0.5 s each in pure Python: 100 s. In the usual CPython, with 20 threads on 8 cores, what can you hope for?",
+     "choices": [
+      "About 100 seconds",
+      "About 5 seconds",
+      "About 12 seconds",
+      "About 50 seconds"
+     ],
+     "explain": "Only one thread at a time executes Python code. With 8 processes, about 12.5 seconds. In the free-threaded version, threads could also use the 8 cores."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A service receives 50 requests per second, and each takes 0.2 s. How many are in progress on average?",
+   "choices": [
+    "10",
+    "50",
+    "250",
+    "4"
+   ],
+   "explain": "50 × 0.2 = 10. With 10 places, it is full all the time: allow a margin, since arrivals are never regular.",
+   "variants": [
+    {
+     "prompt": "Same service: 50 requests per second, 20 places. The database slows down, and each request now takes 2 s. What happens?",
+     "choices": [
+      "100 would be needed: the queue grows",
+      "Nothing: the arrivals have not changed",
+      "10 are in progress, exactly as before",
+      "The service handles only half as many"
+     ],
+     "explain": "50 × 2 = 100 in progress, for 20 places. It only completes 10 per second, and 40 more wait each second. Without a limit on the queue, the memory follows."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A calculation of 40 ms needs a table of 300 MB. Sending the table to another process takes 600 ms. What do you do?",
+   "choices": [
+    "Calculate on the spot, without a process",
+    "Use as many processes as there are cores",
+    "Send the table twice, for more safety",
+    "Use a process, as the calculation is heavy"
+   ],
+   "explain": "600 ms of transport for 40 ms of work. If the table is the same for all, each process can load it once at the start, or read it from the disk.",
+   "variants": [
+    {
+     "prompt": "100,000 tasks of 0.1 ms, each sent separately to a pool of processes. It is slower than a loop. What do you try?",
+     "choices": [
+      "Lots of 1,000 tasks for each sending",
+      "A pool with twice as many processes",
+      "Threads, in the usual version of CPython",
+      "One process for each one of the tasks"
+     ],
+     "explain": "Each sending has a fixed cost, higher than 0.1 ms. By lots of 1,000, it is paid 100 times. executor.map() has a chunksize option for this."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A quick question on a service: \"Threads or async?\" It makes 5 calls to other services for each request, 30 users at most. What do you answer?",
+   "choices": [
+    "Threads are enough: choose the simplest",
+    "async: it is always the faster of the two",
+    "Processes: they are the safest solution",
+    "Neither: 30 users need several machines"
+   ],
+   "explain": "For a few dozen waits, both do. async becomes valuable with thousands of connections, and demands that all the libraries follow.",
+   "variants": [
+    {
+     "prompt": "A chat server must keep 20,000 connections open, almost always silent. What do you choose?",
+     "choices": [
+      "async: a waiting connection costs little",
+      "One thread for each of the connections",
+      "One process for each of the connections",
+      "A loop that questions them one by one"
+     ],
+     "explain": "20,000 threads would each need their stack and exhaust the machine. 20,000 waiting tasks fit in one single thread, as long as nothing blocks it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is wrong in this function of an async server?",
+   "choices": [
+    "Everyone else waits 0.8 s for each photo",
+    "The await is placed one line too early",
+    "A coroutine is not allowed to return data",
+    "resize() is cancelled when the client leaves"
+   ],
+   "explain": "resize() does not give control back. Send it to a process with run_in_executor(), so that the loop continues to serve the others.",
+   "code": {
+    "lang": "python",
+    "src": "async def photo(request):\n    data = await request.read()\n    small = resize(data)  # 0.8 s CPU\n    return small"
+   },
+   "variants": [
+    {
+     "prompt": "What is wrong in this function of an async server?",
+     "choices": [
+      "time.sleep() freezes the whole server",
+      "2 seconds are too short for a notification",
+      "await must be placed before time.sleep()",
+      "send() should be called without an await"
+     ],
+     "explain": "time.sleep() stops the thread, so all the tasks. await asyncio.sleep(2) suspends only this one. The same is true of any network library that is not async.",
+     "code": {
+      "lang": "python",
+      "src": "async def notify(user):\n    time.sleep(2)\n    await send(user, \"ready\")"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two requests arrive together for the last seat. What can happen?",
+   "choices": [
+    "The seat is sold twice",
+    "The seat is never sold",
+    "The two requests are refused",
+    "Python raises a RaceError"
+   ],
+   "explain": "Both read True before either writes False. The payment in the middle makes the gap very wide. Reserve in a single operation, then charge.",
+   "code": {
+    "lang": "python",
+    "src": "def book(seat):\n    if seat.free:\n        charge_card()\n        seat.free = False"
+   },
+   "variants": [
+    {
+     "prompt": "What is the advantage of this form?",
+     "choices": [
+      "Checking and creating are a single step",
+      "The file is deleted when the job ends",
+      "The job starts even if the file exists",
+      "The file cannot be read by anyone else"
+     ],
+     "explain": "Two launches at the same instant: only one creates the file. With \"if it does not exist, create it\", both could pass. It remains to plan for a crash that would leave the file behind.",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    f = open(\"job.lock\", \"x\")\nexcept FileExistsError:\n    print(\"already running\")"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A thread holds a lock while calling a payment service that takes 5 seconds. What is the consequence?",
+   "choices": [
+    "Everyone who wants the lock waits 5 s",
+    "The service refuses calls under a lock",
+    "Python releases the lock after 1 second",
+    "Nothing: the GIL has already been released"
+   ],
+   "explain": "The GIL is released during the network, not your lock. Prepare outside, take the lock only to modify, and release it at once.",
+   "variants": [
+    {
+     "prompt": "Thread 1 takes lock A then B. Thread 2 takes B then A. The program sometimes freezes. What is the best repair?",
+     "choices": [
+      "The same order everywhere: A, then B",
+      "A third lock, placed between A and B",
+      "A longer waiting time for each lock",
+      "Two more threads, to unblock the first"
+     ],
+     "explain": "If everyone takes A first, nobody can hold B while waiting for A. A single lock for both is often even simpler."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Producers put 500 items per second in a queue without a limit. Consumers handle 400. After one hour?",
+   "choices": [
+    "360,000 items wait in memory",
+    "36,000 items wait in memory",
+    "The queue balances out by itself",
+    "Producers slow down on their own"
+   ],
+   "explain": "100 more per second × 3,600. The delay also reaches 15 minutes. A limit makes the producer wait, or forces you to decide what to refuse.",
+   "variants": [
+    {
+     "prompt": "With queue.Queue(maxsize=100), the queue is always full. What does it tell you?",
+     "choices": [
+      "Consumers are slower than producers",
+      "The queue is badly programmed in Python",
+      "maxsize should simply be set to 10,000",
+      "Producers have stopped a long time ago"
+     ],
+     "explain": "A larger queue would only fill up later, with more delay. Speed up the consumers, add some, or accept producing less."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A page calls 3 services in a row, with a limit of 10 s for each one. The user leaves after 5 s. What do you change?",
+   "choices": [
+    "One limit of 5 s for the three together",
+    "A limit of 30 seconds for each service",
+    "No more limit, so as to never have errors",
+    "Three attempts of 10 s for each service"
+   ],
+   "explain": "10 + 10 + 10 = 30 seconds possible, for nobody. If they are independent, start the three calls at the same time as well.",
+   "variants": [
+    {
+     "prompt": "In a script, a thread must be stopped after 10 seconds. What does Python allow?",
+     "choices": [
+      "Asking it to stop, through an Event it checks",
+      "Killing it immediately from another thread",
+      "Deleting its variable with the del instruction",
+      "Taking the GIL back so that it can never return"
+     ],
+     "explain": "Stopping by force could leave a lock closed or a file half written. For a calculation that cannot be interrupted, use a process, which can be terminated."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "1,000 pages to collect, 3 answer with an error. With gather() in its default form, what do you get?",
+   "choices": [
+    "The first error, and no list of results",
+    "The 997 results, and 3 empty places",
+    "The 1,000 results, errors being repeated",
+    "997 results, in the order of their arrival"
+   ],
+   "explain": "return_exceptions=True returns the errors in the list, in the place of the results. Then you must look at them: an error that nobody reads is a page missing in silence.",
+   "variants": [
+    {
+     "prompt": "Five calls are needed to calculate a price. One fails, so the price is impossible. Which tool do you choose?",
+     "choices": [
+      "A TaskGroup: it cancels the four others",
+      "gather() with return_exceptions=True set",
+      "Five tasks without keeping any reference",
+      "Five threads, whose errors are not read"
+     ],
+     "explain": "When all the results are indispensable, stopping quickly saves time and resources. When each one is useful by itself, on the contrary, collect them all."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On Windows, a script with ProcessPoolExecutor launches children without end, or fails. What is missing?",
+   "choices": [
+    "if __name__ == \"__main__\":",
+    "import multiprocessing twice",
+    "A lock around the executor",
+    "A pause before each launch"
+   ],
+   "explain": "Each child imports the script. Without the guard, it executes the launch in its turn. Since Python 3.14, Linux no longer copies the parent by default either.",
+   "variants": [
+    {
+     "prompt": "A child process does not see the value that the parent has put in a global variable. Why?",
+     "choices": [
+      "Each process has its own memory",
+      "The variable needs a larger lock",
+      "Global names are always constants",
+      "The child has started too early"
+     ],
+     "explain": "Pass the value as an argument, or through the initializer of the pool. It only seemed to work on systems where the child was a copy of the parent."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A service receives 130% of what it can handle. What protects the users best?",
+   "choices": [
+    "Refuse the excess at once, clearly",
+    "Put everything in a very long queue",
+    "Accept all, and slow down everybody",
+    "Restart the service every ten minutes"
+   ],
+   "explain": "With a long queue, all the answers arrive too late, and the work is lost. Refusing the excess quickly allows the rest to be served correctly.",
+   "variants": [
+    {
+     "prompt": "You send 5,000 requests at once to a partner, who blocks you. What do you put in place?",
+     "choices": [
+      "A semaphore of about 10 calls at a time",
+      "A new address for each of the requests",
+      "An immediate retry after each refusal",
+      "5,000 threads rather than 5,000 tasks"
+     ],
+     "explain": "Start low, read their limits, and respect Retry-After. Immediate retries would multiply the load, and changing address to get around a limit would be dishonest."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In the free-threaded version of CPython, an import displays that the GIL has been enabled. Why?",
+   "choices": [
+    "An extension does not declare itself ready",
+    "The computer has only a single core left",
+    "The program contains too many threads",
+    "The import was made from another thread"
+   ],
+   "explain": "The interpreter protects itself: a compiled extension that is not marked could fail without the lock. The program works, without the hoped-for parallelism.",
+   "variants": [
+    {
+     "prompt": "\"Python cannot execute threads in parallel.\" How do you correct this sentence?",
+     "choices": [
+      "It depends on the build and on the work",
+      "It is right, for all of the versions",
+      "It is wrong: all threads are parallel",
+      "It was right only before Python 3.0"
+     ],
+     "explain": "Usual CPython: not for Python code, but yes for waits and for certain compiled calculations. Free-threaded version: yes. The right sentence names its conditions."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three thousand product pages",
+   "scenario": "Isla must collect 3,000 pages from a supplier who has agreed, with one rule: 25 requests at a time at most.\n\n- Each page takes 0.4 s, almost entirely waiting\n- Current program: one page after the other",
+   "steps": [
+    {
+     "prompt": "How long does it take today, one by one?",
+     "choices": [
+      "20 minutes",
+      "2 minutes",
+      "48 seconds",
+      "2 hours"
+     ],
+     "feedback": "3,000 × 0.4 = 1,200 seconds."
+    },
+    {
+     "prompt": "What is wrong with the version proposed above?",
+     "choices": [
+      "It sends the 3,000 requests at once",
+      "It handles one page after the other",
+      "It mixes the order of the results",
+      "It blocks the event loop on every page"
+     ],
+     "feedback": "gather() starts everything. The rule of 25 is broken in the first second. The order of the results, on the other hand, is that of the list."
+    },
+    {
+     "prompt": "With a semaphore of 25, how long can you hope for?",
+     "choices": [
+      "About 48 seconds",
+      "About 5 seconds",
+      "About 5 minutes",
+      "About 0.4 seconds"
+     ],
+     "feedback": "1,200 / 25 = 48 s, if their server stays as fast. Measure: if each page becomes slower, going down to 10 may give the same total."
+    }
+   ],
+   "explain": "The limit does not come from your program, but from the one who answers. Respect it, and the gain remains enormous.",
+   "code": {
+    "lang": "python",
+    "src": "async def main(urls):\n    tasks = [fetch(u) for u in urls]\n    return await gather(*tasks)"
+   },
+   "variants": [
+    {
+     "scenario": "Isla now has the 3,000 pages on her disk. She must analyze them: 0.4 s of pure Python calculation for each. Her computer has 8 cores and the usual CPython.",
+     "steps": [
+      {
+       "prompt": "What will this async version gain?",
+       "choices": [
+        "Nothing: the analysis never waits",
+        "A factor of about 25, as before",
+        "A factor of 8, thanks to the cores",
+        "A factor of 2, on most computers"
+       ],
+       "feedback": "One thread, and no await that gives way for real: the pages follow one another, 20 minutes as before."
+      },
+      {
+       "prompt": "What do you use?",
+       "choices": [
+        "A pool of 8 processes",
+        "A pool of 8 threads",
+        "A semaphore of 8 tasks",
+        "A queue with 8 places"
+       ],
+       "feedback": "Computing requires cores. 1,200 / 8 = 150 seconds at best. Threads would do it in the free-threaded version."
+      },
+      {
+       "prompt": "What do you send to the processes?",
+       "choices": [
+        "The path of each page, in small groups",
+        "The content of the 3,000 pages, each time",
+        "The list of all the results already obtained",
+        "The function, rewritten in the form of a text"
+       ],
+       "feedback": "A path is light, and the child reads the file itself. Grouping reduces the number of exchanges. The results also come back serialized: return the useful minimum."
+      }
+     ],
+     "explain": "Same number of pages, same duration for each, and opposite tools: one waited, the other computes.",
+     "code": {
+      "lang": "python",
+      "src": "async def main(paths):\n    tasks = [parse(p) for p in paths]\n    return await gather(*tasks)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The concert sold twice",
+   "scenario": "For the last concert, 512 tickets were sold for 500 seats. The test with one user has always passed.\n\nThe site runs on 4 machines.",
+   "steps": [
+    {
+     "prompt": "How can the count go wrong?",
+     "choices": [
+      "Two requests read the same n",
+      "count_seats() rounds the number",
+      "n is a global variable in Python",
+      "A ticket is added before the check"
+     ],
+     "feedback": "Both read 1, both write 0, both add a ticket. The more people rush at the opening, the more often it happens."
+    },
+    {
+     "prompt": "A colleague adds a threading.Lock around the function. Is it enough?",
+     "choices": [
+      "No: each of the 4 machines has its own",
+      "Yes: only one request passes at a time",
+      "Yes, if the lock is a global variable",
+      "No: a lock slows down sales too much"
+     ],
+     "feedback": "A thread lock only protects the threads of one process. The place common to all the machines is the database."
+    },
+    {
+     "prompt": "What is the right repair?",
+     "choices": [
+      "Decrease in the database, only if n > 0",
+      "Read n a second time just before writing",
+      "Sell 480 seats, to keep a safe margin",
+      "Put a random pause before each reading"
+     ],
+     "feedback": "UPDATE events SET seats = seats - 1 WHERE id = ? AND seats > 0. Checking and removing become one operation. If no row changes, it is full. The ticket goes in the same transaction."
+    }
+   ],
+   "explain": "The protection must be where all the competitors meet. Here, it is the database.",
+   "code": {
+    "lang": "python",
+    "src": "def book(event_id, user):\n    n = db.count_seats(event_id)\n    if n > 0:\n        db.set_seats(event_id, n - 1)\n        db.add_ticket(event_id, user)"
+   },
+   "variants": [
+    {
+     "scenario": "A small program on one machine, one process and 8 threads. It displays the number of messages processed, for information only, once a minute.\n\nThe messages themselves are correctly processed, through a queue.",
+     "steps": [
+      {
+       "prompt": "Is count exact?",
+       "choices": [
+        "Not guaranteed: some may be missed",
+        "Yes: the queue also protects count",
+        "Yes: += is a single step in Python",
+        "No: count will always be equal to 1"
+       ],
+       "feedback": "The queue protects its own content, not your variable. += reads, adds and writes."
+      },
+      {
+       "prompt": "What is the simplest exact version?",
+       "choices": [
+        "Each worker counts, and we add up",
+        "A lock kept while handle() works",
+        "A database, reserved for the counter",
+        "A single thread for the whole program"
+       ],
+       "feedback": "One counter per thread, a sum when displaying: nobody writes in the same place. A lock around count += 1 alone would also suit. Around handle(), it would cancel the use of the 8 threads."
+      },
+      {
+       "prompt": "The boss asks whether customers have been affected. What do you answer?",
+       "choices": [
+        "No: only a displayed figure was involved",
+        "Yes: messages must have been lost as well",
+        "Impossible to say without a new version",
+        "Yes: all the messages must be sent again"
+       ],
+       "feedback": "handle() receives each message only once, thanks to the queue. An error in an indicator is not an error of processing: say it, with the reason."
+      }
+     ],
+     "explain": "Look for what is really shared. Here, a single number; in the concert, the money of customers.",
+     "code": {
+      "lang": "python",
+      "src": "count = 0\n\ndef worker(q):\n    global count\n    while True:\n        handle(q.get())\n        count += 1"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The server that freezes at noon",
+   "scenario": "Each day at noon, all the requests of an async service take 6 seconds. The processor is then at 100% on one core out of 8.\n\nAt noon, an administrator exports a report.",
+   "steps": [
+    {
+     "prompt": "Why do the other requests wait?",
+     "choices": [
+      "build_csv() never gives control back",
+      "The database is blocked by the QUERY",
+      "async allows only one request at a time",
+      "The report is too large for the network"
+     ],
+     "feedback": "The loop advances the tasks only at an await. For 6 seconds, there is none. The core at 100% is the sign of it."
+    },
+    {
+     "prompt": "Where do you move build_csv()?",
+     "choices": [
+      "To another process, with an executor",
+      "To another coroutine, with an await",
+      "To the beginning of the same function",
+      "To a decorator that measures its time"
+     ],
+     "feedback": "Declaring it async would change nothing: a calculation remains a calculation. In a thread, the usual CPython would share the core: less serious, but still slower."
+    },
+    {
+     "prompt": "How will you detect the next case before the users do?",
+     "choices": [
+      "Measure the delay of the event loop",
+      "Count the number of async functions",
+      "Read the logs again each evening",
+      "Ban reports between 11:00 and 14:00"
+     ],
+     "feedback": "A small task that should wake up every 100 ms, and notes its delay. The debug mode of asyncio also reports the slow steps."
+    }
+   ],
+   "explain": "In async, politeness is compulsory: a single task that does not give way, and everyone waits.",
+   "code": {
+    "lang": "python",
+    "src": "async def export(request):\n    rows = await db.fetch_all(QUERY)\n    text = build_csv(rows)  # 6 s CPU\n    return Response(text)"
+   },
+   "variants": [
+    {
+     "scenario": "The same service makes calls to a stock service. At noon, this stock service becomes slow: 8 seconds instead of 0.1. The processor is almost at rest.\n\n- 60 requests per second\n- The pages without stock also become slow\n- At most 100 connections to other services, shared by all",
+     "steps": [
+      {
+       "prompt": "How many calls to the stock service would be in progress?",
+       "choices": [
+        "About 480",
+        "About 60",
+        "About 100",
+        "About 8"
+       ],
+       "feedback": "60 × 8 = 480, against 6 in normal times. The 100 connections are taken in less than 2 seconds, and everyone else waits for one."
+      },
+      {
+       "prompt": "Which first protection do you add?",
+       "choices": [
+        "A short time limit, and a page without stock",
+        "A thousand connections in place of a hundred",
+        "A process for each one of the calls to stock",
+        "A second attempt as soon as a call is slow"
+       ],
+       "feedback": "After 0.5 s, display \"stock to be confirmed\". 1,000 connections would move the crowd to a service which is already struggling, and a second attempt would double it."
+      },
+      {
+       "prompt": "And so that the other pages no longer suffer?",
+       "choices": [
+        "A separate limit for the calls to stock",
+        "A higher priority for the stock requests",
+        "A single connection, shared by all pages",
+        "Longer time limits for the other pages"
+       ],
+       "feedback": "With 20 places at most for stock, its slowness can no longer take everything. The others keep 80. This separation is called a bulkhead, as in a ship."
+      }
+     ],
+     "explain": "Same symptom at noon, opposite reasons: one computed too much, the other waited too much. The processor told them apart.",
+     "code": {
+      "lang": "python",
+      "src": "async def product(request, id):\n    stock = await http.get(STOCK + id)\n    return page(id, stock)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The nightly export that never ends",
+   "scenario": "Two types of threads: 10 read orders, 1 writes them in a file. Since the summer sales, the program has been killed for lack of memory.",
+   "steps": [
+    {
+     "prompt": "Why does the memory grow?",
+     "choices": [
+      "Readers are faster than the writer",
+      "The file is kept entirely in memory",
+      "The queue makes a copy of each order",
+      "The writer never releases the GIL"
+     ],
+     "feedback": "What has not yet been written waits in the queue, without a limit. In small volumes, nobody noticed."
+    },
+    {
+     "prompt": "What is the first change?",
+     "choices": [
+      "queue.Queue(maxsize=1000)",
+      "Ten more reading threads",
+      "A pause of 1 s in writer()",
+      "Two queues without a limit"
+     ],
+     "feedback": "When it is full, put() waits: the readers follow the pace of the writer. The memory now has a ceiling, whatever the volume."
+    },
+    {
+     "prompt": "The memory is stable, but the export takes too long. Where do you act?",
+     "choices": [
+      "On the writer: write by groups of lines",
+      "On the readers: launch 20 instead of 10",
+      "On the queue: allow 100,000 places in it",
+      "On the memory: rent a larger machine"
+     ],
+     "feedback": "The queue is always full: the writer sets the pace. Speeding up anything else would change nothing."
+    }
+   ],
+   "explain": "A full queue is a piece of information: it shows which side is the slowest.",
+   "code": {
+    "lang": "python",
+    "src": "q = queue.Queue()\n\ndef reader(part):\n    for order in read(part):\n        q.put(order)\n\ndef writer():\n    while True:\n        file.write(line(q.get()))"
+   },
+   "variants": [
+    {
+     "scenario": "The export now has a limited queue. But if the disk is full, the writer stops with an error, and the program stays frozen until morning, without a message.",
+     "steps": [
+      {
+       "prompt": "Why does the program freeze?",
+       "choices": [
+        "Nobody empties the queue: put() waits",
+        "The disk waits for the queue to be full",
+        "The GIL is kept by the writer that died",
+        "The main program has already been closed"
+       ],
+       "feedback": "The writer has disappeared, the queue fills up, and the 10 readers wait for a place that will never come."
+      },
+      {
+       "prompt": "Who should learn about the writer’s error?",
+       "choices": [
+        "The main program, which stops everything",
+        "Nobody: it is enough to write it in a log",
+        "The readers, who will write in its place",
+        "The disk, which will then free some space"
+       ],
+       "feedback": "An error in a Thread does not come back by itself. With an executor, future.result() raises it again. Then we warn the readers and leave with an error code."
+      },
+      {
+       "prompt": "How do you ask the readers to stop?",
+       "choices": [
+        "Close the queue: put() then raises an error",
+        "Kill the threads one by one from outside",
+        "Empty the queue, so that they can go on",
+        "Delete the variable q in the main program"
+       ],
+       "feedback": "Queue.shutdown() exists since Python 3.13. Before, we used an Event that is checked, with put(timeout=1). A thread cannot be killed from outside."
+      }
+     ],
+     "explain": "The normal case took ten minutes to write. What to do when one of the parts dies deserves as much.",
+     "code": {
+      "lang": "python",
+      "src": "q = queue.Queue(maxsize=1000)\n\ndef writer():\n    while True:\n        file.write(line(q.get()))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The price in two seconds",
+   "scenario": "To display a price, the site questions 4 suppliers and keeps the lowest. Each takes 0.5 s in general.\n\nAn absent supplier is not serious: a price from the 3 others is enough. The page must be displayed in under 1 second.",
+   "steps": [
+    {
+     "prompt": "How long does it usually take?",
+     "choices": [
+      "2 seconds",
+      "0.5 seconds",
+      "4 seconds",
+      "1 second"
+     ],
+     "feedback": "4 × 0.5. There is await, but one call begins only after the previous one: nothing overlaps."
+    },
+    {
+     "prompt": "Which structure suits this need?",
+     "choices": [
+      "Four tasks, a common limit, keep what came",
+      "A TaskGroup, as each failure cancels the rest",
+      "Four tasks, and wait for the slowest one",
+      "One supplier only, always the same one"
+     ],
+     "feedback": "asyncio.wait() with a timeout of 0.8 s, for example, then cancel the late ones. A TaskGroup would throw away three good prices because of one failure."
+    },
+    {
+     "prompt": "One evening, no supplier answers in time. What does min([]) do?",
+     "choices": [
+      "It raises ValueError: plan this case",
+      "It returns 0, so the product is free",
+      "It returns None, and the page is empty",
+      "It waits for the next price to arrive"
+     ],
+     "feedback": "\"Price on request\" is a decision for the business, to be taken with them. A price of 0 would be much worse than an error."
+    }
+   ],
+   "explain": "Accepting an incomplete answer is a choice. Write how many answers are enough, and what to do with zero.",
+   "code": {
+    "lang": "python",
+    "src": "async def best(product):\n    prices = []\n    for s in SUPPLIERS:\n        p = await s.ask(product)\n        prices.append(p)\n    return min(prices)"
+   },
+   "variants": [
+    {
+     "scenario": "To accept a payment, 4 checks are compulsory: identity, card, stock and fraud. They are independent, and last 0.5, 0.3, 0.4 and 0.2 s.\n\nIf only one says no, or fails, the payment must be refused.",
+     "steps": [
+      {
+       "prompt": "How long do the checks last together?",
+       "choices": [
+        "About 0.5 seconds",
+        "About 1.4 seconds",
+        "About 0.35 seconds",
+        "About 0.2 seconds"
+       ],
+       "feedback": "They wait at the same time: the duration of the longest one. One after the other, it would be 1.4 s."
+      },
+      {
+       "prompt": "The fraud check raises an error. What happens?",
+       "choices": [
+        "The others are cancelled, no charge is made",
+        "The payment is charged, then given back",
+        "The others go on, then the payment is made",
+        "Only the fraud check is started once again"
+       ],
+       "feedback": "The block raises the errors before reaching charge(). It is exactly the desired behavior: when in doubt, we do not charge."
+      },
+      {
+       "prompt": "One check returns False, without raising an error. What does this code do?",
+       "choices": [
+        "It charges: nobody reads the results",
+        "It refuses: False counts as an error",
+        "It cancels the other checks at once",
+        "It waits until the check returns True"
+       ],
+       "feedback": "A TaskGroup reacts to exceptions, not to values. Either each check raises an error when it refuses, or we read the results. Test this case first."
+      }
+     ],
+     "explain": "The first page accepts missing answers, the payment does not. The tool follows this rule, not the reverse.",
+     "code": {
+      "lang": "python",
+      "src": "async def accept(o):\n    async with TaskGroup() as g:\n        for check in CHECKS:\n            g.create_task(check(o))\n    return charge(o)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The transfer that never finishes",
+   "scenario": "Once or twice a week, an internal accounting tool freezes. Two transfers were then in progress: from Ana to Bo, and from Bo to Ana.",
+   "steps": [
+    {
+     "prompt": "What is happening?",
+     "choices": [
+      "Each one holds a lock the other one needs",
+      "Each one modifies the balance of the other",
+      "The GIL refuses two transfers at a time",
+      "A lock cannot be taken inside another one"
+     ],
+     "feedback": "The first has Ana and waits for Bo, the second has Bo and waits for Ana. Nobody will ever give in."
+    },
+    {
+     "prompt": "Which rule prevents this freeze?",
+     "choices": [
+      "Lock the lowest account number first",
+      "Lock the account that is debited first",
+      "Lock the account with the least money",
+      "Lock the two accounts in a random order"
+     ],
+     "feedback": "The order must depend only on the accounts, not on the direction of the transfer. If a and b are the same account, plan for that too: an ordinary Lock would wait for itself."
+    },
+    {
+     "prompt": "How do you prove that it is repaired, for a bug seen twice a week?",
+     "choices": [
+      "By the common order, and a crossed stress test",
+      "By waiting two weeks without any new incident",
+      "By running the usual tests one hundred times",
+      "By adding a longer time limit to each lock"
+     ],
+     "feedback": "The reasoning gives the guarantee: with a common order, no circle is possible. The test, with thousands of crossed transfers, checks that you have not forgotten a place."
+    }
+   ],
+   "explain": "For this kind of bug, a rule that can be explained is worth more than a test that passes.",
+   "code": {
+    "lang": "python",
+    "src": "def transfer(a, b, amount):\n    with a.lock:\n        with b.lock:\n            a.balance -= amount\n            b.balance += amount"
+   },
+   "variants": [
+    {
+     "scenario": "To avoid any freeze, a colleague removed the two locks and placed a small one around each line.",
+     "steps": [
+      {
+       "prompt": "Can the program still freeze as before?",
+       "choices": [
+        "No: it never holds two locks at once",
+        "Yes: there are still two different locks",
+        "Yes, if the two accounts are the same one",
+        "No, because the amounts are too small"
+       ],
+       "feedback": "Without holding one while waiting for the other, no circle can form. This problem is indeed solved."
+      },
+      {
+       "prompt": "Which new problem appears?",
+       "choices": [
+        "Between the two, the money is nowhere",
+        "Balances can no longer be modified",
+        "Each amount is now counted three times",
+        "The second lock cancels the first one"
+       ],
+       "feedback": "A total calculated at this moment is wrong. And if the program stops between the two lines, the money has disappeared for good."
+      },
+      {
+       "prompt": "For real money, which solution do you choose?",
+       "choices": [
+        "A database transaction, for both lines",
+        "One lock per line, but much faster ones",
+        "A comment that forbids stopping there",
+        "A calculation of the total at night only"
+       ],
+       "feedback": "Both changes or none, even if the machine stops: memory and locks do not promise that. The database also manages the competitors."
+      }
+     ],
+     "explain": "The lock must cover the rule \"the total does not change\", not each line taken separately.",
+     "code": {
+      "lang": "python",
+      "src": "def transfer(a, b, amount):\n    with a.lock:\n        a.balance -= amount\n    with b.lock:\n        b.balance += amount"
+     }
+    }
+   ]
+  }
+ ]
+}

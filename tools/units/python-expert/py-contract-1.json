@@ -1,0 +1,1160 @@
+{
+ "unit": {
+  "id": "py-contract-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "Types and contracts",
+  "description": "Expert level: checks at the edge, invariants, money, dates, failing or continuing, compatible changes, deprecation and errors as promises"
+ },
+ "cards": [
+  {
+   "slug": "type-hints-do-not-check",
+   "level": "avance",
+   "term": "Annotations do not check",
+   "definition": "Python does not enforce type annotations when the program runs. They serve readers, the editor and a checker such as mypy or pyright, before execution. A value received from outside can therefore contradict its annotation without any error.",
+   "example": "def double(n: int): return n * 2, then double(\"ab\") gives \"abab\".",
+   "alts": [
+    "Hints read by tools and people, but not verified by the interpreter at run time."
+   ]
+  },
+  {
+   "slug": "parse-at-the-edge",
+   "level": "avance",
+   "term": "Convert at the edge",
+   "definition": "When data come in, turn them once into a precise object, or refuse them. After that, the rest of the program no longer has to doubt. Checking without converting obliges everyone to check again further on.",
+   "example": "Text \"2026-03-01\" becomes a date on arrival. Nobody handles the text afterwards.",
+   "alts": [
+    "Transforming raw input into a reliable type at entry instead of validating it again everywhere."
+   ]
+  },
+  {
+   "slug": "business-invariant",
+   "level": "avance",
+   "term": "Business invariant",
+   "definition": "A sentence that must be true at any moment: \"the end comes after the start\", \"the total equals the sum of the lines\". Write it where the object is created, and in the database if several programs write there. Not only in the form.",
+   "example": "Period(start, end) raises an error if end < start. No false period can exist.",
+   "alts": [
+    "A rule about the data that no operation is allowed to break."
+   ]
+  },
+  {
+   "slug": "distinct-type-for-meaning",
+   "level": "avance",
+   "term": "A type for each meaning",
+   "definition": "UserId and OrderId are both whole numbers, and reversing them is a classic error. NewType creates two names that the checker refuses to confuse, without any cost at run time. Useful for identifiers and units.",
+   "example": "UserId = NewType(\"UserId\", int)",
+   "alts": [
+    "Making a checker distinguish two values of the same form but of different nature."
+   ]
+  },
+  {
+   "slug": "exhaustive-cases",
+   "level": "avance",
+   "term": "All the cases covered",
+   "definition": "With a closed list of values, such as an Enum or a Literal, the checker can require that each case be handled. assert_never() in the last branch signals the forgotten one on the day someone adds a value.",
+   "example": "A new status \"disputed\": the checker shows the four functions that do not know it.",
+   "alts": [
+    "Being warned at check time that a newly added value is not treated somewhere."
+   ]
+  },
+  {
+   "slug": "list-is-invariant",
+   "level": "avance",
+   "term": "A list of cats is not a list of animals",
+   "definition": "If a function receives list[Animal], it could add a dog to it. The checker therefore refuses a list[Cat]. If you only read, ask for Sequence[Animal] or Iterable[Animal]: these accept it.",
+   "example": "def feed(animals: Sequence[Animal]) accepts a list[Cat].",
+   "alts": [
+    "Why a mutable container of a subtype cannot replace the container of its parent type."
+   ]
+  },
+  {
+   "slug": "generic-link",
+   "level": "avance",
+   "term": "Generic type",
+   "definition": "Expresses a link between what enters and what leaves: first(list of T) gives a T. Without it, the checker loses track, or the function must be written again for each type. If T appears only once, it is generally useless.",
+   "example": "def first[T](xs: list[T]) -> T:",
+   "alts": [
+    "Stating that the output type depends on the input type."
+   ]
+  },
+  {
+   "slug": "any-spreads",
+   "level": "avance",
+   "term": "Any spreads",
+   "definition": "Any switches off the checker for everything it touches: its attributes and results become Any too. A single json.loads() can make a whole module blind, while everything looks green. Convert at once, or use object, which forces you to check.",
+   "example": "data = json.loads(text): data[\"prcie\"] raises no alert.",
+   "alts": [
+    "One unchecked value that silently disables verification for everything derived from it."
+   ]
+  },
+  {
+   "slug": "meaning-of-none",
+   "level": "avance",
+   "term": "What None means",
+   "definition": "Not found, not provided, not applicable, or failure? If None can mean several things, the caller will guess wrong. Give a precise meaning, write it in the type, and use an exception or a specific value for the rest.",
+   "example": "discount=None: no discount, or discount not yet calculated?",
+   "alts": [
+    "Making explicit which kind of absence a missing value represents."
+   ]
+  },
+  {
+   "slug": "fail-or-continue",
+   "level": "avance",
+   "term": "Fail or continue?",
+   "definition": "Continue if the result remains correct and the loss is visible: one unreadable row noted out of 10,000. Stop if going on would write false data or lose money. The worst is in between: continuing with an invented value.",
+   "example": "Unknown exchange rate: replacing it with 1 produces an invoice, and it is false.",
+   "alts": [
+    "Deciding when a program should stop rather than carry on with doubtful data."
+   ]
+  },
+  {
+   "slug": "exact-money",
+   "level": "avance",
+   "term": "Exact money",
+   "definition": "float represents 0.1 only approximately. For money, use whole cents or Decimal built from text. Decimal(0.1) keeps the error, Decimal(\"0.1\") does not. And always keep the currency with the amount.",
+   "example": "Decimal(\"19.99\") * 3 gives exactly 59.97.",
+   "alts": [
+    "Representing amounts without the approximation of binary floating-point numbers."
+   ]
+  },
+  {
+   "slug": "rounding-policy",
+   "level": "avance",
+   "term": "Rounding policy",
+   "definition": "round() sends ties to the even neighbor: round(0.5) is 0, round(1.5) is 2. Accounting often asks for something else. Write the rule, the number of decimals and the moment: rounding each line or the total does not give the same invoice.",
+   "example": "amount.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)",
+   "alts": [
+    "Fixing how, to what precision and at which step numbers are rounded."
+   ]
+  },
+  {
+   "slug": "leftover-cents",
+   "level": "avance",
+   "term": "Leftover cents",
+   "definition": "Dividing €100 by 3 gives 33.33 three times, and one cent disappears. Divide in whole cents, then distribute the remainder one by one, according to a written rule. The sum of the parts must be equal to the total, always.",
+   "example": "10000 // 3 = 3333, remainder 1: 3334, 3333, 3333.",
+   "alts": [
+    "Splitting an amount so that the parts add up exactly to the original."
+   ]
+  },
+  {
+   "slug": "instant-or-local-time",
+   "level": "avance",
+   "term": "Instant or local time",
+   "definition": "An event that has happened is an instant: store it in UTC. A future appointment is a local time in a place: store the time and the name of the zone, since the rules can change before that day. A birthday is only a date.",
+   "example": "\"9:00 in Paris on May 4\" is not a UTC time decided today.",
+   "alts": [
+    "Choosing what to record: a point in time, a time in a place, or a plain calendar date."
+   ]
+  },
+  {
+   "slug": "day-is-not-24-hours",
+   "level": "avance",
+   "term": "A day is not always 24 hours",
+   "definition": "With clock changes, some days have 23 or 25 hours. In Python, adding timedelta(days=1) to a time with its zone gives the same time on the next day. To add 24 real hours, go through UTC.",
+   "example": "Paris, March 28, 2026 at 12:00, plus one day: March 29 at 12:00, but 23 hours later.",
+   "alts": [
+    "Separating \"tomorrow at the same time\" from \"in exactly 24 hours\" around clock changes."
+   ]
+  },
+  {
+   "slug": "compatible-change",
+   "level": "avance",
+   "term": "Compatible change",
+   "definition": "Adding an optional field, or accepting more, breaks almost nobody. Removing, renaming, making compulsory, or changing the meaning of a field breaks. The most treacherous: same name, same type, new meaning, since nothing raises an error.",
+   "example": "price without tax becomes price with tax: no error, and false invoices.",
+   "alts": [
+    "Knowing which modifications of an interface existing users will not notice."
+   ]
+  },
+  {
+   "slug": "tolerant-reading",
+   "level": "avance",
+   "term": "Tolerant reading",
+   "definition": "Read only the fields you need, and ignore the unknown ones: your partner can then add some without breaking you. But remain strict about what you use: a missing or absurd value must be refused, not guessed.",
+   "example": "The answer contains 3 new fields: nothing changes. The amount is missing: error.",
+   "alts": [
+    "Accepting unknown additions while staying demanding about the data really used."
+   ]
+  },
+  {
+   "slug": "deprecation-path",
+   "level": "avance",
+   "term": "Path to removal",
+   "definition": "Announce, offer the replacement, measure who still uses the old one, then remove on the date given. In Python, DeprecationWarning is hidden by default outside the main script: check that your users see it, in their tests for example.",
+   "example": "warnings.warn(\"use total()\", DeprecationWarning, stacklevel=2)",
+   "alts": [
+    "Withdrawing an old function in stages, with a warning, a substitute and a date."
+   ]
+  },
+  {
+   "slug": "errors-in-the-contract",
+   "level": "avance",
+   "term": "Errors belong to the contract",
+   "definition": "What a function raises is part of its promise. Use your own exceptions, few and precise, that the caller can act upon: retry, correct, give up. Letting the exceptions of your database pass through reveals your choice, and freezes it.",
+   "example": "CustomerNotFound, and not the error class of the database driver.",
+   "alts": [
+    "Choosing and documenting the exceptions callers may have to handle."
+   ]
+  },
+  {
+   "slug": "observed-behavior",
+   "level": "avance",
+   "term": "Observed behavior",
+   "definition": "With enough users, everything they can observe ends up being used: order of a list, wording of an error, delay. Even undocumented. Document what you guarantee, vary the rest if you can, and read your logs before changing.",
+   "example": "Customers read the text of the error message to find the order number.",
+   "alts": [
+    "Users depending on details that were never promised."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "What does this program display?",
+   "choices": [
+    "abab",
+    "TypeError",
+    "2",
+    "ab"
+   ],
+   "explain": "The annotation says int, and Python does not look at it. A checker such as mypy would have reported the call before the execution.",
+   "code": {
+    "lang": "python",
+    "src": "def double(n: int) -> int:\n    return n * 2\n\nprint(double(\"ab\"))"
+   },
+   "output": "abab",
+   "variants": [
+    {
+     "prompt": "And with a dataclass?",
+     "choices": [
+      "free",
+      "TypeError",
+      "0.0",
+      "None"
+     ],
+     "explain": "A dataclass does not check the types either. To refuse, write the check in __post_init__, or use a library such as Pydantic at the entrance of the program.",
+     "code": {
+      "lang": "python",
+      "src": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    price: float\n\nprint(Item(\"free\").price)"
+     },
+     "output": "free"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does Python display?",
+   "choices": [
+    "0 2",
+    "1 2",
+    "0 1",
+    "1 1"
+   ],
+   "explain": "On a tie, round() chooses the even neighbor. It avoids always pushing sums upwards, but it is perhaps not the rule of your accountant.",
+   "code": {
+    "lang": "python",
+    "src": "print(round(0.5), round(1.5))"
+   },
+   "output": "0 2",
+   "variants": [
+    {
+     "prompt": "What does this program display?",
+     "choices": [
+      "2 3",
+      "3 3",
+      "2 2",
+      "3 2"
+     ],
+     "explain": "By default, Decimal also rounds ties to the even neighbor. The rule expected by accounting must be written, not assumed.",
+     "code": {
+      "lang": "python",
+      "src": "from decimal import *\nx = Decimal(\"2.5\")\none = Decimal(\"1\")\nprint(x.quantize(one),\n      x.quantize(one, ROUND_HALF_UP))"
+     },
+     "output": "2 3"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does Python display?",
+   "choices": [
+    "False",
+    "True",
+    "None",
+    "0.1"
+   ],
+   "explain": "0.1 is already approximate before reaching Decimal, which then keeps this error faithfully. Always build from text, or from whole cents.",
+   "code": {
+    "lang": "python",
+    "src": "from decimal import Decimal\na = Decimal(0.1)\nb = Decimal(\"0.1\")\nprint(a == b)"
+   },
+   "output": "False",
+   "variants": [
+    {
+     "prompt": "What does Python display?",
+     "choices": [
+      "False\nTrue",
+      "True\nTrue",
+      "False\nFalse",
+      "True\nFalse"
+     ],
+     "explain": "In cents, the calculation is exact. In euros with float, there is a tiny gap, which one day ends up in a comparison or a sum.",
+     "code": {
+      "lang": "python",
+      "src": "print(0.1 + 0.2 == 0.3)\nprint(10 + 20 == 30)"
+     },
+     "output": "False\nTrue"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "€100 is divided between 3 people. What is the sum of the parts, in cents?",
+   "choices": [
+    "9999",
+    "10000",
+    "10001",
+    "9990"
+   ],
+   "explain": "3 × 3,333 = 9,999. One cent has disappeared. Over a million divisions, someone will ask where it went.",
+   "code": {
+    "lang": "python",
+    "src": "def split(cents, n):\n    base, left = divmod(cents, n)\n    return [base] * n\n\nparts = split(10000, 3)\nprint(sum(parts))"
+   },
+   "output": "9999",
+   "variants": [
+    {
+     "prompt": "In this version, what is the sum of the parts?",
+     "choices": [
+      "10000",
+      "9999",
+      "10001",
+      "10003"
+     ],
+     "explain": "The first ones receive one cent more, as long as there is a remainder. Decide who gets it, and write it: the largest share, or the first line.",
+     "code": {
+      "lang": "python",
+      "src": "def split(cents, n):\n    base, left = divmod(cents, n)\n    return [base + (i < left)\n            for i in range(n)]\n\nparts = split(10000, 3)\nprint(sum(parts))"
+     },
+     "output": "10000"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In Paris, clocks move forward on the night of March 28 to 29, 2026. What time does b show?",
+   "choices": [
+    "12",
+    "13",
+    "11",
+    "0"
+   ],
+   "explain": "With a zone, adding a day keeps the time of the clock: noon the next day. It is right for an appointment.",
+   "code": {
+    "lang": "python",
+    "src": "from datetime import *\nfrom zoneinfo import ZoneInfo\ntz = ZoneInfo(\"Europe/Paris\")\na = datetime(2026, 3, 28, 12)\na = a.replace(tzinfo=tz)\nb = a + timedelta(days=1)\nprint(b.hour)"
+   },
+   "output": "12",
+   "variants": [
+    {
+     "prompt": "How much real time separates these two noons?",
+     "choices": [
+      "23:00:00",
+      "1 day, 0:00:00",
+      "1 day, 1:00:00",
+      "22:00:00"
+     ],
+     "explain": "One hour was skipped during the night. To measure a duration, or to bill it, convert to UTC before subtracting.",
+     "code": {
+      "lang": "python",
+      "src": "from datetime import *\nfrom zoneinfo import ZoneInfo\ntz = ZoneInfo(\"Europe/Paris\")\na = datetime(2026, 3, 28, 12)\na = a.replace(tzinfo=tz)\nb = a + timedelta(days=1)\nu = timezone.utc\na = a.astimezone(u)\nb = b.astimezone(u)\nprint(b - a)"
+     },
+     "output": "23:00:00"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What happens at the first line, then what does the checker say about the second?",
+   "choices": [
+    "Nothing: data is Any, and escapes the check",
+    "An error: \"prcie\" is a spelling mistake",
+    "An error: json.loads() has not been typed",
+    "A warning, but only about multiplying by 2"
+   ],
+   "explain": "Any accepts everything, and total becomes Any in turn. Convert data at once into an object with known fields.",
+   "code": {
+    "lang": "python",
+    "src": "data = json.loads(text)\ntotal = data[\"prcie\"] * 2"
+   },
+   "variants": [
+    {
+     "prompt": "The checker displays no error on this file. What do you conclude?",
+     "choices": [
+      "Nothing: Any prevents any check here",
+      "The code is right, as mypy accepts it",
+      "cfg certainly has a method start()",
+      "The file app.toml has been verified"
+     ],
+     "explain": "\"0 errors\" only counts what was examined. Options exist to report the Any values: switch them on for new modules, then extend.",
+     "code": {
+      "lang": "python",
+      "src": "def load(path) -> Any:\n    ...\n\ncfg = load(\"app.toml\")\ncfg.start().now[3] = None"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The checker refuses this call. What is the best repair?",
+   "choices": [
+    "Ask for a Sequence[Animal] in feed()",
+    "Ask for a list[Cat] in feed()",
+    "Declare the cats as a list of Any",
+    "Copy the list of cats before calling"
+   ],
+   "explain": "feed() only reads. With list, it would have the right to add a dog to the cats, which the checker prevents. Asking for the minimum also makes the function more useful.",
+   "code": {
+    "lang": "python",
+    "src": "def feed(xs: list[Animal]) -> None:\n    for x in xs:\n        x.eat()\n\ncats: list[Cat] = load_cats()\nfeed(cats)"
+   },
+   "variants": [
+    {
+     "prompt": "Why does the checker refuse list[Cat] here?",
+     "choices": [
+      "cats would then contain a dog",
+      "A cat is not an animal here",
+      "append() returns nothing useful",
+      "Dog() has not been declared"
+     ],
+     "explain": "The checker is right: after the call, cats[-1].meow() would fail. Here the function modifies the list, so Sequence would not be suitable.",
+     "code": {
+      "lang": "python",
+      "src": "def adopt(xs: list[Animal]) -> None:\n    xs.append(Dog())\n\ncats: list[Cat] = load_cats()\nadopt(cats)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How do you make this error impossible to miss?",
+   "choices": [
+    "Two NewType: UserId and OrderId",
+    "A comment above the function",
+    "Two variables of another color",
+    "A test of the value of user.id"
+   ],
+   "explain": "Two whole numbers are interchangeable for the checker. With two distinct types, it refuses the call. Making the parameters keyword-only helps too.",
+   "code": {
+    "lang": "python",
+    "src": "def refund(user: int, order: int):\n    ...\n\nrefund(order.id, user.id)"
+   },
+   "variants": [
+    {
+     "prompt": "What does this last branch bring?",
+     "choices": [
+      "The checker reports any new status",
+      "It prevents the function from failing",
+      "It returns an empty text by default",
+      "It makes the first two tests faster"
+     ],
+     "explain": "If someone adds DISPUTED, the checker sees that s can reach this line. At run time, it also raises an error, instead of returning None in silence.",
+     "code": {
+      "lang": "python",
+      "src": "def label(s: Status) -> str:\n    if s is Status.PAID:\n        return \"Paid\"\n    if s is Status.OPEN:\n        return \"To pay\"\n    assert_never(s)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "One row out of 10,000 in a file of contacts has an unreadable date. What do you do?",
+   "choices": [
+    "Import the others, and report this row",
+    "Stop everything, and import no contact",
+    "Put today’s date, and carry on normally",
+    "Ignore it, without saying it to anyone"
+   ],
+   "explain": "The other contacts are independent and correct. But if the rate goes from 1 to 4,000 rows, stop: the format has probably changed. Set this threshold.",
+   "variants": [
+    {
+     "prompt": "During the calculation of the salaries, a tax rate is missing for one country. What do you do?",
+     "choices": [
+      "Stop these salaries, and ask for the rate",
+      "Use 0% while waiting for the right rate",
+      "Use the rate of the nearest country instead",
+      "Pay everyone, and correct it next month"
+     ],
+     "explain": "An invented value gives a normal-looking and false payslip. The other countries can go on if they are truly independent: say clearly which ones are blocked."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "find_price(product) returns None. The product does not exist, is not on sale, or the service did not answer. What is the problem?",
+   "choices": [
+    "The caller cannot react correctly",
+    "None takes up more room than a price",
+    "A function must always return a number",
+    "The product should not have been asked"
+   ],
+   "explain": "Retry if the service is down, hide if it is not on sale, correct if it does not exist. An exception for the failure, and distinct results for the rest.",
+   "variants": [
+    {
+     "prompt": "A field \"discount\" is absent from a partial update of a customer. Another request sends discount: null. Must they be treated alike?",
+     "choices": [
+      "No: \"do not touch\" and \"remove\" are distinct",
+      "Yes: in both cases, there is no value at all",
+      "Yes: null and an absent field are equal in JSON",
+      "No: null means that the discount is zero percent"
+     ],
+     "explain": "If you read both as None, updating the phone number removes the discount. Keep a trace of the absence, for example with a special value."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which change of your API will probably break nobody?",
+   "choices": [
+    "Adding an optional field to the answer",
+    "Renaming \"amt\" into \"amount\" everywhere",
+    "Making the phone number compulsory",
+    "Returning cents instead of euros"
+   ],
+   "explain": "Provided that customers ignore unknown fields, which should be said in the documentation. The others break, and the last one does so without any error.",
+   "variants": [
+    {
+     "prompt": "The field \"price\" will include tax from Monday. Same name, same type. What do you suggest?",
+     "choices": [
+      "A new field, price_with_tax, and keep price",
+      "Send an email on Sunday, then change it",
+      "Change nothing in the documentation either",
+      "Rename the type of the field into Price"
+     ],
+     "explain": "No program will raise an error: the invoices will simply be 20% wrong. A new name forces everyone to choose."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You want to remove an old function from a library used by 40 teams. What do you do first?",
+   "choices": [
+    "Announce it, with a replacement and a date",
+    "Remove it, then help those who complain",
+    "Rename it, so that nobody can find it",
+    "Make it slower and slower each month"
+   ],
+   "explain": "Then measure: who still calls it? Removing on the date, after reminding the last ones, is part of the contract too. Otherwise nobody believes the next announcement.",
+   "variants": [
+    {
+     "prompt": "Your DeprecationWarning has been there for a year, and nobody has reacted. What do you check?",
+     "choices": [
+      "Whether users see it: it is hidden by default",
+      "Whether the word deprecated is well spelled",
+      "Whether the function is fast enough for them",
+      "Whether Python has removed the old function"
+     ],
+     "explain": "By default, Python displays it only if the call comes from the main script. pytest shows it at the end of the tests. Count the calls, and contact the teams."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Customers complain: since the update, orders arrive in another order. The documentation never promised one. What do you do?",
+   "choices": [
+    "Restore it, then document what you promise",
+    "Nothing: they should have read it correctly",
+    "Sort at random, so that they learn from it",
+    "Remove the list from the API altogether"
+   ],
+   "explain": "Technically right, and practically broken. Later, a sort parameter will allow them to ask for what they want.",
+   "variants": [
+    {
+     "prompt": "How do you prevent users from depending on the text of your error messages?",
+     "choices": [
+      "Give a stable code next to the text",
+      "Change the text at each new version",
+      "Write the messages in capital letters",
+      "Never return any message in an error"
+     ],
+     "explain": "If the only way to recognize an error is its text, they will read the text. \"code\": \"card_expired\" gives them something better."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A meeting is planned in Paris on October 4 of next year at 9:00. What do you store?",
+   "choices": [
+    "The date, 9:00 and \"Europe/Paris\"",
+    "The moment, converted into UTC today",
+    "9:00 and the present offset, +02:00",
+    "9:00 only: everybody will understand"
+   ],
+   "explain": "If the rules of the country change before then, the UTC time calculated today would shift the meeting. The place and the local time do not move.",
+   "variants": [
+    {
+     "prompt": "You record when a payment was received. What do you store?",
+     "choices": [
+      "The instant, in UTC",
+      "The local time of the server, without zone",
+      "The date only, as the time is not needed",
+      "The time displayed on the customer’s phone"
+     ],
+     "explain": "An event that has happened is a point in time. You will display it in the zone you like. A local time without a zone becomes ambiguous one night a year."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The form refuses an end date before the start date. Yet, 80 false periods are in the database. Why?",
+   "choices": [
+    "Other paths than the form also write there",
+    "The form makes mistakes with some dates",
+    "The database modified the dates by itself",
+    "The users reversed the dates afterwards"
+   ],
+   "explain": "Import, internal tool, script, API: each of them must respect the rule. Put it in the object and in the database, and keep the form for the comfort of the user.",
+   "variants": [
+    {
+     "prompt": "Where do you check that a quantity is greater than zero, if three programs write in the same table?",
+     "choices": [
+      "In the database as well, with a constraint",
+      "Only in the program that is the most used",
+      "In each screen, just before it is displayed",
+      "In a report that is read once a month"
+     ],
+     "explain": "CHECK (quantity > 0) applies to everyone, including the script of the evening. The programs also check, to give a clear message."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A supplier adds 2 fields to its answer, and your program fails: \"unexpected field\". What do you change?",
+   "choices": [
+    "Ignore the unknown fields on reading",
+    "Ask the supplier never to add fields",
+    "Add the 2 fields, and wait for the next ones",
+    "Turn off all of the checks on this answer"
+   ],
+   "explain": "Strict on what you use, tolerant about the rest. Turning everything off would also let through a missing amount.",
+   "variants": [
+    {
+     "prompt": "In a configuration file, someone wrote \"tiemout: 5\". Your program ignores unknown keys. What do you think?",
+     "choices": [
+      "Here it should refuse: it is a typing error",
+      "It is right: unknown fields must be ignored",
+      "It should guess that it was meant as timeout",
+      "It should delete the line from the user’s file"
+     ],
+     "explain": "The rule depends on who writes. A partner evolves separately from you: tolerate. A colleague who configures your program wants to know that the setting has no effect."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The invoice that is one cent short",
+   "scenario": "Each month, Lindqvist’s accounting finds small gaps between the lines of the invoices and their totals.\n\nExample: 3 lines at €0.35 excluding tax. VAT of 10%. Rule required by accounting: ties are rounded up.",
+   "steps": [
+    {
+     "prompt": "What is the exact VAT on one line, before rounding?",
+     "choices": [
+      "€0.035",
+      "€0.35",
+      "€0.0035",
+      "€0.04"
+     ],
+     "feedback": "35 cents × 10% = 3.5 cents: exactly in the middle. This is where the rule of rounding makes all the difference."
+    },
+    {
+     "prompt": "By rounding ties up, how much do you find per line, then on the total of €1.05?",
+     "choices": [
+      "4 cents × 3 = 12, against 11 on the total",
+      "4 cents × 3 = 12, and also 12 on the total",
+      "3 cents × 3 = 9, against 11 on the total",
+      "3.5 cents × 3 = 11, and also 11 on the total"
+     ],
+     "feedback": "105 × 10% = 10.5, so 11. By line, 12. Both are correct calculations: accounting must say which one applies, and the software must always use the same one."
+    },
+    {
+     "prompt": "What do you replace in the code?",
+     "choices": [
+      "float and round(), by Decimal and a written rule",
+      "round() by int(), which always removes decimals",
+      "sum() by a loop, which adds in the right order",
+      "0.10 by 0.1, which is more precise in Python"
+     ],
+     "feedback": "With float, 0.35 × 0.10 is not exactly 0.035, so the tie goes to one side or the other at random. Decimal(\"0.35\") with ROUND_HALF_UP applies the rule."
+    }
+   ],
+   "explain": "Three decisions, and not one: which type, which rule, and at which moment.",
+   "code": {
+    "lang": "python",
+    "src": "def line_vat(price):\n    return round(price * 0.10, 2)\n\nlines = [0.35, 0.35, 0.35]\nvat = sum(line_vat(p) for p in lines)"
+   },
+   "variants": [
+    {
+     "scenario": "Lindqvist shares a delivery cost of €10.00 between the 3 items of an order, for its statistics and refunds.",
+     "steps": [
+      {
+       "prompt": "What is the sum of the parts?",
+       "choices": [
+        "€9.99",
+        "€10.00",
+        "€10.01",
+        "€9.90"
+       ],
+       "feedback": "3 × 3.33. If the customer returns the three items, one cent is missing."
+      },
+      {
+       "prompt": "Which version is right?",
+       "choices": [
+        "3.34, 3.33, 3.33",
+        "3.34, 3.34, 3.34",
+        "3.33, 3.33, 3.33",
+        "3.4, 3.3, 3.3"
+       ],
+       "feedback": "1,000 cents = 3 × 333 + 1. The remainder goes to the first ones, or to the most expensive items: any written rule is suitable."
+      },
+      {
+       "prompt": "Which property do you test, for any amount and any number of items?",
+       "choices": [
+        "The sum of the parts equals the total",
+        "The parts are all equal to one another",
+        "The first part is always the smallest",
+        "The result always has two decimals"
+       ],
+       "feedback": "This rule must be true for all inputs. A tool such as Hypothesis tries hundreds of them, including the ones you would not have thought of."
+      }
+     ],
+     "explain": "A lost cent costs one cent. Finding out where it went costs an afternoon each month.",
+     "code": {
+      "lang": "python",
+      "src": "def share(total, n):\n    part = round(total / n, 2)\n    return [part] * n\n\nshare(10.00, 3)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The meeting that moved",
+   "scenario": "Nadia’s calendar converts each appointment into UTC when it is created. In January, a customer in Paris booked \"every Monday at 9:00\".\n\nSince March 30, the reminder arrives as if the meeting were at 10:00.",
+   "steps": [
+    {
+     "prompt": "Why has the time shifted?",
+     "choices": [
+      "UTC does not follow the clock of Paris",
+      "timedelta(days=7) lasts 7 days and 1 hour",
+      "The customer has modified the appointment",
+      "The server has moved to another country"
+     ],
+     "feedback": "9:00 in winter is 8:00 UTC, and 8:00 UTC in summer is 10:00 in Paris. The calculation is right for instants, not for a habit."
+    },
+    {
+     "prompt": "What should have been stored?",
+     "choices": [
+      "9:00, Monday, \"Europe/Paris\"",
+      "8:00 UTC, with a flag \"winter\"",
+      "The list of all the UTC moments",
+      "9:00 with the offset \"+01:00\""
+     ],
+     "feedback": "The rule of the customer is \"9:00 on my clock\". Each occurrence is converted into UTC at the last moment, for the reminder. An offset is not a zone: it does not know summer."
+    },
+    {
+     "prompt": "What do you do with an appointment at 2:30 on the night when the clock jumps from 2:00 to 3:00?",
+     "choices": [
+      "Decide on a rule: this time does not exist",
+      "Nothing: Python raises an error by itself",
+      "Delete the appointment without a message",
+      "Convert it into 2:30 UTC for this night only"
+     ],
+     "feedback": "Python accepts this impossible time without a word. In autumn, on the contrary, 2:30 happens twice. Choose, write it, and test these two nights."
+    }
+   ],
+   "explain": "Past events in UTC. Future habits in local time, with the name of the place.",
+   "code": {
+    "lang": "python",
+    "src": "def weekly(first_utc, n):\n    week = timedelta(days=7)\n    return [first_utc + week * i\n            for i in range(n)]"
+   },
+   "variants": [
+    {
+     "scenario": "A car park bills by the hour. On the night of the change to winter time, the clock goes back from 3:00 to 2:00.\n\nA car enters at 1:30 and leaves at 3:30, on the clock of the car park. The software records local times without a zone.",
+     "steps": [
+      {
+       "prompt": "How long did the car really stay?",
+       "choices": [
+        "3 hours",
+        "2 hours",
+        "1 hour",
+        "4 hours"
+       ],
+       "feedback": "From 1:30 to 3:00, the clock goes back to 2:00, then until 3:30: 1.5 + 1.5 = 3 hours. The software bills 2."
+      },
+      {
+       "prompt": "What should be recorded at the entrance?",
+       "choices": [
+        "The instant, in UTC",
+        "The local time, to the second",
+        "The local time and the day",
+        "The number of the week"
+       ],
+       "feedback": "Two instants, a subtraction: right every night. Local time is only used for the display."
+      },
+      {
+       "prompt": "Another customer stays from Monday 10:00 to Wednesday 11:00. What does this function display?",
+       "choices": [
+        "1 hour: .seconds ignores the days",
+        "49 hours, since it adds all of it up",
+        "25 hours, as it counts a single day",
+        "2 days, since the unit has changed"
+       ],
+       "feedback": ".seconds is only the part of the duration that remains after the days. total_seconds() gives everything. This bug costs more, and every week."
+      }
+     ],
+     "explain": "For a duration, subtract instants. And test a duration of more than one day.",
+     "code": {
+      "lang": "python",
+      "src": "def hours(entry, leave):\n    stay = leave - entry\n    return stay.seconds / 3600"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The partner who changed nothing",
+   "scenario": "Kestrel supplies prices through an API to 60 shops. A developer wants to \"clean up\" the answer for the next version.\n\n- Rename amt into amount\n- Send amounts as text, for more precision\n- Remove old_code, \"no longer used\"\n- Add currency",
+   "steps": [
+    {
+     "prompt": "Which of these changes is safe?",
+     "choices": [
+      "Adding currency",
+      "Renaming amt",
+      "Sending text",
+      "Removing old_code"
+     ],
+     "feedback": "If the shops ignore unknown fields. The three others break those who use them."
+    },
+    {
+     "prompt": "How do you check that old_code is \"no longer used\"?",
+     "choices": [
+      "Ask the shops, and observe the calls",
+      "Remove it on Friday evening, and wait",
+      "Look for it in the code of Kestrel only",
+      "Trust the name: it does contain \"old\""
+     ],
+     "feedback": "The server sends it, but does not see who reads it. Ask, and make trial cuts, short and announced. Kestrel’s code says nothing about the code of the shops."
+    },
+    {
+     "prompt": "How do you go from amt to amount without breaking anything?",
+     "choices": [
+      "Send both, announce a date, then remove amt",
+      "Send amount only, and warn after the change",
+      "Send amt on even days, amount on odd days",
+      "Create a second API, and never close the first"
+     ],
+     "feedback": "Each shop changes at its own pace. The double field is ugly and temporary: write its end date on the day it is created."
+    }
+   ],
+   "explain": "What you send no longer belongs only to you. Add freely, remove slowly.",
+   "code": {
+    "lang": "python",
+    "src": "{\n  \"id\": 412,\n  \"amt\": 19.9,\n  \"old_code\": \"K-88\"\n}"
+   },
+   "variants": [
+    {
+     "scenario": "Kestrel has changed neither its fields nor its documentation. Yet 9 shops are down since this morning.\n\nThe only change: a faster database, which returns the prices in another order. The documentation says nothing about the order.",
+     "steps": [
+      {
+       "prompt": "Who is wrong?",
+       "choices": [
+        "The shops, but Kestrel can prevent it",
+        "Kestrel, because the order was promised",
+        "The database, which should sort the prices",
+        "Nobody: no field has been modified"
+       ],
+       "feedback": "Nothing was guaranteed, and for three years the order had been stable. What can be observed ends up being used."
+      },
+      {
+       "prompt": "What do you do this morning?",
+       "choices": [
+        "Put the old order back, then talk about it",
+        "Send the documentation to the 9 shops",
+        "Wait for the 9 shops to correct their code",
+        "Go back to the old database for good"
+       ],
+       "feedback": "A sort in the query costs little, and gets the shops back on their feet. The explanation comes after, and works better."
+      },
+      {
+       "prompt": "And for the future?",
+       "choices": [
+        "A documented sort parameter",
+        "A random order at each call",
+        "A field \"do_not_use_order\"",
+        "A ban on reading the first one"
+       ],
+       "feedback": "?sort=price meets the real need, and makes it a promise. A random order would prevent the habit from forming, but it is rather suited to a new API than to 60 existing customers."
+      }
+     ],
+     "explain": "The contract is not only what you have written. It is also what you have let people see.",
+     "code": {
+      "lang": "python",
+      "src": "first = api.get(\"/prices\")[\"items\"][0]\n# \"the first is always the cheapest\""
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The import that invents values",
+   "scenario": "Each night, a program imports 50,000 sales from the shops. The accounts show a profit that nobody can explain.",
+   "steps": [
+    {
+     "prompt": "A sale of 100,000 yen arrives, and the yen is missing from the rates. What is counted?",
+     "choices": [
+      "€100,000, instead of about €600",
+      "€0, since the currency is unknown",
+      "€600, as Python looks for the rate",
+      "An error, which stops the import"
+     ],
+     "feedback": "The default value of 1 turns 100,000 yen into 100,000 euros. Nothing in the logs: the program \"works\"."
+    },
+    {
+     "prompt": "What should happen for this row?",
+     "choices": [
+      "Put it aside, report it, and mark the total",
+      "Use the rate of the previous day in silence",
+      "Ignore it completely, as it is only one row",
+      "Use a rate of 0, which is more careful than 1"
+     ],
+     "feedback": "\"Total: €812,000, 3 sales in yen not converted\" is honest and usable. 0 would be another invention, in the other direction."
+    },
+    {
+     "prompt": "Tonight, 38,000 rows out of 50,000 have an unknown currency. What should the program do?",
+     "choices": [
+      "Stop, and alert: something has changed",
+      "Put 38,000 rows aside, and publish the total",
+      "Continue, since each row is well reported",
+      "Add the unknown currencies with a rate of 1"
+     ],
+     "feedback": "A total calculated on a quarter of the sales is no longer a total. Set the threshold beforehand, 1% for example."
+    }
+   ],
+   "explain": "Continuing is a choice that is justified, row by row. And that has a limit.",
+   "code": {
+    "lang": "python",
+    "src": "for row in rows:\n    try:\n        rate = rates[row[\"currency\"]]\n    except KeyError:\n        rate = 1\n    total += float(row[\"sum\"]) * rate"
+   },
+   "variants": [
+    {
+     "scenario": "To avoid such errors, a colleague made the import very strict: at the first anomaly, everything stops.\n\nFor two weeks, there has been no import on 9 nights out of 14. The causes: an empty phone number, a name in capital letters, an unknown field.",
+     "steps": [
+      {
+       "prompt": "What is wrong with this strictness?",
+       "choices": [
+        "It treats details as serious errors",
+        "It should stop even earlier than that",
+        "It should not check any amount at all",
+        "It makes the import much too slow at night"
+       ],
+       "feedback": "An empty phone number does not make the total false. Without figures for 9 nights, the managers decide blindly."
+      },
+      {
+       "prompt": "How do you sort the anomalies?",
+       "choices": [
+        "By their effect on the result we publish",
+        "By the order in which they appear in the file",
+        "By the length of the field that is concerned",
+        "By the shop from which the row was received"
+       ],
+       "feedback": "Amount, currency, date: refuse. Phone: note. Unknown field: ignore. The rule follows the use, not the taste for perfection."
+      },
+      {
+       "prompt": "Who should decide what is serious?",
+       "choices": [
+        "Those who use the total, with you",
+        "The developer, alone, while programming",
+        "The shops, since they send the files",
+        "Nobody: the checker decides for all"
+       ],
+       "feedback": "Accounting knows which error costs money. Your role is to make the choice visible, then to have it applied without exception."
+      }
+     ],
+     "explain": "Neither accept everything nor refuse everything: be strict on what makes the result false.",
+     "code": {
+      "lang": "python",
+      "src": "for row in rows:\n    sale = Sale.strict(row)  # raises\n    total += sale.euros"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Zero errors, and yet",
+   "scenario": "mypy displays \"no issues found\" on a project of 200 files. The same week, three bugs of types reached production.",
+   "steps": [
+    {
+     "prompt": "Why does the checker see nothing?",
+     "choices": [
+      "u is Any, so everything is allowed on it",
+      "\"fist_name\" exists in another function",
+      "mypy does not read functions with one line",
+      "Dictionaries can never be checked at all"
+     ],
+     "feedback": "Any accepts any key and any operation. The bug is visible to the naked eye, and invisible to the tool."
+    },
+    {
+     "prompt": "Where do you act first?",
+     "choices": [
+      "Convert the answer on entry, into a User",
+      "Add int and str everywhere in the project",
+      "Replace each Any of the project by object",
+      "Add a test for each key of the dictionary"
+     ],
+     "feedback": "One conversion, and all that follows is checked: u.fist_name becomes an error of the checker, and a missing field an error at entry."
+    },
+    {
+     "prompt": "How do you move the 200 files forward without stopping the team?",
+     "choices": [
+      "Strict for new files, then the riskiest ones",
+      "All the files in one night, in a single change",
+      "Only the files that have never had any bugs",
+      "None: wait for the next version of the tool"
+     ],
+     "feedback": "Checkers have settings by module. Begin where errors cost the most, and prevent new Any values from entering."
+    }
+   ],
+   "explain": "A green checker says \"nothing found where I looked\". Ask it where it did not look.",
+   "code": {
+    "lang": "python",
+    "src": "def load_user(id) -> Any:\n    return get(URL + id).json()\n\ndef welcome(id: str) -> str:\n    u = load_user(id)\n    return \"Hello \" + u[\"fist_name\"]"
+   },
+   "variants": [
+    {
+     "scenario": "Everything is annotated and strict. The supplier now sends \"age\": \"42\" as text. mypy is green, the 300 tests too, and production sorts the customers strangely.",
+     "steps": [
+      {
+       "prompt": "How can age be a text, although it is written int?",
+       "choices": [
+        "The annotation is a promise, not a check",
+        "TypedDict converts numbers into text itself",
+        "mypy only checks the first of the fields",
+        "sort() converts the ages before comparing"
+       ],
+       "feedback": "A TypedDict is an ordinary dict at run time. We declared to the checker what the supplier sends, without looking."
+      },
+      {
+       "prompt": "All the ages are text. In what order do \"9\", \"42\" and \"100\" come out?",
+       "choices": [
+        "\"100\", \"42\", \"9\"",
+        "\"9\", \"42\", \"100\"",
+        "\"9\", \"100\", \"42\"",
+        "\"42\", \"100\", \"9\""
+       ],
+       "feedback": "Text is compared character by character: \"1\", then \"4\", then \"9\". No error. With numbers and texts mixed, Python would at least raise a TypeError."
+      },
+      {
+       "prompt": "What was missing?",
+       "choices": [
+        "A check of the data on arrival",
+        "A stricter version of the checker",
+        "An annotation on the word lambda",
+        "A test of the function sort()"
+       ],
+       "feedback": "Types protect the inside of the program. At the border, someone must look at the real value, for example with Pydantic, and refuse or convert."
+      }
+     ],
+     "explain": "The checker verifies your code against your promises. Only an execution verifies the world against them.",
+     "code": {
+      "lang": "python",
+      "src": "class User(TypedDict):\n    name: str\n    age: int\n\nusers: list[User] = api.json()\nusers.sort(key=lambda u: u[\"age\"])"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The exception that changed its name",
+   "scenario": "Your library stores files. Users write except botocore.ClientError to handle a missing file, because this is what comes out.\n\nYou want to change storage supplier.",
+   "steps": [
+    {
+     "prompt": "What is the consequence of this change for them?",
+     "choices": [
+      "Their except no longer catches anything",
+      "Nothing: the function has the same name",
+      "Their files will have to be renamed too",
+      "Python will translate the exception itself"
+     ],
+     "feedback": "The exception was part of the contract, without having been chosen. The new supplier will raise its own."
+    },
+    {
+     "prompt": "What should the library raise?",
+     "choices": [
+      "Its own FileMissing, whatever the supplier",
+      "The exception of the supplier, but shorter",
+      "None in place of any exception whatsoever",
+      "A text that describes the error in detail"
+     ],
+     "feedback": "raise FileMissing(name) from exc: the user has a stable name, and the original cause remains visible for debugging."
+    },
+    {
+     "prompt": "How do you move without breaking the present users?",
+     "choices": [
+      "FileMissing inherits from both for one version",
+      "Change everything, with a very clear message",
+      "Keep the supplier, so as not to upset them",
+      "Publish the change without mentioning it"
+     ],
+     "feedback": "A class that also inherits from the old exception is caught by both. Announce it, then remove the double inheritance on the date given."
+    }
+   ],
+   "explain": "What leaves through raise is as public as what leaves through return.",
+   "code": {
+    "lang": "python",
+    "src": "def read(name):\n    return s3.get(name)  # may raise\n                         # ClientError"
+   },
+   "variants": [
+    {
+     "scenario": "A payment library raises a single exception, PaymentError, with different texts. A shop must know whether it can try again.",
+     "steps": [
+      {
+       "prompt": "What is the first danger of this code?",
+       "choices": [
+        "Paying twice after a timeout",
+        "Never paying, whatever happens",
+        "Displaying the text to the customer",
+        "Refusing cards that are still valid"
+       ],
+       "feedback": "A timeout means \"no answer\", not \"no payment\". Without a unique key per payment, the second call can debit a second time."
+      },
+      {
+       "prompt": "What should the library offer to distinguish the cases?",
+       "choices": [
+        "Classes, or a stable code, for each reaction",
+        "Longer texts, with much more vocabulary",
+        "One exception for each line of its source",
+        "A number that changes with each new version"
+       ],
+       "feedback": "CardRefused: ask for another card. PaymentUnknown: check before anything else. Few classes, each tied to something the caller can do."
+      },
+      {
+       "prompt": "A new version translates the messages. What happens in this shop?",
+       "choices": [
+        "\"timeout\" disappears, and the case is lost",
+        "Nothing: Python compares the meaning of texts",
+        "The second payment is made more quickly",
+        "The exception PaymentError no longer exists"
+       ],
+       "feedback": "Nobody promised this text, but it was the only sign available. By offering a code, the library frees itself as well."
+      }
+     ],
+     "explain": "Good exceptions answer one question: what can the caller do now?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    pay(card, 49)\nexcept PaymentError as e:\n    if \"timeout\" in str(e):\n        pay(card, 49)"
+     }
+    }
+   ]
+  }
+ ]
+}
