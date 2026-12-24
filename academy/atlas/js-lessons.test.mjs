@@ -1,0 +1,42 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { getLesson, isLessonPage, lessonDifferences, lessonStatus } from "./js-lessons.mjs";
+import { ATLAS_JS_MODULE2_WORK_ITEMS, evaluateAtlasJsCurriculumScenario, getAtlasJsCurriculumPlan } from "./js-curriculum.mjs";
+import { ATLAS_JS_DOM_WORK_ITEMS } from "./js-dom-curriculum.mjs";
+import { describeAtlasSessionSlot } from "../labs-atlas.mjs";
+
+test("every Module 2 and 3 exercise has its page, and nothing else does", () => {
+  for (const { id, title } of [...ATLAS_JS_MODULE2_WORK_ITEMS, ...ATLAS_JS_DOM_WORK_ITEMS]) {
+    assert.equal(isLessonPage("atlas:lesson:" + id), true);
+    assert.equal(describeAtlasSessionSlot("atlas:lesson:" + id), "ATLAS · " + title);
+  }
+  for (const page of ["atlas:lesson:", "atlas:lesson:atlas.forms-reading", "atlas:js", "atlas:lesson:constructor", null]) assert.equal(isLessonPage(page), false);
+});
+
+test("a home page status counts only the current version of an exercise", () => {
+  const { item } = getLesson("atlas.js-conditions");
+  const attempt = (over) => ({ activityId: item.id, evaluationRef: item.evaluationRef, status: "passed", assistance: "independent", ...over });
+  assert.equal(lessonStatus(item, [], false), "New");
+  assert.equal(lessonStatus(item, [], true), "Draft");
+  assert.equal(lessonStatus(item, [attempt({ status: "failed" })], true), "Started");
+  assert.equal(lessonStatus(item, [attempt({ assistance: "with-help" })], true), "Passed with guidance");
+  // An earlier pass without help is not lost by a later one with help.
+  assert.equal(lessonStatus(item, [attempt(), attempt({ assistance: "with-help" })], true), "Passed on your own");
+  assert.equal(lessonStatus(item, [attempt({ evaluationRef: "atlas:atlas.js-conditions@2" })], false), "New");
+  assert.equal(lessonStatus(item, [attempt({ activityId: "atlas.js-functions" })], false), "New");
+});
+
+test("differences keep every element and the text of the page", () => {
+  const explanation = 'Test failed - #cart-total: expected text "Total: 40 €", obtained "a; b."; #cart classes: expected "cart filled", obtained "cart empty".';
+  assert.deepEqual(lessonDifferences({ reasonCode: "value-mismatch", explanation }), [
+    '#cart-total: expected text "Total: 40 €", obtained "a; b."',
+    '#cart classes: expected "cart filled", obtained "cart empty"',
+  ]);
+  const plan = getAtlasJsCurriculumPlan("atlas.js-conditions");
+  const thrown = evaluateAtlasJsCurriculumScenario(plan.item, plan.scenarios[0], {
+    type: "result",
+    result: { kind: "evaluation", status: "error", validation: { ok: true, code: "in-scope", message: "ok", line: null, column: null }, error: { name: "TypeError", message: "x is not a function", line: 2, column: 1 } },
+  });
+  assert.equal(thrown.reasonCode, "runtime-error");
+  assert.doesNotMatch(lessonDifferences(thrown)[0], /^Test failed/);
+});

@@ -58,10 +58,10 @@ function patch(parent, index, model) {
   if (node.localName === "select") node.disabled = Object.hasOwn(model.attrs, "disabled");
 }
 
-export function mountFormsPreview(host, onAction) {
+export function mountFormsPreview(host, onAction, style = STYLE) {
   const root = host.attachShadow({ mode: "open" });
   const sheet = new CSSStyleSheet();
-  sheet.replaceSync(STYLE);
+  sheet.replaceSync(style);
   root.adoptedStyleSheets = [sheet];
   const body = document.createElement("div");
   root.append(body);

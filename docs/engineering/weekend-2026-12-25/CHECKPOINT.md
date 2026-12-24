@@ -8,8 +8,9 @@
 | Mission | État |
 |---|---|
 | Consolidation #57/#58, QA8, Module 4, QA9 | Terminées ; QA9 en ligne |
-| Textes ATLAS trop techniques | **Prochaine action** |
-| Performance, accessibilité, module suivant | À faire |
+| Modules 2 et 3 : une page par exercice, textes ATLAS simplifiés | PR ouverte, CI à attendre puis fusion |
+| Performance et accessibilité | **Prochaine action** |
+| Module suivant | À faire |
 | Rapport final | Lundi 28 décembre |
 
 **Règles pour la suite :** PR vers `academy/checkpoint-qa`, fusion quand la CI est verte. Aucun déploiement avant lundi : un seul tag et une seule approbation, donnés par Théo (la session ne peut pas créer de tag).

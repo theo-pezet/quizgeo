@@ -14,7 +14,7 @@ import { mountFormsPreview } from "./forms-preview.mjs";
 const PAGE = "atlas:forms:";
 const DRAFT_KEY = "skilltrail.atlas.forms.drafts";
 const SKILL_LABELS = { independent: "On your own", "with-help": "With guidance", "not-yet": "Not yet complete", none: "Not practised" };
-const FAILURES = {
+export const RUN_FAILURES = {
   timeout: "Your code did not finish within 1 second. Look for a loop that never ends.",
   memory: "Your code used too much memory. Look for a list or a text that keeps growing.",
   stack: "A function calls itself without end.",
@@ -22,6 +22,16 @@ const FAILURES = {
   dom_limit: "Too many page operations. Look for a loop that keeps reading or changing the page.",
 };
 const REVISIONS = { autosave: "While typing", check: "Tests run", start: "Started again", restore: "Restored" };
+
+// Shared with js-lessons.mjs.
+export const consoleValue = (arg) => (arg.type === "string" ? arg.value : arg.type === "null" || arg.type === "undefined" ? arg.type : String(arg.value));
+export function selectLine(editor, line) {
+  const lines = editor.value.split("\n");
+  const start = lines.slice(0, line - 1).reduce((n, l) => n + l.length + 1, 0);
+  editor.focus();
+  editor.setSelectionRange(start, start + (lines[line - 1]?.length ?? 0));
+  editor.scrollTop = Math.max(0, (line - 4) * parseFloat(getComputedStyle(editor).lineHeight));
+}
 
 export const isFormsPage = (page) => typeof page === "string" && page.startsWith(PAGE) && Boolean(getFormsItem(page.slice(PAGE.length)));
 
@@ -152,7 +162,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   }
   function failed(result) {
     view.run = null;
-    view.error = result.status === "out_of_scope" ? scopeMessage(result.validation) : result.status === "stopped" ? null : { ...result.error, message: FAILURES[result.status] ?? result.error.message };
+    view.error = result.status === "out_of_scope" ? scopeMessage(result.validation) : result.status === "stopped" ? null : { ...result.error, message: RUN_FAILURES[result.status] ?? result.error.message };
     stopWith(result.status === "stopped" ? "Stopped." : result.status === "out_of_scope" ? "Your code was not run." : "Your code stopped on an error. The page no longer reacts.");
   }
 
@@ -252,7 +262,6 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   }
 
   const snippet = (code) => `<pre class="forms-snippet" tabindex="0">${esc(code)}</pre>`;
-  const consoleValue = (arg) => (arg.type === "string" ? arg.value : arg.type === "null" || arg.type === "undefined" ? arg.type : String(arg.value));
   const lineButton = (line) => (line ? ` <button type="button" class="linkish" data-action="atlas-forms-line-${line}">Go to line ${line}</button>` : "");
 
   function outputHtml() {
@@ -268,7 +277,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const rows = grade.checks.map((check) => {
       const bad = grade.results.find((r) => r.check === check.id && !r.passed);
       let why = "";
-      if (bad?.failure) why = `<p>${esc(FAILURES[bad.failure.status] ?? `${bad.failure.name}: ${bad.failure.message}`)}${lineButton(bad.failure.line)}</p>`;
+      if (bad?.failure) why = `<p>${esc(RUN_FAILURES[bad.failure.status] ?? `${bad.failure.name}: ${bad.failure.message}`)}${lineButton(bad.failure.line)}</p>`;
       else if (bad) why = `<p>${esc(bad.where)}:</p><dl><dt>Expected</dt><dd>${esc(bad.expected)}</dd><dt>Your page</dt><dd>${esc(bad.actual)}</dd></dl>`;
       return `<li data-check="${esc(check.id)}" data-passed="${check.passed}"><strong><span aria-hidden="true">${check.passed ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${check.passed ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
@@ -363,14 +372,6 @@ ${statusHtml()}
     const problem = written?.ok ? "" : '<p class="notice" id="formsHelpError">This help could not be recorded, so it was not opened. See the save status above.</p>';
     if (view.id === id) setHtml("formsHelp", problem + helpHtml());
   }
-  function goToLine(line) {
-    const editor = $("formsCode");
-    const lines = editor.value.split("\n");
-    const start = lines.slice(0, line - 1).reduce((n, l) => n + l.length + 1, 0);
-    editor.focus();
-    editor.setSelectionRange(start, start + (lines[line - 1]?.length ?? 0));
-    editor.scrollTop = Math.max(0, (line - 4) * parseFloat(getComputedStyle(editor).lineHeight));
-  }
   function click(action) {
     const name = action.slice("atlas-forms-".length);
     if (name.startsWith("open-")) {
@@ -383,7 +384,7 @@ ${statusHtml()}
     else if (name === "hint") void assist("hint", help(view.id).filter((e) => e.kind === "hint").length + 1);
     else if (name === "solution") void assist("solution", null);
     else if (name === "start") void replaceCode(item().starter, "start").then(refreshHistory);
-    else if (name.startsWith("line-")) goToLine(Number(name.slice("line-".length)));
+    else if (name.startsWith("line-")) selectLine($("formsCode"), Number(name.slice("line-".length)));
     else if (name.startsWith("restore-")) {
       const revision = data()?.revisions[view.id]?.find((r) => r.id === name.slice("restore-".length));
       if (revision) void replaceCode(revision.code, "restore").then(refreshHistory);
@@ -421,6 +422,20 @@ ${statusHtml()}
     run,
     unsaved: () => drafts.size,
     keepDraft: writeSession,
+    progress() {
+      const evidence = evidenceNow();
+      const forms = getStore()?.confirmedSnapshot().forms;
+      return !requested ? [] : [{
+        number: 4, title: "Forms and interactive apps",
+        items: FORMS_ITEMS.map((exercise) => {
+          const last = evidence.verdicts.filter((v) => v.activityId === exercise.id).at(-1);
+          return {
+            id: exercise.id, title: exercise.title, draftAt: forms?.drafts[exercise.id]?.updatedAt ?? null, attemptAt: last?.at ?? null, lastPassed: Boolean(last?.passed),
+            passed: evidence.passedItemIds.includes(exercise.id), action: `atlas-forms-open-${exercise.id}`,
+          };
+        }),
+      }];
+    },
     summary: () => ({ attempts: data()?.attempts.length ?? 0, drafts: Object.keys(data()?.drafts ?? {}).length }),
     // After an import the saved document is the reference again.
     resetFromPersistence() { reset(); view.id = null; },

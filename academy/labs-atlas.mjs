@@ -19,6 +19,8 @@ import {
   atlasWorkItem,
 } from "./atlas/content.mjs";
 import { getFormsItem } from "./atlas/forms-curriculum.mjs";
+import { getAtlasJsCurriculumItem } from "./atlas/js-curriculum.mjs";
+import { getAtlasJsDomItem } from "./atlas/js-dom-curriculum.mjs";
 
 export const ATLAS_CONTENT_VERSION = CONTENT_VERSION;
 
@@ -51,7 +53,8 @@ export function describeAtlasSessionSlot(slot) {
   if (slot === "atlas") return "ATLAS";
   const id = slot.startsWith("atlas:work:") ? slot.slice("atlas:work:".length) : slot.startsWith("atlas:") ? slot.slice("atlas:".length) : "";
   if (!id) return null;
-  const item = atlasWorkItem(id) ?? getFormsItem(id.replace(/^forms:/, ""));
+  const lesson = id.replace(/^(?:forms|lesson):/, "");
+  const item = atlasWorkItem(id) ?? getFormsItem(lesson) ?? getAtlasJsCurriculumItem(lesson) ?? getAtlasJsDomItem(lesson);
   return item ? "ATLAS · " + item.title : null;
 }
 

@@ -18,3 +18,7 @@
 - Packaging QA9 (`1f37bf0`) : build, vérification, contrôles négatifs et test navigateur du bundle réussis.
 - #60 fusionnée (`d247bf7`) après CI verte sur les trois moteurs. Théo a choisi QA9 directement, créé le tag et approuvé.
 - QA9 en ligne à 18:07 UTC. Un contrôle a d'abord échoué (`/forms-dom.mjs` absent, propagation Cloudflare), puis réussi à la nouvelle tentative prévue par l'outil ; 43/43 au final.
+- Modules 2 et 3 : une page par exercice (D-011), page réelle cliquable au Module 3, exemples exécutables au Module 2, erreurs avec le numéro de ligne.
+- Today, Learn et la recherche couvrent les Modules 2 à 4 (D-012). Passeport ATLAS : explications courtes, références techniques en bas.
+- Éditeurs : ligatures désactivées, `===` s'affichait comme un seul signe.
+- Test écrit trop vite : il supposait quitter la page avant la fin des tests, alors qu'ils étaient déjà finis. Le test a été corrigé, pas le produit.

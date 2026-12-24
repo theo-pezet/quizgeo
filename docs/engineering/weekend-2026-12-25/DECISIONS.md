@@ -52,3 +52,14 @@
 ## D-010 — Ne pas contourner le refus de tag
 - **Problème :** GitHub refuse les tags de cette session (403).
 - **Décision :** aucun autre déclencheur ajouté au workflow de déploiement et aucun déploiement direct. Théo crée le tag depuis son téléphone, puis approuve.
+
+## D-011 — Une page par exercice pour les Modules 2 et 3
+- **Constat :** les deux modules tenaient sur une seule page de 14 000 px, éditeur en bas, avec un vocabulaire d'audit (« JSDOM-PASS-001 eligibility »).
+- **Décision :** nouvelle interface `atlas/js-lessons.mjs`, un exercice par page, comme au Module 4. Elle réutilise le même Runner, le même correcteur et les mêmes données.
+- **Alternative rejetée :** réécrire `js-workspace.mjs`. Une centaine de contrôles existants portent sur ses textes ; il reste accessible comme page de diagnostic.
+- **Différence assumée :** un code impossible à évaluer (syntaxe, boucle infinie) n'enregistre plus de tentative depuis la nouvelle page.
+- **Limite :** les énoncés gardent leurs mots techniques (« synchronous subset ») : les changer demande une nouvelle version des exercices.
+
+## D-012 — Accueil, recherche et parcours connaissent les Modules 2 à 4
+- **Constat :** un travail du Module 3 ou 4 n'était jamais proposé dans « Continue where you left off » ; la page affirmait aussi que le JavaScript ne comptait pas dans le passeport, ce qui était faux.
+- **Décision :** Today, Learn et la recherche lisent les faits enregistrés des trois modules.
