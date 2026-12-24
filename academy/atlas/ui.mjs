@@ -1228,8 +1228,8 @@ export function createAtlasUI(ctx) {
         <div class="atlas-work">
          <div class="atlas-main">
           <div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your page</h2><span class="tag">Saved on this device</span></div>
-           <label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>
-           <label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>
+           <label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>
+           <label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>
            <p class="tiny muted" id="atlasEditorHelp">Edit with the keyboard; Tab moves between controls. HTML and CSS are saved on this device in your browser's ATLAS database. Only supported semantic HTML and safe CSS (including a bounded flex/grid and single-condition min-width/max-width media subset) are rendered; scripts, events, external URLs, forms, images, embedded content, CSS url()/@import, unsupported functions such as repeat()/calc() and unsupported media conditions are refused.</p>
            <p class="tiny muted" id="atlasRevisionSummary">Revision history: ${revisionCount} saved version${revisionCount === 1 ? "" : "s"} for this work item.</p></div>
          </div>

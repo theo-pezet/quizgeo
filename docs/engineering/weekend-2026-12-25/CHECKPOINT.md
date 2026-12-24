@@ -3,7 +3,7 @@
 - **Mis à jour :** 2026-12-24, soir
 - **En ligne :** QA9 (`d247bf7`, produit P9 `478d2dc`), 43/43 contrôles externes
 - **Prête à publier :** QA11, branche figée `academy/qa11-ready` = `8944d1b` (voir `RELEASES.md`). Elle remplace QA10
-- **Branche ouverte :** `claude/atlas-module-7` (PR 73). PR 61 à 72 fusionnées
+- **Branches ouvertes, dans l’ordre de fusion :** `claude/atlas-module-7` (PR 73), `claude/phone-typing`. PR 61 à 72 fusionnées
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 
 | Mission | État |

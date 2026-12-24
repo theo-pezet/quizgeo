@@ -126,3 +126,10 @@
 **Alternative rejetée.** Ouvrir `fetch` vers un faux serveur. Il aurait fallu du code asynchrone et un accès réseau dans l'isolateur, pour la même leçon.
 **Limites.** L'apprenant n'écrit ni `fetch` ni `await` ; la solution de la première activité montre l'équivalent. Comme en D-015, il partage le programme avec le code de la boutique et pourrait fausser le compteur.
 **Test publié modifié.** `test_atlas_path.py` compte les modules de l'accueil : 7 devient 8, car il y en a un de plus. Même changement qu'à l'ajout du Module 6.
+
+## D-023 — Écrire du code au téléphone
+
+**Constat.** Les laboratoires se lisent bien sur téléphone, mais y taper du code est pénible : `{`, `"`, `;` ou `[` sont sur le deuxième ou troisième écran du clavier. Les éditeurs ATLAS perdaient aussi l'indentation à chaque nouvelle ligne.
+**Décision.** Sur un écran tactile seulement, une rangée de touches apparaît quand un éditeur de code est actif : retrait, déplacement du curseur, puis les signes utiles au langage. Elle se place au-dessus du clavier, ou au-dessus du menu si le clavier est fermé. Une nouvelle ligne garde l'indentation dans ATLAS, sur tous les appareils. La correction automatique d'iOS est coupée dans le code.
+**Choix simple.** Une touche écrit un seul signe. Fermer les parenthèses à la place de l'apprenant surprend un débutant.
+**Limite.** Vérifié avec un clavier simulé. Un vrai téléphone reste NON TESTÉ : c'est le premier point à essayer après la publication.

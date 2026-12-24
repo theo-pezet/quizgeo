@@ -48,3 +48,4 @@
 - Leçon : mes tests passaient alors qu'un style cassait les noms de lignes lettre par lettre ; la capture l'a montré. Contrôle ajouté au test.
 - Module 7 (parler à un serveur) : 4 activités et 1 projet, serveur simulé, Runner inchangé (D-022). Isolément : 5 solutions acceptées, 30 programmes faux refusés, 3 autres écritures correctes acceptées. 9 tests dans Chromium. Il ira dans la version après QA11.
 - PR 70, 71 et 72 fusionnées (`8944d1b`), CI verte sur les trois moteurs. QA11 figée : elle remplace QA10 pour lundi.
+- Touches de code sur écran tactile et indentation gardée dans ATLAS (D-023). Clavier simulé seulement ; téléphone réel à essayer.

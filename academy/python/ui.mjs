@@ -396,7 +396,7 @@ export function createPythonUI(ctx) {
  </section>
  ${isQuestions ? questionsSection(ex) : ` <section class="ws-main pyeditor" aria-label="Code">
   <div class="between"><span class="pyfile">main.py · Python</span><span class="tiny muted" id="pySaved" role="status" data-state="${esc(saveState)}">${esc(saveText)}</span></div>
-  <textarea id="pyCode" data-exercise="${esc(ex.id)}" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Python code for ${esc(ex.title)}" aria-describedby="pyKeys">${esc(code)}</textarea>
+  <textarea id="pyCode" data-exercise="${esc(ex.id)}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Python code for ${esc(ex.title)}" aria-describedby="pyKeys">${esc(code)}</textarea>
   <p class="tiny muted" id="pyKeys">Tab indents · Shift+Tab unindents · Ctrl/⌘+Enter runs · Esc then Tab leaves the editor</p>
   <div class="actions">
    ${btn("Export main.py", "py-export-" + ex.id)}
@@ -1166,7 +1166,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
  </section>
  <section class="ws-main pyeditor" aria-label="Code">
   <div class="between"><span class="pyfile">${esc(pj.path)}</span><span class="tiny muted" id="pySaved" role="status" data-state="${s.readOnly() ? "readonly" : "saved"}">${esc(pj.message || (s.readOnly() ? "Not saved in this tab" : "Saved on this device"))}</span></div>
-  <textarea id="pyCode" data-project="${esc(p.id)}" data-path="${esc(pj.path)}" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="${esc(pj.path)}" aria-describedby="pyKeys">${esc(headOf(f))}</textarea>
+  <textarea id="pyCode" data-project="${esc(p.id)}" data-path="${esc(pj.path)}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" aria-label="${esc(pj.path)}" aria-describedby="pyKeys">${esc(headOf(f))}</textarea>
   <p class="tiny muted" id="pyKeys">Tab indents · Shift+Tab unindents · Run ${esc(p.entry)} with Ctrl/⌘+Enter or the Run button · Esc then Tab leaves the editor</p>
   <div class="actions">
    ${btn("Export (.zip)", "py-pjzip")}

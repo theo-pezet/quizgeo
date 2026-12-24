@@ -3565,3 +3565,32 @@ textarea,
 .unsent p {
   margin: 0 0 10px;
 }
+
+/* Signs for writing code on a phone (code-keys.mjs). */
+#codeKeys {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 8px;
+  background: var(--surface);
+  border-top: 1px solid var(--line-strong);
+  touch-action: pan-x;
+}
+#codeKeys[hidden] {
+  display: none;
+}
+#codeKeys button {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--code-bg);
+  color: var(--ink);
+  font: 600 18px var(--font-mono);
+  cursor: pointer;
+}

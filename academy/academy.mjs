@@ -27,6 +27,7 @@ import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/
 import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
 import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
+import { installCodeKeys } from "./code-keys.mjs";
 import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
@@ -2603,6 +2604,7 @@ document.addEventListener("keydown", (e) => {
 });
 document.addEventListener("change", (e) => registry.dispatchChange(e.target));
 document.addEventListener("focusin", (e) => registry.dispatchFocusin(e.target));
+installCodeKeys(esc);
 document.addEventListener("input", (e) => {
   registry.dispatchInput(e.target);
   const t = e.target;
