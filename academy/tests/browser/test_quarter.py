@@ -68,3 +68,41 @@ def test_quarter_second_tab_cannot_play(page, context, base_url):
     assert "can be read here, not played" in other.inner_text(".quarter")
     assert saved(page)["games"][0]["months"] == []
     other.close()
+
+
+ROW_HEIGHTS = "[...document.querySelectorAll('.quarter tbody tr')].map((r) => r.getBoundingClientRect().height)"
+
+
+def test_quarter_shows_the_month_just_played_on_a_phone(page):
+    """The new results are visible without scrolling sideways, and a refused month keeps what was typed."""
+    open_quarter(page)
+    act(page, "l-gstart-mission.quarter")
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.locator("#monthResult").count() == 0
+    play(page, 45000, "Search looks <cheap>.")
+    assert "Nothing was simulated" in page.inner_text(".quarter")
+    assert page.input_value("#quarterWhy") == "Search looks <cheap>."
+    assert page.input_value('#quarterMonth input[name="Search"]') == "45000"
+    assert page.input_value('#quarterMonth input[name="Social"]') == "20000"
+    for month in (1, 2, 3):
+        play(page, 20000)
+        if month == 3:
+            break
+        assert page.evaluate("document.activeElement.id") == "monthResult"
+        assert f"Results of month {month}" in page.inner_text("#monthResult")
+        for width in (320, 390):
+            page.set_viewport_size({"width": width, "height": 844})
+            for cell in page.locator("#monthResult td:last-child").all():
+                box = cell.bounding_box()
+                assert box["x"] >= 0 and box["x"] + box["width"] <= width, box
+            assert page.evaluate("document.documentElement.scrollWidth") <= width
+            assert max(page.evaluate(ROW_HEIGHTS)) < 80, "row names must not break letter by letter"
+        assert page.input_value("#quarterWhy") == ""
+        shown = page.inner_text("#monthResult tbody tr:first-child td:last-child")
+        full = page.evaluate("[...document.querySelectorAll('.quarter table')].at(-1).querySelectorAll('tbody tr')[9].lastElementChild.textContent")
+        assert shown == full, "same figure as the full table"
+    assert max(page.evaluate(ROW_HEIGHTS)) < 100
+    text = page.inner_text(".quarter")
+    assert "Quarter finished" in text and "deciding the next one" not in text
+    assert page.evaluate("document.activeElement.id") == "quarterDebriefTitle"
+    assert page.errors == []

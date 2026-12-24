@@ -1470,6 +1470,24 @@ td.answer .live {
 .quarter .tablewrap {
   overflow-x: auto;
 }
+/* Names of the rows stay in view while the months scroll. */
+.quarter .datatable tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+}
+@media (max-width: 640px) {
+  .quarter .datatable tbody th {
+    min-width: 116px;
+    max-width: 130px;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  #monthResult .datatable thead th {
+    white-space: normal;
+  }
+}
 
 /* Python workspace */
 .pyws {
