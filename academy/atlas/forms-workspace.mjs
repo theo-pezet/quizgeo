@@ -1,0 +1,427 @@
+// ATLAS Module 4 workspace: forms and interactive apps.
+//
+// The learner's code only ever runs in the isolated Runner. This page sends the
+// exercise page, the code and user gestures, shows what comes back, and grades
+// it here against the reference model (forms-curriculum.mjs).
+import { createAtlasJsClient, loadAtlasJsRunnerConfig } from "./js-client.mjs";
+import {
+  FORMS_ITEMS, buildFormsPlan, formsPageSource, getFormsItem, gradeForms, newFormsSeed, observeFormsResult,
+} from "./forms-curriculum.mjs";
+import { formsEvidence, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
+import { FORMS_LIMITS } from "./forms-protocol.mjs";
+import { mountFormsPreview } from "./forms-preview.mjs";
+
+const PAGE = "atlas:forms:";
+const DRAFT_KEY = "skilltrail.atlas.forms.drafts";
+const SKILL_LABELS = { independent: "On your own", "with-help": "With guidance", "not-yet": "Not yet complete", none: "Not practised" };
+const FAILURES = {
+  timeout: "Your code did not finish within 1 second. Look for a loop that never ends.",
+  memory: "Your code used too much memory. Look for a list or a text that keeps growing.",
+  stack: "A function calls itself without end.",
+  output_limit: "Too much console output. Remove a console.log from a loop.",
+  dom_limit: "Too many page operations. Look for a loop that keeps reading or changing the page.",
+};
+const REVISIONS = { autosave: "While typing", check: "Tests run", start: "Started again", restore: "Restored" };
+
+export const isFormsPage = (page) => typeof page === "string" && page.startsWith(PAGE) && Boolean(getFormsItem(page.slice(PAGE.length)));
+
+export function createFormsWorkspace({ esc, btn, go, requested, store: getStore, now = () => new Date().toISOString(), track, statusHtml, statusChanged }) {
+  let client = null;
+  let preview = null;
+  let timer = null;
+  let availability = { status: "loading" };
+  const drafts = new Map(); // id -> code typed but not confirmed saved
+  const view = { id: null, busy: null, message: "", console: [], error: null, run: null, reloaded: false, result: null, resultCode: null, ranCode: null };
+  let queue = [];
+  let ticket = 0; // a later run, page change or edit makes earlier answers void
+
+  const $ = (id) => document.getElementById(id);
+  const item = () => getFormsItem(view.id);
+  const data = () => getStore()?.formsData() ?? null;
+  const codeOf = (id) => drafts.get(id) ?? data()?.drafts[id]?.code ?? getFormsItem(id).starter;
+  const help = (id) => (data()?.assistanceEvents ?? []).filter((e) => e.activityId === id && e.version === getFormsItem(id).version);
+  const write = (change) => track(getStore().updateForms(change));
+
+  if (requested) void loadAtlasJsRunnerConfig().then((config) => { availability = config; paint(); });
+
+  // ---- Drafts -----------------------------------------------------------
+
+  function readSession() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}");
+      return Object.entries(saved).filter(([id, code]) => getFormsItem(id) && typeof code === "string" && code.length <= FORMS_LIMITS.codeChars);
+    } catch {
+      return [];
+    }
+  }
+  function writeSession() {
+    try {
+      if (drafts.size) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(Object.fromEntries(drafts)));
+      else sessionStorage.removeItem(DRAFT_KEY);
+    } catch {}
+  }
+  async function save(id, kind = "autosave") {
+    clearTimeout(timer);
+    timer = null;
+    const code = drafts.get(id);
+    if (code === undefined || !getStore()) return;
+    const result = await write((forms, at) => saveFormsDraft(forms, { activityId: id, code, kind, at }));
+    if (result?.ok && drafts.get(id) === code) drafts.delete(id);
+    writeSession();
+    statusChanged();
+  }
+  async function flush() {
+    for (const id of [...drafts.keys()]) await save(id);
+  }
+  // Text typed in a tab that could not save comes back after the reload.
+  async function restoreSession() {
+    for (const [id, code] of readSession()) if (!drafts.has(id) && data()?.drafts[id]?.code !== code) drafts.set(id, code);
+    if (getStore()?.canWrite()) await flush();
+  }
+  async function replaceCode(code, kind) {
+    const { id } = view;
+    await save(id);
+    drafts.set(id, code);
+    const editor = $("formsCode");
+    if (editor) editor.value = code;
+    edited();
+    await save(id, kind);
+    paint();
+  }
+  function edited() {
+    if (view.busy === "run") view.message = "";
+    paintResults();
+  }
+
+  // ---- Running ----------------------------------------------------------
+
+  async function connect(mine) {
+    client ??= createAtlasJsClient();
+    if (client.connected()) return true;
+    view.message = "Starting the JavaScript engine…";
+    paint();
+    let info = null;
+    let reason = "";
+    try {
+      info = await client.start();
+    } catch (error) {
+      reason = error.message;
+    }
+    if (mine !== ticket) return false;
+    if (info) return true;
+    stopWith(`The JavaScript engine is not available, so nothing was run. ${reason} Your code is saved as usual.`);
+    return false;
+  }
+  function stopWith(message) {
+    view.busy = null;
+    view.message = message;
+    paint();
+  }
+  const scopeMessage = ({ message, line }) => ({ name: "Not run", message: `${message}`, line });
+  // A command that did not produce a usable result, in the learner's words.
+  function transportMessage(answer) {
+    if (answer.reason === "unknown-message-type") return "The JavaScript engine is older than this page and cannot run forms yet. Reload the page; if this stays, the engine needs its update.";
+    return "The JavaScript engine did not answer correctly and was restarted. Nothing was recorded. Try again.";
+  }
+
+  async function run() {
+    if (view.busy) return;
+    const mine = ++ticket;
+    const code = codeOf(view.id);
+    void save(view.id);
+    Object.assign(view, { busy: "run", message: "Running…", console: [], error: null, run: null, reloaded: false });
+    queue = [];
+    paint();
+    if (!(await connect(mine))) return;
+    const { document } = item();
+    const answer = await client.forms("run-form", { code, document });
+    if (mine !== ticket) return;
+    if (answer.type !== "result") return stopWith(transportMessage(answer));
+    const { result } = answer;
+    view.console = result.console;
+    view.ranCode = code;
+    if (result.status === "ok") {
+      view.run = result.id;
+      preview?.show(result.document, result.focus);
+      stopWith("Your code is running. Use the page as a customer would.");
+    } else {
+      preview?.show(document);
+      failed(result);
+    }
+  }
+  function failed(result) {
+    view.run = null;
+    view.error = result.status === "out_of_scope" ? scopeMessage(result.validation) : result.status === "stopped" ? null : { ...result.error, message: FAILURES[result.status] ?? result.error.message };
+    stopWith(result.status === "stopped" ? "Stopped." : result.status === "out_of_scope" ? "Your code was not run." : "Your code stopped on an error. The page no longer reacts.");
+  }
+
+  // Gestures from the preview, one at a time. Typing quickly keeps only the
+  // latest text of a field, and the page is redrawn once the user pauses.
+  function gesture(action) {
+    if (!view.run) return;
+    const last = queue.at(-1);
+    if (action.type === "input" && last?.type === "input" && last.target === action.target && queue.length > 1) queue.pop();
+    queue.push(action);
+    if (queue.length === 1) void drain(ticket);
+  }
+  async function drain(mine) {
+    while (queue.length && view.run && mine === ticket) {
+      const answer = await client.forms("form-event", { runId: view.run, action: queue[0] });
+      if (mine !== ticket) return;
+      queue.shift();
+      if (answer.type !== "result") { queue = []; view.run = null; return stopWith(transportMessage(answer)); }
+      const { result } = answer;
+      view.console = [...view.console, ...result.console].slice(-100);
+      if (result.status !== "ok") { queue = []; return failed(result); }
+      if (result.steps[0].submitted === "unprevented") {
+        queue = [];
+        view.run = null;
+        view.reloaded = true;
+        return stopWith("A real browser would now reload the page: everything typed is lost and your code starts again. To keep the page open, call event.preventDefault() in a submit listener.");
+      }
+      if (!queue.length) preview?.show(result.document, result.focus);
+      paint();
+    }
+  }
+
+  async function test() {
+    if (view.busy) return;
+    const mine = ++ticket;
+    const { id } = view;
+    const exercise = item();
+    const code = codeOf(id);
+    Object.assign(view, { busy: "test", message: "Preparing the tests…", error: null, run: null, result: null, console: [], reloaded: false });
+    queue = [];
+    paint();
+    if (!(await connect(mine))) return;
+    const seed = newFormsSeed();
+    const plan = buildFormsPlan(exercise, seed);
+    const observations = [];
+    for (const [i, scenario] of plan.entries()) {
+      view.message = `Testing ${i + 1} of ${plan.length}: ${scenario.label}`;
+      paint();
+      const answer = await client.forms("evaluate-form", { code, document: exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
+      if (mine !== ticket) return;
+      if (answer.type !== "result") return stopWith(transportMessage(answer));
+      const { result } = answer;
+      if (result.status === "out_of_scope") return failed(result);
+      if (result.status === "stopped") return stopWith("Tests stopped. Nothing was recorded.");
+      if (result.status === "runner_error") return stopWith(transportMessage({ reason: "runner-error" }));
+      if (result.status === "timeout") {
+        // Every remaining scenario would most likely wait for the limit too.
+        failed(result);
+        return stopWith("Tests stopped: your code did not finish. Nothing was recorded.");
+      }
+      observations.push(observeFormsResult(scenario, result));
+    }
+    view.result = { grade: gradeForms(exercise, seed, observations), saved: "saving" };
+    view.resultCode = code;
+    stopWith("");
+    const written = await write((forms, at) => saveFormsAttempt(forms, { activityId: id, code, seed, observations, at }));
+    if (written?.ok && drafts.get(id) === code) { drafts.delete(id); writeSession(); statusChanged(); }
+    if (mine !== ticket) return;
+    view.result.saved = written?.ok ? "saved" : "failed";
+    paint();
+    if (view.id === id) refreshHistory();
+  }
+
+  function stop() {
+    if (!view.busy) return;
+    if (client?.stop()) return;
+    ticket++;
+    client?.reset();
+    stopWith("Stopped. Nothing was recorded.");
+  }
+
+  // ---- Rendering --------------------------------------------------------
+
+  const badge = (evidence, exercise) => {
+    const mine = evidence.verdicts.filter((v) => v.activityId === exercise.id && v.known);
+    if (mine.some((v) => v.outcome === "independent")) return "Passed on your own";
+    if (mine.some((v) => v.passed)) return "Passed with guidance";
+    return mine.length ? "Started" : data()?.drafts[exercise.id] ? "Draft" : "New";
+  };
+  const evidenceNow = () => formsEvidence(getStore()?.confirmedSnapshot().forms);
+
+  function homeEntryHtml() {
+    if (!requested) return "";
+    const evidence = evidenceNow();
+    const rows = FORMS_ITEMS.map((exercise) => `<button class="listrow atlas-row" type="button" data-action="atlas-forms-open-${esc(exercise.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(exercise.title)}</strong><small>${esc(exercise.summary)}</small></span><span class="status">${exercise.kind === "project" ? "Project" : `Activity ${exercise.number}`} · ${esc(badge(evidence, exercise))}</span></button>`).join("");
+    return `<div class="section" id="atlasFormsEntry" data-atlas-module="atlas.module-4"><div class="sectionhead"><h2>Module 4: Forms and interactive apps</h2><span class="tag">${evidence.passedItemIds.length} of ${FORMS_ITEMS.length} passed</span></div><p class="muted">Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor &amp; Pine shop.</p><div class="rows">${rows}</div></div>`;
+  }
+
+  const snippet = (code) => `<pre class="forms-snippet" tabindex="0">${esc(code)}</pre>`;
+  const consoleValue = (arg) => (arg.type === "string" ? arg.value : arg.type === "null" || arg.type === "undefined" ? arg.type : String(arg.value));
+  const lineButton = (line) => (line ? ` <button type="button" class="linkish" data-action="atlas-forms-line-${line}">Go to line ${line}</button>` : "");
+
+  function outputHtml() {
+    const entries = view.console.map((entry) => `<li>${esc(entry.args.map(consoleValue).join(" "))}</li>`).join("");
+    const error = view.error ? `<p class="notice" id="formsError" role="alert"><strong>${esc(view.error.name)}:</strong> ${esc(view.error.message)}${lineButton(view.error.line)}</p>` : "";
+    return `${error}${entries ? `<h3>Console</h3><ol class="forms-console" id="formsConsole">${entries}</ol>` : ""}`;
+  }
+
+  function resultsHtml() {
+    if (!view.result) return `<p class="muted">Run tests when the page does what the brief asks. ${Object.keys(item().checks).length} checks use your page like several customers, some with new values each time.</p>`;
+    const { grade, saved } = view.result;
+    const passed = grade.checks.filter((c) => c.passed).length;
+    const rows = grade.checks.map((check) => {
+      const bad = grade.results.find((r) => r.check === check.id && !r.passed);
+      let why = "";
+      if (bad?.failure) why = `<p>${esc(FAILURES[bad.failure.status] ?? `${bad.failure.name}: ${bad.failure.message}`)}${lineButton(bad.failure.line)}</p>`;
+      else if (bad) why = `<p>${esc(bad.where)}:</p><dl><dt>Expected</dt><dd>${esc(bad.expected)}</dd><dt>Your page</dt><dd>${esc(bad.actual)}</dd></dl>`;
+      return `<li data-check="${esc(check.id)}" data-passed="${check.passed}"><strong><span aria-hidden="true">${check.passed ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${check.passed ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
+    }).join("");
+    const next = FORMS_ITEMS[item().number];
+    const state = { saving: "Saving this result…", saved: "Result saved on this device.", failed: "This result could not be saved and does not count in your passport." }[saved];
+    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p><ul class="forms-checks">${rows}</ul>${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : ""}`;
+  }
+
+  function helpHtml() {
+    const exercise = item();
+    const events = help(exercise.id);
+    const shown = exercise.hints.filter((_, i) => events.some((e) => e.kind === "hint" && e.index === i + 1));
+    const solution = events.some((e) => e.kind === "solution");
+    return `<p class="tiny muted">After any help, a pass on this exercise counts as “with guidance”.</p>${shown.length ? `<ol class="forms-hints">${shown.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>` : ""}<div class="actions">${shown.length < exercise.hints.length ? btn(`Show hint ${shown.length + 1} of ${exercise.hints.length}`, "atlas-forms-hint") : ""}${solution ? "" : btn("Show a solution", "atlas-forms-solution")}</div>${solution ? `<div id="formsSolution"><h3>One solution</h3>${snippet(exercise.solution)}<p>${esc(exercise.solutionNote)}</p></div>` : ""}`;
+  }
+
+  function historyHtml() {
+    const forms = getStore()?.confirmedSnapshot().forms;
+    const evidence = formsEvidence(forms);
+    const attempts = evidence.verdicts.filter((v) => v.activityId === view.id).reverse();
+    const revisions = [...(forms?.revisions[view.id] ?? [])].reverse();
+    const when = (at) => new Date(at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+    if (!attempts.length && !revisions.length) return '<p class="muted">Nothing saved yet for this exercise.</p>';
+    return `${attempts.length ? `<h3>Test results</h3><ul class="forms-list">${attempts.slice(0, 10).map((v) => `<li>${esc(when(v.at))}: ${v.known ? `${v.passedChecks} of ${v.totalChecks} checks${v.passed ? `, ${v.outcome === "independent" ? "on your own" : "with guidance"}` : ""}` : "written by another version of this exercise, not counted"}</li>`).join("")}</ul>` : ""}${revisions.length ? `<h3>Earlier code</h3><ul class="forms-list">${revisions.slice(0, 12).map((r) => `<li>${esc(when(r.at))} · ${esc(REVISIONS[r.kind])} <button type="button" class="linkish" data-action="atlas-forms-restore-${esc(r.id)}">Restore</button></li>`).join("")}</ul>` : ""}`;
+  }
+
+  function actionsHtml() {
+    const off = availability.status === "ready" ? "" : " disabled";
+    return `<button class="btn" id="formsRun" type="button" data-action="atlas-forms-run"${view.busy ? " disabled" : off}>Run page</button><button class="btn primary" id="formsTest" type="button" data-action="atlas-forms-test"${view.busy ? " disabled" : off}>Run tests</button><button class="btn" id="formsStop" type="button" data-action="atlas-forms-stop"${view.busy ? "" : " disabled"}>Stop</button>`;
+  }
+  const defaultMessage = () => (availability.status === "ready" ? "Press Run page to try your code in the page." : availability.status === "loading" ? "Looking for the JavaScript engine…" : "The JavaScript engine is not available here. You can read and write code, but not run it.");
+
+  function render(page) {
+    const id = page.slice(PAGE.length);
+    if (id !== view.id) {
+      reset();
+      Object.assign(view, { id, message: "", console: [], error: null, result: null, resultCode: null, ranCode: null });
+    }
+    preview = null;
+    queueMicrotask(mount);
+    const exercise = item();
+    return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
+<header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module 4 · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${FORMS_ITEMS.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
+${statusHtml()}
+<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>What the page must do</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
+<details${exercise.number === 1 ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another page</h3>${snippet(exercise.example)}</details>
+<details><summary>HTML of the page</summary><p class="tiny muted">The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border.</p>${snippet(formsPageSource(exercise.document))}</details></div>
+<div class="atlas-work"><div class="atlas-main">
+<div class="panel"><label for="formsCode"><strong>Your JavaScript</strong></label><textarea id="formsCode" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div><p class="tiny muted">Use function, const, let, if, for and objects. Arrow functions, template literals and regular expressions are not supported here yet. Ctrl+Enter runs the page.</p></div>
+<div class="panel atlas-panel-result" id="formsResultsPanel"><h2>Tests</h2><div id="formsResults" role="status">${resultsHtml()}</div></div>
+<div class="panel"><h2>Help</h2><div id="formsHelp">${helpHtml()}</div></div>
+<details class="panel" id="formsHistoryPanel"><summary>History</summary><div id="formsHistory">${historyHtml()}</div><div class="actions">${btn("Start again from the original code", "atlas-forms-start")}</div></details>
+</div><div class="atlas-side"><div class="panel"><h2>Page</h2><p class="tiny" id="formsMessage" role="status">${esc(view.message || defaultMessage())}</p><div id="formsPreview" class="forms-preview"></div><div id="formsOutput">${outputHtml()}</div></div></div></div></div>`;
+  }
+
+  function mount() {
+    const host = $("formsPreview");
+    if (!host || host.shadowRoot) return;
+    view.run = null; // the page is drawn again from its HTML
+    preview = mountFormsPreview(host, gesture);
+    preview.show(item().document);
+    paint();
+  }
+  const setHtml = (id, html) => { const el = $(id); if (el && el.innerHTML !== html) el.innerHTML = html; };
+  function paintResults() {
+    if (!$("formsWorkspace")) return;
+    setHtml("formsResults", resultsHtml());
+    $("formsResultsPanel").dataset.outcome = !view.result || view.resultCode !== codeOf(view.id) ? "none" : view.result.grade.passed ? "pass" : "partial";
+  }
+  function paint() {
+    if (!$("formsWorkspace")) return;
+    const focused = document.activeElement?.id;
+    setHtml("formsActions", actionsHtml());
+    if (focused && document.activeElement?.id !== focused) ($(focused)?.disabled ? $("formsStop") : $(focused))?.focus();
+    const message = view.message || defaultMessage();
+    if ($("formsMessage").textContent !== message) $("formsMessage").textContent = message;
+    setHtml("formsOutput", outputHtml());
+    paintResults();
+    preview?.setInert(!view.run);
+    $("formsPreview").dataset.live = String(Boolean(view.run));
+  }
+  function refreshHistory() {
+    setHtml("formsHistory", historyHtml());
+  }
+
+  // ---- Events from the page shell ---------------------------------------
+
+  async function assist(kind, index) {
+    const { id } = view;
+    // Shown only once recorded, so opened help is never lost on a reload.
+    await write((forms, at) => saveFormsAssistance(forms, { activityId: id, kind, index, at }));
+    if (view.id === id) setHtml("formsHelp", helpHtml());
+  }
+  function goToLine(line) {
+    const editor = $("formsCode");
+    const lines = editor.value.split("\n");
+    const start = lines.slice(0, line - 1).reduce((n, l) => n + l.length + 1, 0);
+    editor.focus();
+    editor.setSelectionRange(start, start + (lines[line - 1]?.length ?? 0));
+    editor.scrollTop = Math.max(0, (line - 4) * parseFloat(getComputedStyle(editor).lineHeight));
+  }
+  function click(action) {
+    const name = action.slice("atlas-forms-".length);
+    if (name.startsWith("open-")) {
+      const id = name.slice("open-".length);
+      if (getFormsItem(id)) { void flush(); go(PAGE + id); }
+    } else if (!item()) return;
+    else if (name === "run") void run();
+    else if (name === "test") void test();
+    else if (name === "stop") stop();
+    else if (name === "hint") void assist("hint", help(view.id).filter((e) => e.kind === "hint").length + 1);
+    else if (name === "solution") void assist("solution", null);
+    else if (name === "start") void replaceCode(item().starter, "start").then(refreshHistory);
+    else if (name.startsWith("line-")) goToLine(Number(name.slice("line-".length)));
+    else if (name.startsWith("restore-")) {
+      const revision = data()?.revisions[view.id]?.find((r) => r.id === name.slice("restore-".length));
+      if (revision) void replaceCode(revision.code, "restore").then(refreshHistory);
+    }
+  }
+  function input(el) {
+    const { id } = view;
+    drafts.set(id, el.value);
+    if (!getStore()?.canWrite()) writeSession();
+    clearTimeout(timer);
+    timer = setTimeout(() => save(id), 400);
+    statusChanged();
+    edited();
+  }
+
+  function reset() {
+    ticket++;
+    queue = [];
+    view.busy = null;
+    view.run = null;
+    client?.reset();
+  }
+
+  function passportHtml() {
+    if (!requested) return "";
+    const evidence = evidenceNow();
+    if (!evidence.verdicts.length) return "";
+    const rows = Object.values(evidence.skills).map((s) => `<tr data-forms-skill="${esc(s.id)}" data-forms-evidence="${s.status}"><td><strong>${esc(s.label)}</strong></td><td><span class="tag">${SKILL_LABELS[s.status]}</span></td><td>${s.attempts}</td><td>${s.lastEvidenceAt ? esc(s.lastEvidenceAt.slice(0, 10)) : "–"}</td></tr>`).join("");
+    return `<div class="section panel" id="formsPassport"><h2>ATLAS · Forms and interactive apps</h2><p class="muted tiny">A skill counts when one saved test run passes every check linked to it. It is “on your own” if no help had been opened on that exercise. These are practice records kept on this device, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">Test runs</th><th scope="col">Last shown</th></tr></thead><tbody>${rows}</tbody></table></div>${evidence.unrecognised ? `<p class="notice">${evidence.unrecognised} saved result${evidence.unrecognised === 1 ? "" : "s"} from another version of these exercises: kept, not counted.</p>` : ""}</div>`;
+  }
+
+  return {
+    render, click, input, homeEntryHtml, passportHtml, flush, restoreSession, reset,
+    crumb: (page) => `ATLAS · ${getFormsItem(page.slice(PAGE.length))?.title ?? "Forms"}`,
+    run,
+    unsaved: () => drafts.size,
+    keepDraft: writeSession,
+    summary: () => ({ attempts: data()?.attempts.length ?? 0, drafts: Object.keys(data()?.drafts ?? {}).length }),
+    // After an import the saved document is the reference again.
+    resetFromPersistence() { reset(); view.id = null; },
+  };
+}
+

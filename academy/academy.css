@@ -3286,3 +3286,91 @@ tr.search-hit td {
     padding-right: 8px;
   }
 }
+
+/* ATLAS Module 4: forms and interactive apps */
+/* The shared .js-workspace grid is not used here: one column, normal flow. */
+.forms-workspace {
+  display: block;
+}
+.forms-workspace > * {
+  margin-bottom: 12px;
+}
+.forms-workspace h3 {
+  margin-top: 16px;
+}
+.forms-workspace p + .actions,
+.forms-workspace .actions + p {
+  margin-top: 10px;
+}
+.forms-workspace .atlas-code {
+  min-height: 420px;
+}
+.forms-workspace summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 0;
+}
+.forms-snippet {
+  overflow-x: auto;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--code-bg);
+  color: var(--ink);
+  font: 400 var(--code-size)/1.6 var(--font-mono);
+}
+/* The learner's page keeps its own light colours in both themes. */
+.forms-preview {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: #ffffff;
+}
+.forms-preview[data-live="true"] {
+  border-color: var(--success);
+}
+.forms-console {
+  max-height: 200px;
+  overflow: auto;
+  font: 400 var(--code-size)/1.6 var(--font-mono);
+}
+.forms-checks {
+  list-style: none;
+  padding: 0;
+}
+.forms-checks > li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.forms-why {
+  margin: 6px 0 0 22px;
+}
+.forms-why dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 4px 0;
+}
+.forms-why dt {
+  font-weight: 700;
+}
+.forms-why dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.forms-list li {
+  margin: 6px 0;
+}
+/* One column: the page comes right after the editor and its buttons. */
+@media (max-width: 1100px) {
+  .forms-workspace .atlas-main {
+    display: contents;
+  }
+  .forms-workspace .atlas-main > :not(:first-child) {
+    order: 2;
+  }
+  .forms-workspace .atlas-side {
+    order: 1;
+    position: static;
+  }
+}

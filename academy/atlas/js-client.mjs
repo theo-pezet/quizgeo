@@ -7,6 +7,7 @@
 // exposes host objects to the Runner.
 
 import { isApprovedJsRunnerOrigin } from "./activation.mjs";
+import { FORMS_RESULT_KINDS, validateFormsRequest, validateFormsResult } from "./forms-protocol.mjs";
 
 export const ATLAS_JS_PROTOCOL = "atlas-js-isolation-poc@1";
 export const ATLAS_JS_ENGINE = "quickjs-emscripten@0.32.0";
@@ -388,7 +389,9 @@ export function createAtlasJsClient() {
     if (data.type === "result") {
       if (!current) return; // late/stale result with no pending command
       const request = current;
-      const validation = request.kind === "evaluation"
+      const validation = request.forms
+        ? validateFormsResult(data, request.forms)
+        : request.kind === "evaluation"
         ? validateEvaluationResult(data, request.id)
         : validateResult(data, request.id, request.kind);
       current = null;
@@ -473,12 +476,14 @@ export function createAtlasJsClient() {
     return startDeferred.promise;
   }
 
-  function sendCommand(kind, payload) {
+  function sendCommand(kind, payload, forms = false) {
     if (!connected || !port) return Promise.resolve({ type: "rejected", reason: "not-ready", result: null, message: "The experimental JavaScript Runner is not ready." });
     if (current) return Promise.resolve({ type: "rejected", reason: "busy", result: null, message: "A command is already running in this JavaScript workspace." });
     const id = `${kind === "run" ? "js-run" : kind === "evaluation" ? "js-eval" : "js-event"}-${++seq}-${Math.random().toString(36).slice(2, 8)}`;
+    const message = { v: ATLAS_JS_VERSION, ...payload, id };
+    if (forms && !validateFormsRequest(message).ok) return Promise.resolve({ type: "rejected", reason: "invalid-request", result: null, message: "This request is outside the forms contract." });
     return new Promise((resolve) => {
-      const request = { id, kind, resolve, watchdog: null };
+      const request = { id, kind, resolve, watchdog: null, forms: forms ? message : null };
       current = request;
       request.watchdog = setTimeout(() => {
         if (current !== request) return;
@@ -487,7 +492,7 @@ export function createAtlasJsClient() {
         resolve({ type: "watchdog_timeout", reason: "host-watchdog", result: null, message: "The experimental JavaScript Runner stopped answering before the host watchdog. The session was reset; your code is still in the editor." });
       }, ATLAS_JS_WATCHDOG_MS);
       try {
-        port.postMessage({ v: ATLAS_JS_VERSION, ...payload, id });
+        port.postMessage(message);
       } catch (error) {
         current = null;
         clearTimeout(request.watchdog);
@@ -533,6 +538,11 @@ export function createAtlasJsClient() {
     },
     event({ runId, id, eventType = "click", targetId } = {}) {
       return sendCommand("event", { type: "event", runId, id, eventType, targetId });
+    },
+    // Module 4 (atlas-js-forms@1): `type` is run-form, form-event or
+    // evaluate-form, and `fields` the rest of that message.
+    forms(type, fields) {
+      return sendCommand(FORMS_RESULT_KINDS[type], { type, ...fields }, true);
     },
     stop() {
       if (!current || !connected || !port) return false;

@@ -18,6 +18,9 @@ import {
   validateRunnerPortMessage,
   validateWorkerReadyMessage,
 } from "/shared/protocol.mjs";
+import { FORMS_REQUESTS, FORMS_RESULT_KINDS, validateFormsRequest, validateFormsResult } from "/shared/forms-protocol.mjs";
+
+const FORMS_KINDS = new Set(Object.values(FORMS_RESULT_KINDS));
 
 const pageStart = performance.now();
 const ownOrigin = location.origin;
@@ -34,6 +37,7 @@ let lastRestartReadyMs = null;
 let workerRestartCount = 0;
 let active = null; // { id, kind, startedAt, timer, workerGen }
 let activeSessionRunId = null;
+let activeFormsRunId = null;
 let totalCommands = 0;
 let totalRejections = 0;
 let lastRejectReason = null;
@@ -71,6 +75,22 @@ function makeResult(id, kind, status, error, startedAt, extra = {}) {
     executeMs: roundMs(extra.executeMs ?? 0),
     totalMs: roundMs(extra.totalMs ?? elapsed),
   };
+  if (FORMS_KINDS.has(kind)) {
+    return {
+      v: PROTOCOL_VERSION,
+      type: "result",
+      id,
+      kind,
+      status,
+      validation: { ok: false, code: "not-run", message: "The run did not complete in the Worker.", line: null, column: null },
+      steps: [],
+      document: null,
+      focus: null,
+      console: [],
+      error,
+      timings,
+    };
+  }
   if (kind === "evaluation") {
     // Runner-originated failures (watchdog, Stop, Worker error) never claim a
     // completed validation/execution. Expected values/grading live in Academy.
@@ -215,7 +235,7 @@ function finishActiveWithError(id, kind, status, name, message, startedAt = null
   const current = active;
   if (current) clearActiveTimer(current);
   active = null;
-  activeSessionRunId = null;
+  endSessions();
   const result = makeResult(id, kind, status, normalizeLimitError(name, message), startedAt ?? current?.startedAt ?? nowMs());
   forwardResult(result);
 }
@@ -238,7 +258,7 @@ function handleWorkerResult(data, generation) {
   if (generation !== workerGeneration || !worker) return;
   const current = active;
   if (!current) return; // stale/unsolicited worker result: ignore
-  const validation = validateRunnerPortMessage(data);
+  const validation = current.request ? validateFormsResult(data, current.request) : validateRunnerPortMessage(data);
   if (!validation.ok) {
     finishActiveWithError(current.id, current.kind, "runner_error", "RunnerError", `Worker returned an invalid result (${validation.reason}).`);
     if (generation === workerGeneration) restartWorker();
@@ -248,7 +268,11 @@ function handleWorkerResult(data, generation) {
   if (result.id !== current.id || result.kind !== current.kind) return; // stale result for another command
   clearActiveTimer(current);
   active = null;
-  if (result.kind === "run") {
+  if (result.kind === "form-run") {
+    activeFormsRunId = result.status === "ok" ? result.id : null;
+  } else if (result.kind === "form-event") {
+    if (result.status !== "ok" || result.steps[0].submitted === "unprevented") activeFormsRunId = null;
+  } else if (result.kind === "run") {
     activeSessionRunId = result.status === "ok" ? result.id : null;
   } else if (result.kind === "event" && result.status !== "ok") {
     activeSessionRunId = null;
@@ -284,9 +308,10 @@ function rejectMessage(port, id, reason) {
   } catch {}
 }
 
-function dispatchToWorker(command, kind, id) {
+function dispatchToWorker(command, kind, id, request = null) {
   active = {
     id,
+    request, // forms commands only: the validated request its result must answer
     kind,
     startedAt: nowMs(),
     timer: null,
@@ -305,7 +330,7 @@ function dispatchToWorker(command, kind, id) {
         terminateWorkerOnly();
         const elapsed = nowMs() - current.startedAt;
         active = null;
-        activeSessionRunId = null;
+        endSessions();
         const result = makeResult(id, kind, "timeout", normalizeLimitError("WorkerWatchdogError", `Worker did not answer within ${LIMITS.timeoutMs + LIMITS.watchdogGraceMs} ms and was terminated.`), current.startedAt, { executeMs: 0, totalMs: elapsed });
         forwardResult(result);
         restartWorker();
@@ -330,7 +355,7 @@ function handleStop(port, stopId) {
   }
   clearActiveTimer(current);
   active = null;
-  activeSessionRunId = null;
+  endSessions();
   const elapsed = nowMs() - current.startedAt;
   terminateWorkerOnly();
   const result = makeResult(current.id, current.kind, "stopped", normalizeLimitError("StoppedError", "Execution stopped by user."), current.startedAt, { executeMs: 0, totalMs: elapsed });
@@ -338,8 +363,32 @@ function handleStop(port, stopId) {
   restartWorker();
 }
 
+// Any new session, or a lost Worker, ends the previous one of either contract.
+function endSessions() {
+  activeSessionRunId = null;
+  activeFormsRunId = null;
+}
+
+function handleFormsMessage(message) {
+  const validation = validateFormsRequest(message);
+  if (!validation.ok) return rejectMessage(controlPort, safeRawId(message), validation.reason);
+  const request = validation.value;
+  const event = request.type === "form-event";
+  const seen = event ? seenEventIds : seenRunIds;
+  if (seen.has(request.id)) return rejectMessage(controlPort, request.id, event ? "duplicate-event-id" : "duplicate-run-id");
+  if (active) return rejectMessage(controlPort, request.id, "busy");
+  if (event && (!activeFormsRunId || request.runId !== activeFormsRunId)) return rejectMessage(controlPort, request.id, "stale-run");
+  rememberBounded(seen, request.id, event ? LIMITS.maxEventIdHistory : LIMITS.maxRunIdHistory);
+  if (!event) endSessions();
+  dispatchToWorker(request, FORMS_RESULT_KINDS[request.type], request.id, request);
+}
+
 function handleControlMessage(message) {
   totalCommands += 1;
+  if (FORMS_REQUESTS.includes(message?.type)) {
+    handleFormsMessage(message);
+    return;
+  }
   const validation = validateHostPortMessage(message);
   if (!validation.ok) {
     rejectMessage(controlPort, safeRawId(message), validation.reason);
@@ -356,7 +405,7 @@ function handleControlMessage(message) {
       return;
     }
     rememberBounded(seenRunIds, msg.id, LIMITS.maxRunIdHistory);
-    activeSessionRunId = null;
+    endSessions();
     const command = { v: PROTOCOL_VERSION, type: "execute-run", id: msg.id, code: msg.code };
     if (msg.document !== undefined) command.document = msg.document;
     dispatchToWorker(command, "run", msg.id);
@@ -372,7 +421,7 @@ function handleControlMessage(message) {
       return;
     }
     rememberBounded(seenRunIds, msg.id, LIMITS.maxRunIdHistory);
-    activeSessionRunId = null;
+    endSessions();
     const command = {
       v: PROTOCOL_VERSION,
       type: "execute-evaluation",

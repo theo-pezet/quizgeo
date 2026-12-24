@@ -1,0 +1,103 @@
+// ATLAS Module 4 — live page preview.
+//
+// Shows the page returned by the Runner and sends the user's gestures back.
+// The page arrives as a validated tree (tag and attribute allowlists): nothing
+// is parsed as HTML and no learner code runs here. The shadow root keeps its
+// ids and styles apart from Academy, and a form is never really submitted.
+
+const STYLE = `
+:host { display: block; color: #16202b; background: #fff; font: 400 16px/1.5 system-ui, sans-serif; }
+main { padding: 16px; }
+h1 { font-size: 1.25rem; margin: 0 0 12px; }
+p { margin: 8px 0; min-height: 1.5em; }
+.field { margin: 0 0 12px; }
+.choice { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-items: center; }
+.choice .error { grid-column: 1 / -1; }
+label { display: block; font-weight: 600; }
+input:not([type=checkbox]), select { box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; color: inherit; background: #fff; border: 1px solid #6b7785; border-radius: 6px; }
+input[type=checkbox] { width: 22px; height: 22px; }
+button { min-height: 44px; margin: 0 8px 8px 0; padding: 8px 16px; font: inherit; font-weight: 600; color: #fff; background: #0f5f59; border: 0; border-radius: 6px; cursor: pointer; }
+button[type=button] { color: #0f5f59; background: #fff; border: 1px solid #0f5f59; }
+:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.error { min-height: 0; margin: 4px 0 0; color: #a11212; font-weight: 600; }
+.error:empty { display: none; }
+[aria-invalid=true], .field-error { border: 2px solid #a11212 !important; }
+`;
+const PROPERTIES = { value: "value", checked: "checked", disabled: "disabled", selected: "selected" };
+
+function patch(parent, index, model) {
+  let node = parent.childNodes[index];
+  if (model.type === "text") {
+    if (node?.nodeType !== 3) {
+      node = document.createTextNode("");
+      parent.insertBefore(node, parent.childNodes[index] ?? null);
+    }
+    if (node.data !== model.text) node.data = model.text;
+    return;
+  }
+  if (node?.localName !== model.tag) {
+    const fresh = document.createElement(model.tag);
+    if (node) node.replaceWith(fresh);
+    else parent.append(fresh);
+    node = fresh;
+  }
+  for (const { name } of [...node.attributes]) if (!Object.hasOwn(model.attrs, name)) node.removeAttribute(name);
+  for (const [name, value] of Object.entries(model.attrs)) {
+    const property = PROPERTIES[name] && !(name === "value" && model.tag === "option");
+    if (!property && node.getAttribute(name) !== value) node.setAttribute(name, value);
+  }
+  model.children.forEach((child, i) => patch(node, i, child));
+  while (node.childNodes.length > model.children.length) node.lastChild.remove();
+  // Properties last, and only when they differ: the caret stays where it is.
+  for (const [name, property] of Object.entries(PROPERTIES)) {
+    if (!(property in node) || node.localName === "select" || (name === "value" && node.localName !== "input")) continue;
+    const wanted = name === "value" ? model.attrs.value ?? "" : Object.hasOwn(model.attrs, name);
+    if (node[property] !== wanted) node[property] = wanted;
+  }
+  if (node.localName === "select") node.disabled = Object.hasOwn(model.attrs, "disabled");
+}
+
+export function mountFormsPreview(host, onAction) {
+  const root = host.attachShadow({ mode: "open" });
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(STYLE);
+  root.adoptedStyleSheets = [sheet];
+  const body = document.createElement("div");
+  root.append(body);
+  let quiet = false;
+  let enter = false;
+  const send = (type, el, value = null) => { if (!quiet && el?.id) onAction({ type, target: el.id, value }); };
+  const isText = (el) => el.localName === "input" && el.type !== "checkbox";
+
+  body.addEventListener("focusin", (e) => { if (e.target.matches("input, select, button")) send("focus", e.target); });
+  body.addEventListener("input", (e) => { if (isText(e.target)) send("input", e.target, e.target.value); });
+  body.addEventListener("change", (e) => { if (e.target.matches("input, select")) send("change", e.target, e.target.type === "checkbox" ? e.target.checked : e.target.value); });
+  // Enter in a field makes the browser click the submit button: report what the
+  // user did, so the focus stays in the field.
+  body.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || !isText(e.target)) return;
+    enter = true;
+    setTimeout(() => { enter = false; });
+  });
+  body.addEventListener("click", (e) => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    if (enter) send("submit", button.form);
+    else send("click", button);
+    enter = false;
+  });
+  body.addEventListener("submit", (e) => e.preventDefault());
+
+  return {
+    show(model, focusId = null) {
+      quiet = true;
+      model.nodes.forEach((node, i) => patch(body, i, node));
+      while (body.childNodes.length > model.nodes.length) body.lastChild.remove();
+      // Follow the code's focus() only while the user is in the page.
+      if (focusId && root.activeElement?.id !== focusId && host.matches(":focus-within")) root.getElementById(focusId)?.focus();
+      quiet = false;
+    },
+    setInert(value) { body.inert = value; },
+  };
+}
