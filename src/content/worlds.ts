@@ -111,6 +111,8 @@ const BASE_WORLDS: World[] = [
     'web-2',
   ]),
   w('html', 2, '🔎', '#DB2777', 'Pro HTML', 'Semantics, SEO, tracking', ['web-html-2', 'web-mkt-1']),
+  // Les chapitres experts : choisir un élément, guider le focus, ne rien perdre.
+  w('html', 3, '🏗️', '#B45309', 'Expert HTML', 'Usable by everyone, forms that lose nothing', []),
 
   // ------------------------------------------------------------------- CSS
   // Les unités « premiers pas » (1.4, units.extra.json) ouvrent le chemin, avant web-3.

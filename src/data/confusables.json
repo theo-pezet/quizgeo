@@ -1253,14 +1253,18 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-absolute-url": [
 "html-x-parts-of-a-url"
 ],
 "html-x-accessible-name": [
 "html-x-domain-name",
-"html-x-name-attribute"
+"html-x-name-attribute",
+"html-x-name-role-state",
+"html-x-names-as-they-are",
+"html-x-where-the-name-comes-from"
 ],
 "html-x-address-element": [
 "html-x-abbr-element",
@@ -1280,7 +1284,8 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-alt-text-basics": [
 "html-x-image-decorative-alt-vide",
@@ -1291,7 +1296,9 @@
 "html-x-first-rule-of-aria",
 "html-x-html-css-and-javascript-roles",
 "html-x-label-for",
-"html-x-placeholder-is-not-a-label"
+"html-x-name-role-state",
+"html-x-placeholder-is-not-a-label",
+"html-x-role-is-a-promise"
 ],
 "html-x-aria-live-region": [
 "html-x-aria-label-role",
@@ -1321,7 +1328,8 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-attribute": [
 "html-x-attribute-quotes",
@@ -1409,7 +1417,8 @@
 "html-x-srcset-sizes-formats",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-block-and-inline-elements": [
 "html-x-abbr-element",
@@ -1429,7 +1438,8 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-block-inside-a-paragraph": [
 "html-x-block-and-inline-elements",
@@ -1460,15 +1470,27 @@
 "html-x-img"
 ],
 "html-x-browser-differences": [
+"html-x-browser-that-remembers",
+"web-browser"
+],
+"html-x-browser-that-remembers": [
+"html-x-browser-differences",
 "web-browser"
 ],
 "html-x-button-submit": [
+"html-x-button-that-reveals",
 "html-x-html-tag",
 "html-x-label-for",
+"html-x-link-or-button",
 "html-x-missing-closing-tag",
+"html-x-several-ways-to-submit",
 "web-x-balise-title",
 "web-x-google-tag-manager",
 "web-x-tag-declencheur-variable"
+],
+"html-x-button-that-reveals": [
+"html-x-button-submit",
+"html-x-link-or-button"
 ],
 "html-x-checkbox-versus-radio": [
 "html-x-article-versus-section",
@@ -1494,7 +1516,8 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-clickable-div": [
 "html-x-div-span"
@@ -1523,6 +1546,7 @@
 "html-x-email-and-phone-links",
 "html-x-image-inside-a-link",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-target-rel",
 "html-x-link-text",
 "html-x-page-anchor-link",
@@ -1533,6 +1557,9 @@
 ],
 "html-x-customizable-select": [
 "html-x-select-option-textarea"
+],
+"html-x-details-and-summary": [
+"html-x-summary-at-the-top"
 ],
 "html-x-dialog-element": [
 "html-x-abbr-element",
@@ -1551,14 +1578,18 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-div-span": [
 "html-x-clickable-div"
 ],
 "html-x-domain-name": [
 "html-x-accessible-name",
-"html-x-name-attribute"
+"html-x-name-attribute",
+"html-x-name-role-state",
+"html-x-names-as-they-are",
+"html-x-where-the-name-comes-from"
 ],
 "html-x-download-attribute": [
 "html-x-attribute",
@@ -1581,6 +1612,7 @@
 "html-x-crawlable-links",
 "html-x-image-inside-a-link",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-target-rel",
 "html-x-link-text",
 "html-x-page-anchor-link",
@@ -1589,13 +1621,27 @@
 "html-x-utm-parameters-in-a-link",
 "web-x-lien-canonique"
 ],
+"html-x-error-tied-to-its-field": [
+"html-x-error-tolerant-parsing",
+"html-x-lab-versus-field-data"
+],
+"html-x-error-tolerant-parsing": [
+"html-x-error-tied-to-its-field"
+],
 "html-x-extra-spaces-collapse": [
 "html-x-non-breaking-space-nbsp"
+],
+"html-x-file-that-does-not-pass": [
+"html-x-message-that-does-not-run-away"
 ],
 "html-x-first-rule-of-aria": [
 "html-x-aria-label-role",
 "html-x-aria-live-region",
 "html-x-horizontal-rule-hr"
+],
+"html-x-focus-that-disappears": [
+"html-x-visible-focus",
+"html-x-where-focus-begins"
 ],
 "html-x-form-action-method": [
 "html-x-attribute",
@@ -1615,9 +1661,16 @@
 "web-x-attributs-data",
 "web-x-formulaire"
 ],
+"html-x-form-in-several-steps": [
+"html-x-get-versus-post-in-forms",
+"html-x-native-validation",
+"html-x-several-ways-to-submit",
+"web-x-formulaire"
+],
 "html-x-get-versus-post-in-forms": [
 "html-x-article-versus-section",
 "html-x-checkbox-versus-radio",
+"html-x-form-in-several-steps",
 "html-x-internet-versus-web",
 "html-x-lab-versus-field-data",
 "html-x-metadata-versus-content",
@@ -1667,7 +1720,9 @@
 "html-x-comments-are-public"
 ],
 "html-x-html-css-and-javascript-roles": [
-"html-x-aria-label-role"
+"html-x-aria-label-role",
+"html-x-name-role-state",
+"html-x-role-is-a-promise"
 ],
 "html-x-html-element": [
 "html-x-abbr-element",
@@ -1688,7 +1743,8 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-html-root-element": [
 "html-x-abbr-element",
@@ -1708,7 +1764,8 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-html-tag": [
 "html-x-button-submit",
@@ -1739,6 +1796,7 @@
 "html-x-image-width-and-height",
 "html-x-img",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-target-rel",
 "html-x-link-text",
 "html-x-page-anchor-link",
@@ -1806,6 +1864,7 @@
 "html-x-lab-versus-field-data": [
 "html-x-article-versus-section",
 "html-x-checkbox-versus-radio",
+"html-x-error-tied-to-its-field",
 "html-x-get-versus-post-in-forms",
 "html-x-internet-versus-web",
 "html-x-metadata-versus-content"
@@ -1839,6 +1898,22 @@
 "html-x-crawlable-links",
 "html-x-email-and-phone-links",
 "html-x-image-inside-a-link",
+"html-x-link-or-button",
+"html-x-link-target-rel",
+"html-x-link-text",
+"html-x-page-anchor-link",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link",
+"web-x-lien-canonique"
+],
+"html-x-link-or-button": [
+"html-x-button-submit",
+"html-x-button-that-reveals",
+"html-x-crawlable-links",
+"html-x-email-and-phone-links",
+"html-x-image-inside-a-link",
+"html-x-link-a",
 "html-x-link-target-rel",
 "html-x-link-text",
 "html-x-page-anchor-link",
@@ -1863,6 +1938,7 @@
 "html-x-inputmode-attribute",
 "html-x-label-for",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-text",
 "html-x-name-attribute",
 "html-x-page-anchor-link",
@@ -1879,12 +1955,18 @@
 "html-x-email-and-phone-links",
 "html-x-image-inside-a-link",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-target-rel",
 "html-x-page-anchor-link",
 "html-x-skip-link",
 "html-x-utm-on-internal-links",
 "html-x-utm-parameters-in-a-link",
 "web-x-lien-canonique"
+],
+"html-x-login-without-a-memory-test": [
+"html-x-page-change-without-loading",
+"html-x-said-without-moving",
+"html-x-sending-without-a-script"
 ],
 "html-x-lowercase-tags": [
 "html-x-consent-before-tags",
@@ -1911,7 +1993,8 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-mark-element": [
 "html-x-abbr-element",
@@ -1930,7 +2013,15 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
+],
+"html-x-message-that-does-not-run-away": [
+"html-x-file-that-does-not-pass",
+"html-x-message-that-repairs"
+],
+"html-x-message-that-repairs": [
+"html-x-message-that-does-not-run-away"
 ],
 "html-x-metadata-versus-content": [
 "html-x-article-versus-section",
@@ -1963,13 +2054,35 @@
 "html-x-inputmode-attribute",
 "html-x-label-for",
 "html-x-link-target-rel",
+"html-x-name-role-state",
+"html-x-names-as-they-are",
 "html-x-popover-attribute",
+"html-x-where-the-name-comes-from",
 "web-x-attribut-alt",
 "web-x-attributs-data"
 ],
+"html-x-name-role-state": [
+"html-x-accessible-name",
+"html-x-aria-label-role",
+"html-x-domain-name",
+"html-x-html-css-and-javascript-roles",
+"html-x-name-attribute",
+"html-x-names-as-they-are",
+"html-x-role-is-a-promise",
+"html-x-where-the-name-comes-from"
+],
+"html-x-names-as-they-are": [
+"html-x-accessible-name",
+"html-x-domain-name",
+"html-x-name-attribute",
+"html-x-name-role-state",
+"html-x-where-the-name-comes-from"
+],
 "html-x-native-validation": [
 "html-x-client-validation-is-not-security",
+"html-x-form-in-several-steps",
 "html-x-get-versus-post-in-forms",
+"html-x-what-a-native-element-brings",
 "web-x-formulaire"
 ],
 "html-x-nav-element": [
@@ -1989,7 +2102,8 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-nesting": [
 "html-x-parent-and-child"
@@ -2012,6 +2126,8 @@
 "html-x-headings",
 "html-x-main-element",
 "html-x-skipping-heading-levels",
+"html-x-two-clicks-one-order",
+"html-x-two-orders-in-one-page",
 "web-x-hierarchie-de-titres"
 ],
 "html-x-open-close": [
@@ -2025,19 +2141,32 @@
 "web-x-balise-semantique"
 ],
 "html-x-ordre-de-tabulation": [
-"html-x-tab-title"
+"html-x-single-tab-stop",
+"html-x-tab-title",
+"html-x-two-clicks-one-order",
+"html-x-two-orders-in-one-page"
+],
+"html-x-page-after-the-sending": [
+"html-x-sending-without-a-script"
 ],
 "html-x-page-anchor-link": [
 "html-x-crawlable-links",
 "html-x-email-and-phone-links",
 "html-x-image-inside-a-link",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-target-rel",
 "html-x-link-text",
 "html-x-skip-link",
 "html-x-utm-on-internal-links",
 "html-x-utm-parameters-in-a-link",
 "web-x-lien-canonique"
+],
+"html-x-page-change-without-loading": [
+"html-x-login-without-a-memory-test",
+"html-x-said-without-moving",
+"html-x-sending-without-a-script",
+"web-x-lazy-loading"
 ],
 "html-x-paragraph": [
 "html-x-block-inside-a-paragraph"
@@ -2079,10 +2208,20 @@
 "html-x-parent-folder-path",
 "html-x-root-relative-path"
 ],
+"html-x-role-is-a-promise": [
+"html-x-aria-label-role",
+"html-x-html-css-and-javascript-roles",
+"html-x-name-role-state"
+],
 "html-x-root-relative-path": [
 "html-x-html-root-element",
 "html-x-parent-folder-path",
 "html-x-relative-path"
+],
+"html-x-said-without-moving": [
+"html-x-login-without-a-memory-test",
+"html-x-page-change-without-loading",
+"html-x-sending-without-a-script"
 ],
 "html-x-search-element": [
 "html-x-abbr-element",
@@ -2101,13 +2240,25 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-select-option-textarea": [
 "html-x-customizable-select"
 ],
+"html-x-sending-without-a-script": [
+"html-x-login-without-a-memory-test",
+"html-x-page-after-the-sending",
+"html-x-page-change-without-loading",
+"html-x-said-without-moving",
+"html-x-third-party-script-cost"
+],
 "html-x-server-side-tagging": [
 "html-x-client-and-server"
+],
+"html-x-several-ways-to-submit": [
+"html-x-button-submit",
+"html-x-form-in-several-steps"
 ],
 "html-x-sibling-elements": [
 "html-x-abbr-element",
@@ -2126,13 +2277,19 @@
 "html-x-small-element",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
+],
+"html-x-single-tab-stop": [
+"html-x-ordre-de-tabulation",
+"html-x-tab-title"
 ],
 "html-x-skip-link": [
 "html-x-crawlable-links",
 "html-x-email-and-phone-links",
 "html-x-image-inside-a-link",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-target-rel",
 "html-x-link-text",
 "html-x-page-anchor-link",
@@ -2163,7 +2320,8 @@
 "html-x-sibling-elements",
 "html-x-table-structure",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-social-preview-cache": [
 "html-x-gtm-preview-mode"
@@ -2173,8 +2331,12 @@
 "html-x-heading-for-meaning-not-size",
 "web-x-lazy-loading"
 ],
+"html-x-summary-at-the-top": [
+"html-x-details-and-summary"
+],
 "html-x-tab-title": [
 "html-x-ordre-de-tabulation",
+"html-x-single-tab-stop",
 "web-x-balise-title"
 ],
 "html-x-table-headers-and-scope": [
@@ -2199,7 +2361,8 @@
 "html-x-small-element",
 "html-x-table-headers-and-scope",
 "html-x-time-element",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
 ],
 "html-x-tags-are-not-displayed": [
 "html-x-consent-before-tags",
@@ -2208,6 +2371,9 @@
 "html-x-obsolete-tags",
 "html-x-open-close",
 "web-x-balise-semantique"
+],
+"html-x-third-party-script-cost": [
+"html-x-sending-without-a-script"
 ],
 "html-x-time-element": [
 "html-x-abbr-element",
@@ -2226,13 +2392,25 @@
 "html-x-sibling-elements",
 "html-x-small-element",
 "html-x-table-structure",
-"html-x-void"
+"html-x-void",
+"html-x-what-a-native-element-brings"
+],
+"html-x-two-clicks-one-order": [
+"html-x-one-main-heading",
+"html-x-ordre-de-tabulation",
+"html-x-two-orders-in-one-page"
+],
+"html-x-two-orders-in-one-page": [
+"html-x-one-main-heading",
+"html-x-ordre-de-tabulation",
+"html-x-two-clicks-one-order"
 ],
 "html-x-utm-on-internal-links": [
 "html-x-crawlable-links",
 "html-x-email-and-phone-links",
 "html-x-image-inside-a-link",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-target-rel",
 "html-x-link-text",
 "html-x-page-anchor-link",
@@ -2245,6 +2423,7 @@
 "html-x-email-and-phone-links",
 "html-x-image-inside-a-link",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-target-rel",
 "html-x-link-text",
 "html-x-page-anchor-link",
@@ -2256,7 +2435,9 @@
 "web-source-code"
 ],
 "html-x-visible-focus": [
-"html-x-client-code-is-visible"
+"html-x-client-code-is-visible",
+"html-x-focus-that-disappears",
+"html-x-where-focus-begins"
 ],
 "html-x-void": [
 "html-x-abbr-element",
@@ -2276,13 +2457,76 @@
 "html-x-sibling-elements",
 "html-x-small-element",
 "html-x-table-structure",
-"html-x-time-element"
+"html-x-time-element",
+"html-x-what-a-native-element-brings"
+],
+"html-x-what-a-native-element-brings": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-native-validation",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void",
+"html-x-what-a-score-cannot-see",
+"html-x-what-happens-when-a-page-loads",
+"html-x-what-html-is-for",
+"html-x-what-is-really-sent"
+],
+"html-x-what-a-score-cannot-see": [
+"html-x-what-a-native-element-brings",
+"html-x-what-happens-when-a-page-loads",
+"html-x-what-html-is-for",
+"html-x-what-is-really-sent"
 ],
 "html-x-what-happens-when-a-page-loads": [
-"html-x-what-html-is-for"
+"html-x-what-a-native-element-brings",
+"html-x-what-a-score-cannot-see",
+"html-x-what-html-is-for",
+"html-x-what-is-really-sent"
 ],
 "html-x-what-html-is-for": [
-"html-x-what-happens-when-a-page-loads"
+"html-x-what-a-native-element-brings",
+"html-x-what-a-score-cannot-see",
+"html-x-what-happens-when-a-page-loads",
+"html-x-what-is-really-sent"
+],
+"html-x-what-is-really-sent": [
+"html-x-what-a-native-element-brings",
+"html-x-what-a-score-cannot-see",
+"html-x-what-happens-when-a-page-loads",
+"html-x-what-html-is-for"
+],
+"html-x-where-focus-begins": [
+"html-x-focus-that-disappears",
+"html-x-visible-focus",
+"html-x-where-people-leave",
+"html-x-where-the-name-comes-from"
+],
+"html-x-where-people-leave": [
+"html-x-where-focus-begins",
+"html-x-where-the-name-comes-from"
+],
+"html-x-where-the-name-comes-from": [
+"html-x-accessible-name",
+"html-x-domain-name",
+"html-x-name-attribute",
+"html-x-name-role-state",
+"html-x-names-as-they-are",
+"html-x-where-focus-begins",
+"html-x-where-people-leave"
 ],
 "ia-agentic-workflow": [
 "ia-prompt-chaining",
@@ -28449,7 +28693,8 @@
 "web-front-end"
 ],
 "web-browser": [
-"html-x-browser-differences"
+"html-x-browser-differences",
+"html-x-browser-that-remembers"
 ],
 "web-cache": [
 "js-x-cache-control-and-fingerprinted-files",
@@ -28653,6 +28898,7 @@
 ],
 "web-x-formulaire": [
 "html-x-form-action-method",
+"html-x-form-in-several-steps",
 "html-x-get-versus-post-in-forms",
 "html-x-native-validation"
 ],
@@ -28671,6 +28917,7 @@
 "html-x-skipping-heading-levels"
 ],
 "web-x-lazy-loading": [
+"html-x-page-change-without-loading",
 "html-x-srcset-sizes-formats"
 ],
 "web-x-lien-canonique": [
@@ -28678,6 +28925,7 @@
 "html-x-email-and-phone-links",
 "html-x-image-inside-a-link",
 "html-x-link-a",
+"html-x-link-or-button",
 "html-x-link-target-rel",
 "html-x-link-text",
 "html-x-page-anchor-link",

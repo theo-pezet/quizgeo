@@ -1,0 +1,1253 @@
+{
+ "unit": {
+  "id": "html-access-1",
+  "subjectId": "html",
+  "topic": "html-pro",
+  "world": "html-w3",
+  "title": "Interfaces that everyone can use",
+  "description": "Expert level: native or homemade controls, keyboard, focus, spoken names, windows, messages and the limits of automatic scores"
+ },
+ "cards": [
+  {
+   "slug": "what-a-native-element-brings",
+   "level": "avance",
+   "term": "What a native element brings",
+   "definition": "A button can be reached with Tab, reacts to Enter and to Space, says that it is a button, can be disabled and stays visible in forced colors. Redone with a div, each of these behaviors must be written, tested and maintained. Start from the native element, and only restyle it.",
+   "example": "<button> in one line. The same with a div: role, tabindex, two keys, a disabled state.",
+   "alts": [
+    "Everything the browser already does for a button, a link or a field without any script."
+   ]
+  },
+  {
+   "slug": "price-of-a-homemade-widget",
+   "level": "avance",
+   "term": "Price of a homemade widget",
+   "definition": "Before replacing a native control, count: keyboard, focus, spoken name, touch, zoom, languages, forced colors, and all that again at each change. A serious library shares this cost, but adds weight, updates and a dependency. Judge it with a keyboard and a screen reader, not on its demonstration.",
+   "example": "A select restyled for its look: 3 days, then defects for 2 years.",
+   "alts": [
+    "Estimating the long-term work of a custom control, or of the library that supplies it."
+   ]
+  },
+  {
+   "slug": "role-is-a-promise",
+   "level": "avance",
+   "term": "Role is a promise",
+   "definition": "A role changes what is announced, never what happens. With role=\"button\" on a div, people hear a button and press Space: nothing, if you have not written it. A wrong role is worse than none, since it announces keys and behaviors that do not exist.",
+   "example": "role=\"checkbox\" without a state or a key: announced, unusable.",
+   "alts": [
+    "Announcing a type of control obliges you to supply the behavior that goes with it."
+   ]
+  },
+  {
+   "slug": "name-role-state",
+   "level": "avance",
+   "term": "Name, role, state",
+   "definition": "For each control, three questions: what is it called, what is it, what is its present state? \"Filters, button, expanded.\" The browser answers for native elements. For the rest, the state must follow the screen: an aria-expanded that is never updated lies at each click.",
+   "example": "\"Dark mode, switch, on\" or, badly done: \"button\".",
+   "alts": [
+    "The three pieces of information that a screen reader needs to present any control."
+   ]
+  },
+  {
+   "slug": "where-the-name-comes-from",
+   "level": "avance",
+   "term": "Where the name comes from",
+   "definition": "The browser looks for the name in an order: aria-labelledby, then aria-label, then the content or the label, and finally title. The first one found replaces the others, it does not complete them. An aria-label left on a button thus hides its new text for those who listen.",
+   "example": "Text \"Send\", aria-label \"Close\": announced \"Close\".",
+   "alts": [
+    "The order in which the browser chooses the text announced for a control."
+   ]
+  },
+  {
+   "slug": "seen-word-spoken-word",
+   "level": "avance",
+   "term": "Seen word, spoken word",
+   "definition": "People who control their computer by voice say what they read: \"click Send\". If the hidden name is \"Submit the form\", nothing happens. The name must contain the visible text, preferably at the start. More context can come after it.",
+   "example": "Seen: Delete. Name: \"Delete the lamp\", not \"Remove item\".",
+   "alts": [
+    "Keeping the visible text of a button inside its announced name."
+   ]
+  },
+  {
+   "slug": "link-or-button",
+   "level": "avance",
+   "term": "Link or button",
+   "definition": "A link goes somewhere: it can be opened in a new tab, copied, and it changes the address. A button does something here. Appearance does not decide: a link can look like a button. Mixed up, they deprive people of the middle click, or announce a journey that does not take place.",
+   "example": "\"See the cart\" is a link. \"Add to the cart\" is a button.",
+   "alts": [
+    "Choosing between an element that takes you to an address and one that acts on the page."
+   ]
+  },
+  {
+   "slug": "single-tab-stop",
+   "level": "avance",
+   "term": "Single Tab stop",
+   "definition": "In a composite widget, such as tabs or a toolbar, Tab enters once, arrows move inside, Tab goes out. Only one item has tabindex=\"0\", the others have -1, and the 0 follows the arrows. Otherwise, thirty tools make thirty presses to reach the text.",
+   "example": "Native radio buttons with the same name already behave in this way.",
+   "alts": [
+    "Entering a group of controls with one key press and moving inside it with the arrows."
+   ]
+  },
+  {
+   "slug": "site-menu-is-not-a-menu",
+   "level": "avance",
+   "term": "Site menu is not a menu",
+   "definition": "role=\"menu\" designates the menu of a program: arrows, Escape, letters that jump to an entry. The navigation of a site is a list of links in a nav, sometimes opened by buttons. With the wrong role, some people no longer find the links and look for keys that you did not write.",
+   "example": "nav > ul > li > a, with a button \"Products\" that opens a list.",
+   "alts": [
+    "Why the ARIA role made for application commands does not suit the links of a website."
+   ]
+  },
+  {
+   "slug": "button-that-reveals",
+   "level": "avance",
+   "term": "Button that reveals",
+   "definition": "To show or hide a zone, a button with aria-expanded is enough, followed immediately by the zone in the HTML. The state is on the button, not on the zone. Focus stays where it is: the person decides whether to go in. If the zone does not follow, moving becomes a search.",
+   "example": "<button aria-expanded=\"false\">Filters</button>, then the zone.",
+   "alts": [
+    "The simplest way to open a zone while announcing whether it is open."
+   ]
+  },
+  {
+   "slug": "where-focus-begins",
+   "level": "avance",
+   "term": "Where focus begins",
+   "definition": "When a modal window opens, focus must go in. By default, showModal() takes the first element that can receive it, often the cross. For a long text, put it on the title with tabindex=\"-1\". For a dangerous action, on the least destructive choice.",
+   "example": "Confirm a deletion: focus on \"Cancel\", not on \"Delete\".",
+   "alts": [
+    "Choosing which element is active when a window has just opened."
+   ]
+  },
+  {
+   "slug": "focus-that-disappears",
+   "level": "avance",
+   "term": "Focus that disappears",
+   "definition": "If the active element is removed or hidden, focus falls on the page itself. A sighted mouse user sees nothing. The others no longer know where they are. Before removing, decide where to go: the next item, the title of the list, or the message that confirms.",
+   "example": "Line 4 deleted: go to line 5, or to \"4 items left\".",
+   "alts": [
+    "Planning the destination of keyboard users when the element they were on goes away."
+   ]
+  },
+  {
+   "slug": "page-change-without-loading",
+   "level": "avance",
+   "term": "Page change without loading",
+   "definition": "In an application that replaces the content without reloading, the browser no longer announces the new page. Update the document title, then move focus to the main heading, or announce it. Give back the scroll position when going back. Check that your router does it, and how.",
+   "example": "Click on \"Contact\": the screen changes, the screen reader says nothing.",
+   "alts": [
+    "Restoring by hand what the browser did on its own at each new address."
+   ]
+  },
+  {
+   "slug": "blocking-or-not",
+   "level": "avance",
+   "term": "Blocking or not",
+   "definition": "A modal window stops everything: the rest can no longer be reached until an answer is given. Keep it for a decision without which nothing can continue. A help text, a filter or a suggestion does not need to block. The more often you block, the less people read before clicking.",
+   "example": "Unsaved work: modal. News of the month: a link in the page.",
+   "alts": [
+    "Deciding whether a window deserves to interrupt everything else."
+   ]
+  },
+  {
+   "slug": "said-without-moving",
+   "level": "avance",
+   "term": "Said without moving",
+   "definition": "A result that appears elsewhere must be announced without stealing the focus. The zone with role=\"status\" must exist, empty, before the text arrives. Short sentences, not at every letter typed. Reserve role=\"alert\", which interrupts, for what cannot wait.",
+   "example": "\"12 results\", half a second after the last letter.",
+   "alts": [
+    "Informing people of a change that takes place away from the element they are using."
+   ]
+  },
+  {
+   "slug": "message-that-does-not-run-away",
+   "level": "avance",
+   "term": "Message that does not run away",
+   "definition": "A message that disappears after three seconds is missed by those who read slowly, zoom in or look elsewhere. Do not put in it the only way to undo or to understand an error. Leave it until it is closed, or make the information available at another place.",
+   "example": "\"Deleted. Undo\" for 3 s: keep a trash can as well.",
+   "alts": [
+    "Giving everyone the time to read and use a temporary notification."
+   ]
+  },
+  {
+   "slug": "two-orders-in-one-page",
+   "level": "avance",
+   "term": "Two orders in one page",
+   "definition": "Order, grid placement and reversed directions change what is seen, not the HTML. Tab and the screen reader follow the HTML. If the two orders diverge, focus jumps about. Put the elements in the order of meaning first, then place them without contradicting it.",
+   "example": "order: -1 on the third button: seen first, reached last.",
+   "alts": [
+    "Keeping the visual arrangement consistent with the sequence in the source."
+   ]
+  },
+  {
+   "slug": "hidden-from-whom",
+   "level": "avance",
+   "term": "Hidden from whom",
+   "definition": "display: none hides from everyone. A text pushed out of view remains read aloud. aria-hidden=\"true\" only removes it from screen readers: a button inside can still be reached with Tab, and becomes a silent stop. inert removes everything except the image. Choose according to the people concerned.",
+   "example": "A closed panel moved off screen: its links still receive focus.",
+   "alts": [
+    "Comparing the ways to hide, according to who sees, hears or reaches the element."
+   ]
+  },
+  {
+   "slug": "gesture-with-an-alternative",
+   "level": "avance",
+   "term": "Gesture with an alternative",
+   "definition": "Dragging, pinching or aiming at 12 pixels is impossible for some hands, and difficult on a bus. For each gesture, offer a simple click: \"Move up\", plus and minus, a field. The WCAG 2.2 ask, at level AA, for targets of 24 by 24 px, or enough space around them, with exceptions.",
+   "example": "Reorder a list: drag, or a button \"Move to position\".",
+   "alts": [
+    "Making sure that an action never depends on a precise or complex movement."
+   ]
+  },
+  {
+   "slug": "what-a-score-cannot-see",
+   "level": "avance",
+   "term": "What a score cannot see",
+   "definition": "An automatic tool finds missing names, contrasts, invalid roles. It cannot say whether a name is right, whether focus goes to a logical place, or whether the task can be finished. A perfect score means \"no defect that this tool can see\". Add the keyboard, a screen reader, then disabled people, paid for their time.",
+   "example": "alt=\"image1\" passes the check. It helps nobody.",
+   "alts": [
+    "The part of accessibility that only a human trial can judge."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "The script clicks on each of the two elements. What does n equal?",
+   "choices": [
+    "1",
+    "0",
+    "2",
+    "An error"
+   ],
+   "explain": "The browser blocks the disabled button. aria-disabled only announces the state: the div still reacts. The behavior must be written by you.",
+   "code": {
+    "lang": "html",
+    "src": "<button disabled onclick=\"n++\">\n  Pay</button>\n<div aria-disabled=\"true\"\n     onclick=\"n++\">Pay</div>\n<script>var n = 0</script>"
+   },
+   "variants": [
+    {
+     "prompt": "The script asks for the focus on the div. Which element is active afterwards?",
+     "choices": [
+      "The page: the div refuses focus",
+      "The div: role makes it active",
+      "The script, as it comes last",
+      "None: the code stops there"
+     ],
+     "explain": "role changes the announcement, not the behavior. Without tabindex, neither focus() nor the Tab key reaches this div. A button would need nothing.",
+     "code": {
+      "lang": "html",
+      "src": "<div id=\"pay\" role=\"button\">\n  Pay\n</div>\n<script>\n  pay.focus()\n</script>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What name does the browser give to this button?",
+   "choices": [
+    "Close",
+    "Send my order",
+    "Close Send my order",
+    "Button"
+   ],
+   "explain": "aria-label replaces the content, it does not complete it. The text was changed one day, not the hidden label: people hear \"Close\" and lose their order.",
+   "code": {
+    "lang": "html",
+    "src": "<button aria-label=\"Close\">\n  Send my order\n</button>"
+   },
+   "variants": [
+    {
+     "prompt": "What name does the browser give to this button?",
+     "choices": [
+      "Delete Lamp",
+      "Only Delete",
+      "Only Lamp",
+      "The text b t"
+     ],
+     "explain": "aria-labelledby assembles the texts designated, in this order, and may refer to the button itself. In a list of 20 products, each button becomes different without a word more on the screen.",
+     "code": {
+      "lang": "html",
+      "src": "<h3 id=\"t\">Lamp</h3>\n<button id=\"b\" aria-labelledby=\"b t\">\n  Delete\n</button>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What name does the browser give to this button?",
+   "choices": [
+    "x",
+    "Delete",
+    "x Delete",
+    "No name at all"
+   ],
+   "explain": "The content comes before title, which here is only a description. People hear \"x, button\". A clear text, or an aria-label, solves it.",
+   "code": {
+    "lang": "html",
+    "src": "<button title=\"Delete\">x</button>"
+   },
+   "variants": [
+    {
+     "prompt": "This icon has a text. What name does the browser give to the button?",
+     "choices": [
+      "Search",
+      "loupe.svg",
+      "Image",
+      "No name at all"
+     ],
+     "explain": "The alternative text of the image becomes the name of the button. Describe the action, \"Search\", and not the drawing, \"Magnifying glass\".",
+     "code": {
+      "lang": "html",
+      "src": "<button>\n  <img src=\"loupe.svg\" alt=\"Search\">\n</button>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Someone opens the window, then closes it. Which element is active?",
+   "choices": [
+    "The Delete button",
+    "The Cancel button",
+    "The page, and no element",
+    "The window itself"
+   ],
+   "explain": "showModal() remembers the active element, and close() gives it back. With a homemade window, you must write it yourself.",
+   "code": {
+    "lang": "html",
+    "src": "<button id=\"del\">Delete</button>\n<dialog id=\"box\">\n  <button id=\"no\">Cancel</button>\n</dialog>\n<script>\n  del.focus()\n  box.showModal()\n  box.close()\n</script>"
+   },
+   "variants": [
+    {
+     "prompt": "This time, the button is removed from the page while the window is open. Which element is active after closing?",
+     "choices": [
+      "The page, and no element",
+      "The Delete button, put back",
+      "The Cancel button, still there",
+      "The next button of the page"
+     ],
+     "explain": "The browser wants to give focus back to an element that no longer exists. After a deletion, choose the destination yourself: the next item, or the title of the list.",
+     "code": {
+      "lang": "html",
+      "src": "<button id=\"del\">Delete</button>\n<dialog id=\"box\">\n  <button id=\"no\">Cancel</button>\n</dialog>\n<script>\n  del.focus()\n  box.showModal()\n  del.remove()\n  box.close()\n</script>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The window has just opened. Which button is active?",
+   "choices": [
+    "Delete",
+    "Cancel",
+    "Neither of the two",
+    "Both, one after the other"
+   ],
+   "explain": "The first element that can receive focus is chosen. Someone who presses Enter once too often deletes 40 photos.",
+   "code": {
+    "lang": "html",
+    "src": "<dialog id=\"box\">\n  <p>Delete 40 photos?</p>\n  <button id=\"yes\">Delete</button>\n  <button id=\"no\">Cancel</button>\n</dialog>\n<script>\n  box.showModal()\n</script>"
+   },
+   "variants": [
+    {
+     "prompt": "One word has been added. Which button is active on opening?",
+     "choices": [
+      "Cancel",
+      "Delete",
+      "Neither of the two",
+      "The one clicked last"
+     ],
+     "explain": "In a dialog, autofocus chooses the starting point. Here, an Enter too many no longer costs anything. The button \"Delete\" can still come first on the screen.",
+     "code": {
+      "lang": "html",
+      "src": "<dialog id=\"box\">\n  <p>Delete 40 photos?</p>\n  <button id=\"yes\">Delete</button>\n  <button id=\"no\" autofocus>\n    Cancel</button>\n</dialog>\n<script>\n  box.showModal()\n</script>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The script tries to go to the link behind the window. Which element is active?",
+   "choices": [
+    "OK, in the window",
+    "Help, behind the window",
+    "The page, and no element",
+    "Both at the same time"
+   ],
+   "explain": "showModal() makes everything else inert: neither the mouse, nor Tab, nor a script goes there. A homemade window must reproduce this with inert on the rest.",
+   "code": {
+    "lang": "html",
+    "src": "<a id=\"link\" href=\"#\">Help</a>\n<dialog id=\"box\">\n  <button id=\"ok\">OK</button>\n</dialog>\n<script>\n  box.showModal()\n  link.focus()\n</script>"
+   },
+   "variants": [
+    {
+     "prompt": "show() replaces showModal(). Which element is active at the end?",
+     "choices": [
+      "Help, outside the window",
+      "OK, inside the window",
+      "The page, and no element",
+      "Neither: show() is an error"
+     ],
+     "explain": "show() opens without blocking: the page remains usable. It suits a panel that accompanies the work, not a decision that must be made first.",
+     "code": {
+      "lang": "html",
+      "src": "<a id=\"help\" href=\"#\">Help</a>\n<dialog id=\"box\">\n  <button id=\"ok\">OK</button>\n</dialog>\n<script>\n  box.show()\n  help.focus()\n</script>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The menu is closed. The script asks for the focus on its link. Which element is active?",
+   "choices": [
+    "The link, although it is out of view",
+    "The page: the link cannot be reached",
+    "The menu, which opens by itself",
+    "None: the script stops on an error"
+   ],
+   "explain": "Moving off screen hides from the eyes only. With Tab, people cross an invisible menu, link by link. Closed, it needs display: none or inert.",
+   "code": {
+    "lang": "html",
+    "src": "<style>\n  .menu { position: absolute;\n          left: -999px }\n</style>\n<div class=\"menu\">\n  <a id=\"cart\" href=\"#\">Cart</a>\n</div>\n<script>\n  cart.focus()\n</script>"
+   },
+   "variants": [
+    {
+     "prompt": "Same question, with another way of hiding. Which element is active?",
+     "choices": [
+      "The button, still reachable",
+      "The page: the button is hidden",
+      "The div which contains it",
+      "None: aria-hidden blocks scripts"
+     ],
+     "explain": "aria-hidden removes it from what is announced, not from the keyboard. A blind person arrives on something that says nothing. Never put it around an element that can be used.",
+     "code": {
+      "lang": "html",
+      "src": "<div aria-hidden=\"true\">\n  <button id=\"buy\">Buy</button>\n</div>\n<script>\n  buy.focus()\n</script>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which button is on the left, and which one does Tab reach first?",
+   "choices": [
+    "Pay on the left, Back first",
+    "Back on the left, Back first",
+    "Pay on the left, Pay first",
+    "Back on the left, Pay first"
+   ],
+   "explain": "order moves the picture, not the HTML. Tab follows the source here: focus begins on the right, then goes back to the left. Put Pay first in the HTML, if that is the intention.",
+   "code": {
+    "lang": "html",
+    "src": "<style>\n  .row { display: flex }\n  #pay { order: -1 }\n</style>\n<div class=\"row\">\n  <button id=\"back\">Back</button>\n  <button id=\"pay\">Pay</button>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "A grid shows the news in three columns. With Tab, focus jumps from the top left to the bottom right, then to the middle. Where do you look first?",
+     "choices": [
+      "The order of the news in the HTML",
+      "The number of columns of the grid",
+      "The size of the text of each link",
+      "The color of the focus indicator"
+     ],
+     "explain": "Tab follows the source, and the grid has been filled in another order. A positive tabindex would hide the problem and create others on the rest of the page."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The line that has focus is deleted. Which element is active?",
+   "choices": [
+    "The page, and no element",
+    "Button B, which takes its place",
+    "The list which contained it",
+    "Button A, kept in memory"
+   ],
+   "explain": "Focus does not slide to the neighbor. Some browsers keep an idea of the place for the next Tab, but nothing is announced. Move the focus yourself.",
+   "code": {
+    "lang": "html",
+    "src": "<ul id=\"list\">\n  <li><button id=\"a\">A</button></li>\n  <li><button id=\"b\">B</button></li>\n</ul>\n<script>\n  a.focus()\n  a.parentElement.remove()\n</script>"
+   },
+   "variants": [
+    {
+     "prompt": "The team wants to go to the title after a deletion. Which element is active?",
+     "choices": [
+      "The page: a title refuses focus",
+      "The title, as the script requires",
+      "The next link after this title",
+      "The title, but without an outline"
+     ],
+     "explain": "A title is not reachable by default. With tabindex=\"-1\", focus() works, and Tab still does not stop there: this is what is needed for a destination.",
+     "code": {
+      "lang": "html",
+      "src": "<h2 id=\"cart\">My cart</h2>\n<script>\n  cart.focus()\n</script>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A site puts role=\"menu\" on its main navigation, made of links. What do you do?",
+   "choices": [
+    "Remove the role, and keep nav and links",
+    "Add the arrows, for the sake of the role",
+    "Add role=\"menuitem\" to complete the menu",
+    "Keep it: more roles, more accessibility"
+   ],
+   "explain": "It is the role of the menus of programs. A list of links in a nav is understood by everyone, with Tab. Adding the arrows would surprise all those who expect links.",
+   "variants": [
+    {
+     "prompt": "A button \"Products\" opens a list of links under it. What is the minimum for someone who cannot see the screen?",
+     "choices": [
+      "aria-expanded on the button, up to date",
+      "role=\"menu\" on the list, and the arrows",
+      "aria-label=\"Menu open\" on the list itself",
+      "A sound at each opening of the list"
+     ],
+     "explain": "The button says whether the list is open, and the links come just after in the HTML. Closed, the list must be really hidden, otherwise its links remain reachable."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a table, a click on the name opens the page of the customer. The developer used a button with a script that changes the address. What is lost?",
+   "choices": [
+    "Opening several customers in new tabs",
+    "The possibility of using the keyboard",
+    "The visible name of each customer",
+    "The reading of the table by columns"
+   ],
+   "explain": "A button works with the keyboard, but has no address: neither middle click, nor copy, nor preview. It is a journey, so a link.",
+   "variants": [
+    {
+     "prompt": "A link <a href=\"#\"> \"Remove from the cart\" runs a script. What is the best correction?",
+     "choices": [
+      "Use a button, with the same appearance",
+      "Add role=\"button\", and leave the rest",
+      "Remove href, and leave the script alone",
+      "Add target=\"_blank\" so as not to move"
+     ],
+     "explain": "The action changes the page here: it is a button, with Enter and Space provided. role=\"button\" would promise Space, which a link does not handle. Without href, it can no longer be reached."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A toolbar has 24 buttons above a text. How do you organize the keyboard?",
+   "choices": [
+    "Tab enters once, then arrows inside",
+    "Tab goes through the 24, one at a time",
+    "No Tab: only shortcuts with letters",
+    "Tab goes first to the text, then stops"
+   ],
+   "explain": "One stop, then arrows: the text is one press away. Announce the group with role=\"toolbar\" and a name, and remember the last tool used.",
+   "variants": [
+    {
+     "prompt": "In a group of tabs, all have tabindex=\"0\", and the arrows do nothing. What would a person used to screen readers expect?",
+     "choices": [
+      "Arrows to change, Tab to go out",
+      "Tab to change, arrows to go out",
+      "A click only, as with a mouse",
+      "A number typed for each of the tabs"
+     ],
+     "explain": "role=\"tab\" announces this habit. The selected tab has 0, the others -1. If you do not write the arrows, simple buttons or links are more honest."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A search updates the results without reloading. What is announced to someone who listens?",
+   "choices": [
+    "Nothing, unless you provide for it",
+    "The number of results, by default",
+    "The first result, after one second",
+    "Each result, from the first to the last"
+   ],
+   "explain": "The change is elsewhere in the page. A zone role=\"status\", already present, receives \"12 results\". Not at each letter: wait for a pause.",
+   "variants": [
+    {
+     "prompt": "The zone role=\"status\" is created at the same time as its text, by the same script. What is the risk?",
+     "choices": [
+      "That the message is not announced",
+      "That it is announced two or three times",
+      "That focus goes into the message",
+      "That the page reloads completely"
+     ],
+     "explain": "Many screen readers watch the changes in zones that they already know. Put the empty zone in the page from the start, then change only its text."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An application replaces its content without reloading. After a click on \"Contact\", what do you do for the title and the focus?",
+   "choices": [
+    "Change title, then focus on the h1",
+    "Change nothing: the address has changed",
+    "Put focus on the first link of the menu",
+    "Announce the whole content of the page"
+   ],
+   "explain": "A real loading announces the title and starts again from the top. Here, both are up to you or to your router. The h1 needs tabindex=\"-1\".",
+   "variants": [
+    {
+     "prompt": "In this same application, what does a person expect when they press \"Back\"?",
+     "choices": [
+      "The list, at the place they had left it",
+      "The home page, from its very beginning",
+      "The same page, without any difference",
+      "A question, before leaving the page"
+     ],
+     "explain": "Address, content, scroll position and, if possible, focus. Someone who goes through 80 products with the keyboard should not begin again at each return."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which message deserves a window that blocks everything?",
+   "choices": [
+    "\"Leave without saving your changes?\"",
+    "\"Discover our new collection of lamps\"",
+    "\"Your message has indeed been sent\"",
+    "\"This site is better on a big screen\""
+   ],
+   "explain": "Without an answer, work would be lost, and the decision belongs to the person. The three others inform: they can wait in the page.",
+   "variants": [
+    {
+     "prompt": "A filter panel opens on the right, and the results change live beside it. Modal or not?",
+     "choices": [
+      "Not modal: both are used together",
+      "Modal: a panel always blocks the rest",
+      "Modal, but only for keyboard users",
+      "Not modal, and without any button to close"
+     ],
+     "explain": "The value of the panel is to see the results change. Blocking would remove this benefit. On a small screen where it covers everything, the choice can be different."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A notification says \"Message deleted. Undo\", for 4 seconds. For which person is it a problem?",
+   "choices": [
+    "For anyone who reads or acts slowly",
+    "Only for a person who is blind",
+    "Only for a visitor without a mouse",
+    "For nobody: 4 seconds are enough"
+   ],
+   "explain": "Zoom, attention elsewhere, tremor, translation: 4 seconds go by quickly. Leave the message, and keep the deleted item in a trash can.",
+   "variants": [
+    {
+     "prompt": "Where do you put the only explanation of a payment that was refused?",
+     "choices": [
+      "In the page, near the payment button",
+      "In a notification of about 5 seconds",
+      "In the title of the tab, between dashes",
+      "In an email, sent on the following day"
+     ],
+     "explain": "It must remain visible for as long as the problem exists, and be read again after a call to the bank. The notification can add to it, not replace it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On a button, you read \"Search\". Its aria-label says \"Launch the query\". A person controls their computer by voice. What happens?",
+   "choices": [
+    "\"Click Search\" probably does nothing",
+    "The two sentences work in the same way",
+    "The computer reads the hidden name aloud",
+    "The button is announced as a text field"
+   ],
+   "explain": "The software compares what is said with the name. The visible word must be found in it. The simplest: remove aria-label, the text is already good.",
+   "variants": [
+    {
+     "prompt": "20 products each have a button \"Add\". How do you distinguish them for someone who listens, without breaking voice control?",
+     "choices": [
+      "\"Add\" stays first, then the product",
+      "\"Product 1\" to \"Product 20\", as names",
+      "The price in place of the word \"Add\"",
+      "A different color for each button"
+     ],
+     "explain": "\"Add the oak lamp\" contains the visible word, and is understood out of context. With \"Product 1\", saying \"click Add\" would no longer find anything."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An automatic tool gives 100 out of 100 to your page. What can you say?",
+   "choices": [
+    "It found nothing of what it can test",
+    "The page can be used by everybody",
+    "The page respects all the WCAG rules",
+    "A keyboard trial is no longer necessary"
+   ],
+   "explain": "It does not know whether names are right, nor whether the order can be completed. The score is the starting line of human checks.",
+   "variants": [
+    {
+     "prompt": "Which defect will an automatic tool probably miss?",
+     "choices": [
+      "A photo of a lamp with alt=\"photo 12\"",
+      "A field with neither a label nor a name",
+      "A light gray text on a white background",
+      "A role which does not exist in ARIA"
+     ],
+     "explain": "The attribute is present, so the rule is respected. Judging whether it helps requires looking at the photo. The three others can be calculated or compared with a list."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A list can be sorted by dragging the lines. What do you add for those who cannot drag?",
+   "choices": [
+    "\"Move up\" and \"Move down\" buttons",
+    "A longer explanation of the gesture",
+    "A larger handle on the left of the line",
+    "A video which shows how it is done"
+   ],
+   "explain": "A click replaces the gesture, with a mouse, a keyboard or a voice. A larger handle helps, but the drag is still required.",
+   "variants": [
+    {
+     "prompt": "Icons of 16 × 16 px are stuck to one another. Which solution keeps the same drawing?",
+     "choices": [
+      "Add padding: a zone of 24 px or more",
+      "Enlarge the page for all of the visitors",
+      "Put the icons in a darker shade of gray",
+      "Add a tooltip to each one of the icons"
+     ],
+     "explain": "The drawing remains at 16, the zone that reacts grows. 24 is the AA minimum of the WCAG 2.2, with exceptions: for frequent actions with a thumb, aim for more."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A designer wants a select with their own colors and a small arrow. What do you try first?",
+   "choices": [
+    "The native select, styled as far as it goes",
+    "A list of divs, with a complete script",
+    "A library of 80 components, for this one",
+    "A text field where the choice is typed"
+   ],
+   "explain": "Border, background, text and arrow can often be changed on the closed field. The rest is a detail that few visitors notice, compared with a list that no longer works on a phone.",
+   "variants": [
+    {
+     "prompt": "You must choose a library of components. Which trial says the most?",
+     "choices": [
+      "Its menu, used without a mouse",
+      "The number of stars it has received",
+      "The beauty of its demonstration page",
+      "The number of components it offers"
+     ],
+     "explain": "Then the same with a screen reader, zoomed to 200%, and its list of open defects. Stars measure popularity, sometimes on a version that is old."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An audit finds 3 defects. Which one do you correct first?",
+   "choices": [
+    "The \"Pay\" button cannot be reached by Tab",
+    "A decorative image has an alternative text",
+    "The contrast of the footer is a little weak",
+    "A page of 2019 has two main headings"
+   ],
+   "explain": "It prevents people from finishing. The others annoy or slow down. Rank by task blocked, number of people and frequency, not by the order of the report.",
+   "variants": [
+    {
+     "prompt": "The same defect appears on 340 pages: the cross of a window has no name. How many corrections do you foresee?",
+     "choices": [
+      "Probably one, in the shared component",
+      "340, as each page must be corrected",
+      "None: a cross is understood by everyone",
+      "170: one page out of two is sufficient"
+     ],
+     "explain": "Look for the common source before counting. This makes it a good candidate to begin with: one line, 340 pages. Then check a few pages of different types."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The menu that only likes mice",
+   "scenario": "The account menu is a homemade component. A customer writes: \"With the keyboard, I cannot log out.\"",
+   "steps": [
+    {
+     "prompt": "Where does this person get stuck?",
+     "choices": [
+      "On \"My account\", which Tab does not reach",
+      "On \"Orders\", which hides the other link",
+      "On \"Log out\", which is not a real link",
+      "On the page, because hidden blocks Tab"
+     ],
+     "feedback": "A div is not part of the Tab sequence. The links are correct, but nobody can open the list without a mouse."
+    },
+    {
+     "prompt": "What is the smallest complete correction?",
+     "choices": [
+      "A real button, with aria-expanded",
+      "tabindex=\"0\" on the div, and that is all",
+      "role=\"button\" on the div, and that is all",
+      "The list always open, for everybody"
+     ],
+     "feedback": "The button brings focus, Enter and Space. aria-expanded says whether the list is open. With tabindex alone, one can arrive on the div, but the keys do nothing."
+    },
+    {
+     "prompt": "Should Escape close the list?",
+     "choices": [
+      "Yes, and focus goes back to the button",
+      "Yes, and focus goes to the top of the page",
+      "No, Escape is reserved for the browser",
+      "No, except if the person asks for it"
+     ],
+     "feedback": "It is a habit shared by many people. Going back to the button avoids losing the place. The popover attribute provides a large part of this."
+    }
+   ],
+   "explain": "One wrong element at the start, and three behaviors to rebuild.",
+   "code": {
+    "lang": "html",
+    "src": "<div class=\"btn\" onclick=\"toggle()\">\n  My account\n</div>\n<div class=\"list\" hidden>\n  <a href=\"/orders\">Orders</a>\n  <a href=\"/logout\">Log out</a>\n</div>"
+   },
+   "variants": [
+    {
+     "scenario": "A developer has \"improved\" the navigation with ARIA. Since then, blind users have been complaining: they no longer find the links.",
+     "steps": [
+      {
+       "prompt": "What do these roles announce?",
+       "choices": [
+        "Commands of a program, with arrows",
+        "A list of links, with its length",
+        "A main menu, as on any website",
+        "Nothing: ul and li remain in charge"
+       ],
+       "feedback": "The role replaces the meaning of the list. People look for arrows that have not been written, and the links may no longer be presented as links."
+      },
+      {
+       "prompt": "Which version do you publish?",
+       "choices": [
+        "<nav aria-label=\"Main\">, list and links",
+        "role=\"menu\", with all the arrows written",
+        "role=\"navigation\" added on each link",
+        "The same, with an explanation at the top"
+       ],
+       "feedback": "Less code, and what people expect of a site. nav already has the role navigation: writing it again on the links would be wrong."
+      },
+      {
+       "prompt": "How do you prevent it from coming back?",
+       "choices": [
+        "A role added must come with its keyboard",
+        "ARIA is forbidden in the whole project",
+        "Each page is read again by the director",
+        "The automatic score must reach 100"
+       ],
+       "feedback": "ARIA is sometimes essential, for tabs for example. The rule concerns the promise: who adds a role shows the behavior in the trial. A score would not have seen anything here."
+      }
+     ],
+     "explain": "The best correction was a deletion.",
+     "code": {
+      "lang": "html",
+      "src": "<ul role=\"menu\">\n  <li role=\"menuitem\">\n    <a href=\"/shoes\">Shoes</a></li>\n  <li role=\"menuitem\">\n    <a href=\"/bags\">Bags</a></li>\n</ul>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The line that takes you with it",
+   "scenario": "In a cart, each item has a button \"Remove\". Users of screen readers say: \"After removing, I have to start again from the top.\"",
+   "steps": [
+    {
+     "prompt": "Where is the focus after the removal?",
+     "choices": [
+      "On the page itself, so nowhere useful",
+      "On the next button, that of the table",
+      "On the title, as it has an identifier",
+      "On the lamp, which is only hidden"
+     ],
+     "feedback": "The active element no longer exists. The browser does not choose a neighbor for you."
+    },
+    {
+     "prompt": "Where do you send it?",
+     "choices": [
+      "To the next \"Remove\", or to the title if empty",
+      "To the search field, at the top of the site",
+      "To the button \"Pay\", since it is the aim",
+      "To the first link in the footer of the page"
+     ],
+     "feedback": "People often remove several items in a row. If the list becomes empty, the title, with tabindex=\"-1\", tells where they are. Never to \"Pay\": one Enter too many."
+    },
+    {
+     "prompt": "And how do you say that it has worked?",
+     "choices": [
+      "A status zone: \"Lamp removed, 1 item\"",
+      "A window that must be closed with OK",
+      "A sound, the same for all of the actions",
+      "Nothing: the focus has already moved"
+     ],
+     "feedback": "Name and remaining number, without interrupting. A window at each removal would double the number of actions."
+    }
+   ],
+   "explain": "Removing something from the screen also means deciding where its reader goes.",
+   "code": {
+    "lang": "html",
+    "src": "<h2 id=\"t\">Cart</h2>\n<ul>\n  <li>Lamp <button id=\"r1\">\n    Remove</button></li>\n  <li>Table <button id=\"r2\">\n    Remove</button></li>\n</ul>\n<script>\n  r1.focus()\n  r1.parentElement.remove()\n</script>"
+   },
+   "variants": [
+    {
+     "scenario": "A shop has its own window for the size guide. With Tab, one leaves the window and walks among the products, behind the gray veil.",
+     "steps": [
+      {
+       "prompt": "The window is open. Why can \"Add\" still be reached?",
+       "choices": [
+        "Nothing has made the rest of the page inert",
+        "The veil is too transparent to block it",
+        "role=\"dialog\" only works on a computer",
+        "The button \"Close\" does not have a role"
+       ],
+       "feedback": "A veil stops the eyes and the mouse. role=\"dialog\" announces, without doing anything. The keyboard goes everywhere."
+      },
+      {
+       "prompt": "What do you replace it with?",
+       "choices": [
+        "<dialog>, opened with showModal()",
+        "A higher z-index for the window",
+        "tabindex=\"-1\" on the 60 products",
+        "A script that blocks the Tab key"
+       ],
+       "feedback": "Inert rest, Escape, focus returned: everything is provided. Blocking Tab would trap people. The 60 tabindex would have to be put back one by one."
+      },
+      {
+       "prompt": "Does this guide need to block the page?",
+       "choices": [
+        "Perhaps not: a page or a zone could do",
+        "Yes: a guide must be read to the end",
+        "Yes, otherwise nobody will ever see it",
+        "No, provided that it opens on its own"
+       ],
+       "feedback": "Someone may want to look at the product and the guide at the same time. A zone that opens under the size, or a link, are simpler. The question is worth asking before the code."
+      }
+     ],
+     "explain": "First ask whether to block, then let the browser do it.",
+     "code": {
+      "lang": "html",
+      "src": "<main>\n  <button id=\"add\">Add</button>\n</main>\n<div class=\"veil\"></div>\n<div class=\"win\" role=\"dialog\">\n  <button id=\"x\">Close</button>\n</div>\n<script>\n  add.focus()\n</script>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One hundred out of one hundred",
+   "scenario": "A public service shows its score: 100 out of 100 for accessibility on an automatic tool. The next day, a blind person writes that they cannot book an appointment.\n\nThe calendar is an image of a grid of clickable divs. Each has aria-label=\"day\".",
+   "steps": [
+    {
+     "prompt": "Are the score and the message in contradiction?",
+     "choices": [
+      "No: the tool does not try to book",
+      "Yes: one of the two must be wrong",
+      "No: the score was from another day",
+      "Yes: 100 means usable by everybody"
+     ],
+     "feedback": "The labels exist, so the rule is satisfied. That they all say \"day\" is a question of meaning, which the tool does not judge."
+    },
+    {
+     "prompt": "What is the first check that you do yourself?",
+     "choices": [
+      "Book, without a mouse, from start to end",
+      "Run the same tool again, on the same page",
+      "Count the ARIA attributes of the calendar",
+      "Ask three colleagues to look at the page"
+     ],
+     "feedback": "Ten minutes are enough to find the blocking point. Then a screen reader, and a call to the person, if they agree: they know their obstacle better than you."
+    },
+    {
+     "prompt": "What do you offer to this person today?",
+     "choices": [
+      "An appointment now, by another means",
+      "A link to the score, as an explanation",
+      "A date for the next version of the site",
+      "Advice to come with a sighted person"
+     ],
+     "feedback": "The correction will take days, their need does not wait. Another means is a relief, not a solution: the calendar must still be repaired."
+    }
+   ],
+   "explain": "A score measures the code. The task measures the service.",
+   "variants": [
+    {
+     "scenario": "An audit lists 240 defects. The team has two weeks. Extract:\n\n- 118: the same icon button without a name, on all the pages\n- 60: images of articles with a vague text\n- 41: contrast a little weak in the footer\n- 1: impossible to choose a delivery with the keyboard\n- 20: various",
+     "steps": [
+      {
+       "prompt": "Which one do you treat first?",
+       "choices": [
+        "The delivery: it stops an order",
+        "The 118: this is the largest number",
+        "The 41: contrast is easily seen",
+        "The 20: they are not yet explained"
+       ],
+       "feedback": "A single line in the report, but all those who use a keyboard are blocked. Counting defects does not measure their effect."
+      },
+      {
+       "prompt": "And next?",
+       "choices": [
+        "The 118: probably one single correction",
+        "The 60: each one demands a real text",
+        "The 41: a new color for all the site",
+        "The 240, again, with a second audit"
+       ],
+       "feedback": "One shared component corrects half of the list. The 60 texts demand people who know the articles: plan them, and give a rule for the new ones."
+      },
+      {
+       "prompt": "The director asks: \"At the end, will we be compliant?\" What do you answer?",
+       "choices": [
+        "Not on this basis alone: a new check is needed",
+        "Yes, since the 240 defects will be corrected",
+        "No, and there is no point in trying to be",
+        "Yes, if the automatic score reaches 100"
+       ],
+       "feedback": "An audit looks at a sample of pages, and corrections can create defects. What you can promise: the order can be made with a keyboard, tested on such a date. The legal conclusion belongs to a specialist."
+      }
+     ],
+     "explain": "Sort by what people can no longer do."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The search that says nothing",
+   "scenario": "The search of a library filters live. It works well with a mouse. A blind reader types \"sea\", hears nothing, and thinks that it is broken.",
+   "steps": [
+    {
+     "prompt": "A status is indeed written. What is fragile here?",
+     "choices": [
+      "The zone arrives at the same time as its text",
+      "The word status is not written in capitals",
+      "The number of results is not in bold type",
+      "The search does not wait for the Enter key"
+     ],
+     "feedback": "It is created again at each letter. Screen readers mostly announce changes in a zone already present: place it empty in the page."
+    },
+    {
+     "prompt": "Someone types \"lighthouse\". How often do you announce?",
+     "choices": [
+      "Once, a short moment after the last letter",
+      "At each letter, so 10 times for this word",
+      "Never, since the person will find the list",
+      "Every second, until the page is closed"
+     ],
+     "feedback": "10 announcements would cover the voice that repeats the letters. Half a second of pause is a starting value, to be adjusted in a real trial."
+    },
+    {
+     "prompt": "Should focus go to the first result?",
+     "choices": [
+      "No: the person may still be typing",
+      "Yes: this is the aim of the search",
+      "Yes, but only if there is one result",
+      "No, unless the results are numerous"
+     ],
+     "feedback": "Moving the focus in the middle of a word would send the letters elsewhere. The message is enough: the person goes to the list when they want."
+    }
+   ],
+   "explain": "Say it, briefly, at the right moment, without taking anyone by the hand.",
+   "code": {
+    "lang": "html",
+    "src": "<input id=\"q\">\n<div id=\"results\"></div>\n<script>\n  q.oninput = () => {\n    results.innerHTML =\n      \"<p role=status>12 results</p>\"\n  }\n</script>"
+   },
+   "variants": [
+    {
+     "scenario": "In an email service, deleting shows a message for 3 seconds. Support receives requests: \"I deleted by mistake and could not undo.\"",
+     "steps": [
+      {
+       "prompt": "With a keyboard, \"Undo\" is 14 presses of Tab away. What do you conclude?",
+       "choices": [
+        "It is out of reach in 3 seconds",
+        "It is reachable, by typing quickly",
+        "It is reachable, after the 3 seconds",
+        "It is only useful with a mouse"
+       ],
+       "feedback": "Nearly 5 presses per second, knowing where to go. The button exists, but not for them."
+      },
+      {
+       "prompt": "What is the most solid solution?",
+       "choices": [
+        "A trash can, kept for several days",
+        "A message of 6 seconds rather than 3",
+        "Focus moved to \"Undo\" at each deletion",
+        "A confirmation before each deletion"
+       ],
+       "feedback": "It no longer depends on time, for anyone. 6 seconds would only move the limit. Moving the focus would disturb those who delete 30 messages in a row."
+      },
+      {
+       "prompt": "Do you still keep the message?",
+       "choices": [
+        "Yes: it informs, and saves time for some",
+        "No: a message that leaves is forbidden",
+        "Yes, but only on the version for phones",
+        "No: the trash can makes it misleading"
+       ],
+       "feedback": "It confirms and offers a shortcut. The essential is elsewhere. Ctrl + Z can be added, for those who know it."
+      }
+     ],
+     "explain": "A shortcut can be brief. The only way out cannot.",
+     "code": {
+      "lang": "html",
+      "src": "<div id=\"toast\" role=\"status\"></div>\n<script>\n  function deleted() {\n    toast.innerHTML =\n      \"Deleted <button>Undo</button>\"\n    setTimeout(() =>\n      toast.innerHTML = \"\", 3000)\n  }\n</script>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Build, borrow or do without",
+   "scenario": "A travel site wants a calendar to choose two dates, with the price of each day.\n\n- Two native date fields: 1 day, no prices displayed\n- Library A: 45 KB, arrows on the keyboard, last version 2 months ago\n- Library B: 12 KB, very pretty, no keyboard, last version 3 years ago\n- Homemade: estimated at 3 weeks",
+   "steps": [
+    {
+     "prompt": "Which one do you exclude at once?",
+     "choices": [
+      "B: without a keyboard, it blocks people",
+      "A: 45 KB are too heavy for a calendar",
+      "The fields: they do not have any style",
+      "Homemade: 3 weeks is a short estimate"
+     ],
+     "feedback": "Repairing a dependency abandoned for 3 years would mean maintaining it yourselves. Its 12 KB are cheap for a good reason."
+    },
+    {
+     "prompt": "The prices per day are really useful to the customers. What do you try first?",
+     "choices": [
+      "A, on your pages, with keyboard and voice",
+      "Homemade, to be free of any dependency",
+      "The native fields, and prices in an email",
+      "A and B together, according to the visitor"
+     ],
+     "feedback": "A trial of one day on your real case: languages, zoom, phone, prices. A documentation that says \"accessible\" is a promise to be checked."
+    },
+    {
+     "prompt": "Do you keep the two native fields somewhere?",
+     "choices": [
+      "Yes: typing a date can suit people better",
+      "No: two ways would confuse the visitors",
+      "Yes, but hidden from the other visitors",
+      "No: they are not usable with a keyboard"
+     ],
+     "feedback": "Someone who knows their dates types them in five seconds. It is also what remains if the script of the calendar does not load."
+    }
+   ],
+   "explain": "The need decides on the tool, then the tool must prove that it holds.",
+   "variants": [
+    {
+     "scenario": "A bank asks for the date of birth. The team has put its beautiful homemade calendar. It opens on the present month.\n\nA customer was born in March 1958. The button \"Previous month\" is the only way to go back.",
+     "steps": [
+      {
+       "prompt": "We are in December 2026. How many clicks to reach March 1958?",
+       "choices": [
+        "825",
+        "68",
+        "273",
+        "1,650"
+       ],
+       "feedback": "68 years and 9 months: 68 × 12 + 9. The calendar is accessible with a keyboard, and yet unusable here."
+      },
+      {
+       "prompt": "Which control do you choose?",
+       "choices": [
+        "Three fields: day, month and year",
+        "The same calendar, opened in 1958",
+        "A list of all the possible dates",
+        "A slider, from 1900 to the present"
+       ],
+       "feedback": "A date that is known by heart is typed. Three fields with a legend, \"Date of birth\", avoid the doubt between the American and European orders. A calendar helps to choose, not to copy."
+      },
+      {
+       "prompt": "What do you check about this new version?",
+       "choices": [
+        "That \"3\" and \"03\" are both accepted",
+        "That the 3 fields have the same width",
+        "That the calendar is still beside them",
+        "That focus jumps on its own at 2 digits"
+       ],
+       "feedback": "People write in both ways. The automatic jump surprises those who correct a figure or who listen: many prefer to go forward themselves."
+      }
+     ],
+     "explain": "Accessible technically does not mean suitable for the task."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Moving a card",
+   "scenario": "A project tool moves cards from one column to another by dragging. An employee with tremor asks for another way.",
+   "steps": [
+    {
+     "prompt": "What do you add on each card?",
+     "choices": [
+      "A button \"Move\", with the list of columns",
+      "A longer time before the card is dropped",
+      "A sentence which explains how to drag it",
+      "A card twice as large, easier to catch"
+     ],
+     "feedback": "Two clicks, without precision. The same button serves the keyboard, the voice and the phone. The three others keep the gesture compulsory."
+    },
+    {
+     "prompt": "The card has gone to \"Done\". Where does the focus go?",
+     "choices": [
+      "It follows the card, or stays in the column",
+      "To the top of the page, to start afresh",
+      "Nowhere: the card has changed column",
+      "To the first card of the column \"Done\""
+     ],
+     "feedback": "Both are defensible: following suits those who continue with this card, staying suits those who sort. Choose one, keep to it, and announce \"Moved to Done\"."
+    },
+    {
+     "prompt": "A colleague: \"It is a lot of work for a single person.\" What do you answer?",
+     "choices": [
+      "Others drag badly too: phone, touchpad",
+      "It is true, let us wait for a second one",
+      "The law is the only reason for doing it",
+      "It is free, so there is no discussion"
+     ],
+     "feedback": "It also serves long lists, where dragging across three screens is painful. And a single person who cannot work is already sufficient reason. The cost is real: say it, and share it."
+    }
+   ],
+   "explain": "An alternative to a gesture is often the way that everyone ends up using.",
+   "code": {
+    "lang": "html",
+    "src": "<li draggable=\"true\">\n  Write the contract\n</li>"
+   },
+   "variants": [
+    {
+     "scenario": "In a table, three icons per line: edit, copy, delete. On phones, there are many wrong deletions.",
+     "steps": [
+      {
+       "prompt": "How far apart are the centers of two neighboring icons?",
+       "choices": [
+        "16 px",
+        "8 px",
+        "24 px",
+        "32 px"
+       ],
+       "feedback": "They touch each other. A fingertip covers more than two icons at once."
+      },
+      {
+       "prompt": "What do you do first for the wrong deletions?",
+       "choices": [
+        "Larger zones, and delete set apart",
+        "A confirmation, on all of the 3 icons",
+        "Icons in red, to be more careful",
+        "A message which asks to aim better"
+       ],
+       "feedback": "Padding enlarges without changing the drawing. Moving \"delete\" away or into a menu protects from the serious mistake. A confirmation on everything ends up accepted without reading."
+      },
+      {
+       "prompt": "And for the mistakes that remain?",
+       "choices": [
+        "A way to undo, during several days",
+        "A form to ask support for the data",
+        "A second password before deleting",
+        "Nothing: the zones are now larger"
+       ],
+       "feedback": "There will always be mistakes. Being able to go back is better than questions in advance, and helps everyone, whatever their hands."
+      }
+     ],
+     "explain": "Fewer mistakes, then mistakes that cost less.",
+     "code": {
+      "lang": "html",
+      "src": "<style>\n  .row { display: flex }\n  .i { width: 16px; height: 16px;\n       padding: 0; border: 0 }\n</style>\n<div class=\"row\">\n  <button class=\"i a\">E</button>\n  <button class=\"i b\">C</button>\n  <button class=\"i c\">D</button>\n</div>"
+     }
+    }
+   ]
+  }
+ ]
+}
