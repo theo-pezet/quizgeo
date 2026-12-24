@@ -2942,12 +2942,16 @@ button.sheetref:focus-visible {
 /* Lot 3 — ATLAS HTML/CSS workspace and JS experimental workspace */
 .ws.atlas-ws {
   grid-template-columns: 300px minmax(0, 1fr);
-  grid-template-rows: auto auto minmax(0, 1fr);
-  grid-template-areas: "head head" "banner banner" "brief main";
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "head head" "brief main" "banner banner";
   align-items: start;
 }
 .ws.atlas-ws .ws-head { grid-area: head; }
-.ws.atlas-ws .exp-banner { grid-area: banner; }
+.ws.atlas-ws .exp-banner { grid-area: banner; margin: 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink-2); font-weight: 400; font-size: var(--text-xs); }
+.ws.atlas-ws .atlas-brief ol { margin: 0; padding-left: 1.3em; }
+.ws.atlas-ws .atlas-brief li + li { margin-top: 6px; }
+.ws.atlas-ws .atlas-brief .panel p { margin: 8px 0; }
+.ws.atlas-ws .atlas-brief pre { margin: 0; padding: 10px 12px; }
 .ws.atlas-ws .ws-brief.atlas-brief {
   grid-area: brief;
   display: grid;
@@ -2968,7 +2972,6 @@ button.sheetref:focus-visible {
 }
 .ws.atlas-ws .atlas-work { margin-top: 0; }
 .ws.atlas-ws .atlas-brief .panel { padding: 12px; }
-.ws.atlas-ws .atlas-brief #atlasConceptPanel { order: 2; }
 .ws.atlas-ws .atlas-maincol .panel { box-shadow: none; }
 .ws.atlas-ws .ws-result-band { min-width: 0; }
 .ws.atlas-ws .ws-result-band ul { margin: 6px 0 0; }
@@ -3002,7 +3005,7 @@ button.sheetref:focus-visible {
   .ws.atlas-ws {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
-    grid-template-areas: "head" "banner" "brief" "main";
+    grid-template-areas: "head" "brief" "main" "banner";
   }
   .ws.atlas-ws .ws-brief.atlas-brief {
     display: grid !important;

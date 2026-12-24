@@ -268,3 +268,21 @@ def test_today_learn_and_search_know_modules_3_and_4(jspage):
     p.locator("#globalSearchResults .search-result", has_text="Harbor & Pine checkout").first.click()
     p.wait_for_selector("[data-forms-item='atlas.forms-checkout']")
     assert p.errors == []
+
+
+def test_first_html_exercise_teaches_before_it_asks(jspage):  # noqa: F811
+    p = jspage
+    open_atlas(p)
+    act(p, "atlas-open-atlas.html-document")
+    p.wait_for_selector("#atlasHtml")
+    lesson = p.inner_text("#atlasConceptPanel")
+    assert "opening tag" in lesson and "Bibliothèque du port" in lesson
+    assert "Module 0 · Activity 1 of 6".lower() in p.inner_text(".ws-head").lower()
+    act(p, "atlas-check")
+    first = p.locator("#atlasChecks li").first
+    first.wait_for()
+    assert "fail" in first.get_attribute("class"), "what is left to repair comes first"
+    for width in (390, 320):
+        p.set_viewport_size({"width": width, "height": 844})
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+    assert p.errors == []

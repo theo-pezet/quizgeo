@@ -133,3 +133,11 @@
 **Décision.** Sur un écran tactile seulement, une rangée de touches apparaît quand un éditeur de code est actif : retrait, déplacement du curseur, puis les signes utiles au langage. Elle se place au-dessus du clavier, ou au-dessus du menu si le clavier est fermé. Une nouvelle ligne garde l'indentation dans ATLAS, sur tous les appareils. La correction automatique d'iOS est coupée dans le code.
 **Choix simple.** Une touche écrit un seul signe. Fermer les parenthèses à la place de l'apprenant surprend un débutant.
 **Limite.** Vérifié avec un clavier simulé. Un vrai téléphone reste NON TESTÉ : c'est le premier point à essayer après la publication.
+
+## D-024 — Les premières pages d'ATLAS apprennent avant de demander
+
+**Constat.** Les six premières activités (Module 0) demandaient de corriger du HTML sans dire ce qu'est une balise ou un attribut. La page parlait d'« iframe » et de « contrôles déterministes », et montrait des codes de compétences.
+**Décision.** Une leçon courte et un exemple pour chaque activité du Module 0 et son projet, dans un fichier séparé (`atlas/foundations-lessons.mjs`). La page montre d'abord la consigne et les tâches, puis la leçon ; les contrôles à corriger passent en premier ; les textes sont réécrits.
+**Contrainte respectée.** Les exercices publiés, leurs contrôles et leurs versions ne changent pas : la leçon est à côté, pas dedans. Un test vérifie qu'aucun exemple ne résout l'exercice.
+**À auditer.** Une réussite obtenue avant et après l'arrivée des leçons a la même valeur dans le Passeport. Les leçons sont une lecture, pas un indice.
+**Reste.** Quelques phrases techniques sont exigées par des tests publiés (« deterministic checks passed », « global version 2 backup »). Je les ai gardées, en petit ou en bas de page.
