@@ -235,3 +235,9 @@
 
 **Constat.** Un exercice demandait par exemple « whole-number division, remainder », et l'explication était repliée plus bas, après les indices. Un débutant qui n'a pas suivi l'application mobile ne la voyait pas.
 **Décision.** « Documentation (free to use) » passe juste après la consigne. Elle est ouverte tant que l'exercice n'est pas commencé, et fermée pendant une révision. Elle ne compte pas comme une aide, comme avant : les preuves ne changent pas.
+
+## D-041 — La CI n'installe que les navigateurs utiles
+
+**Constat.** Deux fois dans la soirée, un lot a été annulé : l'installation des trois navigateurs a duré jusqu'à 12 min 30 sur les 15 du lot. Sur PR 84, les 41 tests Python étaient finis et réussis quand GitHub a coupé.
+**Décision.** Chaque lot installe Chromium, dont certains tests ont toujours besoin, et ses propres moteurs. Les tests gardent leur limite de 15 minutes, comptée à part ; le lot entier peut durer 30 minutes.
+**Protections.** Mêmes tests, mêmes moteurs, même verdict final. Un lot annulé reste un échec. Le nombre de tests réussis et sautés est comparé à celui d'avant.

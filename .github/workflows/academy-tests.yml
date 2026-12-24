@@ -52,7 +52,8 @@ jobs:
   browser:
     name: browser (${{ matrix.part }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # The tests keep 15 minutes of their own: a slow download must not take them.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -99,10 +100,15 @@ jobs:
           cache: pip
           cache-dependency-path: academy/tests/requirements.txt
       - name: Install Playwright
+        env:
+          PY_BROWSERS: ${{ matrix.browsers }}
         run: |
           pip install -r academy/tests/requirements.txt
-          python -m playwright install --with-deps chromium firefox webkit
+          # Chromium always (some tests start it whatever the part), then the
+          # browsers of this part. Fewer packages, fewer slow downloads.
+          python -m playwright install --with-deps $(echo "chromium,$PY_BROWSERS" | tr ',' '\n' | sort -u)
       - name: Browser tests
+        timeout-minutes: 15
         env:
           PY_BROWSERS: ${{ matrix.browsers }}
         run: python -m pytest ${{ matrix.tests }} -v -p no:cacheprovider
