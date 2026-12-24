@@ -358,8 +358,9 @@ ${statusHtml()}
   async function assist(kind, index) {
     const { id } = view;
     // Shown only once recorded, so opened help is never lost on a reload.
-    await write((forms, at) => saveFormsAssistance(forms, { activityId: id, kind, index, at }));
-    if (view.id === id) setHtml("formsHelp", helpHtml());
+    const written = await write((forms, at) => saveFormsAssistance(forms, { activityId: id, kind, index, at }));
+    const problem = written?.ok ? "" : '<p class="notice" id="formsHelpError">This help could not be recorded, so it was not opened. See the save status above.</p>';
+    if (view.id === id) setHtml("formsHelp", problem + helpHtml());
   }
   function goToLine(line) {
     const editor = $("formsCode");
