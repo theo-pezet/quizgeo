@@ -1037,20 +1037,20 @@ function settingsPage() {
   const codeSize = currentCodeSize();
   const wrap = readDeviceValue(DEVICE_KEYS.codeWrap) === "on";
   return `<div id="settings">
-    <div class="page-head"><span class="eyebrow">Settings</span><h1>Settings</h1><p class="intro">Preferences on this device. Historical theme and CodeMirror preferences keep their existing keys and backup behavior; new device preferences stay local and are never added to backup formats.</p></div>
+    <div class="page-head"><span class="eyebrow">Settings</span><h1>Settings</h1><p class="intro">Your choices for this device.</p></div>
     <section class="section card stack" aria-labelledby="settings-appearance"><h2 id="settings-appearance">Appearance</h2>
       <div class="field"><span class="lbl" id="settings-theme-label">Theme</span><div class="seg" role="group" aria-labelledby="settings-theme-label"><button type="button" id="settings-theme-light" data-action="settings-theme-light" aria-pressed="${themeMode === "light"}">Light</button><button type="button" id="settings-theme-dark" data-action="settings-theme-dark" aria-pressed="${themeMode === "dark"}">Dark</button><button type="button" id="settings-theme-system" data-action="settings-theme-system" aria-pressed="${themeMode === "system"}">System</button></div></div>
-      <p class="tiny muted">Light and dark use the existing theme preference (<code>skilltrail.academy.prefs.theme</code>, values light/dark) and restore on reload. System follows this device's appearance live without reloading and is stored in a separate device preference; it never overwrites or deletes the saved light/dark choice. The moon button in the header still switches light/dark.</p>
+      <p class="tiny muted">System follows the appearance of this device. The moon button at the top switches between light and dark.</p>
       <label class="check"><input type="checkbox" id="settings-reduce-motion"${reduceMotion ? " checked" : ""}> Reduce animations</label>
-      <p class="tiny muted">Turns off transitions and animations in Academy on this device. Your system reduced-motion setting is always respected too. Stored as a device preference, not in backups.</p>
+      <p class="tiny muted">If your device already asks for less movement, Academy follows it.</p>
     </section>
     <section class="section card stack" aria-labelledby="settings-editor"><h2 id="settings-editor">Code editor</h2>
       <label class="check"><input type="checkbox" id="pyEditorPref"${editor ? " checked" : ""}> Use CodeMirror in Python projects (beta): syntax colours, line numbers, search.</label>
-      <p class="tiny muted">Existing preference, shared with the Python projects page and included in backups.</p>
+      <p class="tiny muted">The simple editor stays available: untick to go back.</p>
       <div class="field"><label class="lbl" for="settings-code-size">Code size</label><div class="range-row"><input type="range" id="settings-code-size" min="12" max="20" step="1" value="${codeSize}" aria-describedby="settings-code-size-note"><output id="settings-code-size-value" for="settings-code-size">${codeSize}px</output></div></div>
-      <p class="tiny muted" id="settings-code-size-note">Between 12 and 20 pixels. Applies to the Python, ATLAS HTML/CSS and experimental JavaScript code editors on this device; stored as a device preference, not in backups.</p>
+      <p class="tiny muted" id="settings-code-size-note">For every code editor of Academy.</p>
       <label class="check"><input type="checkbox" id="settings-code-wrap"${wrap ? " checked" : ""}> Wrap long lines in code editors</label>
-      <p class="tiny muted">Display only: wrapping never changes your code or what a backup contains. Stored as a device preference, not in backups.</p>
+      <p class="tiny muted">Only the display changes, never your code. A backup contains your theme and your Python editor choice, not the other settings.</p>
       <p class="tiny" id="settings-pref-status" role="status" aria-live="polite"></p>
     </section>
     <section class="section card stack" aria-labelledby="settings-keys"><h2 id="settings-keys">Keyboard shortcuts</h2>

@@ -104,3 +104,9 @@
 **Séparation.** Ce projet a son propre registre (`PRACTICE_TEMPLATES`) : la liste publiée des six projets du cursus et leurs tests restent inchangés.
 **Vérification.** Les chiffres du corrigé sont recalculés en JavaScript, sans utiliser le modèle Python. Un test refuse tout écart de nom ou de prix avec ATLAS.
 **À auditer.** Le remplacement, dans le parcours, du rapport hebdomadaire (toujours disponible) par ce projet.
+
+## D-020 — Un projet Python s'ouvre sur ce qu'il faut faire
+
+**Constat.** L'onglet « Task » d'un projet ne montrait que des fichiers. La consigne était dans un README à découvrir.
+**Décision.** Afficher en tête le but, les fichiers à écrire avec leur état, les étapes et le README complet. L'état « written » dit seulement que le code manquant a été remplacé : ce n'est pas une preuve, et rien n'est inscrit au Passeport.
+**Aussi.** Sur téléphone, choisir un fichier ouvre l'onglet Code. Les textes des Réglages ne parlent plus de clés de stockage.

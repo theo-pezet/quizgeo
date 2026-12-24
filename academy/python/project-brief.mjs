@@ -1,0 +1,80 @@
+// What to do in a project made from a template: one sentence, the files to
+// write, then the template's own README. Pure functions: ui.mjs draws them.
+export const PROJECT_GOALS = Object.freeze({
+  "campaign-report": "Turn a messy campaign export into a report a marketing team can use.",
+  "ab-reanalysis": "Check four A/B tests again and say which ones can support a decision.",
+  "weekly-report": "Write a program that produces the weekly report on its own.",
+  "seo-crawl-audit": "Read saved pages and list the SEO problems to fix first.",
+  "api-data-pipeline": "Collect orders from a simulated API and store only the valid ones.",
+  "churn-model": "Predict which customers may leave, and say how far to trust the result.",
+  "harbor-pine-orders": "Find out which orders of the shop make money, then advise the shop.",
+});
+
+const TO_WRITE = /\bNotImplementedError\b/;
+// Files the template leaves to the learner, with their state in this project.
+export function filesToWrite(template, contentOf) {
+  return Object.keys(template.files)
+    .filter((path) => TO_WRITE.test(template.files[path]))
+    .map((path) => {
+      const now = contentOf(path);
+      const state = now == null ? "deleted" : now === template.files[path] ? "to write" : TO_WRITE.test(now) ? "started" : "written";
+      return { path, state };
+    });
+}
+export const writtenAnswer = (template) => Object.keys(template.files).find((p) => p.endsWith(".md") && p !== "README.md") ?? null;
+
+const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const inline = (t) => escapeHtml(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+
+// The small part of Markdown our READMEs use. Everything is escaped first;
+// links and raw HTML stay plain text.
+export function instructionsHtml(markdown) {
+  const out = [];
+  let text = [], items = null, code = null;
+  const flush = () => {
+    if (text.length) out.push(`<p>${inline(text.join(" "))}</p>`);
+    if (items) out.push(`<${items.tag}>${items.list.map((x) => `<li>${inline(x)}</li>`).join("")}</${items.tag}>`);
+    text = [];
+    items = null;
+  };
+  const endCode = () => {
+    if (code) out.push(`<pre class="pycode" tabindex="0" role="region" aria-label="Commands">${escapeHtml(code.lines.join("\n").trimEnd())}</pre>`);
+    code = null;
+  };
+  for (const line of markdown.split("\n")) {
+    if (code?.fenced) {
+      if (line.startsWith("```")) endCode();
+      else code.lines.push(line);
+      continue;
+    }
+    if (code && (line.startsWith("    ") || !line.trim())) {
+      code.lines.push(line.slice(4));
+      continue;
+    }
+    endCode();
+    const heading = /^(#{1,3}) (.*)/.exec(line);
+    const item = /^(?:([-*])|\d+\.) (.*)/.exec(line);
+    if (line.startsWith("```")) {
+      flush();
+      code = { fenced: true, lines: [] };
+    } else if (!line.trim()) flush();
+    else if (heading) {
+      flush();
+      if (heading[1] !== "#") out.push(heading[1] === "##" ? `<h3>${inline(heading[2])}</h3>` : `<h4>${inline(heading[2])}</h4>`);
+    } else if (item) {
+      const tag = item[1] ? "ul" : "ol";
+      if (items?.tag !== tag) flush();
+      if (text.length) flush();
+      items ??= { tag, list: [] };
+      items.list.push(item[2]);
+    } else if (items && /^\s+\S/.test(line)) items.list.push(items.list.pop() + " " + line.trim().replace(/^- /, "– "));
+    else if (!text.length && !items && line.startsWith("    ")) code = { fenced: false, lines: [line.slice(4)] };
+    else {
+      if (items) flush();
+      text.push(line.trim());
+    }
+  }
+  endCode();
+  flush();
+  return out.join("");
+}

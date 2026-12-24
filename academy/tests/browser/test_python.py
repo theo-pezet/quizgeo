@@ -772,6 +772,47 @@ def test_harbor_pine_project_runs_in_runner(page):
     assert page.csp == [] and page.errors == []
 
 
+def test_project_says_what_to_do(page):
+    """A template project opens on its task; choosing a file on a phone shows the code; states follow the work."""
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    act(page, "py-projects")
+    page.fill("#pyNewName", "orders")
+    page.select_option("#pyNewTemplate", "harbor-pine-orders")
+    act(page, "py-pjnew")
+    page.wait_for_selector("#pyTodo")
+    assert "Find out which orders of the shop make money" in page.inner_text("#pyTodo")
+    assert "to write" in page.inner_text("#pyTodo")
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.locator("#pyTodo").is_visible() and not page.locator(".pyeditor").is_visible()
+    page.locator("#pyInstructions summary").click()
+    assert "Harbor & Pine is a fictional shop" in page.inner_text("#pyInstructions")
+    for row in page.locator(".pyfiles .linkish").all():
+        assert row.bounding_box()["height"] >= 44
+    for width in (320, 390):
+        page.set_viewport_size({"width": width, "height": 844})
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+    assert page.inner_text("#pyCheck") == "Check my tests"
+    act(page, "py-pjtodo-shop/figures.py")
+    page.wait_for_selector("#pyCode[data-path='shop/figures.py']")
+    assert page.locator(".pyeditor").is_visible() and not page.locator("#pyTodo").is_visible()
+    page.fill("#pyCode", "def order_result(lines, catalogue):\n    return {}\n")
+    act(page, "py-pane-brief")
+    act(page, "py-pjfile-main.py")
+    page.wait_for_selector("#pyCode[data-path='main.py']")
+    act(page, "py-pane-brief")
+    assert "written" in page.inner_text("#pyTodo [data-todo=done]")
+    # An empty project has no task to show.
+    act(page, "py-projects")
+    page.fill("#pyNewName", "mine")
+    act(page, "py-pjnew")
+    page.wait_for_selector("#pyCode[data-project=mine]", state="attached")
+    assert page.locator("#pyTodo").count() == 0
+    assert page.csp == [] and page.errors == []
+
+
 def test_cp009_message_limits_and_structure(page):
     """CP-009: unexpected types, invalid ids/timeouts/tests and oversized files/counts are rejected."""
     open_exercise(page)
