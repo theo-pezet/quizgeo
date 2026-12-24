@@ -12,7 +12,7 @@
    "slug": "reproducible-build",
    "level": "avance",
    "term": "Reproducible build",
-   "definition": "The same source must give the same program in six months. For that: exact versions of all the dependencies, indirect ones included, their fingerprints, and a fixed version of Python. Build once, then send this same object to test and to production.",
+   "definition": "The same source must give the same program in six months. For that: exact versions of all the dependencies, indirect ones included, their fingerprints, and a fixed version of Python. This brings you close, not to the same file byte for byte: dates or tools can still differ. So build once, then send this same object to test and to production.",
    "example": "A lock file with hashes, one image, the same one everywhere.",
    "alts": [
     "Obtaining an identical deliverable from the same source, wherever and whenever it is built."
@@ -102,7 +102,7 @@
    "slug": "way-back",
    "level": "avance",
    "term": "Way back",
-   "definition": "Before each release, know how to return: who decides, which command, how long. The code goes back easily, the data do not: a deleted column or a new format may prevent the old code from running. Try it before you need it.",
+   "definition": "Before each release, know how to return: who decides, which command, how long. The code goes back easily, the data do not, and may need a restoration of their own: a deleted column or a new format may prevent the old code from running. Try it before you need it.",
    "example": "\"If errors pass 1% for 5 min: previous version, command in the runbook.\"",
    "alts": [
     "Preparing in advance how to undo a release, data included."
@@ -132,7 +132,7 @@
    "slug": "retry-storm",
    "level": "avance",
    "term": "Retry storm",
-   "definition": "A service slows down, everyone tries again, and its load is multiplied just when it is at its weakest. Three layers that each make 3 attempts: 27 calls. Retry in a single layer, few times, with growing and random pauses, and a limit on the share of retries.",
+   "definition": "A service slows down, everyone tries again, and its load is multiplied just when it is at its weakest. Three layers that each make 3 attempts: 27 calls. Retry only what can be repeated without harm, in a single layer, few times, with growing and random pauses, and a limit on the share of retries.",
    "example": "1,000 requests become 27,000 on the service at the end of the chain.",
    "alts": [
     "Repeated attempts that amplify an outage instead of overcoming it."
@@ -657,7 +657,7 @@
       "No: we must first send 50% of the traffic",
       "Yes, as errors have also gone up"
      ],
-     "feedback": "With 4 expected, 0 comes out by chance about 2 times in 100. The cost of stopping is small, that of continuing is not."
+     "feedback": "With 4 expected, 0 comes out by chance about 2 times in 100, if orders arrive independently (Poisson law). The cost of stopping is small, that of continuing is not."
     },
     {
      "prompt": "What do you do?",
@@ -761,7 +761,7 @@
    },
    "variants": [
     {
-     "scenario": "A second partner supplies the \"similar products\" displayed at the bottom of each page. This morning, it answers in 25 s, without any error. The entire site is slow, even the payment.",
+     "scenario": "A second partner supplies the \"similar products\" displayed at the bottom of each page. This morning, it answers in 25 s, without any error. The entire site is slow, even the payment. The site serves about 10 pages per second.",
      "steps": [
       {
        "prompt": "Why is the payment slow too?",
@@ -912,14 +912,14 @@
      "feedback": "Extending the time to 15 minutes would make each release slow, and would protect neither from a crash nor from a power cut."
     },
     {
-     "prompt": "What makes the loss impossible?",
+     "prompt": "What protects best against the loss?",
      "choices": [
       "The job leaves the queue only once done",
       "A log written at the start of each video",
       "A release at night, when there are fewer",
       "A second worker that does the same video"
      ],
-     "feedback": "The queue lends the job for a time. Without news, it gives it to someone else. The conversion must therefore be able to be done twice without damage."
+     "feedback": "The queue lends the job for a time. Without news, it gives it to someone else. The queue itself must be saved on disk: the risk becomes small, never zero. The conversion must therefore be able to be done twice without damage."
     }
    ],
    "explain": "Stopping gracefully is polite. Being able to be stopped at any time is solid.",
@@ -949,7 +949,7 @@
         "Remove the time limit of the loan completely",
         "Refuse all of the videos longer than 5 minutes"
        ],
-       "feedback": "Every minute, the worker says \"still here\". If it dies, the loan ends quickly. A fixed loan of 15 minutes also works, but makes a true failure wait 15 minutes. Without a limit, we return to the first problem."
+       "feedback": "Every minute, the worker says \"still here\". If it dies, the loan ends quickly. This message can itself be lost, and two workers then work at once for a while. A fixed loan of 15 minutes also works, but makes a true failure wait 15 minutes. Without a limit, we return to the first problem."
       },
       {
        "prompt": "Two workers all the same finish the same video. What must be true?",

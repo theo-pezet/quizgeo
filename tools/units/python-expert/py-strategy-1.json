@@ -73,7 +73,7 @@
    "level": "avance",
    "term": "Property test",
    "definition": "Instead of choosing examples, write a rule that is always true, and let the tool invent hundreds of inputs. With Hypothesis: decode(encode(x)) == x. Particularly good at finding empty texts, zeros, duplicates and strange characters.",
-   "example": "For any amount and any n, the sum of the shares equals the amount.",
+   "example": "For any amount and any n of at least 1, the sum of the shares equals the amount.",
    "alts": [
     "Checking a general rule on many generated inputs rather than a few chosen examples."
    ]
@@ -112,7 +112,7 @@
    "slug": "unstable-test",
    "level": "avance",
    "term": "Unstable test",
-   "definition": "It passes, then fails, without any change. Rerunning until it is green teaches the team to ignore red. Take it out of the blocking suite, with a name and a date, then look for the cause: order, clock, network, waiting time, shared data. It may also be a real bug.",
+   "definition": "It passes, then fails, without any change. Rerunning until it is green teaches the team to ignore red. Take it out of the blocking suite, with a name and a date. If it protects payments, rights or data, keep another check in its place. Then look for the cause: order, clock, network, waiting time, shared data. It may also be a real bug.",
    "example": "2% of failures on 200 tests: nearly every run shows a red for nothing.",
    "alts": [
     "A check whose outcome changes at random and that wears out trust in the whole suite."
@@ -708,7 +708,7 @@
       "Nobody can merge as long as a test is red",
       "Red tests are examined every Friday evening"
      ],
-     "feedback": "The blocking suite must mean something again. The others are set apart, visible, assigned and dated. Without that, the third rule would block everyone at random."
+     "feedback": "The blocking suite must mean something again. The others are set apart, visible, assigned and dated. This one protects payments: until it is repaired, another check must cover it, or someone decides openly to release without. Without a rule, the third rule would block everyone at random."
     }
    ],
    "explain": "A red that is ignored costs more than an absent test: it teaches people to ignore the next one.",
@@ -970,7 +970,7 @@
    },
    "variants": [
     {
-     "scenario": "Tom wants to do the same with a function that recommends films. \"But what is the right answer? I cannot calculate it.\"",
+     "scenario": "Tom wants to do the same with a function that recommends films. Its contract: same user and same films, same list. Ties are decided by title. \"But what is the right answer? I cannot calculate it.\"",
      "steps": [
       {
        "prompt": "Which property can be checked without knowing the right answer?",
@@ -990,7 +990,7 @@
         "Two users always receive different lists",
         "Removing a user improves the other ones"
        ],
-       "feedback": "If the list changes when the catalog arrives in another order, there is a bug, whatever the right answer. Provided that ties are decided by a rule."
+       "feedback": "This comes from the contract. If the list changes when the catalog arrives in another order, the promise is broken. With a system that draws films by chance on purpose, this property would be false."
       },
       {
        "prompt": "What about the quality itself?",

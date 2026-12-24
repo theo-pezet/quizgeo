@@ -92,7 +92,7 @@
    "slug": "interest-on-debt",
    "level": "avance",
    "term": "Interest on the debt",
-   "definition": "Ugly code that nobody modifies costs nothing. Debt is measured by what it adds to each change: hours, errors, fear. To convince, show this interest, and not the ugliness. And repay first where you go most often.",
+   "definition": "Ugly code that nobody modifies often costs little, unless it has security flaws, breaks down or blocks an update. Debt is measured by what it adds to each change: hours, errors, fear. To convince, show this interest, and not the ugliness. And repay first where you go most often.",
    "example": "\"Each new country: 6 days instead of 1. We add 8 per year.\"",
    "alts": [
     "Evaluating poor code by the extra cost it adds to ongoing work."
@@ -112,7 +112,7 @@
    "slug": "proof-of-dead-code",
    "level": "avance",
    "term": "Proof that code is dead",
-   "definition": "Not finding a call in the project is not enough: Python can call by name, and other programs too. Add a log, wait for a complete cycle, closing of the year included, then delete. The history keeps everything: no need to put it in comments.",
+   "definition": "Not finding a call in the project is not enough: Python can call by name, and other programs too. Add a log, wait for a complete cycle, closing of the year included, then delete. Silence is a strong clue, not a proof, so keep a way back. The history keeps everything: no need to put it in comments.",
    "example": "getattr(handlers, f\"on_{kind}\") calls functions that no search will find.",
    "alts": [
     "Showing that nothing uses a function any more before removing it."
@@ -132,7 +132,7 @@
    "slug": "one-major-step",
    "level": "avance",
    "term": "One major version at a time",
-   "definition": "Going from 2 to 5 in a single leap mixes three series of changes. Go through 3, then 4: read the notes of each one, deal with the warnings, release. Never at the same time as another change. The warnings of version n announce what n+1 will remove.",
+   "definition": "Going from 2 to 5 in a single leap mixes three series of changes. Going through 3, then 4 is the safest habit: read the notes of each one, deal with the warnings, release. Skip one only if the project documents that path. Never at the same time as another change. The warnings of version n announce what n+1 will remove.",
    "example": "Framework 3.2, then 4.2, then 5.2, each in production for two weeks.",
    "alts": [
     "Upgrading in stages so as to know which step caused a problem."
@@ -649,12 +649,12 @@
     {
      "prompt": "What does he do before the first modification?",
      "choices": [
-      "Record today’s results, on real orders",
+      "Record today’s results, on varied orders",
       "Rename the variables t, o, c, f and also x",
       "Delete the line t * 0.97, which has \"???\"",
       "Divide the function into twelve files"
      ],
-     "feedback": "500 varied orders, their present total saved. Any difference afterwards will come from him."
+     "feedback": "500 varied orders from production, with names and addresses removed, and their present total saved. Any difference afterwards will come from him."
     },
     {
      "prompt": "Where does he write the discount?",
@@ -842,7 +842,7 @@
    },
    "variants": [
     {
-     "scenario": "Another proposal by an AI, for the same project: to speed up the search for customers. 3 lines, explained very clearly.",
+     "scenario": "Another proposal by an AI, for the same project: to speed up the search for customers. 3 lines, explained very clearly. The package was published 9 days ago, by an unknown author.",
      "steps": [
       {
        "prompt": "You do not know this package. What do you look at?",
@@ -852,7 +852,7 @@
         "The beauty of the example given in the answer",
         "Whether the AI repeats the same name when asked"
        ],
-       "feedback": "Repeating proves nothing. A package published 9 days ago, by an unknown author, with this precise name: do not install it, not even \"to see\"."
+       "feedback": "Repeating proves nothing. Nine days old, an unknown author, and exactly the name an AI would invent: do not install it, not even \"to see\"."
       },
       {
        "prompt": "Is there a need for a package at all?",
@@ -936,7 +936,7 @@
         "A second server, kept on Python 3.10 for years",
         "A rewriting of the PDF format in your own code"
        ],
-       "feedback": "One function, a well-known need: probably covered by an active library. One day of trial, on 50 real files, will tell."
+       "feedback": "One function, a well-known need: probably covered by an active library. One day of trial will tell."
       },
       {
        "prompt": "How do you check the replacement?",
@@ -946,7 +946,7 @@
         "Check that the new one has more functions",
         "Try it on an empty file with a short text"
        ],
-       "feedback": "Real files have strange sizes, orientations and fonts. Convert the pages into images, and look at those that differ the most."
+       "feedback": "Real files have strange sizes, orientations and fonts. If they contain personal data, work where that data is allowed to be. Convert the pages into images, and look at those that differ the most."
       },
       {
        "prompt": "What makes the next change of library cheap?",
@@ -980,7 +980,7 @@
       "legacy_ftp.py",
       "search.py"
      ],
-     "feedback": "Often modified, often broken, and large. legacy_ftp.py is the ugliest, and costs nothing: nobody touches it."
+     "feedback": "Often modified, often broken, and large. legacy_ftp.py is the ugliest, but no change and no bug this year. Just check that it has no security flaw."
     },
     {
      "prompt": "What does she do first in billing.py?",

@@ -715,7 +715,7 @@
       "The same request again a little later on",
       "Lots of 49,999, to stay under the limit"
      ],
-     "explain": "50 trips instead of 50,000 already remove 99.9% of the waiting. Larger lots gain little more, use more memory, and cost more to redo when one fails."
+     "explain": "50 trips instead of 50,000 already remove 99.9% of the waiting. Larger batches gain little more, use more memory, and cost more to redo when one fails."
     }
    ]
   },
@@ -1176,7 +1176,7 @@
      "feedback": "Each lot is saved entirely or not at all, and the unique key prevents a row from entering twice. The old version left a random stopping point."
     }
    ],
-   "explain": "Grouping saves the trips. The size of the lot also decides what you lose and redo when it fails.",
+   "explain": "Grouping saves the trips. The size of the batch also decides what you lose and redo when it fails.",
    "code": {
     "lang": "python",
     "src": "for row in rows:\n    db.execute(INSERT, row)\n    db.commit()"
@@ -1203,7 +1203,7 @@
         "Consider the lot a success, since it says OK",
         "Stop the import, and cancel the earlier lots"
        ],
-       "feedback": "\"OK\" means that the lot was received. With lots, a partial failure becomes a normal situation, and the code must read each status."
+       "feedback": "\"OK\" means that the batch was received. With batches, a partial failure becomes a normal situation, and the code must read each status."
       },
       {
        "prompt": "A lot receives no answer: timeout. What do you do?",
@@ -1213,7 +1213,7 @@
         "Skip it, since it has probably been received",
         "Go back to one contact at a time for the rest"
        ],
-       "feedback": "No answer does not mean no effect: the lot may have been recorded. A unique key per contact, or a check on their side, makes sending it again harmless."
+       "feedback": "No answer does not mean no effect: the batch may have been recorded. A unique key per contact, or a check on their side, makes sending it again harmless."
       }
      ],
      "explain": "Thirty minutes become one, in exchange for two new questions: partial failure and doubtful sending.",

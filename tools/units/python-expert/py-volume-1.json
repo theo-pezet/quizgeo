@@ -72,7 +72,7 @@
    "slug": "approximate-count",
    "level": "avance",
    "term": "Approximate count",
-   "definition": "Counting distinct visitors exactly requires remembering them all. HyperLogLog estimates it within about 1 to 2% with a few kilobytes, and the results of several days can be merged. Enough for a trend, never for an invoice.",
+   "definition": "Counting distinct visitors exactly requires remembering them all. HyperLogLog estimates it with a few kilobytes. The typical error, often 1 to 2%, depends on its settings and is not a guaranteed limit. It is small, and the results of several days can be merged. Enough for a trend, never for an invoice.",
    "example": "80 million visitors: several gigabytes exactly, 12 KB for the estimate.",
    "alts": [
     "Accepting a small error on a number of distinct values in exchange for tiny memory."
@@ -112,7 +112,7 @@
    "slug": "tool-for-the-size",
    "level": "avance",
    "term": "The tool for the size",
-   "definition": "Up to a few gigabytes, pandas on one computer. Up to several hundred, a tool that reads from the disk and uses all the cores, such as DuckDB or Polars. Beyond, or if many people share, a warehouse or a cluster. Going up one step too early costs more than it brings.",
+   "definition": "Often: pandas when all fits easily in memory, DuckDB or Polars when it does not, a warehouse or a cluster when one machine is too slow or many people share. No fixed border in gigabytes: the operations, the machine and the deadline count as much. Going up one step too early costs more than it brings.",
    "example": "20 GB of Parquet: DuckDB on a laptop, before thinking of ten machines.",
    "alts": [
     "Choosing between one machine and many according to volume actually processed."
@@ -152,7 +152,7 @@
    "slug": "write-then-rename",
    "level": "avance",
    "term": "Write, then rename",
-   "definition": "A program stopped in the middle leaves half a file, which the next one reads as if it were complete. Write under a temporary name, then rename at the end with os.replace(): readers see the old one or the new one, never a half. Same disk required.",
+   "definition": "A program stopped in the middle leaves half a file, which the next one reads as if it were complete. Write under a temporary name, then rename at the end with os.replace(): readers see the old one or the new one, never a half. Same disk required. To survive a power cut as well, the data must first be forced onto the disk with os.fsync().",
    "example": "report.csv.tmp, then os.replace(\"report.csv.tmp\", \"report.csv\")",
    "alts": [
     "Publishing a file only once it is finished, in a single step."
@@ -202,7 +202,7 @@
    "slug": "order-of-additions",
    "level": "avance",
    "term": "Additions of decimals",
-   "definition": "With float, each addition rounds a little, and the result can depend on the order, so on the way the work was divided. math.fsum() limits this for a list. For money, use cents or an exact decimal type. And never compare two totals with ==.",
+   "definition": "With float, each addition rounds a little, and the result can depend on the order, so on the way the work was divided. math.fsum() limits this for a list. For money, use cents or an exact decimal type. And never compare two float totals with ==. With whole cents, == is right.",
    "example": "sum([0.1] * 10) == 1.0 is False, math.fsum([0.1] * 10) == 1.0 is True.",
    "alts": [
     "Why a floating-point total can vary slightly depending on how it is computed."
@@ -990,7 +990,7 @@
       "72 seconds",
       "30 minutes"
      ],
-     "feedback": "6 × 60 / 72. It is the most that should be lost in a failure."
+     "feedback": "6 × 60 / 72. It is only an average: a failure in the middle of a large file would lose more."
     },
     {
      "prompt": "What do you add?",
@@ -1023,14 +1023,14 @@
      "scenario": "Same job, now with resume. Bea looks at the failures: always the same file, number 58, 40 times larger than the others.",
      "steps": [
       {
-       "prompt": "Why does it fail one night out of three?",
+       "prompt": "What is the most likely cause of one failure in three?",
        "choices": [
         "Memory runs out when others also use it",
         "Number 58 is an unlucky one for this disk",
         "to_parquet() refuses files that are large",
         "The note \"done\" is wrong for this one file"
        ],
-       "feedback": "It passes when the machine is calm. A failure that depends on the hour often reveals a shared resource."
+       "feedback": "It passes when the machine is calm: a sign of a shared resource. Not a proof yet: check the memory curve and the system log, which notes a program killed for lack of memory."
       },
       {
        "prompt": "What do you do?",
@@ -1114,17 +1114,17 @@
         "About 0.1%",
         "About 17%"
        ],
-       "feedback": "17,000 / 1,204,000 = 1.4%. Within the margin announced for both."
+       "feedback": "17,000 / 1,204,000 = 1.4%. Smaller than the usual error of both."
       },
       {
        "prompt": "What do you answer?",
        "choices": [
-        "Both agree: about 1.2 million visitors",
+        "Compatible: both say about 1.2 million",
         "The lower one, since it is more careful",
         "The higher one, since it is more recent",
         "The average of the two is the exact number"
        ],
-       "feedback": "Giving seven digits promised a precision that does not exist. Display \"1.2 million\" and the question will no longer be asked."
+       "feedback": "Nothing proves that either is right, only that they do not contradict each other. Giving seven digits promised a precision that does not exist. Display \"1.2 million\" and the question will no longer be asked."
       },
       {
        "prompt": "The invoice of an advertising partner is calculated on this number. What changes?",

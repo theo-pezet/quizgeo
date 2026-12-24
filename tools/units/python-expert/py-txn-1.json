@@ -42,7 +42,7 @@
    "slug": "version-number",
    "level": "avance",
    "term": "Version number",
-   "definition": "The row carries a number. On writing, we require that it has not changed since the reading, and we increase it. If no row is modified, someone passed before: read again, or show both versions. Without a lock, so suitable for a form left open for an hour.",
+   "definition": "The row carries a number. On writing, we require that it has not changed since the reading, and we increase it. If no row is modified, someone passed before: read again, or show both versions. No lock is kept while someone writes, only a very short one during the UPDATE. So suitable for a form left open for an hour.",
    "example": "UPDATE page SET body = ?, v = 6 WHERE id = 3 AND v = 5",
    "alts": [
     "Detecting at write time that the data changed since it was read, without having locked it."
@@ -62,7 +62,7 @@
    "slug": "isolation-levels",
    "level": "avance",
    "term": "Isolation levels",
-   "definition": "What a transaction sees of the others. In PostgreSQL, Read Committed by default: each query sees what is confirmed at its start. Repeatable Read: the same image for the whole transaction. Serializable: as if they had passed one after the other. The stricter it is, the more refusals to handle.",
+   "definition": "What a transaction sees of the others. In PostgreSQL, Read Committed by default: each query sees what is confirmed at its start. Repeatable Read: the same image for the whole transaction. Serializable: as if they had passed one after the other. If another one has just modified your row, the first level waits and continues with the new value, the two others refuse. So the stricter it is, the more refusals to handle.",
    "example": "Two identical SELECT statements in one transaction can differ in Read Committed.",
    "alts": [
     "Settings that define how far simultaneous transactions can influence one another."
@@ -82,7 +82,7 @@
    "slug": "retry-the-transaction",
    "level": "avance",
    "term": "Retry the transaction",
-   "definition": "At strict levels, or in a mutual block, the database can cancel your transaction: this is normal, not a bug. Run it all again, readings included, a limited number of times. So nothing irreversible must happen inside.",
+   "definition": "At strict levels, or in a mutual block, the database can cancel your transaction: this is normal, not a bug. Run it all again, readings included, only for these errors, and a limited number of times. The database goes back, but an email or a payment does not: nothing irreversible inside.",
    "example": "PostgreSQL code 40001: could not serialize access. Start again.",
    "alts": [
     "Planning to replay an entire unit of work that the database had to cancel."
@@ -132,7 +132,7 @@
    "slug": "connection-pool",
    "level": "avance",
    "term": "Connection pool",
-   "definition": "Opening a connection is slow, and each one costs memory to the server. A pool keeps a few, and lends them. Too large, it crushes the database: total = machines × processes × size of the pool. Often, a small number goes faster than a large one.",
+   "definition": "Opening a connection is slow, and each one costs memory to the server. A pool keeps a few, and lends them. Too large, it crushes the database: total = machines × processes × (size of the pool + extra connections allowed, max_overflow in SQLAlchemy). Often, a small number goes faster than a large one.",
    "example": "6 machines × 4 processes × 10 = 240 connections. The server accepts 100.",
    "alts": [
     "Sharing a limited set of open database connections between requests."
@@ -152,7 +152,7 @@
    "slug": "order-of-an-index",
    "level": "avance",
    "term": "Order of columns in an index",
-   "definition": "An index on (customer, date) is like a directory sorted by customer, then by date. Excellent for one customer, or one customer and a period. Much less for a date alone. Put first the columns compared with =, then the one used for a range or a sort.",
+   "definition": "An index on (customer, date) is like a directory sorted by customer, then by date. Excellent for one customer, or one customer and a period. Much less for a date alone, even if PostgreSQL 18 can sometimes jump through it. Usual strategy for a B-tree: first the columns compared with =, then the one used for a range or a sort. EXPLAIN decides.",
    "example": "(customer_id, created_at) serves \"the last 10 orders of customer 7\".",
    "alts": [
     "Arranging the columns of a composite index according to the queries it must serve."
@@ -162,7 +162,7 @@
    "slug": "cost-of-an-index",
    "level": "avance",
    "term": "Cost of an index",
-   "definition": "Each index must be updated at each insertion, and takes up disk and memory. Ten indexes: ten more writes per row. Keep those that real queries use, and delete duplicates: (a, b) often makes (a) useless.",
+   "definition": "Each index must be updated at each insertion, and takes up disk and memory. Ten indexes: up to ten more structures to update per row. Keep those that real queries use, and delete duplicates: (a, b) often makes (a) useless.",
    "example": "Import of 1 million rows: 1 min without an index, 9 min with eight. To be measured.",
    "alts": [
     "What an index makes you pay on each write in exchange for faster reads."
@@ -172,7 +172,7 @@
    "slug": "keyset-pagination",
    "level": "avance",
    "term": "Pagination by the last row",
-   "definition": "OFFSET 100000 makes the database read 100,000 rows and throw them away, and shifts everything if a row arrives in the meantime. Rather ask for what follows the last row seen. It requires an index, and a unique order.",
+   "definition": "OFFSET 100000 makes the database read 100,000 rows and throw them away, and shifts everything if a row arrives in the meantime. Rather ask for what follows the last row seen. It requires a unique order to be right, and an index to be fast.",
    "example": "WHERE (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT 20",
    "alts": [
     "Fetching the next page from the last item already displayed rather than by a number of rows to skip."
@@ -192,7 +192,7 @@
    "slug": "index-without-blocking",
    "level": "avance",
    "term": "Create an index without blocking",
-   "definition": "In PostgreSQL, CREATE INDEX blocks writes on the table until it ends. CREATE INDEX CONCURRENTLY does not, but is slower, cannot run in a transaction, and leaves an invalid index if it fails: check, and delete it.",
+   "definition": "In PostgreSQL, CREATE INDEX blocks writes on the table until it ends. CREATE INDEX CONCURRENTLY lets them pass, but still takes light locks, waits for old transactions, is slower, cannot run in a transaction, and leaves an invalid index if it fails: check, and delete it.",
    "example": "80 million rows: 12 minutes without any order, or 30 minutes without anyone noticing.",
    "alts": [
     "Adding an access structure on a large table that is in use."
@@ -730,7 +730,7 @@
         "for item in cart[:1]:",
         "for item in list(cart):"
        ],
-       "feedback": "All take the items in the same order: whoever comes second waits, without a circle. A set loses the quantities, and guarantees no order."
+       "feedback": "All take the items in the same order: whoever comes second waits, without a circle. This holds if every program that touches the stock follows it. A set loses the quantities, and guarantees no order."
       },
       {
        "prompt": "What do you do with the few cases that remain?",
@@ -740,7 +740,7 @@
         "Ask the customer to come back the next day",
         "Raise the time limit of the database to 1 h"
        ],
-       "feedback": "A cancelled transaction has left nothing behind: starting it again is safe, as long as it contains no payment and no email."
+       "feedback": "A cancelled transaction leaves no change in the database: starting it again is safe, as long as it contains no payment and no email."
       }
      ],
      "explain": "The first problem came from a reading that was too weak, the second from locks taken in disorder.",
@@ -774,7 +774,7 @@
       "Delete name in the test database only",
       "Stop the site for the time of the weekend"
      ],
-     "feedback": "Adding a column without a value is almost instantaneous, and the present code does not see it. Nothing is broken, and going back is easy."
+     "feedback": "Quick, but it needs a strong lock for an instant: behind a long query, it waits, and everyone waits behind it. Set lock_timeout to 2 s, and try again if refused. The present code does not see the new columns. Nothing is broken, and going back is easy."
     },
     {
      "prompt": "How do you fill the 60 million rows?",
@@ -814,7 +814,7 @@
         "Creating new customers tomorrow",
         "Reading the first names in the list"
        ],
-       "feedback": "If a serious bug appears tomorrow, the old code will need this column. Keep it for the time of a complete cycle, a month for example."
+       "feedback": "If a serious bug appears tomorrow, the old code will need this column, with fresh values. Keep it, and keep writing in it, for the time of a complete cycle, a month for example."
       },
       {
        "prompt": "What does he do in the meantime?",
@@ -841,14 +841,14 @@
    "scenario": "At 10:00, the site displays \"too many connections\". The database accepts 100. The team has just gone from 2 to 8 machines, to absorb the sales.\n\nEach machine: 3 processes, a pool of 5.",
    "steps": [
     {
-     "prompt": "How many connections can be opened?",
+     "prompt": "How many connections can be opened at most?",
      "choices": [
       "120, compared with 30 before",
       "40, compared with 10 before",
       "15, compared with 15 before",
       "24, compared with 6 before"
      ],
-     "feedback": "8 × 3 × 5 = 120. Adding machines also added connections, which nobody had counted."
+     "feedback": "8 × 3 × 5 = 120. It is the ceiling: fewer may be open, and fewer still are running a query. Adding machines also added connections, which nobody had counted."
     },
     {
      "prompt": "What do you do immediately?",
@@ -908,7 +908,7 @@
         "Ask the payment service to be faster",
         "Put the payment first in the transaction"
        ],
-       "feedback": "Two short transactions, and the call between the two, with a time limit and a unique key. The database no longer depends on the speed of a partner."
+       "feedback": "Record \"awaiting payment\", confirm, call with a time limit and a unique key, then record the result. If the program stops or the answer is lost, a task asks the payment service about the old pending ones. The database no longer depends on the speed of a partner."
       }
      ],
      "explain": "Same message, two causes: too many workers one day, workers who wait the other.",
@@ -922,7 +922,7 @@
   {
    "kind": "case",
    "title": "The email for an order that does not exist",
-   "scenario": "A customer shows an email \"Order 8812 confirmed\". This order is nowhere in the database.",
+   "scenario": "A customer shows an email \"Order 8812 confirmed\". This order is nowhere in the database. The log of that minute shows an error in points.add().",
    "steps": [
     {
      "prompt": "What happened?",
@@ -995,7 +995,7 @@
        "feedback": "The receiver notes the keys already handled, and gives the same answer again. This is what serious payment services propose."
       }
      ],
-     "explain": "\"Exactly once\" is obtained by two people: one who repeats, and one who recognizes.",
+     "explain": "The outbox alone only promises \"at least once\". The effect happens once if the receiver recognizes what it has already handled.",
      "code": {
       "lang": "python",
       "src": "for m in unsent_messages():\n    mail.send(m.to, m.text)\n    m.mark_sent()"
@@ -1009,14 +1009,14 @@
    "scenario": "The list of a customer’s orders: 8 ms two years ago, 900 ms today. The table has gone from 200,000 to 40 million rows.\n\nThere is an index on created_at.",
    "steps": [
     {
-     "prompt": "Why is the index on the date not enough?",
+     "prompt": "Why is an index on the date often not enough here?",
      "choices": [
       "It goes back in time, sorting out customers",
       "It is only used for the queries with a date",
       "It is too recent to be used by the database",
       "It only contains the rows of the last year"
      ],
-     "feedback": "It goes through the recent orders of everyone, until it finds 20 of customer 7. For a customer who orders rarely, it is long."
+     "feedback": "If the database chooses it, it goes through the recent orders of everyone, until it finds 20 of customer 7. For a customer who orders rarely, it is long. EXPLAIN will say which path it takes."
     },
     {
      "prompt": "Which index do you create?",
@@ -1071,12 +1071,12 @@
       {
        "prompt": "Which rule do you give the team?",
        "choices": [
-        "One index per real query, with its measurement",
+        "Indexes justified by the real use, measured",
         "One index per column, to be sure to be ready",
         "No index at all on the tables that are written",
         "A new index each time that a page seems slow"
        ],
-       "feedback": "Who uses it, how much we gain, what it costs. With this line of explanation, the next person will know if it can be removed."
+       "feedback": "Who uses it, how much we gain, what it costs. One index can serve several queries. With this line of explanation, the next person will know if it can be removed."
       }
      ],
      "explain": "An index is a purchase: a faster reading, paid for at each write.",
@@ -1140,7 +1140,7 @@
         "It would only protect against readers",
         "It has no effect in a wiki application"
        ],
-       "feedback": "A transaction open for an hour, a closed laptop, and nobody can write any more. A lock is measured in milliseconds."
+       "feedback": "The lock ends with the transaction: to protect an hour of writing, it must stay open for an hour. A closed laptop, and nobody can write any more. A lock is measured in milliseconds."
       },
       {
        "prompt": "What do you propose?",

@@ -117,6 +117,8 @@ const BASE_WORLDS: World[] = [
   w('css', 1, '🎨', '#0369A1', 'The basics', 'First rules, colors, classes, boxes, flexbox', ['css-start-1', 'css-start-2', 'css-start-3', 'css-start-4', 'web-3']),
   w('css', 2, '📐', '#7C3AED', 'Layout and style', 'Responsive, colors, animations', ['web-css-2', 'web-css-3']),
   w('css', 3, '🧪', '#16A34A', 'Pro CSS', 'Typography, transforms, organization', []),
+  // Les chapitres experts : diagnostiquer une page et décider.
+  w('css', 4, '🏗️', '#B45309', 'Expert CSS', 'Diagnosis, real sizes, layers, decisions', []),
 
   // ------------------------------------------------------------ JavaScript
   w('js', 1, '⚡', '#B45309', 'The basics', 'First lines, variables, conditions, loops, functions, DOM', [

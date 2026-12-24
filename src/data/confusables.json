@@ -1,4 +1,9 @@
 {
+"css-x-absent-beaten-or-useless": [
+"css-x-css-rule",
+"css-x-reading-a-rule-aloud",
+"css-x-scope-rule"
+],
 "css-x-absolute-needs-a-positioned-parent": [
 "css-x-container-needs-a-type",
 "css-x-zero-needs-no-unit"
@@ -26,6 +31,15 @@
 "css-x-margin-padding-gap",
 "css-x-negative-margin"
 ],
+"css-x-automatic-minimum": [
+"css-x-automatic-size"
+],
+"css-x-automatic-size": [
+"css-x-automatic-minimum",
+"css-x-background-image-and-size",
+"css-x-font-size",
+"css-x-font-size-fluide-clamp"
+],
 "css-x-background-color": [
 "css-x-background-image-and-size",
 "css-x-color-mix",
@@ -39,11 +53,14 @@
 "web-x-mode-sombre-prefers-color-scheme"
 ],
 "css-x-background-image-and-size": [
+"css-x-automatic-size",
 "css-x-background-color",
 "css-x-font-size",
 "css-x-font-size-fluide-clamp"
 ],
 "css-x-block-inline": [
+"css-x-containing-block",
+"css-x-formatting-context",
 "css-x-inline-block",
 "css-x-inline-style"
 ],
@@ -54,6 +71,7 @@
 "css-x-box-sizing-border-box": [
 "css-x-border",
 "css-x-everything-is-a-box",
+"css-x-percentage-of-its-own-box",
 "css-x-total-width-of-a-box",
 "web-x-box-model",
 "web-x-ombre-et-arrondi"
@@ -63,11 +81,14 @@
 ],
 "css-x-cascade-layers": [
 "css-x-cascade-order",
+"css-x-full-order-of-the-cascade",
+"css-x-hidden-layer-group",
 "css-x-the-cascade",
 "web-x-specificite"
 ],
 "css-x-cascade-order": [
 "css-x-cascade-layers",
+"css-x-full-order-of-the-cascade",
 "css-x-shorthand-order",
 "css-x-source-order",
 "css-x-the-cascade",
@@ -149,6 +170,7 @@
 "web-x-mode-sombre-prefers-color-scheme"
 ],
 "css-x-computed-value": [
+"css-x-declared-computed-used",
 "css-x-devtools-computed-lighthouse"
 ],
 "css-x-container-needs-a-type": [
@@ -158,6 +180,11 @@
 ],
 "css-x-container-queries": [
 "css-x-container-needs-a-type"
+],
+"css-x-containing-block": [
+"css-x-block-inline",
+"css-x-formatting-context",
+"css-x-inline-block"
 ],
 "css-x-content-property": [
 "css-x-css-property",
@@ -183,12 +210,17 @@
 "css-x-unknown-property-is-ignored"
 ],
 "css-x-css-rule": [
+"css-x-absent-beaten-or-useless",
 "css-x-reading-a-rule-aloud",
 "css-x-scope-rule"
 ],
 "css-x-declaration": [
 "css-x-later-declaration-wins",
 "css-x-several-declarations"
+],
+"css-x-declared-computed-used": [
+"css-x-computed-value",
+"css-x-devtools-computed-lighthouse"
 ],
 "css-x-default-browser-styles": [
 "css-x-font-style",
@@ -197,6 +229,14 @@
 "css-x-style-not-applied",
 "css-x-style-tag",
 "css-x-unlayered-styles-win"
+],
+"css-x-definite-height": [
+"css-x-fixed-height-trap",
+"css-x-line-height-basics",
+"css-x-line-height-rythme-vertical",
+"css-x-mobile-viewport-height-dvh",
+"css-x-percentage-height",
+"css-x-width-height"
 ],
 "css-x-descendant-selector": [
 "css-x-attribute-selector",
@@ -212,6 +252,7 @@
 ],
 "css-x-devtools-computed-lighthouse": [
 "css-x-computed-value",
+"css-x-declared-computed-used",
 "css-x-try-it-in-devtools"
 ],
 "css-x-display-none": [
@@ -232,6 +273,7 @@
 ],
 "css-x-everything-is-a-box": [
 "css-x-box-sizing-border-box",
+"css-x-percentage-of-its-own-box",
 "css-x-total-width-of-a-box",
 "web-x-box-model",
 "web-x-ombre-et-arrondi"
@@ -246,6 +288,7 @@
 "css-x-tailwind-utility-first"
 ],
 "css-x-fixed-height-trap": [
+"css-x-definite-height",
 "css-x-line-height-basics",
 "css-x-line-height-rythme-vertical",
 "css-x-mobile-viewport-height-dvh",
@@ -272,6 +315,8 @@
 "css-x-long-word-overflow",
 "css-x-max-width",
 "css-x-overflow-text-overflow",
+"css-x-real-source-of-the-overflow",
+"css-x-smallest-and-ideal-width",
 "css-x-total-width-of-a-box",
 "css-x-width-height"
 ],
@@ -307,6 +352,7 @@
 "web-x-pile-de-polices"
 ],
 "css-x-font-size": [
+"css-x-automatic-size",
 "css-x-background-image-and-size",
 "css-x-font-display-swap",
 "css-x-font-family",
@@ -318,6 +364,7 @@
 "web-x-pile-de-polices"
 ],
 "css-x-font-size-fluide-clamp": [
+"css-x-automatic-size",
 "css-x-background-image-and-size",
 "css-x-font-display-swap",
 "css-x-font-family",
@@ -354,11 +401,25 @@
 "css-x-web-font-font-face",
 "web-x-pile-de-polices"
 ],
+"css-x-formatting-context": [
+"css-x-block-inline",
+"css-x-containing-block",
+"css-x-inline-block",
+"css-x-stacking-context"
+],
 "css-x-fr-unit": [
 "css-x-units-are-required",
 "css-x-zero-needs-no-unit",
 "web-x-unites-relatives",
 "web-x-unites-rem-et-em"
+],
+"css-x-full-order-of-the-cascade": [
+"css-x-cascade-layers",
+"css-x-cascade-order",
+"css-x-shorthand-order",
+"css-x-source-order",
+"css-x-the-cascade",
+"css-x-transform-order"
 ],
 "css-x-grid-auto-fit-and-minmax": [
 "css-x-auto-margins",
@@ -388,6 +449,10 @@
 "css-x-text-color",
 "web-x-couleurs-css",
 "web-x-mode-sombre-prefers-color-scheme"
+],
+"css-x-hidden-layer-group": [
+"css-x-cascade-layers",
+"css-x-visibility-hidden"
 ],
 "css-x-hover-style": [
 "css-x-default-browser-styles",
@@ -422,6 +487,8 @@
 ],
 "css-x-inline-block": [
 "css-x-block-inline",
+"css-x-containing-block",
+"css-x-formatting-context",
 "css-x-inline-style"
 ],
 "css-x-inline-style": [
@@ -442,6 +509,7 @@
 "css-x-largeur-de-lecture-ch": [
 "css-x-flex-item-overflow-min-width-0",
 "css-x-max-width",
+"css-x-smallest-and-ideal-width",
 "css-x-total-width-of-a-box",
 "css-x-width-height"
 ],
@@ -457,6 +525,7 @@
 "web-x-mode-sombre-prefers-color-scheme"
 ],
 "css-x-line-height-basics": [
+"css-x-definite-height",
 "css-x-fixed-height-trap",
 "css-x-inheritance-basics",
 "css-x-line-height-rythme-vertical",
@@ -465,6 +534,7 @@
 "css-x-width-height"
 ],
 "css-x-line-height-rythme-vertical": [
+"css-x-definite-height",
 "css-x-fixed-height-trap",
 "css-x-line-height-basics",
 "css-x-mobile-viewport-height-dvh",
@@ -485,7 +555,8 @@
 ],
 "css-x-long-word-overflow": [
 "css-x-flex-item-overflow-min-width-0",
-"css-x-overflow-text-overflow"
+"css-x-overflow-text-overflow",
+"css-x-real-source-of-the-overflow"
 ],
 "css-x-margin": [
 "css-x-auto-margins",
@@ -510,6 +581,7 @@
 "css-x-max-width": [
 "css-x-flex-item-overflow-min-width-0",
 "css-x-largeur-de-lecture-ch",
+"css-x-smallest-and-ideal-width",
 "css-x-total-width-of-a-box",
 "css-x-width-height"
 ],
@@ -522,6 +594,7 @@
 "css-x-tailwind-utility-first"
 ],
 "css-x-mobile-viewport-height-dvh": [
+"css-x-definite-height",
 "css-x-fixed-height-trap",
 "css-x-line-height-basics",
 "css-x-line-height-rythme-vertical",
@@ -575,7 +648,8 @@
 ],
 "css-x-overflow-text-overflow": [
 "css-x-flex-item-overflow-min-width-0",
-"css-x-long-word-overflow"
+"css-x-long-word-overflow",
+"css-x-real-source-of-the-overflow"
 ],
 "css-x-padding": [
 "css-x-margin-padding-gap"
@@ -584,11 +658,21 @@
 "css-x-what-css-is-for"
 ],
 "css-x-percentage-height": [
+"css-x-definite-height",
 "css-x-fixed-height-trap",
 "css-x-line-height-basics",
 "css-x-line-height-rythme-vertical",
 "css-x-mobile-viewport-height-dvh",
+"css-x-percentage-of-its-own-box",
 "css-x-width-height"
+],
+"css-x-percentage-of-its-own-box": [
+"css-x-box-sizing-border-box",
+"css-x-everything-is-a-box",
+"css-x-percentage-height",
+"css-x-total-width-of-a-box",
+"web-x-box-model",
+"web-x-ombre-et-arrondi"
 ],
 "css-x-pseudo-elements-before": [
 "css-x-element-with-a-class",
@@ -599,8 +683,15 @@
 "css-x-contrast-color"
 ],
 "css-x-reading-a-rule-aloud": [
+"css-x-absent-beaten-or-useless",
 "css-x-css-rule",
 "css-x-scope-rule"
+],
+"css-x-real-source-of-the-overflow": [
+"css-x-flex-item-overflow-min-width-0",
+"css-x-long-word-overflow",
+"css-x-overflow-text-overflow",
+"css-x-source-order"
 ],
 "css-x-reusable-class": [
 "css-x-class-beats-type",
@@ -627,6 +718,7 @@
 "web-x-variables-css"
 ],
 "css-x-scope-rule": [
+"css-x-absent-beaten-or-useless",
 "css-x-css-rule",
 "css-x-reading-a-rule-aloud"
 ],
@@ -672,26 +764,49 @@
 "css-x-later-declaration-wins",
 "css-x-several-classes-on-one-element"
 ],
+"css-x-sharing-the-free-space": [
+"css-x-space-changes-the-meaning",
+"css-x-spaces-in-calc"
+],
 "css-x-short-hex-code": [
 "css-x-hex-color"
 ],
 "css-x-shorthand-order": [
 "css-x-cascade-order",
+"css-x-full-order-of-the-cascade",
 "css-x-source-order",
 "css-x-transform-order",
 "css-x-two-value-shorthand"
 ],
+"css-x-smallest-and-ideal-width": [
+"css-x-flex-item-overflow-min-width-0",
+"css-x-largeur-de-lecture-ch",
+"css-x-max-width",
+"css-x-smallest-failing-example",
+"css-x-total-width-of-a-box",
+"css-x-width-height"
+],
+"css-x-smallest-failing-example": [
+"css-x-smallest-and-ideal-width"
+],
 "css-x-source-order": [
 "css-x-cascade-order",
+"css-x-full-order-of-the-cascade",
+"css-x-real-source-of-the-overflow",
 "css-x-shorthand-order",
 "css-x-transform-order"
 ],
 "css-x-space-changes-the-meaning": [
+"css-x-sharing-the-free-space",
 "css-x-spaces-in-calc"
 ],
 "css-x-spaces-in-calc": [
 "css-x-calc",
+"css-x-sharing-the-free-space",
 "css-x-space-changes-the-meaning"
+],
+"css-x-stacking-context": [
+"css-x-formatting-context"
 ],
 "css-x-sticky-position": [
 "css-x-object-position",
@@ -745,7 +860,8 @@
 ],
 "css-x-the-cascade": [
 "css-x-cascade-layers",
-"css-x-cascade-order"
+"css-x-cascade-order",
+"css-x-full-order-of-the-cascade"
 ],
 "css-x-total-width-of-a-box": [
 "css-x-box-sizing-border-box",
@@ -753,12 +869,15 @@
 "css-x-flex-item-overflow-min-width-0",
 "css-x-largeur-de-lecture-ch",
 "css-x-max-width",
+"css-x-percentage-of-its-own-box",
+"css-x-smallest-and-ideal-width",
 "css-x-width-height",
 "web-x-box-model",
 "web-x-ombre-et-arrondi"
 ],
 "css-x-transform-order": [
 "css-x-cascade-order",
+"css-x-full-order-of-the-cascade",
 "css-x-letter-spacing-text-transform",
 "css-x-shorthand-order",
 "css-x-source-order",
@@ -833,6 +952,9 @@
 "css-x-view-transitions": [
 "web-x-transition"
 ],
+"css-x-visibility-hidden": [
+"css-x-hidden-layer-group"
+],
 "css-x-web-font-font-face": [
 "css-x-font-display-swap",
 "css-x-font-family",
@@ -847,6 +969,7 @@
 "css-x-percent-of-what"
 ],
 "css-x-width-height": [
+"css-x-definite-height",
 "css-x-fixed-height-trap",
 "css-x-flex-item-overflow-min-width-0",
 "css-x-largeur-de-lecture-ch",
@@ -855,6 +978,7 @@
 "css-x-max-width",
 "css-x-mobile-viewport-height-dvh",
 "css-x-percentage-height",
+"css-x-smallest-and-ideal-width",
 "css-x-total-width-of-a-box"
 ],
 "css-x-wrong-stylesheet-path": [
@@ -28231,6 +28355,7 @@
 "css-x-box-sizing-border-box",
 "css-x-everything-is-a-box",
 "css-x-margin-padding-gap",
+"css-x-percentage-of-its-own-box",
 "css-x-total-width-of-a-box",
 "web-x-ombre-et-arrondi"
 ],
@@ -28374,6 +28499,7 @@
 "css-x-border",
 "css-x-box-sizing-border-box",
 "css-x-everything-is-a-box",
+"css-x-percentage-of-its-own-box",
 "css-x-total-width-of-a-box",
 "web-x-box-model"
 ],

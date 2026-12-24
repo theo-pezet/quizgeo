@@ -1,0 +1,1360 @@
+{
+ "unit": {
+  "id": "css-debug-1",
+  "subjectId": "css",
+  "topic": "css-pro",
+  "world": "css-w4",
+  "title": "Why a layout breaks",
+  "description": "Expert level: real sizes, overflow, references, layers of the screen, full cascade, and repairs that deal with the cause"
+ },
+ "cards": [
+  {
+   "slug": "smallest-failing-example",
+   "level": "avance",
+   "term": "Smallest failing example",
+   "definition": "Remove half of the HTML and CSS. If the defect remains, continue with that half; otherwise, look in the other one. A few turns are enough to isolate ten lines. Often, the cause becomes visible on the way, and the example can be shown to someone.",
+   "example": "300 rules: after 5 cuts, about 10 remain.",
+   "alts": [
+    "Cutting a page in two again and again until only the lines that cause the defect remain."
+   ]
+  },
+  {
+   "slug": "declared-computed-used",
+   "level": "avance",
+   "term": "Declared, computed, used",
+   "definition": "Three stages. Declared: what a rule asks for. Computed: what is passed on to children. Used: what is really drawn, in pixels. getComputedStyle() mixes them: for a width it usually gives the pixels drawn, but the computed value if the element is not displayed.",
+   "example": "width: 50% is declared, 50% is computed, 200px is used in a box of 400.",
+   "alts": [
+    "Distinguishing what was written, what is transmitted and what finally appears on the screen."
+   ]
+  },
+  {
+   "slug": "real-source-of-the-overflow",
+   "level": "avance",
+   "term": "Real source of the overflow",
+   "definition": "A page that scrolls sideways has one element that goes past the edge. It is rarely the one that looks wrong. Compare the right edge of each element with the width of the page, or remove blocks one by one. Hiding the overflow on body only hides the search.",
+   "example": "el.getBoundingClientRect().right > innerWidth",
+   "alts": [
+    "Tracking down the box that really goes past the edge, rather than the place where it is seen."
+   ]
+  },
+  {
+   "slug": "absent-beaten-or-useless",
+   "level": "avance",
+   "term": "Absent, beaten or useless rule",
+   "definition": "Three failures that look alike. Absent from the Styles panel: the selector does not match, or the file was not loaded. Crossed out: another rule won. Active, but nothing changes: the property does not apply to this kind of box, or something else limits the size.",
+   "example": "width on a span: active in the panel, without any effect.",
+   "alts": [
+    "Sorting a style that fails into three families before touching the code."
+   ]
+  },
+  {
+   "slug": "automatic-size",
+   "level": "avance",
+   "term": "Automatic size",
+   "definition": "auto does not mean one thing. A block fills the width available, margins included. A float, an absolute element or an inline-block shrinks around its content. A flex or grid item is first sized by its content, then stretched or not by its container.",
+   "example": "The same div: 300 px in the flow, 48 px once in position: absolute.",
+   "alts": [
+    "What a box decides about its own width when nobody has written one."
+   ]
+  },
+  {
+   "slug": "percentage-of-its-own-box",
+   "level": "avance",
+   "term": "Percentage of its own box",
+   "definition": "Not all percentages look at the parent. In transform: translate(), they refer to the element itself. In line-height, to the size of the text. And padding-top looks at the width of the container, never at its height.",
+   "example": "top: 50% moves by half the parent, translateY(-50%) by half of itself.",
+   "alts": [
+    "Relative values that measure the element rather than the one around it."
+   ]
+  },
+  {
+   "slug": "smallest-and-ideal-width",
+   "level": "avance",
+   "term": "Smallest and ideal width",
+   "definition": "Each content has two natural widths. min-content: the narrowest without overflowing, so the longest word or image. max-content: everything on one line. Flex, grid and tables start from these two numbers to share the space.",
+   "example": "Three tags of 80 px: 80 at the smallest, 240 at the ideal.",
+   "alts": [
+    "The two natural measurements a layout asks of a content before distributing the room."
+   ]
+  },
+  {
+   "slug": "automatic-minimum",
+   "level": "avance",
+   "term": "Automatic minimum",
+   "definition": "A flex item has min-width: auto, so it stops shrinking at the smallest width of its content. The default minimum becomes 0 with min-width: 0, or if the item is a scroll container. Each level of nested flex boxes needs the same permission.",
+   "example": "A long address inside two nested rows: min-width: 0 on both.",
+   "alts": [
+    "The hidden floor that prevents an item from becoming narrower than what it contains."
+   ]
+  },
+  {
+   "slug": "sharing-the-free-space",
+   "level": "avance",
+   "term": "Sharing the free space",
+   "definition": "Start from the bases (flex-basis, plus padding, borders, gaps). What is left is shared by flex-grow. If room is missing, the shortage is shared by flex-shrink multiplied by the base: large items lose more. Then minimums and maximums correct the result.",
+   "example": "600 px, bases 200 and 100, grow 1 and 2: 300 left, so 300 and 300.",
+   "alts": [
+    "Calculating final sizes from starting sizes, then from the surplus or the shortage."
+   ]
+  },
+  {
+   "slug": "fr-with-a-floor",
+   "level": "avance",
+   "term": "Fraction with a floor",
+   "definition": "1fr means minmax(auto, 1fr): the column has a share, but never less than its content requires. A long word or a wide table then breaks the equality of the columns. minmax(0, 1fr) removes the floor, and the content must then wrap or scroll by itself.",
+   "example": "repeat(3, minmax(0, 1fr)): three equal columns, whatever the texts.",
+   "alts": [
+    "Why a proportional column can be wider than its share, and how to forbid it."
+   ]
+  },
+  {
+   "slug": "definite-height",
+   "level": "avance",
+   "term": "Definite height",
+   "definition": "A height in percent needs a parent whose height is known before looking at the content. min-height on the parent is not enough. A flex or grid item that is stretched, on the other hand, usually counts as known: it is often the simplest way out.",
+   "example": "min-height: 100vh on the parent, height: 100% inside: the height stays automatic.",
+   "alts": [
+    "A vertical size fixed independently of the content, which percentages require."
+   ]
+  },
+  {
+   "slug": "containing-block",
+   "level": "avance",
+   "term": "Containing block",
+   "definition": "The rectangle that serves as a reference for positions and percentages. For absolute, it is not only an ancestor with a position: transform, filter or contain: layout also create one. They even catch an element in position: fixed.",
+   "example": "A panel in position: fixed that moves with its card: the card has a transform.",
+   "alts": [
+    "The box from which offsets are measured, sometimes created by an unexpected property."
+   ]
+  },
+  {
+   "slug": "hidden-layer-group",
+   "level": "avance",
+   "term": "Hidden layer group",
+   "definition": "z-index only compares elements of the same group. opacity below 1, transform, filter, isolation, position: fixed, or a z-index on a flex item each open a new group. So before raising a number, go up the ancestors to find which groups are really compared.",
+   "example": "A menu at 9999 in a header at 1 goes under a page at 2.",
+   "alts": [
+    "Searching for the ancestors that enclose an element before giving it a higher number."
+   ]
+  },
+  {
+   "slug": "room-to-stick",
+   "level": "avance",
+   "term": "Room to stick",
+   "definition": "A sticky element needs three things: an edge such as top, room to move inside its parent, and the right scrolling ancestor. overflow: hidden, auto or scroll on an ancestor makes that ancestor the reference, even if it never scrolls. clip does not.",
+   "example": "A side column stretched to the full height of the row has no room left.",
+   "alts": [
+    "The conditions without which an element refuses to stay visible while scrolling."
+   ]
+  },
+  {
+   "slug": "formatting-context",
+   "level": "avance",
+   "term": "Block formatting context",
+   "definition": "A box that manages its content separately. Inside, floats are contained, and the margins of the children do not go out. Flex and grid items never merge their margins. display: flow-root creates such a box without any other effect.",
+   "example": "A title whose margin pushes the whole card down: flow-root on the card.",
+   "alts": [
+    "A separate layout area whose inner margins and floats have no effect outside."
+   ]
+  },
+  {
+   "slug": "price-of-hiding",
+   "level": "avance",
+   "term": "Price of hiding",
+   "definition": "overflow: hidden cuts what is seen, but the box can still scroll: by script, by a link, or when the keyboard reaches a hidden button. It also becomes the reference of sticky elements. overflow: clip cuts without scrolling. Neither replaces the repair.",
+   "example": "A button reached with Tab moves the content of a box that has no scrollbar.",
+   "alts": [
+    "The side effects of cutting what goes past the edges of a box."
+   ]
+  },
+  {
+   "slug": "full-order-of-the-cascade",
+   "level": "avance",
+   "term": "Full order of the cascade",
+   "definition": "Rules that match, then origin and importance, layers, specificity, proximity with @scope, and lastly the order in the file. With !important, the order of the layers is reversed. An animation beats normal rules, not !important ones; a transition in progress beats everything.",
+   "example": "Two layers, the same !important property: the first layer declared wins.",
+   "alts": [
+    "The complete series of criteria that decides between several matching declarations."
+   ]
+  },
+  {
+   "slug": "going-back-to-which-value",
+   "level": "avance",
+   "term": "Going back to which value?",
+   "definition": "initial: the default of the property, even for a div, which becomes inline. inherit: the value of the parent. unset: one or the other, depending on the property. revert: the browser’s style. revert-layer: the value before the present layer. Often, revert is the one wanted.",
+   "example": "all: unset on a button also removes its focus outline.",
+   "alts": [
+    "Choosing among five keywords the one that cancels a style without breaking the element."
+   ]
+  },
+  {
+   "slug": "choosing-the-layout",
+   "level": "avance",
+   "term": "Choosing the layout",
+   "definition": "Start from the content, not from the drawing. Texts that follow one another: normal flow. One line whose items decide their size: flex. Alignment in rows and columns: grid. Then test with too much text, none, a narrow box, the keyboard and the reading order.",
+   "example": "Product cards whose prices must align: grid. A row of tags: flex with wrap.",
+   "alts": [
+    "Selecting flow, flex or grid according to who decides the sizes and what must align."
+   ]
+  },
+  {
+   "slug": "cause-not-symptom",
+   "level": "avance",
+   "term": "Cause, not symptom",
+   "definition": "A number found by trial, such as top: 37px, or one more !important, repairs today’s screen. Ask what it compensates for. !important keeps honest uses: small utility classes, a user’s style, reduced motion, or a third-party style that you cannot modify. Write the reason.",
+   "example": "margin-top: -13px that hides a line-height: the next font breaks everything.",
+   "alts": [
+    "Correcting the rule that produces the defect instead of adding a second one that compensates for it."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "How wide is .note on the screen, padding and borders included?",
+   "choices": [
+    "300 px",
+    "350 px",
+    "250 px",
+    "66 px"
+   ],
+   "explain": "Without a width, a block fills what is available: the padding and the borders are taken from the 300 px. There are 250 px left for the text.",
+   "code": {
+    "lang": "css",
+    "src": ".box  { width: 300px }\n.note { padding: 20px;\n        border: 5px solid }\n\n<div class=\"box\">\n  <div class=\"note\">Hi</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "Someone adds width: 100%. How wide is .note now, padding and borders included?",
+     "choices": [
+      "350 px",
+      "300 px",
+      "250 px",
+      "340 px"
+     ],
+     "explain": "100% gives 300 px to the content, then 40 and 10 are added. auto and 100% are not synonyms: here, removing the line is the best repair.",
+     "code": {
+      "lang": "css",
+      "src": ".box  { width: 300px }\n.note { width: 100%;\n        padding: 20px;\n        border: 5px solid }\n\n<div class=\"box\">\n  <div class=\"note\">Hi</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How tall is .in, which is empty?",
+   "choices": [
+    "40 px",
+    "20 px",
+    "60 px",
+    "0 px"
+   ],
+   "explain": "Padding in percent, even at the top, refers to the width of the container: 10% of 400. Its height plays no part.",
+   "code": {
+    "lang": "css",
+    "src": ".box { width: 400px; height: 200px }\n.in  { padding-top: 10% }\n\n<div class=\"box\">\n  <div class=\"in\"></div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "By how much is .in moved to the right?",
+     "choices": [
+      "50 px",
+      "200 px",
+      "100 px",
+      "25 px"
+     ],
+     "explain": "In a translation, the percentage refers to the element itself: half of 100. left: 50% would have given 200.",
+     "code": {
+      "lang": "css",
+      "src": ".box { width: 400px }\n.in  { width: 100px; height: 50px;\n       transform: translateX(50%) }\n\n<div class=\"box\">\n  <div class=\"in\"></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The text takes one line of 20 px. How tall is .in?",
+   "choices": [
+    "20 px",
+    "600 px",
+    "0 px",
+    "580 px"
+   ],
+   "explain": "min-height is a floor, not a known height. The percentage has no reference, and becomes auto: the height of the text.",
+   "code": {
+    "lang": "css",
+    "src": ".page { min-height: 600px }\n.in   { height: 100% }\n\n<div class=\"page\">\n  <div class=\"in\">Hello</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "Same page, but the parent is now a flex container. How tall is .in?",
+     "choices": [
+      "600 px",
+      "20 px",
+      "0 px",
+      "300 px"
+     ],
+     "explain": "By default, items are stretched across the axis. No height to write, and it still works if the content becomes taller than 600.",
+     "code": {
+      "lang": "css",
+      "src": ".page { display: flex;\n        min-height: 600px }\n\n<div class=\"page\">\n  <div class=\"in\">Hello</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How wide is .text?",
+   "choices": [
+    "400 px",
+    "300 px",
+    "350 px",
+    "0 px"
+   ],
+   "explain": "flex: 1 allows it to shrink, but its automatic minimum is the smallest width of its content: 400. The row is exceeded by 100 px.",
+   "code": {
+    "lang": "css",
+    "src": ".row  { display: flex; width: 300px }\n.text { flex: 1 }\n.pic  { width: 400px; height: 9px }\n\n<div class=\"row\">\n  <div class=\"text\">\n    <div class=\"pic\"></div>\n  </div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "One line is added to .text. How wide is it now?",
+     "choices": [
+      "300 px",
+      "400 px",
+      "0 px",
+      "100 px"
+     ],
+     "explain": "The floor has gone, so the item fits in the row. But .pic still measures 400 and now comes out of .text: it needs its own rule, such as max-width: 100%.",
+     "code": {
+      "lang": "css",
+      "src": ".row  { display: flex; width: 300px }\n.text { flex: 1; min-width: 0 }\n.pic  { width: 400px; height: 9px }\n\n<div class=\"row\">\n  <div class=\"text\">\n    <div class=\"pic\"></div>\n  </div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The two boxes are empty. How wide is .a?",
+   "choices": [
+    "300 px",
+    "200 px",
+    "400 px",
+    "250 px"
+   ],
+   "explain": "600 − 200 − 100 = 300 px left, in 3 shares of 100. .a receives one: 200 + 100. The mistake is to share the 600, rather than the rest.",
+   "code": {
+    "lang": "css",
+    "src": ".row { display: flex; width: 600px }\n.a   { flex: 1 1 200px }\n.b   { flex: 2 1 100px }\n\n<div class=\"row\">\n  <div class=\"a\"></div>\n  <div class=\"b\"></div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "This time, room is missing. How wide is .a, which is empty?",
+     "choices": [
+      "100 px",
+      "50 px",
+      "150 px",
+      "200 px"
+     ],
+     "explain": "600 − 300 = 300 px too many. The loss follows shrink × base: 200 and 400, so one third for .a. It goes from 200 to 100, and .b from 400 to 200.",
+     "code": {
+      "lang": "css",
+      "src": ".row { display: flex; width: 300px }\n.a   { flex: 0 1 200px }\n.b   { flex: 0 1 400px }\n\n<div class=\"row\">\n  <div class=\"a\"></div>\n  <div class=\"b\"></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How wide is the second column?",
+   "choices": [
+    "100 px",
+    "200 px",
+    "0 px",
+    "300 px"
+   ],
+   "explain": "1fr is not a promise of equality: the first column cannot go below its content, 300. The second one takes the rest.",
+   "code": {
+    "lang": "css",
+    "src": ".grid { display: grid; width: 400px;\n  grid-template-columns: 1fr 1fr }\n.pic  { width: 300px; height: 9px }\n\n<div class=\"grid\">\n  <div class=\"pic\"></div>\n  <div class=\"two\"></div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "How wide is the second column now?",
+     "choices": [
+      "200 px",
+      "100 px",
+      "400 px",
+      "300 px"
+     ],
+     "explain": "With a minimum of 0, the columns are equal. But .pic now overlaps the second one by 100 px: the defect has changed place, it remains to be dealt with.",
+     "code": {
+      "lang": "css",
+      "src": ".grid { display: grid; width: 400px;\n  grid-template-columns:\n    repeat(2, minmax(0, 1fr)) }\n.pic  { width: 300px; height: 9px }\n\n<div class=\"grid\">\n  <div class=\"pic\"></div>\n  <div class=\"two\"></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How wide is .badge?",
+   "choices": [
+    "500 px",
+    "200 px",
+    "800 px",
+    "32 px"
+   ],
+   "explain": ".card has no position: it does not count. The reference is .page, and the two edges stretch the badge over its 500 px.",
+   "code": {
+    "lang": "css",
+    "src": ".page  { position: relative;\n         width: 500px }\n.card  { width: 200px }\n.badge { position: absolute;\n         left: 0; right: 0 }\n\n<div class=\"page\">\n  <div class=\"card\">\n    <div class=\"badge\">New</div>\n  </div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": ".card receives a transform that moves nothing. How wide is .badge?",
+     "choices": [
+      "200 px",
+      "500 px",
+      "0 px",
+      "300 px"
+     ],
+     "explain": "A transform, even without visible effect, makes .card the reference of its absolute descendants. An animation added on a card can therefore move a badge.",
+     "code": {
+      "lang": "css",
+      "src": ".page  { position: relative;\n         width: 500px }\n.card  { width: 200px;\n         transform: translateX(0) }\n.badge { position: absolute;\n         left: 0; right: 0 }\n\n<div class=\"page\">\n  <div class=\"card\">\n    <div class=\"badge\">New</div>\n  </div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The menu and main overlap. Which one is in front?",
+   "choices": [
+    "main",
+    ".menu",
+    ".menu, but only on hover",
+    "Neither: the browser hesitates"
+   ],
+   "explain": "999 only counts inside the header. Outside, the header is compared with main: 1 against 2. The whole group goes underneath, menu included.",
+   "code": {
+    "lang": "css",
+    "src": "header { position: relative;\n         z-index: 1 }\n.menu  { position: absolute;\n         z-index: 999;\n         width: 200px; height: 200px }\nmain   { position: relative;\n         z-index: 2; height: 300px }\n\n<header><div class=\"menu\"></div>\n</header>\n<main></main>"
+   },
+   "variants": [
+    {
+     "prompt": "z-index: 1 is removed from the header. Which one is in front?",
+     "choices": [
+      ".menu",
+      "main",
+      "header, without its menu",
+      "The last one written in the CSS"
+     ],
+     "explain": "Without a number, this header no longer forms a group. The menu is then compared directly with main: 999 against 2.",
+     "code": {
+      "lang": "css",
+      "src": "header { position: relative; }\n.menu  { position: absolute;\n         z-index: 999;\n         width: 200px; height: 200px }\nmain   { position: relative;\n         z-index: 2; height: 300px }\n\n<header><div class=\"menu\"></div>\n</header>\n<main></main>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You scroll down by 500 px. Where is .bar?",
+   "choices": [
+    "Above the screen, out of sight",
+    "At the top of the screen",
+    "At the bottom of the screen",
+    "60 px from the top of the screen"
+   ],
+   "explain": "It sticks only inside its parent, which is exactly as tall as itself. No room to move: it leaves with .head. Put the property on .head.",
+   "code": {
+    "lang": "css",
+    "src": ".head { height: 60px }\n.bar  { position: sticky; top: 0;\n        height: 60px }\n\n<div class=\"head\">\n  <div class=\"bar\">Menu</div>\n</div>\n<div style=\"height: 3000px\"></div>"
+   },
+   "variants": [
+    {
+     "prompt": ".page cuts what goes past its edges. You scroll down by 500 px. Which value of overflow lets .bar stick to the top of the screen?",
+     "choices": [
+      "clip, as written here",
+      "hidden, with the same effect",
+      "auto, without a height",
+      "scroll, on both axes"
+     ],
+     "explain": "hidden, auto and scroll make .page the scrolling ancestor. As it never scrolls itself, the bar has nothing to follow. clip cuts without creating a scrolling area.",
+     "code": {
+      "lang": "css",
+      "src": ".page { overflow: clip }\n.bar  { position: sticky; top: 0;\n        height: 60px }\n\n<div class=\"page\">\n  <div class=\"bar\">Menu</div>\n  <div style=\"height: 3000px\"></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How much space is there between .a and .b?",
+   "choices": [
+    "30 px",
+    "50 px",
+    "20 px",
+    "25 px"
+   ],
+   "explain": "Two vertical margins that touch in the normal flow merge: the larger remains. This also applies between a parent and its first child.",
+   "code": {
+    "lang": "css",
+    "src": ".a { margin-bottom: 30px }\n.b { margin-top: 20px }\n\n<div>\n  <div class=\"a\">One</div>\n  <div class=\"b\">Two</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "The parent becomes a flex container. How much space is there now?",
+     "choices": [
+      "50 px",
+      "30 px",
+      "20 px",
+      "10 px"
+     ],
+     "explain": "The margins of flex items never merge. Going from the flow to flex can thus change all the spacing of a page. gap makes the intention clear.",
+     "code": {
+      "lang": "css",
+      "src": ".list { display: flex;\n        flex-direction: column }\n.a { margin-bottom: 30px }\n.b { margin-top: 20px }\n\n<div class=\"list\">\n  <div class=\"a\">One</div>\n  <div class=\"b\">Two</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How much space is there between the top of the card and the title?",
+   "choices": [
+    "0 px",
+    "40 px",
+    "20 px",
+    "80 px"
+   ],
+   "explain": "Nothing separates the two margins, so the child’s goes out of the card. The whole card goes down by 40 px, and the title stays stuck to its edge.",
+   "code": {
+    "lang": "css",
+    "src": ".card  { background: gold }\n.title { margin-top: 40px }\n\n<div class=\"card\">\n  <div class=\"title\">Offer</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "One line is added to the card. How much space is there now between its top and the title?",
+     "choices": [
+      "40 px",
+      "0 px",
+      "20 px",
+      "80 px"
+     ],
+     "explain": "flow-root makes the card a separate context: the margin stays inside. A padding on the card would say the same thing even more directly.",
+     "code": {
+      "lang": "css",
+      "src": ".card  { background: gold;\n         display: flow-root }\n.title { margin-top: 40px }\n\n<div class=\"card\">\n  <div class=\"title\">Offer</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "With the keyboard, someone reaches the button, which is cut. What happens?",
+   "choices": [
+    "The box scrolls, without a scrollbar",
+    "The button is skipped by the keyboard",
+    "Nothing: a cut element cannot scroll",
+    "The box grows, to show the button"
+   ],
+   "explain": "hidden removes the bar, not the ability to scroll. The top of the content disappears, and with the mouse, nothing allows you to come back.",
+   "code": {
+    "lang": "css",
+    "src": ".box    { height: 50px;\n          overflow: hidden }\n.filler { height: 300px }\n\n<div class=\"box\">\n  <div class=\"filler\"></div>\n  <button>Pay</button>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": ".box is 50 px tall and cuts its content. The menu is 200 px tall. What is visible?",
+     "choices": [
+      "The whole menu, below the box too",
+      "Only the first 50 px of the menu",
+      "Nothing at all of the menu",
+      "The menu, reduced to 50 px"
+     ],
+     "explain": "An absolute element is only cut by a box that is at its reference, or inside it. Here, the reference is .page. Adding position: relative to .box would cut the menu.",
+     "code": {
+      "lang": "css",
+      "src": ".page { position: relative }\n.box  { height: 50px;\n        overflow: hidden }\n.menu { position: absolute;\n        width: 100px; height: 200px }\n\n<div class=\"page\"><div class=\"box\">\n  <div class=\"menu\"></div>\n</div></div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What color is the title?",
+   "choices": [
+    "Green",
+    "Red",
+    "Black",
+    "A mix of both"
+   ],
+   "explain": "The layers are compared before the selectors. theme was announced last, so it wins, even against an id, and whatever the order of the blocks.",
+   "code": {
+    "lang": "css",
+    "src": "@layer base, theme;\n@layer theme {\n  h1 { color: green }\n}\n@layer base {\n  #title { color: red }\n}\n\n<h1 id=\"title\">Summer</h1>"
+   },
+   "variants": [
+    {
+     "prompt": "Both rules become important. What color is the title?",
+     "choices": [
+      "Red",
+      "Green",
+      "Black",
+      "A mix of both"
+     ],
+     "explain": "With !important, the order of the layers is reversed: the first one announced can protect what is essential. That is the reason for this strange rule.",
+     "code": {
+      "lang": "css",
+      "src": "@layer base, theme;\n@layer theme {\n  #title { color: green !important }\n}\n@layer base {\n  h1 { color: red !important }\n}\n\n<h1 id=\"title\">Summer</h1>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In current browsers, what color is the text?",
+   "choices": [
+    "White",
+    "Black",
+    "Gray",
+    "That of the browser"
+   ],
+   "explain": "Same layer, same specificity: the nearest scope wins, here .dark. Without @scope, .light p written last would have won.",
+   "code": {
+    "lang": "css",
+    "src": "@scope (.dark)  { p { color: white } }\n@scope (.light) { p { color: black } }\n\n<div class=\"light\">\n  <div class=\"dark\"><p>Hi</p></div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "The same thing without @scope. What color is the text?",
+     "choices": [
+      "Black",
+      "White",
+      "Gray",
+      "That of the browser"
+     ],
+     "explain": "Same strength, so the last one written wins. An ordinary selector does not know which ancestor is the nearest. Nested themes often fail for this reason.",
+     "code": {
+      "lang": "css",
+      "src": ".dark p  { color: white }\n.light p { color: black }\n\n<div class=\"light\">\n  <div class=\"dark\"><p>Hi</p></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is the display of the card?",
+   "choices": [
+    "inline",
+    "block",
+    "none",
+    "flex"
+   ],
+   "explain": "display is not inherited, so unset gives the default of the property: inline. That a div is a block comes from the style sheet of the browser.",
+   "code": {
+    "lang": "css",
+    "src": ".card { display: unset }\n\n<div class=\"card\">Hi</div>"
+   },
+   "variants": [
+    {
+     "prompt": "And with this other keyword?",
+     "choices": [
+      "block",
+      "inline",
+      "none",
+      "flex"
+     ],
+     "explain": "revert goes back to the browser’s style, where a div is a block. To cancel your own style on an ordinary element, it is generally the right word.",
+     "code": {
+      "lang": "css",
+      "src": ".card { display: revert }\n\n<div class=\"card\">Hi</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": ".in is displayed. What does getComputedStyle($0).width return for it?",
+   "choices": [
+    "200px",
+    "50%",
+    "400px",
+    "auto"
+   ],
+   "explain": "For a displayed element, the function gives the width used, in pixels. The computed value, in the sense of the standard, is still 50%.",
+   "code": {
+    "lang": "css",
+    "src": ".box { width: 400px }\n.in  { width: 50% }\n\n<div class=\"box\">\n  <div class=\"in\">Hi</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": ".box is now hidden. What does the function return for .in?",
+     "choices": [
+      "50%",
+      "0px",
+      "200px",
+      "none"
+     ],
+     "explain": "Without a box, there is nothing to measure: the computed value remains. A script that measures a closed menu must first display it, or read this answer carefully.",
+     "code": {
+      "lang": "css",
+      "src": ".box { display: none }\n.in  { width: 50% }\n\n<div class=\"box\">\n  <div class=\"in\">Hi</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Each tag is 80 px wide. How wide is .list?",
+   "choices": [
+    "80 px",
+    "240 px",
+    "800 px",
+    "0 px"
+   ],
+   "explain": "The narrowest without overflowing: one tag per line. This is the number that stops the shrinking of a flex item.",
+   "code": {
+    "lang": "css",
+    "src": ".list { width: min-content }\n.tag  { float: left;\n        width: 80px; height: 20px }\n\n<div class=\"list\">\n  <div class=\"tag\"></div>\n  <div class=\"tag\"></div>\n  <div class=\"tag\"></div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "And with this other keyword? The page is 800 px wide.",
+     "choices": [
+      "240 px",
+      "80 px",
+      "800 px",
+      "160 px"
+     ],
+     "explain": "Everything on one line, even if the page is narrower. A long sentence in max-content therefore goes past the edge of a phone.",
+     "code": {
+      "lang": "css",
+      "src": ".list { width: max-content }\n.tag  { float: left;\n        width: 80px; height: 20px }\n\n<div class=\"list\">\n  <div class=\"tag\"></div>\n  <div class=\"tag\"></div>\n  <div class=\"tag\"></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A page scrolls sideways by 15 px on Windows, and not on a phone. Which line do you suspect first?",
+   "choices": [
+    "width: 100vw on a banner",
+    "max-width: 100% on images",
+    "padding: 15px on the body",
+    "width: 100% on a header"
+   ],
+   "explain": "100vw generally includes the vertical scrollbar, about 15 px when it takes up space. On a phone, it floats above the page. 100% would have been enough.",
+   "variants": [
+    {
+     "prompt": "A page scrolls sideways, and you cannot see why. What is the surest way to find the cause?",
+     "choices": [
+      "List the boxes that go past the right edge",
+      "Put overflow-x: hidden on the body tag",
+      "Reduce the text size on the whole page",
+      "Replace all the pixels by percentages"
+     ],
+     "explain": "A short script compares the right edge of each box with the width of the page. Then look at the deepest box in the list. Hiding would leave the defect, and could break sticky elements."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A rule is active in the Styles panel, not crossed out. On the screen, nothing changes. Where do you look first?",
+   "choices": [
+    "Does this property apply to this box?",
+    "Is the selector precise enough here?",
+    "Has the style sheet been downloaded?",
+    "Is there an !important in another file?"
+   ],
+   "explain": "If it is active, it has already won: neither strength nor loading is at stake. Examples: width on an inline element, or a width limited by max-width.",
+   "variants": [
+    {
+     "prompt": "A rule does not appear at all in the Styles panel of the element. Which explanation is impossible?",
+     "choices": [
+      "Another, stronger rule has beaten it",
+      "The selector does not match the element",
+      "The file has not been loaded by the page",
+      "A brace is missing just before the rule"
+     ],
+     "explain": "A beaten rule is displayed, crossed out. An absent rule has not even taken part: look at the selector, the file and the syntax."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Product cards: titles of varying length, and prices that must be aligned from one card to the next, in rows and columns. What do you start with?",
+   "choices": [
+    "A grid, with aligned rows",
+    "Floats, with fixed heights",
+    "Nested flex boxes, with margins",
+    "Absolute positions, in pixels"
+   ],
+   "explain": "The alignment concerns two directions, and grid was made for that. subgrid lets the inside of the cards share the same lines. Fixed heights would break at the first long title.",
+   "variants": [
+    {
+     "prompt": "With order: -1, a search field written last is displayed first. What does a person who uses the keyboard notice?",
+     "choices": [
+      "They reach it last, despite its place",
+      "They reach it first, as on the screen",
+      "They cannot reach it with the keyboard",
+      "They reach it twice, at both places"
+     ],
+     "explain": "order moves the drawing, not the reading order. If the field must come first, move it in the HTML. This limit counts when choosing a layout."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A defect disappears when you remove an ancestor that seemed to have nothing to do with it. What do you do next?",
+   "choices": [
+    "Put it back, and halve its own rules",
+    "Delete this ancestor from the real page",
+    "Conclude that the browser has a defect",
+    "Add !important on the broken element"
+   ],
+   "explain": "You have found where, not yet why. By removing its rules in halves, you arrive at the one that matters: often an overflow, a transform or a display.",
+   "variants": [
+    {
+     "prompt": "Your small example, with the same ten lines, does not show the defect. What have you learned?",
+     "choices": [
+      "The cause is among what you removed",
+      "The defect did not really exist at all",
+      "The browser corrects small examples",
+      "The ten lines contain the real cause"
+     ],
+     "explain": "This is a result, not a failure. Put back half of what was removed, and start again. The real content, such as a long name, is part of the page too."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which use of !important is the easiest to defend?",
+   "choices": [
+    "A utility class .hidden, documented",
+    "A title that refuses to turn green",
+    "A margin found by trying ten values",
+    "A color, to go faster on Friday"
+   ],
+   "explain": "It has only one job, which must win everywhere. In the other cases, it hides a conflict that nobody has understood, and the next person will have to add their own.",
+   "variants": [
+    {
+     "prompt": "You find top: 37px in the style sheet, without a comment. The button seems well placed. What do you do?",
+     "choices": [
+      "Look for what the 37 px compensate for",
+      "Replace 37 by 40, a rounder number",
+      "Convert 37 px into rem, then move on",
+      "Delete the line, since it is ugly"
+     ],
+     "explain": "Often a header height or a line-height that will change one day. If the cause is found, the layout can place the button by itself. Without the cause, do not delete either."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The message that pushes the page",
+   "scenario": "A chat on a phone 320 px wide. Everything is fine, until a customer pastes an address of 90 characters: the page scrolls sideways.\n\nIn the test, the picture is 40 px wide, and the address needs 700 px on one line.",
+   "steps": [
+    {
+     "prompt": "How wide is .body here?",
+     "choices": [
+      "700 px",
+      "280 px",
+      "320 px",
+      "740 px"
+     ],
+     "feedback": "The share would be 320 − 40 = 280, but the automatic minimum of the item is its content. In the test, a width of 700 px stands for the address that cannot be cut."
+    },
+    {
+     "prompt": "A colleague adds only min-width: 0 to .body. What happens?",
+     "choices": [
+      ".body fits, the address still comes out",
+      "Everything is repaired, address included",
+      "Nothing changes at all in this message",
+      "The picture shrinks to make some room"
+     ],
+     "feedback": ".body goes down to 280 px. The text itself has not received permission to be cut, so it goes past the edge of .body."
+    },
+    {
+     "prompt": "Which second line suits the real address?",
+     "choices": [
+      "overflow-wrap: anywhere",
+      "white-space: nowrap",
+      "overflow: hidden",
+      "flex-shrink: 0"
+     ],
+     "feedback": "The address can then be cut anywhere if necessary. hidden would make its end unreadable, without a way to copy it. Interesting: anywhere alone already lowers the minimum, but min-width: 0 also protects from a wide image."
+    }
+   ],
+   "explain": "Two permissions: the box may shrink, and the content may be cut.",
+   "code": {
+    "lang": "css",
+    "src": ".msg  { display: flex; width: 320px }\n.pic  { flex: none; width: 40px }\n.body { flex: 1 }\n.link { width: 700px }\n\n<div class=\"msg\">\n  <div class=\"pic\"></div>\n  <div class=\"body\">\n    <p class=\"link\">(address)</p>\n  </div>\n</div>"
+   },
+   "variants": [
+    {
+     "scenario": "The same defect in the administration page: the table of orders pushes the page. No flex here, but a grid.\n\nThe page is 800 px wide, the menu 200, and the table needs 900.",
+     "steps": [
+      {
+       "prompt": "How wide is the second column?",
+       "choices": [
+        "900 px",
+        "600 px",
+        "800 px",
+        "1,100 px"
+       ],
+       "feedback": "1fr would give 600, but its automatic floor is the table. The same rule as in the chat, under another name."
+      },
+      {
+       "prompt": "A table of 12 columns cannot be cut like an address. What do you do?",
+       "choices": [
+        "minmax(0, 1fr), and main scrolls sideways",
+        "overflow-wrap: anywhere on all the cells",
+        "A menu of 0 px, to gain a little room",
+        "font-size: 6px in the whole of the table"
+       ],
+       "feedback": "The column goes back to 600 px, and only the table scrolls, with overflow-x: auto. The menu and the page no longer move."
+      },
+      {
+       "prompt": "What must be checked for people who do not use a mouse?",
+       "choices": [
+        "The area can be scrolled with the keyboard",
+        "The table has fewer than 12 columns",
+        "The scrollbar has the color of the brand",
+        "The menu is written after the table"
+       ],
+       "feedback": "A scrolling area must be reachable: tabindex=\"0\" and a name, if the browser does not already do it. Otherwise, the last columns do not exist for them."
+      }
+     ],
+     "explain": "Same cause, another repair: what can be cut wraps, what cannot scrolls in its own box.",
+     "code": {
+      "lang": "css",
+      "src": ".app   { display: grid; width: 800px;\n  grid-template-columns: 200px 1fr }\n.table { width: 900px; height: 50px }\n\n<div class=\"app\">\n  <nav>Menu</nav>\n  <main>\n    <div class=\"table\"></div>\n  </main>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The menu that goes under",
+   "scenario": "Since this morning, the menu of the shop opens under the promotional banner. Nobody has touched the menu. A colleague has already gone from 100 to 9999, without effect.\n\nYesterday’s change: a slight transparency on the header.",
+   "steps": [
+    {
+     "prompt": "Why has 9999 no effect?",
+     "choices": [
+      "It only counts inside the header",
+      "The maximum allowed number is 999",
+      "position: absolute ignores z-index",
+      "The banner is loaded after the menu"
+     ],
+     "feedback": "opacity below 1 makes the header a closed group, which is worth 0 outside. The banner is at 1."
+    },
+    {
+     "prompt": "Which repair deals with the cause?",
+     "choices": [
+      "Make the background transparent, not the header",
+      "Put 99999 on the menu, then reload the page",
+      "Remove the z-index of all the other elements too",
+      "Move the menu 200 px lower than the banner"
+     ],
+     "feedback": "background: rgb(255 255 255 / .97) gives the same look, without a group. If the header must stay a group, give it a position and a number above that of the banner."
+    },
+    {
+     "prompt": "How do you prevent the next surprise?",
+     "choices": [
+      "A short list of levels, named and shared",
+      "A rule: always add one zero to the number",
+      "A ban on opacity in the whole project",
+      "A z-index on every element of the page"
+     ],
+     "feedback": "For example --z-banner: 1, --z-header: 10. With isolation: isolate on the components, their inner numbers no longer go out. Few levels, and everyone knows them."
+    }
+   ],
+   "explain": "A z-index is read from the outside inwards: first the groups, then the numbers.",
+   "code": {
+    "lang": "css",
+    "src": "header { opacity: .97 }\n.menu  { position: absolute;\n         z-index: 9999;\n         width: 200px; height: 200px }\n.promo { position: relative;\n         z-index: 1; height: 100px }\n\n<header>\n  <div class=\"menu\"></div>\n</header>\n<div class=\"promo\"></div>"
+   },
+   "variants": [
+    {
+     "scenario": "Another day, another menu: the one of a product card. Only a strip of it is visible, and nothing covers it.",
+     "steps": [
+      {
+       "prompt": "How much of the menu is visible, in height?",
+       "choices": [
+        "20 px",
+        "60 px",
+        "200 px",
+        "0 px"
+       ],
+       "feedback": "It starts at 40 px, and the card cuts at 60. No z-index brings back what has been cut."
+      },
+      {
+       "prompt": "overflow: hidden is there for the rounded corners of the photo. What is the simplest repair?",
+       "choices": [
+        "Put it on the photo, not on the card",
+        "Remove the rounded corners for ever",
+        "Make the card 240 px tall in all cases",
+        "Move the photo outside of the card"
+       ],
+       "feedback": "The cut stays where it is useful. This assumes that nothing else in the card needs to be cut: check with a long title."
+      },
+      {
+       "prompt": "In another list, the cut must remain. Which tool shows a menu above everything?",
+       "choices": [
+        "The popover attribute, in the top layer",
+        "position: sticky, on the whole menu",
+        "A second menu, hidden under the first",
+        "transform: scale(1), on the card"
+       ],
+       "feedback": "The top layer is not cut by ancestors and does not depend on z-index. It also handles Escape and a click outside. The position next to the button remains to be managed."
+      }
+     ],
+     "explain": "Covered or cut? The question comes before any number.",
+     "code": {
+      "lang": "css",
+      "src": ".card { position: relative;\n        height: 60px;\n        overflow: hidden }\n.menu { position: absolute; top: 40px;\n        z-index: 9999;\n        width: 200px; height: 200px }\n\n<div class=\"card\">\n  <div class=\"menu\"></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The summary that no longer follows",
+   "scenario": "In the basket, the summary with the \"Pay\" button had to stay visible while scrolling. It has not done so since the last release, on all browsers.\n\nThe change: a decoration that went past the right edge was hidden.",
+   "steps": [
+    {
+     "prompt": "What is the link between a decoration and this summary?",
+     "choices": [
+      ".page has become its scrolling ancestor",
+      "The decoration covers it as you scroll",
+      "sticky does not work with a fixed height",
+      "overflow-x also removes the top value"
+     ],
+     "feedback": "hidden on one axis makes the box a scroll container, on both axes. The summary sticks to .page, which does not scroll: the window does."
+    },
+    {
+     "prompt": "Which one-word change keeps both?",
+     "choices": [
+      "clip in place of hidden",
+      "auto in place of hidden",
+      "fixed in place of sticky",
+      "static in place of sticky"
+     ],
+     "feedback": "overflow-x: clip cuts without creating a scrolling area. fixed would work too, but would leave the flow and cover the list."
+    },
+    {
+     "prompt": "A test must prevent this from coming back. What do you check?",
+     "choices": [
+      "After scrolling, the button is on screen",
+      "The word hidden is absent from all the CSS",
+      "The style sheet has not changed at all",
+      "The page takes less than 2 s to display"
+     ],
+     "feedback": "Scroll by 500 px in a real browser, then read the position of the button. This describes the need, whatever the technique. The other checks would let other causes through."
+    }
+   ],
+   "explain": "An overflow never concerns only what it cuts.",
+   "code": {
+    "lang": "css",
+    "src": ".page { overflow-x: hidden }\n.sum  { position: sticky; top: 0;\n        height: 80px }\n.list { height: 3000px }\n\n<div class=\"page\">\n  <div class=\"sum\">Pay</div>\n  <div class=\"list\"></div>\n</div>"
+   },
+   "variants": [
+    {
+     "scenario": "On the order page, another summary does not stick either. This time, no ancestor has an overflow.\n\nThe list is 3,000 px tall.",
+     "steps": [
+      {
+       "prompt": "How tall is .side?",
+       "choices": [
+        "3,000 px",
+        "1,500 px",
+        "20 px",
+        "600 px"
+       ],
+       "feedback": "In a row, items are stretched to the height of the tallest one. An element as tall as its parent has no room to stick: it goes up with it."
+      },
+      {
+       "prompt": "Which line repairs it?",
+       "choices": [
+        "align-self: flex-start",
+        "align-items: stretch",
+        "position: absolute",
+        "overflow-y: scroll"
+       ],
+       "feedback": ".side takes the height of its content, and can slide along the 3,000 px. In a grid, align-self: start plays the same role."
+      },
+      {
+       "prompt": "The summary becomes taller than the screen: 900 px for 600. What is the risk?",
+       "choices": [
+        "Its bottom, with \"Pay\", stays out of reach",
+        "It covers the list on the left entirely",
+        "sticky is refused above 600 px in height",
+        "The page starts scrolling sideways again"
+       ],
+       "feedback": "While it sticks at the top, its last 300 px stay under the screen, until the end of the list. Limit its height and let it scroll, or put the button at the top."
+      }
+     ],
+     "explain": "Same symptom, two causes: the wrong scrolling ancestor, or no room to move.",
+     "code": {
+      "lang": "css",
+      "src": ".row  { display: flex }\n.list { width: 500px; height: 3000px }\n.side { width: 200px;\n        position: sticky; top: 0 }\n\n<div class=\"row\">\n  <div class=\"list\"></div>\n  <div class=\"side\">Pay</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The button that stays blue",
+   "scenario": "Nadia adds a well-known component library, then writes her own styles in a layer, \"to be clean\". Her green button stays blue.",
+   "steps": [
+    {
+     "prompt": "Why does blue win?",
+     "choices": [
+      "Styles outside a layer beat the layers",
+      "The library is loaded before our styles",
+      ".btn is stronger than .page .btn",
+      "A button cannot have a green background"
+     ],
+     "feedback": "Layers are compared before specificity and order. The library is not in a layer: it is in the last group, the strongest for normal rules."
+    },
+    {
+     "prompt": "What do you change?",
+     "choices": [
+      "Import the library into a layer of its own",
+      "Add !important on each of our own rules",
+      "Repeat .page .page .page in the selector",
+      "Copy the library, then remove its colors"
+     ],
+     "feedback": "@import url(lib.css) layer(lib); then @layer lib, app; announced first. All our styles win without effort, even with a simple class."
+    },
+    {
+     "prompt": "Three weeks later, a rule of the library with !important wins again. Is it normal?",
+     "choices": [
+      "Yes: between !important, the order is reversed",
+      "No: a layer cancels every !important it holds",
+      "Yes: the libraries always have the last word",
+      "No: the browser has forgotten the layers"
+     ],
+     "feedback": "lib comes before app, so its important rules win. Note the case, and look for the setting provided by the library: often a variable."
+    }
+   ],
+   "explain": "Deciding who wins once, in one line, is better than winning each time with a longer selector.",
+   "code": {
+    "lang": "css",
+    "src": "/* library, loaded first */\n.btn { background: blue }\n\n/* our styles, loaded after */\n@layer app {\n  .page .btn { background: green }\n}\n\n<div class=\"page\">\n  <button class=\"btn\">Buy</button>\n</div>"
+   },
+   "variants": [
+    {
+     "scenario": "In another project, everything is in layers. Nadia wants a red \"Delete\" button. It stays gray.\n\nThe Styles panel shows her rule, crossed out.",
+     "steps": [
+      {
+       "prompt": "Her rule has a class, and the layer app comes last. Why does she lose?",
+       "choices": [
+        "Between !important, the first layer wins",
+        "A tag is stronger than a class in a layer",
+        "A crossed-out rule contains a typing error",
+        "A button refuses red unless it is urgent"
+       ],
+       "feedback": "For normal rules, app would win. For important ones, the order of the layers is reversed: reset goes first."
+      },
+      {
+       "prompt": "What is the best repair?",
+       "choices": [
+        "Remove the !important from the reset",
+        "Add a second !important on .danger",
+        "Rename app, so that it is before reset",
+        "Write the rule in the style attribute"
+       ],
+       "feedback": "A reset gives starting values: it has no reason to be important. Hers then becomes unnecessary too. An inline style without !important would also lose."
+      },
+      {
+       "prompt": "The reset is supplied by another team, who used !important on purpose. What do you do first?",
+       "choices": [
+        "Ask what this rule was protecting",
+        "Copy their file and correct it quietly",
+        "Remove the layers from the whole project",
+        "Write a script that changes the color later"
+       ],
+       "feedback": "Perhaps a contrast problem, or a third-party widget. Without this information, you risk bringing back an old defect. Then decide together: a variable, or an exception."
+      }
+     ],
+     "explain": "Three words to look at before the selector: origin, importance, layer.",
+     "code": {
+      "lang": "css",
+      "src": "@layer reset, app;\n@layer reset {\n  button { background: gray\n           !important }\n}\n@layer app {\n  .danger { background: red\n            !important }\n}\n\n<button class=\"danger\">Delete</button>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three columns that are almost equal",
+   "scenario": "Three price cards. The designer measures them: the middle one is wider. \"Yet I wrote flex: 1 everywhere\", says Karim.\n\nThe row is 680 px wide. The middle card has 40 px of padding on each side.",
+   "steps": [
+    {
+     "prompt": "How wide is the middle card?",
+     "choices": [
+      "280 px",
+      "227 px",
+      "200 px",
+      "307 px"
+     ],
+     "feedback": "The base of .pro is 0, but its padding always takes 80 px. 680 − 80 = 600 remain, so 200 for each content. The middle one: 200 + 80."
+    },
+    {
+     "prompt": "Karim counted on border-box. Why is it not enough?",
+     "choices": [
+      "A box cannot be smaller than its padding",
+      "border-box does not exist for flex items",
+      "border-box must be written on the row",
+      "The property needs !important with flex"
+     ],
+     "feedback": "With a base of 0, border-box would like 80 px of padding to fit in 0. Impossible: the starting size stays at 80, and the sharing is no longer equal."
+    },
+    {
+     "prompt": "Which solution says \"equal\" directly?",
+     "choices": [
+      "A grid: repeat(3, minmax(0, 1fr))",
+      "flex: 1.2 on the two other cards",
+      "padding: 0 40px on the first card",
+      "width: 33% added to the middle one"
+     ],
+     "feedback": "The columns are calculated without looking at the padding: 226.67 px each. Changing the numbers by trial would only suit this width."
+    }
+   ],
+   "explain": "flex shares what remains. If the sizes must be equal, ask for equal sizes.",
+   "code": {
+    "lang": "css",
+    "src": ".row { display: flex; width: 680px }\n.c   { flex: 1;\n       box-sizing: border-box }\n.pro { padding: 0 40px }\n\n<div class=\"row\">\n  <div class=\"c a\"></div>\n  <div class=\"c pro\"></div>\n  <div class=\"c\"></div>\n</div>"
+   },
+   "variants": [
+    {
+     "scenario": "Another row, with two filters. \"The first must be twice as wide as the second\", so Karim wrote 2 and 1.\n\nThe contents measure 100 px and 200 px. The row is 600 px wide.",
+     "steps": [
+      {
+       "prompt": "How wide is .a?",
+       "choices": [
+        "300 px",
+        "400 px",
+        "200 px",
+        "350 px"
+       ],
+       "feedback": "With auto, we start from the contents: 100 and 200. There remain 300, in 3 shares: .a receives 200, so 300 in all. .b also reaches 300."
+      },
+      {
+       "prompt": "How do you obtain 400 and 200?",
+       "choices": [
+        "A base of 0: flex: 2 1 0 and 1 1 0",
+        "A larger number: flex: 4 1 auto",
+        "A gap of 100 px between the two",
+        "A width: auto on both of the filters"
+       ],
+       "feedback": "All the space is then shared, and not only the rest. With 4, the result would depend on the contents again, so on the language."
+      },
+      {
+       "prompt": "In German, the content of .b needs 260 px. What does it become with a base of 0?",
+       "choices": [
+        "260 px: its content sets the minimum",
+        "200 px: the share is always respected",
+        "300 px: the row is divided in two again",
+        "0 px: the text is too long to appear"
+       ],
+       "feedback": "The automatic minimum corrects the result, and .a goes down to 340. Decide: accept it, or allow the text to wrap. Ratios are wishes, minimums are limits."
+      }
+     ],
+     "explain": "Before calculating, ask three questions: which base, which rest, which limits.",
+     "code": {
+      "lang": "css",
+      "src": ".row { display: flex; width: 600px }\n.a   { flex: 2 1 auto }\n.b   { flex: 1 1 auto }\n.a i { display: block; width: 100px }\n.b i { display: block; width: 200px }\n\n<div class=\"row\">\n  <div class=\"a\"><i>Size</i></div>\n  <div class=\"b\"><i>Color</i></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "\"The button is cut on my phone\"",
+   "scenario": "A customer writes to a hotel: \"The Book button is cut on my phone.\" Nothing else.\n\nOn the team’s three phones, all is well. Here is the code.",
+   "steps": [
+    {
+     "prompt": "What can you conclude at this stage?",
+     "choices": [
+      "Nothing certain: only possible causes",
+      "The customer’s phone is too old for it",
+      "The button works: three phones prove it",
+      "The overflow is the cause, without a doubt"
+     ],
+     "feedback": "Fixed height and hidden overflow are suspects. But a banner in front, an extension or a translated page would give the same sentence."
+    },
+    {
+     "prompt": "What do you ask the customer?",
+     "choices": [
+      "A screenshot, the phone, their text size",
+      "To install another browser and try again",
+      "To describe the button in greater detail",
+      "To call reception to make the booking"
+     ],
+     "feedback": "The picture tells cut from covered. The model gives the width and the browser. The text size is often forgotten: many people enlarge it. In the meantime, reception can of course take the booking."
+    },
+    {
+     "prompt": "Without waiting, which quick test separates your hypotheses?",
+     "choices": [
+      "Text at 200%, on a screen 320 px wide",
+      "The same three phones, but once more",
+      "A search for \"cut button\" on the web",
+      "A larger button, released immediately"
+     ],
+     "feedback": "If the text is cut, the fixed height is a real defect, whatever the customer’s case. If all is well, look for something in front."
+    }
+   ],
+   "explain": "Naming what you do not know is part of the diagnosis.",
+   "code": {
+    "lang": "css",
+    "src": ".book { height: 40px;\n        overflow: hidden;\n        width: 140px }\n\n<button class=\"book\">\n  Book this room\n</button>"
+   },
+   "variants": [
+    {
+     "scenario": "The screenshot arrives: the text of the button takes two lines, and the second is cut. The text size is set to 200%.\n\nIn the test, two lines at this size need 80 px.",
+     "steps": [
+      {
+       "prompt": "How much of the text is lost, in height?",
+       "choices": [
+        "40 px",
+        "80 px",
+        "20 px",
+        "0 px"
+       ],
+       "feedback": "80 are needed, 40 are shown. This time, the cause is established: the picture and the test say the same thing."
+      },
+      {
+       "prompt": "What do you replace?",
+       "choices": [
+        "height by min-height, and add padding",
+        "height: 40px by height: 80px for all sizes",
+        "200% by a text size locked at 100%",
+        "The text by an icon without a name"
+       ],
+       "feedback": "The button stays 40 px tall at least, and grows with its text. Forbidding people to enlarge the text would remove what they need in order to read."
+      },
+      {
+       "prompt": "How do you look for the same defect elsewhere?",
+       "choices": [
+        "Fixed heights around text, then test 200%",
+        "Every use of the color of this button",
+        "Only the buttons whose text is \"Book\"",
+        "All of the pages, on the same three phones"
+       ],
+       "feedback": "Search for height in pixels on elements that contain text. Then an automatic check with enlarged text on the main pages. The customer reported one button, the cause can affect fifty."
+      }
+     ],
+     "explain": "One complaint, one cause, then all the places where this cause is found.",
+     "code": {
+      "lang": "css",
+      "src": ".book { height: 40px;\n        overflow: hidden;\n        width: 140px }\n.txt  { height: 80px }\n\n<div class=\"book\">\n  <div class=\"txt\">Book a room</div>\n</div>"
+     }
+    }
+   ]
+  }
+ ]
+}

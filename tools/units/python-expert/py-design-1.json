@@ -62,7 +62,7 @@
    "slug": "early-abstraction",
    "level": "avance",
    "term": "Abstraction too early",
-   "definition": "A general layer built for a single case guesses the future, and guesses badly. Wait for two or three real cases: they show what truly varies. Until then, simple code is easier to change than a wrong framework.",
+   "definition": "A general layer built for a single case guesses the future, and guesses badly. Waiting for two or three real cases is a good habit, not a law: they show what truly varies. Until then, simple code is easier to change than a wrong framework.",
    "example": "An AbstractExporterFactory for a single CSV export.",
    "alts": [
     "Generalizing before real examples have shown which parts differ."
@@ -82,7 +82,7 @@
    "slug": "deep-module",
    "level": "avance",
    "term": "Deep module",
-   "definition": "A small interface that hides a lot of work. The opposite, a class whose methods only pass the call on, adds something to learn without hiding anything. Judge an interface by what it saves the reader from knowing.",
+   "definition": "A small interface that hides a lot of work. The opposite, a class whose methods only pass the call on, often adds something to learn without hiding anything. It is worth it when it marks a useful border, with a supplier for example. Judge an interface by what it saves the reader from knowing.",
    "example": "open(path) hides disks, buffers and encodings behind one single call.",
    "alts": [
     "Offering much functionality behind few things to learn."
@@ -112,7 +112,7 @@
    "slug": "state-transitions",
    "level": "avance",
    "term": "Allowed transitions",
-   "definition": "For an order or a subscription, write in one place the possible statuses and the passages between them. Everything else is refused. Otherwise each screen invents its own rule, and one day an order that has been refunded is shipped.",
+   "definition": "For an order or a subscription, write in one place the possible statuses and the passages between them. Everything else is refused. If two people can act at once, check the present status in the same write. Otherwise each screen invents its own rule, and one day an order that has been refunded is shipped.",
    "example": "paid to shipped, or refunded. From refunded: nothing.",
    "alts": [
     "Listing in one table which status can follow which, and rejecting the rest."
@@ -1014,14 +1014,14 @@
        "feedback": "The core is right. The shell, which links the database and the payment, has no test."
       },
       {
-       "prompt": "payments.refund() raises an error after save(). What is the state?",
+       "prompt": "payments.refund() raises an error after save(). What do you know?",
        "choices": [
-        "Marked as refunded, and nothing was paid",
-        "Not marked, but the customer was refunded",
-        "Neither marked nor refunded, as if nothing",
+        "Marked as refunded, but payment unknown",
+        "Not marked, and the customer was not paid",
+        "Marked, and it is certain nobody was paid",
         "Refunded twice, on two different accounts"
        ],
-       "feedback": "The order of the two lines matters. Reversing them creates the opposite risk: paid, but not marked, so paid again. A status \"in progress\" and a unique key on the payment side make it possible to resume."
+       "feedback": "A clear refusal means not paid. But a cut connection can come after the payment: the result is unknown. Keep a status \"in progress\", send a unique key, and ask the payment service before trying again."
       },
       {
        "prompt": "Which test do you add?",

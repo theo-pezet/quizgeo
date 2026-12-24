@@ -12,7 +12,7 @@
    "slug": "concurrency-and-parallelism",
    "level": "avance",
    "term": "Concurrency and parallelism",
-   "definition": "Concurrency: several tasks in progress, which take turns. Parallelism: several calculations at the same instant, on several cores. A single cook can watch three pans; three cooks can cut at the same time. Waiting needs the first, computing needs the second.",
+   "definition": "Concurrency: several tasks in progress over the same period. They may take turns on one core, or really run together. Parallelism: several calculations at the same instant, on several cores. A single cook can watch three pans; three cooks can cut at the same time. Waiting needs the first, computing needs the second.",
    "example": "async on one thread: 1,000 requests in progress, a single calculation at a time.",
    "alts": [
     "Distinguishing tasks that overlap in time from work executed simultaneously."
@@ -52,7 +52,7 @@
    "slug": "race-between-threads",
    "level": "avance",
    "term": "Race between threads",
-   "definition": "The result depends on who passes first. count += 1 reads, adds, then writes: between two of these steps, another thread can do the same, and one addition is lost. The bug can show up once in a million times, so a test that passes proves little.",
+   "definition": "The result depends on who passes first. count += 1 reads, adds, then writes: between two of these steps, another thread can do the same, and one addition is lost. How often it shows up depends on the version and the moment, perhaps never on yours. What counts: nothing guarantees that += is a single step.",
    "example": "Two threads read 10, both write 11. Two sales, only one counted.",
    "alts": [
     "An outcome that varies with the interleaving of operations on shared data."
@@ -122,7 +122,7 @@
    "slug": "blocked-event-loop",
    "level": "avance",
    "term": "Blocked event loop",
-   "definition": "With asyncio, one single thread makes all the tasks advance, and they give way only on await. A long calculation, time.sleep() or an ordinary network library stops everyone. Use an async library, or send the work to a thread or a process.",
+   "definition": "With asyncio, one single thread makes all the tasks advance, and they give way only at an await that really has to wait. A long calculation, time.sleep() or an ordinary network library stops everyone. Use an async library, or send the work to a thread or a process.",
    "example": "One second of calculation in one request: the 500 others wait one second more.",
    "alts": [
     "Freezing every asynchronous task because one of them does not give control back."
@@ -132,7 +132,7 @@
    "slug": "task-group",
    "level": "avance",
    "term": "Task group",
-   "definition": "Tasks born together end together. In asyncio.TaskGroup, if one fails, the others are cancelled, and the block ends only when all have finished. With gather() by default, the others continue in the background after the first error.",
+   "definition": "Tasks born together end together. In asyncio.TaskGroup, if one raises an exception, the others are cancelled, and the block ends only when all have finished. Returning False is not a failure, and one cancelled task does not stop the others. With gather() by default, the others continue in the background after the first error.",
    "example": "async with asyncio.TaskGroup() as tg: tg.create_task(load(x))",
    "alts": [
     "Tying the life of several tasks to a block of code, so that none is forgotten."
@@ -142,7 +142,7 @@
    "slug": "cooperative-cancellation",
    "level": "avance",
    "term": "Cooperative cancellation",
-   "definition": "Cancelling an asyncio task raises CancelledError at its next await. The task can clean up in finally, but must let the exception pass: swallowing it makes the task impossible to stop. An ordinary thread cannot be killed: it must check a signal.",
+   "definition": "Cancelling an asyncio task is a request: CancelledError is raised inside it when it next runs, at the await where it waits. The task can clean up in finally, but must let the exception pass: swallowing it makes the task impossible to stop. An ordinary thread cannot be killed: it must check a signal.",
    "example": "try: await work() finally: await close()",
    "alts": [
     "Asking a task to stop at its next pause, and letting it put things in order first."
@@ -172,7 +172,7 @@
    "slug": "process-start-method",
    "level": "avance",
    "term": "How processes start",
-   "definition": "Windows, macOS and, since Python 3.14, Linux no longer simply copy the parent process: the child imports the main module. Hence the rule: launch under if __name__ == \"__main__\", and rely on no global variable modified before.",
+   "definition": "Three methods. spawn, default on Windows and macOS: a new interpreter. forkserver, default on Linux since Python 3.14: a clean server makes the children. Both import the main module. fork: a copy of the parent. Hence the rule: launch under if __name__ == \"__main__\", and rely on no global variable modified before.",
    "example": "Without this guard, each child tries to launch children in its turn.",
    "alts": [
     "Why worker processes re-import your script, and what must be protected as a result."
@@ -182,7 +182,7 @@
    "slug": "requests-in-flight",
    "level": "avance",
    "term": "Requests in progress",
-   "definition": "Average number in progress = arrivals per second × average duration (Little’s law). It gives the number of places to plan for. If the duration doubles, so does the number in progress, even without one more visitor. It is an average: plan for peaks.",
+   "definition": "Average number in progress = arrivals per second × average duration (Little’s law). Both are measured at the same place, over a stable period. It gives the number of places to plan for. If the duration doubles, so does the number in progress, even without one more visitor. It is an average: plan for peaks.",
    "example": "50 requests/s × 0.2 s = 10 in progress. If the database slows down to 2 s: 100.",
    "alts": [
     "Estimating simultaneous load by multiplying the arrival rate by the time each request takes."
@@ -219,7 +219,7 @@
     "[2, 1, 2, 1]",
     "[1, 2, 2, 1]"
    ],
-   "explain": "At await, the first task gives way to the second. This is where, and only where, the event loop can change task.",
+   "explain": "sleep(0) suspends the first task, and the second one runs. The event loop can only change task at an await that really suspends.",
    "code": {
     "lang": "python",
     "src": "import asyncio as aio\nout = []\n\nasync def job(n):\n    out.append(n)\n    await aio.sleep(0)\n    out.append(n)\n\nasync def main():\n    await aio.gather(job(1), job(2))\n\naio.run(main())\nprint(out)"
@@ -674,12 +674,12 @@
     {
      "prompt": "What is wrong with the version proposed above?",
      "choices": [
-      "It sends the 3,000 requests at once",
+      "It starts everything, without a limit",
       "It handles one page after the other",
       "It mixes the order of the results",
       "It blocks the event loop on every page"
      ],
-     "feedback": "gather() starts everything. The rule of 25 is broken in the first second. The order of the results, on the other hand, is that of the list."
+     "feedback": "gather() starts 3,000 tasks. How many requests really leave together depends on the HTTP client and its connection limit, not on the rule of 25. The order of the results, on the other hand, is that of the list."
     },
     {
      "prompt": "With a semaphore of 25, how long can you hope for?",
@@ -709,7 +709,7 @@
         "A factor of 8, thanks to the cores",
         "A factor of 2, on most computers"
        ],
-       "feedback": "One thread, and no await that gives way for real: the pages follow one another, 20 minutes as before."
+       "feedback": "One thread, and parse() never suspends: the pages follow one another, 20 minutes as before."
       },
       {
        "prompt": "What do you use?",
@@ -735,7 +735,7 @@
      "explain": "Same number of pages, same duration for each, and opposite tools: one waited, the other computes.",
      "code": {
       "lang": "python",
-      "src": "async def main(paths):\n    tasks = [parse(p) for p in paths]\n    return await gather(*tasks)"
+      "src": "async def parse(path):\n    return analyze(path)  # CPU only\n\nasync def main(paths):\n    tasks = [parse(p) for p in paths]\n    return await gather(*tasks)"
      }
     }
    ]
@@ -796,14 +796,14 @@
        "feedback": "The queue protects its own content, not your variable. += reads, adds and writes."
       },
       {
-       "prompt": "What is the simplest exact version?",
+       "prompt": "What is the simplest version that loses no count?",
        "choices": [
         "Each worker counts, and we add up",
         "A lock kept while handle() works",
         "A database, reserved for the counter",
         "A single thread for the whole program"
        ],
-       "feedback": "One counter per thread, a sum when displaying: nobody writes in the same place. A lock around count += 1 alone would also suit. Around handle(), it would cancel the use of the 8 threads."
+       "feedback": "One counter per thread: nobody writes in the same place. While the workers run, the sum is a recent estimate, enough for this display. Once they have stopped, it is exact. A lock around count += 1 alone would also suit. Around handle(), it would cancel the use of the 8 threads."
       },
       {
        "prompt": "The boss asks whether customers have been affected. What do you answer?",
@@ -837,7 +837,7 @@
       "async allows only one request at a time",
       "The report is too large for the network"
      ],
-     "feedback": "The loop advances the tasks only at an await. For 6 seconds, there is none. The core at 100% is the sign of it."
+     "feedback": "The loop can change task only where one really suspends. For 6 seconds, there is no such point. The core at 100% is the sign of it."
     },
     {
      "prompt": "Where do you move build_csv()?",
@@ -870,14 +870,14 @@
      "scenario": "The same service makes calls to a stock service. At noon, this stock service becomes slow: 8 seconds instead of 0.1. The processor is almost at rest.\n\n- 60 requests per second\n- The pages without stock also become slow\n- At most 100 connections to other services, shared by all",
      "steps": [
       {
-       "prompt": "How many calls to the stock service would be in progress?",
+       "prompt": "Without any limit, how many calls to the stock service would be in progress?",
        "choices": [
         "About 480",
         "About 60",
         "About 100",
         "About 8"
        ],
-       "feedback": "60 × 8 = 480, against 6 in normal times. The 100 connections are taken in less than 2 seconds, and everyone else waits for one."
+       "feedback": "60 × 8 = 480, against 6 in normal times. This is the need, not what really happens: the 100 connections are taken in less than 2 seconds, and the other calls wait or fail."
       },
       {
        "prompt": "Which first protection do you add?",
@@ -931,7 +931,7 @@
       "A pause of 1 s in writer()",
       "Two queues without a limit"
      ],
-     "feedback": "When it is full, put() waits: the readers follow the pace of the writer. The memory now has a ceiling, whatever the volume."
+     "feedback": "When it is full, put() waits: the readers follow the pace of the writer. The queue no longer grows with the volume. The size of each order, and what is kept elsewhere, still count."
     },
     {
      "prompt": "The memory is stable, but the export takes too long. Where do you act?",
@@ -995,7 +995,7 @@
   {
    "kind": "case",
    "title": "The price in two seconds",
-   "scenario": "To display a price, the site questions 4 suppliers and keeps the lowest. Each takes 0.5 s in general.\n\nAn absent supplier is not serious: a price from the 3 others is enough. The page must be displayed in under 1 second.",
+   "scenario": "To display a price, the site questions 4 suppliers and keeps the lowest. Each takes 0.5 s in general.\n\nThe shop has decided: one answer is enough to display a price. The page must be displayed in under 1 second.",
    "steps": [
     {
      "prompt": "How long does it usually take?",
@@ -1015,7 +1015,7 @@
       "Four tasks, and wait for the slowest one",
       "One supplier only, always the same one"
      ],
-     "feedback": "asyncio.wait() with a timeout of 0.8 s, for example, then cancel the late ones. A TaskGroup would throw away three good prices because of one failure."
+     "feedback": "asyncio.wait() with a timeout of 0.8 s, for example. It cancels nothing by itself: cancel the late ones, wait for them to end, and read the exception of those that failed. A TaskGroup would throw away three good prices because of one failure."
     },
     {
      "prompt": "One evening, no supplier answers in time. What does min([]) do?",
@@ -1028,7 +1028,7 @@
      "feedback": "\"Price on request\" is a decision for the business, to be taken with them. A price of 0 would be much worse than an error."
     }
    ],
-   "explain": "Accepting an incomplete answer is a choice. Write how many answers are enough, and what to do with zero.",
+   "explain": "Accepting an incomplete answer is a choice: here, one is enough. Write this number, and what to do with zero.",
    "code": {
     "lang": "python",
     "src": "async def best(product):\n    prices = []\n    for s in SUPPLIERS:\n        p = await s.ask(product)\n        prices.append(p)\n    return min(prices)"
@@ -1139,7 +1139,7 @@
         "Each amount is now counted three times",
         "The second lock cancels the first one"
        ],
-       "feedback": "A total calculated at this moment is wrong. And if the program stops between the two lines, the money has disappeared for good."
+       "feedback": "A total calculated at this moment is wrong. And if an error stops the function between the two, the total stays wrong. If these balances are saved line by line, the error is saved too."
       },
       {
        "prompt": "For real money, which solution do you choose?",

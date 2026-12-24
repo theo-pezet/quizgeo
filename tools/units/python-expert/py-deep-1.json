@@ -22,7 +22,7 @@
    "slug": "reference-counting",
    "level": "avance",
    "term": "Reference counting",
-   "definition": "In CPython, each object knows how many references point to it. At zero, it is destroyed at once. Another interpreter may do it later: the language asks you not to depend on it, and to close your files explicitly.",
+   "definition": "In CPython, each object knows how many references point to it. At zero, the usual build normally destroys it at once. The free-threaded build, or another interpreter, may do it later: do not depend on it, and close your files explicitly.",
    "example": "del x removes a name. The object disappears only if nobody else refers to it.",
    "alts": [
     "Freeing an object as soon as nothing points to it any longer, as CPython does."
@@ -32,7 +32,7 @@
    "slug": "reference-cycle",
    "level": "avance",
    "term": "Reference cycle",
-   "definition": "Two objects that refer to each other never fall to zero references. CPython’s garbage collector finds them later, from time to time. The memory comes back, but not immediately, and nobody can say exactly when.",
+   "definition": "Two objects that refer to each other never fall to zero references. CPython’s garbage collector finds them later, from time to time. The objects are freed, but nobody can say exactly when. And Python may keep that memory for later instead of returning it to the system.",
    "example": "parent.child = c and c.parent = parent: a cycle.",
    "alts": [
     "Objects that keep one another alive until a special pass discovers that nobody uses them."
@@ -82,7 +82,7 @@
    "slug": "method-resolution-order",
    "level": "avance",
    "term": "Method resolution order",
-   "definition": "With several parents, Python calculates one single line of classes: each class before its parents, in the order written. The first class of the line that has the attribute wins. It is visible in Class.__mro__.",
+   "definition": "With several parents, Python calculates one single line of classes: each class before its parents, in the order written (the C3 rule). The first class that has the attribute wins. See Class.__mro__. If no line respects every order, creating the class raises TypeError.",
    "example": "class D(B, C), both children of A: D, B, C, A. C comes before A.",
    "alts": [
     "The unique list of classes in which attributes are searched when inheritance has several branches."
@@ -122,7 +122,7 @@
    "slug": "slots-tradeoff",
    "level": "avance",
    "term": "Fixed attributes with slots",
-   "definition": "__slots__ declares the only attributes allowed, without a dict for each object. It saves some memory on millions of small objects, but less and less in recent CPython versions: measure. In exchange: no new attribute, and a subclass that does not declare its own slots gets the dict back.",
+   "definition": "__slots__ declares the only attributes allowed, without a dict for each object. It saves some memory on millions of small objects, but less and less in recent CPython versions: measure. In exchange: no new attribute, and the dict comes back if a parent or a subclass does not declare slots.",
    "example": "class Point: __slots__ = (\"x\", \"y\")",
    "alts": [
     "Giving up free attributes to make a very large number of instances lighter."
@@ -152,7 +152,7 @@
    "slug": "module-loaded-once",
    "level": "avance",
    "term": "Module loaded once",
-   "definition": "The first import runs the file, then stores the module in sys.modules. The next ones reuse it. The same file reached under two names is executed twice, with two copies of its variables: this happens with a script launched directly.",
+   "definition": "The first import creates the module, stores it in sys.modules, then runs its file. The next ones find it there and reuse it. The same file reached under two names is executed twice, with two copies of its variables: this happens with a script launched directly.",
    "example": "python app.py, and elsewhere import app: __main__ and app are two modules.",
    "alts": [
     "Executing a file at its first import only, then sharing the same module object."
@@ -708,7 +708,7 @@
     "Once a minute, to see the changes",
     "Never: only its functions are read"
    ],
-   "explain": "The first import fills sys.modules, and the following ones find it there. A slow line at the level of the module is therefore paid once, but always, even by those who only wanted one constant.",
+   "explain": "The first import stores the module in sys.modules, runs its file, and the following ones find it there. A slow line at the level of the module is therefore paid once, but always, even by those who only wanted one constant.",
    "variants": [
     {
      "prompt": "You modify settings.py while the program is running. When does the program use the new version?",
@@ -862,7 +862,7 @@
       "All of the 50,000 files are read, then closed",
       "Python raises an error, as a file remains open"
      ],
-     "feedback": "The generator is suspended inside the block. close() on it, or its destruction, leaves the block. If the yield is placed after the with, the question no longer arises."
+     "feedback": "Stopping the reading closes nothing by itself: the generator stays suspended inside the block. close() on it, or its destruction, leaves the block. If the yield is placed after the with, the question no longer arises."
     }
    ],
    "explain": "Destruction is a mechanism for memory. For files, write the moment of closing.",
@@ -908,7 +908,7 @@
      "explain": "with covers errors. It does not cover everything: ask what an abrupt stop would lose.",
      "code": {
       "lang": "python",
-      "src": "class Sender:\n    def __init__(self):\n        self.lot = []\n    def add(self, msg):\n        self.lot.append(msg)\n        if len(self.lot) == 100:\n            self.flush()\n    def __del__(self):\n        self.flush()"
+      "src": "class Sender:\n    def __init__(self):\n        self.batch = []\n    def add(self, msg):\n        self.batch.append(msg)\n        if len(self.batch) == 100:\n            self.flush()\n    def __del__(self):\n        self.flush()"
      }
     }
    ]
@@ -1178,7 +1178,7 @@
       "About 320 MB",
       "About 27 GB"
      ],
-     "feedback": "20 million × 136 bytes = 2.7 GB, for 320 MB of useful numbers. The machine only has 2."
+     "feedback": "20 million × 136 bytes = 2.7 GB (billions of bytes), for 320 MB of useful numbers. The list adds 8 bytes per point: 160 MB more. Only 2 GB are available."
     },
     {
      "prompt": "Would slots be enough?",
@@ -1188,7 +1188,7 @@
       "Yes: it would fall to about 320 MB in all",
       "Yes: about 1 GB, which leaves some margin"
      ],
-     "feedback": "20 million × 104 = 2.1 GB. Slots remove a part of the wrapping, not the object nor its two numbers. The measurement avoids a day of useless work."
+     "feedback": "20 million × 104 = 2.1 GB, before the list itself. Slots remove a part of the wrapping, not the object nor its two numbers. The measurement avoids a day of useless work."
     },
     {
      "prompt": "The map only calculates distances on all the points. What do you suggest?",

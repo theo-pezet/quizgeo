@@ -42,7 +42,7 @@
    "slug": "distinct-type-for-meaning",
    "level": "avance",
    "term": "A type for each meaning",
-   "definition": "UserId and OrderId are both whole numbers, and reversing them is a classic error. NewType creates two names that the checker refuses to confuse, without any cost at run time. Useful for identifiers and units.",
+   "definition": "UserId and OrderId are both whole numbers, and reversing them is a classic error. NewType creates two names that the checker refuses to confuse. At run time, almost no cost, and no check: UserId(\"abc\") passes. Useful for identifiers and units.",
    "example": "UserId = NewType(\"UserId\", int)",
    "alts": [
     "Making a checker distinguish two values of the same form but of different nature."
@@ -142,7 +142,7 @@
    "slug": "instant-or-local-time",
    "level": "avance",
    "term": "Instant or local time",
-   "definition": "An event that has happened is an instant: store it in UTC. A future appointment is a local time in a place: store the time and the name of the zone, since the rules can change before that day. A birthday is only a date.",
+   "definition": "An event that has happened is an instant: store it in UTC. A future appointment is a local time in a place: store the time and the name of the zone, since the rules can change before that day. Decide too what to do with a time that does not exist, or exists twice, on clock change days. A birthday is only a date.",
    "example": "\"9:00 in Paris on May 4\" is not a UTC time decided today.",
    "alts": [
     "Choosing what to record: a point in time, a time in a place, or a plain calendar date."
@@ -162,7 +162,7 @@
    "slug": "compatible-change",
    "level": "avance",
    "term": "Compatible change",
-   "definition": "Adding an optional field, or accepting more, breaks almost nobody. Removing, renaming, making compulsory, or changing the meaning of a field breaks. The most treacherous: same name, same type, new meaning, since nothing raises an error.",
+   "definition": "Adding an optional field, or accepting more, breaks almost nobody, as long as readers ignore the fields they do not know. Removing, renaming, making compulsory, or changing the meaning of a field breaks. The most treacherous: same name, same type, new meaning, since nothing raises an error.",
    "example": "price without tax becomes price with tax: no error, and false invoices.",
    "alts": [
     "Knowing which modifications of an interface existing users will not notice."
@@ -685,7 +685,7 @@
       "sum() by a loop, which adds in the right order",
       "0.10 by 0.1, which is more precise in Python"
      ],
-     "feedback": "With float, 0.35 × 0.10 is not exactly 0.035, so the tie goes to one side or the other at random. Decimal(\"0.35\") with ROUND_HALF_UP applies the rule."
+     "feedback": "With float, 0.35 × 0.10 is not exactly 0.035, but 0.034999999999999996: round() gives 0.03. Nothing random, the same result each time, but not the rule. Decimal(\"0.35\") with ROUND_HALF_UP applies the rule."
     }
    ],
    "explain": "Three decisions, and not one: which type, which rule, and at which moment.",
@@ -912,9 +912,9 @@
     {
      "prompt": "A sale of 100,000 yen arrives, and the yen is missing from the rates. What is counted?",
      "choices": [
-      "€100,000, instead of about €600",
+      "€100,000, as if yen were euros",
       "€0, since the currency is unknown",
-      "€600, as Python looks for the rate",
+      "The right sum, as Python finds the rate",
       "An error, which stops the import"
      ],
      "feedback": "The default value of 1 turns 100,000 yen into 100,000 euros. Nothing in the logs: the program \"works\"."
@@ -1095,7 +1095,7 @@
       "None in place of any exception whatsoever",
       "A text that describes the error in detail"
      ],
-     "feedback": "raise FileMissing(name) from exc: the user has a stable name, and the original cause remains visible for debugging."
+     "feedback": "raise FileMissing(name) from exc, only when the supplier really says that the file is missing. A refused access or a network failure needs another name. The original cause remains visible for debugging."
     },
     {
      "prompt": "How do you move without breaking the present users?",
@@ -1105,7 +1105,7 @@
       "Keep the supplier, so as not to upset them",
       "Publish the change without mentioning it"
      ],
-     "feedback": "A class that also inherits from the old exception is caught by both. Announce it, then remove the double inheritance on the date given."
+     "feedback": "A class that also inherits from the old exception is caught by both. Check first that it can be built that way. Otherwise, keep an old function beside the new one. Announce it, then remove the double inheritance on the date given."
     }
    ],
    "explain": "What leaves through raise is as public as what leaves through return.",
