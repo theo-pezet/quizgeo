@@ -3670,9 +3670,15 @@ p.tag {
   text-decoration: underline;
   cursor: pointer;
 }
-:is(#exportPanel, #importPanel) h3 {
+:is(#exportPanel, #importPanel, #lastBackupPanel) h3 {
   margin: 22px 0 8px;
 }
 :is(#exportPanel, #importPanel) .actions + .reference-box {
   margin-top: 12px;
+}
+.setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
 }
