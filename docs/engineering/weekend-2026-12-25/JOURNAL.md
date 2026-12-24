@@ -16,3 +16,5 @@
   - la mise en page de l'espace de travail était cassée, et la page testée trop loin de l'éditeur sur téléphone.
 - Un commit intermédiaire (`a994003`) a été poussé avec un test en échec, que ma commande masquait. Corrigé au commit suivant (`478d2dc`).
 - Packaging QA9 (`1f37bf0`) : build, vérification, contrôles négatifs et test navigateur du bundle réussis.
+- #60 fusionnée (`d247bf7`) après CI verte sur les trois moteurs. Théo a choisi QA9 directement, créé le tag et approuvé.
+- QA9 en ligne à 18:07 UTC. Un contrôle a d'abord échoué (`/forms-dom.mjs` absent, propagation Cloudflare), puis réussi à la nouvelle tentative prévue par l'outil ; 43/43 au final.

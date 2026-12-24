@@ -1,16 +1,19 @@
 # PUBLICATIONS
 
-## QA9 — préparée, NON déployée
+## QA9 — EN LIGNE
+- **Déployée :** 2026-12-24, 18:07 UTC, tag `academy-qa/deploy-2026-12-24-qa9` sur `d247bf75e773e8d5e12950b0244069484c9e2ac2`, créé et approuvé par Théo. [Run 51639980010](https://github.com/theo-pezet/quizgeo/actions/runs/51639980010) réussi, 43/43 contrôles externes.
+- **Workers :** Academy `ba751ec6-672a-43c9-b715-cfd8d89e6e58` ; Runner Python `296b5bc7-372c-4bdf-82ea-6a02c7884cc7` ; Runner JavaScript `96c4880e-9c58-4b74-8186-eb08d48c43ef`.
+- **NOT TESTED :** usage réel dans un navigateur derrière Cloudflare Access.
 - **Contenu :** QA8 + ATLAS Module 4 (formulaires et applications interactives).
 - **Produit épinglé :** `478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61`.
-- **Rollback vers QA8 :** Academy seule ; le Runner JavaScript QA9 sert aussi QA8. Les données du Module 4 restent sur l'appareil.
+- **Rollback :** QA8 n'a jamais été publiée ; revenir à QA7 (procédure ci-dessous). Les données ATLAS restent sur l'appareil.
 
-## QA8 — préparée, NON déployée
+## QA8 — jamais publiée, incluse dans QA9
 - **Contenu :** QA7 + passeport JavaScript Module 2 (#57) + Module 3 DOM @5 (#58) + ATLAS-HOST-01.
 - **Produit épinglé :** `4036c4ce20ed7f1e250c42691ab392e851ef34da`.
 - **Workers :** `skilltrail-qa-runner`, `skilltrail-qa-js-runner` (nouveau), puis `skilltrail-qa`.
 - **Source :** `ce8763e31a278189095f548ee18aea091aed3c65` (PR #59 fusionnée, CI verte).
-- **Reste à faire :** tag (refusé à la session, à créer par Théo), approbation de Théo dans l'environnement `academy-qa`, contrôles externes.
+- **Abandonnée au profit de QA9 (choix de Théo).** Étapes prévues : tag, approbation de Théo dans l'environnement `academy-qa`, contrôles externes.
 
 ### Rollback vers QA7
 1. Tag `academy-qa/rollback-academy-<version QA7>` et approbation. Le Runner Python peut rester en QA8 (ses fichiers n'ont pas changé, hors SHA de source).
