@@ -3290,8 +3290,9 @@ tr.search-hit td {
 /* Code shows the characters that were typed: no === drawn as one sign. */
 code,
 pre,
-textarea {
-  font-variant-ligatures: none;
+textarea,
+.cm-host .cm-scroller {
+  font-variant-ligatures: none !important; /* every "font" shorthand resets it */
 }
 
 /* ATLAS exercise pages (Modules 2 to 4) */

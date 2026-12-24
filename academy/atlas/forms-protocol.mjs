@@ -12,6 +12,11 @@
 // The document travels as a validated tree, never as HTML, in both directions.
 
 export const FORMS_CONTRACT = "atlas-js-forms@1";
+// Version 2 adds lists built from data (Module 5): document.createElement,
+// append, replaceChildren and remove, one inert JSON data block in the page,
+// the texts of a list's items in readings, and the "press" action. It is chosen
+// by the document alone; a version 1 document behaves exactly as before.
+export const FORMS_LIST_CONTRACT = "atlas-js-forms@2";
 export const FORMS_MESSAGE_VERSION = 1;
 
 export const FORMS_LIMITS = Object.freeze({
@@ -34,6 +39,11 @@ export const FORMS_LIMITS = Object.freeze({
   consoleChars: 12800,
   errorChars: 1000,
 });
+// A page of version 2 is redrawn after each action, so it needs more calls and
+// listeners. Time, memory, stack and the size of the page stay as in version 1.
+// created, listeners and hostCalls are per action; kept bounds a live session.
+export const FORMS_LIST_LIMITS = Object.freeze({ created: 1500, listeners: 600, hostCalls: 5000, kept: 1000, items: 60, itemChars: 200, dataChars: 8000 });
+export const FORMS_CREATE_TAGS = Object.freeze(["li", "p", "div", "span", "strong", "em", "h2", "h3", "button"]);
 
 export const FORMS_REQUESTS = Object.freeze(["evaluate-form", "run-form", "form-event"]);
 export const FORMS_RESULT_KINDS = Object.freeze({ "evaluate-form": "form-evaluation", "run-form": "form-run", "form-event": "form-event" });
@@ -55,6 +65,7 @@ const HTML_ID_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
 const CLASS_RE = /^[A-Za-z_][A-Za-z0-9_-]{0,63}$/;
 const NUMBER_RE = /^-?\d{1,12}(\.\d{1,6})?$/;
 const CONTROL_CHARS_RE = /[\u0000-\u001f\u007f]/;
+const REF_RE = /^_[nc][1-9]\d{0,6}$/;
 
 const isRecord = (v) => {
   if (!v || typeof v !== "object" || Array.isArray(v)) return false;
@@ -116,6 +127,18 @@ const TAG_ATTRS = {
   button: { ...CONTROL_ATTRS, type: oneOf("button", "submit") },
 };
 
+// <script type="application/json">: data for the learner's code, never code.
+// It exists only in the page Academy sends. The Runner never sends it back.
+function cleanData(raw, state) {
+  if (!state.lists || state.fromRunner || state.data || raw.children?.length !== 1 || !exact(raw.attrs, ["type", "id"]) || raw.attrs.type !== "application/json" || !isFormsHtmlId(raw.attrs.id) || state.ids.has(raw.attrs.id)) return null;
+  const [text] = raw.children;
+  if (!exact(text, ["type", "text"]) || text.type !== "text" || !bounded(text.text, FORMS_LIST_LIMITS.dataChars)) return null;
+  try { JSON.parse(text.text); } catch { return null; }
+  state.data = true;
+  state.ids.add(raw.attrs.id);
+  return { type: "element", tag: "script", attrs: { type: "application/json", id: raw.attrs.id }, children: [{ type: "text", text: text.text }] };
+}
+
 function cleanNode(raw, depth, state, inForm) {
   if (!isRecord(raw) || depth > FORMS_LIMITS.depth || ++state.nodes > FORMS_LIMITS.nodes) return null;
   if (raw.type === "text") {
@@ -123,11 +146,16 @@ function cleanNode(raw, depth, state, inForm) {
     state.chars += raw.text.length;
     return state.chars > FORMS_LIMITS.totalTextChars ? null : { type: "text", text: raw.text };
   }
+  if (exact(raw, ["type", "tag", "attrs", "children"]) && raw.type === "element" && raw.tag === "script") return cleanData(raw, state);
   if (!exact(raw, ["type", "tag", "attrs", "children"]) || raw.type !== "element" || !FORMS_TAGS.includes(raw.tag)) return null;
   if (++state.elements > FORMS_LIMITS.elements || !isRecord(raw.attrs) || !Array.isArray(raw.children) || raw.children.length > FORMS_LIMITS.children) return null;
   const { tag } = raw;
   const attrs = {};
   for (const [name, value] of Object.entries(raw.attrs)) {
+    if (name === "data-ref" && tag === "button" && state.lists && state.fromRunner && typeof value === "string" && REF_RE.test(value)) {
+      attrs[name] = value; // lets a click on a created button name its target
+      continue;
+    }
     const own = Object.hasOwn(TAG_ATTRS, tag) && Object.hasOwn(TAG_ATTRS[tag], name) ? TAG_ATTRS[tag][name] : null;
     const check = own ?? (Object.hasOwn(COMMON_ATTRS, name) ? COMMON_ATTRS[name] : null);
     const max = name === "value" ? FORMS_LIMITS.valueChars : FORMS_LIMITS.attrChars;
@@ -161,17 +189,17 @@ function cleanNode(raw, depth, state, inForm) {
   return { type: "element", tag, attrs, children };
 }
 
-export function validateFormsDocument(document) {
-  if (!exact(document, ["contract", "nodes"]) || document.contract !== FORMS_CONTRACT) return null;
+export function validateFormsDocument(document, fromRunner = false) {
+  if (!exact(document, ["contract", "nodes"]) || ![FORMS_CONTRACT, FORMS_LIST_CONTRACT].includes(document.contract)) return null;
   if (!Array.isArray(document.nodes) || !document.nodes.length || document.nodes.length > FORMS_LIMITS.children) return null;
-  const state = { nodes: 0, elements: 0, chars: 0, ids: new Set() };
+  const state = { nodes: 0, elements: 0, chars: 0, ids: new Set(), lists: document.contract === FORMS_LIST_CONTRACT, data: false, fromRunner };
   const nodes = [];
   for (const raw of document.nodes) {
     const clean = cleanNode(raw, 1, state, false);
     if (!clean) return null;
     nodes.push(clean);
   }
-  return { contract: FORMS_CONTRACT, nodes };
+  return { contract: document.contract, nodes };
 }
 
 // ---- Requests -----------------------------------------------------------
@@ -181,8 +209,18 @@ export function validateFormsDocument(document) {
 // change: the user commits a field; a select or a checkbox changes here (string or boolean)
 // click:  the user activates a button (value: null)
 // submit: the user presses Enter in the form (value: null, target: the form)
-export function validateFormsAction(action) {
-  if (!exact(action, ["type", "target", "value"]) || !FORMS_ACTIONS.includes(action.type) || !isFormsHtmlId(action.target)) return null;
+// Version 2 only:
+// press:  the user activates the button named `button` in item `item` (from 1) of the list `target`
+// click may also name a created button by its data-ref.
+export function validateFormsAction(action, lists = false) {
+  if (!exact(action, ["type", "target", "value"])) return null;
+  if (lists && action.type === "press") {
+    const { value } = action;
+    return isFormsHtmlId(action.target) && exact(value, ["item", "button"]) && Number.isInteger(value.item) && value.item >= 1 && value.item <= FORMS_LIST_LIMITS.items && bounded(value.button, FORMS_LIST_LIMITS.itemChars) && value.button
+      ? { type: "press", target: action.target, value: { item: value.item, button: value.button } } : null;
+  }
+  if (lists && action.type === "click" && action.value === null && typeof action.target === "string" && REF_RE.test(action.target)) return { type: "click", target: action.target, value: null };
+  if (!FORMS_ACTIONS.includes(action.type) || !isFormsHtmlId(action.target)) return null;
   const { type, target, value } = action;
   if (type === "input" && !bounded(value, FORMS_LIMITS.valueChars)) return null;
   if (type === "change" && !(typeof value === "boolean" || bounded(value, FORMS_LIMITS.valueChars))) return null;
@@ -199,7 +237,7 @@ export function validateFormsRequest(data) {
   if (data.type === "form-event") {
     if (!exact(data, ["v", "type", "id", "runId", "action"])) return no("unexpected-message");
     if (!ID_RE.test(data.id) || !ID_RE.test(data.runId)) return no("invalid-id");
-    const action = validateFormsAction(data.action);
+    const action = data.action?.type === "press" ? null : validateFormsAction(data.action, true); // a version 1 page has no created button to find
     return action ? { ok: true, value: { v: FORMS_MESSAGE_VERSION, type: "form-event", id: data.id, runId: data.runId, action } } : no("invalid-event");
   }
   const evaluation = data.type === "evaluate-form";
@@ -212,7 +250,7 @@ export function validateFormsRequest(data) {
   const value = { v: FORMS_MESSAGE_VERSION, type: data.type, id: data.id, code: data.code, document };
   if (!evaluation) return { ok: true, value };
   if (!Array.isArray(data.actions) || data.actions.length > FORMS_LIMITS.actions) return no("invalid-evaluation");
-  value.actions = data.actions.map(validateFormsAction);
+  value.actions = data.actions.map((action) => validateFormsAction(action, document.contract === FORMS_LIST_CONTRACT));
   if (value.actions.includes(null)) return no("invalid-evaluation");
   if (!Array.isArray(data.observeIds) || data.observeIds.length > FORMS_LIMITS.observeIds || !data.observeIds.every(isFormsHtmlId) || new Set(data.observeIds).size !== data.observeIds.length) return no("invalid-evaluation");
   value.observeIds = [...data.observeIds];
@@ -223,8 +261,10 @@ export function validateFormsRequest(data) {
 
 export const FORMS_READING_KEYS = Object.freeze(["id", "exists", "text", "classes", "value", "checked", "disabled", "invalid", "focused"]);
 
-function validReading(r) {
-  return exact(r, FORMS_READING_KEYS) && isFormsHtmlId(r.id) && typeof r.exists === "boolean" &&
+const validItems = (items) => nullOr(items, (list) => Array.isArray(list) && list.length <= FORMS_LIST_LIMITS.items && list.every((t) => bounded(t, FORMS_LIST_LIMITS.itemChars)));
+
+function validReading(r, lists) {
+  return exact(r, lists ? [...FORMS_READING_KEYS, "items"] : FORMS_READING_KEYS) && (!lists || (validItems(r.items) && (r.exists || r.items === null))) && isFormsHtmlId(r.id) && typeof r.exists === "boolean" &&
     bounded(r.text, FORMS_LIMITS.readingTextChars) &&
     Array.isArray(r.classes) && r.classes.length <= FORMS_LIMITS.classes && r.classes.every(isFormsClass) &&
     nullOr(r.value, (v) => bounded(v, FORMS_LIMITS.valueChars)) &&
@@ -235,9 +275,9 @@ function validReading(r) {
 
 // One step per action, after the initial one. `submitted` is null when the
 // step fired no submit event, else whether the code called preventDefault().
-function validStep(step, observeIds) {
+function validStep(step, observeIds, lists) {
   return exact(step, ["submitted", "readings"]) && nullOr(step.submitted, (v) => v === "prevented" || v === "unprevented") &&
-    Array.isArray(step.readings) && step.readings.length === observeIds.length && step.readings.every((r, i) => validReading(r) && r.id === observeIds[i]);
+    Array.isArray(step.readings) && step.readings.length === observeIds.length && step.readings.every((r, i) => validReading(r, lists) && r.id === observeIds[i]);
 }
 
 function validConsole(entries) {
@@ -276,17 +316,18 @@ export function validateFormsResult(data, request) {
   if (!validConsole(data.console)) return no("invalid-console");
   if (!nullOr(data.error, (e) => exact(e, ["name", "message", "line", "column"]) && bounded(e.name, 80) && e.name && bounded(e.message, FORMS_LIMITS.errorChars) && e.message && validPosition(e.line) && validPosition(e.column))) return no("invalid-error");
   if (!exact(data.timings, ["executeMs", "totalMs"]) || !validTime(data.timings.executeMs) || !validTime(data.timings.totalMs)) return no("invalid-timings");
+  const lists = request.document?.contract === FORMS_LIST_CONTRACT;
   const observeIds = request.type === "evaluate-form" ? request.observeIds : [];
   const maxSteps = 1 + (request.type === "evaluate-form" ? request.actions.length : 0);
-  if (!Array.isArray(data.steps) || data.steps.length > maxSteps || !data.steps.every((s) => validStep(s, observeIds))) return no("invalid-steps");
+  if (!Array.isArray(data.steps) || data.steps.length > maxSteps || !data.steps.every((s) => validStep(s, observeIds, lists))) return no("invalid-steps");
   let document = null;
   if (data.status === "ok") {
     if (data.error !== null || !data.validation.ok) return no("ambiguous-status-error");
     // A shorter trace is legitimate only after an unprevented submit: the page would be gone.
     const reloaded = data.steps.at(-1)?.submitted === "unprevented";
     if (!data.steps.length || (data.steps.length < maxSteps && !reloaded) || data.steps.slice(0, -1).some((s) => s.submitted === "unprevented")) return no("invalid-steps");
-    document = validateFormsDocument(data.document);
-    if (!document || !nullOr(data.focus, isFormsHtmlId)) return no("invalid-document");
+    document = validateFormsDocument(data.document, true);
+    if (!document || (request.document && document.contract !== request.document.contract) || !nullOr(data.focus, isFormsHtmlId)) return no("invalid-document");
   } else {
     if (data.steps.length || data.document !== null || data.focus !== null) return no("inconsistent-failure");
     if (data.status === "out_of_scope" ? data.error !== null || data.validation.ok || data.validation.code === "not-run" : data.error === null || !(data.validation.ok || data.validation.code === "not-run")) return no("ambiguous-status-error");

@@ -20,7 +20,10 @@
 - QA9 en ligne à 18:07 UTC. Un contrôle a d'abord échoué (`/forms-dom.mjs` absent, propagation Cloudflare), puis réussi à la nouvelle tentative prévue par l'outil ; 43/43 au final.
 - Modules 2 et 3 : une page par exercice (D-011), page réelle cliquable au Module 3, exemples exécutables au Module 2, erreurs avec le numéro de ligne.
 - Today, Learn et la recherche couvrent les Modules 2 à 4 (D-012). Passeport ATLAS : explications courtes, références techniques en bas.
-- Éditeurs : ligatures désactivées, `===` s'affichait comme un seul signe.
+- Éditeurs : `===` s'affichait comme un seul signe. La première correction n'agissait pas dans l'éditeur (vu sur une capture) ; corrigée avec le Module 5, avec un test.
 - Test écrit trop vite : il supposait quitter la page avant la fin des tests, alors qu'ils étaient déjà finis. Le test a été corrigé, pas le produit.
 - Accessibilité : axe-core 4.10.2, règles WCAG 2.0 à 2.2 A/AA et bonnes pratiques, sur 15 écrans en clair, sombre et 390 px : aucune anomalie. Un défaut ajouté exprès a bien été détecté. Un outil automatique ne voit qu'une partie des problèmes ; lecteur d'écran NON TESTÉ.
 - Chargement : -20 % grâce au préchargement (D-013).
+- Module 5 « Lists and data » : 5 activités, 1 projet (D-014).
+- Défaut trouvé par un test d'endurance avant publication : la page en direct se bloquait après environ 170 frappes. Corrigé, testé sur 1 500 frappes.
+- PR 61 : débordement en largeur sur WebKit (moteur de l'iPhone), invisible sous Chromium et Firefox. En cours d'analyse.

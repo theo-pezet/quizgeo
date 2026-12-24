@@ -69,3 +69,9 @@
 - **Décision :** `index.html` liste tous les modules (`modulepreload`), liste produite par `academy/tools/preload.mjs` et vérifiée par un test. Résultat : 2,6 s (-20 %), mêmes 969 Ko.
 - **Alternatives rejetées pour ce week-end :** compiler ou minifier (le contrôle du paquet compare chaque fichier au commit) ; charger ATLAS et Python à la demande (recherche et accueil en dépendent, risque plus élevé).
 - **Limite :** mesure en laboratoire, pas sur le site ni sur un vrai téléphone.
+
+## D-014 — Module 5 : listes et données, avec un contrat v2
+- **Pourquoi ce module :** construire une page à partir de données est l'étape qui manque entre un formulaire et une vraie application.
+- **Décision :** contrat `atlas-js-forms@2`, choisi par le document. Les pages des modules précédents gardent leur comportement. Menaces et limites : `academy/atlas/LISTS.md`.
+- **Alternative rejetée :** des éléments déjà présents et cachés dans la page, sans toucher au Runner. Plus simple, mais l'apprenant n'aurait pas appris la bonne méthode.
+- **À auditer lundi :** le bloc `<script type="application/json">` dans les pages d'exercice, et l'oubli des anciens éléments en session longue.

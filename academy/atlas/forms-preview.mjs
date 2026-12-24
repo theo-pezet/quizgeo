@@ -8,6 +8,10 @@
 const STYLE = `
 :host { display: block; color: #16202b; background: #fff; font: 400 16px/1.5 system-ui, sans-serif; }
 main { padding: 16px; }
+ul { margin: 8px 0; padding: 0; list-style: none; }
+li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #d5dbe1; overflow-wrap: anywhere; }
+li button { margin: 0; }
+h2 { font-size: 1.1rem; margin: 20px 0 0; }
 h1 { font-size: 1.25rem; margin: 0 0 12px; }
 p { margin: 8px 0; min-height: 1.5em; }
 .field { margin: 0 0 12px; }
@@ -68,6 +72,8 @@ export function mountFormsPreview(host, onAction, style = STYLE) {
   let quiet = false;
   let enter = false;
   const send = (type, el, value = null) => { if (!quiet && el?.id) onAction({ type, target: el.id, value }); };
+  // The page's JSON data block is for the learner's code: never drawn.
+  const drawn = (nodes) => nodes.filter((node) => node.tag !== "script");
   const isText = (el) => el.localName === "input" && el.type !== "checkbox";
 
   body.addEventListener("focusin", (e) => { if (e.target.matches("input, select, button")) send("focus", e.target); });
@@ -84,7 +90,8 @@ export function mountFormsPreview(host, onAction, style = STYLE) {
     const button = e.target.closest("button");
     if (!button) return;
     if (enter) send("submit", button.form);
-    else send("click", button);
+    else if (button.id) send("click", button);
+    else if (!quiet && button.dataset.ref) onAction({ type: "click", target: button.dataset.ref, value: null });
     enter = false;
   });
   body.addEventListener("submit", (e) => e.preventDefault());
@@ -92,8 +99,9 @@ export function mountFormsPreview(host, onAction, style = STYLE) {
   return {
     show(model, focusId = null) {
       quiet = true;
-      model.nodes.forEach((node, i) => patch(body, i, node));
-      while (body.childNodes.length > model.nodes.length) body.lastChild.remove();
+      const nodes = drawn(model.nodes);
+      nodes.forEach((node, i) => patch(body, i, node));
+      while (body.childNodes.length > nodes.length) body.lastChild.remove();
       // Follow the code's focus() only while the user is in the page.
       if (focusId && root.activeElement?.id !== focusId && host.matches(":focus-within")) root.getElementById(focusId)?.focus();
       quiet = false;

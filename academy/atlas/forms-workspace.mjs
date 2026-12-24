@@ -1,11 +1,11 @@
-// ATLAS Module 4 workspace: forms and interactive apps.
+// ATLAS Module 4 and Module 5 workspace: forms, then lists built from data.
 //
 // The learner's code only ever runs in the isolated Runner. This page sends the
 // exercise page, the code and user gestures, shows what comes back, and grades
 // it here against the reference model (forms-curriculum.mjs).
 import { createAtlasJsClient, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import {
-  FORMS_ITEMS, buildFormsPlan, formsPageSource, getFormsItem, gradeForms, newFormsSeed, observeFormsResult,
+  FORMS_COURSES, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, newFormsSeed, observeFormsResult,
 } from "./forms-curriculum.mjs";
 import { formsEvidence, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
@@ -19,7 +19,7 @@ export const RUN_FAILURES = {
   memory: "Your code used too much memory. Look for a list or a text that keeps growing.",
   stack: "A function calls itself without end.",
   output_limit: "Too much console output. Remove a console.log from a loop.",
-  dom_limit: "Too many page operations. Look for a loop that keeps reading or changing the page.",
+  dom_limit: "Too many page operations or elements. Look for a loop that never stops, or a list that is not emptied before it is drawn again.",
 };
 const REVISIONS = { autosave: "While typing", check: "Tests run", start: "Started again", restore: "Restored" };
 
@@ -131,7 +131,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const scopeMessage = ({ message, line }) => ({ name: "Not run", message: `${message}`, line });
   // A command that did not produce a usable result, in the learner's words.
   function transportMessage(answer) {
-    if (answer.reason === "unknown-message-type") return "The JavaScript engine is older than this page and cannot run forms yet. Reload the page; if this stays, the engine needs its update.";
+    if (["unknown-message-type", "invalid-document"].includes(answer.reason)) return "The JavaScript engine is older than this page and cannot run this exercise yet. Reload the page; if this stays, the engine needs its update.";
     return "The JavaScript engine did not answer correctly and was restarted. Nothing was recorded. Try again.";
   }
 
@@ -211,7 +211,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     for (const [i, scenario] of plan.entries()) {
       view.message = `Testing ${i + 1} of ${plan.length}: ${scenario.label}`;
       paint();
-      const answer = await client.forms("evaluate-form", { code, document: exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
+      const answer = await client.forms("evaluate-form", { code, document: scenario.document ?? exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
       if (mine !== ticket) return;
       if (answer.type !== "result") return stopWith(transportMessage(answer));
       const { result } = answer;
@@ -252,13 +252,15 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (mine.some((v) => v.passed)) return "Passed with guidance";
     return mine.length ? "Started" : data()?.drafts[exercise.id] ? "Draft" : "New";
   };
-  const evidenceNow = () => formsEvidence(getStore()?.confirmedSnapshot().forms);
+  const evidenceNow = (course) => formsEvidence(getStore()?.confirmedSnapshot().forms, course);
 
   function homeEntryHtml() {
-    if (!requested) return "";
-    const evidence = evidenceNow();
-    const rows = FORMS_ITEMS.map((exercise) => `<button class="listrow atlas-row" type="button" data-action="atlas-forms-open-${esc(exercise.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(exercise.title)}</strong><small>${esc(exercise.summary)}</small></span><span class="status">${exercise.kind === "project" ? "Project" : `Activity ${exercise.number}`} · ${esc(badge(evidence, exercise))}</span></button>`).join("");
-    return `<div class="section" id="atlasFormsEntry" data-atlas-module="atlas.module-4"><div class="sectionhead"><h2>Module 4: Forms and interactive apps</h2><span class="tag">${evidence.passedItemIds.length} of ${FORMS_ITEMS.length} passed</span></div><p class="muted">Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor &amp; Pine shop.</p><div class="rows">${rows}</div></div>`;
+    return requested ? FORMS_COURSES.map(courseHtml).join("") : "";
+  }
+  function courseHtml(course) {
+    const evidence = evidenceNow(course);
+    const rows = course.items.map((exercise) => `<button class="listrow atlas-row" type="button" data-action="atlas-forms-open-${esc(exercise.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(exercise.title)}</strong><small>${esc(exercise.summary)}</small></span><span class="status">${exercise.kind === "project" ? "Project" : `Activity ${exercise.number}`} · ${esc(badge(evidence, exercise))}</span></button>`).join("");
+    return `<div class="section" id="${course.module === 4 ? "atlasFormsEntry" : "atlasListsEntry"}" data-atlas-module="atlas.module-${course.module}"><div class="sectionhead"><h2>Module ${course.module}: ${esc(course.title)}</h2><span class="tag">${evidence.passedItemIds.length} of ${course.items.length} passed</span></div><p class="muted">${esc(course.summary)}</p><div class="rows">${rows}</div></div>`;
   }
 
   const snippet = (code) => `<pre class="forms-snippet" tabindex="0">${esc(code)}</pre>`;
@@ -281,7 +283,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       else if (bad) why = `<p>${esc(bad.where)}:</p><dl><dt>Expected</dt><dd>${esc(bad.expected)}</dd><dt>Your page</dt><dd>${esc(bad.actual)}</dd></dl>`;
       return `<li data-check="${esc(check.id)}" data-passed="${check.passed}"><strong><span aria-hidden="true">${check.passed ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${check.passed ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
-    const next = FORMS_ITEMS[item().number];
+    const next = courseOf(item()).items[item().number];
     const state = { saving: "Saving this result…", saved: "Result saved on this device.", failed: "This result could not be saved and does not count in your passport." }[saved];
     return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p><ul class="forms-checks">${rows}</ul>${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : ""}`;
   }
@@ -296,7 +298,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 
   function historyHtml() {
     const forms = getStore()?.confirmedSnapshot().forms;
-    const evidence = formsEvidence(forms);
+    const evidence = formsEvidence(forms, courseOf(item()));
     const attempts = evidence.verdicts.filter((v) => v.activityId === view.id).reverse();
     const revisions = [...(forms?.revisions[view.id] ?? [])].reverse();
     const when = (at) => new Date(at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
@@ -319,12 +321,14 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     preview = null;
     queueMicrotask(mount);
     const exercise = item();
+    const course = courseOf(exercise);
+    const ownLines = course.module === 5;
     return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
-<header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module 4 · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${FORMS_ITEMS.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
+<header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${course.items.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
 <div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>What the page must do</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
 <details${exercise.number === 1 ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another page</h3>${snippet(exercise.example)}</details>
-<details><summary>HTML of the page</summary><p class="tiny muted">The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border.</p>${snippet(formsPageSource(exercise.document))}</details></div>
+<details><summary>HTML of the page</summary><p class="tiny muted">${ownLines ? "Your code can create li, p, span, strong and button elements, and put them in this page. The tests replace the JSON data with other products." : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details></div>
 <div class="atlas-work"><div class="atlas-main">
 <div class="panel"><label for="formsCode"><strong>Your JavaScript</strong></label><textarea id="formsCode" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div><p class="tiny muted">Use function, const, let, if, for and objects. Arrow functions, template literals and regular expressions are not supported here yet. Ctrl+Enter runs the page.</p></div>
 <div class="panel atlas-panel-result" id="formsResultsPanel"><h2>Tests</h2><div id="formsResults" role="status">${resultsHtml()}</div></div>
@@ -409,11 +413,13 @@ ${statusHtml()}
   }
 
   function passportHtml() {
-    if (!requested) return "";
-    const evidence = evidenceNow();
+    return requested ? FORMS_COURSES.map(coursePassportHtml).join("") : "";
+  }
+  function coursePassportHtml(course) {
+    const evidence = evidenceNow(course);
     if (!evidence.verdicts.length) return "";
     const rows = Object.values(evidence.skills).map((s) => `<tr data-forms-skill="${esc(s.id)}" data-forms-evidence="${s.status}"><td><strong>${esc(s.label)}</strong></td><td><span class="tag">${SKILL_LABELS[s.status]}</span></td><td>${s.attempts}</td><td>${s.lastEvidenceAt ? esc(s.lastEvidenceAt.slice(0, 10)) : "–"}</td></tr>`).join("");
-    return `<div class="section panel" id="formsPassport"><h2>ATLAS · Forms and interactive apps</h2><p class="muted tiny">A skill counts when one saved test run passes every check linked to it. It is “on your own” if no help had been opened on that exercise. These are practice records kept on this device, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">Test runs</th><th scope="col">Last shown</th></tr></thead><tbody>${rows}</tbody></table></div>${evidence.unrecognised ? `<p class="notice">${evidence.unrecognised} saved result${evidence.unrecognised === 1 ? "" : "s"} from another version of these exercises: kept, not counted.</p>` : ""}</div>`;
+    return `<div class="section panel" id="${course.module === 4 ? "formsPassport" : "listsPassport"}"><h2>ATLAS · ${esc(course.title)}</h2><p class="muted tiny">A skill counts when one saved test run passes every check linked to it. It is “on your own” if no help had been opened on that exercise. These are practice records kept on this device, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">Test runs</th><th scope="col">Last shown</th></tr></thead><tbody>${rows}</tbody></table></div>${evidence.unrecognised ? `<p class="notice">${evidence.unrecognised} saved result${evidence.unrecognised === 1 ? "" : "s"} from another version of these exercises: kept, not counted.</p>` : ""}</div>`;
   }
 
   return {
@@ -423,18 +429,17 @@ ${statusHtml()}
     unsaved: () => drafts.size,
     keepDraft: writeSession,
     progress() {
-      const evidence = evidenceNow();
       const forms = getStore()?.confirmedSnapshot().forms;
-      return !requested ? [] : [{
-        number: 4, title: "Forms and interactive apps",
-        items: FORMS_ITEMS.map((exercise) => {
+      return !requested ? [] : FORMS_COURSES.map((course) => [course, evidenceNow(course)]).map(([course, evidence]) => ({
+        number: course.module, title: course.title,
+        items: course.items.map((exercise) => {
           const last = evidence.verdicts.filter((v) => v.activityId === exercise.id).at(-1);
           return {
             id: exercise.id, title: exercise.title, draftAt: forms?.drafts[exercise.id]?.updatedAt ?? null, attemptAt: last?.at ?? null, lastPassed: Boolean(last?.passed),
             passed: evidence.passedItemIds.includes(exercise.id), action: `atlas-forms-open-${exercise.id}`,
           };
         }),
-      }];
+      }));
     },
     summary: () => ({ attempts: data()?.attempts.length ?? 0, drafts: Object.keys(data()?.drafts ?? {}).length }),
     // After an import the saved document is the reference again.

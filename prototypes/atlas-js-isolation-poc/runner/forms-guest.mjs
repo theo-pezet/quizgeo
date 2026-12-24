@@ -8,6 +8,12 @@ export const FORMS_GUEST_CODE = String.raw`
   var listen = globalThis.__atlas_forms_listen, log = globalThis.__atlas_forms_log;
   delete globalThis.__atlas_forms_op; delete globalThis.__atlas_forms_query;
   delete globalThis.__atlas_forms_listen; delete globalThis.__atlas_forms_log;
+  // Present for a version 2 page only.
+  var create = globalThis.__atlas_forms_create, append = globalThis.__atlas_forms_append;
+  var clear = globalThis.__atlas_forms_clear, removeNode = globalThis.__atlas_forms_remove;
+  delete globalThis.__atlas_forms_create; delete globalThis.__atlas_forms_append;
+  delete globalThis.__atlas_forms_clear; delete globalThis.__atlas_forms_remove;
+  var lists = typeof create === "function";
 
   // Captured before learner code, so later changes to globals cannot reach here.
   var freeze = Object.freeze, define = Object.defineProperty, descriptor = Object.getOwnPropertyDescriptor;
@@ -78,8 +84,25 @@ export const FORMS_GUEST_CODE = String.raw`
   blocked("outerHTML", "Use textContent.");
   blocked("style", "Use classList and the classes listed in the brief.");
   blocked("removeEventListener", "Listeners are cleared on every run.");
-  blocked("appendChild", "The page structure is fixed; change text, values and classes.");
-  blocked("remove", "The page structure is fixed; change text, values and classes.");
+  if (lists) {
+    // An element is moved; anything else becomes text, never HTML.
+    var put = function (parent, child) {
+      var ref = child !== null && typeof child === "object" ? apply(refGet, refs, [child]) : undefined;
+      if (typeof ref === "string") append(parent, ref, null);
+      else if (child === null || (typeof child !== "object" && typeof child !== "function" && typeof child !== "undefined")) append(parent, null, StringOf(child));
+      else throw new TypeErr("append needs an element or a text.");
+    };
+    method("append", function () { var i, ref = refOf(this); for (i = 0; i < arguments.length; i++) put(ref, arguments[i]); });
+    method("appendChild", function (child) { if (child === null || typeof child !== "object") throw new TypeErr("appendChild needs an element. Use append for a text."); put(refOf(this), child); return child; });
+    method("replaceChildren", function () { var i, ref = refOf(this); clear(ref); for (i = 0; i < arguments.length; i++) put(ref, arguments[i]); });
+    method("remove", function () { removeNode(refOf(this)); });
+    blocked("className", "Use classList.add('name').");
+    blocked("children", "Rebuild the list from your data instead of reading it back.");
+    blocked("insertBefore", "Rebuild the list in the right order with replaceChildren and append.");
+  } else {
+    blocked("appendChild", "The page structure is fixed; change text, values and classes.");
+    blocked("remove", "The page structure is fixed; change text, values and classes.");
+  }
   blocked("reset", "Set each value yourself.");
   blocked("submit", "Listen for the submit event instead.");
   blocked("elements", "Read each field with document.querySelector.");
@@ -94,7 +117,8 @@ export const FORMS_GUEST_CODE = String.raw`
     var ref = query("#" + StringOf(id));
     return ref === null ? null : wrap(ref);
   } });
-  ["querySelectorAll", "createElement", "addEventListener", "forms"].forEach(function (name) {
+  if (lists) define(page, "createElement", { enumerable: true, value: function (tag) { return wrap(create(StringOf(tag))); } });
+  (lists ? ["querySelectorAll", "addEventListener", "forms"] : ["querySelectorAll", "createElement", "addEventListener", "forms"]).forEach(function (name) {
     define(page, name, { get: function () { throw unsupported("document." + name, "Use document.querySelector('#id')."); } });
   });
   define(globalThis, "document", { value: freeze(page), enumerable: true });
@@ -135,6 +159,7 @@ export const FORMS_GUEST_CODE = String.raw`
     } catch (e) {}
     return out;
   }
-  return freeze({ dispatch: dispatch, describe: describe });
+  function forget(ref) { delete cache[ref]; }
+  return freeze({ dispatch: dispatch, describe: describe, forget: forget });
 })()
 `;

@@ -26,7 +26,7 @@ import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/
 import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
 import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
-import { FORMS_ITEMS } from "./atlas/forms-curriculum.mjs";
+import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
@@ -1279,7 +1279,7 @@ function buildSearchIndex() {
       const found = [
         ...ATLAS_JS_MODULE2_WORK_ITEMS.map((item) => [2, "atlas-js-open-activity:", item]),
         ...ATLAS_JS_DOM_WORK_ITEMS.map((item) => [3, "atlas-lesson-open-", item]),
-        ...FORMS_ITEMS.map((item) => [4, "atlas-forms-open-", item]),
+        ...FORMS_COURSES.flatMap(({ module, items }) => items.map((item) => [module, "atlas-forms-open-", item])),
       ];
       for (const [module, action, item] of found) {
         add({
