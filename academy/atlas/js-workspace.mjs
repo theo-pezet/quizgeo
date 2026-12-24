@@ -999,10 +999,6 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     updateControlsDom();
   }
 
-  function modulesSummary() {
-    return "Module 2 covers JavaScript fundamentals and ends with an order-engine project. Module 3 covers the DOM and events and ends with an interactive cart.";
-  }
-
   function homeEntryHtml() {
     if (!requested) return "";
     const config = state.config;
@@ -1012,10 +1008,10 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     if (config.status === "ready") {
       return (
         (hosted
-          ? `<div class="section panel" id="atlasJsEntryPanel"><div class="sectionhead"><h2>JavaScript workspace</h2><span class="tag">Private testing</span></div><p class="muted">Write JavaScript, run it in an isolated Runner and test it against published checks. ${esc(modulesSummary())}</p><p class="tiny muted">Your code, tests and help history are saved on this device and included in ATLAS and global version 2 backups. Passed checks feed your local Skill passport: practice evidence, not a certificate.</p>`
+          ? `<div class="section panel" id="atlasJsEntryPanel"><div class="sectionhead"><h2>JavaScript workbench</h2></div><p class="muted">The same exercises as Modules 2 and 3 above, with every technical detail: saved versions, console, results of each test. Use it to look back at your work.</p>`
           : '<div class="section panel" id="atlasJsEntryPanel"><div class="sectionhead"><h2>Experimental JavaScript workspace (local only)</h2><span class="tag">Opt-in · local</span></div>' +
         '<p class="tiny muted">QuickJS-WASM isolated Runner on a separate local origin. Contract <code>atlas-js-execution-contract@1</code>: synchronous JavaScript + virtual DOM + controlled click. Module 2 — JavaScript Fundamentals offers six progressive activities and an order-engine mini-project under <code>atlas-js-curriculum@1</code>, alongside three separate diagnostic pilots. Module 3 — JavaScript DOM &amp; Events is a persistent local durable edition under <code>atlas-js-dom-curriculum@1</code> (edition <code>atlas-js-module3@5</code>, policy <code>atlas-js-module3-durable@5</code>): six progressive DOM activities and an interactive Harbor &amp; Pine cart mini-project whose drafts, revisions, attempts and assistance are saved locally on this device in the isolated <code>javascript.module3</code> subsection. Confirmed saved @5 attempts with both integrity gates passed can credit demonstrated Module 3 skills in the local Skill passport as persisted practice evidence; historical @1/@2/@3 attempts remain experimental history and never credit. Promise/async/await are experimental and outside evaluated competencies. Module 2 and Module 3 saved work use separate subsections of the ATLAS IndexedDB document and are included in native ATLAS v2 and global version 2 backups. Confirmed saved @3 Module 2 and @5 Module 3 attempts are local practice evidence in the Skill passport (never a professional certification); historical @4 evidence remains readable under JSDOM-PASS-001 eligibility; free Run, diagnostic pilots and experimental @1/@2/@3 history never credit.</p>') +
-        `<div class="actions">${btn(hosted ? "Open JavaScript workspace" : "Open experimental JavaScript workspace", "atlas-js-open", true)}</div>` +
+        `<div class="actions">${btn(hosted ? "Open the JavaScript workbench" : "Open experimental JavaScript workspace", "atlas-js-open", true)}</div>` +
         `<p class="tiny muted" id="atlasJsServedSha">Runner origin: <code>${esc(config.origin)}</code>${config.servedSha ? ` · served commit <code>${esc(config.servedSha)}</code>` : ""}</p></div>`
       );
     }
