@@ -190,3 +190,8 @@
 **Constat.** L'historique des exercices HTML/CSS était enregistré, mais on ne pouvait rien en faire : seul un nombre s'affichait.
 **Décision.** La ligne « History » s'ouvre : dix dernières versions avec « Restore », et « Start again from the original code ». Le format enregistré ne change pas.
 **Sécurité des données.** Le code affiché est d'abord enregistré. Si l'enregistrement échoue, ou si l'apprenant tape entre-temps, rien n'est remplacé.
+
+## D-033 — La page Backup commence par le bouton
+
+**Constat.** Sur téléphone, il fallait lire un écran de règles techniques avant de trouver le bouton de sauvegarde.
+**Décision.** Une phrase dit pourquoi sauvegarder, puis vient le bouton. Les règles exactes restent entières, dans quatre cadres défilants. Les fichiers, formats et contrôles ne changent pas.

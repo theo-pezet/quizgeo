@@ -77,3 +77,19 @@ def test_html_work_comes_back_after_a_week(jspage):  # noqa: F811
     act(p, "atlas-home")
     assert "1 of 7" in p.locator("#atlasPath li", has_text="Module 0").last.inner_text()
     assert p.errors == []
+
+
+def test_backup_page_starts_with_the_button(jspage):  # noqa: F811
+    p = jspage
+    act(p, "backup")
+    p.set_viewport_size({"width": 390, "height": 844})
+    button = p.locator("[data-action='global-export']")
+    # Visible without scrolling, above the bottom bar.
+    assert button.bounding_box()["y"] + button.bounding_box()["height"] < 700
+    # The exact rules are all still on the page, and the keyboard reaches them.
+    text = p.inner_text("#main")
+    for part in ("Imports are idempotent", "strict limit of 5,000,000 UTF-8 bytes", "not tamper-proof", "SHA-256-bound"):
+        assert part in text
+    boxes = p.locator(".reference-box")
+    assert boxes.count() == 4 and all(boxes.nth(i).get_attribute("tabindex") == "0" for i in range(4))
+    assert p.evaluate("document.documentElement.scrollWidth") <= 390
