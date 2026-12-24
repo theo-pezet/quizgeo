@@ -73,3 +73,4 @@
 - PR 83 fusionnée, CI verte (`38ecd4f`). Leçons ouvertes au départ et erreurs regroupées dans les Modules 4 à 8 (D-039).
 - Python : documentation à côté de la consigne (D-040).
 - PR 84 : lot Python annulé par une installation trop lente (incident d'infrastructure), relancé. La CI n'installe plus que les navigateurs utiles (D-041).
+- PR 84 et 85 fusionnées, CI verte. Nombre de tests par lot comparé avant et après D-041 : identique, plus 2 nouveaux tests.
