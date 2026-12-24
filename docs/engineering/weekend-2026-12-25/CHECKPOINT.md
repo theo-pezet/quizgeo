@@ -3,7 +3,7 @@
 - **Mis à jour :** 2026-12-24, soir
 - **En ligne :** QA9 (`d247bf7`, produit P9 `478d2dc`), 43/43 contrôles externes
 - **Prête à publier :** QA12, branche figée `academy/qa12-ready`, produit `2448caa` (voir `RELEASES.md`). Elle remplace QA11 et QA10
-- **Branches ouvertes :** `claude/qa12-notes` (finitions Backup et Settings, hors QA12). PR 61 à 81 fusionnées
+- **Branches ouvertes :** `claude/qa12-notes` (finitions Backup et Settings, `py0.ctr` version 2, hors QA12). PR 61 à 81 fusionnées
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 
 | Mission | État |

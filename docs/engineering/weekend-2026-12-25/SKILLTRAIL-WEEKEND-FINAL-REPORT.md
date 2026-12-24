@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready`.
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`4bb176b`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -26,7 +26,7 @@
 | 61, 62, 63 | `7abcc27`, `22d1a81`, `80f9b0b` | Une page par exercice, Modules 5 et 6, QA10 |
 | 64 à 72 | `bf496b6` … `8944d1b` | Parcours « Run Harbor & Pine », pages courtes, projets Python, texte Finance, QA11 |
 | 73 à 80 | `b65df25` … `f8c033a` | Module 7, téléphone, premières leçons, erreurs expliquées, Learn, passeport, listes |
-| 81 | voir GitHub | Module 8, exercices à refaire, historique HTML/CSS, Backup, QA12 |
+| 81 | `4bb176b` | Module 8, exercices à refaire, historique HTML/CSS, Backup, QA12 |
 
 ## C. Développements
 
