@@ -7,11 +7,12 @@
 // in fresh isolated contexts and only a sanitized virtual-DOM snapshot is
 // rendered in a script-free sandboxed iframe.
 //
-// Module 3 is an experimental preview. From ATLAS JS DOM PERSISTENCE 01 the
-// current edition @3 saves drafts, revisions, evaluated attempts and
-// assistance in the versioned `javascript.module3` subsection of the ATLAS
-// document, always with durableCredit:false and outside the Skill passport.
-// Previous @1/@2 referentials stay frozen and never credit.
+// Module 3 is an experimental DOM preview with a durable local edition. From
+// ATLAS JS DOM SKILL PASSPORT 01 the current edition @4 saves drafts,
+// revisions, evaluated attempts and assistance in the versioned
+// `javascript.module3` subsection of the ATLAS document and authorizes local
+// durable credit for confirmed saved attempts. Historical @1/@2/@3 referentials
+// stay frozen, remain visible as experimental history and never credit.
 
 import { stream } from "../sim/prng.mjs";
 import { buildAtlasJsDocument } from "./js-document.mjs";
@@ -20,14 +21,16 @@ import { friendlyJsError, technicalJsError } from "./js-diagnostics.mjs";
 
 export const ATLAS_JS_DOM_CONTRACT = "atlas-js-dom-curriculum@1";
 export const ATLAS_JS_DOM_MODULE_ID = "module3-javascript-dom-events";
-export const ATLAS_JS_DOM_VERSION = "atlas-js-module3@3";
-export const ATLAS_JS_DOM_POLICY = "atlas-js-module3-experimental@3";
-export const ATLAS_JS_DOM_SUPERSEDED_VERSION = "atlas-js-module3@2";
-export const ATLAS_JS_DOM_SUPERSEDED_POLICY = "atlas-js-module3-experimental@2";
+export const ATLAS_JS_DOM_VERSION = "atlas-js-module3@4";
+export const ATLAS_JS_DOM_POLICY = "atlas-js-module3-durable@4";
+export const ATLAS_JS_DOM_SUPERSEDED_VERSION = "atlas-js-module3@3";
+export const ATLAS_JS_DOM_SUPERSEDED_POLICY = "atlas-js-module3-experimental@3";
+export const ATLAS_JS_DOM_SUPERSEDED_VERSION_V2 = "atlas-js-module3@2";
+export const ATLAS_JS_DOM_SUPERSEDED_POLICY_V2 = "atlas-js-module3-experimental@2";
 export const ATLAS_JS_DOM_SUPERSEDED_VERSION_V1 = "atlas-js-module3@1";
 export const ATLAS_JS_DOM_SUPERSEDED_POLICY_V1 = "atlas-js-module3-experimental@1";
 export const ATLAS_JS_DOM_DEFAULT_SEED = 20261220;
-export const ATLAS_JS_DOM_DURABLE_CREDIT = false;
+export const ATLAS_JS_DOM_DURABLE_CREDIT = true;
 export const ATLAS_JS_DOM_GATES = Object.freeze(["sync-subset", "observations-valid"]);
 export const ATLAS_JS_DOM_STATUS_LABELS = Object.freeze({
   passed: "Activity completed",
@@ -255,12 +258,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 1,
     kind: "activity",
-    version: 3,
+    version: 4,
     title: "Selecting page elements",
     summary: "Use document.querySelector with id, class and tag selectors to find the Harbor & Pine heading, subtitle and featured product name.",
     skill: "web.js-dom-select.apply",
     skills: Object.freeze(["web.js-dom-select.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-selecting@3",
+    evaluationRef: "atlas:atlas.js-dom-selecting@4",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 3, generated: 3 }),
@@ -314,12 +317,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 2,
     kind: "activity",
-    version: 3,
+    version: 4,
     title: "Updating page content",
     summary: "Read and update textContent so the cart title, unit price and stock label show accurate Harbor & Pine information.",
     skill: "web.js-dom-text.apply",
     skills: Object.freeze(["web.js-dom-text.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-updating@3",
+    evaluationRef: "atlas:atlas.js-dom-updating@4",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 3, generated: 3 }),
@@ -372,12 +375,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 3,
     kind: "activity",
-    version: 3,
+    version: 4,
     title: "Changing visual states",
     summary: "Use classList add, remove and toggle to show a featured product, available stock and an active cart note.",
     skill: "web.js-dom-classes.apply",
     skills: Object.freeze(["web.js-dom-classes.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-classes@3",
+    evaluationRef: "atlas:atlas.js-dom-classes@4",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 3, generated: 3 }),
@@ -430,12 +433,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 4,
     kind: "activity",
-    version: 3,
+    version: 4,
     title: "Handling click events",
     summary: "Attach a click listener to the Add button so a controlled host click updates the cart status text and its highlight class.",
     skill: "web.js-dom-events.apply",
     skills: Object.freeze(["web.js-dom-events.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-events@3",
+    evaluationRef: "atlas:atlas.js-dom-events@4",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 5, generated: 3 }),
@@ -488,12 +491,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 5,
     kind: "activity",
-    version: 3,
+    version: 4,
     title: "Managing interactive state",
     summary: "Keep a quantity between controlled Add and Remove clicks, render the total and cart messages, and never let quantity go below zero.",
     skill: "web.js-dom-state.apply",
     skills: Object.freeze(["web.js-dom-state.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-state@3",
+    evaluationRef: "atlas:atlas.js-dom-state@4",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 6, generated: 3 }),
@@ -548,12 +551,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 6,
     kind: "activity",
-    version: 3,
+    version: 4,
     title: "Debugging DOM interactions",
     summary: "Diagnose a broken interactive cart: wrong singular/plural text, Remove going below zero, Reset setting one item and visual classes that never clear.",
     skill: "web.js-dom-debugging.apply",
     skills: Object.freeze(["web.js-dom-debugging.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-debugging@3",
+    evaluationRef: "atlas:atlas.js-dom-debugging@4",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 9, generated: 3 }),
@@ -610,7 +613,7 @@ export const ATLAS_JS_DOM_PROJECT = Object.freeze({
   moduleId: ATLAS_JS_DOM_MODULE_ID,
   number: 7,
   kind: "project",
-  version: 3,
+  version: 4,
   title: "Mini-project - Harbor & Pine interactive cart",
   summary: "Build the complete Harbor & Pine interactive cart with Add, Remove, Reset, quantity, total, empty/filled messages and visual classes.",
   skills: Object.freeze([
@@ -620,7 +623,7 @@ export const ATLAS_JS_DOM_PROJECT = Object.freeze({
     "web.js-dom-events.apply",
     "web.js-dom-state.apply",
   ]),
-  evaluationRef: "atlas:atlas.js-dom-interactive-cart@3",
+  evaluationRef: "atlas:atlas.js-dom-interactive-cart@4",
   entry: null,
   entryFunctions: Object.freeze([]),
   scenarioCounts: Object.freeze({ fixed: 10, generated: 5 }),
@@ -664,7 +667,7 @@ export const ATLAS_JS_DOM_PROJECT = Object.freeze({
   solutionExplanation:
     "The project keeps quantity as the single source of truth and one renderCart() function as the single place that translates state into DOM text and classes. Add increments quantity; Remove only decrements inside quantity > 0 and still calls renderCart(), so zero is stable; Reset always returns to zero and renders the empty state. renderCart chooses the empty, exactly-one and plural messages, computes the total from the fixed 40 € unit price and uses classList.toggle with boolean second arguments so empty/filled, muted/highlight and discount classes are both added and removed as needed. Because every handler re-renders from quantity, an interaction after Reset starts cleanly from zero, and repeated Remove clicks cannot produce a negative quantity or total.",
   evaluationNote:
-    "Project checks are mapped to the five applied Module 3 skills: selection, text content, visual classes, click events and interactive state. A partial cart can demonstrate only the checks that pass; the debugging skill remains assessed by Activity 6. Module 3 is an experimental preview with no durable credit or saved attempt.",
+    "Project checks are mapped to the five applied Module 3 skills: selection, text content, visual classes, click events and interactive state. A partial cart can demonstrate only the checks that pass; the debugging skill remains assessed by Activity 6. Confirmed saved Module 3 @4 attempts can credit demonstrated skills in the local Skill passport as persisted practice evidence; @1/@2/@3 history stays experimental and is never credited.",
   tests: Object.freeze([
     Object.freeze({ id: "cart-empty-state", label: "Empty cart state", description: "Initial load and Remove/Add-Remove sequences render the empty quantity, total, status and note." }),
     Object.freeze({ id: "cart-add-updates", label: "Add updates quantity, total and messages", description: "One, two and four Add clicks render exact quantity, total, singular/plural status and note." }),
@@ -687,7 +690,7 @@ export const ATLAS_JS_DOM_MODULE = Object.freeze({
   id: ATLAS_JS_DOM_MODULE_ID,
   number: 3,
   title: "Module 3 - JavaScript DOM & Events",
-  summary: "Experimental persistent edition: six progressive DOM and events activities plus an interactive Harbor & Pine cart mini-project, using the existing isolated virtual DOM. Saved locally on this device as experimental practice history only; no durable credit and never credited in the Skill passport.",
+  summary: "Persistent durable local edition: six progressive DOM and events activities plus an interactive Harbor & Pine cart mini-project, using the existing isolated virtual DOM. Confirmed saved @4 attempts can credit demonstrated skills in the local Skill passport as persisted practice evidence; historical @1/@2/@3 attempts remain experimental history and are never credited.",
   activityIds: Object.freeze(ATLAS_JS_DOM_ACTIVITIES.map((item) => item.id)),
   projectId: ATLAS_JS_DOM_PROJECT.id,
   workItemIds: Object.freeze(ATLAS_JS_DOM_WORK_ITEMS.map((item) => item.id)),
@@ -758,7 +761,7 @@ const LEGACY_V1_REFERENTIAL_SPECS = Object.freeze([
   }),
 ]);
 
-function freezeLegacyReferential(spec, { version, edition, policy }) {
+function freezeLegacyReferential(spec, { version, edition, policy, durableCredit = false, persisted = false }) {
   return deepFreeze({
     activityId: spec.activityId,
     version,
@@ -766,8 +769,8 @@ function freezeLegacyReferential(spec, { version, edition, policy }) {
     edition,
     evaluationRef: `atlas:${spec.activityId}@${version}`,
     policy,
-    durableCredit: false,
-    persisted: false,
+    durableCredit,
+    persisted,
     checks: [...spec.checks],
     gates: [...ATLAS_JS_DOM_GATES],
     skills: [...spec.skills],
@@ -777,9 +780,12 @@ function freezeLegacyReferential(spec, { version, edition, policy }) {
   });
 }
 
-// @1 (initial preview) and @2 (REVIEW 01) are identical in checks/skills/counts
-// and are frozen from their own append-only specs, never rebuilt from @3.
+// @1 (initial preview), @2 (REVIEW 01) and @3 (DOM PERSISTENCE 01) share the
+// same frozen checks/skills/counts and are never rebuilt from the current @4
+// referentials. Only @3 persisted locally, but it stayed experimental and never
+// authorized durable credit. @4 is the current durable edition.
 const LEGACY_V2_REFERENTIAL_SPECS = LEGACY_V1_REFERENTIAL_SPECS;
+const LEGACY_V3_REFERENTIAL_SPECS = LEGACY_V1_REFERENTIAL_SPECS;
 
 const LEGACY_V1_REFERENTIALS = Object.freeze(Object.fromEntries(
   LEGACY_V1_REFERENTIAL_SPECS.map((spec) => {
@@ -796,8 +802,20 @@ const LEGACY_V2_REFERENTIALS = Object.freeze(Object.fromEntries(
   LEGACY_V2_REFERENTIAL_SPECS.map((spec) => {
     const ref = freezeLegacyReferential(spec, {
       version: 2,
+      edition: ATLAS_JS_DOM_SUPERSEDED_VERSION_V2,
+      policy: ATLAS_JS_DOM_SUPERSEDED_POLICY_V2,
+    });
+    return [ref.evaluationRef, ref];
+  }),
+));
+
+const LEGACY_V3_REFERENTIALS = Object.freeze(Object.fromEntries(
+  LEGACY_V3_REFERENTIAL_SPECS.map((spec) => {
+    const ref = freezeLegacyReferential(spec, {
+      version: 3,
       edition: ATLAS_JS_DOM_SUPERSEDED_VERSION,
       policy: ATLAS_JS_DOM_SUPERSEDED_POLICY,
+      persisted: true,
     });
     return [ref.evaluationRef, ref];
   }),
@@ -823,7 +841,7 @@ function freezeReferential(item) {
     edition: ATLAS_JS_DOM_VERSION,
     evaluationRef: item.evaluationRef,
     policy: ATLAS_JS_DOM_POLICY,
-    durableCredit: false,
+    durableCredit: ATLAS_JS_DOM_DURABLE_CREDIT,
     persisted: true,
     checks: [...checks],
     gates: [...ATLAS_JS_DOM_GATES],
@@ -837,6 +855,7 @@ function freezeReferential(item) {
 export const ATLAS_JS_DOM_REFERENTIALS = Object.freeze({
   ...LEGACY_V1_REFERENTIALS,
   ...LEGACY_V2_REFERENTIALS,
+  ...LEGACY_V3_REFERENTIALS,
   ...Object.fromEntries(
     ATLAS_JS_DOM_WORK_ITEMS.map((item) => {
       const ref = freezeReferential(item);
@@ -1459,7 +1478,7 @@ export function getAtlasJsDomPlan(itemId, options = {}) {
     referentialVersion: planItem.evaluationRef,
     evaluationRef: planItem.evaluationRef,
     policy: referential.policy,
-    durableCredit: false,
+    durableCredit: referential.durableCredit === true,
     persisted: referential.persisted === true,
     seed,
     fixedScenarioCount: fixedSpecs.length,
@@ -1795,8 +1814,8 @@ function validateSuppliedDomScenarioPlan(supplied, plan) {
 function validateMetaPlan(metaPlan, plan, canonicalItem, seed) {
   if (!metaPlan || typeof metaPlan !== "object" || Array.isArray(metaPlan)) return "evaluation plan must be an object";
   if (metaPlan.contract !== ATLAS_JS_DOM_CONTRACT) return "evaluation plan contract does not match the canonical contract";
-  if (metaPlan.moduleVersion !== ATLAS_JS_DOM_VERSION) return "evaluation plan module version does not match the current edition";
-  if (metaPlan.policy !== ATLAS_JS_DOM_POLICY) return "evaluation plan policy does not match the current experimental policy";
+  if (metaPlan.moduleVersion !== plan.moduleVersion) return "evaluation plan module version does not match the canonical plan";
+  if (metaPlan.policy !== plan.policy) return "evaluation plan policy does not match the canonical plan";
   if (!metaPlan.item || metaPlan.item.id !== canonicalItem.id || metaPlan.item.version !== canonicalItem.version || metaPlan.item.evaluationRef !== canonicalItem.evaluationRef) {
     return "evaluation plan item version/referential does not match the canonical referential";
   }
@@ -1807,7 +1826,7 @@ function validateMetaPlan(metaPlan, plan, canonicalItem, seed) {
   if (metaPlan.fixedScenarioCount !== plan.fixedScenarioCount || metaPlan.generatedScenarioCount !== plan.generatedScenarioCount) {
     return "evaluation plan fixed/generated counts do not match the canonical plan";
   }
-  if (metaPlan.durableCredit === true) return "evaluation plan must not claim durable credit";
+  if (metaPlan.durableCredit !== plan.durableCredit) return "evaluation plan durableCredit flag does not match the canonical referential";
   if (metaPlan.persisted !== plan.persisted) return "evaluation plan persistence flag does not match the canonical referential";
   const scenariosError = validateSuppliedDomScenarioPlan(metaPlan.scenarios, plan);
   if (scenariosError) return `evaluation plan scenarios are invalid: ${scenariosError}`;
@@ -1943,7 +1962,7 @@ export function summarizeAtlasJsDomEvaluation(item, results, meta = {}) {
     referentialVersion: canonicalItem?.evaluationRef ?? null,
     evaluationRef: canonicalItem?.evaluationRef ?? null,
     policy: ATLAS_JS_DOM_POLICY,
-    durableCredit: false,
+    durableCredit: referential?.durableCredit === true,
     persisted: referential?.persisted === true,
     itemId: canonicalItem?.id ?? "unknown",
     itemTitle: canonicalItem?.title ?? "Unknown Module 3 item",
@@ -2075,7 +2094,9 @@ export function summarizeAtlasJsDomEvaluation(item, results, meta = {}) {
     ? skills.filter((skill) => skill.status === "demonstrated").map((skill) => skill.id)
     : [];
   const firstNotEvaluated = normalizedResults.find((result) => result.status === "not-evaluated");
-  const experimentalNote = "This Module 3 result is an experimental curriculum preview: no durable credit is added to the Skill passport and no Module 3 skill is ever credited there. A confirmed save stores the attempt and its assistance as local experimental practice history in the ATLAS IndexedDB document and its backups; a free Run, unsaved or technically incomplete result is never recorded as an evaluated attempt.";
+  const policyNote = referential?.durableCredit === true
+    ? "This Module 3 @4 result uses the local durable policy: a confirmed saved attempt whose integrity gates passed can credit demonstrated Module 3 skills in the local Skill passport as persisted practice evidence (never a professional certification or tamper-proof proof). Free Run, unsaved or technically incomplete results never create evidence, and historical @1/@2/@3 attempts remain experimental history that is never credited."
+    : "This Module 3 result belongs to a frozen historical experimental edition: no durable credit is added to the Skill passport and no Module 3 skill is credited there. A confirmed save stores the attempt and its assistance as local experimental practice history in the ATLAS IndexedDB document and its backups; a free Run, unsaved or technically incomplete result is never recorded as an evaluated attempt.";
 
   let status;
   let outcome;
@@ -2084,24 +2105,24 @@ export function summarizeAtlasJsDomEvaluation(item, results, meta = {}) {
     status = "not-evaluated";
     outcome = "not-evaluated";
     const gateSummary = ATLAS_JS_DOM_GATES.map((gateId) => `${gateId} ${gates[gateId]}`).join(", ");
-    explanation = `Not evaluated - ${notEvaluatedCount} of ${total} Module 3 scenario tests could not be evaluated under ${ATLAS_JS_DOM_CONTRACT} (integrity gates: ${gateSummary}). No test or skill is considered demonstrated. ${experimentalNote}`;
+    explanation = `Not evaluated - ${notEvaluatedCount} of ${total} Module 3 scenario tests could not be evaluated under ${ATLAS_JS_DOM_CONTRACT} (integrity gates: ${gateSummary}). No test or skill is considered demonstrated. ${policyNote}`;
   } else if (passedCount === total) {
     status = "passed";
     outcome = assistance === "with-help" ? "with-help" : "independent";
     if (outcome === "independent") {
-      explanation = `All ${total} Module 3 DOM tests passed without hints or reference-solution consultation in this tab. Outcome: ${ATLAS_JS_DOM_OUTCOME_LABELS[outcome]}. ${experimentalNote}`;
+      explanation = `All ${total} Module 3 DOM tests passed without hints or reference-solution consultation in this tab. Outcome: ${ATLAS_JS_DOM_OUTCOME_LABELS[outcome]}. ${policyNote}`;
     } else {
       const parts = [];
       if (hintsUsed > 0) parts.push(`${hintsUsed} hint${hintsUsed === 1 ? "" : "s"} opened in this tab`);
       if (solutionConsulted) parts.push(`the reference solution consulted in this tab (${normalizedSolutionConsultations} consultation${normalizedSolutionConsultations === 1 ? "" : "s"})`);
-      explanation = `All ${total} Module 3 DOM tests passed with ${parts.join(" and ")}. Outcome: ${ATLAS_JS_DOM_OUTCOME_LABELS[outcome]}. ${experimentalNote}`;
+      explanation = `All ${total} Module 3 DOM tests passed with ${parts.join(" and ")}. Outcome: ${ATLAS_JS_DOM_OUTCOME_LABELS[outcome]}. ${policyNote}`;
     }
   } else {
     status = "failed";
     outcome = passedCount > 0 ? "partial" : "failed";
     explanation = outcome === "partial"
-      ? `Partial completion - ${passedCount} of ${total} Module 3 tests passed and ${demonstratedSkills.length} of ${skills.length} skills demonstrated. Outcome: ${ATLAS_JS_DOM_OUTCOME_LABELS[outcome]}. ${experimentalNote}`
-      : `Not yet complete - 0 of ${total} Module 3 tests passed and no skill demonstrated. Outcome: ${ATLAS_JS_DOM_OUTCOME_LABELS[outcome]}. ${experimentalNote}`;
+      ? `Partial completion - ${passedCount} of ${total} Module 3 tests passed and ${demonstratedSkills.length} of ${skills.length} skills demonstrated. Outcome: ${ATLAS_JS_DOM_OUTCOME_LABELS[outcome]}. ${policyNote}`
+      : `Not yet complete - 0 of ${total} Module 3 tests passed and no skill demonstrated. Outcome: ${ATLAS_JS_DOM_OUTCOME_LABELS[outcome]}. ${policyNote}`;
   }
   return deepFreezeCopy({
     ...restMeta,

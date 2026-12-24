@@ -1,11 +1,13 @@
 // ATLAS foundation content: Module 0 (HTML and CSS foundations) and the first
 // Module 1 slice (CSS layout and responsive design), each with progressive
 // activities and a professional mini-project, plus the six durable-credit
-// JavaScript skills registered by Module 2. Deterministic checks live in
-// checks.mjs / js-curriculum.mjs and never grade visual taste or open-ended
+// JavaScript skills registered by Module 2 and the six durable Module 3 DOM
+// skills. Deterministic checks live in checks.mjs / js-curriculum.mjs /
+// js-dom-curriculum.mjs and never grade visual taste or open-ended
 // recommendations.
 
 import { ATLAS_JS_CURRICULUM_SKILLS } from "./js-curriculum-content.mjs";
+import { ATLAS_JS_DOM_SKILLS } from "./js-dom-curriculum.mjs";
 
 export const ATLAS_CONTENT_VERSION = 2;
 
@@ -23,6 +25,7 @@ export const ATLAS_SKILLS = Object.freeze({
   "web.media-queries.apply": "Write supported min-width and max-width media queries that adapt CSS declarations by viewport",
   "web.mobile-first-layout.apply": "Structure mobile-first layouts: base styles for small screens, wider overrides in min-width media queries",
   ...ATLAS_JS_CURRICULUM_SKILLS,
+  ...ATLAS_JS_DOM_SKILLS,
 });
 
 export const ATLAS_MODULE_0 = Object.freeze({
@@ -1317,7 +1320,7 @@ export const ATLAS_ROADMAP = Object.freeze([
   { id: "css-box-typography", title: "CSS, box model and typography", status: "prototype" },
   { id: "flexbox-grid-responsive", title: "Flexbox, Grid and responsive design", status: "prototype" },
   { id: "javascript-fundamentals", title: "JavaScript fundamentals (variables, types, operators, conditions, functions, arrays/objects, debugging)", status: "prototype" },
-  { id: "javascript-dom", title: "DOM manipulation and browser events", status: "planned" },
+  { id: "javascript-dom", title: "DOM manipulation and browser events", status: "prototype" },
   { id: "interactive-web-apps", title: "Interactive web applications", status: "planned" },
   { id: "forms-validation", title: "Forms and validation", status: "planned" },
   { id: "performance-security-quality", title: "Performance, security and quality", status: "planned" },

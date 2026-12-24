@@ -26,7 +26,7 @@ import {
   previewAtlasJsMerge,
   mergeAtlasJsData,
 } from "./js-storage.mjs";
-import { getAtlasJsDomItem, getAtlasJsDomReferential } from "./js-dom-curriculum.mjs";
+import { ATLAS_JS_DOM_WORK_ITEMS, getAtlasJsDomItem, getAtlasJsDomReferential } from "./js-dom-curriculum.mjs";
 
 export const ATLAS_STATE_SCHEMA = "skilltrail.atlas";
 export const ATLAS_STATE_VERSION = 2;
@@ -73,10 +73,10 @@ export const ATLAS_EVIDENCE_POLICY = Object.freeze({
   rule: "For a whole work item, an attempt is independent only when every deterministic check passes and no hint was opened for that activity before the attempt. Any hint makes the attempt solved with guidance, never independent. Skill credit follows creditRule: only the checks mapped to that skill and the integrity gates decide which skills a partial project demonstrates.",
   creditRule: "A skill is credited only from a recorded deterministic check attempt when every integrity gate passes and every check mapped to that skill in its frozen referential passes. A partially successful project credits only the skills whose mapped checks passed, never all of its skills automatically. A failed gate credits no skill.",
   executionRule: "Typing in the editor, saving a draft, updating the preview or running the page is not evidence: only a recorded check attempt can credit a skill.",
-  javascriptRule: "JavaScript Module 2 skills are credited only from an attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit true (edition atlas-js-module2@3): both sync-subset and observations-valid gates must pass, every check mapped to the skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Experimental Module 2 referentials @1/@2 and every Module 3 experimental referential @1/@2/@3 are kept in local history and never credit the passport or any durable skill retroactively; Module 3 attempts are saved as experimental local practice only. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification.",
+  javascriptRule: "JavaScript Module 2 skills are credited only from an attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit true (edition atlas-js-module2@3), and Module 3 DOM skills only from a confirmed saved attempt under the durable edition atlas-js-module3@4 (policy atlas-js-module3-durable@4): both sync-subset and observations-valid gates must pass, every check mapped to the skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Experimental Module 2 referentials @1/@2 and Module 3 referentials @1/@2/@3 are kept in local history and never credit the passport or any durable skill retroactively, and they never credit durable JavaScript skills retroactively. Module 3 @1/@2/@3 attempts remain experimental local practice history; confirmed @4 attempts are local persisted practice evidence. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification.",
   retentionClaim: false,
   retentionLabel: "Retention not assessed yet",
-  retentionRule: "Retention is not claimed: Modules 0, 1 and 2 currently offer one dedicated learning activity per skill and shared projects, not enough distinct, spaced activities to evidence retention.",
+  retentionRule: "Retention is not claimed: Modules 0, 1, 2 and 3 currently offer one dedicated learning activity per skill and shared projects, not enough distinct, spaced activities to evidence retention.",
   tamperEvidence: "Local ATLAS backups are plain JSON, not signed: they are practice records, not a certificate or tamper-proof proof.",
 });
 
@@ -832,6 +832,11 @@ function jsAttemptReference(attempt) {
   return item ? getAtlasJsCurriculumReferential(item, attempt.version) : null;
 }
 
+function domAttemptReference(attempt) {
+  const item = getAtlasJsDomItem(attempt.activityId);
+  return item ? getAtlasJsDomReferential(item, attempt.version) : null;
+}
+
 // Only a durable-credit frozen JS referential (@3) can credit skills. Both
 // integrity gates, every mapped check, a valid referenced check revision and
 // a coherent assistance history are enforced by js-storage validation; this
@@ -890,6 +895,11 @@ export function creditedSkills(state) {
     const credits = jsAttemptSkillCredits(attempt, ref);
     for (const skill of Object.keys(credits)) creditEntry(credited, skill, credits[skill]);
   }
+  for (const attempt of state.javascript?.module3?.attempts ?? []) {
+    const ref = domAttemptReference(attempt);
+    const credits = jsAttemptSkillCredits(attempt, ref);
+    for (const skill of Object.keys(credits)) creditEntry(credited, skill, credits[skill]);
+  }
   return credited;
 }
 
@@ -928,6 +938,13 @@ export function atlasEvidence(state) {
   }
   for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) {
     const ref = getAtlasJsCurriculumReferential(item);
+    if (!ref || ref.durableCredit !== true) continue;
+    for (const skill of ref.skills) {
+      if (skills[skill] && !skills[skill].workItems.includes(item.id)) skills[skill].workItems.push(item.id);
+    }
+  }
+  for (const item of ATLAS_JS_DOM_WORK_ITEMS) {
+    const ref = getAtlasJsDomReferential(item);
     if (!ref || ref.durableCredit !== true) continue;
     for (const skill of ref.skills) {
       if (skills[skill] && !skills[skill].workItems.includes(item.id)) skills[skill].workItems.push(item.id);

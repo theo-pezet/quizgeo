@@ -154,9 +154,10 @@ test("Module 2 content: six English e-commerce activities and one mini-project, 
     assert.deepEqual([...activity.skills], [activity.skill]);
     assert.equal(activity.kind, "activity");
   }
-  // Module 2 remains separate from the HTML/CSS work-item/referential tables
-  // but its six skills are now registered in the durable Skill passport.
-  assert.equal(Object.keys(ATLAS_SKILLS).length, 18);
+  // Module 2 remains separate from the HTML/CSS work-item/referential tables;
+  // its six durable skills and the six Module 3 DOM skills are registered in
+  // the Skill passport.
+  assert.equal(Object.keys(ATLAS_SKILLS).length, 24);
   assert.equal(ATLAS_WORK_ITEMS.length, 14);
   for (const skill of Object.keys(ATLAS_JS_CURRICULUM_SKILLS)) assert.ok(Object.hasOwn(ATLAS_SKILLS, skill));
   assert.ok(!Object.keys(ATLAS_EVALUATION_REFERENTIALS).some((id) => /\bjs\b|javascript/i.test(id)));

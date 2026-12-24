@@ -1067,8 +1067,8 @@ test("JSPERSIST DOM storage: Module 3 records persist in module3, migrate from J
   const attempt = createAtlasJsAttemptFromSummary(domPassingSummary(item.id, { hintsUsed: 1 }), {
     id: "dom-store-attempt-1", at: checkAt, codeRevisionId: "dom-store-check-1", assistanceEventIds: [],
   });
-  assert.equal(attempt.version, 3);
-  assert.equal(attempt.evaluationRef, "atlas:atlas.js-dom-updating@3");
+  assert.equal(attempt.version, 4);
+  assert.equal(attempt.evaluationRef, "atlas:atlas.js-dom-updating@4");
   assert.equal(attempt.moduleVersion, ATLAS_JS_DOM_VERSION);
   assert.equal(attempt.policy, ATLAS_JS_DOM_POLICY);
   const check = await store.saveJsCheck({ activityId: item.id, code: item.solutionCode, attempt, at: checkAt });
@@ -1081,7 +1081,7 @@ test("JSPERSIST DOM storage: Module 3 records persist in module3, migrate from J
   assert.equal(store.jsAttempts("module3").length, 1);
   assert.equal(store.jsAttempts().length, 0, "default jsAttempts remains the Module 2 list");
   assert.equal(store.jsAssistanceEvents("module3").length, 1);
-  assert.equal(store.jsAssistanceEvents("module3")[0].durable, false);
+  assert.equal(store.jsAssistanceEvents("module3")[0].durable, true, "confirmed @4 Module 3 assistance is durable local practice help");
   assert.equal(store.jsPreferences("module3").lastActivityId, item.id);
   assert.equal(store.jsPreferences("module2").lastScope, "module3");
   assert.equal(store.jsPreferences("module2").lastActivityId, null);
@@ -1091,6 +1091,9 @@ test("JSPERSIST DOM storage: Module 3 records persist in module3, migrate from J
   assert.deepEqual(savedDoc.javascript.revisions, {}, "Module 3 revisions do not appear in Module 2 revisions");
   assert.deepEqual(savedDoc.javascript.attempts, []);
   assert.equal(savedDoc.javascript.module3.attempts[0].outcome, "with-help");
+  assert.deepEqual(creditedSkills(savedDoc), {
+    "web.js-dom-text.apply": { independent: false, withHelp: true, attempts: 1 },
+  }, "confirmed @4 attempt survives storage flush and credits with guidance only");
   store.close();
 
   // Reopen in a new read-only tab: Module 3 records are readable, no write occurs.

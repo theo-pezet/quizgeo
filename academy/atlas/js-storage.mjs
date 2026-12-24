@@ -262,10 +262,11 @@ function validateStoredAssistanceEvent(event) {
   if (!Number.isInteger(event.sequence) || event.sequence < 0 || event.sequence > 100000) throw Error("ATLAS JavaScript assistance event sequence invalid.");
   if (!isValidDate(event.at)) throw Error("ATLAS JavaScript assistance event date invalid.");
   if (event.assistance !== true || event.persisted !== true) throw Error("ATLAS JavaScript stored assistance event must be marked assistance and persisted.");
-  if (jsModule === "module2") {
-    if (event.durable !== true) throw Error("ATLAS JavaScript stored Module 2 assistance event must be marked durable.");
-  } else if (event.durable !== false) {
-    throw Error("ATLAS JavaScript stored Module 3 assistance event must not be marked durable.");
+  const expectedDurable = jsModule === "module2" ? true : referential.durableCredit === true;
+  if (event.durable !== expectedDurable) {
+    throw Error(expectedDurable
+      ? `ATLAS JavaScript stored ${jsModule === "module2" ? "Module 2" : "Module 3"} assistance event must be marked durable.`
+      : `ATLAS JavaScript stored ${jsModule === "module2" ? "Module 2" : "Module 3"} assistance event must not be marked durable.`);
   }
   return event;
 }
@@ -470,7 +471,14 @@ function validateDomAttemptResultsAgainstPlan(attempt, plan) {
       }
     } else if (result.status === "failed") {
       if (result.reasonCode === "runtime-error") {
-        if (!/^error \([^()\r\n]{1,100}\)$/.test(result.observedDisplay)) {
+        // protocol.mjs accepts any non-empty bounded error.name as a string;
+        // the host corrector renders it as `error (<name>)`. Names may
+        // legitimately contain parentheses or other protocol characters.
+        const errorPrefix = "error (";
+        const errorName = result.observedDisplay.startsWith(errorPrefix) && result.observedDisplay.endsWith(")")
+          ? result.observedDisplay.slice(errorPrefix.length, -1)
+          : "";
+        if (errorName.length < 1 || errorName.length > 80 || result.observedDisplay.length !== errorPrefix.length + errorName.length + 1) {
           throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} runtime-error observedDisplay does not match the canonical error representation.`);
         }
         if (!result.explanation.startsWith("Test failed - the solution raised an error: ")) {
@@ -1062,6 +1070,7 @@ export function createStoredAtlasJsAssistanceEvent({ id, itemId, kind, hintIndex
     if (!Number.isInteger(hintIndex) || hintIndex < 1 || hintIndex > total) throw Error("ATLAS JavaScript hint assistance event requires a valid hint index.");
     normalizedHintIndex = hintIndex;
   }
+  const module3Referential = moduleId === "module3" ? getAtlasJsDomReferential(item, item.version) : null;
   return Object.freeze({
     id,
     schema: ATLAS_JS_CURRICULUM_ASSISTANCE_EVENT_SCHEMA,
@@ -1076,7 +1085,7 @@ export function createStoredAtlasJsAssistanceEvent({ id, itemId, kind, hintIndex
     sequence,
     at,
     assistance: true,
-    durable: moduleId === "module2",
+    durable: moduleId === "module2" || module3Referential?.durableCredit === true,
     persisted: true,
   });
 }

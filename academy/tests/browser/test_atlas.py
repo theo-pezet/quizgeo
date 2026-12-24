@@ -32,7 +32,7 @@ MODULE1_WORK_IDS = [
 ]
 WORK_IDS = MODULE0_WORK_IDS + MODULE1_WORK_IDS
 TOTAL_WORK_ITEMS = len(WORK_IDS)
-TOTAL_SKILLS = 18
+TOTAL_SKILLS = 24
 
 
 @pytest.fixture(scope="module", params=BROWSERS)
@@ -342,7 +342,7 @@ def test_atlas_skill_passport_evidence_partial_project_history_and_reload(apage)
     def skill_row(skill):
         return p.locator(f'[data-atlas-skill="{skill}"]')
 
-    # No practice: all 18 HTML/CSS/JavaScript skills shown honestly, no project/history, no retention claim.
+    # No practice: all 24 HTML/CSS/JavaScript (Module 2 + Module 3 DOM) skills shown honestly, no project/history, no retention claim.
     open_passport_ready()
     assert p.locator("#atlasPassport [data-atlas-skill]").count() == TOTAL_SKILLS
     for skill in (

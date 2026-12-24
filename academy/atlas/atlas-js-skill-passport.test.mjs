@@ -1,7 +1,7 @@
 // ATLAS JS SKILL PASSPORT 01 — permanent Node tests for durable local
-// JavaScript evidence: edition @3 referentials, frozen @1/@2 history,
-// honest attribution, assistance, partial projects, persistence honesty,
-// backup/idempotence and retention limits.
+// JavaScript evidence: Module 2 @3 and Module 3 @4 referentials, frozen
+// @1/@2 (and Module 3 @3) history, honest attribution, assistance, partial
+// projects, persistence honesty, backup/idempotence and retention limits.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -242,7 +242,7 @@ function legacyAttemptWithRevision(state, itemId, version) {
   return attempt;
 }
 
-test("JS PASSPORT policy: edition @3 durable referentials, frozen @1/@2 history and 18-skill local evidence", () => {
+test("JS PASSPORT policy: Module 2 @3 durable referentials, frozen @1/@2 history and 24-skill local evidence", () => {
   assert.equal(ATLAS_JS_MODULE2_VERSION, "atlas-js-module2@3");
   assert.equal(ATLAS_JS_CURRICULUM_POLICY, "atlas-js-module2-durable@3");
   assert.equal(ATLAS_JS_CURRICULUM_DURABLE_CREDIT, true);
@@ -251,7 +251,7 @@ test("JS PASSPORT policy: edition @3 durable referentials, frozen @1/@2 history 
   assert.equal(ATLAS_JS_MODULE2_SUPERSEDED_VERSION_V1, "atlas-js-module2@1");
   assert.equal(ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY_V1, "atlas-js-module2-experimental@1");
   assert.equal(Object.keys(ATLAS_JS_CURRICULUM_SKILLS).length, 6);
-  assert.equal(Object.keys(ATLAS_SKILLS).length, 18);
+  assert.equal(Object.keys(ATLAS_SKILLS).length, 24, "18 HTML/CSS + Module 2 + six durable Module 3 DOM skills");
   assert.equal(ATLAS_WORK_ITEMS.length, 14, "HTML/CSS work-item registry unchanged");
   for (const skill of Object.keys(ATLAS_JS_CURRICULUM_SKILLS)) assert.ok(Object.hasOwn(ATLAS_SKILLS, skill));
   assert.equal(Object.keys(ATLAS_JS_CURRICULUM_REFERENTIALS).length, 21);
@@ -274,7 +274,7 @@ test("JS PASSPORT policy: edition @3 durable referentials, frozen @1/@2 history 
     assert.equal(legacy1.fixedScenarioCount, item === "atlas.js-order-engine" ? 16 : 4);
   }
   const empty = atlasEvidence(createAtlasState());
-  assert.equal(Object.keys(empty.skills).length, 18);
+  assert.equal(Object.keys(empty.skills).length, 24);
   for (const skill of Object.keys(ATLAS_JS_CURRICULUM_SKILLS)) {
     assert.equal(empty.skills[skill].status, "none");
     assert.equal(empty.skills[skill].label, "Not practised yet");
@@ -668,17 +668,25 @@ test("REVIEW01 JSP-PASS-002: divergent merges preserve historical autonomy, stay
   }
 });
 
-test("REVIEW01 LOT C: roadmap separates DOM manipulation from interactive web applications, matching curriculum/atlas.json", () => {
+test("REVIEW01 LOT C / SKILL PASSPORT 01 LOT D: roadmap separates practised DOM from planned interactive web applications and matches curriculum/atlas.json", () => {
   const roadmap = Object.fromEntries(ATLAS_ROADMAP.map((entry) => [entry.id, entry]));
   const curriculum = JSON.parse(readFileSync(new URL("../../curriculum/atlas.json", import.meta.url), "utf8"));
   const conceptIds = new Set(curriculum.concepts.map((concept) => concept.id));
   assert.equal(roadmap["javascript-fundamentals"].status, "prototype");
-  assert.equal(roadmap["javascript-dom"].status, "planned");
+  assert.equal(roadmap["javascript-dom"].status, "prototype");
   assert.match(roadmap["javascript-dom"].title, /DOM/i);
   assert.doesNotMatch(roadmap["javascript-dom"].title, /interactive web applications/i);
   assert.equal(roadmap["interactive-web-apps"].status, "planned");
   assert.match(roadmap["interactive-web-apps"].title, /interactive web applications/i);
   for (const id of ["javascript-fundamentals", "javascript-dom", "interactive-web-apps"]) assert.ok(conceptIds.has(id), id + " exists in curriculum/atlas.json");
+  const dom = curriculum.concepts.find((concept) => concept.id === "javascript-dom");
+  assert.deepEqual([...dom.skills].sort(), [
+    "web.js-dom-classes.apply", "web.js-dom-debugging.apply", "web.js-dom-events.apply",
+    "web.js-dom-select.apply", "web.js-dom-state.apply", "web.js-dom-text.apply",
+  ]);
+  assert.equal(dom.decision, undefined, "javascript-dom is now practised, no longer planned");
+  const interactive = curriculum.concepts.find((concept) => concept.id === "interactive-web-apps");
+  assert.equal(interactive.decision?.status, "practice-planned", "interactive web applications stay planned");
 });
 
 test("JS PASSPORT attribution: timeout/Stop/technical error not-evaluated attempts, gates and failed checks do not credit", () => {

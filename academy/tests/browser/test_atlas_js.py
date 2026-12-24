@@ -707,7 +707,7 @@ def test_js_workspace_no_pedagogical_evidence_or_storage_format_change(jspage):
     passport_after = jspage.inner_text("#atlasPassport")
     assert passport_after == passport_before, "passport evidence must be unchanged after a technical JS ok result"
     # All JavaScript skill rows exist but remain unpractised after a free diagnostic Run.
-    assert jspage.locator('#atlasPassport [data-atlas-skill^="web.js-"][data-atlas-evidence="none"]').count() == 6
+    assert jspage.locator('#atlasPassport [data-atlas-skill^="web.js-"][data-atlas-evidence="none"]').count() == 12
     db = db_before["state"]["doc"] if db_before["state"] else None
     attempts = (db or {}).get("attempts", [])
     assert all("js" not in str(a.get("activityId", "")).lower() for a in attempts)
@@ -1542,7 +1542,7 @@ def test_evaluation_stale_results_no_durable_credit_pilot_change_and_storage_unc
     jspage.wait_for_selector("#atlasPassport")
     passport_after = jspage.inner_text("#atlasPassport")
     assert passport_after == passport_before, "pilot evaluation must not modify passport evidence"
-    assert jspage.locator('#atlasPassport [data-atlas-skill^="web.js-"][data-atlas-evidence="none"]').count() == 6
+    assert jspage.locator('#atlasPassport [data-atlas-skill^="web.js-"][data-atlas-evidence="none"]').count() == 12
     assert jspage.errors == []
 
 
@@ -3868,7 +3868,7 @@ def test_atlas_js_skill_passport_legacy_v1_v2_history_stays_uncredited_after_rel
         page.wait_for_selector("#nav button")
         act(page, "skill")
         wait_until(page, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
-        assert page.locator("#atlasPassport [data-atlas-skill]").count() == 18
+        assert page.locator("#atlasPassport [data-atlas-skill]").count() == 24
         for row in page.locator("#atlasPassport [data-atlas-skill]").all():
             assert row.get_attribute("data-atlas-evidence") == "none"
         assert page.locator("#atlasPassportHistory li").count() == 2
@@ -3990,7 +3990,7 @@ def test_atlas_js_skill_passport_qa7_authentic_v2_backup_restore_double_import_a
     wait_until(jspage, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
     assert jspage.locator("#atlasPassportHistory li").count() == 1
     assert "atlas:atlas.js-order-engine@2" in jspage.inner_text("#atlasPassportExperimentalHistory")
-    assert jspage.locator('#atlasPassport [data-atlas-skill^="web.js-"][data-atlas-evidence="none"]').count() == 6
+    assert jspage.locator('#atlasPassport [data-atlas-skill^="web.js-"][data-atlas-evidence="none"]').count() == 12
 
     # Double import of the authentic backup is idempotent and writes nothing.
     jspage.locator('[data-action="atlas-home"]').first.click()
@@ -4502,15 +4502,16 @@ def test_dom_module3_official_solutions_ui_preview_and_reference_evidence(jspage
         "atlas.js-dom-interactive-cart",
     ]
     assert content["module"]["title"] == "Module 3 - JavaScript DOM & Events"
-    assert content["module"]["version"] == "atlas-js-module3@3"
-    assert content["module"]["policy"] == "atlas-js-module3-experimental@3"
+    assert content["module"]["version"] == "atlas-js-module3@4"
+    assert content["module"]["policy"] == "atlas-js-module3-durable@4"
     assert content["module"]["contract"] == "atlas-js-dom-curriculum@1"
     assert content["module"]["activityIds"] == list(items.keys())[:6]
     assert content["module"]["projectId"] == "atlas.js-dom-interactive-cart"
-    assert len(content["referentials"]) == 21
+    assert len(content["referentials"]) == 28
     assert {f"atlas:{item_id}@1" for item_id in items} <= set(content["referentials"])
     assert {f"atlas:{item_id}@2" for item_id in items} <= set(content["referentials"])
     assert {f"atlas:{item_id}@3" for item_id in items} <= set(content["referentials"])
+    assert {f"atlas:{item_id}@4" for item_id in items} <= set(content["referentials"])
     assert jspage.locator("#atlasJsDomActivity option").count() == 7
     assert jspage.locator("#atlasJsDomRunTests").inner_text() == "Run tests"
     # The existing Module 2 panel and primary action remain intact and separate.
@@ -4520,20 +4521,21 @@ def test_dom_module3_official_solutions_ui_preview_and_reference_evidence(jspage
     module_text = jspage.inner_text("#atlasJsModule3Panel")
     for fragment in (
         "Module 3",
-        "Experimental",
+        "Local durable edition @4",
         "saved locally",
-        "never credited in passport",
-        "no durable credit",
+        "confirmed @4 attempts can credit local skills",
+        "Confirmed saved @4 attempts with both integrity gates passed can credit demonstrated Module 3 skills",
+        "historical @1/@2/@3 attempts remain experimental history and never credit",
         "Interactions are controlled by the host",
         "contains no learner JavaScript",
-        "no Module 3 referential enters the durable Skill passport",
+        "javascript.module3",
     ):
         assert fragment in module_text, fragment
 
     initial = dom_snapshot(jspage)
     assert initial["activity"] == "atlas.js-dom-selecting"
-    assert "Activity 1 of 6" in initial["meta"] and "Version 3" in initial["meta"]
-    assert "atlas:atlas.js-dom-selecting@3" in initial["meta"]
+    assert "Activity 1 of 6" in initial["meta"] and "Version 4" in initial["meta"]
+    assert "atlas:atlas.js-dom-selecting@4" in initial["meta"]
     assert "web.js-dom-select.apply" in initial["meta"]
     assert "id" in initial["objectives"].lower()
     assert "Module 2" in initial["prerequisites"]
@@ -4551,8 +4553,8 @@ def test_dom_module3_official_solutions_ui_preview_and_reference_evidence(jspage
     assert initial["empty"] is True and initial["rows"] == [] and initial["status"] is None
     assert initial["pilotOverallCount"] == 0 and initial["curriculumOverallCount"] == 0
     assert "atlas-js-dom-curriculum@1" in initial["version"]
-    assert "atlas-js-module3@3" in initial["version"]
-    assert "atlas-js-module3-experimental@3" in initial["version"]
+    assert "atlas-js-module3@4" in initial["version"]
+    assert "atlas-js-module3-durable@4" in initial["version"]
     assert "20261220" in initial["version"]
 
     # Selecting Module 3 switches the preview to the Module 3 fixture. It is
@@ -4583,7 +4585,7 @@ def test_dom_module3_official_solutions_ui_preview_and_reference_evidence(jspage
         snap = run_dom_tests(jspage, code=item["solutionCode"], activity=item_id)
         assert snap["status"] == "passed", (item_id, snap["overall"], snap["evaluationExplanation"], [r for r in snap["rows"] if r["status"] != "passed"][:3])
         assert snap["outcome"] == "independent", (item_id, snap["overall"])
-        assert snap["durableCredit"] == "false" and snap["persisted"] == "true", (item_id, snap["durableCredit"], snap["persisted"])
+        assert snap["durableCredit"] == "true" and snap["persisted"] == "true", (item_id, snap["durableCredit"], snap["persisted"])
         assert snap["hintsUsed"] == "0" and snap["seed"] == "20261220"
         assert snap["overallSolutionConsulted"] == "false" and snap["overallSolutionConsultations"] == "0"
         fixed = item["scenarioCounts"]["fixed"]
@@ -4600,13 +4602,13 @@ def test_dom_module3_official_solutions_ui_preview_and_reference_evidence(jspage
         assert all(skill["status"] == "demonstrated" for skill in snap["skills"])
         assert "Solved on your own" in snap["overall"]
         explanation = snap["evaluationExplanation"].lower()
-        assert "experimental curriculum preview" in explanation
-        assert "no durable credit" in explanation
-        assert "confirmed save stores the attempt" in explanation
-        assert "local experimental practice history" in explanation
-        assert "Saved on this device as experimental Module 3 practice history" in snap["saveNotice"]
-        assert "never credited in the Skill passport" in snap["saveNotice"]
-        assert snap["domAttempts"] and snap["domAttempts"][0]["credit"] == "experimental-not-credited"
+        assert "local durable policy" in explanation
+        assert "confirmed saved attempt" in explanation
+        assert "historical @1/@2/@3 attempts remain experimental history" in explanation
+        assert "Saved on this device as confirmed Module 3 @4 practice evidence" in snap["saveNotice"]
+        assert "local Skill passport can credit demonstrated Module 3 skills" in snap["saveNotice"]
+        assert "Historical @1/@2/@3 attempts remain experimental and are never credited" in snap["saveNotice"]
+        assert snap["domAttempts"] and snap["domAttempts"][0]["credit"] == "durable-local-when-confirmed"
         assert item["evaluationRef"] in snap["version"]
         assert snap["pilotOverallCount"] == 0 and snap["curriculumOverallCount"] == 0
         assert "Module 3" in snap["previewStatus"]
@@ -4671,6 +4673,31 @@ def test_dom_module3_official_solutions_ui_preview_and_reference_evidence(jspage
             assert preview_after_click["quantity"] == preview["quantity"]
             assert preview_after_click["total"] == preview["total"]
             assert preview_after_click["status"] == preview["status"]
+
+    # Confirmed @4 attempts credit all six DOM skills as local practice
+    # evidence in the 24-skill passport, and the project attempt appears with
+    # only its demonstrated mapped skills (never debugging).
+    jspage.locator('[data-action="atlas-home"]').first.click()
+    wait_until(jspage, "!!document.querySelector('[data-action^=\"atlas-open-\"]')")
+    act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    assert jspage.locator("#atlasPassport [data-atlas-skill]").count() == 24
+    for skill in (
+        "web.js-dom-select.apply", "web.js-dom-text.apply", "web.js-dom-classes.apply",
+        "web.js-dom-events.apply", "web.js-dom-state.apply", "web.js-dom-debugging.apply",
+    ):
+        row = jspage.locator(f'[data-atlas-skill="{skill}"]')
+        assert row.get_attribute("data-atlas-evidence") == "independent", skill
+        assert row.locator("td").nth(1).inner_text().strip() == "Solved on your own", skill
+    projects = jspage.locator("#atlasPassportProjectsTable tbody tr")
+    assert projects.count() == 1
+    project_text = projects.first.inner_text()
+    assert "Harbor & Pine interactive cart" in project_text and "Solved on your own" in project_text
+    for skill in ("web.js-dom-select.apply", "web.js-dom-text.apply", "web.js-dom-classes.apply", "web.js-dom-events.apply", "web.js-dom-state.apply"):
+        assert skill in project_text, skill
+    assert "web.js-dom-debugging.apply" not in project_text
+    assert "atlas-js-module3-durable@4" in jspage.inner_text("#atlasPassportJsPolicy")
+    assert "no saved attempts" in jspage.inner_text("#atlasPassportExperimentalHistory")
     assert jspage.errors == []
 
 
@@ -4688,7 +4715,7 @@ def test_dom_module3_alternatives_starters_and_technical_classification(jspage):
         assert snap["status"] == "passed", (item_id, snap["overall"], [r for r in snap["rows"] if r["status"] != "passed"][:3])
         assert snap["outcome"] == "independent", (item_id, snap["outcome"])
         assert all(row["status"] == "passed" for row in snap["rows"])
-        assert snap["durableCredit"] == "false" and snap["persisted"] == "true"
+        assert snap["durableCredit"] == "true" and snap["persisted"] == "true"
 
     for item_id, item in items.items():
         snap = run_dom_tests(jspage, code=item["starterCode"], activity=item_id)
@@ -4696,7 +4723,7 @@ def test_dom_module3_alternatives_starters_and_technical_classification(jspage):
         assert snap["outcome"] in ("failed", "partial"), (item_id, snap["outcome"])
         assert any(row["status"] != "passed" for row in snap["rows"])
         assert not all(row["status"] == "passed" for row in snap["rows"])
-        assert snap["durableCredit"] == "false" and snap["persisted"] == "true"
+        assert snap["durableCredit"] == "true" and snap["persisted"] == "true"
 
     # A constant answer that only paints the empty status cannot satisfy the
     # varying click sequences of the interactive cart mini-project.
@@ -4839,10 +4866,11 @@ def js_module2_core(state):
 
 
 def test_dom_module3_assistance_stale_stop_and_persistent_experimental_history(jspage):
-    """ATLAS JS DOM PERSISTENCE 01: Module 3 drafts, revisions, evaluated attempts
-    and assistance are saved locally in the isolated javascript.module3 section;
-    Module 2 JS data is untouched, stale/discarded results never appear, and
-    Module 3 attempts remain experimental history with no passport credit."""
+    """ATLAS JS DOM PERSISTENCE 01 / SKILL PASSPORT 01: Module 3 drafts,
+    revisions, @4 evaluated attempts and assistance are saved locally in the
+    isolated javascript.module3 section; Module 2 JS data is untouched,
+    stale/discarded results never appear, and confirmed @4 attempts credit
+    demonstrated skills locally while help stays with-help."""
     open_atlas(jspage)
     wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
     act(jspage, "atlas-js-open")
@@ -4873,17 +4901,19 @@ def test_dom_module3_assistance_stale_stop_and_persistent_experimental_history(j
     assert waited["status"] == "passed" and waited["outcome"] == "with-help", (waited["overall"], waited["evaluationExplanation"])
     assert waited["hintsUsed"] == "1"
     assert waited["overallSolutionConsulted"] == "true" and waited["overallSolutionConsultations"] == "1"
-    assert waited["durableCredit"] == "false" and waited["persisted"] == "true"
+    assert waited["durableCredit"] == "true" and waited["persisted"] == "true"
     assert "Solved with guidance" in waited["overall"]
     assert "1 hint" in waited["evaluationExplanation"] and "reference solution consulted" in waited["evaluationExplanation"]
-    assert "no durable credit" in waited["evaluationExplanation"].lower()
-    assert "Saved on this device as experimental Module 3 practice history" in waited["saveNotice"]
-    assert "never credited in the Skill passport" in waited["saveNotice"]
+    assert "local durable policy" in waited["evaluationExplanation"].lower()
+    assert "confirmed saved attempt" in waited["evaluationExplanation"].lower()
+    assert "historical @1/@2/@3 attempts remain experimental history" in waited["evaluationExplanation"]
+    assert "Saved on this device as confirmed Module 3 @4 practice evidence" in waited["saveNotice"]
+    assert "local Skill passport can credit demonstrated Module 3 skills" in waited["saveNotice"]
     assert "Saved Module 3 work" in waited["domPersistence"]
-    assert "never credited in the passport" in waited["domPersistence"]
-    assert "experimental" in waited["domPersistence"].lower()
-    assert waited["domAttempts"] and waited["domAttempts"][0]["credit"] == "experimental-not-credited"
-    assert waited["domAttempts"][0]["ref"] == "atlas:atlas.js-dom-selecting@3"
+    assert "Confirmed @4 attempts with both integrity gates passed can credit demonstrated Module 3 skills" in waited["domPersistence"]
+    assert "historical @1/@2/@3 attempts remain experimental history and never credit" in waited["domPersistence"]
+    assert waited["domAttempts"] and waited["domAttempts"][0]["credit"] == "durable-local-when-confirmed"
+    assert waited["domAttempts"][0]["ref"] == "atlas:atlas.js-dom-selecting@4"
     assert waited["domAttempts"][0]["seed"] == "20261220"
     saved1 = wait_js_db(
         jspage,
@@ -4892,14 +4922,14 @@ def test_dom_module3_assistance_stale_stop_and_persistent_experimental_history(j
     )
     dom1 = js_dom_of(saved1)
     attempt1 = dom1["attempts"][0]
-    assert attempt1["activityId"] == "atlas.js-dom-selecting" and attempt1["version"] == 3
-    assert attempt1["evaluationRef"] == "atlas:atlas.js-dom-selecting@3"
-    assert attempt1["moduleVersion"] == "atlas-js-module3@3"
-    assert attempt1["policy"] == "atlas-js-module3-experimental@3"
+    assert attempt1["activityId"] == "atlas.js-dom-selecting" and attempt1["version"] == 4
+    assert attempt1["evaluationRef"] == "atlas:atlas.js-dom-selecting@4"
+    assert attempt1["moduleVersion"] == "atlas-js-module3@4"
+    assert attempt1["policy"] == "atlas-js-module3-durable@4"
     assert attempt1["outcome"] == "with-help" and attempt1["hintsUsed"] == 1 and attempt1["solutionConsultations"] == 1
     assert len(attempt1["results"]) == 6 and len(attempt1["assistanceEventIds"]) == 2
     assert any(r["kind"] == "check" and r["id"] == attempt1["codeRevisionId"] and r["code"] == solution for r in dom1["revisions"]["atlas.js-dom-selecting"])
-    assert all(e["moduleId"] == "module3-javascript-dom-events" and e["durable"] is False and e["persisted"] is True for e in dom1["assistanceEvents"])
+    assert all(e["moduleId"] == "module3-javascript-dom-events" and e["durable"] is True and e["persisted"] is True for e in dom1["assistanceEvents"])
     assert js_module2_core(saved1) == base_m2, "Module 3 persistence must not alter Module 2 JavaScript records"
     assert js_section(saved1)["preferences"]["lastScope"] == "module3"
     assert js_dom_of(saved1)["preferences"]["lastActivityId"] == "atlas.js-dom-selecting"
@@ -4932,7 +4962,7 @@ def test_dom_module3_assistance_stale_stop_and_persistent_experimental_history(j
     independent = run_dom_tests(jspage, code=items["atlas.js-dom-updating"]["solutionCode"], activity="atlas.js-dom-updating")
     assert independent["status"] == "passed" and independent["outcome"] == "independent"
     assert independent["hintsUsed"] == "0" and independent["overallSolutionConsulted"] == "false"
-    assert independent["persisted"] == "true" and independent["durableCredit"] == "false"
+    assert independent["persisted"] == "true" and independent["durableCredit"] == "true"
     wait_js_db(jspage, lambda s: len(js_dom_of(s).get("attempts", [])) == 3)
     select_dom_activity(jspage, "atlas.js-dom-selecting")
     back = dom_snapshot(jspage)
@@ -4987,17 +5017,24 @@ def test_dom_module3_assistance_stale_stop_and_persistent_experimental_history(j
     assert jspage.evaluate("""async () => {
       const m = await import('/atlas/content.mjs');
       const dom = await import('/atlas/js-dom-curriculum.mjs');
-      return Object.keys(dom.ATLAS_JS_DOM_SKILLS).some((skill) => Object.hasOwn(m.ATLAS_SKILLS, skill));
-    }""") is False
+      return Object.keys(dom.ATLAS_JS_DOM_SKILLS).every((skill) => Object.hasOwn(m.ATLAS_SKILLS, skill));
+    }""") is True
     saved_doc = js_doc_of(final_state)
     credit = jspage.evaluate("""async (d) => {
       const c = await import('/atlas/contract.mjs');
       return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
     }""", saved_doc)
-    assert credit["credited"] == {}, "Module 3 attempts never credit durable skills"
-    assert credit["evidence"]["totals"]["skillsCredited"] == 0
-    assert credit["evidence"]["totals"]["experimental"] == 4
-    assert all(row["module"] == "module3" and row["durable"] is False and row["experimental"] is True and row["creditedSkills"] == [] for row in credit["evidence"]["experimental"])
+    assert credit["credited"] == {
+        "web.js-dom-select.apply": {"independent": False, "withHelp": True, "attempts": 3},
+        "web.js-dom-text.apply": {"independent": True, "withHelp": False, "attempts": 1},
+    }, credit["credited"]
+    assert credit["evidence"]["totals"]["skillsCredited"] == 2
+    assert credit["evidence"]["totals"]["attempts"] == 4
+    assert credit["evidence"]["totals"]["experimental"] == 0
+    assert credit["evidence"]["experimental"] == []
+    assert credit["evidence"]["skills"]["web.js-dom-text.apply"]["status"] == "independent"
+    assert credit["evidence"]["skills"]["web.js-dom-select.apply"]["status"] == "with-help"
+    assert all(row["module"] == "module3" and row["durable"] is True and row["experimental"] is False and len(row["creditedSkills"]) == 1 for row in credit["evidence"]["attempts"])
 
     # After reload the last Module 3 item, saved draft and assistance counters
     # are restored from IndexedDB; no evaluation result is displayed.
@@ -5013,9 +5050,10 @@ def test_dom_module3_assistance_stale_stop_and_persistent_experimental_history(j
     assert reloaded["hintCount"] == "2" and reloaded["solutionWrapper"]["consulted"] == "true"
     assert reloaded["solutionWrapper"]["consultations"] == "2"
     assert len(reloaded["domAttempts"]) == 4
-    assert all(attempt["credit"] == "experimental-not-credited" for attempt in reloaded["domAttempts"])
+    assert all(attempt["credit"] == "durable-local-when-confirmed" for attempt in reloaded["domAttempts"])
     assert "autosaved on this device" in reloaded["domSavedState"]
-    assert "never credited" in reloaded["domPersistence"]
+    assert "Confirmed @4 attempts with both integrity gates passed can credit demonstrated Module 3 skills" in reloaded["domPersistence"]
+    assert "historical @1/@2/@3 attempts remain experimental history and never credit" in reloaded["domPersistence"]
     assert reloaded["hints"][0].startswith("Hint 1") or "Hint 1" in reloaded["hints"][0]
     assert not jspage.errors
 
@@ -5240,8 +5278,9 @@ def test_dom_review01_dom001_scope_isolation_with_persistent_module3_and_module2
         b.set_input_files("#atlasImport", str(backup_path))
         b.wait_for_selector("#atlasImportBox")
         preview_text = b.inner_text("#atlasImportBox")
-        assert "Module 3 experimental" in preview_text
-        assert "never credited" in preview_text
+        assert "Module 3 local history" in preview_text
+        assert "confirmed @4 attempts can credit local skills" in preview_text
+        assert "@1/@2/@3 experimental never credited" in preview_text
         b.click('[data-action="atlas-import-confirm"]')
         wait_until(b, "document.getElementById('atlasBackupStatus')?.innerText.startsWith('Imported:')")
         wait_until(b, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
@@ -5307,9 +5346,9 @@ def test_dom_review01_dom003_summary_rejects_empty_truncated_plans_and_fixture_v
           && s.expectedClasses['cart-note'].length === s.fixtureData.cartNoteClasses.length - 1),
       };
     }""")
-    assert result["version"] == 3 and result["evaluationRef"] == "atlas:atlas.js-dom-updating@3"
-    assert result["planVersion"] == "atlas-js-module3@3" and result["policy"] == "atlas-js-module3-experimental@3"
-    assert result["referentialKeys"] == 21
+    assert result["version"] == 4 and result["evaluationRef"] == "atlas:atlas.js-dom-updating@4"
+    assert result["planVersion"] == "atlas-js-module3@4" and result["policy"] == "atlas-js-module3-durable@4"
+    assert result["referentialKeys"] == 28
     assert result["total"] == 6
     assert result["empty"] == {"status": "not-evaluated", "outcome": "not-evaluated", "integrity": False, "passed": 0}
     assert result["truncated"] == {"status": "not-evaluated", "outcome": "not-evaluated", "integrity": False, "passed": 0}
@@ -5457,7 +5496,7 @@ def test_dom_review01_lotd_manual_host_remove_and_reset_controls_stay_free_execu
         evidence: c.atlasEvidence(d),
       };
     }""", js_doc_of(after_manual))
-    assert post_credit["noSkill"] is True
+    assert post_credit["noSkill"] is False, "current DOM skills are registered in the durable passport registry"
     assert post_credit["credited"] == {}
     assert post_credit["evidence"]["totals"]["skillsCredited"] == 0
     assert post_credit["evidence"]["totals"]["experimental"] == 0
@@ -5500,7 +5539,7 @@ def test_dom_persistence_01_native_and_global_backup_restore_revisions_conflicts
     )
     run = run_dom_tests(jspage, code=updating["solutionCode"], activity=None)
     assert run["status"] == "passed" and run["outcome"] == "with-help"
-    assert run["durableCredit"] == "false" and run["persisted"] == "true"
+    assert run["durableCredit"] == "true" and run["persisted"] == "true"
     assert run["hintsUsed"] == "1" and run["overallSolutionConsultations"] == "1"
     saved = wait_js_db(
         jspage,
@@ -5523,7 +5562,7 @@ def test_dom_persistence_01_native_and_global_backup_restore_revisions_conflicts
     )
     restored_snap = dom_snapshot(jspage)
     assert "Saved Module 3 revision check" in restored_snap["runSummary"] or "Saved Module 3 revision check" in restored_snap["domSavedState"] or "Saved Module 3 revision check" in jspage.inner_text("#atlasJsNotice")
-    assert restored_snap["domAttempts"] and restored_snap["domAttempts"][0]["credit"] == "experimental-not-credited"
+    assert restored_snap["domAttempts"] and restored_snap["domAttempts"][0]["credit"] == "durable-local-when-confirmed"
     assert restored_snap["domAssistanceSummary"]["hints"] == "1" and restored_snap["domAssistanceSummary"]["solutions"] == "1"
 
     # Module 2: separate draft (no evaluated attempt) in the same profile.
@@ -5554,7 +5593,7 @@ def test_dom_persistence_01_native_and_global_backup_restore_revisions_conflicts
     native = json.loads(native_path.read_text(encoding="utf-8"))
     assert native["format"] == "skilltrail.atlas.backup" and native["version"] == 2
     assert native["data"]["javascript"] == source_js
-    assert native["data"]["javascript"]["module3"]["attempts"][0]["evaluationRef"] == "atlas:atlas.js-dom-updating@3"
+    assert native["data"]["javascript"]["module3"]["attempts"][0]["evaluationRef"] == "atlas:atlas.js-dom-updating@4"
     assert native["data"]["javascript"]["module3"]["attempts"][0]["results"] and len(native["data"]["javascript"]["module3"]["attempts"][0]["results"]) == 6
     assert any(r["kind"] == "restore" for r in native["data"]["javascript"]["module3"]["revisions"]["atlas.js-dom-updating"])
 
@@ -5588,7 +5627,9 @@ def test_dom_persistence_01_native_and_global_backup_restore_revisions_conflicts
         wait_until(a, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
         a.set_input_files("#atlasImport", str(native_path))
         a.wait_for_selector("#atlasImportBox")
-        assert "Module 3 experimental" in a.inner_text("#atlasImportBox")
+        preview_text = a.inner_text("#atlasImportBox")
+        assert "Module 3 local history" in preview_text
+        assert "confirmed @4 attempts can credit local skills" in preview_text
         a.click('[data-action="atlas-import-confirm"]')
         wait_until(a, "document.getElementById('atlasBackupStatus')?.innerText.startsWith('Imported:')")
         wait_until(a, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
@@ -5610,18 +5651,22 @@ def test_dom_persistence_01_native_and_global_backup_restore_revisions_conflicts
         assert "Saved Module 3 code draft restored" in snap_a["notice"]
         assert snap_a["hintCount"] == "1" and snap_a["solutionWrapper"]["consulted"] == "true"
         assert snap_a["solutionWrapper"]["consultations"] == "1"
-        assert len(snap_a["domAttempts"]) == 1 and snap_a["domAttempts"][0]["credit"] == "experimental-not-credited"
-        assert snap_a["domAttempts"][0]["ref"] == "atlas:atlas.js-dom-updating@3"
+        assert len(snap_a["domAttempts"]) == 1 and snap_a["domAttempts"][0]["credit"] == "durable-local-when-confirmed"
+        assert snap_a["domAttempts"][0]["ref"] == "atlas:atlas.js-dom-updating@4"
         assert "autosaved on this device" in snap_a["domSavedState"]
         assert "restore" in snap_a["domRevisionKinds"]
         credit_a = a.evaluate("""async (d) => {
           const c = await import('/atlas/contract.mjs');
           return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
         }""", js_doc_of(restored_a))
-        assert credit_a["credited"] == {}
-        assert credit_a["evidence"]["totals"]["skillsCredited"] == 0
-        assert credit_a["evidence"]["totals"]["experimental"] == 1
-        assert credit_a["evidence"]["experimental"][0]["module"] == "module3"
+        assert credit_a["credited"] == {
+            "web.js-dom-text.apply": {"independent": False, "withHelp": True, "attempts": 1},
+        }
+        assert credit_a["evidence"]["totals"]["skillsCredited"] == 1
+        assert credit_a["evidence"]["totals"]["experimental"] == 0
+        assert credit_a["evidence"]["experimental"] == []
+        assert credit_a["evidence"]["attempts"][0]["module"] == "module3"
+        assert credit_a["evidence"]["attempts"][0]["durable"] is True
 
         # A local divergent Module 3 draft is kept when re-importing the older
         # backup, and the conflict is reported without corrupting history.
@@ -5635,7 +5680,7 @@ def test_dom_persistence_01_native_and_global_backup_restore_revisions_conflicts
         a.set_input_files("#atlasImport", str(native_path))
         a.wait_for_selector("#atlasImportBox")
         conflict_text = a.inner_text("#atlasImportBox")
-        assert "conflict" in conflict_text and "Module 3 experimental" in conflict_text
+        assert "conflict" in conflict_text and "Module 3 local history" in conflict_text
         a.click('[data-action="atlas-import-confirm"]')
         wait_until(a, "document.getElementById('atlasBackupStatus')?.innerText.startsWith('Imported:')")
         wait_until(a, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
@@ -5727,33 +5772,380 @@ def test_dom_persistence_01_native_and_global_backup_restore_revisions_conflicts
         snap_b = dom_snapshot(b)
         assert snap_b["hintCount"] == "1" and snap_b["solutionWrapper"]["consultations"] == "1"
         assert len(snap_b["domAttempts"]) == 1
-        assert snap_b["domAttempts"][0]["ref"] == "atlas:atlas.js-dom-updating@3"
-        assert snap_b["domAttempts"][0]["credit"] == "experimental-not-credited"
-        # The restored Module 3 attempt stays visible in the passport's
-        # experimental history section only, never credited to any skill.
+        assert snap_b["domAttempts"][0]["ref"] == "atlas:atlas.js-dom-updating@4"
+        assert snap_b["domAttempts"][0]["credit"] == "durable-local-when-confirmed"
+        # The restored Module 3 @4 attempt is confirmed durable evidence in the
+        # passport with guidance; the experimental history section stays empty.
         b.locator('[data-action="atlas-home"]').first.click()
         wait_until(b, "!!document.querySelector('[data-action^=\"atlas-open-\"]')")
         act(b, "skill")
         b.wait_for_selector("#atlasPassport")
-        wait_until(b, "document.getElementById('atlasPassportExperimentalHistory') !== null")
+        wait_until(b, "document.querySelector('[data-atlas-skill=\"web.js-dom-text.apply\"]')?.dataset.atlasEvidence === 'with-help'")
         experimental_text = b.inner_text("#atlasPassportExperimentalHistory")
-        assert "1 saved attempt" in experimental_text
-        assert "atlas:atlas.js-dom-updating@3" in experimental_text
-        assert "never credit durable JavaScript skills retroactively" in experimental_text
-        assert "Module 3" in experimental_text
+        assert "no saved attempts" in experimental_text
+        assert "Module 3 @1/@2/@3" in experimental_text
         rows = b.locator("#atlasPassportHistory li")
         assert rows.count() == 1
         row = rows.first
-        assert "atlas:atlas.js-dom-updating@3" in row.inner_text()
-        assert "Experimental referential (Module 3)" in row.inner_text()
+        assert "atlas:atlas.js-dom-updating@4" in row.inner_text()
+        assert "web.js-dom-text.apply" in row.inner_text()
+        assert row.get_attribute("data-atlas-durable-credit") == "true"
+        assert row.get_attribute("data-atlas-experimental-credit") is None
+        text_row = b.locator('[data-atlas-skill="web.js-dom-text.apply"]')
+        assert text_row.get_attribute("data-atlas-evidence") == "with-help"
+        assert [c.strip() for c in text_row.locator("td").all_inner_texts()][1:5] == ["Solved with guidance", "0", "1", "0"]
         passport_credit = b.evaluate("""async (d) => {
           const c = await import('/atlas/contract.mjs');
           return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
         }""", js_doc_of(saved_b))
-        assert passport_credit["credited"] == {}
-        assert passport_credit["evidence"]["totals"]["skillsCredited"] == 0
-        assert passport_credit["evidence"]["totals"]["experimental"] == 1
+        assert passport_credit["credited"] == {
+            "web.js-dom-text.apply": {"independent": False, "withHelp": True, "attempts": 1},
+        }
+        assert passport_credit["evidence"]["totals"]["skillsCredited"] == 1
+        assert passport_credit["evidence"]["totals"]["experimental"] == 0
         assert not b.errors
     finally:
         ctx_b.close()
     assert not jspage.errors
+
+
+def test_atlas_js_dom_skill_passport_01_partial_project_failed_gate_assistance_and_reload(jspage):
+    """ATLAS JS DOM SKILL PASSPORT 01: a confirmed @4 mini-project credits
+    only its fully demonstrated mapped skills; a failed sync-subset gate and
+    not-evaluated attempt credit no skill; later @4 help never rewrites an
+    earlier autonomous proof, survives Reset/activity change/reload and makes
+    subsequent attempts with-help; the 24-skill passport reflects all of it."""
+    open_js_workspace(jspage)
+    dom_items = dom_content(jspage)["items"]
+    project_id = "atlas.js-dom-interactive-cart"
+    project = dom_items[project_id]
+    partial_code = project["solutionCode"].replace(
+        "resetButton.addEventListener('click', function () {\n  quantity = 0;\n  renderCart();\n});",
+        "resetButton.addEventListener('click', function () {\n  renderCart();\n});",
+    )
+    assert partial_code != project["solutionCode"]
+    partial = run_dom_tests(jspage, code=partial_code, activity=project_id)
+    assert partial["status"] == "failed" and partial["outcome"] == "partial", (partial["overall"], partial["evaluationExplanation"])
+    assert partial["durableCredit"] == "true" and partial["persisted"] == "true"
+    partial_checks = {row["id"]: row["status"] for row in partial["checks"]}
+    assert partial_checks["sync-subset"] == "passed" and partial_checks["observations-valid"] == "passed"
+    assert partial_checks["cart-reset"] == "failed"
+    partial_skills = {row["id"]: row["status"] for row in partial["skills"]}
+    assert partial_skills == {
+        "web.js-dom-select.apply": "demonstrated",
+        "web.js-dom-text.apply": "demonstrated",
+        "web.js-dom-classes.apply": "demonstrated",
+        "web.js-dom-events.apply": "not-demonstrated",
+        "web.js-dom-state.apply": "not-demonstrated",
+    }, partial_skills
+    assert partial["domAttempts"] and partial["domAttempts"][0]["credit"] == "durable-local-when-confirmed"
+    saved1 = wait_js_db(jspage, lambda s: len(js_dom_of(s).get("attempts", [])) == 1)
+    project_attempt = js_dom_of(saved1)["attempts"][0]
+    assert project_attempt["activityId"] == project_id and project_attempt["version"] == 4
+    assert project_attempt["outcome"] == "partial" and project_attempt["status"] == "failed"
+    credit1 = jspage.evaluate("""async (d) => {
+      const c = await import('/atlas/contract.mjs');
+      return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
+    }""", js_doc_of(saved1))
+    assert credit1["credited"] == {
+        "web.js-dom-select.apply": {"independent": True, "withHelp": False, "attempts": 1},
+        "web.js-dom-text.apply": {"independent": True, "withHelp": False, "attempts": 1},
+        "web.js-dom-classes.apply": {"independent": True, "withHelp": False, "attempts": 1},
+    }
+    for skill in ("web.js-dom-events.apply", "web.js-dom-state.apply"):
+        assert credit1["evidence"]["skills"][skill]["status"] == "not-yet", skill
+
+    # Failed sync-subset gate: persisted confirmed @4 not-evaluated attempt,
+    # visible honestly, credits zero skills and never adds to existing credits.
+    select_dom_activity(jspage, "atlas.js-dom-debugging")
+    failed_gate = run_dom_tests(jspage, code="document.querySelectorAll('button');\n")
+    assert failed_gate["status"] == "not-evaluated" and failed_gate["outcome"] == "not-evaluated", failed_gate["overall"]
+    assert failed_gate["durableCredit"] == "true" and failed_gate["persisted"] == "true"
+    assert failed_gate["checks"][0]["id"] == "sync-subset" and failed_gate["checks"][0]["status"] == "failed"
+    assert all(skill["status"] == "not-evaluated" for skill in failed_gate["skills"])
+    assert "Saved on this device as confirmed Module 3 @4 practice evidence" in failed_gate["saveNotice"]
+    saved2 = wait_js_db(jspage, lambda s: len(js_dom_of(s).get("attempts", [])) == 2)
+    gate_attempt = js_dom_of(saved2)["attempts"][1]
+    assert gate_attempt["activityId"] == "atlas.js-dom-debugging" and gate_attempt["status"] == "not-evaluated"
+    assert gate_attempt["gates"]["sync-subset"] == "failed"
+    credit2 = jspage.evaluate("""async (d) => {
+      const c = await import('/atlas/contract.mjs');
+      return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
+    }""", js_doc_of(saved2))
+    assert credit2["credited"] == credit1["credited"], "failed gate never changes durable skill credits"
+    assert credit2["evidence"]["skills"]["web.js-dom-debugging.apply"]["status"] == "not-yet"
+    assert credit2["evidence"]["skills"]["web.js-dom-debugging.apply"]["independent"] == 0
+    assert credit2["evidence"]["skills"]["web.js-dom-debugging.apply"]["withHelp"] == 0
+    assert credit2["evidence"]["totals"]["skillsCredited"] == 3
+    assert credit2["evidence"]["totals"]["experimental"] == 0
+    gate_row = next(row for row in credit2["evidence"]["attempts"] if row["activityId"] == "atlas.js-dom-debugging")
+    assert gate_row["durable"] is True and gate_row["outcomeLabel"] == "Not evaluated"
+    assert gate_row["creditedSkills"] == []
+
+    # Independent @4 Updating proof recorded before any help.
+    select_dom_activity(jspage, "atlas.js-dom-updating")
+    updating_solution = dom_items["atlas.js-dom-updating"]["solutionCode"]
+    wait_until(jspage, f"document.getElementById('atlasJsCode')?.value === {json.dumps(dom_items['atlas.js-dom-updating']['starterCode'])}")
+    own = run_dom_tests(jspage, code=updating_solution, activity=None)
+    assert own["status"] == "passed" and own["outcome"] == "independent", own["overall"]
+    assert own["durableCredit"] == "true" and own["hintsUsed"] == "0"
+    saved3 = wait_js_db(jspage, lambda s: len(js_dom_of(s).get("attempts", [])) == 3)
+    own_attempt = js_dom_of(saved3)["attempts"][2]
+    assert own_attempt["activityId"] == "atlas.js-dom-updating" and own_attempt["outcome"] == "independent"
+    assert own_attempt["assistanceEventIds"] == []
+    assert js_dom_of(saved3)["assistanceEvents"] == []
+    own_snapshot = json.dumps(own_attempt, ensure_ascii=False, sort_keys=True)
+
+    # Later solution consultation is saved as @4 assistance, never rewrites
+    # the earlier autonomous proof, and survives Reset, activity change/reload.
+    jspage.click("#atlasJsDomToggleSolution")
+    wait_until(jspage, "document.getElementById('atlasJsDomSolutionContent')?.hidden === false")
+    saved_help = wait_js_db(jspage, lambda s: len(js_dom_of(s).get("assistanceEvents", [])) == 1)
+    help_event = js_dom_of(saved_help)["assistanceEvents"][0]
+    assert help_event["kind"] == "solution-consulted" and help_event["itemId"] == "atlas.js-dom-updating"
+    assert help_event["itemVersion"] == 4 and help_event["durable"] is True and help_event["persisted"] is True
+    assert json.dumps(js_dom_of(saved_help)["attempts"][2], ensure_ascii=False, sort_keys=True) == own_snapshot, "later help never rewrites earlier autonomous attempt"
+    jspage.click("#atlasJsReset")
+    wait_until(jspage, "document.getElementById('atlasJsNotice')?.innerText.includes('Execution session reset')")
+    select_dom_activity(jspage, "atlas.js-dom-selecting")
+    select_dom_activity(jspage, "atlas.js-dom-updating")
+    wait_until(jspage, f"document.getElementById('atlasJsCode')?.value === {json.dumps(updating_solution)}")
+    back = dom_snapshot(jspage)
+    assert back["solutionWrapper"]["consulted"] == "true" and back["solutionWrapper"]["consultations"] == "1"
+    assert back["domAssistanceSummary"]["solutions"] == "1"
+    saved_still = wait_js_db(jspage, lambda s: len(js_dom_of(s).get("assistanceEvents", [])) == 1 and len(js_dom_of(s).get("attempts", [])) == 3)
+    assert json.dumps(js_dom_of(saved_still)["attempts"][2], ensure_ascii=False, sort_keys=True) == own_snapshot
+
+    jspage.reload()
+    jspage.wait_for_selector("#nav button")
+    open_js_workspace(jspage)
+    wait_until(jspage, f"document.getElementById('atlasJsActivity')?.value === 'atlas.js-dom-updating' || document.getElementById('atlasJsDomActivity')?.value === 'atlas.js-dom-updating'")
+    wait_until(jspage, f"document.getElementById('atlasJsCode')?.value === {json.dumps(updating_solution)}")
+    wait_until(jspage, "document.getElementById('atlasJsDomSolution')?.dataset.solutionConsultations === '1'")
+    after_reload = dom_snapshot(jspage)
+    assert after_reload["solutionWrapper"]["consulted"] == "true" and after_reload["solutionWrapper"]["consultations"] == "1"
+    assert after_reload["hintCount"] == "0" and after_reload["domAssistanceSummary"]["hints"] == "0"
+    assert after_reload["status"] is None and after_reload["rows"] == []
+
+    # A later @4 attempt uses the known solution consultation automatically
+    # and is with-help; the earlier independent attempt stays independent.
+    later = run_dom_tests(jspage, code=updating_solution, activity=None)
+    assert later["status"] == "passed" and later["outcome"] == "with-help", later["overall"]
+    assert later["overallSolutionConsulted"] == "true" and later["overallSolutionConsultations"] == "1"
+    assert later["hintsUsed"] == "0" and "Solved with guidance" in later["overall"]
+    saved4 = wait_js_db(jspage, lambda s: len(js_dom_of(s).get("attempts", [])) == 4)
+    attempts = js_dom_of(saved4)["attempts"]
+    assert json.dumps(attempts[2], ensure_ascii=False, sort_keys=True) == own_snapshot
+    assert attempts[3]["activityId"] == "atlas.js-dom-updating" and attempts[3]["version"] == 4
+    assert attempts[3]["outcome"] == "with-help" and attempts[3]["assistance"] == "with-help"
+    assert attempts[3]["solutionConsulted"] is True and attempts[3]["solutionConsultations"] == 1 and attempts[3]["hintsUsed"] == 0
+    assert attempts[3]["assistanceEventIds"] == [help_event["id"]]
+    assert all(attempt["moduleVersion"] == "atlas-js-module3@4" and attempt["policy"] == "atlas-js-module3-durable@4" for attempt in attempts)
+
+    credit4 = jspage.evaluate("""async (d) => {
+      const c = await import('/atlas/contract.mjs');
+      return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
+    }""", js_doc_of(saved4))
+    assert credit4["credited"] == {
+        "web.js-dom-select.apply": {"independent": True, "withHelp": False, "attempts": 1},
+        "web.js-dom-text.apply": {"independent": True, "withHelp": True, "attempts": 3},
+        "web.js-dom-classes.apply": {"independent": True, "withHelp": False, "attempts": 1},
+    }, credit4["credited"]
+    evidence4 = credit4["evidence"]
+    assert evidence4["totals"]["skillsCredited"] == 3
+    assert evidence4["totals"]["experimental"] == 0
+    assert evidence4["skills"]["web.js-dom-text.apply"]["status"] == "independent"
+    assert [evidence4["skills"]["web.js-dom-text.apply"][key] for key in ("independent", "withHelp", "notYet", "attempts")] == [2, 1, 0, 3]
+    for skill in ("web.js-dom-events.apply", "web.js-dom-state.apply", "web.js-dom-debugging.apply"):
+        assert evidence4["skills"][skill]["status"] == "not-yet", skill
+        assert [evidence4["skills"][skill][key] for key in ("independent", "withHelp", "notYet", "attempts")] == [0, 0, 1, 1], skill
+
+    jspage.locator('[data-action="atlas-home"]').first.click()
+    wait_until(jspage, "!!document.querySelector('[data-action^=\"atlas-open-\"]')")
+    act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    assert jspage.locator("#atlasPassport [data-atlas-skill]").count() == 24
+    expected_rows = {
+        "web.js-dom-select.apply": ["Solved on your own", "1", "0", "0"],
+        "web.js-dom-text.apply": ["Solved on your own", "2", "1", "0"],
+        "web.js-dom-classes.apply": ["Solved on your own", "1", "0", "0"],
+        "web.js-dom-events.apply": ["Not yet complete", "0", "0", "1"],
+        "web.js-dom-state.apply": ["Not yet complete", "0", "0", "1"],
+        "web.js-dom-debugging.apply": ["Not yet complete", "0", "0", "1"],
+    }
+    for skill, cells in expected_rows.items():
+        row = jspage.locator(f'[data-atlas-skill="{skill}"]')
+        assert [cell.strip() for cell in row.locator("td").all_inner_texts()][1:5] == cells, skill
+    projects = jspage.locator("#atlasPassportProjectsTable tbody tr")
+    assert projects.count() == 1
+    project_text = projects.first.inner_text()
+    assert "Harbor & Pine interactive cart" in project_text and "Not yet complete" in project_text
+    for skill in ("web.js-dom-select.apply", "web.js-dom-text.apply", "web.js-dom-classes.apply"):
+        assert skill in project_text, skill
+    assert "Not yet:" in project_text and "web.js-dom-events.apply" in project_text and "web.js-dom-state.apply" in project_text
+    assert "web.js-dom-debugging.apply" not in project_text
+    assert jspage.locator("#atlasPassportHistory li").count() == 4
+    assert "no saved attempts" in jspage.inner_text("#atlasPassportExperimentalHistory")
+    assert "atlas-js-module3-durable@4" in jspage.inner_text("#atlasPassportJsPolicy")
+
+    # Reload keeps the confirmed durable credits, partial project row and
+    # with-help counts in the passport without needing to rerun anything.
+    jspage.reload()
+    jspage.wait_for_selector("#nav button")
+    act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('[data-atlas-skill=\"web.js-dom-text.apply\"]')?.dataset.atlasEvidence === 'independent'")
+    text_row = jspage.locator('[data-atlas-skill="web.js-dom-text.apply"]')
+    assert [cell.strip() for cell in text_row.locator("td").all_inner_texts()][1:5] == ["Solved on your own", "2", "1", "0"]
+    assert jspage.locator("#atlasPassportHistory li").count() == 4
+    assert jspage.locator("#atlasPassportProjectsTable tbody tr").count() == 1
+    assert jspage.errors == []
+
+
+def test_atlas_js_dom_skill_passport_01_quota_failure_never_credits_optimistic_module3_attempt(jspage):
+    """ATLAS JS DOM SKILL PASSPORT 01: a failed IndexedDB write for a Module 3
+    @4 check never confirms the optimistic attempt, never credits a DOM skill
+    in the passport, and the confirmed ATLAS document stays byte-identical."""
+    open_js_workspace(jspage)
+    dom_items = dom_content(jspage)["items"]
+    updating = dom_items["atlas.js-dom-updating"]
+    select_dom_activity(jspage, "atlas.js-dom-updating")
+    wait_until(jspage, f"document.getElementById('atlasJsCode')?.value === {json.dumps(updating['starterCode'])}")
+    jspage.fill("#atlasJsCode", updating["solutionCode"])
+    before = wait_js_db(
+        jspage,
+        lambda s: js_dom_of(s).get("drafts", {}).get("atlas.js-dom-updating", {}).get("code") == updating["solutionCode"]
+        and js_dom_of(s).get("attempts", []) == [],
+    )
+    assert js_module2_core(before) == js_module2_core(atlas_db_state(jspage))
+
+    jspage.evaluate("""() => {
+      const orig = IDBObjectStore.prototype.put;
+      window.__origAtlasPut = orig;
+      IDBObjectStore.prototype.put = function(value, key) {
+        if (this.transaction.db.name === 'skilltrail-atlas' && key === 'state') throw new DOMException('Synthetic Module 3 quota', 'QuotaExceededError');
+        return orig.call(this, value, key);
+      };
+    }""")
+    snap = run_dom_tests(jspage, code=updating["solutionCode"], activity=None)
+    assert snap["status"] == "passed" and snap["outcome"] == "independent", snap["overall"]
+    wait_until(jspage, "document.getElementById('atlasJsDomSaveNotice')?.innerText.includes('Not saved')")
+    notice = jspage.inner_text("#atlasJsDomSaveNotice")
+    assert "live diagnostic only" in notice and "does not appear in saved Module 3 history" in notice and "credits no skill" in notice
+    after_failure = atlas_db_state(jspage)
+    assert after_failure == before, "failed Module 3 check persistence leaves state/meta byte-identical"
+    assert js_dom_of(after_failure)["attempts"] == []
+    assert jspage.locator("#atlasJsDomAttemptHistory li").count() == 0
+
+    # The passport reads only the confirmed snapshot; no optimistic credit.
+    jspage.locator('[data-action="atlas-home"]').first.click()
+    wait_until(jspage, "!!document.querySelector('[data-action^=\"atlas-open-\"]')")
+    act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    skill_row = jspage.locator('[data-atlas-skill="web.js-dom-text.apply"]')
+    assert skill_row.get_attribute("data-atlas-evidence") == "none"
+    assert [cell.strip() for cell in skill_row.locator("td").all_inner_texts()][1:5] == ["Not practised yet", "0", "0", "0"]
+    wait_until(jspage, "!!document.getElementById('atlasPassportStorageNotice')")
+    assert "not credited here" in jspage.inner_text("#atlasPassportStorageNotice")
+    assert jspage.locator("#atlasPassportNoProject").count() == 1
+    assert jspage.locator("#atlasPassportNoHistory").count() == 1
+    assert "no saved attempts" in jspage.inner_text("#atlasPassportExperimentalHistory")
+
+    jspage.evaluate("() => { IDBObjectStore.prototype.put = window.__origAtlasPut; }")
+    jspage.reload()
+    jspage.wait_for_selector("#nav button")
+    act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    assert jspage.locator('[data-atlas-skill="web.js-dom-text.apply"]').get_attribute("data-atlas-evidence") == "none"
+    assert jspage.locator("#atlasPassportNoHistory").count() == 1
+    confirmed = atlas_db_state(jspage)
+    assert js_dom_of(confirmed)["attempts"] == []
+    assert jspage.errors == []
+
+
+def test_atlas_js_dom_skill_passport_01_authentic_v3_native_backup_stays_experimental_and_new_v4_credits(jspage, tmp_path):
+    """ATLAS JS DOM SKILL PASSPORT 01: an authentic @3 native Module 3 backup
+    restores as visible experimental practice history without retro-credit;
+    a new @4 attempt in the same profile credits its demonstrated DOM skill,
+    and both rows remain distinct in the passport across reload."""
+    from conftest import act as _act
+    fixture = ACADEMY / "tests" / "fixtures" / "atlas-js" / "dom-v3-native-backup-v2.json"
+    authentic = json.loads(fixture.read_text(encoding="utf-8"))
+    open_atlas(jspage)
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    jspage.set_input_files("#atlasImport", str(fixture))
+    jspage.wait_for_selector("#atlasImportBox")
+    preview = jspage.inner_text("#atlasImportPreview")
+    assert "ATLAS backup v2" in preview and "JavaScript:" in preview
+    assert "Module 3 local history" in preview
+    assert "confirmed @4 attempts can credit local skills" in preview
+    jspage.click('[data-action="atlas-import-confirm"]')
+    wait_until(jspage, "document.getElementById('atlasBackupStatus')?.innerText.startsWith('Imported:')")
+    imported = wait_js_db(jspage, lambda s: len(js_dom_of(s).get("attempts", [])) == 1)
+    historical = js_dom_of(imported)["attempts"][0]
+    assert historical["version"] == 3 and historical["evaluationRef"] == "atlas:atlas.js-dom-updating@3"
+    assert historical["moduleVersion"] == "atlas-js-module3@3" and historical["policy"] == "atlas-js-module3-experimental@3"
+    assert historical == authentic["data"]["javascript"]["module3"]["attempts"][0]
+    historical_snapshot = json.dumps(historical, ensure_ascii=False, sort_keys=True)
+    imported_credit = jspage.evaluate("""async (d) => {
+      const c = await import('/atlas/contract.mjs');
+      return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
+    }""", js_doc_of(imported))
+    assert imported_credit["credited"] == {}
+    assert imported_credit["evidence"]["totals"]["skillsCredited"] == 0
+    assert imported_credit["evidence"]["totals"]["experimental"] == 1
+    assert imported_credit["evidence"]["experimental"][0]["evaluationRef"] == "atlas:atlas.js-dom-updating@3"
+    assert imported_credit["evidence"]["experimental"][0]["durable"] is False
+
+    open_js_workspace(jspage)
+    wait_until(jspage, "document.getElementById('atlasJsDomActivity')?.value === 'atlas.js-dom-updating'")
+    dom_items = dom_content(jspage)["items"]
+    run = run_dom_tests(jspage, code=dom_items["atlas.js-dom-updating"]["solutionCode"], activity=None)
+    assert run["status"] == "passed" and run["outcome"] == "independent", run["overall"]
+    assert run["durableCredit"] == "true"
+    assert any(attempt["ref"] == "atlas:atlas.js-dom-updating@4" and attempt["credit"] == "durable-local-when-confirmed" for attempt in run["domAttempts"])
+    assert any(attempt["ref"] == "atlas:atlas.js-dom-updating@3" and attempt["credit"] == "experimental-not-credited" for attempt in run["domAttempts"])
+    mixed = wait_js_db(jspage, lambda s: len(js_dom_of(s).get("attempts", [])) == 2)
+    mixed_attempts = js_dom_of(mixed)["attempts"]
+    assert json.dumps(next(a for a in mixed_attempts if a["version"] == 3), ensure_ascii=False, sort_keys=True) == historical_snapshot
+    new_attempt = next(a for a in mixed_attempts if a["version"] == 4)
+    assert new_attempt["evaluationRef"] == "atlas:atlas.js-dom-updating@4" and new_attempt["moduleVersion"] == "atlas-js-module3@4"
+    assert new_attempt["policy"] == "atlas-js-module3-durable@4" and new_attempt["outcome"] == "independent"
+    mixed_credit = jspage.evaluate("""async (d) => {
+      const c = await import('/atlas/contract.mjs');
+      return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
+    }""", js_doc_of(mixed))
+    assert mixed_credit["credited"] == {
+        "web.js-dom-text.apply": {"independent": True, "withHelp": False, "attempts": 1},
+    }
+    assert mixed_credit["evidence"]["totals"]["skillsCredited"] == 1
+    assert mixed_credit["evidence"]["totals"]["experimental"] == 1
+    assert mixed_credit["evidence"]["experimental"][0]["evaluationRef"] == "atlas:atlas.js-dom-updating@3"
+    assert mixed_credit["evidence"]["attempts"][0]["durable"] is False and mixed_credit["evidence"]["attempts"][0]["experimental"] is True
+    assert mixed_credit["evidence"]["attempts"][1]["durable"] is True
+
+    jspage.locator('[data-action="atlas-home"]').first.click()
+    wait_until(jspage, "!!document.querySelector('[data-action^=\"atlas-open-\"]')")
+    _act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('[data-atlas-skill=\"web.js-dom-text.apply\"]')?.dataset.atlasEvidence === 'independent'")
+    text_row = jspage.locator('[data-atlas-skill="web.js-dom-text.apply"]')
+    assert [cell.strip() for cell in text_row.locator("td").all_inner_texts()][1:5] == ["Solved on your own", "1", "0", "0"]
+    experimental = jspage.inner_text("#atlasPassportExperimentalHistory")
+    assert "1 saved attempt" in experimental and "atlas:atlas.js-dom-updating@3" in experimental
+    rows = jspage.locator("#atlasPassportHistory li")
+    assert rows.count() == 2
+    durable_row = jspage.locator('#atlasPassportHistory li[data-atlas-durable-credit="true"]')
+    experimental_row = jspage.locator('#atlasPassportHistory li[data-atlas-experimental-credit="false"]')
+    assert durable_row.count() == 1 and "atlas:atlas.js-dom-updating@4" in durable_row.inner_text()
+    assert "Skills credited: web.js-dom-text.apply" in durable_row.inner_text()
+    assert experimental_row.count() == 1 and "atlas:atlas.js-dom-updating@3" in experimental_row.inner_text()
+    assert "Experimental referential (Module 3)" in experimental_row.inner_text()
+
+    jspage.reload()
+    jspage.wait_for_selector("#nav button")
+    _act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('[data-atlas-skill=\"web.js-dom-text.apply\"]')?.dataset.atlasEvidence === 'independent'")
+    assert jspage.locator("#atlasPassportHistory li").count() == 2
+    assert "1 saved attempt" in jspage.inner_text("#atlasPassportExperimentalHistory")
+    assert jspage.locator('#atlasPassportHistory li[data-atlas-durable-credit="true"]').count() == 1
+    assert jspage.locator('#atlasPassportHistory li[data-atlas-experimental-credit="false"]').count() == 1
+    assert jspage.errors == []
