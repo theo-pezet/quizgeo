@@ -77,3 +77,24 @@ def test_phone_layout(js_browser, js_origins, width):  # noqa: F811
         assert p.errors == []
     finally:
         context.close()
+
+
+def test_the_lesson_comes_first_and_one_cause_is_explained_once(jspage):  # noqa: F811
+    p = jspage
+    lesson = lambda: p.get_attribute("#formsLesson", "open") is not None  # noqa: E731
+    open_item(p, "measure-consent")
+    assert lesson(), "a new idea is visible before the code"
+    open_item(p, "measure-report")
+    assert not lesson(), "a project opens on what to build"
+    open_item(p, "measure-events")
+    run_tests(p)
+    why = p.locator("#formsResults .forms-why")
+    assert why.count() == 4 and why.locator("dl").count() == 1
+    assert "Same problem as “The opening is recorded once”" in why.nth(1).inner_text()
+    open_item(p, "measure-consent")
+    write(p, "const a = 1;")
+    p.wait_for_timeout(700)
+    open_item(p, "measure-split")
+    open_item(p, "measure-consent")
+    assert not lesson(), "work already started opens on the code"
+    assert p.errors == []

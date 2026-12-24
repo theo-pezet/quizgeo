@@ -286,11 +286,16 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (!view.result) return `<p class="muted">Run tests when the page does what the brief asks. ${Object.keys(item().checks).length} checks use your page like several customers, some with new values each time.</p>`;
     const { grade, saved } = view.result;
     const passed = grade.checks.filter((c) => c.passed).length;
+    const told = new Map();
     const rows = grade.checks.map((check) => {
       const bad = grade.results.find((r) => r.check === check.id && !r.passed);
       let why = "";
       if (bad?.failure) why = `<p>${RUN_FAILURES[bad.failure.status] ? esc(RUN_FAILURES[bad.failure.status]) : errorHtml(esc, { ...bad.failure, help: helpFor(view.resultCode, bad.failure) })}${lineButton(bad.failure.line)}</p>`;
       else if (bad) why = `<p>${esc(bad.where)}:</p><dl><dt>Expected</dt><dd>${esc(bad.expected)}</dd><dt>Your page</dt><dd>${esc(bad.actual)}</dd></dl>`;
+      // One cause can fail several checks: explain it once.
+      const same = why && told.get(why);
+      if (same) why = `<p>Same problem as “${esc(same)}”. Fix that one first.</p>`;
+      else if (why) told.set(why, check.label);
       return `<li data-check="${esc(check.id)}" data-passed="${check.passed}"><strong><span aria-hidden="true">${check.passed ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${check.passed ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
     const next = courseOf(item()).items[item().number];
@@ -327,6 +332,10 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (id !== view.id) {
       reset();
       Object.assign(view, { id, message: "", console: [], error: null, result: null, resultCode: null, ranCode: null });
+      // A new idea is shown before the code. Work already started opens on the code.
+      const forms = data();
+      const exercise = getFormsItem(id);
+      view.lesson = exercise?.number === 1 || (exercise?.kind === "activity" && !forms?.drafts[id] && !forms?.attempts.some((a) => a.activityId === id));
     }
     preview = null;
     queueMicrotask(mount);
@@ -337,7 +346,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${course.items.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
 <div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>What the page must do</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
-<details${exercise.number === 1 ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another page</h3>${snippet(exercise.example)}</details>
+<details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another page</h3>${snippet(exercise.example)}</details>
 <details><summary>HTML of the page</summary><p class="tiny muted">${ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>
 ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny muted">It runs after your code. You cannot change it. Its names start with “shop”.</p>${snippet(exercise.harness(exercise.given))}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">

@@ -225,3 +225,8 @@
 
 **Décision.** Le bloc « Last backup » donne d'abord la réponse ; le détail de chaque fichier passe dans un cadre défilant. Aucune information retirée.
 **Test modifié, à auditer.** `test_atlas_versions.py`, écrit le même jour (D-033), compte les cadres de la page : 4 devient 5, car il y en a un de plus. Les textes attendus ne changent pas.
+
+## D-039 — La leçon d'abord, et une cause expliquée une seule fois
+
+**Constat.** Dans les Modules 4 à 8, la leçon n'était ouverte que pour l'activité 1. Les autres demandaient une notion nouvelle sans la montrer. Et une seule erreur pouvait être décrite quatre fois, mot pour mot, sous quatre contrôles.
+**Décision.** La leçon est ouverte tant que l'activité n'est pas commencée, puis repliée. Un projet s'ouvre toujours sur la consigne. Un contrôle qui échoue pour la même raison renvoie au premier. Aucun exercice ni correcteur modifié.
