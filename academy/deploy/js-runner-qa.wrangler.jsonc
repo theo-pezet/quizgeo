@@ -1,0 +1,17 @@
+// ATLAS JavaScript runner QA — static assets only (no Worker code, no bindings).
+// Public on workers.dev by design, like the Python runner and on its OWN
+// origin (the two runners are distinct trust boundaries): it holds only the
+// QuickJS-WASM engine and the runner's own files, no personal data. Its
+// _headers restrict who may frame it (frame-ancestors = Academy QA only) and
+// its code accepts messages only from that origin. That is not
+// authentication. Version/preview URLs are disabled: one address only.
+{
+  "name": "skilltrail-qa-js-runner",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../qa-dist/js-runner",
+    "not_found_handling": "none"
+  }
+}

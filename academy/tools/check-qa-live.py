@@ -1,6 +1,6 @@
 """Check the deployed QA sites from outside, anonymously. Standard library only.
 
-    python3 academy/tools/check-qa-live.py [--runner-only] [--wait SECONDS]
+    python3 academy/tools/check-qa-live.py [--runner-only | --python-runner-only] [--wait SECONDS]
 
 --wait retries the whole check until it passes or the time is up: a newly
 enabled workers.dev address or custom domain can answer "error code: 1042"
@@ -25,6 +25,7 @@ import urllib.request
 
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
+JS_RUNNER = "https://skilltrail-qa-js-runner.fico0012.workers.dev"
 ACADEMY_WORKERS_DEV = "https://skilltrail-qa.fico0012.workers.dev"
 results = []
 
@@ -85,9 +86,32 @@ def run_checks():
         st, _, _ = get(RUNNER + path, "HEAD")
         check(f"runner does not serve {path}", st == 404, str(st))
 
-    if "--runner-only" not in sys.argv:
+    # ---------- JavaScript Runner (ATLAS, its own origin) ----------
+    if "--python-runner-only" not in sys.argv:
+        st, h, body = get(JS_RUNNER + "/")
+        csp = h.get("content-security-policy", "")
+        check("js-runner / is served (200, HTML)", st == 200 and "text/html" in h.get("content-type", ""), f"{st} {h.get('content-type')}")
+        check("js-runner CSP: frame-ancestors = Academy QA only", csp.endswith(f"frame-ancestors {HOST}"), csp)
+        check("js-runner CSP: wasm-unsafe-eval, no unsafe-eval, default-src 'none', connect-src 'self'", "'wasm-unsafe-eval'" in csp and "'unsafe-eval'" not in csp.replace("'wasm-unsafe-eval'", "") and "default-src 'none'" in csp and "connect-src 'self';" in csp, csp)
+        check("js-runner: nosniff and CORP same-origin", h.get("x-content-type-options") == "nosniff" and h.get("cross-origin-resource-policy") == "same-origin", str(h))
+        st, h, body = get(JS_RUNNER + "/config.json")
+        try:
+            cfg = json.loads(body)
+        except Exception:
+            cfg = {}
+        check("js-runner config.json: hostOrigin = Academy QA", st == 200 and cfg.get("hostOrigin") == HOST, f"{st} {body[:200]!r}")
+        for path in ("/runner.js", "/worker.js", "/guest-bootstrap.mjs", "/virtual-dom.mjs", "/shared/protocol.mjs", "/shared/js-subset.mjs", "/vendor/quickjs/quickjs-core.mjs"):
+            st, h, _ = get(JS_RUNNER + path, "HEAD")
+            check(f"js-runner {path}: JavaScript MIME", st == 200 and "javascript" in h.get("content-type", ""), f"{st} {h.get('content-type')}")
+        st, h, _ = get(JS_RUNNER + "/vendor/quickjs/emscripten-module.wasm", "HEAD")
+        check("js-runner engine: application/wasm", st == 200 and h.get("content-type", "").startswith("application/wasm"), f"{st} {h.get('content-type')}")
+        for path in ("/academy.mjs", "/csp-probe-worker.js", "/version.json", "/pyodide/pyodide.mjs"):
+            st, _, _ = get(JS_RUNNER + path, "HEAD")
+            check(f"js-runner does not serve {path}", st == 404, str(st))
+
+    if "--runner-only" not in sys.argv and "--python-runner-only" not in sys.argv:
         # ---------- Academy (protected by Access) ----------
-        for path in ("/", "/python/runner-origin.json", "/academy.mjs", "/version.json"):
+        for path in ("/", "/python/runner-origin.json", "/academy.mjs", "/version.json", "/atlas/hosted.mjs"):
             st, h, body = get(HOST + path)
             loc = h.get("location", "")
             check(f"Academy {path}: anonymous visitor redirected to Cloudflare Access", st in (302, 303) and ".cloudflareaccess.com" in loc, f"{st} location={loc[:120]} body={body[:80]!r}")

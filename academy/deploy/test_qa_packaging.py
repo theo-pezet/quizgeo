@@ -1,4 +1,4 @@
-"""Negative tests for QA7 packaging guards (local, no network, no secret).
+"""Negative tests for QA8 packaging guards (local, no network, no secret).
 
 Runs build-qa.py and verify-qa.py in a temporary detached Git worktree of the
 current commit, with the ignored generated Pyodide dependencies copied in.
@@ -7,12 +7,13 @@ files excluded, source SHA falsification, unauthorized committed product
 change hidden by a forged release.json productDiff, pin/qaFixes/packages
 falsification, unauthorized QA_PRODUCT_COMMIT override, version.json presence
 and exact correspondence with release.json, compatibility with ignored
-generated dependencies, and QA5-PKG-001 (preserved for QA7) bundle integrity attacks with
+generated dependencies, and QA5-PKG-001 (preserved for QA8) bundle integrity attacks with
 recomputed manifests (tampered/deleted/added Academy file, altered CSP,
 altered Runner script, altered wheel, inconsistent generated files, duplicate
-manifest entries, symlink and non-empty qa-fixes.json), QA7 experimental
-boundaries (JS Runner origin kept null, no QuickJS/prototype/dev artifact in
-either hosted bundle), and QA7-PKG-001 font licences (three approved OFL TXT
+manifest entries, symlink and non-empty qa-fixes.json), QA8 experimental
+boundaries (ATLAS-HOST-01: generated activation files name only the approved
+origins, JavaScript Runner bundle rebuilt from its allowlist, no QuickJS/
+prototype/dev artifact in the Academy or Python Runner bundle), and QA7-PKG-001 font licences (three approved OFL TXT
 files present with exact Git bytes, refused when deleted/modified even with
 recomputed manifest; other TXT files never copied), always keeping the
 authentic bundle accepted.
@@ -28,10 +29,11 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PY = sys.executable
-EXPECTED_PRODUCT = "2c0485a9c939d772fee549236d3d8edc46cb5a4a"
+EXPECTED_PRODUCT = "4036c4ce20ed7f1e250c42691ab392e851ef34da"
+JS_RUNNER = "https://skilltrail-qa-js-runner.fico0012.workers.dev"
 EXPECTED_PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 BASE = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
-WORK = pathlib.Path(tempfile.mkdtemp(prefix="qa7-packaging-test-"))
+WORK = pathlib.Path(tempfile.mkdtemp(prefix="qa8-packaging-test-"))
 WORK.rmdir()
 ENV = {k: v for k, v in os.environ.items() if k != "QA_PRODUCT_COMMIT"}
 
@@ -111,12 +113,12 @@ try:
     b = build()
     check("clean build succeeds with ignored generated dependencies", b, True)
     rel = release()
-    assert rel["release"] == "qa7" and rel["product"] == EXPECTED_PRODUCT and rel["source"] == BASE, rel
+    assert rel["release"] == "qa8" and rel["product"] == EXPECTED_PRODUCT and rel["source"] == BASE, rel
     assert rel["productDiff"] == [] and rel["qaFixes"] == [], rel
     expected_version = {
         "schema": "skilltrail.academy.version",
         "version": 1,
-        "release": "qa7",
+        "release": "qa8",
         "source": BASE,
         "product": EXPECTED_PRODUCT,
         "pyodide": "314.0.8",
@@ -142,7 +144,10 @@ try:
             "sha256": hashlib.sha256(approved.stdout).hexdigest(),
         }, entry
     print("PASS three approved font licences are present in the bundle and manifest with exact Git bytes")
-    assert json.loads((WORK / "qa-dist" / "academy" / "atlas" / "js-runner-origin.json").read_text(encoding="utf-8")) == {"runnerOrigin": None}
+    assert json.loads((WORK / "qa-dist" / "academy" / "atlas" / "js-runner-origin.json").read_text(encoding="utf-8")) == {"runnerOrigin": JS_RUNNER, "servedSha": BASE}
+    js_paths = [f["path"] for f in json.loads((WORK / "qa-dist" / "js-runner-manifest.json").read_text(encoding="utf-8"))["files"]]
+    assert {"index.html", "runner.js", "worker.js", "guest-bootstrap.mjs", "virtual-dom.mjs", "shared/protocol.mjs", "shared/js-subset.mjs", "config.json", "_headers"} == {p for p in js_paths if not p.startswith("vendor/quickjs/")}, js_paths
+    assert [p for p in js_paths if p.endswith(".wasm")] == ["vendor/quickjs/emscripten-module.wasm"]
     all_bundle_paths = [p.lower() for p in manifest_paths + runner_paths]
     for forbidden in ("quickjs", "prototype", "atlas-js-isolation", "serve-atlas-js.py"):
         assert not any(forbidden in p for p in all_bundle_paths), forbidden
@@ -160,7 +165,7 @@ try:
 
     # 3. Uncommitted tracked product changes are refused (unstaged and staged).
     target = WORK / "academy" / "academy.mjs"
-    target.write_text(target.read_text(encoding="utf-8") + "\n/* DIRTY_QA7_PROBE */\n", encoding="utf-8")
+    target.write_text(target.read_text(encoding="utf-8") + "\n/* DIRTY_QA8_PROBE */\n", encoding="utf-8")
     clean_dist()
     check("dirty tracked product change refused by build", build(), False, "uncommitted changes")
     assert not (WORK / "qa-dist").exists(), "refused build must not leave qa-dist"
@@ -206,9 +211,9 @@ try:
     reset_state()
 
     # 7. An unauthorized committed product change cannot be hidden by forging release.json.
-    target.write_text(target.read_text(encoding="utf-8") + "\n/* UNAUTHORIZED_COMMIT_QA7_PROBE */\n", encoding="utf-8")
+    target.write_text(target.read_text(encoding="utf-8") + "\n/* UNAUTHORIZED_COMMIT_QA8_PROBE */\n", encoding="utf-8")
     git("add", "academy/academy.mjs")
-    commit = git("-c", "user.name=QA7 Packaging Test", "-c", "user.email=qa7-test@example.invalid", "commit", "-m", "probe: unauthorized product change")
+    commit = git("-c", "user.name=QA8 Packaging Test", "-c", "user.email=qa8-test@example.invalid", "commit", "-m", "probe: unauthorized product change")
     if commit.returncode != 0:
         raise AssertionError("could not create temporary probe commit: " + output(commit))
     clean_dist()
@@ -225,7 +230,7 @@ try:
     extra_txt = WORK / "academy" / "fonts" / "NOT-APPROVED.txt"
     extra_txt.write_text("not an approved font licence\n", encoding="utf-8")
     git("add", "academy/fonts/NOT-APPROVED.txt")
-    commit = git("-c", "user.name=QA7 Packaging Test", "-c", "user.email=qa7-test@example.invalid", "commit", "-m", "probe: unapproved TXT file")
+    commit = git("-c", "user.name=QA8 Packaging Test", "-c", "user.email=qa8-test@example.invalid", "commit", "-m", "probe: unapproved TXT file")
     if commit.returncode != 0:
         raise AssertionError("could not create temporary TXT probe commit: " + output(commit))
     clean_dist()
@@ -242,11 +247,15 @@ try:
     original = release()
     forged = dict(original, product="41c82ca4bae89a8b859d54a702d9b963eb6674f0")
     write_release(forged)
-    check("falsified product pin is refused", verify(), False, "is not the approved QA7 product")
+    check("falsified product pin is refused", verify(), False, "is not the approved QA8 product")
     write_release(dict(original, product="08452ac9f57e4e140230a4354863c99c8d38eee1"))
-    check("deployed QA5 product pin is refused for QA7", verify(), False, "is not the approved QA7 product")
+    check("deployed QA5 product pin is refused for QA8", verify(), False, "is not the approved QA8 product")
     write_release(dict(original, product="855d41b5b82263d1eaf2f795fadee6c4d7813ae5"))
-    check("deployed QA6 product pin is refused for QA7", verify(), False, "is not the approved QA7 product")
+    check("deployed QA6 product pin is refused for QA8", verify(), False, "is not the approved QA8 product")
+    write_release(dict(original, product="2c0485a9c939d772fee549236d3d8edc46cb5a4a"))
+    check("deployed QA7 product pin is refused for QA8", verify(), False, "is not the approved QA8 product")
+    write_release(dict(original, jsRunnerOrigin="https://evil.invalid"))
+    check("falsified JavaScript Runner origin is refused", verify(), False, "unexpected origins")
     write_release(dict(original, release="qa4"))
     check("falsified release label is refused", verify(), False, "unexpected release")
     write_release(dict(original, qaFixes=[{"id": "FAKE", "files": []}]))
@@ -256,8 +265,8 @@ try:
     write_release(original)
     check("restored release.json verifies", verify(), True)
 
-    # 9. QA5-PKG-001 (preserved for QA7): even when the manifest is recomputed to look internally
-    # consistent, every file is checked against approved P7 blobs, approved
+    # 9. QA5-PKG-001 (preserved for QA8): even when the manifest is recomputed to look internally
+    # consistent, every file is checked against approved P8 blobs, approved
     # templates, expected generated values and Pyodide integrity references.
     def update_manifest(name, rel, add=False, remove=False):
         mp = WORK / "qa-dist" / f"{name}-manifest.json"
@@ -286,7 +295,7 @@ try:
     # 9a. Tampered product file with a recomputed manifest.
     target = WORK / "qa-dist" / "academy" / "academy.mjs"
     orig_product = target.read_bytes()
-    target.write_bytes(orig_product + b"\n/* QA5-PKG-001 TAMPER (QA7) */\n")
+    target.write_bytes(orig_product + b"\n/* QA5-PKG-001 TAMPER (QA8) */\n")
     update_manifest("academy", "academy.mjs")
     check("tampered product file is refused with recomputed manifest", verify(), False, "differs from the approved expected")
     target.write_bytes(orig_product)
@@ -318,8 +327,8 @@ try:
 
     # 9d2. Academy frame-src cannot be widened to a local/experimental JS Runner origin.
     headers.write_bytes(orig_headers.replace(
-        b"frame-src https://skilltrail-qa-runner.fico0012.workers.dev;",
-        b"frame-src https://skilltrail-qa-runner.fico0012.workers.dev http://localhost:18877;",
+        b"frame-src https://skilltrail-qa-runner.fico0012.workers.dev " + JS_RUNNER.encode() + b";",
+        b"frame-src https://skilltrail-qa-runner.fico0012.workers.dev " + JS_RUNNER.encode() + b" http://localhost:18877;",
     ))
     update_manifest("academy", "_headers")
     check("widened Academy frame-src is refused with recomputed manifest", verify(), False, "does not exactly match the approved template")
@@ -338,7 +347,7 @@ try:
     # 9e. Altered Runner script with a recomputed manifest.
     runner_file = WORK / "qa-dist" / "runner" / "runner.mjs"
     orig_runner_file = runner_file.read_bytes()
-    runner_file.write_bytes(orig_runner_file + b"\n// QA5-PKG-001 RUNNER TAMPER (QA7)\n")
+    runner_file.write_bytes(orig_runner_file + b"\n// QA5-PKG-001 RUNNER TAMPER (QA8)\n")
     update_manifest("runner", "runner.mjs")
     check("altered Runner file is refused with recomputed manifest", verify(), False, "differs from the approved expected")
     runner_file.write_bytes(orig_runner_file)
@@ -350,7 +359,7 @@ try:
     wheel_rel = wheel_entry["path"]
     wheel_path = WORK / "qa-dist" / "runner" / wheel_rel
     orig_wheel = wheel_path.read_bytes()
-    wheel_path.write_bytes(orig_wheel + b"\x00QA5-PKG-001-QA7")
+    wheel_path.write_bytes(orig_wheel + b"\x00QA5-PKG-001-QA8")
     update_manifest("runner", wheel_rel)
     check("altered Pyodide wheel is refused with recomputed manifest", verify(), False, "differs from the approved expected")
     wheel_path.write_bytes(orig_wheel)
@@ -372,14 +381,34 @@ try:
     config_file.write_bytes(orig_config)
     runner_manifest.write_bytes(orig_runner_manifest)
 
-    # 9g2. Experimental JS Runner origin configuration must remain null in hosted packaging.
-    js_origin_file = WORK / "qa-dist" / "academy" / "atlas" / "js-runner-origin.json"
-    orig_js_origin = js_origin_file.read_bytes()
-    js_origin_file.write_text(json.dumps({"runnerOrigin": "http://localhost:18877"}, indent=2) + "\n", encoding="utf-8")
-    update_manifest("academy", "atlas/js-runner-origin.json")
-    check("non-null experimental JS Runner origin is refused with recomputed manifest", verify(), False, "must keep runnerOrigin null in hosted packaging")
-    js_origin_file.write_bytes(orig_js_origin)
-    academy_manifest.write_bytes(orig_academy_manifest)
+    # 9g2. ATLAS-HOST-01: generated activation files can only name the approved origins.
+    def refuse_tampered(bundle, rel, change, label, message, delete=False):
+        manifest = WORK / "qa-dist" / f"{bundle}-manifest.json"
+        saved_manifest = manifest.read_bytes()
+        path = WORK / "qa-dist" / bundle / rel
+        saved = path.read_bytes() if path.exists() else None
+        if delete:
+            path.unlink()
+            update_manifest(bundle, rel, remove=True)
+        else:
+            path.write_bytes(change(saved))
+            update_manifest(bundle, rel, add=saved is None)
+        check(label, verify(), False, message)
+        if saved is None:
+            path.unlink()
+        else:
+            path.write_bytes(saved)
+        manifest.write_bytes(saved_manifest)
+
+    evil = lambda data: data.replace(JS_RUNNER.encode(), b"https://evil.invalid")
+    refuse_tampered("academy", "atlas/js-runner-origin.json", evil, "another JavaScript Runner origin is refused", "must name only the approved JavaScript Runner origin")
+    refuse_tampered("academy", "atlas/hosted.mjs", evil, "altered hosted activation descriptor is refused", "atlas/hosted.mjs differs from the approved expected")
+    refuse_tampered("js-runner", "worker.js", lambda d: d + b"\n// tamper\n", "altered JavaScript Runner Worker is refused", "js-runner: worker.js differs from the approved expected")
+    refuse_tampered("js-runner", "vendor/quickjs/emscripten-module.wasm", lambda d: d + b"\x00", "altered QuickJS engine is refused", "differs from the approved expected")
+    refuse_tampered("js-runner", "shared/js-subset.mjs", None, "missing subset validator is refused", "js-runner: missing expected file shared/js-subset.mjs", delete=True)
+    refuse_tampered("js-runner", "csp-probe-worker.js", lambda d: b"// probe\n", "unlisted JavaScript Runner file is refused", "js-runner: unexpected file csp-probe-worker.js")
+    refuse_tampered("js-runner", "config.json", lambda d: d.replace(b"skilltrail-qa.theo-pezet.fr", b"evil.invalid"), "another Academy origin in the JavaScript Runner is refused", "js-runner: config.json differs from the approved expected")
+    refuse_tampered("js-runner", "_headers", lambda d: d.replace(b"connect-src 'self'", b"connect-src *"), "widened JavaScript Runner CSP is refused", "js-runner _headers does not exactly match")
 
     # 9g3. Generated Python runner origin cannot point to another origin.
     runner_origin_file = WORK / "qa-dist" / "academy" / "python" / "runner-origin.json"
@@ -397,11 +426,11 @@ try:
     check("duplicate manifest entries are refused", verify(), False, "duplicate manifest entry")
     academy_manifest.write_bytes(orig_academy_manifest)
 
-    # 9i. Non-empty qa-fixes.json is refused for QA7 and preserved requirement.
+    # 9i. Non-empty qa-fixes.json is refused for QA8 and preserved requirement.
     fixes_file = WORK / "academy" / "deploy" / "qa-fixes.json"
     orig_fixes = fixes_file.read_bytes()
     fixes_file.write_text(json.dumps({"comment": "probe", "fixes": [{"id": "FAKE", "files": ["academy/academy.mjs"]}]}, indent=2) + "\n", encoding="utf-8")
-    check("non-empty qa-fixes.json is refused for QA7", verify(), False, "must remain empty for QA7")
+    check("non-empty qa-fixes.json is refused for QA8", verify(), False, "must remain empty for QA8")
     fixes_file.write_bytes(orig_fixes)
 
     # 9i2. Experimental JavaScript Runner/QuickJS artifacts are refused in either bundle.
@@ -461,7 +490,7 @@ try:
     runner_manifest.write_bytes(orig_runner_manifest)
     check("authentic bundle still verifies after integrity tests", verify(), True, "product " + EXPECTED_PRODUCT + " + fixes []")
 
-    print("ALL QA7 PACKAGING NEGATIVE TESTS PASSED")
+    print("ALL QA8 PACKAGING NEGATIVE TESTS PASSED")
 finally:
     clean_dist()
     subprocess.run(["git", "worktree", "remove", "--force", str(WORK)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
