@@ -56,3 +56,30 @@ def test_python_home_gives_the_next_step(jspage):  # noqa: F811
     p.wait_for_selector("#pyCode")
     assert p.input_value("#pyCode") == "print('started')"
     assert p.errors == []
+
+
+def test_small_screen_details(jspage):  # noqa: F811
+    p = jspage
+    act(p, "lab")
+    act(p, "lab-0")
+    act(p, "l-chapter-business")
+    act(p, "l-lesson-fin.contribution")
+    for width in (320, 390):
+        p.set_viewport_size({"width": width, "height": 844})
+        for label in p.locator("fieldset.choice label").all():
+            assert label.bounding_box()["height"] >= 43.9
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+    p.set_viewport_size({"width": 1280, "height": 900})
+    act(p, "home")
+    act(p, "lab")
+    act(p, "learn-tab-python")
+    act(p, "lab-1")
+    p.locator("#main [data-action^='py-open-']").first.click()
+    p.wait_for_selector("#pyCode")
+    for width in (320, 390):
+        # A long title shortens; the save state stays inside its button.
+        p.set_viewport_size({"width": width, "height": 844})
+        chip = p.locator("#saveIndicator").evaluate("e => [e.scrollWidth, e.clientWidth, e.getBoundingClientRect().right]")
+        assert chip[0] <= chip[1] + 1 and chip[2] <= width, chip
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+    assert p.errors == []

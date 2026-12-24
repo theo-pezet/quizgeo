@@ -38,3 +38,4 @@
 - Parcours « Run Harbor & Pine » dans Missions : 8 étapes, 4 tests unitaires, 3 tests navigateur.
 - Relecture Python et Finance sur téléphone (390 px) : l'accueil Python mesurait 17 800 px et le Passeport 43 500 px, sans repère. Python commence maintenant par la prochaine étape et le sommaire des modules ; le Passeport montre d'abord les compétences pratiquées, le reste sur demande (3 250 px au premier jour).
 - Défaut corrigé au passage : revenir à l'accueil Python juste après avoir tapé du code l'affichait comme « Not started ».
+- Finitions sur téléphone : pastille « Saved » qui débordait à côté d'un titre long, réponses à choix alignées et hautes d'au moins 44 px, et Today qui annonçait un « brouillon » pour un exercice seulement ouvert.

@@ -419,7 +419,7 @@ function financeCandidates() {
         key: "pending:" + slot,
         lab: "Finance & Analytics",
         title: l.title + (it?.title ? " · " + it.title : ""),
-        detail: "Open exercise draft — not checked yet.",
+        detail: "Exercise opened — not checked yet.",
         action: `l-item-${lessonId}|${itemId}`,
         lessonAction: "l-lesson-" + lessonId,
         cta: "Resume exercise →",
