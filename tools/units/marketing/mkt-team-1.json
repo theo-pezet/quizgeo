@@ -1,0 +1,1314 @@
+{
+ "unit": {
+  "id": "mkt-team-1",
+  "subjectId": "marketing",
+  "topic": "equipe",
+  "world": "marketing-w11",
+  "title": "Building and leading a team",
+  "description": "Expert level: which role first, fair interviews, real cost of a hire, delegation, useful feedback, workload and departures"
+ },
+ "cards": [
+  {
+   "slug": "work-before-org-chart",
+   "level": "avance",
+   "term": "Work before the org chart",
+   "definition": "List the results to deliver and the work they require, then the skills missing, and only then the positions. Starting from boxes copies the company you admire, not the one you run.",
+   "example": "Goal: 40 demonstrations a week. Missing: someone who writes and tests pages. Not \"a head of digital\".",
+   "alts": [
+    "Deducing jobs from the tasks to be done, instead of drawing departments first."
+   ]
+  },
+  {
+   "slug": "scarce-skill-first",
+   "level": "avance",
+   "term": "Scarce skill first",
+   "definition": "Recruit where the lack blocks the whole chain. Adding people upstream of the blockage only makes the pile in front of it higher.",
+   "example": "Ten ideas a month, two pages online: the third strategist will change nothing, a developer will.",
+   "alts": [
+    "Giving priority to the position that holds back all the others, not to the busiest person."
+   ]
+  },
+  {
+   "slug": "hire-buy-train",
+   "level": "avance",
+   "term": "Hire, buy or train",
+   "definition": "Three ways to get a skill. Hire for a lasting need close to the core of the job, buy for a peak or a rare expertise, train when someone is motivated and time allows.",
+   "example": "A yearly video: buy. The weekly newsletter: train or hire.",
+   "alts": [
+    "Deciding whether a missing ability should come from an employee, a supplier or learning."
+   ]
+  },
+  {
+   "slug": "role-outcomes",
+   "level": "avance",
+   "term": "Expected results of a role",
+   "definition": "Three to five results that the person must obtain within a year, written before the advertisement. They replace the long list of qualities and guide the interview, then the first review.",
+   "example": "\"By December: cost per lead under €40, and a tested welcome sequence.\"",
+   "alts": [
+    "Describing a position by what must be achieved in it, rather than by diplomas and qualities."
+   ]
+  },
+  {
+   "slug": "structured-interview",
+   "level": "avance",
+   "term": "Structured interview",
+   "definition": "Same questions linked to the job, same order, answers scored on a scale written in advance. A 2022 research review ranks it among the best predictors of success at work.",
+   "example": "\"Tell me about a campaign you stopped.\" Score 1: no figure. Score 4: criterion set in advance.",
+   "alts": [
+    "Asking every candidate the same prepared questions and rating them on a common grid."
+   ]
+  },
+  {
+   "slug": "work-sample",
+   "level": "avance",
+   "term": "Work sample",
+   "definition": "A short exercise that resembles the real job, the same for all, assessed with a grid. Keep it brief, never use it as free work, and pay for it when it takes long.",
+   "example": "45 minutes: \"Here are three campaigns and their figures. Which one do you cut, and why?\"",
+   "alts": [
+    "Having a small, realistic piece of the future job done, in order to compare candidates."
+   ]
+  },
+  {
+   "slug": "independent-ratings",
+   "level": "avance",
+   "term": "Independent ratings",
+   "definition": "Each interviewer scores alone, in writing, before any discussion. Otherwise the first or the highest-ranking opinion attracts the others, and four interviews are worth only one.",
+   "example": "Scores sent at 5 pm, discussion at 6 pm: the 2 and the 5 on \"analysis\" become the subject.",
+   "alts": [
+    "Collecting the opinions of recruiters separately, before they can influence each other."
+   ]
+  },
+  {
+   "slug": "full-cost-of-hire",
+   "level": "avance",
+   "term": "Full cost of a hire",
+   "definition": "Salary, employer contributions, equipment, tools, recruitment, plus the months when the person produces little and the time of those who train them.",
+   "example": "Salary €45,000, but about €75,000 in the first year, all included.",
+   "alts": [
+    "Everything that a new employee costs, beyond the pay written in the contract."
+   ]
+  },
+  {
+   "slug": "ramp-up-curve",
+   "level": "avance",
+   "term": "Ramp-up curve",
+   "definition": "The time before a newcomer reaches full output, counted in lost months. It must be in the plan: a person hired in September often does not save the end of the year.",
+   "example": "25%, 50%, 75%, then 100%: four months give the work of two and a half.",
+   "alts": [
+    "The gradual progress of a new employee toward a normal pace, to include in forecasts."
+   ]
+  },
+  {
+   "slug": "manager-capacity",
+   "level": "avance",
+   "term": "Manager capacity",
+   "definition": "The number of people one can really follow depends on how new they are, how different their jobs are, and what the manager also produces. No single number suits everyone.",
+   "example": "Eight experienced writers: possible. Five beginners in five trades, plus your own projects: no.",
+   "alts": [
+    "How many employees a leader can support properly, given their autonomy and other tasks."
+   ]
+  },
+  {
+   "slug": "delegation-level",
+   "level": "avance",
+   "term": "Level of delegation",
+   "definition": "Saying what is expected for each decision: do as I say, propose, decide and tell me, decide alone. Most misunderstandings come from a level that was never stated.",
+   "example": "\"Up to €2,000, you decide. Above, you come with a recommendation.\"",
+   "alts": [
+    "Stating how far a person can go on their own for a given type of decision."
+   ]
+  },
+  {
+   "slug": "team-result-first",
+   "level": "avance",
+   "term": "Team result first",
+   "definition": "A common goal before individual ones when the work is shared. Separate targets push each person to succeed alone, sometimes at the expense of the one next to them.",
+   "example": "Leads for one, sales for the other: the first sends quantity, the second complains.",
+   "alts": [
+    "Setting a shared target when success depends on several people at the same time."
+   ]
+  },
+  {
+   "slug": "task-focused-feedback",
+   "level": "avance",
+   "term": "Task-focused feedback",
+   "definition": "Speak about the work and what comes next, not about the person. In a large 1996 review, over a third of feedback interventions lowered performance: giving feedback is not enough.",
+   "example": "\"The page answers the price question too late. Move it up.\" Not: \"You are not rigorous.\"",
+   "alts": [
+    "Commenting on the work done and the next step, without judging who the person is."
+   ]
+  },
+  {
+   "slug": "regular-one-to-one",
+   "level": "avance",
+   "term": "Regular one-to-one",
+   "definition": "A fixed, private moment, led by the employee: obstacles, priorities, progress, future. It is not a project update, and moving it each time says that the person comes last.",
+   "example": "Every two weeks, 30 minutes: \"What slows you down that I could remove?\"",
+   "alts": [
+    "A recurring private talk between manager and employee, devoted to the person and their obstacles."
+   ]
+  },
+  {
+   "slug": "load-and-delay",
+   "level": "avance",
+   "term": "Load and delays",
+   "definition": "The closer a team gets to 100% busy, the more each unexpected request makes everything wait, and delays rise faster and faster. The effect is strongest when requests arrive irregularly.",
+   "example": "In a simple queue model, going from 80% to 90% busy roughly doubles the waiting.",
+   "alts": [
+    "The way waiting times explode when a team no longer has any free time."
+   ]
+  },
+  {
+   "slug": "key-person-risk",
+   "level": "avance",
+   "term": "Key-person risk",
+   "definition": "Work that only one person can do or understand. Two weeks of illness are enough to stop it. Reduce it with a trained backup and written steps, starting with what would hurt the most.",
+   "example": "One person holds the ad accounts, the passwords and the method: priority number one.",
+   "alts": [
+    "The danger of relying on a single employee for an essential activity."
+   ]
+  },
+  {
+   "slug": "cause-of-underperformance",
+   "level": "avance",
+   "term": "Cause of poor results",
+   "definition": "Before judging, ask in order: was the expectation clear, are the means there, does the person know how, and only then: do they want to? Training does not cure a lack of time.",
+   "example": "Late reports: the data arrive on the 9th and the deadline is the 8th. Nobody is lazy.",
+   "alts": [
+    "Looking for why someone does not succeed, starting with the instructions and the conditions."
+   ]
+  },
+  {
+   "slug": "safe-to-speak-up",
+   "level": "avance",
+   "term": "Safe to speak up",
+   "definition": "Being able to report a mistake, a doubt or a disagreement without being punished or laughed at. It does not lower the standards: it lets problems out while they are small.",
+   "example": "\"I sent the wrong price to 300 customers\", said at 9:05 and not discovered on Friday.",
+   "alts": [
+    "A climate in which people dare to say what is wrong, and which goes with high expectations."
+   ]
+  },
+  {
+   "slug": "regretted-departures",
+   "level": "avance",
+   "term": "Regretted departures",
+   "definition": "Separate the departures you would have liked to prevent from the others. The total rate says little: five people leaving can be healthy, two can be a disaster.",
+   "example": "3 out of 20 left, including the 2 who trained the others: the 15% hides the essential.",
+   "alts": [
+    "Counting apart the resignations of people whom the company wanted to keep."
+   ]
+  },
+  {
+   "slug": "handover-by-doing",
+   "level": "avance",
+   "term": "Handover by doing",
+   "definition": "Before someone leaves, the successor does the work while the other watches, and what they get stuck on is written down. A file of notes read after the departure always lacks the essential.",
+   "example": "Week 1: she shows. Week 2: he does it, she watches. Week 3: he does it alone, she answers.",
+   "alts": [
+    "Passing on a job by having the successor practice while the departing person is still there."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Salary €40,000, employer contributions 42%, equipment and tools €5,000, recruitment €8,000. What does the first year cost, before counting the slow start?",
+   "choices": [
+    "€69,800",
+    "€56,800",
+    "€53,000",
+    "€61,800"
+   ],
+   "explain": "40,000 × 1.42 = 56,800, + 5,000 + 8,000 = €69,800. The rate of contributions depends on the country and the salary: ask finance for yours.",
+   "variants": [
+    {
+     "prompt": "Salary €50,000, employer contributions 40%, equipment and tools €4,000, recruitment €10,000. What does the first year cost, before counting the slow start?",
+     "choices": [
+      "€84,000",
+      "€70,000",
+      "€64,000",
+      "€74,000"
+     ],
+     "explain": "50,000 × 1.4 = 70,000, + 4,000 + 10,000 = €84,000. A request that speaks only of the €50,000 will come back from finance."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A newcomer works at 25% in month 1, 50% in month 2, 75% in month 3, then 100%. How much full-time work do they provide in the first 6 months?",
+   "choices": [
+    "4.5 months",
+    "6 months",
+    "3 months",
+    "5.5 months"
+   ],
+   "explain": "0.25 + 0.5 + 0.75 + 3 = 4.5. And their trainer loses time as well. Plan the project accordingly.",
+   "variants": [
+    {
+     "prompt": "A newcomer works at 20%, 40%, 60%, then 80% in the first four months, then 100%. You need 3 months of full-time work by the end of month 5. Is it enough?",
+     "choices": [
+      "Yes, just: 2 months, then 1 more",
+      "No: they will only have provided 2 months",
+      "No: they will only have provided 1 month",
+      "Yes, amply: 5 months in all"
+     ],
+     "explain": "0.2 + 0.4 + 0.6 + 0.8 = 2, + 1 in month 5 = 3. There is no margin: one week of delay in recruitment is enough to miss the date."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a simple queue model, the average wait is proportional to load / (1 − load). The team goes from 80% to 95% busy. What happens to the wait?",
+   "choices": [
+    "It is multiplied by almost 5",
+    "It increases by about 15%",
+    "It is multiplied by almost 2",
+    "It does not change below 100%"
+   ],
+   "explain": "0.8 / 0.2 = 4, 0.95 / 0.05 = 19. The model assumes irregular requests and one queue: keep the shape of the curve, not the exact figure.",
+   "variants": [
+    {
+     "prompt": "In a simple queue model, the average wait is proportional to load / (1 − load). You bring a team from 90% down to 80% busy. What happens to the wait?",
+     "choices": [
+      "It is divided by a little more than 2",
+      "It falls by about 10%",
+      "It is divided by about 9",
+      "It does not change, since the work is the same"
+     ],
+     "explain": "0.9 / 0.1 = 9, 0.8 / 0.2 = 4. Removing a tenth of the work more than halves the wait. In this model only, but the direction holds for irregular requests."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A freelancer costs €450 a day. An employee costs €81,000 a year for 180 useful days. From how many days a year is the employee cheaper?",
+   "choices": [
+    "Above 180 days",
+    "Above 100 days",
+    "Above 81 days",
+    "Above 220 days"
+   ],
+   "explain": "81,000 / 450 = 180. If you need fewer days, buy them. Also count continuity, the knowledge that stays, and the supervision needed.",
+   "variants": [
+    {
+     "prompt": "A freelancer costs €600 a day. An employee costs €78,000 a year. You need about 90 days a year, for a rare skill. What do you choose?",
+     "choices": [
+      "The freelancer: €54,000 instead of €78,000",
+      "The employee: €78,000 instead of €108,000",
+      "The employee, as the price per day is lower",
+      "Neither: 90 days is not enough to do anything"
+     ],
+     "explain": "600 × 90 = €54,000. The break-even is at 130 days. And would you find enough to occupy a rare specialist all year round?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two teams of 20. A: 4 departures, none of which you would have prevented. B: 2 departures, two of its best people. What do you look at first?",
+   "choices": [
+    "Team B, which lost the ones it wanted to keep",
+    "Team A, with a departure rate of 20%",
+    "Both, in proportion to the number of departures",
+    "Neither, as both rates are under 25%"
+   ],
+   "explain": "20% against 10%: the raw rate points to the wrong team. Talk to those who remain in B before a third one leaves.",
+   "variants": [
+    {
+     "prompt": "Team of 25: 5 departures this year, including 1 regretted. Last year: 3 departures, all 3 regretted. How is retention evolving?",
+     "choices": [
+      "Better: from 12% to 4% of regretted departures",
+      "Worse: from 12% to 20% of departures",
+      "The same, since people always leave",
+      "Worse: two more people have left than last year"
+     ],
+     "explain": "3 / 25 = 12%, 1 / 25 = 4%. Decide who is \"regretted\" on the day of the resignation, not a year later, otherwise the figure will be rewritten."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A manager gives each person 2 hours a week, plus 3 more for each beginner. They lead 7 people, including 4 beginners. How many hours does it take?",
+   "choices": [
+    "26 hours",
+    "14 hours",
+    "35 hours",
+    "21 hours"
+   ],
+   "explain": "7 × 2 + 4 × 3 = 26. If they also have 20 hours of their own projects, something will break, probably the beginners.",
+   "variants": [
+    {
+     "prompt": "A manager gives each person 2 hours a week, plus 3 more for each beginner. They have 15 hours for this and lead 6 people. How many beginners can they take on at the same time?",
+     "choices": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "explain": "6 × 2 = 12, 3 hours remain: one beginner. Spread the arrivals out, or ask an experienced person to be the mentor of one of them."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Per month, the team can write 12 pages, design 10, put 4 online and measure 15. You can add one person. Where?",
+   "choices": [
+    "Putting pages online",
+    "Writing the pages",
+    "Designing the pages",
+    "Measuring the results"
+   ],
+   "explain": "4 pages come out, whatever happens elsewhere. After this hire, the next limit will be the design, at 10.",
+   "variants": [
+    {
+     "prompt": "Per month, the team can write 6 pages, design 14, put 12 online and measure 15. It recruits a second designer. What happens?",
+     "choices": [
+      "Nothing: still 6 pages a month",
+      "14 pages a month instead of 6",
+      "About twice as many pages a month",
+      "About 28 pages a month in all"
+     ],
+     "explain": "Writing sets the pace at 6. The new designer will be waiting, or will ask the writers for even more."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Weights fixed in advance: analysis 50%, writing 30%, organization 20%. Lina: 4, 3, 3. Marco: 2, 5, 5. Out of 5, who comes first?",
+   "choices": [
+    "Neither: 3.5 each, a tie to be examined",
+    "Marco, with 3.9 against 3.4, for his two 5s",
+    "Lina, with 3.9 against 3.2, for her analysis",
+    "Marco, by far, with 4 against 3.3"
+   ],
+   "explain": "2 + 0.9 + 0.6 = 3.5, and 1 + 1.5 + 1 = 3.5. The total hides two profiles. With a 2 in the most important skill, is Marco above your minimum?",
+   "variants": [
+    {
+     "prompt": "Weights fixed in advance: analysis 50%, writing 30%, organization 20%. Noor: 5, 3, 2. Ines: 3, 4, 4. Out of 5, who comes first?",
+     "choices": [
+      "Noor, with 3.8 against 3.5",
+      "Ines, with 3.7 against 3.3",
+      "Ines, with 3.5 against 3.8",
+      "A tie, with 3.3 each"
+     ],
+     "explain": "2.5 + 0.9 + 0.4 = 3.8, and 1.5 + 1.2 + 0.8 = 3.5. A gap of 0.3 is small: reread the notes rather than let the decimal decide."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You take over a team of six. The CEO asks for a new org chart within the week. What do you do first?",
+   "choices": [
+    "List the results expected and what blocks them",
+    "Draw the org chart of the leader of the market",
+    "Give each person the title they are hoping for",
+    "Create one department per marketing channel"
+   ],
+   "explain": "A chart answers a question: which work, in which order, with whom? Ask for two weeks and come back with the question answered.",
+   "variants": [
+    {
+     "prompt": "A start-up of four people copies the structure of a group: brand, digital, data, events. What will happen?",
+     "choices": [
+      "Four chiefs, and nobody for the work in between",
+      "Better organization, thanks to clear departments",
+      "Faster growth, since the structure is ready",
+      "Lower costs, since the roles are separated"
+     ],
+     "explain": "With four people, everyone does several jobs. Name who is responsible for each result instead; the boxes will come with the volume."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your designer is overwhelmed: 30 requests are waiting. Before recruiting a second one, what do you check?",
+   "choices": [
+    "How many of these requests were really useful",
+    "Which software the designer would prefer to use",
+    "Whether the designer could work on Saturdays",
+    "How many designers your main competitor has"
+   ],
+   "explain": "If a third is never used, the problem is upstream: who has the right to ask, and with which goal? Otherwise the second designer will drown too.",
+   "variants": [
+    {
+     "prompt": "Everyone in the team asks for help. How do you choose the only position you can fund this year?",
+     "choices": [
+      "Where one more person increases the final result",
+      "Where the person complains the loudest",
+      "Where the salary to be paid for the job is the lowest",
+      "Where the last departure took place"
+     ],
+     "explain": "Follow one piece of work from start to finish and see where it waits. The most tired person deserves attention, but not necessarily a second position."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You need search advertising: a permanent activity, €900,000 a year, at the heart of sales. For three years, an agency has done it all and nobody in-house understands it. What do you do?",
+   "choices": [
+    "Hire someone to steer, and keep part of it outside",
+    "Leave everything to the agency, as it costs less than a hire",
+    "Take it all back in-house as of next Monday",
+    "Train the intern to replace the agency"
+   ],
+   "explain": "What is lasting and vital must be understood in-house. The transition takes months: recover the accounts and the history before anything else.",
+   "variants": [
+    {
+     "prompt": "Once a year, you need a studio for product photos: 6 days. A colleague suggests recruiting a photographer. What do you answer?",
+     "choices": [
+      "Buy the days, as the need is short and predictable",
+      "Recruit, since the photos will be more consistent",
+      "Recruit, and find other tasks for the rest of the year",
+      "Give up the photos, since they are too expensive"
+     ],
+     "explain": "A written style guide and the same supplier each year ensure consistency. Inventing work to fill a position is an expensive habit."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The advertisement reads: \"Dynamic, rigorous, creative, fluent in 7 tools, 5 years of experience.\" What is missing?",
+   "choices": [
+    "What the person must achieve in the first year",
+    "Two or three more qualities, to be complete",
+    "The name and photo of the future manager",
+    "A sentence or two on the good atmosphere of the team"
+   ],
+   "explain": "With the results, a good candidate knows if the job is for them, and you know what to ask. Many of the tools can be learned in a month.",
+   "variants": [
+    {
+     "prompt": "The three results of a position are: halve the response time, relaunch the newsletter, reorganize the brand worldwide. What do you see?",
+     "choices": [
+      "One of them does not fit the job or the year",
+      "They are too modest for a year of work",
+      "They should be kept secret from all of the candidates",
+      "They are perfect, since they are ambitious"
+     ],
+     "explain": "Two suit an operational role, the third another level and another budget. Such a list ends in a failure decided before the arrival."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Three recruiters each had \"a good chat\" with different questions. They now hesitate between two candidates. What went wrong?",
+   "choices": [
+    "The answers cannot be compared with each other",
+    "Three recruiters are too few for a decision",
+    "The candidates should have been seen all three together",
+    "The chats should have lasted much longer"
+   ],
+   "explain": "Each one judged on another subject. Use the same questions, chosen from the expected results, and a scale written beforehand.",
+   "variants": [
+    {
+     "prompt": "Which question best predicts how someone will handle a campaign that fails?",
+     "choices": [
+      "Tell me about one that failed, and what you did",
+      "What are your three greatest qualities at work?",
+      "Where do you see yourself in five years’ time?",
+      "If you were an animal, which one would you be?"
+     ],
+     "explain": "A real past situation, with details you can dig into: figures, date, decision, consequence. The others mostly measure preparation for interviews."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You ask candidates for a complete strategy for your brand, about 15 hours of work, unpaid. What is the main problem?",
+   "choices": [
+    "It is free work, and it drives away the busy ones",
+    "15 hours are much too few to judge a strategy properly",
+    "Candidates might give the strategy to a rival",
+    "The team will not have time to read it all"
+   ],
+   "explain": "Those with a job or children give up first. An hour on an invented case, the same for all, says almost as much.",
+   "variants": [
+    {
+     "prompt": "In the exercise, a candidate finds a poor solution, but asks two excellent questions on the data. How do you rate it?",
+     "choices": [
+      "With the grid, if it provides for the method",
+      "A zero, since only the solution matters",
+      "The maximum, since you like this person",
+      "By asking all the others what they think of it"
+     ],
+     "explain": "Decide before reading: how much for the reasoning, how much for the result? Changing the scale after the fact means choosing first and justifying next."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "At the end of the interviews, the director speaks first: \"For me, it is Paul.\" Everyone agrees. What have you lost?",
+   "choices": [
+    "The real opinion of the other interviewers",
+    "Time, since the decision could have been faster",
+    "Nothing: the unanimity proves it is right",
+    "The chance to see Paul one more time"
+   ],
+   "explain": "Ask for written scores before the discussion, and let the director speak last. A disagreement shows where to look.",
+   "variants": [
+    {
+     "prompt": "Four independent ratings on \"teamwork\": 5, 5, 4 and 1. What do you do with the 1?",
+     "choices": [
+      "Ask what this person saw, before any decision",
+      "Remove it, since it is far from the others",
+      "Take the average of the four ratings, which is 3.75",
+      "Reject the candidate, out of caution"
+     ],
+     "explain": "Maybe a misunderstanding, maybe a fact that the others did not hear. The average would erase the only useful piece of information."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The committee compares your request, \"one salary of €45,000\", with a freelancer at €70,000 a year. What do you correct?",
+   "choices": [
+    "The €45,000, which leaves out a large part",
+    "The €70,000, which could be negotiated",
+    "Nothing: the employee is clearly cheaper",
+    "The duration, since a year is too short"
+   ],
+   "explain": "With contributions, equipment, recruitment and the slow start, the employee may cost more in the first year, and less afterwards. Show both years.",
+   "variants": [
+    {
+     "prompt": "A recruitment fails after five months. Which cost does everyone forget?",
+     "choices": [
+      "The months of work that nobody did",
+      "The five salaries paid to the person",
+      "The price of the job advertisement",
+      "The computer bought for the arrival"
+     ],
+     "explain": "The salary is visible in the accounts. The late projects, the tired team and the four months before the next arrival are not."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "It is September 15. You want to save the Christmas season with a hire. The recruitment takes 2 months. What do you think?",
+   "choices": [
+    "Too late: buy help now, hire for next year",
+    "Perfect: the person will arrive in mid-November",
+    "Perfect, if the person is very experienced",
+    "Too late: nothing more can be done this year"
+   ],
+   "explain": "Arriving in mid-November, they will be learning in the middle of the rush and slow down those who train them. A supplier who already knows your tools is a better bet.",
+   "variants": [
+    {
+     "prompt": "After five weeks, your new employee produces less than the others. The former one was faster. What do you do?",
+     "choices": [
+      "Compare with the planned ramp-up, not with others",
+      "End the trial period, since the gap is clear",
+      "Double their targets, so as to motivate them",
+      "Say nothing for six months, so as not to stress them"
+     ],
+     "explain": "Was a stage planned for week 5? If they are behind on it, talk about it now and help. If not, you are comparing a beginner with a veteran."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You promote your best specialist to manager, and leave them all of their projects. What will probably happen?",
+   "choices": [
+    "The projects or the people will be neglected",
+    "They will show the example by doing even more",
+    "The team will progress by watching them work",
+    "Nothing, since they know the job so well"
+   ],
+   "explain": "Leading is work, with hours. Take projects away from them, and check that they want this job: a top expert may prefer to remain one.",
+   "variants": [
+    {
+     "prompt": "A director leads 14 people and sees each one twice a year. They say: \"They are autonomous.\" What do you ask?",
+     "choices": [
+      "Who told you so: them, or their silence?",
+      "How do you manage to lead so many people?",
+      "Could you take two more from next month?",
+      "Why not see all of them just once a year?"
+     ],
+     "explain": "Some are, others have given up asking. The right number depends on their needs. Ask the team what they are waiting for and never get."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You say: \"Take care of the campaign.\" On Friday, you redo everything. What was missing?",
+   "choices": [
+    "What they could decide, and what you wanted to see",
+    "More experience in the person you had chosen",
+    "A longer deadline, with at least one more week of work",
+    "A better computer and more modern software"
+   ],
+   "explain": "They thought they were deciding, you were expecting a proposal. State the level at the start, and one checkpoint on the way.",
+   "variants": [
+    {
+     "prompt": "A colleague who is new to a task but very motivated must send an email to 200,000 customers. Which level do you choose?",
+     "choices": [
+      "They propose, you validate before sending",
+      "They decide alone and tell you afterwards",
+      "You do it alone, as it is too risky for them",
+      "You leave them the choice of the level"
+     ],
+     "explain": "The mistake would be costly and cannot be undone. On a test sent to 500 people, the same person could decide. The level depends on the task as well as on the person."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The content team is paid on visits, the sales team on contracts. Visits double, contracts fall. What do you change?",
+   "choices": [
+    "Give both a common goal on useful contacts",
+    "Raise the target of the content team again",
+    "Remove all targets from the two teams",
+    "Ask the two teams to like each other more"
+   ],
+   "explain": "Everyone did what they were paid for. A shared result, with a definition written together, makes them look at the same thing.",
+   "variants": [
+    {
+     "prompt": "One person does nothing, sheltered by a common goal that the others achieve. What do you do?",
+     "choices": [
+      "Speak with them about their own contribution",
+      "Go back to individual targets for each of them",
+      "Reduce the bonus of the team as a whole",
+      "Wait for the team to settle it on its own"
+     ],
+     "explain": "A collective goal does not remove individual responsibilities. The problem of one person is handled with that person, not by punishing the others."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A presentation was confusing. Which comment helps the most?",
+   "choices": [
+    "The conclusion came on page 9: put it on page 1",
+    "You really need to become a lot clearer",
+    "Others in the team do this kind of thing better",
+    "It was great, really, do not change anything"
+   ],
+   "explain": "A fact, an effect, a next step. \"You need to be clearer\" speaks of the person and leaves them alone with the problem.",
+   "variants": [
+    {
+     "prompt": "A brilliant employee asks: \"How am I doing?\" You answer: \"You are a genius.\" What is the risk?",
+     "choices": [
+      "They learn nothing, and will fear being wrong",
+      "They will probably ask for a raise the very next day",
+      "The others will want the same compliment",
+      "There is none: praise is always useful"
+     ],
+     "explain": "Praise what worked and why: \"Your test with a control group settled the debate.\" This can be repeated; a genius can only fall."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "For the third time, you cancel your one-to-one because of an emergency. What does your employee understand?",
+   "choices": [
+    "That they come after everything else",
+    "That you trust them completely",
+    "That the company is doing very well",
+    "That they should book a longer slot"
+   ],
+   "explain": "Move it to the same week, never cancel. A resignation is often announced to someone who had stopped listening months before.",
+   "variants": [
+    {
+     "prompt": "Your one-to-ones turn into a list of current projects. How do you make them useful again?",
+     "choices": [
+      "Let the person choose the topic, updates in writing",
+      "Make them longer, so as to cover all of the projects",
+      "Invite the rest of the team, so as to save time",
+      "Replace them with a weekly report to be filled in"
+     ],
+     "explain": "The status of a project can be read. What slows them down, tires them or attracts them elsewhere can only be heard in private."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your team is 98% booked for the quarter. The CEO is delighted: \"No time wasted!\" What do you explain?",
+   "choices": [
+    "The first surprise will delay all the rest",
+    "98% is still too low for a good team",
+    "A team must be booked at 110% if it is to progress",
+    "It is perfect, provided nobody gets ill"
+   ],
+   "explain": "With irregular requests, waiting explodes near 100%. Keeping some free time is the price of keeping your dates.",
+   "variants": [
+    {
+     "prompt": "The team works on 11 projects at once and finishes none. What do you do first?",
+     "choices": [
+      "Pause several, so as to finish the most useful",
+      "Recruit two people to speed up all of the projects",
+      "Ask for a daily progress report on each project",
+      "Extend all of the deadlines by one month"
+     ],
+     "explain": "Eleven started projects bring in nothing. Each one waits for the others, and moving between them takes time. Finish three, then restart."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Only Sami knows how to run the customer database. Sami is reliable and happy here. Is there a problem?",
+   "choices": [
+    "Yes: an illness is enough, so train a backup",
+    "No, since Sami does not intend to leave",
+    "No, since Sami could easily be replaced in a week",
+    "Yes: Sami must be moved to another job"
+   ],
+   "explain": "The risk does not come from Sami’s loyalty. Have someone else do the operation once a month, with Sami’s notes: that is where the gaps show.",
+   "variants": [
+    {
+     "prompt": "Seven activities depend on a single person each. You have time for two backups this quarter. Which ones?",
+     "choices": [
+      "Those whose stop would cost the most, soonest",
+      "Those that are the easiest to explain to others",
+      "Those of the two oldest people in the team",
+      "Those that the two people like the least"
+     ],
+     "explain": "Sending invoices or running the ads cannot wait three weeks. The annual report can. Rank by damage and speed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An employee misses their deadlines. You are thinking of a time management course. What do you check first?",
+   "choices": [
+    "Whether priorities and means were clear",
+    "Whether the course can take place this month",
+    "Whether they were late at their last company",
+    "Whether the others also want to take the course"
+   ],
+   "explain": "Three urgent requests from three directors: no course will solve that. Ask them to show you their week before prescribing a cure.",
+   "variants": [
+    {
+     "prompt": "An experienced person, well equipped and with clear goals, has done the minimum for two months, after ten good years. Where do you start?",
+     "choices": [
+      "With a private talk: what has changed for you?",
+      "With a training course on the basics of the job",
+      "With a written warning, so as to mark the occasion",
+      "With a transfer of their projects to a colleague"
+     ],
+     "explain": "The skill is there. A family worry, a refused promotion, a conflict? You do not have to know everything, but you can offer to listen, then agree on what comes next."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your team never reports any problem. The results are average. What is the most likely?",
+   "choices": [
+    "Problems exist, and people do not dare to say so",
+    "Everything is going well, and results will follow",
+    "The team lacks imagination and ambition",
+    "Problems are solved before you hear of them"
+   ],
+   "explain": "Start with yourself: tell them about one of your own mistakes, and thank the first person who brings bad news. They will be watching your reaction.",
+   "variants": [
+    {
+     "prompt": "\"With us, everyone can say anything, so we no longer demand anything.\" What do you think of it?",
+     "choices": [
+      "Speaking freely and high standards go together",
+      "It is true: you must choose one of the two",
+      "It is better to demand and let people be silent",
+      "It is the best way of keeping your employees"
+     ],
+     "explain": "Without standards, it is comfort; without freedom to speak, fear. \"You can tell me it is late, and we will find how to deliver\": both at once."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your best analyst resigns for \"a higher salary\". Two others have left with the same reason. What do you do?",
+   "choices": [
+    "Ask former and current staff what else weighed",
+    "Raise all of the salaries by 10% at once",
+    "Note that salaries are the cause, and close the file",
+    "Forbid employees to speak about their salary"
+   ],
+   "explain": "Pay is the reason that offends nobody. Sometimes it is true: compare with the market. But ask those who stay what would make them leave.",
+   "variants": [
+    {
+     "prompt": "A valued employee announces their departure for a competitor. You offer 20% more on the spot. What is the risk?",
+     "choices": [
+      "The real reason remains, and others will notice",
+      "They will certainly tell the competitor about your offer",
+      "There is none, if they accept the 20% at once",
+      "They will then want to become the director"
+     ],
+     "explain": "If they were leaving out of boredom, they will leave in six months. The others will learn that one must threaten to be recognized."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Marie leaves in three weeks. She proposes to write a 60-page document. What do you prefer?",
+   "choices": [
+    "Have her successor do the work beside her",
+    "Have her write 90 pages, to be more complete",
+    "Have her finish her projects until the last day",
+    "Let her leave earlier, since she is no longer here"
+   ],
+   "explain": "What Marie does without thinking about it will not be in the document. The successor who gets stuck finds it at once.",
+   "variants": [
+    {
+     "prompt": "The successor will arrive two months after the departure. How do you hand over all the same?",
+     "choices": [
+      "A colleague does the job beside them, then passes it on",
+      "The departing person records ten hours of video",
+      "Nobody does anything until the new person arrives",
+      "The departing person is asked to answer at weekends"
+     ],
+     "explain": "A temporary replacement who has practiced can teach. Keep the three operations that cannot wait, and stop the rest in the meantime."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One position to fill",
+   "scenario": "Belto sells sports bags online. You lead 3 people: Ana (writing), Tom (ads), Lea (design).\n\nLast quarter:\n- Ideas for tests: 40\n- Pages written: 24\n- Pages designed: 22\n- Pages put online by the only developer, shared with IT: 6\n\nYou can fund one position, for a total of €70,000 a year.",
+   "steps": [
+    {
+     "prompt": "Where is the blockage?",
+     "choices": [
+      "Putting pages online: 6 out of 22 ready",
+      "Writing: 24 pages for 40 ideas",
+      "Design, which has fallen behind on writing",
+      "Ideas, since only 40 were found"
+     ],
+     "feedback": "16 finished pages are sleeping. Each new idea, text or drawing makes this pile higher."
+    },
+    {
+     "prompt": "Which position do you consider?",
+     "choices": [
+      "Someone able to put pages online",
+      "A second writer, to support Ana",
+      "A marketing director, to coordinate",
+      "A specialist in finding test ideas"
+     ],
+     "feedback": "It is the only one that increases what comes out. But first check that a simpler tool would not let Lea publish on her own."
+    },
+    {
+     "prompt": "A page editor at €6,000 a year would allow Lea to publish 15 pages a quarter. What do you do?",
+     "choices": [
+      "Try the tool for a quarter before recruiting",
+      "Recruit anyway, since the money is available",
+      "Buy the tool and recruit a developer as well",
+      "Refuse, since it is not the job of a designer"
+     ],
+     "feedback": "€6,000 against €70,000, and reversible. After that, the limit will move: only then will you know which position is missing. Ask Lea what she would stop doing."
+    }
+   ],
+   "explain": "The best recruitment is sometimes the one you avoid by removing the blockage.",
+   "variants": [
+    {
+     "scenario": "Belto sells sports bags online. You lead 3 people: Ana (writing), Tom (ads), Lea (design).\n\nLast quarter:\n- Ideas for tests: 40\n- Pages written: 7\n- Pages designed: 7\n- Pages put online by the only developer, shared with IT: 7\n\nYou can fund one position, for a total of €70,000 a year.",
+     "steps": [
+      {
+       "prompt": "Where is the blockage?",
+       "choices": [
+        "Writing: 7 pages for 40 ideas",
+        "Putting online: only 7 pages went out",
+        "Design, which only does 7 pages",
+        "Everywhere, since all of it is slow"
+       ],
+       "feedback": "Everything written is designed and published at once. The others follow the pace of the first step."
+      },
+      {
+       "prompt": "Ana says: \"I spend three days a week answering the sales team.\" What do you do first?",
+       "choices": [
+        "Deal with these requests, before recruiting",
+        "Recruit a second writer straight away",
+        "Ask Ana to write faster on the other days",
+        "Forbid the sales team to write to Ana"
+       ],
+       "feedback": "Three days out of five go elsewhere. Which of these answers come back every week? A shared page may give a large part of this time back."
+      },
+      {
+       "prompt": "Freed up, Ana reaches 16 pages a quarter. You are aiming for 30, permanently. What now?",
+       "choices": [
+        "Recruit a writer, on results set in advance",
+        "Ask Ana to do 30 pages, now that it is possible",
+        "Buy 14 pages a quarter from ten different people",
+        "Lower the goal to 16, so as not to spend anything"
+       ],
+       "feedback": "The need is lasting, essential, and now properly measured. You also know what the person will have to achieve: 14 more pages, tested."
+      }
+     ],
+     "explain": "Same team, same money: following one piece of work from start to finish says where to act."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Zoe or Karim?",
+   "scenario": "Final choice for a campaign manager. Criteria weighted in advance: analysis 50%, teamwork 30%, knowledge of tools 20%. Minimum required in analysis: 3 out of 5.\n\nAverage of three independent ratings:\n- Zoe: analysis 4, teamwork 4, tools 2\n- Karim: analysis 2, teamwork 5, tools 5\n\nThe sales director had lunch with Karim: \"A great guy, we get on so well. Take him.\"",
+   "steps": [
+    {
+     "prompt": "What do the criteria say?",
+     "choices": [
+      "Zoe: 3.6, and Karim is below the minimum",
+      "Karim: 3.5, thanks to two marks of 5",
+      "A tie: 3.6 against 3.5 means nothing",
+      "Karim, with 12 points in all against 10"
+     ],
+     "feedback": "2 + 1.2 + 0.4 = 3.6 against 1 + 1.5 + 1 = 3.5. The totals are close, but a 2 in analysis was ruled out from the start."
+    },
+    {
+     "prompt": "What do you do with the opinion of the sales director?",
+     "choices": [
+      "Ask what they saw that concerns the job",
+      "Follow it, since they have more experience",
+      "Add one point to Karim for the good contact",
+      "Ignore it, since a lunch is not an interview"
+     ],
+     "feedback": "\"We get on well\" often means \"he is like me\". If they have a precise fact on teamwork, it goes into the file like the others."
+    },
+    {
+     "prompt": "Zoe does not know your tools. What do you plan?",
+     "choices": [
+      "A month of learning, with one person to help",
+      "A weekend of training before she arrives",
+      "Nothing: she will manage very well, since she is good",
+      "A lower salary, until she masters them"
+     ],
+     "feedback": "Tools can be learned in a few weeks, analysis in years. That is the reason for the 20% and the 50%."
+    }
+   ],
+   "explain": "The criteria written before the meetings protect you from the charm of the last one.",
+   "variants": [
+    {
+     "scenario": "Final choice for a campaign manager. Criteria weighted in advance: analysis 50%, teamwork 30%, knowledge of tools 20%. Minimum required in analysis: 3 out of 5.\n\nAverage of three independent ratings:\n- Zoe: analysis 4, teamwork 4, tools 4\n- Karim: analysis 4, teamwork 4, tools 4\n\nIn detail, for Zoe in teamwork, the three ratings are 5, 5 and 2. The one who gave a 2 has written: \"Blames her former colleagues for three failures.\"",
+     "steps": [
+      {
+       "prompt": "What do the criteria say?",
+       "choices": [
+        "A tie at 4, with a doubt to be cleared up",
+        "Zoe, since she received the most 5s",
+        "Karim, since he never got a low mark",
+        "Nothing: the candidates must be changed"
+       ],
+       "feedback": "Same totals, but a gap of 3 points between two people who saw the same candidate. That is where the information is."
+      },
+      {
+       "prompt": "What do you do with the 2?",
+       "choices": [
+        "Discuss the fact noted, then ask Zoe about it",
+        "Remove it, since two people out of three gave a 5",
+        "Reject Zoe, so as not to take any chances",
+        "Take the average, which is what it is made for"
+       ],
+       "feedback": "Did the two others hear these answers and judge them differently, or not at all? A short additional talk costs less than a mistake in either direction."
+      },
+      {
+       "prompt": "Zoe explains, with facts, that she had warned in writing three times. The two remain equal. How do you decide?",
+       "choices": [
+        "On what the team lacks most today",
+        "On the one who asks for the lowest salary",
+        "On the first impression each of them made",
+        "On the one who can start a week earlier"
+       ],
+       "feedback": "Between two good candidates, there is no wrong choice. What does nobody on the team know how to do? Write the reason down, and give both a real answer."
+      }
+     ],
+     "explain": "Disagreements between recruiters are not noise to be averaged: they are questions to be asked."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three more days a week",
+   "scenario": "Your team of 5 has 25 days of work a week.\n\n- Planned projects: 15 days\n- Daily tasks: 8 days\n- Unexpected requests: from 1 to 6 days, 3 on average\n\nFor two months, 60% of deadlines have been missed. The CEO brings you a new project of 3 days a week.",
+   "steps": [
+    {
+     "prompt": "What is the real load?",
+     "choices": [
+      "About 104%, with the unexpected requests",
+      "92%, so there are still 2 days left",
+      "60%, looking at the planned projects",
+      "100%, since the team works every day"
+     ],
+     "feedback": "15 + 8 + 3 = 26 for 25 days. What is \"unexpected\" comes back every week: it belongs in the plan."
+    },
+    {
+     "prompt": "What do you answer the CEO?",
+     "choices": [
+      "Yes, if we stop one of these projects: which one?",
+      "Yes, the team will make an additional effort",
+      "No, the team is far too tired for this",
+      "Yes, but nobody can promise any deadline"
+     ],
+     "feedback": "With the list in front of them, the CEO can choose. A plain \"no\" closes the discussion, a plain \"yes\" adds one more missed deadline."
+    },
+    {
+     "prompt": "How do you get the deadlines back?",
+     "choices": [
+      "Plan 19 or 20 days, and leave the rest free",
+      "Plan 25 days, with a stricter follow-up",
+      "Plan 30 days, so as to be sure to finish 25",
+      "Cancel holidays until the end of the year"
+     ],
+     "feedback": "3 days for the average surprise, 2 or 3 more for bad weeks. You promise less and deliver what you promised."
+    }
+   ],
+   "explain": "A full schedule is not an efficient schedule: it is one where every surprise becomes a delay.",
+   "variants": [
+    {
+     "scenario": "Your team of 5 has 25 days of work a week.\n\n- Planned projects: 9 days\n- Daily tasks: 8 days\n- Unexpected requests: from 1 to 6 days, 3 on average\n\nFor two months, 55% of deadlines have been missed. The CEO brings you a new project of 3 days a week.",
+     "steps": [
+      {
+       "prompt": "What is the real load?",
+       "choices": [
+        "About 80%: it does not explain the delays",
+        "About 104%, so that everything is explained",
+        "68%, so the team is not working enough",
+        "100%, since the deadlines are being missed"
+       ],
+       "feedback": "9 + 8 + 3 = 20 days out of 25. With 5 days of margin, look for another cause."
+      },
+      {
+       "prompt": "You find that 7 of the 9 late projects were waiting for approval from legal. What do you do?",
+       "choices": [
+        "Agree with legal on a fixed delay and a slot",
+        "Recruit a sixth person for the marketing team",
+        "Ask the team to work faster on these projects",
+        "Do without legal for the next few projects"
+       ],
+       "feedback": "The team has finished, the file is waiting elsewhere. Two slots a week, and files complete from the start: that may be enough."
+      },
+      {
+       "prompt": "Do you accept the new project?",
+       "choices": [
+        "Yes, checking first whether it goes through legal",
+        "No, since 55% of deadlines are being missed",
+        "Yes, whatever it is, since there are still 5 days left",
+        "No, before a new person has been recruited"
+       ],
+       "feedback": "The days are there: 23 out of 25 would be tight, but bearable for a while. If the project also needs approval, it will join the queue."
+      }
+     ],
+     "explain": "Missed deadlines have two families of causes: too much work, or work that waits. Count before you treat."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Wrong one time out of three",
+   "scenario": "Hugo has been a campaign manager for four years, without any problem until now. For two months, his reports have been wrong one time out of three.\n\nYou look into it:\n- The data tool changed nine weeks ago\n- Hugo was on holiday during the training\n- Two colleagues also find errors in the new tool\n\nYour director says: \"Give him a warning.\"",
+   "steps": [
+    {
+     "prompt": "What is the most likely cause?",
+     "choices": [
+      "Hugo has not been shown the new tool",
+      "Hugo has lost his motivation at work",
+      "Hugo has never been able to do reports",
+      "Hugo wants to leave the company soon"
+     ],
+     "feedback": "The dates match, the past is good, others stumble too. Three clues point to the tool and the training."
+    },
+    {
+     "prompt": "What do you do?",
+     "choices": [
+      "An hour with a colleague, and a check list",
+      "A written warning, as the director asks",
+      "A general reminder to the team on rigor",
+      "Nothing: he will get used to it over time"
+     ],
+     "feedback": "Quick, targeted, and useful to the two others. The three wrong reports must also be corrected with those who received them."
+    },
+    {
+     "prompt": "How do you announce it to Hugo?",
+     "choices": [
+      "Two totals are off since the new tool: let us look",
+      "You have become rather careless over the past two months",
+      "The director is unhappy, so please be careful",
+      "It is nothing serious, forget what I have said"
+     ],
+     "feedback": "The fact, a cause to be checked, and help. He may know something that you do not."
+    }
+   ],
+   "explain": "Before \"he does not want to\", there is \"nobody told him\" and \"nobody showed him\".",
+   "variants": [
+    {
+     "scenario": "Hugo has been a campaign manager for eight months. For two months, his reports have been wrong one time out of three.\n\nYou look into it:\n- He has had the training, and two sessions with a colleague\n- The expected quality is written down, and he had confirmed it\n- He corrects the errors when told, then makes the same ones again\n- He admits that he does not reread, because \"someone checks anyway\"\n\nYour director says: \"Give him a warning.\"",
+     "steps": [
+      {
+       "prompt": "What is the most likely cause?",
+       "choices": [
+        "A choice not to do what was agreed",
+        "A lack of training on the new tool",
+        "An instruction that was never made clear",
+        "A lack of time to finish his reports"
+       ],
+       "feedback": "Clear instructions, means and skill are there. He says himself what remains: he counts on the others."
+      },
+      {
+       "prompt": "What do you tell him?",
+       "choices": [
+        "The effect on others, what I expect, and by when",
+        "That he is not made for this kind of job",
+        "That a third training course will do him good",
+        "That the director is demanding a sanction"
+       ],
+       "feedback": "\"Two customers decided on a wrong figure. From now on, you reread before sending. We will look at it together on the 15th.\" Firm on the work, correct with the person."
+      },
+      {
+       "prompt": "On the 15th, nothing has changed. What do you do?",
+       "choices": [
+        "Start the formal steps, with human resources",
+        "Give him one more month, without any goal",
+        "Have his reports redone by his colleagues",
+        "Remove the reports from him without a word"
+       ],
+       "feedback": "You had stated the consequence. Letting it go would tell the whole team that commitments are optional. The rules depend on the country: do not act alone."
+      }
+     ],
+     "explain": "Helping first and being firm afterwards are not opposites: it is the same process, in the right order."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Nadia is leaving",
+   "scenario": "Nadia, who manages all the advertising of Corvo, is leaving in four weeks. Nobody else knows how to do it. The accounts are in her name.\n\nAds bring in 55% of sales. Recruiting will take about three months.",
+   "steps": [
+    {
+     "prompt": "What do you do on the very first day?",
+     "choices": [
+      "Have the accounts and access moved to the company",
+      "Publish the job advertisement on every site",
+      "Ask Nadia to write down everything she knows about ads",
+      "Organize a farewell party for the whole team"
+     ],
+     "feedback": "If her address is closed before the transfer, 55% of sales may stop. The advertisement can wait until tomorrow, this cannot."
+    },
+    {
+     "prompt": "How do you use the four weeks?",
+     "choices": [
+      "A colleague runs the ads, Nadia watches and corrects",
+      "Nadia launches as many new campaigns as possible",
+      "Nadia writes a guide, and somebody will read it later",
+      "Nadia trains the whole team for one hour a day"
+     ],
+     "feedback": "One person who has practiced for three weeks is better than eight who have listened. Freeze the new projects meanwhile."
+    },
+    {
+     "prompt": "And for the three months without anyone?",
+     "choices": [
+      "An outside specialist, steered by this colleague",
+      "The colleague alone, on top of their usual work",
+      "A complete stop of the ads until the recruitment",
+      "Nadia, in the evening, from her new company"
+     ],
+     "feedback": "The budget at stake justifies it. The colleague knows the company, the specialist knows the job. Remember to lighten the colleague’s usual work."
+    }
+   ],
+   "explain": "You had known for years that everything depended on Nadia. Who is the next Nadia?",
+   "variants": [
+    {
+     "scenario": "Nadia, who manages all the advertising of Corvo, is leaving in three months. Yanis has worked with her for a year and has already replaced her for three weeks.\n\nAds bring in 20% of sales. Two other people in the team have also resigned since January.",
+     "steps": [
+      {
+       "prompt": "What worries you the most?",
+       "choices": [
+        "Three departures in a few months: why?",
+        "The ads, which could stop from one day to the next",
+        "The three months, which are far too long",
+        "The 20% of sales, which could disappear"
+       ],
+       "feedback": "The succession is almost ready. The chain of departures, however, will continue if nobody looks for the reason."
+      },
+      {
+       "prompt": "How do you find out?",
+       "choices": [
+        "Talk with those who stay, and those who are leaving",
+        "Send an anonymous form of 80 questions to everyone",
+        "Ask the managers what they think of the departures",
+        "Wait for a fourth departure to confirm the trend"
+       ],
+       "feedback": "Those who leave have little to lose, those who stay still have something to be kept. \"What would make you leave?\" is worth asking everyone."
+      },
+      {
+       "prompt": "Yanis is ready to take over. What do you check first?",
+       "choices": [
+        "What he wants, what he gives up, and his pay",
+        "That he will not ask for more money for it",
+        "That he will do both jobs for at least a year",
+        "That Nadia agrees to choose him herself"
+       ],
+       "feedback": "Giving him the job of Nadia on top of his own, at the same salary, would prepare the fourth resignation."
+      }
+     ],
+     "explain": "A departure is prepared technically. A series of departures is a message."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "It is their fault",
+   "scenario": "At Ostra (kitchenware), marketing is judged on leads, sales on contracts.\n\nThis quarter:\n- Leads: 2,200, against 1,000 last quarter\n- Contracts: 66, against 80\n\nSales: \"The leads are useless.\"\nMarketing: \"We have more than doubled our target. They do not call back.\"",
+   "steps": [
+    {
+     "prompt": "What do the figures say?",
+     "choices": [
+      "More leads, but fewer contracts in total",
+      "Marketing has succeeded, sales have failed",
+      "Sales are right: all the leads are useless",
+      "Nothing, since the two teams disagree"
+     ],
+     "feedback": "From 8% to 3% of leads become contracts, and 80 contracts fall to 66. Volume does not make up for quality, or for the lack of time to call."
+    },
+    {
+     "prompt": "What do you check before deciding?",
+     "choices": [
+      "The leads by origin, and the time before the call",
+      "Which one of the two managers spoke first",
+      "The number of leads that competitors have",
+      "Whether both of the teams get on well outside work too"
+     ],
+     "feedback": "If one new campaign brings 1,200 leads and no contract, that is an answer. If the calls come after six days instead of one, that is another. It may be both."
+    },
+    {
+     "prompt": "What do you change in the goals?",
+     "choices": [
+      "A shared one: contracts from the leads accepted",
+      "Marketing: 3,000 leads, sales: 100 contracts",
+      "Marketing judged on the number of calls made",
+      "No goal, so as to stop the argument for good"
+     ],
+     "feedback": "Write together what a good lead is and how quickly it is called. Each team keeps its own work, but both look at the same result."
+    }
+   ],
+   "explain": "When two teams reach or defend their own targets while the company goes backward, the targets are to blame.",
+   "variants": [
+    {
+     "scenario": "At Ostra (kitchenware), marketing is judged on leads, sales on contracts.\n\nThis quarter:\n- Leads: 1,000, against 1,000 last quarter\n- Contracts: 40, against 80\n\nSales: \"The leads are worse than before.\"\nMarketing: \"Nothing has changed on our side.\"",
+     "steps": [
+      {
+       "prompt": "What do the figures say?",
+       "choices": [
+        "As many leads, half as many contracts",
+        "Fewer leads, and as many contracts",
+        "Marketing has let the quality go down",
+        "Sales have stopped doing their work"
+       ],
+       "feedback": "8% then 4%. The figure confirms the fall, but not who or what caused it."
+      },
+      {
+       "prompt": "The leads come from the same campaigns and the same types of customer. 3 of the 5 salespeople left in April. What do you conclude?",
+       "choices": [
+        "The lack of salespeople is the first lead to check",
+        "The leads have become worse, as sales say",
+        "The three who left were the least good ones",
+        "Marketing should now bring in twice as many leads as before"
+       ],
+       "feedback": "Two people handle the work of five: how many leads were really called, and after how long? The answer is in the sales tool."
+      },
+      {
+       "prompt": "While the positions are being filled, what can marketing do?",
+       "choices": [
+        "Send fewer leads, sorted with the sales team",
+        "Send more leads, so as to make up for the fall",
+        "Call the customers without telling anyone",
+        "Wait, since the problem comes from sales"
+       ],
+       "feedback": "With two salespeople, 400 well-chosen leads called the same day are worth more than 1,000 called too late. The budget saved can wait or serve to keep customers."
+      }
+     ],
+     "explain": "Look for the cause before the culprit: here, nobody was doing their job badly."
+    }
+   ]
+  }
+ ]
+}

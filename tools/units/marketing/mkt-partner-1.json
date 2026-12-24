@@ -1,0 +1,1291 @@
+{
+ "unit": {
+  "id": "mkt-partner-1",
+  "subjectId": "marketing",
+  "topic": "partenariats",
+  "world": "marketing-w11",
+  "title": "Partnerships and negotiation",
+  "description": "Expert level: fallback solution, concessions, sharing value, exclusives, exit clauses, resale price rules and partner reviews"
+ },
+ "cards": [
+  {
+   "slug": "fallback-solution",
+   "level": "avance",
+   "term": "Fallback solution (BATNA)",
+   "definition": "What you will really do if there is no agreement. It gives you your strength, more than your tone or your size. Improve it before the meeting: a second supplier is worth ten arguments.",
+   "example": "Without this distributor: our own site, €60,000 of margin a year. Any offer is compared with that.",
+   "alts": [
+    "The best option you have outside the negotiation, which tells you when to refuse."
+   ]
+  },
+  {
+   "slug": "walk-away-point",
+   "level": "avance",
+   "term": "Walk-away point",
+   "definition": "The limit beyond which your fallback solution is better. Calculate it in the calm before the meeting and write it down: during the discussion, fatigue and pride move it.",
+   "example": "\"Below €42 per unit, we sell elsewhere.\" Written on Monday, held on Thursday.",
+   "alts": [
+    "The worst terms you can accept before it becomes better to leave."
+   ]
+  },
+  {
+   "slug": "zone-of-agreement",
+   "level": "avance",
+   "term": "Zone of possible agreement",
+   "definition": "The space between the limits of the two sides. If the buyer goes up to €50 and the seller down to €44, everything happens between the two. If the limits do not cross, change the content or stop.",
+   "example": "You: at least €44. Them: at most €41. No price will do; a longer contract might.",
+   "alts": [
+    "All the terms that both parties would prefer to having no deal at all."
+   ]
+  },
+  {
+   "slug": "interests-behind-positions",
+   "level": "avance",
+   "term": "Interests behind positions",
+   "definition": "A position is what they ask for, an interest is why. The same need can often be met in another way that costs you less. Ask \"what would that allow you to do?\"",
+   "example": "They demand a 60-day payment. The real need: to be paid by their own customers first.",
+   "alts": [
+    "Looking for the reason hidden behind a demand, so as to find other solutions."
+   ]
+  },
+  {
+   "slug": "objective-criterion",
+   "level": "avance",
+   "term": "Objective criterion",
+   "definition": "Settling a point with an outside reference that both sides accept: market price, index, expert, usual practice. Giving in to a criterion is easier than giving in to a person.",
+   "example": "\"The raw material index rose by 6%: let us apply 6% to that part of the cost.\"",
+   "alts": [
+    "Relying on an independent reference to decide, instead of on the will of the stronger one."
+   ]
+  },
+  {
+   "slug": "making-the-first-offer",
+   "level": "avance",
+   "term": "Making the first offer",
+   "definition": "The first figure often attracts the final result toward itself. Make it if you know the market, ambitious but explainable. If you know little, ask and listen first, and do not discuss their figure as a base.",
+   "example": "You: \"€54, for these three reasons.\" The discussion starts from 54, not from their 40.",
+   "alts": [
+    "Choosing whether to announce a figure before the other side, given what you know."
+   ]
+  },
+  {
+   "slug": "conditional-concession",
+   "level": "avance",
+   "term": "Conditional concession",
+   "definition": "Never give without asking: \"If you commit to two years, then we can go down by 4%.\" A free gift teaches the other side to ask again.",
+   "example": "\"Delivery in 48 hours? Yes, if orders are placed before noon.\"",
+   "alts": [
+    "Linking everything that you give up to something that you receive."
+   ]
+  },
+  {
+   "slug": "cost-of-a-concession",
+   "level": "avance",
+   "term": "Real cost of a concession",
+   "definition": "Convert each request into a yearly margin before answering. \"5% less\" may be a quarter of your profit, and \"a logo on the page\" nothing at all. Give what costs you little and is worth a lot to them.",
+   "example": "Sales €400,000, margin 20%: 5% less on the price takes €20,000 out of €80,000.",
+   "alts": [
+    "Measuring in euros of profit what a request from the other side would take from you."
+   ]
+  },
+  {
+   "slug": "trading-on-differences",
+   "level": "avance",
+   "term": "Trading on differences",
+   "definition": "Two parties rarely want the same things equally. Rank your points, guess or ask theirs, and exchange what matters little to you for what matters a lot.",
+   "example": "You want the reference, they want the time limit: public testimonial against delivery in 10 days.",
+   "alts": [
+    "Creating value by exchanging points to which each side attaches a different importance."
+   ]
+  },
+  {
+   "slug": "several-equivalent-offers",
+   "level": "avance",
+   "term": "Several equivalent offers",
+   "definition": "Presenting two or three offers at once that are worth the same to you. Their preferences reveal what matters to them, and you seem flexible without having given anything up.",
+   "example": "A: €50, 1 year. B: €47, 3 years. C: €53 with installation. \"Which one is closest?\"",
+   "alts": [
+    "Showing a small choice of proposals of equal value to you, in order to learn from the reaction."
+   ]
+  },
+  {
+   "slug": "contingent-clause",
+   "level": "avance",
+   "term": "Contingent clause",
+   "definition": "When you disagree about the future, write both cases into the contract instead of arguing: if sales exceed X, then this; if not, then that. Everyone bets on their own forecast.",
+   "example": "\"10% commission, and 14% on what exceeds €300,000.\"",
+   "alts": [
+    "A term whose value depends on what actually happens after the signature."
+   ]
+  },
+  {
+   "slug": "negotiating-mandate",
+   "level": "avance",
+   "term": "Negotiating mandate",
+   "definition": "What you may decide alone, and what must be approved. Also ask who decides on the other side: otherwise, you negotiate everything once with your contact, and a second time with their boss.",
+   "example": "\"If we agree today, who else has to say yes?\"",
+   "alts": [
+    "The limits within which a negotiator can commit their organization."
+   ]
+  },
+  {
+   "slug": "pressure-tactics",
+   "level": "avance",
+   "term": "Pressure tactics",
+   "definition": "False deadline, last-minute request, good and bad cop, \"take it or leave it\". Do not answer in kind: name the fact calmly, ask for the reason, return to the subject, and check your fallback solution.",
+   "example": "\"You are adding this on signing day. What does it replace?\"",
+   "alts": [
+    "Manoeuvres meant to make you give in quickly, which lose their force once spotted."
+   ]
+  },
+  {
+   "slug": "partner-complementarity",
+   "level": "avance",
+   "term": "Complementary partner",
+   "definition": "A good partner has what you lack, lacks what you have, and talks to the same people without selling the same thing. Fame alone is not enough: check what they will really do, and who will do it.",
+   "example": "A stroller brand and a car seat brand: same parents, no competition.",
+   "alts": [
+    "Choosing an ally for what each brings to the other, not for its reputation."
+   ]
+  },
+  {
+   "slug": "additional-sales-of-a-partnership",
+   "level": "avance",
+   "term": "Additional sales of a partnership",
+   "definition": "What the partnership adds, once you remove the customers who would have come anyway. Compare with similar areas or periods without the partner before thanking it for everything.",
+   "example": "1,000 sales through the partner, but 400 fewer on our site: 600 gained.",
+   "alts": [
+    "The real gain due to an ally, without the purchases simply moved from another channel."
+   ]
+  },
+  {
+   "slug": "sharing-the-value",
+   "level": "avance",
+   "term": "Sharing the value",
+   "definition": "Calculate what each side earns compared with no agreement, and what it brings in. An agreement that is too good for one side does not last: the other works less or leaves.",
+   "example": "We gain €90,000, they gain €4,000: they will put their intern on it.",
+   "alts": [
+    "Splitting the gain of an alliance so that both have a reason to continue."
+   ]
+  },
+  {
+   "slug": "price-of-exclusivity",
+   "level": "avance",
+   "term": "Price of exclusivity",
+   "definition": "What you give up by closing the other doors. It is granted for a territory, a duration and a result, and it ends if the result is not there. Never \"for free, to show our confidence\".",
+   "example": "The two other chains would have brought in €70,000: that is the price of the exclusive.",
+   "alts": [
+    "The value of the opportunities lost when you commit to a single partner."
+   ]
+  },
+  {
+   "slug": "exit-clause",
+   "level": "avance",
+   "term": "Exit clause",
+   "definition": "How to separate, written when everyone gets on well: notice, stock, customers, data, name, work in progress. It is the clause that nobody wants to discuss, and the first one read in a crisis.",
+   "example": "\"3 months of notice, stock bought back at cost, joint pages removed within 30 days.\"",
+   "alts": [
+    "The conditions for ending an agreement, fixed before it begins."
+   ]
+  },
+  {
+   "slug": "resale-price-rule",
+   "level": "avance",
+   "term": "Rule on resale prices",
+   "definition": "In the EU, a supplier can recommend a price to a reseller or set a maximum, but not impose a fixed or minimum price, not even through pressure or rewards. Have contracts checked by a lawyer.",
+   "example": "\"Recommended price: €49\": allowed. \"Below €49, we stop deliveries\": forbidden.",
+   "alts": [
+    "What European law allows a brand to say to its shops about the price charged to customers."
+   ]
+  },
+  {
+   "slug": "partner-review",
+   "level": "avance",
+   "term": "Partner review",
+   "definition": "A regular meeting on a few shared figures, with one person responsible on each side: results, commitments kept, obstacles, decision to extend, correct or stop. An alliance without it dies in silence.",
+   "example": "Every quarter: additional sales, delays, one thing to fix, one person in charge.",
+   "alts": [
+    "A periodic check with an ally on results and commitments, ending with a decision."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Without this distributor, you would earn €60,000 a year on your own. With it, you would sell 10,000 units, with a cost of €14 each. Below which purchase price do you refuse?",
+   "choices": [
+    "€20 per unit",
+    "€14 per unit",
+    "€6 per unit",
+    "€26 per unit"
+   ],
+   "explain": "60,000 / 10,000 = €6 of margin needed, + 14 = €20. At €18, you would sell a lot, and earn less than on your own.",
+   "variants": [
+    {
+     "prompt": "Without this distributor, you would earn €45,000 a year on your own. It offers €17 per unit, for 12,000 units with a cost of €13 each. Is it better than your fallback solution?",
+     "choices": [
+      "Yes, by €3,000 a year: barely better",
+      "Yes, by €48,000 a year: far better",
+      "No, it is €3,000 a year less good",
+      "No, it is €45,000 a year less good"
+     ],
+     "explain": "(17 − 13) × 12,000 = 48,000, against 45,000. For €3,000, do you accept the dependence, the work and the risk of late payment?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The seller will not go below €44. The buyer will not go above €50. They agree on €45. What do you conclude?",
+   "choices": [
+    "A deal, much better for the buyer",
+    "A deal, much better for the seller",
+    "A balanced deal, near the middle",
+    "A deal that the seller will regret"
+   ],
+   "explain": "The zone has a width of €6: the buyer keeps 5 of them, the seller 1. The seller remains better off than without a deal, but the first figure was probably not theirs.",
+   "variants": [
+    {
+     "prompt": "The seller will not go below €52. The buyer will not go above €49. The price is the only subject. What do you do?",
+     "choices": [
+      "Add other subjects, or stop there",
+      "Settle halfway, at a price of €50.50",
+      "Insist until the buyer gives in",
+      "Lower to €49, to save the deal"
+     ],
+     "explain": "No price suits both. Duration, volume, service or payment terms can move the limits. At €50.50, both would lose compared with their other solution."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A customer buys for €500,000 a year, on which you earn 16%. They ask for 4% off the price. Which share of your profit on them does this take?",
+   "choices": [
+    "25%: €20,000 out of €80,000",
+    "4%: €20,000 out of €500,000",
+    "16%: €80,000 out of €500,000",
+    "20%: €16,000 out of €80,000"
+   ],
+   "explain": "500,000 × 16% = 80,000 of profit, 500,000 × 4% = 20,000. A \"small 4%\" is a quarter of what they bring you.",
+   "variants": [
+    {
+     "prompt": "A customer buys for €300,000 a year. They ask for either 3% off the price, or free delivery, which would cost you €5,500. Which one costs you less?",
+     "choices": [
+      "Free delivery: €5,500 against €9,000",
+      "The 3%, since it is only a small rate",
+      "The two requests cost the same amount",
+      "The 3%: €5,000 against €5,500"
+     ],
+     "explain": "300,000 × 3% = €9,000. If they value the two equally, offer delivery, and ask for something in return."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Through a partner shop: 1,200 sales. Meanwhile, sales on your site fell by 450 in the areas of this shop, and stayed stable elsewhere. How many additional sales?",
+   "choices": [
+    "About 750",
+    "1,200",
+    "1,650",
+    "About 450"
+   ],
+   "explain": "1,200 − 450 = 750. The comparison with the other areas matters: without it, the fall could come from the season.",
+   "variants": [
+    {
+     "prompt": "A partner brings 800 sales with a margin of €15, and costs €4,000 a year. 500 of these customers would have bought on your site anyway, with a margin of €25. What does the partnership bring in?",
+     "choices": [
+      "A loss of €4,500 a year",
+      "A gain of €8,000 a year",
+      "A gain of €12,000 a year",
+      "A gain of €500 a year"
+     ],
+     "explain": "800 × 15 = 12,000, − 500 × 25 = 12,500 lost on the site, − 4,000 = −€4,500. The report of the partner will show a success."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Joint offer: €200,000 of additional margin. You spend €50,000 on it, the partner €70,000. If the margin is split equally, what does each one gain?",
+   "choices": [
+    "You €50,000, the partner €30,000",
+    "You €100,000, the partner €100,000",
+    "You €40,000, the partner €40,000",
+    "You €30,000, the partner €50,000"
+   ],
+   "explain": "100 − 50 = 50 and 100 − 70 = 30. \"Fifty-fifty\" on the margin is not equal on the gain, as the efforts differ.",
+   "variants": [
+    {
+     "prompt": "Joint offer: €200,000 of additional margin. You spend €50,000 on it, the partner €70,000. You want equal gains after expenses. How do you split the margin?",
+     "choices": [
+      "You €90,000, the partner €110,000",
+      "You €100,000, the partner €100,000",
+      "You €110,000, the partner €90,000",
+      "You €80,000, the partner €120,000"
+     ],
+     "explain": "200 − 120 = 80 to be shared, €40,000 each. You: 50 + 40 = 90. The partner: 70 + 40 = 110. Each one gets their expenses back first."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Chain A wants the exclusive and promises €130,000 of margin a year. Without it: €90,000 from A, plus €55,000 from B and C. What do you answer?",
+   "choices": [
+    "Not at this price: it costs me €15,000",
+    "Yes, as €130,000 is better than €90,000",
+    "Yes, as a single customer is simpler",
+    "Not at any price, as it is too risky"
+   ],
+   "explain": "90 + 55 = 145 against 130. Ask for more than €145,000, plus something for the risk of depending on a single one.",
+   "variants": [
+    {
+     "prompt": "Chain A wants the exclusive and guarantees €180,000 of margin a year. Without it: €90,000 from A, plus €55,000 from B and C. What remains to be discussed?",
+     "choices": [
+      "The duration, and what happens at the end",
+      "Nothing, since €180,000 is well above",
+      "The price again, to go up to €250,000",
+      "The color of the shelves in their shops"
+     ],
+     "explain": "€35,000 more, that is a fair price for the closed doors. But in three years, B and C will have filled the space: how do you get back in?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Commission offered to a partner: 8% on everything, or 5% up to €200,000 then 15% beyond. You forecast sales of €250,000. What does each option cost you?",
+   "choices": [
+    "€20,000, and €17,500",
+    "€20,000, and €37,500",
+    "€16,000, and €10,000",
+    "€20,000, and €12,500"
+   ],
+   "explain": "250,000 × 8% = 20,000. 200,000 × 5% + 50,000 × 15% = 17,500. The second one also gives a reason to go further.",
+   "variants": [
+    {
+     "prompt": "Commission: 8% on everything, or 5% up to €200,000 then 15% beyond. The partner says it is sure to sell €500,000. You believe in €250,000. Which one do you propose?",
+     "choices": [
+      "The second: everyone bets on their forecast",
+      "The first: it is simpler for both of them",
+      "The first: at €500,000 it costs you more",
+      "Neither, as long as you disagree on this"
+     ],
+     "explain": "If it is right, it receives €55,000 instead of €40,000. If you are, you pay €17,500 instead of €20,000. No need to agree on the future."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "One partner represents 65% of your margin, €260,000. It asks for 10% of this amount as an effort. Losing it would leave you 4 months to live. What does this say?",
+   "choices": [
+    "Your weakness is the 65%, not the 10%",
+    "Refuse firmly: it needs you just as much",
+    "Accept, and nothing more has to be done",
+    "Its request is illegal above 5% of margin"
+   ],
+   "explain": "The €26,000 are the price of the dependence. Perhaps you will accept today, but use the time gained to build other sales.",
+   "variants": [
+    {
+     "prompt": "A partner goes from 20% to 55% of your sales in two years. Everyone is delighted. What do you suggest?",
+     "choices": [
+      "A ceiling, and money to grow the others",
+      "An exclusive, to secure these 55% of sales",
+      "To stop deliveries as soon as possible",
+      "Nothing: growth is always good to take"
+     ],
+     "explain": "Each additional point weakens you in the next negotiation. Slowing it down is not necessary: make the rest grow faster."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A big negotiation takes place in three weeks. What will strengthen you the most?",
+   "choices": [
+    "A serious second option, really studied",
+    "A course on how to read body language",
+    "A longer presentation of your company",
+    "A tougher colleague to go along with you"
+   ],
+   "explain": "With another solution, you can say no without bluffing, and it shows. Everything else is only decoration.",
+   "variants": [
+    {
+     "prompt": "Your only supplier knows that you have no other. What do you say about it in the meeting?",
+     "choices": [
+      "Nothing false, and work on another option",
+      "That three others have made you an offer",
+      "That you are completely lost without them",
+      "That you are thinking of making it yourself"
+     ],
+     "explain": "An invented offer is discovered with one question, and the trust goes with it. You do not have to lie, or to display your weakness."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "After six hours, the other side goes down to €41. Your written limit was €42. The team is tired: \"It is only one euro.\" What do you do?",
+   "choices": [
+    "Stop, and check if the limit has changed",
+    "Accept, given all the time already spent",
+    "Refuse for good, and leave the room at once",
+    "Suggest €41.50, so that everyone can go home"
+   ],
+   "explain": "A limit can change for a new fact, not because of fatigue. The six hours are lost in any case.",
+   "variants": [
+    {
+     "prompt": "Your limit was €42. During the meeting, you learn that they pay upon delivery instead of at 90 days. What about the limit?",
+     "choices": [
+      "It can be recalculated, with this new fact",
+      "It is fixed, whatever may happen afterward",
+      "It goes up, since they are richer than expected",
+      "It no longer matters, since they pay quickly"
+     ],
+     "explain": "Being paid three months earlier has a value. Take a break, do the calculation, write down the new limit."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A shop demands a \"15% discount, not negotiable\". You ask why. \"Our storage costs a fortune.\" What do you explore?",
+   "choices": [
+    "Smaller and more frequent deliveries",
+    "A discount of 7.5%, halfway between the two",
+    "The name of the person who set the 15%",
+    "A larger order, to make up for the discount"
+   ],
+   "explain": "The interest is storage, the discount is only one answer. The other one may cost you less, and suit them better.",
+   "variants": [
+    {
+     "prompt": "Your partner refuses to share its sales by shop. What do you ask?",
+     "choices": [
+      "What worries you about sharing them?",
+      "Do you have something to hide from us?",
+      "Can you at least send us the grand total?",
+      "Did you know the contract requires it?"
+     ],
+     "explain": "Fear that you will sell directly, or simply no one to extract the figures? The answers would be very different: a written guarantee, or an hour of help."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A supplier asks for +12%: \"Everything is going up.\" How do you respond without a power struggle?",
+   "choices": [
+    "Which costs, by how much, on which index?",
+    "We will accept 6%, and not one point more",
+    "Our own prices are not going up this year",
+    "Then we will look at one of your competitors"
+   ],
+   "explain": "If the material makes up 40% of the cost and has risen by 10%, this explains 4%. The discussion then deals with facts.",
+   "variants": [
+    {
+     "prompt": "Each side proposes a different reference: you, the average market price; they, the price of the best brand. What do you do?",
+     "choices": [
+      "Discuss which one fits this product, and why",
+      "Keep yours, since it is the more objective one",
+      "Take the average of the two reference prices",
+      "Abandon references and go back to bargaining"
+     ],
+     "explain": "A criterion can also be a disguised position. Which one would both of you have chosen before knowing the result?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You are selling a service whose market prices you know well. The buyer seems unsure. Who gives the first figure?",
+   "choices": [
+    "You, high and with your reasons",
+    "The buyer, out of politeness",
+    "You, and as low as possible",
+    "Nobody, before the third meeting"
+   ],
+   "explain": "Your figure will be the starting point. \"High\" remains explainable: an absurd one would only make you lose credibility.",
+   "variants": [
+    {
+     "prompt": "You are selling a rare object, with no idea of its value for this buyer. They announce: \"I was thinking of €5,000.\" What do you do?",
+     "choices": [
+      "Set it aside, and ask what they will use it for",
+      "Reply €5,500, so as to remain close to them",
+      "Accept, since you had no price of your own",
+      "Say that it is insulting, and leave the room"
+     ],
+     "explain": "Answering 5,500 means accepting their base. Its use may reveal a value of 20,000, or confirm that 5,000 is a good price."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The customer asks for a faster delivery. It costs you nothing. What do you answer?",
+   "choices": [
+    "Yes, if you confirm the order this week",
+    "Yes, of course, with great pleasure",
+    "No, it is not possible, unfortunately",
+    "Yes, and we will add a discount as well"
+   ],
+   "explain": "It is worth something to them: say so, and exchange it. Given without a word, it becomes the new normal, and the next request arrives.",
+   "variants": [
+    {
+     "prompt": "You went down by 5%, then 3%, then 1%. What does the other side understand?",
+     "choices": [
+      "That you are getting close to your limit",
+      "That you will go down by another 5% soon",
+      "That your first price was a fair one",
+      "That you do not know how to calculate"
+     ],
+     "explain": "Steps that shrink announce the end. Equal steps, 3%, 3%, 3%, say on the contrary: \"ask again\"."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In the same week: a request for a public testimonial, and one for 2% off. The sales team refuses the testimonial \"on principle\" and gives the 2%. What do you think?",
+   "choices": [
+    "It gave away what was expensive, not the rest",
+    "It did well, as a testimonial costs a great deal",
+    "It should have refused both, on principle",
+    "It did well, since 2% is a very small rate"
+   ],
+   "explain": "The testimonial may cost an hour, the 2% comes back every year. Put a figure in front of each request before the meeting.",
+   "variants": [
+    {
+     "prompt": "A partner asks for payment at 90 days instead of 30. Sales to it: €60,000 a month. What do you look at?",
+     "choices": [
+      "The cash that will be missing: €120,000 more",
+      "Nothing: in the end, the amount is the same",
+      "The interest rate that the partner is paying",
+      "The discount of 2% that it could have asked for"
+     ],
+     "explain": "Two more months of sales are waiting outside. Can your bank account bear it, and what if the partner stops paying?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You rank your points: 1 duration, 2 price, 3 logo. You believe they rank: 1 logo, 2 price, 3 duration. What is the natural exchange?",
+   "choices": [
+    "Their logo against your duration",
+    "A price halfway between the two",
+    "Your duration against your price",
+    "Logo, price and duration, all by halves"
+   ],
+   "explain": "Each one gives up what matters least to them. Splitting everything in half would make two people half satisfied.",
+   "variants": [
+    {
+     "prompt": "Your contact says that \"everything is a priority\". How do you find out what really matters?",
+     "choices": [
+      "Offer two packages, and look at the choice",
+      "Believe them, and give a little of everything",
+      "Ask the same question again, but louder",
+      "Choose for them what seems the most logical"
+     ],
+     "explain": "\"A shorter time limit at this price, or a lower price in six weeks?\" Choices say more than statements."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You present three offers. The other side takes the price of A, the duration of B and the service of C. What do you say?",
+   "choices": [
+    "Each one is a whole: which is the closest?",
+    "Agreed, since all of it comes from our offers",
+    "No, and we are withdrawing all three offers",
+    "Agreed for two out of the three, your choice"
+   ],
+   "explain": "Each package was worth the same to you as a whole. But what they picked tells you what they want: build a fourth one from it.",
+   "variants": [
+    {
+     "prompt": "You prepare eight different offers \"to give them a choice\". What is the risk?",
+     "choices": [
+      "They get lost, and put off the decision",
+      "They take the best one of the eight for you",
+      "They have nothing left to negotiate after",
+      "They find you too rigid in your proposals"
+     ],
+     "explain": "Two or three are enough to learn something. Beyond that, comparing becomes work, and \"we will think about it\" the easiest answer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The partner promises 5,000 customers and wants to be paid in advance on this basis. You doubt it. What do you propose?",
+   "choices": [
+    "A small fixed amount, then so much per customer",
+    "To pay for the 5,000, as a sign of confidence",
+    "To refuse, as long as they have not proved it",
+    "To pay for 2,500, halfway between the two views"
+   ],
+   "explain": "If they believe in their figure, the variable part suits them. If they refuse it, you have learned something.",
+   "variants": [
+    {
+     "prompt": "Your contingent clause pays the partner \"per lead sent\". After a month, 4,000 leads, almost all useless. What went wrong?",
+     "choices": [
+      "The measure chosen rewarded the wrong thing",
+      "The partner is dishonest and must be sued",
+      "The amount paid per lead was far too low",
+      "Such clauses never work between companies"
+     ],
+     "explain": "People do what is counted. Pay for leads accepted according to a written definition, or for sales, and provide for a check."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "After two months of discussion, your contact says: \"Perfect, I will now present it to my director.\" What did you forget to ask?",
+   "choices": [
+    "Who decides, and what they look at",
+    "Whether the director is on holiday",
+    "Whether they wanted a further discount",
+    "How long the director has been in post"
+   ],
+   "explain": "Everything will be reopened, and you have already given what you had. Keep one point in reserve and ask to present it together.",
+   "variants": [
+    {
+     "prompt": "In the middle of a meeting, you are asked for an advantage beyond what you may decide. What do you say?",
+     "choices": [
+      "I must have this approved: answer on Thursday",
+      "Yes, and I will sort it out with my boss later",
+      "No, it is absolutely impossible at our company",
+      "I do not know, you would have to ask someone else"
+     ],
+     "explain": "Honest and dated. Promising then going back on it would cost more than a two-day wait."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On signing day: \"One last detail: we need 3% more.\" What do you do?",
+   "choices": [
+    "Say what we would have to remove in exchange",
+    "Accept, so as not to lose the signature today",
+    "Leave the room, never to come back again",
+    "Ask for 3% as well, without any explanation"
+   ],
+   "explain": "They are counting on your fear of losing it all. \"At that price, the service goes back to 5 days\": the request has a price again, and often disappears.",
+   "variants": [
+    {
+     "prompt": "\"This offer is only valid until this evening.\" How do you check if the deadline is real?",
+     "choices": [
+      "Ask what changes tomorrow, and why",
+      "Sign, since the risk would be too great",
+      "Let it pass, to see if they call again",
+      "Reply that you never give in to threats"
+     ],
+     "explain": "A real reason can be explained: a production slot, a budget that closes. If nothing changes tomorrow, take the time to decide."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A star with 2 million followers offers a partnership. You sell accounting software. What do you look at first?",
+   "choices": [
+    "Whether its audience contains your buyers",
+    "Whether it is even better known than others",
+    "Whether it already works with a competitor",
+    "Whether your team likes what it is doing"
+   ],
+   "explain": "Two million teenagers do not buy accounting software. An accountants’ association with 6,000 members would do more.",
+   "variants": [
+    {
+     "prompt": "Two companies announce \"a strategic alliance\". Six months later: a joint press release, nothing else. What was missing?",
+     "choices": [
+      "Someone in charge, and a first joint action",
+      "A second and much longer press release",
+      "A more famous company than these two were",
+      "A more ambitious name for the alliance"
+     ],
+     "explain": "Before signing: who does what on Monday, with how many days a week? If nobody can answer, it is an announcement, not a partnership."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your partner shows 3,000 buyers with its promo code. 70% were already your customers. What do you say?",
+   "choices": [
+    "The code may be rewarding existing sales",
+    "It is excellent: 3,000 people came back",
+    "These figures are false and must be redone",
+    "The code should be sent to all customers"
+   ],
+   "explain": "They would perhaps have bought without the discount. Limit the code to new customers, or compare with a group that has not received it.",
+   "variants": [
+    {
+     "prompt": "How do you prove that a partner network really adds sales?",
+     "choices": [
+      "Start in some regions, compare with others",
+      "Add up all the sales made by the network",
+      "Ask partners how many they think they add",
+      "Compare sales this year with those of last"
+     ],
+     "explain": "The regions without partners show what would have happened. The comparison with last year mixes everything: season, prices, advertising."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your agreement brings you €150,000 a year, and €6,000 to the partner. It has stopped answering your emails. Why?",
+   "choices": [
+    "It has almost nothing to gain from working on it",
+    "It is badly organized and forgets your emails",
+    "It is preparing a competing offer behind your back",
+    "It has too much success with this agreement"
+   ],
+   "explain": "You won the negotiation and lost the partner. Improve its share, or accept a sleeping agreement.",
+   "variants": [
+    {
+     "prompt": "The partner proposes \"50-50, it is fairer\". What do you check before saying yes?",
+     "choices": [
+      "What each one brings, risks and spends",
+      "Whether 50-50 is usual in other countries",
+      "Whether the partner would accept 40-60",
+      "Whether 50-50 is easy to put in the contract"
+     ],
+     "explain": "If you provide the product, the service and the guarantee, half does not reflect the efforts. Fair does not always mean equal."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A retailer: \"Give us the exclusive, and we will highlight you.\" What is missing from this sentence?",
+   "choices": [
+    "Where, how long, and what if they do not",
+    "The name of their other exclusive brands",
+    "A thank you for all the work already done",
+    "The opinion of customers on their shops"
+   ],
+   "explain": "\"Highlight\" cannot be checked. Store window for 4 weeks, 200 shops, minimum order: then the exclusive has something in front of it.",
+   "variants": [
+    {
+     "prompt": "You are launching an unknown product. A large chain wants the exclusive for 6 months. Is it a bad idea?",
+     "choices": [
+      "No, if its launch effort is worth the wait",
+      "Yes: an exclusive must always be refused",
+      "No: an unknown brand has nothing to lose",
+      "Yes, unless the exclusive lasts 5 years"
+     ],
+     "explain": "Short, with a real commitment: this may even be the best launch. What you lose must be calculated: six months of sales elsewhere, perhaps small ones."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Everything is going wonderfully. A colleague thinks it is \"negative\" to talk about the exit. What do you answer?",
+   "choices": [
+    "It is now that we can agree on it calmly",
+    "You are right, it would break the trust",
+    "Let us wait for the first real disagreement",
+    "The law provides for all of these cases"
+   ],
+   "explain": "In a crisis, each side will want what suits it. Today, neither knows which side it will be on: it is the best time to be fair.",
+   "variants": [
+    {
+     "prompt": "The agreement ends. The partner keeps the 9,000 joint customers in its tool, and your name on its site. What should have been written?",
+     "choices": [
+      "Who keeps what, and by when it is removed",
+      "That the partnership could never end",
+      "That the partner had to be an honest one",
+      "That customers would choose for themselves"
+     ],
+     "explain": "Data, name, stock, orders in progress. With personal data, the law also applies: customers must have been told who holds it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An online shop sells your €80 coffee maker for €59. Your sales director: \"Threaten to cut off deliveries.\" What do you say?",
+   "choices": [
+    "Forbidden in the EU: it is up to them",
+    "Good idea, but in writing and politely",
+    "Good idea, if the others hold the price",
+    "Allowed, as long as it is our product"
+   ],
+   "explain": "Imposing a minimum resale price is among the most serious restrictions. You can act on what is legal: your own purchase prices and promotions, product ranges, quality criteria. With a lawyer.",
+   "variants": [
+    {
+     "prompt": "Which of these sentences can you write to a reseller in the EU?",
+     "choices": [
+      "Recommended price: €80, you remain free",
+      "Minimum price: €80, for all resellers",
+      "Bonus of 5% if you keep the price at €80",
+      "Price of €80, or else no more deliveries"
+     ],
+     "explain": "A true recommendation is allowed. A bonus or a threat linked to the price turns it into an imposed price."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A partnership has been running for two years. Nobody can say if it works. What do you set up?",
+   "choices": [
+    "A quarterly review with three shared figures",
+    "A monthly dinner between the two CEOs",
+    "A 60-page annual report by each partner",
+    "A new contract, longer than the old one"
+   ],
+   "explain": "Three figures defined together, a person in charge on each side, and a decision each time: continue, correct, stop.",
+   "variants": [
+    {
+     "prompt": "In the review, the partner is late on two commitments out of five. How do you begin?",
+     "choices": [
+      "What is blocking you on these two points?",
+      "You are not respecting our contract at all",
+      "It does not matter, we are late as well",
+      "Our lawyer will be writing to you soon"
+     ],
+     "explain": "A lack of people, a change of priority, a disagreement? Note what is decided and by when. The contract stays in the drawer if the review does its job."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "An answer by Friday",
+   "scenario": "Vela (sunscreens) is negotiating with Maro, a chain of 300 pharmacies.\n\n- Volume planned: 50,000 tubes a year\n- Cost per tube, delivered: €5\n- Maro proposes: €6.40 per tube\n- Without Maro: another chain, already ready to sign, would bring in €110,000 a year\n\nMaro adds: \"We need an answer by Friday.\"",
+   "steps": [
+    {
+     "prompt": "What would the offer from Maro bring in?",
+     "choices": [
+      "€70,000 a year",
+      "€320,000 a year",
+      "€250,000 a year",
+      "€110,000 a year"
+     ],
+     "feedback": "(6.40 − 5) × 50,000 = €70,000, that is €40,000 less than your other solution."
+    },
+    {
+     "prompt": "Below which price do you refuse?",
+     "choices": [
+      "€7.20",
+      "€6.40",
+      "€5.00",
+      "€8.60"
+     ],
+     "feedback": "110,000 / 50,000 = €2.20 of margin, + 5 = €7.20. This assumes that you cannot do both, which is worth checking first."
+    },
+    {
+     "prompt": "How do you answer?",
+     "choices": [
+      "At €7.80 we can sign, and here is why",
+      "We have a better offer, so goodbye to you",
+      "Agreed on €6.40, given the urgency",
+      "We will think about it after Friday"
+     ],
+     "feedback": "A figure above your limit, with reasons: loss rate, training of pharmacists, advertising. You can afford a refusal, so stay calm and precise."
+    }
+   ],
+   "explain": "Friday puts pressure on those who have nothing else. You do.",
+   "variants": [
+    {
+     "scenario": "Vela (sunscreens) is negotiating with Maro, a chain of 300 pharmacies.\n\n- Volume planned: 50,000 tubes a year\n- Cost per tube, delivered: €5\n- Maro proposes: €6.40 per tube\n- Without Maro: your own site only, €40,000 a year, and tubes that expire in five months\n\nMaro adds: \"We need an answer by Friday.\"",
+     "steps": [
+      {
+       "prompt": "What would the offer from Maro bring in, compared with your other solution?",
+       "choices": [
+        "€30,000 more a year",
+        "€70,000 more a year",
+        "€40,000 less a year",
+        "€40,000 more a year"
+       ],
+       "feedback": "70,000 − 40,000 = €30,000. If selling through Maro does not reduce the sales of your site, it would even be more."
+      },
+      {
+       "prompt": "Your limit is €5.80. Do you accept €6.40 right away?",
+       "choices": [
+        "Ask for something first, without risking the deal",
+        "Yes, since €6.40 is above the limit of €5.80",
+        "No, demand €7.80 or put an end to the discussion",
+        "Yes, and offer free delivery to thank them"
+       ],
+       "feedback": "\"At €6.40, we sign on Friday if you pay at 30 days.\" The limit says when to leave, not what to aim for."
+      },
+      {
+       "prompt": "Maro refuses the 30 days. What do you do?",
+       "choices": [
+        "Sign, and look for a second chain right away",
+        "Refuse, since a request must not be abandoned",
+        "Lower the price to €6, in exchange for the 30 days",
+        "Threaten to go to a competitor of Maro"
+       ],
+       "feedback": "€6.40 remains well above your limit. And next year you must not come back with expiring tubes and no other choice."
+      }
+     ],
+     "explain": "The same offer, refused in one case and signed in the other: only the fallback solution changed."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three requests",
+   "scenario": "Your customer Tamis (€400,000 a year, on which you earn 15%) is renewing its contract. It asks for three things:\n\n1. 5% off the price\n2. Delivery in 24 hours instead of 48: would cost you €6,000 a year\n3. A dedicated contact: would cost you €4,000 a year\n\nIn passing, its director said: \"My shops run out of stock every weekend, it drives me crazy.\"",
+   "steps": [
+    {
+     "prompt": "What would the 5% cost you?",
+     "choices": [
+      "€20,000, a third of what Tamis brings you",
+      "€20,000, 5% of what Tamis brings you",
+      "€3,000, that is 5% of your €60,000",
+      "€60,000, all of what Tamis brings you"
+     ],
+     "feedback": "400,000 × 5% = 20,000. Your profit: 400,000 × 15% = 60,000. A third would go away."
+    },
+    {
+     "prompt": "What seems to matter the most to Tamis?",
+     "choices": [
+      "Speed, because of the empty shelves",
+      "The price, since it comes in first place",
+      "The contact, so as to feel important",
+      "The three requests, in equal parts"
+     ],
+     "feedback": "The order of a list is not that of the needs. The sentence said in passing speaks of lost sales every weekend."
+    },
+    {
+     "prompt": "What do you propose?",
+     "choices": [
+      "24 hours and a contact, for a two-year contract",
+      "The 5%, but neither the 24 hours nor the contact",
+      "Half of everything: 2.5%, 36 hours, a part-time contact",
+      "Nothing: the present contract is already generous"
+     ],
+     "feedback": "€10,000 instead of €20,000, for something that solves its problem. And two years in return, since nothing is given for free."
+    }
+   ],
+   "explain": "Listen to the complaint more than to the list.",
+   "variants": [
+    {
+     "scenario": "Your customer Tamis (€400,000 a year, on which you earn 30%) is renewing its contract. It asks for three things:\n\n1. 5% off the price\n2. Delivery in 24 hours instead of 48: would cost you €38,000 a year\n3. A dedicated contact: would cost you €4,000 a year\n\nIn passing, its director said: \"Our owners want 5% everywhere. I have to come back with a figure.\"",
+     "steps": [
+      {
+       "prompt": "What would the 24-hour delivery cost you?",
+       "choices": [
+        "€38,000: almost twice as much as the 5%",
+        "€38,000: about half as much as the 5%",
+        "Nothing, since it is only organization",
+        "€38,000: as much as the three together"
+       ],
+       "feedback": "The 5% cost €20,000 out of €120,000 of profit. Here, it is the speed that is expensive."
+      },
+      {
+       "prompt": "What does the director really need?",
+       "choices": [
+        "A figure to show to the owners",
+        "A faster delivery for the shops",
+        "A friendly contact on the phone",
+        "A reason to change supplier now"
+       ],
+       "feedback": "Their problem is inside their own company. Help them to come back with something that can be defended."
+      },
+      {
+       "prompt": "What do you propose?",
+       "choices": [
+        "Up to 5%, in steps, if yearly purchases increase",
+        "5% straight away, without asking for anything",
+        "24 hours, as it is the best service of all",
+        "A refusal, reminding them of your quality"
+       ],
+       "feedback": "For example 2% at €450,000 and 5% at €550,000. The director has their figure, and you pay for it only with additional sales."
+      }
+     ],
+     "explain": "The same three requests hid another need. The solution that worked last time would have been expensive here."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "A year of joint offer",
+   "scenario": "Pivo (bikes) and Kargo (insurance) have been selling a joint offer for a year.\n\n- 2,000 insured bikes sold\n- Margin for Pivo: €120 per offer\n- Commission for Kargo: €45 per offer\n- According to a survey, 90% of the buyers would have bought the bike without the insurance\n- Costs of Pivo for this partnership: €30,000",
+   "steps": [
+    {
+     "prompt": "How much additional margin for Pivo?",
+     "choices": [
+      "About €24,000",
+      "€240,000",
+      "About €216,000",
+      "€90,000"
+     ],
+     "feedback": "Only 10% of 2,000, that is 200 bikes, × 120 = €24,000. The survey is a statement, not proof: an order of magnitude."
+    },
+    {
+     "prompt": "What is the result after costs?",
+     "choices": [
+      "A loss of about €6,000",
+      "A gain of about €210,000",
+      "A gain of about €24,000",
+      "A loss of about €30,000"
+     ],
+     "feedback": "24,000 − 30,000 = −€6,000. The internal report, however, spoke of €240,000."
+    },
+    {
+     "prompt": "Kargo receives €90,000 for it. What do you propose?",
+     "choices": [
+      "A share of its commission for us, or an end",
+      "To double the offer, since 2,000 were sold",
+      "To stop right away, without any discussion",
+      "To lower the price of our bikes to help it"
+     ],
+     "feedback": "Pivo brings the customers, Kargo earns the money. €10 per offer would bring in €20,000 and change the result. Kargo has a lot to lose if it all stops."
+    }
+   ],
+   "explain": "A partnership can be a great success, but for the other side.",
+   "variants": [
+    {
+     "scenario": "Pivo (bikes) and Kargo (insurance) have been selling a joint offer for a year.\n\n- 2,000 insured bikes sold\n- Margin for Pivo: €120 per offer\n- Commission for Kargo: €9 per offer\n- According to a survey, 60% of the buyers would have bought the bike without the insurance\n- Costs of Pivo for this partnership: €30,000",
+     "steps": [
+      {
+       "prompt": "How much additional margin for Pivo?",
+       "choices": [
+        "About €96,000",
+        "€240,000",
+        "About €144,000",
+        "€18,000"
+       ],
+       "feedback": "40% of 2,000 = 800 bikes, × 120 = €96,000. After €30,000 of costs, about €66,000 remain."
+      },
+      {
+       "prompt": "Kargo receives €18,000 and is slow to handle claims. What link do you see?",
+       "choices": [
+        "It earns too little to put people on it",
+        "None: slowness is common in insurance",
+        "It wants to break the contract with Pivo",
+        "Its employees have no skills in bikes"
+       ],
+       "feedback": "To be checked with it. But at €9 per offer, a single long file eats up the gain from dozens of others."
+      },
+      {
+       "prompt": "What do you propose?",
+       "choices": [
+        "A higher commission, tied to a claims deadline",
+        "To keep everything, since Pivo is earning well",
+        "To replace Kargo with an insurer at €8 per offer",
+        "A letter reminding Kargo of its obligations"
+       ],
+       "feedback": "€6 more per offer would cost €12,000 out of the €66,000. In exchange: an answer within 5 days, checked each quarter. Unhappy customers will blame the bike brand."
+      }
+     ],
+     "explain": "Count what each side earns: the imbalance predicts who will stop making an effort."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The chance of a lifetime",
+   "scenario": "Noma (vegan cosmetics, €2 million of sales) receives an offer from the chain Belline (400 shops):\n\n- Exclusive for 6 years, own site included\n- Commitment: \"to do its best to develop the brand\"\n- Today, sales by channel: Belline €500,000, other shops €700,000, own site €800,000\n\nThe sales director: \"It is the chance of a lifetime.\"",
+   "steps": [
+    {
+     "prompt": "How much do you put at stake?",
+     "choices": [
+      "€1.5 million of sales, against a promise",
+      "€500,000 of sales, those of Belline",
+      "Nothing, as Belline has 400 shops",
+      "€2 million, all of the present sales"
+     ],
+     "feedback": "700,000 + 800,000 = 1.5 million to be closed on the first day. In front: \"its best\", which cannot be measured."
+    },
+    {
+     "prompt": "What is the most dangerous point?",
+     "choices": [
+      "A single customer, for 6 years, who knows it",
+      "The number of shops, which is far too high",
+      "The word \"vegan\", which could go out of style",
+      "The delay before the first big order arrives"
+     ],
+     "feedback": "With 100% of your sales, Belline will set the prices from the second year. You will no longer have another solution."
+    },
+    {
+     "prompt": "What counter-offer do you make?",
+     "choices": [
+      "One line, 12 months, with a minimum purchase",
+      "6 years, but with a slightly higher price",
+      "The whole brand, but for 3 years instead of 6",
+      "None: exclusives are always to be avoided"
+     ],
+     "feedback": "A range created for Belline, a short duration, guaranteed purchases, and the rest remains free. You find out what they are really worth as a partner."
+    }
+   ],
+   "explain": "The bigger the partner, the more precise its commitments must be.",
+   "variants": [
+    {
+     "scenario": "Noma (vegan cosmetics, €2 million of sales) receives an offer from the chain Belline (400 shops):\n\n- Exclusive for 9 months, on a new range only\n- Commitment: €600,000 of guaranteed purchases, window display in 400 shops\n- Today, sales by channel: Belline €500,000, other shops €700,000, own site €800,000\n\nThe sales director: \"It is the chance of a lifetime.\"",
+     "steps": [
+      {
+       "prompt": "How much do you put at stake?",
+       "choices": [
+        "What the range would earn elsewhere in 9 months",
+        "€1.5 million of sales, as with any exclusive",
+        "€2 million of sales, that is, the whole brand",
+        "Nothing at all, since the range is a new one"
+       ],
+       "feedback": "The other channels keep the rest of the brand. The cost is limited, but it is not zero: estimate it."
+      },
+      {
+       "prompt": "Other shops might bring in €350,000 on this range in 9 months. What do you think of the offer?",
+       "choices": [
+        "It pays for the exclusive, and the display as well",
+        "It is not enough, compared with €1.5 million",
+        "It is a trap, as it seems far too generous",
+        "It does not matter: exclusives do not count"
+       ],
+       "feedback": "€600,000 guaranteed against €350,000 hoped for. Compare the margins too: at what price does Belline buy?"
+      },
+      {
+       "prompt": "What do you settle before signing?",
+       "choices": [
+        "Returns of unsold goods, and what follows month 9",
+        "The number of employees in each of the 400 shops",
+        "An automatic renewal of the exclusive every year",
+        "The recommended color for all of the shop windows"
+       ],
+       "feedback": "If Belline can send everything back, the €600,000 are not guaranteed. And the other shops will want a date: announce it to them."
+      }
+     ],
+     "explain": "An exclusive is judged by three questions: on what, for how long, in exchange for what?"
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Everything is going up",
+   "scenario": "Your supplier Orme announces +10% on packaging, which costs you €300,000 a year.\n\nPart of the paper in the cost of Orme: 50%\nPaper index over 12 months: +8%\nOther suppliers: two others are at the current price of Orme, tested and approved\n\nOrme: \"We have no choice, everything is going up.\"",
+   "steps": [
+    {
+     "prompt": "What does the paper justify?",
+     "choices": [
+      "About +4%",
+      "About +8%",
+      "About +10%",
+      "About +16%"
+     ],
+     "feedback": "50% of the cost × 8% = 4%, if its margin remains the same in euros. Energy and wages may add something: ask for the figures."
+    },
+    {
+     "prompt": "What do you answer?",
+     "choices": [
+      "Show me the rest: the paper only explains 4%",
+      "Agreed for 7%, right in the middle of the two",
+      "We are leaving you tomorrow for someone else",
+      "Agreed for 10%, as everything is going up"
+     ],
+     "feedback": "The middle between 4 and 10 would reward the exaggeration. A criterion first, a figure next."
+    },
+    {
+     "prompt": "Orme proposes +4% now, with nothing in exchange. What do you do?",
+     "choices": [
+      "Accept, with a price that also follows the index down",
+      "Accept, and thank them for making such a big effort",
+      "Refuse, and switch everything to another one tomorrow",
+      "Accept, then pay the invoices two months late"
+     ],
+     "feedback": "The increase is justified. Written both ways, the formula avoids having the same discussion each year. Switching has its costs too: tests, delays, errors."
+    }
+   ],
+   "explain": "With a criterion and another supplier, you do not need to raise your voice.",
+   "variants": [
+    {
+     "scenario": "Your supplier Orme announces +10% on packaging, which costs you €300,000 a year.\n\nPart of the paper in the cost of Orme: 60%\nPaper index over 12 months: +15%\nOther suppliers: none before eight months, given the tests required\n\nOrme: \"We have no choice, everything is going up.\"",
+     "steps": [
+      {
+       "prompt": "What does the paper justify?",
+       "choices": [
+        "About +9%",
+        "About +15%",
+        "About +4%",
+        "About +6%"
+       ],
+       "feedback": "60% × 15% = 9%. The request of 10% is close to what the facts say."
+      },
+      {
+       "prompt": "What do you answer?",
+       "choices": [
+        "Agreed on the principle: what do we get for it?",
+        "Never: a budget is a budget, whatever happens",
+        "We have three other suppliers ready to start",
+        "Agreed, and we ask for nothing, out of loyalty"
+       ],
+       "feedback": "Bluffing with three imaginary suppliers would be risky: Orme knows the market. But an accepted increase can be exchanged: a price held for 12 months, priority on deliveries."
+      },
+      {
+       "prompt": "What do you start the same day?",
+       "choices": [
+        "The tests with a second supplier",
+        "A search for new customers for Orme",
+        "A file against Orme for the courts",
+        "Nothing, as the subject is now closed"
+       ],
+       "feedback": "In eight months, the discussion will be different. The €30,000 are partly the price of having had only one supplier."
+      }
+     ],
+     "explain": "Check the request before fighting it: sometimes it is fair, and the problem lies elsewhere."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The table at €410",
+   "scenario": "Riva (outdoor furniture) has a contract with the reseller Domo.\n\nThe contract:\n- recommended retail price of €500\n- Domo buys the table at €300, whatever the volume\n- Notice: 3 months, without a reason\n\nThis spring, Domo sells the €500 table at €410. Three other resellers complain. The sales director asks you for \"a firm email: €500, or no more deliveries\".",
+   "steps": [
+    {
+     "prompt": "What do you think of the email?",
+     "choices": [
+      "Forbidden: it imposes a minimum resale price",
+      "Allowed, as the contract speaks of €500",
+      "Allowed, as the other resellers are asking",
+      "Forbidden, unless it is said over the phone"
+     ],
+     "feedback": "€500 is a recommendation. With a threat, it becomes an imposed price, in writing or not. In the EU, this is among the most serious restrictions."
+    },
+    {
+     "prompt": "How much does Domo earn per table, before its own costs and taxes?",
+     "choices": [
+      "€110 instead of €200",
+      "€90 instead of €200",
+      "€110 instead of €300",
+      "€410 instead of €500"
+     ],
+     "feedback": "410 − 300 = 110, 500 − 300 = 200, setting VAT aside. It has chosen to earn less per table, perhaps to clear stock or attract customers."
+    },
+    {
+     "prompt": "What can you do?",
+     "choices": [
+      "Ask what is happening, and review our own terms",
+      "Ask the other three to agree on a common price",
+      "Pay Domo a bonus for each table sold at €500",
+      "Buy up all of the tables from Domo in secret"
+     ],
+     "feedback": "Too much stock because of a volume discount that you granted? Changing your own terms, for everyone, is your right. A bonus tied to the price, or a common price among resellers, is not allowed."
+    }
+   ],
+   "explain": "You are the master of your price to the reseller. The reseller is the master of its own.",
+   "variants": [
+    {
+     "scenario": "Riva (outdoor furniture) has a contract with the reseller Domo.\n\nThe contract:\n- selective network: showroom, trained advisers, assembly service\n- these criteria are the same for all resellers\n- Notice: 3 months, or 30 days if the criteria are not respected\n\nThis spring, Domo sells the €500 table at €410. Three other resellers complain. The sales director asks you for \"a reason to put an end to it\".\n\nYou visit Domo: no showroom, no advisers, tables sold in boxes.",
+     "steps": [
+      {
+       "prompt": "What is the real problem?",
+       "choices": [
+        "The service promised is not being provided",
+        "The price of €410, far below that of the others",
+        "The complaints, which prove that Domo is wrong",
+        "The boxes, which are of a very poor quality"
+       ],
+       "feedback": "The price is its own business, the criteria are part of the contract. The two subjects must not be mixed."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Note the gaps in writing, with a date to fix them",
+        "End the contract today, and speak about the price",
+        "Accept the situation if Domo goes back up to €500",
+        "Ask the other resellers to stop their service too"
+       ],
+       "feedback": "Accepting the gaps in exchange for €500 would prove that the criteria were a pretext for imposing the price. Have the letter reviewed by a lawyer."
+      },
+      {
+       "prompt": "After 30 days, nothing has changed. What do you check before ending it?",
+       "choices": [
+        "That the same criteria are applied to the others",
+        "That Domo has gone back to a price of €500",
+        "That Domo has sold all of its stock of tables",
+        "That the other three agree with this decision"
+       ],
+       "feedback": "If another reseller has no showroom either and has not been told anything, your reason falls. The exit clause then says what becomes of the stock and the orders."
+      }
+     ],
+     "explain": "A quality criterion protects the brand, provided that it is true, written and the same for all."
+    }
+   ]
+  }
+ ]
+}

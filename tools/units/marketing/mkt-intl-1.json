@@ -1,0 +1,1314 @@
+{
+ "unit": {
+  "id": "mkt-intl-1",
+  "subjectId": "marketing",
+  "topic": "international",
+  "world": "marketing-w11",
+  "title": "Growing in other countries",
+  "description": "Expert level: which country, what to adapt, delivered cost, prices and currencies, EU rules, local teams and when to stop"
+ },
+ "cards": [
+  {
+   "slug": "country-distance",
+   "level": "avance",
+   "term": "Distance between countries",
+   "definition": "Beyond kilometers: differences in culture, in rules, in geography and in wealth. Which one matters depends on the product: rules for medicine, taste for food, transport for furniture.",
+   "example": "For a French cheese maker, nearby Germany may be further away than Belgium: other tastes, other shelves.",
+   "alts": [
+    "Judging how foreign a market is by its habits, laws, location and income, not only by its size."
+   ]
+  },
+  {
+   "slug": "reachable-market",
+   "level": "avance",
+   "term": "Reachable market abroad",
+   "definition": "From the population, keep those who have the need, the means, access to your channels, and no rule that prevents them from buying. The rest is only a large number.",
+   "example": "80 million people, but 1.2 million owners of the right machine, half of them buying online.",
+   "alts": [
+    "Reducing a country’s population to the people who can truly become customers."
+   ]
+  },
+  {
+   "slug": "spontaneous-foreign-demand",
+   "level": "avance",
+   "term": "Spontaneous demand from abroad",
+   "definition": "Visits, orders, messages and searches that already come from a country without any effort on your part. A useful clue, to be compared with its size and with what these people do next.",
+   "example": "4% of visits come from Austria, and they buy as often as the locals despite the postage.",
+   "alts": [
+    "Signs of interest that a foreign market gives before you have done anything there."
+   ]
+  },
+  {
+   "slug": "local-alternative",
+   "level": "avance",
+   "term": "Local alternative",
+   "definition": "What people already use there to solve the same problem, brand or habit. A leader at home arrives as a stranger, facing solutions that you may not even know.",
+   "example": "Your lunch box app meets a country where most employees eat for free at the canteen.",
+   "alts": [
+    "The solution already in place in the target country, which the newcomer must beat."
+   ]
+  },
+  {
+   "slug": "entry-mode",
+   "level": "avance",
+   "term": "Mode of entry",
+   "definition": "Selling from home, using a marketplace, finding a distributor, opening your own office. The further you go, the more control you gain, and the more it costs to leave.",
+   "example": "Start by delivering from home, then open an office once 500 orders a month are stable.",
+   "alts": [
+    "The way of setting foot in a country, from simple export to a local company."
+   ]
+  },
+  {
+   "slug": "landed-cost",
+   "level": "avance",
+   "term": "Delivered cost",
+   "definition": "What a sale costs once it is in the customer’s hands: product, transport, possible customs duties, payment, returns, service. A good margin at home can vanish on the way.",
+   "example": "Margin of €22 at home. Transport +€9, returns +€6, payment +€1: €6 left.",
+   "alts": [
+    "All the expenses up to the customer abroad, which decide whether the sale is worth it."
+   ]
+  },
+  {
+   "slug": "country-contribution",
+   "level": "avance",
+   "term": "Contribution of a country",
+   "definition": "Margin from the country’s sales, minus everything that exists only for it: advertising, people, translation, stock, rules. It shows whether the country helps to pay for the head office.",
+   "example": "Margin €300,000, local costs €340,000: the country costs €40,000, despite its growth.",
+   "alts": [
+    "What a foreign market really leaves once its own expenses are paid."
+   ]
+  },
+  {
+   "slug": "price-gap-between-countries",
+   "level": "avance",
+   "term": "Price gap between countries",
+   "definition": "Different prices are possible, but a gap larger than the cost of moving the goods encourages people to buy where it is cheap and resell elsewhere. The gap needs a reason and a limit.",
+   "example": "€100 here, €70 there, €8 of transport: resellers will take care of the rest.",
+   "alts": [
+    "The difference in price from one country to another, and the parallel trade that it can create."
+   ]
+  },
+  {
+   "slug": "currency-exposure",
+   "level": "avance",
+   "term": "Currency exposure",
+   "definition": "Selling in one currency and paying in another makes your margin move without you. Know how much, decide who bears it, and set the level at which you change the price.",
+   "example": "Sale of 100 crowns, cost of €7. If the crown goes from €0.10 to €0.09, the margin falls from €3 to €2.",
+   "alts": [
+    "The risk that an exchange rate reduces what is left from foreign sales."
+   ]
+  },
+  {
+   "slug": "core-and-adapted-layers",
+   "level": "avance",
+   "term": "Fixed core, adapted layers",
+   "definition": "Decide what is the same everywhere (name, promise, quality), what is adapted (examples, sizes, payment) and what is decided on site (calendar, partners). Adapt what changes the purchase.",
+   "example": "Same mattress everywhere, but local sizes: a German bed is not an Italian bed.",
+   "alts": [
+    "Sorting what stays identical in all countries and what must change for people to buy."
+   ]
+  },
+  {
+   "slug": "transcreation",
+   "level": "avance",
+   "term": "Transcreation",
+   "definition": "Rewriting a message so that it has the same effect in another language, even if the words change. For a slogan or an advertisement; a notice or a contract needs an accurate translation.",
+   "example": "The pun of the slogan disappears, the local writer finds another idea with the same smile.",
+   "alts": [
+    "Recreating an advertising text for another culture instead of translating it word for word."
+   ]
+  },
+  {
+   "slug": "proof-does-not-travel",
+   "level": "avance",
+   "term": "Proof that does not travel",
+   "definition": "Reputation, reviews and customer names lose value at the border. Start again with local evidence: known customers, reviews in the language, a trusted label, a clear return address.",
+   "example": "\"No. 1 in Portugal\" leaves a Danish buyer cold. \"Used by 3 Copenhagen clinics\" does not.",
+   "alts": [
+    "The need to rebuild trust in each new country with evidence known there."
+   ]
+  },
+  {
+   "slug": "local-buying-habits",
+   "level": "avance",
+   "term": "Local buying habits",
+   "definition": "How people pay, are delivered, compare and return things. A missing payment method or an unusual delivery costs more sales than an imperfect text.",
+   "example": "Many Dutch buyers pay straight from their bank account. With cards only, some leave at the last step.",
+   "alts": [
+    "The usual ways of paying, receiving and returning in a country, to respect in order to sell."
+   ]
+  },
+  {
+   "slug": "geo-blocking-rule",
+   "level": "avance",
+   "term": "EU rule on geo-blocking",
+   "definition": "In the EU, a shop may not block a visitor or redirect them without consent because of their country. It does not have to deliver everywhere, and prices may differ between its country sites.",
+   "example": "A Belgian may buy on your German site on the same terms, and have it delivered to an address in Germany.",
+   "alts": [
+    "What European law forbids when an online seller treats customers according to their country."
+   ]
+  },
+  {
+   "slug": "eu-vat-threshold",
+   "level": "avance",
+   "term": "EU VAT threshold",
+   "definition": "For a company in one EU country that ships from there to consumers in others: above €10,000 a year in all, the customer’s VAT applies. One return can cover every country. Rules change: check.",
+   "example": "€7,000 to Belgium and €5,000 to Spain: €12,000 in all, so the threshold is passed.",
+   "alts": [
+    "The yearly amount of cross-border sales to individuals after which the buyer’s rate is due."
+   ]
+  },
+  {
+   "slug": "one-country-first",
+   "level": "avance",
+   "term": "One country first",
+   "definition": "Concentrating people and money on one market until you know how to win there. Five half-launches give five weak results and no lesson that can be reused.",
+   "example": "€300,000 in one country: known. The same in six: invisible six times.",
+   "alts": [
+    "Opening markets one after the other, so as to reach a sufficient effort in each."
+   ]
+  },
+  {
+   "slug": "learning-market",
+   "level": "avance",
+   "term": "Learning market",
+   "definition": "A first country chosen for what it teaches at low cost: small, close to the next target, quick to give an answer. It is not necessarily the one that will bring in the most.",
+   "example": "Austria before Germany: same language, less money at stake, close habits, though not identical.",
+   "alts": [
+    "A test country picked to prepare for a larger one, more than for its own sales."
+   ]
+  },
+  {
+   "slug": "exit-cost-known-early",
+   "level": "avance",
+   "term": "Exit cost known early",
+   "definition": "Before signing, calculate what leaving would cost: rent, contracts, employees, stock, guarantees to customers. The commitment is the entry cost plus this one.",
+   "example": "A 9-year lease turns a six-month test into a nine-year bet.",
+   "alts": [
+    "Working out what withdrawing from a country would cost before you settle there."
+   ]
+  },
+  {
+   "slug": "head-office-local-split",
+   "level": "avance",
+   "term": "Head office and local team",
+   "definition": "Writing down who decides what: the head office guards the promise and the tools, the country chooses partners, calendar and examples. Without it, everything goes back up, or everyone drifts.",
+   "example": "The country decides on the photo and the date. It does not touch the logo or the guarantee.",
+   "alts": [
+    "Sharing decisions between the center and the countries, in writing."
+   ]
+  },
+  {
+   "slug": "same-age-comparison",
+   "level": "avance",
+   "term": "Comparison at the same age",
+   "definition": "Judging a young country against older ones as they were at the same stage: month 6 against month 6. Compared with today’s results, every new market looks like a failure.",
+   "example": "Spain, month 8: 900 customers. Italy had 600 at month 8, and has 9,000 today.",
+   "alts": [
+    "Measuring a new market against others at the same number of months after launch."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Margin at home: €30 per order. Abroad: transport +€12, payment +€2. And 25% of orders are returned, each costing €20. What is left per order, on average?",
+   "choices": [
+    "€11",
+    "€16",
+    "€6",
+    "€13.50"
+   ],
+   "explain": "30 − 12 − 2 − (25% × 20 = 5) = €11. Before any advertising. To simplify, a returned order is assumed to keep its margin; in reality, it loses it as well.",
+   "variants": [
+    {
+     "prompt": "Margin at home: €18 per order. Abroad: transport +€9, payment +€1. And 30% of orders are returned, each costing €25. What is left per order, on average?",
+     "choices": [
+      "€0.50",
+      "€8",
+      "€7.50",
+      "€10.50"
+     ],
+     "explain": "18 − 9 − 1 − (30% × 25 = 7.50) = €0.50, before advertising. Each sale brings in almost nothing: raise the minimum order, or do not go."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Country A: 60 million people. 20% have the need, 30% of them have the budget, 25% of these buy through your channel. How many reachable customers?",
+   "choices": [
+    "900,000",
+    "3.6 million",
+    "12 million",
+    "15 million"
+   ],
+   "explain": "60 × 20% × 30% × 25% = 0.9 million. The large number of the start has been divided by 67.",
+   "variants": [
+    {
+     "prompt": "Country A: 60 million people, 900,000 of them reachable. Country B: 10 million people, 60% with the need, 70% of them with the budget, 50% of these through your channel. Which has more reachable customers?",
+     "choices": [
+      "B, with 2.1 million",
+      "A, with 60 million",
+      "B, with 4.2 million",
+      "A, with 900,000"
+     ],
+     "explain": "10 × 60% × 70% × 50% = 2.1 million. The smaller country offers more than twice as many customers. The percentages are estimates: check the weakest one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Sales in Poland: €800,000, margin rate 40%. Expenses for Poland only: ads €190,000, one employee €60,000, translation and rules €30,000. What is its contribution?",
+   "choices": [
+    "€40,000",
+    "€320,000",
+    "€130,000",
+    "€520,000"
+   ],
+   "explain": "800,000 × 40% = 320,000, − 280,000 = €40,000. Small but positive: it helps to pay for the head office. It should grow with the next sales.",
+   "variants": [
+    {
+     "prompt": "Sales in Sweden: €600,000, margin rate 35%. Expenses for Sweden only: ads €180,000, one employee €70,000, stock €20,000. What is its contribution?",
+     "choices": [
+      "−€60,000",
+      "€210,000",
+      "€330,000",
+      "−€40,000"
+     ],
+     "explain": "600,000 × 35% = 210,000, − 270,000 = −€60,000. Before closing: which of these costs would remain stable if sales doubled?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A lamp is sold for €120 in France and €85 in Portugal. Bringing one back costs a reseller €10, and they want to earn at least €15. What is likely to happen?",
+   "choices": [
+    "Resellers will buy in Portugal: €10 to spare",
+    "Nothing, since €35 is not enough for them",
+    "Nothing, since reselling is always forbidden",
+    "The French will all go shopping in Portugal"
+   ],
+   "explain": "120 − 85 = 35, − 10 − 15 = €10. They could even sell below your French price. Reduce the gap, or make the products truly different.",
+   "variants": [
+    {
+     "prompt": "A lamp is sold for €120 in France and €105 in Portugal. Bringing one back costs a reseller €10, and they want to earn at least €15. What is likely to happen?",
+     "choices": [
+      "Little: the gap does not pay for the trouble",
+      "Resellers will buy everything in Portugal",
+      "Portugal will complain about the French price",
+      "The two prices will have to become identical"
+     ],
+     "explain": "120 − 105 = 15, less than the 25 that they need. A gap can exist as long as it stays under the cost of getting around it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You sell for 1,000 crowns and your cost is €70. The crown falls from €0.100 to €0.085. What happens to your margin?",
+   "choices": [
+    "It falls by half, from €30 to €15",
+    "It falls by 15%, like the crown",
+    "It stays at €30, since the price is the same",
+    "It rises, since exports are becoming cheaper"
+   ],
+   "explain": "1,000 × 0.100 − 70 = 30, then 1,000 × 0.085 − 70 = 15. A fall of 15% in the currency costs half of the margin, because the cost has not moved.",
+   "variants": [
+    {
+     "prompt": "You sell for 200 pounds and your cost is €150. The pound goes from €1.10 to €1.20. What happens to your margin, and what should you remember?",
+     "choices": [
+      "From €70 to €90, but the opposite can happen",
+      "From €70 to €90, a gain that is here to stay",
+      "It stays at €70, since the price has not moved",
+      "From €70 to €50, since the pound is dearer"
+     ],
+     "explain": "200 × 1.10 − 150 = 70, 200 × 1.20 − 150 = 90. Nobody has worked better. Do not commit new expenses on a favorable exchange rate."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A French company ships from France to individuals: €4,000 to Belgium, €3,500 to Italy, €4,500 to Spain this year. It does not exceed €10,000 in any country. Which VAT applies to the next sales?",
+   "choices": [
+    "That of the customer’s country: €12,000 in all",
+    "French VAT, as no country exceeds €10,000",
+    "French VAT, since the goods leave from France",
+    "None, as these are sales between two countries"
+   ],
+   "explain": "The €10,000 threshold covers all the other EU countries together: 4,000 + 3,500 + 4,500 = 12,000. A single return, the One Stop Shop, avoids registering everywhere.",
+   "variants": [
+    {
+     "prompt": "A French company ships from France: €6,000 to individuals in Belgium and €30,000 to companies in Germany. For the €10,000 threshold on sales to individuals, how much counts?",
+     "choices": [
+      "€6,000",
+      "€36,000",
+      "€30,000",
+      "€0"
+     ],
+     "explain": "This threshold concerns consumers. Sales to companies follow other rules, with their own obligations. Have it confirmed by an accountant: this is a frequent mistake."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Spain, 6 months after launch: 700 customers. Italy has 8,000 today, but had 500 after 6 months. What do you say to the committee?",
+   "choices": [
+    "Spain is ahead of Italy at the same age",
+    "Spain is failing: 700 against 8,000",
+    "Spain and Italy cannot be compared at all",
+    "Spain will have 8,000 customers in a year"
+   ],
+   "explain": "700 against 500: 40% more. Also check that the advertising budget was similar, otherwise you are comparing expenses.",
+   "variants": [
+    {
+     "prompt": "Norway, 12 months after launch: 1,500 customers, with €300,000 of advertising. Denmark had 1,200 at 12 months, with €120,000. How is Norway doing?",
+     "choices": [
+      "Twice as expensive per customer: be careful",
+      "Better than Denmark, with 25% more customers",
+      "Exactly like Denmark, at the same age",
+      "Worse, since Norway is a bigger country"
+     ],
+     "explain": "300,000 / 1,500 = €200, 120,000 / 1,200 = €100. At the same age, the number of customers is not enough: look at what they cost."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Testing a country costs €80,000. If it fails, leaving costs €30,000 without a shop, or €190,000 with a lease. How much do you really put at stake with the lease?",
+   "choices": [
+    "€270,000",
+    "€80,000",
+    "€190,000",
+    "€110,000"
+   ],
+   "explain": "80,000 + 190,000. The same test without a shop puts €110,000 at stake. Does the shop teach you something worth €160,000?",
+   "variants": [
+    {
+     "prompt": "Country A: entry €50,000, exit €250,000. Country B: entry €120,000, exit €20,000. Both have one chance in two of failing. Which one is the more cautious test?",
+     "choices": [
+      "B: €140,000 lost at most, against €300,000",
+      "A: €50,000 only, against €120,000",
+      "Both, since the chances are the same",
+      "A, since the entry is the only cost that is certain"
+     ],
+     "explain": "In case of failure: 120 + 20 = 140, against 50 + 250 = 300. The cheap entry hid an expensive door."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "€240,000 for new countries. Below €80,000 a year, your past launches left no trace. How many countries do you open this year?",
+   "choices": [
+    "Three at most, and rather one or two",
+    "Six, with €40,000 in each of them",
+    "Eight, so as to spread the risk better",
+    "Twelve, with €20,000 in each of them"
+   ],
+   "explain": "240 / 80 = 3, without any reserve for surprises. Spreading over six does not spread the risk: it ensures six failures.",
+   "variants": [
+    {
+     "prompt": "€240,000 for new countries. Your threshold, €80,000, was observed in Belgium. You are now considering Germany. What do you do with this figure?",
+     "choices": [
+      "Adjust it to the size and prices of the market",
+      "Apply it as it stands: a threshold is a threshold",
+      "Divide it by two, since Germany is further on",
+      "Ignore it, since the past never says anything"
+     ],
+     "explain": "Germany has over seven times more inhabitants, and other advertising prices. The same money will probably weigh less. Aim at one region or one type of customer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A manager wants to open Brazil \"because there are 200 million people\". What do you ask?",
+   "choices": [
+    "What separates us from these customers?",
+    "Are there really 200 million of them?",
+    "Who in the team speaks Portuguese?",
+    "Would Mexico not be even larger?"
+   ],
+   "explain": "Customs, transport, payment habits, income, competitors: size says nothing about the obstacles. A small nearby country may bring in more.",
+   "variants": [
+    {
+     "prompt": "You sell online accounting courses. Which distance weighs the most when you look at a country?",
+     "choices": [
+      "The rules: accounting changes with the law",
+      "The number of kilometers between them and your office",
+      "The climate, which changes working hours",
+      "The average age of the whole population"
+     ],
+     "explain": "Transport does not matter for an online course, while the content depends on national law. The right distance depends on what you sell."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A study announces: \"The German market for pet food is worth billions.\" What is it worth for your insect-based cat food?",
+   "choices": [
+    "Little, until we know who would buy it",
+    "A few percent of these billions, at least",
+    "Exactly as much as for our competitors",
+    "Nothing, as Germans prefer dogs to cats"
+   ],
+   "explain": "\"1% of a huge market\" is not a calculation. Start with cat owners open to this product, and the shops that would accept it.",
+   "variants": [
+    {
+     "prompt": "Your estimate multiplies five percentages to get the number of reachable customers. Four are measured, one is a guess. What do you do?",
+     "choices": [
+      "Give a low and a high case with the guess",
+      "Replace the guess with an average of the four",
+      "Remove the guess, so as to keep it simple",
+      "Give the result to the nearest customer"
+     ],
+     "explain": "If the guess goes from 10% to 40%, the result is multiplied by four. It is the one to be tested first, with a small local survey or a trial."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "5% of your orders come from Switzerland, without any advertising there. What do you look at next?",
+   "choices": [
+    "Who they are, what they pay and if they return",
+    "The average salary in each Swiss canton",
+    "The number of inhabitants of the country, by canton",
+    "The advertising of the Swiss competitors"
+   ],
+   "explain": "French people living there, tourists, or true local customers? In the first case, the demand will quickly run out.",
+   "variants": [
+    {
+     "prompt": "Your site has many visitors from India, but no order. Is it a promising market?",
+     "choices": [
+      "Not on that basis: find out why they come",
+      "Yes: visits always come before the orders",
+      "Yes: with 1% of buyers it would be huge",
+      "No: a country without orders never buys"
+     ],
+     "explain": "Perhaps a free guide read all over the world. Interest without the intention or the means to buy is not demand."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your scooter rental service is a success in Lyon. In Amsterdam, what will you be up against?",
+   "choices": [
+    "The bicycle that everyone already owns",
+    "The other scooter rental companies only",
+    "The lack of interest in ecology there",
+    "The Dutch language, difficult to master"
+   ],
+   "explain": "The competitor is not always a company. Look at how people solve the problem today, on site, before counting rivals.",
+   "variants": [
+    {
+     "prompt": "In the target country, a local leader holds 60% of the market with an average product. What do you look for?",
+     "choices": [
+      "Customers it serves badly and who say so",
+      "A slogan stronger than that of the leader",
+      "A price 50% lower for all of its customers",
+      "A way of buying up this leader quickly"
+     ],
+     "explain": "It has the habits, the shelves and the name. Attacking it everywhere would be expensive. Read its reviews from 1 to 3 stars: your entry is there."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You do not know whether the Danes will like your tea. Which entry teaches the most for the least?",
+   "choices": [
+    "Deliver from home, with a page in Danish",
+    "Open a tea room in the center of Copenhagen",
+    "Sign a ten-year exclusive with a distributor",
+    "Create a Danish company with three employees"
+   ],
+   "explain": "Real sales, for the price of a translation and some advertising. If it does not take, you stop on Monday.",
+   "variants": [
+    {
+     "prompt": "Your distributor in Italy sells well, but tells you nothing about customers. What do you do?",
+     "choices": [
+      "Negotiate access to the data, and compare paths",
+      "Open an office in Milan as of next month",
+      "Leave Italy, as you no longer control anything",
+      "Ask the customers of the distributor to call you"
+     ],
+     "explain": "You exchanged control for speed. It can be renegotiated: monthly sales by region, customer feedback. An office only becomes useful if the volume pays for it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"Our margin is 50%, so we can sell anywhere,\" says a colleague. What is missing?",
+   "choices": [
+    "What it costs to deliver, collect and take back",
+    "The opinion of the countries on this margin",
+    "The margin of our competitors in each country",
+    "Nothing: 50% is enough to cover everything"
+   ],
+   "explain": "For a €20 product, €9 of transport and a few returns use up the 50%. The same margin on a €200 product would hold up very well.",
+   "variants": [
+    {
+     "prompt": "In Germany, half of the shoes you sell come back. In France, one pair in four. What do you do first?",
+     "choices": [
+      "Put the returns in the margin, then find the causes",
+      "Refuse returns from German customers only",
+      "Leave Germany, since the customers there are dishonest",
+      "Raise all of the prices by 50% in Germany"
+     ],
+     "explain": "In the EU, an online buyer can generally withdraw within 14 days, and in some markets returning is a habit. Better size charts reduce part of it; the rest must be paid for by the price."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Portugal: +80% growth, the pride of the group. Nobody can say if it makes money. What do you ask for?",
+   "choices": [
+    "Its margin, minus the costs it alone creates",
+    "Its share in the total sales of the group this year",
+    "A forecast of its growth for next year",
+    "A comparison with the growth of Spain"
+   ],
+   "explain": "Growth can be bought. As long as local costs exceed the margin, each new month is an investment: it needs a limit and a date.",
+   "variants": [
+    {
+     "prompt": "Finance charges Austria with €200,000 of head office costs. Its contribution goes from +€90,000 to −€110,000. Should you close it?",
+     "choices": [
+      "No: these costs would remain without Austria",
+      "Yes: a country at a loss must be closed quickly",
+      "Yes, unless it goes up again within a month",
+      "No: a country must never be closed for money"
+     ],
+     "explain": "Without Austria, the group would lose the €90,000 and still pay the head office. The calculation of the €200,000 is useful for other questions, not for this one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your German distributor finds your products at a lower price on a Spanish site. What do you look at first?",
+   "choices": [
+    "The reason for the gap, and who is reselling",
+    "How to have the Spanish site closed down",
+    "How to lower the price for the German one",
+    "The German contract, in order to terminate it"
+   ],
+   "explain": "A promotion that lasted too long, a price set years ago? Within the EU, preventing resale is strictly limited by law. Act on your own prices first.",
+   "variants": [
+    {
+     "prompt": "You want a higher price in Switzerland than in France. What makes it defensible?",
+     "choices": [
+      "Real differences: cost, service, spending power",
+      "A sentence saying that the Swiss quality is better",
+      "The hope that nobody will compare the two",
+      "A ban on French shops selling to the Swiss"
+     ],
+     "explain": "Local salaries, delivery, after-sales service in three languages: the gap has a cause. People do compare, in two clicks."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "40% of your sales are in dollars and your costs in euros. The finance director asks what you plan to do. What do you suggest?",
+   "choices": [
+    "Set the rate at which we change our prices",
+    "Nothing, since currencies always return",
+    "Stop selling in dollars as of next month",
+    "Change the prices each morning with the rate"
+   ],
+   "explain": "A rule known in advance avoids a panic. Finance can also protect part of the amount: it has a cost, and it buys time rather than profit.",
+   "variants": [
+    {
+     "prompt": "Your prices in a country have been the same for two years. Its currency has lost 25%. Sales are breaking records there. What do you think?",
+     "choices": [
+      "You may be selling a lot at almost no margin",
+      "The market is at last discovering your quality",
+      "The exchange rate has no effect on the sales",
+      "You must double advertising in this country"
+     ],
+     "explain": "In euros, you receive a quarter less for the same product. Recalculate the margin per order before celebrating."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The Japanese team wants to change the name, the recipe, the packaging and the promise. What do you ask for each one?",
+   "choices": [
+    "What it changes in the decision to buy",
+    "What the head office thinks about it",
+    "What it cost the last time it was done",
+    "Whether the other countries did the same"
+   ],
+   "explain": "A different taste may be essential, a different promise may break the brand. Evidence by evidence, not \"all\" or \"nothing\".",
+   "variants": [
+    {
+     "prompt": "A group imposes the same campaign in 14 countries \"for consistency\". In four of them, the main scene shocks people. What is the mistake?",
+     "choices": [
+      "Not having separated the idea from the way it is shown",
+      "Having wanted to work in as many as 14 countries",
+      "Not having made an entirely different campaign in each country",
+      "Having asked these four countries for their opinion"
+     ],
+     "explain": "The promise could remain, with another scene. A quick reading by a few people on site before filming would have cost nothing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which text needs transcreation, rather than a careful translation?",
+   "choices": [
+    "The slogan of an advertising poster",
+    "The safety instructions for a power drill",
+    "The general conditions of sale",
+    "The table of sizes in centimeters"
+   ],
+   "explain": "A slogan is there to produce an effect. For instructions or a contract, the exact meaning takes priority: creativity would be dangerous.",
+   "variants": [
+    {
+     "prompt": "Your home page was translated by software. It is correct, but sales are weak. How do you find out if the text is to blame?",
+     "choices": [
+      "Have it retold by locals, then test a rewrite",
+      "Ask a colleague who studied this language",
+      "Translate it back into French with the software",
+      "Add more photos, so as to have less text"
+     ],
+     "explain": "Correct is not convincing. Five local people say where they hesitate; then half of the visitors see the rewritten page. The cause may also be the price or the delivery."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your page for Finland highlights \"Voted best brand by the French\". What do you put instead?",
+   "choices": [
+    "Reviews from Finnish customers, with their city",
+    "The same sentence, translated into Finnish",
+    "The number of your shops in the whole of France",
+    "A French flag, to show where you come from"
+   ],
+   "explain": "Exception: if being French is the reason for buying, as with perfume, say so. The prize remains unknown.",
+   "variants": [
+    {
+     "prompt": "You are arriving in a country, without a single customer there. How do you get your first proof?",
+     "choices": [
+      "Help ten well-chosen customers, then ask them",
+      "Buy a hundred reviews, so as to start quickly",
+      "Translate the reviews of your French customers",
+      "Wait until people talk about you on their own"
+     ],
+     "explain": "Ten customers closely followed give true reviews, photos and corrections. Bought reviews are illegal in the EU, and translated ones should be shown as such."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In the Netherlands, 70% of baskets are abandoned at the payment step, against 30% at home. What do you check first?",
+   "choices": [
+    "Whether their usual payment method is offered",
+    "Whether the color of the button suits them",
+    "Whether your prices are the lowest there",
+    "Whether the text contains any spelling mistakes"
+   ],
+   "explain": "The loss is at a precise point. When the usual method is missing, many leave without saying why.",
+   "variants": [
+    {
+     "prompt": "In your new country, people order by message, ask three questions, and pay on delivery. Your site offers none of this. What do you do?",
+     "choices": [
+      "Try these uses on a small scale, and count the cost",
+      "Explain to customers how they should use your site properly",
+      "Wait for their habits to become the same as ours",
+      "Close the site and only sell by message there"
+     ],
+     "explain": "Payment on delivery wins sales, and also leads to refused parcels. Measure both before extending it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A visitor from Spain opens your French site. The team wants to send them automatically to the Spanish site, where prices are higher. What do you say?",
+   "choices": [
+    "Offer it, but let them choose: the EU requires it",
+    "Do it: each country must have its own website",
+    "Do it, but show the reason in small print",
+    "Block their access, as it is simpler for everyone"
+   ],
+   "explain": "Redirecting without explicit consent because of the country is forbidden. Two sites with different prices, on the other hand, are allowed.",
+   "variants": [
+    {
+     "prompt": "A customer in Ireland wants to buy a chair on your French site. You only deliver within France. What does the EU rule expect?",
+     "choices": [
+      "Let them buy as a French person would, delivered in France",
+      "Deliver to Ireland at the same price as within France",
+      "Refuse the order politely, since you do not deliver there",
+      "Direct them to an Irish competitor who sells the chair"
+     ],
+     "explain": "You are not obliged to deliver to Ireland. But you cannot refuse their order or their foreign card for that reason: they arrange the rest of the journey."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your online sales to individuals in other EU countries are about to exceed €10,000. Who should be told, and when?",
+   "choices": [
+    "The accountant, before the threshold is passed",
+    "Nobody, since the site calculates everything by itself",
+    "Each customer, by email, after their order",
+    "The tax office of each country, once a year"
+   ],
+   "explain": "The rate changes with the country of the customer: 20% in France, 25% in Sweden for many products. At an unchanged displayed price, your margin changes as well.",
+   "variants": [
+    {
+     "prompt": "You keep a price of €100, tax included, in all countries. VAT is 20% in one and 25% in another. What does it change?",
+     "choices": [
+      "You receive €83.33 in one and €80 in the other",
+      "Nothing, since customers pay the same €100 everywhere",
+      "Customers pay €5 more in the second country",
+      "You receive €80 in one and €75 in the other"
+     ],
+     "explain": "100 / 1.20 = 83.33, 100 / 1.25 = 80. With one price for all, the difference in tax comes out of your margin."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The CEO wants to announce \"present in 10 countries by December\". You have the means for two. What do you propose?",
+   "choices": [
+    "Two countries where we win, then a repeatable method",
+    "Ten countries, each with a page and a tenth of the means",
+    "Ten countries, by borrowing the staff from customer service",
+    "Five countries, as a compromise between the two figures"
+   ],
+   "explain": "A press release does not make a market. Two successes, on the other hand, give a method, figures and people able to open the next eight.",
+   "variants": [
+    {
+     "prompt": "Your first foreign country is going well. When do you open the second?",
+     "choices": [
+      "When we know why it works, and who will do it",
+      "As soon as the first one has reached ten sales",
+      "When a competitor announces its own opening",
+      "Never: one single country is enough for anyone"
+     ],
+     "explain": "If the success is due to one exceptional person or to an event, it will not repeat itself. Write down what must be true for it to start again."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You want to test your offer before the United States. Why might the United Kingdom be a poor rehearsal?",
+   "choices": [
+    "Same language, but other prices, rules and rivals",
+    "The British never buy anything that comes from abroad",
+    "The United Kingdom is much too close to our home",
+    "The two countries are identical, so we learn nothing"
+   ],
+   "explain": "A shared language hides the differences. Choose the test for the question asked: the text, yes; the price or the distribution, probably not.",
+   "variants": [
+    {
+     "prompt": "Your learning country gives an excellent result: 3 times the target. What do you do before moving to the big one?",
+     "choices": [
+      "List what was specific to it, and check that",
+      "Multiply the result by the ratio of populations",
+      "Triple the budget planned for the big country",
+      "Repeat it in a second small country, just in case"
+     ],
+     "explain": "A friendly partner, a rival on strike, a season? What explains the success must also exist in the next country."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "To \"show our commitment\", the local lawyer recommends a 9-year lease and five permanent contracts. You are in month 1. What do you ask for?",
+   "choices": [
+    "The exit cost of each one, and a lighter version",
+    "A lease of 12 years, to get a better monthly rent",
+    "The opinion of another lawyer in the same city",
+    "A larger office, as we will surely be growing"
+   ],
+   "explain": "A shared office and one employee make it possible to learn. Commitment grows with evidence, not before it.",
+   "variants": [
+    {
+     "prompt": "You close a country. What does the exit budget often forget?",
+     "choices": [
+      "Guarantees and service for the past customers",
+      "The flight tickets of the management team",
+      "The translation of the closing announcement for the press",
+      "The price of the signs that must be removed"
+     ],
+     "explain": "Repairs, refunds, personal data, subscriptions in progress: you still owe something to those who trusted you. It is a legal matter, and a matter of reputation."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Each local poster goes back to the head office, which takes three weeks to answer. What do you change?",
+   "choices": [
+    "Write what the country can decide on its own",
+    "Ask the head office to answer within two weeks",
+    "Let the countries do whatever they want to",
+    "Send all posters from the head office instead"
+   ],
+   "explain": "A list of what cannot be touched, and freedom for the rest. The head office then checks a few examples each quarter, not each poster.",
+   "variants": [
+    {
+     "prompt": "The Spanish team has changed the guarantee from 2 years to 5 \"because it helps to sell\". Sales go up. What is the problem?",
+     "choices": [
+      "It commits the whole company, beyond their role",
+      "There is none, since the sales are going up well",
+      "The guarantee should have gone up to 10 years",
+      "The other countries will be jealous of the results"
+     ],
+     "explain": "The cost will come in year 3, and customers elsewhere will ask for the same thing. The idea may be a good one: it deserves a joint decision with figures."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Germany or Belgium?",
+   "scenario": "Solenn sells reusable baby bottles online, for €30 on average, from France. Margin before delivery: €15. One country to open this year, €120,000 available.\n\n- Germany: reachable customers 900,000, extra delivery and returns €9, cost to win a customer (test) €24, strong local leader\n- Belgium: reachable customers 110,000, extra delivery and returns €4, cost to win a customer (test) €14, no real rival\n\nA customer orders 3 times on average, at home as in the two tests.",
+   "steps": [
+    {
+     "prompt": "How much does a German customer bring in, after winning them?",
+     "choices": [
+      "−€6: we lose money on each one",
+      "€18, over their three orders",
+      "€21, once the cost to win them is paid",
+      "€6, on each of their orders"
+     ],
+     "feedback": "(15 − 9) × 3 = 18, − 24 = −€6. A market eight times larger, on which each sale digs the hole."
+    },
+    {
+     "prompt": "And a Belgian customer?",
+     "choices": [
+      "+€19",
+      "+€33",
+      "+€11",
+      "−€3"
+     ],
+     "feedback": "(15 − 4) × 3 = 33, − 14 = €19. Assuming that the test customers resemble the next ones."
+    },
+    {
+     "prompt": "What do you recommend?",
+     "choices": [
+      "Belgium, watching the cost of the next customers",
+      "Germany, since the market is eight times larger",
+      "Both, with €60,000 for each of the countries",
+      "Neither, as no foreign country is worth it"
+     ],
+     "feedback": "In a small market, the cost of winning a customer rises sooner. €120,000 would mean some 8,500 customers, 8% of the reachable ones: go in stages."
+    }
+   ],
+   "explain": "The size of a country only multiplies what each customer brings in, including when it is negative.",
+   "variants": [
+    {
+     "scenario": "Solenn sells reusable baby bottles online, for €30 on average, from France. Margin before delivery: €15. One country to open this year, €120,000 available.\n\n- Germany: reachable customers 900,000, extra delivery and returns €5, cost to win a customer (test) €16, a warehouse is now available on site\n- Belgium: reachable customers 110,000, extra delivery and returns €4, cost to win a customer (test) €30, three new rivals this year\n\nA customer orders 3 times on average, at home as in the two tests.",
+     "steps": [
+      {
+       "prompt": "How much does a German customer bring in, after winning them?",
+       "choices": [
+        "+€14",
+        "+€30",
+        "+€10",
+        "−€1"
+       ],
+       "feedback": "(15 − 5) × 3 = 30, − 16 = €14. The local warehouse has removed almost half of the extra cost."
+      },
+      {
+       "prompt": "And a Belgian customer?",
+       "choices": [
+        "+€3: barely more than nothing",
+        "+€33, over their three orders",
+        "−€19, because of the new rivals",
+        "+€11, on each of their orders"
+       ],
+       "feedback": "33 − 30 = €3. A little more competition in advertising, and there is nothing left."
+      },
+      {
+       "prompt": "What do you recommend?",
+       "choices": [
+        "Germany, starting with one region or city",
+        "Belgium, since it is closer and simpler",
+        "Germany, in the whole country at once",
+        "Belgium, while waiting for the rivals to leave"
+       ],
+       "feedback": "€120,000 will go unnoticed in the whole of Germany. In one region, they will teach whether the €16 holds when you leave the test."
+      }
+     ],
+     "explain": "The same two countries, the opposite choice: a warehouse and three rivals were enough. Update the table before each decision."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "An exclusive for Norway",
+   "scenario": "Kima (hiking shoes) receives an offer from Nordal, a distributor in Norway:\n\n- Exclusive rights to the whole country, for 8 years\n- Minimum purchase: none\n- Nordal buys at 50% of the retail price\n- Customer data: stays with Nordal\n\nLast year, without any effort, Kima sold €90,000 there from its site.",
+   "steps": [
+    {
+     "prompt": "What worries you the most in this offer?",
+     "choices": [
+      "8 years without any obligation to sell",
+      "The 50%, which is far too low a price",
+      "Norway, which is much too small a country",
+      "The name of the distributor, too little known"
+     ],
+     "feedback": "Nordal could put your shoes in a drawer, and you would be shut out of Norway until the end. Exclusive rights are paid for with a result."
+    },
+    {
+     "prompt": "What do you propose in return?",
+     "choices": [
+      "2 years, with a yearly minimum to keep them",
+      "8 years, with a purchase price of 55%",
+      "No contract, but a simple verbal agreement",
+      "8 years, if they promise to do their best"
+     ],
+     "feedback": "\"Their best\" cannot be measured. A minimum, and exclusive rights that end if it is not reached, protect both sides."
+    },
+    {
+     "prompt": "What do you ask for concerning customers?",
+     "choices": [
+      "Sales by month and by region, and their feedback",
+      "The home address of each of the final customers",
+      "Nothing: that is the business of the distributor",
+      "The right to sell to these customers in secret"
+     ],
+     "feedback": "Without these figures, you will not know in two years whether the market or Nordal explains the result. Personal data would raise another question: consent."
+    }
+   ],
+   "explain": "Exclusive rights are a price that you pay. Ask what you are buying with it.",
+   "variants": [
+    {
+     "scenario": "Kima (hiking shoes) receives an offer from Nordal, a distributor in Norway:\n\n- Exclusive rights to the whole country, for 2 years\n- Minimum purchase: €400,000 a year, otherwise the exclusive ends\n- Nordal buys at 50% of the retail price\n- Customer data: monthly report by region\n\nLast year, without any effort, Kima sold €90,000 there from its site.",
+     "steps": [
+      {
+       "prompt": "What do you think of this offer?",
+       "choices": [
+        "Balanced: it is short, measured and can end",
+        "Dangerous, like all exclusive agreements",
+        "Too generous, so it must be hiding a trap somewhere",
+        "Insufficient: 8 years should be demanded"
+       ],
+       "feedback": "The minimum is over four times your current sales: Nordal is also taking a risk. Do check that it can pay."
+      },
+      {
+       "prompt": "What about the €90,000 from your own site?",
+       "choices": [
+        "Settle it in writing, with a competition lawyer",
+        "Say nothing and continue to sell as before",
+        "Close access to Norwegians without telling them",
+        "Leave it to Nordal, since it is only a detail"
+       ],
+       "feedback": "Norway applies the European Economic Area rules, which limit what can be forbidden, online in particular. What you keep must be clear before signing."
+      },
+      {
+       "prompt": "After one year: €410,000 purchased by Nordal, but only €180,000 resold. What does this say?",
+       "choices": [
+        "The stock is piling up: next year is at risk",
+        "A success, as the minimum has been passed",
+        "A mistake by Nordal, which has to pay for it",
+        "Nothing, since you have already been paid"
+       ],
+       "feedback": "€230,000 are sleeping in its warehouse. It will not order again, or will sell everything off at a discount. Work together on sales to customers, not on your invoices."
+      }
+     ],
+     "explain": "A good contract sets the rules. The figures of the final sales say whether the market is following."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Should Spain be closed?",
+   "scenario": "Orlo, a French sofa brand, has been in Spain for 12 months.\n\n- Sales: €1,500,000 a year, at the current pace\n- Margin before advertising: 40%\n- Costs for Spain only: €690,000 a year\n- Written rule at the start: close if the contribution is negative after 18 months\n- Italy, at the same age: contribution of −€150,000, and +€600,000 a year today\n\nSales have grown by about 5% a month since the start.",
+   "steps": [
+    {
+     "prompt": "What is the contribution of Spain?",
+     "choices": [
+      "−€90,000 a year",
+      "+€600,000 a year",
+      "−€690,000 a year",
+      "+€810,000 a year"
+     ],
+     "feedback": "1,500,000 × 40% = 600,000, − 690,000 = −€90,000. The head office costs are not included, and rightly so."
+    },
+    {
+     "prompt": "How do you read it?",
+     "choices": [
+      "Better than Italy at the same age, and growing",
+      "A failure, since it is losing money after a year",
+      "A success, as sales have reached €1.5 million",
+      "Impossible to judge, as Italy is another country"
+     ],
+     "feedback": "−90,000 against −150,000 at 12 months. If costs remain stable, 15% more sales are enough to balance. At this pace, it is about three months."
+    },
+    {
+     "prompt": "What do you recommend?",
+     "choices": [
+      "Continue until month 18, following the rule",
+      "Close now, since the result is negative",
+      "Double the costs, in order to go faster",
+      "Drop the rule, since everything is going well"
+     ],
+     "feedback": "The rule was written for this: neither panic at month 12, nor an exception at month 18. Watch that growth is not bought with costs."
+    }
+   ],
+   "explain": "Same age, full costs, rule known in advance: three guards against opinions of the moment.",
+   "variants": [
+    {
+     "scenario": "Orlo, a French sofa brand, has been in Spain for 18 months.\n\n- Sales: €900,000 a year, at the current pace\n- Margin before advertising: 40%\n- Costs for Spain only: €650,000 a year\n- Written rule at the start: close if the contribution is negative after 18 months\n- Italy, at the same age: contribution of −€60,000, and +€600,000 a year today\n\nSales have not moved for eight months. The local manager asks for \"one more year\".",
+     "steps": [
+      {
+       "prompt": "What is the contribution of Spain?",
+       "choices": [
+        "−€290,000 a year",
+        "+€360,000 a year",
+        "−€650,000 a year",
+        "+€250,000 a year"
+       ],
+       "feedback": "900,000 × 40% = 360,000, − 650,000 = −€290,000. It would take €1,625,000 of sales to balance, 80% more."
+      },
+      {
+       "prompt": "What do you answer the manager?",
+       "choices": [
+        "The rule applies, unless a new fact changes it",
+        "Agreed for one more year, since you believe in it",
+        "Agreed for a year, if sales go up by 5%",
+        "No, and I do not want to hear about it"
+       ],
+       "feedback": "Eight flat months are not a slow start. What would be done differently, at what cost, with which result in 90 days? Without an answer, stop."
+      },
+      {
+       "prompt": "How do you close?",
+       "choices": [
+        "Honor orders and guarantees, then keep the lessons",
+        "Close the site on Friday evening, without a message",
+        "Sell off the stock, then change the phone number",
+        "Keep an office open, so as not to admit the failure"
+       ],
+       "feedback": "Deliver the sofas ordered, keep the after-sales service, deal properly with the employees. And write down why: the next country will benefit from it."
+      }
+     ],
+     "explain": "Closing a country according to the rule is not a disgrace. Paying each year for not deciding is."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The film that made people laugh",
+   "scenario": "Bruma (natural deodorants) sells very well in France with \"Le geste vrai\" and a humorous film. It is arriving in Germany.\n\nTest with 200 German women, 100 per version:\n- French film, subtitled: 38% understand what is sold, 9% would like to try\n- Film rewritten on site: 84% understand, 27% would like to try\n\nRewriting the film for each country: €40,000.",
+   "steps": [
+    {
+     "prompt": "What does the test say?",
+     "choices": [
+      "The French film is not understood there",
+      "The product does not interest German women",
+      "Humor never works outside of France",
+      "Nothing, since 100 people are too few"
+     ],
+     "feedback": "38% against 84%: the gap far exceeds the margin of a sample of 100. Only the film changes, so the film is to blame."
+    },
+    {
+     "prompt": "What do you keep from the French campaign?",
+     "choices": [
+      "The promise and the visual signs of the brand",
+      "The jokes, but with a German-speaking actor",
+      "The slogan, translated as literally as possible",
+      "Nothing: Germany must have its own brand"
+     ],
+     "feedback": "The core remains: natural, no nonsense, the same colors. The joke and the slogan are ways of saying it."
+    },
+    {
+     "prompt": "The media budget is €500,000. Do you pay the €40,000?",
+     "choices": [
+      "Yes: 8% more to make the rest useful",
+      "No: it is better to buy more broadcasts",
+      "No: subtitles are enough for a start",
+      "Yes, and for all of our 12 countries at once"
+     ],
+     "feedback": "Broadcasting a film that 38% understand would waste most of the €500,000. For the other countries, test first: some may well understand the original."
+    }
+   ],
+   "explain": "Being faithful to the brand does not mean being faithful to the words.",
+   "variants": [
+    {
+     "scenario": "Bruma (natural deodorants) sells very well in France with \"Le geste vrai\" and a humorous film. It is arriving in Germany.\n\nTest with 200 German women, 100 per version:\n- French film, subtitled: 81% understand what is sold, 26% would like to try\n- Film rewritten on site: 85% understand, 28% would like to try\n\nRewriting the film for each country: €160,000.",
+     "steps": [
+      {
+       "prompt": "What does the test say?",
+       "choices": [
+        "The two films do about equally well there",
+        "The rewritten film is clearly better",
+        "The French film is clearly better there",
+        "Germans do not appreciate this product"
+       ],
+       "feedback": "81 against 85 and 26 against 28: with 100 people per version, such gaps may be due to chance."
+      },
+      {
+       "prompt": "The media budget is €500,000. Do you pay the €160,000?",
+       "choices": [
+        "No: use the French film, and buy more media",
+        "Yes: 85 and 28 are the best two figures",
+        "Yes: a film must always be made on site",
+        "No: give up on Germany for the time being"
+       ],
+       "feedback": "A third of the budget for a gain that cannot be seen. If the country becomes important, the question will come up again."
+      },
+      {
+       "prompt": "What do you have checked all the same?",
+       "choices": [
+        "Slogan, claims and rules, by someone on site",
+        "The accent of the actor, by the French team",
+        "The length of the film, to the nearest second",
+        "Nothing more, since the test is a success"
+       ],
+       "feedback": "A film can please and contain a claim that is not allowed, or a slogan with an unfortunate double meaning. \"Natural\" must also be provable."
+      }
+     ],
+     "explain": "Adapting is not an obligation. It is an expense, justified when it changes the purchase."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The falling zel",
+   "scenario": "Tilde (keyboards) sells in Zeeland, in the local currency, the zel.\n\n- Price: 500 zels\n- Cost per keyboard, all included: €60\n- Exchange rate when the price was set: 1 zel = €0.20\n- Rate today: 1 zel = €0.14\n\nThe local rival sells at 580 zels, and has announced a rise of 8%.",
+   "steps": [
+    {
+     "prompt": "What has your margin per keyboard become?",
+     "choices": [
+      "€10, against €40",
+      "€28, against €40",
+      "€40, as before",
+      "€70, against €100"
+     ],
+     "feedback": "500 × 0.14 = 70, − 60 = €10. The currency lost 30%, the margin 75%."
+    },
+    {
+     "prompt": "What do you do with the price?",
+     "choices": [
+      "Raise it, staying below the rival",
+      "Leave it, so as to win market share",
+      "Double it, so as to recover the €40",
+      "Lower it, to help local customers"
+     ],
+     "feedback": "At 560 zels, the margin rises to €18. Below 580, and even further below after the rise of the rival: there is room."
+    },
+    {
+     "prompt": "The sales team there fears losing customers. How do you decide on the amount?",
+     "choices": [
+      "Try two prices in different areas for a month",
+      "Take the average of what everyone suggests",
+      "Raise the price by one zel each day until it stops",
+      "Ask customers whether they accept the new price"
+     ],
+     "feedback": "At €10 of margin, a rise to 560 zels remains profitable even if you lose up to 45% of the sales: 10 / 18.4 = 54%. The test will tell the real loss."
+    }
+   ],
+   "explain": "A price set in a foreign currency is out of date as soon as the rate moves. Provide for the date of its revision.",
+   "variants": [
+    {
+     "scenario": "Tilde (keyboards) sells in Zeeland, in the local currency, the zel.\n\n- Price: 500 zels\n- Cost per keyboard, all included: €60\n- Exchange rate when the price was set: 1 zel = €0.20\n- Rate today: 1 zel = €0.19\n\nThe local rival sells at 505 zels, and has not moved its price for two years.",
+     "steps": [
+      {
+       "prompt": "What has your margin per keyboard become?",
+       "choices": [
+        "€35, against €40",
+        "€10, against €40",
+        "€40, as before",
+        "€38, against €40"
+       ],
+       "feedback": "500 × 0.19 = 95, − 60 = €35. The currency lost 5%, the margin 12.5%: unpleasant, but bearable."
+      },
+      {
+       "prompt": "What do you do with the price?",
+       "choices": [
+        "Leave it: the loss is small and the rival is close",
+        "Raise it by 20%, so as to be well protected in advance",
+        "Raise it by 5%, since the zel has fallen by 5%",
+        "Lower it, so as to make the rival react"
+       ],
+       "feedback": "5% more would put you at 525, above the rival at 505. For €5 of margin, the risk of losing sales is probably higher."
+      },
+      {
+       "prompt": "What do you set up now?",
+       "choices": [
+        "A rate at which we will reopen the subject",
+        "An automatic change of price each morning",
+        "A ban on selling in this currency from now on",
+        "Nothing, since the margin is still acceptable"
+       ],
+       "feedback": "For example: at €0.17, the margin falls to €25 and the price is discussed. Decided calmly, this rule avoids arguing in the middle of a storm."
+      }
+     ],
+     "explain": "Not every movement deserves a reaction. A threshold tells you which ones do."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Two sites, two prices",
+   "scenario": "Lumio, a French company, sells lamps on lumio.fr and lumio.de. The same lamp costs €90 in France and €110 in Germany. Germans have begun to order on the French site.\n\nA proposal from the team: \"Automatically send German visitors back to lumio.de.\"",
+   "steps": [
+    {
+     "prompt": "What do you think of the proposal?",
+     "choices": [
+      "Not without their consent: EU law forbids it",
+      "Excellent, since each country has its own site",
+      "Fine, if lumio.de is written in good German",
+      "Fine, if the lamp has another name in Germany"
+     ],
+     "feedback": "You can suggest lumio.de with a banner. If they want to stay on lumio.fr, they must be able to."
+    },
+    {
+     "prompt": "A German orders on lumio.fr. You do not deliver to Germany from there. What do you do?",
+     "choices": [
+      "Accept, with delivery in France at €90",
+      "Refuse, since the address is in Germany",
+      "Accept, but at the German price of €110",
+      "Accept, and deliver to Germany free of charge"
+     ],
+     "feedback": "Same terms as for a French customer: the price of €90 and the delivery areas of the site. The rest of the journey is for them to arrange."
+    },
+    {
+     "prompt": "What do you do about the €20 gap?",
+     "choices": [
+      "Justify it with a service, or reduce it",
+      "Hide the French price from search engines",
+      "Threaten the customers who order in France",
+      "Nothing, since nobody will ever notice it"
+     ],
+     "feedback": "Free assembly, longer guarantee, delivery within 24 hours: something must be worth the €20. Otherwise, the gap will close through the customers."
+    }
+   ],
+   "explain": "The law lets you choose your prices per site, not your customers per passport.",
+   "variants": [
+    {
+     "scenario": "Lumio, a French company, sells lamps on lumio.fr and lumio.de. The same lamp costs €90 in France and €93 in Germany. In Germany, delivery is included. No German orders on the French site.\n\nA proposal from the team: \"Set one single price everywhere, to be safe from the law.\"",
+     "steps": [
+      {
+       "prompt": "Does the law require a single price?",
+       "choices": [
+        "No: prices may differ from one site to another",
+        "Yes, within the whole of the European Union since 2018",
+        "Yes, but only for products made in Europe",
+        "No, except for companies with several sites"
+       ],
+       "feedback": "The EU rule on geo-blocking expressly allows different prices per site, provided that everyone can buy on each one on the same terms."
+      },
+      {
+       "prompt": "Is the €3 gap a problem?",
+       "choices": [
+        "No: it is below what a detour would cost",
+        "Yes: any gap will end up creating resale",
+        "Yes: German customers are being cheated",
+        "No, since Germans have higher salaries"
+       ],
+       "feedback": "Nobody has a lamp delivered to France to save €3. And delivery is included in the German price."
+      },
+      {
+       "prompt": "What should you watch in the future?",
+       "choices": [
+        "The gap during promotions in one country only",
+        "The number of lamps in each of the two stocks",
+        "The nationality of the visitors to each site",
+        "The color of the lamps sold in each country"
+       ],
+       "feedback": "With −30% in France only, the lamp drops to €63, and the detour becomes worthwhile. Coordinate the sales periods, or accept the shift knowingly."
+      }
+     ],
+     "explain": "Simplifying for fear of a rule that does not exist has a cost too. Read the rule, then decide."
+    }
+   ]
+  }
+ ]
+}

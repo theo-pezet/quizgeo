@@ -22,7 +22,7 @@
    "slug": "margin-on-a-change",
    "level": "avance",
    "term": "Margin on a change",
-   "definition": "The uncertainty of a gap between two waves. Both have their own error, so it is about 1.4 times the margin of a single one when the samples are the same size.",
+   "definition": "The uncertainty of a gap between two waves. Each has its own error, so it is about 1.4 times the margin of one wave, if both question different people, in equal numbers, with similar scores.",
    "example": "1,000 people per wave, around 50%: ±3 points on each score, but ±4.4 on the change.",
    "alts": [
     "The band of doubt around an evolution, wider than the one around each of the two scores."
@@ -212,17 +212,17 @@
  "exercises": [
   {
    "kind": "qcm",
-   "prompt": "A wave has a margin of ±3 points. The next wave, same size, also ±3. What is the margin on the change between them?",
+   "prompt": "A wave has a margin of ±3 points. The next wave, with as many other people, also ±3. What is the margin on the change between them?",
    "choices": [
     "About ±4 points",
     "About ±3 points",
     "About ±6 points",
     "About ±1.5 points"
    ],
-   "explain": "The two errors combine without simply adding up: 3 × 1.41 = 4.2. A rise of 3 points can therefore be noise.",
+   "explain": "Independent errors combine without simply adding up: 3 × 1.41 = 4.2. A rise of 3 points can be noise. Asking the same people twice would call for another calculation.",
    "variants": [
     {
-     "prompt": "A wave has a margin of ±5 points. The next wave, same size, also ±5. What is the margin on the change between them?",
+     "prompt": "A wave has a margin of ±5 points. The next wave, with as many other people, also ±5. What is the margin on the change between them?",
      "choices": [
       "About ±7 points",
       "About ±5 points",
