@@ -3290,8 +3290,9 @@ tr.search-hit td {
 /* Code shows the characters that were typed: no === drawn as one sign. */
 code,
 pre,
-textarea {
-  font-variant-ligatures: none;
+textarea,
+.cm-host .cm-scroller {
+  font-variant-ligatures: none !important; /* every "font" shorthand resets it */
 }
 
 /* ATLAS exercise pages (Modules 2 to 4) */
@@ -3381,6 +3382,8 @@ textarea {
 .lesson-example .field {
   flex: 1 1 0;
   min-width: 0;
+  overflow: hidden; /* WebKit: a long option would widen the whole page */
+  text-overflow: ellipsis;
 }
 .lesson-output {
   margin-left: 0;
