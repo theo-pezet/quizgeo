@@ -1,0 +1,3 @@
+// Sert dist/web sur http://localhost:8123 (toute route inconnue rend index.html)
+const h=require('http'),f=require('fs'),p=require('path');const root=p.join(__dirname,'../../dist/web');const T={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.ttf':'font/ttf','.png':'image/png'};
+h.createServer((q,r)=>{let x=p.join(root,decodeURIComponent(q.url.split('?')[0]));if(!x.startsWith(root)||!f.existsSync(x)||f.statSync(x).isDirectory())x=p.join(root,'index.html');r.writeHead(200,{'content-type':T[p.extname(x)]||'application/octet-stream'});f.createReadStream(x).pipe(r)}).listen(8123,'127.0.0.1');

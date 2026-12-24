@@ -1,0 +1,71 @@
+# Écrire les chapitres experts : consignes de travail
+
+À lire en entier avant de toucher au contenu. Réponses au propriétaire en français simple, tutoiement. L'app et son contenu sont en anglais, les commentaires du code en français.
+
+## Règles sans exception
+
+- **Publier** (`main`, mise à jour du téléphone) seulement si le propriétaire écrit « Publie » pour ce travail. Sinon, on sauvegarde sur la branche de travail.
+- Ne jamais changer la clé d'un exercice publié (`<unité>:x:<n>`, selon sa position) : le texte peut changer, pas l'ordre ni le nombre. Ne pas renommer les unités ni les cartes. La progression enregistrée doit rester valable.
+- Ne jamais modifier `src/game/data/*-keys-*.json`, `src/game/data/merged-cards-marketing.json` ni `android.package`.
+- `src/game` garde 100 % de couverture. Ne pas affaiblir un test pour le faire passer.
+- Ne jamais écrire, dans l'app ou les documents, que réussir un chapitre vaut des années d'expérience. Un quiz réussi n'est pas une compétence démontrée.
+- Dire franchement ce qui n'a pas été vérifié. Ne pas étendre Academy (le SaaS, branches `academy/*`) pour suivre l'app.
+- Le dépôt est public : rien de personnel, aucun secret.
+
+## Où on en est (24 décembre 2026)
+
+Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`).
+
+**À écrire : 5 chapitres JavaScript**, dans un nouveau monde « Expert JavaScript » (`js-w4`, à ajouter dans `src/content/worlds.ts` comme `html-w3`), sujet `js`, thème `js-pro`. Vérifier que les identifiants sont libres.
+
+| Ordre | Chapitre | La décision à savoir prendre | Sujets principaux | Déjà dans l'app, à ne pas répéter |
+|---|---|---|---|---|
+| 6 | Comprendre JavaScript en profondeur | Pourquoi ce code s'exécute-t-il dans cet ordre ? | Files de tâches, prototypes, fuites de mémoire, nombres, dates, itérateurs, workers | Fonctions, closures simples, `async`, classes |
+| 7 | Performance Web et expérience utilisateur | Quelle est la cause de la lenteur, et quand s'arrêter ? | Étapes de l'affichage, réactivité, taille du code, images, scripts extérieurs, cache, mesure en laboratoire ou chez les visiteurs | Définitions du LCP et du CLS, lazy loading, `async` et `defer` |
+| 8 | État et données dans le navigateur | Où est la vraie valeur, et qui a le droit de la changer ? | Réponses dans le désordre, affichage anticipé, données périmées, conflits entre onglets, connexion instable, panne partielle, travail non sauvegardé | `useState`, `localStorage`, `AbortController` |
+| 9 | Architecture des applications Web | Serveur, navigateur, ou un mélange des deux ? | Rendu, page visible mais pas encore active, framework, dépendance ou navigateur seul, découpage, frontières de TypeScript, stratégie de tests | Définitions de SSR et CSR, Next.js, Playwright |
+| 10 | Faire vivre un site en production | Livrer, revenir en arrière, ou réécrire ? | Fichiers en cache et nouvelles versions, erreurs chez les visiteurs, mise en ligne progressive, anciennes versions encore ouvertes, données dans un ancien format, dépendances, vieux code, code écrit par une IA | CI/CD, logs, 301, semver |
+
+Les chapitres 7 et 9 dépassent JavaScript : leur texte le dit. React et Next.js changent vite : nommer la version quand une réponse en dépend. La sécurité est rappelée dans les chapitres 8 et 10.
+
+**Ensuite, seulement si le propriétaire le demande :** relectures de ChatGPT à appliquer, images et coloration du code dans les cas, sécurité experte, badge d'expert en tout dernier.
+
+## Le format d'un chapitre
+
+- 20 cartes, 19 à 22 questions courtes en 2 versions, 6 cas longs en 2 versions de 3 décisions. Vingt sujets différents, choisis dans ce qu'un expert sait, sans répéter les cartes déjà présentes.
+- Viser le diagnostic et la décision, pas le vocabulaire. Garder des cas dont la bonne réponse est « on ne peut pas encore conclure ».
+- Bonne réponse en premier dans la source (l'app mélange). Elle fait au plus 1,25 fois la plus longue mauvaise, et la part affichée « plus longue » reste sous 0,30. Mauvaises réponses plausibles.
+- Chaque version a sa propre explication. Un cas a du code dans toutes ses versions, ou dans aucune. Lignes de code de 38 caractères au plus. Pas de tableau dans un cas : l'app ne les affiche pas.
+- Pas de tiret long, de points de suspension ni d'accent grave dans la prose. Pas de lettre accentuée : un test y voit du français.
+- Éviter « always », « impossible », « costs nothing ». Distinguer ce que la norme garantit de ce qu'un navigateur montre. Donner les conditions d'une formule.
+- Sources officielles consultées avant d'écrire, citées dans le compte rendu avec leur lien.
+- **Toute réponse sur du code est mesurée** : exécutée, sur le code affiché, dans Chrome et Firefox (ou Node pour du JavaScript sans page). Une réponse non mesurée est signalée.
+
+## Les outils (`tools/authoring`)
+
+- `setup.sh` : machine neuve, installe les dépendances et les deux navigateurs.
+- `lib.py` : cartes, questions, cas, contrôle des longueurs. `csslib.py` : mesures dans Chrome et Firefox (`W` mesuré, `V` non mesuré, `KC` cas avec code). `htmllib.py` : la même chose avec du code HTML et des scripts. `pylib.py` : programmes Python.
+- `exemple_html_forms.py` et `exemple_css_robust.py` : deux chapitres publiés, **modèles à imiter**.
+
+```
+export PYTHONUTF8=1
+PYTHONPATH=tools/authoring python3 tools/authoring/<chapitre>.py   # depuis la racine
+bash tools/authoring/integrate.sh <unité>                          # liste les paires proches
+python3 tools/authoring/pairs.py dist/authoring <unité> --ok       # après les avoir relues
+bash tools/authoring/check.sh                                      # tous les tests et le site
+node tools/authoring/serve.cjs                                     # le site sur le port 8123
+```
+
+Essayer ensuite un cas entier et une question dans l'app, au format téléphone (375 × 812) : dans `localStorage`, `progress.v1`, mettre dans `state.progress.questions` une entrée `{key, seen, correct: 0, streak: 0, lastAnswerCorrect: false, lastSeenAt: <date passée>, inReview: true}` (`seen` 0 = version A, 1 = version B), puis ouvrir `/session/review`. Contrôler la console et l'absence de défilement horizontal.
+
+## Dans le cloud
+
+- Commencer par `bash tools/authoring/setup.sh`. `csslib.py` affiche « ABSENT » si un navigateur manque. Dans ce cas, essayer une autre installation permise par l'environnement. À défaut, le dire au propriétaire : les réponses ne sont alors pas vérifiées dans ce navigateur.
+- Le propriétaire est sur son téléphone : messages courts, une question à la fois, commit et push après chaque étape terminée.
+
+## Publier, après « Publie »
+
+1. Tout est sauvegardé, `check.sh` passe, et `origin/main` est un ancêtre de la version (`git merge-base --is-ancestor`).
+2. Amener `main` sur cette version, sans jamais forcer. Si la session n'en a pas le droit, ouvrir une pull request et donner le lien au propriétaire, qui la valide.
+3. Mise à jour du téléphone : onglet Actions, « Mise à jour à distance », « Run workflow », branche `main`, une ligne de description. Si la session ne peut pas la lancer, guider le propriétaire dans l'app GitHub.
+4. Vérifier que les trois opérations sont réussies (mise à jour, site, CI) et que le site contient les nouveaux titres.
