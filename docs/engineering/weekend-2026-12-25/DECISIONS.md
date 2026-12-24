@@ -209,3 +209,8 @@
 **Constat.** La CI (Chromium) a échoué une fois sur « à refaire après une semaine ». Ce n'était pas le test : si l'enregistrement automatique tombait pendant celui du résultat, le même code recevait une date plus récente. L'exercice réussi semblait de nouveau « en cours », ici et sur Today.
 **Décision.** Un enregistrement automatique au contenu identique garde la date du brouillon, dans les trois formats ATLAS (HTML/CSS, JavaScript, formulaires). Le format stocké et l'historique ne changent pas.
 **Preuve.** Un test qui réenregistre le même code échoue sans la correction et passe avec.
+
+## D-036 — Premier exercice Python : version 2 pour un conseil faux
+
+**Constat.** Avec une mauvaise valeur, `py0.ctr` conseillait « Print the CTR with print() », alors que le programme affichait déjà quelque chose. C'est le tout premier exercice Python.
+**Décision.** Version 2 avec un message exact. Tests et compétences identiques. Le référentiel de la version 1 reste figé : une réussite passée garde sa valeur.

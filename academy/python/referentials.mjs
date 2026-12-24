@@ -25,6 +25,7 @@ const freezeTests = (tests) => Object.freeze(tests);
 
 export const REFERENTIALS = Object.freeze({
   "py0.ctr@1": freezeTests({"test_ctr_value":"python.arithmetic-operators.write","test_printed":"python.python-programs.write"}),
+  "py0.ctr@2": freezeTests({"test_ctr_value":"python.arithmetic-operators.write","test_printed":"python.python-programs.write"}),
   "py0.text-to-numbers@1": freezeTests({"test_types":"python.variables-and-types.write","test_cpa":"python.variables-and-types.write","test_printed":"python.variables-and-types.write"}),
   "py0.pacing@1": freezeTests({"test_example":"python.arithmetic-operators.write","test_exact_weeks":"python.arithmetic-operators.write","test_new_data":"python.arithmetic-operators.write"}),
   "py0.roas-action@1": freezeTests({"test_examples":"python.conditionals.write","test_limits":"python.conditionals.write","test_no_spend":"python.conditionals.write","test_new_data":"python.conditionals.write"}),
