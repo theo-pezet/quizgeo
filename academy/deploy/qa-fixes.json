@@ -1,4 +1,4 @@
 {
-  "comment": "QA9 packaging: the approved product P9 pinned by build-qa.py and verify-qa.py is 478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61 (QA8 product 4036c4ce20ed7f1e250c42691ab392e851ef34da + ATLAS Module 4 forms). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA10 packaging: the approved product P10 pinned by build-qa.py and verify-qa.py is 18b8ff41169da9f5c3806012233d61935dfef5d7 (QA9 product 478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61 + one page per JavaScript exercise + ATLAS Modules 5 and 6). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }

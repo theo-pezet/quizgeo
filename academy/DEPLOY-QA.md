@@ -171,6 +171,12 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **JavaScript Runner inventory:** four more files (`forms-runtime.mjs`, `forms-dom.mjs`, `forms-guest.mjs`, `shared/forms-protocol.mjs`). The QA8 product pin is refused.
 - **Rollback:** the previous deployed version is QA7 (see QA8 section). If a QA8 build is ever used, the QA9 JavaScript Runner still serves it. Module 4 work stays on the device. QA8 ignores Module 4 work inside an imported backup: keep the backup file.
 
+## QA10 (prepared, not deployed)
+
+- **Product P10** `18b8ff41169da9f5c3806012233d61935dfef5d7`: QA9 + one page per exercise for Modules 2 and 3, ATLAS Module 5 (lists and data), Module 6 (quality, security and speed), clearer ATLAS home page, module preloading. Same three Workers, same CSP and same limits. No new file in the JavaScript Runner; three of its files changed (page contract version 2). The QA9 product pin is refused.
+- **Order matters:** the JavaScript Runner goes first. It still serves the QA9 page.
+- **Rollback to QA9:** roll back Academy alone. Module 5 and 6 work stays on the device, and QA9 keeps it without counting it.
+
 ## Known anomalies
 
 - **CP-014** (open/monitored): the browser test `test_project_workspace` failed once in three full local runs of `academy/tests/browser/test_python.py` (Chromium, 2026-12-16), then passed alone and in two further full runs; CI passed. Cause not established (no assertion text kept). QA5 repeated targeted passes are in `QA5-RELEASE-GATE-REPORT.md`; ten consecutive executions and the full final matrix are in `FORGE-FINAL-GATE-01-REPORT.md`. If it happens again, keep the full pytest output.
