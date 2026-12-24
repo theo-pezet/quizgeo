@@ -5,11 +5,18 @@ on:
     paths:
       - 'academy/tools/build-qa.py'
       - 'academy/tools/verify-qa.py'
+      - 'academy/deploy/**'
+      - '.github/workflows/academy-qa-build.yml'
+  pull_request:
+    paths:
+      - 'academy/tools/build-qa.py'
+      - 'academy/tools/verify-qa.py'
+      - 'academy/deploy/**'
       - '.github/workflows/academy-qa-build.yml'
 permissions:
   contents: read
 concurrency:
-  group: academy-qa-package
+  group: academy-qa-package-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   package:
@@ -34,11 +41,21 @@ jobs:
         run: python3 academy/tools/build-qa.py
       - name: Verify the bundles (manifests, separation, origins, CSPs, audited product)
         run: python3 academy/tools/verify-qa.py qa-dist
+      - name: Packaging guards (negative tests)
+        run: python3 academy/deploy/test_qa_packaging.py
+      # The real bundle in a browser: three TLS origins on loopback, with the
+      # exact _headers of each Worker. No deployment and no credential.
+      - name: Browser test of the built bundle
+        run: |
+          pip install -r academy/tests/requirements.txt
+          python -m playwright install --with-deps chromium
+          python -m pytest academy/deploy/test_qa_hosted_browser.py -v -p no:cacheprovider
       - name: Record package manifests
         run: |
           cp /tmp/qa-packages.json qa-dist/packages-report.json
           cat qa-dist/release.json
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
         with:
           name: academy-qa-package
           path: qa-dist/

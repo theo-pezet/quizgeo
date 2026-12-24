@@ -100,7 +100,7 @@ function formatConsoleArg(arg) {
 
 
 
-export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, requested = false, isVisible = () => true, persistence = null }) {
+export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, requested = false, hosted = false, isVisible = () => true, persistence = null }) {
   const state = {
     config: requested ? { status: "loading", reason: "" } : { status: "disabled", reason: "The experimental JavaScript workspace was not requested. Add ?atlas-js=1 to the local ?atlas=1 development URL." },
     code: ATLAS_JS_DEMO_SCRIPT,
@@ -999,6 +999,10 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     updateControlsDom();
   }
 
+  function modulesSummary() {
+    return "Module 2 covers JavaScript fundamentals and ends with an order-engine project. Module 3 covers the DOM and events and ends with an interactive cart.";
+  }
+
   function homeEntryHtml() {
     if (!requested) return "";
     const config = state.config;
@@ -1007,9 +1011,11 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     }
     if (config.status === "ready") {
       return (
-        '<div class="section panel" id="atlasJsEntryPanel"><div class="sectionhead"><h2>Experimental JavaScript workspace (local only)</h2><span class="tag">Opt-in · local</span></div>' +
-        '<p class="tiny muted">QuickJS-WASM isolated Runner on a separate local origin. Contract <code>atlas-js-execution-contract@1</code>: synchronous JavaScript + virtual DOM + controlled click. Module 2 — JavaScript Fundamentals offers six progressive activities and an order-engine mini-project under <code>atlas-js-curriculum@1</code>, alongside three separate diagnostic pilots. Module 3 — JavaScript DOM &amp; Events is a persistent local durable edition under <code>atlas-js-dom-curriculum@1</code> (edition <code>atlas-js-module3@5</code>, policy <code>atlas-js-module3-durable@5</code>): six progressive DOM activities and an interactive Harbor &amp; Pine cart mini-project whose drafts, revisions, attempts and assistance are saved locally on this device in the isolated <code>javascript.module3</code> subsection. Confirmed saved @5 attempts with both integrity gates passed can credit demonstrated Module 3 skills in the local Skill passport as persisted practice evidence; historical @1/@2/@3 attempts remain experimental history and never credit. Promise/async/await are experimental and outside evaluated competencies. Module 2 and Module 3 saved work use separate subsections of the ATLAS IndexedDB document and are included in native ATLAS v2 and global version 2 backups. Confirmed saved @3 Module 2 and @5 Module 3 attempts are local practice evidence in the Skill passport (never a professional certification); historical @4 evidence remains readable under JSDOM-PASS-001 eligibility; free Run, diagnostic pilots and experimental @1/@2/@3 history never credit.</p>' +
-        `<div class="actions">${btn("Open experimental JavaScript workspace", "atlas-js-open", true)}</div>` +
+        (hosted
+          ? `<div class="section panel" id="atlasJsEntryPanel"><div class="sectionhead"><h2>JavaScript workspace</h2><span class="tag">Private testing</span></div><p class="muted">Write JavaScript, run it in an isolated Runner and test it against published checks. ${esc(modulesSummary())}</p><p class="tiny muted">Your code, tests and help history are saved on this device and included in ATLAS and global version 2 backups. Passed checks feed your local Skill passport: practice evidence, not a certificate.</p>`
+          : '<div class="section panel" id="atlasJsEntryPanel"><div class="sectionhead"><h2>Experimental JavaScript workspace (local only)</h2><span class="tag">Opt-in · local</span></div>' +
+        '<p class="tiny muted">QuickJS-WASM isolated Runner on a separate local origin. Contract <code>atlas-js-execution-contract@1</code>: synchronous JavaScript + virtual DOM + controlled click. Module 2 — JavaScript Fundamentals offers six progressive activities and an order-engine mini-project under <code>atlas-js-curriculum@1</code>, alongside three separate diagnostic pilots. Module 3 — JavaScript DOM &amp; Events is a persistent local durable edition under <code>atlas-js-dom-curriculum@1</code> (edition <code>atlas-js-module3@5</code>, policy <code>atlas-js-module3-durable@5</code>): six progressive DOM activities and an interactive Harbor &amp; Pine cart mini-project whose drafts, revisions, attempts and assistance are saved locally on this device in the isolated <code>javascript.module3</code> subsection. Confirmed saved @5 attempts with both integrity gates passed can credit demonstrated Module 3 skills in the local Skill passport as persisted practice evidence; historical @1/@2/@3 attempts remain experimental history and never credit. Promise/async/await are experimental and outside evaluated competencies. Module 2 and Module 3 saved work use separate subsections of the ATLAS IndexedDB document and are included in native ATLAS v2 and global version 2 backups. Confirmed saved @3 Module 2 and @5 Module 3 attempts are local practice evidence in the Skill passport (never a professional certification); historical @4 evidence remains readable under JSDOM-PASS-001 eligibility; free Run, diagnostic pilots and experimental @1/@2/@3 history never credit.</p>') +
+        `<div class="actions">${btn(hosted ? "Open JavaScript workspace" : "Open experimental JavaScript workspace", "atlas-js-open", true)}</div>` +
         `<p class="tiny muted" id="atlasJsServedSha">Runner origin: <code>${esc(config.origin)}</code>${config.servedSha ? ` · served commit <code>${esc(config.servedSha)}</code>` : ""}</p></div>`
       );
     }
@@ -1022,7 +1028,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
   function render() {
     if (!configReady()) {
       return (
-        heading("ATLAS · EXPERIMENTAL JAVASCRIPT", "Experimental JavaScript workspace", "Local opt-in only; execution diagnostics are not pedagogical proofs.") +
+        heading("ATLAS · EXPERIMENTAL JAVASCRIPT", "Experimental JavaScript workspace", hosted ? "Execution diagnostics are not pedagogical proofs." : "Local opt-in only; execution diagnostics are not pedagogical proofs.") +
         `<div class="actions back">${btn("← ATLAS module", "atlas-home")}</div>` +
         `<div class="section panel" id="atlasJsPanel">${state.config.status === "loading" ? '<p class="tiny muted" id="atlasJsUnavailable" role="status">Checking the local experimental JavaScript Runner configuration… HTML/CSS ATLAS activities remain available.</p>' : `<p class="notice" id="atlasJsUnavailable" role="status">${esc(state.config.reason || "The experimental JavaScript workspace is disabled in this mode.")} HTML/CSS ATLAS activities remain available.</p>`}</div>`
       );
@@ -1056,7 +1062,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
        <h1>JavaScript laboratory — Module 2, Module 3 DOM local durable edition and diagnostic pilots</h1>
        <span class="spacer"></span><span class="chip exp">Experimental</span>
       </header>
-      <div class="exp-banner" role="status"><strong>Experimental — local opt-in only.</strong> QuickJS-WASM runs in an isolated local Runner. Run is free execution and never evidence; Run tests evaluates the selected item with the trusted host corrector. Module 2 activities, Module 3 DOM activities and diagnostic pilots stay separate. Confirmed saved @3 Module 2 attempts and @5 Module 3 attempts can credit demonstrated local JavaScript skills in the Skill passport as persisted practice evidence (never a certification). Historical @4 Module 3 attempts remain readable under JSDOM-PASS-001 eligibility (new @5 evaluation may be required for web.js-dom-select.apply); Module 2 @1/@2 and Module 3 @1/@2/@3 history remain experimental and never credit; free Run and pilots never credit.</div>` +
+      <div class="exp-banner" role="status">${hosted ? "<strong>Private testing.</strong> " : "<strong>Experimental — local opt-in only.</strong> "}QuickJS-WASM runs in an isolated local Runner. Run is free execution and never evidence; Run tests evaluates the selected item with the trusted host corrector. Module 2 activities, Module 3 DOM activities and diagnostic pilots stay separate. Confirmed saved @3 Module 2 attempts and @5 Module 3 attempts can credit demonstrated local JavaScript skills in the Skill passport as persisted practice evidence (never a certification). Historical @4 Module 3 attempts remain readable under JSDOM-PASS-001 eligibility (new @5 evaluation may be required for web.js-dom-select.apply); Module 2 @1/@2 and Module 3 @1/@2/@3 history remain experimental and never credit; free Run and pilots never credit.</div>` +
       (persistence ? persistence.statusHtml() + persistence.storageNoticeHtml() : "") +
       `<div class="notice" id="atlasJsContractNotice" role="status"><strong>Execution contract 01 (<code>atlas-js-execution-contract@1</code>).</strong> Evaluated scope: synchronous JavaScript features, virtual DOM <code>querySelector/textContent/classList</code>, typed <code>console.log</code> and host-controlled <code>click</code> events. Promise / async / await are experimental and outside the first-module evaluated competencies; a technical <code>ok</code> is not a pedagogical proof. Free Run and diagnostic pilots never credit; confirmed saved @3 Module 2 attempts and @5 Module 3 attempts feed local JavaScript evidence in the Skill passport only, never a professional certification. Module 3 DOM activities reuse the same isolated Runner, virtual DOM, protocol and trusted host corrector; their persistent isolated <code>javascript.module3</code> section stores confirmed @5 attempts as local durable practice evidence. Historical @4 attempts remain readable under JSDOM-PASS-001 eligibility (new @5 evaluation may be required for web.js-dom-select.apply), while @1/@2/@3 history stays experimental and is never credited. Runner origin: <code>${esc(state.runnerOrigin ?? "")}</code>${state.servedSha ? ` — served commit <code>${esc(state.servedSha)}</code>` : ""} — protocol <code>${esc(ATLAS_JS_PROTOCOL)}</code> — engine <code>${esc(ATLAS_JS_ENGINE)}</code>.</div>` +
       `<div class="atlas-work">` +
@@ -1220,7 +1226,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       state.running = false;
       state.active = null;
       state.session = null;
-      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + " No code was executed; check the local integration server.";
+      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + (hosted ? " No code was executed; check your connection, then reload the page." : " No code was executed; check the local integration server.");
       rerender();
     }
   }
@@ -1372,7 +1378,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       state.evaluation = null;
       state.evalPreview = null;
       clearDomDisplay();
-      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + " No code was executed; check the local integration server.";
+      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + (hosted ? " No code was executed; check your connection, then reload the page." : " No code was executed; check the local integration server.");
       rerender();
     }
   }
@@ -1542,7 +1548,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       state.session = null;
       clearCurriculumDisplay();
       clearDomDisplay();
-      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + " No code was executed; check the local integration server.";
+      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + (hosted ? " No code was executed; check your connection, then reload the page." : " No code was executed; check the local integration server.");
       rerender();
     }
   }
@@ -1738,7 +1744,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       state.active = null;
       state.session = null;
       clearDomDisplay();
-      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + " No code was executed; check the local integration server.";
+      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + (hosted ? " No code was executed; check your connection, then reload the page." : " No code was executed; check the local integration server.");
       rerender();
     }
   }

@@ -6,7 +6,7 @@
 // this module never evaluates learner code on the Academy thread and never
 // exposes host objects to the Runner.
 
-import { isLocalDevelopmentHost } from "./activation.mjs";
+import { isApprovedJsRunnerOrigin } from "./activation.mjs";
 
 export const ATLAS_JS_PROTOCOL = "atlas-js-isolation-poc@1";
 export const ATLAS_JS_ENGINE = "quickjs-emscripten@0.32.0";
@@ -83,8 +83,8 @@ export function loadAtlasJsRunnerConfig() {
       if (!/^https?:$/.test(parsed.protocol) || parsed.username || parsed.password || parsed.pathname !== "/" || parsed.search || parsed.hash) {
         return { status: "unavailable", reason: "JavaScript Runner origin must be a clean http(s) origin." };
       }
-      if (!isLocalDevelopmentHost(parsed.hostname)) {
-        return { status: "unavailable", reason: "JavaScript Runner origin must be a local loopback origin for this local-only workspace." };
+      if (!isApprovedJsRunnerOrigin(parsed)) {
+        return { status: "unavailable", reason: "JavaScript Runner origin must be a local loopback origin or the approved hosted Runner origin." };
       }
       if (parsed.origin === location.origin) {
         return { status: "unavailable", reason: "JavaScript Runner origin must differ from the Academy origin." };

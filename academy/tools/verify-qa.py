@@ -1,4 +1,4 @@
-"""Verify the two QA bundles before any upload. No network, no credentials.
+"""Verify the three QA bundles before any upload. No network, no credentials.
 
     python3 academy/tools/verify-qa.py [qa-dist]
 
@@ -10,10 +10,10 @@ Fails (exit 1) unless:
 - the working tree under academy/ has no uncommitted changes to tracked files
   (untracked files are excluded from bundles; ignored generated dependencies
   such as python-runner/pyodide are allowed);
-- the product is the approved QA7 one: release.json names the pinned product
+- the product is the approved QA8 one: release.json names the pinned product
   commit, its source equals the checked-out built commit HEAD, and the Git
   diff from the pinned product to HEAD (tooling excluded) is recomputed here;
-  qa-fixes.json must remain empty for QA7;
+  qa-fixes.json must remain empty for QA8;
 - UX-003 version.json in the Academy bundle is present, exactly matches the
   expected release metadata, and is covered by the manifest;
 - the exact Academy inventory is reconstructed from the approved product P7
@@ -29,16 +29,18 @@ Fails (exit 1) unless:
   Wheels must match their sha256 in pyodide-lock.json and the local runtime
   file; core runtime files and the lock/package metadata must match the local
   runtime, with Pyodide version 314.0.8;
-- hosted packaging keeps experimental ATLAS HTML/CSS and JavaScript behind
-  their product gates: academy/atlas/js-runner-origin.json must remain
-  {"runnerOrigin": null}, no JavaScript Runner/QuickJS/prototype asset or
-  development artifact may appear in either bundle, and Academy may contain
-  no runtime or WebAssembly files;
+- ATLAS-HOST-01: academy/atlas/hosted.mjs and js-runner-origin.json are exactly
+  the generated activation files for the pinned Academy and JavaScript Runner
+  origins; the js-runner bundle is rebuilt from an explicit allowlist of
+  approved product blobs (no test, server, host page or CSP probe); no
+  JavaScript Runner/QuickJS/prototype asset or development artifact may appear
+  in the Academy or Python Runner bundle, and Academy may contain no runtime
+  or WebAssembly files;
 - both _headers files exactly equal their approved templates with the pinned
-  origin substitutions, and keep their CSPs (Academy: frame-src = runner only,
+  origin substitutions, and keep their CSPs (Academy: frame-src = the two runners only,
   frame-ancestors 'none'; runner: frame-ancestors = Academy only,
   'wasm-unsafe-eval' and no 'unsafe-eval');
-- the two bundles are strictly separate (no runner file or wheel in Academy,
+- the bundles are strictly separate (no runner file or wheel in Academy,
   no Academy page, script or data in the runner);
 - every manifest entry matches the independently expected inventory (no
   duplicate entries, no extra/missing paths, exact bytes and sha256);
@@ -68,8 +70,21 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIST = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "qa-dist"
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
-EXPECTED_RELEASE = "qa7"
-EXPECTED_PRODUCT = "2c0485a9c939d772fee549236d3d8edc46cb5a4a"
+JS_RUNNER = "https://skilltrail-qa-js-runner.fico0012.workers.dev"
+JS_SOURCE = "prototypes/atlas-js-isolation-poc"
+JS_RUNNER_FILES = {
+    "index.html": "runner/index.html",
+    "runner.js": "runner/runner.js",
+    "worker.js": "runner/worker.js",
+    "guest-bootstrap.mjs": "runner/guest-bootstrap.mjs",
+    "virtual-dom.mjs": "runner/virtual-dom.mjs",
+    "shared/protocol.mjs": "shared/protocol.mjs",
+    "shared/js-subset.mjs": "shared/js-subset.mjs",
+}
+JS_VENDOR = JS_SOURCE + "/runner/vendor/quickjs/"
+PRODUCT_PATHS = ["academy", JS_SOURCE + "/runner", JS_SOURCE + "/shared"]
+EXPECTED_RELEASE = "qa8"
+EXPECTED_PRODUCT = "4036c4ce20ed7f1e250c42691ab392e851ef34da"
 EXPECTED_PYODIDE = "314.0.8"
 EXPECTED_PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"}
@@ -173,8 +188,8 @@ for key in ("source", "product", "release", "academyOrigin", "runnerOrigin"):
 if release.get("release") != EXPECTED_RELEASE:
     fail(f"release.json: unexpected release {release.get('release')}")
 if release.get("product") != EXPECTED_PRODUCT:
-    fail(f"release.json: product {release.get('product')} is not the approved QA7 product {EXPECTED_PRODUCT}")
-if release.get("academyOrigin") != HOST or release.get("runnerOrigin") != RUNNER:
+    fail(f"release.json: product {release.get('product')} is not the approved QA8 product {EXPECTED_PRODUCT}")
+if release.get("academyOrigin") != HOST or release.get("runnerOrigin") != RUNNER or release.get("jsRunnerOrigin") != JS_RUNNER:
     fail("release.json: unexpected origins")
 if release.get("pyodide") != EXPECTED_PYODIDE:
     fail(f"release.json: unexpected Pyodide version {release.get('pyodide')}")
@@ -189,7 +204,7 @@ try:
         raise ValueError("fixes must be a list")
     expected_fixes = [{"id": fix["id"], "files": fix["files"]} for fix in qa_fixes]
     if expected_fixes:
-        fail("academy/deploy/qa-fixes.json must remain empty for QA7")
+        fail("academy/deploy/qa-fixes.json must remain empty for QA8")
 except Exception as e:
     fail(f"qa-fixes.json unreadable: {e}")
 if release.get("qaFixes") != expected_fixes:
@@ -198,7 +213,7 @@ if release.get("qaFixes") != expected_fixes:
 # The working tree and HEAD must be the clean commit that was built. Tracked
 # product changes are refused; untracked files are not part of the bundles and
 # ignored generated dependencies (python-runner/pyodide) remain allowed.
-worktree = git_command("status", "--porcelain=v1", "--untracked-files=no", "--", "academy")
+worktree = git_command("status", "--porcelain=v1", "--untracked-files=no", "--", *PRODUCT_PATHS)
 if worktree.returncode != 0:
     fail("git: cannot inspect the working tree under academy/")
 else:
@@ -218,13 +233,13 @@ if release.get("source") != head:
 
 product_result = git_command("rev-parse", "--verify", EXPECTED_PRODUCT + "^{commit}")
 if git_text(product_result) != EXPECTED_PRODUCT:
-    fail("pinned QA7 product commit is missing or does not resolve exactly: " + EXPECTED_PRODUCT)
+    fail("pinned QA8 product commit is missing or does not resolve exactly: " + EXPECTED_PRODUCT)
 else:
     ancestor = git_command("merge-base", "--is-ancestor", EXPECTED_PRODUCT, head) if head else None
     if ancestor is None or ancestor.returncode != 0:
-        fail("pinned QA7 product commit is not an ancestor of the checked-out commit")
+        fail("pinned QA8 product commit is not an ancestor of the checked-out commit")
     elif head:
-        diff_result = git_command("diff", "--name-only", EXPECTED_PRODUCT, head, "--", "academy", *TOOLING)
+        diff_result = git_command("diff", "--name-only", EXPECTED_PRODUCT, head, "--", *PRODUCT_PATHS, *TOOLING)
         if diff_result.returncode != 0:
             fail("git: cannot independently recompute the product diff")
         else:
@@ -271,7 +286,7 @@ if version_meta is not None:
         fail("academy/version.json bytes do not match the expected generated metadata")
 
 tree_entries = {}
-tree_result = git_command("ls-tree", "-r", "-z", EXPECTED_PRODUCT, "--", "academy")
+tree_result = git_command("ls-tree", "-r", "-z", EXPECTED_PRODUCT, "--", *PRODUCT_PATHS)
 if tree_result.returncode != 0:
     fail(f"git: cannot list the approved product tree {EXPECTED_PRODUCT}: {tree_result.stderr.decode('utf-8', errors='replace').strip()}")
 else:
@@ -306,7 +321,7 @@ for path, (mode, obj_type, obj) in sorted(tree_entries.items()):
             continue
         product_copy[rel.as_posix()] = (mode, obj)
 
-for required in ("version.json", "python/runner-origin.json", *sorted(FONT_LICENSES)):
+for required in ("version.json", "python/runner-origin.json", "atlas/js-runner-origin.json", "atlas/hosted.mjs", *sorted(FONT_LICENSES)):
     if required not in product_copy:
         fail(f"approved product tree is missing required file: academy/{required}")
 
@@ -355,9 +370,10 @@ def cat_blobs(objects):
     return result
 
 
+GENERATED_APP = {"version.json", "python/runner-origin.json", "atlas/js-runner-origin.json", "atlas/hosted.mjs"}
 needed_objects = []
 for rel, (mode, obj) in product_copy.items():
-    if rel not in {"version.json", "python/runner-origin.json"}:
+    if rel not in GENERATED_APP:
         needed_objects.append(obj)
 template_objs = {}
 for template_path in ("academy/_headers.example", "academy/python-runner/_headers"):
@@ -371,11 +387,25 @@ for name in RUNNER_SOURCES:
     if obj:
         runner_source_objs[name] = obj
         needed_objects.append(obj)
+js_runner_objs = {}
+for rel, name in JS_RUNNER_FILES.items():
+    obj = approved_object(f"{JS_SOURCE}/{name}")
+    if obj:
+        js_runner_objs[rel] = obj
+for path in sorted(tree_entries):
+    if path.startswith(JS_VENDOR):
+        obj = approved_object(path)
+        if obj:
+            js_runner_objs[path[len(JS_SOURCE + "/runner/"):]] = obj
+if "vendor/quickjs/emscripten-module.wasm" not in js_runner_objs:
+    fail("approved product tree is missing the vendored QuickJS engine")
+js_headers_obj = approved_object(JS_SOURCE + "/runner/_headers")
+needed_objects.extend([*js_runner_objs.values(), *([js_headers_obj] if js_headers_obj else [])])
 blob_data = cat_blobs(needed_objects)
 
 expected_app = {}
 for rel, (mode, obj) in sorted(product_copy.items()):
-    if rel in {"version.json", "python/runner-origin.json"}:
+    if rel in GENERATED_APP:
         continue
     data = blob_data.get(obj)
     if data is None:
@@ -386,6 +416,30 @@ for rel, (mode, obj) in sorted(product_copy.items()):
 expected_app["version.json"] = json_byte_variants(expected_version)
 expected_app["python/runner-origin.json"] = json_byte_variants({"runnerOrigin": RUNNER})
 
+expected_app["atlas/js-runner-origin.json"] = json_byte_variants({"runnerOrigin": JS_RUNNER, "servedSha": head})
+hosted_expected = (
+    "// Generated by academy/tools/build-qa.py for the private QA bundle.\nexport const ATLAS_HOSTED = Object.freeze("
+    + json.dumps({"academyOrigin": HOST, "jsRunnerOrigin": JS_RUNNER}) + ");\n"
+).encode("utf-8")
+expected_app["atlas/hosted.mjs"] = [fingerprint_bytes(hosted_expected)]
+
+expected_js_runner = {}
+for rel, obj in sorted(js_runner_objs.items()):
+    data = blob_data.get(obj)
+    if data is None:
+        fail(f"approved JavaScript Runner source unreadable: {rel}")
+        continue
+    expected_js_runner[rel] = [fingerprint_bytes(data)]
+expected_js_runner["config.json"] = json_byte_variants({"hostOrigin": HOST, "servedSha": head})
+js_headers_expected = None
+if js_headers_obj is None or js_headers_obj not in blob_data:
+    fail("approved JavaScript Runner _headers template unavailable")
+else:
+    if b"https://academy.example.org" not in blob_data[js_headers_obj]:
+        fail("approved JavaScript Runner _headers template lacks its Academy origin placeholder")
+    js_headers_expected = blob_data[js_headers_obj].replace(b"https://academy.example.org", HOST.encode("utf-8"))
+    expected_js_runner["_headers"] = [fingerprint_bytes(js_headers_expected)]
+
 academy_headers_expected = None
 template_obj = template_objs.get("academy/_headers.example")
 if template_obj is None or template_obj not in blob_data:
@@ -394,7 +448,7 @@ else:
     template = blob_data[template_obj]
     if b"RUNNER_ORIGIN" not in template:
         fail("approved Academy _headers template lacks its RUNNER_ORIGIN placeholder")
-    academy_headers_expected = template.replace(b"RUNNER_ORIGIN", RUNNER.encode("utf-8"))
+    academy_headers_expected = template.replace(b"RUNNER_ORIGIN", (RUNNER + " " + JS_RUNNER).encode("utf-8"))
     expected_app["_headers"] = [fingerprint_bytes(academy_headers_expected)]
 
 expected_runner = {}
@@ -639,17 +693,20 @@ def check_experimental_boundaries(expected_app, expected_runner, found_app, foun
         except Exception as e:
             fail(f"academy/atlas/js-runner-origin.json unreadable: {e}")
         else:
-            if js_origin != {"runnerOrigin": None}:
-                fail("academy/atlas/js-runner-origin.json must keep runnerOrigin null in hosted packaging")
+            if js_origin != {"runnerOrigin": JS_RUNNER, "servedSha": head}:
+                fail("academy/atlas/js-runner-origin.json must name only the approved JavaScript Runner origin")
 
 
 found_app = scan_tree(DIST / "academy", "academy")
 found_run = scan_tree(DIST / "runner", "runner")
+found_js = scan_tree(DIST / "js-runner", "js-runner")
 check_experimental_boundaries(expected_app, expected_runner, found_app, found_run)
 verify_manifest("academy", expected_app, found_app)
 verify_manifest("runner", expected_runner, found_run)
+verify_manifest("js-runner", expected_js_runner, found_js)
 verify_bundle("academy", expected_app, found_app)
 verify_bundle("runner", expected_runner, found_run)
+verify_bundle("js-runner", expected_js_runner, found_js)
 
 app, run = DIST / "academy", DIST / "runner"
 # Separation (also guaranteed by the exact inventories above; kept explicit).
@@ -695,7 +752,7 @@ if ah_bytes is not None:
     ah = ah_bytes.decode("utf-8", errors="replace")
     if academy_headers_expected is not None and ah_bytes != academy_headers_expected:
         fail("academy _headers does not exactly match the approved template with the pinned Runner origin substitution")
-    for needle in (f"frame-src {RUNNER};", "frame-ancestors 'none'", "script-src 'self';", "connect-src 'self';", "X-Content-Type-Options: nosniff"):
+    for needle in (f"frame-src {RUNNER} {JS_RUNNER};", "frame-ancestors 'none'", "script-src 'self';", "connect-src 'self';", "X-Content-Type-Options: nosniff"):
         if needle not in ah:
             fail(f"academy _headers lacks: {needle}")
 rh_bytes = read_bundle_bytes(run / "_headers", "runner/_headers")
@@ -707,7 +764,16 @@ if rh_bytes is not None:
     for needle in (f"frame-ancestors {HOST};", "script-src 'self' 'wasm-unsafe-eval';", "default-src 'none'", "X-Content-Type-Options: nosniff"):
         if needle not in rh:
             fail(f"runner _headers lacks: {needle}")
-for text, who in ((ah, "academy"), (rh, "runner")):
+jh_bytes = read_bundle_bytes(DIST / "js-runner" / "_headers", "js-runner/_headers")
+jh = ""
+if jh_bytes is not None:
+    jh = jh_bytes.decode("utf-8", errors="replace")
+    if js_headers_expected is not None and jh_bytes != js_headers_expected:
+        fail("js-runner _headers does not exactly match the approved template with the pinned Academy origin substitution")
+    for needle in (f"frame-ancestors {HOST}\n", "script-src 'self' 'wasm-unsafe-eval';", "default-src 'none'", "form-action 'none'", "X-Content-Type-Options: nosniff"):
+        if needle not in jh:
+            fail(f"js-runner _headers lacks: {needle.strip()}")
+for text, who in ((ah, "academy"), (rh, "runner"), (jh, "js-runner")):
     if "'unsafe-eval'" in text.replace("'wasm-unsafe-eval'", "") or "RUNNER_ORIGIN" in text or "example.org" in text:
         fail(f"{who} _headers: placeholder or unsafe-eval")
 
@@ -716,4 +782,4 @@ if problems:
     print("\n".join("- " + p for p in problems))
     sys.exit(1)
 print(f"QA bundles verified: product {release['product']} + fixes {[f['id'] for f in release.get('qaFixes', [])]}, source {release['source']}")
-print(f"Verified exact inventories: academy {len(expected_app)} files, runner {len(expected_runner)} files; manifests checked but not trusted as source of truth.")
+print(f"Verified exact inventories: academy {len(expected_app)} files, runner {len(expected_runner)} files, js-runner {len(expected_js_runner)} files; manifests checked but not trusted as source of truth.")

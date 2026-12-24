@@ -2,10 +2,12 @@
 #
 # Triggered ONLY by pushing a tag (an explicit act; branches, pull requests
 # and forks never trigger it):
-#   academy-qa/deploy-<label>                    build, verify, upload both Workers
+#   academy-qa/deploy-<label>                    build, verify, upload the three Workers
 #   academy-qa/deploy-runner-<label>             the runner only
+#   academy-qa/deploy-js-runner-<label>          the ATLAS JavaScript runner only
 #   academy-qa/deploy-academy-<label>            Academy only
 #   academy-qa/rollback-runner-<version-id>      switch the runner back to a version
+#   academy-qa/rollback-js-runner-<version-id>   switch the JavaScript runner back
 #   academy-qa/rollback-academy-<version-id>     switch Academy back to a version
 # (A manual "Run workflow" button would need this file on the default branch,
 # which this mission must not touch; tags give the same explicit control.)
@@ -15,10 +17,10 @@
 #   approval, and only that environment holds the Cloudflare token
 #   (secret CLOUDFLARE_API_TOKEN, permission "Workers Scripts: Edit" on his
 #   account only) and the account id (variable CLOUDFLARE_ACCOUNT_ID).
-# - It rebuilds both bundles from the tagged commit, verifies the pinned
+# - It rebuilds the three bundles from the tagged commit, verifies the pinned
 #   runtime, the scientific wheels (sha256), the manifests, the CSPs and
-#   that the product equals the audited Forge commit, then uploads the runner
-#   first and Academy second, each to its own Worker.
+#   that the product equals the pinned approved commit, then uploads the runners
+#   first and Academy last, each to its own Worker.
 # - Never deploys Personal Alpha (skilltrail.theo-pezet.fr): that name is in
 #   no configuration here.
 name: Academy QA deploy
@@ -54,9 +56,9 @@ jobs:
           tag="${GITHUB_REF#refs/tags/academy-qa/}"
           git merge-base --is-ancestor "$GITHUB_SHA" origin/academy/checkpoint-qa || { echo "The tagged commit is not on academy/checkpoint-qa"; exit 1; }
           uuid='[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
-          if [[ "$tag" =~ ^rollback-(runner|academy)-($uuid)$ ]]; then
+          if [[ "$tag" =~ ^rollback-(js-runner|runner|academy)-($uuid)$ ]]; then
             echo "action=rollback" >> "$GITHUB_OUTPUT"; echo "target=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"; echo "version=${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
-          elif [[ "$tag" =~ ^deploy-(runner|academy)-[A-Za-z0-9._-]+$ ]]; then
+          elif [[ "$tag" =~ ^deploy-(js-runner|runner|academy)-[A-Za-z0-9._-]+$ ]]; then
             echo "action=deploy" >> "$GITHUB_OUTPUT"; echo "target=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
           elif [[ "$tag" =~ ^deploy-[A-Za-z0-9._-]+$ ]]; then
             echo "action=deploy" >> "$GITHUB_OUTPUT"; echo "target=both" >> "$GITHUB_OUTPUT"
@@ -92,6 +94,18 @@ jobs:
           { echo "## Runner"; grep -iE "version id|https://" /tmp/runner-deploy.txt || true; } >> "$GITHUB_STEP_SUMMARY"
       - name: Check the runner from outside
         if: steps.plan.outputs.action == 'deploy' && (steps.plan.outputs.target == 'both' || steps.plan.outputs.target == 'runner')
+        run: python3 academy/tools/check-qa-live.py --python-runner-only --wait 240
+      - name: Deploy the JavaScript runner
+        if: steps.plan.outputs.action == 'deploy' && (steps.plan.outputs.target == 'both' || steps.plan.outputs.target == 'js-runner')
+        working-directory: academy/deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -o pipefail
+          npx wrangler deploy --config js-runner-qa.wrangler.jsonc --message "${GITHUB_REF_NAME} ${GITHUB_SHA::12}" | tee /tmp/js-runner-deploy.txt
+          { echo "## JavaScript runner"; grep -iE "version id|https://" /tmp/js-runner-deploy.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Check both runners from outside
+        if: steps.plan.outputs.action == 'deploy' && steps.plan.outputs.target == 'both'
         run: python3 academy/tools/check-qa-live.py --runner-only --wait 240
       - name: Deploy Academy
         if: steps.plan.outputs.action == 'deploy' && (steps.plan.outputs.target == 'both' || steps.plan.outputs.target == 'academy')
@@ -110,7 +124,7 @@ jobs:
           VERSION: ${{ steps.plan.outputs.version }}
           TARGET: ${{ steps.plan.outputs.target }}
         run: |
-          case "$TARGET" in runner) name=skilltrail-qa-runner ;; academy) name=skilltrail-qa ;; esac
+          case "$TARGET" in runner) name=skilltrail-qa-runner ;; js-runner) name=skilltrail-qa-js-runner ;; academy) name=skilltrail-qa ;; esac
           npx wrangler rollback "$VERSION" --name "$name" --message "rollback ${GITHUB_REF_NAME} by ${GITHUB_ACTOR}" -y
-      - name: Check both sites from outside
+      - name: Check all sites from outside
         run: python3 academy/tools/check-qa-live.py --wait 240

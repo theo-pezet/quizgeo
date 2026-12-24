@@ -1,12 +1,13 @@
 # Academy QA — deployment procedure
 
-Two Cloudflare Workers, **static assets only** (no Worker code, no KV, R2,
+Three Cloudflare Workers, **static assets only** (no Worker code, no KV, R2,
 D1, Durable Objects or AI; Workers Free; static-asset requests are not billed):
 
 | Worker | Address | Exposure |
 |---|---|---|
 | `skilltrail-qa` (Academy) | https://skilltrail-qa.theo-pezet.fr (custom domain) | Protected by the existing Access app "Skilltrail Academy - QA Sandbox". `workers_dev` and preview/version URLs **off** (set on every deploy) |
 | `skilltrail-qa-runner` (Python runner) | https://skilltrail-qa-runner.fico0012.workers.dev | Public static files (Pyodide, verified wheels, runner code; no personal data). Framing limited to Academy QA by CSP `frame-ancestors`; messages accepted only from that origin. **Not authentication.** Preview URLs off |
+| `skilltrail-qa-js-runner` (ATLAS JavaScript runner, from QA8) | https://skilltrail-qa-js-runner.fico0012.workers.dev | Public static files (QuickJS-WASM engine and runner code; no personal data), on its own origin. Same framing and message limits as the Python runner. **Not authentication.** Preview URLs off |
 
 Personal Alpha (`skilltrail.theo-pezet.fr`) is in no configuration here.
 
@@ -14,7 +15,7 @@ Personal Alpha (`skilltrail.theo-pezet.fr`) is in no configuration here.
 
 1. Someone with write access pushes a tag `academy-qa/deploy-<label>` on a
    commit of `academy/checkpoint-qa` (variants: `deploy-runner-<label>`,
-   `deploy-academy-<label>`).
+   `deploy-js-runner-<label>`, `deploy-academy-<label>`).
 2. Workflow **Academy QA deploy** starts and **waits for Théo's approval**
    (GitHub environment `academy-qa`). Branch pushes and pull requests never
    start it, and they never see the token.
@@ -153,6 +154,14 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Inventaire Academy :** 149 fichiers avec les 3 licences OFL des polices (`fonts/JetBrainsMono-OFL.txt`, `fonts/Nunito-OFL.txt`, `fonts/NunitoSans-OFL.txt`) incluses explicitement avec leurs octets Git approuvés (QA7-PKG-001) ; aucun autre fichier TXT n’est copié.
 - **Experimental components:** the hosted Academy bundle keeps `atlas/js-runner-origin.json` exactly `{"runnerOrigin": null}`, retains only the Python Runner in its `frame-src`, and contains no JavaScript Runner, QuickJS, prototype or development artifact; the Runner likewise contains only the Python Runner sources, Pyodide runtime and verified wheels. ATLAS HTML/CSS and experimental JavaScript modules remain in the product behind their existing loopback and explicit opt-in gates (products unchanged); no hosted ATLAS/JavaScript access or new public endpoint is added. JavaScript durable credit remains zero (product unchanged; targeted tests).
 - **QA6 history:** the QA6 deployment section above and the historical tools on `academy/checkpoint-qa` (`e96fda55…`) are unchanged; QA7 packaging does not alter them.
+
+## QA8 packaging candidate (not deployed)
+
+- **Product P8** `4036c4ce20ed7f1e250c42691ab392e851ef34da`: QA7 + JavaScript Module 2 passport (#57) + DOM Module 3 `@5` (#58) + ATLAS-HOST-01. `qa-fixes.json` stays empty; earlier product pins (QA5, QA6, QA7) are refused.
+- **ATLAS becomes available on the private QA site** (Modules 0–3). The repository keeps `atlas/hosted.mjs` at `null`; only `build-qa.py` writes the two exact https origins, and `verify-qa.py` compares them byte for byte. Any other origin stays disabled.
+- **Third bundle `js-runner`**, rebuilt from an explicit file list (no probe or test file), with its own `_headers`. Deployment order: Python runner, JavaScript runner, Academy. Rollback tag: `academy-qa/rollback-js-runner-<version-id>`.
+- **Before deployment:** `deploy/test_qa_hosted_browser.py` runs the built bundle on three local TLS origins with the exact headers. It does not check Cloudflare itself.
+- **Rollback to QA7:** roll back Academy alone. QA7 ignores ATLAS data without deleting it, but cannot import a global v2 backup that contains ATLAS.
 
 ## Known anomalies
 

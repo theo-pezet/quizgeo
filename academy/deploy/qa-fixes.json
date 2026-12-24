@@ -1,4 +1,4 @@
 {
-  "comment": "QA7 packaging: the approved product P7 pinned by build-qa.py and verify-qa.py is the accepted Sentier V2 Integration 05 candidate 2c0485a9c939d772fee549236d3d8edc46cb5a4a (all approved work of PR #52, #53/#54 and #55; #53 is already included in #54). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly. Experimental ATLAS HTML/CSS and JavaScript stay behind their product loopback/opt-in gates; no JavaScript Runner/QuickJS asset or development artifact is packaged and no hosted JavaScript Runner origin is configured.",
+  "comment": "QA8 packaging: the approved product P8 pinned by build-qa.py and verify-qa.py is 4036c4ce20ed7f1e250c42691ab392e851ef34da (QA7 product + PR #57 JavaScript Module 2 passport + PR #58 DOM Module 3 @5 + ATLAS-HOST-01 hosted activation). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }

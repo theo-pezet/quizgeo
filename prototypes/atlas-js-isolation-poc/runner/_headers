@@ -1,0 +1,10 @@
+# Response headers for the ATLAS JavaScript Runner when it is hosted as a
+# static site (Cloudflare Workers static assets format). build-qa.py replaces
+# the Academy origin. Same policy as runner_csp() in serve.py and
+# js_runner_csp() in academy/tools/serve-atlas-js.py, so it is tested locally.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'none'; font-src 'none'; media-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors https://academy.example.org
+  Cross-Origin-Resource-Policy: same-origin
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
