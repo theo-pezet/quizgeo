@@ -928,7 +928,9 @@ export function applyAtlasJsDraft(data, { activityId, code, kind = "autosave", a
   const existingIds = new Set([...atlasJsRecordIds(data), ...Object.values(container.revisions).flat().map((r) => r.id)]);
   container.revisions ??= {};
   container.drafts ??= {};
-  container.drafts[activityId] = { code, updatedAt: at };
+  // Same content saved again by itself: not an edit, so the date stays.
+  const before = container.drafts[activityId];
+  container.drafts[activityId] = { code, updatedAt: kind === "autosave" && before?.code === code ? before.updatedAt : at };
   const list = (container.revisions[activityId] ??= []);
   const last = list[list.length - 1];
   let revision;

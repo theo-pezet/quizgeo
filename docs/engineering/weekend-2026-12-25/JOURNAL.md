@@ -62,3 +62,4 @@
 - ATLAS : « Practise again » après une semaine (D-031). PR 78 et 79 fusionnées.
 - HTML/CSS : historique utilisable et retour au code de départ (D-032). Audit axe-core de 21 écrans, clair et sombre : 0 défaut détecté (contrôle positif vérifié).
 - Page Backup simplifiée (D-033). PR 80 fusionnée ; première QA12 figée sur `f8c033a`.
+- PR 81 : 1 échec Chromium sur 3 moteurs, cause trouvée dans le produit et corrigée (D-035), test non modifié. Module 8 ajouté à la même PR.

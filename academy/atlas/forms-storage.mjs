@@ -146,7 +146,9 @@ export function saveFormsDraft(data, { activityId, code, kind = "autosave", at }
   known(activityId);
   check(isCode(code), `the code is longer than ${FORMS_LIMITS.codeChars.toLocaleString("en-GB")} characters.`);
   addRevision(data, activityId, { id: newFormsId("revision"), at, kind, code });
-  data.drafts[activityId] = { code, updatedAt: at };
+  // Same content saved again by itself: not an edit, so the date stays.
+  const before = data.drafts[activityId];
+  data.drafts[activityId] = { code, updatedAt: kind === "autosave" && before?.code === code ? before.updatedAt : at };
   data.preferences.lastActivityId = activityId;
 }
 

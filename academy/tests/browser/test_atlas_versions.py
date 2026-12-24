@@ -1,5 +1,6 @@
 """ATLAS HTML and CSS exercises: go back to the original code or to an earlier version."""
 from conftest import act
+from test_atlas_forms import forms, open_item, run_tests, solution as js_solution, write
 from test_atlas_js import js_browser, js_origins, jspage, open_atlas, wait_until  # noqa: F401
 
 WORK = "atlas.html-headings"
@@ -93,3 +94,21 @@ def test_backup_page_starts_with_the_button(jspage):  # noqa: F811
     boxes = p.locator(".reference-box")
     assert boxes.count() == 4 and all(boxes.nth(i).get_attribute("tabindex") == "0" for i in range(4))
     assert p.evaluate("document.documentElement.scrollWidth") <= 390
+
+
+def test_a_change_that_is_undone_is_not_work_in_progress(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "list-catalogue")
+    write(p, js_solution(p, "list-catalogue"))
+    run_tests(p)
+    drafts = lambda: forms(p)["drafts"]["atlas.forms-list-catalogue"]  # noqa: E731
+    tested = drafts()
+    p.wait_for_timeout(50)
+    # The same code saved again keeps its date, so the exercise stays passed.
+    p.evaluate("() => document.querySelector('#formsCode').dispatchEvent(new Event('input', { bubbles: true }))")
+    p.wait_for_timeout(700)
+    assert drafts() == tested
+    p.locator("#formsCode").press("End")
+    p.keyboard.type(" ")
+    p.wait_for_timeout(700)
+    assert drafts()["updatedAt"] > tested["updatedAt"]
