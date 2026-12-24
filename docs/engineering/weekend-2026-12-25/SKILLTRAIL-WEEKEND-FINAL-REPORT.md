@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`4bb176b`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`4acd926`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -28,6 +28,7 @@
 | 73 à 80 | `b65df25` … `f8c033a` | Module 7, téléphone, premières leçons, erreurs expliquées, Learn, passeport, listes |
 | 81 | `4bb176b` | Module 8, exercices à refaire, historique HTML/CSS, Backup, QA12 |
 | 83 à 85 | voir GitHub | Listes Finance, leçon avant la consigne, documentation Python, CI allégée (après QA12) |
+| 86 | `4acd926` | Modules 2 et 3 : leçon d'abord, erreurs expliquées une fois ; paquet QA12 refait |
 
 ## C. Développements
 
@@ -47,7 +48,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 41 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 43 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
