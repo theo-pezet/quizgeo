@@ -41,3 +41,4 @@
 - Finitions sur téléphone : pastille « Saved » qui débordait à côté d'un titre long, réponses à choix alignées et hautes d'au moins 44 px, et Today qui annonçait un « brouillon » pour un exercice seulement ouvert.
 - PR 65 : la CI a refusé un bouton « Start » qui doublait le repère d’un test publié. Il a sa propre action ; le test est inchangé. Correction dans la PR 66, qui contient la 65.
 - Nouveau projet Python sur les commandes de Harbor & Pine (D-019) : projet incomplet refusé, corrigé accepté (6 tests) dans le vrai Runner. Le parcours relie maintenant les trois laboratoires sur la même boutique.
+- axe (clair, sombre, 390 px) sur le parcours, l’accueil Python, les projets et le Passeport : deux défauts réels corrigés (console sans nom annoncé, cases d’auto-évaluation de 13 px). Seul le défaut témoin reste. Lecteur d’écran réel : NON TESTÉ.

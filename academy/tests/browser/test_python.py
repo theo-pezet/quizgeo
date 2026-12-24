@@ -765,6 +765,10 @@ def test_api_data_pipeline_project_runs_in_runner(page):
 def test_harbor_pine_project_runs_in_runner(page):
     """Practice project on the ATLAS shop: incomplete template fails, model passes its 6 own tests and main prints the report."""
     _complete_template_project(page, "harbor-orders", "harbor-pine-orders", "harbor-pine.mjs", "HARBOR_ORDERS_TEMPLATE", 6, "30 orders lose money: -162.00")
+    assert page.get_by_role("region", name="Program output").count() == 1
+    for box in page.locator("#pyGrid input").all():
+        size = box.bounding_box()
+        assert size["width"] >= 24 and size["height"] >= 24, size
     assert page.csp == [] and page.errors == []
 
 

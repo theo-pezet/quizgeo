@@ -407,7 +407,7 @@ export function createPythonUI(ctx) {
    <div id="pyResult" class="ws-result neutral" role="status" aria-live="polite" data-result="none" hidden></div>
   </div>
   <div class="ws-outcols">
-   <div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" aria-label="Program output"></pre><div id="pyExplain" aria-live="polite"></div><div id="pyFigures"></div></div>
+   <div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyExplain" aria-live="polite"></div><div id="pyFigures"></div></div>
    <div><h2>Checks</h2><ul id="pyTests" class="pytests"><li class="muted">${esc(stt.label)}. A test run checks your code on the examples and on new data.</li></ul></div>
   </div>
   ${ex.export ? projectGrid(ex) : ""}
@@ -420,7 +420,7 @@ export function createPythonUI(ctx) {
   function questionsSection(ex) {
     const res = view[ex.id]?.answers;
     return `<section class="ws-main pyeditor" aria-label="Questions">
-  ${ex.code ? `<pre class="pycode" tabindex="0" aria-label="Code and output to read">${esc(ex.code)}</pre>` : ""}
+  ${ex.code ? `<pre class="pycode" tabindex="0" role="region" aria-label="Code and output to read">${esc(ex.code)}</pre>` : ""}
   <form id="pyQuestions" data-exercise="${esc(ex.id)}">
   ${ex.questions.map((q, qi) => `<fieldset class="choice"><legend><strong>${qi + 1}. ${esc(q.prompt)}</strong></legend>${q.options.map((o, oi) => `<label><input type="radio" name="${esc(q.id)}" value="${oi}"${res?.chosen[q.id] === oi ? " checked" : ""}> ${esc(o)}</label>`).join("")}${res ? `<p class="tiny ${res.chosen[q.id] === q.answer ? "" : "pyfail"}">${res.chosen[q.id] === q.answer ? "✓ Right." : "✗ Not quite."} ${esc(q.explain)}</p>` : ""}</fieldset>`).join("")}
   <div class="actions">${btn("Check my answers", "py-answer-" + ex.id, true)}</div>
@@ -1176,7 +1176,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
    <div id="pyResult" class="ws-result neutral" role="status" aria-live="polite" data-result="none" hidden></div>
   </div>
   <div class="ws-outcols">
-   <div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" aria-label="Program output"></pre><div id="pyExplain" aria-live="polite"></div><div id="pyFigures"></div></div>
+   <div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyExplain" aria-live="polite"></div><div id="pyFigures"></div></div>
    <div><h2>Your tests</h2><ul id="pyTests" class="pytests"><li class="muted">Not run yet.</li></ul></div>
   </div>
   ${templateReview(p)}
