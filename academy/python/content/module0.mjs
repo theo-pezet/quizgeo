@@ -15,7 +15,7 @@ export const MODULE0 = {
   exercises: [
     {
       id: "py0.ctr",
-      version: 2,
+      version: 1,
       kind: "guided",
       title: "Click-through rate",
       mobile: ["py-start-2", "py-2", "py-8"],
@@ -49,7 +49,7 @@ print("CTR:", ctr, "%")
 
 def test_printed():
     """The program prints the CTR."""
-    assert "2.72" in OUTPUT, "The program should print 2.72. Check the value of ctr first, then print it with print()."
+    assert "2.72" in OUTPUT, "Print the CTR with print()."
 `,
       wrong: [`impressions = 12500\nclicks = 340\nctr = round(clicks / impressions, 2)\nprint(ctr)\n`],
       hints: ["A percentage is a fraction multiplied by 100.", "Use the variable names, not the numbers: clicks / impressions * 100.", "ctr = clicks / impressions * 100"],

@@ -3,7 +3,7 @@
  "activities": [
   {
    "id": "python:py0.ctr",
-   "version": 2,
+   "version": 1,
    "module": "reading-to-writing",
    "kind": "guided",
    "project": null,

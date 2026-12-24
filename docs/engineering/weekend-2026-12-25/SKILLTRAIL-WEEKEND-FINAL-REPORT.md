@@ -66,7 +66,7 @@ Les 35 décisions, leurs raisons et les solutions écartées sont dans `DECISION
 | Exercice réussi qui redevenait « en cours » (D-035) | Le même code enregistré deux fois changeait de date | Corrigé, test ajouté |
 | Commit `a994003` poussé avec un test en échec | Ma commande masquait l'échec | Corrigé au commit suivant |
 
-**Corrigé hors QA12 :** dans l’exercice Python `py0.ctr`, le conseil parlait de `print()` même quand la valeur était fausse. Version 2 de l’exercice, preuves de la version 1 conservées (D-036).
+**Non corrigé :** dans l’exercice Python `py0.ctr`, le conseil parle de `print()` même quand la valeur est fausse. Une version 2 a été écrite puis retirée : deux tests publiés fixent la version 1 (D-036).
 
 ## F. Validation
 

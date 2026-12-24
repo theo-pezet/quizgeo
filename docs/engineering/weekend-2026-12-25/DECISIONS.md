@@ -210,10 +210,12 @@
 **Décision.** Un enregistrement automatique au contenu identique garde la date du brouillon, dans les trois formats ATLAS (HTML/CSS, JavaScript, formulaires). Le format stocké et l'historique ne changent pas.
 **Preuve.** Un test qui réenregistre le même code échoue sans la correction et passe avec.
 
-## D-036 — Premier exercice Python : version 2 pour un conseil faux
+## D-036 — Premier exercice Python : correction essayée, puis retirée
 
-**Constat.** Avec une mauvaise valeur, `py0.ctr` conseillait « Print the CTR with print() », alors que le programme affichait déjà quelque chose. C'est le tout premier exercice Python.
-**Décision.** Version 2 avec un message exact. Tests et compétences identiques. Le référentiel de la version 1 reste figé : une réussite passée garde sa valeur.
+**Constat.** Avec une mauvaise valeur, `py0.ctr` conseille « Print the CTR with print() », alors que le programme affiche déjà quelque chose. C'est le tout premier exercice Python.
+**Essai.** Une version 2 avec un message exact, mêmes tests, mêmes compétences. La CI a échoué : deux tests publiés (`test_sentier_v2_lot3_review.py`) attendent `py0.ctr@1`.
+**Décision.** Retirer la version 2. `AGENTS.md` interdit de modifier un test existant pour obtenir une CI verte, et le gain est petit.
+**À trancher à l'audit.** Autoriser ces deux tests à suivre la version courante de l'exercice.
 
 ## D-037 — Les listes Finance aussi
 
