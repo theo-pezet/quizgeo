@@ -63,3 +63,9 @@
 ## D-012 — Accueil, recherche et parcours connaissent les Modules 2 à 4
 - **Constat :** un travail du Module 3 ou 4 n'était jamais proposé dans « Continue where you left off » ; la page affirmait aussi que le JavaScript ne comptait pas dans le passeport, ce qui était faux.
 - **Décision :** Today, Learn et la recherche lisent les faits enregistrés des trois modules.
+
+## D-013 — Précharger les modules plutôt que compiler le site
+- **Constat :** la page charge 124 fichiers, découverts import après import. Mesure (HTTP/2 local, 4 Mbit/s, 100 ms, processeur ralenti 4 fois) : Today visible en 3,2 s.
+- **Décision :** `index.html` liste tous les modules (`modulepreload`), liste produite par `academy/tools/preload.mjs` et vérifiée par un test. Résultat : 2,6 s (-20 %), mêmes 969 Ko.
+- **Alternatives rejetées pour ce week-end :** compiler ou minifier (le contrôle du paquet compare chaque fichier au commit) ; charger ATLAS et Python à la demande (recherche et accueil en dépendent, risque plus élevé).
+- **Limite :** mesure en laboratoire, pas sur le site ni sur un vrai téléphone.

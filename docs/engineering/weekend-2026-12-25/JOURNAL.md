@@ -22,3 +22,5 @@
 - Today, Learn et la recherche couvrent les Modules 2 à 4 (D-012). Passeport ATLAS : explications courtes, références techniques en bas.
 - Éditeurs : ligatures désactivées, `===` s'affichait comme un seul signe.
 - Test écrit trop vite : il supposait quitter la page avant la fin des tests, alors qu'ils étaient déjà finis. Le test a été corrigé, pas le produit.
+- Accessibilité : axe-core 4.10.2, règles WCAG 2.0 à 2.2 A/AA et bonnes pratiques, sur 15 écrans en clair, sombre et 390 px : aucune anomalie. Un défaut ajouté exprès a bien été détecté. Un outil automatique ne voit qu'une partie des problèmes ; lecteur d'écran NON TESTÉ.
+- Chargement : -20 % grâce au préchargement (D-013).
