@@ -96,3 +96,11 @@
 - **Constat :** plus de 300 lignes, presque toutes « Not practised yet » au début.
 - **Décision :** les lignes sans pratique sont masquées par défaut ; une case les affiche. Aucune règle de preuve ne change.
 - **Alternative rejetée :** afficher un total (« 1 sur 218 »). Il décourage, et le total ATLAS serait faux tant qu'un module n'est pas commencé.
+
+## D-019 — Un projet Python sur la boutique construite dans ATLAS
+
+**Constat.** Le parcours « Run Harbor & Pine » passait par une autre société fictive dès qu'on arrivait en Python.
+**Décision.** Ajouter le projet « Do our orders make money? » : 120 commandes inventées, avec les produits, les prix et la règle de livraison d'ATLAS. L'apprenant écrit trois fonctions, puis une recommandation.
+**Séparation.** Ce projet a son propre registre (`PRACTICE_TEMPLATES`) : la liste publiée des six projets du cursus et leurs tests restent inchangés.
+**Vérification.** Les chiffres du corrigé sont recalculés en JavaScript, sans utiliser le modèle Python. Un test refuse tout écart de nom ou de prix avec ATLAS.
+**À auditer.** Le remplacement, dans le parcours, du rapport hebdomadaire (toujours disponible) par ce projet.

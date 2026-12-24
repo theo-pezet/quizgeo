@@ -290,7 +290,7 @@ document.querySelector("#original").textContent = JSON.stringify(shopCustomers) 
 
 // ---- 5. Slow work -------------------------------------------------------
 
-const NAMES = { L1: ["Oak lamp", 24], S2: ["Pine shelf", 35], T3: ["Harbor table", 120], B4: ["Oak box", 12], D5: ["Desk light", 18] };
+export const SHOP_PRODUCTS = { L1: ["Oak lamp", 24], S2: ["Pine shelf", 35], T3: ["Harbor table", 120], B4: ["Oak box", 12], D5: ["Desk light", 18] };
 const slowShop = (stock) => `var shopLoads;
 function loadProduct(id) {
   const stock = ${js(Object.fromEntries(Object.entries(stock).map(([id, [name, price]]) => [id, { name, price }])))};
@@ -307,7 +307,7 @@ const speed = {
   skills: ["web.performance-work.apply"],
   document: page("Orders of the day", list("orders", "Orders"), line("loads", "…")),
   given: [{ id: "L1", quantity: 2 }, { id: "S2", quantity: 1 }, { id: "L1", quantity: 3 }],
-  harness: (orders) => `${slowShop(NAMES)}\nfunction ordersOfTheDay() { return ${js(orders)}; }\n${countLoads}`,
+  harness: (orders) => `${slowShop(SHOP_PRODUCTS)}\nfunction ordersOfTheDay() { return ${js(orders)}; }\n${countLoads}`,
   concept: [
     "Fast code is mostly code that avoids useless work. Reading a value in memory takes almost no time. Asking a server takes a thousand times longer, and customers wait.",
     "Count before you improve. Here the page shows the number of slow loads. Without a measure, you cannot know whether a change helped.",
@@ -332,13 +332,13 @@ const speed = {
   skillChecks: { "web.performance-work.apply": ["orders-shown", "one-load"] },
   model: {
     load(w, orders) {
-      show(w, "orders", orders.map((o) => `${NAMES[o.id][0]} x${o.quantity}`));
+      show(w, "orders", orders.map((o) => `${SHOP_PRODUCTS[o.id][0]} x${o.quantity}`));
       w.loads = `Slow loads: ${new Set(orders.map((o) => o.id)).size}`;
     },
     on() {},
   },
   scenarios(r) {
-    const ids = shuffle(r, Object.keys(NAMES)).slice(0, r.int(2, 4));
+    const ids = shuffle(r, Object.keys(SHOP_PRODUCTS)).slice(0, r.int(2, 4));
     const orders = shuffle(r, [...ids, ...ids, ids[0]]).map((id) => ({ id, quantity: r.int(1, 9) }));
     return [
       { check: "orders-shown", label: "Three orders", see: ["orders.items"], given: [{ id: "L1", quantity: 2 }, { id: "S2", quantity: 1 }, { id: "L1", quantity: 3 }] },
@@ -351,7 +351,7 @@ const speed = {
 
 // ---- Project ------------------------------------------------------------
 
-const validImport = (o) => Boolean(o) && typeof o === "object" && typeof o.id === "string" && Object.hasOwn(NAMES, o.id) && whole(o.quantity, 20);
+const validImport = (o) => Boolean(o) && typeof o === "object" && typeof o.id === "string" && Object.hasOwn(SHOP_PRODUCTS, o.id) && whole(o.quantity, 20);
 
 const project = {
   id: "atlas.forms-quality-import",
@@ -361,7 +361,7 @@ const project = {
   skills: ["web.security-input.apply", "web.performance-work.apply", "web.security-privacy.apply"],
   document: page("Import desk", line("message", "Nothing read yet.", { role: "status" }), list("orders", "Accepted orders"), list("refused", "Refused lines"), line("total", "…"), line("loads", "…")),
   given: js([{ id: "L1", quantity: 2, email: "ada@example.com" }, { id: "X9", quantity: 1, email: "leo@example.com" }, { id: "L1", quantity: 0, email: "mina@example.com" }]),
-  harness: (text) => `${slowShop(NAMES)}\n${received(text)}\n${countLoads}`,
+  harness: (text) => `${slowShop(SHOP_PRODUCTS)}\n${received(text)}\n${countLoads}`,
   concept: [
     "This project joins the module: data from outside, slow work and private data. Decide first what a good line is, then write the page.",
     "Fictional partner, fictional customers: nothing is sent.",
@@ -392,17 +392,17 @@ const project = {
       const lines = Array.isArray(data) ? data : [];
       const formatOk = (o) => Boolean(o) && typeof o === "object" && typeof o.id === "string" && whole(o.quantity, 20);
       const good = lines.filter(validImport);
-      show(w, "orders", good.map((o) => `${NAMES[o.id][0]} x${o.quantity} for ${maskEmail(o.email)}`));
+      show(w, "orders", good.map((o) => `${SHOP_PRODUCTS[o.id][0]} x${o.quantity} for ${maskEmail(o.email)}`));
       show(w, "refused", lines.flatMap((o, i) => (validImport(o) ? [] : [`Line ${i + 1}: ${formatOk(o) ? "unknown product" : "wrong format"}`])));
       w.message = Array.isArray(data) ? `${good.length} accepted, ${lines.length - good.length} refused` : "This file cannot be read.";
-      w.total = `Total: €${good.reduce((n, o) => n + NAMES[o.id][1] * o.quantity, 0)}`;
+      w.total = `Total: €${good.reduce((n, o) => n + SHOP_PRODUCTS[o.id][1] * o.quantity, 0)}`;
       w.loads = `Slow loads: ${new Set(lines.filter(formatOk).map((o) => o.id)).size}`;
     },
     on() {},
   },
   scenarios(r) {
     const people = r.people(4);
-    const ids = shuffle(r, Object.keys(NAMES));
+    const ids = shuffle(r, Object.keys(SHOP_PRODUCTS));
     const good = people.map((p, i) => ({ id: ids[i % 3], quantity: r.int(1, 20), email: p.email }));
     const mixed = shuffle(r, [...good, { id: "Z" + r.int(1, 9), quantity: 2, email: "x@example.com" }, { id: ids[0], quantity: r.pick([0, 21, 2.5, "4"]), email: "y@example.com" }, r.pick([null, 7, "L1", []])]);
     const file = (check, label, see, data, generated = false) => ({ check, label, see, generated, actions: [], given: typeof data === "string" ? data : js(data) });

@@ -7,7 +7,7 @@ export const JOURNEY = Object.freeze([
   { stage: "Sell", lab: "atlas", id: "atlas.forms-list-shop", title: "Open the online shop", why: "Visitors can look. Now they must be able to choose.", make: "Search, cart and limited stock" },
   { stage: "Sell", lab: "atlas", id: "atlas.forms-checkout", title: "Take the first orders", why: "A mistake at the last step loses the sale.", make: "A checkout that explains every error" },
   { stage: "Grow", lab: "atlas", id: "atlas.forms-quality-import", title: "Accept orders from a partner", why: "Data from outside can be wrong or dangerous.", make: "An import desk that refuses bad lines" },
-  { stage: "Grow", lab: "python", id: "weekly-report", title: "Report every week", why: "Copying figures by hand is slow and hides mistakes.", make: "A Python program that writes the weekly report", company: "Brightleaf" },
+  { stage: "Grow", lab: "python", id: "harbor-pine-orders", title: "Find out which orders make money", why: "The shop sells well, but some orders cost more than they bring.", make: "A Python report on the shop's 120 orders, and your advice" },
   { stage: "Decide", lab: "finance", id: "mission.qbr", title: "Defend the next budget", why: "Growth costs money. Someone must choose where it goes.", make: "A budget review with your recommendation", company: "Fernhill Outdoor" },
   { stage: "Decide", lab: "finance", id: "mission.quarter", title: "Run a whole quarter", why: "Now decide with incomplete information, month after month.", make: "Three months of decisions, then your review", company: "Northwind Outdoor" },
 ].map(Object.freeze));

@@ -719,6 +719,7 @@ def _complete_template_project(page, name, template_key, module_file, template_n
         "seo-crawl-audit": ("data/crawl.csv", "data/site/home.html"),
         "api-data-pipeline": ("data/api_fixture.json",),
         "churn-model": ("data/churn.csv",),
+        "harbor-pine-orders": ("data/orders.csv", "data/catalogue.json"),
     }[template_key]
     for path in expected_data:
         assert path in files, path
@@ -758,6 +759,12 @@ def test_seo_crawl_audit_project_runs_in_runner(page):
 def test_api_data_pipeline_project_runs_in_runner(page):
     """Project 6: incomplete template fails, model passes its 5 own tests and main runs simulated pagination/retry/SQLite in the Runner."""
     _complete_template_project(page, "api-pipeline", "api-data-pipeline", "project6.mjs", "API_DATA_PIPELINE_TEMPLATE", 5, "Accepted 5 orders, rejected 7 records; 5 rows in pipeline.db")
+    assert page.csp == [] and page.errors == []
+
+
+def test_harbor_pine_project_runs_in_runner(page):
+    """Practice project on the ATLAS shop: incomplete template fails, model passes its 6 own tests and main prints the report."""
+    _complete_template_project(page, "harbor-orders", "harbor-pine-orders", "harbor-pine.mjs", "HARBOR_ORDERS_TEMPLATE", 6, "30 orders lose money: -162.00")
     assert page.csp == [] and page.errors == []
 
 

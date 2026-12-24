@@ -15,6 +15,7 @@ import { openIdbStorage } from "./idb.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
 import { loadDataFiles } from "./datafiles.mjs";
+import { PRACTICE_TEMPLATES } from "./content/harbor-pine.mjs";
 import { PROJECT_TEMPLATES } from "./content/projects.mjs";
 import { lessonById } from "../content/index.mjs";
 import { createClient } from "./client.mjs";
@@ -1116,6 +1117,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       },
     },
     ...PROJECT_TEMPLATES,
+    ...PRACTICE_TEMPLATES,
   };
   const slug = (t) => t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 
