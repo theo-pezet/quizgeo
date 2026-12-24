@@ -3436,3 +3436,15 @@ textarea,
     position: static;
   }
 }
+
+/* Missions: the Harbor & Pine path */
+#journey .rows h3 {
+  margin: 0;
+  padding: 20px 12px 4px;
+}
+#journey .listrow .tag {
+  margin: 0;
+}
+#journey .listrow small {
+  display: block;
+}

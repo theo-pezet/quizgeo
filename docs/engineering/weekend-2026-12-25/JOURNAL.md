@@ -33,3 +33,6 @@
 - Module 6 (qualité, sécurité, vitesse) : 5 activités et 1 projet. Tests isolés : 6 solutions acceptées, 36 programmes faux refusés ; 11 tests dans Chromium.
 - Défaut trouvé par WebKit : à l'import d'une sauvegarde, l'erreur du fichier précédent restait affichée pendant la lecture du suivant. Corrigé dans l'application ; le test publié n'a pas changé.
 - PR 61, WebKit : la première correction du débordement était fausse. Le test cherche maintenant l'élément en cause en les masquant un par un.
+- PR 61, 62 et 63 fusionnées (`80f9b0b`), CI verte sur les trois moteurs. Débordement WebKit confirmé corrigé : l'intérieur d'une liste déroulante élargissait la page.
+- Théo était disponible vers 19 h UTC pour une publication, mais QA10 n'était pas prête. D'où la branche figée : une version prête attend toujours.
+- Parcours « Run Harbor & Pine » dans Missions : 8 étapes, 4 tests unitaires, 3 tests navigateur.

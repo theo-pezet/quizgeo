@@ -1,0 +1,47 @@
+// The Harbor & Pine path points at real exercises and only reports saved facts.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { atlasWorkItem } from "./atlas/content.mjs";
+import { getFormsItem } from "./atlas/forms-curriculum.mjs";
+import { lessonById } from "./content/index.mjs";
+import { JOURNEY, journeySteps } from "./journey.mjs";
+import { PROJECT_TEMPLATES } from "./python/content/projects.mjs";
+
+const empty = { atlas: null, atlasLoaded: true, atlasError: null, python: null, pythonLoaded: true, pythonError: null };
+const states = (data, missions = [], options) => Object.fromEntries(journeySteps({ ...empty, ...data }, missions, options).map((s) => [s.id, s.state]));
+
+test("every step exists in its lab, and another company is named", () => {
+  assert.equal(new Set(JOURNEY.map((s) => s.id)).size, JOURNEY.length);
+  for (const s of JOURNEY) {
+    const target = { atlas: (id) => atlasWorkItem(id) ?? getFormsItem(id), python: (id) => PROJECT_TEMPLATES[id], finance: (id) => lessonById[id] }[s.lab](s.id);
+    assert.ok(target, s.id);
+    if (s.company) assert.ok(JSON.stringify(target).includes(s.company), s.company);
+  }
+});
+
+test("nothing saved: every step is new, and nothing is guessed while reading", () => {
+  assert.deepEqual([...new Set(Object.values(states({})))], ["new"]);
+  const reading = states({ atlasLoaded: false, pythonError: "broken" });
+  assert.equal(reading["atlas.company-page"], "loading");
+  assert.equal(reading["weekly-report"], "error");
+  assert.equal(reading["mission.qbr"], "new");
+});
+
+test("statuses follow the saved facts", () => {
+  const atlas = {
+    htmlDrafts: [{ id: "atlas.storefront-collection" }],
+    htmlAttempts: [{ activityId: "atlas.company-page", passed: true }, { activityId: "atlas.company-page", passed: false }],
+    jsModules: [{ items: [{ id: "atlas.forms-list-shop", draftAt: "2026-12-24", passed: false }, { id: "atlas.forms-checkout", passed: true }] }],
+  };
+  const python = { projects: { "my report": { template: "weekly-report" }, other: { template: null } } };
+  const got = states({ atlas, python }, [{ id: "mission.qbr", status: "1/4 steps solved" }, { id: "mission.quarter", status: "Not started" }]);
+  assert.deepEqual(got, {
+    "atlas.company-page": "passed", "atlas.storefront-collection": "started", "atlas.forms-list-shop": "started", "atlas.forms-checkout": "passed",
+    "atlas.forms-quality-import": "new", "weekly-report": "started", "mission.qbr": "started", "mission.quarter": "new",
+  });
+  assert.equal(journeySteps({ ...empty, python }, []).find((s) => s.lab === "python").action, "py-pjopen-my report");
+});
+
+test("without ATLAS, its steps are not offered", () => {
+  assert.deepEqual(Object.keys(states({}, [], { atlas: false })), ["weekly-report", "mission.qbr", "mission.quarter"]);
+});

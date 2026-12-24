@@ -48,6 +48,7 @@ import {
 } from "./global-backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
+import { journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
@@ -258,9 +259,9 @@ function refreshTodayData(force = false) {
     if (seq === todayRefreshSeq) {
       todayRefresh = null;
       const changed = JSON.stringify(todayData) !== before;
-      if (changed && (page === "today" || page === "learn")) {
+      if (changed && ["today", "learn", "missions"].includes(page)) {
         const apply = () => {
-          if (page !== "today" && page !== "learn") return;
+          if (!["today", "learn", "missions"].includes(page)) return;
           const activeId = typeof document !== "undefined" ? document.activeElement?.id || null : null;
           const hadFocus = typeof document !== "undefined" && document.activeElement && document.activeElement !== document.body;
           render();
@@ -1147,7 +1148,7 @@ function formulaItems(q) {
 const SEARCH_PAGES = Object.freeze([
   { title: "Today", route: "today", subtitle: "What to do now: resume, reviews and practice", keywords: "today home overview resume what to do now saved work" },
   { title: "Learn", route: "learn", subtitle: "Labs, chapters, lessons and your path", keywords: "learn labs finance python atlas path chapters lessons coming later" },
-  { title: "Missions", route: "missions", subtitle: "Professional finance missions and recommendations", keywords: "missions professional cases deep work recommendations" },
+  { title: "Missions", route: "missions", subtitle: "Run Harbor & Pine, finance missions and recommendations", keywords: "harbor pine company journey missions professional cases deep work recommendations" },
   { title: "Passport", route: "passport", subtitle: "Skills, evidence and practice history", keywords: "passport skills evidence practice history levels" },
   { title: "Library", route: "library", subtitle: "Formulas and Academy glossary", keywords: "library formulas glossary words definitions" },
   { title: "Backup", route: "backup", subtitle: "Export or merge a backup file", keywords: "backup export import restore merge save download file" },
@@ -1496,6 +1497,18 @@ function openSearchExample(query) {
 function career() {
   return learnPage();
 }
+function journeySection() {
+  const steps = journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI) });
+  const known = steps.every((step) => step.state !== "loading");
+  const next = known ? steps.find((step) => step.state !== "passed") : null;
+  let stage = "";
+  const rows = steps.map((step) => {
+    const head = step.stage === stage ? "" : `<h3>${esc((stage = step.stage))}</h3>`;
+    const other = step.company ? ` <span>Case: ${esc(step.company)}, another fictional shop.</span>` : "";
+    return `${head}<button class="listrow" type="button" data-action="${esc(step.action)}" data-journey="${esc(step.id)}" data-state="${step.state}"><span class="grow"><strong>${esc(step.title)}${step === next ? ' <span class="tag">Next</span>' : ""}</strong><small>${esc(step.why)}</small><small>${esc(step.make)}.${step.lab === "python" && step.state === "new" ? " Start from “Project 4”." : ""}${other}</small></span><span class="status">${esc(step.labName)} · ${esc(step.text)}</span><span aria-hidden="true">›</span></button>`;
+  }).join("");
+  return `<div class="section" id="journey"><div class="sectionhead"><h2>Run Harbor &amp; Pine</h2><span class="tag">Optional</span></div><p class="muted">Harbor &amp; Pine is a fictional shop that sells wooden furniture and lamps. Build it, sell, then decide with figures: one project from each step of a company's life. Do them in any order. If one is too hard, its lab teaches what you need first.</p><div class="rows">${rows}</div></div>`;
+}
 function missions() {
   return (
     heading(
@@ -1503,6 +1516,7 @@ function missions() {
       "Missions",
       "Practice in realistic business contexts, with support before independent assessment.",
     ) +
+    journeySection() +
     (lessonsUI.missionRows() ? `<div class="section"><h2>Finance &amp; Analytics missions</h2><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
     `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">Future missions: profitability audit, A/B test interpretation, SEO growth plan and website project. Planned.</div>`
   );
@@ -1785,7 +1799,7 @@ function go(target, focus = "h1") {
   }
   page = target;
   render();
-  if (target === "today" || target === "learn") {
+  if (["today", "learn", "missions"].includes(target)) {
     if (pendingFlush.length) Promise.allSettled(pendingFlush).then(() => refreshTodayData(true));
     else refreshTodayData(true);
   }
