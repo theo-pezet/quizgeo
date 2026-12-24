@@ -1,0 +1,140 @@
+// atlas-js-forms@1 — guest API evaluated inside QuickJS before learner code.
+// Every exchange with the host is a primitive. The bridge functions are
+// removed from globalThis; the learner sees only document and console.
+export const FORMS_GUEST_CODE = String.raw`
+(function () {
+  "use strict";
+  var op = globalThis.__atlas_forms_op, query = globalThis.__atlas_forms_query;
+  var listen = globalThis.__atlas_forms_listen, log = globalThis.__atlas_forms_log;
+  delete globalThis.__atlas_forms_op; delete globalThis.__atlas_forms_query;
+  delete globalThis.__atlas_forms_listen; delete globalThis.__atlas_forms_log;
+
+  // Captured before learner code, so later changes to globals cannot reach here.
+  var freeze = Object.freeze, define = Object.defineProperty, descriptor = Object.getOwnPropertyDescriptor;
+  var StringOf = String, apply = Reflect.apply, slice = StringOf.prototype.slice, protoOf = Object.getPrototypeOf;
+  var TypeErr = TypeError, Err = Error;
+  var refs = new WeakMap(), refGet = WeakMap.prototype.get, refSet = WeakMap.prototype.set;
+  var cache = Object.create(null);
+  var errorTypes = [[Error.prototype, "Error"], [TypeError.prototype, "TypeError"], [ReferenceError.prototype, "ReferenceError"], [SyntaxError.prototype, "SyntaxError"], [RangeError.prototype, "RangeError"], [InternalError.prototype, "InternalError"]];
+
+  function refOf(element) {
+    var ref = apply(refGet, refs, [element]);
+    if (typeof ref !== "string") throw new TypeErr("This is not a page element.");
+    return ref;
+  }
+  function unsupported(api, hint) {
+    var error = new Err(api + " is not available in this workspace. " + hint);
+    error.name = "UnsupportedApiError";
+    return error;
+  }
+
+  function Element(ref) {
+    apply(refSet, refs, [this, ref]);
+    define(this, "classList", { enumerable: true, value: freeze({
+      add: function (name) { op(ref, "classAdd", StringOf(name)); },
+      remove: function (name) { op(ref, "classRemove", StringOf(name)); },
+      contains: function (name) { return op(ref, "classContains", StringOf(name)); },
+      toggle: function (name, force) {
+        var key = StringOf(name);
+        var on = arguments.length > 1 ? !!force : !op(ref, "classContains", key);
+        op(ref, on ? "classAdd" : "classRemove", key);
+        return on;
+      }
+    }) });
+    freeze(this);
+  }
+  // One wrapper per element, so event.target === emailField works as in a browser.
+  function wrap(ref) {
+    return cache[ref] || (cache[ref] = new Element(ref));
+  }
+  function property(name, read, write, convert) {
+    define(Element.prototype, name, {
+      enumerable: true,
+      get: function () { return op(refOf(this), read); },
+      set: write ? function (value) { op(refOf(this), write, convert(value)); } : function () { throw new TypeErr(name + " is read-only here."); }
+    });
+  }
+  function toText(value) { return value === null ? "" : StringOf(value); }
+  function toFlag(value) { return !!value; }
+  property("textContent", "text", "setText", toText);
+  property("value", "value", "setValue", toText);
+  property("checked", "checked", "setChecked", toFlag);
+  property("disabled", "disabled", "setDisabled", toFlag);
+  property("id", "id");
+  property("name", "name");
+  function method(name, value) { define(Element.prototype, name, { value: value }); }
+  method("addEventListener", function (type, handler) {
+    if (typeof handler !== "function") throw new TypeErr("addEventListener needs a function as its second argument. Pass the function itself, without parentheses.");
+    listen(refOf(this), StringOf(type), handler);
+  });
+  method("focus", function () { op(refOf(this), "focus"); });
+  method("getAttribute", function (name) { return op(refOf(this), "getAttribute", StringOf(name)); });
+  method("setAttribute", function (name, value) { op(refOf(this), "setAttribute", StringOf(name), StringOf(value)); });
+  method("removeAttribute", function (name) { op(refOf(this), "setAttribute", StringOf(name), null); });
+  function blocked(name, hint) {
+    define(Element.prototype, name, { get: function () { throw unsupported(name, hint); }, set: function () { throw unsupported(name, hint); } });
+  }
+  blocked("innerHTML", "Use textContent: it never turns a customer's text into HTML.");
+  blocked("outerHTML", "Use textContent.");
+  blocked("style", "Use classList and the classes listed in the brief.");
+  blocked("removeEventListener", "Listeners are cleared on every run.");
+  blocked("appendChild", "The page structure is fixed; change text, values and classes.");
+  blocked("remove", "The page structure is fixed; change text, values and classes.");
+  blocked("reset", "Set each value yourself.");
+  blocked("submit", "Listen for the submit event instead.");
+  blocked("elements", "Read each field with document.querySelector.");
+  freeze(Element.prototype);
+
+  var page = {};
+  define(page, "querySelector", { enumerable: true, value: function (selector) {
+    var ref = query(StringOf(selector));
+    return ref === null ? null : wrap(ref);
+  } });
+  define(page, "getElementById", { enumerable: true, value: function (id) {
+    var ref = query("#" + StringOf(id));
+    return ref === null ? null : wrap(ref);
+  } });
+  ["querySelectorAll", "createElement", "addEventListener", "forms"].forEach(function (name) {
+    define(page, name, { get: function () { throw unsupported("document." + name, "Use document.querySelector('#id')."); } });
+  });
+  define(globalThis, "document", { value: freeze(page), enumerable: true });
+  define(globalThis, "console", { value: freeze({ log: function () { apply(log, null, arguments); } }), enumerable: true });
+
+  // Runs one listener. Returns "p" (default prevented), "s" (stopped), "ps" or "".
+  function dispatch(handler, type, targetRef, currentRef, alreadyPrevented) {
+    var prevented = alreadyPrevented, stopped = false, target = wrap(targetRef), current = wrap(currentRef);
+    var event = {
+      type: type, target: target, currentTarget: current,
+      get defaultPrevented() { return prevented; },
+      preventDefault: function () { prevented = true; },
+      stopPropagation: function () { stopped = true; }
+    };
+    freeze(event);
+    apply(handler, current, [event]);
+    return (prevented ? "p" : "") + (stopped ? "s" : "");
+  }
+
+  // Bounded description of a thrown value: own data properties only, no getter,
+  // no toString, no traversal.
+  function describe(value) {
+    var out = { name: "", message: "", stack: "" }, keys = ["name", "message", "stack"], i, d, proto;
+    try {
+      if (value === null || (typeof value !== "object" && typeof value !== "function")) {
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught " + (value === null ? "null" : typeof value) + (typeof value === "string" ? ": " + apply(slice, value, [0, 200]) : " value");
+        return out;
+      }
+      for (i = 0; i < keys.length; i++) {
+        d = descriptor(value, keys[i]);
+        if (d && typeof d.value === "string") out[keys[i]] = apply(slice, d.value, [0, 1600]);
+      }
+      if (!out.name) {
+        proto = protoOf(value);
+        for (i = 0; i < errorTypes.length; i++) if (errorTypes[i][0] === proto) out.name = errorTypes[i][1];
+      }
+    } catch (e) {}
+    return out;
+  }
+  return freeze({ dispatch: dispatch, describe: describe });
+})()
+`;

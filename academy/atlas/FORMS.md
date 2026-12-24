@@ -1,0 +1,60 @@
+# ATLAS Module 4 — Formulaires et applications interactives
+
+Six activités et un projet (paiement fictif de la boutique Harbor & Pine). Aucun paiement, aucun réseau, aucune donnée personnelle réelle demandée.
+
+| Fichier | Rôle |
+|---|---|
+| `forms-protocol.mjs` (copie identique dans `prototypes/atlas-js-isolation-poc/shared/`) | Contrat `atlas-js-forms@1` : validation des demandes et des résultats, des deux côtés |
+| `runner/forms-runtime.mjs`, `forms-dom.mjs`, `forms-guest.mjs` | Exécution isolée dans QuickJS |
+| `forms-curriculum.mjs` | Activités v1, modèles de référence, scénarios, correcteur |
+| `forms-storage.mjs` | Section `forms` du document `skilltrail.atlas`, preuves, fusion |
+| `forms-preview.mjs`, `forms-workspace.mjs` | Page interactive et espace de travail |
+
+## Contrat et compatibilité
+
+- Contrat séparé et facultatif : `run`, `event` et `evaluate` des Modules 2 et 3 gardent leurs messages, leurs limites et leur code d'exécution. `LIMITS` n'a pas changé.
+- Un ancien Runner refuse les demandes `forms` (`unknown-message-type`) : la page le dit et n'enregistre rien.
+- Le Runner ne reçoit ni valeur attendue ni verdict. Academy note les observations contre son propre modèle.
+
+## Analyse de menaces de l'extension
+
+| Risque | Traitement | Preuve |
+|---|---|---|
+| Le code apprenant atteint l'hôte | Même isolation qu'avant (origine distincte, Worker, QuickJS, contexte neuf, sous-ensemble synchrone validé avant exécution). Le pont ne transporte que des chaînes, booléens et `null`, et disparaît de `globalThis` avant le code apprenant | `forms.test.mjs` « learner code reaches neither the host nor the bridge » |
+| Injection HTML par une valeur saisie | Aucun HTML n'est analysé : le document est un arbre validé, l'aperçu utilise `createElement` et `textContent`, dans un Shadow DOM | « customer text is never html » (navigateur) |
+| Un vrai formulaire part vers un serveur | `action`, `method`, `formaction`, `type=password` et `type=file` hors contrat ; l'aperçu annule tout envoi natif | « requests outside the contract are refused », « unprevented submit never reloads the real page » |
+| Résultat forgé par un Runner compromis | Clés exactes, bornes, réponse liée à la demande exacte (identifiants observés, nombre d'étapes). **Limite :** un Runner compromis pourrait inventer des observations plausibles ; l'effet se limite à une preuve locale fausse | « results must answer the request exactly » |
+| Boucle, récursion, mémoire, flot de sortie | 1 s par étape, limites mémoire, pile, appels et console ; Stop tue le Worker | « endless loops, recursion, memory and output are stopped » |
+| Le Runner reçoit une frappe personnelle | Les saisies restent dans l'onglet et le Worker : ni réseau, ni stockage. Seuls le code et les observations des tests (données fictives) sont enregistrés | « only the runner origin is contacted » |
+| Réponse d'une ancienne exécution | Identifiants uniques et session liée à l'exécution ; une nouvelle exécution ferme la précédente | « a live session keeps its state… » |
+
+L'aperçu Shadow DOM isole les styles et les identifiants ; ce n'est pas une frontière de sécurité, et il n'en a pas besoin : aucun code apprenant n'y est exécuté.
+
+## Correcteur
+
+- Chaque scénario repart d'une page et d'un contexte neufs, et compare toutes les étapes, pas seulement l'état final.
+- **Les bornes d'une règle sont testées à chaque fois.** Les scénarios tirés au sort servent seulement contre les réponses écrites en dur. Un programme qui acceptait 11 lampes passait selon le tirage avant cette règle.
+- Un test vérifie qu'aucun scénario n'est déjà satisfait par la page intacte.
+- 28 programmes faux mais plausibles doivent échouer au bon contrôle, sur cinq graines ; deux solutions écrites autrement doivent réussir.
+- Une version publiée est figée par une empreinte dans `forms.test.mjs`. Toute modification demande une nouvelle version à côté de l'ancienne.
+
+## Données (`skilltrail.atlas.forms` v1)
+
+- Section facultative, créée au premier enregistrement : les documents sans Module 4 ne changent pas.
+- Une tentative ne garde que des faits (graine, observations). Verdict, compétences et assistance sont recalculés à chaque lecture : un enregistrement modifié ou importé ne peut pas affirmer une réussite. Il peut en revanche contenir des observations inventées ; c'est un carnet local, pas un certificat.
+- 40 tentatives et 40 révisions par exercice. Les plus anciennes partent d'abord, mais jamais celles qui portent la preuve tant qu'une autre peut partir.
+- Version plus récente : refusée et laissée intacte. Référentiel inconnu : conservé, non crédité.
+- **Retour à QA8 :** les données restent dans la base et QA8 fonctionne, mais QA8 ignore la section `forms` d'une sauvegarde importée. Conserver le fichier d'origine.
+
+## Politique de passeport `atlas-forms-durable@1`
+
+- Une compétence compte si une même tentative enregistrée réussit tous les contrôles qui lui sont liés.
+- « On your own » si aucune aide de cet exercice n'avait été ouverte avant ; sinon « With guidance ». Un échec ultérieur ne retire rien.
+- L'aide n'apparaît qu'une fois enregistrée. Délais dépassés, Stop et pannes du Runner n'enregistrent rien.
+- Panneau séparé : les 24 compétences ATLAS existantes ne changent pas.
+
+## Limites connues
+
+- Dans un onglet en lecture seule ou après une panne de stockage, l'aide ne s'ouvre pas et la page dit pourquoi.
+- Pas de radio, `textarea`, `reset()` ni validation native : hors du contrat v1.
+- Aucun essai sur un appareil physique ni par un apprenant.

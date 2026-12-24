@@ -20,6 +20,8 @@ import {
 import { BOOTSTRAP_CODE } from "./guest-bootstrap.mjs";
 import { createVirtualDom, hostError, serializeVirtualDom } from "./virtual-dom.mjs";
 import { validateSynchronousSource } from "/shared/js-subset.mjs";
+import { FORMS_REQUESTS, validateFormsRequest } from "/shared/forms-protocol.mjs";
+import { createFormsRuntime } from "./forms-runtime.mjs";
 
 // Trusted evaluation-profile lockdown evaluated in the isolated QuickJS context
 // AFTER the bootstrap and BEFORE learner code. Evaluation contexts are created
@@ -1213,8 +1215,23 @@ async function executeEvaluation(id, code, entry, args, clicks, observeIds, docu
   return buildEvaluationResult(id, status, validation, observation, domReadings, consoleEntries, snapshotHtml, elements, error, { executeMs, totalMs });
 }
 
+// atlas-js-forms@1: opt-in sessions with their own document, guest API and
+// result shape. The code paths above are unchanged.
+const forms = createFormsRuntime({
+  LIMITS,
+  intrinsics: DefaultIntrinsics,
+  lockdownCode: EVALUATION_LOCKDOWN_CODE,
+  validateSource: validateSynchronousSource,
+  describeConsoleArg,
+  classifyFailure,
+  normalizeError,
+  limitError,
+  normalizeValidation,
+});
+
 self.addEventListener("message", async (event) => {
-  const validation = validateWorkerControlMessage(event.data);
+  const isForms = FORMS_REQUESTS.includes(event.data?.type);
+  const validation = isForms ? validateFormsRequest(event.data) : validateWorkerControlMessage(event.data);
   if (!validation.ok) {
     self.postMessage({ v: PROTOCOL_VERSION, type: "worker-rejected", reason: validation.reason });
     return;
@@ -1226,6 +1243,13 @@ self.addEventListener("message", async (event) => {
   workerBusy = true;
   try {
     const message = validation.value;
+    if (isForms) {
+      await bootPromise;
+      if (message.type !== "form-event") disposeActiveSession();
+      self.postMessage(message.type === "form-event" ? forms.event(message) : forms.execute(QuickJS, message));
+      return;
+    }
+    if (message.type !== "execute-event") forms.close();
     if (message.type === "execute-run") {
       const result = await executeRun(message.id, message.code, message.document);
       self.postMessage(result);

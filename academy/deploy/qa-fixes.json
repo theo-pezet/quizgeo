@@ -1,4 +1,4 @@
 {
-  "comment": "QA8 packaging: the approved product P8 pinned by build-qa.py and verify-qa.py is 4036c4ce20ed7f1e250c42691ab392e851ef34da (QA7 product + PR #57 JavaScript Module 2 passport + PR #58 DOM Module 3 @5 + ATLAS-HOST-01 hosted activation). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA9 packaging: the approved product P9 pinned by build-qa.py and verify-qa.py is 478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61 (QA8 product 4036c4ce20ed7f1e250c42691ab392e851ef34da + ATLAS Module 4 forms). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }

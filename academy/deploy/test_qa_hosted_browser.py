@@ -30,6 +30,7 @@ DIST = ROOT / "qa-dist"
 sys.path.insert(0, str(ROOT / "academy" / "tests" / "browser"))
 from conftest import act, pw  # noqa: E402,F401
 import test_atlas_js as ui  # noqa: E402
+import test_atlas_forms as forms_ui  # noqa: E402
 import test_python  # noqa: E402
 
 RELEASE = json.loads((DIST / "release.json").read_text(encoding="utf-8"))
@@ -173,6 +174,22 @@ def test_modules_2_and_3_run_in_the_separate_runner_save_and_survive_a_reload(pa
     after = ui.js_section(ui.atlas_db_state(page))
     assert after["attempts"] == before["attempts"] and len(after["attempts"]) == 2
     assert after["module3"]["attempts"] == before["module3"]["attempts"] and len(after["module3"]["attempts"]) == 1
+    assert_contained(page)
+
+
+def test_module_4_runs_saves_and_survives_a_reload(page):
+    forms_ui.open_item(page, "checkout")
+    forms_ui.write(page, forms_ui.solution(page, "checkout"))
+    forms_ui.run(page)
+    page.locator(forms_ui.PREVIEW + "#pay").click()
+    page.locator(forms_ui.PREVIEW + "#name-error", has_text="Enter your name.").wait_for()
+    forms_ui.run_tests(page)
+    page.wait_for_selector("#formsVerdict:has-text('All checks passed.')")
+    before = forms_ui.forms(page)
+    page.reload()
+    page.wait_for_selector("#nav button")
+    forms_ui.open_item(page, "checkout")
+    assert forms_ui.forms(page) == before and len(before["attempts"]) == 1
     assert_contained(page)
 
 

@@ -32,6 +32,7 @@ import {
   getAtlasJsDomItem,
   getAtlasJsDomReferential,
 } from "./js-dom-curriculum.mjs";
+import { formsRecordIds, mergeFormsData, validateFormsData } from "./forms-storage.mjs";
 
 export const ATLAS_STATE_SCHEMA = "skilltrail.atlas";
 export const ATLAS_STATE_VERSION = 2;
@@ -595,6 +596,12 @@ export function validateAtlasState(doc, { allowUnknownReferences = false } = {})
   }
   validateAtlasJsData(doc.javascript);
   const htmlRecordIds = new Set([...attemptIds, ...helpById.keys(), ...revisionIds]);
+  // Optional Module 4 section: absent until its first save.
+  if (doc.forms !== undefined) {
+    validateFormsData(doc.forms);
+    const others = new Set([...htmlRecordIds, ...atlasJsRecordIds(doc.javascript)]);
+    for (const id of formsRecordIds(doc.forms)) if (others.has(id)) throw Error("ATLAS state: duplicate record id " + id);
+  }
   for (const jsId of atlasJsRecordIds(doc.javascript)) {
     if (htmlRecordIds.has(jsId)) throw Error("ATLAS state: duplicate record id " + jsId);
   }
@@ -665,6 +672,15 @@ export function parseAtlasBackup(doc) {
 
 const canonical = (x) => JSON.stringify(x);
 
+// Present in a report only when the backup holds Module 4 work. Its conflicts
+// are already part of the preview's list when the merge reports them again.
+function addFormsReport(report, forms) {
+  if (!report.forms) report.conflicts.push(...forms.conflicts);
+  report.forms = forms;
+  report.dropped += forms.dropped;
+  for (const key of ["added", "duplicates", "conflicts"]) report.totals[key] += forms.totals[key];
+}
+
 export function previewAtlasMerge(current, backupDoc, { alreadyParsed = false } = {}) {
   current = migrateAtlasStateDocument(cloneAtlasState(current));
   validateAtlasStateStructure(current);
@@ -683,6 +699,7 @@ export function previewAtlasMerge(current, backupDoc, { alreadyParsed = false } 
     ...current.helpEvents.map((item) => item.id),
     ...Object.values(currentRevisions).flat().map((item) => item.id),
     ...atlasJsRecordIds(current.javascript),
+    ...formsRecordIds(current.forms),
   ]);
   const report = {
     attempts: { added: 0, duplicates: 0, conflicts: 0 },
@@ -753,6 +770,7 @@ export function previewAtlasMerge(current, backupDoc, { alreadyParsed = false } 
   report.totals.added = report.attempts.added + report.helpEvents.added + report.drafts.added + report.revisions.added + jsPreview.report.totals.added;
   report.totals.duplicates = report.attempts.duplicates + report.helpEvents.duplicates + report.drafts.duplicates + report.revisions.duplicates + jsPreview.report.totals.duplicates;
   report.totals.conflicts = report.attempts.conflicts + report.helpEvents.conflicts + report.drafts.conflicts + report.revisions.conflicts + jsPreview.report.totals.conflicts;
+  if (backup.data.forms) addFormsReport(report, mergeFormsData(current.forms, backup.data.forms, usedRevisionIds).report);
   return report;
 }
 
@@ -769,6 +787,7 @@ export function mergeAtlasBackup(current, backupDoc) {
     ...next.helpEvents.map((item) => item.id),
     ...Object.values(next.revisions).flat().map((item) => item.id),
     ...atlasJsRecordIds(next.javascript),
+    ...formsRecordIds(next.forms),
   ]);
   for (const kind of ["attempts", "helpEvents"]) {
     const existing = new Set(next[kind].map((item) => item.id));
@@ -806,6 +825,11 @@ export function mergeAtlasBackup(current, backupDoc) {
   report.totals.added = report.attempts.added + report.helpEvents.added + report.drafts.added + report.revisions.added + jsMerged.report.totals.added;
   report.totals.duplicates = report.attempts.duplicates + report.helpEvents.duplicates + report.drafts.duplicates + report.revisions.duplicates + jsMerged.report.totals.duplicates;
   report.totals.conflicts = report.attempts.conflicts + report.helpEvents.conflicts + report.drafts.conflicts + report.revisions.conflicts + jsMerged.report.totals.conflicts;
+  if (backup.data.forms) {
+    const formsMerged = mergeFormsData(current.forms, backup.data.forms, allUsedIds);
+    next.forms = formsMerged.data;
+    addFormsReport(report, formsMerged.report);
+  }
   validateAtlasStateStructure(next);
   return { state: next, report };
 }

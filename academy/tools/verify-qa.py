@@ -10,10 +10,10 @@ Fails (exit 1) unless:
 - the working tree under academy/ has no uncommitted changes to tracked files
   (untracked files are excluded from bundles; ignored generated dependencies
   such as python-runner/pyodide are allowed);
-- the product is the approved QA8 one: release.json names the pinned product
+- the product is the approved QA9 one: release.json names the pinned product
   commit, its source equals the checked-out built commit HEAD, and the Git
   diff from the pinned product to HEAD (tooling excluded) is recomputed here;
-  qa-fixes.json must remain empty for QA8;
+  qa-fixes.json must remain empty for QA9;
 - UX-003 version.json in the Academy bundle is present, exactly matches the
   expected release metadata, and is covered by the manifest;
 - the exact Academy inventory is reconstructed from the approved product P7
@@ -80,11 +80,15 @@ JS_RUNNER_FILES = {
     "virtual-dom.mjs": "runner/virtual-dom.mjs",
     "shared/protocol.mjs": "shared/protocol.mjs",
     "shared/js-subset.mjs": "shared/js-subset.mjs",
+    "forms-runtime.mjs": "runner/forms-runtime.mjs",
+    "forms-dom.mjs": "runner/forms-dom.mjs",
+    "forms-guest.mjs": "runner/forms-guest.mjs",
+    "shared/forms-protocol.mjs": "shared/forms-protocol.mjs",
 }
 JS_VENDOR = JS_SOURCE + "/runner/vendor/quickjs/"
 PRODUCT_PATHS = ["academy", JS_SOURCE + "/runner", JS_SOURCE + "/shared"]
-EXPECTED_RELEASE = "qa8"
-EXPECTED_PRODUCT = "4036c4ce20ed7f1e250c42691ab392e851ef34da"
+EXPECTED_RELEASE = "qa9"
+EXPECTED_PRODUCT = "478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61"
 EXPECTED_PYODIDE = "314.0.8"
 EXPECTED_PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"}
@@ -188,7 +192,7 @@ for key in ("source", "product", "release", "academyOrigin", "runnerOrigin"):
 if release.get("release") != EXPECTED_RELEASE:
     fail(f"release.json: unexpected release {release.get('release')}")
 if release.get("product") != EXPECTED_PRODUCT:
-    fail(f"release.json: product {release.get('product')} is not the approved QA8 product {EXPECTED_PRODUCT}")
+    fail(f"release.json: product {release.get('product')} is not the approved QA9 product {EXPECTED_PRODUCT}")
 if release.get("academyOrigin") != HOST or release.get("runnerOrigin") != RUNNER or release.get("jsRunnerOrigin") != JS_RUNNER:
     fail("release.json: unexpected origins")
 if release.get("pyodide") != EXPECTED_PYODIDE:
@@ -204,7 +208,7 @@ try:
         raise ValueError("fixes must be a list")
     expected_fixes = [{"id": fix["id"], "files": fix["files"]} for fix in qa_fixes]
     if expected_fixes:
-        fail("academy/deploy/qa-fixes.json must remain empty for QA8")
+        fail("academy/deploy/qa-fixes.json must remain empty for QA9")
 except Exception as e:
     fail(f"qa-fixes.json unreadable: {e}")
 if release.get("qaFixes") != expected_fixes:
@@ -233,11 +237,11 @@ if release.get("source") != head:
 
 product_result = git_command("rev-parse", "--verify", EXPECTED_PRODUCT + "^{commit}")
 if git_text(product_result) != EXPECTED_PRODUCT:
-    fail("pinned QA8 product commit is missing or does not resolve exactly: " + EXPECTED_PRODUCT)
+    fail("pinned QA9 product commit is missing or does not resolve exactly: " + EXPECTED_PRODUCT)
 else:
     ancestor = git_command("merge-base", "--is-ancestor", EXPECTED_PRODUCT, head) if head else None
     if ancestor is None or ancestor.returncode != 0:
-        fail("pinned QA8 product commit is not an ancestor of the checked-out commit")
+        fail("pinned QA9 product commit is not an ancestor of the checked-out commit")
     elif head:
         diff_result = git_command("diff", "--name-only", EXPECTED_PRODUCT, head, "--", *PRODUCT_PATHS, *TOOLING)
         if diff_result.returncode != 0:

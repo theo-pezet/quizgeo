@@ -111,3 +111,7 @@ renderPreviewDocument : <!doctype html> + <meta CSP strict> + <style>sûr</style
 - **Aucune donnée privée indexée :** la recherche ne lit que des contenus publiés statiques ; brouillons, code, réponses, notes, recommandations, historiques, sauvegardes et solutions masquées ne sont jamais indexés ni renvoyés. Aucun changement des moteurs d'évaluation, référentiels, politiques de preuve, stockages, formats de sauvegarde, protocole Runner, CSP, sandbox, packaging, workflows, Cloudflare, QA6, Personal Alpha ou mobile.
 - **Métadonnées locales uniquement :** `skilltrail.academy.device.*` reste dans `localStorage` de l'appareil et n'est jamais inclus dans les sauvegardes ; les sauvegardes restent des fichiers locaux non certifiés, non infalsifiables. Les tests d'isolation/ATLAS/JS/backup existants sont conservés et réexécutés.
 - **Limites :** Playwright WebKit n'est pas Safari physique ; aucun lecteur d'écran réel n'est testé (CP-006 inchangé). Voir `academy/DEVICE-PREFERENCES.md`, `academy/SENTIER-V2.md` §13–14 et `SENTIER-V2-INTEGRATION-04-REPORT.md`.
+
+## ATLAS Module 4 — formulaires (`atlas-js-forms@1`, 2026-12-24)
+
+Extension séparée et facultative du Runner JavaScript ; frontières et limites existantes inchangées. Analyse de menaces, preuves et limites : `academy/atlas/FORMS.md`.

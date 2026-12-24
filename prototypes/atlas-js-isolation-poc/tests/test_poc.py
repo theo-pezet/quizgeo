@@ -913,6 +913,8 @@ def test_no_unexpected_errors_and_clean_preview_sandbox_after_scenarios(page, po
             path = url[len(runner):].split("?")[0]
             assert path in {
                 "/", "/runner.js", "/worker.js", "/config.json", "/shared/protocol.mjs", "/shared/js-subset.mjs", "/guest-bootstrap.mjs",
+                # atlas-js-forms@1 (ATLAS Module 4)
+                "/shared/forms-protocol.mjs", "/forms-runtime.mjs", "/forms-dom.mjs", "/forms-guest.mjs",
                 "/virtual-dom.mjs", "/vendor/quickjs/quickjs-core.mjs", "/vendor/quickjs/quickjs-release-sync.mjs",
                 "/vendor/quickjs/chunk-TAV5CUKK.mjs", "/vendor/quickjs/chunk-V2S4ZYJR.mjs",
                 "/vendor/quickjs/quickjs-ffi-types.mjs", "/vendor/quickjs/emscripten-module.browser.mjs",

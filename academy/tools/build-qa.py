@@ -1,4 +1,4 @@
-"""Build three static QA8 bundles (Academy, Python Runner, JavaScript Runner). No network, credentials or deployment here."""
+"""Build three static QA9 bundles (Academy, Python Runner, JavaScript Runner). No network, credentials or deployment here."""
 import hashlib
 import json
 import os
@@ -11,7 +11,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ACADEMY = ROOT / "academy"
 OUT = ROOT / "qa-dist"
-RELEASE = "qa8"
+RELEASE = "qa9"
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
 JS_RUNNER = "https://skilltrail-qa-js-runner.fico0012.workers.dev"
@@ -26,6 +26,10 @@ JS_RUNNER_FILES = {
     "virtual-dom.mjs": "runner/virtual-dom.mjs",
     "shared/protocol.mjs": "shared/protocol.mjs",
     "shared/js-subset.mjs": "shared/js-subset.mjs",
+    "forms-runtime.mjs": "runner/forms-runtime.mjs",
+    "forms-dom.mjs": "runner/forms-dom.mjs",
+    "forms-guest.mjs": "runner/forms-guest.mjs",
+    "shared/forms-protocol.mjs": "shared/forms-protocol.mjs",
 }
 JS_VENDOR = "runner/vendor/quickjs/"
 PRODUCT_PATHS = ["academy", JS_SOURCE + "/runner", JS_SOURCE + "/shared"]
@@ -33,17 +37,17 @@ CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "p
 PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 # QA7-PKG-001: include exactly these three approved OFL font licences, never all TXT files.
 FONT_LICENSES = {"fonts/JetBrainsMono-OFL.txt", "fonts/Nunito-OFL.txt", "fonts/NunitoSans-OFL.txt"}
-# QA8 approved product (P8: ATLAS Modules 0-3 with hosted activation).
+# QA9 approved product (P9: ATLAS Modules 0-4 with hosted activation).
 # The bundle must equal this commit, apart from the deployment tooling listed
 # below; verify-qa.py independently pins the same product and refuses any
-# difference outside the reviewed QA fixes list (empty for QA8: the QA fixes
+# difference outside the reviewed QA fixes list (empty for QA9: the QA fixes
 # belong to the pinned product itself). The JavaScript Runner is a separate
 # bundle on its own origin; none of its assets may enter the Academy or Python
 # Runner bundles.
-PRODUCT = "4036c4ce20ed7f1e250c42691ab392e851ef34da"
+PRODUCT = "478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61"
 requested = os.environ.get("QA_PRODUCT_COMMIT")
 if requested and requested != PRODUCT:
-    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA8 product is pinned to " + PRODUCT)
+    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA9 product is pinned to " + PRODUCT)
 TOOLING = [":(exclude)academy/tools/build-qa.py", ":(exclude)academy/tools/verify-qa.py", ":(exclude)academy/tools/check-qa-live.py", ":(exclude)academy/deploy", ":(exclude)academy/DEPLOY-QA.md"]
 
 
@@ -127,14 +131,14 @@ def require_experimental_hosted_boundaries(app, runner):
     """Keep JavaScript Runner/prototype assets out of the other two bundles."""
     config_path = app / "atlas" / "js-runner-origin.json"
     if not config_path.is_file():
-        raise SystemExit("QA8 packaging: academy/atlas/js-runner-origin.json missing from the hosted Academy bundle")
+        raise SystemExit("QA9 packaging: academy/atlas/js-runner-origin.json missing from the hosted Academy bundle")
     try:
         config = json.loads(config_path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise SystemExit(f"QA8 packaging: academy/atlas/js-runner-origin.json unreadable: {exc}")
+        raise SystemExit(f"QA9 packaging: academy/atlas/js-runner-origin.json unreadable: {exc}")
     if config.get("runnerOrigin") != JS_RUNNER:
         raise SystemExit(
-            "QA8 packaging: hosted Academy bundle must point academy/atlas/js-runner-origin.json at the approved JavaScript Runner origin only."
+            "QA9 packaging: hosted Academy bundle must point academy/atlas/js-runner-origin.json at the approved JavaScript Runner origin only."
         )
     for root, label in ((app, "academy"), (runner, "runner")):
         for path in sorted(root.rglob("*")):
@@ -156,7 +160,7 @@ def require_experimental_hosted_boundaries(app, runner):
             if label == "runner" and lower.endswith(".wasm") and rel != "pyodide/pyodide.asm.wasm":
                 forbidden = True
             if forbidden:
-                raise SystemExit(f"QA8 packaging: development/experimental-runner artifact refused in {label} bundle: {rel}")
+                raise SystemExit(f"QA9 packaging: development/experimental-runner artifact refused in {label} bundle: {rel}")
 
 
 def main():
@@ -203,7 +207,7 @@ def main():
         copy_committed(f"{JS_SOURCE}/{name}", js_runner / rel)
     vendored = git_text("ls-files", "--", f"{JS_SOURCE}/{JS_VENDOR}").splitlines()
     if not any(name.endswith("/emscripten-module.wasm") for name in vendored):
-        raise SystemExit("QA8 packaging: vendored QuickJS engine missing")
+        raise SystemExit("QA9 packaging: vendored QuickJS engine missing")
     for name in vendored:
         copy_committed(name, js_runner / name.removeprefix(JS_SOURCE + "/runner/"))
     write(js_runner / "config.json", {"hostOrigin": HOST, "servedSha": source})

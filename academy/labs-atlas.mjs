@@ -18,6 +18,7 @@ import {
   atlasSkillIdsForWork,
   atlasWorkItem,
 } from "./atlas/content.mjs";
+import { getFormsItem } from "./atlas/forms-curriculum.mjs";
 
 export const ATLAS_CONTENT_VERSION = CONTENT_VERSION;
 
@@ -50,7 +51,7 @@ export function describeAtlasSessionSlot(slot) {
   if (slot === "atlas") return "ATLAS";
   const id = slot.startsWith("atlas:work:") ? slot.slice("atlas:work:".length) : slot.startsWith("atlas:") ? slot.slice("atlas:".length) : "";
   if (!id) return null;
-  const item = atlasWorkItem(id);
+  const item = atlasWorkItem(id) ?? getFormsItem(id.replace(/^forms:/, ""));
   return item ? "ATLAS · " + item.title : null;
 }
 

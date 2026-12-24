@@ -313,6 +313,7 @@ export function atlasCounts(data) {
       ...countContainer(js),
       module3: countContainer(js.module3),
     },
+    ...(data?.forms ? { forms: countContainer(data.forms) } : {}),
   };
 }
 
@@ -562,6 +563,7 @@ export function previewGlobalImport(parsed, current) {
           totals: { ...atlasReport.javascript.module3.totals },
         } : null,
       } : null,
+      ...(atlasReport.forms ? { forms: { added: atlasReport.forms.totals.added } } : {}),
       incomingCounts: parsed.atlas.counts,
     };
   }

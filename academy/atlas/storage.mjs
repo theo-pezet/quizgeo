@@ -33,6 +33,7 @@ import {
   getAtlasJsModule,
 } from "./js-storage.mjs";
 import { atlasWorkItem } from "./content.mjs";
+import { createFormsData } from "./forms-storage.mjs";
 
 export const ATLAS_DB_NAME = "skilltrail-atlas";
 export const ATLAS_DB_VERSION = 1;
@@ -255,6 +256,8 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
     saveCheck: ({ activityId, html, css, attempt: checkAttempt, at = now() }) => attempt((next) => { applyAtlasDraft(next, { activityId, html, css, kind: "check", at }); next.attempts.push(cloneAtlasState(checkAttempt)); }, true),
     addHelp: (event) => attempt((next) => { next.helpEvents.push(cloneAtlasState(event)); }, true),
     addAttempt: (checkAttempt) => attempt((next) => { next.attempts.push(cloneAtlasState(checkAttempt)); }, true),
+    formsData: () => (doc.forms ? cloneAtlasState(doc.forms) : null),
+    updateForms: (change) => attempt((next) => change((next.forms ??= createFormsData()), now()), true),
     replaceDoc: () => Promise.resolve({ ok: false, error: failure }),
     flush: () => Promise.resolve({ ok: false, error: failure }),
     error: () => failure,
@@ -519,6 +522,10 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
         { optimistic: true },
       );
     },
+    // Module 4: `change` receives its section, created on the first save, and
+    // the time of the change (see forms-storage.mjs).
+    formsData: () => (currentDoc.forms ? cloneAtlasState(currentDoc.forms) : null),
+    updateForms: (change) => commitMutation((next) => change((next.forms ??= createFormsData()), now())),
     replaceDoc(nextDoc) {
       const seq = ++mutationSeq;
       let next;

@@ -82,6 +82,24 @@ test("POC vendor: byte sizes, SHA-256 hashes and test-only import rewrite are ex
   assert.ok(!manifest.omitted.some((item) => item.includes("LICENSE")));
 });
 
+const RUNTIME_FILES = [
+  "host/host.css",
+  "host/host.js",
+  "host/index.html",
+  "runner/csp-probe-worker.js",
+  "runner/forms-dom.mjs",
+  "runner/forms-guest.mjs",
+  "runner/forms-runtime.mjs",
+  "runner/guest-bootstrap.mjs",
+  "runner/index.html",
+  "runner/runner.js",
+  "runner/virtual-dom.mjs",
+  "runner/worker.js",
+  "shared/forms-protocol.mjs",
+  "shared/js-subset.mjs",
+  "shared/protocol.mjs",
+];
+
 test("POC runtime code uses no host eval()/new Function() or external CDN URLs", () => {
   const runtimeFiles = [
     ...walk(path.join(POC, "host")),
@@ -90,7 +108,9 @@ test("POC runtime code uses no host eval()/new Function() or external CDN URLs",
   ].filter((file) => /\.(?:m?js|html|css)$/.test(file));
   // 10 original runtime files + shared/js-subset.mjs (trusted synchronous
   // subset lexer/parser/scope validator, ATLAS JS EVALUATION 01).
-  assert.equal(runtimeFiles.length, 11);
+  // + 4 files of atlas-js-forms@1 (ATLAS Module 4). The inventory is nominative:
+  // an added, removed or renamed runtime file must be declared here to be scanned.
+  assert.deepEqual(runtimeFiles.map((file) => path.relative(POC, file).split(path.sep).join("/")).sort(), RUNTIME_FILES);
   for (const file of runtimeFiles) {
     const rel = path.relative(POC, file).split(path.sep).join("/");
     const text = readFileSync(file, "utf8");
