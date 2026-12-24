@@ -186,7 +186,7 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 
 ## QA12 (prepared, not deployed)
 
-- **Product P12** `9da5f43205029bda1038acf9527e56d412b5a98f`: QA11 + ATLAS Module 7 "Talk to a server", code keys above the phone keyboard, a short lesson before the first HTML and CSS exercises, JavaScript errors that say what to do, a Learn page that opens what it lists, a shorter Passport, exercise lists and results that use the width of a phone, more precise advice on Python errors, passed ATLAS exercises offered again after a week, earlier HTML and CSS versions that can be restored, and a Backup page that starts with its button. Same three Workers, same CSP and same limits.
+- **Product P12** `164a64632a35171b1d90994fa90d1233e9cddd00`: QA11 + ATLAS Module 7 "Talk to a server", code keys above the phone keyboard, a short lesson before the first HTML and CSS exercises, JavaScript errors that say what to do, a Learn page that opens what it lists, a shorter Passport, exercise lists and results that use the width of a phone, more precise advice on Python errors, passed ATLAS exercises offered again after a week, earlier HTML and CSS versions that can be restored, and a Backup page that starts with its button. Same three Workers, same CSP and same limits.
 - **It replaces QA10 and QA11:** publish only the latest one. From QA9, the deployment goes straight to QA12.
 - **Order matters:** the JavaScript Runner goes first. It still serves the QA9 page.
 - **Rollback to QA9:** roll back Academy alone. New work stays on the device, and QA9 keeps it without counting it.
