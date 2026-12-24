@@ -246,3 +246,9 @@
 
 **Décision.** Dans les Modules 2 et 3 aussi, la leçon est ouverte tant que l'exercice n'est pas commencé, et une même cause d'échec n'est expliquée qu'une fois. Les projets s'ouvrent sur la consigne.
 **Texte.** Quand le code de l'élève s'arrêtait, la page disait « the solution raised an error ». Elle dit maintenant « Your code stopped with an error. » La phrase enregistrée ne change pas : le stockage la vérifie à la lecture.
+
+## D-043 — Dans les Modules 2 et 3, l'exemple avant l'explication
+
+**Constat.** Une fois ouverte, la leçon était un bloc de texte allant jusqu'à mille caractères, avec l'exemple en dessous.
+**Décision.** L'exemple vient d'abord, puis « In detail » en paragraphes de deux phrases. Aucun mot ne change : les textes publiés sont versionnés, seule leur présentation bouge.
+**À voir à l'audit.** Dans « Updating page content », le contrôle « Cart title… » échoue aussi quand seuls le prix et le stock sont faux, car il compare toute la page. Le détail affiché reste exact. Changer cela demanderait une version 2 de l'exercice.

@@ -75,3 +75,4 @@
 - PR 84 : lot Python annulé par une installation trop lente (incident d'infrastructure), relancé. La CI n'installe plus que les navigateurs utiles (D-041).
 - PR 84 et 85 fusionnées, CI verte. Nombre de tests par lot comparé avant et après D-041 : identique, plus 2 nouveaux tests.
 - Modules 2 et 3 : leçon d'abord, cause expliquée une fois, phrase d'erreur corrigée (D-042). Épingle QA12 refaite avec les PR 83 à 85 et cette suite.
+- Modules 2 et 3 : exemple d'abord, explication en paragraphes courts (D-043).

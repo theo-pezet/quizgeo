@@ -46,6 +46,11 @@ export function lessonDifferences(result) {
   if (result.reasonCode === "runtime-error") return [result.explanation.replace(/^Test failed\s*[—-]\s*(the solution raised an error: )?/, (_, known) => (known ? "Your code stopped with an error. " : ""))];
   return result.explanation.replace(/^Test failed - /, "").replace(/\.$/, "").split(/; (?=#[\w-]+(?::| classes:) )/);
 }
+// Long lesson texts, two sentences at a time: easier to read on a phone.
+export function lessonParagraphs(text) {
+  const sentences = text.split(/(?<=[.!?]) (?=[A-Z])/);
+  return sentences.flatMap((_, i) => (i % 2 ? [] : [sentences.slice(i, i + 2).join(" ")]));
+}
 // A saved attempt counts for the exercise only under its current version.
 export function lessonStatus(item, attempts, hasDraft) {
   const mine = attempts.filter((a) => a.activityId === item.id && a.evaluationRef === item.evaluationRef);
@@ -298,7 +303,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${module.number} · ${item.kind === "project" ? "Project" : `Activity ${item.number} of ${module.items.length - 1}`}</span></div><h1>${esc(titleOf(item))}</h1></header>
 ${statusHtml()}
 <div class="panel" id="lessonBrief"><p>${esc(item.brief)}</p><h2>What your code must do</h2><ol>${item.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
-<details id="lessonConcept"${view.lesson ? " open" : ""}><summary>What you need to know</summary><p>${esc(item.explanation)}</p>${example ? `<h3>${esc(example.title)}</h3>${snippet(example.code)}${example.expectedOutput ? `<p class="tiny">Console: <code>${esc(example.expectedOutput)}</code></p>` : ""}<p>${esc(example.note ?? "")}</p>` : ""}</details>
+<details id="lessonConcept"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${example ? `<h3>${esc(example.title)}</h3>${snippet(example.code)}${example.expectedOutput ? `<p class="tiny">Console: <code>${esc(example.expectedOutput)}</code></p>` : ""}<p>${esc(example.note ?? "")}</p><h3>In detail</h3>` : ""}${lessonParagraphs(item.explanation).map((text) => `<p>${esc(text)}</p>`).join("")}</details>
 ${usesPage() ? `<details><summary>HTML of the page</summary>${snippet(body)}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">
 <div class="panel"><label for="atlasJsCode"><strong>Your JavaScript</strong></label><textarea id="atlasJsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${MAX_CODE}">${esc(codeOf(id))}</textarea><div class="actions" id="lessonActions">${actionsHtml()}</div><p class="tiny muted">Use function, const, let, if, for and objects. Arrow functions and template literals are not supported here yet. Ctrl+Enter runs your code.</p></div>
