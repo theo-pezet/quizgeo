@@ -81,3 +81,13 @@
 - **Décision :** Academy ajoute ce code à la suite, l'affiche sur la page et ne l'enregistre pas. Le Runner et le contrat ne changent pas.
 - **Alternative rejetée :** de nouvelles fonctions dans le Runner. Plus de surface à protéger pour le même résultat.
 - **Limite :** les deux codes partagent le même programme ; un apprenant peut fausser le compteur. Le passeport n'est pas un certificat. Détails : `academy/atlas/QUALITY.md`.
+
+## D-016 — « Run Harbor & Pine » : relier les projets existants
+- **Pourquoi :** le mandat décrit une entreprise fictive à construire et à gérer avec toutes les compétences. Les projets existaient dans trois laboratoires, sans lien entre eux.
+- **Décision :** un parcours facultatif de huit étapes en tête de Missions (Open, Sell, Grow, Decide). Aucun exercice, stockage ou score nouveau ; chaque statut vient des données déjà enregistrées.
+- **Limite :** trois étapes utilisent d'autres entreprises fictives (Brightleaf, Fernhill, Northwind), et la page le dit. Python n'enregistre pas la fin d'un projet : l'étape affiche « Started », jamais « Passed ».
+- **Suite possible :** des données Harbor & Pine communes aux trois laboratoires.
+
+## D-017 — Une branche figée pour QA10
+- **Problème :** la branche `academy/checkpoint-qa` avance, alors que le paquet refuse tout changement après le produit épinglé.
+- **Décision :** `academy/qa10-ready` reste sur le commit vérifié `80f9b0b`. Le tag se crée depuis cette branche.
