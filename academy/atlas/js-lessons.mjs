@@ -34,7 +34,7 @@ const MODULES = [
 ];
 const ITEMS = MODULES.flatMap((module) => module.items.map((item) => ({ module, item })));
 const REVISIONS = { autosave: "While typing", manual: "Before a change", check: "Tests run", start: "Started again", restore: "Restored", import: "Imported" };
-const PAGE_STYLE = `* { box-sizing: border-box; } :host { display: block; background: #f7f8fa; } main, h1, h2, p { margin: 0 0 8px; } button { min-height: 44px; font: inherit; cursor: pointer; } :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }\n${ATLAS_JS_DOM_CSS}`;
+const PAGE_STYLE = `* { box-sizing: border-box; } :host { display: block; background: #f7f8fa; } .page, h1, h2, p { margin: 0 0 8px; } button { min-height: 44px; font: inherit; cursor: pointer; } :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }\n${ATLAS_JS_DOM_CSS}`;
 
 export const getLesson = (id) => ITEMS.find((entry) => entry.item.id === id) ?? null;
 export const isLessonPage = (page) => typeof page === "string" && page.startsWith(PAGE) && Boolean(getLesson(page.slice(PAGE.length)));

@@ -7,7 +7,7 @@
 
 const STYLE = `
 :host { display: block; color: #16202b; background: #fff; font: 400 16px/1.5 system-ui, sans-serif; }
-main { padding: 16px; }
+.page { padding: 16px; }
 ul { margin: 8px 0; padding: 0; list-style: none; }
 li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #d5dbe1; overflow-wrap: anywhere; }
 li button { margin: 0; }
@@ -63,6 +63,8 @@ function patch(parent, index, model) {
 }
 
 export function mountFormsPreview(host, onAction, style = STYLE) {
+  host.setAttribute("role", "group");
+  host.setAttribute("aria-label", "Your page, live");
   const root = host.attachShadow({ mode: "open" });
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(style);
@@ -72,8 +74,9 @@ export function mountFormsPreview(host, onAction, style = STYLE) {
   let quiet = false;
   let enter = false;
   const send = (type, el, value = null) => { if (!quiet && el?.id) onAction({ type, target: el.id, value }); };
-  // The page's JSON data block is for the learner's code: never drawn.
-  const drawn = (nodes) => nodes.filter((node) => node.tag !== "script");
+  // The page's JSON data block is for the learner's code: never drawn. Its
+  // <main> becomes a <div>, because Academy already has the only main landmark.
+  const drawn = (nodes) => nodes.filter((node) => node.tag !== "script").map((node) => (node.tag === "main" ? { ...node, tag: "div", attrs: { ...node.attrs, class: `page ${node.attrs.class ?? ""}`.trim() } } : node));
   const isText = (el) => el.localName === "input" && el.type !== "checkbox";
 
   body.addEventListener("focusin", (e) => { if (e.target.matches("input, select, button")) send("focus", e.target); });

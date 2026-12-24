@@ -129,3 +129,13 @@ def test_code_shows_the_characters_that_were_typed(jspage):  # noqa: F811
     open_item(p, "list-shop")
     for selector in ("#formsCode", ".forms-snippet"):
         assert p.evaluate("(s) => getComputedStyle(document.querySelector(s)).fontVariantLigatures", selector) == "none"
+
+
+def test_a_live_page_is_a_named_group_not_a_second_main(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "list-shop")
+    write(p, solution(p, "list-shop"))
+    run(p)
+    p.locator(PREVIEW + "#products li").nth(4).wait_for()
+    assert p.locator("main").count() == 1  # Playwright also looks inside the preview
+    assert p.get_by_role("group", name="Your page, live").count() == 1
