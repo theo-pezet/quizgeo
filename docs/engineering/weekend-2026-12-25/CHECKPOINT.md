@@ -8,9 +8,10 @@
 | Mission | État |
 |---|---|
 | Consolidation #57/#58, QA8, Module 4, QA9 | Terminées ; QA9 en ligne |
-| Modules 2 et 3 : une page par exercice, textes ATLAS simplifiés | PR ouverte, CI à attendre puis fusion |
-| Performance et accessibilité | **Prochaine action** |
-| Module suivant | À faire |
+| Modules 2 et 3 : une page par exercice, textes simplifiés | [PR 61](https://github.com/theo-pezet/quizgeo/pull/61), branche `claude/weekend-after-qa9`. Fusionner quand la CI est verte (WebKit surtout) |
+| Module 5, préchargement, accessibilité, accueil ATLAS | [PR 62](https://github.com/theo-pezet/quizgeo/pull/62), branche `claude/atlas-module-5` (contient la PR 61). Fusionner ensuite |
+| Module 6 : performance, sécurité et qualité | **Prochaine action** : cadrer, puis développer |
+| Paquet QA10 | Après les fusions : un seul tag et une seule approbation lundi |
 | Rapport final | Lundi 28 décembre |
 
 **Règles pour la suite :** PR vers `academy/checkpoint-qa`, fusion quand la CI est verte. Aucun déploiement avant lundi : un seul tag et une seule approbation, donnés par Théo (la session ne peut pas créer de tag).
