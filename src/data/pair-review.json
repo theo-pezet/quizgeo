@@ -1,5 +1,13 @@
 {
  "distinct": [
+  ["marketing-x-ad-pretest", "marketing-x-distribution-before-broadcast"],
+  ["marketing-x-ad-pretest", "marketing-x-meetings-booked-before"],
+  ["marketing-x-adoption-levels", "marketing-x-five-adoption-traits"],
+  ["marketing-x-credited-to-the-right-brand", "marketing-x-rights-really-bought"],
+  ["marketing-x-distribution-before-broadcast", "marketing-x-meetings-booked-before"],
+  ["marketing-x-job-of-the-medium", "marketing-x-media-entry-ticket"],
+  ["marketing-x-pilot-hidden-help", "marketing-x-representative-pilot"],
+  ["marketing-x-prepared-way-back", "marketing-x-switching-off-the-old-way"],
   ["marketing-x-cause-of-underperformance", "marketing-x-role-outcomes"],
   ["marketing-x-cause-of-underperformance", "marketing-x-team-result-first"],
   ["marketing-x-conditional-concession", "marketing-x-cost-of-a-concession"],

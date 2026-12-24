@@ -1,0 +1,1291 @@
+{
+ "unit": {
+  "id": "mkt-change-1",
+  "subjectId": "marketing",
+  "topic": "changement",
+  "world": "marketing-w11",
+  "title": "Leading change",
+  "description": "Expert level: observable behaviors, resistance, honest pilots, rollout, training, adoption figures, way back and lasting habits"
+ },
+ "cards": [
+  {
+   "slug": "observable-new-behavior",
+   "level": "avance",
+   "term": "Observable new behavior",
+   "definition": "Describe the change as what someone will do differently on Monday, and not as a value or a tool. If you cannot film it, nobody will know whether they are doing it.",
+   "example": "Not \"become customer-centric\", but \"read five customer calls before each brief\".",
+   "alts": [
+    "Expressing a transformation as a concrete action that anyone could see being done."
+   ]
+  },
+  {
+   "slug": "what-people-lose",
+   "level": "avance",
+   "term": "What people lose",
+   "definition": "Behind a refusal there is often a loss: time, status, expertise, freedom, colleagues. List it group by group before announcing anything, then reduce it, compensate for it or at least say it.",
+   "example": "The new tool makes everyone able to do the report that made Paul indispensable.",
+   "alts": [
+    "Looking for what each group gives up in a new organization, in order to understand its reaction."
+   ]
+  },
+  {
+   "slug": "source-of-reluctance",
+   "level": "avance",
+   "term": "Source of the reluctance",
+   "definition": "Four causes that call for four answers: they do not understand, they cannot do it, they do not have the time, they disagree. Explaining again only helps with the first one.",
+   "example": "\"I have understood your tool. I have 40 customers waiting.\" A second presentation is useless.",
+   "alts": [
+    "Finding out why someone does not follow, since each reason needs a different remedy."
+   ]
+  },
+  {
+   "slug": "useful-objection",
+   "level": "avance",
+   "term": "Useful objection",
+   "definition": "A person who objects is often giving you, for free, the list of what will go wrong. Sort the facts from the fears, correct what can be, and say what you changed because of them.",
+   "example": "\"It will block at month-end.\" True: the launch moves from the 28th to the 8th.",
+   "alts": [
+    "Treating criticism of a project as information that can improve it."
+   ]
+  },
+  {
+   "slug": "five-adoption-traits",
+   "level": "avance",
+   "term": "Five traits that speed adoption",
+   "definition": "According to Everett Rogers, people adopt faster what seems better than before, fits their habits, is simple, can be tried and shows visible results. Judge it through their eyes, not yours.",
+   "example": "A shared template: clear gain, no new tool, tried in ten minutes, seen by all on Friday.",
+   "alts": [
+    "Checking perceived advantage, compatibility, simplicity, trial and visibility before launching something new."
+   ]
+  },
+  {
+   "slug": "accumulated-changes",
+   "level": "avance",
+   "term": "Accumulated changes",
+   "definition": "The same people receive changes from several departments at once, each reasonable on its own. Put them on one calendar per team, then delay, combine or drop some of them.",
+   "example": "March, for the shops: new till, new loyalty card, new uniform, new schedule.",
+   "alts": [
+    "Adding up all the novelties imposed on one group, in order to avoid saturation."
+   ]
+  },
+  {
+   "slug": "representative-pilot",
+   "level": "avance",
+   "term": "Representative pilot",
+   "definition": "Try with people and conditions that resemble the rest, including a difficult team. A pilot with volunteers only shows that volunteers are willing.",
+   "example": "Three shops: a large one, a small one, and the one whose manager is against it.",
+   "alts": [
+    "Testing a new method on a sample that looks like the whole company, not only on enthusiasts."
+   ]
+  },
+  {
+   "slug": "pilot-hidden-help",
+   "level": "avance",
+   "term": "Hidden help of a pilot",
+   "definition": "What made the trial succeed and will not exist afterwards: an expert on site, a motivated boss, lighter work. List it, then decide what to pay for on a large scale and what to do without.",
+   "example": "Pilot: one trainer for 6 people. Rollout: one for 200.",
+   "alts": [
+    "The exceptional support that surrounds an experiment and disappears when it is extended."
+   ]
+  },
+  {
+   "slug": "rollout-in-waves",
+   "level": "avance",
+   "term": "Rollout in waves",
+   "definition": "Extending group by group, at the pace that support can really follow, with a pause to correct between two waves. Slower at the start, and it avoids making the same mistake 40 times.",
+   "example": "Wave 1: 4 shops. Two weeks of fixes. Wave 2: 12. Wave 3: the others.",
+   "alts": [
+    "Launching a new way of working in successive groups, learning from each one."
+   ]
+  },
+  {
+   "slug": "respected-peers",
+   "level": "avance",
+   "term": "Respected peers",
+   "definition": "People look first at what a colleague they trust does. Find those whom others really consult, who are not always the bosses or the enthusiasts, and involve them early, with real influence.",
+   "example": "\"If Karima uses it, it must work.\" Karima is not a manager.",
+   "alts": [
+    "Relying on the colleagues whom others ask for advice, in order to spread a new practice."
+   ]
+  },
+  {
+   "slug": "direct-manager-first",
+   "level": "avance",
+   "term": "Direct managers first",
+   "definition": "For \"what does it change for me?\", employees turn to their own boss. If the boss discovers the news at the same time as the team, they can only shrug. Prepare them before the big announcement.",
+   "example": "Managers on Tuesday, with the difficult questions and the answers. Everyone on Thursday.",
+   "alts": [
+    "Informing and equipping close supervisors before the announcement to their teams."
+   ]
+  },
+  {
+   "slug": "switching-off-the-old-way",
+   "level": "avance",
+   "term": "Switching off the old way",
+   "definition": "As long as the former method remains possible, many will go back to it under pressure. Announce a stop date, help until then, then really close it, once the new one covers the essentials.",
+   "example": "The old file becomes read-only on March 1st. The week before, half still used it.",
+   "alts": [
+    "Removing the previous tool or process on a known date so that the new one becomes normal."
+   ]
+  },
+  {
+   "slug": "easier-than-before",
+   "level": "avance",
+   "term": "Easier than before",
+   "definition": "Before motivating people, count the steps, the clicks and the approvals. What is easy gets done without speeches; what requires an effort every day stops after a few weeks.",
+   "example": "The form goes from 18 fields to 5: use triples, without a single reminder.",
+   "alts": [
+    "Reducing the effort demanded by the new practice, rather than asking for more good will."
+   ]
+  },
+  {
+   "slug": "margin-of-adjustment",
+   "level": "avance",
+   "term": "Room to adjust",
+   "definition": "Leaving people a small part to decide makes them accept the rest more readily. In experiments published in 2018, people used an imperfect algorithm more when they could adjust its forecast, even slightly.",
+   "example": "The tool suggests the budget; each manager can move it by 5%, with a reason.",
+   "alts": [
+    "Giving users a limited power to modify the new method so that they are willing to use it."
+   ]
+  },
+  {
+   "slug": "training-on-real-work",
+   "level": "avance",
+   "term": "Training on real work",
+   "definition": "Learning at the moment of need, on one’s own files, with someone nearby in the following days. A course given a month before the tool arrives is mostly forgotten.",
+   "example": "30 minutes on this week’s campaign, then a colleague to call until Friday.",
+   "alts": [
+    "Teaching a new practice with the learner’s own tasks, just when they have to use it."
+   ]
+  },
+  {
+   "slug": "adoption-levels",
+   "level": "avance",
+   "term": "Levels of adoption",
+   "definition": "Four figures not to be confused: has access, has tried, uses it regularly, does it well. Each gap has its own cause. \"95% of accounts created\" says nothing about the work.",
+   "example": "200 accounts, 150 tried, 60 use it each week, 25 do it well.",
+   "alts": [
+    "Separating access, first trial, regular use and mastery when measuring a new practice."
+   ]
+  },
+  {
+   "slug": "temporary-dip",
+   "level": "avance",
+   "term": "Temporary dip",
+   "definition": "People are often slower at first with a new method, even a better one. Estimate this dip, announce it, and reduce the workload; otherwise everyone concludes in week 2 that it does not work.",
+   "example": "Usual output: 20 files a week. Weeks 1 to 3: 13. Week 8: 26.",
+   "alts": [
+    "The fall in performance that may follow a change of method before the improvement arrives."
+   ]
+  },
+  {
+   "slug": "benefit-weighted-by-use",
+   "level": "avance",
+   "term": "Benefit weighted by use",
+   "definition": "The gain promised by a tool, multiplied by the share of people who will really use it and by the part of the gain that becomes useful. Presentations usually assume 100% for both.",
+   "example": "€200,000 promised × 50% of users × 60% useful = €60,000.",
+   "alts": [
+    "Correcting the value expected from a project by its probable level of real use."
+   ]
+  },
+  {
+   "slug": "prepared-way-back",
+   "level": "avance",
+   "term": "Prepared way back",
+   "definition": "Before launching, write what would make you return to the former method, who decides, how long it takes and until when it is possible. It reassures people and avoids insisting out of pride.",
+   "example": "\"If more than 3% of orders are wrong on day 2, we go back that evening.\"",
+   "alts": [
+    "Planning how, and on what signal, a change would be cancelled if it went wrong."
+   ]
+  },
+  {
+   "slug": "anchored-in-routines",
+   "level": "avance",
+   "term": "Anchored in routines",
+   "definition": "A change lasts when it enters what remains after the project: goals, meetings, checklists, welcome of new employees, budget, person responsible. Check again six months after the last message.",
+   "example": "The question \"what did the test say?\" is now on the agenda of each Monday meeting.",
+   "alts": [
+    "Making a new practice part of the ordinary rules so that it survives the end of the project."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "A tool should save 3 hours a week for 80 people, over 45 weeks, at €30 an hour: €324,000. You expect 40% of regular users. The tool costs €110,000. What remains?",
+   "choices": [
+    "About €20,000",
+    "€214,000",
+    "About €130,000",
+    "€324,000"
+   ],
+   "explain": "324,000 × 40% = 129,600, − 110,000 = €19,600. And only if the hours saved are used for something useful. Usage decides, not the tool.",
+   "variants": [
+    {
+     "prompt": "A tool should save 3 hours a week for 80 people, over 45 weeks, at €30 an hour: €324,000. It costs €110,000. From which share of regular users does it pay for itself?",
+     "choices": [
+      "About 34%",
+      "About 50%",
+      "About 66%",
+      "About 10%"
+     ],
+     "explain": "110,000 / 324,000 = 34%, if all the time saved is useful. If only half of it is, double that share: 68%."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "300 people have access, 240 have tried, 72 use it each week, 60 do it well. Where is the main loss?",
+   "choices": [
+    "Between the first trial and regular use",
+    "Between access and the very first trial",
+    "Between regular use and doing it well",
+    "At access, which should be extended"
+   ],
+   "explain": "80%, then 30%, then 83%. People come, and do not come back: watch five of them during their second week.",
+   "variants": [
+    {
+     "prompt": "300 people have access, 90 have tried, 72 use it each week, 60 do it well. Where is the main loss?",
+     "choices": [
+      "Between access and the very first trial",
+      "Between the first trial and regular use",
+      "Between regular use and doing it well",
+      "Nowhere: 60 good users is a good start"
+     ],
+     "explain": "30%, then 80%, then 83%. Those who try stay: the first try is the obstacle. Make it part of a task they already have to do."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A team handles 50 files a week. After the change: 35 during 4 weeks, then 60. After how many weeks at 60 is the delay made up?",
+   "choices": [
+    "6 weeks",
+    "4 weeks",
+    "2.5 weeks",
+    "15 weeks"
+   ],
+   "explain": "15 files lost × 4 = 60, then 10 gained a week: 6 weeks. The balance is therefore zero in week 10. Say so before the start.",
+   "variants": [
+    {
+     "prompt": "A team handles 50 files a week. After the change: 35 during 4 weeks, then 60. Your director judges the project at the end of week 5. What will they see?",
+     "choices": [
+      "50 files behind, but it is working",
+      "10 files ahead, since it reaches 60",
+      "60 files behind, with no improvement",
+      "A balance, neither gain nor delay"
+     ],
+     "explain": "−60 after four weeks, + 10 in the fifth = −50. Judged on that day, a good project looks like a failure. Set the review for week 10."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "40 shops to equip. The support team can follow 5 shops at a time, for 2 weeks each. How long will the rollout take, without a pause?",
+   "choices": [
+    "16 weeks",
+    "8 weeks",
+    "20 weeks",
+    "10 weeks"
+   ],
+   "explain": "40 / 5 = 8 waves × 2 weeks = 16. Add the pauses for corrections and the closed periods, such as Christmas.",
+   "variants": [
+    {
+     "prompt": "40 shops to equip in 8 weeks. The support team can follow 5 shops at a time, for 2 weeks each. What is missing?",
+     "choices": [
+      "Twice as much support, or twice the time",
+      "A stronger message from the management",
+      "Nothing: 5 shops a week for 8 weeks is fine",
+      "A larger pilot, with 20 shops instead of 5"
+     ],
+     "explain": "8 weeks = 4 waves of 5 = 20 shops. Launching the 20 others without help would give 20 bad memories to be repaired."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Pilot: sales +8% in 3 shops where a trainer spent 4 days a week. In similar shops without the pilot: +3%. What gain can you attribute to the pilot as it was run?",
+   "choices": [
+    "About 5 points, trainer included",
+    "8%, since these shops were tested",
+    "3%, since the others also rose",
+    "About 11%, adding up the two"
+   ],
+   "explain": "8 − 3 = 5 points, for the method and the trainer together. Without the trainer, nobody knows yet: that is the next test.",
+   "variants": [
+    {
+     "prompt": "Pilot with a trainer on site: +5 points. Second pilot without a trainer: +1 point. The trainer costs €900 per shop, 1 point brings in €400. What do you extend?",
+     "choices": [
+      "The version with a trainer: €1,100 of gain",
+      "The version without: it costs nothing at all",
+      "Neither, since the results are different",
+      "The version with: €2,000 of net gain a shop"
+     ],
+     "explain": "5 × 400 − 900 = 1,100, against 400 without a trainer. The help was not a detail of the pilot: it was the product."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two systems run in parallel for safety: 25 people, 4 extra hours a week, €32 an hour. What does each additional month (4 weeks) cost?",
+   "choices": [
+    "€12,800",
+    "€3,200",
+    "€800",
+    "€25,600"
+   ],
+   "explain": "25 × 4 × 32 = 3,200 a week, × 4 = 12,800. Safety has a price: set the end date at the same time as the start.",
+   "variants": [
+    {
+     "prompt": "Running two systems costs €3,200 a week. Stopping the old one now carries a 10% risk of an incident at €40,000. In two weeks, the risk would be 2%. What do you do?",
+     "choices": [
+      "Stop now, if an incident would be bearable",
+      "Wait two weeks: it saves €40,000 for sure",
+      "Stop now, since it saves €6,400 for certain",
+      "Wait six months, so as to have no risk at all"
+     ],
+     "explain": "Now: 4,000 of average risk. Later: 6,400 + 800 = 7,200. The average favors stopping now by €3,200, but can you bear a €40,000 incident? That is the real question."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Survey: 82% \"in favor of the new method\". Real use after two months: 24%. What do you believe?",
+   "choices": [
+    "Agreeing costs nothing: look at what stops use",
+    "The survey: people know what they want to do",
+    "The usage figure is wrong and must be redone",
+    "That 58% of the employees have been lying to you"
+   ],
+   "explain": "Being in favor and having the time, the access and the habit are different things. Ask those who are in favor and do not use it.",
+   "variants": [
+    {
+     "prompt": "Use of a tool: 90% in the first week, 55% in week 4, 54% in week 8, 55% in week 12. How do you read it?",
+     "choices": [
+      "A base of about 55% has settled in",
+      "A fall that will go on down to zero",
+      "A failure, as 90% was the real level",
+      "A rise which is about to start again"
+     ],
+     "explain": "The curiosity of the first days has gone, the habit remains. The question becomes: who are the 45%, and do they need the tool?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The CEO announces: \"We are becoming a data-driven company.\" What will the teams do on Monday?",
+   "choices": [
+    "The same as on Friday, for lack of a precise act",
+    "Look at the data before every one of their decisions",
+    "Ask for training courses on statistics",
+    "Reorganize their department around data"
+   ],
+   "explain": "Choose an act: \"no campaign without a figure to reach, written before the launch\". Then you can see whether it is done.",
+   "variants": [
+    {
+     "prompt": "Which goal lets you know in a month whether the change is happening?",
+     "choices": [
+      "Each brief quotes two customer interviews",
+      "The teams have a real customer culture",
+      "Everyone understands the new strategy",
+      "The atmosphere is open to innovation"
+     ],
+     "explain": "Take ten briefs and count. The other three can be debated for years."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A new tool automates the reports. The analysts, who should be delighted, are dragging their feet. What do you look for?",
+   "choices": [
+    "What the reports gave them: role, contacts, value",
+    "Which analyst is influencing the others against it",
+    "Whether the tool has any bugs left to be corrected",
+    "How to remind them that the tool is mandatory"
+   ],
+   "explain": "The report opened the doors of the management to them. Offer them the analysis meeting rather than the promise of \"saving time\".",
+   "variants": [
+    {
+     "prompt": "Merging two teams will remove one of the two manager positions. Everyone knows it, nobody talks about it. What do you do?",
+     "choices": [
+      "Say it, with the date and the way of deciding",
+      "Wait for the question to be asked in public",
+      "Deny it, so as not to demotivate the two teams",
+      "Speak about the advantages of the merger only"
+     ],
+     "explain": "Silence is filled with rumors worse than the truth. Even \"we will know on the 15th, on these criteria\" is better."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A salesperson does not fill in the customer file. They know how to and approve of it, but do 11 visits a day. What do you do?",
+   "choices": [
+    "Shorten the file, or lighten the day",
+    "Explain again why the file is useful",
+    "Enroll them in a course on the tool",
+    "Send a copy of the rule to their boss"
+   ],
+   "explain": "The obstacle is time. Three fields filled in between two visits are better than twenty never opened.",
+   "variants": [
+    {
+     "prompt": "Another salesperson says: \"This file will be used to monitor us.\" What kind of reluctance is it?",
+     "choices": [
+      "A disagreement: discuss what it will be used for",
+      "A lack of skill: offer a course on the new tool",
+      "A lack of time: shorten the file by half",
+      "A lack of information: send the user guide again"
+     ],
+     "explain": "Is it true? If so, say it and set limits: who sees what, for which decision. If not, put it in writing. A course would confirm their suspicions."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In the meeting, one person lists seven problems with your project. The others remain silent. Who worries you the most?",
+   "choices": [
+    "The silent ones, whose opinion is unknown",
+    "The person with seven problems, a real blocker",
+    "Nobody: one objection out of twelve is not much",
+    "The project manager, who should have replied"
+   ],
+   "explain": "The first one is still working for the project. See the others in small groups: \"what would make this fail?\"",
+   "variants": [
+    {
+     "prompt": "Out of seven objections received, you correct three. What do you do with the other four?",
+     "choices": [
+      "Say which ones we keep as they are, and why",
+      "Say nothing, so as not to draw attention to them",
+      "Promise to deal with them in a later version",
+      "Ask the author to be a little more positive"
+     ],
+     "explain": "\"No\" with a reason is more respected than silence. A vague promise will come back at you in three months."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A new planning tool: better than the old one, but it requires a complete change of habits, cannot be tried, and its effects show after a year. What do you expect?",
+   "choices": [
+    "Slow adoption, unless you allow a small trial",
+    "Fast adoption, since the tool is the better one",
+    "Fast adoption, if the message is repeated often",
+    "No adoption at all, whatever you decide to do"
+   ],
+   "explain": "Being better is only one of the five traits. Work on the others: a trial on one project, a result that can be seen in a month.",
+   "variants": [
+    {
+     "prompt": "Two versions of a method: A saves 30% of the time but nobody can see it, B saves 20% and the result is displayed each week. Which one will spread faster?",
+     "choices": [
+      "Probably B, because the gain can be seen",
+      "Certainly A, because it saves more time",
+      "Both at the same speed, as both save time",
+      "Neither, since a method does not spread"
+     ],
+     "explain": "Colleagues imitate what they see working. If A is really better, make its gain visible before launching it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your project is ready. The shops are getting a new till in the same month. What do you do?",
+   "choices": [
+    "Talk with the till team, and shift one of the two",
+    "Launch: your project has nothing to do with the till",
+    "Launch earlier, so as to arrive before the till",
+    "Double the training, so as to cover both projects"
+   ],
+   "explain": "For the cashier, there is only one month and one brain. Even a perfect project fails if it arrives third.",
+   "variants": [
+    {
+     "prompt": "Each department swears that its change takes \"only two hours a week\". There are six of them. What does the team receive?",
+     "choices": [
+      "12 hours a week, about a third of its time",
+      "2 hours a week, as everyone has announced",
+      "6 hours a week, as changes overlap a little",
+      "Nothing serious, since each one is small"
+     ],
+     "explain": "Nobody is lying, and nobody is adding up. A single calendar per team, with someone allowed to say \"not in March\"."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "For the pilot, 12 volunteers were chosen. Results are excellent. What do you still not know?",
+   "choices": [
+    "What the others will do, who are less keen",
+    "Whether 12 people can use the tool at once",
+    "Whether volunteers have liked the experience",
+    "What the tool does when everything goes well"
+   ],
+   "explain": "Volunteers learn faster and forgive more. The next trial needs people who did not ask for anything.",
+   "variants": [
+    {
+     "prompt": "You must choose three teams for the pilot. Which selection teaches you the most?",
+     "choices": [
+      "One easy, one average, one difficult team",
+      "The three best teams, so as to succeed",
+      "The three smallest teams, so as to go fast",
+      "The three teams that ask for it the loudest"
+     ],
+     "explain": "You will meet the difficult ones anyway. Better in a trial with three teams than in week 6 with forty."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The pilot was a triumph. In the first wave, half of the teams drop out. Which question should have been asked?",
+   "choices": [
+    "What helped the pilot that we no longer have?",
+    "Why are these teams less motivated than others?",
+    "Who chose this tool, and for what reasons?",
+    "Should we have done a longer presentation?"
+   ],
+   "explain": "The project manager came every morning. Without them, small obstacles become reasons to give up.",
+   "variants": [
+    {
+     "prompt": "The pilot needed an expert two days a week per team. You have 60 teams and two experts. What do you do?",
+     "choices": [
+      "Find what the expert did, and simplify it",
+      "Launch, since the pilot proved it works",
+      "Recruit 24 experts for the next two years",
+      "Give up, since the method cannot be used"
+     ],
+     "explain": "Were they mostly answering the same five questions? A better screen and a trained colleague per team may be enough. Test that version before extending it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "After wave 1, 30% of orders contain an error, always the same one. Wave 2 starts on Monday. What do you decide?",
+   "choices": [
+    "Postpone it, the time to correct this error",
+    "Keep the date, as delays would look bad",
+    "Keep the date, warning teams of the error",
+    "Cancel the project, given the 30% of errors"
+   ],
+   "explain": "A single cause is good news: it can be corrected. Waves exist precisely so that you can stop between two of them.",
+   "variants": [
+    {
+     "prompt": "Management wants to launch everywhere on the same day \"to create momentum\". When is it justified?",
+     "choices": [
+      "When two systems cannot exist side by side",
+      "When the teams are impatient to start using it",
+      "When the project is late compared with the plan",
+      "When the budget must be spent before December"
+     ],
+     "explain": "One price list, one accounting system: mixing would be worse. In that case, rehearse, reinforce support and prepare the way back."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You are looking for relays in a team of 30. How do you find them?",
+   "choices": [
+    "Ask everyone whom they go to when stuck",
+    "Take the three most enthusiastic people",
+    "Take the three with the longest experience",
+    "Ask the manager to appoint three of them"
+   ],
+   "explain": "The same two or three names come back, sometimes unexpected ones. An enthusiast whom nobody listens to convinces nobody.",
+   "variants": [
+    {
+     "prompt": "Karima, whom everyone consults, finds your tool \"badly designed\". What do you do?",
+     "choices": [
+      "Ask her to show you, and correct it with her",
+      "Go around her, relying on the other members",
+      "Offer her a bonus for speaking well of it",
+      "Wait until she is on holiday to launch the tool"
+     ],
+     "explain": "If she is right, the tool improves. If she changes her mind, she will say so to all the others. Bought praise would be found out in a day."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The CEO presents the reorganization to 400 people. In the corridor, employees ask their managers, who answer: \"I found out like you.\" What is the mistake?",
+   "choices": [
+    "Not having prepared the managers beforehand",
+    "Having announced it to all 400 at the same time",
+    "Having chosen the CEO rather than someone else",
+    "Not having left enough time for the questions"
+   ],
+   "explain": "The big announcement gives the direction, the manager translates it into \"for us\". Without preparation, their embarrassment becomes the message.",
+   "variants": [
+    {
+     "prompt": "A manager says to their team: \"I am against it too, but we have no choice.\" What do you do?",
+     "choices": [
+      "See them alone: what do you disagree with?",
+      "Replace them before the start of the project",
+      "Speak to their team directly, in their place",
+      "Say nothing: at least they are being honest"
+     ],
+     "explain": "They may have a valid objection that nobody listened to. Once heard, ask for a clear position: disagreeing in the meeting, applying outside it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Six months later, half of the teams still use the old spreadsheet. The new tool does the same job, and better. What is missing?",
+   "choices": [
+    "A date on which the spreadsheet is closed",
+    "A new campaign on the benefits of the tool",
+    "A third tool, to bring everybody together",
+    "A reward for the teams that use the tool"
+   ],
+   "explain": "Two living systems means double work and two truths. Announce the date, help the last ones, then close.",
+   "variants": [
+    {
+     "prompt": "The old tool will be closed tomorrow. You discover that the new one cannot handle returns, 8% of cases. What do you do?",
+     "choices": [
+      "Postpone, or keep the old one for returns only",
+      "Close it anyway, since the date was announced",
+      "Postpone everything by a year, to be quite safe",
+      "Close it, and handle returns with a sheet of paper"
+     ],
+     "explain": "Closing without a solution punishes those who followed. A limited exception, with a new date, preserves both the work and your word."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A new procedure is well understood, approved, and never followed. It requires three approvals and a form in another tool. What do you change first?",
+   "choices": [
+    "The procedure itself: fewer steps",
+    "The message, by making it more positive",
+    "The sanctions, by making them heavier",
+    "The training, by adding a second session"
+   ],
+   "explain": "Each day, people choose between the procedure and going home on time. Make the right action the shortest one.",
+   "variants": [
+    {
+     "prompt": "You want salespeople to note the reason for lost sales. Which solution has the best chance of lasting?",
+     "choices": [
+      "A choice of 5 reasons when closing the file",
+      "A monthly report to be written on the last day",
+      "A free text field, with a weekly reminder",
+      "A quarterly meeting to go over all the losses"
+     ],
+     "explain": "Ten seconds, at the right moment, in the tool already open. A few interviews will then say what the five reasons hide."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The algorithm sets prices better than the managers, who refuse to follow it. What do you try?",
+   "choices": [
+    "Let them move its price by a few percent",
+    "Forbid them to change the price it gives",
+    "Explain to them how the algorithm works",
+    "Hide that the price comes from software"
+   ],
+   "explain": "Studies show that a small freedom is often enough. Then compare: do their adjustments improve or worsen the result?",
+   "variants": [
+    {
+     "prompt": "Each country can adapt the new customer form. After three months, there are 14 versions, impossible to compare. What did you forget?",
+     "choices": [
+      "To say what is fixed and what is free",
+      "To forbid any adaptation whatsoever",
+      "To choose a more flexible kind of tool",
+      "To ask the countries for their opinion"
+     ],
+     "explain": "Room to adjust has edges: six common questions, two free ones. Everything else is chaos with good intentions."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Training is planned for June, because the room is free. The tool arrives in September. What will happen?",
+   "choices": [
+    "In September, almost all of it is to be redone",
+    "People will arrive in September fully prepared",
+    "The tool will be adopted faster than expected",
+    "Trainees will practice on their own all summer"
+   ],
+   "explain": "Without practice, what was learned fades. Rather train in the first week, on the files of the day.",
+   "variants": [
+    {
+     "prompt": "Budget: a full day of training for all, or two hours plus a helper available for three weeks. Which one do you choose for a tool used daily?",
+     "choices": [
+      "Two hours and the helper, for real questions",
+      "The full day, so that everything is covered",
+      "The full day, since it is the same for all",
+      "Neither: a good tool requires no training"
+     ],
+     "explain": "The real questions come on day 3, in front of a real customer. Nobody remembers page 60 of the course."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"70% of change projects fail,\" says a consultant to sell you some support. What do you think of this figure?",
+   "choices": [
+    "Much quoted, but without solid evidence",
+    "Proven by several large recent studies",
+    "Too low, since almost every project fails",
+    "True for large companies, but not for others"
+   ],
+   "explain": "A researcher, Mark Hughes, examined its published sources in 2011 and found no valid evidence. Ask instead: which projects like ours, and measured how?",
+   "variants": [
+    {
+     "prompt": "A supplier shows: \"Our customers increase productivity by 40%.\" What do you ask first?",
+     "choices": [
+      "Measured how, on whom, and after how long?",
+      "Is this the best figure that you can offer?",
+      "Can we have a discount if we reach only 20%?",
+      "Which famous companies are your customers?"
+     ],
+     "explain": "The best team, during the best month, according to itself? Ask to call a customer comparable to you, and one who left."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "At the launch, someone asks: \"And if it does not work?\" The project manager replies: \"Failure is not an option.\" What would you have said?",
+   "choices": [
+    "The signal, the deadline and the way back",
+    "That everything has been tested many times",
+    "That one must be positive when starting out",
+    "That the question will be dealt with later"
+   ],
+   "explain": "\"More than 3% errors on day 2, and we go back in one evening.\" People get on more willingly when they see the exit.",
+   "variants": [
+    {
+     "prompt": "Two days after the launch, errors reach 6%. The written threshold was 3%. The project manager asks for \"two more days\". What do you do?",
+     "choices": [
+      "Go back as planned, then look for the cause",
+      "Give two days, since they know the project",
+      "Raise the threshold to 7%, given the context",
+      "Go back for good, and abandon the project"
+     ],
+     "explain": "The threshold was set with a cool head for this very moment. Going back is not giving up: you correct, you try again."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The project ends in success, the team is dissolved. Eight months later, everyone works as before. What was missing?",
+   "choices": [
+    "A place in goals, routines and someone’s role",
+    "A bigger party to mark the end of the project",
+    "A longer project, of at least two or three years",
+    "A stronger message at the time of the launch"
+   ],
+   "explain": "As long as the project team was there, it carried the change. Before it leaves: who checks, in which meeting, with which figure?",
+   "variants": [
+    {
+     "prompt": "How do you know, a year later, whether a change has truly taken hold?",
+     "choices": [
+      "Newcomers do it without knowing it was new",
+      "The employees still remember the slogan of it",
+      "The project was delivered on time and on budget",
+      "The management still mentions it in speeches"
+     ],
+     "explain": "When it has become \"how we work here\", nobody talks about it any more. The rest measures the project, not the change."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Week 2 of a new method: the team is slower and says so. A colleague suggests going back. What do you look at?",
+   "choices": [
+    "Whether this dip was expected, and is shrinking",
+    "Whether the team was in favor at the beginning",
+    "Whether another team is complaining just as much",
+    "Whether the project manager still believes in it"
+   ],
+   "explain": "A dip that shrinks week after week is learning. One that grows, or was never expected, is an alarm. Without a planned curve, you cannot tell them apart.",
+   "variants": [
+    {
+     "prompt": "To help a team through the first weeks of a new method, what is the most useful?",
+     "choices": [
+      "Remove some work during these few weeks",
+      "Announce that there will be no slowdown",
+      "Raise the targets, so as to motivate them",
+      "Measure each person individually every day"
+     ],
+     "explain": "Learning takes time that has to be found somewhere. Without relief, they will go back to the old way at the first emergency."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A project promises \"10,000 hours saved, so €300,000 earned\". What do you ask?",
+   "choices": [
+    "What will be done with these hours, and by whom",
+    "How many hours the competitors have been saving",
+    "Whether it could be raised to 12,000 hours a year",
+    "Whether the €300,000 includes tax and expenses"
+   ],
+   "explain": "Ten minutes a day per person are often lost between two tasks. They are worth money only if they mean more sales, fewer purchases or fewer delays.",
+   "variants": [
+    {
+     "prompt": "Two projects: A promises €400,000 with a tool that everyone must adopt, B €150,000 by changing the setting of a machine. You expect 30% use for A. Which one first?",
+     "choices": [
+      "B: €150,000 against about €120,000, and simpler",
+      "A: €400,000 against €150,000, by a long way",
+      "A: even at 30%, it brings in far more than B",
+      "Both at once, so as to earn the full €550,000"
+     ],
+     "explain": "400,000 × 30% = 120,000. What does not depend on the habits of 500 people is worth more than it seems."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "A firm reminder to everyone",
+   "scenario": "Mirel (120 employees) has bought a shared campaign tool. Three months after the launch:\n\n- Accounts opened: 120\n- Have tried it: 108\n- Use it each week: 30\n\nFrom interviews with those who do not use it:\n- \"I have to enter everything twice, as finance still wants the old file.\"\n- \"The tool is good. I just do not have two lots of time.\"\n\nThe director wants to send \"a firm reminder to everyone\".",
+   "steps": [
+    {
+     "prompt": "Where does adoption stop?",
+     "choices": [
+      "After the first trial: 30 out of 108 come back",
+      "Before the first trial: 12 have never tried it",
+      "At the opening of accounts, not completed yet",
+      "Nowhere: 30 people is a very good beginning"
+     ],
+     "feedback": "108 out of 120 have tried it, 28% of them stay. Curiosity is there, something discourages them next."
+    },
+    {
+     "prompt": "What kind of obstacle is it?",
+     "choices": [
+      "Double work, imposed by the old file",
+      "A lack of conviction about the tool",
+      "A lack of training on the new tool",
+      "A refusal of change among the staff"
+     ],
+     "feedback": "They say it themselves: the tool is good, but it is added to the rest. The obstacle is not in their heads."
+    },
+    {
+     "prompt": "What do you do instead of the reminder?",
+     "choices": [
+      "Have finance accept the tool, then close the file",
+      "Send the reminder, but in a friendlier tone",
+      "Organize a second training day for everyone",
+      "Ask for the file to be filled in after the tool"
+     ],
+     "feedback": "One person to convince instead of 90. As long as the old file is required, each reminder asks people to work twice."
+    }
+   ],
+   "explain": "Before asking people to make an effort, remove the one you impose on them.",
+   "variants": [
+    {
+     "scenario": "Mirel (120 employees) has bought a shared campaign tool. Three months after the launch:\n\n- Accounts opened: 120\n- Have tried it: 36\n- Use it each week: 30\n\nFrom interviews with those who do not use it:\n- \"I received a login by email in August. I do not know what it is for.\"\n- \"My manager has never mentioned it to us.\"\n\nThe director wants to send \"a firm reminder to everyone\".",
+     "steps": [
+      {
+       "prompt": "Where does adoption stop?",
+       "choices": [
+        "Before the first trial: 84 have never tried it",
+        "After the first trial: people do not come back",
+        "At mastery: the 30 users use it badly",
+        "At the opening of accounts, not completed yet"
+       ],
+       "feedback": "36 out of 120 have tried it, but 30 of the 36 stay. Those who get to know the tool adopt it."
+      },
+      {
+       "prompt": "What is missing?",
+       "choices": [
+        "A reason and a first use, given by managers",
+        "A better tool, since 84 people have refused it",
+        "A sanction for those who have not logged in",
+        "A longer email, with all of the functions"
+       ],
+       "feedback": "An email in the middle of August is not a launch. The managers were left out, and they are the ones who say what matters."
+      },
+      {
+       "prompt": "What do you do instead of the reminder?",
+       "choices": [
+        "Next campaign prepared in the tool, team by team",
+        "A competition for the person who logs in most often",
+        "A new email, this time sent in the middle of September",
+        "A poster in the corridors with the name of the tool"
+       ],
+       "feedback": "A real task, with the manager and one of the 30 users beside them. The numbers say that 8 out of 10 will come back."
+      }
+     ],
+     "explain": "The same 30 users, two opposite problems. The usage figure alone would have hidden it."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "All 60 shops on December 1st",
+   "scenario": "Fresco (60 shops) is testing a new way of welcoming customers in 4 shops for 8 weeks.\n\n- Sales of the pilot shops: +9%\n- Sales of the other shops: +2%\n- Choice of the pilot shops: the four managers who volunteered\n- Help during the pilot: a coach present 3 days a week in each shop\n\nThe sales director: \"It works, let us launch it in all 60 on the 1st of December.\"",
+   "steps": [
+    {
+     "prompt": "What does the pilot show?",
+     "choices": [
+      "+7 points, for volunteers with a coach",
+      "+9%, for any shop in the network",
+      "+7 points, for any shop in the network",
+      "Nothing at all, as 4 shops is too few"
+     ],
+     "feedback": "9 − 2 = 7. But two things are mixed with the method: chosen managers and rare help. With four shops, chance also plays a part."
+    },
+    {
+     "prompt": "What do you test before extending?",
+     "choices": [
+      "Ordinary shops, with the help we can afford",
+      "The same shops, for eight additional weeks",
+      "The four best shops in the whole network",
+      "All 60 shops, but only for a single week"
+     ],
+     "feedback": "If it still gives 3 or 4 points without volunteers and with one visit a week, you have something that can be extended."
+    },
+    {
+     "prompt": "And the date of December 1st?",
+     "choices": [
+      "Refuse it: the busiest month, with no margin",
+      "Accept it: sales are the highest in December",
+      "Accept it for 30 shops, as a compromise",
+      "Refuse it, and postpone it to next December"
+     ],
+     "feedback": "New movements in the middle of the rush: the dip in performance would come at the worst time. Second trial in January, waves from March."
+    }
+   ],
+   "explain": "A pilot answers the question of its own conditions. Change the conditions and the answer has to be sought again.",
+   "variants": [
+    {
+     "scenario": "Fresco (60 shops) is testing a new way of welcoming customers in 12 shops for 8 weeks.\n\n- Sales of the pilot shops: +5%\n- Sales of the other shops: +2%\n- Choice of the pilot shops: drawn at random, including three difficult shops\n- Help during the pilot: two hours of training and a phone number, as planned for all\n\nThe sales director: \"It works, let us launch it in all 60 on the 1st of December.\"",
+     "steps": [
+      {
+       "prompt": "What does the pilot show?",
+       "choices": [
+        "+3 points, under conditions close to reality",
+        "+5%, thanks to the new way of welcoming",
+        "+3 points, but only for the difficult shops",
+        "Nothing at all, since 3 points is very little"
+       ],
+       "feedback": "5 − 2 = 3. A smaller figure than with volunteers and a coach, but one that you can expect to find again."
+      },
+      {
+       "prompt": "3 points bring in €6,000 a year per shop, for a cost of €1,500. What do you recommend?",
+       "choices": [
+        "Extend it, in waves, keeping a comparison",
+        "Test it for another year, so as to be certain",
+        "Give it up, as the gain is under 5 points",
+        "Extend it, adding a coach in each shop"
+       ],
+       "feedback": "€4,500 per shop, × 48 remaining shops = €216,000 a year. Keeping the last wave as a comparison will confirm the figure along the way."
+      },
+      {
+       "prompt": "And the date of December 1st for all the others?",
+       "choices": [
+        "No: first wave in January, after the rush",
+        "Yes: the pilot has now removed all of the risk",
+        "Yes: the 48 shops have been waiting for weeks",
+        "No: wait for a drop in sales before launching"
+       ],
+       "feedback": "The method is ready, the shops are not: in December, nobody has two hours. One month of delay costs little compared with a botched launch."
+      }
+     ],
+     "explain": "A modest result in real conditions is worth more than a brilliant one in a greenhouse."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Five hours saved",
+   "scenario": "You are extending an AI writing assistant to your 40 writers. The supplier promises 5 hours saved per person and per week.\n\nAfter 10 weeks:\n- Regular users: 24 out of 40\n- Time saved, measured: 4 hours per user and per week\n- Rereading and corrections added: 1 hours per user and per week\n\nHour of work: €35. License: €3,000 a month for the 40 people. Count 45 weeks a year.",
+   "steps": [
+    {
+     "prompt": "How many hours are really saved each week?",
+     "choices": [
+      "72 hours",
+      "200 hours",
+      "96 hours",
+      "120 hours"
+     ],
+     "feedback": "24 users × (4 − 1) = 72. The presentation of the supplier announced 40 × 5 = 200."
+    },
+    {
+     "prompt": "Is it profitable over a year?",
+     "choices": [
+      "Yes: about €77,000 after the license",
+      "Yes: about €315,000 after the license",
+      "No: about €36,000 lost in licenses",
+      "Yes: about €113,000 after the license"
+     ],
+     "feedback": "72 × 35 × 45 = 113,400, − 36,000 = €77,400. Provided that the time saved is used: for what, precisely?"
+    },
+    {
+     "prompt": "16 people do not use it. What do you do first?",
+     "choices": [
+      "Ask them, and look at the type of texts they write",
+      "Make the tool compulsory as from next Monday",
+      "Cancel their licenses without saying anything",
+      "Show them the results of the 24 other people"
+     ],
+     "feedback": "Legal texts, or interviews? For some, the tool may bring nothing. Aim for the right use, not 40 out of 40."
+    }
+   ],
+   "explain": "The real gain = users × net time saved. The three figures of the brochure were all higher.",
+   "variants": [
+    {
+     "scenario": "You are extending an AI writing assistant to your 40 writers. The supplier promises 5 hours saved per person and per week.\n\nAfter 10 weeks:\n- Regular users: 36 out of 40\n- Time saved, measured: 4 hours per user and per week\n- Rereading and corrections added: 4.5 hours per user and per week\n\nHour of work: €35. License: €3,000 a month for the 40 people. Count 45 weeks a year.",
+     "steps": [
+      {
+       "prompt": "How many hours are really saved each week?",
+       "choices": [
+        "None: 18 hours are lost",
+        "144 hours are saved",
+        "306 hours are saved",
+        "18 hours are saved"
+       ],
+       "feedback": "36 × (4 − 4.5) = −18. The writing goes faster, but the correction takes more than the gain."
+      },
+      {
+       "prompt": "90% of regular users: is the adoption a success?",
+       "choices": [
+        "Use is a success, the result is not one",
+        "Yes: 36 out of 40 is an excellent score",
+        "No: 4 people are still refusing the tool",
+        "Yes, as the writers seem to appreciate it"
+       ],
+       "feedback": "Adoption is a means. A tool that everyone uses and that makes everyone lose time is an expensive habit."
+      },
+      {
+       "prompt": "What do you decide?",
+       "choices": [
+        "Find which texts gain, and stop on the others",
+        "Keep everything, waiting for a better version",
+        "Stop everything now, as the balance is negative",
+        "Ask people to do less rereading and correcting"
+       ],
+       "feedback": "Perhaps short descriptions gain 3 hours and long articles lose 5. Dropping the rereading would publish the errors: the time comes from somewhere."
+      }
+     ],
+     "explain": "Measuring use without measuring the result means congratulating yourself on the wrong victory."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Day two",
+   "scenario": "Vanor is replacing its order system on Monday.\n\nWritten rule: return to the old system if more than 3% of orders are wrong on day 2. The return is possible until day 5.\n\nDay 1: 4% wrong\nDay 2: 7% wrong\n\nCause found by the team: not yet known, several kinds of errors\n\nThe project manager: \"We are nearly there, give us until day 7.\"",
+   "steps": [
+    {
+     "prompt": "What does the rule say?",
+     "choices": [
+      "Go back: 7% on day 2, against 3% allowed",
+      "Wait: the return is possible until day 5",
+      "Go on: errors are normal at the beginning",
+      "Nothing, since the cause is not yet known"
+     ],
+     "feedback": "It was written for this situation, by people who were not under pressure."
+    },
+    {
+     "prompt": "Why not wait until day 7, as asked?",
+     "choices": [
+      "After day 5, the return is no longer possible",
+      "Because day 7 falls on a day at the weekend",
+      "Because the project manager is not reliable",
+      "Because the CEO would not agree to waiting"
+     ],
+     "feedback": "Accepting would mean giving up the way back without saying so, while errors are increasing and unexplained."
+    },
+    {
+     "prompt": "How do you announce the return to the teams?",
+     "choices": [
+      "As planned: we go back, here is what is next",
+      "As a failure of the team in charge of the tool",
+      "As a break, without giving the real reason",
+      "Not at all, so as not to worry the customers"
+     ],
+     "feedback": "\"We had said 3%. We are at 7%. This evening we go back, and we will give you a new date once the cause is understood.\" Your word gains value."
+    }
+   ],
+   "explain": "The way back is only useful if you use it while it still exists.",
+   "variants": [
+    {
+     "scenario": "Vanor is replacing its order system on Monday.\n\nWritten rule: return to the old system if more than 3% of orders are wrong on day 2. The return is possible until day 5.\n\nDay 1: 6% wrong\nDay 2: 3.4% wrong\n\nCause found by the team: one product code, corrected on day 2 at 4 pm; no error since\n\nThe project manager: \"The figure for day 2 includes the morning.\"",
+     "steps": [
+      {
+       "prompt": "What does the rule say, strictly?",
+       "choices": [
+        "Go back: 3.4% exceeds the 3% allowed",
+        "Go on: 3.4% is close enough to the 3%",
+        "Go on: errors have fallen since day 1",
+        "Go back: a single error is already too many"
+       ],
+       "feedback": "To the letter, the threshold is exceeded. The question is whether a new fact justifies departing from it."
+      },
+      {
+       "prompt": "Is there a new fact?",
+       "choices": [
+        "Yes: one known cause, corrected, checked since",
+        "No: the project manager always finds reasons",
+        "Yes: the project manager is very experienced",
+        "No: a threshold can never be reconsidered"
+       ],
+       "feedback": "It is not \"we are nearly there\", but a cause, a time and a result. It must be checked by someone other than the project manager."
+      },
+      {
+       "prompt": "What do you decide?",
+       "choices": [
+        "Continue, with a new check on the morning of day 3",
+        "Continue, and remove the rule, which is now useless",
+        "Go back, since a rule has no value if it is discussed",
+        "Continue until day 7, and then look at the figures"
+       ],
+       "feedback": "Written exception, limited to one day, taken while the return is still possible. If day 3 exceeds 3%, you go back without discussion."
+      }
+     ],
+     "explain": "A rule is not followed blindly or bent at will: it is departed from with a checked fact, in writing, while you still can."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One team instead of two",
+   "scenario": "You are grouping two marketing teams, Lyon (14 people) and Lille (9 people), into one, in Lyon.\n\n- Announcement planned: on Thursday, by video, by the CEO\n- The two managers know nothing about it\n- The 9 people in Lille may refuse to move; the terms are not decided\n\nThe communication manager suggests: \"Let us present it as a great opportunity for everyone.\"",
+   "steps": [
+    {
+     "prompt": "What will the 9 people in Lille hear?",
+     "choices": [
+      "That they must move or leave, with no details",
+      "That a great opportunity is available to them",
+      "That Lyon and Lille will work better together",
+      "That the CEO is paying attention to their work"
+     ],
+     "feedback": "Their home, their partner, their children’s school: it is the only question they will have. No adjective will answer it."
+    },
+    {
+     "prompt": "What do you do about Thursday?",
+     "choices": [
+      "Postpone it until the terms can be given",
+      "Keep it, and take questions afterward by email",
+      "Keep it, removing the word \"Lille\" from the text",
+      "Bring it forward to Tuesday, to avoid rumors"
+     ],
+     "feedback": "A few more days, but with answers: dates, help, choices, rights. Depending on the country, staff representatives must be consulted first: check with human resources."
+    },
+    {
+     "prompt": "Who must know before the teams?",
+     "choices": [
+      "The two managers, with time to prepare",
+      "Nobody, so that everybody is equal",
+      "The customers of the two teams in question",
+      "The 14 people in Lyon, who are not moving"
+     ],
+     "feedback": "They will receive 23 people in their office in the following hour. If they are discovering it themselves, they will only be able to share the anger."
+    }
+   ],
+   "explain": "Calling a loss an opportunity makes you lose the trust you will need for all the rest.",
+   "variants": [
+    {
+     "scenario": "You are grouping two marketing teams, Lyon (14 people) and Lille (9 people), into one, in Lyon.\n\n- Announcement planned: on Thursday, in Lille, in person, by the CEO\n- The two managers have been preparing the answers for two weeks\n- Each person in Lille can move with help, work remotely, or be helped to find another job\n\nThe communication manager suggests: \"Let us not mention that one manager position will disappear.\"",
+     "steps": [
+      {
+       "prompt": "What do you think of the suggestion?",
+       "choices": [
+        "Say it: they will count the chairs in an hour",
+        "Follow it: it only concerns two people in all",
+        "Follow it, unless somebody asks the question",
+        "Say it only to the 14 people based in Lyon"
+       ],
+       "feedback": "Two managers, one team. If they have to guess it, they will wonder what else is being hidden from them."
+      },
+      {
+       "prompt": "In Lyon, the 14 people say nothing. What do you do?",
+       "choices": [
+        "Ask them too what this changes for them",
+        "Nothing: they have nothing to lose in it",
+        "Thank them for taking the news so well",
+        "Ask them to reassure their colleagues in Lille"
+       ],
+       "feedback": "New colleagues, perhaps a new boss, files to share: they are losing something too. \"Lucky ones\" are often forgotten."
+      },
+      {
+       "prompt": "Three months later, how do you know if the merger works?",
+       "choices": [
+        "Shared files, departures, deadlines met",
+        "The number of messages sent by the CEO",
+        "The number of people at the welcome drink",
+        "The answers to \"are you happy?\" in a meeting"
+       ],
+       "feedback": "Do people from Lyon and Lille work on the same projects, and are they staying? The welcome drink measures the welcome drink."
+      }
+     ],
+     "explain": "Well prepared, bad news remains bad news. But people can organize themselves, and will believe you next time."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One more small thing",
+   "scenario": "In the 80 shops of Sorel, the following arrive this quarter:\n\n- January: new till software (4 hours a week for 8 weeks)\n- February: new loyalty card (3 hours a week for 6 weeks)\n- March: annual stocktaking (5 hours a week for 4 weeks)\n\nYou want to add your project in March: a new customer survey at the till, 1 hour a week per shop.\n\nA shop manager: \"We will do your survey, as usual. When we can.\"",
+   "steps": [
+    {
+     "prompt": "How many hours a week do the shops already have in early March?",
+     "choices": [
+      "Up to 8, with the card and the stocktaking",
+      "5, for the stocktaking alone, which is in March",
+      "1, since your survey is the only new thing",
+      "12, by adding the three figures together"
+     ],
+     "feedback": "The till ends at the end of February. The card runs until mid-March: 3 + 5 = 8 hours. Yours would be the ninth."
+    },
+    {
+     "prompt": "What does the sentence of the manager mean?",
+     "choices": [
+      "It will be done badly, or not at all",
+      "The shops are enthusiastic about it",
+      "They need more details on the survey",
+      "They will do it before everything else"
+     ],
+     "feedback": "\"As usual, when we can\": a polite no. You will receive 80 surveys filled in on the last evening."
+    },
+    {
+     "prompt": "What do you do?",
+     "choices": [
+      "Move it to April, and make it part of the till",
+      "Keep March, since it only takes one hour a week",
+      "Keep March, and offer a prize to the best shop",
+      "Make it compulsory, with a check every Friday"
+     ],
+     "feedback": "One question displayed by the new software after payment: no more hour to be found. And you give up March, which was not free."
+    }
+   ],
+   "explain": "Your project is small for you. For the shop, it is the fourth of the quarter.",
+   "variants": [
+    {
+     "scenario": "In the 80 shops of Sorel, the following arrive this quarter:\n\n- January: nothing\n- February: nothing\n- March: nothing, the stocktaking is in June\n\nYou want to add your project in March: a new customer survey at the till, 1 hour a week per shop.\n\nA shop manager: \"Another survey? What became of the last one?\"",
+     "steps": [
+      {
+       "prompt": "What is the obstacle here?",
+       "choices": [
+        "They never saw what the last one was used for",
+        "They have too much work during this quarter",
+        "They do not know how to conduct a survey",
+        "They consider the customers to be of no use"
+       ],
+       "feedback": "The calendar is empty: it is not the load. They made an effort once, and nobody told them what came of it."
+      },
+      {
+       "prompt": "What do you do before launching?",
+       "choices": [
+        "Show what the last one changed, or admit it",
+        "Launch, promising that this time is different",
+        "Give a longer explanation of the method used",
+        "Choose shops that did not do the last one"
+       ],
+       "feedback": "\"Nothing came of it, and it was our mistake. This time, you will have your results on the 15th, and one decision per month.\" Then keep to it."
+      },
+      {
+       "prompt": "What do you give the shops in return?",
+       "choices": [
+        "Their own results, before the head office",
+        "A thank-you letter signed by the CEO",
+        "A ranking of the shops, shown to everyone",
+        "Nothing: it is part of their job to do it"
+       ],
+       "feedback": "A figure that helps them in their own shop makes the hour useful to them. A public ranking would mostly encourage them to choose the happy customers."
+      }
+     ],
+     "explain": "The same sigh can come from too much work or from a broken promise. Ask before treating."
+    }
+   ]
+  }
+ ]
+}

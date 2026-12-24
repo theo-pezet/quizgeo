@@ -1,0 +1,1291 @@
+{
+ "unit": {
+  "id": "mkt-massmedia-1",
+  "subjectId": "marketing",
+  "topic": "grands-medias",
+  "world": "marketing-w11",
+  "title": "Mass media and sponsorship",
+  "description": "Expert level: when TV, radio or posters are worth it, creative tests, regional tests, sponsorship rights, activation and trade shows"
+ },
+ "cards": [
+  {
+   "slug": "media-entry-ticket",
+   "level": "avance",
+   "term": "Entry ticket of a medium",
+   "definition": "The minimum that makes a medium worth trying: production, sufficient pressure, a few weeks, measurement. Below it, the money disappears without a trace, and the medium is wrongly blamed.",
+   "example": "Film €60,000, four weeks at €50,000, study €15,000: €275,000, or nothing.",
+   "alts": [
+    "The smallest total budget with which a large medium has a chance of producing a visible effect."
+   ]
+  },
+  {
+   "slug": "job-of-the-medium",
+   "level": "avance",
+   "term": "Job given to the medium",
+   "definition": "Write what this medium must do that the others do not: reach people who are not searching, show a use, remind near the shop, reassure. A medium without a job becomes the first saving.",
+   "example": "Radio: remind drivers on Friday that the shop is open on Sunday.",
+   "alts": [
+    "The precise role that a channel plays in the campaign, which justifies its presence."
+   ]
+  },
+  {
+   "slug": "cost-per-useful-contact",
+   "level": "avance",
+   "term": "Cost per useful contact",
+   "definition": "Divide the price by the contacts who belong to your target and can buy, not by the whole audience. A cheap medium that mostly speaks to other people may be the most expensive one.",
+   "example": "€10 per thousand, 20% in the target: €50 per thousand useful contacts.",
+   "alts": [
+    "The price of reaching people who can really become customers, rather than anyone at all."
+   ]
+  },
+  {
+   "slug": "additional-reach",
+   "level": "avance",
+   "term": "Additional reach",
+   "definition": "The people whom a second medium touches and whom the first had missed. The reaches of two media are never simply added together: many people are counted twice.",
+   "example": "TV 60%, radio 30%, of which half already saw the TV ad: 75%, not 90%.",
+   "alts": [
+    "What a further channel brings in new people, once the duplicates are removed."
+   ]
+  },
+  {
+   "slug": "attention-by-format",
+   "level": "avance",
+   "term": "Attention by format",
+   "definition": "One contact is not worth another: a skipped video, a poster glimpsed at 50 km/h and a cinema film do not receive the same seconds. Compare the price of a contact that is really looked at.",
+   "example": "€8 per thousand, looked at by 20%: €40. €20 per thousand, looked at by 80%: €25.",
+   "alts": [
+    "Taking into account the time truly spent looking at an advertisement when comparing media."
+   ]
+  },
+  {
+   "slug": "ad-pretest",
+   "level": "avance",
+   "term": "Test before broadcasting",
+   "definition": "Show the film to people from the target before buying the space: do they understand, whose ad is it, what do they retain, does anything shock them? It avoids disasters better than it predicts triumphs.",
+   "example": "7 people out of 10 tell the story well, 2 name the brand: re-edit before airing.",
+   "alts": [
+    "Checking an advertisement with a sample of the audience before paying to run it."
+   ]
+  },
+  {
+   "slug": "credited-to-the-right-brand",
+   "level": "avance",
+   "term": "Credited to the right brand",
+   "definition": "The share of those who recognize an ad and name the correct brand. An ad that is loved but credited to the leader works for the leader. Show your signs early and often, not only at the end.",
+   "example": "50% recognize it, 30% of them name us: 15% of useful memory.",
+   "alts": [
+    "Checking that people link the advertisement to its real sender and not to a competitor."
+   ]
+  },
+  {
+   "slug": "ad-wear-out",
+   "level": "avance",
+   "term": "Wear-out of an ad",
+   "definition": "The moment when the same execution stops working on those who have seen it a lot. It is judged on data, not on the boredom of the team, which has watched it 200 times before anyone else.",
+   "example": "Effect stable after 8 weeks: keep it. The office is tired of it, the public is not.",
+   "alts": [
+    "The loss of effect of an advertisement repeated too often to the same people."
+   ]
+  },
+  {
+   "slug": "bursts-or-continuity",
+   "level": "avance",
+   "term": "Bursts or continuity",
+   "definition": "Concentrating the pressure on a few weeks, or spreading it over the year. Bursts suit a launch or a season; continuity suits purchases made every week. Check that each week stays strong enough.",
+   "example": "Ice cream: 8 weeks in summer. Coffee: every other week, all year round.",
+   "alts": [
+    "Choosing between short strong waves and a lighter but regular presence."
+   ]
+  },
+  {
+   "slug": "distribution-before-broadcast",
+   "level": "avance",
+   "term": "Distribution before broadcast",
+   "definition": "Before a large campaign, check that the product can be found where the ad is seen, and that there is stock. Each person convinced in front of an empty shelf may buy the competitor.",
+   "example": "National TV, product in 35% of shops: buy regions, or wait.",
+   "alts": [
+    "Ensuring that customers will find the product before paying to make them want it."
+   ]
+  },
+  {
+   "slug": "break-even-uplift",
+   "level": "avance",
+   "term": "Uplift needed to break even",
+   "definition": "Before buying, calculate the additional sales that the campaign must generate to pay for itself, then compare with what similar campaigns obtained. A figure never reached before says no.",
+   "example": "€400,000 of campaign, €20 of margin: 20,000 more sales, that is +25%. Our best: +6%.",
+   "alts": [
+    "The rise in sales from which an advertising campaign stops losing money."
+   ]
+  },
+  {
+   "slug": "smallest-detectable-effect",
+   "level": "avance",
+   "term": "Smallest detectable effect",
+   "definition": "The smallest change that a test can tell apart from ordinary variations. If sales vary by ±8% from week to week, a short test in one city will not see +3%. Calculate it before spending.",
+   "example": "Our test sees nothing under 6%, and we hope for 4%: longer, more regions, or not at all.",
+   "alts": [
+    "The threshold under which a test cannot distinguish the effect of a campaign from chance."
+   ]
+  },
+  {
+   "slug": "post-campaign-delivery-check",
+   "level": "avance",
+   "term": "Delivery check",
+   "definition": "Comparing what was bought with what was broadcast: contacts, dates, times, places, position. The gap is negotiated as compensation, provided that the contract planned it and that someone counts.",
+   "example": "400 rating points bought, 340 delivered: 60 to be recovered.",
+   "alts": [
+    "Verifying after broadcasting that the media supplied everything that had been paid for."
+   ]
+  },
+  {
+   "slug": "rights-really-bought",
+   "level": "avance",
+   "term": "Rights really bought",
+   "definition": "In a sponsorship, the price buys a list: logo, seats, image of the players, data, exclusivity in the category, use in your own ads. What is not written does not belong to you.",
+   "example": "You sponsor the club, but cannot show a player in your ad: it was not on the list.",
+   "alts": [
+    "The precise uses that a sponsorship contract allows, beyond the simple display of a name."
+   ]
+  },
+  {
+   "slug": "activation-budget",
+   "level": "avance",
+   "term": "Activation budget",
+   "definition": "The money added to the rights to make them live: ads, shops, competitions, guests, content. Without it, you have bought a logo in a crowd. Recommended ratios vary widely: start from the plan.",
+   "example": "Rights €100,000, plus €120,000 for the tour of the shops and the films.",
+   "alts": [
+    "What is spent in addition to sponsorship rights so that the public notices them."
+   ]
+  },
+  {
+   "slug": "credible-link",
+   "level": "avance",
+   "term": "Credible link with the event",
+   "definition": "Can the public guess why you are there? A natural link is remembered more easily; otherwise you must explain it, in a sentence and with deeds. When in doubt, people often name the market leader.",
+   "example": "A tire brand at a race: obvious. A bank: \"we finance the young drivers\".",
+   "alts": [
+    "The logical connection, seen by the public, between a brand and what it sponsors."
+   ]
+  },
+  {
+   "slug": "exposure-is-not-value",
+   "level": "avance",
+   "term": "Exposure is not value",
+   "definition": "Converting the seconds of a visible logo into \"advertising equivalent\" says what the space would have cost, not what it brought you. Compare with a goal set in advance: memory, contacts, sales.",
+   "example": "\"€2 million of visibility\", and 3% more people able to name the sponsor.",
+   "alts": [
+    "Not confusing the price of a logo’s airtime with the result obtained for the brand."
+   ]
+  },
+  {
+   "slug": "meetings-booked-before",
+   "level": "avance",
+   "term": "Meetings booked before the show",
+   "definition": "The success of a trade show is largely decided in the weeks before: list of people to see, invitations, appointments, then a follow-up within days. The stand welcomes, it does not bring people by itself.",
+   "example": "40 appointments fixed before opening, 25 minutes each, a reply within 48 hours.",
+   "alts": [
+    "Filling the diary with chosen people before an exhibition instead of waiting on the stand."
+   ]
+  },
+  {
+   "slug": "image-clause",
+   "level": "avance",
+   "term": "Image clause",
+   "definition": "The text that says what happens if the club, the athlete or the event damages your image, or if it is canceled: suspension, refund, end of the contract. Decide in advance who may react, and how fast.",
+   "example": "Doping proven: contract suspended, last payment not due, statement ready in 3 hours.",
+   "alts": [
+    "The part of a sponsorship contract that protects the brand in case of scandal or cancellation."
+   ]
+  },
+  {
+   "slug": "renew-or-leave-sponsorship",
+   "level": "avance",
+   "term": "Renew or leave a sponsorship",
+   "definition": "Decide well before the end, on criteria set at the start, against what the same money would do elsewhere. Habit, seats for the board and fear of a competitor taking the place are not results.",
+   "example": "12 months before the end: goal reached? better use? price if we were starting today?",
+   "alts": [
+    "Choosing whether to extend a partnership on the basis of its results and not of routine."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Magazine: €12 per thousand readers, 60% in your target. Radio: €5 per thousand listeners, 15% in your target. Which costs less per useful contact?",
+   "choices": [
+    "The magazine: €20 against about €33",
+    "Radio: €5 against €12 per thousand",
+    "The magazine: €7 against about €33",
+    "Radio: €0.75 against about €7"
+   ],
+   "explain": "12 / 0.6 = 20, 5 / 0.15 = 33.3. The lower price was paying for people who will not buy.",
+   "variants": [
+    {
+     "prompt": "Magazine: €12 per thousand readers, 60% in your target. Radio: €5 per thousand listeners. From which share of the target does radio become cheaper?",
+     "choices": [
+      "Above 25%",
+      "Above 60%",
+      "Above 42%",
+      "Above 12%"
+     ],
+     "explain": "Useful magazine contact: 12 / 0.6 = €20. 5 / 20 = 25%. Ask the station for the figures on your target, not on \"all adults\"."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "TV reaches 55% of the target. Posters reach 40%, and 30 of these 40 points have already seen the TV ad. What is the total reach?",
+   "choices": [
+    "65%",
+    "95%",
+    "55%",
+    "85%"
+   ],
+   "explain": "55 + (40 − 30) = 65%. The posters bring 10 new points. They may also serve to remind the others, but that is another job.",
+   "variants": [
+    {
+     "prompt": "TV reaches 55% of the target. For the same price: posters add 10 new points, online video adds 18. You want to reach new people. What do you choose?",
+     "choices": [
+      "Online video: 73% in total",
+      "Posters, which reach 40% in all",
+      "Both: 83% in total for sure",
+      "More TV, which already works"
+     ],
+     "explain": "55 + 18 = 73%. For both together, you cannot add 10 and 18: part of these people will be the same."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Format A: €6 per thousand, really looked at by 15%. Format B: €18 per thousand, really looked at by 60%. What does a thousand looked-at contacts cost?",
+   "choices": [
+    "A: €40, B: €30",
+    "A: €6, B: €18",
+    "A: €21, B: €24",
+    "A: €9, B: €11"
+   ],
+   "explain": "6 / 0.15 = 40, 18 / 0.6 = 30. The one that looked three times as expensive is the cheaper of the two.",
+   "variants": [
+    {
+     "prompt": "Format A: €6 per thousand, looked at by 15%, for 2 seconds. Format B: €18 per thousand, looked at by 60%, for 6 seconds. Your message takes 5 seconds. Which one do you choose?",
+     "choices": [
+      "B: in 2 seconds, A cannot tell it",
+      "A: three times as many for the price",
+      "A, repeating it three times in a row",
+      "B, but only if its price goes down"
+     ],
+     "explain": "€30 against €40 per thousand looked-at contacts, and the time to understand. For a mere logo reminder, A would come back into the discussion."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Campaign: €300,000, all included. Margin per sale: €15. Usual sales over the period: 200,000. Which rise pays for the campaign?",
+   "choices": [
+    "+10%",
+    "+5%",
+    "+2%",
+    "+20%"
+   ],
+   "explain": "300,000 / 15 = 20,000 more sales, / 200,000 = 10%. Later effects may count, but estimate them separately, with evidence.",
+   "variants": [
+    {
+     "prompt": "The campaign requires +10% of sales to pay for itself during the period. Your five past campaigns gave +2% to +5%. The agency promises \"+15%\". What do you do?",
+     "choices": [
+      "Reduce the cost, or test in one region first",
+      "Go ahead, since 15% leaves a good margin",
+      "Take the average of 10% between the two views",
+      "Refuse for good any campaign in large media"
+     ],
+     "explain": "This would be three times your best. In a study of 288 US consumer brands published in 2021, the TV schedule paid for itself for only about a third of them. Caution is reasonable."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two ads. A: recognized by 60%, credited to the right brand by 25% of them. B: recognized by 40%, credited to the right brand by 70% of them. Which one leaves more useful memory?",
+   "choices": [
+    "B: 28% against 15%",
+    "A: 60% against 40%",
+    "B: 70% against 25%",
+    "A: 85% against 110%"
+   ],
+   "explain": "0.60 × 0.25 = 15%, 0.40 × 0.70 = 28%. A is more famous, and works for someone else.",
+   "variants": [
+    {
+     "prompt": "An ad is recognized by 60% of people: 25% of them name you, 45% name the market leader. What do you change?",
+     "choices": [
+      "Your brand signs, present from the start",
+      "The pressure, which has to be doubled",
+      "The leader, who must be attacked in court",
+      "The target, which obviously remembers badly"
+     ],
+     "explain": "27% of people remember an ad for the leader, paid for by you. Doubling the pressure would double the gift."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Bought: 500 rating points at €400 each. Delivered: 430. The contract provides for compensation of the gap. What do you claim?",
+   "choices": [
+    "€28,000, in space or in money",
+    "€200,000, for non-compliance",
+    "€7,000, that is, 14% of the gap",
+    "Nothing, since 86% is acceptable"
+   ],
+   "explain": "70 × 400 = €28,000. Preferably in space of the same quality: 70 points at 3 in the morning do not replace 70 points in the evening.",
+   "variants": [
+    {
+     "prompt": "Bought: 500 rating points, delivered: 510. But 40% were broadcast after 11 pm, against 15% planned. What do you conclude?",
+     "choices": [
+      "The number is there, not the quality agreed",
+      "The contract is respected, with 10 to spare",
+      "The media owner has given us a present",
+      "The target goes to bed later than expected"
+     ],
+     "explain": "Rating points are all alike on paper. The contract must fix the time slots: if it does, ask for compensation."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Rights: €150,000. Activation: €150,000. Additional margin attributed after comparison: €240,000. What is the result?",
+   "choices": [
+    "A loss of €60,000",
+    "A gain of €90,000",
+    "A gain of €240,000",
+    "A break-even result"
+   ],
+   "explain": "240 − 150 − 150 = −60. The \"gain of 90,000\" forgets the activation, the most frequent omission in sponsorship reports.",
+   "variants": [
+    {
+     "prompt": "Rights: €150,000. With €50,000 of activation: €160,000 of margin expected. With €150,000: €340,000. What do you choose?",
+     "choices": [
+      "€150,000 of activation: €40,000 of gain",
+      "€50,000 of activation, since it costs less",
+      "Rights alone, without any activation at all",
+      "€150,000 of activation: €190,000 of gain"
+     ],
+     "explain": "340 − 300 = +40, against 160 − 200 = −40. If you cannot pay for the activation, do not buy the rights."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Trade show: €45,000 all included, 600 badges scanned, 60 useful conversations, 6 customers with €12,000 of margin each. What do you put in the report?",
+   "choices": [
+    "€750 per useful conversation, €27,000 of gain",
+    "€75 per contact, and 600 future customers",
+    "€7,500 per customer, so a clear failure",
+    "€72,000 of gain in all, thanks to the 6 customers"
+   ],
+   "explain": "45,000 / 60 = 750. 6 × 12,000 = 72,000, − 45,000 = €27,000. A badge scanned in exchange for a pen is not a contact.",
+   "variants": [
+    {
+     "prompt": "Trade show: €45,000, 60 useful conversations. The same salespeople obtain a useful conversation for €300 through their usual appointments. What do you ask?",
+     "choices": [
+      "Are the people met there impossible to see elsewhere?",
+      "How many pens and bags are left from this edition?",
+      "Could we take a stand twice as large next year?",
+      "Why do the salespeople not go to every show?"
+     ],
+     "explain": "€750 against €300. Justified if you meet decision-makers there who do not reply, or ten customers in two days. Otherwise, the habit costs a lot."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"Let us try TV with €40,000, we will see,\" says the director. What will you see?",
+   "choices": [
+    "Nothing, and people will say TV does not work",
+    "A small effect, in proportion to the budget",
+    "The exact effect of TV, only on a smaller scale",
+    "A large effect, since the first euros count most"
+   ],
+   "explain": "Once the film is paid for, a few late broadcasts are left. Choose a region, a cheaper medium, or keep the money.",
+   "variants": [
+    {
+     "prompt": "Your budget is €120,000. National TV requires at least €500,000, a regional test on connected TV €90,000, posters in two cities €70,000. What do you do?",
+     "choices": [
+      "One of the two small ones, done properly",
+      "A little of all three, to compare them",
+      "National TV, by borrowing the difference",
+      "Both small ones: €160,000 is fairly close"
+     ],
+     "explain": "One medium above its entry ticket teaches something. Three below it teach nothing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The media plan contains TV, radio, posters, press, cinema and podcasts. When asked \"why podcasts?\", the agency replies: \"to complete the mix\". What do you ask for?",
+   "choices": [
+    "The job of each one, and what we lose without it",
+    "A discount, given the number of media in the plan",
+    "A seventh medium, in order to reach everyone",
+    "The list of competitors who use podcasts"
+   ],
+   "explain": "If nobody can say what would be missing, remove it and strengthen the others. Six media often mean six weak presences.",
+   "variants": [
+    {
+     "prompt": "You want people to understand how to use a new kitchen appliance. Which medium suits this job best?",
+     "choices": [
+      "A video, where the gesture can be seen",
+      "A poster along a fast road into the city",
+      "A 10-second radio spot at rush hour",
+      "A logo on the shirt of a local club"
+     ],
+     "explain": "A demonstration needs images and time. The poster and the radio can then remind people of the name."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The agency presents: \"Contacts at the lowest price on the market.\" What do you ask?",
+   "choices": [
+    "How many of these contacts can buy from us?",
+    "What price did they offer to our competitors?",
+    "Could we have even more contacts at this price?",
+    "In which other countries is this price valid?"
+   ],
+   "explain": "A baby food brand has no use for cheap contacts among students. Recalculate on the target, then on real attention.",
+   "variants": [
+    {
+     "prompt": "You sell hearing aids. A program watched by many retired people costs twice the price of an average program. What do you do?",
+     "choices": [
+      "Compare the price per person likely to buy",
+      "Refuse, since the price is twice the average",
+      "Buy, since retired people have more time",
+      "Buy half as much, to come back to the average"
+     ],
+     "explain": "If the target is three times as numerous there, it is cheaper. If it is only 1.5 times, it is not."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your TV ad already reaches 80% of the target. The agency proposes to double the TV budget. What is likely?",
+   "choices": [
+    "Mostly repetition, with few new people",
+    "160% of the target reached by the end",
+    "Twice as many people who know the brand",
+    "An immediate wear-out of the TV ad"
+   ],
+   "explain": "The last 20% watch little TV: more TV will not find them. Look for the medium they use, if they matter to you.",
+   "variants": [
+    {
+     "prompt": "Two media reach almost exactly the same people. When is it still worth using both?",
+     "choices": [
+      "When each does a different job for them",
+      "When their two prices are close together",
+      "When the agency can negotiate them jointly",
+      "When the total reach has to look higher"
+     ],
+     "explain": "Film in the evening, reminder near the shop the next day: the same person, two useful moments. Otherwise, choose the cheaper one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In the test, the audience laughs and remembers the joke. Only 1 person in 10 can say which product it was about. What do you decide?",
+   "choices": [
+    "Rework it: the joke hides the product",
+    "Broadcast it, since laughing is rare in ads",
+    "Broadcast it more, so that people understand",
+    "Drop humor, as it never sells anything"
+   ],
+   "explain": "The joke must need the product. If it can be told without it, it will be, and without you.",
+   "variants": [
+    {
+     "prompt": "In the pretest, an average score. The creative director protests: \"Great ads are always badly rated.\" What do you do?",
+     "choices": [
+      "Read what people understood, not only the score",
+      "Broadcast it, trusting the creative director",
+      "Cancel it, since the test has spoken against it",
+      "Do a second test, with an easier questionnaire"
+     ],
+     "explain": "A test sees misunderstandings well, and foresees success less well. If the message and the brand get through, the score alone should not kill it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your brand appears in the last two seconds of a 30-second film. What is the risk?",
+   "choices": [
+    "People may credit it to a better-known brand",
+    "People will find the brand far too intrusive",
+    "The channel will refuse to broadcast the film",
+    "The film will cost more than a normal one"
+   ],
+   "explain": "Many leave or look away before the end. A color, a character or a sound from the start is enough; the logo does not have to fill the screen.",
+   "variants": [
+    {
+     "prompt": "Your blue sofa and your three-note tune have been in every ad for eight years. The new agency wants \"a fresh start\". What do you ask?",
+     "choices": [
+      "How will people know, without them, that it is us?",
+      "Which color and which tune would you prefer instead?",
+      "Could we change them one after the other this year?",
+      "Is the new agency afraid of using others’ ideas?"
+     ],
+     "explain": "Eight years of memory are an asset that you have paid for. The story can change, the signs can stay."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The team wants to change the film: \"We are fed up with it.\" Broadcast for 7 weeks, average contact 4 times per person. What do you check?",
+   "choices": [
+    "Whether its effect is falling with the public",
+    "Whether the team has any idea for the next one",
+    "Whether competitors change film more often",
+    "Whether the film won an award this year"
+   ],
+   "explain": "You have seen it 200 times, the public 4 times. A new film costs money and starts again from zero memory.",
+   "variants": [
+    {
+     "prompt": "The effect of an ad has halved among those who have seen it more than 12 times, and is intact among the others. What do you do?",
+     "choices": [
+      "Seek those who have seen it little",
+      "Withdraw the ad for the entire public",
+      "Increase the pressure on everyone",
+      "Keep everything as it is until the end"
+     ],
+     "explain": "The wear-out depends on people, not on the calendar. Other times or other media will reach the less exposed ones."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You sell washing machines: people buy when theirs breaks down, at any time of year. What kind of presence do you favor?",
+   "choices": [
+    "Regular, since a breakdown does not wait",
+    "One big burst in the spring, for more impact",
+    "One big burst at Christmas, like toys",
+    "None, since people do not plan it"
+   ],
+   "explain": "Each week, new people enter the market. Being absent for 40 weeks means missing most of them.",
+   "variants": [
+    {
+     "prompt": "With your budget: 8 strong weeks, or 40 weeks at a fifth of the pressure. You are opening a chain of garden centers. What do you favor?",
+     "choices": [
+      "8 strong weeks, in the season of purchase",
+      "40 weeks, so as never to be forgotten",
+      "40 weeks, as the total pressure is the same",
+      "Neither, as gardens do not need any ads"
+     ],
+     "explain": "Purchases are concentrated in spring, and a fifth of the pressure may go unnoticed. Outside the season, less expensive reminders are enough."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The national campaign starts on Monday. The sales team informs you: \"We are listed in 4 shops out of 10.\" What do you do?",
+   "choices": [
+    "Shift the money to the areas already covered",
+    "Start: demand will force the shops to list us",
+    "Start, and give the address of our website",
+    "Double the pressure, to convince the others"
+   ],
+   "explain": "Pressure from customers can help convince a retailer, but it is a gamble at full price. A strong region also gives you an argument to win the others.",
+   "variants": [
+    {
+     "prompt": "The campaign is a success: stock will run out in week 2 out of 6. What do you do?",
+     "choices": [
+      "Reduce or shift the ads, if the contract allows",
+      "Continue as planned, since the ads are paid for",
+      "Raise prices by 50% to slow down the demand",
+      "Say nothing and let customers wait in the shops"
+     ],
+     "explain": "Showing a product that cannot be found mostly helps competitors. Provide for this case when buying: possible changes, notice, costs."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your sales vary by about ±10% from one week to the next. You plan a one-week test in a single city, hoping for +4%. What will it say?",
+   "choices": [
+    "Nothing: chance is larger than the effect",
+    "+4%, if the campaign is really a good one",
+    "The truth, as one city is easy to observe",
+    "−4%, since tests are always pessimistic"
+   ],
+   "explain": "Even with a true effect, the result may be −6% or +14%. More weeks, more cities, a comparison group: or save the cost of the test.",
+   "variants": [
+    {
+     "prompt": "A test in 10 regions, compared with 10 others, gives +2%. Before the launch, it had been calculated that it could not detect less than 5%. What do you conclude?",
+     "choices": [
+      "We do not know: the effect may be 0 or 4%",
+      "The campaign works, though only a little",
+      "The campaign does not work, as 2% is under 5%",
+      "The calculation was wrong, as we did see 2%"
+     ],
+     "explain": "\"Not proven\" is not \"zero\". If 2% would be enough to be profitable, a larger test is needed; if you need 8%, you can stop there."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A media owner refuses any compensation clause: \"Our audiences are always right.\" What do you do?",
+   "choices": [
+    "Ask for the figures afterward, and a clause",
+    "Trust them, since they are a large group",
+    "Pay less, without discussing the reason",
+    "Record all their programs for a whole month"
+   ],
+   "explain": "If they are so sure, the clause costs them nothing. Without it, any gap will be yours.",
+   "variants": [
+    {
+     "prompt": "Who should check that the ads were really broadcast as bought?",
+     "choices": [
+      "Someone who did not sell or buy the space",
+      "The media owner, which has the best data",
+      "The agency that negotiated the campaign",
+      "Nobody, since the invoice serves as proof"
+     ],
+     "explain": "Not out of mistrust: nobody marks their own homework well. For small budgets, a sample of a few days is enough."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You sponsor a marathon. Your competitor distributes drinks 50 meters from the finish line. What should you have looked at?",
+   "choices": [
+    "What the exclusivity covers: places and category",
+    "Whether your logo was larger than all of the others",
+    "Whether the runners preferred your competitor",
+    "Whether the marathon has a more famous rival"
+   ],
+   "explain": "\"Official drink\" may only cover the course. The surroundings, the other sponsors and the online broadcast are negotiated too.",
+   "variants": [
+    {
+     "prompt": "Among these rights, which one is worth the most for a brand that wants to recruit customers among amateur runners?",
+     "choices": [
+      "An offer sent to registered runners who agree",
+      "A logo among 14 others on the results sheet",
+      "Six seats in the official stand for the board",
+      "The mention \"official partner\" on the invoices"
+     ],
+     "explain": "The right that serves the goal, not the most prestigious one. Consent matters: runners must have agreed to receive offers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The club offers you the rights for exactly your total budget. \"The visibility will do the rest.\" What do you answer?",
+   "choices": [
+    "A smaller package, to keep money for using it",
+    "Agreed, since the visibility comes with the price",
+    "Agreed, if the logo is made a little larger",
+    "No, as sponsorship never works for a brand"
+   ],
+   "explain": "A logo that nobody explains does little. Better to be a modest partner that people see in shops than a large one that nobody notices.",
+   "variants": [
+    {
+     "prompt": "\"For €1 of rights, you must spend €2 on activation.\" What do you think of this rule?",
+     "choices": [
+      "A reminder, not a law: start from the plan",
+      "An exact rule, valid for all sponsorships",
+      "A rule invented by agencies to earn more",
+      "A maximum, which must never be exceeded"
+     ],
+     "explain": "Recommendations found in research go from 1 for 1 to 8 for 1. What must be done for people to notice, and how much does it cost? The ratio comes at the end."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A savings bank sponsors a rock festival. In the survey, most people name another brand. What do you suggest first?",
+   "choices": [
+    "Give the bank a visible and useful role there",
+    "Add twenty more logos around the main stage",
+    "Ask the festival to play less aggressive music",
+    "Change the name of the bank for the weekend"
+   ],
+   "explain": "\"Payment without cash, and free lockers, from the bank\": people see why it is there. More logos would add to the noise.",
+   "variants": [
+    {
+     "prompt": "Three possible sponsorships for a brand of hiking shoes. Which link needs the least explanation?",
+     "choices": [
+      "The maintenance of mountain trails",
+      "A television game show about cooking",
+      "An electronic sports championship",
+      "A festival of short films in the city"
+     ],
+     "explain": "The others are possible, but will require more money and time to be understood."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The report states: \"€3.2 million of advertising value for a sponsorship of €800,000. Return: 4 to 1.\" What do you answer?",
+   "choices": [
+    "It is the price of the space, not our result",
+    "Excellent: let us sign again for another five years",
+    "It is too much, we must have made a mistake",
+    "Good, but competitors must be doing better"
+   ],
+   "explain": "Would you have bought €3.2 million of logos in the corner of the screen? Go back to the goal: who knows us, who prefers us, who buys more?",
+   "variants": [
+    {
+     "prompt": "Which measure tells you the most about a sponsorship meant to make the brand known?",
+     "choices": [
+      "The change in awareness, exposed and not exposed",
+      "The number of seconds of the logo shown on television",
+      "The number of guests invited to the stand",
+      "The attendance figures given by the organizer"
+     ],
+     "explain": "Before and after, among people who follow the event and among similar people who do not: the difference is what you are paying for."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Three weeks before a trade show, the stand is magnificent and the diary is empty. What do you do?",
+   "choices": [
+    "Call the 50 people we want to see there",
+    "Order more brochures and gifts to give out",
+    "Enlarge the stand, to attract more visitors",
+    "Plan an additional salesperson on the stand"
+   ],
+   "explain": "Important buyers arrive with a full schedule. If you are not in it, they will walk past the most beautiful stand.",
+   "variants": [
+    {
+     "prompt": "Back from the show with 200 contacts. The sales team will call them \"when things calm down\". What do you change?",
+     "choices": [
+      "Sort them that evening, call the best in 48 hours",
+      "Send all 200 the same catalogue the next month",
+      "Give the 200 names to a trainee to be typed up",
+      "Wait until they write to us, if they are interested"
+     ],
+     "explain": "They saw thirty stands. In two weeks, they will no longer know who you were. Reserve these two days before the show."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The athlete you sponsor is accused, without proof for the moment. Journalists are calling. What do you do?",
+   "choices": [
+    "Apply the plan: facts, suspension if provided for",
+    "Break the contract publicly within the hour",
+    "Defend them publicly, out of loyalty to them",
+    "Switch off all of the telephones until things calm down"
+   ],
+   "explain": "Condemning too soon may be unfair and cost you a lawsuit, defending too soon may ruin you. A clause and a prepared sentence avoid having to improvise.",
+   "variants": [
+    {
+     "prompt": "The event is canceled two months before. The rights had been paid in full. What had been forgotten?",
+     "choices": [
+      "Payment in stages, and a refund if canceled",
+      "A second logo, at another event on the same day",
+      "A weather forecast for the date of the event",
+      "A thank-you message ready for the organizers"
+     ],
+     "explain": "Part upon signing, part after the event, and a postponement clause. The activation costs are another matter: insurance may exist."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your sponsorship of a club has lasted for 9 years. \"If we stop, our competitor will take our place.\" What do you ask?",
+   "choices": [
+    "Would we buy it today, at this price?",
+    "How much would the competitor pay for it?",
+    "Could the club refuse our competitor?",
+    "How many directors go to the matches?"
+   ],
+   "explain": "If the answer is no, let the competitor spend its money there. If it is yes, say on which results.",
+   "variants": [
+    {
+     "prompt": "You are leaving a sponsorship after 9 years. How do you avoid damaging your image?",
+     "choices": [
+      "Announce it early, and accompany the transition",
+      "Stop the payments, then answer the questions",
+      "Blame the poor sporting results of the club",
+      "Say nothing at all until the first match without you"
+     ],
+     "explain": "For the supporters, you are part of the club. A year of notice and a last gesture for the youth team cost less than anger."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your TV film for France is ready, and airs on Monday. Nobody has asked for the opinion of the ARPP, the advertising self-regulator. What do you risk?",
+   "choices": [
+    "A film refused or changed, with the space already paid",
+    "Nothing: this opinion is only required for medicines",
+    "A simple reminder, once the campaign has come to an end",
+    "Nothing: it is up to the channel to deal with the film"
+   ],
+   "explain": "In France, TV ads are submitted to it before airing; it gave more than 27,000 opinions on audiovisual ads in 2025. Have the script checked before shooting: changing a sentence is free then.",
+   "variants": [
+    {
+     "prompt": "You want to reuse in another country a TV film approved at home. What do you do before buying the space?",
+     "choices": [
+      "Have it checked under the rules of that country",
+      "Nothing, since it has already been approved once",
+      "Change the actors, in order to avoid any problem",
+      "Translate the approval, and send it to the channel"
+     ],
+     "explain": "Children, alcohol, health, comparison with a rival: the rules vary from one country to another. A local check costs little compared with a film taken off the air."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "First time on TV",
+   "scenario": "Ondine (sparkling water) wants to go on TV for the first time. Margin per pack: €1.50. Sales over the 8-week period, without a campaign: 1,600,000 packs.\n\n- Film: €90,000\n- Space, 8 weeks: €490,000\n- Study: €20,000\n- Presence in shops: 38% of supermarkets, mostly in the west\n- Past campaigns (posters, radio): +3% to +6% of sales\n\nThe director: \"We are ready.\"",
+   "steps": [
+    {
+     "prompt": "Which rise in sales pays for the campaign?",
+     "choices": [
+      "+25%",
+      "+10%",
+      "+38%",
+      "+5%"
+     ],
+     "feedback": "90 + 490 + 20 = €600,000, / 1.50 = 400,000 packs, / 1,600,000 = 25%."
+    },
+    {
+     "prompt": "How does this compare with experience?",
+     "choices": [
+      "Four times the best past result",
+      "Within reach, given the power of TV",
+      "Below what we have already obtained",
+      "Impossible to say, as TV is different"
+     ],
+     "feedback": "TV may do better than posters, but nothing supports +25%. Later effects exist too: they would have to be very strong."
+    },
+    {
+     "prompt": "What do you recommend?",
+     "choices": [
+      "A test in the west, where the product is found",
+      "The national campaign, at half of the pressure",
+      "The national campaign, but without the study",
+      "Giving up on TV for ever, given the figures"
+     ],
+     "feedback": "Regional TV or connected TV, compared with similar areas. You pay for the film at the same time as you learn, and the ad does not speak to empty shelves."
+    }
+   ],
+   "explain": "Two questions before any screen: how many sales does it take, and can people find the product?",
+   "variants": [
+    {
+     "scenario": "Ondine (sparkling water) wants to go on TV for the first time. Margin per pack: €1.50. Sales over the 8-week period, without a campaign: 1,600,000 packs.\n\n- Film: €90,000\n- Space, 8 weeks: €10,000 in one region, as part of a trial offer from a channel\n- Study: €20,000\n- Presence in shops: 92% of supermarkets, everywhere\n- Past campaigns (posters, radio): +3% to +6% of sales\n\nThe director: \"We are ready.\"",
+     "steps": [
+      {
+       "prompt": "Which rise in national sales would pay for it all?",
+       "choices": [
+        "+5%",
+        "+0.4%",
+        "+12%",
+        "+25%"
+       ],
+       "feedback": "90 + 10 + 20 = €120,000, / 1.50 = 80,000 packs, / 1,600,000 = 5%."
+      },
+      {
+       "prompt": "The region represents 8% of sales. Can it pay for the test on its own?",
+       "choices": [
+        "No: it would have to grow by about 62%",
+        "Yes: 5% is within our usual results",
+        "Yes: a region reacts better than a country",
+        "No: a region can never grow in sales"
+       ],
+       "feedback": "Usual sales there: 128,000 packs. 80,000 / 128,000 = 62%. The test is therefore an expense for learning, not a campaign that pays for itself."
+      },
+      {
+       "prompt": "Is it still worth it?",
+       "choices": [
+        "Yes, if it can see +5% and decides what follows",
+        "No, since a test must always pay for itself",
+        "Yes, since the space is almost free of charge",
+        "No, since a film cannot be used a second time"
+       ],
+       "feedback": "€10,000 of space may also be too weak to show anything: check the pressure and the smallest detectable effect. The film can be used again if you continue."
+      }
+     ],
+     "explain": "An offer at a low price does not remove the question: what will we know afterward that we do not know now?"
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Only one medium",
+   "scenario": "Target: 25 to 45 years old, parents, who do not know your new folding pushchair.\n\nSame price, €200,000:\n- TV: reaches 48% of the target, 4 times on average, 30 seconds\n- Posters near shops: 62%, 9 times, 2 seconds\n- Online video: 41%, 5 times, watched for 8 seconds on average\n\nThe budget allows only one medium.",
+   "steps": [
+    {
+     "prompt": "What is the job to be done?",
+     "choices": [
+      "Show how it works to people who do not know",
+      "Remind them of the name just before they buy it",
+      "Bring back people who have left the brand",
+      "Announce a price cut for this weekend"
+     ],
+     "feedback": "A new gesture and an unknown product: people need to see, and long enough."
+    },
+    {
+     "prompt": "Posters reach the most people, the most often. Why is that not enough?",
+     "choices": [
+      "In 2 seconds, folding cannot be demonstrated",
+      "Parents never look at posters near the shops",
+      "9 times is more than anyone can put up with",
+      "62% is too high to be a credible figure"
+     ],
+     "feedback": "Reach and frequency count passages, not what is understood. Here, the content decides."
+    },
+    {
+     "prompt": "TV or online video?",
+     "choices": [
+      "TV, unless the demonstration fits in 8 seconds",
+      "Online video, since its frequency is higher",
+      "TV, since it is always the more powerful one",
+      "Online video, since young parents are online"
+     ],
+     "feedback": "48% against 41%, and 30 seconds against 8. But a sharp 6-second demonstration would change the calculation: have both films tested before buying."
+    }
+   ],
+   "explain": "Choose the medium starting from what people must understand, not from the largest number in the table.",
+   "variants": [
+    {
+     "scenario": "Target: 25 to 45 years old, parents, who already know your nappies and buy them each week.\n\nSame price, €200,000:\n- TV: reaches 48% of the target, 4 times on average, 30 seconds\n- Posters near shops: 62%, 9 times, 2 seconds\n- Online video: 41%, 5 times, watched for 8 seconds on average\n\nThe budget allows only one medium.",
+     "steps": [
+      {
+       "prompt": "What is the job to be done?",
+       "choices": [
+        "Be present in their minds before the shopping",
+        "Explain how a nappy works, in every detail",
+        "Show who we are, starting from the very beginning",
+        "Convince them that babies need nappies"
+       ],
+       "feedback": "Known product, very frequent purchase: a reminder is enough, but it must come back often."
+      },
+      {
+       "prompt": "Which medium suits it best?",
+       "choices": [
+        "Posters: near the shop, 9 times, 62%",
+        "TV: 30 seconds, to tell a whole story",
+        "Online video, as it is the most modern",
+        "TV: 48%, that is, almost as many people"
+       ],
+       "feedback": "Two seconds are enough for a color and a name already in memory. And it happens a few meters from the shelf."
+      },
+      {
+       "prompt": "What do you check on the poster itself?",
+       "choices": [
+        "That the brand is recognized in a glance",
+        "That it has all six arguments of the product",
+        "That it tells the same story as the old film",
+        "That it carries the address of the website"
+       ],
+       "feedback": "Test: show it for two seconds, then hide it. \"Whose is it?\" If the answer hesitates, the 62% are useless."
+      }
+     ],
+     "explain": "Same target, same prices, other job: the losing medium becomes the right one."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The CEO loves sailing",
+   "scenario": "Alpa (insurance, €400,000 available) is offered the sponsorship of the Atlantic sailing race.\n\n- Rights: €380,000 a year, for 4 years\n- Includes: logo on the sails and on the site, 20 guests\n- Not included: images of the skippers, contact with the public\n- Audience: 2 million TV viewers, 70% over 60 years old; Alpa is targeting young families\n\nThe CEO, who loves this sport, wants to sign this week.",
+   "steps": [
+    {
+     "prompt": "What is missing first?",
+     "choices": [
+      "The money to make people notice it",
+      "A fifth year, to spread out the cost",
+      "A bigger logo on the other sail",
+      "More guests, for the best customers"
+     ],
+     "feedback": "€20,000 left, for a year of activation. A logo on a sail, seen from a helicopter."
+    },
+    {
+     "prompt": "And the audience?",
+     "choices": [
+      "Mostly outside the target of young families",
+      "Ideal, as 2 million people is really a great many",
+      "Ideal, as people over 60 have more money",
+      "Too small, compared with a football match"
+     ],
+     "feedback": "30% of 2 million are under 60, and not all of them have children. Over four years, you would be paying €1.5 million to speak to others."
+    },
+    {
+     "prompt": "What do you say to the CEO?",
+     "choices": [
+      "What the same money would do for young families",
+      "That their taste for sailing is ruining the company",
+      "That everything is ready, since they are the boss",
+      "That the race organizers do not seem to be serious"
+     ],
+     "feedback": "Put two plans side by side: contacts in the target, cost, evidence. If they still want sailing, a day with customers will cost €20,000, not €1.5 million."
+    }
+   ],
+   "explain": "The passion of the management is not a target. A comparison says so without hurting anyone.",
+   "variants": [
+    {
+     "scenario": "Alpa (insurance, €400,000 available) is offered the sponsorship of the national school swimming program.\n\n- Rights: €150,000 a year, for 1 year, renewable for 2 years\n- Includes: exclusivity in insurance, presence in 300 pools, right to use the images\n- Not included: nothing essential\n- Audience: 240,000 families a year, whom Alpa can invite if they agree\n\nThe CEO, who loves this sport, wants to sign this week.",
+     "steps": [
+      {
+       "prompt": "What is the strong point of the offer?",
+       "choices": [
+        "The right people, and rights that can be used",
+        "The price: it is the lowest on the market",
+        "The CEO’s taste, since they love swimming",
+        "The number of pools, larger than the race’s"
+       ],
+       "feedback": "Young families, in person, with a link that is easy to explain: an insurer who helps children to be safe in the water."
+      },
+      {
+       "prompt": "How do you use the other €250,000?",
+       "choices": [
+        "On making it live, and on measuring the effect",
+        "On a second sponsorship, to be seen elsewhere",
+        "On a third year of rights, paid for in advance",
+        "On nothing: the savings will please the CEO"
+       ],
+       "feedback": "Free water safety mornings, films, advisers at the pool, and a survey in the areas with and without the program."
+      },
+      {
+       "prompt": "What do you settle before signing?",
+       "choices": [
+        "Goal, children’s data and images, way out",
+        "The color of the swimming caps for 300 pools",
+        "The seats of the CEO at the edge of the pool",
+        "The name of the program in five languages"
+       ],
+       "feedback": "With children, parental consent and the use of images are sensitive: have them checked by a lawyer. And write today what will decide on the renewal."
+      }
+     ],
+     "explain": "A good sponsorship can be told in one sentence: for whom, why us, and what we do there."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Did the radio work?",
+   "scenario": "Test of a radio campaign: 8 regions with, 8 similar regions without, for 6 weeks.\n\n- Before: both groups sell the same\n- During: regions with radio +9%, without radio +2%\n- Smallest effect that this test can see: 3 points\n- Cost of the campaign in the 8 regions: €60,000\n- 1 point of sales in these regions = €12,000 of margin",
+   "steps": [
+    {
+     "prompt": "What is the effect of the radio?",
+     "choices": [
+      "About +7 points",
+      "About +9 points",
+      "About +4.5 points",
+      "About +11 points"
+     ],
+     "feedback": "9 − 2 = 7. The 2% would have come anyway. And 7 is well above the 3 that the test can see."
+    },
+    {
+     "prompt": "Is it profitable?",
+     "choices": [
+      "Yes: about €24,000 of gain",
+      "No: about €24,000 of loss",
+      "Yes: about €84,000 of gain",
+      "Yes: about €48,000 of gain"
+     ],
+     "feedback": "7 × 12,000 = 84,000, − 60,000 = €24,000, over the period only. The figure is an estimate: with 5 points, it would be zero."
+    },
+    {
+     "prompt": "The director wants to go national, with twice the pressure. What do you say?",
+     "choices": [
+      "National yes, but at the pressure that was tested",
+      "Yes to both: a success always has to be doubled quickly",
+      "No to both: a test only counts for its 8 regions",
+      "Twice the pressure, but in the same 8 regions"
+     ],
+     "feedback": "The test says nothing about double pressure, which often brings less than double. Extend what is known, and test the rest separately. Prices of radio elsewhere may differ too."
+    }
+   ],
+   "explain": "A test answers one question, at one pressure, in given regions. That is already a lot.",
+   "variants": [
+    {
+     "scenario": "Test of a radio campaign: 8 regions with, 8 similar regions without, for 6 weeks.\n\n- Before: both groups sell the same\n- During: regions with radio +4%, without radio +2%\n- Smallest effect that this test can see: 3 points\n- Cost of the campaign in the 8 regions: €20,000\n- 1 point of sales in these regions = €30,000 of margin",
+     "steps": [
+      {
+       "prompt": "What is the effect of the radio?",
+       "choices": [
+        "Uncertain: +2 points, below what the test sees",
+        "+4%, since these regions did have the radio",
+        "Zero, since 2 points is less than 3 points",
+        "+2 points, with certainty, as we did measure"
+       ],
+       "feedback": "4 − 2 = 2, but the test cannot separate 2 from chance. The true effect may be nil, or 4."
+      },
+      {
+       "prompt": "If the +2 points were real, would it be profitable?",
+       "choices": [
+        "Yes: about €40,000 of gain",
+        "No: about €20,000 of loss",
+        "Yes: about €60,000 of gain",
+        "It would just break even"
+       ],
+       "feedback": "2 × 30,000 − 20,000 = €40,000. Less than one point is enough to pay for the campaign."
+      },
+      {
+       "prompt": "What do you decide?",
+       "choices": [
+        "Repeat it longer: little to lose, a lot to learn",
+        "Stop the radio, since the test proved nothing",
+        "Go national at once, since the gain is 40,000",
+        "Change the calculation, to lower the 3 points"
+       ],
+       "feedback": "€20,000 at stake against €40,000 hoped for: a second, more precise test is worth its price. In both directions, deciding now would be a bet."
+      }
+     ],
+     "explain": "An effect too small for the test may be large enough for the accounts. Look at both thresholds."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "A stand twice as large",
+   "scenario": "Tecma (machine tools) goes to the Hanover trade show every year.\n\nLast edition:\n- Total cost: €140,000\n- Contacts collected: 1,100\n- Useful conversations: 35, of which 5 booked in advance\n- Orders within 9 months: 4, with a margin of €30,000 each\n- 3 of the 4 orders came from the 5 appointments; contacts were called back after 5 weeks\n\nThe sales manager: \"Let us take a stand twice as large.\"",
+   "steps": [
+    {
+     "prompt": "What did the show bring in?",
+     "choices": [
+      "A loss of €20,000, nine months on",
+      "A gain of €120,000, nine months on",
+      "A gain of €1,100 for each contact",
+      "A loss of €140,000, nine months on"
+     ],
+     "feedback": "4 × 30,000 = 120,000, − 140,000 = −€20,000. Machine tools sell slowly: other orders may still come."
+    },
+    {
+     "prompt": "Where did the orders come from?",
+     "choices": [
+      "From the appointments: 3 out of only 5",
+      "From the 1,100 contacts, by their number",
+      "From the stand, which attracted visitors",
+      "From the calls made five weeks later"
+     ],
+     "feedback": "5 appointments gave 3 orders, 30 other conversations gave one. The numbers are small, but the gap is huge."
+    },
+    {
+     "prompt": "What do you change?",
+     "choices": [
+      "30 appointments, calls in 48 hours, same stand",
+      "A stand twice as large, as the sales manager wants",
+      "No show, since the last one lost some money",
+      "More contacts: 2,000 rather than only 1,100"
+     ],
+     "feedback": "The money of a second stand, some €100,000, would not fill the diary. Three weeks of phone calls would."
+    }
+   ],
+   "explain": "The stand is the visible part. The diary and the follow-up make the orders.",
+   "variants": [
+    {
+     "scenario": "Tecma (machine tools) goes to the Hanover trade show every year.\n\nLast edition:\n- Total cost: €140,000\n- Contacts collected: 300\n- Useful conversations: 80, of which 50 booked in advance\n- Orders within 9 months: 9, with a margin of €30,000 each\n- the 4 salespeople were busy without a break; 22 requested appointments had to be refused\n\nThe sales manager: \"Let us take a stand twice as large.\"",
+     "steps": [
+      {
+       "prompt": "What did the show bring in?",
+       "choices": [
+        "A gain of €130,000, nine months on",
+        "A gain of €270,000, nine months on",
+        "A loss of €20,000, nine months on",
+        "A gain of €30,000, nine months on"
+       ],
+       "feedback": "9 × 30,000 = 270,000, − 140,000 = €130,000. Fewer contacts than others, but chosen ones."
+      },
+      {
+       "prompt": "What is holding back the result?",
+       "choices": [
+        "The salespeople available for appointments",
+        "The number of contacts, only 300 in total",
+        "The size of the logo at the front of the stand",
+        "The date of the show, badly chosen this year"
+       ],
+       "feedback": "22 people wanted to see you and could not. It is not visibility that is lacking, but hours and places to sit."
+      },
+      {
+       "prompt": "What do you do with the request of the manager?",
+       "choices": [
+        "Two more salespeople, and just the space they need",
+        "Double the stand, since the show is profitable",
+        "Refuse, since the present stand has done the job",
+        "Double the stand, and keep the same four salespeople"
+       ],
+       "feedback": "About 11 appointments a day over two people: the 22 refusals can be absorbed. A few more meters may be needed, but for tables and not for the logo."
+      }
+     ],
+     "explain": "Before enlarging, look for what is saturated: the stand, the diary, or the people."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "We are fed up with this film",
+   "scenario": "The new film of Brisa (washing powder) has been broadcast for 9 weeks.\n\n- Recognized by 55% of the target\n- Credited to Brisa by 72% of them, to the leader by 8%\n- Sales in exposed regions compared with the others: +5 points, stable since week 3\n- Average number of times seen: 6\n\nThe marketing team is tired of it and has a new film ready to be shot: €250,000.",
+   "steps": [
+    {
+     "prompt": "Is the film worn out?",
+     "choices": [
+      "No: its effect has been stable for weeks",
+      "Yes: nine weeks is a very long time",
+      "Yes: the team can no longer stand it",
+      "No: a film never wears out with the public"
+     ],
+     "feedback": "+5 points in week 3, +5 points in week 9. The boredom is in the office."
+    },
+    {
+     "prompt": "Is it working for Brisa?",
+     "choices": [
+      "Yes: about 40% of the target link it to us",
+      "No: 55% of recognition is not nearly enough",
+      "No: 8% of people think of the leader",
+      "Yes: 72% of the target link it to us"
+     ],
+     "feedback": "0.55 × 0.72 = 40%. For the leader: 4%. A clear signature."
+    },
+    {
+     "prompt": "What do you do with the €250,000?",
+     "choices": [
+      "Keep the film, and buy more weeks on air",
+      "Shoot the new film, before wear-out arrives",
+      "Shoot the new film, to motivate the team",
+      "Keep the film, and change the brand signs"
+     ],
+     "feedback": "At this pressure, the known effect goes on. Prepare the next idea calmly, and follow the weekly effect: it will tell you when."
+    }
+   ],
+   "explain": "You will be tired of your ad long before your customers. Let them decide.",
+   "variants": [
+    {
+     "scenario": "The new film of Brisa (washing powder) has been broadcast for 9 weeks.\n\n- Recognized by 58% of the target\n- Credited to Brisa by 21% of them, to the leader by 46%\n- Sales in exposed regions compared with the others: +0.5 point, within the margin of error\n- Average number of times seen: 6\n\nThe marketing team is tired of it and has a new film ready to be shot: €250,000.",
+     "steps": [
+      {
+       "prompt": "What is the problem with the film?",
+       "choices": [
+        "It is known, but credited to the leader",
+        "It is not known enough by the target",
+        "It has worn out after being seen 6 times",
+        "It is broadcast in the wrong regions"
+       ],
+       "feedback": "58% recognize it, an excellent score. But 27% of the target think of the leader, and 12% of Brisa."
+      },
+      {
+       "prompt": "Would more weeks on air help?",
+       "choices": [
+        "No: it would mostly feed the leader’s memory",
+        "Yes: more repetition will end up correcting this",
+        "Yes: the effect is only starting to be seen",
+        "No: the maximum of 6 times has been reached"
+       ],
+       "feedback": "You would pay to strengthen the mistake. Stop the broadcast if the contract allows it."
+      },
+      {
+       "prompt": "Shoot the new film for €250,000?",
+       "choices": [
+        "First test a re-edit with our signs from the start",
+        "Yes, and straight away, given the poor results",
+        "No: go back to the leader’s style, which works",
+        "Yes, if the team promises that it will be funnier"
+       ],
+       "feedback": "A re-edit costs far less and answers the question: is it the signature or the idea? If the test fails, shoot the new one, testing it before airing."
+      }
+     ],
+     "explain": "Same number of weeks, same boredom in the team, two opposite decisions: only the public’s data separate them."
+    }
+   ]
+  }
+ ]
+}
