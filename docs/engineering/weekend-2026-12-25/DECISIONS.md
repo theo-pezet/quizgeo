@@ -172,3 +172,9 @@
 
 **Constat.** Dans ATLAS, Python et le parcours Harbor & Pine, le statut placé à droite réduisait le texte à une colonne de 150 px.
 **Décision.** Sous 600 px, le statut passe sous le texte. Rien ne change sur grand écran.
+
+## D-030 — Une erreur Python dit la cause exacte, et le conseil passe en premier
+
+**Constat.** L'explication restait générale (« Look for a missing colon… ») même quand Python donne la cause. Sur téléphone, elle arrivait après le message brut, et le résultat n'occupait qu'une demi-largeur.
+**Décision.** Le conseil précis (nom proche, parenthèse à fermer, guillemet courbe, `x` au lieu de `*`…) remplace le conseil général quand le message est clair. Il s'affiche au-dessus de la console. Le message complet de Python reste visible.
+**Vérification.** 23 erreurs produites par un vrai Python, dont 7 aussi dans le Python du navigateur.

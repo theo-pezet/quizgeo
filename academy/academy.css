@@ -3643,3 +3643,19 @@ textarea,
     padding-left: 43px;
   }
 }
+
+p.tag {
+  width: fit-content;
+}
+.pyhints:empty {
+  display: none;
+}
+#pyExplain:not(:empty) {
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) {
+  .ws-statusrow {
+    display: flex;
+    flex-direction: column;
+  }
+}

@@ -410,7 +410,7 @@ export function createPythonUI(ctx) {
    <div id="pyResult" class="ws-result neutral" role="status" aria-live="polite" data-result="none" hidden></div>
   </div>
   <div class="ws-outcols">
-   <div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyExplain" aria-live="polite"></div><div id="pyFigures"></div></div>
+   <div><div id="pyExplain" aria-live="polite"></div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyFigures"></div></div>
    <div><h2>Checks</h2><ul id="pyTests" class="pytests"><li class="muted">${esc(stt.label)}. A test run checks your code on the examples and on new data.</li></ul></div>
   </div>
   ${ex.export ? projectGrid(ex) : ""}
@@ -1180,7 +1180,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
    <div id="pyResult" class="ws-result neutral" role="status" aria-live="polite" data-result="none" hidden></div>
   </div>
   <div class="ws-outcols">
-   <div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyExplain" aria-live="polite"></div><div id="pyFigures"></div></div>
+   <div><div id="pyExplain" aria-live="polite"></div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyFigures"></div></div>
    <div><h2>Your tests</h2><ul id="pyTests" class="pytests"><li class="muted">Not run yet.</li></ul></div>
   </div>
   ${templateReview(p)}
