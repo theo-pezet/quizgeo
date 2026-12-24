@@ -191,6 +191,19 @@ def test_editing_or_leaving_during_the_tests(jspage):
     assert p.errors == []
 
 
+def too_wide(p, width):
+    """Empty when the page fits, else what sticks out (to read in a CI log)."""
+    return p.evaluate(
+        """(width) => {
+          const root = document.documentElement;
+          if (root.scrollWidth <= width) return [];
+          const out = [...document.body.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > width + 0.5);
+          return [`scrollWidth ${root.scrollWidth}, innerWidth ${innerWidth}`, ...out.slice(0, 25).map((e) => `${e.localName}#${e.id}.${e.className} right=${Math.round(e.getBoundingClientRect().right)}`)];
+        }""",
+        width,
+    )
+
+
 @pytest.mark.parametrize("width", [320, 390])
 def test_phone_layout(js_browser, js_origins, width):  # noqa: F811
     context = js_browser.new_context()
@@ -200,7 +213,7 @@ def test_phone_layout(js_browser, js_origins, width):  # noqa: F811
             p.set_viewport_size({"width": 1280, "height": 800})
             open_lesson(p, name)
             p.set_viewport_size({"width": width, "height": 800})
-            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert too_wide(p, width) == []
             editor = p.locator("#atlasJsCode").bounding_box()
             side = p.locator("#lessonWorkspace .atlas-side").bounding_box()
             results = p.locator("#lessonResultsPanel").bounding_box()
