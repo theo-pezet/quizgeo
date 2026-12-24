@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  unit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -37,6 +37,53 @@ jobs:
       - name: Curriculum drift (report only)
         continue-on-error: true
         run: node academy/tools/curriculum-drift.mjs --github
+      - name: Build the single-file preview
+        run: node academy/tools/build-standalone.mjs academy/dist/skilltrail-academy.html
+      # Downloadable from the run page for 30 days. Not a deployment.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skilltrail-academy-preview
+          path: academy/dist/skilltrail-academy.html
+          retention-days: 30
+
+  # The browser suite takes longer than one 15-minute job. Its parts run side by
+  # side. "pages" is everything the named parts do not take, so a new test file
+  # always runs.
+  browser:
+    name: browser (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: pages
+            browsers: chromium
+            tests: academy/tests/browser --ignore-glob=*/test_atlas*.py --ignore-glob=*/test_python.py
+          - part: atlas
+            browsers: chromium
+            tests: academy/tests/browser/test_atlas*.py
+          - part: python
+            browsers: chromium
+            tests: academy/tests/browser/test_python.py
+          # Isolation again in Firefox and WebKit (Playwright's WebKit build:
+          # close to Safari's engine, but not Safari itself).
+          - part: python, firefox and webkit
+            browsers: firefox,webkit
+            tests: academy/tests/browser/test_python.py
+          - part: atlas, firefox
+            browsers: firefox
+            tests: academy/tests/browser/test_atlas*.py
+          - part: atlas, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_atlas*.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch the Python runtime (Pyodide, npm)
+        run: academy/python-runner/fetch-pyodide.sh
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -47,18 +94,22 @@ jobs:
           pip install -r academy/tests/requirements.txt
           python -m playwright install --with-deps chromium firefox webkit
       - name: Browser tests
-        run: python -m pytest academy/tests/browser -v -p no:cacheprovider
-      # The runner's isolation, again in Firefox and WebKit (Playwright's
-      # WebKit build: close to Safari's engine, but not Safari itself).
-      - name: Python runner isolation in Firefox and WebKit
         env:
-          PY_BROWSERS: firefox,webkit
-        run: python -m pytest academy/tests/browser/test_python.py -v -p no:cacheprovider
-      - name: Build the single-file preview
-        run: node academy/tools/build-standalone.mjs academy/dist/skilltrail-academy.html
-      # Downloadable from the run page for 30 days. Not a deployment.
-      - uses: actions/upload-artifact@v4
-        with:
-          name: skilltrail-academy-preview
-          path: academy/dist/skilltrail-academy.html
-          retention-days: 30
+          PY_BROWSERS: ${{ matrix.browsers }}
+        run: python -m pytest ${{ matrix.tests }} -v -p no:cacheprovider
+
+  # One verdict under the original check name: green only if every part ran and
+  # passed. A cancelled or skipped part is not a pass.
+  test:
+    if: always()
+    needs: [unit, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part must have succeeded
+        env:
+          UNIT: ${{ needs.unit.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          echo "unit: $UNIT, browser: $BROWSER"
+          test "$UNIT" = success && test "$BROWSER" = success
