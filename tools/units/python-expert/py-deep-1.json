@@ -872,7 +872,7 @@
    },
    "variants": [
     {
-     "scenario": "A small library groups messages and sends them by lots. The last lot is sometimes lost when the program stops.",
+     "scenario": "A small library groups messages and sends them in batches. The last batch is sometimes lost when the program stops.",
      "steps": [
       {
        "prompt": "Why is the last lot lost?",
@@ -900,7 +900,7 @@
         "Messages must be written down before the lot",
         "The with block will still have time to flush",
         "Nothing can be lost, thanks to __exit__",
-        "Lots of 10 rather than 100 solve the problem"
+        "Batches of 10 rather than 100 solve the problem"
        ],
        "feedback": "No code runs after a power cut. If losing a message is serious, it must be saved somewhere durable as soon as it arrives. Smaller lots only reduce the loss."
       }

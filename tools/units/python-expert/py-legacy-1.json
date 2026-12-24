@@ -753,7 +753,7 @@
    ],
    "explain": "The old code is a bad document, but it is the only complete one.",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "# module \"cancellations\"\n# known rules:       3\n# rules in the code: 40\n# comments: 0"
    },
    "variants": [
@@ -793,7 +793,7 @@
      ],
      "explain": "The parallel run finds the forgotten rules. The switching off of the old one ends the work.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "compared    120,000\nidentical   119,640\ndifferent       360\n  310  round 0.5 cent\n   48  bookings before 2016\n    2  unknown"
      }
     }
@@ -921,7 +921,7 @@
    ],
    "explain": "In a move, begin with the piece of furniture that may not go through the door.",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "3.10  end of support: October 2026\n3.11  end of support: October 2027\n3.13  end of support: October 2029"
    },
    "variants": [
@@ -1005,7 +1005,7 @@
    ],
    "explain": "The debt to repay is not the one that hurts the eyes, but the one that is paid every week.",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "file          changes  bugs  lines\nbilling.py        112    38    900\nsettings.py       140     1     60\nlegacy_ftp.py       0     0  2,400\nsearch.py          15     3    300"
    },
    "variants": [
@@ -1045,7 +1045,7 @@
      ],
      "explain": "A manager does not refuse quality. They refuse an expense whose return they cannot see.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "new payment method:  9 days\n  of which avoidable: 6 days\nplanned this year:   5\nbugs: 38, about half a day each"
      }
     }
@@ -1089,7 +1089,7 @@
    ],
    "explain": "Precision in a table does not replace a single contact with reality.",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "              A     B\n31 criteria  214   209\ndocuments tested: 0"
    },
    "variants": [
@@ -1129,7 +1129,7 @@
      ],
      "explain": "Deciding well is not knowing everything. It is knowing what you do not know, and what it would cost to be wrong.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "              A        B\nresponse   180 ms   200 ms\ntarget     300 ms   300 ms\nknown by        0        2"
      }
     }

@@ -789,7 +789,7 @@
    ],
    "explain": "Add, write in both, fill, read the new, then delete. Five calm Fridays.",
    "code": {
-    "lang": "python",
+    "lang": "sql",
     "src": "ALTER TABLE customers\n  DROP COLUMN name,\n  ADD first_name text,\n  ADD last_name text;"
    },
    "variants": [
@@ -829,7 +829,7 @@
      ],
      "explain": "Contracting is the only step that cannot be undone: the last one, and never in a hurry.",
      "code": {
-      "lang": "python",
+      "lang": "sql",
       "src": "-- 24 h after the switch\nALTER TABLE customers\n  DROP COLUMN name;"
      }
     }
@@ -1041,7 +1041,7 @@
    ],
    "explain": "An index is designed from a query: first what is equal, then the sort.",
    "code": {
-    "lang": "python",
+    "lang": "sql",
     "src": "SELECT * FROM orders\nWHERE customer_id = 7\nORDER BY created_at DESC\nLIMIT 20;"
    },
    "variants": [
@@ -1081,7 +1081,7 @@
      ],
      "explain": "An index is a purchase: a faster reading, paid for at each write.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "-- extract of the statistics\n-- index               used\n-- orders_customer_ts  9,120,004\n-- orders_city                 3\n-- orders_note                 0"
      }
     }

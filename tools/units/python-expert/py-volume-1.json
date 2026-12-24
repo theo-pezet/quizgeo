@@ -142,7 +142,7 @@
    "slug": "replaceable-partition",
    "level": "avance",
    "term": "A day that can be replaced",
-   "definition": "A processing must be able to be run again without counting twice. Rather than adding rows, replace a whole day: delete and write it in one operation. Correcting an old error then becomes: run these 14 days again.",
+   "definition": "A job must be able to be run again without counting twice. Rather than adding rows, replace a whole day: delete and write it in one operation. Correcting an old error then becomes: run these 14 days again.",
    "example": "Overwrite day=2026-05-01, instead of adding to the table.",
    "alts": [
     "Writing results by complete slices so that a rerun gives the same state."
@@ -162,7 +162,7 @@
    "slug": "resume-point",
    "level": "avance",
    "term": "Resume point",
-   "definition": "In a processing of 6 hours, note regularly what has been done. After a failure, start again from there, and not from zero. The note and the result must be recorded together, or else a piece will be done twice, or forgotten.",
+   "definition": "In a job that lasts 6 hours, note regularly what has been done. After a failure, start again from there, and not from zero. The note and the result must be recorded together, or else a piece will be done twice, or forgotten.",
    "example": "Pieces 1 to 41 done: resume at 42.",
    "alts": [
     "Recording progress regularly so as to continue after an interruption."
@@ -448,7 +448,7 @@
     {
      "prompt": "In this case, the key \"null\" contains 60% of the rows. What do you do?",
      "choices": [
-      "Treat it apart, after asking what it means",
+      "Handle it apart, after asking what it means",
       "Double the number of machines in the cluster",
       "Delete it, since an empty value is useless",
       "Replace null with a random existing key"
@@ -482,7 +482,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A processing adds the sales of the day to a table. It fails halfway, and you launch it again. What do you fear?",
+   "prompt": "A job adds the sales of the day to a table. It fails halfway, and you launch it again. What do you fear?",
    "choices": [
     "Rows counted twice",
     "Rows in the wrong order",
@@ -597,10 +597,10 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A nightly processing reads 72 files. It stops at the 60th. What allows it to resume without starting again?",
+   "prompt": "A nightly job reads 72 files. It stops at the 60th. What allows it to resume without starting again?",
    "choices": [
     "A note of each file done, saved with its result",
-    "A longer time limit for the whole processing",
+    "A longer time limit for the whole job",
     "A log that describes the error in full detail",
     "A copy of the 72 files on another computer"
    ],
@@ -684,7 +684,7 @@
    },
    "variants": [
     {
-     "scenario": "A year later, Priya’s company has 6 TB per day. 80 analysts launch queries at the same time, and the results must be ready at 7:00.\n\nOn her one server, the night processing now ends at 11:00, although the code reads only what is necessary.",
+     "scenario": "A year later, Priya’s company has 6 TB per day. 80 analysts launch queries at the same time, and the results must be ready at 7:00.\n\nOn her one server, the nightly job now ends at 11:00, although the code reads only what is necessary.",
      "steps": [
       {
        "prompt": "Is it now time to use several machines?",
@@ -719,7 +719,7 @@
      ],
      "explain": "The same question, a year later, another answer. The figures decided both times.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "# measured last night\n# read: 2.0 h   join: 5.5 h\n# write: 0.5 h"
      }
     }
@@ -980,7 +980,7 @@
   {
    "kind": "case",
    "title": "Six hours, and a failure at the fifth",
-   "scenario": "Bea’s processing converts 72 files, one after the other, in 6 hours. It fails about one night out of three, often towards the end. Then everything starts again from the beginning.",
+   "scenario": "Bea’s job converts 72 files, one after the other, in 6 hours. It fails about one night out of three, often towards the end. Then everything starts again from the beginning.",
    "steps": [
     {
      "prompt": "How long does it take per file on average?",
@@ -996,7 +996,7 @@
      "prompt": "What do you add?",
      "choices": [
       "A note of the files done, to resume from there",
-      "Three attempts at the complete processing",
+      "Three attempts at the complete job",
       "A larger server, so as to finish before failing",
       "A conversion of the 72 files at the same time"
      ],
@@ -1020,7 +1020,7 @@
    },
    "variants": [
     {
-     "scenario": "Same processing, now with resume. Bea looks at the failures: always the same file, number 58, 40 times larger than the others.",
+     "scenario": "Same job, now with resume. Bea looks at the failures: always the same file, number 58, 40 times larger than the others.",
      "steps": [
       {
        "prompt": "Why does it fail one night out of three?",
@@ -1139,7 +1139,7 @@
      ],
      "explain": "23 unexplained cents deserved an investigation, 17,000 visitors did not. It all depends on what was promised.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "# tool A: estimate, HyperLogLog\n# tool B: estimate, other settings\n# exact count: 30 GB, 40 minutes"
      }
     }

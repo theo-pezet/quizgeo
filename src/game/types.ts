@@ -110,7 +110,7 @@ export interface ExerciseBase {
 }
 
 export interface CodeBlock {
-  lang: 'python' | 'html' | 'css' | 'js' | 'text';
+  lang: 'python' | 'html' | 'css' | 'js' | 'sql' | 'text';
   src: string;
 }
 

@@ -62,7 +62,7 @@
    "slug": "double-against-reality",
    "level": "avance",
    "term": "Compare the double with the real one",
-   "definition": "A fake drifts away from the real service without anyone noticing. Write one series of tests, and run it on both: often on the fake, once a day on the real one in its test environment. When the partner changes, you learn it before your customers do.",
+   "definition": "A fake drifts away from the real service without anyone noticing. Write one set of tests, and run it on both: often on the fake, once a day on the real one in its test environment. When the partner changes, you learn it before your customers do.",
    "example": "The same 8 tests for FakePayments and for the test account of the supplier.",
    "alts": [
     "Running identical checks on a stand-in and on the actual service to keep them aligned."
@@ -112,7 +112,7 @@
    "slug": "unstable-test",
    "level": "avance",
    "term": "Unstable test",
-   "definition": "It passes, then fails, without any change. Rerunning until it is green teaches the team to ignore red. Take it out of the blocking series, with a name and a date, then look for the cause: order, clock, network, waiting time, shared data. It may also be a real bug.",
+   "definition": "It passes, then fails, without any change. Rerunning until it is green teaches the team to ignore red. Take it out of the blocking suite, with a name and a date, then look for the cause: order, clock, network, waiting time, shared data. It may also be a real bug.",
    "example": "2% of failures on 200 tests: nearly every run shows a red for nothing.",
    "alts": [
     "A check whose outcome changes at random and that wears out trust in the whole suite."
@@ -162,7 +162,7 @@
    "slug": "feedback-time",
    "level": "avance",
    "term": "Time before the answer",
-   "definition": "A series that lasts 40 minutes is run once a day, and an error is then lost among ten changes. Aim for a few minutes at each change, the rest at night. Measure the slowest ones first: often, 5% of the tests take most of the time.",
+   "definition": "A suite that lasts 40 minutes is run once a day, and an error is then lost among ten changes. Aim for a few minutes at each change, the rest at night. Measure the slowest ones first: often, 5% of the tests take most of the time.",
    "example": "pytest --durations=10 displays the ten slowest.",
    "alts": [
     "How long a developer waits to know whether a change broke something."
@@ -408,7 +408,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "500 independent tests each fail at random 1 time in 1,000. How often is the whole series red for no reason?",
+   "prompt": "500 independent tests each fail at random 1 time in 1,000. How often is the whole suite red for no reason?",
    "choices": [
     "About 39%",
     "About 0.1%",
@@ -422,7 +422,7 @@
      "choices": [
       "A real bug that appears at random is hidden",
       "Good tests will begin to fail more frequently",
-      "The series will always last three times longer",
+      "The suite will always last three times longer",
       "Coverage will be divided by three each time"
      ],
      "explain": "A race or a forgotten waiting time also shows itself one time in ten. If you rerun, keep the count of the tests saved this way, and deal with them."
@@ -431,7 +431,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A series lasts 35 minutes. pytest --durations shows that 12 tests out of 900 take 28 minutes. What do you do first?",
+   "prompt": "A test suite lasts 35 minutes. pytest --durations shows that 12 tests out of 900 take 28 minutes. What do you do first?",
    "choices": [
     "Study these 12: pauses, network, repeated data",
     "Delete half of the tests, chosen at random",
@@ -494,7 +494,7 @@
       "Yes, unless the service answers in 1 second",
       "No: the real one should never be contacted"
      ],
-     "explain": "The others stay quick and reliable with the double. A few, outside the blocking series, watch over the difference between the two."
+     "explain": "The others stay quick and reliable with the double. A few, outside the blocking suite, watch over the difference between the two."
     }
    ]
   },
@@ -604,7 +604,7 @@
    "choices": [
     "A small test purchase, run regularly in production",
     "A coverage of 100% on the module of payments",
-    "A more complete series before each new release",
+    "A more complete suite before each new release",
     "A mock of the payment, checked with autospec"
    ],
    "explain": "The code was right, the environment was not. A robot that buys every 5 minutes, or an alert on the number of orders, sees what no test before release can see.",
@@ -703,12 +703,12 @@
     {
      "prompt": "What do you change in the rule of the team?",
      "choices": [
-      "Unstable ones leave the series, with a name",
+      "Unstable ones leave the suite, with a name",
       "Any red test is automatically run three times",
       "Nobody can merge as long as a test is red",
       "Red tests are examined every Friday evening"
      ],
-     "feedback": "The blocking series must mean something again. The others are set apart, visible, assigned and dated. Without that, the third rule would block everyone at random."
+     "feedback": "The blocking suite must mean something again. The others are set apart, visible, assigned and dated. Without that, the third rule would block everyone at random."
     }
    ],
    "explain": "A red that is ignored costs more than an absent test: it teaches people to ignore the next one.",
@@ -837,7 +837,7 @@
      ],
      "explain": "A tool finds places to look at. The risk decides which ones deserve an hour.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "# seen by no test:\n#  log.info(\"start\")  -> removed\n#  timeout = 30       -> 31\n#  if role == \"admin\" -> !="
      }
     }

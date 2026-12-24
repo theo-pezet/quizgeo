@@ -401,12 +401,12 @@
     {
      "prompt": "100,000 tasks of 0.1 ms, each sent separately to a pool of processes. It is slower than a loop. What do you try?",
      "choices": [
-      "Lots of 1,000 tasks for each sending",
+      "Sending the tasks in batches of 1,000",
       "A pool with twice as many processes",
       "Threads, in the usual version of CPython",
       "One process for each one of the tasks"
      ],
-     "explain": "Each sending has a fixed cost, higher than 0.1 ms. By lots of 1,000, it is paid 100 times. executor.map() has a chunksize option for this."
+     "explain": "Each sending has a fixed cost, higher than 0.1 ms. In batches of 1,000, it is paid 100 times. executor.map() has a chunksize option for this."
     }
    ]
   },

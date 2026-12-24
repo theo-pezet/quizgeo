@@ -508,12 +508,12 @@
    "explain": "The link is probable, and the way back is quick. If errors continue after it, the release was not the cause, and you have learned something.",
    "variants": [
     {
-     "prompt": "Before restarting a machine that behaves strangely, which minute do you take?",
+     "prompt": "A machine behaves strangely. What deserves one minute before you restart it?",
      "choices": [
-      "To save its logs and a memory snapshot",
-      "To rename the machine in the documentation",
-      "To write the complete report of the incident",
-      "To ask each customer what they have seen"
+      "Saving its logs and a memory snapshot",
+      "Renaming the machine in the documentation",
+      "Writing the complete report of the incident",
+      "Asking each customer what they have seen"
      ],
      "explain": "Restarting erases the evidence. If the harm is great, take the machine out of the traffic instead of restarting it: the users are served, and it can be examined."
     }
@@ -672,7 +672,7 @@
    ],
    "explain": "Technical measurements say that the machine is running. Only a business measurement says that it is useful.",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "           old      new\nrequests   11,400   600\nerrors     0.3 %    0.5 %\np95        210 ms   220 ms\norders     79       0"
    },
    "variants": [
@@ -712,7 +712,7 @@
      ],
      "explain": "The same reaction to 0 orders and to 1 error would have been wrong once out of two.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "           old      new\nrequests   11,400   600\nerrors     34       1\norders     80       4"
      }
     }
@@ -756,7 +756,7 @@
    ],
    "explain": "A failure of one minute became one of two hours, and it was the remedy that maintained it.",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "# site:   3 attempts, no pause\n# server: 3 attempts, no pause\n# partner: 400/s at most"
    },
    "variants": [
@@ -804,7 +804,7 @@
   },
   {
    "kind": "case",
-   "title": "The night of the certificate",
+   "title": "The night of the wrong key",
    "scenario": "3:12, all payments fail. Anouk is woken up. After 10 minutes, she notices that a setting has changed in the release of 18:00.\n\n40 payments per hour at night, 900 in the morning.",
    "steps": [
     {
@@ -840,12 +840,12 @@
    ],
    "explain": "At night, we relieve and we note. Understanding is a daytime job.",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "18:00  release 214\n03:00  daily job reloads settings\n03:12  alert: payments 0 %"
    },
    "variants": [
     {
-     "scenario": "The next day, the review meeting. The first version of the report is one sentence.",
+     "scenario": "The next day, the review meeting. The first version of the report has two lines.",
      "steps": [
       {
        "prompt": "What is this report missing?",
@@ -880,7 +880,7 @@
      ],
      "explain": "A good review makes the next error harmless. A bad one makes it secret.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "Cause: Dario wrote a wrong key.\nAction: Dario must be more careful."
      }
     }
@@ -972,7 +972,7 @@
   },
   {
    "kind": "case",
-   "title": "What is happening since Tuesday?",
+   "title": "What has been happening since Tuesday?",
    "scenario": "Since Tuesday, 2% of the customers have been complaining: \"the page never loads\". The average response time has moved from 180 to 195 ms. The team concludes that all is well.",
    "steps": [
     {
@@ -1008,7 +1008,7 @@
    ],
    "explain": "Look at the end of the curve: this is where the people who write to you are.",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "            Mon     Tue\naverage     180     195\np50         170     160\np95         260     250\np99         400     9,800"
    },
    "variants": [
@@ -1048,7 +1048,7 @@
      ],
      "explain": "Too few measurements, and you see nothing. Too many alerts, and you no longer look.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "alert: CPU > 70 %          (31 times)\nalert: 1 error in the log  (22)\nalert: disk > 60 %         (7)\nalert: orders at 0 for 10 min  (1)"
      }
     }
@@ -1092,7 +1092,7 @@
    ],
    "explain": "A scanner gives a list. The order comes from one question: who can reach it?",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "4 critical flaws:\nimagelib   opens a trapped image\nxmltool    not called by our code\nwebserver  request too long\ntestkit    used in tests only"
    },
    "variants": [
@@ -1132,7 +1132,7 @@
      ],
      "explain": "Never updating is dangerous, updating blindly too. The rhythm lies between the two.",
      "code": {
-      "lang": "python",
+      "lang": "text",
       "src": "# requirements, without a lock file\ncolors-log>=1.2\nwebserver>=4\nimagelib>=9"
      }
     }

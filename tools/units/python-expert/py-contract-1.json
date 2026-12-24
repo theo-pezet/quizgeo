@@ -377,7 +377,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "What happens at the first line, then what does the checker say about the second?",
+   "prompt": "What does the type checker say about the second line?",
    "choices": [
     "Nothing: data is Any, and escapes the check",
     "An error: \"prcie\" is a spelling mistake",
@@ -858,7 +858,7 @@
    ],
    "explain": "What you send no longer belongs only to you. Add freely, remove slowly.",
    "code": {
-    "lang": "python",
+    "lang": "text",
     "src": "{\n  \"id\": 412,\n  \"amt\": 19.9,\n  \"old_code\": \"K-88\"\n}"
    },
    "variants": [

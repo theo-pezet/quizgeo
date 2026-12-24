@@ -173,7 +173,7 @@
    "level": "avance",
    "term": "Modules before services",
    "definition": "Separate services add the network, partial failures, versions and deployments. A single program divided into clear modules gives most of the order without this cost. Separate when a part needs another pace, another scale or another team.",
-   "example": "4 developers, 11 services: each function changes three deposits.",
+   "example": "4 developers, 11 services: each function means changing three repositories.",
    "alts": [
     "Preferring clear boundaries inside one program until a real reason to split it appears."
    ]
