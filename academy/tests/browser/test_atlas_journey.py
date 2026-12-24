@@ -108,3 +108,16 @@ def test_exercise_lists_use_the_width_of_a_phone(jspage):  # noqa: F811
         assert p.evaluate("document.documentElement.scrollWidth") <= width
     p.set_viewport_size({"width": 1000, "height": 844})
     assert row.locator(".status").bounding_box()["x"] > row.locator(".grow").bounding_box()["x"] + 200
+
+
+def test_finance_lists_use_the_width_of_a_phone(jspage):  # noqa: F811
+    p = jspage
+    p.set_viewport_size({"width": 390, "height": 844})
+    act(p, "lab")
+    act(p, "lab-0")
+    for action in ("l-chapter-acquisition", "l-lesson-acq.cac"):
+        row = p.locator(f".listrow[data-action='{action}']")
+        text, status = (row.locator(s).bounding_box() for s in (".grow", ".status"))
+        assert status["y"] >= text["y"] + text["height"] and text["width"] > 260
+        assert p.evaluate("document.documentElement.scrollWidth") <= 390
+        row.click()

@@ -67,3 +67,5 @@
 - Finitions Backup et Settings, brouillon du rapport final (branche `claude/qa12-notes`, hors QA12).
 - PR 81 fusionnée, CI verte sur les trois moteurs. QA12 figée sur `4bb176b`. Premier exercice Python : conseil corrigé en version 2 (D-036).
 - Essai QA9 → QA12 → QA9 → QA12 en local : aucune donnée ATLAS perdue. Un premier blocage venait du cache de mon serveur d'essai (comparaison par date), pas du produit.
+- Essai QA9 → version en cours → QA9 → version en cours avec du travail Python et Finance : tout est conservé, y compris un résultat de `py0.ctr` version 2 vu par QA9.
+- Listes Finance lisibles sur téléphone (D-037).

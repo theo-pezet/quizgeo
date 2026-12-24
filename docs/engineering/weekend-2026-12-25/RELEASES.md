@@ -45,4 +45,4 @@
 - **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
 - **Publier :** [créer le tag](https://github.com/theo-pezet/quizgeo/releases/new?tag=academy-qa%2Fdeploy-2026-12-28-qa12&target=academy%2Fqa12-ready&title=Academy%20QA12&prerelease=1), puis [approuver](https://github.com/theo-pezet/quizgeo/actions/workflows/academy-qa-deploy.yml).
-- **Retour arrière :** vers QA9, la dernière version en ligne. Essayé en local dans un même navigateur Chromium, QA9 → QA12 → QA9 → QA12 : brouillons et résultats ATLAS identiques à chaque ouverture, y compris ceux des modules que QA9 ne connaît pas. Un brouillon Python ou Finance n'a pas été créé pour cet essai.
+- **Retour arrière :** vers QA9, la dernière version en ligne. Essayé en local dans un même navigateur Chromium, QA9 → QA12 → QA9 → QA12 : brouillons et résultats ATLAS identiques à chaque ouverture, y compris ceux des modules que QA9 ne connaît pas. Même essai réussi avec du travail Python et Finance, sur la version qui suit QA12 (`py0.ctr` version 2 comprise).

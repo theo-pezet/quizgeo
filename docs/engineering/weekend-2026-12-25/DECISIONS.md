@@ -214,3 +214,7 @@
 
 **Constat.** Avec une mauvaise valeur, `py0.ctr` conseillait « Print the CTR with print() », alors que le programme affichait déjà quelque chose. C'est le tout premier exercice Python.
 **Décision.** Version 2 avec un message exact. Tests et compétences identiques. Le référentiel de la version 1 reste figé : une réussite passée garde sa valeur.
+
+## D-037 — Les listes Finance aussi
+
+**Décision.** La règle D-029 (statut sous le texte sur téléphone) vaut maintenant pour les chapitres et les leçons Finance.
