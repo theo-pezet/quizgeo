@@ -12,6 +12,7 @@
 import { FORMS_LIMITS, sanitizeFormValue } from "./forms-protocol.mjs";
 import { button, checkbox, choice, click, enter, field, line, page, pick, status, type } from "./forms-page.mjs";
 import { LIST_ITEMS, LIST_POLICY, LIST_SKILLS } from "./lists-curriculum.mjs";
+import { SERVER_ITEMS, SERVER_POLICY, SERVER_SKILLS } from "./server-curriculum.mjs";
 import { QUALITY_ITEMS, QUALITY_POLICY, QUALITY_SKILLS } from "./quality-curriculum.mjs";
 
 export const FORMS_CURRICULUM_CONTRACT = "atlas-forms-curriculum@1";
@@ -507,8 +508,8 @@ const checkout = {
 export const FORMS_ITEMS = Object.freeze([reading, validating, errors, state, submission, debugging, checkout].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1 })));
 export const FORMS_ITEM_IDS = Object.freeze(FORMS_ITEMS.map((item) => item.id));
 
-// Modules 5 and 6 share the engine below, the workspace and the storage.
-export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS]);
+// Modules 5 to 7 share the engine below, the workspace and the storage.
+export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS]);
 export const FORMS_COURSE = Object.freeze({
   module: 4, title: "Forms and interactive apps", items: FORMS_ITEMS, skills: FORMS_SKILLS, policy: FORMS_POLICY,
   summary: "Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor & Pine shop.",
@@ -521,7 +522,11 @@ export const QUALITY_COURSE = Object.freeze({
   module: 6, title: "Quality, security and speed", items: QUALITY_ITEMS, skills: QUALITY_SKILLS, policy: QUALITY_POLICY,
   summary: "Test code, refuse bad data, block dangerous links, protect customers and avoid slow work. Ends with a safe import desk.",
 });
-export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE]);
+export const SERVER_COURSE = Object.freeze({
+  module: 7, title: "Talk to a server", items: SERVER_ITEMS, skills: SERVER_SKILLS, policy: SERVER_POLICY,
+  summary: "Wait for an answer, survive failures, send an order only once and ignore late results. Ends with a complete product page. The server is simulated.",
+});
+export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE]);
 export const courseOf = (item) => FORMS_COURSES.find((course) => course.items.includes(item));
 
 export const getFormsItem = (id, version = null) => FORMS_ALL_ITEMS.find((item) => item.id === id && (version === null || item.version === version)) ?? null;
@@ -628,7 +633,7 @@ const withData = (document, data) => ({
   nodes: document.nodes.map((node) => (node.tag === "script" ? { ...node, children: [{ type: "text", text: JSON.stringify(data) }] } : node)),
 });
 
-// Module 6: the code really run is the learner's, then the shop's.
+// Modules 6 and 7: the code really run is the learner's, then the shop's.
 export const withHarness = (code, append) => (append ? `${code}\n${append}` : code);
 
 // A plan is everything one test run needs. `expected[step][i]` belongs to

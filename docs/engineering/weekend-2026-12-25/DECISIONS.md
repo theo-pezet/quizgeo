@@ -117,3 +117,35 @@
 **Décision.** Le texte reste dans l'onglet (`sessionStorage`), comme les brouillons Python et ATLAS. Après un rechargement, le champ reste vide et un bouton propose de le reprendre. Rien n'est remis sans clic ni annoncé comme enregistré.
 **Contrainte respectée.** Un test publié exige le champ vide après rechargement ; il est inchangé.
 **Limite.** Fermer l'onglet efface ce texte, et la sauvegarde ne le contient pas. L'écran dit que la fermeture l'efface.
+
+## D-022 — Module 7 : un serveur simulé, sans réseau
+
+**Constat.** Après six modules, l'apprenant n'a jamais géré une réponse qui tarde, échoue ou arrive en désordre. C'est pourtant la source de défauts la plus courante d'un site réel.
+**Décision.** Quatre activités et un projet : attente et échecs, nouvel essai limité, commande envoyée une seule fois, réponse périmée ignorée, puis une page produit complète. Le serveur est du « code de la boutique » (mécanisme D-015). Une réponse n'arrive que si on appuie sur un bouton de la page : chaque test choisit l'ordre et les pannes, et donne toujours le même résultat.
+**Menaces.** Le Runner, le contrat `atlas-js-forms@2`, les limites et les CSP ne changent pas. `fetch`, `Promise` et les minuteries restent interdits au code de l'apprenant. Aucune adresse n'est appelée ; un test navigateur le vérifie.
+**Alternative rejetée.** Ouvrir `fetch` vers un faux serveur. Il aurait fallu du code asynchrone et un accès réseau dans l'isolateur, pour la même leçon.
+**Limites.** L'apprenant n'écrit ni `fetch` ni `await` ; la solution de la première activité montre l'équivalent. Comme en D-015, il partage le programme avec le code de la boutique et pourrait fausser le compteur.
+**Test publié modifié.** `test_atlas_path.py` compte les modules de l'accueil : 7 devient 8, car il y en a un de plus. Même changement qu'à l'ajout du Module 6.
+
+## D-023 — Écrire du code au téléphone
+
+**Constat.** Les laboratoires se lisent bien sur téléphone, mais y taper du code est pénible : `{`, `"`, `;` ou `[` sont sur le deuxième ou troisième écran du clavier. Les éditeurs ATLAS perdaient aussi l'indentation à chaque nouvelle ligne.
+**Décision.** Sur un écran tactile seulement, une rangée de touches apparaît quand un éditeur de code est actif : retrait, déplacement du curseur, puis les signes utiles au langage. Elle se place au-dessus du clavier, ou au-dessus du menu si le clavier est fermé. Une nouvelle ligne garde l'indentation dans ATLAS, sur tous les appareils. La correction automatique d'iOS est coupée dans le code.
+**Choix simple.** Une touche écrit un seul signe. Fermer les parenthèses à la place de l'apprenant surprend un débutant.
+**Limite.** Vérifié avec un clavier simulé. Un vrai téléphone reste NON TESTÉ : c'est le premier point à essayer après la publication.
+
+## D-024 — Les premières pages d'ATLAS apprennent avant de demander
+
+**Constat.** Les six premières activités (Module 0) demandaient de corriger du HTML sans dire ce qu'est une balise ou un attribut. La page parlait d'« iframe » et de « contrôles déterministes », et montrait des codes de compétences.
+**Décision.** Une leçon courte et un exemple pour chaque activité du Module 0 et son projet, dans un fichier séparé (`atlas/foundations-lessons.mjs`). La page montre d'abord la consigne et les tâches, puis la leçon ; les contrôles à corriger passent en premier ; les textes sont réécrits.
+**Contrainte respectée.** Les exercices publiés, leurs contrôles et leurs versions ne changent pas : la leçon est à côté, pas dedans. Un test vérifie qu'aucun exemple ne résout l'exercice.
+**À auditer.** Une réussite obtenue avant et après l'arrivée des leçons a la même valeur dans le Passeport. Les leçons sont une lecture, pas un indice.
+**Reste.** Quelques phrases techniques sont exigées par des tests publiés (« deterministic checks passed », « global version 2 backup »). Je les ai gardées, en petit ou en bas de page.
+
+## D-025 — Une erreur JavaScript dit quoi faire
+
+**Constat.** Une faute de frappe (`mesage`) affichait « outside the allowed synchronous subset globals ». Un débutant ne peut rien en faire.
+**Décision.** ATLAS ajoute une phrase de conseil en tête : nom proche (« Did you mean message? »), guillemets courbes, élément absent de la page, parenthèse ouverte, etc. Le message du moteur reste visible en petit. Quand la cause n'est pas claire, rien n'est ajouté.
+**Sécurité.** Le conseil est calculé dans Academy à partir du code et du message ; le Runner ne change pas. Il ne lit jamais la solution et ne compte pas comme un indice.
+**Vérification.** 28 erreurs courantes passent dans le vrai moteur : si ses messages changent, le test le signale.
+**À auditer.** Dans les exercices de réparation, le conseil peut aider à trouver un nom mal écrit. C'est ce que fait un vrai éditeur de code.

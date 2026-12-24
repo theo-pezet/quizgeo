@@ -9,6 +9,7 @@
 // explicit local ?atlas=1 development opt-in.
 
 import { focusModule } from "../module-path.mjs";
+import { FOUNDATION_LESSONS } from "./foundations-lessons.mjs";
 import { ATLAS_MODULES, ATLAS_PROJECTS, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, atlasWorkItem } from "./content.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
 import { renderPreviewDocument } from "./render.mjs";
@@ -564,7 +565,7 @@ export function createAtlasUI(ctx) {
     const el = document.getElementById("atlasRevisionSummary");
     if (!el || !store || !ui.activityId) return;
     const count = store.revisionsOf(ui.activityId).length;
-    el.textContent = `Revision history: ${count} saved version${count === 1 ? "" : "s"} for this work item.`;
+    el.textContent = `History: ${count} saved version${count === 1 ? "" : "s"}.`;
   }
 
   function updateSaveStatusDom() {
@@ -1040,14 +1041,18 @@ export function createAtlasUI(ctx) {
     const m3 = countContainer(js.module3);
     if (!m2.drafts && !m2.revisions && !m2.attempts && !m2.assistance && !m3.drafts && !m3.revisions && !m3.attempts && !m3.assistance) return "";
     const availability = jsWorkspace?.availability?.() ?? { requested: false, ready: false, status: "disabled", reason: "" };
-    const reloadTarget = hosted ? "reload this page to try again." : "return to a loopback <code>?atlas=1&amp;atlas-js=1</code> page with a valid local Runner configuration to open the editor again.";
+    const reloadTarget = "return to a loopback <code>?atlas=1&amp;atlas-js=1</code> page with a valid local Runner configuration to open the editor again.";
     const reopenText = availability.ready
       ? "Open the experimental JavaScript workspace to continue."
       : availability.requested
         ? availability.status === "loading"
-          ? `Checking the ${hosted ? "" : "local "}JavaScript Runner configuration before the experimental JavaScript workspace can open; if it remains unavailable, ${reloadTarget}`
+          ? `Checking the local JavaScript Runner configuration before the experimental JavaScript workspace can open; if it remains unavailable, ${reloadTarget}`
           : `The experimental JavaScript workspace is not available in this tab${availability.reason ? ` (${esc(availability.reason)})` : ""}; ${reloadTarget}`
         : "Open <code>?atlas=1&amp;atlas-js=1</code> on loopback to open the JavaScript editor again.";
+    if (hosted) {
+      if (availability.ready || availability.status === "loading") return ""; // the exercises above show their own progress
+      return `<div class="notice" id="atlasJsPersistenceNotice" role="status"><strong>The JavaScript exercises cannot run right now.</strong> Your saved JavaScript work is safe on this device. Reload this page to try again.</div>`;
+    }
     const m2Text = `<strong>Saved JavaScript Module 2 work on this device:</strong> ${m2.drafts} draft${m2.drafts === 1 ? "" : "s"}, ${m2.revisions} code revision${m2.revisions === 1 ? "" : "s"}, ${m2.attempts} evaluated attempt${m2.attempts === 1 ? "" : "s"} and ${m2.assistance} assistance event${m2.assistance === 1 ? "" : "s"}.`;
     const m3Text = (m3.drafts || m3.revisions || m3.attempts || m3.assistance)
       ? ` <strong>Saved Module 3 work on this device:</strong> ${m3.drafts} draft${m3.drafts === 1 ? "" : "s"}, ${m3.revisions} code revision${m3.revisions === 1 ? "" : "s"}, ${m3.attempts} evaluated attempt${m3.attempts === 1 ? "" : "s"} and ${m3.assistance} assistance event${m3.assistance === 1 ? "" : "s"}; confirmed @5 Module 3 attempts are local durable practice evidence that can credit demonstrated skills in the Skill passport; historical @4 attempts remain readable under JSDOM-PASS-001 eligibility (a new @5 evaluation may be required for web.js-dom-select.apply), while historical @1/@2/@3 attempts remain experimental history and never credit.`
@@ -1069,10 +1074,7 @@ export function createAtlasUI(ctx) {
       (module) =>
         `<div class="section" data-atlas-module="${esc(module.id)}"><div class="sectionhead"><h2>${esc(module.title)}</h2><span class="tag">${module.activityIds.length} activities, 1 project</span></div><p class="muted">${esc(module.summary)}</p><div class="rows">${rowsFor(module)}</div></div>`,
     ).join("");
-    // Modules 4 to 6 practise areas that the frozen roadmap data still calls planned.
-    const open = (area) => area.status === "prototype" || ["interactive-web-apps", "forms-validation", "performance-security-quality"].includes(area.id);
-    const roadmap = ATLAS_ROADMAP.map((area) => `<li>${esc(area.title)} <span class="tag">${open(area) ? "Available" : area.status === "ongoing" ? "One per module" : "Planned"}</span></li>`).join("");
-    const skills = Object.entries(ATLAS_SKILLS).map(([id, label]) => `<li><code>${esc(id)}</code> — ${esc(label)}</li>`).join("");
+    const roadmap = ATLAS_ROADMAP.map((area) => `<li>${esc(area.title)}</li>`).join("");
     const sessionCount = new Set(store.doc.attempts.filter((a) => a.passed).map((a) => a.activityId)).size;
     const backupStatusClass = ui.backupStatusKind === "error" ? "notice" : ui.backupStatusKind === "success" ? "notice" : "tiny muted";
     const recoveryHtml = collectUnsavedCandidates().size
@@ -1095,9 +1097,8 @@ export function createAtlasUI(ctx) {
       jsPersistedSummaryHtml() +
       jsWorkspace.homeEntryHtml() +
       `<p class="tiny muted" id="atlasSessionSummary">Progress saved on this device: ${sessionCount} of ${ATLAS_WORK_ITEMS.length} work items checked successfully in this browser.</p>` +
-      `<div class="section panel" id="atlasBackupPanel"><div class="sectionhead"><h2>Save or restore your ATLAS work</h2><span class="tag">Native backup</span></div><p class="muted tiny">Export a native ATLAS backup (${esc("skilltrail.atlas.backup")} v2) with your HTML/CSS drafts, revision history, attempts, help events and evaluation references plus your saved JavaScript Module 2 drafts, code revisions, evaluated attempts and assistance history. Historical native v1 backups remain importable and are upgraded non-destructively. The file is plain JSON: a local practice record, not a certificate and not tamper-proof. It contains ATLAS only; for all four sections use Backup, whose global version 2 export includes ATLAS (including saved JavaScript work, even when the JavaScript editor is disabled), Finance &amp; Analytics, the Python workspace and preferences.</p><div class="actions">${btn(exporting ? "Preparing ATLAS backup…" : "Export my ATLAS work", "atlas-export")}<label class="btn">Import ATLAS work <input type="file" id="atlasImport" accept=".json,application/json"${ui.importBusy ? " disabled" : ""} hidden></label></div><p class="${backupStatusClass}" id="atlasBackupStatus" role="${ui.backupStatusKind === "error" ? "alert" : "status"}">${esc(ui.backupStatus)}</p><div id="atlasImportPreview" role="status" aria-live="polite">${importPreviewHtml()}</div>${recoveryHtml}<p class="tiny muted">Local storage: dedicated IndexedDB database <code>skilltrail-atlas</code> on this device only. ATLAS is included in the complete global version 2 backup (not in the version 1 compatibility export), and saved ATLAS attempts and help feed the Skill passport on this device.</p></div>` +
-      `<div class="section grid2"><div class="panel" id="atlasIndependenceNote"><h2>How checks and help work</h2><p class="muted tiny">Checks are deterministic: they inspect the HTML structure and CSS declarations, never the visual beauty of a design or the quality of an open-ended recommendation.</p><p class="tiny">Every work item has three progressive hints. Opening any hint before a check records help: a successful check then counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.withHelp)}</strong>. A successful check without any hint counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.independent)}</strong>. Saved results are practice records on this device, not a certificate. For layout activities, static checks validate the supported declarations at the ${ATLAS_STATIC_VIEWPORTS.mobile}px mobile and ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop reference widths; use the preview width buttons to inspect the real sandboxed browser rendering at those same two widths. They do not certify every intermediate width.</p></div><div class="panel"><h2>ATLAS roadmap</h2><ul class="tiny">${roadmap}</ul></div></div>` +
-      `<div class="section panel"><h2>ATLAS skills</h2><ul class="tiny">${skills}</ul><p class="tiny muted">Skills use the common format <code>domain.concept.apply</code>; the evaluation policy reference is <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`
+      `<div class="section panel" id="atlasBackupPanel"><div class="sectionhead"><h2>Save or restore your ATLAS work</h2></div><p class="muted tiny">This file holds your ATLAS work only: code, history, results and hints. To save everything you do in Academy, open Backup in the menu.</p><div class="actions">${btn(exporting ? "Preparing ATLAS backup…" : "Export my ATLAS work", "atlas-export")}<label class="btn">Import ATLAS work <input type="file" id="atlasImport" accept=".json,application/json"${ui.importBusy ? " disabled" : ""} hidden></label></div><p class="${backupStatusClass}" id="atlasBackupStatus" role="${ui.backupStatusKind === "error" ? "alert" : "status"}">${esc(ui.backupStatus)}</p><div id="atlasImportPreview" role="status" aria-live="polite">${importPreviewHtml()}</div>${recoveryHtml}</div>` +
+      `<div class="section grid2"><div class="panel" id="atlasIndependenceNote"><h2>How checks and help work</h2><p>Checks read your code and use your page. The same code always gets the same result. They do not judge taste.</p><p>Each exercise has three hints. A success without a hint counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.independent)}</strong>; after a hint, as <strong>${esc(ATLAS_EVIDENCE_POLICY.withHelp)}</strong>.</p><p class="tiny muted">Results are practice records on this device, not a certificate.</p></div><div class="panel"><h2>What you will practise</h2><ul class="tiny">${roadmap}</ul></div></div>`
     );
   }
 
@@ -1139,7 +1140,7 @@ export function createAtlasUI(ctx) {
       return `<p class="notice" id="atlasStaleResult" role="status">Edited since the last check. Run <strong>Check my work</strong> to evaluate the current text.</p>`;
     }
     if (!latest) {
-      return `<p class="muted tiny" id="atlasResultSummary">No check has been run for this version yet. Update the preview to see the safe rendering, then run <strong>Check my work</strong>.</p>`;
+      return `<p class="muted tiny" id="atlasResultSummary">Nothing checked yet. Look at your page, then press <strong>Check my work</strong>.</p>`;
     }
     const outcome = outcomeLabel(latest.outcome);
     const helpCount = latest.helpEventIds.length;
@@ -1155,7 +1156,8 @@ export function createAtlasUI(ctx) {
         }));
     const passed = checks.filter((c) => c.ok).length;
     const total = checks.length;
-    const list = checks
+    // What is left to repair comes first.
+    const list = [...checks.filter((c) => !c.ok), ...checks.filter((c) => c.ok)]
       .map((c) => `<li class="${c.ok ? "pass" : "fail"}"><strong>${esc(c.label)}</strong>${c.ok ? "" : " — " + esc(c.message)}</li>`)
       .join("");
     const diagnostics = useSession && session.result.diagnostics.length
@@ -1167,10 +1169,10 @@ export function createAtlasUI(ctx) {
     } else if (latest.outcome === "with-help") {
       helpText = `${helpCount} hint${helpCount === 1 ? "" : "s"} opened before this check: this attempt counts as <strong>${esc(outcome)}</strong>, not independent success.`;
     } else {
-      helpText = "Not all deterministic checks passed yet. Open a hint if you need one; any hint marks the next successful check as solved with guidance.";
+      helpText = "Read the lines that did not pass, change your code and check again.";
     }
     const outcomeTag = latest.outcome === "independent" ? "Solved on your own" : latest.outcome === "with-help" ? "Solved with guidance" : "Not yet complete";
-    return `<p class="tag" id="atlasOutcomeTag">${esc(outcomeTag)}</p><p class="tiny" id="atlasResultSummary"><strong>${passed} / ${total} deterministic checks passed.</strong> ${helpText}</p><p class="tiny muted">Evidence reference (saved on this device, not proof): <code>${esc(latest.evaluationRef)}</code> · attempt <code>${esc(latest.id)}</code></p><ul class="pytests" id="atlasChecks">${list}</ul>${diagnostics}`;
+    return `<p class="tag" id="atlasOutcomeTag">${esc(outcomeTag)}</p><p class="tiny" id="atlasResultSummary"><strong>${passed} / ${total} deterministic checks passed.</strong> ${helpText}</p><ul class="pytests" id="atlasChecks">${list}</ul>${diagnostics}<details class="tiny muted"><summary>Reference of this check</summary><code>${esc(latest.evaluationRef)}</code> · attempt <code>${esc(latest.id)}</code></details>`;
   }
 
   function renderWork(id) {
@@ -1183,10 +1185,13 @@ export function createAtlasUI(ctx) {
     const previewMode = ["full", "mobile", "desktop"].includes(ui.previewWidth) ? ui.previewWidth : "full";
     const previewClass = previewMode === "mobile" ? "atlas-preview atlas-preview-mobile" : previewMode === "desktop" ? "atlas-preview atlas-preview-desktop" : "atlas-preview";
     const previewStatus = previewMode === "mobile" ? `${ATLAS_STATIC_VIEWPORTS.mobile}px mobile` : previewMode === "desktop" ? `${ATLAS_STATIC_VIEWPORTS.desktop}px desktop` : "fit panel";
-    const guided = item.guidedExample;
+    // Module 0 was published without lessons: its texts live beside the exercises.
+    const lesson = FOUNDATION_LESSONS[id];
+    const guided = item.guidedExample ?? lesson?.example;
     const guidedCode = guided ? [guided.html ? "HTML:\n" + guided.html : "", guided.css ? "CSS:\n" + guided.css : ""].filter(Boolean).join("\n\n") : "";
-    const conceptHtml = item.explanation
-      ? `<div class="section panel" id="atlasConceptPanel"><h2>Concept</h2><p class="muted">${esc(item.explanation)}</p>${guided ? `<h3>Guided example: ${esc(guided.title ?? "worked example")}</h3><div class="tablewrap"><pre class="tiny">${esc(guidedCode)}</pre></div><p class="tiny muted">${esc(guided.note ?? "")}</p>` : ""}</div>`
+    const concept = item.explanation ? [item.explanation] : (lesson?.text ?? []);
+    const conceptHtml = concept.length
+      ? `<div class="panel" id="atlasConceptPanel"><h2>Concept: what you need to know</h2>${concept.map((text) => `<p>${esc(text)}</p>`).join("")}${guided ? `<h3>Guided example: ${esc(guided.title ?? "worked example")}</h3><div class="tablewrap"><pre class="tiny" tabindex="0" role="region" aria-label="Guided example">${esc(guidedCode)}</pre></div><p class="tiny muted">${esc(guided.note ?? "")}</p>` : ""}</div>`
       : "";
     const shown = shownHints(id, item.version);
     const hints = item.hints ?? [];
@@ -1208,37 +1213,35 @@ export function createAtlasUI(ctx) {
     return (
       `<div class="ws atlas-ws" id="atlasWorkspace" data-pane="main">
        <header class="ws-head">
-        <button class="btn small" type="button" data-action="atlas-home">← ATLAS module</button>
-        <div class="pos"><span class="eyebrow">ATLAS · ${esc(module.title.toUpperCase())} · ${item.kind === "project" ? "PROJECT" : "ACTIVITY"}</span></div>
+        <button class="btn small" type="button" data-action="atlas-home">← ATLAS</button>
+        <div class="pos"><span class="eyebrow">Module ${module.number} · ${item.kind === "project" ? "Project" : `Activity ${module.activityIds.indexOf(id) + 1} of ${module.activityIds.length}`}</span></div>
         <h1>${esc(item.title)}</h1>
         <span class="spacer"></span>
-        <div class="acts ws-acts" role="group" aria-label="Workspace actions">${btn("Update preview", "atlas-preview")}${btn("Check my work", "atlas-check", true)}${hintButton}</div>
+        <div class="acts ws-acts" role="group" aria-label="Workspace actions">${btn("Update preview", "atlas-preview")}${btn("Check my work", "atlas-check", true)}</div>
        </header>
-       <div class="exp-banner" role="status">${hosted ? "<strong>Private testing.</strong> Checks always apply the same published rules." : "<strong>Experimental · local opt-in.</strong> ATLAS HTML/CSS activities are available only on a local loopback Academy with <code>?atlas=1</code>; checks use the frozen deterministic corrector."} Only confirmed checks are saved as evidence on this device, never as a certificate.</div>
        <section class="ws-brief atlas-brief" aria-label="Brief, help and solution">
-        <div class="sectionhead"><h2>Brief</h2><span class="tag">${esc(item.kind)} · version ${item.version}</span></div>
-        <p class="muted">${esc(item.summary)}</p>
         ${saveStatusHtml()}
         ${storageNoticeHtml()}
+        <div class="panel"><p>${esc(item.brief ?? item.summary)}</p><h2>Your tasks</h2><ol>${tasks}</ol><p class="tiny muted">You practise: ${esc(skillIds.map((s) => ATLAS_SKILLS[s] ?? s).join("; "))}.</p></div>
         ${conceptHtml}
-        <div class="panel"><h2>Your tasks</h2><ul class="tiny">${tasks}</ul><p class="tiny muted">Skills: ${skillIds.map((s) => `<code>${esc(s)}</code>`).join(", ")} · Version ${item.version} · <strong>Saved on this device only — included in the complete global version 2 backup (not in the version 1 compatibility export) and shown in the Skill passport.</strong></p></div>
-        <div class="panel" id="atlasHints" tabindex="-1"><h2>Hints and solution</h2>${hintItems || '<p class="tiny muted">No hint opened yet. Hints are help: opening one before a check marks the next successful attempt as solved with guidance, not independent success.</p>'}<p class="tiny muted">Hints used before a successful check: ${helpEventsFor(id, item.version).length}.</p></div>
+        <div class="panel" id="atlasHints" tabindex="-1"><h2>Hints</h2>${hintItems || '<p class="tiny muted">No hint opened yet. After a hint, a successful check counts as “with guidance”.</p>'}${hintButton ? `<div class="actions">${hintButton}</div>` : ""}</div>
        </section>
        <div class="ws-main atlas-maincol">
         <div class="atlas-work">
          <div class="atlas-main">
-          <div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your page</h2><span class="tag">Saved on this device</span></div>
-           <label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>
-           <label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>
-           <p class="tiny muted" id="atlasEditorHelp">Edit with the keyboard; Tab moves between controls. HTML and CSS are saved on this device in your browser's ATLAS database. Only supported semantic HTML and safe CSS (including a bounded flex/grid and single-condition min-width/max-width media subset) are rendered; scripts, events, external URLs, forms, images, embedded content, CSS url()/@import, unsupported functions such as repeat()/calc() and unsupported media conditions are refused.</p>
-           <p class="tiny muted" id="atlasRevisionSummary">Revision history: ${revisionCount} saved version${revisionCount === 1 ? "" : "s"} for this work item.</p></div>
+          <div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your code</h2></div>
+           <label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>
+           <label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>
+           <p class="tiny muted" id="atlasEditorHelp">The page shows HTML and CSS only. It refuses scripts, forms, images and links to other sites, and in CSS: url(), @import, calc() and repeat().</p>
+           <p class="tiny muted" id="atlasRevisionSummary">History: ${revisionCount} saved version${revisionCount === 1 ? "" : "s"}.</p></div>
          </div>
          <div class="atlas-side">
-          <div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Safe preview</h2><span class="tag">Sandboxed iframe</span></div><p class="tiny muted" id="atlasPreviewStatus">Rendered from sanitized HTML and CSS in a sandboxed iframe: no scripts, network, storage, cookies, forms, popups or downloads.</p><div class="actions" id="atlasPreviewWidths" role="group" aria-label="Preview viewport width">${btn(`Mobile ${ATLAS_STATIC_VIEWPORTS.mobile}px`, "atlas-preview-width-mobile", previewMode === "mobile")}${btn(`Desktop ${ATLAS_STATIC_VIEWPORTS.desktop}px`, "atlas-preview-width-desktop", previewMode === "desktop")}${btn("Fit panel", "atlas-preview-width-full", previewMode === "full")}</div><p class="tiny muted" id="atlasPreviewWidthStatus">Preview viewport: ${previewStatus}. The preview buttons and static checks share the same reference widths (${ATLAS_STATIC_VIEWPORTS.mobile}px mobile, ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop); media queries respond to the actual iframe width. Layout checks are a deterministic static subset of those two reference points, not a full responsive rendering audit, and they do not certify every intermediate width.</p><div class="atlas-preview-shell"><iframe id="atlasPreview" class="${previewClass}" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe></div><p class="tiny muted">Sanitized allowlist only. The Academy page, its storage and its DOM are never exposed to learner content.</p></div>
-          <div class="panel atlas-panel-result" id="atlasFeedbackPanel" data-outcome="${esc(bandOutcome)}"><div class="sectionhead"><h2>Check results</h2><span class="tag">Deterministic · individual checks</span></div>${noteHtml}<div id="atlasFeedback" class="ws-result-band" tabindex="-1" aria-live="polite">${feedbackHtml(item, id)}</div><div class="actions">${nextButton}</div></div>
+          <div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Your page</h2></div><p class="tiny muted" id="atlasPreviewStatus">What a visitor sees. Press Update preview after a change.</p><div class="actions" id="atlasPreviewWidths" role="group" aria-label="Preview viewport width">${btn(`Mobile ${ATLAS_STATIC_VIEWPORTS.mobile}px`, "atlas-preview-width-mobile", previewMode === "mobile")}${btn(`Desktop ${ATLAS_STATIC_VIEWPORTS.desktop}px`, "atlas-preview-width-desktop", previewMode === "desktop")}${btn("Fit panel", "atlas-preview-width-full", previewMode === "full")}</div><p class="tiny muted" id="atlasPreviewWidthStatus">Page width: ${previewStatus}. Checks look at ${ATLAS_STATIC_VIEWPORTS.mobile}px and ${ATLAS_STATIC_VIEWPORTS.desktop}px; this is not a full responsive rendering audit: an intermediate width can still look wrong.</p><div class="atlas-preview-shell"><iframe id="atlasPreview" class="${previewClass}" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe></div></div>
+          <div class="panel atlas-panel-result" id="atlasFeedbackPanel" data-outcome="${esc(bandOutcome)}"><div class="sectionhead"><h2>Check results</h2></div>${noteHtml}<div id="atlasFeedback" class="ws-result-band" tabindex="-1" aria-live="polite">${feedbackHtml(item, id)}</div><div class="actions">${nextButton}</div></div>
          </div>
         </div>
        </div>
+       <p class="exp-banner">Saved on this device only: included in the complete global version 2 backup, not in the version 1 compatibility export. A check is a personal record, never a certificate.</p>
       </div>`
     );
   }
@@ -1605,7 +1608,7 @@ export function createAtlasUI(ctx) {
     if (!id || !item) return;
     if (action === "atlas-preview") {
       flushPendingEdit("autosave");
-      ui.note = "Preview updated from the current editor text. The preview is sandboxed: no learner script or network request runs.";
+      ui.note = "Preview updated.";
       return go(`atlas:work:${id}`, "#atlasPreviewTitle");
     }
     if (action === "atlas-hint") {
@@ -1620,7 +1623,7 @@ export function createAtlasUI(ctx) {
         at: new Date().toISOString(),
       });
       trackStoreWrite(store.addHelp(event));
-      ui.note = `Hint ${shown + 1} opened. It is recorded as help for this activity: a later successful check will count as solved with guidance, not independent success.`;
+      ui.note = `Hint ${shown + 1} opened. A successful check now counts as “with guidance”.`;
       return go(`atlas:work:${id}`, "#atlasHints");
     }
     if (action === "atlas-check") {
@@ -1677,7 +1680,7 @@ export function createAtlasUI(ctx) {
       if (panel) panel.dataset.outcome = "stale";
     }
     const previewStatus = document.getElementById("atlasPreviewStatus");
-    if (previewStatus) previewStatus.textContent = "Preview may show the previous version. Click Update preview or Check my work to render the current text.";
+    if (previewStatus) previewStatus.textContent = "This page may be older than your code. Press Update preview.";
     if (store.readOnly() || store.error()) {
       const edit = pendingEdit;
       const promise = store.saveDraft(id, draft.html, draft.css, "autosave");

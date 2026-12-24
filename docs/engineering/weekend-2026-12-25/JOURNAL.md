@@ -46,3 +46,10 @@
 - Finance : texte non enregistré récupérable après un rechargement (D-021), cases et titres de tableaux corrigés sur téléphone.
 - « Run a quarter » joué en entier sur 390 px : les résultats du mois étaient hors écran et le focus sautait au bouton suivant. Ils sont maintenant en tête, comparés au mois précédent. Un mois refusé garde les budgets et la justification saisis. Simulateur et décisions enregistrées : inchangés.
 - Leçon : mes tests passaient alors qu'un style cassait les noms de lignes lettre par lettre ; la capture l'a montré. Contrôle ajouté au test.
+- Module 7 (parler à un serveur) : 4 activités et 1 projet, serveur simulé, Runner inchangé (D-022). Isolément : 5 solutions acceptées, 30 programmes faux refusés, 3 autres écritures correctes acceptées. 9 tests dans Chromium. Il ira dans la version après QA11.
+- PR 70, 71 et 72 fusionnées (`8944d1b`), CI verte sur les trois moteurs. QA11 figée : elle remplace QA10 pour lundi.
+- Touches de code sur écran tactile et indentation gardée dans ATLAS (D-023). Clavier simulé seulement ; téléphone réel à essayer.
+- Modules 0 et 1 : page d'exercice simplifiée ; leçon ajoutée aux 6 activités et au projet du Module 0, qui n'en avaient pas (D-024). 30 tests ATLAS historiques inchangés et verts dans Chromium.
+- PR 73 : contrôle « package » rouge attendu. La PR a été ouverte avant la fusion de QA11, donc le garde-fou a refusé un produit plus récent que la version figée.
+- Accueil ATLAS : textes techniques remplacés (sauvegarde, contrôles, feuille de route) et liste des codes de compétences retirée, déjà lisible dans le Passeport. Sur le site hébergé, l'ancien espace JavaScript devient « JavaScript workbench ».
+- Erreurs JavaScript expliquées en une phrase dans ATLAS, Modules 2 à 7 (D-025).
