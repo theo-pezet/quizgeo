@@ -163,6 +163,12 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Before deployment:** `deploy/test_qa_hosted_browser.py` runs the built bundle on three local TLS origins with the exact headers. It does not check Cloudflare itself.
 - **Rollback to QA7:** roll back Academy alone. QA7 ignores ATLAS data without deleting it, but cannot import a global v2 backup that contains ATLAS.
 
+## QA9 packaging candidate (not deployed)
+
+- **Product P9** `478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61`: QA8 + ATLAS Module 4 (forms and interactive apps). Same three Workers, same CSP and same limits.
+- **JavaScript Runner inventory:** four more files (`forms-runtime.mjs`, `forms-dom.mjs`, `forms-guest.mjs`, `shared/forms-protocol.mjs`). The QA8 product pin is refused.
+- **Rollback to QA8:** roll back Academy alone; the QA9 JavaScript Runner still serves QA8. Module 4 work stays on the device. QA8 ignores Module 4 work inside an imported backup: keep the backup file.
+
 ## Known anomalies
 
 - **CP-014** (open/monitored): the browser test `test_project_workspace` failed once in three full local runs of `academy/tests/browser/test_python.py` (Chromium, 2026-12-16), then passed alone and in two further full runs; CI passed. Cause not established (no assertion text kept). QA5 repeated targeted passes are in `QA5-RELEASE-GATE-REPORT.md`; ten consecutive executions and the full final matrix are in `FORGE-FINAL-GATE-01-REPORT.md`. If it happens again, keep the full pytest output.

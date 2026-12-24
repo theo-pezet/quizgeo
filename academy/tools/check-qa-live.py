@@ -100,7 +100,7 @@ def run_checks():
         except Exception:
             cfg = {}
         check("js-runner config.json: hostOrigin = Academy QA", st == 200 and cfg.get("hostOrigin") == HOST, f"{st} {body[:200]!r}")
-        for path in ("/runner.js", "/worker.js", "/guest-bootstrap.mjs", "/virtual-dom.mjs", "/shared/protocol.mjs", "/shared/js-subset.mjs", "/vendor/quickjs/quickjs-core.mjs"):
+        for path in ("/runner.js", "/worker.js", "/guest-bootstrap.mjs", "/virtual-dom.mjs", "/shared/protocol.mjs", "/shared/js-subset.mjs", "/forms-runtime.mjs", "/forms-dom.mjs", "/forms-guest.mjs", "/shared/forms-protocol.mjs", "/vendor/quickjs/quickjs-core.mjs"):
             st, h, _ = get(JS_RUNNER + path, "HEAD")
             check(f"js-runner {path}: JavaScript MIME", st == 200 and "javascript" in h.get("content-type", ""), f"{st} {h.get('content-type')}")
         st, h, _ = get(JS_RUNNER + "/vendor/quickjs/emscripten-module.wasm", "HEAD")
