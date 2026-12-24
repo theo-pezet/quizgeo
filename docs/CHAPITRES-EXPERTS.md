@@ -60,7 +60,7 @@ Essayer ensuite un cas entier et une question dans l'app, au format téléphone 
 
 ## Dans le cloud
 
-- Commencer par `bash tools/authoring/setup.sh`. `csslib.py` affiche « ABSENT » si un navigateur manque. Dans ce cas, essayer une autre installation permise par l'environnement. À défaut, le dire au propriétaire : les réponses ne sont alors pas vérifiées dans ce navigateur.
+- Commencer par `bash tools/authoring/setup.sh`. Testé dans le cloud le 24 décembre 2026 : Chrome et Firefox (pris sur conda-forge) mesurent les deux exemples sans écart. `csslib.py` affiche « ABSENT » si un navigateur manque. Dans ce cas, essayer une autre installation permise par l'environnement. À défaut, le dire au propriétaire : les réponses ne sont alors pas vérifiées dans ce navigateur.
 - Le propriétaire est sur son téléphone : messages courts, une question à la fois, commit et push après chaque étape terminée.
 
 ## Publier, après « Publie »

@@ -44,3 +44,4 @@ example
 
 # tests
 coverage/
+__pycache__/

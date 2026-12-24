@@ -31,10 +31,10 @@ def stop(pr):
     if os.name=='nt': subprocess.run(['taskkill','/F','/T','/PID',str(pr.pid)],capture_output=True)
     else: os.killpg(pr.pid,9);pr.wait()
 def browser(*names):
-    # Windows, puis le PATH, puis les navigateurs installés par Playwright (voir setup.sh)
+    # Windows, puis le PATH, puis Firefox de conda-forge, puis Playwright (voir setup.sh)
     home=os.path.expanduser('~/.cache/ms-playwright/')
     for n in names:
-        for p in [n,shutil.which(n)]+sorted(glob.glob(home+n),reverse=True):
+        for p in [n,shutil.which(n),os.path.expanduser('~/.cache/firefox-conda/bin/')+n]+sorted(glob.glob(home+n),reverse=True):
             if p and os.path.isfile(p): return p
 def measure():
     got=[];ev=threading.Event()
