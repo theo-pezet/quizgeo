@@ -1068,8 +1068,8 @@ export function createAtlasUI(ctx) {
       (module) =>
         `<div class="section" data-atlas-module="${esc(module.id)}"><div class="sectionhead"><h2>${esc(module.title)}</h2><span class="tag">${module.activityIds.length} activities, 1 project</span></div><p class="muted">${esc(module.summary)}</p><div class="rows">${rowsFor(module)}</div></div>`,
     ).join("");
-    // Modules 4 and 5 practise two areas that the frozen roadmap data still calls planned.
-    const open = (area) => area.status === "prototype" || ["interactive-web-apps", "forms-validation"].includes(area.id);
+    // Modules 4 to 6 practise areas that the frozen roadmap data still calls planned.
+    const open = (area) => area.status === "prototype" || ["interactive-web-apps", "forms-validation", "performance-security-quality"].includes(area.id);
     const roadmap = ATLAS_ROADMAP.map((area) => `<li>${esc(area.title)} <span class="tag">${open(area) ? "Available" : area.status === "ongoing" ? "One per module" : "Planned"}</span></li>`).join("");
     const skills = Object.entries(ATLAS_SKILLS).map(([id, label]) => `<li><code>${esc(id)}</code> — ${esc(label)}</li>`).join("");
     const sessionCount = new Set(store.doc.attempts.filter((a) => a.passed).map((a) => a.activityId)).size;
@@ -1711,6 +1711,10 @@ export function createAtlasUI(ctx) {
     if (!el || el.id !== "atlasImport") return;
     const file = el.files?.[0];
     if (!file) return;
+    // The answer about the previous file must not stand next to this one.
+    ui.importPreview = null;
+    ui.importError = "";
+    document.getElementById("atlasImportPreview")?.replaceChildren();
     let text;
     try {
       text = await file.text();

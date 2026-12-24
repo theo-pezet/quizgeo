@@ -12,6 +12,7 @@
 import { FORMS_LIMITS, sanitizeFormValue } from "./forms-protocol.mjs";
 import { button, checkbox, choice, click, enter, field, line, page, pick, status, type } from "./forms-page.mjs";
 import { LIST_ITEMS, LIST_POLICY, LIST_SKILLS } from "./lists-curriculum.mjs";
+import { QUALITY_ITEMS, QUALITY_POLICY, QUALITY_SKILLS } from "./quality-curriculum.mjs";
 
 export const FORMS_CURRICULUM_CONTRACT = "atlas-forms-curriculum@1";
 export const FORMS_POLICY = "atlas-forms-durable@1";
@@ -506,8 +507,8 @@ const checkout = {
 export const FORMS_ITEMS = Object.freeze([reading, validating, errors, state, submission, debugging, checkout].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1 })));
 export const FORMS_ITEM_IDS = Object.freeze(FORMS_ITEMS.map((item) => item.id));
 
-// Module 5 shares the engine below, the workspace and the storage.
-export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS]);
+// Modules 5 and 6 share the engine below, the workspace and the storage.
+export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS]);
 export const FORMS_COURSE = Object.freeze({
   module: 4, title: "Forms and interactive apps", items: FORMS_ITEMS, skills: FORMS_SKILLS, policy: FORMS_POLICY,
   summary: "Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor & Pine shop.",
@@ -516,7 +517,11 @@ export const LIST_COURSE = Object.freeze({
   module: 5, title: "Lists and data", items: LIST_ITEMS, skills: LIST_SKILLS, policy: LIST_POLICY,
   summary: "Build the page from data: draw lists, search, sort, and give every line its own buttons. Ends with a complete shop and its cart.",
 });
-export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE]);
+export const QUALITY_COURSE = Object.freeze({
+  module: 6, title: "Quality, security and speed", items: QUALITY_ITEMS, skills: QUALITY_SKILLS, policy: QUALITY_POLICY,
+  summary: "Test code, refuse bad data, block dangerous links, protect customers and avoid slow work. Ends with a safe import desk.",
+});
+export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE]);
 export const courseOf = (item) => FORMS_COURSES.find((course) => course.items.includes(item));
 
 export const getFormsItem = (id, version = null) => FORMS_ALL_ITEMS.find((item) => item.id === id && (version === null || item.version === version)) ?? null;
@@ -583,13 +588,13 @@ function openPage(document) {
 }
 
 // model = null gives the page of a program that does nothing.
-function trace(document, actions, model) {
+function trace(document, actions, model, given) {
   const nodes = [...walk(document.nodes)];
   const byId = (id) => nodes.find((n) => n.attrs?.id === id);
   const submitButton = nodes.find((n) => n.tag === "button" && n.attrs.type === "submit")?.attrs.id;
   const w = openPage(document);
   const snapshot = (submitted) => ({ submitted, page: { ...w } });
-  if (model?.load) model.load(w);
+  if (model?.load) model.load(w, given);
   const steps = [snapshot(null)];
   for (const action of actions) {
     const { target } = action;
@@ -623,6 +628,9 @@ const withData = (document, data) => ({
   nodes: document.nodes.map((node) => (node.tag === "script" ? { ...node, children: [{ type: "text", text: JSON.stringify(data) }] } : node)),
 });
 
+// Module 6: the code really run is the learner's, then the shop's.
+export const withHarness = (code, append) => (append ? `${code}\n${append}` : code);
+
 // A plan is everything one test run needs. `expected[step][i]` belongs to
 // `see[i]`; undefined means "not checked at this step".
 export function buildFormsPlan(item, seed) {
@@ -637,9 +645,10 @@ export function buildFormsPlan(item, seed) {
       check: scenario.check, label: scenario.label, generated: Boolean(scenario.generated),
       actions: scenario.actions, see: scenario.see,
       observeIds: [...new Set(scenario.see.map((key) => key.split(".")[0]))],
-      expected: trace(document, scenario.actions, item.model).map(row),
+      expected: trace(document, scenario.actions, item.model, scenario.given).map(row),
       untouched: trace(document, scenario.actions, null).map(row),
       ...(own ? { document: own } : {}),
+      ...(item.harness ? { append: item.harness(scenario.given) } : {}),
     };
   });
 }

@@ -30,3 +30,6 @@
 - Accueil ATLAS : carte « Your next step » et sommaire des six modules avec la progression. La page faisait 12 000 px sur téléphone, sans indication de la suite.
 - Textes faux ou périmés corrigés : « JavaScript never credits the passport », feuille de route qui annonçait les formulaires comme prévus.
 - PR 61, WebKit : aucun élément ne dépasse mais la page mesure 535 px. Hypothèse : contenu interne de la liste déroulante des exemples. Correction envoyée, à confirmer par la CI.
+- Module 6 (qualité, sécurité, vitesse) : 5 activités et 1 projet. Tests isolés : 6 solutions acceptées, 34 programmes faux refusés ; 11 tests dans Chromium.
+- Défaut trouvé par WebKit : à l'import d'une sauvegarde, l'erreur du fichier précédent restait affichée pendant la lecture du suivant. Corrigé dans l'application ; le test publié n'a pas changé.
+- PR 61, WebKit : la première correction du débordement était fausse. Le test cherche maintenant l'élément en cause en les masquant un par un.

@@ -75,3 +75,9 @@
 - **Décision :** contrat `atlas-js-forms@2`, choisi par le document. Les pages des modules précédents gardent leur comportement. Menaces et limites : `academy/atlas/LISTS.md`.
 - **Alternative rejetée :** des éléments déjà présents et cachés dans la page, sans toucher au Runner. Plus simple, mais l'apprenant n'aurait pas appris la bonne méthode.
 - **À auditer lundi :** le bloc `<script type="application/json">` dans les pages d'exercice, et l'oubli des anciens éléments en session longue.
+
+## D-015 — Module 6 : du code de la boutique ajouté après celui de l'apprenant
+- **Pourquoi :** écrire un test, refuser une donnée ou éviter un travail lent suppose du code fourni autour de celui de l'apprenant.
+- **Décision :** Academy ajoute ce code à la suite, l'affiche sur la page et ne l'enregistre pas. Le Runner et le contrat ne changent pas.
+- **Alternative rejetée :** de nouvelles fonctions dans le Runner. Plus de surface à protéger pour le même résultat.
+- **Limite :** les deux codes partagent le même programme ; un apprenant peut fausser le compteur. Le passeport n'est pas un certificat. Détails : `academy/atlas/QUALITY.md`.
