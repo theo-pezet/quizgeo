@@ -910,7 +910,7 @@
   {
    "kind": "case",
    "title": "All 60 shops on December 1st",
-   "scenario": "Fresco (60 shops) is testing a new way of welcoming customers in 4 shops for 8 weeks.\n\n- Sales of the pilot shops: +9%\n- Sales of the other shops: +2%\n- Choice of the pilot shops: the four managers who volunteered\n- Help during the pilot: a coach present 3 days a week in each shop\n\nThe sales director: \"It works, let us launch it in all 60 on the 1st of December.\"",
+   "scenario": "Fresco (60 shops) is testing a new way of welcoming customers in 4 shops for 8 weeks. December is by far the busiest month of the year.\n\n- Sales of the pilot shops: +9%\n- Sales of the other shops: +2%\n- Choice of the pilot shops: the four managers who volunteered\n- Help during the pilot: a coach present 3 days a week in each shop\n\nThe sales director: \"It works, let us launch it in all 60 on the 1st of December.\"",
    "steps": [
     {
      "prompt": "What does the pilot show?",
@@ -946,7 +946,7 @@
    "explain": "A pilot answers the question of its own conditions. Change the conditions and the answer has to be sought again.",
    "variants": [
     {
-     "scenario": "Fresco (60 shops) is testing a new way of welcoming customers in 12 shops for 8 weeks.\n\n- Sales of the pilot shops: +5%\n- Sales of the other shops: +2%\n- Choice of the pilot shops: drawn at random, including three difficult shops\n- Help during the pilot: two hours of training and a phone number, as planned for all\n\nThe sales director: \"It works, let us launch it in all 60 on the 1st of December.\"",
+     "scenario": "Fresco (60 shops) is testing a new way of welcoming customers in 12 shops for 8 weeks. December is by far the busiest month of the year.\n\n- Sales of the pilot shops: +5%\n- Sales of the other shops: +2%\n- Choice of the pilot shops: drawn at random, including three difficult shops\n- Help during the pilot: two hours of training and a phone number, as planned for all\n\nThe sales director: \"It works, let us launch it in all 60 on the 1st of December.\"",
      "steps": [
       {
        "prompt": "What does the pilot show?",
@@ -999,14 +999,14 @@
      "feedback": "24 users × (4 − 1) = 72. The presentation of the supplier announced 40 × 5 = 200."
     },
     {
-     "prompt": "Is it profitable over a year?",
+     "prompt": "What is the potential value over a year?",
      "choices": [
-      "Yes: about €77,000 after the license",
-      "Yes: about €315,000 after the license",
-      "No: about €36,000 lost in licenses",
-      "Yes: about €113,000 after the license"
+      "Up to €77,000, if the freed time is used",
+      "€315,000 of profit, license deducted",
+      "Nothing: €36,000 are lost in licenses",
+      "€113,000 of profit, license deducted"
      ],
-     "feedback": "72 × 35 × 45 = 113,400, − 36,000 = €77,400. Provided that the time saved is used: for what, precisely?"
+     "feedback": "72 × 35 × 45 = 113,400, − 36,000 = €77,400. This is a value of time, not money received. It becomes profit only if these hours produce more, or avoid an expense: which one, precisely?"
     },
     {
      "prompt": "16 people do not use it. What do you do first?",
@@ -1019,7 +1019,7 @@
      "feedback": "Legal texts, or interviews? For some, the tool may bring nothing. Aim for the right use, not 40 out of 40."
     }
    ],
-   "explain": "The real gain = users × net time saved. The three figures of the brochure were all higher.",
+   "explain": "Time saved = users × net hours. It turns into money only if someone decides what to do with it.",
    "variants": [
     {
      "scenario": "You are extending an AI writing assistant to your 40 writers. The supplier promises 5 hours saved per person and per week.\n\nAfter 10 weeks:\n- Regular users: 36 out of 40\n- Time saved, measured: 4 hours per user and per week\n- Rereading and corrections added: 4.5 hours per user and per week\n\nHour of work: €35. License: €3,000 a month for the 40 people. Count 45 weeks a year.",
@@ -1214,7 +1214,7 @@
   {
    "kind": "case",
    "title": "One more small thing",
-   "scenario": "In the 80 shops of Sorel, the following arrive this quarter:\n\n- January: new till software (4 hours a week for 8 weeks)\n- February: new loyalty card (3 hours a week for 6 weeks)\n- March: annual stocktaking (5 hours a week for 4 weeks)\n\nYou want to add your project in March: a new customer survey at the till, 1 hour a week per shop.\n\nA shop manager: \"We will do your survey, as usual. When we can.\"",
+   "scenario": "In the 80 shops of Sorel, the following start this quarter:\n\n- On January 2: new till software (4 hours a week for 8 weeks)\n- On February 1: new loyalty card (3 hours a week for 6 weeks)\n- On March 1: annual stocktaking (5 hours a week for 4 weeks)\n\nYou want to add your project on March 1: a new customer survey at the till, 1 hour a week per shop.\n\nA shop manager: \"We will do your survey, as usual. When we can.\"",
    "steps": [
     {
      "prompt": "How many hours a week do the shops already have in early March?",
@@ -1250,7 +1250,7 @@
    "explain": "Your project is small for you. For the shop, it is the fourth of the quarter.",
    "variants": [
     {
-     "scenario": "In the 80 shops of Sorel, the following arrive this quarter:\n\n- January: nothing\n- February: nothing\n- March: nothing, the stocktaking is in June\n\nYou want to add your project in March: a new customer survey at the till, 1 hour a week per shop.\n\nA shop manager: \"Another survey? What became of the last one?\"",
+     "scenario": "In the 80 shops of Sorel, the following start this quarter:\n\n- On January 2: nothing\n- On February 1: nothing\n- On March 1: nothing, the stocktaking is in June\n\nYou want to add your project on March 1: a new customer survey at the till, 1 hour a week per shop.\n\nA shop manager: \"Another survey? What became of the last one?\"",
      "steps": [
       {
        "prompt": "What is the obstacle here?",

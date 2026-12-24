@@ -1062,7 +1062,7 @@
   {
    "kind": "case",
    "title": "Did the radio work?",
-   "scenario": "Test of a radio campaign: 8 regions with, 8 similar regions without, for 6 weeks.\n\n- Before: both groups sell the same\n- During: regions with radio +9%, without radio +2%\n- Smallest effect that this test can see: 3 points\n- Cost of the campaign in the 8 regions: €60,000\n- 1 point of sales in these regions = €12,000 of margin",
+   "scenario": "Test of a radio campaign: 8 regions with, 8 similar regions without, for 6 weeks.\n\n- Over the past year: sales of both groups rose and fell together, week after week\n- During: regions with radio +9%, without radio +2%\n- Smallest effect that this test can see: 3 points\n- Cost of the campaign in the 8 regions: €60,000\n- 1 point of sales in these regions = €12,000 of margin",
    "steps": [
     {
      "prompt": "What is the effect of the radio?",
@@ -1087,18 +1087,18 @@
     {
      "prompt": "The director wants to go national, with twice the pressure. What do you say?",
      "choices": [
-      "National yes, but at the pressure that was tested",
+      "Extend in stages, at the pressure that was tested",
       "Yes to both: a success always has to be doubled quickly",
       "No to both: a test only counts for its 8 regions",
-      "Twice the pressure, but in the same 8 regions"
+      "The whole country at once, but at the same pressure"
      ],
-     "feedback": "The test says nothing about double pressure, which often brings less than double. Extend what is known, and test the rest separately. Prices of radio elsewhere may differ too."
+     "feedback": "Eight regions are not the country: customers, shops, competitors and radio prices may differ. Go first to regions that resemble them, keeping some without radio to check that the effect is still there. Double pressure is another question, to be tested separately."
     }
    ],
-   "explain": "A test answers one question, at one pressure, in given regions. That is already a lot.",
+   "explain": "A test answers one question, at one pressure, in given regions. Extending it is a new hypothesis, to be checked on the way.",
    "variants": [
     {
-     "scenario": "Test of a radio campaign: 8 regions with, 8 similar regions without, for 6 weeks.\n\n- Before: both groups sell the same\n- During: regions with radio +4%, without radio +2%\n- Smallest effect that this test can see: 3 points\n- Cost of the campaign in the 8 regions: €20,000\n- 1 point of sales in these regions = €30,000 of margin",
+     "scenario": "Test of a radio campaign: 8 regions with, 8 similar regions without, for 6 weeks.\n\n- Over the past year: sales of both groups rose and fell together, week after week\n- During: regions with radio +4%, without radio +2%\n- Smallest effect that this test can see: 3 points\n- Cost of the campaign in the 8 regions: €20,000\n- 1 point of sales in these regions = €30,000 of margin",
      "steps": [
       {
        "prompt": "What is the effect of the radio?",
@@ -1239,12 +1239,12 @@
     {
      "prompt": "What do you do with the €250,000?",
      "choices": [
-      "Keep the film, and buy more weeks on air",
+      "Keep the film, and check if more weeks pay off",
       "Shoot the new film, before wear-out arrives",
       "Shoot the new film, to motivate the team",
       "Keep the film, and change the brand signs"
      ],
-     "feedback": "At this pressure, the known effect goes on. Prepare the next idea calmly, and follow the weekly effect: it will tell you when."
+     "feedback": "Nothing justifies a new film today. But a stable effect does not prove that €250,000 more of airtime would be profitable: compare the margin of these 5 points with the cost of each additional week, then follow the effect."
     }
    ],
    "explain": "You will be tired of your ad long before your customers. Let them decide.",
