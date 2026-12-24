@@ -230,3 +230,8 @@
 
 **Constat.** Dans les Modules 4 à 8, la leçon n'était ouverte que pour l'activité 1. Les autres demandaient une notion nouvelle sans la montrer. Et une seule erreur pouvait être décrite quatre fois, mot pour mot, sous quatre contrôles.
 **Décision.** La leçon est ouverte tant que l'activité n'est pas commencée, puis repliée. Un projet s'ouvre toujours sur la consigne. Un contrôle qui échoue pour la même raison renvoie au premier. Aucun exercice ni correcteur modifié.
+
+## D-040 — En Python, la documentation accompagne la consigne
+
+**Constat.** Un exercice demandait par exemple « whole-number division, remainder », et l'explication était repliée plus bas, après les indices. Un débutant qui n'a pas suivi l'application mobile ne la voyait pas.
+**Décision.** « Documentation (free to use) » passe juste après la consigne. Elle est ouverte tant que l'exercice n'est pas commencé, et fermée pendant une révision. Elle ne compte pas comme une aide, comme avant : les preuves ne changent pas.

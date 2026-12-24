@@ -71,3 +71,4 @@
 - Listes Finance lisibles sur téléphone (D-037).
 - PR 82 : 2 échecs Chromium, car deux tests publiés fixent `py0.ctr@1`. Version 2 retirée, tests non modifiés (D-036). Je n'avais pas lancé ce fichier de tests en local avant de pousser.
 - PR 83 fusionnée, CI verte (`38ecd4f`). Leçons ouvertes au départ et erreurs regroupées dans les Modules 4 à 8 (D-039).
+- Python : documentation à côté de la consigne (D-040).
