@@ -22344,11 +22344,13 @@
 "python-while-loop",
 "python-x-build-list-loop",
 "python-x-for-else",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-infinite-loop",
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-underscore-loop"
 ],
@@ -22519,6 +22521,7 @@
 "python-x-return-in-if"
 ],
 "python-round": [
+"python-x-batched-round-trips",
 "python-x-big-integers",
 "python-x-int-truncates",
 "python-x-number-py",
@@ -22557,9 +22560,11 @@
 "python-time-sleep": [
 "python-x-one-change",
 "python-x-one-time-iterator",
+"python-x-own-and-cumulative-time",
 "python-x-rate-limiting",
 "python-x-runtime-error",
-"python-x-scraping-responsable"
+"python-x-scraping-responsable",
+"python-x-wall-and-cpu-time"
 ],
 "python-title": [
 "python-capitalize",
@@ -22582,12 +22587,14 @@
 "python-for-loop",
 "python-x-build-list-loop",
 "python-x-for-else",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-infinite-loop",
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
 "python-x-remove-while-looping",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-underscore-loop"
 ],
@@ -22649,6 +22656,9 @@
 "python-x-order-conditions",
 "python-x-true-false",
 "python-x-unreachable-branch"
+],
+"python-x-amortized-cost": [
+"python-x-compiled-library-boundary"
 ],
 "python-x-api-rest": [
 "python-requests-get",
@@ -22736,9 +22746,18 @@
 "python-x-except-as",
 "python-x-except-order"
 ],
+"python-x-batched-round-trips": [
+"python-round"
+],
 "python-x-big-integers": [
 "python-round",
 "python-x-number-py"
+],
+"python-x-binary-mode": [
+"python-x-binary-search"
+],
+"python-x-binary-search": [
+"python-x-binary-mode"
 ],
 "python-x-boolean-mask": [
 "python-x-booleen",
@@ -22752,10 +22771,12 @@
 ],
 "python-x-boundary-tests": [
 "python-x-boundary-value",
+"python-x-compiled-library-boundary",
 "python-x-word-boundary"
 ],
 "python-x-boundary-value": [
 "python-x-boundary-tests",
+"python-x-compiled-library-boundary",
 "python-x-word-boundary"
 ],
 "python-x-branch-coverage": [
@@ -22778,14 +22799,19 @@
 "python-for-loop",
 "python-while-loop",
 "python-x-for-else",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-infinite-loop",
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-slug-py",
 "python-x-underscore-loop"
+],
+"python-x-cache-tradeoff": [
+"python-x-lru-cache"
 ],
 "python-x-call-py": [
 "python-x-call-stack",
@@ -22915,13 +22941,20 @@
 "python-x-compare-text",
 "python-x-compare-types",
 "python-x-python-support",
-"python-x-python-version"
+"python-x-python-version",
+"python-x-repeated-work"
 ],
 "python-x-comparison-py": [
 "python-x-chained-comparison",
 "python-x-not-equal",
 "python-x-op-precedence",
 "python-x-sql-null"
+],
+"python-x-compiled-library-boundary": [
+"python-x-amortized-cost",
+"python-x-boundary-tests",
+"python-x-boundary-value",
+"python-x-word-boundary"
 ],
 "python-x-composition-vs-heritage": [
 "python-x-heritage-et-super"
@@ -23286,11 +23319,13 @@
 "python-if-else",
 "python-while-loop",
 "python-x-build-list-loop",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-infinite-loop",
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-try-else",
 "python-x-underscore-loop"
@@ -23404,7 +23439,24 @@
 "python-x-composition-vs-heritage"
 ],
 "python-x-hidden-files": [
+"python-x-hidden-loop",
 "python-x-repr-hidden"
+],
+"python-x-hidden-loop": [
+"python-for-loop",
+"python-while-loop",
+"python-x-build-list-loop",
+"python-x-for-else",
+"python-x-hidden-files",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-repeated-work",
+"python-x-repr-hidden",
+"python-x-reset-in-loop",
+"python-x-underscore-loop"
 ],
 "python-x-home-folder": [
 "python-x-parent-folder"
@@ -23446,11 +23498,13 @@
 "python-while-loop",
 "python-x-build-list-loop",
 "python-x-for-else",
+"python-x-hidden-loop",
 "python-x-infinite-loop",
 "python-x-local-variable",
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-return-in-finally",
 "python-x-return-in-if",
@@ -23510,6 +23564,7 @@
 "python-x-index-vs-find",
 "python-x-last-index",
 "python-x-list-index",
+"python-x-lookup-index",
 "python-x-neg-index",
 "python-x-reset-index"
 ],
@@ -23520,6 +23575,7 @@
 "python-x-index-vs-find",
 "python-x-last-index",
 "python-x-list-index",
+"python-x-lookup-index",
 "python-x-neg-index",
 "python-x-reset-index"
 ],
@@ -23529,6 +23585,7 @@
 "python-x-index-vs-find",
 "python-x-last-index",
 "python-x-list-index",
+"python-x-lookup-index",
 "python-x-neg-index",
 "python-x-reset-index"
 ],
@@ -23539,6 +23596,7 @@
 "python-x-index-sql",
 "python-x-last-index",
 "python-x-list-index",
+"python-x-lookup-index",
 "python-x-neg-index",
 "python-x-reset-index"
 ],
@@ -23550,10 +23608,12 @@
 "python-while-loop",
 "python-x-build-list-loop",
 "python-x-for-else",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-underscore-loop"
 ],
@@ -23658,6 +23718,7 @@
 "python-x-index-sql",
 "python-x-index-vs-find",
 "python-x-list-index",
+"python-x-lookup-index",
 "python-x-neg-index",
 "python-x-reset-index",
 "python-x-valid-names"
@@ -23681,6 +23742,7 @@
 "python-x-index-sql",
 "python-x-index-vs-find",
 "python-x-last-index",
+"python-x-lookup-index",
 "python-x-neg-index",
 "python-x-reset-index"
 ],
@@ -23721,16 +23783,28 @@
 "python-x-transient-error",
 "python-x-useful-error-message"
 ],
+"python-x-lookup-index": [
+"python-x-index",
+"python-x-index-alignment",
+"python-x-index-sql",
+"python-x-index-vs-find",
+"python-x-last-index",
+"python-x-list-index",
+"python-x-neg-index",
+"python-x-reset-index"
+],
 "python-x-loop-body": [
 "python-for-loop",
 "python-while-loop",
 "python-x-build-list-loop",
 "python-x-for-else",
 "python-x-func-body",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-infinite-loop",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-underscore-loop"
 ],
@@ -23743,17 +23817,22 @@
 "python-x-build-list-loop",
 "python-x-flag-variable",
 "python-x-for-else",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-infinite-loop",
 "python-x-local-variable",
 "python-x-loop-body",
 "python-x-nested-loops",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-undefined-var",
 "python-x-underscore-loop",
 "python-x-update-variable",
 "python-x-variable",
 "python-x-variables-d-environnement-et-env"
+],
+"python-x-lru-cache": [
+"python-x-cache-tradeoff"
 ],
 "python-x-many-to-many": [
 "python-join-2",
@@ -23882,6 +23961,7 @@
 "python-x-index-vs-find",
 "python-x-last-index",
 "python-x-list-index",
+"python-x-lookup-index",
 "python-x-neg-floor-div",
 "python-x-pop-py",
 "python-x-reset-index"
@@ -23913,6 +23993,7 @@
 "python-while-loop",
 "python-x-build-list-loop",
 "python-x-for-else",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-infinite-loop",
 "python-x-loop-body",
@@ -23920,6 +24001,7 @@
 "python-x-nested-access",
 "python-x-nested-calls",
 "python-x-nested-if",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-underscore-loop"
 ],
@@ -23929,7 +24011,8 @@
 ],
 "python-x-no-regex": [
 "python-x-quand-creer-une-classe",
-"python-x-regex-flags"
+"python-x-regex-flags",
+"python-x-when-to-stop"
 ],
 "python-x-nommage": [
 "python-x-private-convention"
@@ -24015,9 +24098,11 @@
 "python-x-off-by-one",
 "python-x-one-job",
 "python-x-one-time-iterator",
+"python-x-own-and-cumulative-time",
 "python-x-run-one-test",
 "python-x-runtime-error",
-"python-x-str-immutable"
+"python-x-str-immutable",
+"python-x-wall-and-cpu-time"
 ],
 "python-x-one-job": [
 "python-x-idempotent-job",
@@ -24032,8 +24117,10 @@
 "python-x-off-by-one",
 "python-x-one-change",
 "python-x-one-job",
+"python-x-own-and-cumulative-time",
 "python-x-run-one-test",
-"python-x-runtime-error"
+"python-x-runtime-error",
+"python-x-wall-and-cpu-time"
 ],
 "python-x-op-precedence": [
 "python-x-comparison-py"
@@ -24048,6 +24135,13 @@
 "python-x-except-order",
 "python-x-negate-condition",
 "python-x-select-where-order-limit"
+],
+"python-x-own-and-cumulative-time": [
+"python-time-sleep",
+"python-x-one-change",
+"python-x-one-time-iterator",
+"python-x-runtime-error",
+"python-x-wall-and-cpu-time"
 ],
 "python-x-package": [
 "python-x-import-vs-package",
@@ -24287,7 +24381,8 @@
 "python-x-class-attribute",
 "python-x-classe-et-instance",
 "python-x-copy-on-write",
-"python-x-no-regex"
+"python-x-no-regex",
+"python-x-when-to-stop"
 ],
 "python-x-query-param": [
 "python-x-df-query",
@@ -24323,7 +24418,8 @@
 "python-x-range-start-stop": [
 "python-range",
 "python-x-range-step",
-"python-x-range-stop"
+"python-x-range-stop",
+"python-x-when-to-stop"
 ],
 "python-x-range-step": [
 "python-range",
@@ -24388,6 +24484,21 @@
 "python-while-loop",
 "python-x-loop-text"
 ],
+"python-x-repeated-work": [
+"python-for-loop",
+"python-while-loop",
+"python-x-build-list-loop",
+"python-x-compare-working",
+"python-x-for-else",
+"python-x-hidden-loop",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-reset-in-loop",
+"python-x-underscore-loop"
+],
 "python-x-replace-item": [
 "python-x-dict-items"
 ],
@@ -24395,6 +24506,7 @@
 "python-x-classes-quantificateurs",
 "python-x-escape-char",
 "python-x-hidden-files",
+"python-x-hidden-loop",
 "python-x-str-et-repr"
 ],
 "python-x-reproduce-bug": [
@@ -24460,12 +24572,14 @@
 "python-x-counter-class",
 "python-x-counter-py",
 "python-x-for-else",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-infinite-loop",
 "python-x-local-variable",
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-repeated-work",
 "python-x-reset-index",
 "python-x-return-in-finally",
 "python-x-return-in-if",
@@ -24478,6 +24592,7 @@
 "python-x-index-vs-find",
 "python-x-last-index",
 "python-x-list-index",
+"python-x-lookup-index",
 "python-x-matrix-py",
 "python-x-neg-index",
 "python-x-reset-in-loop"
@@ -24549,11 +24664,13 @@
 "python-x-off-by-one",
 "python-x-one-change",
 "python-x-one-time-iterator",
+"python-x-own-and-cumulative-time",
 "python-x-swallowed-error",
 "python-x-timeout-et-erreurs-http",
 "python-x-traceback",
 "python-x-transient-error",
-"python-x-useful-error-message"
+"python-x-useful-error-message",
+"python-x-wall-and-cpu-time"
 ],
 "python-x-scraping-responsable": [
 "python-time-sleep",
@@ -24599,6 +24716,7 @@
 "python-x-set-ops": [
 "python-x-set-comp",
 "python-x-set-ensemble",
+"python-x-structure-by-operation",
 "python-x-vectorized"
 ],
 "python-x-several-ifs": [
@@ -24756,6 +24874,10 @@
 "python-x-tstring",
 "python-x-unterminated-string"
 ],
+"python-x-structure-by-operation": [
+"python-x-set-ops",
+"python-x-vectorized"
+],
 "python-x-sum-booleans": [
 "python-x-boolean-mask",
 "python-x-booleen",
@@ -24823,8 +24945,12 @@
 "python-x-path-param",
 "python-x-query-param"
 ],
+"python-x-top-k-selection": [
+"python-x-top-to-bottom"
+],
 "python-x-top-to-bottom": [
-"python-x-read-bottom"
+"python-x-read-bottom",
+"python-x-top-k-selection"
 ],
 "python-x-traceback": [
 "python-x-ask-ai-error",
@@ -24918,12 +25044,14 @@
 "python-x-build-list-loop",
 "python-x-flag-variable",
 "python-x-for-else",
+"python-x-hidden-loop",
 "python-x-if-in-loop",
 "python-x-infinite-loop",
 "python-x-local-variable",
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-undefined-var",
 "python-x-update-variable",
@@ -25018,7 +25146,20 @@
 "python-x-wrong-env"
 ],
 "python-x-vectorized": [
-"python-x-set-ops"
+"python-x-set-ops",
+"python-x-structure-by-operation"
+],
+"python-x-wall-and-cpu-time": [
+"python-time-sleep",
+"python-x-one-change",
+"python-x-one-time-iterator",
+"python-x-own-and-cumulative-time",
+"python-x-runtime-error"
+],
+"python-x-when-to-stop": [
+"python-x-no-regex",
+"python-x-quand-creer-une-classe",
+"python-x-range-start-stop"
 ],
 "python-x-why-comments": [
 "python-x-explain-plan",
@@ -25039,7 +25180,8 @@
 ],
 "python-x-word-boundary": [
 "python-x-boundary-tests",
-"python-x-boundary-value"
+"python-x-boundary-value",
+"python-x-compiled-library-boundary"
 ],
 "python-x-wrong-arg-count": [
 "python-x-arg-order",

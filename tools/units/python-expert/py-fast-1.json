@@ -1,0 +1,1480 @@
+{
+ "unit": {
+  "id": "py-fast-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "Making programs fast",
+  "description": "Expert level: measuring, profiles, growth, Amdahl, data structures, batching, caches, peak memory and knowing when to stop"
+ },
+ "cards": [
+  {
+   "slug": "speed-target",
+   "level": "avance",
+   "term": "Speed target",
+   "definition": "Before optimizing, write how fast is fast enough, on which data, and which results must stay identical. Without a target, you cannot know when to stop. A faster program that gives wrong answers is not an improvement.",
+   "example": "Export of 200,000 rows in under 10 seconds, with the same totals and the same row order.",
+   "alts": [
+    "Deciding in advance the duration to reach and the behavior to preserve."
+   ]
+  },
+  {
+   "slug": "wall-and-cpu-time",
+   "level": "avance",
+   "term": "Elapsed time and CPU time",
+   "definition": "Elapsed time is what a clock on the wall shows, waiting included. CPU time counts only the work of the processor. A large gap means that the program waits: network, disk, lock or sleep. In Python: perf_counter() and process_time().",
+   "example": "Elapsed: 60 s. CPU: 3 s. A faster algorithm could save 3 seconds at most.",
+   "alts": [
+    "Comparing real duration with processor work to know whether a program computes or waits."
+   ]
+  },
+  {
+   "slug": "trustworthy-timing",
+   "level": "avance",
+   "term": "Trustworthy timing",
+   "definition": "Repeat the measurement, use realistic data, change one thing at a time, and separate the first run from the next ones, which benefit from caches already filled. If the gap is smaller than the usual variation, you have measured nothing.",
+   "example": "Version A: 1.02, 0.95, 1.08 s. Version B: 0.98, 1.05, 0.96 s. No proven winner.",
+   "alts": [
+    "Measuring a duration several times under real conditions so that chance is not mistaken for progress."
+   ]
+  },
+  {
+   "slug": "own-and-cumulative-time",
+   "level": "avance",
+   "term": "Own time and cumulative time",
+   "definition": "In a profile, own time is spent in the function itself. Cumulative time adds everything it calls. High cumulative and low own time: follow the calls downwards. High own time: the work is here, or it is called too often.",
+   "example": "main: own 0.1 s, cumulative 48 s. parse: own 40 s. Look at parse, not at main.",
+   "alts": [
+    "Reading a profiler table by separating the work of a function from the work of those it calls."
+   ]
+  },
+  {
+   "slug": "tail-latency",
+   "level": "avance",
+   "term": "Tail latency",
+   "definition": "The delays suffered by the unluckiest requests. p95 = 3 s means that 5% of requests take 3 seconds or more. The average hides them, and a user who makes many requests ends up meeting them.",
+   "example": "p50: 0.1 s. p95: 0.8 s. p99: 3 s. The average says 0.2 s and nobody lives it.",
+   "alts": [
+    "Watching the slowest few percent of responses instead of the mean."
+   ]
+  },
+  {
+   "slug": "growth-with-data",
+   "level": "avance",
+   "term": "Growth with data",
+   "definition": "What happens when the data are multiplied by 10? Time stays the same, is multiplied by 10, or by 100, according to the algorithm. Measure at three sizes to see the trend, without extending it blindly: memory may run out first.",
+   "example": "O(1): same time. O(n): × 10. O(n²): × 100. Sorting, O(n log n): a little more than × 10.",
+   "alts": [
+    "Predicting how duration changes when the volume to process becomes ten times larger."
+   ]
+  },
+  {
+   "slug": "hidden-loop",
+   "level": "avance",
+   "term": "Hidden loop",
+   "definition": "A short line can go through all the data: searching a list with in, copying a slice, count(), sorted(), pop(0). Harmless once, it becomes quadratic when it is placed inside another loop.",
+   "example": "if x not in seen: with a list, this line rereads the whole list on each turn.",
+   "alts": [
+    "An innocent expression that scans a whole collection each time it is executed."
+   ]
+  },
+  {
+   "slug": "amdahls-law",
+   "level": "avance",
+   "term": "Amdahl’s law",
+   "definition": "The part you do not speed up limits the total gain. New time = untouched part + improved part ÷ its speedup. If a part is 20% of the total, making it instantaneous gains 20%, never more.",
+   "example": "100 s, of which 20 made ten times faster: 80 + 2 = 82 s. Overall: only 1.22 times faster.",
+   "alts": [
+    "Calculating the best possible overall gain when only one portion of the work is accelerated."
+   ]
+  },
+  {
+   "slug": "amortized-cost",
+   "level": "avance",
+   "term": "Amortized cost",
+   "definition": "Some operations are cheap almost always and expensive now and then. Amortized constant means that any long series has a bounded cost per operation, in the worst case. It is not a bet on lucky data, and one single call can still be slow.",
+   "example": "append() sometimes moves the whole list to a larger space, rarely enough to stay cheap overall.",
+   "alts": [
+    "Spreading a rare expensive step over the long series of cheap ones that it makes possible."
+   ]
+  },
+  {
+   "slug": "harmless-complexity",
+   "level": "avance",
+   "term": "Harmless complexity",
+   "definition": "A quadratic algorithm on 20 elements is fine. Constants, fixed costs and the real distribution of data matter more at small sizes. What must be known is the maximum size, and what guarantees it.",
+   "example": "12 months × 12 months = 144 comparisons. Leave this loop alone.",
+   "alts": [
+    "Accepting a theoretically bad algorithm because the volume is small and will remain so."
+   ]
+  },
+  {
+   "slug": "structure-by-operation",
+   "level": "avance",
+   "term": "Structure chosen by operation",
+   "definition": "List the operations by frequency, then choose. Set or dict: find by key. List: access by position, add at the end. Deque: add and remove at both ends. Each one pays for its strength elsewhere, often in memory.",
+   "example": "A waiting line: list.pop(0) shifts everything, deque.popleft() does not.",
+   "alts": [
+    "Picking a container according to what the program does most often with it."
+   ]
+  },
+  {
+   "slug": "lookup-index",
+   "level": "avance",
+   "term": "Lookup index",
+   "definition": "A dict built once, then used to find each element by its key instead of rereading the list. Count its construction, its memory and its updates. Check the duplicates too: a plain dict keeps only the last one.",
+   "example": "by_id = {c[\"id\"]: c for c in customers}, then by_id.get(order[\"cid\"])",
+   "alts": [
+    "Preparing a key-to-element mapping once to replace repeated searches through a list."
+   ]
+  },
+  {
+   "slug": "top-k-selection",
+   "level": "avance",
+   "term": "Top-k selection",
+   "definition": "To keep the 10 largest of a million, no need to sort everything: a heap of 10 elements is enough, in one pass and little memory. For one element, use max(). If k is close to the total, sorted() becomes the better choice.",
+   "example": "heapq.nlargest(10, scores)",
+   "alts": [
+    "Retaining only the best few elements while reading, instead of ordering all of them."
+   ]
+  },
+  {
+   "slug": "binary-search",
+   "level": "avance",
+   "term": "Binary search",
+   "definition": "In a sorted list, each comparison removes half of what remains: about 20 steps for a million elements. But inserting in this list still shifts its elements. It is ideal when you search often and add rarely.",
+   "example": "bisect_left(prices, 20) gives the position of the first price of at least 20.",
+   "alts": [
+    "Locating a value in ordered data by halving the search area each time."
+   ]
+  },
+  {
+   "slug": "batched-round-trips",
+   "level": "avance",
+   "term": "Batched round trips",
+   "definition": "Each exchange with a database or an API costs a delay, even for one row. Group the rows. The size of a batch has limits: memory, maximum request, duration of a lock. And decide what happens when only part of it fails.",
+   "example": "10,000 rows, 5 ms per exchange. One by one: 50 s. In lots of 500: 20 exchanges, 0.1 s of waiting.",
+   "alts": [
+    "Sending many elements per network exchange to pay the travel time less often."
+   ]
+  },
+  {
+   "slug": "repeated-work",
+   "level": "avance",
+   "term": "Repeated work in a loop",
+   "definition": "A calculation whose result never changes during the loop can be done once, before it. Check first that it is really the same result and that it has no effect: an identifier, the current time or a random draw must stay inside.",
+   "example": "Compile a rule, read a setting or build a set before the loop, not on every turn.",
+   "alts": [
+    "Taking out of an iteration what gives the same value every time and does nothing else."
+   ]
+  },
+  {
+   "slug": "cache-tradeoff",
+   "level": "avance",
+   "term": "Is the cache worth it?",
+   "definition": "A cache helps if the same requests come back, if the calculation is expensive and if a slightly old answer is acceptable. Measure the hit rate, limit the size, and decide when an entry expires, before you add it.",
+   "example": "Hit rate of 2%: almost every call pays for the calculation and for the cache.",
+   "alts": [
+    "Weighing reuse of stored answers against stale values and the memory they occupy."
+   ]
+  },
+  {
+   "slug": "peak-memory",
+   "level": "avance",
+   "term": "Peak memory",
+   "definition": "The highest level reached during the run, not the size of the file or the level at the end. It is what makes a program crash. Intermediate copies count: sorting, converting or joining can double the need for a moment.",
+   "example": "File: 2 GB. In Python objects: 7 GB. During the sorted copy: more again.",
+   "alts": [
+    "The maximum quantity of RAM occupied at any moment, which decides whether a job survives."
+   ]
+  },
+  {
+   "slug": "compiled-library-boundary",
+   "level": "avance",
+   "term": "Cost of the compiled boundary",
+   "definition": "A compiled library such as NumPy is fast when it receives a large block and loops by itself. Calling it for each element pays the conversion and the call every time. Installation and memory copies are part of the price.",
+   "example": "One call on a million numbers: fast. A million calls on one number: slower than plain Python.",
+   "alts": [
+    "Giving native code whole blocks of data, because each crossing from Python has a price."
+   ]
+  },
+  {
+   "slug": "when-to-stop",
+   "level": "avance",
+   "term": "When to stop optimizing",
+   "definition": "Stop when the target is reached, or when the next gain costs more than it brings: harder code, more bugs, a new dependency. Keep the measurement and a test of the results, so that the gain does not disappear unnoticed.",
+   "example": "Target: 10 s. Obtained: 7 s. The next idea saves 0.3 s and adds 200 lines. Stop.",
+   "alts": [
+    "Ending the work once the goal is met and further speed no longer pays for added complexity."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "A simplified list that doubles its space when it is full. How many elements were moved in total to add 32 of them?",
+   "choices": [
+    "28",
+    "32",
+    "124",
+    "496"
+   ],
+   "explain": "4 + 8 + 16 = 28 moves for 32 additions: less than one per addition, although the last one cost 16. This is an amortized constant cost. The real CPython list grows by a smaller proportion, on the same principle.",
+   "code": {
+    "lang": "python",
+    "src": "size, copied = 4, 0\nfor n in range(1, 33):\n    if n > size:\n        copied += size\n        size *= 2\nprint(copied)"
+   },
+   "output": "28",
+   "variants": [
+    {
+     "prompt": "This simplified list gains only 4 places each time it is full. How many elements were moved in total to add 32 of them?",
+     "choices": [
+      "112",
+      "28",
+      "32",
+      "496"
+     ],
+     "explain": "4 + 8 + 12 + 16 + 20 + 24 + 28 = 112. With a fixed step, the total grows like the square of the size. Growing in proportion to the size is what makes append() cheap.",
+     "code": {
+      "lang": "python",
+      "src": "size, copied = 4, 0\nfor n in range(1, 33):\n    if n > size:\n        copied += size\n        size += 4\nprint(copied)"
+     },
+     "output": "112"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "This cache keeps 2 results. How many calls were answered by the cache?",
+   "choices": [
+    "0",
+    "3",
+    "2",
+    "4"
+   ],
+   "explain": "Each new value pushes out the one that would be needed next. A cache slightly too small for a repeated cycle can be totally useless: look at cache_info() rather than guessing.",
+   "code": {
+    "lang": "python",
+    "src": "from functools import lru_cache\n\n@lru_cache(maxsize=2)\ndef f(x):\n    return x * x\n\nfor x in [1, 2, 3, 1, 2, 3]:\n    f(x)\nprint(f.cache_info().hits)"
+   },
+   "output": "0",
+   "variants": [
+    {
+     "prompt": "This cache keeps 3 results. How many calls were answered by the cache?",
+     "choices": [
+      "3",
+      "0",
+      "6",
+      "2"
+     ],
+     "explain": "The first three calls fill it, the next three find their answer. With maxsize=2, the same series gives 0: one place more changes everything.",
+     "code": {
+      "lang": "python",
+      "src": "from functools import lru_cache\n\n@lru_cache(maxsize=3)\ndef f(x):\n    return x * x\n\nfor x in [1, 2, 3, 1, 2, 3]:\n    f(x)\nprint(f.cache_info().hits)"
+     },
+     "output": "3"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The function is cached, and its result is modified by the caller. What is displayed?",
+   "choices": [
+    "['new', 'vip']",
+    "['new']",
+    "['vip']",
+    "['new', 'new']"
+   ],
+   "explain": "The cache returns the same list object to everyone, so the change made by one caller reaches the others. Cache values that cannot be modified, such as a tuple.",
+   "code": {
+    "lang": "python",
+    "src": "from functools import lru_cache\n\n@lru_cache\ndef tags(user):\n    return [\"new\"]\n\ntags(\"ana\").append(\"vip\")\nprint(tags(\"ana\"))"
+   },
+   "output": "['new', 'vip']",
+   "variants": [
+    {
+     "prompt": "The rate changes between two calls. What is displayed?",
+     "choices": [
+      "20",
+      "30",
+      "60",
+      "10"
+     ],
+     "explain": "The cache knows the argument, 10, not the rate read inside. It gives back the old answer. Pass the rate as an argument, or empty the cache when it changes.",
+     "code": {
+      "lang": "python",
+      "src": "from functools import lru_cache\nrate = {\"usd\": 2}\n\n@lru_cache\ndef convert(euros):\n    return euros * rate[\"usd\"]\n\nconvert(10)\nrate[\"usd\"] = 3\nprint(convert(10))"
+     },
+     "output": "20"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You build an index to speed up a search. The key \"a\" appears twice. What is displayed?",
+   "choices": [
+    "3 2",
+    "1 2",
+    "1 3",
+    "3 3"
+   ],
+   "explain": "A dict keeps one value per key, and the last one wins. The loop that it replaces may have treated both rows: a faster version can lose data without any error.",
+   "code": {
+    "lang": "python",
+    "src": "rows = [(\"a\", 1), (\"b\", 2), (\"a\", 3)]\nindex = dict(rows)\nprint(index[\"a\"], len(index))"
+   },
+   "output": "3 2",
+   "variants": [
+    {
+     "prompt": "The key \"a\" appears twice, and this index groups the values. What is displayed?",
+     "choices": [
+      "[1, 3]",
+      "[3]",
+      "[1]",
+      "[1, 2, 3]"
+     ],
+     "explain": "One list per key: nothing is lost, and the search stays direct. It is the right form of index when keys are not unique.",
+     "code": {
+      "lang": "python",
+      "src": "rows = [(\"a\", 1), (\"b\", 2), (\"a\", 3)]\nindex = {}\nfor k, v in rows:\n    index.setdefault(k, []).append(v)\nprint(index[\"a\"])"
+     },
+     "output": "[1, 3]"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How many times is ok() called?",
+   "choices": [
+    "4",
+    "1",
+    "2",
+    "0"
+   ],
+   "explain": "The square brackets build the complete list before any() looks at it. The first value was enough to answer.",
+   "code": {
+    "lang": "python",
+    "src": "calls = 0\ndef ok(x):\n    global calls\n    calls += 1\n    return x > 2\n\nany([ok(x) for x in [3, 4, 5, 6]])\nprint(calls)"
+   },
+   "output": "4",
+   "variants": [
+    {
+     "prompt": "No square brackets this time. How many times is ok() called?",
+     "choices": [
+      "1",
+      "4",
+      "2",
+      "0"
+     ],
+     "explain": "The generator produces values on demand, and any() stops at the first true one. If no value is true, all of them are still examined: the worst case does not change.",
+     "code": {
+      "lang": "python",
+      "src": "calls = 0\ndef ok(x):\n    global calls\n    calls += 1\n    return x > 2\n\nany(ok(x) for x in [3, 4, 5, 6])\nprint(calls)"
+     },
+     "output": "1"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this program keep?",
+   "choices": [
+    "[7, 9]",
+    "[1, 3]",
+    "[3, 5]",
+    "[3, 7]"
+   ],
+   "explain": "heappop() removes the smallest, so the two largest survive. The heap never exceeds 3 elements, even if a billion numbers pass through.",
+   "code": {
+    "lang": "python",
+    "src": "import heapq\ntop = []\nfor s in [5, 1, 9, 7, 3]:\n    heapq.heappush(top, s)\n    if len(top) > 2:\n        heapq.heappop(top)\nprint(sorted(top))"
+   },
+   "output": "[7, 9]",
+   "variants": [
+    {
+     "prompt": "This heap keeps 3 elements. What does its first element show?",
+     "choices": [
+      "5",
+      "9",
+      "7",
+      "1"
+     ],
+     "explain": "It keeps 9, 7 and 5, with the smallest in front: here, the 3rd largest value seen. A new number only has to beat this one to enter.",
+     "code": {
+      "lang": "python",
+      "src": "import heapq\ntop = []\nfor s in [5, 1, 9, 7, 3]:\n    heapq.heappush(top, s)\n    if len(top) > 3:\n        heapq.heappop(top)\nprint(top[0])"
+     },
+     "output": "5"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The list is sorted. What is displayed?",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "20"
+   ],
+   "explain": "It returns a position, not a value: that of the first 20. If the value is missing, you get the place where it would go, so check what is there before using it.",
+   "code": {
+    "lang": "python",
+    "src": "from bisect import bisect_left\nprices = [10, 20, 20, 40]\nprint(bisect_left(prices, 20))"
+   },
+   "output": "1",
+   "variants": [
+    {
+     "prompt": "How many prices are equal to 20, without rereading the list?",
+     "choices": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "explain": "Left gives the start of the group, right gives its end. Two short searches count any interval, even in millions of sorted rows.",
+     "code": {
+      "lang": "python",
+      "src": "from bisect import *\nprices = [10, 20, 20, 40]\na = bisect_left(prices, 20)\nb = bisect_right(prices, 20)\nprint(b - a)"
+     },
+     "output": "2"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "With 10,000 different items, this code takes 1 second. How long with 100,000?",
+   "choices": [
+    "About 100 seconds",
+    "About 10 seconds",
+    "About 1 second",
+    "About 20 seconds"
+   ],
+   "explain": "The line with in rereads the list, which itself grows. Ten times more items, each searched in a list ten times longer: × 100. An order of magnitude, not a promise.",
+   "code": {
+    "lang": "python",
+    "src": "seen = []\nfor x in items:\n    if x not in seen:\n        seen.append(x)"
+   },
+   "variants": [
+    {
+     "prompt": "With 100,000 different items, this code takes 0.02 seconds. How long with 1,000,000?",
+     "choices": [
+      "About 0.2 seconds",
+      "About 2 seconds",
+      "About 0.02 seconds",
+      "About 20 seconds"
+     ],
+     "explain": "Searching in a set takes a constant time on average, so only the number of turns counts: × 10. The items must be hashable, and memory grows too.",
+     "code": {
+      "lang": "python",
+      "src": "seen = set()\nfor x in items:\n    if x not in seen:\n        seen.add(x)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What makes this loop slow?",
+   "choices": [
+    "The set is built again on every turn",
+    "Searching in a set reads all of it",
+    "A for loop cannot be used on a set",
+    "The set should be a sorted list here"
+   ],
+   "explain": "Building the set reads the whole list, which cancels the gain. Create it once before the loop. If block() modified banned, the two versions would no longer be equivalent.",
+   "code": {
+    "lang": "python",
+    "src": "for user in users:\n    if user in set(banned):\n        block(user)"
+   },
+   "variants": [
+    {
+     "prompt": "banned always contains 3 names. users has 200. The job runs once a day. What do you do?",
+     "choices": [
+      "Nothing: 600 comparisons are negligible",
+      "Replace banned with a set, by principle",
+      "Sort banned and use a binary search",
+      "Spread the users over several threads"
+     ],
+     "explain": "At most 200 × 3 comparisons, a matter of microseconds. A set would be fine if it made the code clearer, but not for speed.",
+     "code": {
+      "lang": "python",
+      "src": "for user in users:\n    if user in banned:\n        block(user)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which line can be moved before the loop?",
+   "choices": [
+    "The rate, if one rate suits the whole run",
+    "The number, since it is a simple call",
+    "Both calls, since neither one uses o",
+    "No line, since each turn needs them all"
+   ],
+   "explain": "The rate has the same argument every time. The number must be different for each order: moved outside, all orders would share it. And if the rate had to follow the minute, it would stay inside too.",
+   "code": {
+    "lang": "python",
+    "src": "for o in orders:\n    rate = get_rate(\"EUR\")\n    o.number = next_number()\n    total += o.amount * rate"
+   },
+   "variants": [
+    {
+     "prompt": "There are 5 currencies and 10,000 orders. How do you avoid 10,000 calls?",
+     "choices": [
+      "Keep each currency’s rate in a dict",
+      "Move get_rate() before the for loop",
+      "Sort the orders by their amount first",
+      "Read o.currency twice on each turn"
+     ],
+     "explain": "The call depends on o, so it cannot simply go out of the loop. But it has only 5 different answers: 5 calls are enough, if the rate may stay fixed during the run.",
+     "code": {
+      "lang": "python",
+      "src": "for o in orders:\n    rate = get_rate(o.currency)\n    total += o.amount * rate"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You only need the total. What takes the least memory?",
+   "choices": [
+    "Line b: it keeps one result at a time",
+    "Line a: a list is more compact in RAM",
+    "The same: the total is identical anyway",
+    "Line a: the list is freed after the sum"
+   ],
+   "explain": "Line a stores all the results before adding them. It is freed afterwards, but the peak has already been reached. On few rows, a can be slightly faster.",
+   "code": {
+    "lang": "python",
+    "src": "a = sum([f(x) for x in rows])\nb = sum(f(x) for x in rows)"
+   },
+   "variants": [
+    {
+     "prompt": "You need the total and the maximum. What is wrong with this version?",
+     "choices": [
+      "max() finds nothing left to read",
+      "sum() keeps every value in memory",
+      "f() is executed twice for each row",
+      "max() is applied before the sum ends"
+     ],
+     "explain": "A generator is read only once: max() raises a ValueError. Compute both in the same loop, or keep a list if it fits in memory. Saving memory changed the behavior.",
+     "code": {
+      "lang": "python",
+      "src": "values = (f(x) for x in rows)\ntotal = sum(values)\nbest = max(values)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The text is built from 200,000 lines. Why do we prefer the second form?",
+   "choices": [
+    "Each + can copy all the text already built",
+    "The + sign works only on very short texts",
+    "join() uses several processor cores here",
+    "The first form adds spaces between lines"
+   ],
+   "explain": "Strings cannot be modified, so the repeated copies can become quadratic. CPython sometimes avoids the copy: this is a detail of that interpreter, not a guarantee of the language.",
+   "code": {
+    "lang": "python",
+    "src": "for line in lines:\n    text = text + line\n\ntext = \"\".join(lines)"
+   },
+   "variants": [
+    {
+     "prompt": "Two versions of a waiting line of 500,000 tasks. Why is the second one faster?",
+     "choices": [
+      "The list shifts all the remaining tasks",
+      "The deque sorts its tasks in advance",
+      "The list checks for duplicated tasks",
+      "The deque removes several at a time"
+     ],
+     "explain": "After pop(0), each remaining element moves back by one place. A deque is made for both ends. In exchange, reaching the middle of a deque is slow.",
+     "code": {
+      "lang": "python",
+      "src": "task = tasks.pop(0)      # a list\n\ntask = tasks.popleft()   # a deque"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Times in seconds. Which function do you examine first?",
+   "choices": [
+    "parse: 40 s of its own work",
+    "main: it has the largest total",
+    "build: it calls all of the others",
+    "save: it is a single long call"
+   ],
+   "explain": "main and build are long only because of what they call. parse concentrates 83% of the time. After parse, there are at most 8 seconds to gain elsewhere.",
+   "code": {
+    "lang": "text",
+    "src": " own   total  calls    function\n 0.1   48.0        1   main\n 0.9   47.9        1   build\n40.0   41.0    5,000   parse\n 6.0    6.0        1   save"
+   },
+   "variants": [
+    {
+     "prompt": "Times in seconds. strip is a very fast built-in function. Where do you look?",
+     "choices": [
+      "In clean, which calls strip 90M times",
+      "In strip, to rewrite it in a faster way",
+      "In main, whose total time is the largest",
+      "In build, since it is called only once"
+     ],
+     "explain": "0.4 microseconds per call: strip cannot do much better. The question is why it is called 90 million times. The profiler itself also inflates such tiny calls.",
+     "code": {
+      "lang": "text",
+      "src": " own   total  calls    function\n 0.1   48.0        1   main\n 0.9   47.9        1   build\n10.0   47.0        1   clean\n37.0   37.0      90M   strip"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A program takes 100 seconds. You make a part that represents 40% of it 4 times faster. What is the new duration?",
+   "choices": [
+    "70 seconds",
+    "25 seconds",
+    "60 seconds",
+    "85 seconds"
+   ],
+   "explain": "60 untouched + 40 / 4 = 70 seconds. \"4 times faster\" was true of the part, not of the program: overall, it is 1.43 times faster.",
+   "variants": [
+    {
+     "prompt": "A part represents 40% of a program. What is the best overall speedup, even if this part took no time at all?",
+     "choices": [
+      "1.67 times",
+      "4 times",
+      "2.5 times",
+      "1.4 times"
+     ],
+     "explain": "60% remains: 1 / 0.6 = 1.67. Calculate this ceiling before you start. If the target is \"3 times faster\", this part alone will never be enough."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Time measured: 0.2 s for 1,000 rows, 0.8 s for 2,000, 3.2 s for 4,000. What do you expect for 8,000?",
+   "choices": [
+    "About 13 seconds",
+    "About 6.4 seconds",
+    "About 4 seconds",
+    "About 26 seconds"
+   ],
+   "explain": "Doubling the rows multiplies the time by 4: quadratic growth. 3.2 × 4 = 12.8. Ten times more rows would take about 100 times longer.",
+   "variants": [
+    {
+     "prompt": "Time measured: 1.0 s for 1,000 rows, 1.1 s for 2,000, 1.3 s for 4,000. What do you expect for 8,000?",
+     "choices": [
+      "About 1.7 seconds",
+      "About 2.6 seconds",
+      "About 1.3 seconds",
+      "About 5.2 seconds"
+     ],
+     "explain": "0.9 s of fixed cost, then 0.1 s per 1,000 rows: 0.9 + 0.8 = 1.7. On small files, the fixed cost is what must be reduced, such as the start or a connection."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Out of 100 requests, 95 take 0.1 s and 5 take 3 s. What does the average of 0.245 s hide?",
+   "choices": [
+    "That one request in 20 takes 3 seconds",
+    "That most of the requests take 0.245 s",
+    "That half of the requests exceed 0.245 s",
+    "That the measurement is certainly wrong"
+   ],
+   "explain": "No request takes 0.245 s. Half are at 0.1 s, and 5% are thirty times slower. Show p50, p95 and p99 together, with the number of requests.",
+   "variants": [
+    {
+     "prompt": "Each call has a 1% chance of being slow, independently of the others. A page needs 20 calls. How many pages are affected by at least one slow call?",
+     "choices": [
+      "About 18%",
+      "About 1%",
+      "About 5%",
+      "About 20%"
+     ],
+     "explain": "1 − 0.99²⁰ = 18%. Rare for a call, common for a page. In reality, slow calls often come together, during the same overload, so the exact figure may differ."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A page makes 500 database queries, one after the other. Each one waits 4 ms for the network. How much time is spent waiting?",
+   "choices": [
+    "2 seconds",
+    "0.2 seconds",
+    "20 seconds",
+    "4 milliseconds"
+   ],
+   "explain": "500 × 4 ms = 2 seconds, even if each query is instantaneous for the database. Only one trip for 500 rows would save almost all of it.",
+   "variants": [
+    {
+     "prompt": "You send 50,000 rows in a single request to save trips. The server refuses it: too large. What do you try?",
+     "choices": [
+      "Lots of 1,000, then measure other sizes",
+      "Going back to one request for each row",
+      "The same request again a little later on",
+      "Lots of 49,999, to stay under the limit"
+     ],
+     "explain": "50 trips instead of 50,000 already remove 99.9% of the waiting. Larger lots gain little more, use more memory, and cost more to redo when one fails."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Searching through the list takes 0.5 ms. Building an index takes 20 ms, then each search is almost free. From how many searches is the index worth it?",
+   "choices": [
+    "About 40",
+    "About 10",
+    "About 20",
+    "About 100"
+   ],
+   "explain": "20 / 0.5 = 40. Below that, rereading the list is faster. Add the memory and the code to maintain to the comparison.",
+   "variants": [
+    {
+     "prompt": "Searching through the list: 0.5 ms. Building the index: 20 ms. The list changes completely after every 10 searches. What do you do?",
+     "choices": [
+      "Keep the list: 5 ms against 20 for the index",
+      "Rebuild the index before each of the searches",
+      "Build the index once, and never touch it again",
+      "Build the index after each group of 10 searches"
+     ],
+     "explain": "10 × 0.5 = 5 ms of searching, against 20 ms of construction. If changes were small, updating the index row by row could become worthwhile."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Looking in the cache takes 1 ms. If the answer is missing, the calculation adds 100 ms. Hit rate: 80%. What is the average time?",
+   "choices": [
+    "21 ms",
+    "1 ms",
+    "80 ms",
+    "51 ms"
+   ],
+   "explain": "0.8 × 1 + 0.2 × 101 = 21 ms, almost 5 times faster than 100. But one call in five still takes 101 ms: the cache improves the average, not the worst case.",
+   "variants": [
+    {
+     "prompt": "Looking in a remote cache takes 10 ms. If the answer is missing, the calculation adds 100 ms. Hit rate: 5%. What is the effect?",
+     "choices": [
+      "Slower: 105 ms on average instead of 100",
+      "Faster: 95 ms on average instead of 100",
+      "Faster: 10 ms on average instead of 100",
+      "Neutral: the two effects cancel each other"
+     ],
+     "explain": "0.05 × 10 + 0.95 × 110 = 105 ms. Almost all calls pay for the cache in addition to the calculation. The hit rate decides, not the idea."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Three days of work, 24 hours, would save 2 minutes on a job that runs every night with nobody waiting. How long to win back the time?",
+   "choices": [
+    "About 2 years",
+    "About 2 weeks",
+    "About 2 months",
+    "About 12 days"
+   ],
+   "explain": "1,440 minutes / 2 = 720 nights. And these minutes belong to a machine that nobody waits for. Only a tight deadline or an expensive server would change the answer.",
+   "variants": [
+    {
+     "prompt": "Three days of work, 24 hours, would save 40 seconds on a screen that 30 people open 20 times a day. How long to win back the time?",
+     "choices": [
+      "About 4 working days",
+      "About 2 working months",
+      "About 24 working days",
+      "About 1 working year"
+     ],
+     "explain": "40 × 30 × 20 = 24,000 s, or 6.7 hours a day. 24 / 6.7 = 3.6 days. The same work as for a night job, with a completely different value."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In 64-bit CPython, a list of 10 million different floats takes 8 bytes per reference and 24 per number. A NumPy array takes 8 per number. What are the two sizes?",
+   "choices": [
+    "320 MB and 80 MB",
+    "80 MB and 80 MB",
+    "240 MB and 80 MB",
+    "320 MB and 160 MB"
+   ],
+   "explain": "10 million × 32 = 320 MB, against 80. The gain disappears if you keep both: during the conversion, the peak is about 400 MB.",
+   "variants": [
+    {
+     "prompt": "A file of 2 GB is loaded, then converted into a second object of 3 GB, then the first one is deleted. The rest is negligible. How much memory must the machine offer?",
+     "choices": [
+      "5 GB",
+      "3 GB",
+      "2 GB",
+      "1 GB"
+     ],
+     "explain": "Both exist at the same time during the conversion: 2 + 3 = 5 GB. Looking at the memory once finished would show only 3. Processing in pieces lowers this peak."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Elapsed time: 60 s. CPU time: 3 s. Where do you look first?",
+   "choices": [
+    "At what it waits for: network, disk, lock",
+    "At the most complicated loop in the code",
+    "At a faster processor for the machine",
+    "At a rewrite of the program in C"
+   ],
+   "explain": "57 seconds pass without computing. A perfect algorithm would save 3 of them. Group the exchanges, make them overlap, or make fewer.",
+   "variants": [
+    {
+     "prompt": "A program with a single thread. Elapsed time: 60 s. CPU time: 58 s. Where do you look first?",
+     "choices": [
+      "At the calculations, using a profile",
+      "At the speed of the network connection",
+      "At grouping the requests to the database",
+      "At asynchronous functions, with async"
+     ],
+     "explain": "It computes almost all the time. async helps when a program waits, and here it does not. The profile will say which function deserves attention."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A report takes 40 seconds. It runs at 6:00, and is read at 9:00. A colleague wants to make it faster. What do you say?",
+   "choices": [
+    "It is fast enough: let us work on something else",
+    "Go ahead: 40 seconds is too long for a report",
+    "Go ahead, but only if it takes less than a week",
+    "Let us first move it to a more powerful server"
+   ],
+   "explain": "Nobody gains anything from it finishing at 6:00:05. A slow program is a problem only if someone, a deadline or a bill suffers from it.",
+   "variants": [
+    {
+     "prompt": "The customer says: \"The export is too slow.\" What do you ask for before touching the code?",
+     "choices": [
+      "Which export, how many rows, what is acceptable",
+      "Which language they would like it to be written in",
+      "Whether they could export less often in the future",
+      "The budget available for a much larger server"
+     ],
+     "explain": "\"Too slow\" cannot be tested. \"This export, 200,000 rows, under 10 seconds\" can. You will also know when to stop."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "One run of each version. Old: 1.02 s. New: 0.98 s. \"4% faster!\" What do you answer?",
+   "choices": [
+    "Run both several times, one after the other",
+    "Good: let us keep the new version, it is faster",
+    "Run the new one again until it is much better",
+    "4% is always too little to be a real difference"
+   ],
+   "explain": "The same program easily varies by a few percent from one run to the next. Alternate the versions, repeat, and compare the gap with this variation. 4% can be real, but one run does not show it.",
+   "variants": [
+    {
+     "prompt": "In a timeit test on 10 numbers, a version is twice as fast. In production, it will process 5 million rows. What is missing?",
+     "choices": [
+      "A measurement on realistic data and volume",
+      "A second timeit test on 10 other numbers",
+      "A test in which the numbers are all equal",
+      "Nothing: a ratio does not depend on the size"
+     ],
+     "explain": "The ranking can reverse with size, memory or type of data. By default, timeit also turns off garbage collection, which a real program undergoes. Good for a detail, not for a decision."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You want the 10 best scores out of 5 million. What is the most suitable?",
+   "choices": [
+    "heapq.nlargest(10, scores)",
+    "sorted(scores)[-10:]",
+    "max(scores), called 10 times",
+    "A set, then its first 10 items"
+   ],
+   "explain": "One pass, with only 10 elements kept. sorted() would order 5 million of them to throw away almost all. A set has no useful order.",
+   "variants": [
+    {
+     "prompt": "You want the best 4.5 million scores out of 5 million, in order. What is the most suitable?",
+     "choices": [
+      "sorted(scores, reverse=True), then a slice",
+      "heapq.nlargest() with n equal to 4.5 million",
+      "max(scores), called as many times as needed",
+      "A deque of 4.5 million places, filled by reading"
+     ],
+     "explain": "The heap is interesting when few elements are kept. Here, sorting everything is simpler and faster. The documentation of heapq says the same."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A sorted list of 2 million prices. 50,000 searches an hour, one addition a day. What do you choose?",
+   "choices": [
+    "Keep it sorted, and search with bisect",
+    "A sort of the whole list at each search",
+    "A deque, to make the addition much faster",
+    "A set, to find the nearest price quickly"
+   ],
+   "explain": "About 21 comparisons per search. The daily addition shifts the list, once a day. A set finds an exact value, but knows nothing of the nearest one.",
+   "variants": [
+    {
+     "prompt": "A sorted list of 2 million prices receives thousands of additions per second. Why is bisect.insort() disappointing?",
+     "choices": [
+      "It finds the place fast, then shifts the list",
+      "It sorts the whole list again at each addition",
+      "It reads the whole list to find the right place",
+      "It works only if all of the prices are different"
+     ],
+     "explain": "The search is logarithmic, but the insertion moves up to 2 million references. Add in groups and sort, or use a structure or a database made for this."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "NumPy is installed, but this code became slower: it calls np.sqrt() on one number at a time, in a loop. Why?",
+   "choices": [
+    "Each call pays for the passage into NumPy",
+    "NumPy needs a graphics card to go faster",
+    "np.sqrt() is less precise, so it repeats",
+    "A loop prevents NumPy from being imported"
+   ],
+   "explain": "For one number, preparing the call costs more than the root itself. Give it the whole array: np.sqrt(values). For isolated numbers, math.sqrt() is better.",
+   "variants": [
+    {
+     "prompt": "A small tool that adds up 200 rows takes 1.5 s, of which 1.4 s to import pandas. What do you suggest?",
+     "choices": [
+      "Do it with plain Python, without pandas",
+      "Add a cache for the result of the sum",
+      "Replace pandas with several threads",
+      "Convert the 200 rows into NumPy arrays"
+     ],
+     "explain": "The fixed cost exceeds the work by far. For 5 million rows, the answer would be the opposite. A dependency also has to be installed and updated."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The target is met. Another idea gains 4% more, but nobody else understands the code any longer. What do you do?",
+   "choices": [
+    "Drop it, and write down why you stopped",
+    "Keep it: a gain of 4% remains a gain",
+    "Keep it, with a comment \"do not touch\"",
+    "Look for a 5th idea to go with this one"
+   ],
+   "explain": "Every future change will pay for this difficulty. The note prevents someone from trying again in six months. If 4% were worth €100,000 a year, the discussion would reopen.",
+   "variants": [
+    {
+     "prompt": "The new version is 6 times faster. On ties, it returns the customers in a different order. What do you do?",
+     "choices": [
+      "Ask whether the order matters before merging",
+      "Merge: the same customers are still returned",
+      "Reject: a fast version must be identical always",
+      "Merge, then see whether anybody will complain"
+     ],
+     "explain": "Perhaps nobody depends on it, or perhaps the next page or an export does. A difference in behavior must be a decision, not a surprise."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The slow customer report",
+   "scenario": "Bramble’s sales report takes 9 seconds. Target: under 1 second.\n\n- 8,000 orders\n- 5,000 customers, each id is unique\n- About 50 orders have no matching customer\n\nThe profile puts almost all the time in these lines.",
+   "steps": [
+    {
+     "prompt": "How many comparisons does this code make?",
+     "choices": [
+      "40 million",
+      "13,000",
+      "8,000",
+      "80 million"
+     ],
+     "feedback": "8,000 × 5,000. There is no break, so the inner loop continues even after the customer is found."
+    },
+    {
+     "prompt": "What do you do first?",
+     "choices": [
+      "A dict of customers by id, built once",
+      "A break after the customer is found",
+      "One thread for each of the orders",
+      "Asynchronous functions with async"
+     ],
+     "feedback": "About 5,000 operations to build it, then one direct search per order. The break would only halve the work, on average. Threads and async do not remove a single comparison."
+    },
+    {
+     "prompt": "Your new code does by_id[order[\"cid\"]]. What have you forgotten?",
+     "choices": [
+      "The 50 orders without a customer: KeyError",
+      "The memory: 5,000 entries will not fit in RAM",
+      "The order of the lines, which is now random",
+      "The dict must be rebuilt for each new order"
+     ],
+     "feedback": "The old version ignored them silently. Use get() and decide: ignore them as before, or report them, which is probably more useful. The lines still follow the order of the orders."
+    }
+   ],
+   "explain": "The index changes the speed. Your job is to make sure that it changes nothing else.",
+   "code": {
+    "lang": "python",
+    "src": "for order in orders:\n    for c in customers:\n        if c[\"id\"] == order[\"cid\"]:\n            lines.append((order, c))"
+   },
+   "variants": [
+    {
+     "scenario": "Bramble’s delivery report takes 2 seconds. Target: under 1 second.\n\n- 3,000 orders\n- 2,000 customer rows, one per delivery address, so an id can appear several times\n- Each order must appear once per address\n\nThe profile puts almost all the time in these lines.",
+     "steps": [
+      {
+       "prompt": "A customer has 3 addresses and 1 order. How many lines does this code add?",
+       "choices": [
+        "3",
+        "1",
+        "4",
+        "0"
+       ],
+       "feedback": "The inner loop never stops, so the order is paired with the three rows. Here this is wanted, and it must be preserved."
+      },
+      {
+       "prompt": "Which index do you build?",
+       "choices": [
+        "One list of customer rows for each id",
+        "One customer row for each id, the last one",
+        "One set containing all of the customer ids",
+        "One sorted list with all of the order ids"
+       ],
+       "feedback": "{c[\"id\"]: c for c in customers} would keep only one address: a faster report, with missing deliveries and no error message."
+      },
+      {
+       "prompt": "The report now takes 0.05 s. A colleague suggests moving it to a compiled library. What do you answer?",
+       "choices": [
+        "No: the target is met twenty times over",
+        "Yes, since the hardest part is now done",
+        "Yes, if the change takes less than a day",
+        "No: a library can never handle such data"
+       ],
+       "feedback": "2 seconds became 0.05. What would remain to gain is invisible, and the dependency would be real."
+      }
+     ],
+     "explain": "Same code, same slowness, but a unique id in one case and not in the other. Look at the data before choosing the index.",
+     "code": {
+      "lang": "python",
+      "src": "for order in orders:\n    for c in customers:\n        if c[\"id\"] == order[\"cid\"]:\n            lines.append((order, c))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The price in the cache",
+   "scenario": "A shop with 2 million products. This function is called for each page, on a server that runs for weeks.\n\n- Prices change several times a day\n- 4 server processes share the traffic\n- A wrong price must be paid by the shop",
+   "steps": [
+    {
+     "prompt": "What is the most serious risk?",
+     "choices": [
+      "Showing an old price until the restart",
+      "Calling the database too many times",
+      "Mixing up the prices of two products",
+      "Refusing an identifier that is a number"
+     ],
+     "feedback": "lru_cache has no expiry date. As long as the process lives, the first price read remains the answer."
+    },
+    {
+     "prompt": "What does maxsize=None imply here?",
+     "choices": [
+      "Memory that grows with each new product",
+      "No cache at all: each call is computed",
+      "A cache emptied as soon as it is full",
+      "A limit of 128 products kept in memory"
+     ],
+     "feedback": "None means \"no limit\". Up to 2 million entries in each of the 4 processes. 128 is the default value, when you write nothing."
+    },
+    {
+     "prompt": "A colleague calls price.cache_clear() in the code that updates a price. Is it enough?",
+     "choices": [
+      "No: only one of the 4 processes is emptied",
+      "Yes: the cache is shared by the 4 processes",
+      "Yes, provided that the server is restarted",
+      "No: cache_clear() empties a single product"
+     ],
+     "feedback": "Each process has its own memory. A shared cache with a short lifetime, or a price reread at payment, limits the damage. If the query takes 1 ms, do without a cache."
+    }
+   ],
+   "explain": "A cache is a second source of truth. Ask who corrects it when the first one changes.",
+   "code": {
+    "lang": "python",
+    "src": "@lru_cache(maxsize=None)\ndef price(product_id):\n    row = db.get(product_id)\n    return row[\"price\"]"
+   },
+   "variants": [
+    {
+     "scenario": "Shipping rates. The calculation takes 80 ms and depends only on its two arguments. The rate changes with each started kilogram.\n\nAfter one day, quote.cache_info() shows:\n\n- hits: 400\n- misses: 19,600\n- current size: 1,000",
+     "steps": [
+      {
+       "prompt": "What is the hit rate?",
+       "choices": [
+        "2%",
+        "40%",
+        "98%",
+        "5%"
+       ],
+       "feedback": "400 / 20,000 = 2%. The cache is full, correct, and useless."
+      },
+      {
+       "prompt": "What is the most likely reason?",
+       "choices": [
+        "The weight in grams makes each request unique",
+        "The calculation of 80 ms is too slow for a cache",
+        "lru_cache refuses functions with two arguments",
+        "The results change from one minute to the next"
+       ],
+       "feedback": "1,204 g and 1,207 g cost the same but are two different keys. A larger cache would mostly keep more answers that nobody asks for again."
+      },
+      {
+       "prompt": "What do you change?",
+       "choices": [
+        "Round up to the kilogram before the call",
+        "Round to the nearest kilogram before the call",
+        "Remove the limit on the size of the cache",
+        "Remove the postal code from the arguments"
+       ],
+       "feedback": "The rate depends on the started kilogram, so rounding up keeps the exact price. Rounding to the nearest one would charge 1.2 kg as 1 kg. Then look at the hit rate again."
+      }
+     ],
+     "explain": "A good key contains everything that changes the answer, and nothing else.",
+     "code": {
+      "lang": "python",
+      "src": "@lru_cache(maxsize=1000)\ndef quote(grams, zip_code):\n    return compute(grams, zip_code)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The import that crawls",
+   "scenario": "An import of 100,000 rows into a remote database.\n\n- Sending a row: 2 ms of waiting\n- Confirming with commit(): 6 ms of waiting\n- CPU time of the whole import: 5 seconds\n\nIf the import stops halfway, someone must be able to restart it.",
+   "steps": [
+    {
+     "prompt": "How long does this import wait?",
+     "choices": [
+      "About 13 minutes",
+      "About 3 minutes",
+      "About 80 seconds",
+      "About 5 seconds"
+     ],
+     "feedback": "100,000 × 8 ms = 800 seconds, for 5 seconds of calculation. Making the Python code faster would change nothing visible."
+    },
+    {
+     "prompt": "What do you change first?",
+     "choices": [
+      "Send lots of rows, with one commit per lot",
+      "Compile the loop so that it runs faster",
+      "Remove commit(), as it is the slowest part",
+      "Prepare all the rows in memory beforehand"
+     ],
+     "feedback": "100 lots of 1,000 rows: 100 confirmations instead of 100,000. Without any commit, the rows may never be saved. Check that your driver truly groups the rows it sends."
+    },
+    {
+     "prompt": "The import stops at lot 57. What makes a restart safe?",
+     "choices": [
+      "Whole lots, and a unique key against duplicates",
+      "Starting again from the first row, without a check",
+      "Emptying the table, whatever it already contained",
+      "Smaller lots, so that a failure cannot happen"
+     ],
+     "feedback": "Each lot is saved entirely or not at all, and the unique key prevents a row from entering twice. The old version left a random stopping point."
+    }
+   ],
+   "explain": "Grouping saves the trips. The size of the lot also decides what you lose and redo when it fails.",
+   "code": {
+    "lang": "python",
+    "src": "for row in rows:\n    db.execute(INSERT, row)\n    db.commit()"
+   },
+   "variants": [
+    {
+     "scenario": "12,000 contacts to send to a partner’s API. Each call takes 150 ms.\n\nThe API also accepts lots of 100 contacts, in 400 ms. It then returns one status per contact.",
+     "steps": [
+      {
+       "prompt": "How long would it take in lots of 100, against 30 minutes today?",
+       "choices": [
+        "About 48 seconds",
+        "About 18 seconds",
+        "About 3 minutes",
+        "About 8 minutes"
+       ],
+       "feedback": "120 calls × 0.4 s = 48 s. Each call is longer, but there are 100 times fewer of them."
+      },
+      {
+       "prompt": "A lot returns \"OK\", with 3 contacts marked \"invalid email\". What do you do?",
+       "choices": [
+        "Note the 3 contacts, and continue the import",
+        "Send the 100 contacts of this lot once again",
+        "Consider the lot a success, since it says OK",
+        "Stop the import, and cancel the earlier lots"
+       ],
+       "feedback": "\"OK\" means that the lot was received. With lots, a partial failure becomes a normal situation, and the code must read each status."
+      },
+      {
+       "prompt": "A lot receives no answer: timeout. What do you do?",
+       "choices": [
+        "Resend it only if duplicates are prevented",
+        "Resend it at once, since it surely failed",
+        "Skip it, since it has probably been received",
+        "Go back to one contact at a time for the rest"
+       ],
+       "feedback": "No answer does not mean no effect: the lot may have been recorded. A unique key per contact, or a check on their side, makes sending it again harmless."
+      }
+     ],
+     "explain": "Thirty minutes become one, in exchange for two new questions: partial failure and doubtful sending.",
+     "code": {
+      "lang": "python",
+      "src": "for c in contacts:\n    api.post(\"/contacts\", c)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Killed for lack of memory",
+   "scenario": "Every night, this job adds up the amounts of a file. Last night, the system killed it.\n\n- File: 6 GB, 80 million lines\n- Machine: 8 GB of memory\n- Six months ago, the file was 2 GB",
+   "steps": [
+    {
+     "prompt": "How much memory does rows need?",
+     "choices": [
+      "Well over 6 GB: each line is an object",
+      "Exactly 6 GB, the size of the file",
+      "Much less than 6 GB: text is compressed",
+      "A few KB: the file is read on demand"
+     ],
+     "feedback": "In CPython, each string adds about 40 bytes to its text, and the list 8 more per line. With 80 million lines, that is nearly 4 GB on top of the content."
+    },
+    {
+     "prompt": "What is the simplest repair?",
+     "choices": [
+      "Loop directly over the open file",
+      "Order a machine with 16 GB of memory",
+      "Add del rows at the end of the program",
+      "Read the file with several processes"
+     ],
+     "feedback": "for r in file keeps one line at a time, whatever the size. 16 GB would postpone the failure to next year. del comes after the peak."
+    },
+    {
+     "prompt": "What do you measure to prove that it is repaired?",
+     "choices": [
+      "The peak memory, on a file of the real size",
+      "The memory still in use at the end of the job",
+      "The duration of the job, on a sample of the file",
+      "The size of the total variable, in bytes"
+     ],
+     "feedback": "The peak is what killed the job. On a small sample, both versions seem equally light. Compare the total too: it must not have changed."
+    }
+   ],
+   "explain": "The need followed the size of the file. Now it no longer does: this is worth more than a larger machine.",
+   "code": {
+    "lang": "python",
+    "src": "rows = open(path).readlines()\ntotal = 0\nfor r in rows:\n    total += float(r.split(\";\")[2])"
+   },
+   "variants": [
+    {
+     "scenario": "This job writes one total per client. It sorts the lines so that groupby can bring each client together. Last night, the system killed it.\n\n- File: 6 GB, 80 million lines\n- 40,000 clients\n- Machine: 8 GB of memory",
+     "steps": [
+      {
+       "prompt": "Is it possible to do without the sort?",
+       "choices": [
+        "Yes: a dict with a running total per client",
+        "No: a total by client requires a sort first",
+        "Yes: groupby also works on unsorted lines",
+        "No, except with a machine that has more RAM"
+       ],
+       "feedback": "For each line, add the amount to the total of its client. groupby only groups neighbors: without a sort, the same client would come out several times."
+      },
+      {
+       "prompt": "With this solution, what does the memory depend on?",
+       "choices": [
+        "On the number of clients: 40,000 totals",
+        "On the number of lines: 80 million of them",
+        "On the size of the largest client in the file",
+        "On nothing: it is the same for any file"
+       ],
+       "feedback": "40,000 entries take a few megabytes. It would become a problem again with hundreds of millions of clients: \"it fits\" always has a condition."
+      },
+      {
+       "prompt": "They now also want the exact median amount per client. What changes?",
+       "choices": [
+        "Totals are no longer enough: sort on disk",
+        "Nothing: keep a running median in the same dict",
+        "Nothing: the median equals the total / the count",
+        "It is impossible to calculate on such a file"
+       ],
+       "feedback": "A sum can be updated line by line. An exact median needs the amounts themselves. A database can do this sort on disk, or an approximate median may be enough: ask."
+      }
+     ],
+     "explain": "Before looking for memory, ask what must really be remembered to answer the question.",
+     "code": {
+      "lang": "python",
+      "src": "rows = open(path).readlines()\nrows.sort(key=client)\nfor name, g in groupby(rows, client):\n    report(name, sum(map(amount, g)))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Twice as fast, says the pull request",
+   "scenario": "A colleague proposes a rewrite of clean(), 80 lines longer.\n\n- Old version: 0.0004 s. New version: 0.0002 s\n- SAMPLE contains 50 rows, and each version was run once\n- In production: 2 million rows, a job of 10 minutes\n- According to the profile, clean() takes 5% of the job",
+   "steps": [
+    {
+     "prompt": "What does this measurement prove?",
+     "choices": [
+      "Almost nothing: one tiny run of each",
+      "That the new version is twice as fast",
+      "That the old version contains an error",
+      "That the gain will be larger on 2M rows"
+     ],
+     "feedback": "At two ten-thousandths of a second, any small interruption counts. Use perf_counter(), repeat, and take data that resemble production."
+    },
+    {
+     "prompt": "Suppose that clean() is really twice as fast. What does the job gain?",
+     "choices": [
+      "15 seconds out of 10 minutes",
+      "5 minutes out of 10 minutes",
+      "30 seconds out of 10 minutes",
+      "2 minutes out of 10 minutes"
+     ],
+     "feedback": "5% of 600 s = 30 s, divided by two: 15 s saved, or 2.5%. The other 95% have not moved."
+    },
+    {
+     "prompt": "What do you answer to your colleague?",
+     "choices": [
+      "Thanks, but let us look at the other 95% first",
+      "Accepted: a function twice as fast is always good",
+      "Refused: clean() must never be modified again",
+      "Accepted, if the 80 lines are well commented"
+     ],
+     "feedback": "80 lines to maintain for 2.5%, not even proven. The energy is real, and the profile shows where to spend it. If the new version were shorter, it would be a different discussion."
+    }
+   ],
+   "explain": "Three questions for any \"faster\": measured how, on what share of the total, and at what price?",
+   "code": {
+    "lang": "python",
+    "src": "start = time.time()\nclean(SAMPLE)\nprint(time.time() - start)"
+   },
+   "variants": [
+    {
+     "scenario": "An AI assistant replaced a slow loop, which kept each email the first time it appeared. All the tests pass.\n\n- 300,000 emails, in order of registration\n- The first 1,000 receive a gift\n- The tests check the number of emails and the absence of duplicates",
+     "steps": [
+      {
+       "prompt": "What has changed, apart from the speed?",
+       "choices": [
+        "The order of registration is no longer kept",
+        "Some of the duplicates are no longer removed",
+        "Emails in capital letters are now merged",
+        "The function now also modifies its argument"
+       ],
+       "feedback": "A set does not promise any useful order. The gifts would go to almost random people, without any error or failed test."
+      },
+      {
+       "prompt": "Which version is fast and faithful to the old one?",
+       "choices": [
+        "list(dict.fromkeys(emails))",
+        "sorted(set(emails))",
+        "list(set(sorted(emails)))",
+        "set(list(emails))"
+       ],
+       "feedback": "A dict keeps the order in which keys were first inserted: this has been guaranteed by the language since Python 3.7. Sorting would give the alphabetical order, not that of registration."
+      },
+      {
+       "prompt": "What do you add so that it does not happen again?",
+       "choices": [
+        "A test that compares the exact list, in order",
+        "A test that runs with many more emails",
+        "A rule that forbids code written by an AI",
+        "A comment asking not to modify the order"
+       ],
+       "feedback": "For example b, a, b, c must give b, a, c. Run this test on the old version as well: it must pass there. A person could have made the same mistake."
+      }
+     ],
+     "explain": "Passing the tests proves only what the tests look at. Before optimizing, write down what must not move.",
+     "code": {
+      "lang": "python",
+      "src": "def unique(emails):\n    return list(set(emails))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Where do the 90 seconds go?",
+   "scenario": "A billing job takes 90 seconds. Target: under 30.\n\n- get_rates() asks a remote service for the rate of a currency\n- It is called 700 times, for 7 currencies in total\n- The rate of the day is suitable for the whole job\n\nTimes below are in seconds.",
+   "steps": [
+    {
+     "prompt": "What does this profile say?",
+     "choices": [
+      "The job mostly waits for the remote service",
+      "The job mostly computes, in main",
+      "parse is the first thing to be improved",
+      "get_rates contains a very slow calculation"
+     ],
+     "feedback": "socket.recv waits for the network: 70 of the 90 seconds. main has a large total because it contains everything, and only 1 second of its own."
+    },
+    {
+     "prompt": "What do you do?",
+     "choices": [
+      "Ask for each currency once: 7 calls",
+      "Write a faster version of socket.recv",
+      "Ask for the 700 rates in 700 threads",
+      "Rewrite parse with a compiled library"
+     ],
+     "feedback": "700 calls for 7 different answers. Threads would shorten the waiting while still sending 693 useless requests to the service."
+    },
+    {
+     "prompt": "70 seconds become about 0.7. What do you do next?",
+     "choices": [
+      "Stop: about 21 seconds, the target is met",
+      "Attack parse, which has become the slowest",
+      "Look for the last 0.7 seconds of network",
+      "Lower the target to 5 seconds, since it goes well"
+     ],
+     "feedback": "90 − 70 + 0.7 = 20.7 seconds. parse is now first in the profile, but nobody needs it to be faster. Keep the measurement for the day when the volume increases."
+    }
+   ],
+   "explain": "There is always a slowest function. That is not a reason to optimize it.",
+   "code": {
+    "lang": "text",
+    "src": " own  total  function\n 1.0   90.0  main\n 1.0   71.0  get_rates\n70.0   70.0  socket.recv\n18.0   18.0  parse"
+   },
+   "variants": [
+    {
+     "scenario": "A billing job takes 90 seconds. Target: under 10.\n\n- 2 million rows, each with a date and an amount\n- 365 different dates in total\n- Amounts must stay exact to the cent\n\nTimes below are in seconds.",
+     "steps": [
+      {
+       "prompt": "How do you reduce the 60 seconds of strptime?",
+       "choices": [
+        "Convert each different date once, in a dict",
+        "Read the 2 million rows with async functions",
+        "Remove the dates from the file to be imported",
+        "Call strptime on several rows at the same time"
+       ],
+       "feedback": "365 conversions instead of 2 million, then a direct search. async would not help: the job computes, it does not wait."
+      },
+      {
+       "prompt": "If the dates cost nothing any longer, is the target reached?",
+       "choices": [
+        "No: 30 seconds remain, so amounts count too",
+        "Yes: the slowest function has been removed",
+        "Yes: 60 seconds saved is far above the target",
+        "No: 60 seconds remain after this improvement"
+       ],
+       "feedback": "90 − 60 = 30. Even a perfect improvement of the dates is not enough. This calculation takes ten seconds, and tells you to plan for two changes."
+      },
+      {
+       "prompt": "A colleague suggests replacing Decimal with float for the amounts. What do you answer?",
+       "choices": [
+        "No: use whole cents, which stay exact",
+        "Yes: float is faster, and the gap is tiny",
+        "Yes, by rounding the total at the very end",
+        "No: 25 seconds is the price of any exactness"
+       ],
+       "feedback": "0.1 + 0.2 is not exactly 0.3 with floats, and the gaps add up. Whole numbers of cents are exact and fast, as long as the rounding rules, for VAT for example, are written."
+      }
+     ],
+     "explain": "The ceiling first, the ideas next. And a target of speed never authorizes you to change the amounts.",
+     "code": {
+      "lang": "text",
+      "src": " own  total  function\n 1.0   90.0  main\n 4.0   89.0  parse\n60.0   60.0  strptime\n25.0   25.0  Decimal"
+     }
+    }
+   ]
+  }
+ ]
+}

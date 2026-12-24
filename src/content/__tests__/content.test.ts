@@ -160,6 +160,10 @@ describe('les exercices', () => {
         expect(ex.title.trim().length).toBeGreaterThan(0);
         for (const v of [ex, ...(ex.variants ?? [])]) {
           expect(v.scenario.trim().length).toBeGreaterThan(0);
+          // Une version sans code hériterait de celui de l'originale (variants.ts).
+          expect(!!v.code).toBe(!!ex.code);
+          // Au-delà, la ligne se replie sur un téléphone et l'indentation devient illisible.
+          for (const line of v.code?.src.split('\n') ?? []) expect(line.length).toBeLessThanOrEqual(38);
           expect(v.steps.length).toBeGreaterThanOrEqual(2);
         }
         for (const st of [ex, ...(ex.variants ?? [])].flatMap((v) => v.steps)) {

@@ -364,6 +364,8 @@ et fusionne dans code.extra.json ; puis `npm test`.
 DEUX VERSIONS D'UN CAS : un `case` peut avoir `variants` (scenario, steps,
 explain), le même cas avec d'autres chiffres où la bonne décision change. L'app
 les alterne à chaque passage (variants.ts). Modèle : mkt-budget-1.json.
+CODE DANS UN CAS : `code` ({lang, src}) facultatif, dans TOUTES les versions du
+cas ou dans aucune, lignes de 38 caractères au plus.
 
 VARIANTES D'UN QCM (`variants`, v1.7.24) : chaque nouvelle variante a son
 propre `explain`. Sans lui, l'app affiche l'explication de l'originale, qui

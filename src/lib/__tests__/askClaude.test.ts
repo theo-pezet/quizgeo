@@ -44,10 +44,11 @@ describe('Ask Claude', () => {
       { ...base, kind: 'match', pairs: [{ left: 'a', right: 'b' }] },
       { ...base, kind: 'order', prompt: 'Steps', steps: ['one', 'two', 'three'] },
       { ...base, kind: 'case', title: 'T', scenario: 'S', steps: [{ prompt: 'P', choices: ['c1', 'c2'], answer: 1, feedback: 'f' }] },
+      { ...base, kind: 'case', title: 'T', scenario: 'S', code: { lang: 'python', src: 'x = 1' }, steps: [{ prompt: 'P', choices: ['c1', 'c2'], answer: 1, feedback: 'f' }] },
       { ...base, kind: 'bugline', prompt: 'Which line?', lang: 'js', lines: ['let a = 1', '  consol.log(a)'], answer: 1 },
       { ...base, kind: 'compose', prompt: 'Print 3', lang: 'js', tokens: ['console.log(', '3', ')'], extra: [] },
     ];
-    const answers = ['Correct answer: x', 'Correct answer: a = b', 'Correct answer: a = b', '1. one\n2. two', 'Decision 1: c2', 'line 2: consol.log(a)', 'console.log( 3 )'];
+    const answers = ['Correct answer: x', 'Correct answer: a = b', 'Correct answer: a = b', '1. one\n2. two', 'Decision 1: c2', 'Code (python):\nx = 1', 'line 2: consol.log(a)', 'console.log( 3 )'];
     all.forEach((e, i) => expect(buildAskPrompt({ exercise: e, correct: false })).toContain(answers[i]));
   });
 

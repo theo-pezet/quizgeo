@@ -53,7 +53,7 @@ export function describe(e: Exercise): { question: string[]; answer: string } {
       return { question: [`Put in order: ${e.prompt}`], answer: e.steps.map((s, i) => `${i + 1}. ${s}`).join('\n') };
     case 'case':
       return {
-        question: [`Case study: ${e.title}`, clip(e.scenario), ...e.steps.map((s, i) => `Decision ${i + 1}: ${s.prompt}`)],
+        question: [`Case study: ${e.title}`, clip(e.scenario), ...(e.code ? [`Code (${e.code.lang}):\n${clip(e.code.src)}`] : []), ...e.steps.map((s, i) => `Decision ${i + 1}: ${s.prompt}`)],
         answer: e.steps.map((s, i) => `Decision ${i + 1}: ${s.choices[s.answer]}`).join('\n'),
       };
     case 'bugline':

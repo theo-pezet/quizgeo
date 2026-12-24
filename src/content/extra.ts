@@ -30,7 +30,7 @@ type ExtraExercise =
   | { key: string; unitId: string; kind: 'bugline'; prompt: L; lang: string; lines: string[]; answer: number; explain: L; priority?: boolean }
   | { key: string; unitId: string; kind: 'compose'; prompt: L; lang: string; tokens: string[]; extra: string[]; explain: L; priority?: boolean }
   | { key: string; unitId: string; kind: 'order'; prompt: L; steps: L[]; explain: L; priority?: boolean }
-  | { key: string; unitId: string; kind: 'case'; title: L; scenario: L; steps: { prompt: L; choices: L[]; answer: number; feedback: L }[]; explain: L; priority?: boolean; variants?: CaseVariant[] };
+  | { key: string; unitId: string; kind: 'case'; title: L; scenario: L; code?: CodeBlock; steps: { prompt: L; choices: L[]; answer: number; feedback: L }[]; explain: L; priority?: boolean; variants?: CaseVariant[] };
 
 interface ExtraUnit {
   unit: { id: string; subjectId: string; topic: string; world: string; title: L; description: L; cardIds: string[] };
@@ -145,6 +145,7 @@ export function extraExercises(): Exercise[] {
             unitId: e.unitId,
             title: e.title,
             scenario: e.scenario,
+            ...(e.code ? { code: e.code } : {}),
             steps: e.steps.map((s) => ({ prompt: s.prompt, choices: [...s.choices], answer: s.answer, feedback: s.feedback })),
             explain: e.explain,
             ...(e.variants ? { variants: e.variants } : {}),

@@ -98,6 +98,8 @@ const BASE_WORLDS: World[] = [
   ]),
   w('python', 4, '📈', '#16A34A', 'Data', 'Pandas from A to Z', ['py-9', 'py-10', 'py-11', 'py-data-1']),
   w('python', 5, '🌐', '#7C3AED', 'Python and the web', 'Requests, files, APIs, automation', ['py-12', 'py-13', 'py-web-1', 'py-http-1', 'py-case-1']),
+  // Les chapitres experts : les décisions d'un développeur expérimenté.
+  w('python', 6, '🏗️', '#B45309', 'Expert Python', 'Speed, internals, design, data, production', []),
 
   // ------------------------------------------------------------------ HTML
   // Les unités « premiers pas » (units.extra.json) ouvrent le chemin, avant web-1.

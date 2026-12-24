@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { CaseExercise } from '@/game';
 import { useT } from '@/i18n';
-import { Card, Text, radius, space, useColors } from '@/ui';
+import { Card, CodeBlock, Text, radius, space, useColors } from '@/ui';
 
 import { presentCaseStep } from './present';
 import { useScrollToTop, useSessionAction } from './SessionAction';
@@ -68,6 +68,7 @@ export function CaseView({ exercise, onAnswer, locked }: Props) {
       <Card>
         <Text variant="body">{exercise.scenario}</Text>
       </Card>
+      {exercise.code && <CodeBlock code={exercise.code} />}
       <Text variant="small" secondary>
         {t('session.case.decision', { index: stepIndex + 1, total: exercise.steps.length })}
       </Text>

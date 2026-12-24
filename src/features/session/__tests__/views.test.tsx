@@ -138,6 +138,15 @@ describe('CaseView', () => {
     }
   });
 
+  it('affiche le code du cas, indentation comprise', () => {
+    const src = 'for o in orders:\n    handle(o)';
+    let tree!: ReactTestRenderer;
+    act(() => {
+      tree = create(<CaseView exercise={{ ...caseEx, code: { lang: 'python', src } }} onAnswer={jest.fn()} locked={false} />);
+    });
+    expect(tree.root.findAll((n) => n.props.children === src).length).toBeGreaterThan(0);
+  });
+
   it('une mauvaise décision rend le cas faux', () => {
     const onAnswer = jest.fn();
     let tree!: ReactTestRenderer;

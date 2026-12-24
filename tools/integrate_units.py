@@ -52,7 +52,8 @@ def case_body(e, key):
         steps.append({"prompt": text(s["prompt"], key), "choices": choices, "answer": 0, "feedback": text(s["feedback"], key)})
     if len(steps) < 2:
         raise ValueError(f"{key} : au moins 2 décisions")
-    return {"scenario": text(e["scenario"], key), "steps": steps, "explain": text(e["explain"], key)}
+    code = {"code": {"lang": e["code"]["lang"], "src": e["code"]["src"]}} if "code" in e else {}
+    return {"scenario": text(e["scenario"], key), **code, "steps": steps, "explain": text(e["explain"], key)}
 
 
 def convert(doc: dict) -> dict:

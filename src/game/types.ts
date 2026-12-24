@@ -183,6 +183,8 @@ export interface CaseExercise extends ExerciseBase {
   kind: 'case';
   title: string;
   scenario: string;
+  /** Extrait à lire, affiché sous le scénario. */
+  code?: CodeBlock;
   steps: CaseStep[];
   /** Le même cas avec d'autres chiffres, où la bonne décision peut changer (voir variants.ts). */
   variants?: CaseVariant[];
@@ -190,6 +192,7 @@ export interface CaseExercise extends ExerciseBase {
 
 export interface CaseVariant {
   scenario: string;
+  code?: CodeBlock;
   steps: CaseStep[];
   explain: string;
 }
