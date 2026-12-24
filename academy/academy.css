@@ -3631,15 +3631,15 @@ textarea,
 
 /* Exercise lists on a phone: the state goes under the text, not beside it. */
 @media (max-width: 600px) {
-  :is(.atlas-row, #journey .listrow, .listrow[data-action^="py-open-"]) {
+  :is(.atlas-row, #journey .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) {
     flex-wrap: wrap;
   }
-  :is(.atlas-row, #journey .listrow, .listrow[data-action^="py-open-"]) .status {
+  :is(.atlas-row, #journey .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) .status {
     order: 1;
     flex-basis: 100%;
     text-align: left;
   }
-  .atlas-row .status {
+  :is(.atlas-row, .listrow[data-action^="l-chapter-"]) .status {
     padding-left: 43px;
   }
 }
@@ -3670,9 +3670,15 @@ p.tag {
   text-decoration: underline;
   cursor: pointer;
 }
-:is(#exportPanel, #importPanel) h3 {
+:is(#exportPanel, #importPanel, #lastBackupPanel) h3 {
   margin: 22px 0 8px;
 }
 :is(#exportPanel, #importPanel) .actions + .reference-box {
   margin-top: 12px;
+}
+.setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
 }

@@ -64,3 +64,9 @@
 - Page Backup simplifiée (D-033). PR 80 fusionnée ; première QA12 figée sur `f8c033a`.
 - Module 8 (mesurer et comparer) : 4 activités et 1 projet, Runner inchangé (D-034). 5 solutions acceptées, programmes faux refusés, 3 autres écritures correctes acceptées, 60 tirages par exercice sans écart. Un trou du correcteur (double « Accept ») trouvé et fermé avant publication.
 - PR 81 : 1 échec Chromium sur 3 moteurs, cause trouvée dans le produit et corrigée (D-035), test non modifié. Module 8 ajouté à la même PR.
+- Finitions Backup et Settings, brouillon du rapport final (branche `claude/qa12-notes`, hors QA12).
+- PR 81 fusionnée, CI verte sur les trois moteurs. QA12 figée sur `4bb176b`. Premier exercice Python : conseil corrigé en version 2 (D-036).
+- Essai QA9 → QA12 → QA9 → QA12 en local : aucune donnée ATLAS perdue. Un premier blocage venait du cache de mon serveur d'essai (comparaison par date), pas du produit.
+- Essai QA9 → version en cours → QA9 → version en cours avec du travail Python et Finance : tout est conservé, y compris un résultat de `py0.ctr` version 2 vu par QA9.
+- Listes Finance lisibles sur téléphone (D-037).
+- PR 82 : 2 échecs Chromium, car deux tests publiés fixent `py0.ctr@1`. Version 2 retirée, tests non modifiés (D-036). Je n'avais pas lancé ce fichier de tests en local avant de pousser.

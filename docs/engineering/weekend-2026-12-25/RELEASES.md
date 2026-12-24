@@ -29,7 +29,7 @@
 - **Publier :** [créer le tag](https://github.com/theo-pezet/quizgeo/releases/new?tag=academy-qa%2Fdeploy-2026-12-28-qa10&target=academy%2Fqa10-ready&title=Academy%20QA10&prerelease=1), puis [approuver](https://github.com/theo-pezet/quizgeo/actions/workflows/academy-qa-deploy.yml).
 - **Retour arrière :** Academy seule vers QA9.
 
-## QA11 — prête, non publiée (à publier à la place de QA10)
+## QA11 — prête, non publiée, remplacée par QA12
 
 - **Commit à taguer :** `8944d1b542e6b193768efd71fe4a0edc58684fd2` (branche figée `academy/qa11-ready`), produit P11 `697eaa888eba9358c9feebee1e712c2bc6d748c7`.
 - **Contenu :** QA10 + parcours « Run Harbor & Pine », projet Python sur les commandes de la boutique, consignes en tête des projets, accueils plus courts, texte Finance récupérable, résultats du mois en tête dans « Run a quarter ». [PR 72](https://github.com/theo-pezet/quizgeo/pull/72), qui inclut les PR 64 à 71.
@@ -37,3 +37,12 @@
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
 - **Publier :** [créer le tag](https://github.com/theo-pezet/quizgeo/releases/new?tag=academy-qa%2Fdeploy-2026-12-28-qa11&target=academy%2Fqa11-ready&title=Academy%20QA11&prerelease=1), puis [approuver](https://github.com/theo-pezet/quizgeo/actions/workflows/academy-qa-deploy.yml).
 - **Retour arrière :** vers QA9, la dernière version en ligne.
+
+## QA12 — prête, non publiée (à publier à la place de QA11)
+
+- **Commit à taguer :** `4bb176be95ca0d20538e768a08a0cf9a8d45a2ae` (branche figée `academy/qa12-ready`), produit P12 `2448caab755610f2d0bc174b5071daeb210dec88`.
+- **Contenu :** QA11 + ATLAS Modules 7 et 8, touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035. [PR 81](https://github.com/theo-pezet/quizgeo/pull/81), qui inclut les PR 73 à 80.
+- **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
+- **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
+- **Publier :** [créer le tag](https://github.com/theo-pezet/quizgeo/releases/new?tag=academy-qa%2Fdeploy-2026-12-28-qa12&target=academy%2Fqa12-ready&title=Academy%20QA12&prerelease=1), puis [approuver](https://github.com/theo-pezet/quizgeo/actions/workflows/academy-qa-deploy.yml).
+- **Retour arrière :** vers QA9, la dernière version en ligne. Essayé en local dans un même navigateur Chromium, QA9 → QA12 → QA9 → QA12 : brouillons et résultats ATLAS identiques à chaque ouverture, y compris ceux des modules que QA9 ne connaît pas. Même essai réussi avec du travail Python et Finance, sur la version qui suit QA12.

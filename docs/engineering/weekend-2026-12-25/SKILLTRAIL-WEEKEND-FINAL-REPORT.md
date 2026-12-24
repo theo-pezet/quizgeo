@@ -1,0 +1,121 @@
+# SKILLTRAIL — RAPPORT FINAL DU WEEK-END
+
+> **Brouillon, arrêté au 24 décembre 2026 au soir.** Il sera complété jusqu'au lundi 28. Le détail est dans `JOURNAL.md`, les choix dans `DECISIONS.md`, les versions dans `RELEASES.md`.
+>
+> Tout a été écrit et relu par la même personne, Claude. Aucune validation humaine indépendante n'a eu lieu.
+
+## A. Synthèse
+
+- **Demandé :** consolider les PR #57 et #58, les publier, écrire le Module 4 d'ATLAS, puis choisir la suite.
+- **Obtenu :** QA9 est en ligne avec ATLAS jusqu'au Module 4. QA12 est préparée, non publiée : Modules 5 à 8, lecture et saisie sur téléphone, aide aux erreurs, sauvegarde plus claire.
+- **État du produit :** les tests automatiques passent sur trois moteurs de navigateur. Personne n'a encore appris avec ces modules.
+- **Reste :** publier QA12, l'essayer sur un vrai téléphone, la faire essayer par un débutant.
+
+## B. Traçabilité Git
+
+- **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
+- **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`4bb176b`).
+- **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
+
+| PR | Fusion | Sujet |
+|---|---|---|
+| 57, 58 | `f7973e0`, `4edf9a1` | Passeport JavaScript, Module 3 |
+| 59 | `ce8763e` | ATLAS hébergé, Runner JavaScript séparé, QA8 |
+| 60 | `d247bf7` | Module 4, QA9 |
+| 61, 62, 63 | `7abcc27`, `22d1a81`, `80f9b0b` | Une page par exercice, Modules 5 et 6, QA10 |
+| 64 à 72 | `bf496b6` … `8944d1b` | Parcours « Run Harbor & Pine », pages courtes, projets Python, texte Finance, QA11 |
+| 73 à 80 | `b65df25` … `f8c033a` | Module 7, téléphone, premières leçons, erreurs expliquées, Learn, passeport, listes |
+| 81 | `4bb176b` | Module 8, exercices à refaire, historique HTML/CSS, Backup, QA12 |
+
+## C. Développements
+
+| Mission | Ce que l'apprenant y gagne | Limite |
+|---|---|---|
+| Hébergement d'ATLAS (D-003, D-004) | ATLAS en ligne, code isolé sur une origine distincte | Un troisième Worker à maintenir |
+| Module 4 : formulaires | Lire, vérifier, expliquer une erreur, envoyer une fois | Sous-ensemble de JavaScript |
+| Module 5 : listes et données | Construire la page depuis des données | Même moteur |
+| Module 6 : qualité, sécurité, vitesse | Tester, refuser de mauvaises données, éviter un travail lent | Outils simulés |
+| Module 7 : serveur | Attente, échecs, commande unique, réponses en retard | Ni `fetch` ni `await` écrits par l'apprenant |
+| Module 8 : mesurer | Événements, consentement, entonnoir, test A/B | Règle simple, pas de test statistique |
+| Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
+| Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
+| Téléphone (D-018, D-020, D-023, D-029) | Pages plus courtes, touches de code | Aucun téléphone réel essayé |
+
+Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à côté, des tests unitaires et des tests navigateur.
+
+## D. Décisions
+
+Les 35 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+
+- **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
+- **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
+- **D-015 :** du « code de la boutique » partage le programme de l'apprenant.
+- **D-009, D-022, D-034 :** des tests publiés qui comptent les modules ont été mis à jour, car leur nombre a changé.
+
+**Écart avec la stratégie initiale :** publier ATLAS avant d'écrire le Module 4, et tester le vrai paquet dans un navigateur avant publication.
+
+## E. Anomalies
+
+| Défaut | Cause | Correction |
+|---|---|---|
+| Page en direct bloquée après environ 170 frappes | Limite atteinte pendant une longue utilisation | Corrigé, testé sur 1 500 frappes |
+| Page trop large sur WebKit | Intérieur d'une liste déroulante. Ma première correction était fausse | Corrigé, confirmé par la CI |
+| Erreur d'un ancien import encore affichée | État non effacé | Corrigé dans l'application |
+| Correcteur du Module 4 trop indulgent selon le tirage | Cas trop peu nombreux | Cas ajoutés avant publication |
+| Exercice réussi qui redevenait « en cours » (D-035) | Le même code enregistré deux fois changeait de date | Corrigé, test ajouté |
+| Commit `a994003` poussé avec un test en échec | Ma commande masquait l'échec | Corrigé au commit suivant |
+
+**Non corrigé :** dans l’exercice Python `py0.ctr`, le conseil parle de `print()` même quand la valeur est fausse. Une version 2 a été écrite puis retirée : deux tests publiés fixent la version 1 (D-036).
+
+## F. Validation
+
+- **Node :** 505 tests réussis sur la branche QA12.
+- **Navigateur :** 30 fichiers de tests, en CI sur Chromium, Firefox et WebKit. Chromium seul en local.
+- **Correcteur :** pour les Modules 4 à 8, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
+- **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python et Finance, avec la version qui suit QA12.
+- **Paquet :** contrôles négatifs et simulation du site hébergé (6 tests).
+- **Accessibilité :** axe-core sur 21 écrans, clair et sombre, sans défaut détecté. Un audit automatique ne remplace pas un lecteur d'écran.
+- **Intermittences :** un échec Chromium sur PR 81 a révélé un vrai défaut (D-035). Sur PR 74, un lot annulé avant le premier test, car l'installation du système dépassait 15 minutes (incident d'infrastructure).
+- **NON TESTÉ :** téléphone physique, lecteur d'écran, apprenant réel, usage derrière Cloudflare Access.
+
+## G. Publications
+
+- **En ligne :** QA9, 24 décembre, 18:07 UTC, 43/43 contrôles externes. Un contrôle avait d'abord échoué, le temps de la propagation.
+- **Prêtes, non publiées :** QA10, QA11, QA12. Seule QA12 est utile : elle contient les autres.
+- **Retour arrière :** aucun effectué.
+- La session n'a pas pu créer de tag (refus 403). Le refus n'a pas été contourné : Théo crée le tag et approuve.
+
+## H. Sécurité et intégrité
+
+- Le code de l'apprenant reste isolé, et la CSP n'a pas été assouplie.
+- Le Runner JavaScript a changé une fois depuis QA9, pour le Module 5 : contrat `atlas-js-forms@2`, avec plus d'appels et d'écouteurs permis par action. Temps, mémoire, pile et taille de page restent ceux de la version 1, et les anciens modules gardent la version 1. Les Modules 6 à 8 n'ont pas touché au Runner. À auditer.
+- Cloudflare Access n'a pas été modifié. Aucun secret lu ni écrit.
+- Épingles de QA7, Personal Alpha et application mobile : non modifiées.
+- Dépense supplémentaire : aucune.
+
+## I. Revue critique
+
+**Cinq points de vigilance**
+
+1. Quatre modules écrits en une journée, sans apprenant pour les essayer.
+2. L'apprenant peut fausser les compteurs du code de la boutique. Le passeport est un carnet d'entraînement, pas un certificat.
+3. Les trois formats de brouillon d'ATLAS se ressemblent et doivent être corrigés ensemble, comme pour D-035.
+4. Les captures de téléphone viennent d'un navigateur de bureau à 390 et 320 px.
+5. Trois versions préparées sans retour d'usage : un défaut visible seulement en ligne apparaîtrait tard.
+
+**Choix les moins certains :** refuser `fetch` et `await` aux apprenants ; la règle des 2 points du Module 8 ; le délai de 7 jours pour refaire un exercice.
+
+**À auditer en priorité :** stockage ATLAS, contrat `atlas-js-forms@2`, code de la boutique.
+
+## J. Efficacité
+
+- Quota, temps de développement et temps de validation : non mesurés, donc non estimés ici.
+- Temps perdu : tags refusés, suite de CI trop longue avant découpage, débordement WebKit corrigé en deux fois.
+
+## K. Recommandations
+
+1. Publier QA12, puis l'utiliser une heure sur téléphone avant d'ajouter du contenu.
+2. Faire essayer les Modules 0 et 4 par une personne qui débute.
+3. Réunir les trois formats de brouillon d'ATLAS.
+4. Ensuite seulement, choisir le module suivant.

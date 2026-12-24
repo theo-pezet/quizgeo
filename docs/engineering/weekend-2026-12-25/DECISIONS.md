@@ -209,3 +209,19 @@
 **Constat.** La CI (Chromium) a échoué une fois sur « à refaire après une semaine ». Ce n'était pas le test : si l'enregistrement automatique tombait pendant celui du résultat, le même code recevait une date plus récente. L'exercice réussi semblait de nouveau « en cours », ici et sur Today.
 **Décision.** Un enregistrement automatique au contenu identique garde la date du brouillon, dans les trois formats ATLAS (HTML/CSS, JavaScript, formulaires). Le format stocké et l'historique ne changent pas.
 **Preuve.** Un test qui réenregistre le même code échoue sans la correction et passe avec.
+
+## D-036 — Premier exercice Python : correction essayée, puis retirée
+
+**Constat.** Avec une mauvaise valeur, `py0.ctr` conseille « Print the CTR with print() », alors que le programme affiche déjà quelque chose. C'est le tout premier exercice Python.
+**Essai.** Une version 2 avec un message exact, mêmes tests, mêmes compétences. La CI a échoué : deux tests publiés (`test_sentier_v2_lot3_review.py`) attendent `py0.ctr@1`.
+**Décision.** Retirer la version 2. `AGENTS.md` interdit de modifier un test existant pour obtenir une CI verte, et le gain est petit.
+**À trancher à l'audit.** Autoriser ces deux tests à suivre la version courante de l'exercice.
+
+## D-037 — Les listes Finance aussi
+
+**Décision.** La règle D-029 (statut sous le texte sur téléphone) vaut maintenant pour les chapitres et les leçons Finance.
+
+## D-038 — Les dates de sauvegarde dans un cadre
+
+**Décision.** Le bloc « Last backup » donne d'abord la réponse ; le détail de chaque fichier passe dans un cadre défilant. Aucune information retirée.
+**Test modifié, à auditer.** `test_atlas_versions.py`, écrit le même jour (D-033), compte les cadres de la page : 4 devient 5, car il y en a un de plus. Les textes attendus ne changent pas.

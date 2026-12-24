@@ -1043,7 +1043,7 @@ function settingsPage() {
   return `<div id="settings">
     <div class="page-head"><span class="eyebrow">Settings</span><h1>Settings</h1><p class="intro">Your choices for this device.</p></div>
     <section class="section card stack" aria-labelledby="settings-appearance"><h2 id="settings-appearance">Appearance</h2>
-      <div class="field"><span class="lbl" id="settings-theme-label">Theme</span><div class="seg" role="group" aria-labelledby="settings-theme-label"><button type="button" id="settings-theme-light" data-action="settings-theme-light" aria-pressed="${themeMode === "light"}">Light</button><button type="button" id="settings-theme-dark" data-action="settings-theme-dark" aria-pressed="${themeMode === "dark"}">Dark</button><button type="button" id="settings-theme-system" data-action="settings-theme-system" aria-pressed="${themeMode === "system"}">System</button></div></div>
+      <div class="setting-row"><span class="lbl" id="settings-theme-label">Theme</span><div class="seg" role="group" aria-labelledby="settings-theme-label"><button type="button" id="settings-theme-light" data-action="settings-theme-light" aria-pressed="${themeMode === "light"}">Light</button><button type="button" id="settings-theme-dark" data-action="settings-theme-dark" aria-pressed="${themeMode === "dark"}">Dark</button><button type="button" id="settings-theme-system" data-action="settings-theme-system" aria-pressed="${themeMode === "system"}">System</button></div></div>
       <p class="tiny muted">System follows the appearance of this device. The moon button at the top switches between light and dark.</p>
       <label class="check"><input type="checkbox" id="settings-reduce-motion"${reduceMotion ? " checked" : ""}> Reduce animations</label>
       <p class="tiny muted">If your device already asks for less movement, Academy follows it.</p>
@@ -2101,12 +2101,12 @@ function lastExportPanelHtml() {
             : "No complete global backup download is recorded on this device yet.";
   return `<div class="section panel card" id="lastBackupPanel" data-export-meta-state="${info.readable && info.schemaOk ? "ok" : "problem"}">
     <h2>Last backup download initiated</h2>
-    <p class="tiny muted">This is the date the browser download was started for each scope — not proof that a file was written to disk, where it was saved, or that it is still present. Changes made after that download are not in that file. These dates are stored only on this device in a separate local preference and are not part of any backup format.</p>
+    <p id="lastBackupSummary">${summary}</p>
     ${exportMetaWriteError ? `<p class="notice" id="exportMetaWriteError" role="status">${esc(exportMetaWriteError)}</p>` : ""}
     ${!info.readable || !info.schemaOk || info.problem ? `<p class="notice" id="lastBackupMetaProblem" role="status">${esc(info.problem)}</p>` : ""}
-    ${info.readable && info.schemaOk ? `<ul class="tiny" id="lastBackupScopes">${rows.join("")}</ul>` : ""}
-    <p class="tiny" id="lastBackupSummary">${summary}</p>
     ${reminder ? `<p class="notice" id="backupAgeReminder" role="status">${esc(reminder.text)}</p>` : ""}
+    <h3>Every kind of file, and what these dates mean</h3>
+    ${referenceBox("Backup dates", `<p class="tiny muted">This is the date the browser download was started for each scope — not proof that a file was written to disk, where it was saved, or that it is still present. Changes made after that download are not in that file. These dates are stored only on this device in a separate local preference and are not part of any backup format.</p>${info.readable && info.schemaOk ? `<ul class="tiny" id="lastBackupScopes">${rows.join("")}</ul>` : ""}`)}
   </div>`;
 }
 

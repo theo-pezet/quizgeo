@@ -92,7 +92,7 @@ def test_backup_page_starts_with_the_button(jspage):  # noqa: F811
     for part in ("Imports are idempotent", "strict limit of 5,000,000 UTF-8 bytes", "not tamper-proof", "SHA-256-bound"):
         assert part in text
     boxes = p.locator(".reference-box")
-    assert boxes.count() == 4 and all(boxes.nth(i).get_attribute("tabindex") == "0" for i in range(4))
+    assert boxes.count() == 5 and all(boxes.nth(i).get_attribute("tabindex") == "0" for i in range(5))
     assert p.evaluate("document.documentElement.scrollWidth") <= 390
 
 
