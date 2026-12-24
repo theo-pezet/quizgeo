@@ -119,17 +119,26 @@ function makeJsCheckAttempt({ id, codeRevisionId, at, assistanceEventIds = [], s
 
 test("JSPERSIST contract: versioned JavaScript section, drafts, revisions, checks, assistance and preferences validate strictly", () => {
   assert.equal(ATLAS_JS_STATE_SCHEMA, "skilltrail.atlas.javascript");
-  assert.equal(ATLAS_JS_STATE_VERSION, 1);
-  assert.equal(ATLAS_JS_STORAGE_CONTRACT, "atlas-js-persistence@1");
+  assert.equal(ATLAS_JS_STATE_VERSION, 2);
+  assert.equal(ATLAS_JS_STORAGE_CONTRACT, "atlas-js-persistence@2");
   const data = createAtlasJsData();
   assert.deepEqual(data, {
     schema: "skilltrail.atlas.javascript",
-    version: 1,
+    version: 2,
     drafts: {},
     revisions: {},
     attempts: [],
     assistanceEvents: [],
-    preferences: { lastActivityId: null },
+    preferences: { lastActivityId: null, lastScope: "module2" },
+    module3: {
+      schema: "skilltrail.atlas.javascript.module3",
+      version: 1,
+      drafts: {},
+      revisions: {},
+      attempts: [],
+      assistanceEvents: [],
+      preferences: { lastActivityId: null },
+    },
   });
   assert.equal(validateAtlasJsData(data), true);
 
@@ -217,7 +226,7 @@ test("JSPERSIST contract: versioned JavaScript section, drafts, revisions, check
   // Corruption and unsupported versions are refused.
   const corruptions = [
     (d) => { d.schema = "other"; },
-    (d) => { d.version = 2; },
+    (d) => { d.version = 3; },
     (d) => { d.extra = true; },
     (d) => { d.drafts[ITEM_ID] = { code: "x".repeat(ATLAS_LIMITS.jsCodeChars + 1), updatedAt: T0 }; },
     (d) => { d.drafts[ITEM_ID] = { code: 12, updatedAt: T0 }; },

@@ -294,17 +294,24 @@ export function financeCounts(parsed) {
 export function atlasCounts(data) {
   const revisions = data?.revisions && typeof data.revisions === "object" ? Object.values(data.revisions) : [];
   const js = data?.javascript && typeof data.javascript === "object" ? data.javascript : {};
-  const jsRevisions = js.revisions && typeof js.revisions === "object" ? Object.values(js.revisions) : [];
+  const countContainer = (container) => {
+    const safe = container && typeof container === "object" ? container : {};
+    const lists = safe.revisions && typeof safe.revisions === "object" ? Object.values(safe.revisions) : [];
+    return {
+      drafts: safe.drafts && typeof safe.drafts === "object" ? Object.keys(safe.drafts).length : 0,
+      revisions: lists.reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0),
+      attempts: Array.isArray(safe.attempts) ? safe.attempts.length : 0,
+      assistanceEvents: Array.isArray(safe.assistanceEvents) ? safe.assistanceEvents.length : 0,
+    };
+  };
   return {
     attempts: Array.isArray(data?.attempts) ? data.attempts.length : 0,
     helpEvents: Array.isArray(data?.helpEvents) ? data.helpEvents.length : 0,
     drafts: data?.drafts && typeof data.drafts === "object" ? Object.keys(data.drafts).length : 0,
     revisions: revisions.reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0),
     javascript: {
-      drafts: js.drafts && typeof js.drafts === "object" ? Object.keys(js.drafts).length : 0,
-      revisions: jsRevisions.reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0),
-      attempts: Array.isArray(js.attempts) ? js.attempts.length : 0,
-      assistanceEvents: Array.isArray(js.assistanceEvents) ? js.assistanceEvents.length : 0,
+      ...countContainer(js),
+      module3: countContainer(js.module3),
     },
   };
 }
@@ -543,6 +550,17 @@ export function previewGlobalImport(parsed, current) {
         revisions: { ...atlasReport.javascript.revisions },
         attempts: { ...atlasReport.javascript.attempts },
         assistanceEvents: { ...atlasReport.javascript.assistanceEvents },
+        module3: atlasReport.javascript.module3 ? {
+          added: atlasReport.javascript.module3.totals.added,
+          duplicates: atlasReport.javascript.module3.totals.duplicates,
+          conflicts: atlasReport.javascript.module3.totals.conflicts,
+          dropped: atlasReport.javascript.module3.dropped ?? 0,
+          drafts: { ...atlasReport.javascript.module3.drafts },
+          revisions: { ...atlasReport.javascript.module3.revisions },
+          attempts: { ...atlasReport.javascript.module3.attempts },
+          assistanceEvents: { ...atlasReport.javascript.module3.assistanceEvents },
+          totals: { ...atlasReport.javascript.module3.totals },
+        } : null,
       } : null,
       incomingCounts: parsed.atlas.counts,
     };

@@ -20,11 +20,18 @@ import {
   ATLAS_JS_STATE_VERSION as JS_STATE_VERSION,
   ATLAS_JS_STORAGE_CONTRACT,
   createAtlasJsData,
+  migrateAtlasJsData,
   validateAtlasJsData,
   atlasJsRecordIds,
   previewAtlasJsMerge,
   mergeAtlasJsData,
 } from "./js-storage.mjs";
+import {
+  ATLAS_JS_DOM_WORK_ITEMS,
+  getAtlasJsDomHistoricalCreditEligibility,
+  getAtlasJsDomItem,
+  getAtlasJsDomReferential,
+} from "./js-dom-curriculum.mjs";
 
 export const ATLAS_STATE_SCHEMA = "skilltrail.atlas";
 export const ATLAS_STATE_VERSION = 2;
@@ -71,10 +78,10 @@ export const ATLAS_EVIDENCE_POLICY = Object.freeze({
   rule: "For a whole work item, an attempt is independent only when every deterministic check passes and no hint was opened for that activity before the attempt. Any hint makes the attempt solved with guidance, never independent. Skill credit follows creditRule: only the checks mapped to that skill and the integrity gates decide which skills a partial project demonstrates.",
   creditRule: "A skill is credited only from a recorded deterministic check attempt when every integrity gate passes and every check mapped to that skill in its frozen referential passes. A partially successful project credits only the skills whose mapped checks passed, never all of its skills automatically. A failed gate credits no skill.",
   executionRule: "Typing in the editor, saving a draft, updating the preview or running the page is not evidence: only a recorded check attempt can credit a skill.",
-  javascriptRule: "JavaScript Module 2 skills are credited only from an attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit true (edition atlas-js-module2@3): both sync-subset and observations-valid gates must pass, every check mapped to the skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Experimental referentials @1/@2 are kept in history and never credit retroactively. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification.",
+  javascriptRule: "JavaScript Module 2 skills are credited only from an attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit true (edition atlas-js-module2@3), and Module 3 DOM skills only from a confirmed saved attempt under the current durable edition atlas-js-module3@5 (policy atlas-js-module3-durable@5): both sync-subset and observations-valid gates must pass, every check mapped to the skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Historical @4 Module 3 attempts remain readable under their frozen referential; for the JSDOM-PASS-001 affected skill web.js-dom-select.apply on the interactive cart, @4 credit requires at least one passed scenario demonstrating a state different from the initial empty cart, otherwise a new @5 evaluation is required while unaffected skills and legitimate autonomous proofs remain eligible. Experimental Module 2 referentials @1/@2 and Module 3 referentials @1/@2/@3 are kept in local history and never credit the passport or any durable skill retroactively; @4 stored results/skills are never rewritten. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification.",
   retentionClaim: false,
   retentionLabel: "Retention not assessed yet",
-  retentionRule: "Retention is not claimed: Modules 0, 1 and 2 currently offer one dedicated learning activity per skill and shared projects, not enough distinct, spaced activities to evidence retention.",
+  retentionRule: "Retention is not claimed: Modules 0, 1, 2 and 3 currently offer one dedicated learning activity per skill and shared projects, not enough distinct, spaced activities to evidence retention.",
   tamperEvidence: "Local ATLAS backups are plain JSON, not signed: they are practice records, not a certificate or tamper-proof proof.",
 });
 
@@ -407,10 +414,12 @@ export function serializeAtlasBackup(backup) {
 }
 
 // Document migrations. Version 1 (HTML/CSS only) migrates non-destructively to
-// version 2 by adding an empty, versioned `javascript` persistence section and
-// preserving every HTML/CSS record as-is. A newer saved version is refused
-// (left untouched) rather than misread; older unknown versions are never
-// guessed.
+// version 2 by adding the current versioned `javascript` persistence section
+// and preserving every HTML/CSS record as-is. A v2 state whose nested
+// `javascript` section is still schema v1 is upgraded in memory by adding the
+// isolated Module 3 subsection (`javascript` v1 -> v2). A newer saved version
+// (state or nested section) is refused (left untouched) rather than misread;
+// older unknown versions are never guessed.
 export function migrateAtlasStateDocument(doc) {
   if (!isRecord(doc)) throw Error("ATLAS state: expected an object.");
   if (doc.schema !== ATLAS_STATE_SCHEMA) throw Error("ATLAS state: schema must be " + ATLAS_STATE_SCHEMA);
@@ -418,7 +427,15 @@ export function migrateAtlasStateDocument(doc) {
   if (doc.version > ATLAS_STATE_VERSION) {
     throw Object.assign(Error("ATLAS state: unsupported version " + doc.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
   }
-  if (doc.version === ATLAS_STATE_VERSION) return doc;
+  if (doc.version === ATLAS_STATE_VERSION) {
+    if (!isRecord(doc.javascript)) return doc;
+    if (doc.javascript.version === JS_STATE_VERSION) return doc;
+    const js = migrateAtlasJsData(doc.javascript);
+    if (js === doc.javascript) return doc;
+    const upgraded = cloneAtlasState(doc);
+    upgraded.javascript = js;
+    return upgraded;
+  }
   if (doc.version === ATLAS_STATE_VERSION_V1) {
     const migrated = cloneAtlasState(doc);
     migrated.version = ATLAS_STATE_VERSION;
@@ -602,9 +619,10 @@ export function validateAtlasStateStructure(doc) {
 }
 
 export function exportAtlasBackup(state, exportedAt = new Date().toISOString(), { allowUnknownReferences = true } = {}) {
-  validateAtlasState(state, { allowUnknownReferences });
+  const normalized = migrateAtlasStateDocument(cloneAtlasState(state));
+  validateAtlasState(normalized, { allowUnknownReferences });
   if (!isValidAtlasDate(exportedAt)) throw Error("ATLAS backup: exportedAt must be a real ISO 8601 date-time string.");
-  const backup = { format: ATLAS_BACKUP_FORMAT, version: ATLAS_BACKUP_VERSION, exportedAt, data: cloneAtlasState(state) };
+  const backup = { format: ATLAS_BACKUP_FORMAT, version: ATLAS_BACKUP_VERSION, exportedAt, data: normalized };
   const bytes = utf8ByteLength(serializeAtlasBackup(backup));
   if (bytes > ATLAS_LIMITS.backupBytes) {
     throw Error("ATLAS backup: export is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes after JSON indentation, above the " + ATLAS_LIMITS.backupBytes.toLocaleString("en-GB") + "-byte limit. No backup file was produced.");
@@ -627,15 +645,15 @@ export function parseAtlasBackup(doc) {
     // A raw historical v1 file contains a v1 ATLAS state and is migrated in
     // memory. A v2 state inside a v1 envelope is the normalized output of this
     // same parser, kept parseable so preview/merge compose without a reparse
-    // failure. A future state version is still refused as newer.
+    // failure. A future state version is still refused as newer. A nested
+    // historical `javascript` v1 section is upgraded in memory.
     if (doc.data.version > ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS state: unsupported version " + doc.data.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
-    if (doc.data.version === ATLAS_STATE_VERSION) data = cloneAtlasState(doc.data);
-    else if (doc.data.version === ATLAS_STATE_VERSION_V1) data = migrateAtlasStateDocument(cloneAtlasState(doc.data));
+    if (doc.data.version === ATLAS_STATE_VERSION || doc.data.version === ATLAS_STATE_VERSION_V1) data = migrateAtlasStateDocument(cloneAtlasState(doc.data));
     else throw Error("ATLAS backup: version 1 backup must contain a version 1 ATLAS state.");
   } else {
     if (doc.data.version > ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS state: unsupported version " + doc.data.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
     if (doc.data.version !== ATLAS_STATE_VERSION) throw Error("ATLAS backup: version 2 backup must contain a version 2 ATLAS state.");
-    data = cloneAtlasState(doc.data);
+    data = migrateAtlasStateDocument(cloneAtlasState(doc.data));
   }
   // Preserve unknown historical activity references structurally, but never
   // credit them (see creditedSkills) — they remain visible facts without skills.
@@ -648,6 +666,7 @@ export function parseAtlasBackup(doc) {
 const canonical = (x) => JSON.stringify(x);
 
 export function previewAtlasMerge(current, backupDoc, { alreadyParsed = false } = {}) {
+  current = migrateAtlasStateDocument(cloneAtlasState(current));
   validateAtlasStateStructure(current);
   let backup;
   if (alreadyParsed) {
@@ -738,6 +757,7 @@ export function previewAtlasMerge(current, backupDoc, { alreadyParsed = false } 
 }
 
 export function mergeAtlasBackup(current, backupDoc) {
+  current = migrateAtlasStateDocument(cloneAtlasState(current));
   validateAtlasStateStructure(current);
   const backup = parseAtlasBackup(backupDoc);
   const report = previewAtlasMerge(current, backupDoc);
@@ -817,27 +837,45 @@ function jsAttemptReference(attempt) {
   return item ? getAtlasJsCurriculumReferential(item, attempt.version) : null;
 }
 
-// Only a durable-credit frozen JS referential (@3) can credit skills. Both
-// integrity gates, every mapped check, a valid referenced check revision and
-// a coherent assistance history are enforced by js-storage validation; this
-// projection re-checks the credit gates and stored demonstrated skill status.
-// @1/@2 experimental history and unknown references never credit.
-function jsAttemptSkillCredits(attempt, ref) {
-  if (!ref || ref.durableCredit !== true) return {};
-  if (attempt.status === "not-evaluated" || attempt.outcome === "not-evaluated") return {};
-  if (!ATLAS_JS_CREDIT_GATES.every((id) => attempt.gates?.[id] === "passed")) return {};
+function domAttemptReference(attempt) {
+  const item = getAtlasJsDomItem(attempt.activityId);
+  return item ? getAtlasJsDomReferential(item, attempt.version) : null;
+}
+
+// Only a durable-credit frozen JS referential (Module 2 @3, Module 3 @4/@5)
+// can credit skills. Both integrity gates, every mapped check, a valid
+// referenced check revision and a coherent assistance history are enforced by
+// js-storage validation; this projection re-checks the credit gates, stored
+// demonstrated skill status and the documented JSDOM-PASS-001 historical @4
+// eligibility rule. @1/@2/@3 experimental history and unknown references never
+// credit.
+function jsAttemptSkillCreditAudit(attempt, ref) {
+  const empty = { credits: {}, ineligible: {} };
+  if (!ref || ref.durableCredit !== true) return empty;
+  if (attempt.status === "not-evaluated" || attempt.outcome === "not-evaluated") return empty;
+  if (!ATLAS_JS_CREDIT_GATES.every((id) => attempt.gates?.[id] === "passed")) return empty;
   const checkStatus = new Map((attempt.checks ?? []).filter((c) => c.kind === "check").map((c) => [c.id, c.status]));
   const storedSkills = new Map((attempt.skills ?? []).map((s) => [s.id, s.status]));
   const level = attempt.assistance === "with-help" ? "with-help" : "independent";
   const credits = {};
+  const ineligible = {};
   for (const skill of ref.skills) {
     const required = ref.skillChecks?.[skill];
     if (!Array.isArray(required) || !required.length) continue;
     if (storedSkills.get(skill) !== "demonstrated") continue;
     if (!required.every((id) => checkStatus.get(id) === "passed")) continue;
+    const eligibility = getAtlasJsDomHistoricalCreditEligibility(attempt, ref, skill);
+    if (!eligibility.eligible) {
+      ineligible[skill] = eligibility.reason;
+      continue;
+    }
     credits[skill] = level;
   }
-  return credits;
+  return { credits, ineligible };
+}
+
+function jsAttemptSkillCredits(attempt, ref) {
+  return jsAttemptSkillCreditAudit(attempt, ref).credits;
 }
 
 function jsOutcomeLabel(attempt, ref) {
@@ -858,9 +896,11 @@ function creditEntry(credited, skill, level) {
 
 // Evidence projection: only structurally valid attempts with a known frozen
 // referential that authorizes durable credit can credit skills. HTML/CSS uses
-// the @1 referentials above; JavaScript uses only @3 durable referentials and
-// ignores experimental @1/@2 history and unknown references. This is persisted
-// local practice evidence, not certification; retention is not assessed.
+// the @1 referentials above; JavaScript uses Module 2 @3 and Module 3 @4/@5
+// durable referentials, applying the documented JSDOM-PASS-001 eligibility
+// filter to affected historical @4 project evidence, and ignores experimental
+// @1/@2/@3 history and unknown references. This is persisted local practice
+// evidence, not certification; retention is not assessed.
 export function creditedSkills(state) {
   validateAtlasStateStructure(state);
   const credited = {};
@@ -872,6 +912,11 @@ export function creditedSkills(state) {
   }
   for (const attempt of state.javascript?.attempts ?? []) {
     const ref = jsAttemptReference(attempt);
+    const credits = jsAttemptSkillCredits(attempt, ref);
+    for (const skill of Object.keys(credits)) creditEntry(credited, skill, credits[skill]);
+  }
+  for (const attempt of state.javascript?.module3?.attempts ?? []) {
+    const ref = domAttemptReference(attempt);
     const credits = jsAttemptSkillCredits(attempt, ref);
     for (const skill of Object.keys(credits)) creditEntry(credited, skill, credits[skill]);
   }
@@ -913,6 +958,13 @@ export function atlasEvidence(state) {
   }
   for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) {
     const ref = getAtlasJsCurriculumReferential(item);
+    if (!ref || ref.durableCredit !== true) continue;
+    for (const skill of ref.skills) {
+      if (skills[skill] && !skills[skill].workItems.includes(item.id)) skills[skill].workItems.push(item.id);
+    }
+  }
+  for (const item of ATLAS_JS_DOM_WORK_ITEMS) {
+    const ref = getAtlasJsDomReferential(item);
     if (!ref || ref.durableCredit !== true) continue;
     for (const skill of ref.skills) {
       if (skills[skill] && !skills[skill].workItems.includes(item.id)) skills[skill].workItems.push(item.id);
@@ -983,13 +1035,13 @@ export function atlasEvidence(state) {
     if (index < 0) throw Error("unreachable");
   }
   const jsAttempts = Array.isArray(state.javascript?.attempts) ? state.javascript.attempts : [];
-  for (const attempt of jsAttempts) {
-    const item = getAtlasJsCurriculumItem(attempt.activityId);
-    const ref = jsAttemptReference(attempt);
+  const pushExperimentalJsAttempt = (attempt, item, ref, sourceModule) => {
     const known = Boolean(ref);
     const durable = ref?.durableCredit === true;
     const experimentalRef = known && !durable;
-    const credits = durable ? jsAttemptSkillCredits(attempt, ref) : {};
+    const audit = durable ? jsAttemptSkillCreditAudit(attempt, ref) : { credits: {}, ineligible: {} };
+    const credits = audit.credits;
+    const historicalIneligibleSkills = Object.keys(audit.ineligible);
     const time = Date.parse(attempt.at);
     if (durable) {
       for (const skill of ref.skills) {
@@ -1009,6 +1061,7 @@ export function atlasEvidence(state) {
       durable,
       experimental: experimentalRef,
       source: "javascript",
+      ...(sourceModule === "module3" ? { module: "module3" } : {}),
       title: item?.title ?? attempt.activityId,
       kind: item?.kind ?? "activity",
       storedPassed: attempt.status === "passed",
@@ -1023,6 +1076,11 @@ export function atlasEvidence(state) {
       gates: attempt.gates ? { ...attempt.gates } : null,
       credits: { ...credits },
       creditedSkills: Object.keys(credits),
+      ...(durable ? {
+        historicalIneligibleSkills,
+        historicalIneligibleReasons: { ...audit.ineligible },
+        needsReevaluation: [...historicalIneligibleSkills],
+      } : {}),
       unresolvedReason: known ? null : "unknown-reference",
       evidenceId: durable ? evidenceId(attempt.activityId, attempt.version, attempt.id) : null,
     };
@@ -1040,6 +1098,12 @@ export function atlasEvidence(state) {
         source: "javascript",
       });
     }
+  };
+  for (const attempt of jsAttempts) pushExperimentalJsAttempt(attempt, getAtlasJsCurriculumItem(attempt.activityId), jsAttemptReference(attempt), "module2");
+  for (const attempt of state.javascript?.module3?.attempts ?? []) {
+    const item = getAtlasJsDomItem(attempt.activityId);
+    const ref = item ? getAtlasJsDomReferential(item, attempt.version) : null;
+    pushExperimentalJsAttempt(attempt, item, ref, "module3");
   }
   combined.sort((a, b) => (a.time === b.time ? a.seq - b.seq : a.time - b.time));
   const attempts = combined.map((entry) => entry.row);

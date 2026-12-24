@@ -46,6 +46,15 @@ import {
 } from "./js-storage.mjs";
 import { ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS, getAtlasJsCurriculumItem } from "./js-curriculum-content.mjs";
 import { evaluateAtlasJsCurriculumScenario, getAtlasJsCurriculumPlan, summarizeAtlasJsCurriculumEvaluation } from "./js-curriculum.mjs";
+import {
+  ATLAS_JS_DOM_VERSION,
+  ATLAS_JS_DOM_POLICY,
+  getAtlasJsDomItem,
+  getAtlasJsDomPlan,
+  evaluateAtlasJsDomScenario,
+  summarizeAtlasJsDomEvaluation,
+} from "./js-dom-curriculum.mjs";
+import { createAtlasJsData } from "./js-storage.mjs";
 
 const T0 = "2026-12-19T10:00:00.000Z";
 const T1 = "2026-12-19T10:00:01.000Z";
@@ -205,7 +214,11 @@ test("PERSISTENCE01 contract: revision history, limits, migrations and native ba
   const empty = createAtlasState();
   assert.deepEqual(empty, {
     schema: "skilltrail.atlas", version: 2, attempts: [], helpEvents: [], drafts: {}, revisions: {},
-    javascript: { schema: "skilltrail.atlas.javascript", version: 1, drafts: {}, revisions: {}, attempts: [], assistanceEvents: [], preferences: { lastActivityId: null } },
+    javascript: {
+      schema: "skilltrail.atlas.javascript", version: 2, drafts: {}, revisions: {}, attempts: [], assistanceEvents: [],
+      preferences: { lastActivityId: null, lastScope: "module2" },
+      module3: { schema: "skilltrail.atlas.javascript.module3", version: 1, drafts: {}, revisions: {}, attempts: [], assistanceEvents: [], preferences: { lastActivityId: null } },
+    },
   });
   const state = createAtlasState();
   const revision = applyAtlasDraft(state, { activityId: "atlas.html-document", html: "<h1>A</h1>", css: "body { color: #20282b; }", kind: "autosave", at: T0, id: "rev-1" });
@@ -824,6 +837,30 @@ function jsStoredAssistance(id, kind, hintIndex, at, itemId = "atlas.js-variable
   return createStoredAtlasJsAssistanceEvent({ id, itemId, kind, hintIndex, at, sequence: 0 });
 }
 
+function domPassingSummary(itemId = "atlas.js-dom-updating", meta = {}) {
+  const item = getAtlasJsDomItem(itemId);
+  const plan = getAtlasJsDomPlan(itemId);
+  const envelope = (scenario) => {
+    const snapshotHtml = `<main id="snap">${[...new Set([...scenario.observeIds, ...Object.keys(scenario.expectedClasses)])].map((id) => {
+      const text = scenario.observeIds.includes(id) ? scenario.expectedTexts[id] : "";
+      const cls = scenario.expectedClasses[id]?.join(" ") || "";
+      return `<p id="${id}"${cls ? ` class="${cls}"` : ""}>${String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</p>`;
+    }).join("")}</main>`;
+    return { type: "result", result: {
+      v: 1, type: "result", id: "dom-eval-1", kind: "evaluation", status: "ok",
+      validation: { ok: true, code: "in-scope", message: "ok", line: null, column: null },
+      observation: { type: "undefined", value: null },
+      domReadings: scenario.observeIds.map((id) => ({ id, exists: true, text: scenario.expectedTexts[id] })),
+      console: [], snapshotHtml, elements: [], error: null, timings: { executeMs: 1, totalMs: 2 },
+    } };
+  };
+  const results = plan.scenarios.map((scenario) => evaluateAtlasJsDomScenario(item, scenario, envelope(scenario)));
+  return summarizeAtlasJsDomEvaluation(item, results, {
+    expectedScenarios: plan.scenarios, seed: plan.seed, fixedScenarioCount: plan.fixedScenarioCount,
+    generatedScenarioCount: plan.generatedScenarioCount, hintsUsed: 0, ...meta,
+  });
+}
+
 test("JSPERSIST storage: v1 saved document migrates to v2 non-destructively and JS data survives reload in the same ATLAS database", async () => {
   const v1Doc = {
     schema: ATLAS_STATE_SCHEMA, version: 1,
@@ -1008,4 +1045,97 @@ test("JSPERSIST storage: queued JS writes collide safely across stale revisions 
   for (const attempt of attempts) assert.ok(revisionIds.has(attempt.codeRevisionId), "every persisted attempt references a retained revision");
   assert.equal(validateAtlasStateStructure(cap.confirmedSnapshot()), true);
   cap.close();
+});
+
+test("JSPERSIST DOM storage: Module 3 records persist in module3, migrate from JS v1, survive reopen/read-only/quota without touching Module 2", async () => {
+  const idb = fakeIndexedDB();
+  let tick = 0;
+  const now = () => addSeconds(T0, ++tick * 200);
+  const store = await storeDb(idb, true, now);
+  const item = getAtlasJsDomItem("atlas.js-dom-updating");
+  const t1 = now();
+  assert.equal((await store.saveJsDraft(item.id, item.starterCode, "start", { at: t1 })).ok, true);
+  assert.equal((await store.saveJsDraft(item.id, "// autosave one", "autosave", { at: addSeconds(t1, 5) })).ok, true);
+  assert.equal((await store.saveJsDraft(item.id, "// autosave two", "autosave", { at: addSeconds(t1, 10) })).ok, true);
+  assert.equal(store.jsRevisionsOf(item.id).length, 2, "Module 3 autosaves coalesce in their own history");
+  const hintAt = now();
+  const hint = createStoredAtlasJsAssistanceEvent({
+    id: "dom-store-hint-1", itemId: item.id, kind: ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint, hintIndex: 1, at: hintAt, sequence: 0,
+  });
+  assert.equal((await store.addJsAssistanceEvent(hint)).ok, true);
+  const checkAt = now();
+  const attempt = createAtlasJsAttemptFromSummary(domPassingSummary(item.id, { hintsUsed: 1 }), {
+    id: "dom-store-attempt-1", at: checkAt, codeRevisionId: "dom-store-check-1", assistanceEventIds: [],
+  });
+  assert.equal(attempt.version, 5);
+  assert.equal(attempt.evaluationRef, "atlas:atlas.js-dom-updating@5");
+  assert.equal(attempt.moduleVersion, ATLAS_JS_DOM_VERSION);
+  assert.equal(attempt.policy, ATLAS_JS_DOM_POLICY);
+  const check = await store.saveJsCheck({ activityId: item.id, code: item.solutionCode, attempt, at: checkAt });
+  assert.equal(check.ok, true);
+  assert.equal(check.detail.codeRevisionId, "dom-store-check-1");
+  assert.equal((await store.setJsPreference({ lastActivityId: item.id, scope: "module3" })).ok, true);
+  assert.equal((await store.flush()).ok, true);
+  assert.equal(store.getJsDraft(item.id).code, item.solutionCode);
+  assert.equal(store.jsRevisionsOf(item.id).some((r) => r.kind === "check" && r.id === "dom-store-check-1"), true);
+  assert.equal(store.jsAttempts("module3").length, 1);
+  assert.equal(store.jsAttempts().length, 0, "default jsAttempts remains the Module 2 list");
+  assert.equal(store.jsAssistanceEvents("module3").length, 1);
+  assert.equal(store.jsAssistanceEvents("module3")[0].durable, true, "confirmed @5 Module 3 assistance is durable local practice help");
+  assert.equal(store.jsPreferences("module3").lastActivityId, item.id);
+  assert.equal(store.jsPreferences("module2").lastScope, "module3");
+  assert.equal(store.jsPreferences("module2").lastActivityId, null);
+  const savedDoc = store.confirmedSnapshot();
+  assert.equal(validateAtlasStateStructure(savedDoc), true);
+  assert.deepEqual(savedDoc.javascript.drafts, {}, "Module 3 draft does not appear in Module 2 drafts");
+  assert.deepEqual(savedDoc.javascript.revisions, {}, "Module 3 revisions do not appear in Module 2 revisions");
+  assert.deepEqual(savedDoc.javascript.attempts, []);
+  assert.equal(savedDoc.javascript.module3.attempts[0].outcome, "with-help");
+  assert.deepEqual(creditedSkills(savedDoc), {
+    "web.js-dom-text.apply": { independent: false, withHelp: true, attempts: 1 },
+  }, "confirmed @5 attempt survives storage flush and credits with guidance only");
+  store.close();
+
+  // Reopen in a new read-only tab: Module 3 records are readable, no write occurs.
+  const reader = await storeDb(idb, false, now);
+  assert.equal(reader.readOnly(), true);
+  assert.equal(reader.getJsDraft(item.id).code, item.solutionCode);
+  assert.equal(reader.jsAttempts("module3").length, 1);
+  assert.equal(reader.jsAssistanceEvents("module3")[0].id, "dom-store-hint-1");
+  assert.equal(reader.jsPreferences("module3").lastActivityId, item.id);
+  const denied = await reader.saveJsDraft(item.id, "// read-only denied", "manual");
+  assert.equal(denied.ok, false);
+  assert.equal(denied.readOnly, true);
+  reader.close();
+  const writer = await storeDb(idb, true, now);
+  assert.equal(writer.getJsDraft(item.id).code, item.solutionCode, "read-only attempt never replaced the saved Module 3 draft");
+  writer.close();
+
+  // Quota and interruption on Module 3 writes leave the saved Module 2 and 3 state intact.
+  for (const faultName of ["QuotaExceededError", "AbortError"]) {
+    let failState = false;
+    const faultIdb = fakeIndexedDB({ failPut: (key) => (failState && key === ATLAS_STATE_KEY ? { name: faultName, message: "Synthetic " + faultName } : null) });
+    let fTick = 0;
+    const fNow = () => addSeconds(T0, ++fTick * 200);
+    const faultStore = await storeDb(faultIdb, true, fNow);
+    const firstAt = fNow();
+    assert.equal((await faultStore.saveJsDraft(item.id, item.starterCode, "start", { at: firstAt })).ok, true);
+    assert.equal((await faultStore.flush()).ok, true);
+    const beforeText = rawRecord(faultIdb, ATLAS_STATE_KEY).text;
+    failState = true;
+    const failed = await faultStore.saveJsDraft(item.id, "// unsaved module3 draft", "manual");
+    assert.equal(failed.ok, false);
+    assert.equal(failed.error?.name, faultName);
+    assert.equal((await faultStore.flush()).ok, false);
+    assert.equal(rawRecord(faultIdb, ATLAS_STATE_KEY).text, beforeText, `${faultName}: persisted document is untouched`);
+    assert.equal(faultStore.confirmedSnapshot().javascript.module3.drafts[item.id].code, item.starterCode, `${faultName}: optimistic draft is not confirmed`);
+    faultStore.close();
+  }
+
+  // Memory fallback also dispatches Module 3 writes without confirming them.
+  const memory = createAtlasMemoryStore({ problem: { name: "AtlasStorageUnavailableError", message: "IndexedDB unavailable" } });
+  assert.equal((await memory.saveJsDraft(item.id, "// memory module3", "manual")).ok, false);
+  assert.deepEqual(memory.confirmedSnapshot().javascript.module3.drafts, {}, "unconfirmed Module 3 draft never becomes confirmed evidence");
+  assert.equal(memory.confirmedSnapshot().javascript.module3.attempts.length, 0);
+  assert.equal(validateAtlasStateStructure({ ...createAtlasState(), javascript: createAtlasJsData() }), true);
 });

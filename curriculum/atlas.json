@@ -59,13 +59,14 @@
     {
       "id": "javascript-dom",
       "labels": { "en": "DOM manipulation and browser events" },
-      "skills": ["web.javascript-dom.apply"],
-      "decision": {
-        "status": "practice-planned",
-        "reason": "JavaScript fundamentals are now practised in ATLAS Module 2 edition 3; mobile DOM and browser events remain planned because the evaluated subset stays synchronous and DOM-free. Interactive web applications remain a separate planned concept; the hosted prototypes stay behind loopback opt-in gates.",
-        "by": "Claude (ATLAS JS SKILL PASSPORT 01, read from the mobile snapshot; to be confirmed by Theo and ChatGPT)",
-        "date": "2026-12-23"
-      }
+      "skills": [
+        "web.js-dom-select.apply",
+        "web.js-dom-text.apply",
+        "web.js-dom-classes.apply",
+        "web.js-dom-events.apply",
+        "web.js-dom-state.apply",
+        "web.js-dom-debugging.apply"
+      ]
     },
     {
       "id": "forms-validation",
@@ -84,9 +85,9 @@
       "skills": ["web.interactive-web-apps.apply"],
       "decision": {
         "status": "practice-planned",
-        "reason": "Mobile covers DOM events, async JavaScript, modules and browser applications; ATLAS practice needs a JavaScript execution sandbox that is not part of this no-script foundation slice.",
-        "by": "Claude (ATLAS foundation, read from the mobile content; to be confirmed by Théo and ChatGPT)",
-        "date": "2026-12-18"
+        "reason": "DOM selection, textContent, visual classes, controlled click events and interactive state are practised in ATLAS Module 3 edition 4 within the isolated virtual-DOM subset. Mobile async JavaScript, modules, frameworks, HTTP applications and the separate planned interactive-web-apps project remain planned for a later Academy mission.",
+        "by": "Claude (ATLAS JS DOM SKILL PASSPORT 01, read from the mobile content; to be confirmed by Theo and ChatGPT)",
+        "date": "2026-12-24"
       }
     },
     {
@@ -115,6 +116,11 @@
     {
       "id": "atlas-js-order-engine",
       "labels": { "en": "Harbor & Pine order engine: pure synchronous JavaScript variables, operators, conditions, functions, arrays/objects and validation" },
+      "status": "available"
+    },
+    {
+      "id": "atlas-js-dom-interactive-cart",
+      "labels": { "en": "Harbor & Pine interactive cart: DOM selectors, textContent, visual classes, controlled click events and interactive state" },
       "status": "available"
     }
   ],
@@ -184,6 +190,7 @@
     { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS Module 01)" },
     { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:css-box-model", "reviewedBy": "Claude (ATLAS Module 01)" },
     { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:flexbox-grid-responsive", "reviewedBy": "Claude (ATLAS Module 01)" },
-    { "from": "project:atlas-js-order-engine", "type": "applies", "to": "concept:javascript-fundamentals", "reviewedBy": "Claude (ATLAS JS SKILL PASSPORT 01)" }
+    { "from": "project:atlas-js-order-engine", "type": "applies", "to": "concept:javascript-fundamentals", "reviewedBy": "Claude (ATLAS JS SKILL PASSPORT 01)" },
+    { "from": "project:atlas-js-dom-interactive-cart", "type": "applies", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS JS DOM SKILL PASSPORT 01)" }
   ]
 }

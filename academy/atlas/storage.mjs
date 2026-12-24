@@ -30,6 +30,7 @@ import {
   appendAtlasJsAssistanceEvent,
   setAtlasJsPreference,
   cloneAtlasJsData,
+  getAtlasJsModule,
 } from "./js-storage.mjs";
 import { atlasWorkItem } from "./content.mjs";
 
@@ -216,11 +217,28 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
     },
     getDraft: (id) => (doc.drafts[id] ? { ...doc.drafts[id] } : null),
     revisionsOf: (id) => (doc.revisions?.[id] ?? []).map((r) => ({ ...r })),
-    getJsDraft: (activityId) => (doc.javascript?.drafts?.[activityId] ? { ...doc.javascript.drafts[activityId] } : null),
-    jsRevisionsOf: (activityId) => (doc.javascript?.revisions?.[activityId] ?? []).map((r) => ({ ...r })),
-    jsAttempts: () => (doc.javascript?.attempts ?? []).map((a) => cloneAtlasState(a)),
-    jsAssistanceEvents: () => (doc.javascript?.assistanceEvents ?? []).map((e) => cloneAtlasState(e)),
-    jsPreferences: () => ({ ...(doc.javascript?.preferences ?? { lastActivityId: null }) }),
+    getJsDraft: (activityId) => {
+      const moduleId = getAtlasJsModule(activityId);
+      const container = moduleId === "module3" ? doc.javascript?.module3 : doc.javascript;
+      return container?.drafts?.[activityId] ? { ...container.drafts[activityId] } : null;
+    },
+    jsRevisionsOf: (activityId) => {
+      const moduleId = getAtlasJsModule(activityId);
+      const container = moduleId === "module3" ? doc.javascript?.module3 : doc.javascript;
+      return (container?.revisions?.[activityId] ?? []).map((r) => ({ ...r }));
+    },
+    jsAttempts: (moduleId = "module2") => {
+      const container = moduleId === "module3" ? doc.javascript?.module3 : doc.javascript;
+      return (container?.attempts ?? []).map((a) => cloneAtlasState(a));
+    },
+    jsAssistanceEvents: (moduleId = "module2") => {
+      const container = moduleId === "module3" ? doc.javascript?.module3 : doc.javascript;
+      return (container?.assistanceEvents ?? []).map((e) => cloneAtlasState(e));
+    },
+    jsPreferences: (moduleId = "module2") => {
+      const container = moduleId === "module3" ? doc.javascript?.module3 : doc.javascript;
+      return { ...(container?.preferences ?? { lastActivityId: null }) };
+    },
     saveJsDraft: (activityId, code, kind = "autosave", { at = now() } = {}) => attempt((next) => {
       const r = applyAtlasJsDraft(next.javascript, { activityId, code, kind, at, id: newAtlasJsId("atlas-js-revision") });
       return { revision: r.revision, droppedRevisions: r.droppedRevisions.length, droppedAttempts: r.droppedAttempts.length };
@@ -232,7 +250,7 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
       return { attemptId: jsAttempt.id, codeRevisionId: jsAttempt.codeRevisionId, droppedRevisions: r.droppedRevisions.length, droppedAttempts: r.droppedAttempts.length };
     }, true),
     addJsAssistanceEvent: (event) => attempt((next) => { appendAtlasJsAssistanceEvent(next.javascript, event); return { eventId: event.id }; }, true),
-    setJsPreference: ({ lastActivityId }) => attempt((next) => { setAtlasJsPreference(next.javascript, { lastActivityId }); return { lastActivityId }; }, true),
+    setJsPreference: ({ lastActivityId, scope = undefined }) => attempt((next) => { const r = setAtlasJsPreference(next.javascript, { lastActivityId, scope }); return { lastActivityId: r.lastActivityId, scope: r.scope }; }, true),
     saveDraft: (activityId, html, css, kind = "autosave", { at = now() } = {}) => attempt((next) => applyAtlasDraft(next, { activityId, html, css, kind, at }), true),
     saveCheck: ({ activityId, html, css, attempt: checkAttempt, at = now() }) => attempt((next) => { applyAtlasDraft(next, { activityId, html, css, kind: "check", at }); next.attempts.push(cloneAtlasState(checkAttempt)); }, true),
     addHelp: (event) => attempt((next) => { next.helpEvents.push(cloneAtlasState(event)); }, true),
@@ -401,20 +419,27 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
       return (currentDoc.revisions?.[activityId] ?? []).map((revision) => ({ ...revision }));
     },
     getJsDraft(activityId) {
-      const draft = currentDoc.javascript?.drafts?.[activityId];
+      const moduleId = getAtlasJsModule(activityId);
+      const container = moduleId === "module3" ? currentDoc.javascript?.module3 : currentDoc.javascript;
+      const draft = container?.drafts?.[activityId];
       return draft ? { ...draft } : null;
     },
     jsRevisionsOf(activityId) {
-      return (currentDoc.javascript?.revisions?.[activityId] ?? []).map((revision) => ({ ...revision }));
+      const moduleId = getAtlasJsModule(activityId);
+      const container = moduleId === "module3" ? currentDoc.javascript?.module3 : currentDoc.javascript;
+      return (container?.revisions?.[activityId] ?? []).map((revision) => ({ ...revision }));
     },
-    jsAttempts() {
-      return (currentDoc.javascript?.attempts ?? []).map((attempt) => cloneAtlasState(attempt));
+    jsAttempts(moduleId = "module2") {
+      const container = moduleId === "module3" ? currentDoc.javascript?.module3 : currentDoc.javascript;
+      return (container?.attempts ?? []).map((attempt) => cloneAtlasState(attempt));
     },
-    jsAssistanceEvents() {
-      return (currentDoc.javascript?.assistanceEvents ?? []).map((event) => cloneAtlasState(event));
+    jsAssistanceEvents(moduleId = "module2") {
+      const container = moduleId === "module3" ? currentDoc.javascript?.module3 : currentDoc.javascript;
+      return (container?.assistanceEvents ?? []).map((event) => cloneAtlasState(event));
     },
-    jsPreferences() {
-      return { ...(currentDoc.javascript?.preferences ?? { lastActivityId: null }) };
+    jsPreferences(moduleId = "module2") {
+      const container = moduleId === "module3" ? currentDoc.javascript?.module3 : currentDoc.javascript;
+      return { ...(container?.preferences ?? { lastActivityId: null }) };
     },
     saveJsDraft(activityId, code, kind = "autosave", { at = now() } = {}) {
       return commitMutation(
@@ -445,11 +470,11 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
         { optimistic: true },
       );
     },
-    setJsPreference({ lastActivityId }) {
+    setJsPreference({ lastActivityId, scope = undefined }) {
       return commitMutation(
         (next) => {
-          setAtlasJsPreference(next.javascript, { lastActivityId });
-          return { lastActivityId };
+          const r = setAtlasJsPreference(next.javascript, { lastActivityId, scope });
+          return { lastActivityId: r.lastActivityId, scope: r.scope };
         },
         { optimistic: true },
       );

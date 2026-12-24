@@ -164,7 +164,7 @@ test("Academy JS client validators reject stale, ambiguous or malformed Runner r
   assert.equal(client.stop(), false);
 });
 
-test("JS workspace friendly diagnostics cover contract errors and no new skill/referential exists", () => {
+test("JS workspace friendly diagnostics cover contract errors and current/legacy skill referential boundaries", () => {
   assert.match(friendlyJsError({ name: "SyntaxError", message: "unexpected token" }), /Syntax error/);
   assert.match(friendlyJsError({ name: "ReferenceError", message: "'missingName' is not defined" }), /Unknown name/);
   assert.match(friendlyJsError({ name: "ReferenceError", message: "Unsupported browser API: fetch is not available in the isolated runner." }), /Unavailable browser API/);
@@ -173,11 +173,12 @@ test("JS workspace friendly diagnostics cover contract errors and no new skill/r
   assert.match(friendlyJsError({ name: "UnhandledRejectionError", message: "Unhandled promise rejection" }), /Promise\/async are experimental/);
   assert.match(friendlyJsError({ name: "TimeoutError", message: "Execution exceeded" }), /1000 ms execution limit/);
   assert.match(technicalJsError({ name: "TypeError", message: "bad", line: 2, column: 3 }), /TypeError: bad \(line 2, column 3\)/);
-  // Six JavaScript skills are now registered for the local durable passport,
-  // while HTML/CSS work items and frozen contract referentials stay separate.
-  assert.equal(Object.keys(ATLAS_SKILLS).length, 18);
+  // Twelve JavaScript skills are registered for the local durable passport
+  // (six Module 2 + six Module 3), while HTML/CSS work items and frozen
+  // HTML/CSS contract referentials stay separate.
+  assert.equal(Object.keys(ATLAS_SKILLS).length, 24);
   assert.equal(ATLAS_WORK_ITEMS.length, 14);
-  assert.equal(Object.keys(ATLAS_SKILLS).filter((id) => /^web\.js-/.test(id)).length, 6);
+  assert.equal(Object.keys(ATLAS_SKILLS).filter((id) => /^web\.js-/.test(id)).length, 12);
   assert.ok(!Object.keys(ATLAS_EVALUATION_REFERENTIALS).some((id) => /javascript|\bjs\b/i.test(id)));
   const demoSource = readFileSync(new URL("./js-demo.mjs", import.meta.url), "utf8");
   assert.ok(!/\b(?:Promise|async|await)\b/.test(ATLAS_JS_DEMO_SCRIPT), "demo script stays synchronous");

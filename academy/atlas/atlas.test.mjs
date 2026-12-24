@@ -75,7 +75,7 @@ test("ATLAS content: two modules, 12 progressive activities, two projects, valid
   const htmlCssSkills = Object.keys(ATLAS_SKILLS).filter((skill) => !skill.startsWith("web.js-"));
   assert.equal(htmlCssSkills.length, 12);
   assert.deepEqual([...new Set([...module0Skills, ...module1Skills])].sort(), htmlCssSkills.sort());
-  assert.equal(Object.keys(ATLAS_SKILLS).filter((skill) => skill.startsWith("web.js-")).length, 6);
+  assert.equal(Object.keys(ATLAS_SKILLS).filter((skill) => skill.startsWith("web.js-")).length, 12, "six Module 2 + six Module 3 durable JavaScript skills");
   assert.deepEqual([...ATLAS_PROJECT.skills].sort(), [...module0Skills].sort());
   assert.deepEqual([...ATLAS_PROJECTS[1].skills].sort(), htmlCssSkills.sort());
 });

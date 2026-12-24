@@ -80,12 +80,21 @@ def expected_atlas_doc(state=None):
         "version": 2,
         "javascript": {
             "schema": "skilltrail.atlas.javascript",
-            "version": 1,
+            "version": 2,
             "drafts": {},
             "revisions": {},
             "attempts": [],
             "assistanceEvents": [],
-            "preferences": {"lastActivityId": None},
+            "preferences": {"lastActivityId": None, "lastScope": "module2"},
+            "module3": {
+                "schema": "skilltrail.atlas.javascript.module3",
+                "version": 1,
+                "drafts": {},
+                "revisions": {},
+                "attempts": [],
+                "assistanceEvents": [],
+                "preferences": {"lastActivityId": None},
+            },
         },
     }
 
@@ -296,7 +305,7 @@ def test_global_v2_complete_export_blank_origin_restore_unicode_and_double_impor
         assert inv["python"]["counts"]["projects"] == 1 and inv["python"]["counts"]["attempts"] == 4
         assert inv["atlas"]["counts"] == {
             "attempts": 1, "helpEvents": 1, "drafts": 1, "revisions": 2,
-            "javascript": {"drafts": 0, "revisions": 0, "attempts": 0, "assistanceEvents": 0},
+            "javascript": {"drafts": 0, "revisions": 0, "attempts": 0, "assistanceEvents": 0, "module3": {"drafts": 0, "revisions": 0, "attempts": 0, "assistanceEvents": 0}},
         }
         assert inv["preferences"]["counts"]["keys"] == 2
         assert "é 漢 😀" in raw
@@ -1123,6 +1132,173 @@ def test_global_v2_review01_qa7_authentic_atlas_backup_restores_uncredited_and_r
         assert page.locator('[data-action="global-import-confirm"]').count() == 0
         assert atlas_saved(page) == before_refusal
         assert page.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+def test_global_v2_dom_review01_authentic_v3_backup_restores_uncredited_and_rejects_mutations(gb_browser, base_url, tmp_path):
+    """ATLAS JS DOM SKILL PASSPORT 01 / DOM PERSIST 01: an authentic @3
+    Module 3 global v2 backup restores into a blank profile as experimental
+    history without durable credit, survives a double import unchanged, and
+    mutated historical results are refused before any write."""
+    fixture = ACADEMY / "tests" / "fixtures" / "atlas-js" / "dom-v3-global-backup-v2.json"
+    env = json.loads(fixture.read_text(encoding="utf-8"))
+    ctx, page = new_page(gb_browser, base_url)
+    try:
+        open_backup(page)
+        page.set_input_files("#globalImportFile", str(fixture))
+        wait_until(page, "document.getElementById('globalImportPreview').textContent.includes('global backup v2')")
+        preview = page.inner_text("#globalImportPreview")
+        assert "Sections present: Finance & Analytics, Python workspace, ATLAS, Preferences." in preview
+        assert "ATLAS: 5 new records to add" in preview
+        assert "5 JavaScript records to add (0 drafts, 0 code revisions, 0 evaluated attempts, 0 assistance events), Module 3 local history: 5 new records (1 draft, 2 revisions, 1 evaluated attempt, 1 assistance event; saved locally; confirmed @5 attempts can credit local skills; historical @4 readable under JSDOM-PASS-001 eligibility; @1/@2/@3 experimental history never credited)" in preview
+        assert atlas_saved(page)["state"] is None, "global preview never writes"
+        act(page, "global-import-confirm")
+        wait_until(page, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        outcome = page.inner_text("#globalOutcome")
+        assert "ATLAS: imported 5 new records" in outcome
+        assert "5 JavaScript records (0 drafts, 0 code revisions, 0 evaluated attempts, 0 assistance events), Module 3 local history: 1 evaluated attempt, 1 draft, 2 revisions and 1 assistance event (saved locally; confirmed @5 attempts can credit local skills; historical @4 readable under JSDOM-PASS-001 eligibility; @1/@2/@3 experimental history never credited)" in outcome
+        reload(page)
+        saved = atlas_saved(page)
+        js = saved["state"]["doc"]["javascript"]
+        assert js["version"] == 2 and len(js["attempts"]) == 0
+        assert len(js["module3"]["attempts"]) == 1 and len(js["module3"]["assistanceEvents"]) == 1
+        attempt = js["module3"]["attempts"][0]
+        assert attempt["evaluationRef"] == "atlas:atlas.js-dom-updating@3"
+        assert attempt["version"] == 3 and attempt["moduleVersion"] == "atlas-js-module3@3"
+        assert attempt["policy"] == "atlas-js-module3-experimental@3"
+        assert js["module3"]["assistanceEvents"][0]["durable"] is False
+
+        # Honest passport: @3 stays experimental history, never credited.
+        act(page, "skill")
+        wait_until(page, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+        assert page.locator("#atlasPassport [data-atlas-skill]").count() == 24
+        for row in page.locator("#atlasPassport [data-atlas-skill]").all():
+            assert row.get_attribute("data-atlas-evidence") == "none"
+        assert page.locator("#atlasPassportNoProject").count() == 1
+        assert page.locator("#atlasPassportHistory li").count() == 1
+        experimental = page.inner_text("#atlasPassportExperimentalHistory")
+        assert "1 saved attempt" in experimental and "atlas:atlas.js-dom-updating@3" in experimental
+        history_item = page.locator("#atlasPassportHistory li").first
+        assert history_item.get_attribute("data-atlas-experimental-credit") == "false"
+        assert history_item.get_attribute("data-atlas-durable-credit") is None
+        assert "Experimental referential (Module 3)" in history_item.inner_text()
+        credit = page.evaluate("""async (d) => {
+          const c = await import('/atlas/contract.mjs');
+          return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
+        }""", saved["state"]["doc"])
+        assert credit["credited"] == {}
+        assert credit["evidence"]["totals"]["skillsCredited"] == 0
+        assert credit["evidence"]["totals"]["experimental"] == 1
+        assert credit["evidence"]["experimental"][0]["evaluationRef"] == "atlas:atlas.js-dom-updating@3"
+        assert credit["evidence"]["experimental"][0]["durable"] is False
+
+        # Double global import adds nothing and changes nothing.
+        open_backup(page)
+        before = atlas_saved(page)
+        page.set_input_files("#globalImportFile", str(fixture))
+        wait_until(page, "document.getElementById('globalImportPreview').textContent.includes('0 new records')")
+        preview2 = page.inner_text("#globalImportPreview")
+        assert "0 new records to add" in preview2 and "ATLAS: 0 new records to add" in preview2
+        act(page, "global-import-confirm")
+        wait_until(page, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        reload(page)
+        assert atlas_saved(page) == before
+
+        # Mutating the historical @3 scenario id is refused before any write.
+        mutated = json.loads(json.dumps(env, ensure_ascii=False))
+        mutated["sections"]["atlas"]["data"]["javascript"]["module3"]["attempts"][0]["results"][0]["scenarioId"] = "invented-scenario-not-in-v3"
+        mutated_path = tmp_path / "dom-v3-global-mutated-scenario.json"
+        mutated_path.write_text(json.dumps(mutated, ensure_ascii=False), encoding="utf-8")
+        before_refusal = atlas_saved(page)
+        open_backup(page)
+        page.set_input_files("#globalImportFile", str(mutated_path))
+        wait_until(page, "!!document.getElementById('globalPreviewError')")
+        error = page.inner_text("#globalPreviewError")
+        assert "Nothing imported" in error and "Invalid ATLAS section" in error
+        assert "scenarioId invented-scenario-not-in-v3 does not match expected scenario" in error
+        assert page.locator('[data-action="global-import-confirm"]').count() == 0
+        assert atlas_saved(page) == before_refusal
+        assert page.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+def test_global_v2_dom_review01_jsdom_pass_001_authentic_v4_backup_restores_without_false_credit(gb_browser, base_url, tmp_path):
+    """JSDOM-PASS-001: an authentic @4 Module 3 global backup restores its
+    stored attempt and assistance intact, cannot project the false
+    web.js-dom-select.apply credit, clearly requests a new @5 evaluation,
+    and stays idempotent on double import."""
+    fixture = ACADEMY / "tests" / "fixtures" / "atlas-js" / "dom-v4-global-backup-v2.json"
+    ctx, page = new_page(gb_browser, base_url)
+    try:
+        open_backup(page)
+        page.set_input_files("#globalImportFile", str(fixture))
+        wait_until(page, "document.getElementById('globalImportPreview').textContent.includes('global backup v2')")
+        preview = page.inner_text("#globalImportPreview")
+        assert "ATLAS: 3 new records to add" in preview
+        assert "Module 3 local history: 3 new records (1 draft, 1 revision, 1 evaluated attempt, 0 assistance events; saved locally; confirmed @5 attempts can credit local skills; historical @4 readable under JSDOM-PASS-001 eligibility; @1/@2/@3 experimental history never credited)" in preview
+        assert atlas_saved(page)["state"] is None
+        act(page, "global-import-confirm")
+        wait_until(page, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        outcome = page.inner_text("#globalOutcome")
+        assert "ATLAS: imported 3 new records" in outcome
+        assert "Module 3 local history: 1 evaluated attempt, 1 draft, 1 revision and 0 assistance events (saved locally; confirmed @5 attempts can credit local skills; historical @4 readable under JSDOM-PASS-001 eligibility; @1/@2/@3 experimental history never credited)" in outcome
+        reload(page)
+        saved = atlas_saved(page)
+        js = saved["state"]["doc"]["javascript"]
+        assert len(js["attempts"]) == 0 and len(js["module3"]["attempts"]) == 1
+        attempt = js["module3"]["attempts"][0]
+        assert attempt["version"] == 4 and attempt["evaluationRef"] == "atlas:atlas.js-dom-interactive-cart@4"
+        assert attempt["moduleVersion"] == "atlas-js-module3@4" and attempt["policy"] == "atlas-js-module3-durable@4"
+        assert attempt["skills"] and any(skill["id"] == "web.js-dom-select.apply" and skill["status"] == "demonstrated" for skill in attempt["skills"])
+        attempt_snapshot = json.dumps(attempt, ensure_ascii=False, sort_keys=True)
+        credit = page.evaluate("""async (d) => {
+          const c = await import('/atlas/contract.mjs');
+          return { credited: c.creditedSkills(d), evidence: c.atlasEvidence(d) };
+        }""", saved["state"]["doc"])
+        assert credit["credited"] == {}
+        assert credit["evidence"]["totals"]["skillsCredited"] == 0
+        assert credit["evidence"]["experimental"] == []
+        row = credit["evidence"]["attempts"][0]
+        assert row["version"] == 4 and row["durable"] is True and row["experimental"] is False
+        assert row["creditedSkills"] == []
+        assert row["historicalIneligibleSkills"] == ["web.js-dom-select.apply"]
+        assert row["needsReevaluation"] == ["web.js-dom-select.apply"]
+        assert row["historicalIneligibleReasons"]["web.js-dom-select.apply"] == "jsdom-pass-001-reevaluation-required"
+
+        act(page, "skill")
+        wait_until(page, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+        assert page.locator("#atlasPassport [data-atlas-skill]").count() == 24
+        select_row = page.locator('[data-atlas-skill="web.js-dom-select.apply"]')
+        assert select_row.get_attribute("data-atlas-evidence") == "not-yet"
+        project_row = page.locator("#atlasPassportProjectsTable tbody tr").first
+        project_text = project_row.inner_text()
+        assert "Harbor & Pine interactive cart" in project_text and "No skill credited" in project_text
+        assert "New @5 evaluation required:" in project_text and "web.js-dom-select.apply" in project_text
+        history_row = page.locator('#atlasPassportHistory li[data-atlas-attempt="dom-v4-jsdom-pass-001-noop-seed0"]')
+        assert history_row.count() == 1
+        assert history_row.get_attribute("data-atlas-reevaluation") == "web.js-dom-select.apply"
+        history_text = history_row.inner_text()
+        assert "New @5 evaluation required for web.js-dom-select.apply" in history_text
+        assert "JSDOM-PASS-001 historical @4 eligibility" in history_text
+        assert "Skills credited:" not in history_text
+        assert "atlas:atlas.js-dom-interactive-cart@4" in history_text
+
+        open_backup(page)
+        before = atlas_saved(page)
+        page.set_input_files("#globalImportFile", str(fixture))
+        wait_until(page, "document.getElementById('globalImportPreview').textContent.includes('0 new records')")
+        preview2 = page.inner_text("#globalImportPreview")
+        assert "0 new records to add" in preview2 and "ATLAS: 0 new records to add" in preview2
+        act(page, "global-import-confirm")
+        wait_until(page, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        reload(page)
+        after = atlas_saved(page)
+        assert after == before
+        assert json.dumps(after["state"]["doc"]["javascript"]["module3"]["attempts"][0], ensure_ascii=False, sort_keys=True) == attempt_snapshot
         assert page.errors == []
     finally:
         ctx.close()

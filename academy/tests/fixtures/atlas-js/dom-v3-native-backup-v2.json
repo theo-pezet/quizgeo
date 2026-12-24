@@ -1,0 +1,207 @@
+{
+  "format": "skilltrail.atlas.backup",
+  "version": 2,
+  "exportedAt": "2026-12-23T10:00:02.000Z",
+  "data": {
+    "schema": "skilltrail.atlas",
+    "version": 2,
+    "attempts": [],
+    "helpEvents": [],
+    "drafts": {},
+    "revisions": {},
+    "javascript": {
+      "schema": "skilltrail.atlas.javascript",
+      "version": 2,
+      "drafts": {},
+      "revisions": {},
+      "attempts": [],
+      "assistanceEvents": [],
+      "preferences": {
+        "lastActivityId": null,
+        "lastScope": "module3"
+      },
+      "module3": {
+        "schema": "skilltrail.atlas.javascript.module3",
+        "version": 1,
+        "drafts": {
+          "atlas.js-dom-updating": {
+            "code": "const productName = document.querySelector('#product-name').textContent;\ndocument.querySelector('#cart-title').textContent = 'Cart for ' + productName;\ndocument.querySelector('#product-price').textContent = 'Unit price: 40 €';\nconst stock = document.querySelector('#stock-status');\nstock.textContent = 'Stock status: ' + stock.textContent;\n",
+            "updatedAt": "2026-12-23T10:00:01.000Z"
+          }
+        },
+        "revisions": {
+          "atlas.js-dom-updating": [
+            {
+              "id": "dom-v3-start",
+              "at": "2026-12-23T10:00:00.000Z",
+              "kind": "start",
+              "code": "const productName = document.querySelector('#product-name').textContent;\ndocument.querySelector('#cart-title').textContent = 'Cart for ' + productName;\n\n// TODO: update #product-price to 'Unit price: 40 €'.\n// TODO: read #stock-status and prefix its text with 'Stock status: '.\n"
+            },
+            {
+              "id": "dom-v3-check-1",
+              "at": "2026-12-23T10:00:01.000Z",
+              "kind": "check",
+              "code": "const productName = document.querySelector('#product-name').textContent;\ndocument.querySelector('#cart-title').textContent = 'Cart for ' + productName;\ndocument.querySelector('#product-price').textContent = 'Unit price: 40 €';\nconst stock = document.querySelector('#stock-status');\nstock.textContent = 'Stock status: ' + stock.textContent;\n"
+            }
+          ]
+        },
+        "attempts": [
+          {
+            "id": "dom-v3-attempt-1",
+            "activityId": "atlas.js-dom-updating",
+            "version": 3,
+            "evaluationRef": "atlas:atlas.js-dom-updating@3",
+            "contract": "atlas-js-dom-curriculum@1",
+            "moduleVersion": "atlas-js-module3@3",
+            "policy": "atlas-js-module3-experimental@3",
+            "at": "2026-12-23T10:00:01.000Z",
+            "seed": 20261220,
+            "codeRevisionId": "dom-v3-check-1",
+            "status": "passed",
+            "outcome": "independent",
+            "assistance": "independent",
+            "hintsUsed": 0,
+            "solutionConsulted": false,
+            "solutionConsultations": 0,
+            "assistanceEventIds": [],
+            "passedCount": 6,
+            "failedCount": 0,
+            "notEvaluatedCount": 0,
+            "total": 6,
+            "fixedScenarioCount": 3,
+            "generatedScenarioCount": 3,
+            "reasonCode": null,
+            "gates": {
+              "sync-subset": "passed",
+              "observations-valid": "passed"
+            },
+            "checks": [
+              {
+                "id": "sync-subset",
+                "kind": "gate",
+                "status": "passed"
+              },
+              {
+                "id": "observations-valid",
+                "kind": "gate",
+                "status": "passed"
+              },
+              {
+                "id": "dom-text-title",
+                "kind": "check",
+                "status": "passed"
+              },
+              {
+                "id": "dom-text-price",
+                "kind": "check",
+                "status": "passed"
+              }
+            ],
+            "skills": [
+              {
+                "id": "web.js-dom-text.apply",
+                "status": "demonstrated"
+              }
+            ],
+            "results": [
+              {
+                "scenarioId": "update-initial",
+                "label": "Default fixture: Ash lounge chair / In stock content updates",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-title=\"Cart for Ash lounge chair\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock\"; #product-name=\"Ash lounge chair\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-title=\"Cart for Ash lounge chair\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock\"; #product-name=\"Ash lounge chair\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-title=\"Cart for Ash lounge chair\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock\"; #product-name=\"Ash lounge chair\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-title=\"Cart for Ash lounge chair\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock\"; #product-name=\"Ash lounge chair\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "dom-text-title"
+              },
+              {
+                "scenarioId": "update-after-product-click",
+                "label": "Fixture variant: Cedar dining table / In stock: 3 left",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-title=\"Cart for Cedar dining table\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 3 left\"; #product-name=\"Cedar dining table\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Ready for the workshop.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-title=\"Cart for Cedar dining table\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 3 left\"; #product-name=\"Cedar dining table\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Ready for the workshop.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-title=\"Cart for Cedar dining table\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 3 left\"; #product-name=\"Cedar dining table\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Ready for the workshop.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-title=\"Cart for Cedar dining table\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 3 left\"; #product-name=\"Cedar dining table\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Ready for the workshop.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "dom-text-price"
+              },
+              {
+                "scenarioId": "update-after-static-clicks",
+                "label": "Fixture variant: Oak reading lamp / Out of stock",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-title=\"Cart for Oak reading lamp\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: Out of stock\"; #product-name=\"Oak reading lamp\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Cart waiting for items.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-title=\"Cart for Oak reading lamp\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: Out of stock\"; #product-name=\"Oak reading lamp\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Cart waiting for items.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-title=\"Cart for Oak reading lamp\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: Out of stock\"; #product-name=\"Oak reading lamp\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Cart waiting for items.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-title=\"Cart for Oak reading lamp\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: Out of stock\"; #product-name=\"Oak reading lamp\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Cart waiting for items.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "dom-text-title"
+              },
+              {
+                "scenarioId": "generated-1",
+                "label": "Generated 1: 1 controlled click (product-price) - fixture Linen lamp / In stock: 2 left",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-title=\"Cart for Linen lamp\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 2 left\"; #product-name=\"Linen lamp\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Workshop cart ready.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-title=\"Cart for Linen lamp\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 2 left\"; #product-name=\"Linen lamp\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Workshop cart ready.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-title=\"Cart for Linen lamp\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 2 left\"; #product-name=\"Linen lamp\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Workshop cart ready.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-title=\"Cart for Linen lamp\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 2 left\"; #product-name=\"Linen lamp\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Workshop cart ready.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": true,
+                "checkId": "dom-text-title"
+              },
+              {
+                "scenarioId": "generated-2",
+                "label": "Generated 2: 4 controlled clicks (product-price, cart-title, cart-title, product-name) - fixture Reed stool / Made to order",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-title=\"Cart for Reed stool\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: Made to order\"; #product-name=\"Reed stool\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Workshop cart ready.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-title=\"Cart for Reed stool\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: Made to order\"; #product-name=\"Reed stool\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Workshop cart ready.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-title=\"Cart for Reed stool\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: Made to order\"; #product-name=\"Reed stool\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Workshop cart ready.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-title=\"Cart for Reed stool\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: Made to order\"; #product-name=\"Reed stool\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Workshop cart ready.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": true,
+                "checkId": "dom-text-price"
+              },
+              {
+                "scenarioId": "generated-3",
+                "label": "Generated 3: 3 controlled clicks (cart-title, cart-total, cart-total) - fixture Reed stool / In stock: 5 left",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-title=\"Cart for Reed stool\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 5 left\"; #product-name=\"Reed stool\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add a product to begin.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-title=\"Cart for Reed stool\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 5 left\"; #product-name=\"Reed stool\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add a product to begin.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-title=\"Cart for Reed stool\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 5 left\"; #product-name=\"Reed stool\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add a product to begin.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-title=\"Cart for Reed stool\"; #product-price=\"Unit price: 40 €\"; #stock-status=\"Stock status: In stock: 5 left\"; #product-name=\"Reed stool\"; #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add a product to begin.\"; #product classes=\"product\"; #stock-status classes=\"muted status\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": true,
+                "checkId": "dom-text-title"
+              }
+            ]
+          }
+        ],
+        "assistanceEvents": [
+          {
+            "id": "dom-v3-hint-1",
+            "schema": "atlas-js-curriculum-assistance@1",
+            "moduleId": "module3-javascript-dom-events",
+            "itemId": "atlas.js-dom-selecting",
+            "evaluationRef": "atlas:atlas.js-dom-selecting@3",
+            "itemVersion": 3,
+            "edition": "atlas-js-module3@3",
+            "policy": "atlas-js-module3-experimental@3",
+            "kind": "hint-opened",
+            "hintIndex": 1,
+            "sequence": 0,
+            "at": "2026-12-23T10:00:00.000Z",
+            "assistance": true,
+            "durable": false,
+            "persisted": true
+          }
+        ],
+        "preferences": {
+          "lastActivityId": "atlas.js-dom-updating"
+        }
+      }
+    }
+  }
+}
