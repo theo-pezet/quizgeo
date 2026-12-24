@@ -192,13 +192,34 @@ def test_editing_or_leaving_during_the_tests(jspage):
 
 
 def too_wide(p, width):
-    """Empty when the page fits, else what sticks out (to read in a CI log)."""
+    """Empty when the page fits, else the elements that cause it (to read in a CI log).
+
+    Hiding a cause makes the page fit again. This also finds what an engine
+    lays out inside a control, which no element's own box shows.
+    """
     return p.evaluate(
         """(width) => {
           const root = document.documentElement;
-          if (root.scrollWidth <= width) return [];
-          const out = [...document.body.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > width + 0.5);
-          return [`scrollWidth ${root.scrollWidth}, innerWidth ${innerWidth}`, ...out.slice(0, 25).map((e) => `${e.localName}#${e.id}.${e.className} right=${Math.round(e.getBoundingClientRect().right)}`)];
+          const fits = () => root.scrollWidth <= width;
+          if (fits()) return [];
+          const name = (e) => `${e.localName}#${e.id}.${e.className} ${Math.round(e.getBoundingClientRect().width)}px`;
+          const out = [`scrollWidth ${root.scrollWidth}, innerWidth ${innerWidth}`];
+          const attempt = (e, css) => {
+            const before = e.getAttribute("style");
+            e.style.cssText += ";" + css;
+            const width = root.scrollWidth;
+            before === null ? e.removeAttribute("style") : e.setAttribute("style", before);
+            return width;
+          };
+          let level = [document.body];
+          while (level.length) {
+            const causes = level.flatMap((e) => [...e.children]).filter((e) => attempt(e, "display:none !important") < root.scrollWidth);
+            for (const e of causes) {
+              out.push(`${name(e)}: hidden ${attempt(e, "display:none !important")}, clip ${attempt(e, "overflow:clip !important")}, overflow ${attempt(e, "overflow:hidden !important")}, contain ${attempt(e, "contain:paint !important")}, position ${attempt(e, "position:relative !important")}`);
+            }
+            level = causes;
+          }
+          return out;
         }""",
         width,
     )
