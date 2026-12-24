@@ -20,7 +20,7 @@
 2. Le Worker du Runner JavaScript peut rester en place : QA7 ne l'utilise pas.
 3. Données : QA7 n'affiche pas ATLAS mais ne supprime pas la base `skilltrail-atlas`. Une sauvegarde globale v2 contenant ATLAS ne s'importe pas dans QA7 ; elle redevient importable dès le retour en QA8.
 
-## QA10 — prête, non publiée
+## QA10 — prête, non publiée, remplacée par QA11
 
 - **Commit à taguer :** `80f9b0b1dd1c1c367b6d643fa4e03571f84f6413` (branche figée `academy/qa10-ready`), produit P10 `18b8ff4`.
 - **Contenu :** [PR 63](https://github.com/theo-pezet/quizgeo/pull/63), qui inclut les PR 61 et 62.
@@ -28,3 +28,12 @@
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
 - **Publier :** [créer le tag](https://github.com/theo-pezet/quizgeo/releases/new?tag=academy-qa%2Fdeploy-2026-12-28-qa10&target=academy%2Fqa10-ready&title=Academy%20QA10&prerelease=1), puis [approuver](https://github.com/theo-pezet/quizgeo/actions/workflows/academy-qa-deploy.yml).
 - **Retour arrière :** Academy seule vers QA9.
+
+## QA11 — prête, non publiée (à publier à la place de QA10)
+
+- **Commit à taguer :** `8944d1b542e6b193768efd71fe4a0edc58684fd2` (branche figée `academy/qa11-ready`), produit P11 `697eaa888eba9358c9feebee1e712c2bc6d748c7`.
+- **Contenu :** QA10 + parcours « Run Harbor & Pine », projet Python sur les commandes de la boutique, consignes en tête des projets, accueils plus courts, texte Finance récupérable, résultats du mois en tête dans « Run a quarter ». [PR 72](https://github.com/theo-pezet/quizgeo/pull/72), qui inclut les PR 64 à 71.
+- **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
+- **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
+- **Publier :** [créer le tag](https://github.com/theo-pezet/quizgeo/releases/new?tag=academy-qa%2Fdeploy-2026-12-28-qa11&target=academy%2Fqa11-ready&title=Academy%20QA11&prerelease=1), puis [approuver](https://github.com/theo-pezet/quizgeo/actions/workflows/academy-qa-deploy.yml).
+- **Retour arrière :** vers QA9, la dernière version en ligne.
