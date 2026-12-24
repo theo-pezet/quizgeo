@@ -161,12 +161,26 @@ export function migrateAtlasJsData(data) {
   }
   if (data.version === ATLAS_JS_STATE_VERSION) return data;
   if (data.version !== ATLAS_JS_STATE_VERSION_V1) throw Error("ATLAS JavaScript state: no migration is registered from version " + data.version + ".");
+  // Validate the historical v1 document under its own schema before any
+  // transformation: v1 had only Module 2 collections and { lastActivityId }.
+  validateAtlasJsHistoricalV1(data);
   const migrated = clone(data);
   migrated.version = ATLAS_JS_STATE_VERSION;
-  const lastActivityId = isRecord(migrated.preferences) && typeof migrated.preferences.lastActivityId === "string" ? migrated.preferences.lastActivityId : null;
+  const lastActivityId = migrated.preferences.lastActivityId;
   migrated.preferences = { lastActivityId, lastScope: "module2" };
   migrated.module3 = createAtlasJsModule3Data();
   return migrated;
+}
+
+function validateAtlasJsHistoricalV1(data) {
+  if (!isRecord(data)) throw Error("ATLAS JavaScript state: expected an object.");
+  if (data.schema !== ATLAS_JS_STATE_SCHEMA) throw Error("ATLAS JavaScript state: schema must be " + ATLAS_JS_STATE_SCHEMA);
+  if (data.version !== ATLAS_JS_STATE_VERSION_V1) throw Error("ATLAS JavaScript state: historical validation requires version 1.");
+  const allowed = ["schema", "version", "drafts", "revisions", "attempts", "assistanceEvents", "preferences"];
+  if (Object.keys(data).some((k) => !allowed.includes(k))) throw Error("ATLAS JavaScript state v1 has unexpected fields.");
+  const seenIds = new Set();
+  validateJsContainer(data, { moduleId: "module2", itemIds: ITEM_IDS, seenIds, preferencesVersion: 1 });
+  return true;
 }
 
 function moduleOfItemId(itemId) {
@@ -307,6 +321,121 @@ function validateAttemptResultsAgainstPlan(attempt, plan) {
   }
 }
 
+function parseCanonicalJsonStringPrefix(text, start) {
+  if (text[start] !== '"') return { kind: "invalid" };
+  let index = start + 1;
+  while (index < text.length) {
+    const ch = text[index];
+    if (ch === '"') {
+      const raw = text.slice(start, index + 1);
+      let value;
+      try { value = JSON.parse(raw); } catch { return { kind: "invalid" }; }
+      if (typeof value !== "string" || JSON.stringify(value) !== raw) return { kind: "invalid" };
+      return { kind: "complete", value, end: index + 1 };
+    }
+    if (ch === "\\") {
+      if (index + 1 >= text.length) return { kind: "partial" };
+      const escape = text[index + 1];
+      if ('"\\/bfnrt'.includes(escape)) { index += 2; continue; }
+      if (escape === "u") {
+        const hex = text.slice(index + 2, index + 6);
+        if (hex.length < 4) return /^[0-9a-fA-F]*$/.test(hex) ? { kind: "partial" } : { kind: "invalid" };
+        if (!/^[0-9a-fA-F]{4}$/.test(hex)) return { kind: "invalid" };
+        index += 6;
+        continue;
+      }
+      return { kind: "invalid" };
+    }
+    if (ch.charCodeAt(0) < 0x20) return { kind: "invalid" };
+    index += 1;
+  }
+  return { kind: "partial" };
+}
+
+function isCanonicalObservedClasses(value) {
+  if (value === "") return true;
+  const tokens = value.split(" ");
+  if (tokens.length < 1 || tokens.length > 8) return false;
+  if (tokens.some((token) => !/^[A-Za-z0-9_-]{1,64}$/.test(token))) return false;
+  return [...new Set(tokens)].sort().join(" ") === value;
+}
+
+// Parse the canonical observation representation produced by the host
+// corrector (`observedDomDisplay`): ordered `#id="text"` / `#id=(missing)`
+// tokens, then expected class tokens `#id classes="..."` sorted unique, joined
+// with `; ` and clipped overall to 1000 chars. It validates representation
+// consistency only; the local evaluation is not claimed to be tamper-proof.
+function parseCanonicalDomObservationDisplay(scenario, display) {
+  if (typeof display !== "string" || !display.length || display.length > 1000) {
+    return { ok: false, reason: "invalid observation display length" };
+  }
+  const defs = [
+    ...scenario.observeIds.map((id) => ({ id, kind: "text", prefix: `#${id}=` })),
+    ...Object.keys(scenario.expectedClasses ?? {}).map((id) => ({ id, kind: "classes", prefix: `#${id} classes=` })),
+  ];
+  const clippedPossible = display.length === 1000 && display.endsWith("...");
+  const text = clippedPossible ? display.slice(0, 997) : display;
+  let pos = 0;
+  const parts = [];
+  const truncated = () => ({ ok: true, complete: false, truncated: true, clippedText: clippedPossible, parts });
+  for (let index = 0; index < defs.length; index++) {
+    const def = defs[index];
+    if (pos >= text.length) {
+      if (clippedPossible) return truncated();
+      return { ok: false, reason: `missing observation for #${def.id}` };
+    }
+    const rest = text.slice(pos);
+    if (rest.length < def.prefix.length) {
+      if (clippedPossible && def.prefix.startsWith(rest)) return truncated();
+      return { ok: false, reason: `observation prefix mismatch for #${def.id}` };
+    }
+    if (!text.startsWith(def.prefix, pos)) return { ok: false, reason: `observation prefix mismatch for #${def.id}` };
+    pos += def.prefix.length;
+    if (pos >= text.length) {
+      if (clippedPossible) return truncated();
+      return { ok: false, reason: `missing observation value for #${def.id}` };
+    }
+    const valueRest = text.slice(pos);
+    const part = { id: def.id, kind: def.kind, value: null, missing: false };
+    if (valueRest.startsWith("(missing)")) {
+      part.missing = true;
+      pos += 9;
+    } else if ("(missing)".startsWith(valueRest) && valueRest.length < 9) {
+      if (clippedPossible) return truncated();
+      return { ok: false, reason: `malformed missing marker for #${def.id}` };
+    } else if (valueRest[0] === '"') {
+      const parsed = parseCanonicalJsonStringPrefix(text, pos);
+      if (parsed.kind === "partial") {
+        if (clippedPossible) return truncated();
+        return { ok: false, reason: `unterminated observation string for #${def.id}` };
+      }
+      if (parsed.kind === "invalid") return { ok: false, reason: `non-canonical observation string for #${def.id}` };
+      if (def.kind === "text" && parsed.value.length > 80) return { ok: false, reason: `text observation exceeds display bound for #${def.id}` };
+      if (def.kind === "classes" && !isCanonicalObservedClasses(parsed.value)) return { ok: false, reason: `class observation is not canonical for #${def.id}` };
+      part.value = parsed.value;
+      pos = parsed.end;
+    } else {
+      return { ok: false, reason: `malformed observation value for #${def.id}` };
+    }
+    parts.push(part);
+    if (index < defs.length - 1) {
+      if (pos >= text.length) {
+        if (clippedPossible) return truncated();
+        return { ok: false, reason: "missing observation separator" };
+      }
+      const sepRest = text.slice(pos);
+      if (sepRest.length < 2) {
+        if (clippedPossible && "; ".startsWith(sepRest)) return truncated();
+        return { ok: false, reason: "missing observation separator" };
+      }
+      if (!text.startsWith("; ", pos)) return { ok: false, reason: "missing observation separator" };
+      pos += 2;
+    }
+  }
+  if (pos !== text.length) return { ok: false, reason: "trailing observation content" };
+  return { ok: true, complete: !clippedPossible, truncated: clippedPossible, clippedText: clippedPossible, parts };
+}
+
 function validateDomAttemptResultsAgainstPlan(attempt, plan) {
   if (attempt.total !== plan.scenarios.length || attempt.fixedScenarioCount !== plan.fixedScenarioCount || attempt.generatedScenarioCount !== plan.generatedScenarioCount) {
     throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} scenario counts do not match the frozen referential plan for seed ${attempt.seed}.`);
@@ -326,8 +455,50 @@ function validateDomAttemptResultsAgainstPlan(attempt, plan) {
     if (result.checkId !== scenario.checkId) {
       throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} checkId does not match its frozen scenario check ${scenario.checkId}.`);
     }
-    if (result.expectedDisplay !== formatAtlasJsDomExpectedDisplay(scenario)) {
+    const expectedDisplay = formatAtlasJsDomExpectedDisplay(scenario);
+    if (result.expectedDisplay !== expectedDisplay) {
       throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} expectedDisplay does not match its frozen scenario.`);
+    }
+    if (result.status === "passed") {
+      // The host corrector produces passed only when every observed text and
+      // class matches the canonical expected observation exactly.
+      if (result.observedDisplay !== expectedDisplay) {
+        throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} passed status contradicts its observedDisplay (expected the canonical expected observation).`);
+      }
+      if (result.explanation !== `Expected ${expectedDisplay}; obtained ${result.observedDisplay}.`) {
+        throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} passed status contradicts its canonical explanation.`);
+      }
+    } else if (result.status === "failed") {
+      if (result.reasonCode === "runtime-error") {
+        if (!/^error \([^()\r\n]{1,100}\)$/.test(result.observedDisplay)) {
+          throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} runtime-error observedDisplay does not match the canonical error representation.`);
+        }
+        if (!result.explanation.startsWith("Test failed - the solution raised an error: ")) {
+          throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} runtime-error explanation does not match the canonical failure representation.`);
+        }
+      } else if (result.reasonCode === "value-mismatch") {
+        const inspection = parseCanonicalDomObservationDisplay(scenario, result.observedDisplay);
+        if (!inspection.ok) {
+          throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} failed observedDisplay is not canonical: ${inspection.reason}.`);
+        }
+        if (!result.explanation.startsWith("Test failed - ") || result.explanation.length <= "Test failed - ".length) {
+          throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} value-mismatch explanation does not match the canonical failure representation.`);
+        }
+        if (inspection.complete && result.observedDisplay === expectedDisplay) {
+          // If no displayed text could have been clipped, identical expected
+          // and observed displays cannot be a genuine value mismatch.
+          const couldHideDifference = scenario.observeIds.some((id) => scenario.expectedTexts[id].length > 77);
+          if (!couldHideDifference) {
+            throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} failed status contradicts its observedDisplay (identical to the expected observation).`);
+          }
+        }
+      } else {
+        throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} has a failure reasonCode not produced by the Module 3 corrector.`);
+      }
+    } else {
+      if (!result.explanation.startsWith("Not evaluated - ")) {
+        throw Error(`ATLAS JavaScript Module 3 attempt ${attempt.id} result ${result.scenarioId} not-evaluated explanation does not match the canonical representation.`);
+      }
     }
   }
 }
@@ -598,7 +769,7 @@ function validateAttemptRecord(attempt, { revisionsById, assistanceById, seenIds
   return attempt;
 }
 
-function validateJsContainer(container, { moduleId, itemIds, seenIds }) {
+function validateJsContainer(container, { moduleId, itemIds, seenIds, preferencesVersion = ATLAS_JS_STATE_VERSION }) {
   if (!isRecord(container)) throw Error(`ATLAS JavaScript ${moduleId} state section must be an object.`);
   if (!isRecord(container.drafts) || !isRecord(container.revisions) || !Array.isArray(container.attempts) || !Array.isArray(container.assistanceEvents) || !isRecord(container.preferences)) {
     throw Error(`ATLAS JavaScript ${moduleId} state has invalid sections.`);
@@ -659,10 +830,18 @@ function validateJsContainer(container, { moduleId, itemIds, seenIds }) {
   }
 
   if (moduleId === "module2") {
-    if (Object.keys(container.preferences).some((k) => k !== "lastActivityId" && k !== "lastScope")) throw Error("ATLAS JavaScript preferences contain an unsupported key.");
-    const last = container.preferences.lastActivityId;
-    if (!(last === null || (typeof last === "string" && ITEM_IDS.has(last)))) throw Error("ATLAS JavaScript preferences.lastActivityId invalid.");
-    if (!["module2", "module3"].includes(container.preferences.lastScope)) throw Error("ATLAS JavaScript preferences.lastScope invalid.");
+    if (preferencesVersion === ATLAS_JS_STATE_VERSION_V1) {
+      if (Object.keys(container.preferences).some((k) => k !== "lastActivityId")) throw Error("ATLAS JavaScript preferences v1 contain an unsupported key.");
+      if (!has(container.preferences, "lastActivityId")) throw Error("ATLAS JavaScript preferences.lastActivityId invalid.");
+      const last = container.preferences.lastActivityId;
+      if (!(last === null || (typeof last === "string" && ITEM_IDS.has(last)))) throw Error("ATLAS JavaScript preferences.lastActivityId invalid.");
+    } else {
+      if (Object.keys(container.preferences).some((k) => k !== "lastActivityId" && k !== "lastScope")) throw Error("ATLAS JavaScript preferences contain an unsupported key.");
+      if (!has(container.preferences, "lastActivityId") || !has(container.preferences, "lastScope")) throw Error("ATLAS JavaScript preferences incomplete.");
+      const last = container.preferences.lastActivityId;
+      if (!(last === null || (typeof last === "string" && ITEM_IDS.has(last)))) throw Error("ATLAS JavaScript preferences.lastActivityId invalid.");
+      if (!["module2", "module3"].includes(container.preferences.lastScope)) throw Error("ATLAS JavaScript preferences.lastScope invalid.");
+    }
   } else {
     if (Object.keys(container.preferences).some((k) => k !== "lastActivityId")) throw Error("ATLAS JavaScript Module 3 preferences contain an unsupported key.");
     const last = container.preferences.lastActivityId;
@@ -1154,18 +1333,22 @@ function previewJsContainerMerge(current, incoming, { ids, report, conflicts, mo
 }
 
 export function previewAtlasJsMerge(current, incoming, usedIds = new Set()) {
-  validateAtlasJsData(current);
-  validateAtlasJsData(incoming);
+  // Historical v1 inputs are validated under their own schema and migrated
+  // additively in memory before previewing; neither input is mutated.
+  const currentData = migrateAtlasJsData(current);
+  const incomingData = migrateAtlasJsData(incoming);
+  validateAtlasJsData(currentData);
+  validateAtlasJsData(incomingData);
   const ids = new Set(usedIds);
-  for (const id of atlasJsRecordIds(current)) ids.add(id);
+  for (const id of atlasJsRecordIds(currentData)) ids.add(id);
   const report = {
     ...emptyJsMergeSubReport(),
     conflicts: [],
     module3: emptyJsMergeSubReport(),
   };
   const conflicts = report.conflicts;
-  const module2Preview = previewJsContainerMerge(current, incoming, { ids, report, conflicts, moduleId: "module2" });
-  const module3Preview = previewJsContainerMerge(current.module3, incoming.module3, { ids, report: report.module3, conflicts, moduleId: "module3" });
+  const module2Preview = previewJsContainerMerge(currentData, incomingData, { ids, report, conflicts, moduleId: "module2" });
+  const module3Preview = previewJsContainerMerge(currentData.module3, incomingData.module3, { ids, report: report.module3, conflicts, moduleId: "module3" });
   report.totals = {
     added: report.totals.added + report.module3.totals.added,
     duplicates: report.totals.duplicates + report.module3.totals.duplicates,
@@ -1219,26 +1402,28 @@ function mergeJsContainer(currentContainer, incomingContainer, previewPart) {
 }
 
 export function mergeAtlasJsData(current, incoming, usedIds = new Set()) {
-  validateAtlasJsData(current);
-  validateAtlasJsData(incoming);
-  const preview = previewAtlasJsMerge(current, incoming, usedIds);
-  const next = cloneData(current);
-  const merged2 = mergeJsContainer(current, incoming, preview);
+  const currentData = migrateAtlasJsData(current);
+  const incomingData = migrateAtlasJsData(incoming);
+  validateAtlasJsData(currentData);
+  validateAtlasJsData(incomingData);
+  const preview = previewAtlasJsMerge(currentData, incomingData, usedIds);
+  const next = cloneData(currentData);
+  const merged2 = mergeJsContainer(currentData, incomingData, preview);
   next.drafts = merged2.drafts;
   next.revisions = merged2.revisions;
   next.assistanceEvents = merged2.assistanceEvents;
   next.attempts = merged2.attempts;
   next.preferences = merged2.preferences;
-  const currentPrefs = current.preferences ?? { lastActivityId: null, lastScope: "module2" };
-  if (currentPrefs.lastActivityId === null && incoming.preferences?.lastActivityId !== null) {
-    next.preferences.lastActivityId = incoming.preferences.lastActivityId;
-    next.preferences.lastScope = incoming.preferences.lastScope ?? "module2";
-  } else if (currentPrefs.lastActivityId === null && currentPrefs.lastScope === "module2" && incoming.preferences?.lastScope === "module3" && incoming.module3.preferences.lastActivityId !== null) {
+  const currentPrefs = currentData.preferences ?? { lastActivityId: null, lastScope: "module2" };
+  if (currentPrefs.lastActivityId === null && incomingData.preferences?.lastActivityId !== null) {
+    next.preferences.lastActivityId = incomingData.preferences.lastActivityId;
+    next.preferences.lastScope = incomingData.preferences.lastScope ?? "module2";
+  } else if (currentPrefs.lastActivityId === null && currentPrefs.lastScope === "module2" && incomingData.preferences?.lastScope === "module3" && incomingData.module3.preferences.lastActivityId !== null) {
     next.preferences.lastScope = "module3";
   } else {
     next.preferences.lastScope = currentPrefs.lastScope;
   }
-  const merged3 = mergeJsContainer(current.module3, incoming.module3, preview.module3);
+  const merged3 = mergeJsContainer(currentData.module3, incomingData.module3, preview.module3);
   next.module3 = {
     schema: ATLAS_JS_DOM_STATE_SCHEMA,
     version: ATLAS_JS_DOM_STATE_VERSION,
@@ -1248,7 +1433,7 @@ export function mergeAtlasJsData(current, incoming, usedIds = new Set()) {
     attempts: merged3.attempts,
     preferences: merged3.preferences,
   };
-  if (next.preferences.lastActivityId === null && next.module3.preferences.lastActivityId !== null && incoming.preferences?.lastScope === "module3") {
+  if (next.preferences.lastActivityId === null && next.module3.preferences.lastActivityId !== null && incomingData.preferences?.lastScope === "module3") {
     next.preferences.lastScope = "module3";
   }
   validateAtlasJsData(next);

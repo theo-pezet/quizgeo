@@ -5658,6 +5658,44 @@ def test_dom_persistence_01_native_and_global_backup_restore_revisions_conflicts
         assert "Nothing imported" in a.inner_text("#atlasImportError")
         assert a.locator('[data-action="atlas-import-confirm"]').count() == 0
         assert atlas_db_state(a) == before_corrupt
+
+        # DOM-PERSIST-001: a passed attempt with a contradictory observation is
+        # refused before any write, and current local data stays untouched.
+        contradictory = json.loads(json.dumps(native))
+        contradictory["data"]["javascript"]["module3"]["attempts"][0]["results"][0]["observedDisplay"] = "#shop-title=\"Contradictory observation\""
+        contradictory_path = tmp_path / "dom-persistence-contradictory-observation.json"
+        contradictory_path.write_text(json.dumps(contradictory, ensure_ascii=False), encoding="utf-8")
+        before_contradictory = atlas_db_state(a)
+        a.set_input_files("#atlasImport", str(contradictory_path))
+        wait_until(a, "document.getElementById('atlasImportError')?.innerText.includes('observedDisplay')")
+        assert "Nothing imported" in a.inner_text("#atlasImportError")
+        assert a.locator('[data-action="atlas-import-confirm"]').count() == 0
+        assert atlas_db_state(a) == before_contradictory
+
+        # DOM-PERSIST-002: a v1 section carrying module3 or invalid historical
+        # preferences is refused before any write.
+        unexpected_v1 = json.loads(json.dumps(native))
+        unexpected_v1["data"]["javascript"]["version"] = 1
+        unexpected_v1_path = tmp_path / "dom-persistence-v1-module3.json"
+        unexpected_v1_path.write_text(json.dumps(unexpected_v1, ensure_ascii=False), encoding="utf-8")
+        a.set_input_files("#atlasImport", str(unexpected_v1_path))
+        wait_until(a, "document.getElementById('atlasImportError')?.innerText.includes('unexpected fields')")
+        assert "Nothing imported" in a.inner_text("#atlasImportError")
+        assert a.locator('[data-action="atlas-import-confirm"]').count() == 0
+        assert atlas_db_state(a) == before_contradictory
+
+        invalid_v1_prefs = json.loads(json.dumps(native))
+        invalid_js = invalid_v1_prefs["data"]["javascript"]
+        invalid_js["version"] = 1
+        invalid_js.pop("module3", None)
+        invalid_js["preferences"] = {"lastActivityId": 42, "unexpected": True}
+        invalid_v1_path = tmp_path / "dom-persistence-v1-preferences.json"
+        invalid_v1_path.write_text(json.dumps(invalid_v1_prefs, ensure_ascii=False), encoding="utf-8")
+        a.set_input_files("#atlasImport", str(invalid_v1_path))
+        wait_until(a, "document.getElementById('atlasImportError')?.innerText.includes('preferences')")
+        assert "Nothing imported" in a.inner_text("#atlasImportError")
+        assert a.locator('[data-action="atlas-import-confirm"]').count() == 0
+        assert atlas_db_state(a) == before_contradictory
         assert not a.errors
     finally:
         ctx_a.close()

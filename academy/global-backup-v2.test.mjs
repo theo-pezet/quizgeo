@@ -781,4 +781,68 @@ test("DOM PERSIST global v2: Module 3 data is exported, counted, previewed, rest
   const corruptHint = structuredClone(env);
   corruptHint.sections.atlas.data.javascript.module3.assistanceEvents[0].durable = true;
   assert.throws(() => parseGlobalBackup(JSON.stringify(corruptHint), { availableSections: ["finance", "python", "atlas", "preferences"] }), /not be marked durable/i);
+  const corruptObserved = structuredClone(env);
+  corruptObserved.sections.atlas.data.javascript.module3.attempts[0].results[0].observedDisplay = "#shop-title=\"Contradictory observation\"";
+  assert.throws(() => parseGlobalBackup(JSON.stringify(corruptObserved), { availableSections: ["finance", "python", "atlas", "preferences"] }), /observedDisplay|observation|passed status contradicts/i);
+});
+
+test("DOM PERSIST review 01 global v2: strict JS v1 migration preserves authentic data and refuses unexpected module3 or invalid preferences", () => {
+  const sections = ["finance", "python", "atlas", "preferences"];
+  const legacyEnv = buildGlobalBackup({
+    version: VERSION_V2,
+    finance: nativeFinance(),
+    python: nativePython(),
+    atlas: QA7_NATIVE_BACKUP,
+    preferences: {},
+    exportedAt: AT,
+  });
+  const serialized = serializeGlobalBackup(legacyEnv);
+  const parsedLegacy = parseGlobalBackup(serialized, { availableSections: sections });
+  const migrated = parsedLegacy.atlas.backup.data.javascript;
+  assert.equal(migrated.version, 2);
+  assert.deepEqual(migrated.attempts, QA7_NATIVE_BACKUP.data.javascript.attempts);
+  assert.deepEqual(migrated.drafts, QA7_NATIVE_BACKUP.data.javascript.drafts);
+  assert.deepEqual(migrated.module3, {
+    schema: "skilltrail.atlas.javascript.module3", version: 1,
+    drafts: {}, revisions: {}, attempts: [], assistanceEvents: [], preferences: { lastActivityId: null },
+  });
+  // Input string/object are never mutated by parsing.
+  assert.equal(legacyEnv.sections.atlas.data.javascript.version, 1);
+
+  const unexpectedModule3 = structuredClone(legacyEnv);
+  unexpectedModule3.sections.atlas.data.javascript.module3 = {
+    schema: "skilltrail.atlas.javascript.module3", version: 1,
+    drafts: {}, revisions: {}, attempts: [], assistanceEvents: [], preferences: { lastActivityId: null },
+  };
+  const unexpectedSnapshot = structuredClone(unexpectedModule3);
+  assert.throws(() => parseGlobalBackup(JSON.stringify(unexpectedModule3), { availableSections: sections }), /unexpected fields|unexpected/i);
+  assert.deepEqual(unexpectedModule3, unexpectedSnapshot, "refused global v1 migration does not mutate the input object");
+
+  const hiddenAttempt = structuredClone(unexpectedModule3);
+  hiddenAttempt.sections.atlas.data.javascript.module3.attempts.push({ id: "should-not-disappear" });
+  assert.throws(() => parseGlobalBackup(JSON.stringify(hiddenAttempt), { availableSections: sections }), /unexpected fields|unexpected/i);
+
+  const invalidPreferences = [
+    ["numeric", { lastActivityId: 42 }],
+    ["missing lastActivityId", {}],
+    ["extra key", { lastActivityId: null, unexpected: true }],
+    ["v2 lastScope", { lastActivityId: "atlas.js-order-engine", lastScope: "module2" }],
+  ];
+  for (const [label, preferences] of invalidPreferences) {
+    const env = structuredClone(legacyEnv);
+    env.sections.atlas.data.javascript.preferences = preferences;
+    const snapshot = structuredClone(env);
+    assert.throws(() => parseGlobalBackup(JSON.stringify(env), { availableSections: sections }), /preferences|lastActivityId|invalid sections/i, label);
+    assert.deepEqual(env, snapshot, `${label}: input object untouched`);
+  }
+  const missingPreferences = structuredClone(legacyEnv);
+  delete missingPreferences.sections.atlas.data.javascript.preferences;
+  assert.throws(() => parseGlobalBackup(JSON.stringify(missingPreferences), { availableSections: sections }), /preferences|invalid sections/i);
+
+  // Authentic global v2 fixture still parses and restores its historical Module 2 data.
+  const legacyFixture = JSON.parse(readFileSync(new URL("./tests/fixtures/atlas-js/qa7-global-backup-v2.json", import.meta.url), "utf8"));
+  const parsedFixture = parseGlobalBackup(JSON.stringify(legacyFixture), { availableSections: sections });
+  assert.equal(parsedFixture.atlas.backup.data.javascript.version, 2);
+  assert.equal(parsedFixture.atlas.backup.data.javascript.attempts.length, 1);
+  assert.equal(parsedFixture.atlas.backup.data.javascript.attempts[0].evaluationRef, "atlas:atlas.js-order-engine@2");
 });

@@ -4,6 +4,7 @@
 // frozen @1/@2 history, no passport credit, native backups and merge rules.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { ATLAS_LIMITS } from "./limits.mjs";
 import {
@@ -41,6 +42,7 @@ import {
   createAtlasJsAttemptFromSummary,
   setAtlasJsPreference,
   mergeAtlasJsData,
+  previewAtlasJsMerge,
   atlasJsRecordIds,
 } from "./js-storage.mjs";
 import {
@@ -95,6 +97,60 @@ function fakeDomResponse(scenario) {
       console: [], snapshotHtml, elements: [], error: null, timings: { executeMs: 1, totalMs: 2 },
     },
   };
+}
+
+function domResponseWith(scenario, { textOverrides = {}, classOverrides = {}, missing = null, error = null } = {}) {
+  if (error) {
+    return {
+      type: "result",
+      result: {
+        v: 1, type: "result", id: "dom-eval-error", kind: "evaluation", status: "error",
+        validation: { ok: true, code: "in-scope", message: "ok", line: null, column: null },
+        observation: { type: "undefined", value: null },
+        domReadings: [], console: [], snapshotHtml: null, elements: [],
+        error, timings: { executeMs: 1, totalMs: 2 },
+      },
+    };
+  }
+  const ids = [...new Set([...scenario.observeIds, ...Object.keys(scenario.expectedClasses)])].filter((id) => id !== missing);
+  const texts = Object.fromEntries(ids.map((id) => [
+    id,
+    Object.hasOwn(textOverrides, id) ? textOverrides[id] : (scenario.observeIds.includes(id) ? scenario.expectedTexts[id] : ""),
+  ]));
+  const classes = Object.fromEntries(ids.map((id) => [
+    id,
+    Object.hasOwn(classOverrides, id) ? classOverrides[id] : (scenario.expectedClasses[id] ?? []),
+  ]));
+  const snapshotHtml = `<main id="snap">${ids.map((id) => {
+    const cls = classes[id].join(" ");
+    return `<p id="${id}"${cls ? ` class="${cls}"` : ""}>${String(texts[id]).replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</p>`;
+  }).join("")}</main>`;
+  return {
+    type: "result",
+    result: {
+      v: 1, type: "result", id: "dom-eval-override", kind: "evaluation", status: "ok",
+      validation: { ok: true, code: "in-scope", message: "ok", line: null, column: null },
+      observation: { type: "undefined", value: null },
+      domReadings: scenario.observeIds.map((id) => (id === missing
+        ? { id, exists: false, text: "" }
+        : { id, exists: true, text: texts[id] })),
+      console: [], snapshotHtml, elements: [], error: null, timings: { executeMs: 1, totalMs: 2 },
+    },
+  };
+}
+
+function domResultsFor(itemId, plan, mutate = (response, scenario, index) => response) {
+  const item = getAtlasJsDomItem(itemId);
+  return plan.scenarios.map((scenario, index) => evaluateAtlasJsDomScenario(item, scenario, mutate(fakeDomResponse(scenario), scenario, index)));
+}
+
+function domSummaryFromResults(itemId, plan, results, meta = {}) {
+  const item = getAtlasJsDomItem(itemId);
+  return summarizeAtlasJsDomEvaluation(item, results, {
+    expectedScenarios: plan.scenarios, seed: plan.seed,
+    fixedScenarioCount: plan.fixedScenarioCount, generatedScenarioCount: plan.generatedScenarioCount,
+    hintsUsed: 0, solutionConsulted: false, solutionConsultations: 0, ...meta,
+  });
 }
 
 function passingDomResults(itemId = DOM_ITEM_ID, plan = getAtlasJsDomPlan(itemId)) {
@@ -644,4 +700,306 @@ test("DOM PERSIST backups: native v2, global counts, double import, conflicts, c
   assert.deepEqual(mergedWithM3.state.javascript.assistanceEvents, state.javascript.assistanceEvents);
   assert.equal(mergedWithM3.state.javascript.attempts[0].version, 3);
   assert.equal(mergedWithM3.state.javascript.attempts[0].evaluationRef, `atlas:${M2_ITEM_ID}@3`);
+});
+
+function stateWithDomResults(itemId, plan, results, idSuffix) {
+  const item = getAtlasJsDomItem(itemId);
+  const summary = domSummaryFromResults(itemId, plan, results);
+  const data = createAtlasJsData();
+  applyAtlasJsDraft(data, { activityId: itemId, code: item.starterCode, kind: "start", at: T0, id: `start-${idSuffix}` });
+  const attempt = createAtlasJsAttemptFromSummary(summary, {
+    id: `attempt-${idSuffix}`, at: T1, codeRevisionId: `check-${idSuffix}`, assistanceEventIds: [],
+  });
+  applyAtlasJsCheck(data, { activityId: itemId, code: item.solutionCode, attempt, at: T1 });
+  const state = createAtlasState();
+  state.javascript = data;
+  return { state, summary };
+}
+
+test("DOM PERSIST review 01 DOM-PERSIST-001: observedDisplay matches the canonical corrector for all activities, seeds, failures and technical results", () => {
+  assert.deepEqual([...ATLAS_JS_DOM_ITEM_IDS], [
+    "atlas.js-dom-selecting", "atlas.js-dom-updating", "atlas.js-dom-classes", "atlas.js-dom-events",
+    "atlas.js-dom-state", "atlas.js-dom-debugging", "atlas.js-dom-interactive-cart",
+  ]);
+
+  // Authentic passed results for all seven items and several generated seeds.
+  for (const itemId of ATLAS_JS_DOM_ITEM_IDS) {
+    const item = getAtlasJsDomItem(itemId);
+    for (const seed of [20261220, 20261221, 777]) {
+      const plan = getAtlasJsDomPlan(itemId, { seed });
+      const results = domResultsFor(itemId, plan);
+      assert.ok(results.every((result) => result.status === "passed" && result.observedDisplay === result.expectedDisplay), `${itemId}/${seed}`);
+      const data = createAtlasJsData();
+      applyAtlasJsDraft(data, { activityId: itemId, code: item.starterCode, kind: "start", at: T0, id: `start-${itemId}-${seed}` });
+      const summary = domSummaryFromResults(itemId, plan, results);
+      assert.equal(summary.status, "passed", `${itemId}/${seed}`);
+      const attempt = createAtlasJsAttemptFromSummary(summary, {
+        id: `attempt-${itemId}-${seed}`, at: T1, codeRevisionId: `check-${itemId}-${seed}`, assistanceEventIds: [],
+      });
+      applyAtlasJsCheck(data, { activityId: itemId, code: item.solutionCode, attempt, at: T1 });
+      assert.equal(validateAtlasJsData(data), true, `${itemId}/${seed} passes strict validation`);
+    }
+  }
+
+  for (const itemId of ATLAS_JS_DOM_ITEM_IDS) {
+    const item = getAtlasJsDomItem(itemId);
+    const plan = getAtlasJsDomPlan(itemId);
+    // Genuine pedagogical failure: canonical observedDisplay differs from expected.
+    const failedResults = plan.scenarios.map((scenario, index) => evaluateAtlasJsDomScenario(
+      item,
+      scenario,
+      index === 0
+        ? domResponseWith(scenario, { textOverrides: { [scenario.observeIds[0]]: `${scenario.expectedTexts[scenario.observeIds[0]]} wrong` } })
+        : fakeDomResponse(scenario),
+    ));
+    assert.equal(failedResults[0].status, "failed");
+    assert.equal(failedResults[0].reasonCode, "value-mismatch");
+    assert.notEqual(failedResults[0].observedDisplay, failedResults[0].expectedDisplay);
+    const failedState = stateWithDomResults(itemId, plan, failedResults, `failed-${itemId}`);
+    assert.ok(["partial", "failed"].includes(failedState.summary.outcome));
+    assert.equal(validateAtlasJsData(failedState.state.javascript), true, `${itemId} genuine failure validates`);
+
+    // Genuine runtime error: canonical `error (<name>)` observation and failure explanation.
+    const runtimeResults = plan.scenarios.map((scenario, index) => evaluateAtlasJsDomScenario(
+      item,
+      scenario,
+      index === 0
+        ? domResponseWith(scenario, { error: { name: "TypeError", message: "Cannot read properties of null", line: 2, column: 3 } })
+        : fakeDomResponse(scenario),
+    ));
+    assert.equal(runtimeResults[0].status, "failed");
+    assert.equal(runtimeResults[0].reasonCode, "runtime-error");
+    assert.equal(runtimeResults[0].observedDisplay, "error (TypeError)");
+    const runtimeState = stateWithDomResults(itemId, plan, runtimeResults, `runtime-${itemId}`);
+    assert.equal(validateAtlasJsData(runtimeState.state.javascript), true, `${itemId} runtime error validates`);
+
+    // Technical non-evaluation (Runner timeout): no observation is exposed.
+    const technicalResults = plan.scenarios.map((scenario, index) => evaluateAtlasJsDomScenario(
+      item,
+      scenario,
+      index === 0 ? { type: "error", reason: "timeout", message: "The isolated Runner timed out." } : fakeDomResponse(scenario),
+    ));
+    assert.equal(technicalResults[0].status, "not-evaluated");
+    assert.equal(technicalResults[0].observedDisplay, "not evaluated");
+    const technicalState = stateWithDomResults(itemId, plan, technicalResults, `technical-${itemId}`);
+    assert.equal(technicalState.summary.outcome, "not-evaluated");
+    assert.equal(validateAtlasJsData(technicalState.state.javascript), true, `${itemId} technical non-evaluation validates`);
+  }
+
+  // Contradictory observation on a passed attempt is refused by validation,
+  // native backup parsing, preview and merge, before any write.
+  const passedState = stateWithDomPassing({ hint: false }).javascript;
+  assert.equal(validateAtlasJsData(passedState), true);
+  const goodBackup = exportAtlasBackup({ ...createAtlasState(), javascript: passedState }, T2);
+  const contradictory = structuredClone(goodBackup);
+  contradictory.data.javascript.module3.attempts[0].results[0].observedDisplay = "#shop-title=\"Contradictory observation\"";
+  const contradictoryBefore = structuredClone(contradictory);
+
+  assert.throws(() => validateAtlasJsData(contradictory.data.javascript), /observedDisplay|observation|passed status contradicts/i);
+  assert.throws(() => parseAtlasBackup(contradictory), /observedDisplay|observation|passed status contradicts/i);
+  assert.deepEqual(contradictory, contradictoryBefore, "rejected parse/migration never mutates the input");
+  const currentForPreview = createAtlasState();
+  const currentSnapshot = structuredClone(currentForPreview);
+  assert.throws(() => previewAtlasMerge(currentForPreview, contradictory), /observedDisplay|observation|passed status contradicts/i);
+  assert.throws(() => mergeAtlasBackup(currentForPreview, contradictory), /observedDisplay|observation|passed status contradicts/i);
+  assert.deepEqual(currentForPreview, currentSnapshot, "preview/merge refusal leaves current state untouched");
+  const dataBeforePreview = structuredClone(passedState);
+  assert.throws(() => previewAtlasJsMerge(createAtlasJsData(), contradictory.data.javascript), /observedDisplay|observation|passed status contradicts/i);
+  assert.throws(() => mergeAtlasJsData(createAtlasJsData(), contradictory.data.javascript), /observedDisplay|observation|passed status contradicts/i);
+  assert.deepEqual(passedState, dataBeforePreview, "validation/preview/merge never mutate original JavaScript data");
+
+  // A forged observation on a genuine failure or runtime error is also refused.
+  const planForFailure = getAtlasJsDomPlan(DOM_ITEM_ID);
+  const failedResults = planForFailure.scenarios.map((scenario, index) => evaluateAtlasJsDomScenario(
+    getAtlasJsDomItem(DOM_ITEM_ID),
+    scenario,
+    index === 0
+      ? domResponseWith(scenario, { textOverrides: { [scenario.observeIds[0]]: `${scenario.expectedTexts[scenario.observeIds[0]]} wrong` } })
+      : fakeDomResponse(scenario),
+  ));
+  const failedBackup = exportAtlasBackup(stateWithDomResults(DOM_ITEM_ID, planForFailure, failedResults, "forged-failure").state, T2);
+  const forgedFailure = structuredClone(failedBackup);
+  forgedFailure.data.javascript.module3.attempts[0].results[0].observedDisplay = "forged failure observation";
+  forgedFailure.data.javascript.module3.attempts[0].results[0].explanation = "Test failed - forged.";
+  assert.throws(() => parseAtlasBackup(forgedFailure), /observedDisplay|observation|canonical/i);
+
+  const runtimeResults = planForFailure.scenarios.map((scenario, index) => evaluateAtlasJsDomScenario(
+    getAtlasJsDomItem(DOM_ITEM_ID),
+    scenario,
+    index === 0
+      ? domResponseWith(scenario, { error: { name: "TypeError", message: "Cannot read properties of null", line: 2, column: 3 } })
+      : fakeDomResponse(scenario),
+  ));
+  const runtimeBackup = exportAtlasBackup(stateWithDomResults(DOM_ITEM_ID, planForFailure, runtimeResults, "forged-runtime").state, T2);
+  const forgedRuntime = structuredClone(runtimeBackup);
+  forgedRuntime.data.javascript.module3.attempts[0].results[0].observedDisplay = "forged runtime observation";
+  assert.throws(() => parseAtlasBackup(forgedRuntime), /observedDisplay|observation|runtime|error/i);
+
+  // Historical @2 attempts are checked against their frozen plan too, while
+  // @1 remain structural history and Module 2 durable attempts keep validating.
+  const item3e = getAtlasJsDomItem(DOM_ITEM_ID);
+  const summary3 = domPassingSummary(DOM_ITEM_ID);
+  const attempt2 = createAtlasJsAttemptFromSummary(summary3, { id: "dom-v2-mutated-observed", at: T1, codeRevisionId: "dom-v2-check", assistanceEventIds: [] });
+  attempt2.version = 2;
+  attempt2.evaluationRef = `atlas:${DOM_ITEM_ID}@2`;
+  attempt2.moduleVersion = ATLAS_JS_DOM_SUPERSEDED_VERSION;
+  attempt2.policy = ATLAS_JS_DOM_SUPERSEDED_POLICY;
+  const oldData = createAtlasJsData();
+  applyAtlasJsDraft(oldData, { activityId: DOM_ITEM_ID, code: item3e.solutionCode, kind: "check", at: T1, id: "dom-v2-check" });
+  oldData.module3.attempts.push(attempt2);
+  assert.equal(validateAtlasJsData(oldData), true, "authentic @2 attempt stays valid");
+  const oldMutated = structuredClone(oldData);
+  oldMutated.module3.attempts[0].results[0].observedDisplay = "#shop-title=\"Contradiction\"";
+  assert.throws(() => validateAtlasJsData(oldMutated), /observedDisplay|observation|passed status contradicts/i, "@2 plan validation catches contradictory observation");
+  const module2 = createAtlasJsData();
+  const m2Item = getAtlasJsCurriculumItem(M2_ITEM_ID);
+  const m2Summary = module2PassingSummary();
+  const m2Attempt = createAtlasJsAttemptFromSummary(m2Summary, { id: "m2-non-regression", at: T1, codeRevisionId: "m2-non-regression-check", assistanceEventIds: [] });
+  applyAtlasJsDraft(module2, { activityId: M2_ITEM_ID, code: m2Item.starterCode, kind: "start", at: T0, id: "m2-start-nr" });
+  applyAtlasJsCheck(module2, { activityId: M2_ITEM_ID, code: m2Item.solutionCode, attempt: m2Attempt, at: T1 });
+  assert.equal(validateAtlasJsData(module2), true, "Module 2 durable attempt validation is unchanged");
+  const m2State = { ...createAtlasState(), javascript: module2 };
+  assert.deepEqual(Object.keys(creditedSkills(m2State)), ["web.js-variables-types.apply"]);
+  assert.equal(creditedSkills(m2State)["web.js-variables-types.apply"].independent, true);
+});
+
+test("DOM PERSIST review 01 DOM-PERSIST-002: JS v1 migration validates the historical schema strictly before transforming", () => {
+  const legacyBackup = JSON.parse(readFileSync(new URL("../tests/fixtures/atlas-js/qa7-native-backup-v2.json", import.meta.url), "utf8"));
+  const legacyJs = legacyBackup.data.javascript;
+  assert.equal(legacyJs.version, ATLAS_JS_STATE_VERSION_V1);
+  assert.deepEqual(Object.keys(legacyJs).sort(), ["assistanceEvents", "attempts", "drafts", "preferences", "revisions", "schema", "version"]);
+  assert.deepEqual(Object.keys(legacyJs.preferences), ["lastActivityId"]);
+  const legacySnapshot = structuredClone(legacyJs);
+
+  // Authentic prior-code v1 backup: validate/migrate without mutating the input.
+  assert.equal(validateAtlasJsData(legacyJs), true);
+  assert.deepEqual(legacyJs, legacySnapshot, "validating historical v1 never mutates it");
+  const migrated = migrateAtlasJsData(legacyJs);
+  assert.deepEqual(legacyJs, legacySnapshot, "migrating historical v1 never mutates the original");
+  assert.equal(migrated.version, ATLAS_JS_STATE_VERSION);
+  for (const key of ["drafts", "revisions", "attempts", "assistanceEvents"]) assert.deepEqual(migrated[key], legacySnapshot[key], `additive migration preserves ${key}`);
+  assert.deepEqual(migrated.preferences, { lastActivityId: legacySnapshot.preferences.lastActivityId, lastScope: "module2" });
+  assert.deepEqual(migrated.module3, createAtlasJsModule3Data());
+  assert.equal(validateAtlasJsData(migrated), true);
+  const legacyWithActivity = structuredClone(legacyJs);
+  legacyWithActivity.preferences = { lastActivityId: "atlas.js-order-engine" };
+  const migratedWithActivity = migrateAtlasJsData(legacyWithActivity);
+  assert.deepEqual(migratedWithActivity.preferences, { lastActivityId: "atlas.js-order-engine", lastScope: "module2" });
+  assert.deepEqual(legacyWithActivity.preferences, { lastActivityId: "atlas.js-order-engine" }, "valid historical preference is preserved without mutation");
+
+  const parsedLegacy = parseAtlasBackup(legacyBackup);
+  assert.deepEqual(parsedLegacy.data.javascript, migrated);
+  assert.deepEqual(legacyBackup.data.javascript, legacySnapshot, "parseAtlasBackup never mutates the input backup");
+  assert.equal(validateAtlasStateStructure(parsedLegacy.data), true);
+
+  const emptyJs = createAtlasJsData();
+  const emptySnapshot = structuredClone(emptyJs);
+  const preview = previewAtlasJsMerge(emptyJs, legacyJs);
+  assert.ok(preview.report.totals.added > 0);
+  assert.deepEqual(emptyJs, emptySnapshot, "preview never mutates current data");
+  const merged = mergeAtlasJsData(emptyJs, legacyJs);
+  assert.equal(merged.data.version, ATLAS_JS_STATE_VERSION);
+  assert.deepEqual(merged.data.attempts, legacyJs.attempts);
+  assert.deepEqual(merged.data.drafts, legacyJs.drafts);
+  assert.deepEqual(merged.data.preferences, { lastActivityId: legacyJs.preferences.lastActivityId, lastScope: "module2" });
+  assert.equal(validateAtlasJsData(merged.data), true);
+  assert.deepEqual(emptyJs, emptySnapshot, "merge never mutates current data");
+  const mergedFromLegacyCurrent = mergeAtlasJsData(legacyJs, createAtlasJsData());
+  assert.equal(mergedFromLegacyCurrent.data.version, ATLAS_JS_STATE_VERSION);
+  assert.deepEqual(mergedFromLegacyCurrent.data.attempts, legacyJs.attempts);
+  assert.deepEqual(legacyJs, legacySnapshot, "merge with historical current never mutates it");
+
+  // v1 containing a Module 3 subsection (empty or populated) is rejected
+  // before transformation; the Module 3 attempt must never disappear silently.
+  const modernJs = stateWithDomPassing({ hint: true }).javascript;
+  const disguisedModern = structuredClone(modernJs);
+  disguisedModern.version = 1;
+  for (const candidate of [
+    disguisedModern,
+    { ...structuredClone(legacyJs), module3: structuredClone(modernJs.module3) },
+  ]) {
+    const before = structuredClone(candidate);
+    assert.throws(() => migrateAtlasJsData(candidate), /unexpected fields|unexpected/i);
+    assert.throws(() => validateAtlasJsData(candidate), /unexpected fields|unexpected/i);
+    assert.deepEqual(candidate, before, "rejected v1 migration leaves the input untouched");
+    const backup = structuredClone(legacyBackup);
+    backup.data.javascript = structuredClone(candidate);
+    const backupBefore = structuredClone(backup);
+    assert.throws(() => parseAtlasBackup(backup), /unexpected fields|unexpected/i);
+    assert.deepEqual(backup, backupBefore, "rejected v1 backup leaves the file/data untouched");
+    assert.throws(() => previewAtlasJsMerge(createAtlasJsData(), candidate), /unexpected fields|unexpected/i);
+    assert.throws(() => mergeAtlasJsData(createAtlasJsData(), candidate), /unexpected fields|unexpected/i);
+  }
+
+  // Invalid, missing or unexpected historical preferences are rejected before migration.
+  const invalidPreferences = [
+    ["numeric", { lastActivityId: 42 }],
+    ["missing lastActivityId", {}],
+    ["extra key", { lastActivityId: null, unexpected: true }],
+    ["v2 lastScope in v1", { lastActivityId: "atlas.js-order-engine", lastScope: "module2" }],
+    ["Module 3 activity id", { lastActivityId: DOM_ITEM_ID }],
+    ["non-object", ["atlas.js-order-engine"]],
+  ];
+  for (const [label, preferences] of invalidPreferences) {
+    const candidate = structuredClone(legacyJs);
+    candidate.preferences = preferences;
+    const before = structuredClone(candidate);
+    assert.throws(() => migrateAtlasJsData(candidate), /preferences|lastActivityId|invalid sections/i, label);
+    assert.throws(() => validateAtlasJsData(candidate), /preferences|lastActivityId|invalid sections/i, label);
+    assert.deepEqual(candidate, before, `${label}: input unchanged after refusal`);
+    const backup = structuredClone(legacyBackup);
+    backup.data.javascript = structuredClone(candidate);
+    const backupBefore = structuredClone(backup);
+    assert.throws(() => parseAtlasBackup(backup), /preferences|lastActivityId|invalid sections/i, label);
+    assert.deepEqual(backup, backupBefore, `${label}: backup unchanged after refusal`);
+    assert.throws(() => previewAtlasJsMerge(createAtlasJsData(), candidate), /preferences|lastActivityId|invalid sections/i, label);
+    assert.throws(() => mergeAtlasJsData(createAtlasJsData(), candidate), /preferences|lastActivityId|invalid sections/i, label);
+  }
+  const missingPreferences = structuredClone(legacyJs);
+  delete missingPreferences.preferences;
+  const missingBefore = structuredClone(missingPreferences);
+  assert.throws(() => migrateAtlasJsData(missingPreferences), /preferences|invalid sections/i);
+  assert.throws(() => validateAtlasJsData(missingPreferences), /preferences|invalid sections/i);
+  assert.deepEqual(missingPreferences, missingBefore, "absent preferences leave the input untouched");
+  const missingPrefBackup = structuredClone(legacyBackup);
+  missingPrefBackup.data.javascript = structuredClone(missingPreferences);
+  const missingPrefBefore = structuredClone(missingPrefBackup);
+  assert.throws(() => parseAtlasBackup(missingPrefBackup), /preferences|invalid sections/i);
+  assert.deepEqual(missingPrefBackup, missingPrefBefore);
+
+  // Future versions are refused intact, never guessed or transformed.
+  const futureJs = structuredClone(legacyJs);
+  futureJs.version = 3;
+  const futureSnapshot = structuredClone(futureJs);
+  assert.throws(() => migrateAtlasJsData(futureJs), (error) => error.name === "AtlasNewerVersionError");
+  assert.throws(() => validateAtlasJsData(futureJs), /newer version|unsupported version/i);
+  assert.deepEqual(futureJs, futureSnapshot, "future version input is left untouched");
+  const futureBackup = structuredClone(legacyBackup);
+  futureBackup.data.javascript = structuredClone(futureJs);
+  const futureBackupSnapshot = structuredClone(futureBackup);
+  assert.throws(() => parseAtlasBackup(futureBackup), /newer version|unsupported version/i);
+  assert.deepEqual(futureBackup, futureBackupSnapshot);
+  const futureModule = structuredClone(modernJs);
+  futureModule.module3.version = 2;
+  const futureModuleSnapshot = structuredClone(futureModule);
+  assert.throws(() => validateAtlasJsData(futureModule), /Module 3 state: unsupported version/i);
+  const futureModuleBackup = { format: ATLAS_BACKUP_FORMAT, version: ATLAS_BACKUP_VERSION, exportedAt: T2, data: { ...createAtlasState(), javascript: futureModule } };
+  const futureModuleBackupSnapshot = structuredClone(futureModuleBackup);
+  assert.throws(() => parseAtlasBackup(futureModuleBackup), /Module 3 state: unsupported version/i);
+  assert.deepEqual(futureModule, futureModuleSnapshot);
+  assert.deepEqual(futureModuleBackup, futureModuleBackupSnapshot);
+
+  // Native restore, double import and preservation of both modules.
+  const modern = stateWithDomPassing({ hint: true });
+  const modernModule3 = structuredClone(modern.javascript.module3);
+  const mixed = mergeAtlasBackup(modern, legacyBackup);
+  assert.deepEqual(mixed.state.javascript.module3, modernModule3, "historical v1 import preserves modern Module 3 data exactly");
+  assert.equal(mixed.state.javascript.attempts.length, legacyJs.attempts.length);
+  assert.equal(validateAtlasStateStructure(mixed.state), true);
+  const mixedSnapshot = structuredClone(mixed.state);
+  const again = mergeAtlasBackup(mixed.state, legacyBackup);
+  assert.equal(again.report.totals.added, 0, "double import of historical v1 backup is idempotent");
+  assert.deepEqual(again.state, mixedSnapshot);
+  const mixedBackup = exportAtlasBackup(mixed.state, T2);
+  assert.deepEqual(parseAtlasBackup(mixedBackup).data, mixed.state, "mixed v2 backup round-trips Module 2 and Module 3 data");
 });
