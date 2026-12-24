@@ -149,7 +149,7 @@ export function createPythonUI(ctx) {
       return `<li><button type="button" data-action="py-goto-${i}"><span>Module ${i}: ${esc(m.title)}</span><span class="tiny muted">${passed} of ${m.exercises.length} passed</span></button></li>`;
     }).join("");
     const step = next
-      ? `<p><strong>${esc(next.e.title)}</strong><br><span class="tiny muted">Module ${next.module} · ${next.at ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.at ? "Continue" : "Start", "py-open-" + next.e.id, true)}</div>`
+      ? `<p><strong>${esc(next.e.title)}</strong><br><span class="tiny muted">Module ${next.module} · ${next.at ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.at ? "Continue" : "Start", "py-next", true)}</div>`
       : `<p>You have passed every exercise. Reviews, at the end of this page, keep your skills alive.</p>`;
     return `<div class="section panel module-path" id="pyPath"><h2>Your next step</h2>${step}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
   }
@@ -1612,6 +1612,10 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         // Save what was just typed first: the page tells where the learner is.
         if (backing) flushAutosavePending();
         return ctx.go("python");
+      case "next": {
+        const step = pathStep(st());
+        return step ? ctx.go("python:" + step.e.id, "#pyTitle") : undefined;
+      }
       case "goto":
         return focusModule(arg);
       case "open":

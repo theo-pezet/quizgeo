@@ -39,3 +39,4 @@
 - Relecture Python et Finance sur téléphone (390 px) : l'accueil Python mesurait 17 800 px et le Passeport 43 500 px, sans repère. Python commence maintenant par la prochaine étape et le sommaire des modules ; le Passeport montre d'abord les compétences pratiquées, le reste sur demande (3 250 px au premier jour).
 - Défaut corrigé au passage : revenir à l'accueil Python juste après avoir tapé du code l'affichait comme « Not started ».
 - Finitions sur téléphone : pastille « Saved » qui débordait à côté d'un titre long, réponses à choix alignées et hautes d'au moins 44 px, et Today qui annonçait un « brouillon » pour un exercice seulement ouvert.
+- PR 65 : la CI a refusé un bouton « Start » qui doublait le repère d’un test publié. Il a sa propre action ; le test est inchangé. Correction dans la PR 66, qui contient la 65.
