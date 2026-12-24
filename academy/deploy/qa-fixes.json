@@ -1,4 +1,4 @@
 {
-  "comment": "QA10 packaging: the approved product P10 pinned by build-qa.py and verify-qa.py is 18b8ff41169da9f5c3806012233d61935dfef5d7 (QA9 product 478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61 + one page per JavaScript exercise + ATLAS Modules 5 and 6). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA11 packaging: the approved product P11 pinned by build-qa.py and verify-qa.py is 697eaa888eba9358c9feebee1e712c2bc6d748c7 (QA10 product 18b8ff41169da9f5c3806012233d61935dfef5d7 + Harbor & Pine path and project, phone and draft fixes). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }
