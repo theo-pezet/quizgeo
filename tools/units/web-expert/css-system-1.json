@@ -1,0 +1,1235 @@
+{
+ "unit": {
+  "id": "css-system-1",
+  "subjectId": "css",
+  "topic": "css-pro",
+  "world": "css-w4",
+  "title": "Keeping a design system alive",
+  "description": "Expert level: named values, themes, limits of a component, dead styles, visual tests, breaking changes and choice of tools"
+ },
+ "cards": [
+  {
+   "slug": "when-a-system-pays",
+   "level": "avance",
+   "term": "When a system pays",
+   "definition": "A design system is a product: someone must maintain it, document it and answer questions. It pays when several teams or sites repeat the same choices. For a site of five pages, a file of variables and three components are enough. Count the repetitions before building the factory.",
+   "example": "1 site, 2 developers: a page of examples. 6 sites, 30 developers: a team.",
+   "alts": [
+    "Estimating whether shared components save more work than they demand."
+   ]
+  },
+  {
+   "slug": "three-levels-of-values",
+   "level": "avance",
+   "term": "Three levels of values",
+   "definition": "Raw: all the shades that exist, such as blue-600. Role: what they are for, such as color-action. Component: a rare exception, such as button-background. Components only read roles. A change of brand or of theme then touches one level, and not a thousand lines.",
+   "example": "--color-action: var(--blue-600)",
+   "alts": [
+    "Separating the palette, the purpose and the local exception in named design values."
+   ]
+  },
+  {
+   "slug": "name-that-survives",
+   "level": "avance",
+   "term": "Name that survives",
+   "definition": "Name after the role, not the look: --color-danger rather than --red, .notice rather than .yellow-box. The day the look changes, a name that describes it becomes a lie, and nobody dares to touch it. The raw palette is the exception: there, blue-600 is indeed a blue.",
+   "example": "--blue-button, which has been green since March.",
+   "alts": [
+    "Choosing words that remain true when the appearance changes."
+   ]
+  },
+  {
+   "slug": "where-a-variable-is-calculated",
+   "level": "avance",
+   "term": "Where a variable is calculated",
+   "definition": "A variable that contains var() is resolved on the element where it is declared, and its children inherit the result. Redefining the first variable lower down does not change the second one. For a local theme, declare the derived values again at the same place as the theme.",
+   "example": "--btn: var(--main) on :root is fixed on :root, whatever .dark says.",
+   "alts": [
+    "Why redefining a base value lower in the page leaves the values derived from it unchanged."
+   ]
+  },
+  {
+   "slug": "error-seen-too-late",
+   "level": "avance",
+   "term": "Error seen too late",
+   "definition": "With var(), the browser accepts the line before knowing the value. If it turns out to be absurd, it is too late to go back to the previous line: the property is inherited, or takes its default. The panel displays nothing red. The fallback of var() only serves if the variable is absent.",
+   "example": "color: var(--gap) gives the color of the parent, not that of the line above.",
+   "alts": [
+    "A wrong value discovered after the choice of the winning rule, so with no return to the previous one."
+   ]
+  },
+  {
+   "slug": "typed-variable",
+   "level": "avance",
+   "term": "Typed variable",
+   "definition": "@property gives a variable a type, a default value, and says whether it is inherited. It can then be animated, and a wrong value gives the default. Useful for the internal settings of a component, which must not leak into the components placed inside. In all recent browsers since July 2024.",
+   "example": "syntax: \"<length>\"; inherits: false; initial-value: 0px",
+   "alts": [
+    "Declaring what a custom property accepts, its starting value and whether children receive it."
+   ]
+  },
+  {
+   "slug": "border-of-a-component",
+   "level": "avance",
+   "term": "Border of a component",
+   "definition": "A component decides what is inside it: colors, padding, order. Its place, its outer margins and its width belong to the page that uses it. A card that carries margin-bottom: 24px will have to be corrected in each new place. The border is respected, or the exceptions pile up.",
+   "example": ".card has no margin. .list { gap: 24px } has the decision.",
+   "alts": [
+    "Leaving outside spacing and position to the parent so that a piece can be placed anywhere."
+   ]
+  },
+  {
+   "slug": "what-others-may-touch",
+   "level": "avance",
+   "term": "What others may touch",
+   "definition": "Say what is public: the attributes, a few variables, the areas where content can be placed. The rest, inner classes and structure, may change without notice. Without this list, each team styles .card > div:nth-child(2), and you can no longer modify anything without breaking someone.",
+   "example": "Public: --card-padding. Private: .card__inner.",
+   "alts": [
+    "Defining the supported settings of a component, as opposed to its internal details."
+   ]
+  },
+  {
+   "slug": "variant-or-new-component",
+   "level": "avance",
+   "term": "Variant or new component",
+   "definition": "A variant keeps the same role and the same structure, with a different emphasis. If the behavior or the content changes, it is another component. Options that are combined multiply the cases: four switches make 16 appearances, and nobody has seen them all. Prefer a short list of named choices.",
+   "example": "variant=\"primary | quiet | danger\", rather than 4 booleans.",
+   "alts": [
+    "Deciding whether a difference is a setting or deserves a component of its own."
+   ]
+  },
+  {
+   "slug": "styles-easy-to-replace",
+   "level": "avance",
+   "term": "Styles easy to replace",
+   "definition": "The shared styles must be the easiest to beat. A single class, or :where(), whose strength is zero. Beware of nesting: & takes the strength of the strongest selector of the parent list, even for the others. Beating a style should never require a longer selector.",
+   "example": ":where(.prose) h2 loses against a simple .title.",
+   "alts": [
+    "Keeping the strength of shared selectors as low as possible."
+   ]
+  },
+  {
+   "slug": "order-announced-once",
+   "level": "avance",
+   "term": "Order announced once",
+   "definition": "A single line at the beginning states who wins: @layer reset, vendor, base, components, utilities, overrides. A file loaded late no longer changes the result. A layer that is not in the list is added at the end, so it wins: a typing error in a name gives it power.",
+   "example": "@layer utilites { … }: a new layer, stronger than all the others.",
+   "alts": [
+    "Fixing priorities between groups of styles in one place, before any rule."
+   ]
+  },
+  {
+   "slug": "three-ways-to-isolate",
+   "level": "avance",
+   "term": "Three ways to isolate",
+   "definition": "Unique names, by convention or by a tool: simple, and everything can still be overridden. @scope: limits the reach, without preventing styles from coming in. Shadow DOM: a real wall, for a widget placed on unknown sites. Inherited values and variables still go through this wall: it is by them that it is themed.",
+   "example": "A chat widget on 500 sites: shadow DOM. A team site: names.",
+   "alts": [
+    "Choosing how strongly a component is protected from the styles around it."
+   ]
+  },
+  {
+   "slug": "proof-that-a-style-is-dead",
+   "level": "avance",
+   "term": "Proof that a style is dead",
+   "definition": "The Coverage tab sees one page, in one state, for one person. An error message, a print style, a class built by a script or stored in the database are absent from it. Combine several clues: search, coverage of many pages, then a test in production. Delete little by little, with a way back.",
+   "example": "\"alert-\" + type: no search will find alert-danger.",
+   "alts": [
+    "Gathering clues before removing rules, since no single tool sees every state."
+   ]
+  },
+  {
+   "slug": "pictures-that-are-compared",
+   "level": "avance",
+   "term": "Pictures that are compared",
+   "definition": "A visual test photographs a component and compares it with the accepted picture. It sees what no other test sees. To be believed, it needs a fixed font, data, date and size, and animations stopped. A difference is not a defect: a person decides whether it was wanted.",
+   "example": "240 differences after changing a shadow: 1 cause, not 240 bugs.",
+   "alts": [
+    "Detecting unexpected changes of appearance by comparing screenshots with approved ones."
+   ]
+  },
+  {
+   "slug": "theme-by-roles",
+   "level": "avance",
+   "term": "Theme by roles",
+   "definition": "A dark theme is not an inversion. Give each role a value for the day and one for the night: surface, text, border, action. Announce color-scheme, so that fields and scrollbars follow. Components do not know which theme is active: if one of them asks, a role is missing.",
+   "example": "color-scheme: light dark; --surface: light-dark(#fff, #16181d)",
+   "alts": [
+    "Changing the appearance by giving each purpose another value, without touching the components."
+   ]
+  },
+  {
+   "slug": "colors-in-pairs",
+   "level": "avance",
+   "term": "Colors in pairs",
+   "definition": "A color alone is neither readable nor unreadable: a pair is. Define the text that goes with each background, and check the contrast of the pair: at least 4.5 to 1 for ordinary text, 3 to 1 for large text and the outlines of controls. Check every theme and every state, hover included.",
+   "example": "--action and --on-action: always used together.",
+   "alts": [
+    "Naming a background together with the text placed on it, and verifying that ratio."
+   ]
+  },
+  {
+   "slug": "entering-a-new-feature",
+   "level": "avance",
+   "term": "Entering a new feature",
+   "definition": "To adopt a novelty in a shared system, four questions: which problem does it remove, what do people without it lose, who will know how to maintain it, how do we leave it? Begin with one component, measure, then write the rule. A novelty that replaces nothing is only one more way of doing things.",
+   "example": "Anchor positioning, first on one tooltip, with a simple fallback.",
+   "alts": [
+    "A cautious path for bringing recent CSS into code that many teams share."
+   ]
+  },
+  {
+   "slug": "utilities-or-components",
+   "level": "avance",
+   "term": "Utilities or components",
+   "definition": "Utility classes go fast, and the style is read in the HTML. They become heavy if the same twenty words are copied everywhere: then extract a component. Semantic classes suit content that you do not write yourself, such as articles. A mix is fine, if each one has its territory in writing.",
+   "example": "Card copied 14 times with 18 classes: a component is missing.",
+   "alts": [
+    "Dividing the work between small single-purpose classes and named blocks."
+   ]
+  },
+  {
+   "slug": "change-that-breaks-a-page",
+   "level": "avance",
+   "term": "Change that breaks a page",
+   "definition": "For those who use the system, modifying a default margin, a class name or the structure of the HTML is a break, even if \"it is only CSS\". Announce it, offer the old and the new for a while, provide the search that finds the places, then remove. A pure correction can go faster.",
+   "example": "Padding from 16 to 12 px: a button no longer lines up in 40 pages.",
+   "alts": [
+    "Treating a modification of shared appearance like a modification of a programming interface."
+   ]
+  },
+  {
+   "slug": "exception-as-a-signal",
+   "level": "avance",
+   "term": "Exception as a signal",
+   "definition": "One override: a particular case. Three teams that make the same one: the system lacks something. Keep the list of overrides, look at it each month, and choose: add it, refuse it with a reason, or leave it local. An exception that is forbidden without an answer comes back hidden.",
+   "example": "Three teams reduce the padding of the table: a \"compact\" variant is missing.",
+   "alts": [
+    "Reading repeated workarounds as requests addressed to the shared library."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "What color is the button?",
+   "choices": [
+    "Green",
+    "Yellow",
+    "Black",
+    "Red"
+   ],
+   "explain": "--btn is resolved on :root, where --main is green. .dark inherits this result: changing --main lower down has no effect on it.",
+   "code": {
+    "lang": "css",
+    "src": ":root { --main: green;\n        --btn: var(--main) }\n.dark { --main: yellow }\n.btn  { color: var(--btn) }\n\n<div class=\"dark\">\n  <button class=\"btn\">Buy</button>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "--btn is now declared elsewhere. What color is the button?",
+     "choices": [
+      "Yellow",
+      "Green",
+      "Black",
+      "Red"
+     ],
+     "explain": "The derived value is calculated on the button, which receives the --main of .dark. Another way: declare the derived values again in .dark.",
+     "code": {
+      "lang": "css",
+      "src": ":root { --main: green }\n.dark { --main: yellow }\n.btn  { --btn: var(--main);\n        color: var(--btn) }\n\n<div class=\"dark\">\n  <button class=\"btn\">Buy</button>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What color is the text of .a?",
+   "choices": [
+    "Red",
+    "Blue",
+    "Black",
+    "None: it is transparent"
+   ],
+   "explain": "The line was accepted before knowing the value, so blue has already lost. 20px is not a color: the property becomes that of the parent.",
+   "code": {
+    "lang": "css",
+    "src": ".box { color: red }\n.a   { --c: 20px;\n       color: blue;\n       color: var(--c) }\n\n<div class=\"box\">\n  <div class=\"a\">Hello</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "Here, the wrong value is written directly. What color is the text of .a?",
+     "choices": [
+      "Blue",
+      "Red",
+      "Black",
+      "None: it is transparent"
+     ],
+     "explain": "Without var(), the error is seen when reading the file: the line is ignored, and blue remains. The two mistakes look alike, not their effects.",
+     "code": {
+      "lang": "css",
+      "src": ".box { color: red }\n.a   { color: blue;\n       color: 20px }\n\n<div class=\"box\">\n  <div class=\"a\">Hello</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How much padding does .a have?",
+   "choices": [
+    "0px",
+    "8px",
+    "20px",
+    "28px"
+   ],
+   "explain": "--gap exists, so the 20px are not used. But 8 without a unit is not a length: padding takes its default. The fallback protects from absence, not from error.",
+   "code": {
+    "lang": "css",
+    "src": ".a { --gap: 8;\n     padding: var(--gap, 20px) }\n\n<div class=\"a\">Hello</div>"
+   },
+   "variants": [
+    {
+     "prompt": "The variable is misspelled. How much padding does .a have?",
+     "choices": [
+      "20px",
+      "8px",
+      "0px",
+      "28px"
+     ],
+     "explain": "--gap does not exist, so the fallback is used. The page looks almost right, and the typing error can stay for years. A checking tool finds it at once.",
+     "code": {
+      "lang": "css",
+      "src": ".a { --gpa: 8px;\n     padding: var(--gap, 20px) }\n\n<div class=\"a\">Hello</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How much padding does .in receive?",
+   "choices": [
+    "20px",
+    "0px",
+    "40px",
+    "10px"
+   ],
+   "explain": "A variable is inherited by all the descendants. The setting of a component thus leaks into the one placed inside.",
+   "code": {
+    "lang": "css",
+    "src": ".box { --pad: 20px;\n       padding: var(--pad) }\n.in  { padding: var(--pad, 0px) }\n\n<div class=\"box\">\n  <div class=\"in\">Hello</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "The variable is now declared with a type. How much padding does .in receive?",
+     "choices": [
+      "0px",
+      "20px",
+      "40px",
+      "10px"
+     ],
+     "explain": "With inherits: false, the child does not receive the value of the parent and starts from the initial value. The setting stays in its component.",
+     "code": {
+      "lang": "css",
+      "src": "@property --pad {\n  syntax: \"<length>\";\n  inherits: false;\n  initial-value: 0px }\n.box { --pad: 20px;\n       padding: var(--pad) }\n.in  { padding: var(--pad) }\n\n<div class=\"box\">\n  <div class=\"in\">Hello</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How much padding does the card have?",
+   "choices": [
+    "20px",
+    "16px",
+    "1px",
+    "40px"
+   ],
+   "explain": "Without a type, the variable carries the text \"1em\". It is measured where it is used: 1 × 20. The same value thus changes from one component to another.",
+   "code": {
+    "lang": "css",
+    "src": ":root { --space: 1em }\n.card { font-size: 20px;\n        padding: var(--space) }\n\n<div class=\"card\">Lamp</div>"
+   },
+   "variants": [
+    {
+     "prompt": "The variable now has a type. How much padding does the card have?",
+     "choices": [
+      "16px",
+      "20px",
+      "0px",
+      "40px"
+     ],
+     "explain": "A typed length is calculated on :root, 1 × 16, then this result is inherited. Adding a type can therefore change the page: test before generalizing it.",
+     "code": {
+      "lang": "css",
+      "src": "@property --space {\n  syntax: \"<length>\";\n  inherits: true;\n  initial-value: 0px }\n:root { --space: 1em }\n.card { font-size: 20px;\n        padding: var(--space) }\n\n<div class=\"card\">Lamp</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What color is the title?",
+   "choices": [
+    "Green",
+    "Red",
+    "Black",
+    "Brown"
+   ],
+   "explain": ":where() counts for zero, even with an id inside. The two rules are thus equal, and the last one wins. Ideal for default styles.",
+   "code": {
+    "lang": "css",
+    "src": ":where(#main .prose) h2 { color: red }\nh2 { color: green }\n\n<div id=\"main\"><div class=\"prose\">\n  <h2>Care</h2>\n</div></div>"
+   },
+   "variants": [
+    {
+     "prompt": "Only one word has changed. What color is the title?",
+     "choices": [
+      "Red",
+      "Green",
+      "Black",
+      "Brown"
+     ],
+     "explain": ":is() has the strength of the strongest selector in its list, here an id and a class. The same targets, an opposite effect on those who must replace the style.",
+     "code": {
+      "lang": "css",
+      "src": ":is(#main .prose) h2 { color: red }\nh2 { color: green }\n\n<div id=\"main\"><div class=\"prose\">\n  <h2>Care</h2>\n</div></div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What color is the text?",
+   "choices": [
+    "Red",
+    "Green",
+    "Black",
+    "Brown"
+   ],
+   "explain": "& is worth the strongest of the list, #promo, even for .card. One id in the list, and nobody can beat the rule simply any more.",
+   "code": {
+    "lang": "css",
+    "src": ".card, #promo {\n  & p { color: red }\n}\n.page .card p { color: green }\n\n<div class=\"page\"><div class=\"card\">\n  <p>Lamp</p>\n</div></div>"
+   },
+   "variants": [
+    {
+     "prompt": "The same thing, without nesting. What color is the text?",
+     "choices": [
+      "Green",
+      "Red",
+      "Black",
+      "Brown"
+     ],
+     "explain": "In an ordinary list, each selector keeps its own strength: .card p loses against .page .card p. Converting a file to nesting can thus modify its result.",
+     "code": {
+      "lang": "css",
+      "src": ".card p, #promo p { color: red }\n.page .card p { color: green }\n\n<div class=\"page\"><div class=\"card\">\n  <p>Lamp</p>\n</div></div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Each card is 50 px tall. How tall is the list?",
+   "choices": [
+    "140 px",
+    "120 px",
+    "100 px",
+    "160 px"
+   ],
+   "explain": "2 × 50 + 2 × 20. The last card also brings its margin, which nobody asked for. Each page will have to cancel it.",
+   "code": {
+    "lang": "css",
+    "src": ".list { display: flow-root }\n.card { height: 50px;\n        margin-bottom: 20px }\n\n<div class=\"list\">\n  <div class=\"card\"></div>\n  <div class=\"card\"></div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "The space now belongs to the list. How tall is it?",
+     "choices": [
+      "120 px",
+      "140 px",
+      "100 px",
+      "160 px"
+     ],
+     "explain": "A single space, between the two. The card no longer has any opinion about what surrounds it: it can go into another page as it is.",
+     "code": {
+      "lang": "css",
+      "src": ".list { display: grid; gap: 20px }\n.card { height: 50px }\n\n<div class=\"list\">\n  <div class=\"card\"></div>\n  <div class=\"card\"></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The word components is misspelled in the second block. What color is the button?",
+   "choices": [
+    "Red",
+    "Green",
+    "Black",
+    "Gray"
+   ],
+   "explain": "The unknown name creates a new layer, added after the others. So it beats utilities. No message: a checking tool must compare the names with the list.",
+   "code": {
+    "lang": "css",
+    "src": "@layer base, components, utilities;\n@layer utilities {\n  .btn { color: green }\n}\n@layer componants {\n  .btn { color: red }\n}\n\n<button class=\"btn\">Buy</button>"
+   },
+   "variants": [
+    {
+     "prompt": "The word is now correct. What color is the button?",
+     "choices": [
+      "Green",
+      "Red",
+      "Black",
+      "Gray"
+     ],
+     "explain": "The order was announced on the first line. That the block is written afterwards changes nothing, and neither does the order in which the files load.",
+     "code": {
+      "lang": "css",
+      "src": "@layer base, components, utilities;\n@layer utilities {\n  .btn { color: green }\n}\n@layer components {\n  .btn { color: red }\n}\n\n<button class=\"btn\">Buy</button>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The system of the visitor is set to light. What color is the text?",
+   "choices": [
+    "White",
+    "Black",
+    "Gray",
+    "That of the system"
+   ],
+   "explain": "light-dark() follows the color-scheme of the element, and the page only accepts dark here. A theme button can thus simply change color-scheme.",
+   "code": {
+    "lang": "css",
+    "src": ":root { color-scheme: dark }\np { color: light-dark(black, white) }\n\n<p>Hello</p>"
+   },
+   "variants": [
+    {
+     "prompt": "Nothing announces a theme any more. The visitor’s system is dark. What color is the text?",
+     "choices": [
+      "Black",
+      "White",
+      "Gray",
+      "That of the system"
+     ],
+     "explain": "Without color-scheme, a page is considered as light, whatever the system. Announce light dark on :root to follow the choice of the visitor.",
+     "code": {
+      "lang": "css",
+      "src": "p { color: light-dark(black, white) }\n\n<p>Hello</p>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A gray text has a contrast of 4.54 on white. Someone places it on a light gray card, #eee: 3.9. What do you conclude, for ordinary text?",
+   "choices": [
+    "It passed on white, not on this card",
+    "It passes: it is the same gray text",
+    "It fails on both: 4.5 is not enough",
+    "It passes, because the card is light"
+   ],
+   "explain": "The threshold is 4.5 for ordinary text. A color is never \"accessible\" by itself. Hence tokens in pairs: a surface, and the text planned for it.",
+   "variants": [
+    {
+     "prompt": "Action button: white text on blue, 5.2 of contrast. In the dark theme, the blue is lightened, and falls to 2.5. What do you do?",
+     "choices": [
+      "Give the pair a dark text in this theme",
+      "Keep white, as the text is in bold",
+      "Go back to the light theme for all buttons",
+      "Make the text blue, on the same blue"
+     ],
+     "explain": "--on-action takes another value at night: a dark text reaches about 7 on this light blue. The component has not changed: it reads the pair."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A brand goes from blue to green. The buttons read --blue-600 directly, in 340 places. What was missing?",
+   "choices": [
+    "A name of role, such as --color-action",
+    "A palette with more shades of blue",
+    "A tool that replaces words faster",
+    "A darker green, close to the old blue"
+   ],
+   "explain": "With a role, one line changes. Replacing everything blindly would also turn green the information messages, which were to stay blue.",
+   "variants": [
+    {
+     "prompt": "Which name will age best?",
+     "choices": [
+      "--color-danger",
+      "--red-button",
+      "--color-new-2026",
+      "--marketing-red"
+     ],
+     "explain": "It says what the value is for. The look, the year and the team will change. A raw red can exist beside it, but components do not read it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A site of 6 pages, one developer, two buttons and a card. Which system do you propose?",
+   "choices": [
+    "Variables, and one page of examples",
+    "A package, published with its versions",
+    "A team, with a monthly committee",
+    "No rule at all, as it is so small"
+   ],
+   "explain": "The profit of a system comes from repetition. A few named values and one living page are enough today. They will be the starting point if the site grows.",
+   "variants": [
+    {
+     "prompt": "Four products each have their own date picker. All have the same keyboard defect. What does it suggest?",
+     "choices": [
+      "A shared component would pay here",
+      "Each team must correct it on its side",
+      "Dates should be typed without help",
+      "The keyboard is little used on the four"
+     ],
+     "explain": "Four corrections, four tests, and four again at the next defect. Difficult, repeated and with consequences: the best candidates for sharing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A Button component has 4 options that are yes or no. How many appearances must be checked, without counting hover or theme?",
+   "choices": [
+    "16",
+    "8",
+    "4",
+    "32"
+   ],
+   "explain": "2 × 2 × 2 × 2. Some make no sense, such as \"quiet\" and \"danger\" together. A list of 4 named variants makes the others impossible.",
+   "variants": [
+    {
+     "prompt": "Someone asks for a \"variant\" of the card: without a picture, with a form and a submit button. What do you answer?",
+     "choices": [
+      "It is another component, inside a card",
+      "It is a variant: the frame is the same",
+      "Add 5 options to the present card",
+      "Copy the card, then rename the copy"
+     ],
+     "explain": "The role and the behavior are different: errors, sending, keyboard. The frame can be shared, and the form lives its own life."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The Coverage tab shows 71% of unused CSS on the home page. What can you say?",
+   "choices": [
+    "That page does not use it, today",
+    "71% of the file can be deleted",
+    "The site has 71% too much style",
+    "The tool is wrong on a home page"
+   ],
+   "explain": "The other pages, error messages, menus and printing are not in the measurement. It can justify splitting the file, not deleting.",
+   "variants": [
+    {
+     "prompt": "Your search finds no .alert-danger in the code. Before deleting it, what do you look at first?",
+     "choices": [
+      "Classes built from several pieces",
+      "The number of lines of this rule",
+      "The date of the last visit to the site",
+      "The color used by the other alerts"
+     ],
+     "explain": "\"alert-\" + type gives this name at run time. The content written in an administration tool is another hiding place. Then a trial, with a way back."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A visual test fails one time in five, without any change in the code. What do you do first?",
+   "choices": [
+    "Fix font, date, data and animations",
+    "Accept any difference below 20%",
+    "Run it again, until it succeeds",
+    "Delete it: images are always too fragile"
+   ],
+   "explain": "Something varies between two photographs: find what. A tolerance of 20% would let a missing button through. A test that is rerun without understanding is no longer believed.",
+   "variants": [
+    {
+     "prompt": "After a change of shadow, the visual tests report 240 differences. How do you handle them?",
+     "choices": [
+      "Group them, look at one of each type",
+      "Accept them all, since it was wanted",
+      "Refuse the change: 240 is too many",
+      "Look at all 240, one after the other"
+     ],
+     "explain": "Most come from the same cause. The interesting ones are those that do not look like the others: a text that moved, for example. Accepting everything would hide them."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You supply a chat widget displayed on 500 sites that you do not control. Which isolation do you choose?",
+   "choices": [
+    "Shadow DOM, themed by variables",
+    "Class names with a long prefix",
+    "@scope around all of our rules",
+    "Rules with !important everywhere"
+   ],
+   "explain": "The styles of these sites can target button or p, and only a real wall stops them. Inherited values still pass, such as the font: reset them at the entrance if necessary.",
+   "variants": [
+    {
+     "prompt": "Another team styles .card > div:nth-child(2) to change the padding of your card. What is the best answer?",
+     "choices": [
+      "Offer a public variable, --card-padding",
+      "Promise never to touch this div again",
+      "Rename the div at each new release",
+      "Forbid it, without any other solution"
+     ],
+     "explain": "Their need is legitimate, their entrance is not. A public setting lets you change the inside later. The others would block you, or push them to hide."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In the shared library, the padding of the button goes from 16 to 12 px. How do you publish it?",
+   "choices": [
+    "As a break: announced, with a transition",
+    "As a correction: it is only 4 pixels",
+    "Without saying anything: too small to see",
+    "On a Friday, all the sites together"
+   ],
+   "explain": "On aligned forms or narrow menus, 4 px are visible. Those who use the library must be able to choose their moment, and to see what changes at home.",
+   "variants": [
+    {
+     "prompt": "Three teams have each reduced the padding of the table by themselves. What do you read in it?",
+     "choices": [
+      "The system lacks a compact version",
+      "The teams refuse to follow the rules",
+      "The table must be removed from the system",
+      "The default padding is wrong for everyone"
+     ],
+     "explain": "Three times the same workaround is a request. Others may be happy with the present value: add a choice, rather than changing the default for all."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The same card, with 18 utility classes, is copied into 14 files. What do you do?",
+   "choices": [
+    "Extract a component, with its classes",
+    "Replace the 18 classes by inline styles",
+    "Forbid utility classes in the project",
+    "Write a 19th class that sums them up"
+   ],
+   "explain": "The problem is the copy, not the utilities. In one component, the 18 words only exist once. Forbidding the tool would not remove the repetition.",
+   "variants": [
+    {
+     "prompt": "Articles come from an editing tool, in raw HTML: h2, p, ul. How do you style them?",
+     "choices": [
+      "A .prose container, with low strength",
+      "Utility classes on each paragraph",
+      "A rule on h2 and p for the whole site",
+      "A script that adds classes afterwards"
+     ],
+     "explain": "You do not write this HTML, so you cannot put classes in it. :where(.prose) h2 remains easy to replace. A rule for the whole site would affect the components."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Forty-one grays",
+   "scenario": "A new team lead makes an inventory of the colors written in the code of a shop.\n\nNobody ever decided to have so many.",
+   "steps": [
+    {
+     "prompt": "What do these figures prove?",
+     "choices": [
+      "That there are many values, not yet why",
+      "That the designers have no taste in color",
+      "That the site must be entirely rewritten",
+      "That 41 grays make the page load slowly"
+     ],
+     "feedback": "Some may be wanted: a chart, a partner’s logo. The inventory opens the inquiry. In weight, 190 colors represent almost nothing."
+    },
+    {
+     "prompt": "Where do you start?",
+     "choices": [
+      "Group the similar ones, and name the roles",
+      "Replace the 41 grays by the most frequent",
+      "Delete the 112 values used a single time",
+      "Choose 41 good names for the 41 grays"
+     ],
+     "feedback": "Which grays serve as text, border, background? Five or six roles generally appear. Replacing everything at once would break contrasts without anyone having looked."
+    },
+    {
+     "prompt": "How do you prevent the 42nd gray?",
+     "choices": [
+      "An automatic check, with a way to ask",
+      "A message in the chat, every Monday",
+      "A lead who reads each line of all styles",
+      "A list of the 41, pinned on the wall"
+     ],
+     "feedback": "The check refuses a raw color outside the palette, and gives the link to ask for a role. Without this way, people will bypass it, and rightly so."
+    }
+   ],
+   "explain": "Disorder does not come from bad people, but from a missing choice at the moment of writing.",
+   "code": {
+    "lang": "css",
+    "src": "colors found          190\n  of which grays       41\n  used only once      112\nbackgrounds            60\ntext sizes             34"
+   },
+   "variants": [
+    {
+     "scenario": "A year later, the roles exist. The brand changes: blue becomes green. The trial with green produces a surprise: links in the text are now unreadable on the pale background.",
+     "steps": [
+      {
+       "prompt": "Why are the links affected?",
+       "choices": [
+        "They borrowed the role of the buttons",
+        "The green is not a real color of text",
+        "The variable was calculated too late",
+        "Links never accept a custom variable"
+       ],
+       "feedback": "As a background under a dark text, this light green works. As a text on a pale background, it does not. Two needs were behind the same name."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Give --link its own value, darker",
+        "Darken --action for all the uses",
+        "Put a dark background behind links",
+        "Return to blue for the whole site"
+       ],
+       "feedback": "#15803d, for example, on white: about 5. The buttons keep the color of the brand. Two roles that had the same value were still two roles."
+      },
+      {
+       "prompt": "Which check would have shown it before?",
+       "choices": [
+        "The contrast of each pair, in each theme",
+        "The opinion of the brand agency on green",
+        "The number of links on the home page",
+        "A search for the word blue in the code"
+       ],
+       "feedback": "A short script reads the pairs declared and calculates the ratio. It runs at each change of value. The eye confirms, it does not count 60 pairs."
+      }
+     ],
+     "explain": "Same value today does not mean same role tomorrow.",
+     "code": {
+      "lang": "css",
+      "src": ":root {\n  --blue-600: #2563eb;\n  --green-400: #4ade80;\n  --action: var(--green-400);\n  --link: var(--action)\n}"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The dark theme that is half dark",
+   "scenario": "A dark theme arrives. The background changes, but the cards stay white. The colors have been redefined in .dark, on body.",
+   "steps": [
+    {
+     "prompt": "Why does the card stay white?",
+     "choices": [
+      "--surface was calculated on :root",
+      "--bg cannot be modified in a class",
+      ".card is stronger than .dark here",
+      "background does not accept variables"
+     ],
+     "feedback": "On :root, --surface became white, and this result is inherited. The card never sees the --bg of .dark."
+    },
+    {
+     "prompt": "Which repair is the simplest here?",
+     "choices": [
+      "Put the class dark on html itself",
+      "Add !important in the class .dark",
+      "Write the 90 colors in each component",
+      "Load the dark styles before the others"
+     ],
+     "feedback": "On html, .dark and :root are the same element: --surface is calculated with the black --bg. If a part of the page must be dark, declare the derived values again in .dark."
+    },
+    {
+     "prompt": "How do you test the theme without looking at 200 screens?",
+     "choices": [
+      "Surfaces and texts read by a script",
+      "One screen, chosen on the home page",
+      "A vote of the team, on a projector",
+      "A search for \"white\" in the images"
+     ],
+     "feedback": "Look for the elements whose background is still that of the light theme, page by page. Then a human look at a few screens: photos, charts and shadows need a real opinion."
+    }
+   ],
+   "explain": "A variable that uses another is a photograph, taken where it is written.",
+   "code": {
+    "lang": "css",
+    "src": ":root {\n  --bg: white;\n  --surface: var(--bg)\n}\n.dark { --bg: black }\n.card { background: var(--surface) }\n\n<div class=\"dark\">\n  <div class=\"card\">Lamp</div>\n</div>"
+   },
+   "variants": [
+    {
+     "scenario": "The theme works. A partner displays your widget on their page, always light. For visitors whose system is dark, the text of the widget is white on white.",
+     "steps": [
+      {
+       "prompt": "What causes white on white?",
+       "choices": [
+        "The text follows the system, not the page",
+        "The page of the partner is very badly written",
+        "light-dark() reverses the two colors",
+        "The widget is loaded before the page"
+       ],
+       "feedback": "The widget assumes that the page changes like itself. It chose half of the pair, and let someone else choose the other half."
+      },
+      {
+       "prompt": "What is the safest correction?",
+       "choices": [
+        "Give the widget its own background too",
+        "Ask visitors to change their system",
+        "Put the text in gray, visible on both",
+        "Guess the background from a screenshot"
+       ],
+       "feedback": "Text and background then come from the same decision. A medium gray would be barely readable everywhere, and good nowhere."
+      },
+      {
+       "prompt": "The partner wants to choose the theme. What do you offer?",
+       "choices": [
+        "A documented setting: light, dark or auto",
+        "Access to all of the inner classes of .w",
+        "A copy of the widget for each partner",
+        "An email, whenever they want a change"
+       ],
+       "feedback": "An attribute that sets color-scheme inside. This is a small public surface: you can redo the rest without breaking 500 pages."
+      }
+     ],
+     "explain": "Never choose a text color without choosing what is behind it.",
+     "code": {
+      "lang": "css",
+      "src": "/* widget */\n.w { color-scheme: light dark;\n     color: light-dark(#111, #eee) }\n/* no background: that of the page */"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The button that everyone corrects",
+   "scenario": "The shared button is used by 8 teams. An inventory of their overrides:",
+   "steps": [
+    {
+     "prompt": "What do you do with \"smaller height\"?",
+     "choices": [
+      "Add it to the system, with a name",
+      "Refuse it: 5 teams are not a majority",
+      "Reduce the height for all of the 8 teams",
+      "Leave it: they have already managed"
+     ],
+     "feedback": "5 teams out of 8 needed it, in dense tables no doubt. size=\"small\", tested once, with a target large enough for a finger. Changing the default would disturb the 3 others."
+    },
+    {
+     "prompt": "And full width on phones?",
+     "choices": [
+      "It is for the page: explain how to do it",
+      "Add an option for each of the screen types",
+      "Put it in the button, for everyone",
+      "Ban it, as it is not in the drawing"
+     ],
+     "feedback": "The width depends on the place. The parent can stretch it, with grid for example. A documented recipe avoids an option which would multiply the cases."
+    },
+    {
+     "prompt": "Purple, for a single team?",
+     "choices": [
+      "Ask why, before saying yes or no",
+      "Add it: one color costs nothing at all",
+      "Refuse it at once, by email, to be fair",
+      "Allow each team its own color of button"
+     ],
+     "feedback": "Perhaps a campaign of two weeks, or a different brand. An exception with an end date is honest. Without the reason, neither yes nor no can be justified."
+    }
+   ],
+   "explain": "An override is a message. Sort: missing in the system, belongs to the page, particular case.",
+   "code": {
+    "lang": "css",
+    "src": "override                 teams\nsmaller height               5\nfull width on phones         4\nsquare corners               1\npurple                       1"
+   },
+   "variants": [
+    {
+     "scenario": "The button had 3 options. In a year, on request, it has gone to 7, all yes or no. The latest bug: \"danger\" and \"disabled\" together give a red that looks active.",
+     "steps": [
+      {
+       "prompt": "How many combinations are possible?",
+       "choices": [
+        "128",
+        "14",
+        "49",
+        "256"
+       ],
+       "feedback": "2 to the power of 7. At 30 seconds each, it takes more than an hour to look at them, for a single theme. Nobody does it."
+      },
+      {
+       "prompt": "How do you reduce this number without removing a need?",
+       "choices": [
+        "Exclusive choices in a list: variant, size",
+        "A longer page of documentation for each",
+        "A test on the 128, at each modification",
+        "Two buttons, each with all of the options"
+       ],
+       "feedback": "variant: 4 choices, size: 3, and a state: 3. This makes 36, and \"danger and quiet\" can no longer be written. The state always wins over the variant."
+      },
+      {
+       "prompt": "8 teams use the old options. How do you move?",
+       "choices": [
+        "Both accepted, a warning, then a date",
+        "A new version, and the old one deleted",
+        "The old options are ignored in silence",
+        "Each team decides alone when it breaks"
+       ],
+       "feedback": "The old names are translated into new ones for two versions. Provide the script that replaces most of the cases, and help with the rest."
+      }
+     ],
+     "explain": "Each option is easy to say yes to. It is their product that costs.",
+     "code": {
+      "lang": "css",
+      "src": "<Button danger quiet small\n        wide loading round\n        disabled />"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Sixty percent too much",
+   "scenario": "An agency promises to \"delete 60% of the CSS\". Its proof: coverage measured on the home page.\n\nThe file weighs 48 KB compressed.",
+   "steps": [
+    {
+     "prompt": "What does this measurement not see?",
+     "choices": [
+      "The other pages, states and people",
+      "The rules written in capital letters",
+      "The rules that are in the first file",
+      "The styles that the browser applied"
+     ],
+     "feedback": "Account, basket, error, open menu, printing, Arabic version. For each one, a part of these 60% may be essential."
+    },
+    {
+     "prompt": "What is the maximum gain on the home page?",
+     "choices": [
+      "About 29 KB less to download",
+      "About 48 KB less to download",
+      "About 19 KB less to download",
+      "About 60 KB less to download"
+     ],
+     "feedback": "48 × 60%. And you can obtain it without deleting: by loading only what each page needs. Compare with the images of the page before spending three weeks on it."
+    },
+    {
+     "prompt": "You still want to clean up. How do you begin?",
+     "choices": [
+      "Many pages and states, then small steps",
+      "All of the 60%, on a quiet evening",
+      "The oldest rules first, by their date alone",
+      "The longest rules, as they weigh more"
+     ],
+     "feedback": "Combine coverage, search in the code and in the content. Delete by component, with visual tests, and a way back. The candidates which are certain first."
+    }
+   ],
+   "explain": "Unused here is not useless everywhere.",
+   "code": {
+    "lang": "css",
+    "src": "page measured         home\nstate                 not logged in\nused                  40 %\nnot used              60 %"
+   },
+   "variants": [
+    {
+     "scenario": "The cleanup has begun: 300 rules removed in small steps. Three days later, a message from accounting: the PDF invoices are unreadable.",
+     "steps": [
+      {
+       "prompt": "Why did the inventory not find these rules in use?",
+       "choices": [
+        "Invoices are made by another program",
+        "The word invoice is too common a word",
+        "float is no longer read by the browsers",
+        "The rules were at the end of the file"
+       ],
+       "feedback": "A nightly job opens a page that no visitor sees and turns it into a PDF. Styles can have readers other than the site."
+      },
+      {
+       "prompt": "What do you do first?",
+       "choices": [
+        "Put back the 2 rules, then redo the PDFs",
+        "Look for who asked for this cleanup",
+        "Rewrite the whole invoice with a modern tool",
+        "Put back all 300, and stop the cleanup"
+       ],
+       "feedback": "The small steps make it possible to return only what is needed. Then tell accounting which invoices were affected, from which day."
+      },
+      {
+       "prompt": "What do you change for the next 300?",
+       "choices": [
+        "A list of the readers of the styles",
+        "A ban on removing anything at all",
+        "A wait of one hour after each step",
+        "A second person for the same search"
+       ],
+       "feedback": "Site, administration, emails, PDFs, partners: each with its test. And a wait long enough to cover a monthly cycle, not one hour."
+      }
+     ],
+     "explain": "The method had a hole, but it also limited the damage.",
+     "code": {
+      "lang": "css",
+      "src": ".invoice-total { float: right }\n@media print {\n  .invoice-row { break-inside: avoid }\n}"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Four pixels less",
+   "scenario": "The library goes from version 4.2 to 4.3: the padding of the fields goes from 16 to 12 px, \"for a lighter look\". On Monday, three sites report broken forms.",
+   "steps": [
+    {
+     "prompt": "How much too low is the icon of site A now?",
+     "choices": [
+      "4 px",
+      "8 px",
+      "2 px",
+      "6 px"
+     ],
+     "feedback": "The text has gone up by 4 px, since the space above it went from 16 to 12. The icon has stayed at 18."
+    },
+    {
+     "prompt": "Who is responsible?",
+     "choices": [
+      "Both: a silent break, a fragile icon",
+      "Site A alone: nobody imposed this 18",
+      "The library alone: it must never change",
+      "Nobody: 4 px are not a real defect"
+     ],
+     "feedback": "The site relied on a detail that was not promised. But a default value seen by everyone is part of what people use, and this change was announced as minor."
+    },
+    {
+     "prompt": "How should this change have been published?",
+     "choices": [
+      "In version 5, or as an optional setting",
+      "In 4.3, with a longer explanation of it",
+      "In 4.3, but at night, when it is quiet",
+      "In a separate library, for good designers"
+     ],
+     "feedback": "A major version says \"look before\". A density setting would also let each site choose its day. And an icon slot in the field would remove the reason for the 18 px."
+    }
+   ],
+   "explain": "For a library, what is seen is part of the contract.",
+   "code": {
+    "lang": "css",
+    "src": "/* 4.2 */ .field { padding: 16px }\n/* 4.3 */ .field { padding: 12px }\n\n/* site A */\n.icon { position: absolute;\n        top: 18px }"
+   },
+   "variants": [
+    {
+     "scenario": "For version 5, the team has visual tests on 120 components. The run on the new padding gives:",
+     "steps": [
+      {
+       "prompt": "Where do you look first?",
+       "choices": [
+        "At the 3 that differ in another way",
+        "At the 61, because they are the most",
+        "At the 56 that have not changed at all",
+        "At none: 64 were to be expected"
+       ],
+       "feedback": "The 61 are the change you asked for: look at a few. A text that wraps and a button that disappears were not in the plan."
+      },
+      {
+       "prompt": "The missing button: a real defect?",
+       "choices": [
+        "To be checked: it may be the photo",
+        "Yes: a tool never makes a mistake",
+        "No: the padding cannot remove it",
+        "Yes, but it does not concern version 5"
+       ],
+       "feedback": "Open the component. Either 4 px have pushed it out of the frame of the photo, or it is really hidden. The two have different consequences."
+      },
+      {
+       "prompt": "All 120 are correct. Is version 5 without danger for the sites?",
+       "choices": [
+        "No: the pages of the sites are not tested",
+        "Yes: 120 components cover all the uses",
+        "Yes, provided that the sites do not know",
+        "No: 120 is less than the 200 required"
+       ],
+       "feedback": "The library tests its pieces alone. The arrangements, such as the icon of site A, are at the sites’. Offer a trial version to two of them first."
+      }
+     ],
+     "explain": "A picture finds the difference. A person says whether it was wanted.",
+     "code": {
+      "lang": "css",
+      "src": "components               120\n  different                64\n    padding only           61\n    text on 2 lines         2\n    button missing          1"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Change everything for a tool?",
+   "scenario": "Tomas proposes to rewrite the whole CSS of the company with a utility framework. \"Everyone uses it, and we will go twice as fast.\"\n\nThe site has 400 components, 6 developers and an autumn full of deadlines.",
+   "steps": [
+    {
+     "prompt": "How much work does it represent, at least?",
+     "choices": [
+      "400 hours, so about 10 weeks for one",
+      "40 hours, so about one week for one",
+      "4,000 hours, so about 2 years for one",
+      "400 hours, so about 10 days for one"
+     ],
+     "feedback": "400 / 40 hours per week, without the tests or the surprises. And during that time, both ways of writing coexist."
+    },
+    {
+     "prompt": "What is missing in his argument?",
+     "choices": [
+      "The present problem, with a measurement",
+      "The name of the companies that use it",
+      "The opinion of the authors of the tool",
+      "The number of stars that the tool has"
+     ],
+     "feedback": "Where is time lost today? If it is in reviews or in unclear drawings, no framework will change anything. \"Twice as fast\" can be checked on one task."
+    },
+    {
+     "prompt": "What do you propose to him?",
+     "choices": [
+      "A trial on a new part, then figures",
+      "A complete rewriting, but only in winter",
+      "A refusal, since the present CSS works",
+      "A vote, after a presentation of an hour"
+     ],
+     "feedback": "Two or three weeks, a new page, the same criteria before and after: time, defects, opinion of the others. And decide in advance what would make you say no."
+    }
+   ],
+   "explain": "A tool answers a problem. Ask for the problem first.",
+   "code": {
+    "lang": "css",
+    "src": "time to convert one component\n  estimate of Tomas:  1 hour\n  tests included:     not counted"
+   },
+   "variants": [
+    {
+     "scenario": "The trial is over. One new page was made with the utilities, by Tomas, in 6 days. The previous page, of the same size, was made by a colleague in 9 days, with the old styles.",
+     "steps": [
+      {
+       "prompt": "Does this prove that the tool is faster?",
+       "choices": [
+        "No: the person has changed as well",
+        "Yes: 6 is clearly smaller than 9",
+        "Yes: there are also fewer defects now",
+        "No: only a gain of 50% is a proof"
+       ],
+       "feedback": "Tomas knows the tool, wanted it to succeed, and perhaps works faster in any case. One page on each side: chance alone could explain it."
+      },
+      {
+       "prompt": "Which second trial would teach you the most?",
+       "choices": [
+        "A colleague who did not know the tool",
+        "Tomas again, on a page that is easier",
+        "The same page, done again by Tomas",
+        "Two tools at the same time, by Tomas"
+       ],
+       "feedback": "The real question is what the 5 others will gain, learning included. Doing the same page again would mostly measure his memory."
+      },
+      {
+       "prompt": "Meanwhile, a page must be delivered on Monday. How is it written?",
+       "choices": [
+        "With the old styles, as agreed until now",
+        "Half with one, half with the other one",
+        "With the new one, to win a second trial",
+        "As each developer prefers on that day"
+       ],
+       "feedback": "As long as the decision is not made, only one way is official. Otherwise the choice will make itself, by accumulation, without anyone having decided."
+      }
+     ],
+     "explain": "Not yet proven does not mean false. It means: one more trial, better built.",
+     "code": {
+      "lang": "css",
+      "src": "          old      new\ndays        9        6\nby      colleague  Tomas\ndefects     4        3"
+     }
+    }
+   ]
+  }
+ ]
+}

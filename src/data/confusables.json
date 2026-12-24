@@ -43,7 +43,9 @@
 "css-x-background-color": [
 "css-x-background-image-and-size",
 "css-x-color-mix",
+"css-x-colors-in-pairs",
 "css-x-contrast-color",
+"css-x-forced-system-colors",
 "css-x-hex-color",
 "css-x-named-colors",
 "css-x-oklch-color",
@@ -56,7 +58,8 @@
 "css-x-automatic-size",
 "css-x-background-color",
 "css-x-font-size",
-"css-x-font-size-fluide-clamp"
+"css-x-font-size-fluide-clamp",
+"css-x-image-that-does-not-arrive"
 ],
 "css-x-block-inline": [
 "css-x-containing-block",
@@ -65,16 +68,29 @@
 "css-x-inline-style"
 ],
 "css-x-border": [
+"css-x-border-of-a-component",
 "css-x-box-sizing-border-box",
+"web-x-ombre-et-arrondi"
+],
+"css-x-border-of-a-component": [
+"css-x-border",
+"css-x-box-sizing-border-box",
+"css-x-units-of-the-component",
+"css-x-utilities-or-components",
+"css-x-variant-or-new-component",
 "web-x-ombre-et-arrondi"
 ],
 "css-x-box-sizing-border-box": [
 "css-x-border",
+"css-x-border-of-a-component",
 "css-x-everything-is-a-box",
 "css-x-percentage-of-its-own-box",
 "css-x-total-width-of-a-box",
 "web-x-box-model",
 "web-x-ombre-et-arrondi"
+],
+"css-x-breakpoint-that-follows-text": [
+"css-x-layout-without-a-breakpoint"
 ],
 "css-x-calc": [
 "css-x-spaces-in-calc"
@@ -89,10 +105,15 @@
 "css-x-cascade-order": [
 "css-x-cascade-layers",
 "css-x-full-order-of-the-cascade",
+"css-x-order-announced-once",
+"css-x-order-of-fallbacks",
 "css-x-shorthand-order",
 "css-x-source-order",
 "css-x-the-cascade",
 "css-x-transform-order"
+],
+"css-x-change-that-breaks-a-page": [
+"css-x-space-changes-the-meaning"
 ],
 "css-x-cheap-animations": [
 "css-x-scroll-driven-animations",
@@ -112,6 +133,9 @@
 "css-x-universal-selector",
 "web-x-selecteur"
 ],
+"css-x-choosing-the-layout": [
+"css-x-layout-without-a-breakpoint"
+],
 "css-x-clamping-text-to-several-lines": [
 "css-x-several-classes-on-one-element",
 "css-x-several-declarations"
@@ -128,6 +152,7 @@
 "css-x-class-or-id",
 "css-x-class-selector",
 "css-x-element-with-a-class",
+"css-x-name-that-survives",
 "css-x-reusable-class"
 ],
 "css-x-class-or-id": [
@@ -160,7 +185,22 @@
 ],
 "css-x-color-mix": [
 "css-x-background-color",
+"css-x-colors-in-pairs",
 "css-x-contrast-color",
+"css-x-forced-system-colors",
+"css-x-hex-color",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-rgb-color",
+"css-x-text-color",
+"web-x-couleurs-css",
+"web-x-mode-sombre-prefers-color-scheme"
+],
+"css-x-colors-in-pairs": [
+"css-x-background-color",
+"css-x-color-mix",
+"css-x-contrast-color",
+"css-x-forced-system-colors",
 "css-x-hex-color",
 "css-x-named-colors",
 "css-x-oklch-color",
@@ -176,10 +216,16 @@
 "css-x-container-needs-a-type": [
 "css-x-absolute-needs-a-positioned-parent",
 "css-x-container-queries",
+"css-x-container-that-forgets-its-content",
 "css-x-zero-needs-no-unit"
 ],
 "css-x-container-queries": [
-"css-x-container-needs-a-type"
+"css-x-container-needs-a-type",
+"css-x-container-that-forgets-its-content"
+],
+"css-x-container-that-forgets-its-content": [
+"css-x-container-needs-a-type",
+"css-x-container-queries"
 ],
 "css-x-containing-block": [
 "css-x-block-inline",
@@ -193,6 +239,8 @@
 "css-x-contrast-color": [
 "css-x-background-color",
 "css-x-color-mix",
+"css-x-colors-in-pairs",
+"css-x-forced-system-colors",
 "css-x-hex-color",
 "css-x-named-colors",
 "css-x-oklch-color",
@@ -226,8 +274,10 @@
 "css-x-font-style",
 "css-x-hover-style",
 "css-x-inline-style",
+"css-x-proof-that-a-style-is-dead",
 "css-x-style-not-applied",
 "css-x-style-tag",
+"css-x-styles-easy-to-replace",
 "css-x-unlayered-styles-win"
 ],
 "css-x-definite-height": [
@@ -271,6 +321,10 @@
 "css-x-reusable-class",
 "css-x-several-classes-on-one-element"
 ],
+"css-x-entering-a-new-feature": [
+"css-x-feature-query-supports",
+"css-x-variant-or-new-component"
+],
 "css-x-everything-is-a-box": [
 "css-x-box-sizing-border-box",
 "css-x-percentage-of-its-own-box",
@@ -279,6 +333,7 @@
 "web-x-ombre-et-arrondi"
 ],
 "css-x-feature-query-supports": [
+"css-x-entering-a-new-feature",
 "web-x-media-query"
 ],
 "css-x-first-last-and-nth-child": [
@@ -326,6 +381,10 @@
 "css-x-flex-item-overflow-min-width-0",
 "css-x-text-wrap-balance"
 ],
+"css-x-fluid-text-and-zoom": [
+"css-x-font-size-fluide-clamp",
+"css-x-reflow-at-high-zoom"
+],
 "css-x-focus-visible": [
 "web-x-pseudo-classes-hover-et-focus"
 ],
@@ -366,6 +425,7 @@
 "css-x-font-size-fluide-clamp": [
 "css-x-automatic-size",
 "css-x-background-image-and-size",
+"css-x-fluid-text-and-zoom",
 "css-x-font-display-swap",
 "css-x-font-family",
 "css-x-font-size",
@@ -384,8 +444,10 @@
 "css-x-font-weight",
 "css-x-hover-style",
 "css-x-inline-style",
+"css-x-proof-that-a-style-is-dead",
 "css-x-style-not-applied",
 "css-x-style-tag",
+"css-x-styles-easy-to-replace",
 "css-x-unlayered-styles-win",
 "css-x-variable-font",
 "css-x-web-font-font-face",
@@ -401,6 +463,20 @@
 "css-x-web-font-font-face",
 "web-x-pile-de-polices"
 ],
+"css-x-forced-system-colors": [
+"css-x-background-color",
+"css-x-color-mix",
+"css-x-colors-in-pairs",
+"css-x-contrast-color",
+"css-x-hex-color",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-rgb-color",
+"css-x-text-color",
+"css-x-when-a-system-pays",
+"web-x-couleurs-css",
+"web-x-mode-sombre-prefers-color-scheme"
+],
 "css-x-formatting-context": [
 "css-x-block-inline",
 "css-x-containing-block",
@@ -409,6 +485,7 @@
 ],
 "css-x-fr-unit": [
 "css-x-units-are-required",
+"css-x-units-of-the-component",
 "css-x-zero-needs-no-unit",
 "web-x-unites-relatives",
 "web-x-unites-rem-et-em"
@@ -416,6 +493,8 @@
 "css-x-full-order-of-the-cascade": [
 "css-x-cascade-layers",
 "css-x-cascade-order",
+"css-x-order-announced-once",
+"css-x-order-of-fallbacks",
 "css-x-shorthand-order",
 "css-x-source-order",
 "css-x-the-cascade",
@@ -436,12 +515,15 @@
 "css-x-selector-strength-a-b-c",
 "css-x-type-selector",
 "css-x-universal-selector",
+"css-x-where-a-variable-is-calculated",
 "web-x-selecteur"
 ],
 "css-x-hex-color": [
 "css-x-background-color",
 "css-x-color-mix",
+"css-x-colors-in-pairs",
 "css-x-contrast-color",
+"css-x-forced-system-colors",
 "css-x-named-colors",
 "css-x-oklch-color",
 "css-x-rgb-color",
@@ -458,8 +540,10 @@
 "css-x-default-browser-styles",
 "css-x-font-style",
 "css-x-inline-style",
+"css-x-proof-that-a-style-is-dead",
 "css-x-style-not-applied",
 "css-x-style-tag",
+"css-x-styles-easy-to-replace",
 "css-x-unlayered-styles-win",
 "web-x-pseudo-classes-hover-et-focus"
 ],
@@ -477,6 +561,9 @@
 "css-x-type-selector",
 "css-x-universal-selector",
 "web-x-selecteur"
+],
+"css-x-image-that-does-not-arrive": [
+"css-x-background-image-and-size"
 ],
 "css-x-inheritance-basics": [
 "css-x-line-height-basics"
@@ -497,8 +584,10 @@
 "css-x-font-style",
 "css-x-hover-style",
 "css-x-inline-block",
+"css-x-proof-that-a-style-is-dead",
 "css-x-style-not-applied",
 "css-x-style-tag",
+"css-x-styles-easy-to-replace",
 "css-x-unlayered-styles-win"
 ],
 "css-x-justify-content-and-align-items": [
@@ -517,7 +606,13 @@
 "css-x-declaration",
 "css-x-several-declarations"
 ],
+"css-x-layout-without-a-breakpoint": [
+"css-x-breakpoint-that-follows-text",
+"css-x-choosing-the-layout",
+"css-x-what-remains-without-it"
+],
 "css-x-letter-spacing-text-transform": [
+"css-x-spacing-chosen-by-the-reader",
 "css-x-transform-order",
 "css-x-transform-translate-scale-rotate"
 ],
@@ -585,8 +680,12 @@
 "css-x-total-width-of-a-box",
 "css-x-width-height"
 ],
+"css-x-missing-pieces": [
+"css-x-missing-semicolon"
+],
 "css-x-missing-semicolon": [
-"css-x-colon-and-semicolon"
+"css-x-colon-and-semicolon",
+"css-x-missing-pieces"
 ],
 "css-x-mobile-first": [
 "css-x-first-last-and-nth-child",
@@ -602,10 +701,15 @@
 "css-x-percentage-height",
 "css-x-width-height"
 ],
+"css-x-name-that-survives": [
+"css-x-class-names"
+],
 "css-x-named-colors": [
 "css-x-background-color",
 "css-x-color-mix",
+"css-x-colors-in-pairs",
 "css-x-contrast-color",
+"css-x-forced-system-colors",
 "css-x-hex-color",
 "css-x-oklch-color",
 "css-x-rgb-color",
@@ -635,7 +739,9 @@
 "css-x-oklch-color": [
 "css-x-background-color",
 "css-x-color-mix",
+"css-x-colors-in-pairs",
 "css-x-contrast-color",
+"css-x-forced-system-colors",
 "css-x-hex-color",
 "css-x-named-colors",
 "css-x-rgb-color",
@@ -646,6 +752,22 @@
 "css-x-one-side-only": [
 "css-x-several-classes-on-one-element"
 ],
+"css-x-order-announced-once": [
+"css-x-cascade-order",
+"css-x-full-order-of-the-cascade",
+"css-x-order-of-fallbacks",
+"css-x-shorthand-order",
+"css-x-source-order",
+"css-x-transform-order"
+],
+"css-x-order-of-fallbacks": [
+"css-x-cascade-order",
+"css-x-full-order-of-the-cascade",
+"css-x-order-announced-once",
+"css-x-shorthand-order",
+"css-x-source-order",
+"css-x-transform-order"
+],
 "css-x-overflow-text-overflow": [
 "css-x-flex-item-overflow-min-width-0",
 "css-x-long-word-overflow",
@@ -655,7 +777,9 @@
 "css-x-margin-padding-gap"
 ],
 "css-x-percent-of-what": [
-"css-x-what-css-is-for"
+"css-x-what-css-is-for",
+"css-x-what-others-may-touch",
+"css-x-what-remains-without-it"
 ],
 "css-x-percentage-height": [
 "css-x-definite-height",
@@ -673,6 +797,16 @@
 "css-x-total-width-of-a-box",
 "web-x-box-model",
 "web-x-ombre-et-arrondi"
+],
+"css-x-proof-that-a-style-is-dead": [
+"css-x-default-browser-styles",
+"css-x-font-style",
+"css-x-hover-style",
+"css-x-inline-style",
+"css-x-style-not-applied",
+"css-x-style-tag",
+"css-x-styles-easy-to-replace",
+"css-x-unlayered-styles-win"
 ],
 "css-x-pseudo-elements-before": [
 "css-x-element-with-a-class",
@@ -693,6 +827,9 @@
 "css-x-overflow-text-overflow",
 "css-x-source-order"
 ],
+"css-x-reflow-at-high-zoom": [
+"css-x-fluid-text-and-zoom"
+],
 "css-x-reusable-class": [
 "css-x-class-beats-type",
 "css-x-class-names",
@@ -703,7 +840,9 @@
 "css-x-rgb-color": [
 "css-x-background-color",
 "css-x-color-mix",
+"css-x-colors-in-pairs",
 "css-x-contrast-color",
+"css-x-forced-system-colors",
 "css-x-hex-color",
 "css-x-named-colors",
 "css-x-oklch-color",
@@ -711,10 +850,18 @@
 "web-x-couleurs-css",
 "web-x-mode-sombre-prefers-color-scheme"
 ],
+"css-x-room-for-translation": [
+"css-x-room-to-stick"
+],
+"css-x-room-to-stick": [
+"css-x-room-for-translation"
+],
 "css-x-sass-vs-custom-properties": [
 "css-x-inherited-properties",
 "css-x-logical-properties",
+"css-x-typed-variable",
 "css-x-variable-font",
+"css-x-where-a-variable-is-calculated",
 "web-x-variables-css"
 ],
 "css-x-scope-rule": [
@@ -766,6 +913,7 @@
 ],
 "css-x-sharing-the-free-space": [
 "css-x-space-changes-the-meaning",
+"css-x-space-that-belongs-to-the-list",
 "css-x-spaces-in-calc"
 ],
 "css-x-short-hex-code": [
@@ -774,6 +922,8 @@
 "css-x-shorthand-order": [
 "css-x-cascade-order",
 "css-x-full-order-of-the-cascade",
+"css-x-order-announced-once",
+"css-x-order-of-fallbacks",
 "css-x-source-order",
 "css-x-transform-order",
 "css-x-two-value-shorthand"
@@ -792,18 +942,31 @@
 "css-x-source-order": [
 "css-x-cascade-order",
 "css-x-full-order-of-the-cascade",
+"css-x-order-announced-once",
+"css-x-order-of-fallbacks",
 "css-x-real-source-of-the-overflow",
 "css-x-shorthand-order",
 "css-x-transform-order"
 ],
 "css-x-space-changes-the-meaning": [
+"css-x-change-that-breaks-a-page",
 "css-x-sharing-the-free-space",
+"css-x-space-that-belongs-to-the-list",
+"css-x-spaces-in-calc"
+],
+"css-x-space-that-belongs-to-the-list": [
+"css-x-sharing-the-free-space",
+"css-x-space-changes-the-meaning",
 "css-x-spaces-in-calc"
 ],
 "css-x-spaces-in-calc": [
 "css-x-calc",
 "css-x-sharing-the-free-space",
-"css-x-space-changes-the-meaning"
+"css-x-space-changes-the-meaning",
+"css-x-space-that-belongs-to-the-list"
+],
+"css-x-spacing-chosen-by-the-reader": [
+"css-x-letter-spacing-text-transform"
 ],
 "css-x-stacking-context": [
 "css-x-formatting-context"
@@ -817,7 +980,9 @@
 "css-x-font-style",
 "css-x-hover-style",
 "css-x-inline-style",
+"css-x-proof-that-a-style-is-dead",
 "css-x-style-tag",
+"css-x-styles-easy-to-replace",
 "css-x-unlayered-styles-win"
 ],
 "css-x-style-tag": [
@@ -825,7 +990,19 @@
 "css-x-font-style",
 "css-x-hover-style",
 "css-x-inline-style",
+"css-x-proof-that-a-style-is-dead",
 "css-x-style-not-applied",
+"css-x-styles-easy-to-replace",
+"css-x-unlayered-styles-win"
+],
+"css-x-styles-easy-to-replace": [
+"css-x-default-browser-styles",
+"css-x-font-style",
+"css-x-hover-style",
+"css-x-inline-style",
+"css-x-proof-that-a-style-is-dead",
+"css-x-style-not-applied",
+"css-x-style-tag",
 "css-x-unlayered-styles-win"
 ],
 "css-x-stylesheet": [
@@ -847,7 +1024,9 @@
 "css-x-text-color": [
 "css-x-background-color",
 "css-x-color-mix",
+"css-x-colors-in-pairs",
 "css-x-contrast-color",
+"css-x-forced-system-colors",
 "css-x-hex-color",
 "css-x-named-colors",
 "css-x-oklch-color",
@@ -862,6 +1041,12 @@
 "css-x-cascade-layers",
 "css-x-cascade-order",
 "css-x-full-order-of-the-cascade"
+],
+"css-x-three-levels-of-values": [
+"css-x-three-ways-to-isolate"
+],
+"css-x-three-ways-to-isolate": [
+"css-x-three-levels-of-values"
 ],
 "css-x-total-width-of-a-box": [
 "css-x-box-sizing-border-box",
@@ -879,6 +1064,8 @@
 "css-x-cascade-order",
 "css-x-full-order-of-the-cascade",
 "css-x-letter-spacing-text-transform",
+"css-x-order-announced-once",
+"css-x-order-of-fallbacks",
 "css-x-shorthand-order",
 "css-x-source-order",
 "css-x-transform-translate-scale-rotate"
@@ -907,8 +1094,25 @@
 "css-x-universal-selector",
 "web-x-selecteur"
 ],
+"css-x-typed-variable": [
+"css-x-sass-vs-custom-properties",
+"css-x-variable-font",
+"css-x-where-a-variable-is-calculated",
+"web-x-variables-css"
+],
 "css-x-units-are-required": [
 "css-x-fr-unit",
+"css-x-units-of-the-component",
+"css-x-zero-needs-no-unit",
+"web-x-unites-relatives",
+"web-x-unites-rem-et-em"
+],
+"css-x-units-of-the-component": [
+"css-x-border-of-a-component",
+"css-x-fr-unit",
+"css-x-units-are-required",
+"css-x-utilities-or-components",
+"css-x-variant-or-new-component",
 "css-x-zero-needs-no-unit",
 "web-x-unites-relatives",
 "web-x-unites-rem-et-em"
@@ -934,8 +1138,15 @@
 "css-x-font-style",
 "css-x-hover-style",
 "css-x-inline-style",
+"css-x-proof-that-a-style-is-dead",
 "css-x-style-not-applied",
-"css-x-style-tag"
+"css-x-style-tag",
+"css-x-styles-easy-to-replace"
+],
+"css-x-utilities-or-components": [
+"css-x-border-of-a-component",
+"css-x-units-of-the-component",
+"css-x-variant-or-new-component"
 ],
 "css-x-variable-font": [
 "css-x-font-display-swap",
@@ -945,9 +1156,17 @@
 "css-x-font-style",
 "css-x-font-weight",
 "css-x-sass-vs-custom-properties",
+"css-x-typed-variable",
 "css-x-web-font-font-face",
+"css-x-where-a-variable-is-calculated",
 "web-x-pile-de-polices",
 "web-x-variables-css"
+],
+"css-x-variant-or-new-component": [
+"css-x-border-of-a-component",
+"css-x-entering-a-new-feature",
+"css-x-units-of-the-component",
+"css-x-utilities-or-components"
 ],
 "css-x-view-transitions": [
 "web-x-transition"
@@ -966,7 +1185,30 @@
 "web-x-pile-de-polices"
 ],
 "css-x-what-css-is-for": [
-"css-x-percent-of-what"
+"css-x-percent-of-what",
+"css-x-what-others-may-touch",
+"css-x-what-remains-without-it"
+],
+"css-x-what-others-may-touch": [
+"css-x-percent-of-what",
+"css-x-what-css-is-for",
+"css-x-what-remains-without-it"
+],
+"css-x-what-remains-without-it": [
+"css-x-layout-without-a-breakpoint",
+"css-x-percent-of-what",
+"css-x-what-css-is-for",
+"css-x-what-others-may-touch"
+],
+"css-x-when-a-system-pays": [
+"css-x-forced-system-colors"
+],
+"css-x-where-a-variable-is-calculated": [
+"css-x-has-is-where",
+"css-x-sass-vs-custom-properties",
+"css-x-typed-variable",
+"css-x-variable-font",
+"web-x-variables-css"
 ],
 "css-x-width-height": [
 "css-x-definite-height",
@@ -990,6 +1232,7 @@
 "css-x-container-needs-a-type",
 "css-x-fr-unit",
 "css-x-units-are-required",
+"css-x-units-of-the-component",
 "web-x-unites-relatives",
 "web-x-unites-rem-et-em"
 ],
@@ -28376,7 +28619,9 @@
 "web-x-couleurs-css": [
 "css-x-background-color",
 "css-x-color-mix",
+"css-x-colors-in-pairs",
 "css-x-contrast-color",
+"css-x-forced-system-colors",
 "css-x-hex-color",
 "css-x-named-colors",
 "css-x-oklch-color",
@@ -28474,7 +28719,9 @@
 "web-x-mode-sombre-prefers-color-scheme": [
 "css-x-background-color",
 "css-x-color-mix",
+"css-x-colors-in-pairs",
 "css-x-contrast-color",
+"css-x-forced-system-colors",
 "css-x-hex-color",
 "css-x-light-dark",
 "css-x-named-colors",
@@ -28497,6 +28744,7 @@
 ],
 "web-x-ombre-et-arrondi": [
 "css-x-border",
+"css-x-border-of-a-component",
 "css-x-box-sizing-border-box",
 "css-x-everything-is-a-box",
 "css-x-percentage-of-its-own-box",
@@ -28560,17 +28808,21 @@
 "web-x-unites-relatives": [
 "css-x-fr-unit",
 "css-x-units-are-required",
+"css-x-units-of-the-component",
 "css-x-zero-needs-no-unit",
 "web-x-unites-rem-et-em"
 ],
 "web-x-unites-rem-et-em": [
 "css-x-fr-unit",
 "css-x-units-are-required",
+"css-x-units-of-the-component",
 "css-x-zero-needs-no-unit",
 "web-x-unites-relatives"
 ],
 "web-x-variables-css": [
 "css-x-sass-vs-custom-properties",
-"css-x-variable-font"
+"css-x-typed-variable",
+"css-x-variable-font",
+"css-x-where-a-variable-is-calculated"
 ]
 }

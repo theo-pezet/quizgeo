@@ -1,0 +1,1285 @@
+{
+ "unit": {
+  "id": "css-robust-1",
+  "subjectId": "css",
+  "topic": "css-pro",
+  "world": "css-w4",
+  "title": "A layout that survives real life",
+  "description": "Expert level: real content, translation, zoom, components in any place, paper, forced colors and older browsers"
+ },
+ "cards": [
+  {
+   "slug": "extreme-contents",
+   "level": "avance",
+   "term": "Extreme contents",
+   "definition": "A drawing shows the ideal case: a title of three words and a fine photo. Before saying that a component is finished, try it with nothing, a single item, two hundred, the longest name in your data and a word that cannot be cut. The real data chooses the limits, not your imagination.",
+   "example": "SELECT name FROM products ORDER BY length(name) DESC LIMIT 5",
+   "alts": [
+    "Testing a component with the emptiest and the fullest data that it will really receive."
+   ]
+  },
+  {
+   "slug": "room-for-translation",
+   "level": "avance",
+   "term": "Room for translation",
+   "definition": "A short label can double in length in another language, while a long paragraph grows much less. So no fixed width around a button, a tab or a menu: let the text decide, and allow a second line. Changing the font size for one language is a patch that comes back at the next one.",
+   "example": "\"Save\" becomes \"Enregistrer\": 4 letters, then 11.",
+   "alts": [
+    "Leaving labels free to grow, since other languages need more space for the same idea."
+   ]
+  },
+  {
+   "slug": "mirrored-page",
+   "level": "avance",
+   "term": "Mirrored page",
+   "definition": "In Arabic or Hebrew, the page starts from the right: menu, alignment and progress change sides. Write start and end rather than left and right, and dir=\"rtl\" does the rest. Do not mirror everything: a logo, a clock, a phone number and the controls of a video stay as they are.",
+   "example": "A \"next\" arrow turns round. A \"play\" arrow does not.",
+   "alts": [
+    "Reversing the direction of a layout for certain languages, except what has its own direction."
+   ]
+  },
+  {
+   "slug": "text-enlarged-alone",
+   "level": "avance",
+   "term": "Text enlarged alone",
+   "definition": "Some people enlarge only the text, in the settings of the browser or the phone. Sizes in px do not follow the browser setting, rem does. The box must then be able to grow with it. The WCAG ask that nothing be lost at 200%. Zooming the whole page is another case, to be tested too.",
+   "example": "font-size: 0.875rem follows the setting. font-size: 14px ignores it.",
+   "alts": [
+    "Respecting a reader who asks for bigger letters without zooming the entire page."
+   ]
+  },
+  {
+   "slug": "reflow-at-high-zoom",
+   "level": "avance",
+   "term": "Reflow at high zoom",
+   "definition": "A window 1,280 px wide, zoomed to 400%, offers only 320 CSS pixels. The page must then fit in one column, without scrolling sideways. The height is divided as well: a fixed bar can take half of the screen. Tables of data and maps may scroll in their own box.",
+   "example": "1,280 / 4 = 320: the narrow layout is not only for phones.",
+   "alts": [
+    "Reading a page magnified four times without having to scroll in two directions."
+   ]
+  },
+  {
+   "slug": "breakpoint-that-follows-text",
+   "level": "avance",
+   "term": "Breakpoint that follows the text",
+   "definition": "In a media query, em refers to the text size chosen in the browser, not to the one you put on html. With 40em, someone who doubles their text gets the narrow layout earlier, with enough letters per line. With 640px, they keep three columns that have become unreadable.",
+   "example": "40em = 640 px for most people, 1,280 px for text set at 32.",
+   "alts": [
+    "Changing layout according to how much text fits rather than according to the raw width of the screen."
+   ]
+  },
+  {
+   "slug": "layout-without-a-breakpoint",
+   "level": "avance",
+   "term": "Layout without a breakpoint",
+   "definition": "Some components adapt without any question about the screen: flex-wrap with a base, or a grid with auto-fit and a minimum width. They work in a column, a window or a page. Protect the minimum with min(100%, 18rem), otherwise it goes past the edge of a narrow box.",
+   "example": "repeat(auto-fit, minmax(min(100%, 18rem), 1fr))",
+   "alts": [
+    "Letting sizes and wrapping decide the number of columns by themselves."
+   ]
+  },
+  {
+   "slug": "container-that-forgets-its-content",
+   "level": "avance",
+   "term": "Container that forgets its content",
+   "definition": "To be measured in width, a box must stop depending on what it contains. In a block that fills its parent, you notice nothing. But an inline-block, or an item sized by its content, collapses to zero. A size query then styles the descendants, never the box that is measured.",
+   "example": "Put container-type on a wrapper, and style the card inside.",
+   "alts": [
+    "Why measuring a box for its children forces it to ignore their width."
+   ]
+  },
+  {
+   "slug": "units-of-the-component",
+   "level": "avance",
+   "term": "Units of the component",
+   "definition": "cqi is worth 1% of the width of the nearest measured ancestor. A title can thus follow its card and not the screen. If no ancestor is measured, the unit silently refers to the window: the component seems right on your page, and wrong elsewhere.",
+   "example": "font-size: clamp(1rem, 6cqi, 2rem)",
+   "alts": [
+    "Lengths relative to the place given to a block rather than to the browser window."
+   ]
+  },
+  {
+   "slug": "fluid-text-and-zoom",
+   "level": "avance",
+   "term": "Fluid text and zoom",
+   "definition": "A size written only in vw follows the window, and neither the reader’s setting nor, on many screens, the zoom. Always add a part in rem. Limits do not solve everything: test at 200%, and check that the text has really become larger.",
+   "example": "4vw: no change for the reader. 1rem + 2vw: a part follows.",
+   "alts": [
+    "Making type grow with the screen without taking away the reader’s power to enlarge it."
+   ]
+  },
+  {
+   "slug": "space-that-belongs-to-the-list",
+   "level": "avance",
+   "term": "Space that belongs to the list",
+   "definition": "If each item carries its own margin, a missing item, or a last one, leaves a gap or a strange offset. gap only exists between two items present. The spacing then belongs to the parent, which knows how many there are. The item can be reused anywhere.",
+   "example": "Three tags, one hidden: with gap, no hole.",
+   "alts": [
+    "Giving the parent, and not each child, the job of separating the elements."
+   ]
+  },
+  {
+   "slug": "missing-pieces",
+   "level": "avance",
+   "term": "Missing pieces",
+   "definition": "No photo, no price, no review: decide what each absence becomes. Hide the whole line, show a neutral shape, or write a word. An empty box with its padding and its border looks like a defect. :empty only helps if the element contains nothing at all, not even a space.",
+   "example": "No review yet: \"Be the first to review\", rather than five gray stars.",
+   "alts": [
+    "Deciding the appearance of a component when one of its parts does not exist."
+   ]
+  },
+  {
+   "slug": "image-that-does-not-arrive",
+   "level": "avance",
+   "term": "Image that does not arrive",
+   "definition": "The photo is late, or never comes. Keep its place with width and height or a ratio, put a background color behind the white text, and write a useful alternative text. Test by blocking the images in the browser: the page must remain understandable, and its buttons usable.",
+   "example": "White title on a photo: without the photo, white on white.",
+   "alts": [
+    "Planning the state of a page in which pictures are late or absent."
+   ]
+  },
+  {
+   "slug": "bars-that-eat-the-screen",
+   "level": "avance",
+   "term": "Bars that eat the screen",
+   "definition": "A fixed header, a cookie notice and a purchase bar can leave three lines of text on a phone held sideways, or with a strong zoom. Limit fixed bars to tall windows, and reserve their space with scroll-padding, so that they do not cover the title or the field just reached.",
+   "example": "@media (min-height: 30em) { header { position: sticky } }",
+   "alts": [
+    "Counting the height that remains once everything that stays in place has taken its share."
+   ]
+  },
+  {
+   "slug": "edges-of-the-device",
+   "level": "avance",
+   "term": "Edges of the device",
+   "definition": "Rounded corners, a camera or a gesture bar cover part of the screen. If the page asks to occupy it all, with viewport-fit=cover, add the safe distances env(safe-area-inset-*). Combine them with your own space by max(), so as not to end up with zero on an ordinary screen.",
+   "example": "padding-bottom: max(1rem, env(safe-area-inset-bottom))",
+   "alts": [
+    "Keeping buttons away from the zones of a phone hidden by its shape or its gestures."
+   ]
+  },
+  {
+   "slug": "page-on-paper",
+   "level": "avance",
+   "term": "Page on paper",
+   "definition": "An invoice, a recipe or a ticket is still printed, or saved as PDF. Remove the menu and the fixed bars, use dark text, avoid cutting a line of a table between two sheets. By default, browsers usually do not print backgrounds: information carried by a color alone disappears.",
+   "example": "@media print { nav { display: none } tr { break-inside: avoid } }",
+   "alts": [
+    "A version for sheets, without navigation, where nothing essential depends on a background."
+   ]
+  },
+  {
+   "slug": "forced-system-colors",
+   "level": "avance",
+   "term": "Forced system colors",
+   "definition": "Some people impose their own palette through the system. Your backgrounds, text colors and shadows are then replaced or removed. A button drawn only by its background or a focus ring made with box-shadow disappears. Real borders and outlines remain visible.",
+   "example": "border: 1px solid transparent becomes visible in this mode.",
+   "alts": [
+    "Remaining usable when the browser replaces the palette of the site with the one the person chose."
+   ]
+  },
+  {
+   "slug": "order-of-fallbacks",
+   "level": "avance",
+   "term": "Order of fallbacks",
+   "definition": "The browser ignores a value it does not know and keeps the previous valid one: write the simple one first, the recent one after. But beware of lists of selectors: a single unknown one cancels the whole rule. @supports is for groups of lines that only make sense together.",
+   "example": "height: 100vh; height: 100dvh;",
+   "alts": [
+    "Placing an older value before the newer one so that every browser finds one it understands."
+   ]
+  },
+  {
+   "slug": "what-remains-without-it",
+   "level": "avance",
+   "term": "What remains without it",
+   "definition": "For each recent feature, describe the page without it. Less pretty: no problem, use it. Unreadable, or impossible to order: a fallback is required, and must be tested. The percentage of browsers in the world matters less than that of your own visitors and what they lose.",
+   "example": "No view transition: the page changes at once. No grid: cards on top of one another.",
+   "alts": [
+    "Judging a new feature by what people lose when their browser lacks it."
+   ]
+  },
+  {
+   "slug": "spacing-chosen-by-the-reader",
+   "level": "avance",
+   "term": "Spacing chosen by the reader",
+   "definition": "To read better, some people increase line height and the space between letters and words with an extension. The WCAG give the values to withstand: lines at 1.5, letters at 0.12, words at 0.16 times the text size. A height in pixels cuts the text, min-height lets it grow.",
+   "example": "A menu with a height of 40 px: with more spacing, its second line is cut.",
+   "alts": [
+    "Supporting looser lines and letters imposed by a visitor without cutting anything."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "A reader has doubled the text size in the browser. The page is 800 px wide. How big is the title?",
+   "choices": [
+    "32 px",
+    "64 px",
+    "48 px",
+    "16 px"
+   ],
+   "explain": "4% of 800, with or without the setting. The text has become as big as the title, and the title has not moved: the reader’s request is ignored.",
+   "code": {
+    "lang": "css",
+    "src": "/* setting of the reader: 200% */\nhtml { font-size: 32px }\nh1   { font-size: 4vw }\n\n<h1>Summer</h1>"
+   },
+   "variants": [
+    {
+     "prompt": "Same reader, same page. How big is the title with this other formula?",
+     "choices": [
+      "48 px",
+      "32 px",
+      "64 px",
+      "80 px"
+     ],
+     "explain": "1rem = 32, and 2% of 800 = 16. Without the setting, it would be 16 + 16 = 32. So a part follows the reader: 32 to 48. Not yet double: test at 200%.",
+     "code": {
+      "lang": "css",
+      "src": "/* setting of the reader: 200% */\nhtml { font-size: 32px }\nh1   { font-size: calc(1rem + 2vw) }\n\n<h1>Summer</h1>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The page is 800 px wide, and the browser setting is the usual one. Is the text green?",
+   "choices": [
+    "Yes: 40em is worth 640 px here",
+    "No: 40em is worth 1,280 px here",
+    "No: em is forbidden in a media query",
+    "Yes: em is always worth 10 px here"
+   ],
+   "explain": "In a media query, em starts from the setting of the browser, 16 px, and not from your rule on html. So 40 × 16 = 640, and 800 is above.",
+   "code": {
+    "lang": "css",
+    "src": "html { font-size: 200% }\n@media (min-width: 40em) {\n  p { color: green }\n}\n\n<p>Hello</p>"
+   },
+   "variants": [
+    {
+     "prompt": "A reader sets the text of the browser to 32 px. The window is 1,000 px wide. The three columns start at min-width: 40em. What do they see?",
+     "choices": [
+      "The narrow layout, better for large text",
+      "Three columns, since 1,000 is above 640",
+      "Three columns, but with small letters",
+      "No layout at all, as em has changed"
+     ],
+     "explain": "For this person, 40em is worth 1,280 px. The threshold counts the text that fits, and not the pixels. That is precisely the benefit of em here."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The box is only 250 px wide. How wide is the card?",
+   "choices": [
+    "300 px",
+    "250 px",
+    "150 px",
+    "125 px"
+   ],
+   "explain": "There is always at least one column, and its minimum is 300. It goes past the edge by 50 px: auto-fit reduces the number of columns, not this limit.",
+   "code": {
+    "lang": "css",
+    "src": ".grid { display: grid; width: 250px;\n  grid-template-columns: repeat(\n    auto-fit, minmax(300px, 1fr)) }\n\n<div class=\"grid\">\n  <div class=\"card\">Lamp</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "The minimum has been changed. How wide is the card now?",
+     "choices": [
+      "250 px",
+      "300 px",
+      "150 px",
+      "550 px"
+     ],
+     "explain": "min() takes the smaller of 250 and 300. In a wide box, the minimum becomes 300 again. One line, and no media query.",
+     "code": {
+      "lang": "css",
+      "src": ".grid { display: grid; width: 250px;\n  grid-template-columns: repeat(\n    auto-fit, minmax(\n      min(100%, 300px), 1fr)) }\n\n<div class=\"grid\">\n  <div class=\"card\">Lamp</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The card is 500 px wide. How much padding does it receive?",
+   "choices": [
+    "0px",
+    "20px",
+    "10px",
+    "40px"
+   ],
+   "explain": "A size query looks for a measured ancestor: the card cannot be its own reference. Otherwise, the padding could change the size that made it appear.",
+   "code": {
+    "lang": "css",
+    "src": ".card { container-type: inline-size;\n        width: 500px }\n@container (min-width: 400px) {\n  .card { padding: 20px }\n}\n\n<div class=\"card\"><p>Lamp</p></div>"
+   },
+   "variants": [
+    {
+     "prompt": "The rule now targets the paragraph. How much padding does the paragraph receive?",
+     "choices": [
+      "20px",
+      "0px",
+      "10px",
+      "40px"
+     ],
+     "explain": "The paragraph has a measured ancestor of 500 px. If the card itself must change, put container-type on a box around it.",
+     "code": {
+      "lang": "css",
+      "src": ".card { container-type: inline-size;\n        width: 500px }\n@container (min-width: 400px) {\n  p { padding: 20px }\n}\n\n<div class=\"card\"><p>Lamp</p></div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "This tag contained a word, and was as wide as it. How wide is it now?",
+   "choices": [
+    "0 px",
+    "30 px",
+    "800 px",
+    "16 px"
+   ],
+   "explain": "Measured in width, it no longer looks at its content. As nothing else gives it a size, it collapses, and the word comes out of it. Measure a block that fills its parent.",
+   "code": {
+    "lang": "css",
+    "src": ".tag { display: inline-block;\n       container-type: inline-size }\n\n<span class=\"tag\">New</span>"
+   },
+   "variants": [
+    {
+     "prompt": "Here, both directions are measured. One line of text is 20 px tall. How tall is the card?",
+     "choices": [
+      "0 px",
+      "20 px",
+      "600 px",
+      "40 px"
+     ],
+     "explain": "size ignores the content in height as well. Most of the time, inline-size is enough: the width is imposed by the page, and the height remains free.",
+     "code": {
+      "lang": "css",
+      "src": ".card { container-type: size }\n\n<div class=\"card\">Lamp</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How wide is .bar?",
+   "choices": [
+    "200 px",
+    "400 px",
+    "50 px",
+    "100 px"
+   ],
+   "explain": "1cqi = 1% of the measured box, so 50 × 4. The same bar placed in a box of 300 px would measure 150, whatever the screen.",
+   "code": {
+    "lang": "css",
+    "src": ".box { width: 400px;\n       container-type: inline-size }\n.bar { width: 50cqi; height: 9px }\n\n<div class=\"box\">\n  <div class=\"bar\"></div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "Someone deletes container-type. The window is 800 px wide. How wide is .bar?",
+     "choices": [
+      "400 px",
+      "200 px",
+      "0 px",
+      "50 px"
+     ],
+     "explain": "No measured ancestor: the unit falls back on the window, without any error. A component that uses cqi must therefore bring its own measured box.",
+     "code": {
+      "lang": "css",
+      "src": ".box { width: 400px }\n.bar { width: 50cqi; height: 9px }\n\n<div class=\"box\">\n  <div class=\"bar\"></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The page is in Arabic. The list is 400 px wide, the box 100. How far is the box from the left edge of the list?",
+   "choices": [
+    "270 px",
+    "30 px",
+    "300 px",
+    "330 px"
+   ],
+   "explain": "The beginning is on the right: 400 − 100 − 30. The same line gives 30 px on the left in French, without a second style sheet.",
+   "code": {
+    "lang": "css",
+    "src": ".list { width: 400px }\n.box  { width: 100px;\n        margin-inline-start: 30px }\n\n<div class=\"list\" dir=\"rtl\">\n  <div class=\"box\">A</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "Same page in Arabic, but written with margin-left. How far is the box from the left edge of the list?",
+     "choices": [
+      "300 px",
+      "30 px",
+      "270 px",
+      "130 px"
+     ],
+     "explain": "The box is stuck to the right edge, and the margin is on the wrong side: it no longer separates anything. This is the most frequent defect of a site translated afterwards.",
+     "code": {
+      "lang": "css",
+      "src": ".list { width: 400px }\n.box  { width: 100px;\n        margin-left: 30px }\n\n<div class=\"list\" dir=\"rtl\">\n  <div class=\"box\">A</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How wide is .row, with two items present?",
+   "choices": [
+    "240 px",
+    "220 px",
+    "200 px",
+    "260 px"
+   ],
+   "explain": "Each item brings its 20 px, even the last one. This invisible margin shifts what follows and prevents a real centering.",
+   "code": {
+    "lang": "css",
+    "src": ".row  { display: inline-flex }\n.item { width: 100px;\n        margin-right: 20px }\n\n<div class=\"row\">\n  <div class=\"item\">One</div>\n  <div class=\"item\">Two</div>\n</div>"
+   },
+   "variants": [
+    {
+     "prompt": "How wide is .row now?",
+     "choices": [
+      "220 px",
+      "240 px",
+      "200 px",
+      "260 px"
+     ],
+     "explain": "gap only counts between two items. With a single item, there is none, and no :last-child exception to write.",
+     "code": {
+      "lang": "css",
+      "src": ".row  { display: inline-flex;\n        gap: 20px }\n.item { width: 100px }\n\n<div class=\"row\">\n  <div class=\"item\">One</div>\n  <div class=\"item\">Two</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The note is optional. Here, the template has left a space between the tags. How tall is it?",
+   "choices": [
+    "40 px",
+    "0 px",
+    "20 px",
+    "60 px"
+   ],
+   "explain": "In current browsers, a space is a content for :empty, so the box remains with its 2 × 20 px. Better: do not write the element when there is nothing to say.",
+   "code": {
+    "lang": "css",
+    "src": ".note { padding: 20px }\n.note:empty { display: none }\n\n<div class=\"note\"> </div>"
+   },
+   "variants": [
+    {
+     "prompt": "This time, nothing between the tags. How tall is the note?",
+     "choices": [
+      "0 px",
+      "40 px",
+      "20 px",
+      "60 px"
+     ],
+     "explain": "The rule applies, but it depends on a detail of the template. A comment would not prevent it, a line break would: fragile.",
+     "code": {
+      "lang": "css",
+      "src": ".note { padding: 20px }\n.note:empty { display: none }\n\n<div class=\"note\"></div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "This browser does not know the unit foo. How wide is the box?",
+   "choices": [
+    "200 px",
+    "800 px",
+    "50 px",
+    "0 px"
+   ],
+   "explain": "The line that is not understood is ignored, and the previous one remains. This is the principle of a fallback: the simple value first, the recent one after.",
+   "code": {
+    "lang": "css",
+    "src": ".box { width: 200px;\n       width: 50foo }\n\n<div class=\"box\">Hi</div>"
+   },
+   "variants": [
+    {
+     "prompt": "This browser does not know :new-thing. How wide is .box in this page of 800 px?",
+     "choices": [
+      "800 px",
+      "200 px",
+      "0 px",
+      "400 px"
+     ],
+     "explain": "An unknown selector in an ordinary list cancels the whole rule, for .box too. Write two rules, or use :is(), which forgives.",
+     "code": {
+      "lang": "css",
+      "src": ".box, .card:new-thing {\n  width: 200px\n}\n\n<div class=\"box\">Hi</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A link leads to the title #care. The header stays at the top, 60 px tall. How far from the top does the title arrive?",
+   "choices": [
+    "0 px: hidden by the header",
+    "60 px: just under the header",
+    "120 px: well below the header",
+    "30 px: half of it is hidden"
+   ],
+   "explain": "The browser takes the title to the edge of the window, and knows nothing about your bar. Someone who follows this link reads the second paragraph first.",
+   "code": {
+    "lang": "css",
+    "src": "header  { position: sticky; top: 0;\n          height: 60px }\n.before { height: 2000px }\n.after  { height: 3000px }\n\n<header>Menu</header>\n<div class=\"before\"></div>\n<div id=\"care\">Care</div>\n<div class=\"after\"></div>"
+   },
+   "variants": [
+    {
+     "prompt": "One line is added. How far from the top does the title arrive now?",
+     "choices": [
+      "80 px: visible, with some space",
+      "0 px: hidden by the header",
+      "60 px: stuck to the header",
+      "140 px: far under the header"
+     ],
+     "explain": "The space reserved is taken into account by links and by the script. Write it in rem if the header grows with the text.",
+     "code": {
+      "lang": "css",
+      "src": "html    { scroll-padding-top: 80px }\nheader  { position: sticky; top: 0;\n          height: 60px }\n.before { height: 2000px }\n.after  { height: 3000px }\n\n<header>Menu</header>\n<div class=\"before\"></div>\n<div id=\"care\">Care</div>\n<div class=\"after\"></div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A window is 1,280 px wide and 720 tall. Someone zooms to 400%. How much room does the page have, in CSS pixels?",
+   "choices": [
+    "320 × 180",
+    "320 × 720",
+    "1,280 × 180",
+    "640 × 360"
+   ],
+   "explain": "Both directions are divided by 4. In 180 px of height, a header of 64 and a notice of 90 leave almost nothing: this is where fixed bars hurt the most.",
+   "variants": [
+    {
+     "prompt": "At 400% zoom, a page scrolls sideways because of one element. For which one can this be accepted?",
+     "choices": [
+      "A table with 9 columns, in its own box",
+      "A photo of the shop, in the first section",
+      "A paragraph with a width of 600 px",
+      "A contact form with two columns"
+     ],
+     "explain": "A table loses its meaning if its columns are separated: the WCAG accept it, as for a map. The rest of the page must fit in 320 px."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A button \"Save\" has a width of 80 px. The site is going to be translated into 6 languages. What do you do?",
+   "choices": [
+    "Remove the width, keep some padding",
+    "Reduce the text in the long languages",
+    "Choose a shorter word in each language",
+    "Cut the end of the word with an ellipsis"
+   ],
+   "explain": "The text gives the width, the padding gives the air. An ellipsis on an action hides what is going to happen. Test with the longest label before translation: double the length.",
+   "variants": [
+    {
+     "prompt": "For an Arabic version, which element must not be mirrored?",
+     "choices": [
+      "The \"play\" triangle of a video",
+      "The arrow that goes to the next page",
+      "The column of the main menu",
+      "The order of the steps in a form"
+     ],
+     "explain": "This triangle represents the tape that moves forward, not the direction of reading. Also keep logos, clocks and phone numbers. The three others follow the reading."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "White text on a full-width photo. The photo does not load. Which line saves the text?",
+   "choices": [
+    "background-color: #1e293b, on the block",
+    "object-fit: cover, on the picture itself",
+    "loading=\"lazy\", on the picture itself",
+    "text-shadow: 0 0 1px white, on the text"
+   ],
+   "explain": "A dark color under the photo gives the contrast in all cases, even during loading. Test by blocking the images in the network panel.",
+   "variants": [
+    {
+     "prompt": "An online shop: a product has no photo. Which solution informs best?",
+     "choices": [
+      "A neutral shape and \"Photo coming soon\"",
+      "A photo of another, similar product",
+      "An empty white frame, with its border",
+      "A large logo, without any other word"
+     ],
+     "explain": "It must be clear that nothing is broken, and that nothing is hidden. Another product’s photo would mislead the customer about what they buy."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A person uses the forced colors of their system. Your focus ring is made with box-shadow. What do they see?",
+   "choices": [
+    "No ring: shadows are removed",
+    "The ring, in the colors of the site",
+    "The ring, but twice as thick as usual",
+    "A ring, only on the buttons"
+   ],
+   "explain": "In this mode, shadows are removed and colors replaced. Use outline. If you want to hide it visually for others, a transparent outline becomes visible in this mode.",
+   "variants": [
+    {
+     "prompt": "An invoice shows \"Paid\" with a green background, and \"Late\" with a red one, without a word. What happens on paper?",
+     "choices": [
+      "Often, the two look the same",
+      "The browser writes the two words",
+      "Red is printed, green is not",
+      "The page refuses to be printed"
+     ],
+     "explain": "By default, backgrounds are usually not printed, and many printers are black and white. Write the word. Color can underline information, not carry it alone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A recent feature exists in the browsers of 93% of your visitors. What do you look at first?",
+   "choices": [
+    "What the other 7% can no longer do",
+    "Whether 93% is above the world average",
+    "Whether competitors already use it",
+    "The number of lines that it saves you"
+   ],
+   "explain": "If the 7% lose an animation, use it today. If they can no longer pay, it is too early, or a fallback is needed. The same figure leads to two decisions.",
+   "variants": [
+    {
+     "prompt": "For which of these uses is a fallback essential?",
+     "choices": [
+      "The layout of the payment page",
+      "A page transition of 200 ms",
+      "A shadow that follows the scroll",
+      "A gradient in a wider color space"
+     ],
+     "explain": "Without the three others, the page is simpler, and works. Without a layout, a total can cover the button. The effort goes where a loss prevents something."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "With an extension, a reader sets line height to 1.5 and spreads the letters. Which rule cuts the text of a menu?",
+   "choices": [
+    "height: 40px; overflow: hidden",
+    "min-height: 40px; padding: 8px",
+    "padding: 0.5rem; line-height: 1.2",
+    "max-width: 60ch; margin: 0 auto"
+   ],
+   "explain": "The two others grow with the text. Here, a second line has no place, and hidden removes it. The WCAG ask that these spacings make nothing disappear.",
+   "variants": [
+    {
+     "prompt": "On a phone, a purchase bar is fixed at the bottom, and the last line of the page stays underneath. What is the most robust repair?",
+     "choices": [
+      "Reserve its height, by making it sticky",
+      "Add 63 px of margin to the last line",
+      "Reduce the height of the bar to 20 px",
+      "Hide the bar when the page is long"
+     ],
+     "explain": "A sticky bar keeps its place in the flow, so nothing is covered at the end. 63 px would only suit one text size and one language."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "When some pages scroll and others do not, the centered content jumps by a few pixels on Windows. What is the cause?",
+   "choices": [
+    "The scrollbar takes up space, or not",
+    "The font is different on each page",
+    "The zoom changes from page to page",
+    "The browser rounds the widths badly"
+   ],
+   "explain": "About 15 px disappear as soon as the bar arrives, so the center moves by half. scrollbar-gutter: stable keeps the place in all cases.",
+   "variants": [
+    {
+     "prompt": "On a phone, a button at the bottom is partly under the gesture bar. The page occupies the whole screen. What do you write?",
+     "choices": [
+      "max(1rem, env(safe-area-inset-bottom))",
+      "env(safe-area-inset-bottom), and only that",
+      "A margin of 34 px on all of the phones",
+      "100vh minus the height of the button"
+     ],
+     "explain": "env() gives the height to avoid, and max() keeps an ordinary space where it is worth 0. 34 px would only suit certain models."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Before delivering a product card, which test finds the most defects?",
+   "choices": [
+    "The longest and the emptiest real data",
+    "The same card, on five recent phones",
+    "The example of the designer, enlarged",
+    "A thousand copies of the same product"
+   ],
+   "explain": "Phones change the width, data changes everything: no price, a name of 90 characters, a discount of 100%. Take these cases from the database.",
+   "variants": [
+    {
+     "prompt": "In a list, 40 products fit well. What do you test that nobody has drawn?",
+     "choices": [
+      "0 product, then a single one",
+      "41 products, then 42 of them",
+      "The same 40, in another order",
+      "40 products, on a gray background"
+     ],
+     "explain": "Zero deserves a sentence and a way out: \"No result, remove a filter\". A single one often reveals a card stretched over the whole width."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On a phone, a table of prices has lost its \"Delivery\" column: display: none below 600 px. What do you think?",
+   "choices": [
+    "The customer lacks what they need to decide",
+    "It is the normal way to simplify a page",
+    "The column is still read by screen readers",
+    "It only concerns the owners of old phones"
+   ],
+   "explain": "Small does not mean less interested. Move, fold or stack the information, but do not remove it. display: none also removes it for screen readers.",
+   "variants": [
+    {
+     "prompt": "Which content can disappear on a small screen without a loss?",
+     "choices": [
+      "A decorative drawing beside the title",
+      "The conditions for returning a product",
+      "The link that leads to the cart",
+      "The error message under a field"
+     ],
+     "explain": "It brings no information. For the rest, find another place. And if a content is useless on a phone, ask why it exists on a computer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A visitor of 2019 browses with an old tablet that will not be updated any more. What is a reasonable aim for a shop?",
+   "choices": [
+    "Buy, even with a simpler page",
+    "See exactly the same page as today",
+    "Read a message asking for a new tablet",
+    "See the page without prices or buttons"
+   ],
+   "explain": "The same service, not the same appearance. HTML and simple values work almost everywhere. Say what is supported, and base it on your own figures.",
+   "variants": [
+    {
+     "prompt": "@supports (display: grid) surrounds 200 lines, with a complete version in floats beside it. Your visitors have all had grid for years. What do you do?",
+     "choices": [
+      "Remove the old version, after checking",
+      "Keep both, as a precaution, for ever",
+      "Remove grid, and only keep the floats",
+      "Add a third version with flex boxes"
+     ],
+     "explain": "Two versions to maintain, one that nobody tests. A fallback also has an end date. Check with your visitors’ figures, then delete it separately."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The button that speaks German",
+   "scenario": "A booking site opens in Germany. \"Book\" becomes \"Jetzt buchen\", and the text comes out of its button.\n\nIn the test, the text needs 96 px.",
+   "steps": [
+    {
+     "prompt": "How much room is there for the text in the button?",
+     "choices": [
+      "56 px",
+      "80 px",
+      "68 px",
+      "104 px"
+     ],
+     "feedback": "80 − 2 × 12. With the English word, about 40 px, nobody had noticed that the button was almost full."
+    },
+    {
+     "prompt": "What do you change?",
+     "choices": [
+      "The width goes, and the text sets the size",
+      "A width of 120 px, for all the languages",
+      "A smaller text size in the German version",
+      "The word is cut, with three dots at the end"
+     ],
+     "feedback": "An inline button takes the size of its text plus its padding: 120 px here, another in Finnish. A fixed 120 px would only postpone the problem to the next language."
+    },
+    {
+     "prompt": "How do you find the other places before the translators?",
+     "choices": [
+      "A false language, with labels twice as long",
+      "A search for the word \"Book\" in the code",
+      "A visit to the site, page by page, in German",
+      "A question to the customers after the opening"
+     ],
+     "feedback": "A test language, for example \"[Bööök !!!!!!]\", shows in one hour what will break, and also the texts forgotten in the code. The real reading by a German speaker comes afterwards."
+    }
+   ],
+   "explain": "A width in pixels around a text is a bet on a language.",
+   "code": {
+    "lang": "css",
+    "src": ".btn { width: 80px; padding: 0 12px;\n       box-sizing: border-box }\n.txt { width: 96px }\n\n<div class=\"btn\">\n  <div class=\"txt\">(text)</div>\n</div>"
+   },
+   "variants": [
+    {
+     "scenario": "Same site, Arabic version. The team has added dir=\"rtl\". The text is well aligned, but the price sticks to the picture.\n\nThe card is 300 px wide.",
+     "steps": [
+      {
+       "prompt": "Where is the picture now, and where is its margin?",
+       "choices": [
+        "On the right, with its margin at the edge",
+        "On the left, with its margin at the edge",
+        "On the right, with its margin by the price",
+        "On the left, with its margin by the price"
+       ],
+       "feedback": "The row has turned round by itself. margin-right has stayed on the right: it now separates the picture from the edge of the card, and not from the price."
+      },
+      {
+       "prompt": "What is the simplest repair?",
+       "choices": [
+        "gap: 16px on the card, no more margin",
+        "margin-left on the picture, for Arabic",
+        "dir=\"ltr\" on the card, but not the text",
+        "Two pictures, one for each direction"
+       ],
+       "feedback": "gap has no side. margin-inline-end would also suit. A special rule for Arabic would double each correction to come."
+      },
+      {
+       "prompt": "The card also shows a phone number and a \"next\" arrow. What do you check?",
+       "choices": [
+        "The arrow turns, the number does not",
+        "The number turns, the arrow does not",
+        "Both turn, as well as the whole text",
+        "Neither one nor the other must turn"
+       ],
+       "feedback": "The arrow follows the reading. A number is still read from left to right: isolate it with dir=\"ltr\" or <bdi>, otherwise its sign + can move. Have a person who reads Arabic check it."
+      }
+     ],
+     "explain": "dir=\"rtl\" does nine tenths of the work, provided you have never written left or right.",
+     "code": {
+      "lang": "css",
+      "src": ".card { display: flex; width: 300px }\n.pic  { width: 100px; height: 80px;\n        margin-right: 16px }\n\n<div class=\"card\" dir=\"rtl\">\n  <div class=\"pic\"></div>\n  <div class=\"price\">90</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The card in the narrow column",
+   "scenario": "The product card is perfect on the search page. Placed in the side column of an article, it overlaps.\n\nThe window is 800 px wide, the column 220.",
+   "steps": [
+    {
+     "prompt": "Which layout does the card take in the column?",
+     "choices": [
+      "The wide one: the window has 800 px",
+      "The narrow one: the column has 220 px",
+      "Neither one: the two rules cancel out",
+      "The wide one, but only once out of two"
+     ],
+     "feedback": "The question asked is about the window. The card has no idea of the place it was given."
+    },
+    {
+     "prompt": "Which question should the card ask?",
+     "choices": [
+      "How wide is the box around me?",
+      "How wide is the screen of the visitor?",
+      "Which page am I displayed on today?",
+      "Is the visitor on a phone at present?"
+     ],
+     "feedback": "A container query: container-type: inline-size on the wrapper, then @container (min-width: 400px). A class .in-sidebar would work for this column, then another for each new place."
+    },
+    {
+     "prompt": "Where do you put container-type?",
+     "choices": [
+      "On a wrapper around the card",
+      "On the card, which queries itself",
+      "On the body, for the whole site",
+      "On each photo and each text"
+     ],
+     "feedback": "A box cannot answer for itself. On the body, it would be the window again. The wrapper can belong to the component, so that it is never forgotten."
+    }
+   ],
+   "explain": "A component that is reused must look at its place, not at the screen.",
+   "code": {
+    "lang": "css",
+    "src": ".side { width: 220px }\n.card { display: block }\n@media (min-width: 600px) {\n  .card { display: flex }\n}\n\n<div class=\"side\">\n  <div class=\"card\">\n    <div>Photo</div><div>Text</div>\n  </div>\n</div>"
+   },
+   "variants": [
+    {
+     "scenario": "The team has put container-type on all the components. This morning, the filter labels have disappeared: the words are on top of one another.",
+     "steps": [
+      {
+       "prompt": "How wide is each label?",
+       "choices": [
+        "0 px",
+        "8 px",
+        "33 px",
+        "400 px"
+       ],
+       "feedback": "The items of a flex row take the size of their content. Now, a measured box ignores its content: nothing remains."
+      },
+      {
+       "prompt": "What do you do with these labels?",
+       "choices": [
+        "Remove the property: they need no query",
+        "Give them a width of 60 px, to be careful",
+        "Replace inline-size by size on each one",
+        "Add overflow: hidden on the whole row"
+       ],
+       "feedback": "Nobody queries them. size would remove the height as well. A tool applied everywhere \"just in case\" ends up costing: here, the labels."
+      },
+      {
+       "prompt": "Which rule do you write for the team?",
+       "choices": [
+        "Measure a box whose parent sets its width",
+        "Measure all the boxes, except the labels",
+        "Never use container queries on this site",
+        "Measure only the boxes that contain text"
+       ],
+       "feedback": "A block, a grid cell or an item with a base: their size does not come from their content. The rule explains, so everyone can decide for the next case."
+      }
+     ],
+     "explain": "Being measured has a price: the box no longer listens to its content.",
+     "code": {
+      "lang": "css",
+      "src": ".filters { display: flex; gap: 8px }\n.label { container-type: inline-size }\n\n<div class=\"filters\">\n  <div class=\"label\">Size</div>\n  <div class=\"label\">Color</div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three lines of text",
+   "scenario": "An older reader of a newspaper: \"I enlarge the page, and I can no longer read anything.\"\n\nWindow: 1,280 × 720. Zoom: 400%. The page has two bars that stay in place.",
+   "steps": [
+    {
+     "prompt": "How much height remains to read?",
+     "choices": [
+      "60 px",
+      "600 px",
+      "120 px",
+      "180 px"
+     ],
+     "feedback": "720 / 4 = 180, minus 64 and 56. About three lines, between two bars that never go away."
+    },
+    {
+     "prompt": "Which condition releases the bars at the right moment?",
+     "choices": [
+      "A minimum height, in em",
+      "A maximum width, in pixels",
+      "The name of the browser used",
+      "The age given in the account"
+     ],
+     "feedback": "@media (min-height: 30em) { header { position: sticky } }: the bars stay only in a tall enough window. It also helps on a phone held sideways. The width would say nothing about the height."
+    },
+    {
+     "prompt": "The marketing team refuses to lose the subscription bar. What do you propose?",
+     "choices": [
+      "Keep it in the flow, for short windows",
+      "Keep it fixed, but half as tall as now",
+      "Show it only after a zoom of 400%",
+      "Keep it as is, with a help page beside"
+     ],
+     "feedback": "It still exists, at its place in the page, and no longer covers the article. A reader who cannot read will certainly not subscribe: show them the screenshot."
+    }
+   ],
+   "explain": "A zoom enlarges the bars too. Count what remains, not what is displayed.",
+   "code": {
+    "lang": "css",
+    "src": "header { position: sticky; top: 0;\n         height: 64px }\n.offer { position: fixed; bottom: 0;\n         height: 56px }\n\n<header>The Daily</header>\n<div class=\"offer\">Subscribe</div>"
+   },
+   "variants": [
+    {
+     "scenario": "The newspaper now has another complaint. A reader enlarges only the text, to 32 px instead of 16. The articles are fine. The menu, on the other hand, does not change.\n\nThe page is 800 px wide.",
+     "steps": [
+      {
+       "prompt": "How big are the article and the menu for this reader?",
+       "choices": [
+        "36 px and 14 px",
+        "18 px and 14 px",
+        "36 px and 28 px",
+        "18 px and 28 px"
+       ],
+       "feedback": "1.125 × 32 = 36. The menu is written in pixels: it does not listen to the setting."
+      },
+      {
+       "prompt": "What do you write for the menu?",
+       "choices": [
+        "0.875rem",
+        "0.875em on each nested level",
+        "1.75vw, to follow the screen",
+        "28px, as this reader prefers"
+       ],
+       "feedback": "14 / 16 = 0.875, and it follows the setting. em would multiply at each nested level. 28px would impose on everyone the choice of one person."
+      },
+      {
+       "prompt": "Once enlarged, the menu takes two lines, and its bar has height: 48px. What do you do?",
+       "choices": [
+        "min-height, in place of height",
+        "overflow: hidden, on the menu",
+        "A menu always in small letters",
+        "A limit of 20 px on the text"
+       ],
+       "feedback": "The bar grows with the text. All the others take back with one hand what rem had just given."
+      }
+     ],
+     "explain": "Following the setting of the reader takes two steps: the text grows, and its box lets it.",
+     "code": {
+      "lang": "css",
+      "src": "/* setting of the reader */\nhtml { font-size: 32px }\n\n.article { font-size: 1.125rem }\n.menu    { font-size: 14px }\n\n<div class=\"menu\">Politics</div>\n<div class=\"article\">Text</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The shop with a single product",
+   "scenario": "A search returns only one product. On the page of 800 px, its card takes the entire width, and the photo is enormous.",
+   "steps": [
+    {
+     "prompt": "How wide is the card?",
+     "choices": [
+      "800 px",
+      "200 px",
+      "400 px",
+      "267 px"
+     ],
+     "feedback": "Four columns of 200 would fit, but auto-fit folds up the empty ones. The only card receives all the space."
+    },
+    {
+     "prompt": "Which word keeps the size it has in a full list?",
+     "choices": [
+      "auto-fill, in place of auto-fit",
+      "1fr, in place of the 200 px",
+      "flex, in place of the grid",
+      "max-content, in place of 1fr"
+     ],
+     "feedback": "auto-fill keeps the empty columns: the card measures 200 px. A maximum of 300 px in minmax() would be another choice. Decide with the designer what a single result must look like."
+    },
+    {
+     "prompt": "And for a search without any result?",
+     "choices": [
+      "A sentence, and a way to widen it",
+      "An empty page, since it is the truth",
+      "The entire catalog, without a word",
+      "A gray card, with no name nor price"
+     ],
+     "feedback": "\"No lamp under €10. Remove the price filter?\" The catalog without a word would suggest that these are the results."
+    }
+   ],
+   "explain": "Zero, one, a few, many: four drawings, and often only one has been made.",
+   "code": {
+    "lang": "css",
+    "src": ".grid { display: grid; width: 800px;\n  grid-template-columns: repeat(\n    auto-fit, minmax(200px, 1fr)) }\n\n<div class=\"grid\">\n  <div class=\"card\">Lamp</div>\n</div>"
+   },
+   "variants": [
+    {
+     "scenario": "In the same shop, some products have a badge \"New\", others do not. The titles are no longer aligned from one card to the next.\n\nThe badge is 24 px tall.",
+     "steps": [
+      {
+       "prompt": "What is the difference in height between the two titles?",
+       "choices": [
+        "24 px",
+        "0 px",
+        "12 px",
+        "48 px"
+       ],
+       "feedback": "The badge pushes its title, and the other card has nothing to push."
+      },
+      {
+       "prompt": "The designer wants aligned titles. Which solution depends on no number?",
+       "choices": [
+        "The badge on the photo, out of the flow",
+        "An empty margin of 24 px on the others",
+        "An invisible badge written \"New\" as well",
+        "A fixed height of 400 px on each card"
+       ],
+       "feedback": "Placed in a corner of the photo, it no longer moves anything. A hidden \"New\" could be read aloud by a screen reader for a product that is not new. subgrid would also align the rows."
+      },
+      {
+       "prompt": "Tomorrow, a badge \"Last items in stock\" will arrive. What do you test?",
+       "choices": [
+        "The longest badge, on the narrowest card",
+        "The new badge, on the widest screen only",
+        "The color of the badge, on a white photo",
+        "The number of badges sold in one day"
+       ],
+       "feedback": "It may cover the photo or go past the card. Set a rule now: one badge at a time, two lines at most, and which one wins."
+      }
+     ],
+     "explain": "What is optional must not carry the alignment of the rest.",
+     "code": {
+      "lang": "css",
+      "src": ".cards { display: flex }\n.card  { width: 200px }\n.badge { height: 24px }\n\n<div class=\"cards\">\n  <div class=\"card a\">\n    <div class=\"badge\">New</div>\n    <h3>Lamp</h3></div>\n  <div class=\"card b\">\n    <h3>Table</h3></div>\n</div>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The invoice on paper",
+   "scenario": "Customers print their invoices. They receive 4 pages: the menu, the cookie notice on each page, and a table cut in the middle of a line.",
+   "steps": [
+    {
+     "prompt": "Why does the notice come back on each page?",
+     "choices": [
+      "Fixed elements repeat on each sheet",
+      "The customer accepted it four times",
+      "The browser prints four different sites",
+      "The table contains it in each of its lines"
+     ],
+     "feedback": "On paper, \"fixed\" refers to the sheet, and browsers repeat it. It then covers a line of the invoice each time."
+    },
+    {
+     "prompt": "What do you write first in @media print?",
+     "choices": [
+      "nav, .cookie { display: none }",
+      "table, th { font-size: 6px }",
+      "body { width: 100vw }",
+      ".cookie { opacity: 0.5 }"
+     ],
+     "feedback": "Remove what is only useful on a screen. Then tr { break-inside: avoid }, and thead stays a real header, which browsers can repeat at the top of each page."
+    },
+    {
+     "prompt": "How do you check it without wasting paper?",
+     "choices": [
+      "The print preview, with a long invoice",
+      "A photo of the screen, enlarged on paper",
+      "The page on a phone, held upright",
+      "The number of lines in the style sheet"
+     ],
+     "feedback": "Preview in two browsers, with 3 lines and with 80. DevTools also simulates print styles, but does not show the cuts between the sheets."
+    }
+   ],
+   "explain": "Paper is a screen without scrolling, without clicks and often without colors.",
+   "code": {
+    "lang": "css",
+    "src": "@media print {\n  /* nothing yet */\n}\nnav     { position: sticky; top: 0 }\n.cookie { position: fixed; bottom: 0 }\ntr      { background: #eee }"
+   },
+   "variants": [
+    {
+     "scenario": "A concert hall sells tickets as a page to print or show. A dark theme has just been added. Printed tickets are now almost unreadable: pale gray on white.",
+     "steps": [
+      {
+       "prompt": "Why is the text pale on white?",
+       "choices": [
+        "The background is not printed, its color is",
+        "The printer has almost no more black ink",
+        "The green covers the text of the ticket",
+        "The dark theme is refused by the printers"
+       ],
+       "feedback": "By default, browsers usually leave out backgrounds. The light text, planned for a dark background, stays light."
+      },
+      {
+       "prompt": "Which repair is the most reliable?",
+       "choices": [
+        "Dark text on white, in the print styles",
+        "A request to tick \"Print backgrounds\"",
+        "print-color-adjust: exact on the whole page",
+        "A darker gray, for the screen and the paper"
+       ],
+       "feedback": "It does not depend on the settings of the customer, and saves ink. print-color-adjust is a request for a small zone, that a browser or a person can refuse."
+      },
+      {
+       "prompt": "The validity of the ticket is shown only by the green stripe. What do you do?",
+       "choices": [
+        "Write \"Valid\", with the date and the seat",
+        "Choose a green that is a little darker",
+        "Print the green stripe twice as large",
+        "Explain the green in an email beforehand"
+       ],
+       "feedback": "The word remains in black and white, for a color-blind person and in forced colors. The security of the ticket is in the code checked at the entrance, not in its appearance."
+      }
+     ],
+     "explain": "A theme changes pairs of colors. On paper, half of the pair is missing.",
+     "code": {
+      "lang": "css",
+      "src": "body   { background: #111;\n         color: #ddd }\n.valid { background: green }\n\n<body>\n  <p>Row C, seat 14</p>\n  <p class=\"valid\"></p>\n</body>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three visitors out of a hundred",
+   "scenario": "Aiko wants to use a recent property that aligns the inside of the cards. Her figures: 97% of visitors have it. The shop has 200,000 visitors per month, and 2% buy.",
+   "steps": [
+    {
+     "prompt": "How many visitors do not have it, each month?",
+     "choices": [
+      "6,000",
+      "600",
+      "3,000",
+      "60,000"
+     ],
+     "feedback": "3% of 200,000. At 2%, about 120 buyers per month: enough to look closely at what they will see."
+    },
+    {
+     "prompt": "What does she do before deciding?",
+     "choices": [
+      "See the page without this property",
+      "Ask the 6,000 visitors to update",
+      "Wait until the figure reaches 100%",
+      "Look for the opinion of a competitor"
+     ],
+     "feedback": "Remove the line in DevTools: this gives a good idea in one minute. An exact answer requires one of these old browsers."
+    },
+    {
+     "prompt": "Without it, the prices are no longer aligned, but everything can be read and bought. What does she decide?",
+     "choices": [
+      "Use it, and note what is lost",
+      "Give it up, for 3% of the visitors",
+      "Write a second page for the 3%",
+      "Hide the prices from these visitors"
+     ],
+     "feedback": "The loss is about appearance. A second page would cost for years. Writing the decision avoids having the discussion again."
+    }
+   ],
+   "explain": "The percentage says how many. Only the test says what they lose.",
+   "code": {
+    "lang": "css",
+    "src": ".card { display: grid;\n        grid-row: span 3;\n        grid-template-rows: subgrid }"
+   },
+   "variants": [
+    {
+     "scenario": "Same shop, same 97%. This time, the property opens the delivery menu. Without it, the menu stays closed.",
+     "steps": [
+      {
+       "prompt": "What do the 3% experience?",
+       "choices": [
+        "They cannot choose their delivery",
+        "They see a menu that is less pretty",
+        "They wait a few seconds longer",
+        "They see the menu open all the time"
+       ],
+       "feedback": "The menu is hidden by default, and what should show it does not exist for them. The order stops there."
+      },
+      {
+       "prompt": "What do you change so that a lack does no harm?",
+       "choices": [
+        "Visible by default, hidden if it is supported",
+        "Hidden by default, with a message of regret",
+        "Hidden for everyone, delivery by phone",
+        "Visible for the 3%, by the browser name"
+       ],
+       "feedback": "@supports selector(:new-open-state) { .menu { display: none } }: we only hide it if we know how to show it. Detecting the name of the browser ages badly."
+      },
+      {
+       "prompt": "No machine here has such an old browser. How do you trust your repair?",
+       "choices": [
+        "A remote old browser, or the rule removed",
+        "The same test, but on the latest version",
+        "A second reading of the code by yourself",
+        "No test, as it concerns only 3% of people"
+       ],
+       "feedback": "Services lend old browsers. If not, misspell the name of the property on purpose: the browser reacts as if it did not know it. Say that this second test is an approximation."
+      }
+     ],
+     "explain": "Same figure, opposite decision: one lost an alignment, the other a sale.",
+     "code": {
+      "lang": "css",
+      "src": ".menu { display: none }\n.menu:new-open-state {\n  display: block\n}"
+     }
+    }
+   ]
+  }
+ ]
+}
