@@ -135,6 +135,8 @@ const BASE_WORLDS: World[] = [
   ]),
   w('js', 2, '🛠️', '#0F766E', 'Tools', 'Git, Node, TypeScript, HTTP APIs', ['web-5']),
   w('js', 3, '🚀', '#16A34A', 'In production', 'Performance, deployment, case studies', ['web-6', 'web-7', 'js-deploy-1', 'web-case-1']),
+  // Les chapitres experts : expliquer l'ordre, la mémoire, l'état, la mise en production.
+  w('js', 4, '🏗️', '#B45309', 'Expert JavaScript', 'What the code really does, and how to decide', []),
 
   // ------------------------------------------------------- Sécurité web (facultatif)
   w('secu', 1, '🔐', '#475569', 'The basics', 'Scams, HTTPS, passwords, sessions', []),

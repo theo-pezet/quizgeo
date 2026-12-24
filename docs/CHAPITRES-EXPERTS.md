@@ -16,7 +16,9 @@
 
 Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`).
 
-**À écrire : 5 chapitres JavaScript**, dans un nouveau monde « Expert JavaScript » (`js-w4`, à ajouter dans `src/content/worlds.ts` comme `html-w3`), sujet `js`, thème `js-pro`. Vérifier que les identifiants sont libres.
+**Écrit, pas encore publié : le chapitre 6** (`js-deep-1`, 24 décembre 2026).
+
+**À écrire : 4 chapitres JavaScript** (7 à 10), dans le monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
 
 | Ordre | Chapitre | La décision à savoir prendre | Sujets principaux | Déjà dans l'app, à ne pas répéter |
 |---|---|---|---|---|
@@ -44,8 +46,8 @@ Les chapitres 7 et 9 dépassent JavaScript : leur texte le dit. React et Next.js
 ## Les outils (`tools/authoring`)
 
 - `setup.sh` : machine neuve, installe les dépendances et les deux navigateurs.
-- `lib.py` : cartes, questions, cas, contrôle des longueurs. `csslib.py` : mesures dans Chrome et Firefox (`W` mesuré, `V` non mesuré, `KC` cas avec code). `htmllib.py` : la même chose avec du code HTML et des scripts. `pylib.py` : programmes Python.
-- `exemple_html_forms.py` et `exemple_css_robust.py` : deux chapitres publiés, **modèles à imiter**.
+- `lib.py` : cartes, questions, cas, contrôle des longueurs. `csslib.py` : mesures dans Chrome et Firefox (`W` mesuré, `V` non mesuré, `KC` cas avec code). `htmllib.py` : la même chose avec du code HTML et des scripts. `jslib.py` : JavaScript exécuté dans Chrome et Firefox, console relue, vrai clic, mémoire libérée (Node). `pylib.py` : programmes Python.
+- `exemple_html_forms.py` et `exemple_css_robust.py` : deux chapitres publiés, **modèles à imiter**. `js_deep.py` : le chapitre JavaScript 6.
 
 ```
 export PYTHONUTF8=1

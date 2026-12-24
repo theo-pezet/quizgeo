@@ -7417,7 +7417,8 @@
 ],
 "js-x-build-step": [
 "js-x-build-time-or-runtime-variable",
-"js-x-reproducible-build"
+"js-x-reproducible-build",
+"js-x-rounding-that-builds-up"
 ],
 "js-x-build-time-or-runtime-variable": [
 "js-x-bracket-access-with-a-variable",
@@ -7430,6 +7431,7 @@
 "js-x-quotes-or-variable",
 "js-x-real-time-options",
 "js-x-reproducible-build",
+"js-x-rounding-that-builds-up",
 "js-x-runtime-validation",
 "js-x-swapping-two-variables",
 "js-x-types-disappear-at-runtime",
@@ -7445,7 +7447,17 @@
 "js-x-node-fetch"
 ],
 "js-x-cache-control-and-fingerprinted-files": [
+"js-x-cache-that-never-forgets",
 "js-x-dockerfile-layers-and-cache",
+"js-x-no-cache-versus-no-store",
+"web-cache"
+],
+"js-x-cache-that-never-forgets": [
+"js-x-cache-control-and-fingerprinted-files",
+"js-x-dockerfile-layers-and-cache",
+"js-x-exhaustive-check-with-never",
+"js-x-never-mutate-state",
+"js-x-never-rebase-shared-history",
 "js-x-no-cache-versus-no-store",
 "web-cache"
 ],
@@ -7458,6 +7470,15 @@
 ],
 "js-x-changing-an-item": [
 "js-x-last-item"
+],
+"js-x-classe-et-heritage": [
+"js-x-constructor-that-calls-too-early"
+],
+"js-x-click-made-by-a-script": [
+"js-x-install-scripts-blocked-by-default",
+"js-x-npm-scripts-vite",
+"js-x-script-tag",
+"web-x-script-async-defer"
 ],
 "js-x-clone-commit-push-pull": [
 "js-x-commit-message",
@@ -7532,6 +7553,12 @@
 "js-x-forgotten-let",
 "js-x-let"
 ],
+"js-x-constructor-that-calls-too-early": [
+"js-x-classe-et-heritage",
+"js-x-early-return",
+"js-x-function-call",
+"js-x-this-et-contexte"
+],
 "js-x-creating-and-inserting-elements": [
 "js-x-element-not-found-null"
 ],
@@ -7554,10 +7581,19 @@
 "js-x-date-months-start-at-0": [
 "js-x-cold-start"
 ],
+"js-x-day-read-as-an-instant": [
+"js-x-day-that-lasts-23-hours",
+"js-x-read-above-write-here"
+],
+"js-x-day-that-lasts-23-hours": [
+"js-x-day-read-as-an-instant",
+"js-x-last-item"
+],
 "js-x-debugger-points-arret-network": [
 "web-x-console-du-navigateur"
 ],
 "js-x-declare-before-use": [
+"js-x-leak-or-normal-use",
 "js-x-top-to-bottom-order"
 ],
 "js-x-default-parameter": [
@@ -7629,6 +7665,7 @@
 ],
 "js-x-dockerfile-layers-and-cache": [
 "js-x-cache-control-and-fingerprinted-files",
+"js-x-cache-that-never-forgets",
 "js-x-no-cache-versus-no-store",
 "web-cache",
 "web-data-layer"
@@ -7648,6 +7685,7 @@
 ],
 "js-x-early-return": [
 "js-x-code-after-return",
+"js-x-constructor-that-calls-too-early",
 "js-x-missing-return-in-map",
 "js-x-no-return",
 "js-x-return",
@@ -7700,6 +7738,9 @@
 "js-x-esm-cjs": [
 "js-x-modules-es"
 ],
+"js-x-even-or-odd": [
+"js-x-pause-even-when-ready"
+],
 "js-x-event-bubbling": [
 "js-x-blocking-the-event-loop",
 "js-x-customevent-delegation",
@@ -7741,6 +7782,7 @@
 "js-x-env-file"
 ],
 "js-x-exhaustive-check-with-never": [
+"js-x-cache-that-never-forgets",
 "js-x-empty-text-check",
 "js-x-health-check",
 "js-x-never-mutate-state",
@@ -7860,10 +7902,12 @@
 ],
 "js-x-fs-promises": [
 "js-x-promise-allsettled-and-race",
+"js-x-promise-nobody-holds",
 "js-x-promise-then-catch-all",
 "js-x-unhandled-promise-rejection"
 ],
 "js-x-function-call": [
+"js-x-constructor-that-calls-too-early",
 "js-x-this-et-contexte"
 ],
 "js-x-function-declaration": [
@@ -7985,6 +8029,9 @@
 "js-x-idempotency-key": [
 "js-x-key-in-the-browser-is-public"
 ],
+"js-x-identifier-that-changes": [
+"js-x-sort-changes-the-original"
+],
 "js-x-if-else": [
 "js-x-else-if-chain"
 ],
@@ -8028,6 +8075,7 @@
 "js-x-while-loop"
 ],
 "js-x-install-scripts-blocked-by-default": [
+"js-x-click-made-by-a-script",
 "js-x-const-by-default",
 "js-x-default-parameter",
 "js-x-default-versus-named-export",
@@ -8051,7 +8099,11 @@
 "js-x-typeof-null-is-object"
 ],
 "js-x-last-item": [
-"js-x-changing-an-item"
+"js-x-changing-an-item",
+"js-x-day-that-lasts-23-hours"
+],
+"js-x-leak-or-normal-use": [
+"js-x-declare-before-use"
 ],
 "js-x-length": [
 "js-x-length-has-no-parentheses"
@@ -8072,6 +8124,9 @@
 ],
 "js-x-list-of-falsy-values": [
 "js-x-truthy-and-falsy-basics"
+],
+"js-x-listener-that-holds-on": [
+"js-x-promise-nobody-holds"
 ],
 "js-x-literal-types": [
 "js-x-acces-aux-proprietes",
@@ -8185,11 +8240,13 @@
 "js-x-updating-from-itself"
 ],
 "js-x-never-mutate-state": [
+"js-x-cache-that-never-forgets",
 "js-x-exhaustive-check-with-never",
 "js-x-never-rebase-shared-history",
 "js-x-state-updates-are-not-immediate"
 ],
 "js-x-never-rebase-shared-history": [
+"js-x-cache-that-never-forgets",
 "js-x-exhaustive-check-with-never",
 "js-x-git-merge-rebase",
 "js-x-never-mutate-state"
@@ -8198,6 +8255,7 @@
 "js-x-301-versus-302",
 "js-x-401-versus-403",
 "js-x-cache-control-and-fingerprinted-files",
+"js-x-cache-that-never-forgets",
 "js-x-default-versus-named-export",
 "js-x-dockerfile-layers-and-cache",
 "js-x-fetch-versus-pull",
@@ -8304,6 +8362,7 @@
 "web-x-objet-et-json"
 ],
 "js-x-npm-scripts-vite": [
+"js-x-click-made-by-a-script",
 "js-x-install-scripts-blocked-by-default",
 "js-x-lock-file-and-npm-ci",
 "js-x-npm-package-json-semver",
@@ -8350,10 +8409,17 @@
 "js-x-async-await-gestion-erreur",
 "js-x-consistent-error-format",
 "js-x-error-cause",
+"js-x-one-each-or-one-for-all",
 "js-x-one-function-one-job"
 ],
+"js-x-one-each-or-one-for-all": [
+"js-x-off-by-one-error",
+"js-x-one-function-one-job",
+"js-x-promise-then-catch-all"
+],
 "js-x-one-function-one-job": [
-"js-x-off-by-one-error"
+"js-x-off-by-one-error",
+"js-x-one-each-or-one-for-all"
 ],
 "js-x-operator-precedence": [
 "js-x-arithmetic",
@@ -8401,6 +8467,9 @@
 "js-x-textcontent-versus-innerhtml",
 "js-x-ts-any-unknown"
 ],
+"js-x-pause-even-when-ready": [
+"js-x-even-or-odd"
+],
 "js-x-pop-and-shift": [
 "js-x-map-or-foreach"
 ],
@@ -8421,13 +8490,23 @@
 ],
 "js-x-promise-allsettled-and-race": [
 "js-x-fs-promises",
+"js-x-promise-nobody-holds",
+"js-x-promise-then-catch-all",
+"js-x-unhandled-promise-rejection"
+],
+"js-x-promise-nobody-holds": [
+"js-x-fs-promises",
+"js-x-listener-that-holds-on",
+"js-x-promise-allsettled-and-race",
 "js-x-promise-then-catch-all",
 "js-x-unhandled-promise-rejection"
 ],
 "js-x-promise-then-catch-all": [
 "js-x-async-await-gestion-erreur",
 "js-x-fs-promises",
+"js-x-one-each-or-one-for-all",
 "js-x-promise-allsettled-and-race",
+"js-x-promise-nobody-holds",
 "js-x-try-catch-finally-throw",
 "js-x-unhandled-promise-rejection",
 "web-x-asynchrone-async-await"
@@ -8499,6 +8578,9 @@
 "js-x-react-compiler",
 "js-x-server-and-client-components"
 ],
+"js-x-read-above-write-here": [
+"js-x-day-read-as-an-instant"
+],
 "js-x-reading-an-input-value": [
 "js-x-reading-documentation-mdn",
 "js-x-reading-the-line-number"
@@ -8536,7 +8618,8 @@
 ],
 "js-x-reproducible-build": [
 "js-x-build-step",
-"js-x-build-time-or-runtime-variable"
+"js-x-build-time-or-runtime-variable",
+"js-x-rounding-that-builds-up"
 ],
 "js-x-reset-inside-the-loop": [
 "js-x-apostrophe-inside-quotes",
@@ -8620,6 +8703,15 @@
 "js-x-textcontent-versus-innerhtml",
 "js-x-ts-any-unknown"
 ],
+"js-x-rounding": [
+"js-x-rounding-that-builds-up"
+],
+"js-x-rounding-that-builds-up": [
+"js-x-build-step",
+"js-x-build-time-or-runtime-variable",
+"js-x-reproducible-build",
+"js-x-rounding"
+],
 "js-x-running-total": [
 "js-x-running-typescript-in-node"
 ],
@@ -8652,6 +8744,7 @@
 "js-x-ternary-operator"
 ],
 "js-x-script-tag": [
+"js-x-click-made-by-a-script",
 "js-x-install-scripts-blocked-by-default",
 "js-x-npm-scripts-vite",
 "web-x-script-async-defer"
@@ -8720,6 +8813,7 @@
 "js-x-sort-changes-the-original"
 ],
 "js-x-sort-changes-the-original": [
+"js-x-identifier-that-changes",
 "js-x-sort"
 ],
 "js-x-source-map": [
@@ -8840,6 +8934,7 @@
 "js-x-ts-any-unknown"
 ],
 "js-x-this-et-contexte": [
+"js-x-constructor-that-calls-too-early",
 "js-x-function-call",
 "web-x-fonction-flechee"
 ],
@@ -8943,6 +9038,7 @@
 "js-x-unhandled-promise-rejection": [
 "js-x-fs-promises",
 "js-x-promise-allsettled-and-race",
+"js-x-promise-nobody-holds",
 "js-x-promise-then-catch-all"
 ],
 "js-x-updating-from-itself": [
@@ -28698,6 +28794,7 @@
 ],
 "web-cache": [
 "js-x-cache-control-and-fingerprinted-files",
+"js-x-cache-that-never-forgets",
 "js-x-dockerfile-layers-and-cache",
 "js-x-no-cache-versus-no-store"
 ],
@@ -29021,6 +29118,7 @@
 ],
 "web-x-script-async-defer": [
 "js-x-async-await-gestion-erreur",
+"js-x-click-made-by-a-script",
 "js-x-install-scripts-blocked-by-default",
 "js-x-npm-scripts-vite",
 "js-x-script-tag",

@@ -1,0 +1,1384 @@
+{
+ "unit": {
+  "id": "js-deep-1",
+  "subjectId": "js",
+  "topic": "js-pro",
+  "world": "js-w4",
+  "title": "Understanding JavaScript deeply",
+  "description": "Expert level: the order of execution, waiting without mixing, memory, numbers, dates, prototypes, generators and workers"
+ },
+ "cards": [
+  {
+   "slug": "queue-emptied-in-full",
+   "level": "avance",
+   "term": "Queue emptied in full",
+   "definition": "The browser takes one task, then runs every promise callback waiting, including those added meanwhile, before the next task or the next display. A chain that feeds itself without end therefore freezes the page like an endless loop. To let clicks through, start a new task.",
+   "example": "A then that starts itself again: no click, no display, and no error.",
+   "alts": [
+    "Running all the waiting promise callbacks before anything else gets its turn."
+   ]
+  },
+  {
+   "slug": "pause-even-when-ready",
+   "level": "avance",
+   "term": "Pause even when ready",
+   "definition": "await sets the rest of the function aside, even if the value is already there, and the caller goes on. What comes before the first await runs at once, what comes after runs later. Adding or removing an await thus changes an order on which other code may silently rely.",
+   "example": "await 5: the next line still waits for the current code to end.",
+   "alts": [
+    "Setting the rest of a function aside although its value needs no waiting."
+   ]
+  },
+  {
+   "slug": "world-changed-meanwhile",
+   "level": "avance",
+   "term": "World changed meanwhile",
+   "definition": "Between two lines without await, no other code touches your variables. Across an await, it can. What you read before is then an old copy: read again afterwards, or calculate in one go. A single thread does not prevent two operations from mixing.",
+   "example": "total += await price(): two calls together, one amount lost.",
+   "alts": [
+    "Distrusting a value read earlier, because other code ran during the wait."
+   ]
+  },
+  {
+   "slug": "delay-as-a-minimum",
+   "level": "avance",
+   "term": "Delay as a minimum",
+   "definition": "The number given to setTimeout means \"not before\", not \"exactly at\". The current code, the tasks in front and hidden tabs add to it. After several nested calls, browsers impose at least 4 ms. To know how much time has passed, subtract two times instead of counting ticks.",
+   "example": "A clock that adds 1 per tick runs slow in a hidden tab.",
+   "alts": [
+    "Treating a timer as the earliest moment and not as an appointment."
+   ]
+  },
+  {
+   "slug": "click-made-by-a-script",
+   "level": "avance",
+   "term": "Click made by a script",
+   "definition": "element.click() runs the listeners at once, inside your code: promises wait until it has ended. With the finger of a visitor, the stack is empty after each listener, and promises pass between two of them. A test can therefore see an order that no visitor will see.",
+   "example": "b.click(): 1, 2, promise. By hand: 1, promise, 2.",
+   "alts": [
+    "Triggering listeners from code, in an order that differs from the real one."
+   ]
+  },
+  {
+   "slug": "promise-nobody-holds",
+   "level": "avance",
+   "term": "Promise nobody holds",
+   "definition": "A promise neither awaited nor returned goes off alone. The caller thinks the work is done, the try around it does not see its error, and a test passes before the end. Return it, await it, or give it its own catch. forEach ignores all those created in its function.",
+   "example": "list.forEach(async ...), then \"All saved\": nothing is saved yet.",
+   "alts": [
+    "Losing the end and the errors of work that was started without being awaited."
+   ]
+  },
+  {
+   "slug": "read-above-write-here",
+   "level": "avance",
+   "term": "Read above, write here",
+   "definition": "Reading a property climbs through the prototypes until it is found. Assigning normally creates it on the object itself, and hides the one above. But push on an inherited array changes the array of everybody. This is how a setting leaks from one object to its neighbours.",
+   "example": "a.tags.push(\"x\") touches the parent, a.tags = [\"x\"] does not.",
+   "alts": [
+    "Knowing that lookups go up to the parent while assignments stay on the object."
+   ]
+  },
+  {
+   "slug": "one-each-or-one-for-all",
+   "level": "avance",
+   "term": "One each or one for all",
+   "definition": "A method written in a class exists once, on the prototype. A field is created again for each object, even when it holds an arrow function. The arrow keeps its this, but takes memory per object, and hides a method of the same name written in a child class.",
+   "example": "10,000 rows with 5 arrow fields: 50,000 functions.",
+   "alts": [
+    "Choosing between a shared method and a function copied into every object."
+   ]
+  },
+  {
+   "slug": "constructor-that-calls-too-early",
+   "level": "avance",
+   "term": "Constructor that calls too early",
+   "definition": "The parent constructor runs before the fields of the child exist. If it calls a method that the child has redefined, this method finds undefined, and what it writes can then be overwritten by the fields. A constructor stores values; the work starts in a separate call.",
+   "example": "init() fills in value, then the field value = \"\" erases it.",
+   "alts": [
+    "Using a child method before the object has finished being built."
+   ]
+  },
+  {
+   "slug": "type-that-crosses-a-frame",
+   "level": "avance",
+   "term": "Type that crosses a frame",
+   "definition": "instanceof looks for a prototype, it does not judge the nature of a value. An array from an iframe has other prototypes, so instanceof Array says no. Two copies of a library give the same surprise. Array.isArray recognizes arrays from everywhere; for your own data, check the shape.",
+   "example": "[] from an iframe: instanceof Array is false.",
+   "alts": [
+    "Recognizing a value that was built by another window or another copy."
+   ]
+  },
+  {
+   "slug": "reachable-therefore-kept",
+   "level": "avance",
+   "term": "Reachable, therefore kept",
+   "definition": "An object is not freed because you have finished with it, but once no path leads to it any more: global variables, running code, active timers, listeners. Two objects that point to each other can leave together. To free something, find the path that remains and cut it.",
+   "example": "history = [big], then big = null: the array still holds it.",
+   "alts": [
+    "Understanding that memory depends on the remaining paths and not on usefulness."
+   ]
+  },
+  {
+   "slug": "listener-that-holds-on",
+   "level": "avance",
+   "term": "Listener that holds on",
+   "definition": "A listener keeps alive what its function uses. On window, which lasts as long as the page, it holds back a closed panel and its data. Remove it on closing, with the same function, or give the same AbortController signal to all the listeners of the panel and abort once.",
+   "example": "addEventListener(\"resize\", f, { signal }), then abort().",
+   "alts": [
+    "Detaching what was attached to the page when a part of the screen closes."
+   ]
+  },
+  {
+   "slug": "cache-that-never-forgets",
+   "level": "avance",
+   "term": "Cache that never forgets",
+   "definition": "A Map keeps each entry until someone removes it. Used as a cache without a limit, it grows as long as the page lives. Give it a maximum size or an age. If the key is an object that belongs to others, a WeakMap lets the entry leave with it, but cannot be listed or counted.",
+   "example": "20,000 searches kept in a tab that stays open all day.",
+   "alts": [
+    "Setting a limit on the results kept to avoid calculating them again."
+   ]
+  },
+  {
+   "slug": "leak-or-normal-use",
+   "level": "avance",
+   "term": "Leak or normal use",
+   "definition": "Memory that rises proves nothing: cleaning takes place when the browser decides. Repeat the same action, force the cleaning in DevTools, and look at the floor. If it rises each time, compare two heap snapshots and read what retains the additional objects.",
+   "example": "10 openings, cleaning, +20 MB; 10 more, cleaning, +20 MB again.",
+   "alts": [
+    "Comparing the memory left after cleaning before accusing the code."
+   ]
+  },
+  {
+   "slug": "identifier-that-changes",
+   "level": "avance",
+   "term": "Identifier that changes",
+   "definition": "Beyond 9,007,199,254,740,991, a number no longer represents each integer. An id of 19 digits written as a number in JSON is rounded on reading, without any error. The server must send it as text. What is compared but never calculated has no reason to be a number.",
+   "example": "The order ending in 993 is read as 992, which may exist.",
+   "alts": [
+    "Keeping long references as text so that they survive being read."
+   ]
+  },
+  {
+   "slug": "rounding-that-builds-up",
+   "level": "avance",
+   "term": "Rounding that builds up",
+   "definition": "A decimal calculation can round at each step, and the gaps add up. Count money in whole cents, decide when to round, and who receives the last cent. For measurements, compare with a margin suited to their size and not with ===. toFixed changes the display, not the calculation.",
+   "example": "100 euros shared between 3: 33.33 each, and one cent to assign.",
+   "alts": [
+    "Controlling where small calculation gaps appear and who bears them."
+   ]
+  },
+  {
+   "slug": "day-read-as-an-instant",
+   "level": "avance",
+   "term": "Day read as an instant",
+   "definition": "new Date(\"2027-03-14\") means midnight in UTC. With a time but no zone, the text means local time. In New York, the first one displays 13 March. A birthday or an arrival is a day, not an instant: keep the text, or a Temporal.PlainDate in recent browsers.",
+   "example": "Arrival typed on the 14th, displayed on the 13th in New York.",
+   "alts": [
+    "Avoiding a time zone for something that is only a square on the calendar."
+   ]
+  },
+  {
+   "slug": "day-that-lasts-23-hours",
+   "level": "avance",
+   "term": "Day that lasts 23 hours",
+   "definition": "When the clocks change, a local day lasts 23 or 25 hours. Adding 24 hours is thus not adding a day. As for 31 January plus one month, nothing says what it means: Date overflows into March. Choose the rule with the business, then calculate in days or months.",
+   "example": "Alarm at 9:00, plus 24 hours: 10:00 after the change in spring.",
+   "alts": [
+    "Counting on the calendar rather than in fixed numbers of hours."
+   ]
+  },
+  {
+   "slug": "values-on-demand",
+   "level": "avance",
+   "term": "Values on demand",
+   "definition": "A generator calculates each value when it is asked for. It avoids a large array and allows an endless series, but a single pass uses it up: a second loop finds nothing. Leaving a loop early closes it and runs its finally. To read it twice, create it again.",
+   "example": "[...g].length is 2, then [...g].length is 0.",
+   "alts": [
+    "Producing a series step by step, for one reader and one pass."
+   ]
+  },
+  {
+   "slug": "work-sent-elsewhere",
+   "level": "avance",
+   "term": "Work sent elsewhere",
+   "definition": "A worker calculates without blocking the page, but does not see its variables. Messages are copied: functions are refused, class methods are lost. An ArrayBuffer can be transferred without a copy, and the sender then loses it. A short task can cost more to send than to do.",
+   "example": "3 seconds of calculation: worth it. 1 ms on 40 MB: probably not.",
+   "alts": [
+    "Moving a long calculation off the page while weighing the cost of messages."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "In which order are the letters printed?",
+   "choices": [
+    "S, A, B, T",
+    "S, A, T, B",
+    "S, T, A, B",
+    "A, B, S, T"
+   ],
+   "explain": "B is added while the promise queue is being emptied, and still passes before the timer: the queue is emptied to the end, newcomers included.",
+   "code": {
+    "lang": "js",
+    "src": "const p = Promise.resolve()\nsetTimeout(() => console.log(\"T\"))\np.then(() => {\n  console.log(\"A\")\n  p.then(() => console.log(\"B\"))\n})\nconsole.log(\"S\")"
+   },
+   "variants": [
+    {
+     "prompt": "Two timers are ready. In which order does this print?",
+     "choices": [
+      "1, p, 2",
+      "1, 2, p",
+      "p, 1, 2",
+      "2, 1, p"
+     ],
+     "explain": "Each timer is a task of its own. The promises born in the first one pass before the second one begins.",
+     "code": {
+      "lang": "js",
+      "src": "setTimeout(() => {\n  console.log(\"1\")\n  Promise.resolve()\n    .then(() => console.log(\"p\"))\n})\nsetTimeout(() => console.log(\"2\"))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is printed first, and why?",
+   "choices": [
+    "end: the chain blocks the timer",
+    "T: its 10 ms are over well before",
+    "T: timers go in front of promises",
+    "end: a timer waits for 200 ms or more"
+   ],
+   "explain": "For 200 ms, each promise adds another one to the queue, which is never empty. The timer, the clicks and the display wait. Without the end condition, the page would stay frozen.",
+   "code": {
+    "lang": "js",
+    "src": "const end = Date.now() + 200\nsetTimeout(() => console.log(\"T\"), 10)\nfunction again() {\n  if (Date.now() < end)\n    Promise.resolve().then(again)\n  else console.log(\"end\")\n}\nagain()"
+   },
+   "variants": [
+    {
+     "prompt": "Now each step goes through setTimeout. What is printed first?",
+     "choices": [
+      "T: each step lets others through",
+      "end: the chain still blocks the timer",
+      "end: it was started before the timer",
+      "T and end, at exactly the same moment"
+     ],
+     "explain": "Each step is a separate task: between two of them, the browser can run a timer, handle a click or draw. That is how you share the thread.",
+     "code": {
+      "lang": "js",
+      "src": "const end = Date.now() + 200\nsetTimeout(() => console.log(\"T\"), 10)\nfunction again() {\n  if (Date.now() < end)\n    setTimeout(again)\n  else console.log(\"end\")\n}\nagain()"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The value is already there. In which order does this print?",
+   "choices": [
+    "A, C, B",
+    "A, B, C",
+    "C, A, B",
+    "A, C"
+   ],
+   "explain": "Up to the first await, an async function runs like any other. Then its rest goes into the promise queue, even without anything to wait for.",
+   "code": {
+    "lang": "js",
+    "src": "async function show() {\n  console.log(\"A\")\n  await null\n  console.log(\"B\")\n}\nshow()\nconsole.log(\"C\")"
+   },
+   "variants": [
+    {
+     "prompt": "A cache avoids the wait. In which order does this print now?",
+     "choices": [
+      "A, B, C",
+      "A, C, B",
+      "C, A, B",
+      "B, A, C"
+     ],
+     "explain": "await is not reached, so nothing is postponed. Depending on the cache, the same function thus gives two orders: a defect that appears \"one time in two\".",
+     "code": {
+      "lang": "js",
+      "src": "const cache = \"ready\"\nasync function show() {\n  console.log(\"A\")\n  if (!cache) await null\n  console.log(\"B\")\n}\nshow()\nconsole.log(\"C\")"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two amounts are added at the same time. What does this print?",
+   "choices": [
+    "5",
+    "15",
+    "10",
+    "0"
+   ],
+   "explain": "total is read before the await. Both calls have read 0, then write 0 + 10 and 0 + 5. The last one wins, and 10 is lost.",
+   "code": {
+    "lang": "js",
+    "src": "let total = 0\nconst price = async n => n\nasync function add(n) {\n  total += await price(n)\n}\nPromise.all([add(10), add(5)])\n  .then(() => console.log(total))"
+   },
+   "variants": [
+    {
+     "prompt": "The line has been cut in two. What does this print?",
+     "choices": [
+      "15",
+      "5",
+      "10",
+      "0"
+     ],
+     "explain": "Reading and writing total now take place after the wait, in one go. Nothing can slip in between. The two versions look alike, and only one is correct.",
+     "code": {
+      "lang": "js",
+      "src": "let total = 0\nconst price = async n => n\nasync function add(n) {\n  const p = await price(n)\n  total += p\n}\nPromise.all([add(10), add(5)])\n  .then(() => console.log(total))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How long after the start is T printed, approximately?",
+   "choices": [
+    "200 ms: once the loop is over",
+    "50 ms: in the middle of the loop",
+    "250 ms: the loop, then the delay",
+    "Never: the loop cancels the timer"
+   ],
+   "explain": "The delay runs during the loop, but the callback needs the thread to be free. It starts as soon as the loop gives it back, late but without a second wait.",
+   "code": {
+    "lang": "js",
+    "src": "setTimeout(() => console.log(\"T\"), 50)\nconst end = Date.now() + 200\nwhile (Date.now() < end) {}"
+   },
+   "variants": [
+    {
+     "prompt": "A stopwatch adds 1 at each setInterval of 1,000 ms. After an hour in a hidden tab, it is late. What do you change?",
+     "choices": [
+      "Display now minus the starting time",
+      "Ask for a tick every 100 ms instead",
+      "Add the missing seconds each minute",
+      "Replace setInterval with setTimeout"
+     ],
+     "explain": "Browsers slow down timers in hidden tabs, and a tick can always be late. The difference between two times remains right, whatever the number of ticks."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The script clicks on the button itself. In which order does this print?",
+   "choices": [
+    "1, 2, p",
+    "1, p, 2",
+    "p, 1, 2",
+    "2, 1, p"
+   ],
+   "explain": "The script is still running during b.click(). The promise must wait until it ends, so both listeners pass first.",
+   "code": {
+    "lang": "html",
+    "src": "<button id=\"b\">Go</button>\n<script>\n  b.addEventListener(\"click\", () => {\n    Promise.resolve()\n      .then(() => console.log(\"p\"))\n    console.log(\"1\")\n  })\n  b.addEventListener(\"click\", () =>\n    console.log(\"2\"))\n  b.click()\n</script>"
+   },
+   "variants": [
+    {
+     "prompt": "This time, a visitor clicks with the mouse. In which order does this print?",
+     "choices": [
+      "1, p, 2",
+      "1, 2, p",
+      "p, 1, 2",
+      "2, 1, p"
+     ],
+     "explain": "After the first listener, no code is running any more: the promise queue is emptied before the second one. A test with b.click() would not have shown this order.",
+     "code": {
+      "lang": "html",
+      "src": "<button id=\"b\">Go</button>\n<script>\n  b.addEventListener(\"click\", () => {\n    Promise.resolve()\n      .then(() => console.log(\"p\"))\n    console.log(\"1\")\n  })\n  b.addEventListener(\"click\", () =>\n    console.log(\"2\"))\n  // waiting for a real click\n</script>"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In which order does this print?",
+   "choices": [
+    "done, saved 1, saved 2",
+    "saved 1, saved 2, done",
+    "saved 1, done, saved 2",
+    "done"
+   ],
+   "explain": "forEach starts the two functions and waits for neither. \"done\" announces work that has not taken place, and that may still fail.",
+   "code": {
+    "lang": "js",
+    "src": "const save = async x => {\n  await null\n  console.log(\"saved\", x)\n}\nconst list = [1, 2]\nlist.forEach(x => save(x))\nconsole.log(\"done\")"
+   },
+   "variants": [
+    {
+     "prompt": "The loading fails. What does this print?",
+     "choices": [
+      "no network",
+      "old data",
+      "undefined",
+      "nothing at all"
+     ],
+     "explain": "return load() hands over the promise and leaves the try before it fails. With return await load(), the catch would have seen the error and given the old data.",
+     "code": {
+      "lang": "js",
+      "src": "async function load() {\n  throw new Error(\"no network\")\n}\nasync function start() {\n  try { return load() }\n  catch { return \"old data\" }\n}\nstart().then(\n  v => console.log(v),\n  e => console.log(e.message))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "a and b share the same parent. What does this print?",
+   "choices": [
+    "1 1",
+    "5 1",
+    "1 0",
+    "5 0"
+   ],
+   "explain": "a.size = 5 creates a property on a, and b does not see it. a.tags.push reads the array of the parent and changes it: b sees the new label.",
+   "code": {
+    "lang": "js",
+    "src": "const base = { tags: [], size: 1 }\nconst a = Object.create(base)\nconst b = Object.create(base)\na.size = 5\na.tags.push(\"new\")\nconsole.log(b.size, b.tags.length)"
+   },
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "2, 1",
+      "2, 0",
+      "2, 2",
+      "2, then an error"
+     ],
+     "explain": "The assignment had hidden the array of the parent without touching it. Once the property of a is removed, reading climbs again and finds the original.",
+     "code": {
+      "lang": "js",
+      "src": "const base = { tags: [\"x\"] }\nconst a = Object.create(base)\na.tags = [\"new\", \"big\"]\nconsole.log(a.tags.length)\ndelete a.tags\nconsole.log(a.tags.length)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The child redefines run. What does this print?",
+   "choices": [
+    "parent",
+    "child",
+    "parent, then child",
+    "An error: run exists twice"
+   ],
+   "explain": "The field is placed on the object itself, the method of the child on its prototype. Reading begins with the object: the arrow of the parent hides the method.",
+   "code": {
+    "lang": "js",
+    "src": "class Task {\n  run = () => \"parent\"\n}\nclass Big extends Task {\n  run() { return \"child\" }\n}\nconsole.log(new Big().run())"
+   },
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "true false",
+      "false true",
+      "true true",
+      "false false"
+     ],
+     "explain": "The method a exists once for all rows. The field b is created for each of them. With a few objects it does not matter; with tens of thousands, it can be measured.",
+     "code": {
+      "lang": "js",
+      "src": "class Row {\n  a() {}\n  b = () => {}\n}\nconst x = new Row()\nconst y = new Row()\nconsole.log(x.a === y.a, x.b === y.b)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this print?",
+   "choices": [
+    "empty",
+    "a@b.com",
+    "undefined",
+    "An error in init"
+   ],
+   "explain": "The parent calls init, which writes the address. Then the fields of the child are created, and value = \"\" erases it. No error, just a lost value.",
+   "code": {
+    "lang": "js",
+    "src": "class Field {\n  constructor() { this.init() }\n  init() {}\n}\nclass Email extends Field {\n  value = \"\"\n  init() { this.value = \"a@b.com\" }\n}\nconst e = new Email()\nconsole.log(e.value || \"empty\")"
+   },
+   "variants": [
+    {
+     "prompt": "The field no longer has a starting value. What does this print?",
+     "choices": [
+      "undefined",
+      "a@b.com",
+      "null",
+      "An error in init"
+     ],
+     "explain": "A field that is only declared is created all the same, with undefined, and after the parent constructor. In standard JavaScript, it is not a simple comment about a type.",
+     "code": {
+      "lang": "js",
+      "src": "class Field {\n  constructor() { this.init() }\n  init() {}\n}\nclass Email extends Field {\n  value\n  init() { this.value = \"a@b.com\" }\n}\nconst e = new Email()\nconsole.log(e.value)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The array comes from an iframe. What does this print?",
+   "choices": [
+    "false true",
+    "true true",
+    "true false",
+    "false false"
+   ],
+   "explain": "Each window has its own Array. instanceof compares with the one of this page, and does not find it. Array.isArray does not depend on the window.",
+   "code": {
+    "lang": "html",
+    "src": "<iframe id=\"f\"></iframe>\n<script>\n  const list =\n    new f.contentWindow.Array(1, 2)\n  console.log(\n    list instanceof Array,\n    Array.isArray(list))\n</script>"
+   },
+   "variants": [
+    {
+     "prompt": "An ordinary object is given the prototype of arrays. What does this print?",
+     "choices": [
+      "true false",
+      "true true",
+      "false true",
+      "false false"
+     ],
+     "explain": "instanceof only looks at the prototypes, and lets itself be fooled in both directions. It does not answer the question \"is this really an array?\".",
+     "code": {
+      "lang": "js",
+      "src": "const o = Object.create(\n  Array.prototype)\nconsole.log(\n  o instanceof Array,\n  Array.isArray(o))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Can the browser free these two objects?",
+   "choices": [
+    "Yes: no path leads to them any more",
+    "No: each one still holds the other",
+    "No: a loop blocks the cleaning",
+    "Yes, but only when the tab closes"
+   ],
+   "explain": "What counts is the path from the page, not the links between them. Some old engines counted the links and got this case wrong; current ones do not.",
+   "code": {
+    "lang": "js",
+    "src": "let a = { name: \"A\" }\nlet b = { name: \"B\" }\na.friend = b\nb.friend = a\na = null\nb = null"
+   },
+   "variants": [
+    {
+     "prompt": "Can the browser free the large object?",
+     "choices": [
+      "No: the array still leads to it",
+      "Yes: big no longer points to it",
+      "Yes: null erases the object itself",
+      "No: a const array is never freed"
+     ],
+     "explain": "null only cuts one path. As long as history can be reached, so can its content. Look for all the paths, not just the obvious one.",
+     "code": {
+      "lang": "js",
+      "src": "let big = { data: \"50 MB of rows\" }\nconst history = [big]\nbig = null"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A panel is opened and closed 100 times. How many times does draw run at the next resize?",
+   "choices": [
+    "100: one per opening",
+    "1: the same line adds it once",
+    "0: the panels are closed",
+    "2: opening, then closing"
+   ],
+   "explain": "Each opening creates a new function, so a new listener. Removing the panel from the page does not touch window. The data of the 100 panels are held back too.",
+   "code": {
+    "lang": "js",
+    "src": "function open(data) {\n  const f = () => draw(data)\n  window.addEventListener(\"resize\", f)\n}\nfunction close() {\n  panel.remove()\n}"
+   },
+   "variants": [
+    {
+     "prompt": "Is the listener removed?",
+     "choices": [
+      "No: it is another function",
+      "Yes: the text is identical",
+      "Yes: resize accepts only one",
+      "No: window refuses removal"
+     ],
+     "explain": "Two functions written the same way are two different objects. Keep the function in a variable, or pass a signal and call abort() when closing.",
+     "code": {
+      "lang": "js",
+      "src": "window.addEventListener(\"resize\",\n  () => draw(data))\nwindow.removeEventListener(\"resize\",\n  () => draw(data))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A Map keeps the result of each search, by its text. The tab stays open all day, and its memory rises. What do you do?",
+   "choices": [
+    "Limit the size, remove the oldest",
+    "Replace this Map with a WeakMap",
+    "Replace this Map with an object",
+    "Declare the Map with const, not let"
+   ],
+   "explain": "A WeakMap refuses text as a key, and an object would grow just as much. A cache needs a rule for forgetting: a number of entries, an age, or both.",
+   "variants": [
+    {
+     "prompt": "A colleague tries a WeakMap for the same cache. What happens?",
+     "choices": [
+      "An error: text cannot be a key",
+      "true: the search has been kept",
+      "false: the entry has already left",
+      "undefined: a WeakMap hides its keys"
+     ],
+     "explain": "A WeakMap follows the life of its key, and a text does not have one: the same text can be written again at any time. It suits keys that are objects, such as elements of the page.",
+     "code": {
+      "lang": "js",
+      "src": "const cache = new WeakMap()\ncache.set(\"red shoes\", [12, 40])\nconsole.log(cache.has(\"red shoes\"))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A page goes from 80 to 140 MB in five minutes of use. What do you conclude?",
+   "choices": [
+    "Nothing yet: cleaning may come later",
+    "A leak: the memory has nearly doubled",
+    "A leak: a page must remain stable",
+    "Nothing: 140 MB is always acceptable"
+   ],
+   "explain": "The browser cleans when it judges it useful. Force the cleaning, repeat the same action, and look at whether the floor rises.",
+   "variants": [
+    {
+     "prompt": "You open and close the same panel 10 times, then force the cleaning: +20 MB. Again 10 times: +20 MB. What do you conclude?",
+     "choices": [
+      "Each opening leaves something behind",
+      "The browser has forgotten to clean",
+      "The panel needs 20 MB to be displayed",
+      "The first opening fills a cache"
+     ],
+     "explain": "A cache filled once would rise only the first time. Here the floor follows the number of openings. Compare two heap snapshots to see what is retained, and by whom."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this print?",
+   "choices": [
+    "9007199254740992",
+    "9007199254740993",
+    "9007199254740990",
+    "An error: id too large"
+   ],
+   "explain": "This integer has no exact number, so the nearest possible one is taken, silently. The only sure repair is a text in the JSON: \"id\": \"9007199254740993\".",
+   "code": {
+    "lang": "js",
+    "src": "const t = '{\"id\": 9007199254740993}'\nconsole.log(JSON.parse(t).id)"
+   },
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "true false",
+      "false false",
+      "true true",
+      "false true"
+     ],
+     "explain": "At this size, numbers advance two by two: n + 1 does not exist and falls back on n. A counter or an id can then be equal to its neighbour.",
+     "code": {
+      "lang": "js",
+      "src": "const n = 9007199254740992\nconsole.log(n + 1 === n, n + 2 === n)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Three amounts are added. What does this print?",
+   "choices": [
+    "false, 0.60",
+    "true, 0.60",
+    "false, 0.61",
+    "true, 0.6"
+   ],
+   "explain": "The sum is 0.6000000000000001. toFixed hides the gap on the screen, but the test still fails. In cents, 10 + 20 + 30 is exactly 60.",
+   "code": {
+    "lang": "js",
+    "src": "const list = [0.1, 0.2, 0.3]\nlet sum = 0\nfor (const x of list) sum += x\nconsole.log(sum === 0.6)\nconsole.log(sum.toFixed(2))"
+   },
+   "variants": [
+    {
+     "prompt": "100 euros are shared between three people, in cents. What does this print?",
+     "choices": [
+      "1",
+      "0",
+      "-1",
+      "0.01"
+     ],
+     "explain": "3,333 cents each, and one is left over. Whole numbers do not make the question disappear, they make it visible: who receives the last cent?",
+     "code": {
+      "lang": "js",
+      "src": "const cents = 10000\nconst part = Math.round(cents / 3)\nconsole.log(cents - part * 3)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this print?",
+   "choices": [
+    "1.00",
+    "1.01",
+    "1.005",
+    "1.0"
+   ],
+   "explain": "The number stored is slightly below 1.005, so rounding goes down. The rule is respected, but on another number than the one you read.",
+   "code": {
+    "lang": "js",
+    "src": "const price = 1.005\nconsole.log(price.toFixed(2))"
+   },
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3, -2",
+      "3, -3",
+      "2, -2",
+      "2, -3"
+     ],
+     "explain": "Math.round sends the exact halves upwards, thus towards zero for negative numbers. A sale and its refund can then differ. Accounting may require another rule: write it down.",
+     "code": {
+      "lang": "js",
+      "src": "console.log(Math.round(2.5))\nconsole.log(Math.round(-2.5))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The computer is in New York. What does this print?",
+   "choices": [
+    "13",
+    "14",
+    "15",
+    "NaN"
+   ],
+   "explain": "A date alone is read as midnight in UTC. At that moment, it is still the evening of the 13th in New York. The same code prints 14 in Paris, so the author sees nothing.",
+   "code": {
+    "lang": "js",
+    "src": "const d = new Date(\"2027-03-14\")\nconsole.log(d.getDate())"
+   },
+   "variants": [
+    {
+     "prompt": "Same computer in New York, but with a time. What does this print?",
+     "choices": [
+      "14",
+      "13",
+      "15",
+      "NaN"
+     ],
+     "explain": "With a time and without a zone, the text is read in local time. Two texts that look alike thus follow two different rules. Add Z or an offset when you mean an instant.",
+     "code": {
+      "lang": "js",
+      "src": "const t = \"2027-03-14T00:00\"\nconst d = new Date(t)\nconsole.log(d.getDate())"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In New York, clocks go forward on 14 March 2027. How many hours does this print?",
+   "choices": [
+    "23",
+    "24",
+    "25",
+    "1"
+   ],
+   "explain": "From noon to noon, one hour has disappeared during the night. Dividing a duration by 24 hours to count days gives 0.96 here: count on the calendar.",
+   "code": {
+    "lang": "js",
+    "src": "const a = new Date(2027, 2, 13, 12)\nconst b = new Date(2027, 2, 14, 12)\nconsole.log((b - a) / 3600000)"
+   },
+   "variants": [
+    {
+     "prompt": "One month after 31 January 2027: what does this print, month then day?",
+     "choices": [
+      "3, 3",
+      "2, 28",
+      "2, 31",
+      "3, 1"
+     ],
+     "explain": "31 February does not exist: Date counts on from the 28th and reaches 3 March. For a subscription, the last day of February is often expected: it is up to you to write this rule.",
+     "code": {
+      "lang": "js",
+      "src": "const d = new Date(2027, 0, 31)\nd.setMonth(1)\nconsole.log(d.getMonth() + 1)\nconsole.log(d.getDate())"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this print?",
+   "choices": [
+    "2, 0",
+    "2, 2",
+    "2, 1",
+    "1, 1"
+   ],
+   "explain": "The first pass has used everything up. The second finds nothing, without an error. A function that receives an iterator and goes through it twice has this defect.",
+   "code": {
+    "lang": "js",
+    "src": "function* ids() {\n  yield 1\n  yield 2\n}\nconst g = ids()\nconsole.log([...g].length)\nconsole.log([...g].length)"
+   },
+   "variants": [
+    {
+     "prompt": "The loop stops at the first row. What does this print?",
+     "choices": [
+      "1, closed",
+      "1",
+      "1, 2, closed",
+      "closed, 1"
+     ],
+     "explain": "By leaving the loop, break closes the generator, which runs its finally. A file or a connection can thus be given back, even when we do not read everything.",
+     "code": {
+      "lang": "js",
+      "src": "function* rows() {\n  try { yield 1; yield 2 }\n  finally { console.log(\"closed\") }\n}\nfor (const r of rows()) {\n  console.log(r)\n  break\n}"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A message to a worker follows the same copying rules. What does this print?",
+   "choices": [
+    "5 undefined",
+    "5 function",
+    "undefined undefined",
+    "An error: class refused"
+   ],
+   "explain": "The data are copied, not the prototype. On the other side there is a plain object, without show. Send simple data, then rebuild the object if it is needed.",
+   "code": {
+    "lang": "js",
+    "src": "class Price {\n  constructor(v) { this.v = v }\n  show() { return this.v + \" EUR\" }\n}\nconst p =\n  structuredClone(new Price(5))\nconsole.log(p.v, typeof p.show)"
+   },
+   "variants": [
+    {
+     "prompt": "The buffer is transferred, as it can be to a worker. What does this print?",
+     "choices": [
+      "0, 8",
+      "8, 8",
+      "8, 0",
+      "4, 4"
+     ],
+     "explain": "The memory changes owner instead of being copied: it is quick, even for a large one. The former owner has nothing left, and must not read it any more.",
+     "code": {
+      "lang": "js",
+      "src": "const a = new ArrayBuffer(8)\nconst b = structuredClone(a,\n  { transfer: [a] })\nconsole.log(a.byteLength)\nconsole.log(b.byteLength)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The last seat",
+   "scenario": "A ticket office, on a single Node server. One seat is left. Ana and Tom click almost at the same time, and both payments succeed.",
+   "steps": [
+    {
+     "prompt": "What is the result?",
+     "choices": [
+      "Both have paid, and stock is -1",
+      "Ana has paid, and Tom is refused",
+      "Both have paid, and stock is 0",
+      "Nobody has paid, and stock is 1"
+     ],
+     "feedback": "Tom passes the test while Ana is paying: stock is still 1. Then each one removes a seat."
+    },
+    {
+     "prompt": "A colleague says: \"One thread, so no conflict is possible.\" What do you answer?",
+     "choices": [
+      "await lets the other purchase through",
+      "Node has in fact one thread per visitor",
+      "The conflict comes from the bank alone",
+      "It is true: the figure is a display error"
+     ],
+     "feedback": "One thread guarantees that no other JavaScript cuts in between two lines without await. The test and the subtraction are separated by one."
+    },
+    {
+     "prompt": "What is the best correction on this server?",
+     "choices": [
+      "Take the seat before the await",
+      "Test the stock again after the await",
+      "Add a pause before the first test",
+      "Write stock-- instead of stock - 1"
+     ],
+     "feedback": "Testing and reserving in one go closes the gap. Testing again afterwards would leave a person who has paid without a seat. If the payment fails, the seat must be given back."
+    }
+   ],
+   "explain": "Look for each await between a check and the action that depends on it.",
+   "code": {
+    "lang": "js",
+    "src": "let stock = 1\nasync function buy(who) {\n  if (stock > 0) {\n    await pay(who)\n    stock = stock - 1\n  }\n}\nbuy(\"Ana\")\nbuy(\"Tom\")"
+   },
+   "variants": [
+    {
+     "scenario": "The office now takes the seat before the payment. Ana's card is refused: pay throws an error.",
+     "steps": [
+      {
+       "prompt": "What does Tom receive, one minute later?",
+       "choices": [
+        "\"full\", for a seat that nobody has",
+        "\"sold\", since the seat is free again",
+        "\"full\", because Ana has the seat",
+        "An error, the same one as Ana"
+       ],
+       "feedback": "The seat was taken, then the error left the function before anything gave it back. A success story was planned, not a failure."
+      },
+      {
+       "prompt": "Where do you give the seat back?",
+       "choices": [
+        "In a catch, then throw the error again",
+        "In a finally, so in every single case",
+        "Before the await, just to be safe",
+        "In a timer, one hour after the error"
+       ],
+       "feedback": "A finally would also give it back after a successful payment. Throwing the error again lets the page announce the refusal. An answer that never came needs separate treatment."
+      },
+      {
+       "prompt": "Tomorrow there will be 3 servers, each with this code. Is that enough?",
+       "choices": [
+        "No: the database must reserve the seat",
+        "Yes: each server has a single thread",
+        "Yes, if all three start together",
+        "No: the three need the same clock"
+       ],
+       "feedback": "Three variables named stock make three different truths. An update such as \"remove 1 if stock is above 0\", done by the database, decides for everyone."
+      }
+     ],
+     "explain": "Reserve in one go, give back on failure, and in the place that everybody shares.",
+     "code": {
+      "lang": "js",
+      "src": "let stock = 1\nasync function buy(who) {\n  if (stock === 0) return \"full\"\n  stock = stock - 1\n  await pay(who)\n  return \"sold\"\n}"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The memory that rises",
+   "scenario": "A customer dashboard slows down during the day. You open and close the same panel, forcing the cleaning before each reading:",
+   "steps": [
+    {
+     "prompt": "How much does each opening leave behind?",
+     "choices": [
+      "2.5 MB",
+      "25 MB",
+      "4.5 MB",
+      "0.4 MB"
+     ],
+     "feedback": "(135 - 60) / 30. The rise is regular, and it survives the cleaning: this looks very much like a leak."
+    },
+    {
+     "prompt": "What is the next thing to look at?",
+     "choices": [
+      "What retains the extra objects",
+      "The total size of the scripts",
+      "The time that a cleaning takes",
+      "The number of rows in the database"
+     ],
+     "feedback": "Two heap snapshots, before and after ten openings, show the extra objects. For each one, DevTools gives the path which keeps it alive."
+    },
+    {
+     "prompt": "The path goes through a resize listener on window. What do you do?",
+     "choices": [
+      "Remove it when the panel closes",
+      "Reload the page every two hours",
+      "Set the panel to null on closing",
+      "Move the listener into the panel file"
+     ],
+     "feedback": "The panel can be reached from window through its listener. Setting your own variable to null would not cut that path."
+    }
+   ],
+   "explain": "Repeat, clean, compare, then cut the path that remains.",
+   "code": {
+    "lang": "text",
+    "src": "at the start              60 MB\nafter 10 openings         85 MB\nafter 20 openings        110 MB\nafter 30 openings        135 MB"
+   },
+   "variants": [
+    {
+     "scenario": "Another page. A colleague announces a leak, with these figures:",
+     "steps": [
+      {
+       "prompt": "Do these figures show a leak?",
+       "choices": [
+        "No: almost everything was given back",
+        "Yes: 190 MB is three times the start",
+        "Yes: 3 MB have never been returned",
+        "No: a leak would take a whole day"
+       ],
+       "feedback": "What could be freed was freed. A gap of 3 MB, seen once, does not say anything: repeating the measurement would tell."
+      },
+      {
+       "prompt": "Yet the page closes on its own on small phones. Which figure interests you?",
+       "choices": [
+        "The 190 MB, before the cleaning",
+        "The 63 MB, after the cleaning",
+        "The 60 MB, just after loading",
+        "The 3 MB, between start and end"
+       ],
+       "feedback": "A phone with little memory may close a page which takes too much at a given moment, even if it is about to give it back. It remains a hypothesis to test on such a phone."
+      },
+      {
+       "prompt": "How do you lower the peak?",
+       "choices": [
+        "Create less at once, row by row",
+        "Force the cleaning from the script",
+        "Keep everything in a larger cache",
+        "Replace let with const everywhere"
+       ],
+       "feedback": "An ordinary page cannot trigger the cleaning. It can avoid loading 50,000 rows and copying them three times to show 20."
+      }
+     ],
+     "explain": "A leak and a high peak are two problems, with two different repairs.",
+     "code": {
+      "lang": "text",
+      "src": "at the start              60 MB\nafter 1 hour of use      190 MB\nafter a forced cleaning   63 MB"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The day before",
+   "scenario": "A hotel. Customers in New York see their arrival on 13 March, although they typed 14. In Paris, nobody sees anything wrong.",
+   "steps": [
+    {
+     "prompt": "Where does the gap come from?",
+     "choices": [
+      "The text is read as midnight in UTC",
+      "The clocks change on 14 March there",
+      "getDate() counts the days from zero",
+      "The server is in the wrong country"
+     ],
+     "feedback": "At midnight in UTC, it is 19:00 or 20:00 the day before in New York. The change of time is a coincidence here: the gap exists in January too."
+    },
+    {
+     "prompt": "In what form do you keep an arrival?",
+     "choices": [
+      "A day, without a time or a zone",
+      "An instant in UTC, at midnight",
+      "An instant in UTC, at noon",
+      "A number of days since 1970"
+     ],
+     "feedback": "\"The 14th\" is the 14th at the hotel, wherever the customer is. The text 2027-03-14 says it exactly, as does a Temporal.PlainDate."
+    },
+    {
+     "prompt": "A colleague adds 12 hours, \"to be in the middle of the day\". What do you say?",
+     "choices": [
+      "It fails further east: New Zealand",
+      "It is right for all countries",
+      "It fails in Paris, but only in winter",
+      "It works, but not on phones"
+     ],
+     "feedback": "Noon in UTC is already the next day from UTC+12 onwards, so in New Zealand. The repair moves the defect to people who will be less often heard."
+    }
+   ],
+   "explain": "A day on the calendar is not an instant. Treating it as one makes it move.",
+   "code": {
+    "lang": "js",
+    "src": "const typed = \"2027-03-14\"\nconst d = new Date(typed)\nconsole.log(d.getDate())"
+   },
+   "variants": [
+    {
+     "scenario": "A course takes place every Monday at 9:00 in Paris. In winter, \"08:00 in UTC\" was saved. Clocks go forward on 28 March 2027. On Monday 29:",
+     "steps": [
+      {
+       "prompt": "What time does the calendar display?",
+       "choices": [
+        "10:00:00",
+        "09:00:00",
+        "08:00:00",
+        "11:00:00"
+       ],
+       "feedback": "In summer, Paris is two hours ahead of UTC. The instant has not moved, the time on the wall has: a pupil who trusts it arrives one hour late."
+      },
+      {
+       "prompt": "What had to be saved for this course?",
+       "choices": [
+        "Monday, 9:00, Europe/Paris",
+        "08:00 in UTC, and the city",
+        "Monday, 9:00, and \"+01:00\"",
+        "The instant of each course, in UTC"
+       ],
+       "feedback": "The rule is a time on the wall in a place. \"+01:00\" is only valid in winter. The name of the zone allows each instant to be calculated, even if the law changes."
+      },
+      {
+       "prompt": "And for a payment received yesterday at 9:00?",
+       "choices": [
+        "Its instant, in UTC",
+        "Its day, without a time",
+        "Its time, without a zone",
+        "Its weekday, and its zone"
+       ],
+       "feedback": "The past no longer changes: an instant describes it without ambiguity. It can be displayed afterwards in the zone of the reader."
+      }
+     ],
+     "explain": "Past event: an instant. Future appointment: a local time and a place. Birthday: a day.",
+     "code": {
+      "lang": "js",
+      "src": "const t = \"2027-03-29T08:00Z\"\nconst d = new Date(t)\nconsole.log(d.toLocaleTimeString(\n  \"en-GB\",\n  { timeZone: \"Europe/Paris\" }))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Two customers in one",
+   "scenario": "A shop connects a new delivery service. Two different parcels end up in the same customer file.",
+   "steps": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "true: both give the same number",
+      "false: the last digit is different",
+      "false: they are two separate objects",
+      "An error: these ids are too long"
+     ],
+     "feedback": "The first one has no exact number and is rounded to the second. There is no message: the file is simply wrong."
+    },
+    {
+     "prompt": "Where do you correct first?",
+     "choices": [
+      "In the JSON: ids sent as text",
+      "In the page: === replaced with ==",
+      "In the page: Math.round on each id",
+      "In the page: BigInt(id) after reading"
+     ],
+     "feedback": "After JSON.parse, the last digit is already lost: neither BigInt nor a rounding will bring it back. If the service refuses, the original text must be read before the conversion."
+    },
+    {
+     "prompt": "And the parcels already saved?",
+     "choices": [
+      "Compare them again with the service",
+      "Leave them: the error is very small",
+      "Add 1 to all of the saved ids",
+      "Delete all of the ids that are even"
+     ],
+     "feedback": "A rounded id can be that of another real parcel: nothing distinguishes it in your database. Only the source, reread as text, allows them to be sorted out."
+    }
+   ],
+   "explain": "An id is a name written with digits. We do not calculate with names.",
+   "code": {
+    "lang": "js",
+    "src": "const a = '{\"id\": 9007199254740993}'\nconst b = '{\"id\": 9007199254740992}'\nconsole.log(JSON.parse(a).id ===\n  JSON.parse(b).id)"
+   },
+   "variants": [
+    {
+     "scenario": "An invoice displays 1.05, but the check \"amount expected\" refuses it.",
+     "steps": [
+      {
+       "prompt": "What does this code print?",
+       "choices": [
+        "false",
+        "true",
+        "undefined",
+        "NaN"
+       ],
+       "feedback": "total is 1.0499999999999998. The display rounded it, the comparison did not."
+      },
+      {
+       "prompt": "What is the sturdiest repair for money?",
+       "choices": [
+        "Count in cents: 35 * 3",
+        "Compare with toFixed(2) texts",
+        "Write 1.0499999999999998 in the test",
+        "Round only the last line displayed"
+       ],
+       "feedback": "35 * 3 is exactly 105. Comparing rounded texts can suffice for one test, but the gaps continue to build up in the other calculations."
+      },
+      {
+       "prompt": "Three lines at 33 cents, tax of 20%. Rounded per line: 21 cents of tax. On the total: 20. Which is right?",
+       "choices": [
+        "The one set by the rule you must follow",
+        "21, because it is the most cautious one",
+        "20, because it is rounded a single time",
+        "Neither: the tax is 19.8 cents exactly"
+       ],
+       "feedback": "6.6 becomes 7, three times; 19.8 becomes 20. Both calculations are correct. Accounting and the law of the country decide, and the whole program must do the same."
+      }
+     ],
+     "explain": "Whole cents remove the invisible gaps. The visible ones require a decision.",
+     "code": {
+      "lang": "js",
+      "src": "const price = 0.35\nconst total = price * 3\nconsole.log(total === 1.05)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The report that freezes the page",
+   "scenario": "A button launches a calculation of 3 seconds. The author added a message so that people wait.",
+   "steps": [
+    {
+     "prompt": "What does the person see during the 3 seconds?",
+     "choices": [
+      "The old text, and a frozen page",
+      "\"Working\", and a frozen page",
+      "\"Working\", and a page that responds",
+      "The result, but not yet complete"
+     ],
+     "feedback": "The text is changed at once in the page, but the browser draws only after the end of the task. \"Working\" is replaced before having been displayed."
+    },
+    {
+     "prompt": "A colleague puts compute in Promise.resolve().then(). What changes?",
+     "choices": [
+      "Nothing: this also precedes the display",
+      "\"Working\" appears, then the page freezes",
+      "The page responds during the calculation",
+      "The calculation becomes twice as short"
+     ],
+     "feedback": "Promise callbacks are run before the browser gets the chance to draw. A promise organizes the order, it does not create a second thread."
+    },
+    {
+     "prompt": "What allows the page to respond?",
+     "choices": [
+      "A worker, which sends the result",
+      "An async function around compute",
+      "A setTimeout of 0 around compute",
+      "A more visible message, in bold"
+     ],
+     "feedback": "setTimeout would let \"Working\" appear more often than not, then the page would freeze for 3 seconds. The worker calculates elsewhere. Cutting the work into short tasks is another way."
+    }
+   ],
+   "explain": "Asynchronous means \"later\", not \"elsewhere\".",
+   "code": {
+    "lang": "js",
+    "src": "button.onclick = () => {\n  label.textContent = \"Working\"\n  const r = compute(rows)\n  label.textContent = r\n}"
+   },
+   "variants": [
+    {
+     "scenario": "The team is delighted, and sends everything to workers. A filter has become slow. Timing for 40 MB of objects:",
+     "steps": [
+      {
+       "prompt": "What do you do with this filter?",
+       "choices": [
+        "Run it in the page: 1 ms",
+        "Give it a second worker",
+        "Send it twice as often",
+        "Copy the 40 MB in advance"
+       ],
+       "feedback": "63 ms instead of 1, and the copy also occupies the page. A worker is worthwhile when the calculation largely exceeds the transport."
+      },
+      {
+       "prompt": "Another calculation takes 2 seconds on an ArrayBuffer of 40 MB. How do you send it?",
+       "choices": [
+        "By transferring it, without a copy",
+        "By converting it into JSON text first",
+        "By sending it number by number",
+        "By putting it in a global variable"
+       ],
+       "feedback": "The calculation deserves a worker, and the buffer changes owner instead of being copied. JSON would add two conversions, and a worker does not see the variables of the page."
+      },
+      {
+       "prompt": "Just after the transfer, the page draws from this buffer, and the drawing is empty. Why?",
+       "choices": [
+        "The page no longer owns this memory",
+        "The worker has filled it with zeros",
+        "A transfer takes at least 2 seconds",
+        "The buffer can only be read once"
+       ],
+       "feedback": "Its size is now 0 on the page side. Wait for the worker to transfer it back, or keep a copy of the part needed for the drawing."
+      }
+     ],
+     "explain": "Before sending work elsewhere, count the journey there and back.",
+     "code": {
+      "lang": "text",
+      "src": "copy to the worker        60 ms\nfilter                     1 ms\ncopy of the result         2 ms"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "All saved, really?",
+   "scenario": "An import displays \"all saved\". The next day, a row is missing. The server had refused \"b\".",
+   "steps": [
+    {
+     "prompt": "What does the code that calls saveAll receive?",
+     "choices": [
+      "\"all saved\", before the refusal",
+      "The error of \"b\", in its catch",
+      "\"all saved\", after three attempts",
+      "Nothing: the function stays blocked"
+     ],
+     "feedback": "forEach starts the saves and holds no promise. The refusal arrives later, in the console, without anyone being able to link it to the import."
+    },
+    {
+     "prompt": "Which line makes the function wait and fail properly?",
+     "choices": [
+      "await Promise.all(list.map(save))",
+      "await list.forEach(save)",
+      "list.map(async x => await save(x))",
+      "try { list.forEach(save) } catch {}"
+     ],
+     "feedback": "map gives the promises, Promise.all waits for them, await transmits the error. forEach returns undefined: waiting for it waits for nothing. This applies if save only uses its first argument."
+    },
+    {
+     "prompt": "With Promise.all, \"b\" fails among 100 rows. What do you know about the others?",
+     "choices": [
+      "Nothing: they continue without you",
+      "All of them have been cancelled",
+      "All of them have been saved",
+      "Those before \"b\" have been saved"
+     ],
+     "feedback": "Promise.all gives up waiting at the first error, but stops nothing. To say which rows went through, use Promise.allSettled and display the result of each one."
+    }
+   ],
+   "explain": "Whoever starts a promise must decide who waits for it and who hears its error.",
+   "code": {
+    "lang": "js",
+    "src": "async function saveAll(list) {\n  list.forEach(async x => {\n    await save(x)\n  })\n  return \"all saved\"\n}"
+   },
+   "variants": [
+    {
+     "scenario": "The import now waits properly. With 10,000 rows, the server replies \"too many requests\".",
+     "steps": [
+      {
+       "prompt": "How many saves are started before the first answer?",
+       "choices": [
+        "10,000",
+        "1,000",
+        "100",
+        "1"
+       ],
+       "feedback": "map calls save for each row, immediately. Promise.all limits nothing, it only waits. The browser may queue some requests, but the code has asked for them all."
+      },
+      {
+       "prompt": "One row at a time, at 100 ms each: how long does it take?",
+       "choices": [
+        "About 17 minutes",
+        "About 1 minute",
+        "About 100 seconds",
+        "About 3 hours"
+       ],
+       "feedback": "10,000 × 0.1 = 1,000 seconds. It is safe for the server, but long. Between one and ten thousand, there is room for a choice."
+      },
+      {
+       "prompt": "What do you propose?",
+       "choices": [
+        "A few at a time, or one grouped sending",
+        "10,000 at once, but during the night",
+        "10,000 at once, then again if it fails",
+        "One at a time, in 10,000 open tabs"
+       ],
+       "feedback": "Five at a time would take a little over 3 minutes if the server keeps its pace. Best of all, one request with 500 rows, if the service allows it. In every case, respect the limit it announces."
+      }
+     ],
+     "explain": "Waiting for everything and launching everything at once are two separate decisions.",
+     "code": {
+      "lang": "js",
+      "src": "async function saveAll(rows) {\n  await Promise.all(rows.map(save))\n}"
+     }
+    }
+   ]
+  }
+ ]
+}

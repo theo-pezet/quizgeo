@@ -504,6 +504,7 @@ term:align	css-x-text-align	css-x-text-align-centers-text-not-boxes
 term:align	css-x-justify-content-and-align-items	css-x-text-align
 term:alignment	ia-alignment	ia-x-deceptive-alignment
 term:alignment	python-x-fstring-align	python-x-index-alignment
+term:all	js-x-one-each-or-one-for-all	js-x-promise-then-catch-all
 term:all	python-x-any-all	python-x-exhaustive-cases
 term:allowable,loss	marketing-x-allowable-acquisition-loss	marketing-x-allowable-volume-loss
 term:alt	html-x-alt-text-basics	web-x-attribut-alt
@@ -2010,7 +2011,10 @@ term:bug	python-x-data-vs-code-bug	python-x-regression-test-bug
 term:bug	python-x-intermittent-bug	python-x-regression-test-bug
 term:build	js-x-build-time-or-runtime-variable	js-x-reproducible-build
 term:build	js-x-build-step	js-x-build-time-or-runtime-variable
+term:build	js-x-build-time-or-runtime-variable	js-x-rounding-that-builds-up
 term:build	js-x-build-step	js-x-reproducible-build
+term:build	js-x-reproducible-build	js-x-rounding-that-builds-up
+term:build	js-x-build-step	js-x-rounding-that-builds-up
 term:build	python-x-free-threaded-python	python-x-reproducible-build
 term:building	python-x-build-list-loop	python-x-slug-py
 term:built	js-x-built-in-functions	js-x-built-in-test-runner
@@ -2135,9 +2139,13 @@ term:cac	marketing-blended-cac	marketing-x-cac-by-channel
 term:cache	js-x-cache-control-and-fingerprinted-files	web-cache
 term:cache	js-x-no-cache-versus-no-store	web-cache
 term:cache	js-x-dockerfile-layers-and-cache	web-cache
+term:cache	js-x-cache-that-never-forgets	web-cache
 term:cache	js-x-cache-control-and-fingerprinted-files	js-x-no-cache-versus-no-store
 term:cache	js-x-cache-control-and-fingerprinted-files	js-x-dockerfile-layers-and-cache
+term:cache	js-x-cache-control-and-fingerprinted-files	js-x-cache-that-never-forgets
 term:cache	js-x-dockerfile-layers-and-cache	js-x-no-cache-versus-no-store
+term:cache	js-x-cache-that-never-forgets	js-x-no-cache-versus-no-store
+term:cache	js-x-cache-that-never-forgets	js-x-dockerfile-layers-and-cache
 term:cache	python-x-cache-tradeoff	python-x-lru-cache
 term:caching	ia-x-cache-de-prompt	ia-x-stable-prefix
 term:calc	css-x-calc	css-x-spaces-in-calc
@@ -2153,6 +2161,8 @@ term:call	ia-x-api-call	ia-x-parallel-tool-calls
 term:call	ia-x-awkward-reference-call	ia-x-parallel-tool-calls
 term:call	ia-x-api-call	ia-x-awkward-reference-call
 term:call	js-x-function-call	js-x-this-et-contexte
+term:call	js-x-constructor-that-calls-too-early	js-x-this-et-contexte
+term:call	js-x-constructor-that-calls-too-early	js-x-function-call
 term:call	python-x-call-py	python-x-nested-calls
 term:call	python-x-call-stack	python-x-nested-calls
 term:call	python-x-nested-calls	python-x-no-call-inside
@@ -2264,6 +2274,7 @@ term:change	marketing-x-margin-on-a-change	marketing-x-seo-change-log
 term:change	marketing-x-accumulated-changes	marketing-x-seo-change-log
 term:change	marketing-x-accumulated-changes	marketing-x-margin-on-a-change
 term:change	ia-x-evaluation-at-every-change	ia-x-one-change-at-a-time
+term:change	js-x-identifier-that-changes	js-x-sort-changes-the-original
 term:change	python-x-one-change	python-x-str-immutable
 term:change	python-x-reason-to-change	python-x-str-immutable
 term:change	python-x-next-change-test	python-x-str-immutable
@@ -2694,6 +2705,7 @@ term:const	js-x-assigning-to-a-const	js-x-const
 term:const	js-x-const-by-default	js-x-const-let-portee-de-bloc
 term:const	js-x-const	js-x-const-by-default
 term:const	js-x-const	js-x-const-let-portee-de-bloc
+term:constructor	js-x-classe-et-heritage	js-x-constructor-that-calls-too-early
 term:consumer	marketing-x-email-b2c	marketing-x-shopper-versus-consumer
 term:contact	marketing-x-contact-company-deal	marketing-x-contact-rate-per-order
 term:contact	marketing-x-contact-company-deal	marketing-x-repeat-contact
@@ -3292,6 +3304,7 @@ term:date	python-x-parse-dates	python-x-partitioned-files
 term:datetime	python-x-datetime	python-x-naive-aware
 term:datetime	python-x-datetime	python-x-datetime-now-strftime
 term:datetime	python-x-datetime-now-strftime	python-x-naive-aware
+term:day	js-x-day-read-as-an-instant	js-x-day-that-lasts-23-hours
 term:day	python-x-day-is-not-24-hours	python-x-replaceable-partition
 term:dead	python-x-dead-code	python-x-proof-of-dead-code
 term:deal	marketing-deal-size	marketing-x-contact-company-deal
@@ -3511,6 +3524,7 @@ term:each	python-x-distinct-type-for-meaning	python-x-result-for-each-task
 term:early	marketing-early-adopters	marketing-x-early-warning
 term:early	marketing-early-adopters	marketing-x-exit-cost-known-early
 term:early	marketing-x-early-warning	marketing-x-exit-cost-known-early
+term:early	js-x-constructor-that-calls-too-early	js-x-early-return
 term:early	python-x-early-abstraction	python-x-early-return
 term:earned	marketing-x-earned-media	marketing-x-emv
 term:economic	marketing-unit-economics	marketing-x-economic-value
@@ -4131,6 +4145,7 @@ term:evaluation	ia-x-evaluation-at-every-change	ia-x-jeu-d-evaluation
 term:evaluation	ia-x-evaluation-d-agent	ia-x-offline-vs-online-eval
 term:evaluation	ia-x-evaluation-at-every-change	ia-x-evaluation-d-agent
 term:evaluation	ia-x-evaluation-at-every-change	ia-x-offline-vs-online-eval
+term:even	js-x-even-or-odd	js-x-pause-even-when-ready
 term:event	marketing-event-tracking	marketing-x-event-deduplication
 term:event	marketing-event-tracking	marketing-x-event-parameters
 term:event	marketing-event-tracking	marketing-x-key-event
@@ -4949,6 +4964,7 @@ term:hierarchy	marketing-x-evidence-hierarchy	marketing-x-visual-hierarchy
 term:hierarchy	marketing-x-evidence-hierarchy	marketing-x-message-hierarchy
 term:hint	python-x-did-you-mean	python-x-type-hints
 term:hire	marketing-x-full-cost-of-hire	marketing-x-hire-buy-train
+term:hold	js-x-listener-that-holds-on	js-x-promise-nobody-holds
 term:home	marketing-x-landing-page-versus-home-page	marketing-x-out-of-home-advertising
 term:hook	marketing-x-hook-3-secondes	marketing-x-hooks-and-payoff
 term:horizontal	marketing-horizontal-integration	marketing-x-vertical-and-horizontal-formats
@@ -5558,6 +5574,7 @@ term:language	ia-x-camera-language	ia-x-llm-plain
 term:last	marketing-last-click-attribution	marketing-x-last-mile
 term:last	marketing-last-click-attribution	marketing-x-marginal-contribution
 term:last	marketing-x-last-mile	marketing-x-marginal-contribution
+term:last	js-x-day-that-lasts-23-hours	js-x-last-item
 term:last	python-x-getattr-fallback	python-x-last-index
 term:last	python-x-keyset-pagination	python-x-last-index
 term:last	python-x-getattr-fallback	python-x-keyset-pagination
@@ -6629,7 +6646,10 @@ term:net	marketing-x-net-launch-gain	marketing-x-nps
 term:neural	ia-neural-network	ia-x-reseau-convolutif
 term:never	js-x-exhaustive-check-with-never	js-x-never-rebase-shared-history
 term:never	js-x-never-mutate-state	js-x-never-rebase-shared-history
+term:never	js-x-cache-that-never-forgets	js-x-never-rebase-shared-history
 term:never	js-x-exhaustive-check-with-never	js-x-never-mutate-state
+term:never	js-x-cache-that-never-forgets	js-x-exhaustive-check-with-never
+term:never	js-x-cache-that-never-forgets	js-x-never-mutate-state
 term:never	python-x-str-immutable	python-x-structure-or-behavior
 term:never	secu-x-never-invent-your-own-crypto	secu-x-never-trust-client
 term:new	marketing-x-new-to-brand-buyers	marketing-x-users-new-and-active
@@ -6780,6 +6800,8 @@ term:one	ia-x-one-person-leads	ia-x-rules-on-one-page
 term:one	html-x-one-main-heading	html-x-two-orders-in-one-page
 term:one	html-x-one-main-heading	html-x-two-clicks-one-order
 term:one	js-x-off-by-one-error	js-x-one-function-one-job
+term:one	js-x-off-by-one-error	js-x-one-each-or-one-for-all
+term:one	js-x-one-each-or-one-for-all	js-x-one-function-one-job
 term:one	python-x-off-by-one	python-x-one-job
 term:one	python-x-off-by-one	python-x-one-change
 term:one	python-x-off-by-one	python-x-one-time-iterator
@@ -7717,9 +7739,13 @@ term:promise	ia-x-promise-to-users	ia-x-range-not-a-promise
 term:promise	js-x-promise-allsettled-and-race	js-x-unhandled-promise-rejection
 term:promise	js-x-promise-allsettled-and-race	js-x-promise-then-catch-all
 term:promise	js-x-fs-promises	js-x-promise-allsettled-and-race
+term:promise	js-x-promise-allsettled-and-race	js-x-promise-nobody-holds
 term:promise	js-x-promise-then-catch-all	js-x-unhandled-promise-rejection
 term:promise	js-x-fs-promises	js-x-unhandled-promise-rejection
+term:promise	js-x-promise-nobody-holds	js-x-unhandled-promise-rejection
 term:promise	js-x-fs-promises	js-x-promise-then-catch-all
+term:promise	js-x-promise-nobody-holds	js-x-promise-then-catch-all
+term:promise	js-x-fs-promises	js-x-promise-nobody-holds
 term:promotion	marketing-x-promotion-cannibalization	marketing-x-promotion-uplift
 term:promotion	marketing-x-promotion-lever	marketing-x-promotion-uplift
 term:promotion	marketing-x-price-promotion-risk	marketing-x-promotion-uplift
@@ -8118,6 +8144,7 @@ term:react	js-x-list-keys-in-react	js-x-react-compiler
 term:react	js-x-list-keys-in-react	js-x-react-components-jsx
 term:react	js-x-react-compiler	js-x-react-components-jsx
 term:read	marketing-x-elasticity-from-history	marketing-x-host-read-podcast-ad
+term:read	js-x-day-read-as-an-instant	js-x-read-above-write-here
 term:read	python-pd-read-csv	python-pd-read-excel
 term:read	python-pd-read-csv	python-x-read-bottom
 term:read	python-pd-read-csv	python-x-file-read
@@ -8717,6 +8744,7 @@ term:room	marketing-data-clean-room	marketing-x-margin-of-adjustment
 term:room	css-x-room-for-translation	css-x-room-to-stick
 term:root	html-x-html-root-element	html-x-root-relative-path
 term:round	python-round	python-x-batched-round-trips
+term:rounding	js-x-rounding	js-x-rounding-that-builds-up
 term:routine	marketing-continuous-learning	marketing-x-anchored-in-routines
 term:routing	ia-x-model-routing	ia-x-routing-pattern
 term:rule	marketing-peak-end-rule	marketing-rule-of-40
@@ -9033,9 +9061,13 @@ term:script	html-x-sending-without-a-script	html-x-third-party-script-cost
 term:script	js-x-script-tag	web-x-script-async-defer
 term:script	js-x-install-scripts-blocked-by-default	web-x-script-async-defer
 term:script	js-x-npm-scripts-vite	web-x-script-async-defer
+term:script	js-x-click-made-by-a-script	web-x-script-async-defer
 term:script	js-x-install-scripts-blocked-by-default	js-x-script-tag
 term:script	js-x-npm-scripts-vite	js-x-script-tag
+term:script	js-x-click-made-by-a-script	js-x-script-tag
 term:script	js-x-install-scripts-blocked-by-default	js-x-npm-scripts-vite
+term:script	js-x-click-made-by-a-script	js-x-install-scripts-blocked-by-default
+term:script	js-x-click-made-by-a-script	js-x-npm-scripts-vite
 term:script	python-x-path-from-script	python-x-script-vs-notebook
 term:script	python-x-script	python-x-script-vs-notebook
 term:script	python-x-path-from-script	python-x-script
@@ -10472,6 +10504,7 @@ term:use	ia-x-advantage-from-use	ia-x-data-use-terms
 term:use	ia-x-best-use-of-few-actions	ia-x-second-use-of-data
 term:use	ia-x-advantage-from-use	ia-x-best-use-of-few-actions
 term:use	ia-x-advantage-from-use	ia-x-second-use-of-data
+term:use	js-x-declare-before-use	js-x-leak-or-normal-use
 term:used	python-x-patch-where-used	python-x-python-uses
 term:useful	marketing-x-creative-feedback	marketing-x-useful-no
 term:useful	marketing-x-creative-feedback	marketing-x-useful-objection
