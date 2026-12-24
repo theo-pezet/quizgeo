@@ -56,3 +56,4 @@
 - PR 74 : lot ATLAS sous Chromium annulé après 15 minutes. **Incident infrastructurel** : téléchargement des paquets Ubuntu trop lent, aucun test démarré. Non relancé, car la PR 75 contient la PR 74 et repasse les mêmes tests.
 - Page Learn : chapitres et modules cliquables, parcours exact (D-026).
 - Passeport : règles techniques dans un cadre défilant (D-027).
+- CI : lot ATLAS coupé en deux par moteur, mêmes 177 tests (D-028).
