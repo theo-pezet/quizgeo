@@ -470,3 +470,14 @@
 **Réseau ou session.** Onglet ouvert, puis tout le réseau coupé, ou toute réponse remplacée par une page de connexion : les sept pages d'Academy marchent, le code reste enregistré, l'attente est limitée à une vingtaine de secondes et un nouvel essai suffit au retour du réseau. Le message d'ATLAS ajoute maintenant de recharger la page si la connexion marche : la session peut avoir expiré.
 **Échec de CI non expliqué.** PR 108, WebKit, un test publié sur 92 (`test_curriculum_module2_stale_results_and_no_durable_credit`) : l'état « saved » n'est pas venu en 10 secondes. Non reproduit en 14 passages sous Chromium. Cause possible, non prouvée : le défaut de date de D-071. Aucun test n'est modifié ni ignoré.
 **Pour la prochaine fois.** Quand un test navigateur échoue, le rapport affiche aussi l'état d'enregistrement que montrait la page.
+
+## D-073 — Un long historique ne ralentit plus ATLAS
+
+**Constat.** Historique plein (2,1 Mo), processeur ralenti quatre fois pour imiter un téléphone : chaque pause de frappe figeait l'écran 0,4 à 0,6 s, chaque page 0,4 à 0,9 s.
+**Causes.** À chaque enregistrement, le plan de tests de tous les anciens résultats était reconstruit et la taille mesurée trois fois. À chaque page, le document entier était copié jusqu'à neuf fois et tous les résultats des Modules 4 à 10 recorrigés.
+**Décision.** Garder en mémoire ce qui ne peut pas changer : le plan (exercice, édition, graine), la correction (avec les faits enregistrés dans la clé) et une copie du dernier document confirmé. Aucun contrôle n'est retiré : un test altère des résultats déjà vus et vérifie qu'ils sont toujours refusés.
+**Résultat, mêmes conditions.** Frappe : 0,24 à 0,29 s. Pages Learn et Today : moins de 0,1 s. Passeport : 0,39 s. Correction des Modules 4 à 10 : de 137 à 4 ms, sans ralentissement.
+**Sécurité.** La copie partagée ne doit jamais être modifiée par un écran. Vérifié en la gelant le temps des suites ATLAS (135 tests navigateur) : aucun écran n'y écrit.
+
+**Deux tests corrigés, pas l'application.** `test_atlas_clock.py` utilisait une attente interdite par la sécurité de la page. `test_tabs.py` (ajouté aujourd'hui, jamais publié) supposait lequel de deux onglets en attente obtiendrait la place, alors que les deux sont possibles.
+**Suite de D-072.** Après la correction de date, le lot ATLAS sous WebKit est vert. Cela ne prouve pas la cause du premier échec.

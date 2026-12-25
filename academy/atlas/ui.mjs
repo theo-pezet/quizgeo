@@ -320,7 +320,7 @@ export function createAtlasUI(ctx) {
     return list;
   }
   function confirmedJsAssistanceIds() {
-    const js = store?.confirmedSnapshot?.().javascript;
+    const js = store?.confirmedView?.().javascript;
     return new Set([...(js?.assistanceEvents ?? []), ...(js?.module3?.assistanceEvents ?? [])].map((event) => event.id));
   }
   function validJsDraftEdit(edit) {
@@ -926,7 +926,7 @@ export function createAtlasUI(ctx) {
       return saved ? { code: saved.code, updatedAt: saved.updatedAt } : null;
     },
     getConfirmedJs() {
-      const snapshot = store?.confirmedSnapshot?.() ?? (store?.doc ? structuredClone(store.doc) : null);
+      const snapshot = store?.confirmedView?.() ?? (store?.doc ? structuredClone(store.doc) : null);
       return snapshot?.javascript ?? null;
     },
     getAssistanceEvents(moduleId = "all") {
@@ -1864,7 +1864,7 @@ export function createAtlasUI(ctx) {
     // in-flight or failed write are never credited here. If a write fails, the
     // passport says so explicitly; if one is still saving, it refreshes when
     // the transaction settles.
-    const data = store.confirmedSnapshot();
+    const data = store.confirmedView();
     const evidence = atlasEvidence(data);
     const storageError = store.error();
     const validationError = !storageError && lastWriteError ? lastWriteError : null;
@@ -1969,7 +1969,7 @@ export function createAtlasUI(ctx) {
     ]);
     const jsAvail = jsWorkspace?.availability?.() ?? { requested: false, ready: false, status: "disabled", reason: "" };
     const info = statusInfo();
-    const doc = store?.confirmedSnapshot?.() ?? null;
+    const doc = store?.confirmedView?.() ?? null;
     const drafts = doc?.drafts && typeof doc.drafts === "object" ? doc.drafts : {};
     const attempts = Array.isArray(doc?.attempts) ? doc.attempts : [];
     const helpEvents = Array.isArray(doc?.helpEvents) ? doc.helpEvents : [];

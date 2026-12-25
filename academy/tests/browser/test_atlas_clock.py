@@ -9,7 +9,7 @@ THREE_DAYS_BACK = """(() => { const Real = Date, back = -3 * 86400e3;
 
 
 def saved(p):
-    p.wait_for_function("document.querySelector('#saveIndicator').getAttribute('aria-label').startsWith('Save status: Saved on this device')")
+    p.locator("#saveIndicator[aria-label^='Save status: Saved on this device']").wait_for()
 
 
 def work(p):

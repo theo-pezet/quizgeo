@@ -97,6 +97,34 @@ test("the first and last evidence stay, whatever comes after", () => {
   }
 });
 
+test("plans and grades kept in memory never hide a changed record", async () => {
+  const state = createAtlasState();
+  n = 0;
+  round(state, 0, true);
+  validateAtlasStateStructure(state);
+  validateAtlasStateStructure(state);
+  for (const container of both(state)) {
+    for (const change of [(a) => { a.results[0].expectedDisplay += "x"; }, (a) => { a.results[0].label += "x"; }, (a) => { a.seed = a.seed + 1; a.results.at(-1).scenarioId += "x"; }, (a) => { a.results[0].checkId = a.results.at(-1).checkId + "x"; }]) {
+      const attempt = container.attempts.at(-1), before = structuredClone(attempt);
+      change(attempt);
+      assert.throws(() => validateAtlasStateStructure(state), /attempt/i);
+      container.attempts[container.attempts.length - 1] = before;
+    }
+  }
+  validateAtlasStateStructure(state);
+
+  const runner = await createNodeFormsRunner(), item = C.FORMS_ALL_ITEMS[0], forms = S.createFormsData(), facts = [];
+  for (const s of C.buildFormsPlan(item, 4)) facts.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(item.solution, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
+  S.saveFormsAttempt(forms, { activityId: item.id, code: item.solution, seed: 4, observations: facts, at: iso(1) });
+  const [good] = forms.attempts, empty = facts.map(() => ({ error: "TypeError" }));
+  assert.equal(S.formsVerdict(forms, good).passed, true);
+  assert.deepEqual(S.formsVerdict(forms, good), S.formsVerdict(forms, structuredClone(good)));
+  assert.equal(S.formsVerdict(forms, { ...good, observations: facts.slice(1) }).known, false, "facts that do not fit are still refused");
+  assert.equal(S.formsVerdict(forms, { ...good, observations: empty }).passed, false);
+  S.saveFormsAssistance(forms, { activityId: item.id, kind: "hint", index: 1, at: iso(0) });
+  assert.equal(S.formsVerdict(forms, good).outcome, "with-help", "help is read again each time");
+});
+
 test("every ATLAS exercise checked many times: the whole document can still be exported", async () => {
   const runner = await createNodeFormsRunner();
   const seen = new Map();

@@ -68,7 +68,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const data = () => getStore()?.formsData() ?? null;
   const codeOf = (id) => drafts.get(id) ?? data()?.drafts[id]?.code ?? getFormsItem(id).starter;
   // Confirmed records only: help that was not saved stays closed.
-  const help = (id) => (getStore()?.confirmedSnapshot().forms?.assistanceEvents ?? []).filter((e) => e.activityId === id && e.version === getFormsItem(id).version);
+  const help = (id) => (getStore()?.confirmedView().forms?.assistanceEvents ?? []).filter((e) => e.activityId === id && e.version === getFormsItem(id).version);
   const write = (change) => track(getStore().updateForms(change));
 
   if (requested) void loadAtlasJsRunnerConfig().then((config) => { availability = config; paint(); });
@@ -276,7 +276,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (mine.some((v) => v.passed)) return "Passed with guidance";
     return mine.length ? "Started" : data()?.drafts[exercise.id] ? "Draft" : "New";
   };
-  const evidenceNow = (course) => formsEvidence(getStore()?.confirmedSnapshot().forms, course);
+  const evidenceNow = (course) => formsEvidence(getStore()?.confirmedView().forms, course);
 
   function homeEntryHtml() {
     return requested ? FORMS_COURSES.map(courseHtml).join("") : "";
@@ -328,7 +328,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   }
 
   function historyHtml() {
-    const forms = getStore()?.confirmedSnapshot().forms;
+    const forms = getStore()?.confirmedView().forms;
     const evidence = formsEvidence(forms, courseOf(item()));
     const attempts = evidence.verdicts.filter((v) => v.activityId === view.id).reverse();
     const revisions = [...(forms?.revisions[view.id] ?? [])].reverse();
@@ -473,7 +473,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     unsaved: () => drafts.size,
     keepDraft: writeSession,
     progress() {
-      const forms = getStore()?.confirmedSnapshot().forms;
+      const forms = getStore()?.confirmedView().forms;
       return !requested ? [] : FORMS_COURSES.map((course) => [course, evidenceNow(course)]).map(([course, evidence]) => ({
         number: course.module, title: course.title,
         items: course.items.map((exercise) => {

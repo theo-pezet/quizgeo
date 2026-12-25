@@ -300,6 +300,7 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
     onError: () => () => {},
     snapshot: () => cloneAtlasState(doc),
     confirmedSnapshot: () => cloneAtlasState(confirmedDoc),
+    confirmedView: () => cloneAtlasState(confirmedDoc),
     storageInfo: () => ({ engine: "memory", database: null, databaseVersion: null, store: null, stateVersion: ATLAS_STATE_VERSION, rev: 0, fresh: true, writable: false }),
     meta: () => null,
     close: () => {},
@@ -359,6 +360,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
   // in-memory writes are visible to the editor but never used as passport
   // evidence until they are actually committed (or on any storage failure).
   let confirmedDoc = cloneAtlasState(doc);
+  let view = { of: null, copy: null };
   let storedRev = stateRec?.rev ?? 0;
   let queuedRev = storedRev;
   let chain = Promise.resolve();
@@ -376,12 +378,9 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
     }
   }
 
+  // The size limit is part of the validation.
   function validateNext(next) {
     validateAtlasStateStructure(next);
-    const bytes = utf8ByteLength(JSON.stringify(next));
-    if (bytes > ATLAS_LIMITS.stateBytes) {
-      throw Error("ATLAS work is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes, above the " + ATLAS_LIMITS.stateBytes.toLocaleString("en-GB") + "-byte storage limit and was not saved. Export or trim older drafts/revisions.");
-    }
     return JSON.stringify(next);
   }
 
@@ -589,6 +588,12 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
     },
     snapshot: () => cloneAtlasState(currentDoc),
     confirmedSnapshot: () => cloneAtlasState(confirmedDoc),
+    // The same facts, copied once per confirmed save and shared by every reader:
+    // for display only, never to be changed.
+    confirmedView() {
+      if (view.of !== confirmedDoc) view = { of: confirmedDoc, copy: cloneAtlasState(confirmedDoc) };
+      return view.copy;
+    },
     storageInfo: () => ({
       engine: "IndexedDB",
       database: ATLAS_DB_NAME,
