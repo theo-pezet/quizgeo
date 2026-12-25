@@ -388,7 +388,7 @@ export function createPythonUI(ctx) {
   <p><strong>${esc(ex.goal)}</strong></p>
   ${ex.requires?.length ? `<p class="tiny muted">Uses ${esc(ex.requires.join(" and "))}. The first run downloads ${ex.requires.length > 1 ? "them" : "it"} once into this browser (a few seconds; about 8 MB for pandas, 18 MB with matplotlib); later runs reuse the copy.</p>` : ""}
   ${ex.instructions.map((p) => `<p>${esc(p)}</p>`).join("")}
-  ${ex.files || ex.dataFiles ? `<h2>Files</h2><ul>${Object.keys({ ...(ex.files ?? {}), ...(ex.dataFiles ?? {}) }).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>` : ""}
+  ${ex.files || ex.dataFiles ? `<h2>Files</h2><ul>${Object.keys({ ...(ex.files ?? {}), ...(ex.dataFiles ?? {}) }).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>${Object.entries(ex.files ?? {}).map(([f, text]) => `<details class="pydocs"><summary>Read ${esc(f)}</summary><pre class="pycode">${esc(text)}</pre></details>`).join("")}` : ""}
   ${ex.mobile.length ? `<p class="tiny muted">Seen on mobile: ${ex.mobile.map((u) => `<span class="tag">${esc(MOBILE_TITLES[u] ?? u)}</span>`).join(" ")}</p>` : `<p class="tiny muted">Not on mobile: an Academy extension.</p>`}
   ${ex.summit?.length ? `<p class="tiny muted">In the Finance Lab: ${ex.summit.map((l) => `<span class="tag">${esc(lessonById[l]?.title ?? l)}</span>`).join(" ")}</p>` : ""}
   <details class="pydocs" id="pyDocs"${v.docs && !reviewing[ex.id] ? " open" : ""}><summary>Documentation (free to use)</summary>${ex.docs.map(([t, d]) => `<p><strong>${esc(t)}</strong> — ${esc(d)}</p>`).join("")}</details>

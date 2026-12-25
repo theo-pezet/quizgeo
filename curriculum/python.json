@@ -645,6 +645,42 @@
    }
   },
   {
+   "id": "sql-queries",
+   "labels": {
+    "en": "SQL queries: choose, sort and group rows, with missing values"
+   },
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Mobile shows SQL inside Python as vocabulary; writing queries from a question needs a database and a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "sql-joins",
+   "labels": {
+    "en": "SQL joins: facts from several tables, without lost or repeated rows"
+   },
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Not taught on mobile. Lost and repeated rows are the usual cause of a wrong total.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "sql-analysis",
+   "labels": {
+    "en": "SQL for analysis: periods, steps (WITH), rankings and changes (window functions)"
+   },
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Not taught on mobile. Business questions about months, returning customers and rankings need these tools.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
    "id": "logistic-regression-from-scratch",
    "labels": {
     "en": "Logistic regression from scratch with NumPy (stable sigmoid, log-loss, gradients, threshold)"

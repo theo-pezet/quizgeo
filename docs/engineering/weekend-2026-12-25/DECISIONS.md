@@ -617,3 +617,11 @@
 **Défaut trouvé en regardant l'écran.** Le bug non signalé faisait échouer les cinq contrôles du projet dès l'ouverture : il était dévoilé et cachait les progrès. Chaque réparation fait maintenant passer son contrôle et lui seul, sous test.
 **Corrigé au passage.** Les panneaux des Modules 9 et 10 avaient l'identifiant HTML `undefined`.
 **Test modifié.** `test_atlas_path.py` (jamais publié) compte 12 modules au lieu de 11.
+
+## D-091 — SQL, de la première requête aux comparaisons
+
+**Constat.** Le laboratoire Python demandait des jointures, `NULL`, `HAVING` et des paramètres dès sa première activité SQL. Rien n'y menait. SQL est pourtant une compétence de base en analyse de données.
+**Décision.** Un module de 14 activités dans le laboratoire Python, sur une petite boutique. Le Runner contient déjà SQLite : aucun changement de sécurité, aucun téléchargement. Détails : `academy/PYTHON-CURRICULUM.md`, §10.
+**Place.** Avant Web & Data Engineering. Deux modules changent de numéro à l'écran ; aucun identifiant, aucune progression ne change.
+**Aussi.** Le contenu des fichiers texte d'un exercice se lit maintenant dans la page (« Read shop.sql »), pour tous les modules. Quatorze erreurs SQL courantes ont leur conseil, relevées sur la version de SQLite du Runner.
+**Vérifié.** Solutions justes sur 299 boutiques tirées au hasard ; toutes les réponses fausses échouent.

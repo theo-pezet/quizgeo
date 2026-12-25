@@ -1042,7 +1042,7 @@ function learnPythonPanel() {
       <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">${tried.size || codeIds.size || projects ? "Continue Python Workspace →" : "Open Python Workspace →"}</button></div>
     </div>
     <aside class="stack">
-      <div class="card soft stack"><h3>In this lab</h3><ul class="small"><li>Real Python, run on this device</li><li>NumPy, pandas, SciPy and Matplotlib where installed</li><li>Multi-file projects</li></ul></div>
+      <div class="card soft stack"><h3>In this lab</h3><ul class="small"><li>Real Python, run on this device</li><li>NumPy, pandas, SciPy and Matplotlib where installed</li><li>SQL on a real database</li><li>Multi-file projects</li></ul></div>
       <div class="card soft stack"><h3>First time only</h3><p class="small">Python takes a few seconds to load the first time you open an exercise.</p></div>
     </aside>
   </div>`;

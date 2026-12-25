@@ -8,6 +8,7 @@ import { MODULE4 } from "./module4.mjs";
 import { MODULE5 } from "./module5.mjs";
 import { MODULE6 } from "./module6.mjs";
 import { MODULE7 } from "./module7.mjs";
+import { MODULE8 } from "./module8.mjs";
 
 import { M0_EXTRA, M2_EXTRA, M3_EXTRA, M5_EXTRA } from "./consolidation.mjs";
 import { withQuestionsV2 } from "./questions-v2.mjs";
@@ -19,7 +20,8 @@ MODULE2.exercises.push(...M2_EXTRA);
 MODULE3_PANDAS.exercises.push(...M3_EXTRA);
 MODULE5.exercises.push(...M5_EXTRA);
 
-export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK, MODULE3_PANDAS, MODULE4, MODULE5, MODULE6, MODULE7];
+// SQL (module8.mjs) comes before Web & Data Engineering, which builds on it.
+export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK, MODULE3_PANDAS, MODULE4, MODULE5, MODULE8, MODULE6, MODULE7];
 for (const m of MODULES) m.exercises = m.exercises.map(withQuestionsV2);
 // Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
 export const SCIENTIFIC_MODULES = new Set([MODULE3_PANDAS.id, MODULE4.id, MODULE5.id, MODULE7.id]);
