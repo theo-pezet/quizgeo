@@ -92,3 +92,4 @@
 - Finance : 44 exercices à choix passent en version 2, sans biais de longueur marqué (D-049). PR 90 ouverte pour D-047 et D-048.
 - Python : exercices de lecture réparés, « undefined » affiché deux fois, message invisible sur téléphone, réponses perdues (D-050).
 - PR 91 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `b33173e`.
+- Parcours automatique des pages, aides et solutions ouvertes, à 390 px : 246 activités Finance, toutes les activités Python (test permanent) et 58 pages ATLAS. Aucun texte cassé, aucun débordement. Orthographe de 11 000 textes vérifiée par dictionnaire : aucune faute trouvée.
