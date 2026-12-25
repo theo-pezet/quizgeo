@@ -152,3 +152,4 @@
 - Today après une absence : vraie prochaine leçon, vrai exercice, vraie mission ; le CAC compte enfin dans son chapitre (D-082).
 - PR 114 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `b552bc2`.
 - Une mission terminée s'affiche terminée ; ce qui reste à écrire est nommé (D-083).
+- Le texte suit la taille choisie dans le navigateur ; le pied du menu ne recouvre plus les liens (D-084).

@@ -89,6 +89,17 @@ test("Sentier V2 tokens are copied verbatim and legacy variables remain aliases"
   }
 });
 
+test("text sizes are the tokens in rem: same size by default, larger when the browser asks", () => {
+  const shared = props(block(":root"));
+  for (const step of ["xs", "s", "m", "l", "xl", "2xl"]) {
+    assert.match(shared[`--size-${step}`], /rem$/);
+    assert.equal(parseFloat(shared[`--size-${step}`]) * 16, parseFloat(shared[`--text-${step}`]), step);
+  }
+  const fixed = css.match(/(?<![\w-])font(-size)?\s*:[^;}]*\dpx/g) ?? [];
+  assert.deepEqual(fixed, [], "a font size in px ignores the browser's text size");
+  assert.ok(!css.includes("var(--text-"), "rules use --size-*");
+});
+
 test("legacy .dark and Sentier data-theme drive the same frozen dark palette", () => {
   assert.match(css, /\[data-theme="dark"\],\s*\.dark\s*\{/);
   assert.match(app, /document\.body\.classList\.toggle\("dark", dark\)/);
