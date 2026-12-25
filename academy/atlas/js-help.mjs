@@ -39,6 +39,26 @@ export function namesIn(code) {
   }
   return names;
 }
+// Words of other languages, or of a full browser, and what to write here.
+const ELSEWHERE = {
+  print: "To show a value, write console.log(…).",
+  alert: "There is no alert window here. Write console.log(…), or change the textContent of an element.",
+  True: "Write true, in small letters.",
+  False: "Write false, in small letters.",
+  None: "For “no value”, write null.",
+  len: "The number of items is items.length, without parentheses.",
+  range: "To repeat, write for (let i = 0; i < 3; i++) { … }.",
+  str: "To make a text from a number, write String(…).",
+  int: "To make a number from a text, write Number(…).",
+};
+const MATH = ["round", "floor", "ceil", "max", "min", "abs"];
+// What a method works on, when it works on one kind of value only.
+const WORKS_ON = {
+  ...Object.fromEntries(["push", "filter", "map", "forEach", "find", "sort", "join"].map((name) => [name, "an array"])),
+  ...Object.fromEntries(["trim", "toLowerCase", "toUpperCase", "split", "startsWith", "endsWith", "replace"].map((name) => [name, "a text"])),
+  toFixed: "a number",
+};
+const count = (text, sign) => text.split(sign).length - 1;
 const didYouMean = (word) => `Did you mean ${word}? Spelling and capital letters must be exact.`;
 
 // The advice first, then the engine's own words in small.
@@ -54,13 +74,21 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   let m;
   if (has(/^Unexpected character "[“”‘’«»„]"/)) return 'These quotes are curly. Code needs straight ones: " or \'. Text copied from a chat or a document often has curly quotes.';
   if (has(/^Unexpected character "[\u00a0\u2000-\u200b\u202f\ufeff]"/)) return "There is a special space on this line, often copied from a web page. Delete it and type a normal space.";
+  if (has(/hash syntax/) && /^\s*#/.test(source)) return "A comment starts with //, not with #.";
   if (has(/hash syntax/)) return 'A selector is a text, so it needs quotes: querySelector("#status").';
   if ((m = has(/^Global identifier "([^"]+)"/))) {
+    if (ELSEWHERE[m[1]]) return ELSEWHERE[m[1]];
     const near = closest(m[1], [...namesIn(code), ...extra, ...GLOBALS]);
     return near ? didYouMean(near) : `Nothing is called ${m[1]} here. If it is a text, put it between quotes. If it is a value, create it first with const or let.`;
   }
   if (has(/^Expected ';' or a line break/)) {
     if (/^\s*(def |elif |print\s)/.test(source)) return "This line looks like Python. JavaScript writes function name() { … } and console.log(…).";
+    if (/\belse\s*\(/.test(bare)) return "else has no condition. With a condition, write else if (…) { … }.";
+    if (/\belse_?if\b|\belif\b/i.test(bare)) return "Write else if, in two words.";
+    if (/\b(?:let|const|var|function)\s+[A-Za-z_$][\w$]*-[A-Za-z]/.test(bare)) return "A name cannot contain -. Write shopName, or shop_name.";
+    if (count(bare, ")") > count(bare, "(")) return "There is one ) too many on this line.";
+    if (count(bare, "{") > count(bare, "}") && /\)\s*;?\s*$/.test(bare)) return "A { is not closed on this line: add } before the ).";
+    if (/\S\s+(?:const|let|var)\s/.test(bare.replace(/^\s*(?:const|let|var)\s/, ""))) return "Two instructions share this line. Start a new line for the second one.";
     for (const word of wordsOf(bare)) {
       const near = WORDS.includes(word) || namesIn(code).includes(word) || GLOBALS.includes(word) || MEMBERS.includes(word) ? null : closest(word, WORDS);
       if (near) return didYouMean(near);
@@ -69,10 +97,31 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   }
   if (has(/^Unterminated string/)) return "A text starts with a quote, but no quote ends it on this line.";
   if (has(/^Expected "\)"/)) return "A parenthesis is open. Count the ( and the ) on this line.";
+  if (has(/^Expected "\("/) && /\bfunction\b/.test(bare)) return "A function needs its parentheses, even with nothing inside: function show() { … }.";
+  if (has(/^Expected "\("/)) return /\bfor\b/.test(bare) ? "To go through an array, write for (const item of items) { … }." : "The condition goes in parentheses: if (total > 50) { … }.";
+  if (has(/^Expected ";"/) && /\bfor\b/.test(bare)) return "The three parts of a for are separated by ; and not by a comma: for (let i = 0; i < 3; i++) { … }.";
+  if (has(/^Expected "\]"/)) return "A [ is open. Look for a missing ] at the end, or a missing comma between two values.";
+  if (has(/^Expected "}"/)) return "Inside an object, a comma separates two pairs: { price: 24, name: \"Lamp\" }.";
+  if (has(/^Expected ":"/) && /\?/.test(bare)) return "A ? needs its two answers, with : between them: total > 50 ? \"free\" : \"paid\".";
+  if (has(/^return is only supported inside/)) return "return only works inside a function. Look above for a } that closes the function too early.";
+  if (has(/^const declarations require/)) return "const needs its value at once: const total = 0; Use let if the value comes later.";
+  if (has(/^Invalid numeric literal/)) return "A name cannot start with a digit, and a number cannot touch letters.";
+  if (has(/^try requires/)) return "After try { … }, add catch (error) { … }.";
+  if ((m = /\b(?:const|let|var|function)\s+(class|new|return|for|if|in|of|this|import|export|delete|typeof|switch|case|default|function)\b/.exec(bare)) && !has(/already been declared|read-only/)) return `“${m[1]}” is a word of JavaScript and cannot be a name. Choose another one.`;
+  if (has(/^Expected an identifier/) && /^\s*function\s*\(/.test(bare)) return "Give this function a name: function show(total) { … }.";
+  if ((m = has(/^Unexpected token "(.+?)"/))) {
+    if (/=\s+>/.test(bare)) return "Write => with no space inside.";
+    if (/[-+*/%=<>&|,(]\s*[;)\]}]/.test(bare)) return `A value is missing just before ${m[1]}.`;
+    if (m[1] === "}") return "There is one } too many, or the instruction before it is not finished.";
+    if (m[1] === ")") return "There is one ) too many, or a value is missing before it.";
+  }
   if (has(/^Unterminated block/)) return "A { has no matching }. Each if, for and function needs its own }.";
   if (/\d,\d/.test(bare) && has(/^Expected an identifier/)) return "Decimals use a dot: 1.5, not 1,5.";
-  if (has(/^Object shorthand/) && /[{,]\s*[\w$]+\s*=/.test(bare)) return "Inside an object, write a colon between the name and the value: { price: 24 }.";
+  if (has(/^Object shorthand/) && /[{,]\s*(?:[\w$]+|"")\s*=/.test(bare)) return "Inside an object, write a colon between the name and the value: { price: 24 }.";
+  if (has(/^Object shorthand/)) return "Inside an object, each pair is name: value, with commas between pairs: { price: 24, name: \"Lamp\" }.";
+  if ((m = has(/^Identifier "([^"]+)" is outside/))) return `${m[1]} is not available here. Use only what the brief gives you.`;
   if ((m = has(/^Identifier "([^"]+)" has already been declared/))) return `${m[1]} exists already. To give it a new value, write ${m[1]} = … without const or let.`;
+  if (has(/is read-only/) && /\b(?:if|while)\s*\([^=!<>]*[^=!<>]=[^=>]/.test(bare)) return "To compare two values, write === (three signs). One = gives a new value.";
   if ((m = has(/^'([^']+)' is read-only/))) return `${m[1]} was created with const, so it cannot change. If it must change, create it with let.`;
   if (has(/^Arrow functions/)) return "Write function (a) { return …; } instead of (a) => ….";
   if (has(/^Template literals/)) return 'Join texts with + instead: "Total: " + total.';
@@ -88,14 +137,36 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^(?:Optional chaining|Nullish)/)) return "Test the value yourself, for example: if (product) { … }.";
   if (has(/^Bitwise operators/)) return "For “and”, write &&. For “or”, write ||.";
   if (has(/^for\.\.\.in|^the in operator/)) return "To go through an array, write for (const item of items).";
+  if (has(/^Unsupported selector/) && /getElementById\(\s*["']#/.test(source)) return "getElementById takes the id alone, without #.";
+  if (has(/^value is not iterable/)) return "for … of goes through an array (or the letters of a text). This value is something else: look at it with console.log.";
+  if (has(/^(?:expecting property name|Unexpected end of JSON|unexpected token: )/) && /JSON\.parse/.test(code)) return "This text is not JSON. It may be empty or undefined, or its names and texts have no double quotes: {\"price\": 24}.";
+  if (has(/^Execution exceeded the \d+ ms/)) return "The code never ended. In a loop, the value of the condition must change until the loop stops.";
+  if (has(/stack limit/)) return "A function calls itself again and again. Give it a case where it stops, or use a loop.";
+  if (has(/^cannot (?:set|read) propert(?:y|ies).* of null/) && !/querySelector|getElementById|closest/.test(code)) return "The value before the dot is null: it is empty. Test it first, or look where it gets its value.";
   if (has(/^cannot (?:set|read) propert(?:y|ies).* of null/)) return "The page has no such element. Compare your selector with the HTML of the page, and check the # before an id or the . before a class.";
+  if (has(/^cannot (?:set|read) propert(?:y|ies).* of undefined/))
+    for (const [, member] of bare.matchAll(/\.\s*([A-Za-z_$][\w$]*)\s*\./g)) {
+      const near = MEMBERS.includes(member) ? null : closest(member, MEMBERS);
+      if (near && distance(member, near) <= 1) return didYouMean(near);
+    }
   if (has(/^cannot (?:set|read) propert(?:y|ies).* of undefined/)) return "The value before the dot does not exist. Check its spelling, or the position in the array: the first one is [0].";
   if (has(/^not a function$/) || has(/^object is not extensible$/)) {
+    const math = /\bMath\s*\.\s*([A-Za-z]+)/.exec(bare)?.[1];
+    if (math && !MATH.includes(math)) return closest(math, MATH) ? didYouMean(`Math.${closest(math, MATH)}`) : `Math.${math} is not available here. There are, for example, ${MATH.map((name) => "Math." + name).join(", ")}.`;
     for (const [, member] of bare.matchAll(/\.\s*([A-Za-z_$][\w$]*)/g)) {
       const near = MEMBERS.includes(member) ? null : closest(member, MEMBERS);
       if (near) return didYouMean(near);
     }
+    const calls = [...bare.matchAll(/\.\s*([A-Za-z]+)\s*\(/g)].map(([, name]) => name).filter((name) => name !== "log");
+    if (has(/^not/) && calls.length === 1 && WORKS_ON[calls[0]]) return `.${calls[0]}() works on ${WORKS_ON[calls[0]]}. The value before it is something else: look at it with console.log.`;
     return has(/^not/) ? "What stands before the ( ) is not a function. Check its spelling and its type." : "Elements have no property with this name. Check its spelling.";
   }
   return "";
+}
+
+// An error as the correctors of Modules 2 and 3 keep it, "TypeError: not a
+// function (line 3, column 4)", back to its parts. Null for anything else.
+export function errorFrom(technical) {
+  const m = /^([A-Z]\w*Error): ([\s\S]*?)(?: \(line (\d+)(?:, column \d+)?\))?$/.exec(technical ?? "");
+  return m && { name: m[1], message: m[2], line: m[3] ? Number(m[3]) : null };
 }

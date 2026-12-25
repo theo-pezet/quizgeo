@@ -307,3 +307,17 @@ def test_the_lesson_comes_first_and_one_cause_is_explained_once(jspage):
     open_lesson(p, "order-engine")
     assert not lesson_open(), "a project has no lesson of its own"
     assert p.errors == []
+
+
+def test_a_test_stopped_by_an_error_says_what_to_do_and_where(jspage):
+    p = jspage
+    open_lesson(p, "arrays-objects")
+    code = item_of(p, "arrays-objects")["starter"]
+    name = code.split("function ")[1].split("(")[0]
+    p.fill("#atlasJsCode", f"function {name}(items) {{\n  const n = 5;\n  return n.toUpperCase();\n}}\n")
+    run_tests(p)
+    why = p.locator("#lessonResults .forms-why, .forms-checks .forms-why").all_inner_texts()
+    assert ".toUpperCase() works on a text." in why[0] and "not a function" in why[0], why
+    assert "Go to line 3" in why[0]
+    assert all("Same problem" in text for text in why[1:])
+    assert p.errors == []
