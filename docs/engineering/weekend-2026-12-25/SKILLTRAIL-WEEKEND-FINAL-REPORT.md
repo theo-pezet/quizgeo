@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`30fc97d`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`14ad6bc`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -74,6 +74,7 @@
 | 129 | `71ed88c` | ATLAS Module 1B : images, tableaux, formulaires ; Bibliothèque « Web » |
 | 130 | `4576371` | ATLAS Module 12 : Git ; révision Python jamais commencée sur un code non enregistré |
 | 131 | `30fc97d` | Finance : trois leçons de tableur sur les tableaux (SUMIF, XLOOKUP, contrôles) |
+| 132 | `14ad6bc` | Bibliothèque « Compare » et leçon « Build the Monday report » |
 
 ## C. Développements
 
