@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`a0e42ce`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`be481dc`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -46,6 +46,7 @@
 | 101 | `7ee90ea` | Finance : 25 exercices revus, anciennes versions gardées |
 | 102 | `c27856c` | Bonnes réponses écrites autrement acceptées (Python v2, JavaScript moderne dans ATLAS) |
 | 103 | `a0e42ce` | ATLAS : chaque ligne HTML ou CSS ignorée dit quoi écrire à la place |
+| 104 | `be481dc` | Le cas de la livraison : une question, trois laboratoires (Finance, Python, ATLAS Module 9) |
 
 ## C. Développements
 
@@ -68,7 +69,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 64 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 66 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -99,7 +100,7 @@ Les 64 décisions, leurs raisons et les solutions écartées sont dans `DECISION
 - **Node :** 518 tests réussis à la PR 92.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local.
 - **Correcteur :** pour les Modules 4 à 8, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
-- **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python et Finance, et avec des exercices ouverts dans une version que QA9 ne connaît pas (contenu de la PR 91).
+- **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).
 - **Paquet :** contrôles négatifs et simulation du site hébergé (6 tests).
 - **Accessibilité :** axe-core sur 21 écrans, clair et sombre, sans défaut détecté. Un audit automatique ne remplace pas un lecteur d'écran.
 - **Intermittences :** un échec Chromium sur PR 81 a révélé un vrai défaut (D-035). Sur PR 74, un lot annulé avant le premier test, car l'installation du système dépassait 15 minutes (incident d'infrastructure). Même incident sur PR 84, puis installation allégée (D-041).

@@ -109,6 +109,50 @@ function checkSnapshot(x, mode) {
       fail("exercise snapshot");
   } else if (!FIELDS.every((f) => Number.isFinite(x[f]))) fail("snapshot");
 }
+function checkPending(m, p) {
+  if (
+    !isSlot(m) ||
+    (isItemSlot(m) && (p?.mode !== "exercise" || !strings(p.skills) || !isRecord(p.skillOf) || !isRecord(p.snapshot))) ||
+    !isRecord(p) ||
+    typeof p.id !== "string" ||
+    typeof p.caseId !== "string" ||
+    !Number.isInteger(p.hint) ||
+    p.hint < 0 ||
+    p.hint > 3 ||
+    !isRecord(p.generator) ||
+    // An open exercise must be displayable: its generator must exist here.
+    !knownGenerator(p.generator)
+  )
+    fail("pending attempt");
+  checkGenerator(p.generator);
+  if (!isItemSlot(m) && p.snapshot !== undefined) checkSnapshot(p.snapshot, m);
+}
+
+// An exercise opened in a newer version is unknown here after a return to
+// this one. It must not make the whole save unreadable: it waits, untouched,
+// in `openLater`, and opens again in a version that knows it. The one opened
+// here in the meantime, if any, wins.
+export function sortOpen(s) {
+  if (!isRecord(s) || !isRecord(s.pending)) return s;
+  const later = isRecord(s.openLater) ? { ...s.openLater } : {};
+  const pending = {};
+  for (const [m, p] of Object.entries(s.pending))
+    if (isItemSlot(m) && isRecord(p) && isRecord(p.generator) && typeof p.generator.id === "string" && Number.isInteger(p.generator.version) && !knownGenerator(p.generator)) later[m] = p;
+    else pending[m] = p;
+  for (const [m, p] of Object.entries(later)) {
+    if (pending[m] || !isRecord(p) || !knownGenerator(p.generator)) continue;
+    try {
+      checkPending(m, p);
+    } catch {
+      continue;
+    }
+    pending[m] = p;
+    delete later[m];
+  }
+  const { openLater, ...rest } = s;
+  return Object.keys(later).length ? { ...rest, pending, openLater: later } : { ...rest, pending };
+}
+
 export function validate(s) {
   if (!isRecord(s) || s.schema !== "skilltrail.academy.finance" || s.version !== 3) fail("save");
   if (!isRecord(s.seeds) || !isSeed(s.seeds.pro) || !isSeed(s.seeds.train)) fail("seeds");
@@ -174,24 +218,7 @@ export function validate(s) {
   for (const kind of ["attempts", "helpEvents", "notes"])
     if (!unique(s[kind].map((r) => r.id))) fail("duplicate " + kind + " id");
   checkGames(s.games);
-  for (const [m, p] of Object.entries(s.pending)) {
-    if (
-      !isSlot(m) ||
-      (isItemSlot(m) && (p?.mode !== "exercise" || !strings(p.skills) || !isRecord(p.skillOf) || !isRecord(p.snapshot))) ||
-      !isRecord(p) ||
-      typeof p.id !== "string" ||
-      typeof p.caseId !== "string" ||
-      !Number.isInteger(p.hint) ||
-      p.hint < 0 ||
-      p.hint > 3 ||
-      !isRecord(p.generator) ||
-      // An open exercise must be displayable: its generator must exist here.
-      !knownGenerator(p.generator)
-    )
-      fail("pending attempt");
-    checkGenerator(p.generator);
-    if (!isItemSlot(m) && p.snapshot !== undefined) checkSnapshot(p.snapshot, m);
-  }
+  for (const [m, p] of Object.entries(s.pending)) checkPending(m, p);
   return s;
 }
 
@@ -417,7 +444,7 @@ export function load(raw, setAside = {}) {
   let s = initial();
   if (!fresh)
     try {
-      s = validate(JSON.parse(raw[key]));
+      s = validate(sortOpen(JSON.parse(raw[key])));
     } catch {
       bad.push(key);
     }

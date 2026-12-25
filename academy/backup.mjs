@@ -9,7 +9,7 @@
 // saves). Records are merged by id: known ids are skipped, ids with a
 // different content are reported as conflicts and the current version wins.
 
-import { key, merge, validate, fromLegacy, quarantinePrefix, storageKeys, prefKeys } from "./progress.mjs";
+import { key, merge, validate, fromLegacy, quarantinePrefix, sortOpen, storageKeys, prefKeys } from "./progress.mjs";
 
 export const FORMAT = "skilltrail.academy.backup";
 // Earlier versions wrote the current save twice, indented: a full browser
@@ -40,7 +40,7 @@ function addAll(into, from) {
 // Turns any supported object into records. Throws if unsupported.
 function extract(obj) {
   if (obj?.schema === "skilltrail.academy.finance" && obj.version === 3) {
-    const s = validate(obj);
+    const s = validate(sortOpen(obj));
     return { attempts: s.attempts, helpEvents: s.helpEvents, notes: s.notes, games: s.games ?? [] };
   }
   if (obj?.version === 2) return fromLegacy(obj, 2);
@@ -82,7 +82,7 @@ export function parseBackup(text) {
     if (obj.state) {
       try {
         addAll(records, extract(obj.state));
-        session = sessionOf(obj.state);
+        session = sessionOf(sortOpen(obj.state));
         sources.push("state");
       } catch {
         unreadable.push("state");
@@ -91,7 +91,7 @@ export function parseBackup(text) {
   } else {
     try {
       addAll(records, extract(obj));
-      if (obj.version === 3) session = sessionOf(obj);
+      if (obj.version === 3) session = sessionOf(sortOpen(obj));
       sources.push(`save v${obj.version}`);
     } catch {
       throw Error("This file is not a Skilltrail Academy backup.");
@@ -106,7 +106,7 @@ export function parseBackup(text) {
 // Where the learner was: case numbers and open exercises (v3 only; the
 // state was validated by extract()).
 function sessionOf(state) {
-  return { seeds: { ...state.seeds }, exerciseSeeds: { ...(state.exerciseSeeds ?? {}) }, pending: structuredClone(state.pending) };
+  return { seeds: { ...state.seeds }, exerciseSeeds: { ...(state.exerciseSeeds ?? {}) }, pending: structuredClone(state.pending), ...(state.openLater ? { openLater: structuredClone(state.openLater) } : {}) };
 }
 
 // Full restore, on top of the merge: an explicit learner choice. An open
@@ -123,6 +123,8 @@ export function restoreSession(state, session) {
       report.restored.push(m);
     }
   }
+  // Exercises of a newer version keep waiting here too.
+  for (const [m, p] of Object.entries(session.openLater ?? {})) if (!state.openLater?.[m]) (state.openLater ??= {})[m] = structuredClone(p);
   // Case numbers never go back: take the furthest of here, the backup and
   // any open exercise, so a case already seen is not served again as new.
   for (const [m, seed] of Object.entries(session.seeds)) {
