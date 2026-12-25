@@ -416,7 +416,7 @@ def test_new_data():
       "len(known) counts the known ratings and known.mean() averages them. On an empty column, mean() gives nan: test len(known) first.",
       "reviews[\"rating\"].isna() is True where the rating is missing. Use it in .loc, then .tolist() on the column order.",
     ],
-    docs: [["NaN", "“Not a number”: how pandas shows a missing value. NaN == NaN is False, so use isna() and notna()."], ["dropna(), fillna(value)", "Leave out the missing values, or replace them. On a whole table, dropna() drops a row as soon as any cell is empty."], ["mean(), sum(), count()", "They skip the missing values."]],
+    docs: [["What NaN means", "“Not a number”: how pandas shows a missing value. NaN == NaN is False, so use isna() and notna()."], ["dropna(), fillna(value)", "Leave out the missing values, or replace them. On a whole table, dropna() drops a row as soon as any cell is empty."], ["mean(), sum(), count()", "They skip the missing values."]],
     takeaway: "No answer is not a zero. Say how many are missing, next to the average.",
     skill: "python.pandas-cleaning.write",
     objectives: { test_to_ask: "python.pandas-selecting.write", test_no_rating: "python.data-validation.write" },

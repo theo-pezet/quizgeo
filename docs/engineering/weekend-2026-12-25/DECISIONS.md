@@ -638,3 +638,4 @@
 **Constat.** Même mesure que D-092 : ce module s'ouvrait sur une fonction de 46 lignes, sans avoir fait lire une seule réponse JSON.
 **Décision.** Un module court juste avant : réponse JSON, champ absent, adresse, statut, pages, page HTML enregistrée, puis une synthèse. Aucun réseau.
 **Test modifié.** `test_atlas_long_pages.py` (jamais publié) compte 11 modules Python au lieu de 9. La CI de la PR 120 a échoué une fois pour cette raison : je n'avais pas lancé ce fichier, rangé avec les tests ATLAS.
+**Deuxième correction.** Un titre de documentation réduit à « NaN » déclenchait le contrôle des trous dans le texte. Le titre a changé, le contrôle est intact. Tous les tests navigateur qui touchent à Python ont ensuite été joués ici (Chromium).
