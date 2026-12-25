@@ -295,3 +295,9 @@
 **Décision.** 44 exercices passent en version 2 : mêmes chiffres, même ordre, même bonne réponse, même correction ; seul le texte des réponses change (`exercises/options-v2.mjs`). Un test vérifie que rien d'autre ne change et limite le biais à 40 % pour les choix de trois réponses ou plus.
 **Compatibilité.** Les versions 1 et leurs empreintes sont intactes : un exercice déjà ouvert se termine dans sa version.
 **Limite connue.** Quatre étapes de mission gardent leur texte, car une mission commencée ne doit pas changer en route. Les questions oui/non ne sont pas concernées. Formulations sans relecture humaine.
+
+## D-050 — Exercices de lecture Python : la page parle de questions, pas de code
+
+**Constat.** Dans les 12 exercices de lecture, « See the tests » et « Show the solution » affichaient « undefined ». Sur téléphone, les questions étaient cachées sous un onglet « Code ». S'il manquait une réponse, le message s'écrivait dans un onglet caché : le bouton semblait ne rien faire. Demander un indice effaçait les réponses cochées.
+**Décision.** Onglets « Task / Questions / Result » ; plus de section de tests ; la solution donne chaque bonne réponse avec son explication ; le message, placé près du bouton, nomme les questions sans réponse et y mène ; les réponses cochées sont conservées. Dans tous les exercices à choix, un filet sépare les réponses.
+**Contrôle.** `test_python_questions.py`, dans la partie « pages » de la CI (Chromium).

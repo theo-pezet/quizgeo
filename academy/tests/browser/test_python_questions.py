@@ -24,3 +24,28 @@ def test_right_answers_are_accepted_wherever_they_are(page):
     doc = saved(page, lambda s: s["attempts"])
     assert doc["attempts"][-1]["evaluationRef"] == "py5.review-dashboard@2"
     assert page.errors == []
+
+
+def test_reading_exercise_on_a_phone(page):
+    """The page speaks about questions, not code; nothing shows “undefined”."""
+    page.set_viewport_size({"width": 390, "height": 844})
+    _open(page, "py2.traceback-chain")
+    tabs = page.locator(".ws-panes [role=tab]").all_inner_texts()
+    assert tabs == ["Task", "Questions", "Result"]
+    assert page.get_by_text("See the tests").count() == 0
+    act(page, "py-pane-main")
+    page.locator('#pyQuestions input[name="q_where"][value="0"]').check()
+
+    act(page, "py-answer-py2.traceback-chain")
+    message = page.locator("#pyAnswerMsg")
+    assert message.is_visible() and "Still open: 2, 3" in message.inner_text()
+    assert page.evaluate("document.activeElement.name") == "q_what"
+
+    act(page, "py-pane-brief")
+    act(page, "py-hint-py2.traceback-chain")
+    assert page.locator('#pyQuestions input[name="q_where"][value="0"]').is_checked(), "a hint keeps the answers"
+    act(page, "py-solution-py2.traceback-chain")
+    solution = page.locator(".pysolution")
+    assert "conv is None" in solution.inner_text() and solution.locator("li").count() == 3
+    assert "undefined" not in page.locator("#pyWorkspace").text_content()
+    assert page.errors == []

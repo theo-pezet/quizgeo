@@ -1076,7 +1076,12 @@ fieldset.choice label {
   gap: 10px;
   align-items: center;
   min-height: 44px;
+  padding: 9px 0;
+  line-height: 1.4;
   font-weight: 400;
+}
+fieldset.choice label + label {
+  border-top: 1px solid var(--line);
 }
 fieldset.choice label input {
   flex: none;
@@ -3646,6 +3651,15 @@ textarea,
 
 p.tag {
   width: fit-content;
+}
+.workspace > .lesson > .tabs {
+  margin-bottom: 12px;
+}
+.pyanswermsg {
+  font-weight: 700;
+}
+.pyanswermsg:empty {
+  display: none;
 }
 .pyhints:empty {
   display: none;
