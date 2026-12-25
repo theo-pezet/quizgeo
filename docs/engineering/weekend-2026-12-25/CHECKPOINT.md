@@ -22,7 +22,7 @@
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
 | Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 112) |
 | Suite | PR 112 (réussites jamais perdues) à fusionner quand sa CI est verte |
-| Parcours au hasard Firefox et WebKit | Téléphone : 6 parcours, environ 23 300 actions, aucun défaut (alertes : consignes qui emploient « undefined »). Ordinateur, dix jours plus tard : relancé |
+| Parcours au hasard Firefox et WebKit | Fini : 12 parcours, environ 60 000 actions, téléphone et ordinateur, aucun défaut (fausses alertes : consignes qui emploient « undefined ») |
 | Rapport final | Lundi 28 décembre |
 
 **Règles pour la suite :** PR vers `academy/checkpoint-qa`, fusion quand la CI est verte. Aucun déploiement avant lundi : un seul tag et une seule approbation, donnés par Théo (la session ne peut pas créer de tag).

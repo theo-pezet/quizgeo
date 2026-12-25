@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 from test_atlas_js import serve_atlas_js
 
 # Lesson texts that use these words on purpose, and what a learner's own page shows.
-LESSONS = re.compile(r"stays undefined across|relative lift undefined|null/undefined|is\s+undefined|undefined\.name|=== undefined|\(undefined on zero|undefined when actual|undefined denominator|with undefined precision|mathematically undefined|xundefined|NaN")
+LESSONS = re.compile(r"stays undefined across|relative lift undefined|null/undefined|is\s+undefined|undefined\.name|=== undefined|\(undefined on zero|undefined when actual|undefined denominator|with undefined precision|report undefined metrics|mathematically undefined|xundefined|NaN")
 BROKEN = re.compile(r"undefined|\[object Object\]|Infinity")
 SKIP = "Download|Export|Delete|Erase|Import|Backup file"
 VALUES = ["", "0", "-1", "12,5", "1e9", "abc", "<b>x</b>", "999999999999", "  7 "]
