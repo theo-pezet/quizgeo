@@ -435,6 +435,20 @@ input[type="file"]::file-selector-button:hover {
   border-color: var(--action-edge);
   color: var(--action-ink);
 }
+/* The last work is done: what comes next leads, going back to it follows. */
+.btn.next-step {
+  background: var(--action);
+  border-color: var(--action-edge);
+  color: var(--action-ink);
+}
+.btn.next-step:hover {
+  border-color: var(--ink);
+}
+.btn.next-step ~ .btn.primary {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
 a.btn {
   color: var(--ink);
 }

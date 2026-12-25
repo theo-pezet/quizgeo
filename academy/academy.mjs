@@ -31,6 +31,7 @@ import { focusModule } from "./module-path.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
+import { dailyPick, nextAfter, nextFinanceStep, solved } from "./next-step.mjs";
 import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
@@ -459,6 +460,10 @@ function financeCandidates() {
   if (attempts.length) {
     const last = [...attempts].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
     if (last.lessonId && lessonById[last.lessonId]) {
+      const next = solved(last) ? nextFinanceStep(attempts, last, { chapters: CHAPTERS, lessonById }) : null;
+      // Reading a lesson opens its quick check without touching it. Something
+      // solved since then leads to what follows, as if it were not open.
+      if (next) for (const c of out) if (c.key.startsWith("pending:ex:") && c.action !== next.action && Date.parse(c.at) < Date.parse(last.at)) c.next = next;
       out.push({
         rank: 1,
         at: last.at,
@@ -469,6 +474,7 @@ function financeCandidates() {
         detail: `Last checked attempt · ${score(last)}/${last.skills?.length ?? 0} correct · ${attemptLabel(state, last)}`,
         action: "l-lesson-" + last.lessonId,
         cta: "Resume →",
+        next,
       });
     } else if (last.mode) {
       const m = last.mode === "train" ? "train" : "pro";
@@ -613,6 +619,11 @@ function pythonCandidates() {
     for (const a of attempts) if (a && a.exerciseId === exId && isoDate(a.at) && (!best || Date.parse(a.at) > Date.parse(best.at))) best = a;
     return best;
   };
+  const passed = new Set(attempts.filter((a) => a?.ok).map((a) => a.exerciseId));
+  const nextOf = (exId, att) => {
+    const id = att?.ok ? nextAfter(PY_MODULES.flatMap((m) => m.exercises.map((e) => e.id)), passed, exId) : null;
+    return id ? { title: pyExerciseById[id].title, action: "py-open-" + id } : null;
+  };
   const attemptDetail = (att) => `Last test run · ${att.passed}/${att.total} tests passed${att.ok ? " (all passed)" : ""}.`;
   const savedExercises = d?.exercises && typeof d.exercises === "object" ? d.exercises : {};
   if (d) {
@@ -641,6 +652,7 @@ function pythonCandidates() {
             : "Draft saved on this device — not tested yet.",
         action: "py-open-" + exId,
         cta: "Resume exercise →",
+        next: testedCurrent ? nextOf(exId, att) : null,
       });
     }
     const attByEx = new Map();
@@ -663,6 +675,7 @@ function pythonCandidates() {
         detail: attemptDetail(att),
         action: "py-open-" + exId,
         cta: "Resume exercise →",
+        next: nextOf(exId, att),
       });
     }
     for (const [pid, project] of Object.entries(d.projects ?? {})) {
@@ -716,6 +729,14 @@ function atlasCandidates() {
   const out = [];
   const s = todayData.atlas;
   if (!s) return out;
+  const steps = [
+    ...ATLAS_WORK_ITEMS.map((w) => ({ id: w.id, title: w.title, action: "atlas-open-" + w.id, passed: (s.htmlAttempts ?? []).some((a) => a?.passed && a.activityId === w.id) })),
+    ...(s.jsAvailable === true ? (s.jsModules ?? []).flatMap((m) => m.items) : []),
+  ];
+  const nextOf = (id, ok) => {
+    const next = ok ? nextAfter(steps.map((x) => x.id), new Set(steps.filter((x) => x.passed).map((x) => x.id)), id) : null;
+    return next ? steps.find((x) => x.id === next) : null;
+  };
   const htmlLatest = new Map();
   for (const a of s.htmlAttempts ?? []) {
     if (!a?.activityId || !isoDate(a.at)) continue;
@@ -745,6 +766,7 @@ function atlasCandidates() {
           : "Saved HTML/CSS draft on this device — not checked yet.",
       action: "atlas-open-" + d.id,
       cta: "Resume activity →",
+      next: nextOf(d.id, testedCurrent && att.passed),
     });
   }
   for (const [id, att] of htmlLatest) {
@@ -761,6 +783,7 @@ function atlasCandidates() {
       detail: `Last check saved on this device · ${att.passed ? "passed" : "not yet complete"}.`,
       action: "atlas-open-" + id,
       cta: "Resume activity →",
+      next: nextOf(id, att.passed),
     });
   }
   // JavaScript candidates exist only when the JavaScript modules are truly
@@ -785,6 +808,7 @@ function atlasCandidates() {
             : `Last tests saved on this device · ${item.lastPassed ? "passed" : "not yet complete"}.`,
           action: item.action,
           cta: "Resume →",
+          next: nextOf(item.id, !edited && item.lastPassed),
         });
       }
     }
@@ -812,7 +836,7 @@ function todayResumeCard(c) {
       <h1 id="today-resume-title">Continue: ${esc(c.title)}</h1>
       <p class="muted">${esc(c.lab)}</p>
       <p>${esc(c.detail)}</p>
-      <div class="row"><button class="btn primary" type="button" data-action="${esc(c.action)}">${esc(c.cta)}</button>${c.lessonAction ? `<button class="btn" type="button" data-action="${esc(c.lessonAction)}">Open the lesson</button>` : ""}<button class="btn" type="button" data-action="lab">Browse labs</button></div>
+      <div class="row">${c.next ? `<button class="btn next-step" type="button" data-action="${esc(c.next.action)}">Next: ${esc(c.next.title)} →</button>` : ""}<button class="btn primary" type="button" data-action="${esc(c.action)}">${esc(c.cta)}</button>${c.lessonAction ? `<button class="btn" type="button" data-action="${esc(c.lessonAction)}">Open the lesson</button>` : ""}<button class="btn" type="button" data-action="lab">Browse labs</button></div>
     </div>
   </section>`;
 }
@@ -841,8 +865,16 @@ function todayTiles() {
     <button class="card tile" type="button" data-action="skill"><span class="small muted">Passport</span><b>What you can prove</b><span class="small muted">Skills and evidence from your checked work, under each lab's policy</span><span class="go">Open passport →</span></button>
   </div>`;
 }
+// One formula a day to find again from memory, among the lessons already
+// practised. Opening it counts as help, like in the Library (data-lesson).
+function formulaOfTheDay() {
+  const practised = new Set((state?.attempts ?? []).map((a) => a?.lessonId));
+  const l = dailyPick(LESSONS.filter((x) => x.formula && practised.has(x.id)), new Date());
+  if (!l) return `<span class="visual-label">A first formula</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>`;
+  return `<span class="visual-label">Today’s formula</span><p id="formulaOfTheDay">From memory: ${esc(l.title)}</p><p class="tiny muted">${esc(l.formula.name)}. Say it or write it down before you look.</p><details data-lesson="${esc(l.id)}"><summary>Show the formula</summary><div class="formula">${l.formula.text.split(/\s{3,}|\n/).map(esc).join("<br>")}</div>${l.formula.note ? `<p class="tiny muted">${esc(l.formula.note)}</p>` : ""}${btn("Open the lesson", "l-lesson-" + l.id)}</details>`;
+}
 function sessionPacesHtml() {
-  return `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div>`;
+  return `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual">${formulaOfTheDay()}${btn("Open formula library", "book")}</div></div>`;
 }
 function todayPage() {
   const info = todayStateInfo();
