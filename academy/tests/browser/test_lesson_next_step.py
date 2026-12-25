@@ -21,3 +21,20 @@ def test_a_mistake_leads_to_a_new_case_and_a_success_to_the_next_level(page):
     page.click("#item button.primary")
     assert main.all_inner_texts() == ["Level 2 →"]
     assert page.errors == []
+
+
+def test_two_misses_in_a_row_point_back_to_what_is_missing(page):
+    open_lesson(page, "math", "math.percentages")
+    act(page, "l-tab-practice")
+    for wanted in (0, 1):
+        fill_expected(page, SLOT, wrong=True)
+        page.click("#item button.primary")
+        page.locator("#review").wait_for()
+        assert page.locator("#stuck").count() == wanted
+        if not wanted:
+            page.locator(".workspace .lesson button.primary").click()
+    text = page.inner_text("#stuck")
+    assert "2 misses in a row" in text and "“Fractions and ratios”, not solved yet" in text
+    page.locator("#stuck button").last.click()
+    assert "Fractions and ratios" in page.inner_text("#main h1")
+    assert page.errors == []

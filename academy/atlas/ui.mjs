@@ -8,6 +8,7 @@
 // unchanged without ATLAS, and public activation stays disabled outside the
 // explicit local ?atlas=1 development opt-in.
 
+import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { focusModule } from "../module-path.mjs";
 import { practiseAgain } from "./practise-again.mjs";
 import { FOUNDATION_LESSONS } from "./foundations-lessons.mjs";
@@ -1231,8 +1232,9 @@ export function createAtlasUI(ctx) {
     } else {
       helpText = "Read the lines that did not pass, change your code and check again.";
     }
+    const stuck = latest.outcome === "independent" || latest.outcome === "with-help" ? "" : codeStuckText(missesInARow(store.doc.attempts.filter((a) => a.activityId === id), (a) => a.passed), (atlasWorkItem(id)?.hints ?? []).length - shownHints(id, latest.version));
     const outcomeTag = latest.outcome === "independent" ? "Solved on your own" : latest.outcome === "with-help" ? "Solved with guidance" : "Not yet complete";
-    return `<p class="tag" id="atlasOutcomeTag">${esc(outcomeTag)}</p><p class="tiny" id="atlasResultSummary"><strong>${passed} / ${total} deterministic checks passed.</strong> ${helpText}</p><ul class="pytests" id="atlasChecks">${list}</ul>${diagnostics}<details class="tiny muted"><summary>Reference of this check</summary><code>${esc(latest.evaluationRef)}</code> · attempt <code>${esc(latest.id)}</code></details>`;
+    return `<p class="tag" id="atlasOutcomeTag">${esc(outcomeTag)}</p><p class="tiny" id="atlasResultSummary"><strong>${passed} / ${total} deterministic checks passed.</strong> ${helpText}</p><ul class="pytests" id="atlasChecks">${list}</ul>${stuck ? `<p class="notice" id="atlasStuck">${esc(stuck)}</p>` : ""}${diagnostics}<details class="tiny muted"><summary>Reference of this check</summary><code>${esc(latest.evaluationRef)}</code> · attempt <code>${esc(latest.id)}</code></details>`;
   }
 
   function renderWork(id) {
