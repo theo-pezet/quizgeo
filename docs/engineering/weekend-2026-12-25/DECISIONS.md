@@ -694,4 +694,4 @@
 **Décision.** Un module de neuf activités avant « Text and files » : couper et nettoyer, début et fin, puis un motif à la fois (`search`, `fullmatch`, `findall`, groupes, `sub`), une réparation (le motif trop gourmand) et cinq questions.
 **Deux compétences ajoutées.** Lire un motif avant de le lancer, réparer un motif. Les anciennes ne changent pas.
 **Message d'erreur.** Un motif qui ne trouve rien rend `None`, comme un `return` oublié : le message cite les deux causes et le texte testé.
-**Vérifié.** 300 tirages par solution, chaque mauvaise réponse échoue à tous les tirages, 14 solutions écrites autrement passent, et les réponses des questions viennent de Python lui-même.
+**Vérifié.** 300 tirages par solution, chaque mauvaise réponse échoue à tous les tirages, 15 solutions écrites autrement passent, et les réponses des questions viennent de Python lui-même.
