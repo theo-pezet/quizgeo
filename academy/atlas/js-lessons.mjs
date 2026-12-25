@@ -17,7 +17,7 @@ import {
 } from "./js-dom-curriculum.mjs";
 import { createStoredAtlasJsAssistanceEvent } from "./js-storage.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
-import { RUN_FAILURES, consoleValue, selectLine } from "./forms-workspace.mjs";
+import { RUN_FAILURES, consoleValue, focusHelp, selectLine } from "./forms-workspace.mjs";
 
 const PAGE = "atlas:lesson:";
 const MAX_CODE = 12000;
@@ -331,11 +331,17 @@ ${usesPage() ? `<details><summary>HTML of the page</summary>${snippet(body)}</de
     paint();
   }
   const setHtml = (id, html) => { const el = $(id); if (el && el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; } };
+  let origin = null;
   function paint() {
     if (typeof document === "undefined" || !$("lessonWorkspace") || !lesson()) return;
     const focused = document.activeElement?.id;
     setHtml("lessonActions", actionsHtml());
-    if (focused && document.activeElement?.id !== focused) ($(focused)?.disabled ? $("lessonStop") : $(focused))?.focus();
+    // Run and Stop take turns being disabled: the focus follows, then comes back.
+    if (focused && document.activeElement?.id !== focused) {
+      const stopped = focused === "lessonStop" && $(focused)?.disabled;
+      if (focused !== "lessonStop") origin = focused;
+      ($(focused)?.disabled ? $(stopped ? origin ?? "lessonRun" : "lessonStop") : $(focused))?.focus();
+    }
     const message = view.message || defaultMessage();
     if ($("lessonMessage").textContent !== message) $("lessonMessage").textContent = message;
     setHtml("lessonOutputs", outputHtml());
@@ -357,6 +363,7 @@ ${usesPage() ? `<details><summary>HTML of the page</summary>${snippet(body)}</de
     }));
     touched = true;
     setHtml("lessonHelp", helpHtml());
+    focusHelp($("lessonHelp"), kind);
     await written;
   }
   function replaceCode(code, kind) {

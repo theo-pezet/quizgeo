@@ -427,3 +427,11 @@
 **Vérification.** 53 programmes faux refusés par le contrôle visé, 7 autres bonnes réponses acceptées, parcours complet au clavier dans un vrai navigateur.
 **Test modifié.** `test_atlas_path.py` compte 11 modules au lieu de 10, car le Module 10 existe.
 **Limite.** Aucun lecteur d'écran réel n'a été essayé.
+
+## D-068 — Academy suit les règles qu'elle enseigne au Module 10
+
+**Constat.** J'ai passé une vingtaine d'écrans d'Academy à axe-core (deux thèmes et deux largeurs pour sept d'entre eux), puis activé au clavier environ 170 boutons en regardant où allait le focus. axe ne signale que deux points mineurs. La sonde a trouvé de vrais défauts : dans les ateliers ATLAS, Run, Run tests, Show hint et Show a solution faisaient perdre sa place à la personne qui utilise le clavier. Deux boutons de Missions aussi.
+**Décision.** Le focus passe de Run à Stop pendant l'exécution, puis revient. Après une aide, il va sur le texte ouvert, sauf si la personne est déjà ailleurs. Une page nouvelle donne toujours le focus à son titre si l'élément prévu n'existe pas. Un redessin tardif garde la place.
+**Vérification.** `test_atlas_focus.py`, cinq tests, sur trois moteurs en CI.
+**Restent.** Le nom vocal des boutons du menu sépare les mots par un tiret absent à l'écran ; quelques titres de panneau sautent un niveau. Sans effet sur l'usage au clavier.
+**Limite.** axe-core n'a pas été ajouté au dépôt. Aucun lecteur d'écran réel n'a été essayé.
