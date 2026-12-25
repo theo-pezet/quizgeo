@@ -525,3 +525,9 @@
 **Limite.** Un historique déjà raccourci par QA9 ne peut pas être reconstitué.
 
 **Firefox et WebKit.** Parcours au hasard lancé dans la CI, sur une branche jetable jamais fusionnée (`claude/walk-engines`). Résultats dans CHECKPOINT.md.
+
+## D-079 — Une réussite ne disparaît jamais
+
+**Règle.** Quoi que fasse l'apprenant ensuite, une compétence ou un exercice réussi ne redescend pas. C'est maintenant vérifié par un test à actions tirées au hasard pour Python (8 400 actions). Avec l'ancien code, ce test montre aussi « Retained » qui redevenait « Shown on your own ».
+**ATLAS, Modules 4 à 10.** L'historique garde 40 essais par exercice, dont ceux qui prouvent une compétence. L'essai qui réussissait l'exercice entier pouvait partir s'il ne prouvait rien de nouveau : l'exercice n'était plus « réussi ». Corrigé, reproduit par un test.
+**Finance.** Aucun essai n'est jamais supprimé : pas concerné.

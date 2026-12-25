@@ -5,6 +5,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { attemptsWithin, openPythonStore, status, exportBackup, mergeBackup, KEY, LIMITS } from "./store.mjs";
+import { REFERENTIALS } from "./referentials.mjs";
 import { pythonEvidence } from "./evidence.mjs";
 import { explain } from "./errors.mjs";
 import { zip, crc32 } from "./zip.mjs";
@@ -229,4 +230,31 @@ test("practising more on an exercise never takes back what was shown without hel
   assert.equal(status(), "independent");
   for (let i = 0; i < 60; i++) s.save("py0.ctr", "reset " + i, "reset");
   assert.equal(s.revisions("py0.ctr").length, LIMITS.revisionsPerExercise, "the limit holds even with resets only");
+});
+
+test("whatever the learner does, a Python skill never goes back down", () => {
+  const RANK = ["none", "with-help", "independent", "retained"];
+  const exercises = Object.entries(REFERENTIALS).slice(0, 12).map(([key, tests]) => ({ id: key.split("@")[0], version: Number(key.split("@")[1]), tests: Object.keys(tests) }));
+  for (let seed = 1; seed <= 12; seed++) {
+    let r = seed * 7919, t = Date.UTC(2026, 0, 1);
+    const pick = (n) => (r = (r * 48271) % 2147483647) % n;
+    const s = openPythonStore(memory(), { now: () => new Date((t += 1000)).toISOString() });
+    let best = {};
+    for (let i = 0; i < 700; i++) {
+      const x = exercises[pick(3) + (seed % 4) * 3];
+      const what = pick(20);
+      if (what < 11) s.save(x.id, `code ${i}`, ["run", "autosave", "test"][pick(3)]);
+      else if (what === 11) s.save(x.id, "starter", "reset");
+      else if (what === 12 && pick(6) === 0) s.help(x.id, ["hint-1", "hint-2", "solution"][pick(3)]);
+      else if (what === 13) t += pick(9) * 86_400_000;
+      else if (what > 13) s.attempt(x.id, x.version, 1, x.tests.map((name) => ({ name, ok: pick(4) > 0 })));
+      if (i % 20) continue;
+      const now = pythonEvidence(s.data, {});
+      for (const [skill, e] of Object.entries(now)) {
+        const rank = RANK.indexOf(e.status);
+        assert.ok(rank >= (best[skill] ?? 0), `${skill}: ${RANK[best[skill]]} → ${e.status} (seed ${seed}, step ${i})`);
+        best[skill] = rank;
+      }
+    }
+  }
 });
