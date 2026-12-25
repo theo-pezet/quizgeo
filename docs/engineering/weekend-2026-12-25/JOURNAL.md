@@ -115,3 +115,4 @@
 - Finance : 8 000 exercices tiennent là où 3 700 saturaient, sans perte (D-059).
 - Finance : arrondis et fautes de langue corrigés dans 25 exercices, nouvelle version de chacun (D-060).
 - PR 101 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7ee90ea`.
+- Python : 26 exercices essayés avec d'autres bonnes réponses. Quatre en refusaient une, corrigés en version 2 (D-061).

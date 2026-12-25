@@ -369,3 +369,10 @@
 **Décision.** Nouvelles versions de 25 exercices ; les versions publiées restent intactes. Huit ne proposent plus que des cas dont chaque étape tombe juste. Les autres corrigent la langue (« 1 points », « a 80% margin »), un indice, et « p = 0 » : une valeur p n'est jamais nulle, on lit désormais « p < 0.0001 ».
 **Notation.** Un centime d'écart est accepté sur un montant d'au moins 1 €, sauf si l'erreur typique de l'exercice est reconnue. Les nombres entiers et les parts entre 0 et 1 restent stricts. Les réponses déjà notées ne changent pas.
 **Méthode.** Un script a recalculé toutes les opérations affichées dans les corrections des 181 générateurs, sur 60 tirages chacun. Il reste trois écarts d'une unité sur la dernière décimale, couverts par la tolérance.
+
+## D-061 — Python : une bonne réponse écrite autrement est acceptée
+
+**Méthode.** Pour 26 exercices, j'ai écrit d'autres solutions qui respectent la consigne, puis je les ai passées au correcteur sur des centaines de tirages.
+**Défauts trouvés.** `py2.validate-row` et `py2.handle-errors` refusaient à chaque fois une solution qui suit l'ordre de la consigne, car le correcteur attendait un autre ordre. `py0.split-budget` refusait environ une fois sur dix l'écriture la plus naturelle, à cause des décimales approchées de Python, sans l'expliquer. `py0.conversion-rate` refusait très rarement `c * 100 / v`.
+**Décision.** Version 2 de ces quatre exercices. L'ordre des messages ne compte plus. Pour le budget, la règle reste stricte (un centime manquant est une vraie erreur) : la consigne et le message disent maintenant pourquoi et quoi faire.
+**Pour que cela ne revienne pas.** Ces autres solutions sont gardées dans `tests/scientific/alternatives.py` et vérifiées à chaque CI.
