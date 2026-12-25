@@ -17,6 +17,7 @@ import { CASE_ITEMS, CASE_POLICY, CASE_SKILLS } from "./case-curriculum.mjs";
 import { DEBUG_ITEMS, DEBUG_POLICY, DEBUG_SKILLS } from "./debug-curriculum.mjs";
 import { PAGE_ITEMS, PAGE_POLICY, PAGE_SKILLS } from "./page-curriculum.mjs";
 import { readPage } from "./page-engine.mjs";
+import { GIT_ITEMS, GIT_POLICY, GIT_SKILLS, playGit } from "./git-curriculum.mjs";
 import { STEPS_ITEMS, STEPS_POLICY, STEPS_SKILLS } from "./steps-curriculum.mjs";
 import { MEASURE_ITEMS, MEASURE_POLICY, MEASURE_SKILLS } from "./measure-curriculum.mjs";
 import { SERVER_ITEMS, SERVER_POLICY, SERVER_SKILLS } from "./server-curriculum.mjs";
@@ -515,8 +516,8 @@ const checkout = {
 export const FORMS_ITEMS = Object.freeze([reading, validating, errors, state, submission, debugging, checkout].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1 })));
 export const FORMS_ITEM_IDS = Object.freeze(FORMS_ITEMS.map((item) => item.id));
 
-// Modules 1B, 2B and 5 to 11 share the engine below, the workspace and the storage.
-export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS, ...CASE_ITEMS, ...ACCESS_ITEMS, ...DEBUG_ITEMS, ...STEPS_ITEMS, ...PAGE_ITEMS]);
+// Modules 1B, 2B and 5 to 12 share the engine below, the workspace and the storage.
+export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS, ...CASE_ITEMS, ...ACCESS_ITEMS, ...DEBUG_ITEMS, ...STEPS_ITEMS, ...PAGE_ITEMS, ...GIT_ITEMS]);
 export const FORMS_COURSE = Object.freeze({
   module: 4, title: "Forms and interactive apps", items: FORMS_ITEMS, skills: FORMS_SKILLS, policy: FORMS_POLICY,
   summary: "Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor & Pine shop.",
@@ -562,9 +563,17 @@ export const PAGE_COURSE = Object.freeze({
   summary: "Show pictures that everyone can understand, build a price table, ask the right questions in a form, and show what can be clicked. Ends with a complete product page.",
 });
 export const isPageItem = (item) => item?.language === "html";
+// Module 12: a list of Git commands, played in memory by git-engine.mjs.
+export const GIT_COURSE = Object.freeze({
+  module: 12, title: "Git: save, compare, share", items: GIT_ITEMS, skills: GIT_SKILLS, policy: GIT_POLICY,
+  summary: "Keep every version of your work, find what changed, undo a mistake, work on a branch, solve a conflict and share with a team. Ends with a week at the shop. Git is simulated here: nothing leaves this page.",
+});
+export const isGitItem = (item) => item?.language === "git";
+// Graded by rules that read the work itself, without the Runner.
+export const isRuleItem = (item) => isPageItem(item) || isGitItem(item);
 const moduleRank = (number) => ({ "1B": 1.5, "2B": 2.5 })[number] ?? number;
 export const inModuleOrder = (modules) => [...modules].sort((a, b) => moduleRank(a.number) - moduleRank(b.number));
-export const FORMS_COURSES = Object.freeze([PAGE_COURSE, STEPS_COURSE, FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE, CASE_COURSE, ACCESS_COURSE, DEBUG_COURSE]);
+export const FORMS_COURSES = Object.freeze([PAGE_COURSE, STEPS_COURSE, FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE, CASE_COURSE, ACCESS_COURSE, DEBUG_COURSE, GIT_COURSE]);
 export const courseOf = (item) => FORMS_COURSES.find((course) => course.items.includes(item));
 
 export const getFormsItem = (id, version = null) => FORMS_ALL_ITEMS.find((item) => item.id === id && (version === null || item.version === version)) ?? null;
@@ -685,7 +694,7 @@ export const withHarness = (code, append) => (append ? `${code}\n${append}` : co
 export function buildFormsPlan(item, seed) {
   if (!isFormsSeed(seed)) throw Error("ATLAS forms: invalid seed.");
   // One fact per rule: what is wrong in the page, or an empty text.
-  if (isPageItem(item)) return item.rules.map(({ check, label, wants }, index) => ({ id: `${item.id.slice("atlas.forms-".length)}-${index + 1}`, check, label, wants, generated: false, actions: [], see: ["page"], observeIds: [], expected: [[null, ""]], untouched: [[null, null]] }));
+  if (isRuleItem(item)) return item.rules.map(({ check, label, wants }, index) => ({ id: `${item.id.slice("atlas.forms-".length)}-${index + 1}`, check, label, wants, generated: false, actions: [], see: ["page"], observeIds: [], expected: [[null, ""]], untouched: [[null, null]] }));
   return item.scenarios(random(seed)).map((scenario, index) => {
     // Module 5: a scenario may bring its own data, so the page differs.
     const own = scenario.data ? withData(item.document, scenario.data) : null;
@@ -719,9 +728,9 @@ function readKey(readings, key) {
   return r[property];
 }
 
-export function observePage(item, code) {
-  const page = readPage(code);
-  return item.rules.map((rule) => ({ steps: [[null, rule.read(page).slice(0, FORMS_LIMITS.valueChars)]] }));
+export function observeRules(item, code) {
+  const work = isGitItem(item) ? playGit(item, code) : readPage(code);
+  return item.rules.map((rule) => ({ steps: [[null, rule.read(work).slice(0, FORMS_LIMITS.valueChars)]] }));
 }
 
 // Turns one validated Runner result into the compact facts an attempt stores.
@@ -781,9 +790,9 @@ const describeValue = (key, value) => {
 
 function gradeScenario(item, scenario, observed) {
   const base = { id: scenario.id, check: scenario.check, label: scenario.label, generated: scenario.generated };
-  if (isPageItem(item)) {
+  if (isRuleItem(item)) {
     const wrong = observed.steps?.[0][1];
-    return wrong === "" ? { ...base, passed: true, where: null, expected: null, actual: null, failure: null } : { ...base, passed: false, where: "In your code", expected: scenario.wants, actual: String(wrong || "nothing could be read"), failure: null };
+    return wrong === "" ? { ...base, passed: true, where: null, expected: null, actual: null, failure: null } : { ...base, passed: false, where: isGitItem(item) ? "In your repository" : "In your code", expected: scenario.wants, actual: String(wrong || "nothing could be read"), failure: null };
   }
   if (observed.failure) return { ...base, passed: false, where: null, expected: null, actual: null, failure: observed.failure };
   for (const [i, expected] of scenario.expected.entries()) {

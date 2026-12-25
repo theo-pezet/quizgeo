@@ -789,3 +789,13 @@
 **Décision.** Sept activités et un projet entre les Modules 1 et 2, numérotés 1B pour ne déplacer aucun numéro déjà enregistré. Contrat séparé `atlas-page@1` : les listes de sécurité des Modules 0 et 1 restent identiques. Menaces, protections et limites : `atlas/IMAGES-TABLES-FORMS.md`.
 **Correcteur.** Chaque échec est une phrase précise (par exemple la ligne d’une balise non fermée). 61 erreurs plausibles échouent au contrôle prévu ; 13 solutions écrites autrement passent. Ces essais ont trouvé un écart avec les navigateurs (`<tbody>` ajouté tout seul), corrigé.
 **À auditer.** Limite de travaux enregistrés portée de 50 à 100 : après un retour à QA9, un travail qui touche plus de 50 de ces exercices serait refusé par l'ancienne page, sans être effacé.
+
+## D-115 — ATLAS : le Module 12 enseigne Git dans un simulateur comparé au vrai
+
+**Constat.** ATLAS menait jusqu'au débogage sans jamais montrer comment garder une version, annuler ou travailler à plusieurs.
+**Décision.** Neuf activités et un projet. Les commandes sont jouées en mémoire par un petit Git écrit pour Academy : rien n'est exécuté, aucun droit nouveau, aucune dépendance.
+**Écarté.** Embarquer une bibliothèque Git (poids, surface de sécurité) ; noter le texte des commandes (refuserait de bonnes méthodes).
+**Preuve.** Le même travail est joué dans le vrai Git et comparé après chaque ligne. Plus de 60 erreurs plausibles échouent au contrôle prévu, 19 autres bonnes méthodes passent. Un essai de robustesse a trouvé une règle `.gitignore` qui bloquait la page : corrigé.
+**À auditer.** Les messages jugés trop vagues (« First commit », « update ») sont refusés : c'est un choix de cours. Écarts connus et limites : `atlas/GIT.md`.
+
+**Complément de D-111 (Python).** Commencer une révision remplaçait le code de l'exercice même quand il n'avait pas pu être enregistré. La révision attend maintenant la confirmation de la base ; sinon elle ne commence pas et le dit.

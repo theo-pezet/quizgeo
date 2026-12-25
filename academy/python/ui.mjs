@@ -1124,13 +1124,19 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>` +
       heading("PYTHON REVIEWS", "Consolidate a skill", "Optional, whenever you like: no schedule, no streak, nothing lost if you skip. A review uses another activity than the ones you already passed, starting from its starting code.") +
       unresolvedNotice(ev) +
+      (reviewRefused ? `<p class="notice" id="pyReviewRefused" role="alert" tabindex="-1">Your last code could not be saved, so the review did not start and nothing was replaced.</p>` : "") +
       (rows || `<p class="muted">Pass a few tests first: skills appear here once you have shown them.</p>`) +
       `<p class="tiny muted">Retention needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart. Redoing the same exercise — even after a reset and a week — tests memory of that exercise, so it never counts as retention. Policy v${PY_POLICY.version}.</p>`;
   }
-  function startReview(arg) {
+  let reviewRefused = false;
+  async function startReview(arg) {
     const [exId, skill] = arg.split("|");
     const ex = exerciseById[exId];
     if (!ex || !PYTHON_SKILLS[skill]) return;
+    // The code of this exercise is replaced: first, it must really be saved.
+    await backing?.flush?.();
+    reviewRefused = storageBroken();
+    if (reviewRefused) return ctx.go("python:reviews", "#pyReviewRefused");
     reviewing[exId] = skill;
     // Never reuse the saved program: start from the starting code (the old
     // code stays in the history, as for any reset).
@@ -1766,7 +1772,10 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     const arg = rest.join("-");
     const ex = exerciseById[arg];
     if (verb === "projects" || verb.startsWith("pj")) return projectClick(verb, arg);
-    if (verb === "reviews") return ctx.go("python:reviews", "#pyTitle");
+    if (verb === "reviews") {
+      reviewRefused = false;
+      return ctx.go("python:reviews", "#pyTitle");
+    }
     if (verb === "revstart") return startReview(arg);
     switch (verb) {
       case "home":

@@ -11,7 +11,7 @@ import { parseCss } from "./css.mjs";
 import { PREVIEW_CSP } from "./render.mjs";
 
 const item = (name) => PAGE_ITEMS.find((i) => i.id === `atlas.forms-page-${name}`);
-const grade = (exercise, code) => C.gradeForms(exercise, 0, C.observePage(exercise, code));
+const grade = (exercise, code) => C.gradeForms(exercise, 0, C.observeRules(exercise, code));
 const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 const wrong = (exercise, code, check) => grade(exercise, code).results.find((r) => r.check === check).actual;
 
@@ -209,7 +209,7 @@ test("contrast is the WCAG formula", () => {
 
 test("an attempt stores what was wrong, and its verdict is always computed again", () => {
   const data = S.createFormsData(), i = item("pictures");
-  const save = (code, minute) => S.saveFormsAttempt(data, { activityId: i.id, code, seed: 5, observations: C.observePage(i, code), at: new Date(Date.UTC(2026, 11, 25, 9, minute)).toISOString() });
+  const save = (code, minute) => S.saveFormsAttempt(data, { activityId: i.id, code, seed: 5, observations: C.observeRules(i, code), at: new Date(Date.UTC(2026, 11, 25, 9, minute)).toISOString() });
   save(i.starter, 0);
   save(i.solution, 1);
   assert.ok(S.validateFormsData(JSON.parse(JSON.stringify(data))));

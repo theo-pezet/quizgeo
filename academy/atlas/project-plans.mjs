@@ -57,6 +57,13 @@ export const PROJECT_PLANS = Object.freeze({
     { text: "The states. The colours of the button, its look under the mouse, its height, and one outline for the keyboard.", checks: ["button-clear"] },
     { text: "The two layouts. One column first, then two in @media.", checks: ["two-layouts"] },
   ],
+  "atlas.forms-git-week": [
+    { text: "The key first. Write the rule in .gitignore, and save it on main.", checks: ["key-safe"] },
+    { text: "The sale. Make the branch winter, change prices.txt, write winter.txt, and save.", checks: [] },
+    { text: "The legal notice. Go back to main, find the commit that removed it, and reverse it. Then merge winter.", checks: ["winter-branch", "legal-back"] },
+    { text: "The work of Ana. Pull, read the conflict in prices.txt, write the three lines, and finish the merge.", checks: ["prices-agreed", "team-kept"] },
+    { text: "The server. Push main, and read git status one last time.", checks: ["all-sent"] },
+  ],
   "atlas.forms-steps-evening": [
     { text: "One order, then the day. Write orderTotal, then earned, which uses it.", checks: ["earned"] },
     { text: "The names. Write notPaid.", checks: ["reminders"] },
