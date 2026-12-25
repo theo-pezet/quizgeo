@@ -30,6 +30,7 @@ import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
 import { focusModule } from "./module-path.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
+import { openTabLock } from "./tab-lock.mjs";
 import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
@@ -2949,6 +2950,10 @@ document.addEventListener("click", (e) => {
     }
     case "global-import-confirm":
       return void confirmGlobalImport();
+    case "use-tab":
+      return void useThisTab(false);
+    case "use-tab-anyway":
+      return void useThisTab(true);
     case "resume-writing":
       // QA-002: this tab now holds the lock (the other tab closed). Drafts
       // typed here while read-only are kept for the reloaded page, which
@@ -3221,7 +3226,7 @@ function financeHasUnsavedDrafts() {
 }
 function financeSaveStatus() {
   if (!store) return { state: "loading", text: "Opening your saved Finance work…" };
-  if (!tabWritable) return { state: "readonly", text: "Read-only — another tab is active or browser locks are unavailable." };
+  if (!tabWritable) return { state: "readonly", text: "Read-only — " + (navigator.locks ? "Skilltrail is open in another tab." : "this browser cannot save safely across tabs.") };
   if (store.unreadable().length || store.blocked()) {
     return { state: "storage-error", text: "Storage error — " + (financeBlockedMessage || "local Finance saving is disabled.") };
   }
@@ -3499,6 +3504,7 @@ function start(writable) {
   );
   state = store.state;
   $("recovery").innerHTML = recovery();
+  if (!writable && navigator.locks) showOtherTab();
   const differ = store.conflicts().length;
   if (differ)
     $("recovery").insertAdjacentHTML(
@@ -3515,25 +3521,41 @@ function start(writable) {
 // this tab gets the lock (so no third tab can take it) and offers to resume
 // saving. It does not start writing by itself: its screen may be older than
 // what the other tab saved, so resuming reloads from storage first.
-const LOCK = "skilltrail.finance.v2";
-const holdUntilLeaving = () => new Promise((resolve) => window.addEventListener("pagehide", resolve, { once: true }));
-function waitForLock() {
-  navigator.locks
-    .request(LOCK, () => {
-      $("warning").innerHTML =
-        `The other Skilltrail tab was closed. This tab can save again once it is reloaded from what is saved. ${btn("Resume saving here", "resume-writing")}<span class="tiny"> Python code and ATLAS drafts on screen are kept. Finance Lab answers and new ATLAS checks/help given in this tab since it became read-only are not.</span>`;
-      return holdUntilLeaving();
-    })
-    .catch(() => {});
+let tabLock = null;
+const OTHER_TAB = Object.freeze({
+  open: ["<strong>Another tab is active.</strong> Skilltrail is already open there, so nothing you do here is saved.", "Use this tab"],
+  asking: ["Saving the work of the other tab…", ""],
+  unsaved: ["The other tab holds work that is not saved, such as an answer not checked yet. If you continue here, that part is lost.", "Use this tab anyway"],
+  busy: ["The other tab is importing or exporting a backup. Wait until it has finished, then try again.", "Use this tab"],
+  silent: ["The other tab did not answer. Close it, then come back to this one.", "Try again"],
+});
+function showOtherTab(state = "open") {
+  const [text, label] = OTHER_TAB[state];
+  $("warning").innerHTML = `<p>${text}</p>${label ? `<div class="actions">${btn(label, state === "unsaved" ? "use-tab-anyway" : "use-tab")}</div>` : ""}`;
+}
+async function useThisTab(force) {
+  showOtherTab("asking");
+  const answer = await tabLock.ask(force);
+  if (answer !== "done") showOtherTab(answer);
+}
+// The other tab wants to be the one that saves: finish saving here first.
+async function leaveTab(force) {
+  if (globalBusy) return "busy";
+  try {
+    await pythonUI.flushPending();
+    await atlasUI?.flushPendingForGlobal();
+  } catch {
+    if (!force) return "unsaved";
+  }
+  return force || globalSaveStatus().state === "saved" ? "leaving" : "unsaved";
+}
+function canSaveAgain(asked) {
+  $("warning").innerHTML =
+    `The other Skilltrail tab was closed. This tab can save again once it is reloaded from what is saved. ${btn("Resume saving here", "resume-writing")}<span class="tiny"> Python code and ATLAS drafts on screen are kept. Finance Lab answers and new ATLAS checks/help given in this tab since it became read-only are not.</span>`;
+  if (asked && !financeHasUnsavedDrafts()) $("warning").querySelector("button").click();
 }
 if (navigator.locks) {
-  navigator.locks
-    .request(LOCK, { ifAvailable: true }, (lock) => {
-      start(Boolean(lock));
-      if (lock) return holdUntilLeaving();
-      waitForLock();
-    })
-    .catch(() => start(false));
+  tabLock = openTabLock({ start, free: canSaveAgain, leave: leaveTab, go: () => location.reload() });
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) location.reload();
   });
