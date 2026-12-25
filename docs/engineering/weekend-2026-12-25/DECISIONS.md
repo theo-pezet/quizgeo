@@ -731,3 +731,10 @@
 **Constat.** La plupart étaient vagues (« Print the values and their type() »). Trois étaient faux : un deux-points oublié après `except` parlait d'alignement, `values.round()` proposait `count`, une colonne absente d'un tableau parlait de liste vide.
 **Décision.** 42 règles ajoutées : chacune dit la cause et ce qu'il faut écrire. Ils sont lus avant la suggestion « Did you mean » de Python.
 **Vérifié.** 38 erreurs rejouées dans le vrai Python (`errors-steps.test.mjs`) et 12 messages de NumPy enregistrés, car NumPy n'est pas dans la CI générale. Les tests déjà en place passent sans changement.
+
+## D-107 — JavaScript : les conseils propres au serveur, à la mémoire et aux listes
+
+**Constat.** D-088 couvrait les erreurs générales. 47 nouvelles lignes fautives, propres aux modules récents, montrent des trous : `await`, `async` et `Object.keys(null)` sans aucun conseil ; `.then`, `fetch`, `setTimeout`, `.length()` et `.contains()` avec un conseil trop général.
+**Décision.** Un conseil exact pour chacun. Quand la réponse du serveur est lue dans le mauvais ordre, le conseil rappelle : `status`, puis `data`.
+**Ce qui ne change pas.** Le moteur, le contrat de langage, la correction et les exercices.
+**Preuve.** 15 cas passent par le vrai moteur dans les tests.
