@@ -232,3 +232,4 @@
 - Recherche sur téléphone : étiquette au-dessus du titre, lisible à 320 px et en texte 200 %.
 - PR 137 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7db527c`.
 - Passeport vide : un premier exercice proposé (D-135).
+- SQL : conseil quand des lignes manquent ou sont en trop (D-136).
