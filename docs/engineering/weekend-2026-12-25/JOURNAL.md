@@ -234,3 +234,4 @@
 - Passeport vide : un premier exercice proposé (D-135).
 - SQL : conseil quand des lignes manquent ou sont en trop (D-136).
 - Relecture critique : modèles de langage, données web, dates et premiers pas Python et SQL. Exemples, dates et chiffres recalculés ou relus, aucune erreur trouvée. Relecture faite par l'auteur, pas par un tiers.
+- PR 138 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `d66560a`.

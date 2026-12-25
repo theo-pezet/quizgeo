@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`7db527c`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`d66560a`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -80,6 +80,7 @@
 | 135 | `86049b1` | Recherche par autres noms et suite proposée à la fin de chaque module (D-129, D-130) |
 | 136 | `bbb6db0` | Finance : le calcul fait est nommé, la correction mène à la suite, recherche en français (D-131, D-132) |
 | 137 | `7db527c` | Missions : les chiffres des étapes à côté du texte, révisions limitées aux leçons pratiquées, recherche lisible sur téléphone (D-133, D-134) |
+| 138 | `d66560a` | Passeport vide qui mène à un exercice, révisions Python proches, conseils SQL (D-134 à D-136) |
 
 ## C. Développements
 
