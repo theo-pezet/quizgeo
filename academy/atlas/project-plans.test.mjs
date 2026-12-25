@@ -70,6 +70,10 @@ const MISSING = {
     [2, cut("git switch -c winter", "git switch main")],
     [5, "git push\n", ""], [4, cut("git pull\n", "")],
   ],
+  "atlas.forms-start-page": [
+    [4, "  h1, h2 { color: teal; }\n", ""], [3, ' <a href="#steps">Go to the steps</a>', ""],
+    [2, cut("<h2>What you need</h2>", "")],
+  ],
   "atlas.forms-first-receipt": [
     [3, "  return total + delivery(total);\n", ""],
     [2, '  return quantity + " x " + name + ": €" + price * quantity;\n', ""],

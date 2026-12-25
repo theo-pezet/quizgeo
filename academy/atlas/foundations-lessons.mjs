@@ -9,6 +9,7 @@ export const FOUNDATION_LESSONS = Object.freeze({
       "A web page is a text file. HTML marks what each part of the text is. <p>Hello</p> is an element: an opening tag, the content, and a closing tag with a slash.",
       "An element can contain other elements. The whole page is inside <html>, which holds two parts: <head> describes the page, and <body> is what the visitor sees.",
       'An opening tag can carry more information, called attributes: a name, an equals sign, and a value between quotes. In <html lang="fr">, the attribute lang says that the text is in French. Some elements, such as <meta>, have attributes but no content and no closing tag.',
+      'Two <meta> elements are in almost every page. <meta charset="utf-8"> tells the browser how letters are stored; without it, é or € may show as strange signs. <meta name="viewport" content="width=device-width"> asks a phone to use its real width; without it, the page looks tiny.',
     ],
     "The page of a library",
     '<html lang="fr">\n  <head>\n    <title>Bibliothèque du port</title>\n  </head>\n  <body>\n    <p>Ouverte tous les jours.</p>\n  </body>\n</html>',

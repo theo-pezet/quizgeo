@@ -55,5 +55,5 @@ def test_its_place_is_before_module_2(jspage):  # noqa: F811
     act(p, "atlas-goto-1C")
     assert "JavaScript: the first lines" in p.locator("#atlasModule1CEntry h2").inner_text()
     order = p.evaluate("[...document.querySelectorAll('#main h2')].map((h) => h.textContent).filter((t) => /^Module/.test(t)).map((t) => t.match(/^Module (\\w+)/)[1])")
-    assert order[:5] == ["0", "1", "1B", "1C", "2"]
+    assert order[:6] == ["0A", "0", "1", "1B", "1C", "2"]
     assert p.errors == []

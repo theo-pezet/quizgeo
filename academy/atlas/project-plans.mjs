@@ -64,6 +64,12 @@ export const PROJECT_PLANS = Object.freeze({
     { text: "The work of Ana. Pull, read the conflict in prices.txt, write the three lines, and finish the merge.", checks: ["prices-agreed", "team-kept"] },
     { text: "The server. Push main, and read git status one last time.", checks: ["all-sent"] },
   ],
+  "atlas.forms-start-page": [
+    { text: "The top. Choose your subject, then write the main title and a paragraph that says more. Update the page and look.", checks: ["opening"] },
+    { text: "The parts. Two h2, with a sentence or a list under each one.", checks: ["parts", "listed"] },
+    { text: "The link. Give an id to one of the h2, and write a link that goes there.", checks: ["jumps"] },
+    { text: "The colour. Write one rule for your titles between <style> and </style>.", checks: ["coloured"] },
+  ],
   "atlas.forms-first-receipt": [
     { text: "The delivery. Write delivery, as in the last activity.", checks: ["delivery"] },
     { text: "The sentence. Write receiptLine, and compare it with the example, space by space.", checks: ["line"] },

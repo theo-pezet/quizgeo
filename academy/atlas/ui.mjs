@@ -34,7 +34,7 @@ import { openAtlasStore, createAtlasMemoryStore, latestWorkDate } from "./storag
 import { isAtlasHosted, isAtlasJsWorkspaceRequested } from "./activation.mjs";
 import { createAtlasJsWorkspace } from "./js-workspace.mjs";
 import { createFormsWorkspace, isFormsPage } from "./forms-workspace.mjs";
-import { inModuleOrder } from "./forms-curriculum.mjs";
+import { inModuleOrder, modulesToFollow } from "./forms-curriculum.mjs";
 import { createLessons, isLessonPage } from "./js-lessons.mjs";
 import { newAtlasJsId, createAtlasJsAttemptFromSummary } from "./js-storage.mjs";
 import { getAtlasJsCurriculumItem } from "./js-curriculum-content.mjs";
@@ -1158,6 +1158,7 @@ export function createAtlasUI(ctx) {
       saveStatusHtml() +
       storageNoticeHtml() +
       pathHtml() +
+      formsWorkspace.homeEntryHtml(["0A"]) +
       modulesHtml +
       formsWorkspace.homeEntryHtml(["1B", "1C"]) +
       lessons.homeHtml({ 2: formsWorkspace.homeEntryHtml(["2B"]) }) +
@@ -1184,7 +1185,9 @@ export function createAtlasUI(ctx) {
   }
   // The unfinished exercise touched last, else the first one not passed.
   function nextStep() {
-    const items = pathModules().flatMap((module) => module.items.map((item) => ({ ...item, module, at: [item.draftAt ?? "", item.attemptAt ?? ""].sort().at(-1) }))).filter((item) => !item.passed);
+    const all = pathModules();
+    const left = (modules) => modules.flatMap((module) => module.items.map((item) => ({ ...item, module, at: [item.draftAt ?? "", item.attemptAt ?? ""].sort().at(-1) }))).filter((item) => !item.passed);
+    const items = left(modulesToFollow(all)).concat(left(all));
     const started = items.filter((item) => item.at).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
     return started ? { ...started, started: true } : items[0] ?? null;
   }

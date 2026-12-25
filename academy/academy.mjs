@@ -21,7 +21,7 @@ import { createLessonsUI } from "./lessons-ui.mjs";
 import { offerHtml, unsent } from "./unsent.mjs";
 import { createPythonUI } from "./python/ui.mjs";
 import { createAtlasUI } from "./atlas/ui.mjs";
-import { isAtlasHosted, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
+import { isAtlasHosted, isAtlasJsWorkspaceRequested, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
 import { lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
 import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
 import { findReference, pythonReference } from "./python/reference.mjs";
@@ -35,7 +35,7 @@ import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
 import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved } from "./next-step.mjs";
-import { FORMS_COURSES, getFormsItem } from "./atlas/forms-curriculum.mjs";
+import { FORMS_COURSES, getFormsItem, inModuleOrder, modulesToFollow } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
@@ -732,10 +732,11 @@ function atlasCandidates() {
   const out = [];
   const s = todayData.atlas;
   if (!s) return out;
-  const steps = [
-    ...ATLAS_WORK_ITEMS.map((w) => ({ id: w.id, title: w.title, action: "atlas-open-" + w.id, passed: (s.htmlAttempts ?? []).some((a) => a?.passed && a.activityId === w.id) })),
-    ...(s.jsAvailable === true ? (s.jsModules ?? []).flatMap((m) => m.items) : []),
+  const ordered = [
+    ...ATLAS_MODULES.map((m, number) => ({ number, items: ATLAS_WORK_ITEMS.filter((w) => w.moduleId === m.id).map((w) => ({ id: w.id, title: w.title, action: "atlas-open-" + w.id, passed: (s.htmlAttempts ?? []).some((a) => a?.passed && a.activityId === w.id) })) })),
+    ...(s.jsAvailable === true ? s.jsModules ?? [] : []),
   ];
+  const steps = modulesToFollow(ordered).flatMap((m) => m.items);
   const nextOf = (id, ok) => {
     const next = ok ? nextAfter(steps.map((x) => x.id), new Set(steps.filter((x) => x.passed).map((x) => x.id)), id) : null;
     return next ? steps.find((x) => x.id === next) : ok ? dueReviewsStep() : null;
@@ -872,7 +873,7 @@ function otherStartsHtml() {
     ["Spreadsheets", "Write your first formulas on the numbers of a shop.", "l-lesson-fin.sheet-first"],
     ["Python", "Your first line of code. You need no experience.", "py-open-py0.first-print"],
     ["Databases", "Your first questions in SQL, one word at a time.", "py-open-py8.first-columns"],
-    ...(atlasUI ? [["Web pages", "What a page is made of, in HTML.", "atlas-open-atlas.html-document"]] : []),
+    ...(atlasUI ? [["Web pages", "A title, a paragraph, a list: your first page.", isAtlasJsWorkspaceRequested(globalThis.location) ? "atlas-forms-open-atlas.forms-start-title" : "atlas-open-atlas.html-document"]] : []),
   ];
   return `<section class="section" id="otherStarts" aria-labelledby="other-starts-title"><h2 id="other-starts-title">Or start with something else</h2><div class="rows">${rows.map(([title, text, action]) => `<button class="listrow" type="button" data-action="${action}"><span class="grow"><strong>${title}</strong><small>${text}</small></span><span aria-hidden="true">›</span></button>`).join("")}</div></section>`;
 }
@@ -1070,15 +1071,16 @@ function learnAtlasPanel() {
   const passed = new Set((summary?.htmlAttempts ?? []).filter((a) => a?.passed && a?.activityId).map((a) => a.activityId));
   for (const item of (summary?.jsModules ?? []).flatMap((m) => m.items)) if (item.passed) passed.add(item.id);
   let nowSet = false;
-  const all = [
-    ...modules.map((m) => ({ title: m.title, ids: activities.filter((a) => a.moduleId === m.id).map((a) => a.id) })),
-    ...(summary?.jsModules ?? []).map((m) => ({ title: `Module ${m.number} · ${m.title}`, ids: m.items.map((item) => item.id) })),
-  ];
+  const toFollow = new Set(modulesToFollow([...modules.map((m, number) => ({ number, items: activities.filter((a) => a.moduleId === m.id).map((a) => ({ passed: passed.has(a.id) })) })), ...(summary?.jsModules ?? [])]).map((m) => m.number));
+  const all = inModuleOrder([
+    ...modules.map((m, number) => ({ number, title: m.title, ids: activities.filter((a) => a.moduleId === m.id).map((a) => a.id) })),
+    ...(summary?.jsModules ?? []).map((m) => ({ number: m.number, title: `Module ${m.number} · ${m.title}`, ids: m.items.map((item) => item.id) })),
+  ]);
   const trail = all.map((m, i) => {
     const { ids } = m;
     const number = m.title.match(/^Module (\w+)/)?.[1] ?? i;
     const p = ids.filter((id) => passed.has(id)).length;
-    const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet ? ((nowSet = true), "now") : "";
+    const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet && toFollow.has(m.number) ? ((nowSet = true), "now") : "";
     const meta = !loaded ? (todayData.atlasError ? "Could not be read" : "Opening saved work…") : `${p}/${ids.length} activities passed`;
     return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : number}</span>${trailLink(`learn-module-atlas-${number}`, m.title, cls === "done" ? " (done)" : cls === "now" ? " (current)" : "")}<span class="small muted">${esc(meta)}</span></li>`;
   }).join("");

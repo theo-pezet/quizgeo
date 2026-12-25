@@ -8,7 +8,7 @@ STARTS = {
     "Spreadsheets": "Your first formulas",
     "Python": "Your first line",
     "Databases": "Choose the columns",
-    "Web pages": "Structure of an HTML document",
+    "Web pages": "A title and a paragraph",
 }
 
 

@@ -876,3 +876,11 @@ La première formule demandée était une marge en pourcentage, avec parenthèse
 Correcteur : cinq erreurs de débutant ont maintenant un conseil précis (`=` oublié, `SUM(B2,B6)`, `SUM(B2-B6)`, cellule vide lue, montant en trop), et une plage proposée ne contient plus de cellule vide à la fin. Un conseil n'est donné que si la formule réparée est juste sur la feuille et sur ses variantes ; aucun statut ne change. Le prix fixe est placé en B1 : sur un téléphone, F1 sortait de l'écran.
 
 Tests existants touchés : `test_lessons.py` (ajout des solutions des trois exercices, aucune assertion modifiée) ; `test_atlas_library.py` (jamais publié) compte 16 chapitres web au lieu de 15 depuis le Module 1C. C'était l'échec de la première CI de la PR 134.
+
+## D-127 — ATLAS Module 0A : votre première page
+
+Le Module 0 (publié, inchangé) fait commencer par un doctype et deux `<meta>`, invisibles dans la page. Le Module 0A passe avant : titre et paragraphe, balises à réparer, liste, lien, couleurs, puis une petite page au sujet libre. Même moteur que le Module 1B, donc aucune nouvelle surface de sécurité. Compétences séparées (`web.start-*`), à auditer comme celles de D-122 à D-126. La leçon de `atlas.html-document` explique maintenant `charset` et `viewport`, que l'exercice demandait sans les définir.
+
+## D-128 — Le « prochain pas » d'ATLAS ne renvoie plus un apprenant avancé au début
+
+Les Modules 0A et 1C sont faits pour débuter. S'ils sont intacts et qu'un exercice plus avancé est réussi, l'accueil, l'onglet Learn et la page ATLAS ne les proposent plus comme étape suivante. Les modules web y sont aussi rangés dans leur vrai ordre ; avant, 1B et 1C suivaient tous les modules HTML par simple ajout.

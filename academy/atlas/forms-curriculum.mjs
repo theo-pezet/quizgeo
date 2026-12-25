@@ -19,6 +19,7 @@ import { PAGE_ITEMS, PAGE_POLICY, PAGE_SKILLS } from "./page-curriculum.mjs";
 import { readPage } from "./page-engine.mjs";
 import { GIT_ITEMS, GIT_POLICY, GIT_SKILLS, playGit } from "./git-curriculum.mjs";
 import { FIRST_ITEMS, FIRST_POLICY, FIRST_SKILLS } from "./first-curriculum.mjs";
+import { START_ITEMS, START_POLICY, START_SKILLS } from "./start-curriculum.mjs";
 import { STEPS_ITEMS, STEPS_POLICY, STEPS_SKILLS } from "./steps-curriculum.mjs";
 import { MEASURE_ITEMS, MEASURE_POLICY, MEASURE_SKILLS } from "./measure-curriculum.mjs";
 import { SERVER_ITEMS, SERVER_POLICY, SERVER_SKILLS } from "./server-curriculum.mjs";
@@ -517,8 +518,8 @@ const checkout = {
 export const FORMS_ITEMS = Object.freeze([reading, validating, errors, state, submission, debugging, checkout].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1 })));
 export const FORMS_ITEM_IDS = Object.freeze(FORMS_ITEMS.map((item) => item.id));
 
-// Modules 1B, 1C, 2B and 5 to 12 share the engine below, the workspace and the storage.
-export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS, ...CASE_ITEMS, ...ACCESS_ITEMS, ...DEBUG_ITEMS, ...STEPS_ITEMS, ...PAGE_ITEMS, ...GIT_ITEMS, ...FIRST_ITEMS]);
+// Modules 0A, 1B, 1C, 2B and 5 to 12 share the engine below, the workspace and the storage.
+export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS, ...CASE_ITEMS, ...ACCESS_ITEMS, ...DEBUG_ITEMS, ...STEPS_ITEMS, ...PAGE_ITEMS, ...GIT_ITEMS, ...FIRST_ITEMS, ...START_ITEMS]);
 export const FORMS_COURSE = Object.freeze({
   module: 4, title: "Forms and interactive apps", items: FORMS_ITEMS, skills: FORMS_SKILLS, policy: FORMS_POLICY,
   summary: "Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor & Pine shop.",
@@ -568,6 +569,11 @@ export const FIRST_COURSE = Object.freeze({
   module: "1C", title: "JavaScript: the first lines", items: FIRST_ITEMS, skills: FIRST_SKILLS, policy: FIRST_POLICY,
   summary: "Never written code? Start here: a value and its name, a calculation, a sentence, your first errors, a function, a choice. Ends with a small receipt. If you already write a little JavaScript, go to Module 2.",
 });
+// Before Module 0, for someone who has never written HTML. Same reader as 1B.
+export const START_COURSE = Object.freeze({
+  module: "0A", title: "Your first page", items: START_ITEMS, skills: START_SKILLS, policy: START_POLICY,
+  summary: "Never written a web page? Start here: a title and a paragraph, tags to repair, a list, a link and a colour. Ends with a small page about a subject you choose. If you already write a little HTML, go to Module 0.",
+});
 export const isPageItem = (item) => item?.language === "html";
 // Module 12: a list of Git commands, played in memory by git-engine.mjs.
 export const GIT_COURSE = Object.freeze({
@@ -577,9 +583,15 @@ export const GIT_COURSE = Object.freeze({
 export const isGitItem = (item) => item?.language === "git";
 // Graded by rules that read the work itself, without the Runner.
 export const isRuleItem = (item) => isPageItem(item) || isGitItem(item);
-const moduleRank = (number) => ({ "1B": 1.5, "1C": 1.6, "2B": 2.5 })[number] ?? number;
+const moduleRank = (number) => ({ "0A": -0.5, "1B": 1.5, "1C": 1.6, "2B": 2.5 })[number] ?? number;
 export const inModuleOrder = (modules) => [...modules].sort((a, b) => moduleRank(a.number) - moduleRank(b.number));
-export const FORMS_COURSES = Object.freeze([PAGE_COURSE, FIRST_COURSE, STEPS_COURSE, FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE, CASE_COURSE, ACCESS_COURSE, DEBUG_COURSE, GIT_COURSE]);
+// Modules 0A and 1C are for people who begin. Someone who has already passed
+// something further on is not sent back to them, unless they opened one.
+export function modulesToFollow(modules) {
+  const all = inModuleOrder(modules);
+  return all.filter((module, i) => !["0A", "1C"].includes(module.number) || module.items.some((item) => item.passed || item.draftAt || item.attemptAt) || !all.slice(i + 1).some((later) => moduleRank(later.number) >= Math.ceil(moduleRank(module.number)) && later.items.some((item) => item.passed)));
+}
+export const FORMS_COURSES = Object.freeze([START_COURSE, PAGE_COURSE, FIRST_COURSE, STEPS_COURSE, FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE, CASE_COURSE, ACCESS_COURSE, DEBUG_COURSE, GIT_COURSE]);
 export const courseOf = (item) => FORMS_COURSES.find((course) => course.items.includes(item));
 
 export const getFormsItem = (id, version = null) => FORMS_ALL_ITEMS.find((item) => item.id === id && (version === null || item.version === version)) ?? null;
