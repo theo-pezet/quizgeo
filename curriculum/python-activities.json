@@ -1365,6 +1365,124 @@
    ]
   },
   {
+   "id": "python:py9.json-answer",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write",
+    "python.web-apis-and-secrets.write"
+   ]
+  },
+  {
+   "id": "python:py9.missing-field",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1",
+    "py-4"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py9.build-address",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1",
+    "py-web-1"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write",
+    "python.http-requests.write"
+   ]
+  },
+  {
+   "id": "python:py9.status",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1",
+    "py-12"
+   ],
+   "skills": [
+    "python.http-requests.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py9.all-pages",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.http-requests.write",
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.page-titles",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.string-methods.write",
+    "python.web-scraping.write"
+   ]
+  },
+  {
+   "id": "python:py9.read-exchange",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-http-1",
+    "py-12"
+   ],
+   "skills": [
+    "python.http-requests.interpret",
+    "python.web-scraping.interpret"
+   ]
+  },
+  {
+   "id": "python:py9.catalogue",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1",
+    "py-web-1"
+   ],
+   "skills": [
+    "python.web-apis-and-secrets.write",
+    "python.data-validation.write",
+    "python.http-requests.write"
+   ]
+  },
+  {
    "id": "python:py6.normalize-url",
    "version": 1,
    "module": "web-data",
@@ -2909,6 +3027,96 @@
    "from": "python:py8.monday",
    "type": "practises",
    "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py9.json-answer",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py9.json-answer",
+   "type": "practises",
+   "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py9.missing-field",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py9.missing-field",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py9.missing-field",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.build-address",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py9.build-address",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.status",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.status",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py9.all-pages",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.all-pages",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.page-titles",
+   "type": "practises",
+   "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py9.page-titles",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.read-exchange",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.read-exchange",
+   "type": "practises",
+   "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py9.catalogue",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.catalogue",
+   "type": "practises",
+   "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py9.catalogue",
+   "type": "practises",
+   "to": "concept:data-validation"
   },
   {
    "from": "python:py6.normalize-url",

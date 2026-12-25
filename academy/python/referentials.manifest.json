@@ -147,6 +147,14 @@
     "py8.null@1": "30cf9a3b79de6b7f397abeac9d39689d9b2d9c40ba6b02f1e5b0ff215f3b692f",
     "py8.predict@1": "a439ead2a4229fba5c2dc3c9b6d3e41b485a0d2281fcccad37fa662cd8ef6f35",
     "py8.select-where@1": "efe640f5f26e30fac559206d2bc3b04b7220d1847521fbb6737ef1f7355dd445",
-    "py8.trust@1": "7c4ecea6650158aef28a839520e07c41c385968a413ba09484b1c0346a075768"
+    "py8.trust@1": "7c4ecea6650158aef28a839520e07c41c385968a413ba09484b1c0346a075768",
+    "py9.all-pages@1": "091b45628a22d40a24fc8c803bb6dc1dd07caf01106d9ac48c23b0cb937509c0",
+    "py9.build-address@1": "e8c944c99c9235c6895f1e55cb6fbd9cfdbb8e5b16e0c0fede18559136918fb6",
+    "py9.catalogue@1": "460302918ef1ffd9d3a9d7b44d2f0824f3d1f21ff0a3d0dc04974607b0ff7e6f",
+    "py9.json-answer@1": "5146c25148cafa8601c85f687538777ee8d0ec1e6e56a8272e395122b27e32f7",
+    "py9.missing-field@1": "df7167d85decaa4fd222a713bb8f6fc540d3b5197c55536b43ef9659f465ed25",
+    "py9.page-titles@1": "a9bdab423b21cdbda8d0d5efbd23a966382d49fee80fee87e3df97e6fcf3f9d3",
+    "py9.read-exchange@1": "19477a99c3a486ca026473be45d4bc2828a87c6f0920f5849c492358ab3ff979",
+    "py9.status@1": "923e0a1a68257fe3748b573f1063a9032e0bc87c9abbebe25d07d27ae597bc52"
   }
 }

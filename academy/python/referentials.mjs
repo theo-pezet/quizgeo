@@ -171,6 +171,14 @@ export const REFERENTIALS = Object.freeze({
   "py3.pd-repeated@1": freezeTests({"test_sold":"python.pandas-joining.write","test_example":"python.pandas-joining.write","test_new_data":"python.pandas-joining.write"}),
   "py3.pd-pivot@1": freezeTests({"test_example":"python.pandas-aggregating.write","test_several_orders":"python.pandas-aggregating.write","test_new_data":"python.pandas-aggregating.write"}),
   "py3.pd-predict@1": freezeTests({"q_mean":"python.pandas-aggregating.interpret","q_merge":"python.pandas-aggregating.interpret","q_filter":"python.pandas-aggregating.interpret","q_count":"python.pandas-aggregating.interpret","q_sort":"python.pandas-aggregating.interpret","q_total":"python.pandas-aggregating.interpret"}),
+  "py9.json-answer@1": freezeTests({"test_example":"python.csv-and-json-stdlib.write","test_no_order":"python.csv-and-json-stdlib.write","test_new_data":"python.web-apis-and-secrets.write"}),
+  "py9.missing-field@1": freezeTests({"test_example":"python.csv-and-json-stdlib.write","test_four_ways_to_miss":"python.data-validation.write","test_new_data":"python.csv-and-json-stdlib.write"}),
+  "py9.build-address@1": freezeTests({"test_special_signs":"python.urls-and-tracking-parameters.write","test_none_and_zero":"python.urls-and-tracking-parameters.write","test_no_filter":"python.urls-and-tracking-parameters.write","test_new_data":"python.http-requests.write"}),
+  "py9.status@1": freezeTests({"test_found":"python.http-requests.write","test_not_found":"python.http-requests.write","test_failures":"python.exception-handling.write","test_new_data":"python.http-requests.write"}),
+  "py9.all-pages@1": freezeTests({"test_three_pages":"python.http-requests.write","test_one_page_and_an_empty_one":"python.loops.write","test_new_data":"python.http-requests.write"}),
+  "py9.page-titles@1": freezeTests({"test_example":"python.string-methods.write","test_tag_inside":"python.web-scraping.write","test_only_titles":"python.web-scraping.write","test_new_data":"python.web-scraping.write"}),
+  "py9.read-exchange@1": freezeTests({"q_total":"python.http-requests.interpret","q_null":"python.http-requests.interpret","q_404":"python.http-requests.interpret","q_503":"python.http-requests.interpret","q_scrape":"python.web-scraping.interpret"}),
+  "py9.catalogue@1": freezeTests({"test_pages_and_order":"python.web-apis-and-secrets.write","test_prices":"python.data-validation.write","test_twice":"python.data-validation.write","test_failure":"python.http-requests.write","test_new_data":"python.web-apis-and-secrets.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;
