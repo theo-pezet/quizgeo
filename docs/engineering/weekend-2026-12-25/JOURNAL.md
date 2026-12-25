@@ -228,3 +228,4 @@
 - axe sur les nouveaux écrans : titre de la correction Finance et liste de recherche vide corrigés ; reste un écart mineur entre texte visible et nom accessible du menu.
 - PR 136 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `bbb6db0`.
 - Missions : « Figures of your steps » à côté du texte à écrire (D-133).
+- Révisions Finance : seulement dans les leçons déjà pratiquées (D-134).

@@ -912,3 +912,7 @@ Après le dernier niveau réussi, l'écran n'offrait que « New case ». Il prop
 ## D-133 — Missions : les chiffres des étapes sous la main pour écrire
 
 La recommandation demande « les deux ou trois chiffres derrière chaque décision », mais ils étaient dans quatre autres onglets. L'onglet « Recommendation » replie maintenant les valeurs des corrections déjà vues, étape par étape, avec un lien vers celles qui restent à faire. Aucune valeur n'y apparaît avant la correction de son étape ; le modèle de réponse reste à part.
+
+## D-134 — Réviser seulement ce qui a été appris
+
+Essai : quatre exercices réussis, retour quatre jours après. La révision de la marge brute venait de la leçon sur la contribution, jamais ouverte, avec une notion inconnue. Une révision vient maintenant d'une leçon déjà pratiquée ; les autres leçons s'ajoutent quand elles le sont. Contrôlé pour chaque exercice de chaque leçon. Les délais, les preuves et la règle « deux réussites espacées, sur deux cas » ne changent pas. Défaut présent en QA9.
