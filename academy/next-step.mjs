@@ -9,22 +9,26 @@ export function nextAfter(ids, done, current) {
   return at < 0 ? null : (ids.slice(at + 1).find((id) => !done.has(id)) ?? null);
 }
 
-// Finance: lesson by lesson, its exercises then its quick checks. A mission
+// The quick check of a lesson is one item, whatever the number of questions in
+// its bank. The first attempts named the question: "check-…".
+export const lessonItems = (lesson) => [...(lesson.exercises ?? []).map((x) => x.id), ...(lesson.checks?.length ? ["check"] : [])];
+export const itemDone = (itemId) => (/^check-/.test(itemId) ? "check" : itemId);
+
+// Finance: lesson by lesson, its exercises then its quick check. A mission
 // (not part of a chapter) stays inside its own steps.
 export function nextFinanceStep(attempts, last, { chapters, lessonById }) {
   const lesson = lessonById[last?.lessonId];
   if (!lesson || !last.itemId) return null;
-  const itemsOf = (l) => [...(l.exercises ?? []), ...(l.checks ?? [])].map((x) => `${l.id}|${x.id}`);
+  const itemsOf = (l) => lessonItems(l).map((id) => `${l.id}|${id}`);
   const programme = chapters.flatMap((c) => c.lessons);
   const lessons = programme.includes(lesson.id) ? programme.map((id) => lessonById[id]).filter(Boolean) : [lesson];
-  const done = new Set(attempts.filter((a) => a?.itemId && solved(a)).map((a) => `${a.lessonId}|${a.itemId}`));
-  const id = nextAfter(lessons.flatMap(itemsOf), done, `${lesson.id}|${last.itemId}`);
+  const done = new Set(attempts.filter((a) => a?.itemId && solved(a)).map((a) => `${a.lessonId}|${itemDone(a.itemId)}`));
+  const id = nextAfter(lessons.flatMap(itemsOf), done, `${lesson.id}|${itemDone(last.itemId)}`);
   if (!id) return null;
   const [lessonId, itemId] = id.split("|");
   if (lessonId !== lesson.id) return { title: lessonById[lessonId].title, action: `l-lesson-${lessonId}` };
   const exercise = lesson.exercises?.find((x) => x.id === itemId);
-  const check = (lesson.checks ?? []).findIndex((x) => x.id === itemId);
-  return { title: exercise?.title ?? `Quick check ${check + 1}`, action: `l-item-${id}` };
+  return { title: exercise?.title ?? "Quick check", action: `l-item-${id}` };
 }
 
 export const solved = (attempt) => {

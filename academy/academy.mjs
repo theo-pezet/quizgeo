@@ -1445,6 +1445,7 @@ function renderSearchResults(query = $("globalSearchInput")?.value ?? "") {
   searchResults = [];
   searchActive = -1;
   if (input) input.removeAttribute("aria-activedescendant");
+  results.setAttribute("role", "group"); // a list box without an option is an error for screen readers
   if (!searchIndexReady) {
     status.textContent = "Preparing the local index…";
     results.innerHTML = '<p class="search-empty tiny muted" role="status">Reading the published lessons, exercises, formulas and glossary on this device…</p>';
@@ -1467,6 +1468,7 @@ function renderSearchResults(query = $("globalSearchInput")?.value ?? "") {
   }
   status.textContent = `${all.length} result${all.length === 1 ? "" : "s"} for “${q}”${all.length > limit ? ` (showing the first ${limit} ranked matches)` : ""}.${also ? ` Also looked for “${also}”.` : ""}`;
   results.innerHTML = searchResults.map((entry, i) => searchResultHtml(entry, i, false)).join("");
+  results.setAttribute("role", "listbox");
   updateSearchActive(-1);
 }
 
@@ -1789,7 +1791,7 @@ function feedback(result, d) {
     d.attributedRevenue + " ÷ " + d.adSpend,
     v.grossProfit + " − " + d.adSpend,
   ];
-  return `<div class="explain" id="review" tabindex="-1"><h3>${score(result.attempt)}/${result.items.length} correct · ${attemptLabel(state, result.attempt)}</h3>
+  return `<div class="explain" id="review" tabindex="-1"><h2>${score(result.attempt)}/${result.items.length} correct · ${attemptLabel(state, result.attempt)}</h2>
  ${result.items
    .map((item) => {
      const i = keys.indexOf(item.key);

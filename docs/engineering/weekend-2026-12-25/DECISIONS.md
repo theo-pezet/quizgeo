@@ -889,7 +889,7 @@ Tests jamais publiés mis à jour pour D-127 : `test_atlas_path.py`, `test_atlas
 
 ## D-129 — Recherche : le début des mots, d'autres noms, le texte des leçons
 
-Essai de 60 mots qu'un débutant taperait. « git » trouvait « losin**g it** », « llm » « fu**llm**atch », « graph » « para**graph** » ; « image », « machine learning », « chatgpt » et « password » ne donnaient rien. Le moteur, sorti dans `search.mjs` (pur, testé), cherche au début des mots, essaie un autre nom et le dit (« Also looked for “picture” »), comprend « how to sort a list », et lit le texte des leçons s'il trouve moins de cinq résultats. Les solutions et le travail de l'apprenant n'y entrent toujours pas. Les leçons HTML et Git ont leur propre étiquette au lieu de « Experimental JavaScript ». Mesuré sur sept requêtes : moins de 3 ms par frappe sur cette machine. La liste des autres noms vient de mon jugement ; elle est à compléter avec de vraies recherches.
+Essai de 60 mots qu'un débutant taperait. « git » trouvait « losin**g it** », « llm » « fu**llm**atch », « graph » « para**graph** » ; « image », « machine learning », « chatgpt » et « password » ne donnaient rien. Le moteur, sorti dans `search.mjs` (pur, testé), cherche au début des mots, essaie un autre nom et le dit (« Also looked for “picture” »), comprend « how to sort a list », et lit le texte des leçons s'il trouve moins de cinq résultats. Les solutions et le travail de l'apprenant n'y entrent toujours pas. Les leçons HTML et Git ont leur propre étiquette au lieu de « Experimental JavaScript ». Mesuré sur sept requêtes : moins de 3 ms par frappe sur cette machine. Des mots français mènent aussi au contenu anglais (« marge », « boucle », « recherchev »). La liste des autres noms vient de mon jugement ; elle est à compléter avec de vraies recherches.
 
 ## D-130 — La fin d'un module mène au suivant
 
@@ -898,3 +898,13 @@ En marchant dans les pas d'un débutant : réussir le projet d'un module ATLAS, 
 ## Proposition, non engagée — alléger la première visite
 
 180 modules, 1,42 Mo compressé, dont 0,95 Mo de cours Python et web. « Today », la recherche et le passeport lisent les listes d'exercices dès l'ouverture : charger un laboratoire seulement quand on l'ouvre demande un catalogue généré (titres, versions, compétences) et touche tous les laboratoires. À décider avec l'audit : gain sur la première visite seulement, risque sur le calcul des preuves.
+
+Deuxième piste, pour chaque visite suivante : aujourd'hui, le navigateur redemande si chacun des 180 fichiers a changé (4,8 s en 4G lente, D-069). Des modules servis sous un chemin qui porte la version, avec un cache immuable, l'éviteraient, et interdiraient de mélanger deux versions. Cela modifie le paquet et le retour arrière : pas juste avant une publication.
+
+## D-131 — Finance : dire quel calcul a été fait
+
+Une réponse fausse sans erreur typique connue n'avait que la correction. Dernier recours, après tous les diagnostics propres aux exercices : la réponse est un nombre de l'énoncé, ou un autre calcul sur les deux bons nombres (« You calculated 800 − 120. Here, divide: 120 ÷ 800. »). Le bon calcul n'est affirmé que si la même opération, aux mêmes places, donne la réponse du cas affiché et de huit autres cas du même exercice. Contrôle sur des cas jamais utilisés : plus de mille messages, tous exacts. Seul le texte change, ni la note, ni la preuve, ni les exercices publiés.
+
+## D-132 — Finance : la suite est proposée sur la correction, et le quick check compte pour un
+
+Après le dernier niveau réussi, l'écran n'offrait que « New case ». Il propose maintenant la même suite que « Today » : le quick check, puis la leçon suivante. En l'écrivant, un défaut à moi, jamais publié, est apparu : « Today » proposait « Quick check 2 » avec une action qui n'existe pas (le quick check est un seul élément, qui tire dans une banque), et 24 questions sur 309 portent le même identifiant qu'un exercice de leur leçon. Un test vérifie désormais que chaque suite possible ouvre un élément réel. La liste d'un chapitre comptait aussi chaque question : une leçon entièrement faite restait à « 4/7 practised » (défaut présent en QA9), elle affiche « 4/4 ».

@@ -17,6 +17,8 @@ const ENTRIES = make([
   ["python", "Is B better, or lucky?", "Judge an A/B test by mixing the two groups"],
   ["python", "Write tests that catch bugs", "Write your own tests"],
   ["note", "list.sort() vs sorted()", "sort() reorders the list itself"],
+  ["lesson", "Marginal returns"],
+  ["lesson", "Gross margin rate"],
   ["python", "Sort the campaigns", "Put a list in order"],
   ["lesson", "Revenue", "What customers paid", "", "A refund goes out of the revenue. A solution is never here."],
 ]);
@@ -27,6 +29,7 @@ test("a word is found from its beginning, not in the middle of others", () => {
   assert.equal(titles("api")[0], "API keys");
   assert.ok(!titles("api").includes("A picture, and its words"), "not “a pi…”");
   assert.equal(titles("graph")[0], "Reading data and charts", "not “paragraph”");
+  assert.deepEqual(titles("margin"), ["Gross margin rate", "Marginal returns"]);
   assert.deepEqual(titles("fullm"), ["re.fullmatch"]);
   assert.deepEqual(titles("aragraph"), ["A title and a paragraph"], "nothing better: the middle of a word is accepted");
 });
@@ -43,6 +46,8 @@ test("other names find the same content, and the page says so", () => {
   assert.equal(titles("image")[0], "A picture, and its words");
   assert.equal(titles("password")[0], "API keys");
   assert.equal(searchAcademy(ENTRIES, "revenue").also, null);
+  for (const query of ["chiffre d'affaires", "Chiffre d’affaires", "ventes"]) assert.equal(titles(query)[0], "Revenue", query);
+  assert.equal(titles("trésorerie").length, 0, "nothing invented when the other name is absent too");
   for (const [typed, found] of Object.entries(SYNONYMS)) assert.ok(typed === searchNormalize(typed) && searchNormalize(found) && typed !== found, typed);
 });
 

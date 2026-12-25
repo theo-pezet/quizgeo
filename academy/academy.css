@@ -3966,3 +3966,4 @@ p.tag {
 
 .module-end { margin-top: 1rem; }
 .module-end .actions { align-items: center; }
+#review > h2 { font-size: var(--size-m); margin-bottom: 6px; }
