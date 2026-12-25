@@ -253,3 +253,6 @@
 - Python : 2 663 fautes glissées ; conseil fourre-tout ramené de 327 à 26 cas (D-141).
 - Python : dans l'atelier, une erreur à l'exécution ne montre pas sa ligne ; le conseil la lit maintenant dans le code lancé. Dix fautes vérifiées avec le Python 3.14 de l'atelier (`test_python_slips.py`).
 - PR 142 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `f89f874`.
+- HTML et CSS : six messages vagues remplacés par la correction à écrire (D-142).
+- SQL : 430 requêtes fautives ; phrase générale ramenée de 214 à 33 (D-143).
+- Git : message faux sur `git commit "…"` corrigé, pistes pour les noms mal tapés (D-144).

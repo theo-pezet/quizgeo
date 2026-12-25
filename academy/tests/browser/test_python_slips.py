@@ -25,3 +25,13 @@ def test_each_slip_gets_its_own_advice(page):  # noqa: F811
             missed.append((code, said, page.inner_text("#pyConsole")))
     assert missed == []
     assert page.errors == []
+
+
+def test_a_slip_in_a_query_is_named_too(page):  # noqa: F811
+    open_exercise(page, "py8.first-columns")
+    code = page.input_value("#pyCode")
+    for query, advice in [("SELECT name, price FRM products", "Did you mean FROM?"), ("SELECT productsname FROM products", "A dot is missing: products.name")]:
+        start, end = code.index('"""'), code.rindex('"""')
+        run(page, code[:start] + '"""\n' + query + "\n" + code[end:], ex="py8.first-columns")
+        assert advice in page.inner_text(".pyexplain"), page.inner_text("#pyConsole")
+    assert page.errors == []

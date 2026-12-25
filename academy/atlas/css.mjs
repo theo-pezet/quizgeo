@@ -525,10 +525,10 @@ const INSTEAD = {
   position: "the exercises are solved with flex and grid, without position.",
 };
 const DECORATIVE = "it is valid CSS, but not part of this course. Remove the line to pass this check.";
-function propertyAdvice(prop) {
+function propertyAdvice(prop, more = []) {
   if (Object.hasOwn(INSTEAD, prop)) return INSTEAD[prop];
   if (/^(box-shadow|text-shadow|cursor|transition|transform|opacity|outline|list-style|animation|filter)/.test(prop)) return DECORATIVE;
-  const near = [...ALLOWED_PROPERTIES].find((name) => oneEditApart(prop, name));
+  const near = [...ALLOWED_PROPERTIES, ...more].find((name) => oneEditApart(prop, name));
   return near ? `did you mean ${near}?` : "check the spelling, or remove the line.";
 }
 // One letter missing, added, replaced or two neighbours swapped.
@@ -539,6 +539,11 @@ function oneEditApart(a, b) {
   while (end < Math.min(a.length, b.length) - start && a.at(-1 - end) === b.at(-1 - end)) end++;
   const [x, y] = [a.slice(start, a.length - end), b.slice(start, b.length - end)];
   return (x.length <= 1 && y.length <= 1) || (x.length === 2 && x[0] === y[1] && x[1] === y[0]);
+}
+// "h2  color: teal; }": a declaration where a selector is expected.
+function missingBrace(text) {
+  const m = /^\s*([^\s:;{}][^:;{}]*?)\s+[a-z-]+\s*:\s*[^;{}]+[;}]/i.exec(text);
+  return m ? ` The { is missing after ${m[1].slice(0, 40)}.` : "";
 }
 function valueAdvice(prop, raw) {
   const value = raw.toLowerCase();
@@ -551,7 +556,19 @@ function valueAdvice(prop, raw) {
   if (/^-?(?:\d*\.)?\d+$/.test(value) && Number(value) !== 0) return `add a unit, for example ${value}px or ${value}rem.`;
   if (/\d\s+(?:px|rem|em|%|vh|vw)\b/.test(value)) return "no space between the number and its unit: 16px, not 16 px.";
   if (/^[0-9a-f]{6}$|^[0-9a-f]{3}$/.test(value) && /color/.test(prop)) return `a hexadecimal colour starts with #: #${value}.`;
-  if (/#/.test(value) && /color/.test(prop)) return "a hexadecimal colour has 3 or 6 characters after #, from 0 to 9 and a to f.";
+  if (/^(?:padding|margin|gap)$/.test(prop) && /\s/.test(value)) {
+    const bare = /(?:^|\s)([1-9]\d*)(?=\s|$)/.exec(value);
+    if (bare) return `add a unit to ${bare[1]}: ${bare[1]}px.`;
+  }
+  if (/#/.test(value) && /color|^background$/.test(prop)) return "a hexadecimal colour has 3 or 6 characters after #, from 0 to 9 and a to f.";
+  // border: 1px solid #c9d1d8, where one of the three parts is wrong.
+  if (/^(?:border|outline)/.test(prop)) {
+    const hex = /(?:^|\s)(#?)([0-9a-z]{3,8})(?=\s*$)/.exec(value);
+    if (hex?.[1] && !/^(?:[0-9a-f]{3}|[0-9a-f]{6})$/.test(hex[2])) return "a hexadecimal colour has 3 or 6 characters after #, from 0 to 9 and a to f.";
+    if (hex && !hex[1] && /\d/.test(hex[2]) && /^(?:[0-9a-f]{3}|[0-9a-f]{6})$/.test(hex[2])) return `a hexadecimal colour starts with #: #${hex[2]}.`;
+    const bare = /(?:^|\s)([1-9]\d*)(?=\s|$)/.exec(value);
+    if (bare) return `add a unit to ${bare[1]}: ${bare[1]}px.`;
+  }
   if (prop === "font-size") return "write a length such as 2rem or 32px.";
   return "check the spelling. Accepted: plain colours, lengths with a unit, font names and the usual keywords.";
 }
@@ -655,7 +672,7 @@ export function parseCss(source, dialect = null) {
       }
       const open = text.indexOf("{", i);
       if (open < 0 || open >= end) {
-        errors.push({ code: "css-malformed", message: "The end of the stylesheet was ignored: a rule needs a selector and then { … }." });
+        errors.push({ code: "css-malformed", message: "The end of the stylesheet was ignored: a rule needs a selector and then { … }." + missingBrace(text.slice(i, end)) });
         removed.malformed++;
         break;
       }
@@ -671,7 +688,7 @@ export function parseCss(source, dialect = null) {
       const selectorParsed = validateSelectorList(selectorRaw) ?? dialect?.selector(selectorRaw) ?? null;
       if (!selectorParsed) {
         removed.selectors++;
-        errors.push({ code: "css-selector", message: `The rule for "${selectorRaw.trim().slice(0, 60)}" was ignored: this course reads *, tags, .classes, #ids, and combinations such as .card h2.` });
+        errors.push({ code: "css-selector", message: missingBrace(selectorRaw) ? `A rule was ignored.${missingBrace(selectorRaw)}` : `The rule for "${selectorRaw.trim().slice(0, 60)}" was ignored: this course reads *, tags, .classes, #ids, and combinations such as .card h2.` });
         continue;
       }
       if (rules.length >= ATLAS_LIMITS.cssRules) {
@@ -709,7 +726,7 @@ export function parseCss(source, dialect = null) {
         const own = dialect?.value(prop, rawValue); // undefined: not a property of the dialect
         if (own === undefined && !isAllowedProperty(prop)) {
           removed.unknownProperties++;
-          errors.push({ code: "css-property", message: `"${prop}" was ignored: ${propertyAdvice(prop)}` });
+          errors.push({ code: "css-property", message: `"${prop}" was ignored: ${propertyAdvice(prop, dialect?.properties)}` });
           continue;
         }
         const value = own === undefined ? validateCssValue(prop, rawValue) : own;
