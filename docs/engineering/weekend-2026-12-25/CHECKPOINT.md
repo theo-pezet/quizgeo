@@ -7,7 +7,7 @@
 - **Avant lundi :** QA12 prête contient les PR 61 à 110. Refaire l’épingle et avancer `academy/qa12-ready` après chaque lot dont la CI est verte
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 - **Rythme (Théo, 25 déc. matin) :** 6 % du quota hebdomadaire utilisés depuis jeudi 22 h ; il vise 100 % lundi à minuit (remise à zéro lundi 3 h, heure de Paris). Il faut environ trois fois plus de travail par heure : enchaîner les missions sans s'arrêter entre deux, préparer la suivante pendant la CI, choisir des chantiers plus grands. Le compteur n'est pas visible depuis la session : se recaler quand Théo donne un chiffre. La qualité et les limites du mandat passent avant le quota.
-- **Chantiers :** stockage Finance, relecture critique, cas transversal, Module 10 (accessibilité) : faits. En cours : solidité dans des conditions réelles (D-068 à D-075 : clavier, vitesse, long historique, horloge, session expirée, parcours au hasard).
+- **Chantiers :** stockage Finance, relecture critique, cas transversal, Module 10 (accessibilité) : faits. En cours : solidité dans des conditions réelles (D-068 à D-077 : clavier, vitesse, long historique, horloge, session expirée, parcours au hasard).
 
 | Mission | État |
 |---|---|
@@ -21,7 +21,7 @@
 | Listes Finance, dates de sauvegarde, notes QA12 (hors QA12) | Fusionnés (PR 83) |
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
 | Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 110) |
-| Suite | PR 110 (changement d’appareil) à fusionner quand sa CI est verte ; puis d’autres incidents réels, dont le parcours au hasard sur Firefox et WebKit |
+| Suite | PR 111 (Passeport long, deux appareils pleins) à fusionner quand sa CI est verte ; lire le parcours au hasard Firefox et WebKit (branche jetable `claude/walk-engines`) |
 | Rapport final | Lundi 28 décembre |
 
 **Règles pour la suite :** PR vers `academy/checkpoint-qa`, fusion quand la CI est verte. Aucun déploiement avant lundi : un seul tag et une seule approbation, donnés par Théo (la session ne peut pas créer de tag).
