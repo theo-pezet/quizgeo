@@ -72,6 +72,7 @@ const MUTANTS = [
   ["colours", "no room", " padding: 12px;", "", "offer-seen", "touch the edge"],
   ["colours", "colour spelled the British way", "h2 { color", "h2 { colour", "clean", "CSS:"],
   ["page", "a link to nowhere", 'id="steps"', 'id="step"', "jumps", 'nothing in the page has id="steps"'],
+  ["page", "only a link to another site", 'href="#steps"', 'href="https://www.example.org/"', "jumps", "Add one that goes to a part of this page"],
   ["page", "an empty part", /<p>Cut[^]*$/, "", "parts", "nothing under “The steps”"],
   ["page", "two lines", "  <li>One onion</li>\n", "", "listed", "2 lines"],
   ["page", "a short beginning", /A warm soup[^<]*<a[^]*?<\/a>/, "Good soup", "opening", "2 words"],
@@ -94,6 +95,7 @@ const OTHERS = [
   ["list", "<h1>Harbor Lamps</h1><section><h2>Our lamps</h2><ul><li>Lighthouse lamp</li><li>pier lamp</li><li>Anchor lamp</li></ul></section><section><h2>Find us</h2><p>Dock Road 4.</p></section>"],
   ["link", '<h1>Harbor Lamps</h1><a href="#address">Our address</a><h2>Our lamps</h2><h2 id=\'address\'>Find us</h2><p>Dock Road 4</p>'],
   ["colours", '<style>h2 { color: #008080 } p.offer { background: #E6F2F0; padding: 12px 12px }</style><h1>Harbor Lamps</h1><h2>This week</h2><p class="big offer">Two lamps for the price of one.</p><h2>Find us</h2><p>Dock Road 4</p>'],
+  ["page", item("page").solution + '<p>More on <a href="https://www.example.org/soup">another site</a>, or <a href="mailto:soup@example.org">by mail</a>.</p>'],
   ["page", '<style>h1 { color: rgb(120, 20, 20); }</style><h1>Chess club</h1><p>We meet in the library on Mondays.</p><h2 id="rules">Rules</h2><ol><li>Be kind</li><li>Be quiet</li><li>Have fun</li></ol><h2>More</h2><p><a href="#rules">Read the rules</a></p>'],
 ];
 test("other right answers pass", () => {
