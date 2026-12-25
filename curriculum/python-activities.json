@@ -2,6 +2,153 @@
  "generatedBy": "academy/tools/python-activities.mjs",
  "activities": [
   {
+   "id": "python:py0.first-print",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-1"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-order",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-1"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-name",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-1",
+    "py-start-2"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-quotes",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-start-1",
+    "py-start-2"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-error",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-start-1"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-change",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-2"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-sentence",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-1",
+    "py-start-2"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-list",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-4"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-total",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-4"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-choice",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-3"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.first-function",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-5",
+    "py-start-3"
+   ],
+   "skills": [
+    "python.python-programs.write"
+   ]
+  },
+  {
    "id": "python:py0.ctr",
    "version": 1,
    "module": "reading-to-writing",
@@ -1864,6 +2011,58 @@
    ]
   },
   {
+   "id": "python:py8.first-columns",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.read"
+   ]
+  },
+  {
+   "id": "python:py8.first-rows",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.read"
+   ]
+  },
+  {
+   "id": "python:py8.first-order",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.read"
+   ]
+  },
+  {
+   "id": "python:py8.first-count",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.read"
+   ]
+  },
+  {
    "id": "python:py8.select-where",
    "version": 1,
    "module": "sql-questions",
@@ -2867,6 +3066,111 @@
   "churn-model-from-scratch"
  ],
  "links": [
+  {
+   "from": "python:py0.first-print",
+   "type": "practises",
+   "to": "concept:python-programs"
+  },
+  {
+   "from": "python:py0.first-order",
+   "type": "practises",
+   "to": "concept:python-programs"
+  },
+  {
+   "from": "python:py0.first-name",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py0.first-name",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.first-quotes",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py0.first-error",
+   "type": "practises",
+   "to": "concept:python-programs"
+  },
+  {
+   "from": "python:py0.first-error",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py0.first-change",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py0.first-change",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.first-sentence",
+   "type": "practises",
+   "to": "concept:string-formatting"
+  },
+  {
+   "from": "python:py0.first-sentence",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py0.first-list",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py0.first-list",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.first-total",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.first-total",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py0.first-total",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.first-choice",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.first-choice",
+   "type": "practises",
+   "to": "concept:comparisons-and-logic"
+  },
+  {
+   "from": "python:py0.first-choice",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.first-function",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.first-function",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
   {
    "from": "python:py0.ctr",
    "type": "practises",
@@ -4311,6 +4615,26 @@
    "from": "python:py5.review-dashboard",
    "type": "practises",
    "to": "concept:automation-and-scheduling"
+  },
+  {
+   "from": "python:py8.first-columns",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.first-rows",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.first-order",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.first-count",
+   "type": "practises",
+   "to": "concept:sql-queries"
   },
   {
    "from": "python:py8.select-where",

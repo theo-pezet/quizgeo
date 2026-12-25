@@ -13,6 +13,7 @@ import { MODULE8 } from "./module8.mjs";
 import { M0_EXTRA, M2_EXTRA, M3_EXTRA, M5_EXTRA } from "./consolidation.mjs";
 import { CHART_STEPS } from "./chart-steps.mjs";
 import { MODEL_STEPS } from "./model-steps.mjs";
+import { FIRST_LINES } from "./first-lines.mjs";
 import { LLM_STEPS } from "./llm-steps.mjs";
 import { DATE_STEPS } from "./date-steps.mjs";
 import { ARRAY_STEPS } from "./array-steps.mjs";
@@ -26,6 +27,8 @@ import { withQuestionsV2 } from "./questions-v2.mjs";
 // Second activities for single-activity skills (tranche 5, lot C), placed
 // at the end of their modules so earlier numbering stays as it was.
 MODULE0.exercises.push(...M0_EXTRA);
+// The very first lines come before the first formula; the exercises after them are unchanged.
+const START = { ...MODULE0, exercises: [...FIRST_LINES, ...MODULE0.exercises] };
 MODULE2.exercises.push(...M2_EXTRA);
 MODULE3_PANDAS.exercises.push(...M3_EXTRA);
 // One tool at a time, before the first real export.
@@ -33,13 +36,13 @@ MODULE3_PANDAS.exercises.unshift(...PANDAS_STEPS);
 MODULE5.exercises.push(...M5_EXTRA);
 
 // SQL (module8.mjs) comes before Web & Data Engineering, which builds on it.
-export const MODULES = [MODULE0, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, ARRAY_STEPS, STAT_STEPS, MODULE4, DATE_STEPS, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7, LLM_STEPS];
+export const MODULES = [START, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, ARRAY_STEPS, STAT_STEPS, MODULE4, DATE_STEPS, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7, LLM_STEPS];
 for (const m of MODULES) m.exercises = m.exercises.map(withQuestionsV2);
 // Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
 // The list of modules, in four parts: where the course is going. Each part
 // starts at a module; the last one ends the list.
 export const PARTS = [
-  { title: "Write Python and trust it", from: MODULE0.id },
+  { title: "Write Python and trust it", from: START.id },
   { title: "Read data and show it", from: CHART_STEPS.id },
   { title: "Numbers, luck and time", from: ARRAY_STEPS.id },
   { title: "Databases, web and models", from: MODULE8.id },

@@ -211,3 +211,11 @@
 - Python : module « A language model in your program », onze activités sans modèle réel (D-119).
 - Python : projet libre « Should an assistant sort the messages? », avec données, corrigé recalculé et test dans le vrai Runner (D-120).
 - Tableur : plantage sur une référence hors feuille corrigé, correction quatre fois plus rapide à résultats identiques (D-121).
+- PR 133 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `1f7e5db`.
+- Python : onze premières lignes pour partir de zéro, jouées en entier dans un vrai navigateur à la taille d'un téléphone (D-122).
+- ATLAS : Module 1C, huit exercices pour écrire ses premières lignes de JavaScript (D-123).
+- SQL : quatre premières requêtes, un mot à la fois (D-124).
+- Accueil : un point de départ pour chaque matière à la première visite (D-125).
+- Tableur : leçon « Your first formulas » et conseils pour cinq erreurs de débutant (D-126). Première CI de la PR 134 rouge : un compteur de chapitres de mon propre test, corrigé.
+- ATLAS Module 0A « Your first page », cinq activités et un projet (D-127) ; le prochain pas ne renvoie plus en arrière (D-128).
+- Deuxième CI de la PR 134 rouge : le lien « Start at Click-through rate » portait la même action que la ligne de la liste, ce qui cassait un test publié. Corrigé dans le produit.

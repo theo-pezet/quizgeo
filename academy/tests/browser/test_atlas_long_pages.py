@@ -115,7 +115,7 @@ def test_python_list_is_short_on_a_phone_and_leads_back_to_the_modules(jspage): 
     act(p, "learn-tab-python")
     act(p, "lab-1")
     p.wait_for_selector("#pyPath")
-    rows = p.locator("[data-action^='py-open-']")
+    rows = p.locator(".listrow[data-action^='py-open-']")
     assert p.evaluate("document.documentElement.scrollHeight") / rows.count() < 130, "one long screen per exercise again"
     first = rows.first
     assert "Not started" in first.text_content(), "a screen reader still hears the state"

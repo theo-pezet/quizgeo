@@ -845,3 +845,44 @@
 **Lenteur.** Chercher un conseil relisait toutes les formules et recalculait toute la feuille à chaque essai. Les formules lues sont gardées, et seule la cellule voulue est calculée.
 **Preuve.** 1 632 corrections d'exercices anciens et nouveaux donnent exactement les mêmes résultats et messages avant et après. Total : 71 s puis 17 s ; pire cas : 0,65 s puis 0,13 s sur la machine de test.
 **Limite.** Le temps sur un vrai téléphone n'a pas été mesuré.
+
+## D-122 — Python : partir vraiment de zéro
+
+**Constat.** En suivant le parcours d'un débutant sur téléphone : le premier exercice Python demandait une formule de pourcentage, le troisième une fonction.
+**Décision.** Onze activités très courtes avant lui, une idée à la fois : afficher, ordre des lignes, variable, guillemets, première erreur, valeur qui change, phrase, liste, total, choix, première fonction. Elles sont dans le Module 0 : aucun numéro de module ne change, aucun exercice publié non plus.
+**Passeport.** Elles ne comptent que pour « un programme qui affiche son résultat ». Une réponse tapée à la main (`total = 72`) passe : le programme n'est pas relancé avec d'autres nombres. C'est accepté pour des premiers pas, et c'est la raison de cette règle. La fonction finale, elle, est vérifiée sur de nouveaux montants.
+**Orientation.** « Your next step » commence ici, avec un lien pour ceux qui savent déjà coder. Quelqu'un qui a déjà travaillé plus loin n'y est jamais renvoyé.
+**À faire valider.** Les textes, par une personne qui n'a jamais codé.
+
+## D-123 — ATLAS : Module 1C, les premières lignes de JavaScript
+
+**Constat.** Même saut qu'en Python (D-122) : le premier exercice JavaScript demandait une fonction à trois paramètres et un texte exact.
+**Décision.** Sept activités et un projet avant le Module 2, sur le moteur du Module 2B, sans changer le Runner ni ses limites. Détails et limites : `academy/atlas/FIRST.md`.
+**Aussi.** Quand un nom attendu manque, le message distingue une valeur d'une fonction. L'éditeur est plus court quand il y a peu de lignes à écrire : les boutons restent proches sur téléphone.
+**À auditer.** Les cinq premières activités acceptent un résultat tapé à la main ; elles donnent pourtant des compétences au passeport, propres à ce module (`web.first-*`), jamais celles du Module 2.
+
+## D-124 — SQL : quatre premières requêtes
+
+Même constat que D-122 et D-123 : la première requête cumulait colonnes, deux conditions et double tri. Quatre activités passent avant, un mot de SQL à la fois. Compétence séparée (`python.sql-queries.read`). Le module n'a jamais été publié : `py8.select-where` garde sa requête, seuls son titre et sa première consigne changent.
+
+## D-125 — Accueil : un départ pour chaque matière
+
+À la première visite, l'accueil ne proposait que les ratios. Sous cette carte, inchangée, quatre lignes mènent au premier pas des autres matières : tableur, Python, bases de données, pages web (si ATLAS est disponible). Elles disparaissent dès qu'il y a du travail à reprendre. Un seul bouton orange reste à l'écran.
+
+## D-126 — Tableur : « Your first formulas », avant la leçon existante
+
+La première formule demandée était une marge en pourcentage, avec parenthèses. La nouvelle leçon `fin.sheet-first` n'a aucun prérequis : multiplier deux cellules, additionner une liste, réutiliser son total, fixer une cellule avec `$`. Elle a ses propres compétences (`analytics.sheet-start.*`) et ne prouve rien d'autre. `fin.sheet` (publiée) ne change pas. La carte « Spreadsheets » de l'accueil mène à la nouvelle leçon.
+
+Correcteur : cinq erreurs de débutant ont maintenant un conseil précis (`=` oublié, `SUM(B2,B6)`, `SUM(B2-B6)`, cellule vide lue, montant en trop), et une plage proposée ne contient plus de cellule vide à la fin. Un conseil n'est donné que si la formule réparée est juste sur la feuille et sur ses variantes ; aucun statut ne change. Le prix fixe est placé en B1 : sur un téléphone, F1 sortait de l'écran.
+
+Tests existants touchés : `test_lessons.py` (ajout des solutions des trois exercices, aucune assertion modifiée) ; `test_atlas_library.py` (jamais publié) compte 16 chapitres web au lieu de 15 depuis le Module 1C. C'était l'échec de la première CI de la PR 134.
+
+## D-127 — ATLAS Module 0A : votre première page
+
+Le Module 0 (publié, inchangé) fait commencer par un doctype et deux `<meta>`, invisibles dans la page. Le Module 0A passe avant : titre et paragraphe, balises à réparer, liste, lien, couleurs, puis une petite page au sujet libre. Même moteur que le Module 1B, donc aucune nouvelle surface de sécurité. Compétences séparées (`web.start-*`), à auditer comme celles de D-122 à D-126. La leçon de `atlas.html-document` explique maintenant `charset` et `viewport`, que l'exercice demandait sans les définir.
+
+## D-128 — Le « prochain pas » d'ATLAS ne renvoie plus un apprenant avancé au début
+
+Les Modules 0A et 1C sont faits pour débuter. S'ils sont intacts et qu'un exercice plus avancé est réussi, l'accueil, l'onglet Learn et la page ATLAS ne les proposent plus comme étape suivante. Les modules web y sont aussi rangés dans leur vrai ordre ; avant, 1B et 1C suivaient tous les modules HTML par simple ajout.
+
+Tests jamais publiés mis à jour pour D-127 : `test_atlas_path.py`, `test_atlas_steps.py`, `test_atlas_first.py`, `test_atlas_library.py`, `steps.test.mjs`, `reference.test.mjs` (un module de plus, en tête). Aucun test publié n'a changé.

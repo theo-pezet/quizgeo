@@ -42,6 +42,9 @@ BUDGET_SHEETS = {
     "sheet-spread": {"B11": "=AVERAGE(B2:B9)", **{f"C{r}": f"=(B{r}-$B$11)*(B{r}-$B$11)" for r in range(2, 10)}, "B12": "=SUM(C2:C9)/7", "B13": "=SQRT(B12)", "B14": "=MAX(B2:B9)-MIN(B2:B9)"},
     "sheet-compare": {**{f"{c}11": f"=AVERAGE({c}3:{c}9)" for c in "BC"}, **{f"{c}12": f"=MIN({c}3:{c}9)" for c in "BC"}, **{f"{c}13": f"=MAX({c}3:{c}9)" for c in "BC"}, **{f"D{r}": f"=IF(B{r}<$E$1,1,0)" for r in range(3, 10)}, "D11": "=SUM(D3:D9)"},
     # Sheets on tables (exercises/tables-sheet.mjs SHEET_SOLUTIONS)
+    "amounts": {f"D{r}": f"=B{r}*C{r}" for r in range(2, 6)},
+    "budget": {"B8": "=SUM(B2:B6)", "B10": "=B9-B8"},
+    "fee": {**{f"C{r}": f"=B{r}+$B$1" for r in range(4, 9)}, "C10": "=SUM(C4:C8)"},
     "by-channel": {**{f"F{r}": f"=SUMIF($B$2:$B$11,E{r},$C$2:$C$11)" for r in range(2, 5)}, **{f"G{r}": f"=COUNTIF($B$2:$B$11,E{r})" for r in range(2, 5)}},
     "threshold": {"E3": '=COUNTIF(B2:B11,">="&E1)', "E4": '=SUMIF(B2:B11,">="&E1)', "E5": "=E4/SUM(B2:B11)*100", "E6": '=AVERAGEIF(B2:B11,"<"&E1)'},
     "pivot": {f"{c}{r}": f"=SUMIFS($C$2:$C$15,$A$2:$A$15,$E{r},$B$2:$B$15,{c}$1)" for r in range(2, 5) for c in "FGH"},

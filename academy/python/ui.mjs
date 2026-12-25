@@ -10,6 +10,7 @@
 import { focusHeading, focusModule } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { MODULES, PARTS, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./content/index.mjs";
+import { FIRST_LINES } from "./content/first-lines.mjs";
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
 import { openIdbStorage } from "./idb.mjs";
@@ -141,11 +142,16 @@ export function createPythonUI(ctx) {
   // ---------- Pages ----------
   // Where to go now: the exercise worked on last and not passed yet, else the
   // first one that is not passed. Then every module, with its progress.
+  const isFirstLine = (id) => FIRST_LINES.some((e) => e.id === id);
+  const AFTER_FIRST_LINES = MODULES[0].exercises.find((e) => !isFirstLine(e.id)).id;
   function pathStep(s) {
     const open = MODULES.flatMap((m, module) => m.exercises.map((e) => ({ e, module }))).filter(({ e }) => ["new", "tried"].includes(status(s, e.id).level));
     const touched = (id) => [s.revisions(id).filter((r) => r.kind !== "start").at(-1)?.at ?? "", s.attemptsOf(id).at(-1)?.at ?? ""].sort().at(-1);
     const started = open.map((x) => ({ ...x, at: touched(x.e.id) })).filter((x) => x.at).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
-    return started ?? open[0] ?? null;
+    if (started) return started;
+    // Someone who has already worked further on is not sent back to the first lines.
+    const further = EXERCISES.some((e) => !isFirstLine(e.id) && status(s, e.id).level !== "new");
+    return (further ? open.find((x) => !isFirstLine(x.e.id)) : null) ?? open[0] ?? null;
   }
   function pathHtml(s) {
     const next = pathStep(s);
@@ -156,7 +162,7 @@ export function createPythonUI(ctx) {
     const starts = PARTS.map((part) => MODULES.findIndex((m) => m.id === part.from));
     const parts = PARTS.map((part, n) => `<h4>${esc(part.title)}</h4><ol class="atlas-path">${links.slice(starts[n], starts[n + 1]).join("")}</ol>`).join("");
     const step = next
-      ? `<p><strong>${esc(next.e.title)}</strong><br><span class="tiny muted">Module ${next.module} · ${next.at ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.at ? "Continue" : "Start", "py-next", true)}</div>`
+      ? `<p><strong>${esc(next.e.title)}</strong><br><span class="tiny muted">Module ${next.module} · ${next.at ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.at ? "Continue" : "Start", "py-next", true)}</div>${next.at || !isFirstLine(next.e.id) ? "" : `<p class="tiny muted">Already write a little code? Start at <button type="button" class="link" data-action="py-skipfirst">${esc(exerciseById[AFTER_FIRST_LINES].title)}</button>.</p>`}`
       : `<p>You have passed every exercise. Reviews, at the end of this page, keep your skills alive.</p>`;
     return `<div class="section panel module-path" id="pyPath"><h2>Your next step</h2>${step}<h3>All modules</h3>${parts}</div>`;
   }
@@ -1782,6 +1788,8 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         // Save what was just typed first: the page tells where the learner is.
         if (backing) flushAutosavePending();
         return ctx.go("python");
+      case "skipfirst":
+        return ctx.go("python:" + AFTER_FIRST_LINES, "#pyTitle");
       case "next": {
         const step = pathStep(st());
         return step ? ctx.go("python:" + step.e.id, "#pyTitle") : undefined;

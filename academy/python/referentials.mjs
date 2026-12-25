@@ -24,6 +24,17 @@
 const freezeTests = (tests) => Object.freeze(tests);
 
 export const REFERENTIALS = Object.freeze({
+  "py0.first-print@1": freezeTests({"test_text":"python.python-programs.write","test_only_this":"python.python-programs.write"}),
+  "py0.first-order@1": freezeTests({"test_first":"python.python-programs.write","test_story":"python.python-programs.write"}),
+  "py0.first-name@1": freezeTests({"test_total":"python.python-programs.write","test_shown":"python.python-programs.write"}),
+  "py0.first-quotes@1": freezeTests({"test_shop":"python.python-programs.write","test_stock":"python.python-programs.write"}),
+  "py0.first-error@1": freezeTests({"test_shown":"python.python-programs.write","test_names":"python.python-programs.write"}),
+  "py0.first-change@1": freezeTests({"test_stock":"python.python-programs.write","test_shown":"python.python-programs.write"}),
+  "py0.first-sentence@1": freezeTests({"test_name":"python.python-programs.write","test_sentence":"python.python-programs.write"}),
+  "py0.first-list@1": freezeTests({"test_products":"python.python-programs.write","test_done":"python.python-programs.write"}),
+  "py0.first-total@1": freezeTests({"test_total":"python.python-programs.write","test_shown":"python.python-programs.write"}),
+  "py0.first-choice@1": freezeTests({"test_low":"python.python-programs.write","test_all":"python.python-programs.write"}),
+  "py0.first-function@1": freezeTests({"test_small":"python.python-programs.write","test_free":"python.python-programs.write","test_new_amounts":"python.python-programs.write"}),
   "py0.ctr@1": freezeTests({"test_ctr_value":"python.arithmetic-operators.write","test_printed":"python.python-programs.write"}),
   "py0.text-to-numbers@1": freezeTests({"test_types":"python.variables-and-types.write","test_cpa":"python.variables-and-types.write","test_printed":"python.variables-and-types.write"}),
   "py0.pacing@1": freezeTests({"test_example":"python.arithmetic-operators.write","test_exact_weeks":"python.arithmetic-operators.write","test_new_data":"python.arithmetic-operators.write"}),
@@ -147,6 +158,10 @@ export const REFERENTIALS = Object.freeze({
   "py0.split-budget@2": freezeTests({"test_simple":"python.dictionaries.write","test_adds_up":"python.arithmetic-operators.write","test_new_data":"python.arithmetic-operators.write"}),
   "py2.validate-row@2": freezeTests({"test_good_row":"python.data-validation.write","test_example":"python.data-validation.write","test_missing":"python.data-validation.write","test_conversions":"python.data-validation.write","test_new_data":"python.data-validation.write"}),
   "py2.handle-errors@2": freezeTests({"test_cpa_raises":"python.exception-handling.write","test_report_keeps_going":"python.exception-handling.write","test_new_data":"python.exception-handling.write"}),
+  "py8.first-columns@1": freezeTests({"test_example":"python.sql-queries.read","test_new_data":"python.sql-queries.read"}),
+  "py8.first-rows@1": freezeTests({"test_lamps":"python.sql-queries.read","test_cheap":"python.sql-queries.read","test_new_data":"python.sql-queries.read"}),
+  "py8.first-order@1": freezeTests({"test_example":"python.sql-queries.read","test_same_price":"python.sql-queries.read","test_new_data":"python.sql-queries.read"}),
+  "py8.first-count@1": freezeTests({"test_paid":"python.sql-queries.read","test_pieces":"python.sql-queries.read","test_new_data":"python.sql-queries.read"}),
   "py8.select-where@1": freezeTests({"test_example":"python.sql-queries.write","test_limits":"python.sql-queries.write","test_new_data":"python.sql-queries.write"}),
   "py8.null@1": freezeTests({"test_unknown":"python.sql-queries.write","test_elsewhere":"python.data-validation.write","test_new_data":"python.sql-queries.write"}),
   "py8.group@1": freezeTests({"test_example":"python.sql-queries.write","test_small_groups":"python.sql-queries.write","test_new_data":"python.sql-queries.write"}),

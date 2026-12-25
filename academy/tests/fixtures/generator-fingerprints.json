@@ -869,5 +869,16 @@
  "bank.fin.sheet-report@1": "1281274cd8799380",
  "bank.fin.sheet-report@2": "1281274cd8799380",
  "sheet.margin-report@1": "bd5510128a8da218",
- "sheet.report-checks@1": "34c3ccf671df5af4"
+ "sheet.report-checks@1": "34c3ccf671df5af4",
+ "sheet.first-amounts@1": "d2a0a621c2c84a79",
+ "sheet.first-budget@1": "822bac0f71230822",
+ "sheet.first-fee@1": "72a5627c73c4f7a9",
+ "check.fin.sheet-first.cell@1": "27f4f0bdc413fd3d",
+ "check.fin.sheet-first.equals@1": "8715d70946719ab7",
+ "check.fin.sheet-first.range@1": "35b95df1ddc784b6",
+ "check.fin.sheet-first.follows@1": "3e6e371d05d4e188",
+ "check.fin.sheet-first.dollar@1": "549c6f7db61744b8",
+ "check.fin.sheet-first.typed@1": "29121d455f20d737",
+ "bank.fin.sheet-first@1": "3d6659be84b77c0f",
+ "bank.fin.sheet-first@2": "3d6659be84b77c0f"
 }

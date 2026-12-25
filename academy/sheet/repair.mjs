@@ -252,6 +252,13 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
         if (works(formula)) return `× and ÷ are calculated before + and −. Parentheses change the order: ${formula}`;
       }
 
+  // The two ends of a list, joined by something else than a colon.
+  for (const [i, t] of tokens.entries())
+    if (/^(SUM|AVERAGE|MIN|MAX)$/i.test(t) && tokens[i + 1] === "(" && isCell(tokens[i + 2]) && /^[,;-]$/.test(tokens[i + 3]) && isCell(tokens[i + 4]) && works(put(i + 3, 1, ":"))) {
+      const [from, to] = [plain(tokens[i + 2]), plain(tokens[i + 4])];
+      return `${tokens[i + 3] === "-" ? "The sign - takes away one cell from the other" : `This only reads ${from} and ${to}`}. For every cell from ${from} to ${to}, write a colon: ${from}:${to}.`;
+    }
+
   // A range that stops too early or goes too far.
   for (const [i, t] of tokens.entries())
     if (isCell(t) && tokens[i + 1] === ":" && isCell(tokens[i + 2])) {
@@ -259,15 +266,27 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
       const move = (cell, by) => (from[0] === to[0] ? cell[0] + (Number(cell.slice(1)) + by) : String.fromCharCode(cell.charCodeAt(0) + by) + cell.slice(1));
       for (const [x, y] of [[1, 1], [0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, -2], [-1, -1], [1, -1], [-1, 1]]) {
         const range = [move(from, x), ":", move(to, y)];
-        if (works(put(i, 3, ...range))) return `${from}:${to} does not cover the right cells. Use ${range.join("")}.`;
+        if (!works(put(i, 3, ...range))) continue;
+        // Empty cells at the end change nothing: show the range without them.
+        for (let shorter = move(range[2], -1); !cells.includes(range[2]) && cells.includes(from) && shorter !== range[0] && works(put(i, 3, range[0], ":", shorter)); shorter = move(range[2], -1)) range[2] = shorter;
+        return `${from}:${to} does not cover the right cells. Use ${range.join("")}.`;
       }
     }
+
+  // An empty cell is read: another one was meant.
+  for (const [i, t] of tokens.entries())
+    if (isCell(t) && tokens[i + 1] !== ":" && tokens[i - 1] !== ":" && !cells.includes(plain(t)) && plain(t) !== key && !(plain(t) in numbers))
+      for (const cell of cells) if (works(put(i, 1, cell))) return `${plain(t)} is empty. Use ${cell}: ${put(i, 1, cell)}`;
 
   // An amount left out.
   if (has("+-"))
     for (const cell of cells)
       if (!tokens.some((t) => plain(t) === cell))
         for (const [sign, verb] of [["+", "Add"], ["-", "Subtract"]]) if (works(`=${source}${sign}${cell}`)) return `${cell} is missing. ${verb} it too.`;
+
+  // An amount too many.
+  for (const [i, t] of tokens.entries())
+    if (/^[+-]$/.test(t) && i > 0 && isCell(tokens[i + 1]) && works(put(i, 2))) return `${plain(tokens[i + 1])} is not needed here. Without it: ${put(i, 2)}`;
 
   // A percentage used as a plain number. The sheet says which cells are one.
   for (const [i, t] of tokens.entries())
