@@ -840,6 +840,17 @@ export function mergeAtlasBackup(current, backupDoc) {
   return { state: next, report };
 }
 
+// What the import page announces before anything is written. Only the merge
+// itself knows how many older results have to go to make room, so it is done
+// here on a copy. If it is refused, the import will say why.
+export function previewAtlasImportOutcome(current, backupDoc, options) {
+  const report = previewAtlasMerge(current, backupDoc, options);
+  try {
+    report.dropped = mergeAtlasBackup(current, backupDoc).report.dropped;
+  } catch {}
+  return report;
+}
+
 // Per-skill credit projection for one known HTML/CSS attempt. Every global
 // integrity gate must pass, then a skill is credited only when every frozen
 // check mapped to it passes. A partially successful project therefore credits

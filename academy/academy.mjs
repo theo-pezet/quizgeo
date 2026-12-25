@@ -944,6 +944,8 @@ function learnFinancePanel() {
   const attempts = Array.isArray(state?.attempts) ? state.attempts : [];
   const practised = new Set(attempts.filter((a) => a?.lessonId).map((a) => a.lessonId));
   const lessonsTotal = CHAPTERS.reduce((n, c) => n + c.lessons.length, 0);
+  // Missions are recorded like lessons, but they are not lessons of a chapter.
+  const lessonsDone = CHAPTERS.flatMap((c) => c.lessons).filter((id) => practised.has(id)).length;
   let nowSet = false;
   const trail = CHAPTERS.map((c, i) => {
     const done = c.lessons.filter((lid) => practised.has(lid)).length;
@@ -952,7 +954,7 @@ function learnFinancePanel() {
     return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i + 1}</span>${trailLink(`l-chapter-${c.id}`, c.title, cls === "done" ? " (done)" : cls === "now" ? " (current)" : cls === "goal" ? " (goal)" : "")}<span class="small muted">${esc(meta)}</span></li>`;
   }).join("");
   return `<div class="labpanel">
-    <div class="card stack"><div class="row"><h2>Finance &amp; Analytics</h2><span class="spacer"></span><span class="small muted">${practised.size ? `${practised.size} lesson${practised.size === 1 ? "" : "s"} practised` : "Not started"}</span></div>
+    <div class="card stack"><div class="row"><h2>Finance &amp; Analytics</h2><span class="spacer"></span><span class="small muted">${practised.size ? `${lessonsDone} lesson${lessonsDone === 1 ? "" : "s"} practised` : "Not started"}</span></div>
       <p class="small muted">Nine chapters, ${lessonsTotal} lessons, spreadsheet exercises, decision simulators and professional missions, on the numbers of fictional shops.</p>
       <ol class="trail">${trail}</ol>
       <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">${practised.size || lessonsUI.resume() ? "Continue Finance & Analytics →" : "Start Finance & Analytics →"}</button></div>
@@ -1760,8 +1762,21 @@ function practice(train) {
  <details><summary>Self-review checklist</summary>${["Did I connect the figures to a specific budget choice?", "Did I distinguish store results from attributed sales and acknowledge missing costs?", "Did I request retention and marginal acquisition data?", "Did I propose a holdout test and a threshold for scaling?"].map((q) => `<p><label><input type="checkbox"> ${q}</label></p>`).join("")}</details>`
  }`;
 }
-let passportAll = false;
 // First what is shown, then the rest on request: the full tables hold over 300 rows.
+let passportAll = false;
+// The latest results first; the rest is folded, or the page grows without end.
+const HISTORY_SHOWN = 20;
+function practiceHistory() {
+  const rows = state.attempts
+    .slice()
+    .reverse()
+    .map(
+      (a) =>
+         `<p>${esc(a.at.slice(0, 10))} · ${a.mode === "exercise" ? esc(lessonById[a.lessonId]?.title ?? a.lessonId) : a.legacy && a.legacy.mode === null ? "Finance v1" : a.mode === "train" ? "CAC · Training" : "CAC · Deep work"} · ${esc(a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
+    );
+  const older = rows.slice(HISTORY_SHOWN);
+  return (rows.slice(0, HISTORY_SHOWN).join("") || "No completed attempts yet.") + (older.length ? `<details id="olderPractice"><summary>${countText(older.length, "older result")}</summary>${older.join("")}</details>` : "");
+}
 function passport() {
   const sections = registry.passportSections().map(({ lab, html }) => {
     const rows = html.match(/data-practised="(?:true|false)"(?! data-group)/g) ?? [];
@@ -1781,16 +1796,7 @@ function passport() {
  <label class="tiny">Restore or merge a Finance backup <input type="file" id="importFile" accept=".json,application/json"></label>
  <div id="importPreview" role="status">${importView()}</div></div>
  <div class="section panel"><div class="sectionhead"><h2>Practice history</h2></div>
- ${
-   state.attempts
-     .slice()
-     .reverse()
-     .map(
-       (a) =>
-         `<p>${esc(a.at.slice(0, 10))} · ${a.mode === "exercise" ? esc(lessonById[a.lessonId]?.title ?? a.lessonId) : a.legacy && a.legacy.mode === null ? "Finance v1" : a.mode === "train" ? "CAC · Training" : "CAC · Deep work"} · ${esc(a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
-     )
-     .join("") || "No completed attempts yet."
- }
+ ${practiceHistory()}
  ${Object.entries(recommendations(state))
    .map(
      ([id, n]) =>
@@ -2203,6 +2209,12 @@ function journalConflictHtml() {
 // The short answer first; the exact counts stay below, in a scrolling box.
 const countText = (n, one) => `${n.toLocaleString("en-GB")} ${one}${n === 1 ? "" : "s"}`;
 const perLab = (counts) => Object.entries(counts).filter(([, n]) => n).map(([name, n]) => `${name} ${n.toLocaleString("en-GB")}`).join(", ");
+const keptText = (verb, dropped) => {
+  const now = verb === "have";
+  return dropped
+    ? `Nothing you ${verb} here ${now ? "is" : "was"} replaced. To make room, ${countText(dropped, "old record")} ${now ? "will not be" : dropped === 1 ? "was not" : "were not"} kept; the most recent work ${now ? "stays" : "stayed"}.`
+    : `Nothing you ${verb} here ${now ? "is" : "was"} erased or replaced.`;
+};
 function globalPreviewSummary(preview) {
   const { finance, python, atlas } = preview;
   const counts = { Finance: finance.added, Python: python.revisions + python.attempts + python.help, ATLAS: atlas?.added ?? 0 };
@@ -2210,7 +2222,7 @@ function globalPreviewSummary(preview) {
     ? `This file adds ${countText(preview.totals.added, "item")} to this device${perLab(counts) ? ` (${perLab(counts)})` : ""}.`
     : "Everything in this file is already on this device.";
   const different = preview.conflicts.length ? ` ${countText(preview.conflicts.length, "item")} differ${preview.conflicts.length === 1 ? "s" : ""} from yours: your current version stays.` : "";
-  return `<p id="globalPreviewSummary"><strong>${added}</strong> ${preview.totals.added ? "An item is a saved version, a result or a hint opened. " : ""}Nothing you have here is erased or replaced.${different}</p>`;
+  return `<p id="globalPreviewSummary"><strong>${added}</strong> ${preview.totals.added ? "An item is a saved version, a result or a hint opened. " : ""}${keptText("have", (atlas?.dropped ?? 0) + (python.dropped ?? 0))}${different}</p>`;
 }
 function globalPreviewHtml() {
   if (journalConflict) return journalConflictHtml();
@@ -2580,7 +2592,7 @@ async function confirmGlobalImport() {
   if (result.ok) {
     const counts = { Finance: r.finance?.added ?? 0, Python: (r.python?.revisions ?? 0) + (r.python?.attempts ?? 0) + (r.python?.help ?? 0), ATLAS: r.atlas?.added ?? 0 };
     const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
-    const lead = `${total ? `${countText(total, "item")} from the file ${total === 1 ? "is" : "are"} now on this device (${perLab(counts)}).` : "Your work was already on this device."} Nothing you had here was erased or replaced.`;
+    const lead = `${total ? `${countText(total, "item")} from the file ${total === 1 ? "is" : "are"} now on this device (${perLab(counts)}).` : "Your work was already on this device."} ${keptText("had", (r.atlas?.dropped ?? 0) + (r.python?.dropped ?? 0))}`;
     globalOutcome = { kind: "success", title: "Global import complete.", lead, lines };
   } else {
     globalOutcome = { kind: "error", title: result.partial ? "Global import incomplete — review the section results." : "Global import failed — no success was saved.", lines };
