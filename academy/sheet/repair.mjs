@@ -4,7 +4,7 @@
 
 import { isError, parse, shiftFormula } from "./formula.mjs";
 
-const TOKEN = /\$?[A-Z]\$?\d+(?![\d(])|[A-Z]+|\d+(?:\.\d+)?%?|<>|<=|>=|\S/gi;
+const TOKEN = /"[^"]*"|\$?[A-Z]\$?\d+(?![\d(])|[A-Z]+|\d+(?:\.\d+)?%?|<>|<=|>=|\S/gi;
 const isCell = (t) => /^\$?[A-Z]\$?\d+$/i.test(t ?? "");
 const plain = (t) => t.replace(/\$/g, "").toUpperCase();
 const hold = (cell) => `$${cell[0]}$${cell.slice(1)}`;
@@ -31,27 +31,151 @@ const LAST_STEP = [
 
 // The formula `text` of cell `from`, copied to cell `to`; null when a
 // reference would leave the sheet.
-function copyTo(text, from, to) {
+function copyTo(text, from, to, tables) {
   try {
-    return shiftFormula(text, Number(to.slice(1)) - Number(from.slice(1)), to.charCodeAt(0) - from.charCodeAt(0));
+    return shiftFormula(text, Number(to.slice(1)) - Number(from.slice(1)), to.charCodeAt(0) - from.charCodeAt(0), tables);
   } catch (e) {
     if (isError(e)) return null;
     throw e;
   }
 }
 
+// ---------- Sheets for tables ----------
+// The arguments of the first call to one of these functions, as token ranges.
+const CALLS = /^(SUMIFS?|COUNTIFS?|AVERAGEIFS?|XLOOKUP|VLOOKUP)$/i;
+function callsOf(tokens) {
+  const calls = [];
+  for (const [i, t] of tokens.entries()) {
+    if (!CALLS.test(t) || tokens[i + 1] !== "(") continue;
+    const args = [];
+    let depth = 0, from = i + 2, k = i + 1;
+    for (; k < tokens.length; k++) {
+      if (tokens[k] === "(") depth++;
+      else if (tokens[k] === ")" && --depth === 0) break;
+      else if (depth === 1 && /^[,;]$/.test(tokens[k])) args.push(tokens.slice(from, k)), (from = k + 1);
+    }
+    args.push(tokens.slice(from, k));
+    calls.push({ at: i, end: k, name: t.toUpperCase(), args });
+  }
+  return calls;
+}
+const ORDER = {
+  SUMIF: "SUMIF(where to look, what to look for, what to add)",
+  AVERAGEIF: "AVERAGEIF(where to look, what to look for, what to average)",
+  SUMIFS: "SUMIFS(what to add, first list, what to look for in it, second list, what to look for in it)",
+  AVERAGEIFS: "AVERAGEIFS(what to average, first list, what to look for in it, second list, what to look for in it)",
+  COUNTIF: "COUNTIF(where to look, what to look for)",
+  COUNTIFS: "COUNTIFS(first list, what to look for in it, second list, what to look for in it)",
+  XLOOKUP: "XLOOKUP(value, where to look, what to bring back)",
+  VLOOKUP: "VLOOKUP(value, table, column number, FALSE)",
+};
+// The fewest $ that make a copy of `formula` right: a list keeps both its
+// ends, a single cell keeps its row, its column, or both.
+function heldCopy(formula, works) {
+  const parts = formula.trim().slice(1).match(TOKEN) ?? [];
+  const units = [];
+  for (let i = 0; i < parts.length; i++) {
+    if (!isCell(parts[i])) continue;
+    if (parts[i + 1] === ":" && isCell(parts[i + 2])) {
+      units.push({ at: [i, i + 2], forms: [hold] });
+      i += 2;
+    } else units.push({ at: [i], forms: [(c) => c[0] + "$" + c.slice(1), (c) => "$" + c, hold] });
+  }
+  if (units.length > 5) return null;
+  const free = (u) => u.at.some((i) => !/^\$.*\$/.test(parts[i]));
+  let choices = [[]];
+  for (const u of units) choices = choices.flatMap((c) => [null, ...(free(u) ? u.forms : [])].map((f) => [...c, f]));
+  const cost = (c) => c.reduce((n, f) => n + (f === null ? 0 : f === hold ? 2 : 1.5), 0);
+  for (const choice of choices.filter((c) => c.some(Boolean)).sort((a, b) => cost(a) - cost(b))) {
+    const held = [...parts];
+    choice.forEach((f, i) => f && units[i].at.forEach((k) => (held[k] = f(plain(parts[k])))));
+    if (works("=" + held.join(""))) return units.flatMap((u, i) => (choice[i] ? [held.slice(u.at[0], u.at.at(-1) + 1).join("")] : []));
+  }
+  return null;
+}
+function tableRepair(tokens, { works, cells, numbers, key }) {
+  const calls = callsOf(tokens);
+  const make = ({ at, end }, name, args) => "=" + [...tokens.slice(0, at), name, "(", args.map((a) => a.join("")).join(","), ")", ...tokens.slice(end + 1)].join("");
+  for (const call of calls) {
+    const { name, args } = call;
+    const other = { SUMIF: "SUMIFS", SUMIFS: "SUMIF", AVERAGEIF: "AVERAGEIFS", AVERAGEIFS: "AVERAGEIF" }[name];
+    if (other && works(make(call, other, args))) return `The parts are in the order of ${other}. In this order, write ${other}(…).`;
+    // A count that must stop at this line.
+    if (name === "COUNTIF" && args.length === 2 && args[0].length === 3 && args[0][1] === ":" && isCell(args[0][0])) {
+      const top = plain(args[0][0]), here = top[0] + key.slice(1);
+      if (works(make(call, name, [[hold(top), ":", here], args[1]]))) return `This counts in the whole list. Stop at this line: ${hold(top)}:${here}.`;
+    }
+    for (let i = 0; i < args.length; i++)
+      for (let k = i + 1; k < args.length; k++) {
+        const swapped = [...args];
+        [swapped[i], swapped[k]] = [args[k], args[i]];
+        if (works(make(call, name, swapped))) return `Two parts are in the wrong order: ${ORDER[name]}.`;
+      }
+    if (name === "VLOOKUP") {
+      const last = args[3]?.join("").toUpperCase();
+      for (const wanted of ["FALSE", "TRUE"])
+        if (last !== wanted && works(make(call, name, [...args.slice(0, 3), [wanted]])))
+          return wanted === "FALSE" ? "Add FALSE at the end: VLOOKUP then looks for exactly the same value, not for the nearest one." : "FALSE looks for exactly this value. To find the band it falls in, end with TRUE.";
+      for (let n = 1; n <= 6; n++) if (args[2]?.join("") !== String(n) && works(make(call, name, [...args.slice(0, 2), [String(n)], ...args.slice(3)]))) return `Column ${args[2].join("")} is not the right one. Count from the first column of the table: here, ${n}.`;
+    }
+    if (name === "XLOOKUP" && args.length === 3 && works(make(call, name, [...args, ["0"]]))) return "A value that is not in the list gives #N/A. Say what to show instead, as a fourth part: 0.";
+    for (const [i, a] of args.entries()) {
+      // A range typed too short or too long, together with the other ones.
+      if (a.length === 3 && a[1] === ":" && isCell(a[0]) && isCell(a[2]) && i === args.findIndex((x) => x[1] === ":"))
+        for (const by of [1, -1, 2, -2])
+          for (const start of [0, 1]) {
+            const move = (cell) => cell.replace(/\d+$/, (n) => Number(n) + by);
+            const moved = args.map((x) => (x[1] === ":" && x.length === 3 ? (start ? [move(x[0]), ":", x[2]] : [x[0], ":", move(x[2])]) : x));
+            if (works(make(call, name, moved))) return `The lists do not cover the right lines. Use ${moved[i].join("")}, and the same lines everywhere.`;
+          }
+    }
+  }
+  const columns = [...new Set(cells.map((c) => c[0]))].sort();
+  const isRange = (a) => a.length === 3 && a[1] === ":" && isCell(a[0]) && isCell(a[2]) && plain(a[0])[0] === plain(a[2])[0];
+  const inColumn = (a, col) => a.map((t) => t.replace(/[A-Z]/i, col));
+  for (const call of calls) {
+    const { name, args } = call;
+    const first = args.find(isRange);
+    // What to add was not said, or COUNTIF was asked for a sum.
+    if (first && args.length === 2 && ["SUMIF", "COUNTIF", "AVERAGEIF"].includes(name))
+      for (const col of columns)
+        for (const other of name === "COUNTIF" ? ["SUMIF", "AVERAGEIF"] : [name])
+          if (works(make(call, other, [...args, inColumn(first, col)]))) return name === "COUNTIF" ? `COUNTIF counts the lines. To ${other === "SUMIF" ? "add" : "average"} their amounts, use ${ORDER[other]}.` : `Say what to ${name === "SUMIF" ? "add" : "average"}, as a third part: ${inColumn(first, col).join("")}.`;
+    if (name === "SUMIF" && works(make(call, "COUNTIF", args.slice(0, 2)))) return "SUMIF adds amounts. To count the lines, use COUNTIF(where to look, what to look for).";
+    for (const [i, a] of args.entries())
+      if (isRange(a))
+        for (const col of columns) if (col !== plain(a[0])[0] && works(make(call, name, args.map((x, k) => (k === i ? inColumn(a, col) : x))))) return `${a.join("")} is not the right column. Use ${inColumn(a, col).join("")}.`;
+  }
+  for (const [i, t] of tokens.entries()) {
+    if (/^COUNTA?$/i.test(t)) {
+      const other = t.length === 5 ? "COUNTA" : "COUNT";
+      if (works("=" + tokens.map((x, k) => (k === i ? other : x)).join(""))) return other === "COUNTA" ? "COUNT only counts the numbers. COUNTA counts every filled cell." : "COUNTA counts every filled cell. COUNT only counts the numbers.";
+    }
+    if (!/^"/.test(t)) continue;
+    const sign = /^"(<>|<=|>=|<|>)([^]*)"$/.exec(t);
+    const set = (...parts) => "=" + [...tokens.slice(0, i), ...parts, ...tokens.slice(i + 1)].join("");
+    if (sign) {
+      for (const s of ["<", "<=", ">", ">=", "<>"]) if (s !== sign[1] && works(set(`"${s}${sign[2]}"`))) return `The comparison is not the right one. Write ${s} and not ${sign[1]}.`;
+      for (const cell of cells) if (typeof numbers[cell] === "number" && String(numbers[cell]) === sign[2].trim() && works(set(`"${sign[1]}"`, "&", cell))) return `${sign[2].trim()} is typed inside the formula. Join the sign and the cell: "${sign[1]}"&${cell}.`;
+      continue;
+    }
+    for (const cell of cells) if (typeof numbers[cell] === "string" && numbers[cell].toLowerCase() === t.slice(1, -1).toLowerCase() && works(set(cell))) return `${t} is typed inside the formula. Use ${cell}, the cell that holds it.`;
+  }
+  return null;
+}
+
 // `cells`: cells a reference may point to. `numbers`: cell -> figure shown.
 // `percents`: cells labelled as a percentage. `key`: the answer cell.
 // `others`: [cell, formula] of the other answers.
-export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, percents = new Set(), others = [] }) {
-  const source = text.trim().slice(1).replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, percents = new Set(), others = [], tables = false }) {
+  const source = tables ? shiftFormula(text, 0, 0, true).slice(1) : text.trim().slice(1).replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
   const tokens = source.match(TOKEN) ?? [];
   const has = (signs) => tokens.some((t) => signs.includes(t));
   let tries = 0;
   const works = (formula) => {
     if (++tries > MAX_TRIES) return false;
     try {
-      parse(formula);
+      parse(formula, tables);
     } catch (e) {
       if (isError(e)) return false;
       throw e;
@@ -59,25 +183,38 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
     return isRight(formula);
   };
   const put = (i, n, ...added) => "=" + [...tokens.slice(0, i), ...added, ...tokens.slice(i + n)].join("");
-  const squeeze = (formula) => formula.replace(/\s/g, "").toUpperCase();
+  const squeeze = (formula) => formula.replace(/\s/g, "").toUpperCase(); // for a comparison only
   const same = (formula) => formula !== null && squeeze(formula) === squeeze("=" + source);
 
   const answersYesNo = tokens.some((t) => /^IF$/i.test(t));
 
   // Copied from another right answer, with a reference that should have stayed.
   for (const [from, formula] of others) {
-    if (!same(copyTo(formula, from, key))) continue;
+    if (!same(copyTo(formula, from, key, tables))) continue;
+    if (tables) {
+      const own = heldCopy(formula, (held) => {
+        const repaired = copyTo(held, from, key, true);
+        return repaired !== null && works(repaired);
+      });
+      if (own) return `A copied formula moves its references: a $ keeps what must stay. Write ${own.join(", ")} in ${from}, then fill again.`;
+      continue;
+    }
     const parts = formula.trim().slice(1).match(TOKEN) ?? [];
     const loose = [...new Set(parts.filter((t) => isCell(t) && !t.includes("$")).map(plain))].slice(0, 6);
     const choices = Array.from({ length: 2 ** loose.length - 1 }, (_, i) => loose.filter((_, bit) => ((i + 1) >> bit) & 1));
     const found = [];
     for (const kept of choices.sort((a, b) => a.length - b.length)) {
       const held = "=" + parts.map((t) => (isCell(t) && kept.includes(plain(t)) ? hold(plain(t)) : t)).join("");
-      const repaired = copyTo(held, from, key);
+      const repaired = copyTo(held, from, key, tables);
       if (repaired && works(repaired)) found.push(`A copied formula moves its references, and ${kept.join(" and ")} must not move. Write ${kept.map(hold).join(" and ")} in ${from}, then fill again.`);
       if (found.length && !answersYesNo) break;
     }
     if (found.length && (!answersYesNo || found.length === 1)) return found[0];
+  }
+
+  if (tables) {
+    const own = tableRepair(tokens, { works, cells, numbers, key });
+    if (own) return own;
   }
 
   // IF often answers 1 or 0: other repairs could be right by luck, so only
@@ -127,7 +264,7 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
   // The right formula, for another row or column.
   for (const by of [-1, 1, -2, 2, -3, 3])
     for (const [what, to] of [["row", key[0] + (Number(key.slice(1)) + by)], ["column", String.fromCharCode(key.charCodeAt(0) + by) + key.slice(1)]]) {
-      const formula = /^[A-Z][1-9]\d*$/.test(to) ? copyTo("=" + source, key, to) : null;
+      const formula = /^[A-Z][1-9]\d*$/.test(to) ? copyTo("=" + source, key, to, tables) : null;
       if (formula && !same(formula) && works(formula)) return `This formula reads another ${what}. Here: ${formula}`;
     }
 

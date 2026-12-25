@@ -41,6 +41,16 @@ BUDGET_SHEETS = {
     # Statistics sheets (exercises/stats-sheet.mjs SHEET_SOLUTIONS)
     "sheet-spread": {"B11": "=AVERAGE(B2:B9)", **{f"C{r}": f"=(B{r}-$B$11)*(B{r}-$B$11)" for r in range(2, 10)}, "B12": "=SUM(C2:C9)/7", "B13": "=SQRT(B12)", "B14": "=MAX(B2:B9)-MIN(B2:B9)"},
     "sheet-compare": {**{f"{c}11": f"=AVERAGE({c}3:{c}9)" for c in "BC"}, **{f"{c}12": f"=MIN({c}3:{c}9)" for c in "BC"}, **{f"{c}13": f"=MAX({c}3:{c}9)" for c in "BC"}, **{f"D{r}": f"=IF(B{r}<$E$1,1,0)" for r in range(3, 10)}, "D11": "=SUM(D3:D9)"},
+    # Sheets on tables (exercises/tables-sheet.mjs SHEET_SOLUTIONS)
+    "by-channel": {**{f"F{r}": f"=SUMIF($B$2:$B$11,E{r},$C$2:$C$11)" for r in range(2, 5)}, **{f"G{r}": f"=COUNTIF($B$2:$B$11,E{r})" for r in range(2, 5)}},
+    "threshold": {"E3": '=COUNTIF(B2:B11,">="&E1)', "E4": '=SUMIF(B2:B11,">="&E1)', "E5": "=E4/SUM(B2:B11)*100", "E6": '=AVERAGEIF(B2:B11,"<"&E1)'},
+    "pivot": {f"{c}{r}": f"=SUMIFS($C$2:$C$15,$A$2:$A$15,$E{r},$B$2:$B$15,{c}$1)" for r in range(2, 5) for c in "FGH"},
+    "prices": {**{f"C{r}": f"=XLOOKUP(A{r},$F$2:$F$6,$H$2:$H$6)" for r in range(2, 7)}, **{f"D{r}": f"=B{r}*C{r}" for r in range(2, 7)}},
+    "bands": {**{f"C{r}": f"=VLOOKUP(B{r},$F$2:$G$5,2,TRUE)" for r in range(2, 7)}, **{f"D{r}": f"=B{r}*(1-C{r}/100)" for r in range(2, 7)}},
+    "missing": {**{f"C{r}": f"=XLOOKUP(A{r},$F$2:$F$5,$G$2:$G$5,0)" for r in range(2, 7)}, **{f"D{r}": f"=B{r}*C{r}" for r in range(2, 7)}, "D8": "=SUM(D2:D6)", "D9": "=COUNTIF(C2:C6,0)"},
+    "text-amounts": {"E3": "=COUNTA(B2:B10)", "E4": "=COUNT(B2:B10)", "E5": "=E3-E4", "E6": "=E1-SUM(B2:B10)"},
+    "duplicates": {**{f"C{r}": f"=COUNTIF($A$2:$A$8,A{r})" for r in range(2, 9)}, **{f"D{r}": f"=IF(COUNTIF($A$2:A{r},A{r})=1,1,0)" for r in range(2, 9)}, "B10": "=SUMIF(D2:D8,1,B2:B8)", "B11": "=COUNTIF(D2:D8,0)"},
+    "reconcile": {**{f"C{r}": f"=XLOOKUP(A{r},$F$2:$F$6,$G$2:$G$6,0)" for r in range(2, 8)}, **{f"D{r}": f"=B{r}-C{r}" for r in range(2, 8)}, "D9": "=SUM(D2:D7)", "D10": '=COUNTIF(D2:D7,"<>0")', "D11": "=COUNTIF(C2:C7,0)"},
 }
 
 

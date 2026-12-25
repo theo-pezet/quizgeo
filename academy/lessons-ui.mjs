@@ -793,11 +793,19 @@ export function createLessonsUI(ctx) {
             ? (Math.round(v * 10000) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }) + "%"
             : (Math.round(v * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 })
           : String(v);
+  // The formula of one answer cell, in full, above the grid.
+  const shownCell = (fields) => (fields.some((f) => f.key === lastCell) ? lastCell : fields[0].key);
+  const lineOf = (cell, draft) => `<strong>${cell}</strong> <code>${draft?.[cell]?.trim() ? esc(draft[cell]) : "no formula yet"}</code>`;
+  function showLine(el) {
+    const line = document.getElementById("sheetLine");
+    if (line) line.innerHTML = lineOf(el.dataset.cell, { [el.dataset.cell]: el.value });
+  }
   function grid(slot, sheet, fields) {
     const answer = new Set(fields.map((f) => f.key));
     const { cols, rows } = sheetBounds(sheet.cells, [...answer]);
     const values = livePreview(slot, sheet, fields);
-    let html = `<div class="sheetwrap"><table class="sheet" role="grid" aria-label="Spreadsheet"><thead><tr><th scope="col"></th>${Array.from({ length: cols }, (_, c) => `<th scope="col">${String.fromCharCode(65 + c)}</th>`).join("")}</tr></thead><tbody>`;
+    // Formulas on tables are longer than a cell: the whole one is shown above.
+    let html = `${sheet.tables ? `<p class="sheetline" id="sheetLine">${lineOf(shownCell(fields), drafts[slot])}</p>` : ""}<div class="sheetwrap"><table class="sheet" role="grid" aria-label="Spreadsheet"><thead><tr><th scope="col"></th>${Array.from({ length: cols }, (_, c) => `<th scope="col">${String.fromCharCode(65 + c)}</th>`).join("")}</tr></thead><tbody>`;
     for (let r = 1; r <= rows; r++) {
       html += `<tr><th scope="row">${r}</th>`;
       for (let c = 0; c < cols; c++) {
@@ -815,7 +823,9 @@ export function createLessonsUI(ctx) {
     }
     html += `</tbody></table></div>`;
     html += `<p class="sheetrule"><strong>Formulas only.</strong> A typed number — even the right one — does not pass. Use cell references; click a data cell to insert its reference at the cursor. Checks also run on hidden variants of the figures.</p>`;
-    html += `<ul class="tiny muted sheethelp">${fields.map((f) => `<li><strong>${f.key}</strong>: ${esc(f.label.replace(/^[A-Z]\d+ · /, ""))}${errors[slot]?.[f.key] ? ` <span class="fielderror" id="err-${f.key}">${esc(errors[slot][f.key])}</span>` : ""}</li>`).join("")}</ul>`;
+    const many = fields.length > 8;
+    if (many) html += `<details class="tiny sheetcells"${Object.keys(errors[slot] ?? {}).length ? " open" : ""}><summary>What each of the ${fields.length} cells holds</summary>`;
+    html += `<ul class="tiny muted sheethelp">${fields.map((f) => `<li><strong>${f.key}</strong>: ${esc(f.label.replace(/^[A-Z]\d+ · /, ""))}${errors[slot]?.[f.key] ? ` <span class="fielderror" id="err-${f.key}">${esc(errors[slot][f.key])}</span>` : ""}</li>`).join("")}</ul>${many ? "</details>" : ""}`;
     // Inside the answer form: type="button" so they never submit it.
     const tool = (label, action) => btn(label, action).replace("<button", '<button type="button"');
     html += `<div class="actions sheettools">${tool("Fill down", "l-filldown")}${tool("Fill right", "l-fillright")}${tool("Download values (CSV)", "l-csv-values")}${tool("Download formulas (CSV)", "l-csv-formulas")}</div><p class="tiny muted" id="sheetToolNote" role="status"></p>`;
@@ -835,7 +845,7 @@ export function createLessonsUI(ctx) {
       const name = across ? String.fromCharCode(col + k) + row : String.fromCharCode(col) + (row + k);
       const cell = form.querySelector(`.sheetcell[data-cell="${name}"]`);
       if (!cell) break;
-      cell.value = across ? shiftFormula(formula, 0, k) : shiftFormula(formula, k);
+      cell.value = across ? shiftFormula(formula, 0, k, p.snapshot.sheet.tables === true) : shiftFormula(formula, k, 0, p.snapshot.sheet.tables === true);
       input(cell);
       filled.push(name);
     }
@@ -846,6 +856,7 @@ export function createLessonsUI(ctx) {
   function rememberSheetCaret(el) {
     if (!el?.classList?.contains("sheetcell")) return;
     lastCell = el.dataset.cell;
+    showLine(el);
     lastCaret = { cell: el.dataset.cell, start: el.selectionStart ?? el.value.length, end: el.selectionEnd ?? el.value.length };
   }
   // SNT-WS-004: the caret/selection also moves through native pointer, arrow,
@@ -888,7 +899,7 @@ export function createLessonsUI(ctx) {
     }
     const fields = p.snapshot.fields.map((f) => f.key);
     const formulas = Object.fromEntries(fields.map((k) => [k, drafts[form.dataset.slot]?.[k] ?? ""]).filter(([, v]) => v));
-    const csv = toCSV({ ...p.snapshot.sheet.cells, ...formulas }, sheetBounds(p.snapshot.sheet.cells, fields), kind);
+    const csv = toCSV({ ...p.snapshot.sheet.cells, ...formulas }, sheetBounds(p.snapshot.sheet.cells, fields), kind, p.snapshot.sheet.tables === true);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
     a.download = `skilltrail-sheet-${kind}.csv`;
@@ -901,7 +912,7 @@ export function createLessonsUI(ctx) {
 
   function livePreview(slot, sheet, fields) {
     const formulas = Object.fromEntries(fields.map((f) => [f.key, drafts[slot]?.[f.key] ?? ""]).filter(([, v]) => v));
-    return evaluateSheet({ ...sheet.cells, ...formulas }, sheetBounds(sheet.cells, fields.map((f) => f.key)));
+    return evaluateSheet({ ...sheet.cells, ...formulas }, sheetBounds(sheet.cells, fields.map((f) => f.key)), sheet.tables === true);
   }
 
   function item(l, itemId, slot = slotOf(l.id, itemId)) {
@@ -1252,7 +1263,8 @@ export function createLessonsUI(ctx) {
       const note = document.getElementById("sheetToolNote");
       if (!source?.value.trim().startsWith("=")) return void (note.textContent = right ? "Ctrl+R copies the formula of the answer cell just on the left." : "Ctrl+D copies the formula of the answer cell just above.");
       try {
-        el.value = right ? shiftFormula(source.value.trim(), 0, 1) : shiftFormula(source.value.trim(), 1);
+        const tables = st().pending[el.form.dataset.slot]?.snapshot.sheet?.tables === true;
+        el.value = right ? shiftFormula(source.value.trim(), 0, 1, tables) : shiftFormula(source.value.trim(), 1, 0, tables);
         input(el);
         note.textContent = `Filled ${el.dataset.cell} from ${source.dataset.cell}.`;
       } catch (err) {

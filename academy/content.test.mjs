@@ -283,6 +283,63 @@ const FORMULAS = {
     return { receipts, closing: opening + receipts - stock - ops };
   },
   "bud.cash-profit": ({ customers, cac, monthly, months }) => ({ out: customers * cac, in: customers * monthly * months }),
+  // Tables: the same figures, reached line by line and not by group.
+  "sheet.sumif": ({ channels, rows }) => {
+    const out = Object.fromEntries(channels.flatMap((_, i) => [["F" + (i + 2), 0], ["G" + (i + 2), 0]]));
+    for (const x of rows) (out["F" + (channels.indexOf(x.channel) + 2)] += x.amount), out["G" + (channels.indexOf(x.channel) + 2)]++;
+    return out;
+  },
+  "sheet.threshold": ({ from, amounts }) => {
+    let n = 0, large = 0, all = 0;
+    for (const x of amounts) (all += x), x >= from && (n++, (large += x));
+    return { E3: n, E4: large, E5: (100 * large) / all, E6: (all - large) / (amounts.length - n) };
+  },
+  "sheet.pivot": ({ channels, months, rows }) => {
+    const out = Object.fromEntries(["F", "G", "H"].flatMap((c) => [2, 3, 4].map((r) => [c + r, 0])));
+    for (const x of rows) out["FGH"[channels.indexOf(x.channel)] + (months.indexOf(x.month) + 2)] += x.amount;
+    return out;
+  },
+  "sheet.lookup": ({ products, lines }) => {
+    const price = new Map(products.map((p) => [p.code, p.price]));
+    return Object.fromEntries(lines.flatMap((x, i) => [["C" + (i + 2), price.get(x.code)], ["D" + (i + 2), x.qty * price.get(x.code)]]));
+  },
+  "sheet.bands": ({ bands, amounts }) => Object.fromEntries(amounts.flatMap((x, i) => {
+    let rate = 0;
+    for (const [from, r] of bands) if (x >= from) rate = r;
+    return [["C" + (i + 2), rate], ["D" + (i + 2), x - (x * rate) / 100]];
+  })),
+  "sheet.missing": ({ stock, costs }) => {
+    const cost = new Map(costs.map((p) => [p.code, p.cost])), out = { D8: 0, D9: 0 };
+    stock.forEach((p, i) => {
+      out["C" + (i + 2)] = cost.get(p.code) ?? 0;
+      out["D" + (i + 2)] = (cost.get(p.code) ?? 0) * p.stock;
+      cost.has(p.code) ? (out.D8 += cost.get(p.code) * p.stock) : out.D9++;
+    });
+    return out;
+  },
+  "sheet.text-amounts": ({ amounts, texts, empty }) => ({ E3: amounts.length - (empty !== null), E4: amounts.length - (empty !== null) - texts.length, E5: texts.length, E6: texts.reduce((s, i) => s + amounts[i], 0) }),
+  "sheet.duplicates": ({ rows }) => {
+    const seen = {}, out = { B10: 0, B11: 0 };
+    rows.forEach((x, i) => {
+      seen[x.id] = (seen[x.id] ?? 0) + 1;
+      out["D" + (i + 2)] = seen[x.id] === 1 ? 1 : 0;
+      seen[x.id] === 1 ? (out.B10 += x.amount) : out.B11++;
+    });
+    rows.forEach((x, i) => (out["C" + (i + 2)] = seen[x.id]));
+    return out;
+  },
+  "sheet.reconcile": ({ orders, paid }) => {
+    const bank = new Map(paid.map((p) => [p.id, p.amount])), out = { D9: 0, D10: 0, D11: 0 };
+    orders.forEach((o, i) => {
+      const got = bank.get(o.id) ?? 0;
+      out["C" + (i + 2)] = got;
+      out["D" + (i + 2)] = o.amount - got;
+      out.D9 += o.amount - got;
+      if (got !== o.amount) out.D10++;
+      if (!bank.has(o.id)) out.D11++;
+    });
+    return out;
+  },
   "sheet.forecast": ({ g, start }) => {
     const out = {};
     let v = start;
@@ -732,6 +789,9 @@ test("worked examples are arithmetically right", () => {
     "acq.first-order": [[80 * 0.3, 24], [24 - 30, -6], [1 / 0.3, 3.33], [1 / 0.4, 2.5], [1 / 0.5, 2]],
     "acq.incrementality": [[(1250 / 50000) * 100, 2.5], [(200 / 10000) * 100, 2], [0.005 * 50000, 250], [9000 / 900, 10], [9000 / 250, 36]],
     "fin.sheet": [[((40 - 16) / 40) * 100, 60], [10 - 4 / 2, 8]],
+    "fin.sheet-totals": [[80 + 120, 200], [200 / 2, 100]],
+    "fin.sheet-lookup": [[3 * 12, 36]],
+    "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
     "cust.basics": [[150000 / 3000, 50], [3000 / 2000, 1.5], [150000 / 2000, 75], [50 * 1.5, 75]],
     "cust.retention": [[5100 - 600, 4500], [(4500 / 5000) * 100, 90], [100 - 90, 10], [(5100 / 5000) * 100, 102], [Math.round(0.95 ** 12 * 100), 54], [5 * 12, 60]],
     "cust.cohorts": [[0.15 * 60, 9], [0.1 * 60, 6], [0.08 * 60, 4.8], [60 + 9 + 6 + 4.8, 79.8]],

@@ -10,6 +10,7 @@ import * as bud from "./budget.mjs";
 import * as budSheet from "./budget-sheet.mjs";
 import * as stat from "./stats.mjs";
 import * as statSheet from "./stats-sheet.mjs";
+import * as tables from "./tables-sheet.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
 import * as exe from "./executive.mjs";
@@ -77,6 +78,15 @@ export const EXERCISES = {
   "sheet.margins@1": sheet.sheetMargins,
   "sheet.totals@1": sheet.sheetTotals,
   "sheet.break-even@1": sheet.sheetBreakEven,
+  "sheet.sumif@1": tables.sheetSumif,
+  "sheet.threshold@1": tables.sheetThreshold,
+  "sheet.pivot@1": tables.sheetPivot,
+  "sheet.lookup@1": tables.sheetLookup,
+  "sheet.bands@1": tables.sheetBands,
+  "sheet.missing@1": tables.sheetMissing,
+  "sheet.text-amounts@1": tables.sheetTextAmounts,
+  "sheet.duplicates@1": tables.sheetDuplicates,
+  "sheet.reconcile@1": tables.sheetReconcile,
   "cust.aov-freq@1": cust.aovFrequency,
   "cust.driver@1": cust.growthDriver,
   "cust.contrib-customer@1": cust.contributionPerCustomer,
