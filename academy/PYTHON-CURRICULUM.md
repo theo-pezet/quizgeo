@@ -272,3 +272,9 @@ L'audit de clôture confirme le périmètre livré : **9 entrées de modules, 10
 - Lignes attendues calculées sans pandas, sur le fichier, sur de petits cas exacts et sur des tables tirées à chaque essai.
 - 15 autres écritures justes passent (`pandas-steps.test.mjs`, aussi joué par le travail CI « Python scientific stack »).
 - **Compétences ajoutées (2) :** `pandas-selecting.write`, `pandas-joining.write`.
+
+## 12. Premiers pas avec les données du web (25 décembre 2026)
+
+**`python/content/web-steps.mjs`**, module `web-first-steps`, huit activités `py9.*` entre SQL et Web & Data Engineering, dont la première fonction demande 46 lignes : `json-answer`, `missing-field`, `build-address`, `status`, `all-pages`, `page-titles`, `read-exchange` (questions), `catalogue` (synthèse).
+
+Rien ne part sur le réseau : les réponses sont des textes ou une fonction donnée à l'apprenant. Aucune compétence nouvelle ; celles du module suivant reposent maintenant sur plus d'activités. `web-steps.test.mjs` vérifie que d'autres écritures justes passent.
