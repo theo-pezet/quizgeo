@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`452dbe4`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`2471ed9`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -61,6 +61,7 @@
 | 116 | `bb8a63f` | Erreurs classiques nommées en Finance, contraste élevé |
 | 117 | `0df6536` | Conseils Python justes, erreurs classiques dans toutes les cases de Finance |
 | 118 | `452dbe4` | Conseils JavaScript et tableur : quoi écrire, et où est l'erreur |
+| 119 | `2471ed9` | ATLAS Module 11 : déboguer à partir d'une plainte |
 
 ## C. Développements
 

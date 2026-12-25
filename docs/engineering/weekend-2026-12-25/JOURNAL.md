@@ -163,3 +163,4 @@
 - Tableur : une formule refusée dit quoi écrire ; une formule fausse dit où est l'erreur, preuve à l'appui (D-089).
 - PR 118 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `452dbe4`.
 - ATLAS Module 11 (débogage) : cinq activités et un projet, sans changement du Runner (D-090).
+- PR 119 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `2471ed9`.
