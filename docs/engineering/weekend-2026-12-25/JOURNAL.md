@@ -111,3 +111,5 @@
 - PR 97 : un job de CI (Python, Firefox et WebKit) annulé après 30 min. INCIDENT INFRASTRUCTUREL : miroir Ubuntu très lent, aucun test démarré. Job relancé.
 - PR 98 : FAIL deux fois (configuration : cache pip, puis Python du runner incompatible avec l'image), puis CI verte (12 contrôles, pas de contrôle de paquet car le produit ne change pas). Mêmes nombres de tests qu'avant dans les 9 groupes. Fusionnée ; `academy/qa12-ready` reste à `76c61eb`.
 - Deux onglets : bouton « Use this tab », sans jamais deux écritures en même temps (D-058).
+- PR 99 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `2c3af12`.
+- Finance : 8 000 exercices tiennent là où 3 700 saturaient, sans perte (D-059).
