@@ -256,3 +256,4 @@
 - HTML et CSS : six messages vagues remplacés par la correction à écrire (D-142).
 - SQL : 430 requêtes fautives ; phrase générale ramenée de 214 à 33 (D-143).
 - Git : message faux sur `git commit "…"` corrigé, pistes pour les noms mal tapés (D-144).
+- PR 143 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `e4cc7d9`.
