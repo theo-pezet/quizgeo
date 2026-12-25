@@ -127,3 +127,4 @@
 - Finance : 279 questions rapides relues, 256 explications réécrites pour quelqu'un qui s'est trompé, une réponse corrigée (D-066).
 - PR 105 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `a9f4a79`.
 - ATLAS Module 10 (accessibilité) : sept exercices et contrat `atlas-js-forms-access@1` (D-067).
+- PR 106 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `8e36b3e`.
