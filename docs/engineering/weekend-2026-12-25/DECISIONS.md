@@ -583,5 +583,6 @@
 **Constat.** 98 exercices chiffrés de Finance sur 179 ne reconnaissaient aucune erreur classique : on y lisait « incorrect » et le corrigé.
 **Décision.** Un module à part, `typical-mistakes.mjs`, calcule avec les données du cas les mauvaises réponses que l'on fait vraiment (division à l'envers, coûts fixes oubliés, CAC moyen à la place du marginal, variance à la place de l'écart type…) et dit ce qui s'est passé. Il reconnaît aussi la réponse d'une autre case.
 **Ce qui ne change pas.** La note, les énoncés, les versions des exercices et les références : seul le texte affiché après une erreur est nouveau. Une réponse enregistrée garde le même résultat.
+**Complément.** 49 autres exercices n'expliquaient que l'erreur d'une case sur deux ou trois : leurs autres cases sont couvertes aussi. Leur propre message garde la priorité.
 **Garde-fous.** Testé sur 60 cas par exercice : jamais de message pour la bonne réponse, chaque message peut apparaître, aucun exercice chiffré n'est muet. La règle « autre case » ignore les petits nombres entiers, égaux par hasard.
 **Limite.** Les erreurs retenues viennent de mon jugement, pas d'apprenants observés. Les phrases n'ont pas eu de relecture humaine.
