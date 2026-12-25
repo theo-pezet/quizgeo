@@ -6,11 +6,21 @@
 export const HOST_LIMITS = Object.freeze({ outputChars: 120_000, pngBase64Chars: 1_500_000, figures: 3, testResults: 50, startMs: 60_000 });
 
 let configPromise = null;
+// The runner's address, null when this copy has none, or OFFLINE when the
+// question got no answer: that says nothing about this copy, so it is asked
+// again at the next start.
+const OFFLINE = Symbol("offline");
 export function runnerOrigin() {
   configPromise ??= (async () => {
     try {
       // In the single-file preview there is no file next to this module.
-      const r = await fetch(new URL("./runner-origin.json", import.meta.url), { cache: "no-store" });
+      const url = new URL("./runner-origin.json", import.meta.url);
+      const r = await fetch(url, { cache: "no-store" }).catch(() => null);
+      if (!r) {
+        if (!/^https?:$/.test(url.protocol)) return null;
+        configPromise = null;
+        return OFFLINE;
+      }
       const c = r.ok ? await r.json() : {};
       const o = typeof c.runnerOrigin === "string" ? new URL(c.runnerOrigin).origin : null;
       // The runner must never run on Academy's own origin.
@@ -109,7 +119,11 @@ export function createClient() {
     // time or Python could not load. Call start() again to retry.
     async start() {
       if (readyInfo) return readyInfo;
-      origin ??= await runnerOrigin();
+      if (!origin) {
+        const found = await runnerOrigin();
+        if (found === OFFLINE) return { error: "The connection was cut before Python could load." };
+        origin = found;
+      }
       if (!origin) return null;
       if (!frame) {
         clearTimeout(startTimer);

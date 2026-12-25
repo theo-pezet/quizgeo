@@ -3,7 +3,7 @@
 // The learner's code only ever runs in the isolated Runner. This page sends the
 // exercise page, the code and user gestures, shows what comes back, and grades
 // it here against the reference model (forms-curriculum.mjs).
-import { createAtlasJsClient, loadAtlasJsRunnerConfig } from "./js-client.mjs";
+import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import {
   FORMS_COURSES, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, newFormsSeed, observeFormsResult, withHarness,
 } from "./forms-curriculum.mjs";
@@ -113,15 +113,12 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     view.message = "Starting the JavaScript engine…";
     paint();
     let info = null;
-    let reason = "";
     try {
       info = await client.start();
-    } catch (error) {
-      reason = error.message;
-    }
+    } catch {}
     if (mine !== ticket) return false;
     if (info) return true;
-    stopWith(`The JavaScript engine is not available, so nothing was run. ${reason} Your code is saved as usual.`);
+    stopWith(JS_ENGINE_TEXT.notStarted);
     return false;
   }
   function stopWith(message) {
@@ -325,7 +322,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const off = availability.status === "ready" ? "" : " disabled";
     return `<button class="btn" id="formsRun" type="button" data-action="atlas-forms-run"${view.busy ? " disabled" : off}>Run page</button><button class="btn primary" id="formsTest" type="button" data-action="atlas-forms-test"${view.busy ? " disabled" : off}>Run tests</button><button class="btn" id="formsStop" type="button" data-action="atlas-forms-stop"${view.busy ? "" : " disabled"}>Stop</button>`;
   }
-  const defaultMessage = () => (availability.status === "ready" ? "Press Run page to try your code in the page." : availability.status === "loading" ? "Looking for the JavaScript engine…" : "The JavaScript engine is not available here. You can read and write code, but not run it.");
+  const defaultMessage = () => (availability.status === "ready" ? "Press Run page to try your code in the page." : availability.status === "loading" ? "Looking for the JavaScript engine…" : JS_ENGINE_TEXT.absent);
 
   function render(page) {
     const id = page.slice(PAGE.length);

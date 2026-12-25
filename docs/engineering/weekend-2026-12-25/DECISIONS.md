@@ -335,3 +335,9 @@
 **Constat.** L'Academy s'affiche quand ses 138 fichiers sont arrivés. En attendant, la page était vide. Si un seul fichier échouait, elle le restait, avec « Loading… » et aucune explication. Mesure sans compression, processeur ralenti 4 fois : 5 s en 4G, 22 s en 3G.
 **Décision.** Un message d'attente est écrit dans la page elle-même. Un petit script chargé avant le reste, `start-guard.js`, détecte un fichier manquant ou un démarrage en erreur : il l'explique, précise que le travail enregistré n'est pas touché et propose « Try again ». Sans JavaScript, la page le dit aussi.
 **Limite.** Un serveur qui ne répond jamais, sans erreur, laisse le message d'attente. Le temps de chargement lui-même ne change pas.
+
+## D-056 — Une microcoupure ne désactive plus ATLAS ni Python
+
+**Constat.** L'adresse de chaque exécuteur est lue une seule fois. Si le réseau coupait à cet instant, les boutons « Run » d'ATLAS restaient éteints jusqu'au rechargement, et Python affirmait à tort « Python is not configured for this copy ». Quand l'exécuteur ATLAS ne répondait pas, le message parlait au développeur (« handshake », « local integration server »).
+**Décision.** ATLAS redemande l'adresse jusqu'à 3 fois en 10 secondes environ, seulement si la requête n'a reçu aucune réponse. Python dit que la connexion a été coupée et « Try again » repose vraiment la question. Les messages des leçons ATLAS disent quoi faire ; le détail technique reste dans l'atelier.
+**Sécurité.** Les règles sur les adresses acceptées ne changent pas : seule la lecture est répétée.

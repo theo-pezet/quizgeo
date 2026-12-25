@@ -106,3 +106,4 @@
 - PR 95 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `b3870f9`.
 - Démarrage : message d'attente, et explication avec « Try again » si un fichier ne se charge pas (D-055).
 - PR 96 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `e4b52a9`.
+- Coupures réseau : ATLAS et Python retrouvent leur exécuteur, messages réécrits pour l'apprenant (D-056).
