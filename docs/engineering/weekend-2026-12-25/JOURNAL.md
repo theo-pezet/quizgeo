@@ -185,3 +185,4 @@
 - Python : « When it goes wrong: first steps », huit activités (D-103). Tests Node 644 et navigateur Python passés en local.
 - PR 125, première CI : 2 échecs. Une simulation dépassait la limite de temps de l'outil de test. Allégée, puis 14 sur 14.
 - Python : « NumPy: a whole table at once », neuf activités (D-104).
+- PR 126 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `aa2b0f2`.
