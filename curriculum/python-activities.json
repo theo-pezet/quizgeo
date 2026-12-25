@@ -1121,6 +1121,108 @@
    ]
   },
   {
+   "id": "python:py9.stat-spread",
+   "version": 1,
+   "module": "stats-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.descriptive-statistics-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py9.stat-median",
+   "version": 1,
+   "module": "stats-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.descriptive-statistics-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py9.stat-day",
+   "version": 1,
+   "module": "stats-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write",
+    "python.reproducible-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py9.stat-chance",
+   "version": 1,
+   "module": "stats-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py9.stat-shuffle",
+   "version": 1,
+   "module": "stats-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py9.stat-interval",
+   "version": 1,
+   "module": "stats-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py9.stat-again",
+   "version": 1,
+   "module": "stats-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write",
+    "python.reproducible-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py9.stat-early",
+   "version": 1,
+   "module": "stats-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py9.stat-trust",
+   "version": 1,
+   "module": "stats-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.descriptive-statistics-in-python.interpret",
+    "python.statistical-tests-in-python.interpret"
+   ]
+  },
+  {
    "id": "python:py4.describe",
    "version": 1,
    "module": "statistics",
@@ -3170,6 +3272,111 @@
    "from": "python:py3.pd-monthly",
    "type": "practises",
    "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py9.stat-spread",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py9.stat-spread",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.stat-median",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py9.stat-median",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.stat-day",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py9.stat-day",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py9.stat-day",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.stat-chance",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py9.stat-chance",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.stat-shuffle",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py9.stat-shuffle",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.stat-interval",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py9.stat-interval",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.stat-again",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py9.stat-again",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py9.stat-again",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.stat-early",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py9.stat-early",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.stat-early",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.stat-trust",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py9.stat-trust",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
   },
   {
    "from": "python:py4.describe",

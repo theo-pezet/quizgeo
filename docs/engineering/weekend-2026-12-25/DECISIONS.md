@@ -695,3 +695,11 @@
 **Deux compétences ajoutées.** Lire un motif avant de le lancer, réparer un motif. Les anciennes ne changent pas.
 **Message d'erreur.** Un motif qui ne trouve rien rend `None`, comme un `return` oublié : le message cite les deux causes et le texte testé.
 **Vérifié.** 300 tirages par solution, chaque mauvaise réponse échoue à tous les tirages, 15 solutions écrites autrement passent, et les réponses des questions viennent de Python lui-même.
+
+## D-102 — Python : statistiques, le hasard d'abord
+
+**Constat.** Le module Statistics commence avec NumPy, pandas et SciPy ensemble, puis passe en trois activités à l'intervalle de Newcombe. L'idée de base, ce que le hasard produit tout seul, n'était montrée nulle part.
+**Décision.** Neuf activités avant ce module, en Python simple : écart-type, médiane, un jour simulé, la part des jours aussi bons par hasard, un test A/B par mélange des groupes, un intervalle, un tirage répété des données, une réparation (l'arrêt du test trop tôt) et cinq questions.
+**Correction des simulations.** Le test compare avec la valeur exacte, calculée à part, avec une marge de plus de six erreurs types. Un bon programme n'est donc presque jamais refusé par malchance, même s'il tire autrement.
+**Affichage.** Le texte à lire avant les questions prend la hauteur de son contenu. Il gardait 280 px, dont une grande partie vide sur téléphone.
+**Limite.** La formule simple de l'intervalle est refusée sous 5 commandes ; le module suivant enseigne une meilleure méthode.
