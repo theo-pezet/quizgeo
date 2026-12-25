@@ -126,7 +126,7 @@ function search(entries, query) {
   for (const entry of entries) {
     let score;
     if (entry.titleC === compact) score = 1000;
-    else if (phrase.first.test(entry.titleN)) score = phrase.whole.test(entry.titleN) ? 800 : 640; // “margin” before “marginal”
+    else if (phrase.first.test(entry.titleN)) score = phrase.whole.test(entry.titleN) ? 800 : 610; // “margin” before “marginal”
     else if (phrase.start.test(entry.titleN)) score = 600;
     else if (phrase.start.test(entry.hayN)) score = 300;
     else if (words.length && words.every((word) => word.start.test(entry.hayN))) score = 200;

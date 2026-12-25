@@ -903,8 +903,16 @@ Deuxième piste, pour chaque visite suivante : aujourd'hui, le navigateur redema
 
 ## D-131 — Finance : dire quel calcul a été fait
 
-Une réponse fausse sans erreur typique connue n'avait que la correction. Dernier recours, après tous les diagnostics propres aux exercices : la réponse est un nombre de l'énoncé, ou un autre calcul sur les deux bons nombres (« You calculated 800 − 120. Here, divide: 120 ÷ 800. »). Le bon calcul n'est affirmé que si la même opération, aux mêmes places, donne la réponse du cas affiché et de huit autres cas du même exercice. Contrôle sur des cas jamais utilisés : plus de mille messages, tous exacts. Seul le texte change, ni la note, ni la preuve, ni les exercices publiés.
+Une réponse fausse sans erreur typique connue n'avait que la correction. Dernier recours, après tous les diagnostics propres aux exercices : la réponse est un nombre de l'énoncé, ou un autre calcul sur les deux bons nombres (« You calculated 800 − 120. Here, divide: 120 ÷ 800. »). Le bon calcul n'est affirmé que si la même opération, aux mêmes places, donne la réponse du cas affiché et de huit autres cas du même exercice. Contrôle sur des cas jamais utilisés : plus de mille messages, tous exacts. Une réponse égale à un résultat intermédiaire du calcul est aussi reconnue, avec la ligne où elle se trouve. Seul le texte change, ni la note, ni la preuve, ni les exercices publiés.
 
 ## D-132 — Finance : la suite est proposée sur la correction, et le quick check compte pour un
 
 Après le dernier niveau réussi, l'écran n'offrait que « New case ». Il propose maintenant la même suite que « Today » : le quick check, puis la leçon suivante. En l'écrivant, un défaut à moi, jamais publié, est apparu : « Today » proposait « Quick check 2 » avec une action qui n'existe pas (le quick check est un seul élément, qui tire dans une banque), et 24 questions sur 309 portent le même identifiant qu'un exercice de leur leçon. Un test vérifie désormais que chaque suite possible ouvre un élément réel. La liste d'un chapitre comptait aussi chaque question : une leçon entièrement faite restait à « 4/7 practised » (défaut présent en QA9), elle affiche « 4/4 ».
+
+## D-133 — Missions : les chiffres des étapes sous la main pour écrire
+
+La recommandation demande « les deux ou trois chiffres derrière chaque décision », mais ils étaient dans quatre autres onglets. L'onglet « Recommendation » replie maintenant les valeurs des corrections déjà vues, étape par étape, avec un lien vers celles qui restent à faire. Aucune valeur n'y apparaît avant la correction de son étape ; le modèle de réponse reste à part.
+
+## D-134 — Réviser seulement ce qui a été appris
+
+Essai : quatre exercices réussis, retour quatre jours après. La révision de la marge brute venait de la leçon sur la contribution, jamais ouverte, avec une notion inconnue. Une révision vient maintenant d'une leçon déjà pratiquée ; les autres leçons s'ajoutent quand elles le sont. Contrôlé pour chaque exercice de chaque leçon. Les délais, les preuves et la règle « deux réussites espacées, sur deux cas » ne changent pas. Défaut présent en QA9.

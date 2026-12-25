@@ -67,6 +67,7 @@ export function spacedSuccesses(entries, rule = REVIEW) {
 export function schedule(state, now = Date.now(), policy = POLICY, rule = REVIEW) {
   const bySkill = new Map();
   for (const a of state.attempts) for (const k of a.skills) (bySkill.get(k) ?? bySkill.set(k, []).get(k)).push(a);
+  const practised = new Set(state.attempts.map((a) => a.lessonId));
   const out = [];
   for (const [skill, attempts] of bySkill) {
     const items = itemsFor(skill);
@@ -82,7 +83,11 @@ export function schedule(state, now = Date.now(), policy = POLICY, rule = REVIEW
     const due = Date.parse(last.at) + rule.intervalsDays[stage] * DAY;
     // Exercises for "apply", questions for recall and interpret; harder
     // exercises once the skill has been shown on its own.
-    const pool = items.filter((i) => (skill.endsWith(".apply") ? i.kind !== "check" : true));
+    const fit = items.filter((i) => (skill.endsWith(".apply") ? i.kind !== "check" : true));
+    // Only from lessons already practised: another lesson may use the same
+    // skill with ideas this learner has never seen.
+    const known = fit.filter((i) => practised.has(i.lessonId));
+    const pool = known.length ? known : fit;
     const item = pool[Math.min(independent, pool.length - 1)] ?? items[0];
     out.push({ skill, due, isDue: due <= now, stage, independent, lastAt: last.at, lastOk, ...item });
   }
