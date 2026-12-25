@@ -1,0 +1,282 @@
+// Classic wrong answers of the Finance exercises that recognised none, and what
+// to say about each. Only the text shown after a mistake: the grading, the case
+// and its reference stay those of the exercise. Kept apart so that no published
+// exercise changes.
+//
+// id -> (raw, want) => ({ field: [[wrong value, message], …] })
+//   raw: the figures of the case; want: the expected value of each field.
+
+const upsideDown = (a, b) => `Upside down: divide ${a} by ${b}, not the other way round.`;
+const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+const mean = (xs) => sum(xs) / xs.length;
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const NO_FEE = "The payment fee is missing: 2% of everything the customer pays.";
+const FEE_ON_ALL = "The payment fee is 2% of everything the customer pays, delivery included.";
+const LOSS_IGNORED = "Only the good case is counted. Add the other case, with its probability and its minus sign.";
+const LOSS_AS_GAIN = "The loss was added as a gain. Keep its minus sign.";
+
+export const TYPICAL = {
+  // ---------- Foundations and business finance ----------
+  "math.compare": (r) => Object.fromEntries(["a", "b"].map((k) => [k, [[r[k].customers / r[k].spend, upsideDown("the spend", "the customers")]]])),
+  "math.mean": (r) => ({ mean: [[sum(r.values), "This is the total. Divide it by the number of days."], [median(r.values), "This is the median, the middle value. The average is the total divided by the number of days."]] }),
+  "math.chart": (r) => ({ gap: [[Math.max(...r.values), "This is the best month alone. Take away the lowest month."], [Math.max(...r.values) - r.values.at(-1), "This compares the best month with the last one. The question asks for the lowest."], [Math.max(...r.values) - mean(r.values), "This compares the best month with the average. The question asks for the lowest."]] }),
+  "fin.units-price": (r) => ({ revenue: [[r.units * r.price * 1.2, "VAT was added. Revenue is counted without VAT, and this price is already without it."], [(r.units * r.price) / 1.2, "VAT was removed, but this price is already without it."]] }),
+  "fin.unit-cogs": (r) => ({ cogs: [[r.cost, "This is the cost of one unit. Multiply it by the units sold."]] }),
+  "fin.gp": (r) => ({ gp: [[r.revenue + r.cogs, "The cost was added. Gross profit is what is left once COGS is taken away."], [(1 - r.cogs / r.revenue) * 100, "This is the gross margin rate, in %. The question asks for the amount in euros."]] }),
+  "fin.gp-units": (r) => ({
+    revenue: [[r.price, "This is the price of one lamp. Multiply it by the units sold."]],
+    cogs: [[r.cost, "This is the cost of one lamp. Multiply it by the units sold."]],
+    gp: [[r.price - r.cost, "This is the gross profit of one lamp. Multiply it by the units sold."], [r.units * r.price + r.units * r.cost, "The cost was added. Take COGS away from revenue."]],
+  }),
+  "fin.price-markup": (r, w) => ({
+    price: [[r.cost / (1 - r.markup / 100), "You used the markup as a margin rate. A markup is a % of the cost: cost × (1 + markup)."], [(r.cost * r.markup) / 100, "This is only the amount added. The price is the cost plus this amount."]],
+    gmr: [[r.markup, "This is the markup. The margin rate divides the same euros by the price, so it is lower."], [(r.cost / w.price) * 100, "This is the share of the cost in the price. The margin rate is the rest."]],
+  }),
+  "fin.average-cost": (r) => Object.fromEntries([["quiet", r.low], ["busy", r.high]].map(([k, n]) => [k, [[r.fixed / n, "This is only the fixed cost per order. Add the variable cost of an order."], [r.fixed + r.variable * n, "This is the total cost of the month. Divide it by the orders."], [(r.fixed + r.variable) / n, "The variable cost is already per order: divide only the fixed costs, then add it."]]])),
+  "fin.contribution-rate": (r) => ({
+    gmr: [[(r.cost / r.price) * 100, "This is the share of the product cost. The gross margin rate is what is left."], [r.price - r.cost, "This is the gross margin in euros. Divide it by the price for a rate."]],
+    rate: [[r.contribution, "This is the contribution in euros. Divide it by the price for a rate."], [((r.contribution + r.fee) / r.price) * 100, "The payment fee is missing from the costs."], [((r.contribution + r.shipping) / r.price) * 100, "Shipping is missing from the costs."]],
+  }),
+  "fin.break-even-ads": (r) => ({ units: [[Math.ceil(r.fixed / r.unit), "Advertising is missing: add it to the fixed costs before dividing."], [Math.floor((r.fixed + r.ads) / r.unit), "Round up: this number of orders leaves a small loss."], [Math.ceil(r.ads / r.unit), "This covers the advertising alone. Add the fixed costs."]] }),
+  "fin.price-cut": (r) => ({
+    before: [[Math.floor(r.fixed / r.unit), "Round up: this number of orders leaves a small loss."], [Math.ceil(r.fixed / r.price), "You divided by the price. Only the contribution of an order pays the fixed costs."]],
+    after: [[Math.ceil(r.fixed / (r.unit * (1 - r.cut / 100))), "The cut was applied to the contribution. It applies to the price; the costs do not fall, so the contribution falls more."], [Math.ceil(r.fixed / (r.price * (1 - r.cut / 100))), "You divided by the new price. Use the new contribution of an order."]],
+  }),
+  // ---------- Acquisition and customers ----------
+  "acq.paid-blended": (r) => ({
+    paid: [[(r.ads + r.other) / r.paidCustomers, "The other marketing costs are not paid media. Use the advertising spend alone."], [r.ads / (r.paidCustomers + r.organic), "Organic customers did not come from the ads. Divide by the customers attributed to ads."]],
+    blended: [[r.ads / (r.paidCustomers + r.organic), "Blended CAC uses all marketing costs: the other costs are missing."], [(r.ads + r.other) / r.paidCustomers, "Blended CAC divides by all new customers, organic ones included."], [(r.ads + r.other) / r.organic, "Blended CAC divides by all new customers, not only the organic ones."]],
+  }),
+  "acq.double": (r) => ({
+    sum: [[r.revenue, "This is the shop's own revenue. Add what the two platforms report."]],
+    mer: [[(r.a + r.b) / r.spend, "You used the revenue reported by the platforms, which counts some orders twice. MER uses the shop's total revenue."], [r.spend / r.revenue, upsideDown("the total revenue", "the ad spend")]],
+  }),
+  "acq.incremental": (r) => ({
+    attributedCpa: [[r.attributed / r.spend, upsideDown("the spend", "the orders")]],
+    incrementalCpa: [[r.spend / (r.attributed - r.incremental), "You divided by the orders that would have come anyway. Divide by the incremental ones."], [r.incremental / r.spend, upsideDown("the spend", "the orders")]],
+  }),
+  "cust.driver": (r) => ({
+    aov: [[r.rev1 / r.c1, "This is the revenue per customer. AOV divides by the orders."], [r.rev0 / r.o0, "This is last year's AOV."]],
+    freq: [[r.c1 / r.o1, upsideDown("the orders", "the customers")], [r.o0 / r.c0, "This is last year's figure."]],
+  }),
+  "cust.cohort-compare": (r) => ({ pp: [[r.a[1].active - r.b[1].active, "This is the gap in month 1. Read the row of month 6."], [(r.b[6].active / r.a[6].active - 1) * 100, "This is a relative difference, in %. For points, subtract the two rates."]] }),
+  "cust.optimistic": (r) => ({
+    planned: [[r.cac / r.ltvA, upsideDown("the LTV", "the CAC")], [r.ltvA - r.cac, "This is LTV minus CAC, in euros. The ratio divides them."]],
+    real: [[r.cac / r.ltvO, upsideDown("the LTV", "the CAC")], [r.ltvO - r.cac, "This is LTV minus CAC, in euros. The ratio divides them."]],
+  }),
+  "cust.sub-payback": (r, w) => ({
+    naive: [[w.naive + 1, "The first payment comes in month 0, so the count is one month less."], [w.naive - 1, "At this month, the payments do not reach the CAC yet."]],
+    real: [[w.real + 1, "The CAC is already reached one row earlier. The first row is month 0."], [w.real - 1, "At this month, the cumulative contribution is still below the CAC."]],
+  }),
+  // ---------- Budget ----------
+  "bud.budget-bottomup": (r) => ({ need: [[r.target * r.cac, "The retention spend is missing: the plan needs it too."], [r.target * r.cac - r.retention, "The retention spend is a cost: add it."]] }),
+  "bud.variance-split": (r) => ({
+    volume: [[(r.actOrders - r.budOrders) * r.actAov, "Value the extra or missing orders at the budget AOV. The change in AOV is counted in the other effect."], [r.actOrders - r.budOrders, "This is a number of orders. Multiply it by the budget AOV."]],
+    aov: [[(r.actAov - r.budAov) * r.budOrders, "Apply the change in AOV to the actual orders. With the budget orders, a part is missing from the total."], [r.actAov - r.budAov, "This is the change for one order. Multiply it by the actual orders."]],
+    total: [[(r.actOrders - r.budOrders) * (r.actAov - r.budAov), "Add the two effects; do not multiply the two gaps."]],
+  }),
+  "bud.allocation": (r) => ({
+    first: [[r.budget, "This channel has a maximum spend. Past it, the money goes to the next cheapest one."]],
+    customers: [[r.budget / Math.min(...r.cacs), "This ignores the maximum spend of the cheapest channel."], [r.budget / mean(r.cacs), "An average CAC does not work here. Fill the cheapest channel first, then the next one."]],
+  }),
+  "bud.allocation-value": (r) => ({
+    a: [[r.cacA / r.ltvA, upsideDown("the LTV", "the CAC")], [r.ltvA - r.cacA, "This is the gain per customer. The question asks for the contribution per euro spent: divide."]],
+    b: [[r.cacB / r.ltvB, upsideDown("the LTV", "the CAC")], [r.ltvB - r.cacB, "This is the gain per customer. The question asks for the contribution per euro spent: divide."]],
+  }),
+  "bud.marginal-stop": (r, w) => ({
+    best: [[r.levels.at(-1), "More customers is not more profit: in the last step, a customer costs more than the contribution they bring."], [r.levels[0], "The first step has the lowest average CAC, but the next steps still earn money: compare each marginal CAC with the contribution."]],
+    profit: [[w.profit + w.best, "The advertising spend is missing: take it away from the contribution."]],
+  }),
+  "bud.scenarios": (r) => Object.fromEntries([["low", r.low], ["base", r.orders], ["high", r.high]].map(([k, n]) => {
+    const c = (n * r.aov * r.rate) / 100;
+    return [k, [[c, "This is the contribution. Take away advertising and fixed costs."], [c - r.ads, "Fixed costs are missing."], [c - r.fixed, "Advertising is missing."], [n * r.aov - r.ads - r.fixed, "You used all the revenue. Only the contribution rate of it is left to pay these costs."]]];
+  })),
+  "bud.sensitivity": (r, w) => {
+    const c = (r.orders * r.aov * r.rate) / 100;
+    return {
+      base: [[c, "This is the contribution. Take away advertising and fixed costs."], [r.orders * r.aov - r.ads - r.fixed, "You used all the revenue. Only the contribution rate of it is left to pay these costs."]],
+      orders: [[w.base - c * 0.1, "This is the new profit. The question asks how much it changes."], [-w.base * 0.1, "The profit does not fall by 10%: the contribution does, and the other costs stay."], [-r.orders * r.aov * 0.1, "This is the lost revenue. The costs of these orders disappear too: count the lost contribution."]],
+      maxAds: [[c, "The fixed costs must be paid too: take them away."], [w.base, "This is the profit left today. It can be added to the present advertising."]],
+    };
+  },
+  "bud.cash-profit": (r) => ({
+    out: [[r.cac, "This is the cost of one subscriber."]],
+    in: [[r.customers * r.monthly, "This is one month of contribution. Count all the months."], [r.customers * r.monthly * r.months - r.customers * r.cac, "This is what is left after the CAC. The question asks for the contribution brought back."]],
+  }),
+  "mission.qbr.pnl": () => ({
+    contribution: [[190000 * 0.58, "This is the variable costs. The contribution is 42% of revenue."]],
+    op: [[79800 - 38000, "Marketing is missing from the costs."], [79800 - 50000, "Fixed costs are missing."], [190000 - 88000, "You started from revenue. Start from the contribution."], [79800 - 54000 - 38000, "The €4,000 of email and loyalty is already in the €50,000 of marketing."]],
+    margin: [[(-8200 / 79800) * 100, "The operating margin divides by revenue, not by the contribution."]],
+  }),
+  "mission.qbr.channels": () => Object.fromEntries([["search", 30, 46], ["social", 44, 38], ["aff", 40, 52]].map(([k, cac, ltv]) => [k, [[cac / ltv, upsideDown("the LTV", "the CAC")], [cac, "This is the CAC. Divide the LTV by it."]]])),
+  "mission.qbr.margin": () => ({
+    searchM: [[24000 / 720, "This is the average CAC at the new budget. The marginal CAC divides the extra spend by the extra customers."], [18000 / 600, "This is the average CAC of Q1. The marginal CAC divides the extra spend by the extra customers."]],
+    socialM: [[14000 / 340, "This is the average CAC at the new budget. The marginal CAC divides the spend removed by the customers lost."], [22000 / 500, "This is the average CAC of Q1. The marginal CAC divides the spend removed by the customers lost."]],
+  }),
+  "mission.qbr.plans": () => {
+    const NO_ORDERS = "The change in first orders is missing: fewer customers also means less contribution this month.", NO_RATE = "You counted the lost revenue. Only 42% of it was contribution.", EMAIL = "Email and loyalty is not acquisition spend: leave it out of this value.";
+    return {
+      bCustomers: [[1250 - 340, "Social still brings 340 customers with its smaller budget."]],
+      bOp: [[-200, NO_ORDERS], [-11400, NO_RATE]],
+      bValue: [[6320, EMAIL], [48320, "The acquisition spend is missing: take it away."]],
+      cOp: [[-6200, NO_ORDERS], [-9000, NO_RATE]],
+      cValue: [[5840, EMAIL], [53840, "The acquisition spend is missing: take it away."]],
+    };
+  },
+  // ---------- Statistics ----------
+  "stat.mode": (r, w) => ({ mode: [[r.xs.filter((x) => x === w.mode).length, "This is how many times the mode appears. The mode is the value itself."]], mean: [[mean([...new Set(r.xs)]), "Each order counts, not each different value once."], [sum(r.xs), "This is the total number of items. Divide it by the orders."]] }),
+  "stat.percentile": (r) => ({ p90: [[1 + (r.xs.length - 1) * 0.9, "This is the position in the list. Read the value at that position."], [Math.max(...r.xs), "This is the slowest parcel: the maximum, not the 90th percentile."], [mean(r.xs), "This is the average. It hides the slow parcels."], [median(r.xs), "This is the median, the 50th percentile."]] }),
+  "stat.which": (r) => {
+    const n = r.xs.length, ss = sum(r.xs.map((x) => (x - mean(r.xs)) ** 2)), d = r.population ? n : n - 1;
+    return { sd: [[Math.sqrt(ss / (r.population ? n - 1 : n)), r.population ? "This divides by n − 1, for a sample. Here every member is known: divide by n." : "This divides by n, for a whole population. For a sample, divide by n − 1."], [ss / d, "This is the variance. Take its square root."]] };
+  },
+  "stat.fences": (r, w) => ({ high: [[w.high - 0.5 * w.iqr, "This adds one IQR to Q3. The rule adds 1.5 × IQR."], [1.5 * w.iqr, "This is 1.5 × IQR. Add it to Q3."], [w.high - 1.5 * w.iqr, "This is Q3. Add 1.5 × IQR to it."]], iqr: [[Math.max(...r.xs) - Math.min(...r.xs), "This is the range, from the lowest to the highest. The IQR is Q3 − Q1."]] }),
+  "stat.skew": (r) => ({ gap: [[(r.mean / r.median - 1) * 100, "This is a gap in %. The question asks for euros: subtract."]] }),
+  "stat.independence": (r) => {
+    const joint = [(r.both / r.total) * 100, "This is the share of all customers who did both."];
+    return { pb: [joint], pba: [[joint[0], joint[1] + " “Given that they opened” means: divide by those who opened."], [(r.both / r.b) * 100, "This is P(opened | bought). The condition comes after the bar: divide by those who opened."]] };
+  },
+  "stat.binomial-spread": (r) => {
+    const P = [(1 - r.p) ** r.n];
+    for (let i = 1; i <= r.k; i++) P.push((P[i - 1] * (r.n - i + 1) * r.p) / (i * (1 - r.p)));
+    return {
+      sd: [[r.n * r.p * (1 - r.p), "This is the variance. Take its square root."], [Math.sqrt(r.n * r.p), "The factor (1 − p) is missing: √(n × p × (1 − p))."]],
+      cdf: [[P.at(-1) * 100, `This is the probability of exactly ${r.k}. Add those of the smaller numbers, 0 included.`], [(sum(P) - P.at(-1)) * 100, `${r.k} itself is missing: “${r.k} or fewer” includes it.`], [(sum(P) - P[0]) * 100, "Zero conversions is missing."], [(1 - sum(P)) * 100, `This is the probability of more than ${r.k}.`]],
+    };
+  },
+  "stat.normal-range": (r, w) => ({ share: [[100 - (100 - w.share) / 2, "This is everything below the upper bound. Take away what is below the lower bound."], [100 - w.share, "This is the share outside the two bounds."], [w.share / 2, "This is one side of the mean only."]] }),
+  "stat.bias": (r) => ({ all: [[(r.satSubs + r.satOthers) / 2, "This is a simple average. The two groups do not have the same size: weight each one by its share."], [((100 - r.shareSubs) * r.satSubs + r.shareSubs * r.satOthers) / 100, "The two weights are swapped."]], survey: [[r.satOthers, "This is the later phone survey of the other customers."]] }),
+  "stat.lln": (r) => ({ gap20: [[r.at[0], "This is the observed rate. The gap is its distance from the true rate."]], gap5000: [[r.at[2], "This is the observed rate. The gap is its distance from the true rate."]] }),
+  "stat.ci": (r, w) => {
+    const p = r.k / r.n, se = Math.sqrt((p * (1 - p)) / r.n) * 100;
+    return { margin: [[se, "This is the standard error. Multiply it by 1.96."], [2 * w.margin, "This is the full width of the interval. The margin is half of it."]], low: [[p * 100 - se, "You used one standard error. Use 1.96 of them."]], high: [[p * 100 + se, "You used one standard error. Use 1.96 of them."]] };
+  },
+  "stat.n": (r, w) => ({
+    n: [[w.n - 1, "Round up: with fewer, the margin is slightly larger than asked."], [Math.ceil((1.96 ** 2 * 0.25) / (r.mPts / 100) ** 2), "This uses 50% as the rate, the most careful choice. Use the rate you expect."]],
+    n2: [[w.n * 2, "Half the margin needs four times as many, not twice: the margin is squared."], [w.n / 2, "A smaller margin needs more observations, not fewer."], [Math.ceil(w.n / 4), "A smaller margin needs more observations, not fewer: multiply by 4."]],
+  }),
+  "stat.correlation": (r) => ({ r: [[r.cov / r.sx ** 2, "This is the slope of the line. For r, divide by the two standard deviations."], [r.cov / r.sx, "Divide by both standard deviations, not only by the first."], [r.cov / r.sy, "Divide by both standard deviations, not only by the second."]] }),
+  "stat.selection": (r) => ({ ratio: [[r.spendApp / r.spendOthers - 1, "This is how much more, as a part of the others' spend. “How many times” divides the two amounts."], [r.spendOthers / r.spendApp, upsideDown("the app users' spend", "the others' spend")]], diff: [[(r.spendApp / r.spendOthers - 1) * 100, "This is a difference in %. The question asks for euros: subtract."]] }),
+  // ---------- Experiments ----------
+  "exp.unit": (r) => ({ spu: [[r.users / r.sessions, upsideDown("the sessions", "the users")], [r.pageviews / r.sessions, "This is page views per session."], [r.pageviews / r.users, "This is page views per user."]] }),
+  "exp.allocation": (r, w) => ({ treat: [[(r.daily * r.share) / 100, "This is one day. Multiply by the days of the test."]], control: [[(r.daily * (100 - r.share)) / 100, "This is one day. Multiply by the days of the test."], [w.treat + w.control, "This is everybody. Take away the treatment group."]] }),
+  "exp.guardrail": (r) => ({ conv: [[(r.conv2 / r.conv1 - 1) * 100, "This is the relative change, in %. For points, subtract the two rates."]], ret: [[(r.ret2 / r.ret1 - 1) * 100, "This is the relative change, in %. For points, subtract the two rates."]] }),
+  "exp.mde": (r, w) => ({ mde: [[w.mde / 2.8, "Multiply by 2.8 (1.96 + 0.84). Without it, this is only the standard error."], [(w.mde * 1.96) / 2.8, "This uses 1.96 alone. The 0.84 gives the 80% power: use 2.8."], [w.mde / Math.SQRT2, "The 2 under the root is missing: there are two groups."]] }),
+  "exp.duration": (r, w) => ({ days: [[Math.ceil(r.need / r.daily), "This is enough for one group. The test needs two."], [w.days - 1, "Round up: on this day, some users are still missing."]], weeks: [[w.weeks / 7, "This is a number of weeks. The question asks for days."], [w.days, "This is not a whole number of weeks: each weekday must count the same number of times."]] }),
+  "exp.pvalues": (r, w) => ({ sig: [[r.ps.length - w.sig, "These are the tests that are not significant. Count the p-values below 0.05."], [r.ps.filter((p) => p < 0.01).length, "The threshold here is 5%, not 1%."]] }),
+  "exp.ztest": (r, w) => {
+    const p = (r.k1 + r.k2) / (2 * r.n), se = Math.sqrt((p * (1 - p)) / r.n), d = Math.abs(r.k2 - r.k1) / r.n;
+    return { pooled: [[2 * p * 100, "Divide by the users of both groups, not of one."]], se: [[se * 100, "The factor 2 is missing under the root: each group brings its own uncertainty."]], z: [[d / se, "The standard error used is that of one group. The factor 2 is missing under the root."], [1 / w.z, upsideDown("the difference", "its standard error")]] };
+  },
+  "exp.newcombe": (r) => ({ low: [[(r.b[0] - r.a[1]) * 100, "Subtracting the ends of the two intervals gives a range that is too wide. Combine the two distances with a root of squares."]], high: [[(r.b[1] - r.a[0]) * 100, "Subtracting the ends of the two intervals gives a range that is too wide. Combine the two distances with a root of squares."]] }),
+  "exp.n": (r, w) => ({ n: [[2 * w.n, "This is the total for both groups. The question asks for one group."], [w.n - 1, "Round up."]] }),
+  "exp.power-read": (r, w) => ({ hits: [[r.tests, "Even a real effect is not found every time: multiply by the power."], [r.tests * 0.05, "5% is the rate of false positives when nothing changes. Here every effect is real: use the power."]], misses: [[r.tests * 0.05, "5% is the rate of false positives. The misses are 1 − power."]] }),
+  "exp.fisher": (r, w) => {
+    const probs = r.shown.map(([, p]) => p), upper = sum(r.shown.filter(([x]) => x >= r.k2).map(([, p]) => p));
+    return { p: [[upper, "This adds one side only. Two-sided: add every split at most as likely as the observed one."], [2 * upper, "This doubles one side: a real convention, but not the one asked here. Add every split at most as likely as the observed one."], [sum(probs.filter((p) => p < w.obs - 1e-4)), "The observed split itself is missing."]] };
+  },
+  "exp.which-test": (r) => ({ min: [[Math.min(r.cells[0], r.cells[2]) + Math.min(r.cells[1], r.cells[3]), "This adds two counts. Look for the smallest of the four cells."]] }),
+  "exp.value": (r) => {
+    const YEAR = "This is one month. The question asks for the first year.", at = (lift) => (r.visitors * lift * r.value) / 100;
+    return { gLow: [[at(r.low), YEAR], [at(r.low) * 1200, "The lift is in points: 0.02 points is 0.0002 of the visitors."]], gMid: [[at(r.mid), YEAR], [at(r.mid) * 12 - r.cost, "This is the net gain. Here, give the contribution before the cost."]], gHigh: [[at(r.high), YEAR]], net: [[at(r.mid) - r.cost, "The gain is that of one month, but the cost is that of the year."], [at(r.low) * 12 - r.cost, "This is the net gain at the low end, not at the estimate."]] };
+  },
+  "exp.small-win": (r) => {
+    const abs = (r.k2 - r.k1) / r.n;
+    return { rel: [[abs * 100, "This is the lift in points. For a relative lift, divide it by the control rate."]], gain: [[r.monthly * abs * r.value, "This is one month. The question asks for a year."], [r.monthly * 12 * (r.k2 / r.k1 - 1) * r.value, "You used the relative lift. The extra orders come from the lift in points."], [r.monthly * 12 * abs * r.value - r.cost, "This is after the cost. The question asks for the contribution, then compares it with the cost."]] };
+  },
+  "exp.multiple": (r) => ({ fwer: [[r.k * r.a * 100, "Adding the 5% counts some cases twice. Use 1 − 0.95 to the power of the comparisons."], [(1 - r.a) ** r.k * 100, "This is the probability of no false positive at all. Take it away from 100%."]], bonf: [[r.a * r.k * 100, "Bonferroni divides the 5% by the comparisons; it does not multiply."]] }),
+  "exp.peek": (r) => ({ ratio: [[r.rates.at(-1), "This is the rate itself, in %. Divide it by 5%."], [r.rates.at(-1) / r.rates[0], "This compares with the row of one look. The question compares with 5%."]] }),
+  "exp.srm": (r, w) => ({ chi2: [[w.chi2 / 2, "This is one group. Add the same amount for the other one."], [w.chi2 * 2, "Each group is compared with its expected number, half of the total: not with the other group."]] }),
+  "exp.novelty": (r) => ({ late: [[mean(r.weeks), "This is the average of all the weeks. Take weeks 3 and 4 only."], [mean(r.weeks.slice(1)), "Week 2 is still in it. Take weeks 3 and 4 only."], [r.weeks[2] + r.weeks[3], "This is the sum of the two weeks. Divide it by 2."]] }),
+  "exp.holdout": (r) => {
+    const ALL = "This counts every purchase of the exposed group. Some would have happened without the ads: use the incremental ones.";
+    return { inc: [[r.ke - r.kh, "The two groups do not have the same size. Use the holdout's rate on the exposed group, then subtract."], [(r.kh / r.held) * r.exposed, "This is what would have happened without ads. Take it away from the purchases seen."]], rev: [[r.ke * r.aov, ALL], [(r.ke - r.kh) * r.aov, "The two groups do not have the same size. Use the holdout's rate on the exposed group first."]], iroas: [[(r.ke * r.aov) / r.spend, ALL]] };
+  },
+  "exp.incrementality": (r) => ({ share: [[(1 - r.incremental / r.attributed) * 100, "This is the share that would have happened anyway."]], roas: [[r.spend / (r.attributed * r.aov), upsideDown("the revenue", "the spend")]], iroas: [[r.spend / (r.incremental * r.aov), upsideDown("the revenue", "the spend")], [((r.attributed - r.incremental) * r.aov) / r.spend, "This uses the purchases that would have happened anyway."]] }),
+  "mission.exp.effects": () => Object.fromEntries([["E1", 2.4, 2.52], ["E2", 3.2, 4.2], ["E4", 3.5, 4]].flatMap(([e, c, t]) => [[e + "abs", [[(t / c - 1) * 100, "This is the relative lift. For points, subtract the two rates."]]], [e + "rel", [[t - c, "This is the lift in points. For a relative lift, divide it by the control rate."], [((t - c) / t) * 100, "Divide by the control rate, the starting point, not by the treatment."]]]])),
+  "mission.exp.tests": (r, w) => Object.fromEntries(["E1z", "E2z", "E4z"].map((k) => [k, [[w[k] * Math.SQRT2, "The standard error used is that of one group. The factor 2 is missing under the root."], [1 / w[k], upsideDown("the difference", "its standard error")]]])),
+  "mission.exp.quality": (r, w) => ({ chi2: [[w.chi2 / 2, "This is one group. Add the same amount for the other one."], [w.chi2 * 2, "Each group is compared with its expected number, 50,000: not with the other group."]], n: [[2 * w.n, "This is the total for both groups. The question asks for one group."]] }),
+  "mission.exp.value": () => ({
+    e1gain: [[144000 - 240000, "This is after the licence. Here, give the contribution before the cost."]],
+    e4net: [[165000, "The extra shipping is missing: €1.20 on every order under the new rule."], [165000 - 1500000 * 0.005 * 1.2, "The extra shipping is paid on every order under the new rule, not only on the added ones."]],
+    e4low: [[1500000 * 0.00285 * 22, "The extra shipping is missing: €1.20 on every order under the new rule."]],
+  }),
+  // ---------- The delivery question ----------
+  "mission.delivery.today": () => ({
+    lamp: [[10, NO_FEE], [24 - 11 - 8 - 0.48, "The lamp costs less than €50: the customer also pays €5 of delivery."], [29 - 11 - 8 - 0.48, FEE_ON_ALL]],
+    shelves: [[20, NO_FEE], [75 - 50 - 1.5, "The shelves cost €50 or more: today, their delivery is free for the customer."]],
+    table: [[-3, NO_FEE], [120 - 78 - 2.4, "The parcel is missing: the shop pays €45 to send a table."]],
+    mixed: [[23, NO_FEE], [168 - 100 - 3.36, "The parcel is missing: the shop pays €45 to send this order."]],
+  }),
+  "mission.delivery.limit": () => ({ shelves: [[18.6, "This is today's result. With the new limit, the customer also pays €5 of delivery."], [25, NO_FEE], [75 - 50 - 1.4, FEE_ON_ALL]], table: [[-5.4, "This is today's result. With the new limit, the customer also pays €5 of delivery."], [2, NO_FEE], [125 - 123 - 2.4, FEE_ON_ALL]] }),
+  "mission.delivery.leave": () => ({ today: [[18.6, "This is one order. There are ten."]], stay: [[7, "With 7 customers, the shop earns €164.50: a little less than today. Round up."], [2, "This is how many customers may leave. The question asks how many must stay."]] }),
+  "mission.delivery.compare": () => Object.fromEntries([["m130", 1134.84, 255.38], ["m200", 1149.54, 329]].map(([k, all, fresh]) => [k, [[all * 0.6, "Only the new orders can leave. Take 40% of what they bring, not of the whole result."], [all - fresh * 0.6, "You took away 60%. 40% leave."], [all - fresh, "This is the result if all of them leave. Only 40% do."]]])),
+  // ---------- Analytics ----------
+  "ana.attribution": (r) => {
+    const all = sum(r.paths.filter((p) => p.path.includes(r.focus)).map((p) => p.n)), first = sum(r.paths.filter((p) => p.path[0] === r.focus).map((p) => p.n));
+    return { last: [[all, `This counts every path with ${r.focus}. Last-click counts only the paths that end with it.`], [first, `This is first-click: the paths that start with ${r.focus}. Last-click looks at the end.`]], linear: [[all, "Each path is shared equally between its touchpoints: with three of them, each one gets a third."]] };
+  },
+  "ana.overcredit": (r) => Object.fromEntries(r.rows.map((x, i) => ["r" + i, [[x.incremental / x.attributed, upsideDown("the attributed conversions", "the incremental ones")]]])),
+  "ana.regression": (r, w) => {
+    const mx = mean(r.xs), my = mean(r.ys), sxy = sum(r.xs.map((x, i) => (x - mx) * (r.ys[i] - my))), sxx = sum(r.xs.map((x) => (x - mx) ** 2)), b = sxy / sxx;
+    return { b: [[sxx / sxy, upsideDown("the sum of the products", "the sum of the squares of x")], [my / mx, "This divides the two means. The slope uses the two sums of the exercise."]], a: [[my + b * mx, "Take b × the mean spend away from the mean orders; do not add it."]], pred: [[b * r.x0, "The intercept is missing: add a."]] };
+  },
+  "ana.r2": (r, w) => ({ r2: [[1 - w.r2, "This is the part the line does not explain. R² is 1 minus it."], [Math.sqrt(w.r2), "This is r. R² is its square."]] }),
+  "ana.saturation": (r, w) => ({ y1: [[(r.max * r.x1) / r.half, "The spend is missing in the lower part: divide by (spend + half point)."]], y2: [[(r.max * r.x2) / r.half, "The spend is missing in the lower part: divide by (spend + half point)."]], marg: [[w.y2 - w.y1, "This is for all the extra spend. Divide by the number of extra €1k."], [w.y2 / r.x2, "This is the average since the first euro. The question is about the last step only."]] }),
+  "ana.geo-design": (r, w) => ({ test: [[r.regions - w.test, "These are the control regions."]], orders: [[r.weekly / r.regions, "This is one region. Count all the test regions."], [r.weekly - w.orders, "These are the orders of the control regions."]] }),
+  "ana.rfm": (r, w) => Object.fromEntries(["r", "f", "m"].map((k) => [k, [[4 - w[k], "Read the scale again: 3 is the best score and 1 the lowest."]]])),
+  "ana.rfm-value": (r, w) => {
+    const risk = r.segs.find((s) => s.name === "At risk"), cost = risk.n * r.cost, gain = w.net + cost, loyal = r.segs.find((s) => s.name === "Active loyal");
+    return { net: [[gain, "The cost of the campaign is missing."], [risk.n * r.winback * risk.rev - cost, "You counted revenue. Only 35% of it is contribution."], [gain - cost * r.winback, "The campaign costs money for everyone contacted, not only for those who come back."]], revShare: [[(loyal.rev / sum(r.segs.map((s) => s.rev))) * 100, "The segments do not have the same size. Multiply each revenue per customer by its customers first."]] };
+  },
+  "ana.forecast": (r, w) => ({ naive: [[w.naive * 3, "This is the sum of the three errors. Divide it by 3."]], seasonal: [[w.seasonal * 3, "This is the sum of the three errors. Divide it by 3."]] }),
+  "ana.leakage": (r, w) => {
+    const errors = r.actual.map((a, i) => a - r.fc[i]);
+    return { mae: [[Math.abs(mean(errors)), "The errors cancel each other here. Take each one without its sign before the average."], [sum(errors.map(Math.abs)), "This is the sum of the errors. Divide it by the number of weeks."]], mape: [[mean(errors.map((e, i) => Math.abs(e) / r.fc[i])) * 100, "Divide each error by the actual value, not by the forecast."], [(w.mae / mean(r.actual)) * 100, "This divides the MAE by the average week. MAPE takes the % of each week, then the average."]] };
+  },
+  // ---------- Executive decisions ----------
+  "exec.kpi": (r) => ({ runway: [[r.burn / r.cash, upsideDown("the cash", "the monthly burn")]], payback: [[r.monthlyContrib / r.cac, upsideDown("the CAC", "the monthly contribution")]] }),
+  "exec.missing": (r) => ({ rev: [[(1 - r.rev0 / r.rev1) * 100, "Growth divides by the starting point: last quarter, not this one."]], ads: [[(1 - r.ads0 / r.ads1) * 100, "Growth divides by the starting point: last quarter, not this one."]], ratio: [[r.rev1 / r.ads1, "This is all the revenue per euro of ads. Use only what was added, on both sides."], [r.rev0 / r.ads0, "This is last quarter's ratio. Use only what was added, on both sides."]] }),
+  "exec.strategies": (r, w) => Object.fromEntries(r.plans.map((p, i) => ["e" + i, [[w["e" + i] - r.cash0, "This is the profit of the quarter. Add it to the cash of today."], [w["e" + i] - w["c" + i] * r.firstContrib, "The contribution of the new customers is missing."], [w["e" + i] - r.base, "The contribution of the existing customers is missing."], [w["e" + i] + r.fixed, "Fixed costs are missing."]]])),
+  "exec.ev": (r) => ({ ev: [[r.a.p * r.a.win, LOSS_IGNORED], [r.a.p * r.a.win - (1 - r.a.p) * r.a.lose, LOSS_AS_GAIN], [r.a.win + r.a.lose, "Each result must be multiplied by its probability first."]], worst: [[(1 - r.a.p) * r.a.lose, "The worst case is the whole loss: if it happens, its probability no longer matters."]] }),
+  "exec.tree": (r) => ({ ev: [[mean(r.outcomes.map((o) => o.op)), "This is a simple average. Weight each scenario by its probability."], [sum(r.outcomes.map((o) => o.p * Math.abs(o.op))), LOSS_AS_GAIN], [sum(r.outcomes.map((o) => o.p * Math.max(0, o.op))), "The scenario with a loss is missing."], [sum(r.outcomes.map((o) => o.op)), "Each result must be multiplied by its probability first."]] }),
+  "exec.voi": (r, w) => ({ now: [[r.p * r.gain - (1 - r.p) * r.loss, LOSS_AS_GAIN], [r.p * r.gain, "Deciding now, you also take the bad case: add it with its probability."], [r.p * r.gain + (1 - r.p) * r.loss, "Launching now loses money on average. The best choice is then not to launch: €0."]], info: [[w.info - r.testCost, "The question asks for the value before the cost of the test."], [w.info - w.now, "This is what the information adds. The question asks for the whole expected value."], [r.gain, "The good case is not certain: multiply it by its probability."]] }),
+  "exec.headline": (r) => ({ vp: [[((r.actual - r.plan) / r.actual) * 100, "The variance is a % of the plan, not of the actual figure."], [(r.actual / r.plan) * 100, "This is the actual as a share of the plan. The variance is the distance from 100%."]] }),
+  "exec.chart": (r) => ({ real: [[((r.b - r.a) / r.b) * 100, "Divide by the starting point: last week."], [((r.b - r.axisMin) / (r.a - r.axisMin) - 1) * 100, "This is what the chart suggests. The real change uses the orders themselves."]], looks: [[r.b / r.a, "This is the real ratio. On the chart, a bar starts at the bottom of the axis: take it away from both."]] }),
+  "exec.quality": (r) => ({ ev: [[r.p * r.win, LOSS_IGNORED], [r.p * r.win - (1 - r.p) * r.lose, LOSS_AS_GAIN], [r.win, "This is what happened. The expected value uses what could happen, known before."]] }),
+  // ---------- Run a quarter ----------
+  "mission.quarter.unit": () => ({ ...Object.fromEntries([["Search", 18000, 520], ["Social", 20000, 470], ["Affiliates", 6000, 180]].map(([k, spend, n]) => [k, [[n / spend, upsideDown("the spend", "the new customers")]]])), contrib1: [[42, "This is the variable costs of the order. The contribution is the other 40%."]] }),
+  "mission.quarter.marginal": () => ({
+    marginal: [[26000 / 560, "This is the average CAC at the higher budget. The marginal CAC divides the extra spend by the extra customers."]],
+    average: [[20000 / 470, "This is the average CAC at the first budget."]],
+    gap: [[26000 / 560 - 28, "You used the average CAC. An extra customer costs the marginal CAC."], [66.67 - 70, "You took away the whole first order. Only 40% of it is contribution."]],
+  }),
+  "mission.quarter.cash": () => ({
+    cash: [[56000, "All the variable costs were paid now. Only 30% of them are paid this month."], [254800, "Last month's suppliers are missing: they are paid now."], [-13200, "This is the change of the month. Add the cash at the start."]],
+    profit: [[84800, "Profit counts all the variable costs of the month, even those paid next month."], [-13200, "This is the change in cash. Profit counts the costs of the month, paid or not."], [-114000, "Last month's suppliers are not a cost of this month."]],
+  }),
+  "mission.quarter.luck": () => ({ luck: [[150, "This compares the reference with the expected figure. Luck is what was observed minus what was expected."]], luckPct: [[(90 / 1180) * 100, "Divide by the expected figure, not by the observed one."]], gap: [[150, "Compare the reference with what was observed: both had the same swings."]] }),
+};
+
+const same = (x, value, decimals) => Number.isFinite(value) && Math.abs(x - value) <= 0.5 * 10 ** -decimals + 1e-9;
+
+// The message for a wrong answer, or null. `fields` are those of the case.
+export function typicalMistake(id, ex, fields, key, x) {
+  const field = fields.find((f) => f.key === key);
+  if (!field || same(x, field.expected, field.decimals)) return null;
+  const want = Object.fromEntries(fields.map((f) => [f.key, f.expected]));
+  let known = [];
+  try {
+    known = TYPICAL[id]?.(ex?.raw ?? {}, want)[key] ?? [];
+  } catch {} // an older case with other figures: no message, never an error
+  const found = known.find(([value]) => value !== 0 && same(x, value, field.decimals) && !same(field.expected, value, field.decimals));
+  if (found) return found[1];
+  // The answer of another box: not for small whole numbers, equal by chance, nor
+  // for a figure so close to the right one that it is a matter of rounding.
+  if ((Number.isInteger(x) && Math.abs(x) < 10) || Math.abs(x - field.expected) <= 0.01 * Math.abs(field.expected)) return null;
+  const other = fields.find((f) => f.key !== key && f.type !== "choice" && f.unit === field.unit && same(x, f.expected, f.decimals));
+  return other ? `This is the answer to another box: “${other.label}”.` : null;
+}
