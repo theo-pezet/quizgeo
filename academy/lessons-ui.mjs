@@ -948,6 +948,8 @@ export function createLessonsUI(ctx) {
       it.type === "choice" ? esc(it.options[it.expected]) : esc(String(it.expected)) + (it.unit ? " " + unitText(it.unit) : "");
     const next = l.exercises.find((e) => e.level > (l.exercises.find((x) => x.id === itemId)?.level ?? 99));
     const inReview = currentPage.startsWith("review-item:");
+    // After a mistake, the answer is on the screen: another case comes before the next level.
+    const solved = score === r.items.length;
     return `<div class="explain" id="review" tabindex="-1"><h3>${score}/${r.items.length} correct · ${attemptLabel(st(), r.attempt)}</h3>
  ${r.items
    .map(
@@ -962,8 +964,8 @@ export function createLessonsUI(ctx) {
      ? btn(dueReviews(st()).length ? "Next review →" : "Back to reviews", "l-reviews", true) + btn("Open the lesson", "l-lesson-" + l.id)
      : l.kind === "mission"
        ? btn("Retry this step", "l-retry-" + ref) + btn(next ? `Step ${next.level} →` : "Write the recommendation →", "l-item-" + l.id + "|" + (next ? next.id : "recommend"), true)
-       : (isCheck ? btn("Try another question", "l-next-" + ref, true) : btn("Retry this case", "l-retry-" + ref) + btn("New case →", "l-next-" + ref, !next)) +
-       (!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, true) : "")
+       : (isCheck ? btn("Try another question", "l-next-" + ref, true) : btn("Retry this case", "l-retry-" + ref) + btn("New case →", "l-next-" + ref, !next || !solved)) +
+       (!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, solved) : "")
  }</div>`;
   }
 
