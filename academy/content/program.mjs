@@ -15,6 +15,7 @@ export const CHAPTERS = [
     lessons: ["fin.revenue", "fin.cogs", "fin.gross-profit", "fin.gross-margin", "fin.markup", "fin.cost-behaviour", "fin.contribution", "fin.break-even", "fin.month", "fin.sheet"],
     missions: ["mission.delivery"],
     planned: ["Income statement", "Net profit"],
+    meanwhile: "bud.pnl",
   },
   {
     id: "acquisition",

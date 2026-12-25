@@ -118,6 +118,7 @@ test("the path says where each step is, from saved facts only", () => {
   const python = { projects: { delivery: { template: "harbor-pine-delivery" }, old: { template: "harbor-pine-orders" } } };
   const atlas = { jsModules: [{ items: [{ id: "atlas.forms-case-delivery", passed: true }] }] };
   assert.deepEqual(go({ python, atlas }, [{ id: "mission.delivery", status: "2/4 steps solved · recommendation written", written: true }]).map((s) => s[1]), ["started", "started", "passed", "passed"]);
+  assert.equal(go({}, [{ id: "mission.delivery", status: "4/4 steps solved · recommendation to write", solved: true }])[0][1], "passed", "the advice is its own step");
   assert.equal(go({ python }, [])[1][2], "py-pjopen-delivery");
   assert.deepEqual(go({}, [], { atlas: false }).map((s) => s[0]), ["case-hand", "case-all", "case-advice"]);
 });
