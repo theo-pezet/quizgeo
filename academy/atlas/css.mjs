@@ -543,6 +543,7 @@ function oneEditApart(a, b) {
 function valueAdvice(prop, raw) {
   const value = raw.toLowerCase();
   if (/[\s;][a-z-]+\s*:/.test(value) && !/[()<]/.test(value)) return "a semicolon is probably missing at the end of this line.";
+  if (/[“”„‘’«»]/.test(value)) return 'these quotes are curly; CSS needs straight ones: ".';
   if (value.includes("!important")) return "remove !important; a rule placed later, or a more precise selector, is enough.";
   if (/repeat\s*\(\s*\d/.test(value)) return "write each column, for example 1fr 1fr 1fr instead of repeat(3, 1fr).";
   if (/\b(?:calc|min|max|clamp|minmax|var|fit-content)\s*\(/.test(value)) return "functions are not part of this course; write a plain length such as 1rem, 50% or 1fr.";

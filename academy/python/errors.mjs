@@ -287,6 +287,9 @@ function precise({ type, message }, stderr) {
   if (type !== "SyntaxError") return null;
   if (/invalid character '[“”‘’«»]'/.test(message)) return "This quote mark is curly. Python needs straight ones: \" or '.";
   if (/invalid character '[÷×−–—]'/.test(message)) return "Python does not know this sign. Use / to divide, * to multiply and - to subtract.";
+  if (/invalid character '[≠≤≥]'/.test(message)) return "Python does not know this sign. Write !=, <= or >=.";
+  if (/invalid character '…'/.test(message)) return "This is one single character that looks like three dots. Python has no use for it here: write the missing code.";
+  if (/^invalid non-printable character/.test(message)) return "There is a special space on this line, often copied from a web page. Delete it and type a normal space.";
   const open = message.match(/^'([([{])' was never closed/);
   if (open) return `Add the missing ${{ "(": ")", "[": "]", "{": "}" }[open[1]]} on this line.`;
   if (/^unmatched '[)\]}]'/.test(message)) return "There is one closing bracket too many, or the opening one is missing.";

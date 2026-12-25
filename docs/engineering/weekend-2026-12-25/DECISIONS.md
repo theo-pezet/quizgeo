@@ -938,3 +938,9 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Décision.** La virgule reste une décimale, règle publiée. Quand l'écriture a deux sens et que la lecture décimale est fausse, l'app demande de préciser : rien n'est noté ni enregistré, la saisie reste. La calculatrice donne son résultat et dit comment elle a lu le nombre.
 
 **À auditer.** Cette question dit indirectement que la lecture décimale n'est pas la bonne réponse. Jugé préférable à une faute injuste.
+
+## D-139 — Les signes changés par un téléphone ou un document sont expliqués
+
+**Constat.** Du code collé depuis un document ou une messagerie arrive avec des guillemets courbes, un tiret long à la place de `--`, ou « … » en un seul caractère. Python et le JavaScript expliquaient les guillemets ; le HTML accusait un autre attribut, et les autres signes ne recevaient aucun conseil juste.
+
+**Décision.** Chaque laboratoire nomme le signe et dit quoi écrire. En HTML, un guillemet courbe dans une phrase ou à l'intérieur de guillemets droits reste une écriture normale. Rien n'est corrigé à la place de l'apprenant.
