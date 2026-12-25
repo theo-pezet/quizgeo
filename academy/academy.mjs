@@ -26,6 +26,7 @@ import { lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs
 import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
 import { findReference, pythonReference } from "./python/reference.mjs";
 import { webReference } from "./atlas/reference.mjs";
+import { ORDERS, PRODUCTS, SAME_QUESTIONS, TOOLS } from "./content/same-question.mjs";
 import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
 import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
@@ -34,7 +35,7 @@ import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
 import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved } from "./next-step.mjs";
-import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
+import { FORMS_COURSES, getFormsItem } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
@@ -1178,9 +1179,9 @@ function workspace() {
       )}</div><div class="workspace"><div class="lesson"><span class="eyebrow">${learn ? "WORKED EXAMPLE · NO TEST" : train ? "GUIDED PRACTICE" : "E-COMMERCE PROFITABILITY"}</span><h2>${learn ? labels[step] : train ? "Calculate paid-media CAC" : "Should the business scale its campaign?"}</h2><p>${learn ? ["Imagine 300 first-time buyers and 100 returning buyers from one month of ads. Only the 300 new buyers count here. We measure ad spend alone. Full CAC would also include costs such as staff and agency fees.", "Divide the advertising spend by the number of new customers attributed to those ads.", "Split €12,000 equally across 300 buyers. Cancel two zeros on each side to get 120 ÷ 3. Check by multiplying €40 by 300 to recover the budget.", "If each first order contributes €32 after variable costs but before ads, you are €8 short per buyer. At €50 contribution, €10 remains before overhead. The same €40 CAC can lead to different decisions."][step] : train ? "Calculate the advertising-only cost per new customer. Hints are available at any time." : "Your manager proposes doubling the advertising budget. Explain whether the information provided is enough to support that decision."}</p>${learn ? `<div class="data"><div class="datum"><small>Advertising spend</small><strong>€12,000</strong></div><div class="datum"><small>Ad-attributed new customers</small><strong>300</strong></div></div>${step >= 1 ? '<div class="explain"><div class="formula">Paid-media CAC = <span class="fraction"><span>Ad spend</span><span>New attributed customers</span></span></div>' + (step >= 2 ? "<strong>€12,000 ÷ 300 = €40</strong>" : "") + "</div>" : ""}${step === 3 ? '<div class="notice">Next evidence: contribution margin per customer, retention, full acquisition costs and incremental lift.</div>' : ""}<div class="actions">${step > 0 ? btn("← Back", "step-back") : ""}${step < 3 ? btn("Continue →", "step-next", true) : btn("Continue to training →", "mode-train", true)}</div>` : practice(train)}</div><aside><div class="panel"><h3>${learn ? "Lesson outline" : train ? "Your support toolkit" : "Decision toolkit"}</h3>${learn ? `<ol class="steps">${labels.map((l, i) => `<li class="${i === step ? "current" : ""}"><span class="stepnum">${i < step ? "✓" : i + 1}</span>${l}</li>`).join("")}</ol>` : `<p class="muted tiny">${train ? "Use hints whenever you need them. Your passport shows what you solved with support and what you solved on your own." : "Open-ended reasoning requires a rubric and review; no automatic mastery claim."}</p>`}<div class="actions">${btn("Formula library", "book")}</div>${calculator()}</div><div class="panel" style="margin-top:12px"><h3>Why this matters</h3><p class="muted tiny">As a marketing director, you need to connect acquisition costs to the economics of the business, not simply memorize a KPI.</p></div></aside></div>`
   );
 }
-const LIBRARY_TABS = Object.freeze(["formulas", "words", "python", "web"]);
+const LIBRARY_TABS = Object.freeze(["formulas", "compare", "words", "python", "web"]);
 // The free documentation of the Python activities: nothing is recorded here.
-const libraryTabs = () => (atlasUI ? LIBRARY_TABS : LIBRARY_TABS.slice(0, 3));
+const libraryTabs = () => (atlasUI ? LIBRARY_TABS : LIBRARY_TABS.filter((tab) => tab !== "web"));
 let pythonNotes = null;
 const pythonNoteHtml = (e) => `<div class="refnote"><p><strong>${esc(e.title)}</strong> — ${esc(e.text)}</p><p class="tiny muted">In the activity <button type="button" class="linkish" data-action="py-open-${esc(e.exercise)}">${esc(e.activity)}</button></p></div>`;
 function pythonNotesHtml(query) {
@@ -1201,6 +1202,21 @@ function webNotesHtml(query) {
   if (query.trim()) return count + found.map((n, i) => webNoteHtml(n, i === 0)).join("");
   return count + webModules.map((m) => `<details><summary>${esc(m.title)} <span class="tiny muted">${m.notes.length}</span></summary>${m.notes.map((n) => webNoteHtml(n)).join("")}</details>`).join("");
 }
+// The same question in four tools. Reading it is never recorded.
+function compareHtml() {
+  const small = (caption, rows) => {
+    const heads = Object.keys(rows[0]);
+    return `<table class="table"><caption>${caption}</caption><thead><tr>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${heads.map((h) => `<td>${esc(String(row[h]))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  };
+  const action = { sheet: (id) => "l-lesson-" + id, sql: (id) => "py-open-" + id, python: (id) => "py-open-" + id, js: (id) => "atlas-forms-open-" + id };
+  const title = { sheet: (id) => lessonById[id].title, sql: (id) => pyExerciseById[id].title, python: (id) => pyExerciseById[id].title, js: (id) => getFormsItem(id).title };
+  const tools = TOOLS.filter((t) => t.key !== "js" || atlasUI);
+  return `<p>The tools change, the questions do not. All the code below works on these two small tables.</p>
+<div class="comparetables">${small("orders (cells A1:D6 of the sheet)", ORDERS)}${small("products (cells F1:G4)", PRODUCTS)}</div>
+<div class="panel" id="compareList">${SAME_QUESTIONS.map((q) => `<details data-question="${q.id}"><summary>${esc(q.question)} <span class="tiny muted">${esc(q.idea)}</span></summary>${tools
+    .map((t) => `<h3>${t.name}</h3><pre class="forms-snippet" tabindex="0" aria-label="${t.name}">${esc(q[t.key])}</pre>${t.key === "sheet" ? `<p class="tiny">Gives ${esc(q.sheetGives[1])}</p>` : ""}<p class="tiny muted">Practise: <button type="button" class="linkish" data-action="${esc(action[t.key](q.practise[t.key]))}">${esc(title[t.key](q.practise[t.key]))}</button></p>`)
+    .join("")}<p class="comparetrap"><strong>Watch out.</strong> ${esc(q.trap)}</p></details>`).join("")}</div>`;
+}
 function library() {
   const tab = libraryTabs().includes(libraryTab) ? libraryTab : "formulas";
   return (
@@ -1209,9 +1225,11 @@ function library() {
       "Formulas, words and code",
       `Every formula used in the labs, every Academy word and the explanations of the Python${atlasUI ? " and web" : ""} exercises, in one place.`,
     ) +
-    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Academy words</button><button type="button" role="tab" id="lib-tab-python" aria-selected="${tab === "python"}" aria-controls="libpanel" tabindex="${tab === "python" ? 0 : -1}" data-action="library-tab-python">Python</button>${atlasUI ? `<button type="button" role="tab" id="lib-tab-web" aria-selected="${tab === "web"}" aria-controls="libpanel" tabindex="${tab === "web" ? 0 : -1}" data-action="library-tab-web">Web</button>` : ""}</div>` +
+    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-compare" aria-selected="${tab === "compare"}" aria-controls="libpanel" tabindex="${tab === "compare" ? 0 : -1}" data-action="library-tab-compare">Compare</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Academy words</button><button type="button" role="tab" id="lib-tab-python" aria-selected="${tab === "python"}" aria-controls="libpanel" tabindex="${tab === "python" ? 0 : -1}" data-action="library-tab-python">Python</button>${atlasUI ? `<button type="button" role="tab" id="lib-tab-web" aria-selected="${tab === "web"}" aria-controls="libpanel" tabindex="${tab === "web" ? 0 : -1}" data-action="library-tab-web">Web</button>` : ""}</div>` +
     (tab === "python"
       ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-python" class="section"><input class="field filter" id="pythonSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the Python explanations" placeholder="Search sorted, groupby, %, LEFT JOIN…"><div class="panel" id="pythonNotes">${pythonNotesHtml("")}</div></div>`
+      : tab === "compare"
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-compare" class="section">${compareHtml()}</div>`
       : tab === "web"
       ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-web" class="section"><input class="field filter" id="webSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the web lessons" placeholder="Search flex, label, addEventListener…"><div class="panel" id="webNotes">${webNotesHtml("")}</div></div>`
       : tab === "words"
@@ -1247,7 +1265,7 @@ const SEARCH_PAGES = Object.freeze([
   { title: "Learn", route: "learn", subtitle: "Labs, chapters, lessons and your path", keywords: "learn labs finance python atlas path chapters lessons coming later" },
   { title: "Missions", route: "missions", subtitle: "Run Harbor & Pine, finance missions and recommendations", keywords: "harbor pine company journey missions professional cases deep work recommendations" },
   { title: "Passport", route: "passport", subtitle: "Skills, evidence and practice history", keywords: "passport skills evidence practice history levels" },
-  { title: "Library", route: "library", subtitle: "Formulas, Academy glossary, Python and web explanations", keywords: "library formulas glossary words definitions python web html css javascript reference documentation cheat sheet" },
+  { title: "Library", route: "library", subtitle: "Formulas, Academy glossary, Python and web explanations", keywords: "compare tools library formulas glossary words definitions python web html css javascript reference documentation cheat sheet" },
   { title: "Backup", route: "backup", subtitle: "Export or merge a backup file", keywords: "backup export import restore merge save download file" },
   { title: "Settings", route: "settings", subtitle: "Theme, animations, code size, line wrap and shortcuts", keywords: "settings preferences theme dark light system motion code size wrap shortcuts" },
   { title: "Reviews", route: "review", subtitle: "Optional reviews of earlier skills", keywords: "reviews review practice retention" },
@@ -1336,6 +1354,16 @@ function buildSearchIndex() {
     });
   }
 
+  for (const q of SAME_QUESTIONS) {
+    add({
+      kind: "compare",
+      category: "Compare",
+      title: q.question,
+      subtitle: `${q.idea}: spreadsheet, SQL, Python${atlasUI ? ", JavaScript" : ""}`,
+      keywords: [q.sheet, q.sql, q.python, atlasUI ? q.js : "", "compare same question tools"].join(" "),
+      question: q.id,
+    });
+  }
   for (const [word, definition] of ACADEMY_WORDS) {
     add({
       kind: "word",
@@ -1570,6 +1598,15 @@ async function activateSearchResult(index) {
     const input = $("pythonSearch");
     input.value = entry.query;
     input.dispatchEvent(new Event("input", { bubbles: true }));
+    return;
+  }
+  if (entry.kind === "compare") {
+    libraryTab = "compare";
+    go("library", "h1");
+    const details = document.querySelector(`#compareList [data-question="${entry.question}"]`);
+    details.open = true;
+    details.querySelector("summary").focus();
+    details.scrollIntoView({ block: "start" });
     return;
   }
   if (entry.kind === "word") {

@@ -184,6 +184,14 @@ test("typical slips fail in every case, with the right advice", () => {
     ["sheet.missing", "C4", () => "=XLOOKUP(A4,F2:F5,G2:G5)", /fourth part: 0/],
     ["sheet.text-amounts", "E3", () => "=COUNT(B2:B10)", /COUNTA counts every filled cell/],
     ["sheet.duplicates", "D4", () => "=IF(COUNTIF($A$2:$A$8,A4)=1,1,0)", /Stop at this line: \$A\$2:A4/],
+    ["sheet.months", "C3", () => "=XLOOKUP(A3,$G$2:$G$5,$H$2:$H$5)", /fourth part: 0/],
+    ["sheet.months", "C7", () => "=SUM(C2:C5)", /not the right list. Use H2:H5/],
+    ["sheet.months", "E4", () => "=D4/C4*100", /^/], // refused; no advice of its own
+    ["sheet.margin-report", "L2", () => "=SUMIF($A$2:$A$8,K2,$D$2:$D$8)", /same lines everywhere/],
+    ["sheet.report-checks", "E5", () => "=IF(COUNTIF($A$2:$A$9,A5)=1,1,0)", /Stop at this line/],
+    ["sheet.report-checks", "F6", () => "=D6*XLOOKUP(C6,$H$2:$H$5,$I$2:$I$5,0)", /E6 is missing. Multiply by it too/],
+    ["sheet.report-checks", "L9", () => "=COUNTIF(F2:F9,0)", /second condition: E2:E9, then 1/],
+    ["sheet.report-checks", "L6", () => "=SUM(L2:L4)", /^/], // refused; no advice of its own
     ["sheet.reconcile", "D10", () => '=COUNTIF(D2:D7,">0")', /Write <> and not >/],
   ])
     for (let seed = 1; seed <= 25; seed++) {

@@ -96,6 +96,11 @@ function heldCopy(formula, works) {
 function tableRepair(tokens, { works, cells, numbers, key }) {
   const calls = callsOf(tokens);
   const make = ({ at, end }, name, args) => "=" + [...tokens.slice(0, at), name, "(", args.map((a) => a.join("")).join(","), ")", ...tokens.slice(end + 1)].join("");
+  // The column that says which lines to keep was forgotten. Tried first: on the
+  // lines to leave out, a wrong range gives 0 too.
+  if (calls.length)
+    for (const cell of cells)
+      if (cell.slice(1) === key.slice(1) && cell !== key && !tokens.some((t) => plain(t) === cell) && works(`=${cell}*(${tokens.join("")})`)) return `${cell} is missing. Multiply by it too.`;
   for (const call of calls) {
     const { name, args } = call;
     const other = { SUMIF: "SUMIFS", SUMIFS: "SUMIF", AVERAGEIF: "AVERAGEIFS", AVERAGEIFS: "AVERAGEIF" }[name];
@@ -136,6 +141,9 @@ function tableRepair(tokens, { works, cells, numbers, key }) {
   for (const call of calls) {
     const { name, args } = call;
     const first = args.find(isRange);
+    if (first && name === "COUNTIF" && args.length === 2)
+      for (const col of columns)
+        if (works(make(call, "COUNTIFS", [...args, inColumn(first, col), ["1"]]))) return `This also counts lines to leave out. COUNTIFS takes a second condition: ${inColumn(first, col).join("")}, then 1.`;
     // What to add was not said, or COUNTIF was asked for a sum.
     if (first && args.length === 2 && ["SUMIF", "COUNTIF", "AVERAGEIF"].includes(name))
       for (const col of columns)
@@ -147,6 +155,10 @@ function tableRepair(tokens, { works, cells, numbers, key }) {
         for (const col of columns) if (col !== plain(a[0])[0] && works(make(call, name, args.map((x, k) => (k === i ? inColumn(a, col) : x))))) return `${a.join("")} is not the right column. Use ${inColumn(a, col).join("")}.`;
   }
   for (const [i, t] of tokens.entries()) {
+    const list = tokens.slice(i + 2, i + 5);
+    if (/^(SUM|AVERAGE|MIN|MAX)$/i.test(t) && isRange(list))
+      for (const col of columns)
+        if (col !== plain(list[0])[0] && works("=" + [...tokens.slice(0, i + 2), ...inColumn(list, col), ...tokens.slice(i + 5)].join(""))) return `${list.join("")} is not the right list. Use ${inColumn(list, col).join("")}.`;
     if (/^COUNTA?$/i.test(t)) {
       const other = t.length === 5 ? "COUNTA" : "COUNT";
       if (works("=" + tokens.map((x, k) => (k === i ? other : x)).join(""))) return other === "COUNTA" ? "COUNT only counts the numbers. COUNTA counts every filled cell." : "COUNTA counts every filled cell. COUNT only counts the numbers.";

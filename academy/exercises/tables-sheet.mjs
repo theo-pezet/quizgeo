@@ -334,6 +334,129 @@ export function sheetReconcile(seed) {
   });
 }
 
+// ---------- The Monday report ----------
+
+export function sheetMonths(seed) {
+  return build("sheet.months", seed, {
+    // One channel is new: it has no line last month. Each one in turn. Another
+    // one stopped: it is only in last month's list.
+    draw: (r, k) => {
+      const names = mixed(r, [...CHANNELS, "Marketplace"]);
+      const now = names.slice(0, 4).map((channel) => ({ channel, revenue: r.step(1000, 9000, 100) }));
+      const fresh = k ? (k - 1) % 4 : r.int(0, 3);
+      const before = names.filter((_, i) => i !== fresh).map((channel) => ({ channel, revenue: r.step(1000, 9000, 100) }));
+      return { now, before: mixed(r, before) };
+    },
+    cells: ({ now, before }) => ({
+      ...grid(["Channel", "This month", "Last month", "Change", "Change %"], now.map((x) => [x.channel, x.revenue, null, null, null])),
+      ...grid(["Channel", "Last month"], before.map((x) => [x.channel, x.revenue]), "G"),
+      A7: "Whole shop",
+    }),
+    expected: ({ now, before }) => {
+      const old = now.map((x) => before.find((y) => y.channel === x.channel)?.revenue ?? 0);
+      const [all, was] = [sum(now.map((x) => x.revenue)), sum(before.map((x) => x.revenue))];
+      return {
+        ...down("C", 2, 5, (_, i) => old[i]),
+        ...down("D", 2, 5, (_, i) => now[i].revenue - old[i]),
+        ...down("E", 2, 5, (_, i) => (old[i] ? ((now[i].revenue - old[i]) / old[i]) * 100 : 0)),
+        B7: all, C7: was, D7: all - was, E7: ((all - was) / was) * 100,
+      };
+    },
+    labels: (cell, { now }) => `${{ B: "this month", C: "last month", D: "change in euros", E: "change in percent" }[cell[0]]}, ${cell[1] === "7" ? "whole shop" : now[cell[1] - 2].channel}`,
+    context: "This month is on the left, last month on the right, in another order. One channel is new. Another one stopped: it is only in last month's list.",
+    question: "Fill the table: last month (0 if the channel is new), the change in euros, and the change in percent, with 0 for a new channel. In C7, the whole shop counts every channel of last month, the one that stopped too.",
+    hints: [
+      "Bring last month back with a lookup that gives 0 when the channel is new. Then a percentage of 0 cannot be computed: say what to show.",
+      "The whole shop last month is the sum of last month's list, not of column C: column C does not have the channel that stopped.",
+      "C2: =XLOOKUP(A2,$G$2:$G$5,$H$2:$H$5,0)   D2: =B2-C2   E2: =IF(C2=0,0,D2/C2*100)   B7: =SUM(B2:B5)   C7: =SUM(H2:H5)   D7: =B7-C7   E7: =D7/C7*100",
+    ],
+    steps: ["C2: =XLOOKUP(A2,$G$2:$G$5,$H$2:$H$5,0), filled down to C5", "D2: =B2-C2, filled down to D5", "E2: =IF(C2=0,0,D2/C2*100), filled down to E5", "B7: =SUM(B2:B5)   C7: =SUM(H2:H5)   D7: =B7-C7   E7: =D7/C7*100", "With =SUM(C2:C5) in C7, the channel that stopped disappears, and the month looks better than it was."],
+    takeaway: "A table that starts from today's list never shows what stopped. Take each total from its own list.",
+  });
+}
+
+const reportProducts = (r) => mixed(r, PRODUCTS).slice(0, 4).map(([code]) => ({ code, price: r.step(15, 60, 5), cost: r.step(4, 14, 1) }));
+
+export function sheetMargins2(seed) {
+  return build("sheet.margin-report", seed, {
+    draw: (r, k) => {
+      const channels = mixed(r, CHANNELS).slice(0, 3);
+      const products = reportProducts(r);
+      const lines = mixed(r, [...channels, ...Array.from({ length: 5 }, () => r.pick(channels))]).map((channel) => ({ channel, code: r.pick(products).code, qty: r.int(1, 9) }));
+      // The last line belongs to each channel in turn.
+      if (k) swap(lines, 7, lines.findIndex((x) => x.channel === channels[k % 3]));
+      return { channels, products, lines };
+    },
+    cells: ({ channels, products, lines }) => ({
+      ...grid(["Channel", "Code", "Quantity", "Revenue", "Cost"], lines.map((x) => [x.channel, x.code, x.qty, null, null])),
+      ...grid(["Code", "Price", "Unit cost"], products.map((p) => [p.code, p.price, p.cost]), "G"),
+      ...grid(["Channel", "Revenue", "Margin %"], channels.map((c) => [c, null, null]), "K"),
+    }),
+    expected: ({ channels, products, lines }) => {
+      const of = (code) => products.find((p) => p.code === code);
+      const revenue = lines.map((x) => x.qty * of(x.code).price), cost = lines.map((x) => x.qty * of(x.code).cost);
+      const total = (list, c) => sum(list.filter((_, i) => lines[i].channel === c));
+      return {
+        ...down("D", 2, 9, (_, i) => revenue[i]), ...down("E", 2, 9, (_, i) => cost[i]),
+        ...down("L", 2, 4, (_, i) => total(revenue, channels[i])),
+        ...down("M", 2, 4, (_, i) => (1 - total(cost, channels[i]) / total(revenue, channels[i])) * 100),
+      };
+    },
+    labels: (cell, { channels, lines }) => (cell[0] === "D" || cell[0] === "E" ? `${cell[0] === "D" ? "revenue" : "cost"} of line ${cell.slice(1)}: ${lines[cell[1] - 2].qty} × ${lines[cell[1] - 2].code}` : `${cell[0] === "L" ? "revenue" : "margin in percent"} of ${channels[cell[1] - 2]}`),
+    context: "The sales are on the left, with quantities only. The price list is in the middle. The report, by channel, is on the right: slide the sheet.",
+    question: "Complete columns D and E with the price list, then the report in L and M. Four formulas are enough: write them in D2, E2, L2 and M2, and fill down.",
+    hints: [
+      "Go from the lines to the groups: first the revenue and the cost of each line, then their totals by channel.",
+      "The margin of a channel is computed from its totals: (revenue − cost) ÷ revenue × 100. The average of the lines' margins would be wrong.",
+      "D2: =C2*XLOOKUP(B2,$G$2:$G$5,$H$2:$H$5)   E2: =C2*XLOOKUP(B2,$G$2:$G$5,$I$2:$I$5)   L2: =SUMIF($A$2:$A$9,K2,$D$2:$D$9)   M2: =(L2-SUMIF($A$2:$A$9,K2,$E$2:$E$9))/L2*100",
+    ],
+    steps: ["D2: =C2*XLOOKUP(B2,$G$2:$G$5,$H$2:$H$5), filled down to D9", "E2: =C2*XLOOKUP(B2,$G$2:$G$5,$I$2:$I$5), filled down to E9", "L2: =SUMIF($A$2:$A$9,K2,$D$2:$D$9), filled down to L4", "M2: =(L2-SUMIF($A$2:$A$9,K2,$E$2:$E$9))/L2*100, filled down to M4"],
+    takeaway: "Two more columns next to the data make the report simple, and anyone can follow a figure back to its line.",
+  });
+}
+
+export function sheetReport(seed) {
+  return build("sheet.report-checks", seed, {
+    // From one variant to the next, the repeated order, its copy and the
+    // unknown code take different lines, and there may be two of each.
+    draw: (r, k) => {
+      const names = mixed(r, CHANNELS), channels = names.slice(0, 3);
+      const products = reportProducts(r);
+      const any = mixed(r, [0, 1, 2, 3, 4, 5, 6, 7]);
+      const [first, copy, unknown] = !k ? [Math.min(any[0], any[1]), Math.max(any[0], any[1]), any[2]] : k < 8 ? [k - 1, 7, (k + 1) % 7] : [k % 6, (k % 6) + 1, 7];
+      const free = any.filter((i) => ![first, copy, unknown].includes(i));
+      const again = [copy, ...(k % 3 === 0 && r.chance(k ? 1 : 0.3) ? free.filter((i) => i > first).slice(0, 1) : [])];
+      const strange = [unknown, ...((k ? k % 2 : r.chance(0.4)) ? free.filter((i) => !again.includes(i)).slice(-1) : [])];
+      const who = mixed(r, [...names, ...Array.from({ length: 4 }, () => r.pick(channels))]), ids = mixed(r, ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"]);
+      const lines = any.map((_, i) => ({ id: ids[i], channel: who[i], code: strange.includes(i) ? ["Z90", "Y80"][strange.indexOf(i)] : r.pick(products).code, qty: r.int(1, 6) }));
+      for (const i of again) lines[i] = { ...lines[first] };
+      return { channels, products, lines };
+    },
+    cells: ({ channels, products, lines }) => ({
+      ...grid(["Order", "Channel", "Code", "Quantity", "Keep (1 or 0)", "Revenue"], lines.map((x) => [x.id, x.channel, x.code, x.qty, null, null])),
+      ...grid(["Code", "Price"], products.map((p) => [p.code, p.price]), "H"),
+      ...grid(["Channel", "Revenue"], channels.map((c) => [c, null]), "K"),
+      K6: "Total of column F", K7: "Not in the table above", K8: "Lines repeated", K9: "Orders without a price",
+    }),
+    expected: ({ channels, products, lines }) => {
+      const keep = lines.map((x, i) => (lines.findIndex((y) => y.id === x.id) === i ? 1 : 0));
+      const revenue = lines.map((x, i) => keep[i] * x.qty * (products.find((p) => p.code === x.code)?.price ?? 0));
+      const by = channels.map((c) => sum(revenue.filter((_, i) => lines[i].channel === c)));
+      return { ...down("E", 2, 9, (_, i) => keep[i]), ...down("F", 2, 9, (_, i) => revenue[i]), ...down("L", 2, 4, (_, i) => by[i]), L6: sum(revenue), L7: sum(revenue) - sum(by), L8: keep.filter((x) => !x).length, L9: lines.filter((x, i) => keep[i] && !products.some((p) => p.code === x.code)).length };
+    },
+    labels: (cell, { channels, lines }) => ({ L6: "total of column F", L7: "revenue that no channel of the table has", L8: "number of repeated lines", L9: "number of orders whose code has no price" })[cell] ?? (cell[0] === "L" ? `revenue of ${channels[cell[1] - 2]}` : `${cell[0] === "E" ? "1 for the first line of an order, 0 for a repeat" : "revenue"}, line ${cell.slice(1)} (${lines[cell[1] - 2].id})`),
+    context: "The raw export of the week. Some orders are there twice, some codes are not in the price list, and one channel is not in the report. The report is on the right: slide the sheet.",
+    question: "In E, 1 for the first line of an order and 0 for a repeat. In F, the revenue: 0 for a repeat or an unknown code. Then the report in L2:L4 and the four checks in L6:L9.",
+    hints: [
+      "Each column answers one question: keep this line? how much does it bring? Then the report adds up column F.",
+      "Multiply by column E: a repeated line then brings 0. L7 is the total of F minus the three channels.",
+      "E2: =IF(COUNTIF($A$2:A2,A2)=1,1,0)   F2: =E2*D2*XLOOKUP(C2,$H$2:$H$5,$I$2:$I$5,0)   L2: =SUMIF($B$2:$B$9,K2,$F$2:$F$9)   L6: =SUM(F2:F9)   L7: =L6-SUM(L2:L4)   L8: =COUNTIF(E2:E9,0)   L9: =COUNTIFS(F2:F9,0,E2:E9,1)",
+    ],
+    steps: ["E2: =IF(COUNTIF($A$2:A2,A2)=1,1,0), filled down to E9", "F2: =E2*D2*XLOOKUP(C2,$H$2:$H$5,$I$2:$I$5,0), filled down to F9", "L2: =SUMIF($B$2:$B$9,K2,$F$2:$F$9), filled down to L4", "L6: =SUM(F2:F9)   L7: =L6-SUM(L2:L4)", "L8: =COUNTIF(E2:E9,0)", "L9: =COUNTIFS(F2:F9,0,E2:E9,1). A kept line that brings 0 is a line whose code has no price."],
+    takeaway: "The report is three lines. The four checks under it are what makes people trust it: say what is missing before someone asks.",
+  });
+}
+
 export const SHEET_SOLUTIONS = {
   "sheet.sumif": { ...down("F", 2, 4, (r) => `=SUMIF($B$2:$B$11,E${r},$C$2:$C$11)`), ...down("G", 2, 4, (r) => `=COUNTIF($B$2:$B$11,E${r})`) },
   "sheet.threshold": { E3: '=COUNTIF(B2:B11,">="&E1)', E4: '=SUMIF(B2:B11,">="&E1)', E5: "=E4/SUM(B2:B11)*100", E6: '=AVERAGEIF(B2:B11,"<"&E1)' },
@@ -344,4 +467,7 @@ export const SHEET_SOLUTIONS = {
   "sheet.text-amounts": { E3: "=COUNTA(B2:B10)", E4: "=COUNT(B2:B10)", E5: "=E3-E4", E6: "=E1-SUM(B2:B10)" },
   "sheet.duplicates": { ...down("C", 2, 8, (r) => `=COUNTIF($A$2:$A$8,A${r})`), ...down("D", 2, 8, (r) => `=IF(COUNTIF($A$2:A${r},A${r})=1,1,0)`), B10: "=SUMIF(D2:D8,1,B2:B8)", B11: "=COUNTIF(D2:D8,0)" },
   "sheet.reconcile": { ...down("C", 2, 7, (r) => `=XLOOKUP(A${r},$F$2:$F$6,$G$2:$G$6,0)`), ...down("D", 2, 7, (r) => `=B${r}-C${r}`), D9: "=SUM(D2:D7)", D10: '=COUNTIF(D2:D7,"<>0")', D11: "=COUNTIF(C2:C7,0)" },
+  "sheet.months": { ...down("C", 2, 5, (r) => `=XLOOKUP(A${r},$G$2:$G$5,$H$2:$H$5,0)`), ...down("D", 2, 5, (r) => `=B${r}-C${r}`), ...down("E", 2, 5, (r) => `=IF(C${r}=0,0,D${r}/C${r}*100)`), B7: "=SUM(B2:B5)", C7: "=SUM(H2:H5)", D7: "=B7-C7", E7: "=D7/C7*100" },
+  "sheet.margin-report": { ...down("D", 2, 9, (r) => `=C${r}*XLOOKUP(B${r},$G$2:$G$5,$H$2:$H$5)`), ...down("E", 2, 9, (r) => `=C${r}*XLOOKUP(B${r},$G$2:$G$5,$I$2:$I$5)`), ...down("L", 2, 4, (r) => `=SUMIF($A$2:$A$9,K${r},$D$2:$D$9)`), ...down("M", 2, 4, (r) => `=(L${r}-SUMIF($A$2:$A$9,K${r},$E$2:$E$9))/L${r}*100`) },
+  "sheet.report-checks": { ...down("E", 2, 9, (r) => `=IF(COUNTIF($A$2:A${r},A${r})=1,1,0)`), ...down("F", 2, 9, (r) => `=E${r}*D${r}*XLOOKUP(C${r},$H$2:$H$5,$I$2:$I$5,0)`), ...down("L", 2, 4, (r) => `=SUMIF($B$2:$B$9,K${r},$F$2:$F$9)`), L6: "=SUM(F2:F9)", L7: "=L6-SUM(L2:L4)", L8: "=COUNTIF(E2:E9,0)", L9: "=COUNTIFS(F2:F9,0,E2:E9,1)" },
 };

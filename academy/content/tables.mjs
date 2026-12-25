@@ -7,7 +7,7 @@ const ex = (id, level, title, generator, cells, skill) => ({ id, level, title, g
 const block = (cols, from, to) => [...cols].flatMap((c) => Array.from({ length: to - from + 1 }, (_, i) => c + (from + i)));
 const q = (id, skill, question, options, explanation) => ({ id, skill, question, options, answer: 0, explanation });
 
-const TOTALS = "analytics.table-totals", LOOKUP = "analytics.table-lookup", CHECK = "analytics.table-checks";
+const TOTALS = "analytics.table-totals", LOOKUP = "analytics.table-lookup", CHECK = "analytics.table-checks", REPORT = "analytics.table-report";
 
 export const TABLE_LESSONS = [
   {
@@ -129,5 +129,45 @@ export const TABLE_LESSONS = [
       ex("reconcile", 3, "The shop against the bank", "sheet.reconcile", [...block("CD", 2, 7), "D9", "D10", "D11"], `${CHECK}.apply`),
     ],
     professional: "The person who says “the total is right, here is how I checked” is the one whose figures get used. Checks take minutes; a wrong figure in a meeting takes months to forget.",
+  },
+  {
+    id: "fin.sheet-report",
+    chapter: "business",
+    title: "Build the Monday report",
+    minutes: 30,
+    summary: "From a raw export to three lines that people can trust, with the checks beside them.",
+    prerequisites: ["fin.sheet-check"],
+    explain: [
+      "Every Monday, someone turns an export into a small table: revenue and margin by channel, compared with last month. The formulas are the ones you know. What is new is the order of work.",
+      "First, one line at a time. Add columns next to the data, each one answering a single question: do I keep this line? what is its price? how much does it bring? Then only, add up by group.",
+      "A rate is never added or averaged from the lines. Take the totals of the group, then divide: margin of a channel = its total margin ÷ its total revenue.",
+      "A comparison has two lists, and they are never the same. A new channel has no past: its change in percent does not exist. A channel that stopped is not in today's list: take each total from its own list.",
+      "Finish with the checks, under the table: what is not in it, how many lines were repeated, how many codes had no price. The report is short; the checks say what it leaves out.",
+    ],
+    formula: { name: "A report, in order", text: "1. one line: =quantity*XLOOKUP(code, codes, prices, 0)     2. by group: =SUMIF(groups, this group, amounts)     3. rates: =(revenue-cost)/revenue*100     4. what is missing: =total-SUM(groups)", note: "Rates come from the totals of the group, never from the average of the lines." },
+    example: {
+      context: "Email made two sales. One brought €100 with a margin of 10%, the other €900 with a margin of 50%. What is the margin of Email?",
+      steps: ["Margin in euros: 10% of 100 is €10, and 50% of 900 is €450", "Total margin: 10 + 450 = €460. Total revenue: 100 + 900 = €1,000", "460 ÷ 1,000 × 100 = 46%"],
+      answer: "46%. The average of the two rates, 30%, forgets that the second sale is nine times bigger.",
+    },
+    mistakes: [
+      { title: "Everything in one formula", text: "It may work, but nobody can check it. One column per question, and each figure can be followed back to its line." },
+      { title: "A report without its gaps", text: "If one channel is not in the table, the totals are right and the picture is wrong. Show the line “not in the table”." },
+      { title: "A change of 0% for a new channel", text: "0% would mean “the same as last month”. If the cell must hold a number, say beside it that the channel is new." },
+    ],
+    checks: [
+      q("first-step", `${REPORT}.recall`, "You have an export with codes and quantities. What do you compute first?", ["The revenue of each line", "The revenue of each channel", "The margin rate of the shop"], "Groups are made of lines. Once each line has its revenue, SUMIF does the rest."),
+      q("rate", `${REPORT}.recall`, "How is the margin rate of a channel computed?", ["From the totals of the channel", "As the average of its lines", "As the sum of its lines"], "Total margin divided by total revenue. An average of rates gives a small sale the same weight as a big one."),
+      q("order-of-work", `${REPORT}.recall`, "Where do the checks go?", ["In the sheet, next to the report", "In a message, if someone asks", "In a copy that you keep at home"], "The person who reads the total must see, at the same time, what it leaves out."),
+      q("stopped", `${REPORT}.interpret`, "Your table starts from this month's channels. What can it not show?", ["A channel that stopped selling", "A channel that is new this month", "A channel that sells much less"], "It has no line in today's list, so no formula looks for it. Compare the total with last month's own total."),
+      q("gap", `${REPORT}.interpret`, "The channels of the report add up to €9,200, the export to €10,000. What do you send?", ["The report, with a line for the €800", "The report, with €800 added to Search", "The report as it is, €800 is small"], "The gap has a reason: a channel that is not in the table, perhaps. Say it is there until you know it."),
+      q("new-channel", `${REPORT}.interpret`, "A channel made €0 last month and €3,000 this month. What is its change in percent?", ["There is none: it is new", "+3,000%, and that is great", "+100%, as it doubled from 0"], "A percentage compares with a starting amount. From 0, there is nothing to compare with: give the euros."),
+    ],
+    exercises: [
+      ex("months", 1, "This month and last month", "sheet.months", [...block("CDE", 2, 5), "B7", "C7", "D7", "E7"], `${REPORT}.apply`),
+      ex("margin-report", 2, "Revenue and margin by channel", "sheet.margin-report", [...block("DE", 2, 9), ...block("LM", 2, 4)], `${REPORT}.apply`),
+      ex("report-checks", 3, "The raw export, and its traps", "sheet.report-checks", [...block("EF", 2, 9), ...block("L", 2, 4), ...block("L", 6, 9)], `${REPORT}.apply`),
+    ],
+    professional: "A good report answers two questions: what happened, and what is not in here. The second one is why the first one is believed.",
   },
 ];
