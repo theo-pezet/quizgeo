@@ -2187,7 +2187,8 @@ function globalOutcomeHtml() {
   const title = globalOutcome.title ?? "";
   const state = /incomplete/i.test(title) ? "incomplete" : /import complete/i.test(title) ? "complete" : /abandon|recovery notice/i.test(title) ? "neutral" : "failed";
   const stateLabel = state === "complete" ? "Complete" : state === "incomplete" ? "Incomplete" : state === "failed" ? "Failed" : "Notice";
-  return `<div class="notice" id="globalOutcome" data-outcome-state="${state}" role="${globalOutcome.kind === "success" ? "status" : "alert"}"><p><strong>${esc(title)}</strong> <span class="tag">${stateLabel}</span></p>${lines}</div>`;
+  const lead = globalOutcome.lead ? `<p id="globalOutcomeSummary">${esc(globalOutcome.lead)}</p>` : "";
+  return `<div class="notice" id="globalOutcome" data-outcome-state="${state}" role="${globalOutcome.kind === "success" ? "status" : "alert"}"><p><strong>${esc(title)}</strong> <span class="tag">${stateLabel}</span></p>${lead}${lead ? referenceBox("Exact counts", lines) : lines}</div>`;
 }
 function journalConflictHtml() {
   if (!journalConflict) return "";
@@ -2198,6 +2199,18 @@ function journalConflictHtml() {
   <p class="tiny">The interrupted import is linked to ${oldLabel}; the file you selected (${esc(journalConflict.fileName)}) has fingerprint ${esc(journalConflict.hash.slice(0, 12))}… . Nothing was imported and the existing recovery notice was not replaced.</p>
   <p class="tiny">These fingerprints only check that the same file is selected; they do not prove authenticity. Select the same backup file to resume, or explicitly abandon the previous recovery notice. Abandoning only clears the notice; data already imported are kept.</p>
   ${tabWritable ? `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}${btn("Cancel", "global-import-cancel")}</div>` : '<p class="tiny">This tab is read-only (another tab is active): the recovery notice cannot be abandoned here. Reload this tab after the active tab closes.</p><div class="actions">' + btn("Cancel", "global-import-cancel") + "</div>"}</div>`;
+}
+// The short answer first; the exact counts stay below, in a scrolling box.
+const countText = (n, one) => `${n.toLocaleString("en-GB")} ${one}${n === 1 ? "" : "s"}`;
+const perLab = (counts) => Object.entries(counts).filter(([, n]) => n).map(([name, n]) => `${name} ${n.toLocaleString("en-GB")}`).join(", ");
+function globalPreviewSummary(preview) {
+  const { finance, python, atlas } = preview;
+  const counts = { Finance: finance.added, Python: python.revisions + python.attempts + python.help, ATLAS: atlas?.added ?? 0 };
+  const added = preview.totals.added
+    ? `This file adds ${countText(preview.totals.added, "item")} to this device${perLab(counts) ? ` (${perLab(counts)})` : ""}.`
+    : "Everything in this file is already on this device.";
+  const different = preview.conflicts.length ? ` ${countText(preview.conflicts.length, "item")} differ${preview.conflicts.length === 1 ? "s" : ""} from yours: your current version stays.` : "";
+  return `<p id="globalPreviewSummary"><strong>${added}</strong> ${preview.totals.added ? "An item is a saved version, a result or a hint opened. " : ""}Nothing you have here is erased or replaced.${different}</p>`;
 }
 function globalPreviewHtml() {
   if (journalConflict) return journalConflictHtml();
@@ -2222,17 +2235,18 @@ function globalPreviewHtml() {
     parsed.version === VERSION_V2
       ? "Sections present: Finance &amp; Analytics, Python workspace, ATLAS, Preferences."
       : "Sections present: Finance &amp; Analytics, Python workspace, Preferences (version 1 compatibility; no ATLAS section).";
-  const duplicatesTotal = f.duplicates + py.duplicates + pr.duplicates + (at ? at.duplicates : 0);
+  const duplicatesTotal = f.duplicates + py.duplicates + pr.duplicates.length + (at ? at.duplicates : 0);
   return `<div id="globalPreviewBox" role="status" data-preview-state="confirm">
   <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(String(parsed.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
-  <p class="tiny">${sectionScope}</p>
-  <p class="tiny"><strong>To add:</strong> ${preview.totals.added} item${preview.totals.added === 1 ? "" : "s"} · <strong>Already here (skipped):</strong> ${duplicatesTotal} duplicate${duplicatesTotal === 1 ? "" : "s"} · <strong>Conflicts (your current version is kept):</strong> ${preview.conflicts.length}. <strong>Nothing has been written yet.</strong></p>
+  ${globalPreviewSummary(preview)}
   ${resuming ? '<p class="tiny"><strong>Resuming the interrupted import:</strong> this is the same backup file (SHA-256 fingerprint matches). Records already imported are skipped as duplicates.</p>' : ""}
+  ${referenceBox("Exact counts", `<p class="tiny">${sectionScope}</p>
+  <p class="tiny"><strong>To add:</strong> ${preview.totals.added} item${preview.totals.added === 1 ? "" : "s"} · <strong>Already here (skipped):</strong> ${duplicatesTotal} duplicate${duplicatesTotal === 1 ? "" : "s"} · <strong>Conflicts (your current version is kept):</strong> ${preview.conflicts.length}. <strong>Nothing has been written yet.</strong></p>
   <p><strong>Finance &amp; Analytics:</strong> ${f.added} new record${f.added === 1 ? "" : "s"}${f.extended ? ` (${f.extended} game${f.extended === 1 ? "" : "s"} continued further)` : ""}; ${f.duplicates} already present; ${f.conflicts} conflict${f.conflicts === 1 ? "" : "s"} (current kept).${sessionNote}${unreadableNote}</p>
   <p><strong>Python workspace:</strong> ${py.revisions} code/file revision${py.revisions === 1 ? "" : "s"}, ${py.attempts} attempt${py.attempts === 1 ? "" : "s"} and ${py.help} help record${py.help === 1 ? "" : "s"} to add; ${py.duplicates} already present; ${py.conflicts} conflict${py.conflicts === 1 ? "" : "s"} (current kept). Historical evaluation references and multi-file project histories are kept.${py.dropped ? ` ${py.dropped} old record${py.dropped === 1 ? "" : "s"} would be dropped by native caps.` : ""}</p>
   ${atlasLine}
   <p><strong>Preferences:</strong> ${pr.added.length ? "will add " + esc(pr.added.join(", ")) : "nothing to add"}; ${pr.duplicates.length} already present; ${pr.conflicts} conflict${pr.conflicts === 1 ? "" : "s"} (current kept).</p>
-  ${preview.conflicts.length ? `<p class="tiny"><strong>Conflicts (your current versions are kept):</strong> ${esc(conflictText)}${preview.conflicts.length > 8 ? "; …" : ""}</p>` : ""}
+  ${preview.conflicts.length ? `<p class="tiny"><strong>Conflicts (your current versions are kept):</strong> ${esc(conflictText)}${preview.conflicts.length > 8 ? "; …" : ""}</p>` : ""}`)}
   <div class="actions">${
     !tabWritable
       ? '<span class="tiny">This tab is read-only (another tab is active). Reload it before importing.</span>'
@@ -2564,7 +2578,10 @@ async function confirmGlobalImport() {
   if (result.journal) lines.push("Recovery notice kept: select the same backup file again to finish; already imported records are skipped and existing data is never overwritten.");
   if (result.journalError) lines.push("Recovery journal warning: " + result.journalError);
   if (result.ok) {
-    globalOutcome = { kind: "success", title: "Global import complete.", lines };
+    const counts = { Finance: r.finance?.added ?? 0, Python: (r.python?.revisions ?? 0) + (r.python?.attempts ?? 0) + (r.python?.help ?? 0), ATLAS: r.atlas?.added ?? 0 };
+    const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+    const lead = `${total ? `${countText(total, "item")} from the file ${total === 1 ? "is" : "are"} now on this device (${perLab(counts)}).` : "Your work was already on this device."} Nothing you had here was erased or replaced.`;
+    globalOutcome = { kind: "success", title: "Global import complete.", lead, lines };
   } else {
     globalOutcome = { kind: "error", title: result.partial ? "Global import incomplete — review the section results." : "Global import failed — no success was saved.", lines };
   }

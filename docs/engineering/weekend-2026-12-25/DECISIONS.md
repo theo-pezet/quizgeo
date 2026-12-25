@@ -491,3 +491,12 @@
 **Vérifié.** Test navigateur du chemin complet. Trois nouveaux parcours au hasard, 2 750 actions sur une centaine d'écrans chacun : aucune erreur, aucun texte cassé, aucun débordement.
 **Outil gardé.** `academy/tests/browser/random_walk.py`, à lancer à la main avec une graine ; hors CI, pour ne pas la rendre instable.
 **Limite.** Chromium seulement. Les téléchargements et la restauration sont exclus de ces parcours.
+
+## D-075 — Changer d'appareil : réunir deux longs historiques, et le comprendre
+
+**Constat 1.** Deux appareils ayant chacun un long historique ATLAS ne pouvaient pas être réunis : l'import entier était refusé au-delà de 4 Mo (limite connue de D-052, reproduite : 4,1 Mo). Rien n'était perdu, mais rien n'était restauré.
+**Décision.** L'allègement de D-070 s'applique aussi au résultat d'un import. Les premières preuves de l'appareil courant et les dernières de l'autre restent. Le nombre d'enregistrements écartés est affiché.
+**Constat 2.** L'écran d'import n'affichait que des décomptes techniques (« JSDOM-PASS-001 eligibility »), au moment où l'on a le plus besoin d'être rassuré.
+**Décision.** Une phrase simple avant et après : ce que le fichier ajoute, par laboratoire, et que rien n'est effacé ni remplacé. Les décomptes exacts, exigés par des tests publiés, restent dessous dans un encadré.
+**Au passage.** « 00 duplicates » corrigé.
+**Limite.** Avant l'import, l'écran n'annonce pas encore combien d'anciens enregistrements seront écartés ; il le dit après.
