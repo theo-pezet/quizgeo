@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`c27856c`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`a0e42ce`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -45,6 +45,7 @@
 | 100 | `dedd33b` | Finance : 8 000 exercices tiennent là où 3 700 saturaient |
 | 101 | `7ee90ea` | Finance : 25 exercices revus, anciennes versions gardées |
 | 102 | `c27856c` | Bonnes réponses écrites autrement acceptées (Python v2, JavaScript moderne dans ATLAS) |
+| 103 | `a0e42ce` | ATLAS : chaque ligne HTML ou CSS ignorée dit quoi écrire à la place |
 
 ## C. Développements
 
@@ -56,6 +57,7 @@
 | Module 6 : qualité, sécurité, vitesse | Tester, refuser de mauvaises données, éviter un travail lent | Outils simulés |
 | Module 7 : serveur | Attente, échecs, commande unique, réponses en retard | Ni `fetch` ni `await` écrits par l'apprenant |
 | Module 8 : mesurer | Événements, consentement, entonnoir, test A/B | Règle simple, pas de test statistique |
+| Cas de la livraison | Finance, Python et ATLAS Module 9 sur la même question | Conseil final non noté automatiquement |
 | Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
 | Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
 | Questions rapides et choix (D-047 à D-049) | On ne peut plus deviner à la longueur ou à la place | Environ 320 formulations sans relecture humaine ; 4 étapes de mission inchangées |
@@ -66,7 +68,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 63 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 64 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.

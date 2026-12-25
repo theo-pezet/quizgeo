@@ -8,6 +8,7 @@ import { ACQUISITION_LESSONS } from "./acquisition.mjs";
 import { CUSTOMER_LESSONS } from "./customer.mjs";
 import { BUDGET_LESSONS } from "./budget.mjs";
 import { MISSIONS, STEPS as MISSION_STEPS } from "./mission-qbr.mjs";
+import { MISSIONS as DELIVERY_MISSIONS, STEPS as DELIVERY_STEPS } from "./mission-delivery.mjs";
 import { STATS_LESSONS } from "./stats.mjs";
 import { EXPERIMENT_LESSONS } from "./experiments.mjs";
 import { MISSIONS as EXP_MISSIONS, STEPS as EXP_STEPS } from "./mission-exp.mjs";
@@ -23,7 +24,7 @@ export { CHAPTERS };
 // Lessons name version 1 of an exercise; the latest version is the one served.
 const latest = (id) => (REVISED[id] ? REVISED[id].from + 1 : OPTIONS_V2[id] ? 2 : null);
 const served = (e) => (latest(e.generator.id) ? { ...e, generator: { ...e.generator, version: latest(e.generator.id) } } : e);
-export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...ANALYTICS_LESSONS, ...EXECUTIVE_LESSONS, ...QUARTER_MISSIONS].map((l) =>
+export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...DELIVERY_MISSIONS, ...ANALYTICS_LESSONS, ...EXECUTIVE_LESSONS, ...QUARTER_MISSIONS].map((l) =>
   l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])], ...(l.exercises ? { exercises: l.exercises.map(served) } : {}) },
 );
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
@@ -86,7 +87,7 @@ for (const l of LESSONS) {
 
 // Mission steps: one fixed professional case each (not in EXERCISES, whose
 // generators must vary with the seed).
-export const GENERATORS = { ...EXERCISES, ...CHECKS, ...MISSION_STEPS, ...EXP_STEPS, ...QUARTER_STEPS };
+export const GENERATORS = { ...EXERCISES, ...CHECKS, ...MISSION_STEPS, ...EXP_STEPS, ...DELIVERY_STEPS, ...QUARTER_STEPS };
 
 export function exerciseFor(ref) {
   const make = GENERATORS[`${ref.id}@${ref.version}`];

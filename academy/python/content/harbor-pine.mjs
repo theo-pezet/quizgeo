@@ -3,6 +3,8 @@
 // part of the numbered curriculum projects, so it has its own registry.
 // Data: tools/make-harbor-dataset.py. HARBOR_FIGURES is checked against an
 // independent JavaScript calculation in harbor-pine.test.mjs.
+import { HARBOR_DELIVERY_TEMPLATE } from "./harbor-delivery.mjs";
+
 export const HARBOR_FIGURES = Object.freeze({
   accepted: 140, refused: 9, reasons: { "wrong quantity": 4, "unknown product": 2, "repeated line": 3 },
   orders: 120, sales: 7688, tableSales: 4680, tableUnits: 39, tableAlone: -5.4, result: 933.94, losing: 30, lost: -162,
@@ -259,4 +261,4 @@ export const HARBOR_ORDERS_TEMPLATE = {
   ],
 };
 
-export const PRACTICE_TEMPLATES = Object.freeze({ [HARBOR_ORDERS_TEMPLATE.id]: HARBOR_ORDERS_TEMPLATE });
+export const PRACTICE_TEMPLATES = Object.freeze({ [HARBOR_ORDERS_TEMPLATE.id]: HARBOR_ORDERS_TEMPLATE, [HARBOR_DELIVERY_TEMPLATE.id]: HARBOR_DELIVERY_TEMPLATE });

@@ -54,7 +54,7 @@ import {
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
 import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
-import { journeySteps } from "./journey.mjs";
+import { DELIVERY_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
@@ -1505,17 +1505,23 @@ function openSearchExample(query) {
 function career() {
   return learnPage();
 }
-function journeySection() {
-  const steps = journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI) });
+function pathRows(steps, startNote) {
   const known = steps.every((step) => step.state !== "loading");
   const next = known ? steps.find((step) => step.state !== "passed") : null;
   let stage = "";
-  const rows = steps.map((step) => {
+  return steps.map((step) => {
     const head = step.stage === stage ? "" : `<h3>${esc((stage = step.stage))}</h3>`;
     const other = step.company ? ` <span>Case: ${esc(step.company)}, another fictional shop.</span>` : "";
-    return `${head}<button class="listrow" type="button" data-action="${esc(step.action)}" data-journey="${esc(step.id)}" data-state="${step.state}"><span class="grow"><strong>${esc(step.title)}${step === next ? ' <span class="tag">Next</span>' : ""}</strong><small>${esc(step.why)}</small><small>${esc(step.make)}.${step.lab === "python" && step.state === "new" ? " Create it from “Harbor &amp; Pine”." : ""}${other}</small></span><span class="status">${esc(step.labName)} · ${esc(step.text)}</span><span aria-hidden="true">›</span></button>`;
+    return `${head}<button class="listrow" type="button" data-action="${esc(step.action)}" data-journey="${esc(step.key ?? step.id)}" data-state="${step.state}"><span class="grow"><strong>${esc(step.title)}${step === next ? ' <span class="tag">Next</span>' : ""}</strong><small>${esc(step.why)}</small><small>${esc(step.make)}.${step.lab === "python" && step.state === "new" ? ` ${startNote}` : ""}${other}</small></span><span class="status">${esc(step.labName)} · ${esc(step.text)}</span><span aria-hidden="true">›</span></button>`;
   }).join("");
+}
+function journeySection() {
+  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI) }), "Create it from “Harbor &amp; Pine — Do our orders make money?”.");
   return `<div class="section" id="journey"><div class="sectionhead"><h2>Run Harbor &amp; Pine</h2><span class="tag">Optional</span></div><p class="muted">Harbor &amp; Pine is a fictional shop that sells wooden furniture and lamps. Build it, sell, then decide with figures: one project from each step of a company's life. Do them in any order. If one is too hard, its lab teaches what you need first.</p><div class="rows">${rows}</div></div>`;
+}
+function deliveryCase() {
+  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: DELIVERY_CASE }), "Create it from “Harbor &amp; Pine — From which amount should delivery be free?”.");
+  return `<div class="section" id="deliveryCase"><div class="sectionhead"><h2>One question, three labs</h2><span class="tag">Case</span></div><p class="muted">Harbor &amp; Pine offers free delivery from €50. Is it the right limit? Follow one decision from the first calculation to the final advice: by hand, with Python, then with a page for the owner. The same orders are used from start to end. Each step also gives you the figures of the previous one, so you can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
 function missions() {
   return (
@@ -1525,6 +1531,7 @@ function missions() {
       "Practice in realistic business contexts, with support before independent assessment.",
     ) +
     journeySection() +
+    deliveryCase() +
     (lessonsUI.missionRows() ? `<div class="section"><h2>Finance &amp; Analytics missions</h2><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
     `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">Future missions: profitability audit, A/B test interpretation, SEO growth plan and website project. Planned.</div>`
   );

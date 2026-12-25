@@ -12,6 +12,7 @@
 import { FORMS_LIMITS, sanitizeFormValue } from "./forms-protocol.mjs";
 import { button, checkbox, choice, click, enter, field, line, page, pick, status, type } from "./forms-page.mjs";
 import { LIST_ITEMS, LIST_POLICY, LIST_SKILLS } from "./lists-curriculum.mjs";
+import { CASE_ITEMS, CASE_POLICY, CASE_SKILLS } from "./case-curriculum.mjs";
 import { MEASURE_ITEMS, MEASURE_POLICY, MEASURE_SKILLS } from "./measure-curriculum.mjs";
 import { SERVER_ITEMS, SERVER_POLICY, SERVER_SKILLS } from "./server-curriculum.mjs";
 import { QUALITY_ITEMS, QUALITY_POLICY, QUALITY_SKILLS } from "./quality-curriculum.mjs";
@@ -509,8 +510,8 @@ const checkout = {
 export const FORMS_ITEMS = Object.freeze([reading, validating, errors, state, submission, debugging, checkout].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1 })));
 export const FORMS_ITEM_IDS = Object.freeze(FORMS_ITEMS.map((item) => item.id));
 
-// Modules 5 to 8 share the engine below, the workspace and the storage.
-export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS]);
+// Modules 5 to 9 share the engine below, the workspace and the storage.
+export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS, ...CASE_ITEMS]);
 export const FORMS_COURSE = Object.freeze({
   module: 4, title: "Forms and interactive apps", items: FORMS_ITEMS, skills: FORMS_SKILLS, policy: FORMS_POLICY,
   summary: "Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor & Pine shop.",
@@ -531,7 +532,11 @@ export const MEASURE_COURSE = Object.freeze({
   module: 8, title: "Measure and improve", items: MEASURE_ITEMS, skills: MEASURE_SKILLS, policy: MEASURE_POLICY,
   summary: "Record what visitors do, with their agreement, find where they leave and compare two versions. Ends with the report of an A/B test. The visitors are simulated.",
 });
-export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE]);
+export const CASE_COURSE = Object.freeze({
+  module: 9, title: "Case: the delivery question", items: CASE_ITEMS, skills: CASE_SKILLS, policy: CASE_POLICY,
+  summary: "One project, the last step of a case that also uses Finance and Python: a page that helps the shop's owner choose. You can do it without the other steps.",
+});
+export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE, CASE_COURSE]);
 export const courseOf = (item) => FORMS_COURSES.find((course) => course.items.includes(item));
 
 export const getFormsItem = (id, version = null) => FORMS_ALL_ITEMS.find((item) => item.id === id && (version === null || item.version === version)) ?? null;
