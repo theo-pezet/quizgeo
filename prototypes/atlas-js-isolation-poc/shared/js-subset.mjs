@@ -35,7 +35,18 @@
 // delete/debugger, unknown globals, internal "__atlas*" identifiers, forbidden
 // property names (constructor/__proto__/prototype/caller/callee/arguments).
 
+//
+// atlas-js-sync-subset@2 (option `syntax: 2`, used by the forms contracts of
+// Modules 4 to 8 only) adds five ways of writing, and nothing else:
+//   (a, b) => expression or block; `text ${expression}` without a tag;
+//   { name, city }; [...list]; call(...list)
+// They give no new power: each one has an exact @1 equivalent (function
+// expression, +, name: name, a loop). Globals, forbidden names and properties,
+// limits and the runtime profile are those of @1. Without the option the
+// validator is @1, unchanged, for Modules 2 and 3.
+
 export const JS_SYNC_SUBSET_CONTRACT = "atlas-js-sync-subset@1";
+export const JS_SYNC_SUBSET_V2_CONTRACT = "atlas-js-sync-subset@2";
 export const JS_SYNC_SUBSET_MAX_DEPTH = 64;
 export const JS_SYNC_SUBSET_MAX_TOKENS = 3000;
 export const JS_SYNC_SUBSET_MAX_NODES = 2000;
@@ -139,7 +150,7 @@ function isLineTerminator(ch) {
   return ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029";
 }
 
-function tokenize(source) {
+function tokenize(source, modern = false) {
   const tokens = [];
   let i = 0;
   let line = 1;
@@ -183,7 +194,50 @@ function tokenize(source) {
     if (tokens.length >= JS_SYNC_SUBSET_MAX_TOKENS) {
       throw new SubsetError("code-too-large", `Source exceeds the ${JS_SYNC_SUBSET_MAX_TOKENS}-token validator limit.`, l, c);
     }
-    tokens.push({ type, value, line: l, column: c });
+    // endLine: only a template can end on another line than its first one.
+    tokens.push({ type, value, line: l, column: c, endLine: line });
+  }
+  // Reads the text of a template, after its ` or after the } of a ${…}, up to
+  // the next ${ or to the closing `. `braces` counts the { still open inside
+  // each ${…}, so the right } goes back to the text.
+  const braces = [];
+  function readTemplateText(first, l, c) {
+    let out = "";
+    while (i < len) {
+      const ch = source[i];
+      if (ch === "`") {
+        advance();
+        push("template", { text: out, first, last: true }, l, c);
+        return;
+      }
+      if (ch === "$" && source[i + 1] === "{") {
+        advance(2);
+        braces.push(0);
+        push("template", { text: out, first, last: false }, l, c);
+        return;
+      }
+      if (ch === "\\") {
+        const esc = source[i + 1] || "";
+        const simple = { n: "\n", t: "\t", "\\": "\\", "'": "'", '"': '"', "`": "`", $: "$", "{": "{" };
+        if (!Object.prototype.hasOwnProperty.call(simple, esc)) {
+          throw new SubsetError("out-of-scope", "This escape is outside the supported synchronous subset in a template literal.", line, column);
+        }
+        out += simple[esc];
+        advance(2);
+        continue;
+      }
+      out += ch === "\r" ? "\n" : ch;
+      advance(ch === "\r" && source[i + 1] === "\n" ? 2 : 1);
+    }
+    throw new SubsetError("syntax-error", "Unterminated template literal.", l, c);
+  }
+  // A / that cannot be a division starts a regular expression. Saying so here
+  // gives the right reason instead of an error about its first odd character.
+  function startsRegularExpression() {
+    const last = tokens[tokens.length - 1];
+    if (!last) return true;
+    if (last.type === "punct") return ![")", "]", "}", "++", "--"].includes(last.value);
+    return last.type === "word" && ["return", "typeof", "throw", "else", "do", "of", "in"].includes(last.value);
   }
   function readString(quote) {
     const l = startLine();
@@ -316,6 +370,17 @@ function tokenize(source) {
       push("string", value, l, c);
       continue;
     }
+    if (ch === "`" && modern) {
+      advance();
+      readTemplateText(true, l, c);
+      continue;
+    }
+    if (ch === "}" && braces.length > 0 && braces[braces.length - 1] === 0) {
+      braces.pop();
+      advance();
+      readTemplateText(false, l, c);
+      continue;
+    }
     if (ch === "`") {
       throw new SubsetError("out-of-scope", "Template literals are outside the supported synchronous subset.", l, c);
     }
@@ -328,6 +393,15 @@ function tokenize(source) {
       advance();
       while (i < len && isIdentPart(source[i])) advance();
       push("word", source.slice(start, i), l, c);
+      continue;
+    }
+    if (ch === "/" && startsRegularExpression()) {
+      throw new SubsetError("out-of-scope", "Regular expression/template/optional syntax is outside the supported synchronous subset.", l, c);
+    }
+    if (modern && (source.startsWith("=>", i) || source.startsWith("...", i))) {
+      const text = ch === "=" ? "=>" : "...";
+      advance(text.length);
+      push("punct", text, l, c);
       continue;
     }
     // Explicit out-of-scope operators / tokens (longest first).
@@ -373,6 +447,8 @@ function tokenize(source) {
       continue;
     }
     if ("{}()[];,:?.+-*/%!=<>".includes(ch)) {
+      if (braces.length > 0 && ch === "{") braces[braces.length - 1] += 1;
+      if (braces.length > 0 && ch === "}") braces[braces.length - 1] -= 1;
       advance();
       push("punct", ch, l, c);
       continue;
@@ -392,7 +468,8 @@ function tokenize(source) {
 }
 
 class Parser {
-  constructor(tokens) {
+  constructor(tokens, modern = false) {
+    this.modern = modern;
     this.tokens = tokens;
     this.pos = 0;
     this.lastLine = 1;
@@ -419,7 +496,7 @@ class Parser {
   advance() {
     const tok = this.current();
     if (this.pos < this.tokens.length - 1) this.pos += 1;
-    this.lastLine = tok.line;
+    this.lastLine = tok.endLine ?? tok.line;
     return tok;
   }
   error(code, message, tok = this.current()) {
@@ -427,6 +504,7 @@ class Parser {
   }
   unexpected(tok = this.current()) {
     if (tok.type === "eof") return this.error("syntax-error", "Unexpected end of source.", tok);
+    if (tok.type === "template") return this.error("syntax-error", "Unexpected template literal.", tok);
     if (tok.type === "word") {
       if (OUT_OF_SCOPE_KEYWORDS.has(tok.value)) return this.error("out-of-scope", OUT_OF_SCOPE_KEYWORDS.get(tok.value), tok);
       return this.error("syntax-error", `Unexpected identifier "${tok.value}".`, tok);
@@ -640,13 +718,80 @@ class Parser {
     }
     return this.parseFunctionRest("FunctionExpression", id, true);
   }
+  // ...list, in an array or in a call.
+  parseElement() {
+    if (!this.modern || !this.isPunct("...")) return this.parseAssignmentExpression();
+    this.advance();
+    return this.node("SpreadElement", { argument: this.parseAssignmentExpression() });
+  }
+  parseTemplateLiteral() {
+    const start = this.advance();
+    if (start.value.last) return this.node("Literal", { kind: "string", value: start.value.text });
+    const expressions = [];
+    for (;;) {
+      expressions.push(this.parseExpression());
+      const next = this.current();
+      if (next.type !== "template" || next.value.first) throw this.error("syntax-error", "Expected } to close the ${ of a template literal.", next);
+      this.advance();
+      if (next.value.last) return this.node("TemplateLiteral", { expressions });
+    }
+  }
+  // (…) => or name =>, on one line as in the language.
+  startsArrowFunction() {
+    if (!this.modern) return false;
+    const tok = this.current();
+    if (tok.type === "word") return this.isArrowAt(1);
+    if (tok.type !== "punct" || tok.value !== "(") return false;
+    let depth = 0;
+    for (let offset = 0; this.pos + offset < this.tokens.length; offset += 1) {
+      const { type, value } = this.current(offset);
+      if (type === "eof") return false;
+      if (type !== "punct") continue;
+      if (value === "(" || value === "[" || value === "{") depth += 1;
+      if (value === ")" || value === "]" || value === "}") depth -= 1;
+      if (depth === 0) return this.isArrowAt(offset + 1);
+    }
+    return false;
+  }
+  isArrowAt(offset) {
+    const tok = this.current(offset);
+    return tok.type === "punct" && tok.value === "=>";
+  }
+  parseArrowFunction() {
+    this.enter();
+    try {
+      const params = [];
+      if (this.current().type === "word") {
+        const tok = this.current();
+        const name = this.checkBindingName(tok);
+        this.advance();
+        params.push(this.node("Identifier", { name, line: tok.line, column: tok.column }));
+      } else {
+        params.push(...this.parseParameters());
+      }
+      const arrow = this.current();
+      if (arrow.line !== this.lastLine) throw this.error("syntax-error", "The arrow => must be on the same line as its parameters.", arrow);
+      this.advance();
+      if (this.isPunct("{")) return this.node("FunctionExpression", { id: null, params, body: this.parseFunctionBody(), isExpression: true });
+      // An expression body is a block that returns it.
+      const statement = this.node("ReturnStatement", { argument: this.parseAssignmentExpression() });
+      return this.node("FunctionExpression", { id: null, params, body: this.node("BlockStatement", { body: [statement] }), isExpression: true });
+    } finally {
+      this.leave();
+    }
+  }
   parseFunctionRest(type, id, isExpression) {
+    const params = this.parseParameters();
+    const body = this.parseFunctionBody();
+    return this.node(type, { id, params, body, isExpression });
+  }
+  parseParameters() {
     this.expect("(");
     const params = [];
     const paramNames = new Set();
     if (!this.isPunct(")")) {
       for (;;) {
-        if (this.isPunct(".")) throw this.error("out-of-scope", "Rest parameters, spread and destructuring are outside the supported synchronous subset.");
+        if (this.isPunct(".") || this.isPunct("...")) throw this.error("out-of-scope", "Rest parameters, spread and destructuring are outside the supported synchronous subset.");
         const pTok = this.current();
         if (pTok.type === "punct" && (pTok.value === "[" || pTok.value === "{")) {
           throw this.error("out-of-scope", "Destructuring parameters are outside the supported synchronous subset.");
@@ -666,19 +811,20 @@ class Parser {
       }
     }
     this.expect(")");
+    return params;
+  }
+  parseFunctionBody() {
     if (!this.isPunct("{")) throw this.error("syntax-error", "Function body must be a block.");
     const savedFunctionDepth = this.functionDepth;
     const savedLoopDepth = this.loopDepth;
     this.functionDepth += 1;
     this.loopDepth = 0;
-    let body;
     try {
-      body = this.parseBlockStatement();
+      return this.parseBlockStatement();
     } finally {
       this.functionDepth = savedFunctionDepth;
       this.loopDepth = savedLoopDepth;
     }
-    return this.node(type, { id, params, body, isExpression });
   }
   parseIfStatement() {
     this.expectWord("if");
@@ -734,6 +880,9 @@ class Parser {
       const kind = this.current().value;
       const kindTok = this.advance();
       const idTok = this.current();
+      if (idTok.type === "punct" && (idTok.value === "[" || idTok.value === "{")) {
+        throw this.error("out-of-scope", "Destructuring declarations are outside the supported synchronous subset.", idTok);
+      }
       const name = this.checkBindingName(idTok);
       this.advance();
       if (this.isWord("in")) {
@@ -878,6 +1027,7 @@ class Parser {
     }
   }
   parseAssignmentExpression() {
+    if (this.startsArrowFunction()) return this.parseArrowFunction();
     const left = this.parseConditionalExpression();
     if (this.current().type === "punct" && ["=", "+=", "-=", "*=", "/=", "%="].includes(this.current().value)) {
       const op = this.advance().value;
@@ -1036,8 +1186,7 @@ class Parser {
         const args = [];
         if (!this.isPunct(")")) {
           for (;;) {
-            if (this.isPunct("...")) throw this.error("out-of-scope", "Spread arguments are outside the supported synchronous subset.");
-            args.push(this.parseAssignmentExpression());
+            args.push(this.parseElement());
             if (this.isPunct(",")) {
               this.advance();
               if (this.isPunct(")")) break;
@@ -1049,6 +1198,9 @@ class Parser {
         this.expect(")");
         expr = this.node("CallExpression", { callee: expr, arguments: args });
         continue;
+      }
+      if (this.current().type === "template" && this.current().value.first) {
+        throw this.error("out-of-scope", "A name or a value just before a template literal (tagged template) is outside the supported synchronous subset.");
       }
       if (this.isPunct("?.")) throw this.error("out-of-scope", "Optional chaining is outside the supported synchronous subset.");
       break;
@@ -1067,6 +1219,7 @@ class Parser {
         this.advance();
         return this.node("Literal", { kind: "string", value: tok.value });
       }
+      if (tok.type === "template" && tok.value.first) return this.parseTemplateLiteral();
       if (tok.type === "word") {
         if (tok.value === "true" || tok.value === "false") {
           this.advance();
@@ -1105,8 +1258,7 @@ class Parser {
     while (!this.isPunct("]")) {
       if (this.is("eof")) throw this.error("syntax-error", "Unterminated array literal.");
       if (this.isPunct(",")) throw this.error("out-of-scope", "Array holes are outside the supported synchronous subset.");
-      if (this.isPunct("...")) throw this.error("out-of-scope", "Spread syntax is outside the supported synchronous subset.");
-      elements.push(this.parseAssignmentExpression());
+      elements.push(this.parseElement());
       if (this.isPunct(",")) {
         this.advance();
         continue;
@@ -1130,6 +1282,13 @@ class Parser {
       const keyName = String(keyTok.value);
       if (FORBIDDEN_PROPERTIES.has(keyName) || keyName === "__proto__") {
         throw this.error("out-of-scope", `Object property "${keyName}" is outside the supported synchronous subset.`, keyTok);
+      }
+      if (this.modern && keyTok.type === "word" && this.current(1).type === "punct" && [",", "}"].includes(this.current(1).value)) {
+        const value = this.parseIdentifierReference();
+        if (!value) throw this.unexpected(keyTok);
+        properties.push({ key: keyName, value });
+        if (this.isPunct(",")) this.advance();
+        continue;
       }
       this.advance();
       if (!this.isPunct(":")) {
@@ -1302,6 +1461,10 @@ function validateAst(program) {
         return;
       }
       case "Literal": return;
+      case "SpreadElement": visitExpression(node.argument, scope); return;
+      case "TemplateLiteral":
+        for (const expression of node.expressions) visitExpression(expression, scope);
+        return;
       case "ArrayExpression":
         for (const el of node.elements) visitExpression(el, scope);
         return;
@@ -1436,15 +1599,16 @@ export function validateSynchronousSource(source, options = {}) {
   if (source.length > maxChars) {
     return { ok: false, ...makeError("code-too-large", `JavaScript source exceeds the ${maxChars}-character evaluation limit.`) };
   }
+  const modern = options.syntax === 2;
   try {
-    const tokens = tokenize(source);
-    const parser = new Parser(tokens);
+    const tokens = tokenize(source, modern);
+    const parser = new Parser(tokens, modern);
     const program = parser.parseProgram();
     validateAst(program);
     return {
       ok: true,
       code: "in-scope",
-      message: `Source accepted by the synchronous subset validator (${JS_SYNC_SUBSET_CONTRACT}).`,
+      message: `Source accepted by the synchronous subset validator (${modern ? JS_SYNC_SUBSET_V2_CONTRACT : JS_SYNC_SUBSET_CONTRACT}).`,
       line: null,
       column: null,
       stats: { tokens: tokens.length, nodes: parser.nodes },

@@ -22,6 +22,13 @@ export const RUN_FAILURES = {
   output_limit: "Too much console output. Remove a console.log from a loop.",
   dom_limit: "Too many page operations or elements. Look for a loop that never stops, or a list that is not emptied before it is drawn again.",
 };
+export const SHORTER = [
+  ["function (a) { return a.price; }", "(a) => a.price"],
+  ["function () { show(); }", "() => { show(); }"],
+  ['"Total: €" + total + "."', "`Total: €${total}.`"],
+  ["{ name: name, price: price }", "{ name, price }"],
+  ["products.slice()", "[...products]"],
+];
 const REVISIONS = { autosave: "While typing", check: "Tests run", start: "Started again", restore: "Restored" };
 
 // Shared with js-lessons.mjs.
@@ -270,6 +277,8 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     return `<div class="section" id="${{ 4: "atlasFormsEntry", 5: "atlasListsEntry", 6: "atlasQualityEntry", 7: "atlasServerEntry", 8: "atlasMeasureEntry" }[course.module]}" data-atlas-module="atlas.module-${course.module}"><div class="sectionhead"><h2>Module ${course.module}: ${esc(course.title)}</h2><span class="tag">${evidence.passedItemIds.length} of ${course.items.length} passed</span></div><p class="muted">${esc(course.summary)}</p><div class="rows">${rows}</div></div>`;
   }
 
+  // General reference, the same everywhere: opening it is not help on the exercise.
+  const shorterHtml = () => `<details id="formsShorter"><summary>Shorter ways of writing</summary><p>You will meet these in other people's code. They work here, and none is needed: use them when they read better to you.</p><div class="tablewrap"><table class="table"><thead><tr><th scope="col">In the lessons</th><th scope="col">Shorter</th></tr></thead><tbody>${SHORTER.map((pair) => `<tr>${pair.map((code) => `<td><code>${esc(code)}</code></td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
   const snippet = (code) => `<pre class="forms-snippet" tabindex="0">${esc(code)}</pre>`;
   const lineButton = (line) => (line ? ` <button type="button" class="linkish" data-action="atlas-forms-line-${line}">Go to line ${line}</button>` : "");
 
@@ -347,7 +356,7 @@ ${statusHtml()}
 <details><summary>HTML of the page</summary><p class="tiny muted">${ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>
 ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny muted">It runs after your code. You cannot change it. Its names start with “shop”.</p>${snippet(exercise.harness(exercise.given))}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">
-<div class="panel"><label for="formsCode"><strong>Your JavaScript</strong></label><textarea id="formsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars - (exercise.harness ? 2000 : 0)}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div><p class="tiny muted">Use function, const, let, if, for and objects. Arrow functions, template literals and regular expressions are not supported here yet. Ctrl+Enter runs the page.</p></div>
+<div class="panel"><label for="formsCode"><strong>Your JavaScript</strong></label><textarea id="formsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars - (exercise.harness ? 2000 : 0)}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div><p class="tiny muted">Regular expressions, classes and new do not work here. Ctrl+Enter runs the page.</p>${shorterHtml()}</div>
 <div class="panel atlas-panel-result" id="formsResultsPanel"><h2>Tests</h2><div id="formsResults" role="status">${resultsHtml()}</div></div>
 <div class="panel"><h2>Help</h2><div id="formsHelp">${helpHtml()}</div></div>
 <details class="panel" id="formsHistoryPanel"><summary>History</summary><div id="formsHistory">${historyHtml()}</div><div class="actions">${btn("Start again from the original code", "atlas-forms-start")}</div></details>

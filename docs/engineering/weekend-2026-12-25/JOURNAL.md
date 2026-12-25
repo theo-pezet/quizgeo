@@ -116,3 +116,4 @@
 - Finance : arrondis et fautes de langue corrigés dans 25 exercices, nouvelle version de chacun (D-060).
 - PR 101 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7ee90ea`.
 - Python : 26 exercices essayés avec d'autres bonnes réponses. Quatre en refusaient une, corrigés en version 2 (D-061).
+- ATLAS, Modules 4 à 8 : fonctions fléchées et gabarits de texte acceptés, contrat de langage versionné (D-062).
