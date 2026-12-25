@@ -100,3 +100,4 @@
 - Mesure d'un usage long : la sauvegarde ATLAS était refusée vers 40 vérifications par exercice. Allègement automatique de l'ancien historique, preuves conservées (D-052). Finance : pages rapides avec 3 000 essais ; limite Finance notée.
 - PR 93 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `e7d3f08`.
 - Export puis import de gros volumes : Finance (vers 1 400 exercices) et Python (au-delà de 5 Mo) refusaient leur propre fichier. Corrigé, ancien format toujours lu (D-053).
+- PR 94 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `68c78cc`.
