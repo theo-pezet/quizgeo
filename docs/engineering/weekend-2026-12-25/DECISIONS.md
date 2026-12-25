@@ -586,3 +586,11 @@
 **Complément.** 49 autres exercices n'expliquaient que l'erreur d'une case sur deux ou trois : leurs autres cases sont couvertes aussi. Leur propre message garde la priorité.
 **Garde-fous.** Testé sur 60 cas par exercice : jamais de message pour la bonne réponse, chaque message peut apparaître, aucun exercice chiffré n'est muet. La règle « autre case » ignore les petits nombres entiers, égaux par hasard.
 **Limite.** Les erreurs retenues viennent de mon jugement, pas d'apprenants observés. Les phrases n'ont pas eu de relecture humaine.
+
+## D-087 — Python : le conseil parle de la vraie cause
+
+**Constat.** 100 lignes fautives, exécutées par le Python de l'Academy (3.14, avec pandas, NumPy et SQLite), ont montré des conseils vagues ou hors sujet : « too many values to unpack » parlait de `int('12.5')`, `else if` proposait d'ajouter deux-points, et pandas soufflait « Did you mean: 'at'? » sans rapport. Pire : quand une vérification échouait sur une erreur Python, il n'y avait aucun conseil.
+**Décision.** Une table de règles lit le message exact et la ligne de l'apprenant. Le même conseil s'affiche maintenant sous la vérification qui échoue, une seule fois si plusieurs échouent pour la même raison.
+**Preuve.** 160 vrais messages, produits par ce moteur, sont figés dans les tests avec le conseil attendu.
+**Ce qui ne change pas.** L'erreur complète reste visible. La correction, les exercices et la notation sont intacts. Le conseil lit du texte, il n'exécute rien.
+**Limite.** Si une version future de Python ou de pandas change ses phrases, on retombe sur le conseil général. Les phrases n'ont pas eu de relecture humaine.

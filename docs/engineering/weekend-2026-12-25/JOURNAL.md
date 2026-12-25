@@ -157,3 +157,4 @@
 - Contraste élevé de Windows : page active, onglet et bouton principal visibles ; le menu laisse la place au code quand le clavier est ouvert (D-085).
 - Finance : l'erreur classique est nommée dans tous les exercices chiffrés, sans changer la note (D-086).
 - PR 116 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `bb8a63f`.
+- Python : 160 vraies erreurs vérifiées, conseil juste pour chacune, y compris sous une vérification qui échoue (D-087).
