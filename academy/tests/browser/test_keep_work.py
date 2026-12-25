@@ -66,3 +66,12 @@ def test_an_agreement_already_given_is_shown(page):
     open_backup(page)
     page.wait_for_selector("#keepWork p")
     assert "agreed not to delete" in page.inner_text("#keepWork")
+
+
+def test_a_late_answer_leaves_the_chosen_file_alone(page):
+    page.evaluate("""() => Object.defineProperty(navigator, "storage", { configurable: true, value: { persisted: () => new Promise((r) => { window.answer = r; }), persist: async () => true } })""")
+    open_backup(page)
+    page.evaluate("window.input = document.querySelector('#globalImportFile')")
+    page.evaluate("window.answer(false)")
+    page.wait_for_selector("#keepWork button")
+    assert page.evaluate("window.input === document.querySelector('#globalImportFile')")

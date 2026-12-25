@@ -1614,6 +1614,7 @@ function render() {
   }
   if (page === "backup") {
     restoreGlobalImportFileInput();
+    showKeepWork();
     if (!keepWork) void refreshKeepWork(keepState());
   }
   scheduleSaveIndicatorUpdate();
@@ -2244,7 +2245,7 @@ function backupPage() {
     `<div class="section panel card" id="exportPanel"><h2>Save a copy of your work</h2>
   <p>Your work is in this browser only. If you clear its data or lose this device, it is gone. Save a file from time to time and keep it somewhere else.</p>
   <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : primaryButtons}</div>
-  <div class="section" id="keepWork" role="status" tabindex="-1">${KEEP_TEXT[keepWork] ? `<p>${KEEP_TEXT[keepWork]}</p>${keepWork === "ask" ? `<div class="actions">${btn("Ask it to keep my work", "keep-work")}</div>` : ""}` : ""}</div>
+  <div class="section" id="keepWork" role="status" tabindex="-1"></div>
   <h3>What the file holds</h3>
   ${referenceBox("What the file holds", `<p class="muted tiny"><strong>Export all my Skilltrail data</strong> with a global backup. ${atlasAvailable ? "Global version 2 includes Finance &amp; Analytics, the Python workspace, ATLAS (including saved JavaScript Module 2 work, preserved even when the JavaScript editor is disabled) and supported preferences; a separate version 1 compatibility export remains available for QA6 and does not contain ATLAS." : "In this normal mode ATLAS is disabled and its section is unavailable, so a complete global version 2 backup cannot be produced here. The export button creates an explicit global version 1 compatibility backup for Finance &amp; Analytics, the Python workspace and supported preferences; ATLAS is not included."}</p>${sectionSummary}<p class="tiny muted">A local backup is a practice record, not a certificate and not tamper-proof. Keep it private. Version 1 compatibility exports stay readable and importable; version 2 adds the ATLAS section additively.</p>`)}
   <h3>Save one part only</h3>
@@ -3156,12 +3157,17 @@ const registry = createLabRegistry([
 loadVersion().then((loaded) => showVersion(document.getElementById("versionBadge"), loaded));
 
 // ---------- Lot 4 — import file preservation, global save indicator ----------
+// Fills its own box only: drawing the page again could drop a backup file the
+// learner has just chosen.
+function showKeepWork() {
+  const box = $("keepWork");
+  if (!box || !KEEP_TEXT[keepWork]) return;
+  box.innerHTML = `<p>${KEEP_TEXT[keepWork]}</p>${keepWork === "ask" ? `<div class="actions">${btn("Ask it to keep my work", "keep-work")}</div>` : ""}`;
+}
 async function refreshKeepWork(answer, focus = false) {
-  const next = await answer;
-  if (!next || next === keepWork) return;
-  keepWork = next;
+  keepWork = (await answer) || keepWork;
   if (page !== "backup") return;
-  render();
+  showKeepWork();
   if (focus) $("keepWork")?.focus();
 }
 function restoreGlobalImportFileInput() {
