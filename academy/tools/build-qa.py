@@ -44,7 +44,7 @@ FONT_LICENSES = {"fonts/JetBrainsMono-OFL.txt", "fonts/Nunito-OFL.txt", "fonts/N
 # belong to the pinned product itself). The JavaScript Runner is a separate
 # bundle on its own origin; none of its assets may enter the Academy or Python
 # Runner bundles.
-PRODUCT = "c3ad398ea4239b181c359320b4008c63602da2fb"
+PRODUCT = "1828d926938ebc36e5b41eb02fd0389eed3b924a"
 requested = os.environ.get("QA_PRODUCT_COMMIT")
 if requested and requested != PRODUCT:
     raise SystemExit("QA_PRODUCT_COMMIT override refused: QA12 product is pinned to " + PRODUCT)
