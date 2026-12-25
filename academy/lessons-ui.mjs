@@ -197,6 +197,15 @@ export function createLessonsUI(ctx) {
       `<div class="workspace">${body}<aside><div class="panel"><h3>Mission</h3><p class="muted tiny">${esc(missionStatus(m))}</p><p class="muted tiny">${esc(m.professional)}</p>${calculator()}</div></aside></div>`
     );
   }
+  // What the corrections of the steps have shown, to write with the figures in sight.
+  function stepFigures(m) {
+    const value = (f) => (f.type === "choice" ? f.options[f.expected] : f.expected.toLocaleString("en-GB", { maximumFractionDigits: f.decimals }) + (f.unit && !f.label.includes(unitText(f.unit)) ? " " + unitText(f.unit) : ""));
+    const steps = m.exercises.map((e) => {
+      const fields = attemptsOf(m.id).filter((a) => a.itemId === e.id).at(-1)?.snapshot?.fields ?? [];
+      return `<h3>${e.level} · ${esc(e.title)}</h3>${fields.length ? `<dl class="step-figures">${fields.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(String(value(f)))}</dd></div>`).join("")}</dl>` : `<p class="tiny muted">Not done yet. ${btn("Open this step", `l-item-${m.id}|${e.id}`)}</p>`}`;
+    });
+    return `<details id="missionFigures"><summary>Figures of your steps</summary><p class="tiny muted">The values of the corrections, whatever you had answered.</p>${steps.join("")}</details>`;
+  }
   function recommend(m) {
     const rec = m.recommendation;
     const savedText = recommendation(st(), noteKey(m)) ?? "";
@@ -210,6 +219,7 @@ export function createLessonsUI(ctx) {
  <p class="tiny muted" id="missionDraftNotice" role="note">Unsaved edits stay in this tab only. If the page reloads, you can bring them back here; closing the tab discards them.</p>
  ${offerHtml(m.id, savedText)}
  <ul>${rec.prompt.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+ ${stepFigures(m)}
  <form id="missionNote" data-mission="${esc(m.id)}"><label for="missionText"><strong>Recommendation</strong> <span class="muted tiny" id="wordCount">${words} words · aim for about ${rec.limit}</span></label>
  <textarea id="missionText" data-unsent="${esc(m.id)}" name="text" rows="10" maxlength="4000">${esc(text)}</textarea>
  <button class="btn primary">Save my recommendation</button> <span class="tiny muted" role="status" id="missionSaved"></span></form>

@@ -908,3 +908,7 @@ Une réponse fausse sans erreur typique connue n'avait que la correction. Dernie
 ## D-132 — Finance : la suite est proposée sur la correction, et le quick check compte pour un
 
 Après le dernier niveau réussi, l'écran n'offrait que « New case ». Il propose maintenant la même suite que « Today » : le quick check, puis la leçon suivante. En l'écrivant, un défaut à moi, jamais publié, est apparu : « Today » proposait « Quick check 2 » avec une action qui n'existe pas (le quick check est un seul élément, qui tire dans une banque), et 24 questions sur 309 portent le même identifiant qu'un exercice de leur leçon. Un test vérifie désormais que chaque suite possible ouvre un élément réel. La liste d'un chapitre comptait aussi chaque question : une leçon entièrement faite restait à « 4/7 practised » (défaut présent en QA9), elle affiche « 4/4 ».
+
+## D-133 — Missions : les chiffres des étapes sous la main pour écrire
+
+La recommandation demande « les deux ou trois chiffres derrière chaque décision », mais ils étaient dans quatre autres onglets. L'onglet « Recommendation » replie maintenant les valeurs des corrections déjà vues, étape par étape, avec un lien vers celles qui restent à faire. Aucune valeur n'y apparaît avant la correction de son étape ; le modèle de réponse reste à part.
