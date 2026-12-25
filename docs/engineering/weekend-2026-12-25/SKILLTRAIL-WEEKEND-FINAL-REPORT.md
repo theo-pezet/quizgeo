@@ -40,6 +40,10 @@
 | 95 | `b3870f9` | Première sauvegarde suggérée, conservation demandée au navigateur |
 | 96 | `e4b52a9` | Démarrage : plus de page vide pendant le chargement ou après un échec |
 | 97 | `76c61eb` | Coupures réseau : ATLAS et Python retrouvent leur exécuteur |
+| 98 | `ecc6aff` | CI : installation du navigateur et de Python plus robuste |
+| 99 | `2c3af12` | Deux onglets : bouton « Use this tab », jamais deux écritures à la fois |
+| 100 | `dedd33b` | Finance : 8 000 exercices tiennent là où 3 700 saturaient |
+| 101 | `7ee90ea` | Finance : 25 exercices revus, anciennes versions gardées |
 
 ## C. Développements
 
