@@ -8,6 +8,7 @@ import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./
 import {
   FORMS_COURSES, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, newFormsSeed, observeFormsResult, withHarness,
 } from "./forms-curriculum.mjs";
+import { PROJECT_PLANS } from "./project-plans.mjs";
 import { formsEvidence, formsVerdict, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
@@ -322,8 +323,20 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const forms = getStore()?.confirmedView().forms;
     const mine = (forms?.attempts ?? []).filter((a) => a.activityId === item().id).slice(-20);
     const stuck = grade.passed ? "" : codeStuckText(missesInARow(mine, (a) => formsVerdict(forms, a).passed), item().hints.length - help(item().id).filter((e) => e.kind === "hint").length);
+    const todo = grade.passed ? null : planSteps().find((step) => !step.done);
     const state = { saving: "Saving this result…", saved: "Result saved on this device.", failed: "This result could not be saved and does not count in your passport." }[saved];
-    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p><ul class="forms-checks">${rows}</ul>${stuck ? `<p class="notice" id="formsStuck">${esc(stuck)}</p>` : ""}${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : ""}`;
+    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p><ul class="forms-checks">${rows}</ul>${todo ? `<p id="formsNextStep"><strong>Next step:</strong> ${esc(todo.text)}</p>` : ""}${stuck ? `<p class="notice" id="formsStuck">${esc(stuck)}</p>` : ""}${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : ""}`;
+  }
+
+  // A step without its own check is done when the next one is.
+  function planSteps() {
+    const plan = PROJECT_PLANS[item().id] ?? [];
+    const works = new Set(view.result?.grade.checks.filter((c) => c.passed).map((c) => c.id));
+    return plan.map((step, i) => ({ ...step, done: [step, plan[i + 1]].find((s) => s?.checks.length)?.checks.every((c) => works.has(c)) ?? false }));
+  }
+  function planHtml() {
+    const { checks } = item();
+    return planSteps().map((step) => `<li data-done="${step.done}">${step.done ? '<strong class="forms-plan-done"><span aria-hidden="true">✓</span> Works.</strong> ' : ""}${esc(step.text)}<br><span class="tiny muted">${step.checks.length ? `Check${step.checks.length > 1 ? "s" : ""}: ${step.checks.map((c) => esc(checks[c])).join(" · ")}` : "No check for this step alone: press Run page and look."}</span></li>`).join("");
   }
 
   function helpHtml() {
@@ -369,6 +382,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${course.items.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
 <div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>What ${course === STEPS_COURSE ? "your functions" : "the page"} must do</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
+${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also build the page in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
 <details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another page</h3>${snippet(exercise.example)}</details>
 <details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>
 ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny muted">It runs after your code. You cannot change it. Its names start with “shop”.</p>${snippet(exercise.harness(exercise.given))}</details>` : ""}</div>
@@ -392,6 +406,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
   function paintResults() {
     if (!$("formsWorkspace")) return;
     setHtml("formsResults", resultsHtml());
+    if ($("formsPlanSteps")) setHtml("formsPlanSteps", planHtml());
     $("formsResultsPanel").dataset.outcome = !view.result || view.resultCode !== codeOf(view.id) ? "none" : view.result.grade.passed ? "pass" : "partial";
   }
   let origin = null;

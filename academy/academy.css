@@ -3456,6 +3456,8 @@ textarea,
   overflow: auto;
   font: 400 var(--code-size)/1.6 var(--font-mono);
 }
+.forms-plan > li { margin-block: 0.6rem; }
+.forms-plan-done { color: var(--success); }
 .forms-checks {
   list-style: none;
   padding: 0;
