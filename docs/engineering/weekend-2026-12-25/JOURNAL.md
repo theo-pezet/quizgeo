@@ -174,3 +174,4 @@
 - Premiers graphiques : huit activités, graphique visible sans défiler (D-096).
 - Page Python sur téléphone : de 25 973 à 16 819 px, retour à la liste des modules (D-097).
 - CI : les exercices pandas, NumPy et matplotlib sont maintenant joués sur chaque PR Python (D-098). Ils ne l'étaient pas depuis le 18 décembre.
+- PR 122 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `fcca525`.
