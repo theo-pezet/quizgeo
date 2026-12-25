@@ -98,3 +98,4 @@
 - PR 92 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `71386f4`.
 - Finance : 416 000 réponses fausses simulées sur tous les exercices. Aucun message de correction cassé, aucune erreur. Rapport final et point de reprise mis à jour.
 - Mesure d'un usage long : la sauvegarde ATLAS était refusée vers 40 vérifications par exercice. Allègement automatique de l'ancien historique, preuves conservées (D-052). Finance : pages rapides avec 3 000 essais ; limite Finance notée.
+- PR 93 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `e7d3f08`.
