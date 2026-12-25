@@ -7,6 +7,7 @@
 // academy/stats/num.mjs and recomputed independently in content.test.mjs.
 
 import * as S from "../stats/num.mjs";
+import { texts, wording } from "../exercises/revised.mjs";
 
 const fmt = (x, d = 2) => (x < 0 ? "−" : "") + Math.abs(x).toLocaleString("en-GB", { minimumFractionDigits: 0, maximumFractionDigits: d });
 const eur = (x) => (x < 0 ? "−€" : "€") + Math.abs(Math.round(x)).toLocaleString("en-GB");
@@ -129,6 +130,9 @@ STEPS["mission.exp.quality@2"] = () => {
   const e = STEPS["mission.exp.quality@1"]();
   return { ...e, id: "mission.exp.quality@2", fields: e.fields.map((f) => (f.key === "n" ? { ...f, expected: FIG2.n } : f)), hints: [e.hints[0], "χ² = Σ (observed − expected)² ÷ expected; n = (1.96 × √(2p̄q̄) + 0.8416 × √(p₁q₁ + p₂q₂))² ÷ (p₂ − p₁)², rounded up.", e.hints[2]] };
 };
+// Version 2: "1 point", and "p < 0.0001" instead of "p = 0".
+for (const step of ["effects", "tests"])
+  STEPS[`mission.exp.${step}@2`] = () => ({ ...texts(STEPS[`mission.exp.${step}@1`](), wording), id: `mission.exp.${step}@2` });
 STEPS["mission.exp.value@2"] = () => {
   const e = STEPS["mission.exp.value@1"]();
   return {
@@ -167,8 +171,8 @@ export const MISSIONS = [
       ],
     },
     exercises: [
-      { id: "effects", level: 1, title: "Effects", generator: { id: "mission.exp.effects", version: 1 }, skillOf: Object.fromEntries(["E1", "E2", "E4"].flatMap((k) => [[k + "abs", "experiment.metrics.apply"], [k + "rel", "experiment.metrics.apply"]])) },
-      { id: "tests", level: 2, title: "Significance", generator: { id: "mission.exp.tests", version: 1 }, skillOf: { E1z: "experiment.ztest.apply", E2z: "experiment.ztest.apply", E4z: "experiment.ztest.apply", choice: "experiment.ztest.interpret" } },
+      { id: "effects", level: 1, title: "Effects", generator: { id: "mission.exp.effects", version: 2 }, skillOf: Object.fromEntries(["E1", "E2", "E4"].flatMap((k) => [[k + "abs", "experiment.metrics.apply"], [k + "rel", "experiment.metrics.apply"]])) },
+      { id: "tests", level: 2, title: "Significance", generator: { id: "mission.exp.tests", version: 2 }, skillOf: { E1z: "experiment.ztest.apply", E2z: "experiment.ztest.apply", E4z: "experiment.ztest.apply", choice: "experiment.ztest.interpret" } },
       { id: "quality", level: 3, title: "Quality checks", generator: { id: "mission.exp.quality", version: 2 }, skillOf: { chi2: "experiment.pitfalls.apply", choice: "experiment.pitfalls.interpret", n: "experiment.power.apply" } },
       { id: "value", level: 4, title: "Economic value", generator: { id: "mission.exp.value", version: 2 }, skillOf: { e1gain: "experiment.business.apply", e4net: "experiment.business.apply", e4low: "experiment.business.apply" } },
     ],

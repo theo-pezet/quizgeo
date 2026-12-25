@@ -362,3 +362,10 @@
 **Décision.** Au-delà des 50 dernières réponses, l'énoncé est retiré seulement si le générateur redonne exactement le même texte. Réponses, résultats, dates et compétences ne changent pas. Capacité mesurée : 8 000 exercices occupent 4,7 Mo au lieu de 11,5 Mo.
 **Compatibilité.** QA9 lit ces données sans conflit (vérifié avec son vrai code). Un ancien fichier de sauvegarde importé est reconnu comme le même travail.
 **Pourquoi pas IndexedDB.** Le retour à QA9 ferait disparaître l'historique déplacé. Le gain ne justifie pas ce risque avant un usage réel. La limite existe toujours, vers 8 900 exercices.
+
+## D-060 — Finance : une réponse exacte n'est plus jamais comptée fausse à cause d'un arrondi
+
+**Défaut trouvé.** Dans quatre exercices, dont le cas de synthèse « un mois d'une boutique », les frais de paiement étaient arrondis au centime au milieu du calcul. Avec 1 000 commandes, un demi-centime devient 5 € : l'apprenant qui n'arrondit qu'à la fin, comme on le lui demande, était compté faux. Une correction affichait aussi « ÷ 0.03 » pour un taux de 2,5 %, et une autre « €1.88 ÷ 0.04 = €46.88 » (cela fait 47).
+**Décision.** Nouvelles versions de 25 exercices ; les versions publiées restent intactes. Huit ne proposent plus que des cas dont chaque étape tombe juste. Les autres corrigent la langue (« 1 points », « a 80% margin »), un indice, et « p = 0 » : une valeur p n'est jamais nulle, on lit désormais « p < 0.0001 ».
+**Notation.** Un centime d'écart est accepté sur un montant d'au moins 1 €, sauf si l'erreur typique de l'exercice est reconnue. Les nombres entiers et les parts entre 0 et 1 restent stricts. Les réponses déjà notées ne changent pas.
+**Méthode.** Un script a recalculé toutes les opérations affichées dans les corrections des 181 générateurs, sur 60 tirages chacun. Il reste trois écarts d'une unité sur la dernière décimale, couverts par la tolérance.
