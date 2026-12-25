@@ -5,13 +5,15 @@ const EDITORS = "#pyCode, .atlas-code";
 const NAMES = {
   "{": "Open brace", "}": "Close brace", "(": "Open parenthesis", ")": "Close parenthesis", "[": "Open bracket", "]": "Close bracket",
   "<": "Less than", ">": "Greater than", "/": "Slash", "=": "Equals", '"': "Double quote", "'": "Single quote", ";": "Semicolon", ":": "Colon",
-  ".": "Dot", ",": "Comma", "#": "Hash", "_": "Underscore", "+": "Plus", "-": "Minus", "*": "Star", "%": "Percent", "!": "Exclamation mark", "&": "Ampersand", "|": "Vertical bar",
+  ".": "Dot", ",": "Comma", "#": "Hash", "_": "Underscore", "+": "Plus", "-": "Minus", "*": "Star", "%": "Percent", "!": "Exclamation mark", "&": "Ampersand", "|": "Vertical bar", "~": "Tilde", "@": "At sign",
 };
 const SIGNS = {
   python: `():"'=[]_{},.#+-*/%<>!`,
   js: `(){};"=.[],+-*/<>!&|#:%`,
   html: `<>/="!-&#;`,
   css: `{}:;.#-(),%`,
+  page: `<>/="{}:;-.#!@()%&`,
+  git: `"->.~/_*'#`,
 };
 export const languageOf = (id) => ({ pyCode: "python", atlasHtml: "html", atlasCss: "css" })[id] ?? "js";
 export const signsFor = (language) => [...SIGNS[language]].map((sign) => ({ sign, name: NAMES[sign] }));
@@ -64,7 +66,7 @@ export function installCodeKeys(esc) {
     if (bar.contains(active) && editor?.isConnected) return;
     const next = touch.matches && isEditor(active) ? active : null;
     if (next && next !== editor) {
-      const language = languageOf(next.id);
+      const language = next.dataset.keys ?? languageOf(next.id);
       const key = (value, name, text) => `<button type="button" data-key="${esc(value)}" aria-label="${name}">${esc(text)}</button>`;
       bar.innerHTML = key("indent", "Indent", "⇥") + key("left", "Move left", "←") + key("right", "Move right", "→") + signsFor(language).map((s) => key(s.sign, s.name, s.sign)).join("");
       bar.scrollLeft = 0;

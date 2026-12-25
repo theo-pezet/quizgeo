@@ -53,6 +53,7 @@ export function realRepository(setup = {}) {
     git("me", "checkout", "-q", head);
   }
   write("me", files);
+  for (const line of setup.play ?? []) git("me", ...line.split(" ").slice(1));
   const at = join(root, "me");
   return {
     run(line) {

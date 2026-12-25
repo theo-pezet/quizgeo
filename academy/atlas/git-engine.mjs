@@ -144,7 +144,8 @@ export const history = (repo, id = tip(repo)) => [...ancestors(repo, id)].map((c
 
 const NEW = () => ({ files: {}, index: null, commits: {}, branches: {}, head: "main", remote: null, tracking: {}, upstream: {}, merging: null, conflicts: [] });
 // setup: { files, history: [{ message, files, author, branch, remoteOnly }] }.
-// Each step gives the files that change (null removes one).
+// Each step gives the files that change (null removes one). setup.play: commands
+// already played when the exercise opens.
 export function openRepository({ files = {}, commits = null, remote = false, head = "main" } = {}) {
   const repo = NEW();
   if (commits) {
@@ -188,17 +189,42 @@ function commitish(repo, name) {
 
 // ---- .gitignore ---------------------------------------------------------------
 
+// * and ? in a name, without a regular expression: the time stays short even
+// for a rule full of stars.
+export function fits(glob, name) {
+  let g = 0, n = 0, star = -1, from = 0;
+  while (n < name.length) {
+    if (glob[g] === "*") { star = g++; from = n; }
+    else if (g < glob.length && (glob[g] === "?" || glob[g] === name[n])) { g++; n++; }
+    else if (star >= 0) { g = star + 1; n = ++from; }
+    else return false;
+  }
+  while (glob[g] === "*") g++;
+  return g === glob.length;
+}
+// The same for a path: ** stands for any number of folders.
+function fitsPath(glob, path) {
+  let ends = new Set([0]);
+  for (const part of glob) {
+    const next = new Set();
+    for (const at of ends) {
+      if (part === "**") for (let i = at; i <= path.length; i++) next.add(i);
+      else if (at < path.length && fits(part, path[at])) next.add(at + 1);
+    }
+    ends = next;
+  }
+  return ends.has(path.length);
+}
 // The last rule that fits wins, and nothing comes back from an ignored folder.
 function ignores(repo, path, isFolder = false) {
   const rules = linesOf(repo.files[".gitignore"] ?? "").map((l) => l.replace(/\s+$/, "")).filter((l) => l && !l.startsWith("#")).map((l) => {
     const back = l.startsWith("!"), rest = back ? l.slice(1) : l, folder = rest.endsWith("/"), rule = folder ? rest.slice(0, -1) : rest;
-    const glob = rule.replace(/^\//, "").replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*\/?/g, "\u0000").replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]").replaceAll("\u0000", ".*");
-    return { back, folder, whole: rule.includes("/"), test: new RegExp(`^${glob}$`) };
+    return { back, folder, whole: rule.includes("/"), rule, parts: rule.replace(/^\//, "").split("/") };
   });
   const parts = path.split("/");
   return parts.some((name, i) => {
     const inside = i < parts.length - 1 || isFolder;
-    return rules.reduce((is, rule) => ((!rule.folder || inside) && rule.test.test(rule.whole ? parts.slice(0, i + 1).join("/") : name) ? !rule.back : is), false);
+    return rules.reduce((is, rule) => ((!rule.folder || inside) && (rule.whole ? fitsPath(rule.parts, parts.slice(0, i + 1)) : fits(rule.rule, name)) ? !rule.back : is), false);
   });
 }
 
@@ -262,8 +288,7 @@ const KINDS = { new: "new file:   ", modified: "modified:   ", deleted: "deleted
 function matching(repo, spec, candidates) {
   const clean = spec.replace(/^\.\//, "").replace(/\/$/, "");
   if (clean === "." || clean === "") return candidates;
-  const glob = /[*?]/.test(clean) ? new RegExp("^" + clean.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".") + "$") : null;
-  return candidates.filter((p) => p === clean || p.startsWith(clean + "/") || glob?.test(p));
+  return candidates.filter((p) => p === clean || p.startsWith(clean + "/") || (/[*?]/.test(clean) && fits(clean, p)));
 }
 const needPaths = (paths, usage) => { if (!paths.length) fatal(usage); };
 const compareRemote = (repo) => {
@@ -650,8 +675,11 @@ const names = (repo, id) => {
   const list = [...(tip(repo) === id ? [`HEAD -> ${repo.head}`] : []), ...sorted(repo.branches).filter((b) => b !== repo.head && repo.branches[b] === id), ...sorted(repo.tracking).filter((b) => repo.tracking[b] === id).map((b) => `origin/${b}`)];
   return list.length ? ` (${list.join(", ")})` : "";
 };
+function validName(name) {
+  if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{0,60}$/.test(name) || /\.\.|\/\/|[/.]$|\.lock$|^HEAD$/.test(name) || name in Object.prototype) fatal(`'${name}' is not a valid branch name`);
+}
 function create(repo, name, from) {
-  if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{0,60}$/.test(name) || /\.\.|\/\/|[/.]$|\.lock$|^HEAD$/.test(name)) fatal(`'${name}' is not a valid branch name`);
+  validName(name);
   if (own(repo.branches, name)) fatal(`a branch named '${name}' already exists`);
   const id = from ? commitish(repo, from) : tip(repo);
   if (!id) fatal(`not a valid object name: '${from ?? repo.head}'`);
@@ -659,7 +687,7 @@ function create(repo, name, from) {
   if (from?.startsWith("origin/")) repo.upstream[name] = from.slice(7);
 }
 function start(repo, name, from, out) {
-  if (!tip(repo) && !from) { repo.head = name; return out.push(`Switched to a new branch '${name}'`); }
+  if (!tip(repo) && !from) { validName(name); repo.head = name; return out.push(`Switched to a new branch '${name}'`); }
   if (from) { const before = tip(repo); create(repo, name, from); try { if (repo.branches[name] !== before) checkout(repo, repo.branches[name], "checkout"); } catch (e) { delete repo.branches[name]; delete repo.upstream[name]; throw e; } } else create(repo, name);
   repo.head = name;
   out.push(`Switched to a new branch '${name}'`);
@@ -679,7 +707,7 @@ function go(repo, name, out) {
 // ---- The shell: a few commands for files --------------------------------------------
 
 const PATH = /^(?!\/)(?!.*(?:^|\/)\.\.?(?:\/|$))(?!.*\/\/)[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*$/;
-const checkPath = (p) => { const path = p.replace(/^\.\//, ""); if (!PATH.test(path) || /^\.git(\/|$)/.test(path)) fail(`${p}: this file cannot be used here`); return path; };
+const checkPath = (p) => { const path = p.replace(/^\.\//, ""); if (!PATH.test(path) || path in Object.prototype || /^\.git(\/|$)/.test(path)) fail(`${p}: this file cannot be used here`); return path; };
 
 // Words of a line, as a shell reads them: quotes, \ and #.
 export function words(line) {
@@ -723,6 +751,14 @@ const SHELL = {
   },
 };
 
+// How many letters differ between two short words.
+function distance(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) row = row.reduce((next, _, j) => [...next, j ? Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : i], []);
+  return row[b.length];
+}
+
 function play(repo, line, out) {
   const list = words(line);
   if (!list.length) return;
@@ -743,7 +779,7 @@ function play(repo, line, out) {
     const [verb, ...more] = rest;
     if (!verb) fail("Write a command after git, for example git status.");
     if (!own(GIT, verb)) {
-      const near = Object.keys(GIT).find((k) => k.length === verb.length ? [...k].filter((c, i) => c !== verb[i]).length <= 2 : Math.abs(k.length - verb.length) === 1 && (k.startsWith(verb) || verb.startsWith(k)));
+      const near = Object.keys(GIT).find((k) => distance(k, verb) <= (k.length > 3 ? 2 : 1));
       fail(["stash", "rebase", "tag", "clone", "cherry-pick", "config", "mv", "blame", "bisect", "worktree", "clean"].includes(verb) ? `git ${verb} exists, but it is not part of this course.` : `git: '${verb}' is not a git command.${near ? ` Did you mean git ${near}?` : ""}`);
     }
     if (!repo.index && verb !== "init") fatal("not a git repository (or any of the parent directories): .git");
@@ -757,6 +793,7 @@ function play(repo, line, out) {
 // steps: [{ line, command, output: [], code }]
 export function runCommands(setup, source) {
   const repo = openRepository(setup);
+  for (const line of setup.play ?? []) play(repo, line, []);
   const steps = [];
   let room = GIT_LIMITS.outputLines;
   const lines = String(source ?? "").split("\n");

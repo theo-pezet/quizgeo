@@ -1,21 +1,24 @@
-// ATLAS workspace of Modules 1B, 2B and 4 to 11.
+// ATLAS workspace of Modules 1B, 2B and 4 to 12.
 //
 // The learner's code only ever runs in the isolated Runner. This page sends the
 // exercise page, the code and user gestures, shows what comes back, and grades
 // it here against the reference model (forms-curriculum.mjs).
 //
 // Module 1B has no JavaScript: its page is read and drawn here (page-engine.mjs),
-// in an iframe without scripts, and the Runner is not needed.
+// in an iframe without scripts, and the Runner is not needed. Module 12 has Git
+// commands: git-engine.mjs plays them in memory, and git-view.mjs shows the result.
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import {
-  FORMS_COURSES, PAGE_COURSE, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, isPageItem, newFormsSeed, observeFormsResult, observePage, withHarness,
+  FORMS_COURSES, PAGE_COURSE, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, isGitItem, isPageItem, isRuleItem, newFormsSeed, observeFormsResult, observeRules, withHarness,
 } from "./forms-curriculum.mjs";
 import { PROJECT_PLANS } from "./project-plans.mjs";
 import { formsEvidence, formsVerdict, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
 import { pagePreview } from "./page-engine.mjs";
+import { playGit } from "./git-curriculum.mjs";
+import { gitCommandsHtml, gitViewHtml } from "./git-view.mjs";
 import { SHOP_PICTURES } from "./page-pictures.mjs";
 import { errorHtml, jsHelp, namesIn } from "./js-help.mjs";
 
@@ -138,22 +141,36 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       clearTimeout(drawing);
       drawing = setTimeout(drawPage, 500); // once the learner pauses
     }
+    // As in a terminal: the Enter key plays the commands.
+    const editor = $("formsCode");
+    if (isGitItem(item()) && editor?.value[editor.selectionStart - 1] === "\n") drawPage();
     paintResults();
   }
 
-  // ---- Module 1B: the page itself ---------------------------------------
+  // ---- Module 1B, the page itself; Module 12, the repository ---------------------------------------
 
   function drawPage() {
     clearTimeout(drawing);
+    if (isGitItem(item())) return drawGit();
     const frame = $("pageFrame");
     if (!frame || !isPageItem(item())) return;
     const html = pagePreview(codeOf(view.id));
     if (frame.srcdoc !== html) frame.srcdoc = html;
   }
+  function drawGit() {
+    const host = $("formsPreview");
+    if (!host) return;
+    const code = codeOf(view.id);
+    if (host.dataset.code === code) return;
+    host.dataset.code = code;
+    host.innerHTML = gitViewHtml(esc, playGit(item(), code));
+    const terminal = $("gitTerminal");
+    terminal.scrollTop = terminal.scrollHeight;
+  }
   async function testPage(exercise, code, mine) {
     const { id } = exercise;
     const seed = newFormsSeed();
-    const observations = observePage(exercise, code);
+    const observations = observeRules(exercise, code);
     drawPage();
     await record(id, code, seed, observations, mine);
   }
@@ -194,7 +211,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 
   async function run() {
     if (view.busy) return;
-    if (isPageItem(item())) {
+    if (isRuleItem(item())) {
       void save(view.id);
       return drawPage();
     }
@@ -270,7 +287,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     Object.assign(view, { busy: "test", message: "Preparing the tests…", error: null, run: null, result: null, console: [], reloaded: false });
     queue = [];
     paint();
-    if (isPageItem(exercise)) return testPage(exercise, code, mine);
+    if (isRuleItem(exercise)) return testPage(exercise, code, mine);
     if (!(await connect(mine))) return;
     const seed = newFormsSeed();
     const plan = buildFormsPlan(exercise, seed);
@@ -347,6 +364,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 
   function resultsHtml() {
     if (!view.result && isPageItem(item())) return `<p class="muted">Run tests when your page does what the brief asks. ${Object.keys(item().checks).length} checks read your HTML and your CSS, and say what they find.</p>`;
+    if (!view.result && isGitItem(item())) return `<p class="muted">Run tests when the work is done. ${Object.keys(item().checks).length} checks look at the folder, the commits and the server, not at the commands you chose.</p>`;
     if (!view.result) return `<p class="muted">Run tests when the page does what the brief asks. ${Object.keys(item().checks).length} checks use your page like several customers, some with new values each time.</p>`;
     const { grade, saved } = view.result;
     const passed = grade.checks.filter((c) => c.passed).length;
@@ -355,7 +373,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       const bad = grade.results.find((r) => r.check === check.id && !r.passed);
       let why = "";
       if (bad?.failure) why = `<p>${RUN_FAILURES[bad.failure.status] ? esc(RUN_FAILURES[bad.failure.status]) : errorHtml(esc, { ...bad.failure, help: helpFor(view.resultCode, bad.failure) })}${lineButton(bad.failure.line <= view.resultCode.split("\n").length ? bad.failure.line : null)}</p>`;
-      else if (bad) why = `<p>${esc(bad.where)}:</p><dl><dt>Expected</dt><dd>${esc(bad.expected)}</dd><dt>Your page</dt><dd>${esc(bad.actual)}</dd></dl>`;
+      else if (bad) why = `<p>${esc(bad.where)}:</p><dl><dt>Expected</dt><dd>${esc(bad.expected)}</dd><dt>${isGitItem(item()) ? "Now" : "Your page"}</dt><dd>${esc(bad.actual)}</dd></dl>`;
       // One cause can fail several checks: explain it once.
       const same = why && told.get(why);
       if (same) why = `<p>Same problem as “${esc(same)}”. Fix that one first.</p>`;
@@ -402,10 +420,11 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 
   function actionsHtml() {
     if (isPageItem(item())) return `<button class="btn" id="formsRun" type="button" data-action="atlas-forms-run">Update page</button><button class="btn primary" id="formsTest" type="button" data-action="atlas-forms-test"${view.busy ? " disabled" : ""}>Run tests</button>`;
+    if (isGitItem(item())) return `<button class="btn" id="formsRun" type="button" data-action="atlas-forms-run">Play the commands</button><button class="btn primary" id="formsTest" type="button" data-action="atlas-forms-test"${view.busy ? " disabled" : ""}>Run tests</button>`;
     const off = availability.status === "ready" ? "" : " disabled";
     return `<button class="btn" id="formsRun" type="button" data-action="atlas-forms-run"${view.busy ? " disabled" : off}>Run page</button><button class="btn primary" id="formsTest" type="button" data-action="atlas-forms-test"${view.busy ? " disabled" : off}>Run tests</button><button class="btn" id="formsStop" type="button" data-action="atlas-forms-stop"${view.busy ? "" : " disabled"}>Stop</button>`;
   }
-  const defaultMessage = () => (isPageItem(item()) ? "It follows your code. You can type in the fields and press Tab. Nothing is sent." : availability.status === "ready" ? "Press Run page to try your code in the page." : availability.status === "loading" ? "Looking for the JavaScript engine…" : JS_ENGINE_TEXT.absent);
+  const defaultMessage = () => (isPageItem(item()) ? "It follows your code. You can type in the fields and press Tab. Nothing is sent." : isGitItem(item()) ? "Your commands are played from the first line, each time. This Git is simulated: no file of your device is read or changed." : availability.status === "ready" ? "Press Run page to try your code in the page." : availability.status === "loading" ? "Looking for the JavaScript engine…" : JS_ENGINE_TEXT.absent);
 
   function render(page) {
     const id = page.slice(PAGE.length);
@@ -423,20 +442,21 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const course = courseOf(exercise);
     const ownLines = course.module !== 4;
     const html = isPageItem(exercise);
+    const git = isGitItem(exercise);
     return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${course.items.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
-<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>${exercise.id === "atlas.forms-page-repair" ? "What the customers say" : `What ${course === STEPS_COURSE ? "your functions" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
-${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also build the page in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
-<details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another page</h3>${snippet(exercise.example)}</details>
-${html ? `<details id="pagePictures"><summary>Pictures of the shop</summary><p class="tiny muted">Write only the name of the file in src. Pictures from other sites are not loaded here.</p><ul class="page-pictures">${Object.entries(SHOP_PICTURES).map(([name, p]) => `<li><img src="${esc(p.uri)}" alt="${esc(p.shows)}" width="${p.width}" height="${p.height}"><span><strong>${esc(name)}</strong><br>${p.width} by ${p.height}</span></li>`).join("")}</ul></details>` : `<details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>`}
+<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>${exercise.id === "atlas.forms-page-repair" ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
+${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also ${git ? "work" : "build the page"} in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
+<details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another ${git ? "shop" : "page"}</h3>${snippet(exercise.example)}</details>
+${html ? `<details id="pagePictures"><summary>Pictures of the shop</summary><p class="tiny muted">Write only the name of the file in src. Pictures from other sites are not loaded here.</p><ul class="page-pictures">${Object.entries(SHOP_PICTURES).map(([name, p]) => `<li><img src="${esc(p.uri)}" alt="${esc(p.shows)}" width="${p.width}" height="${p.height}"><span><strong>${esc(name)}</strong><br>${p.width} by ${p.height}</span></li>`).join("")}</ul></details>` : git ? `<details id="gitCommands"><summary>Commands of this course</summary>${gitCommandsHtml(esc)}</details>` : `<details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>`}
 ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny muted">It runs after your code. You cannot change it. Its names start with “shop”.</p>${snippet(exercise.harness(exercise.given))}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">
-<div class="panel"><label for="formsCode"><strong>${html ? "Your HTML and CSS" : "Your JavaScript"}</strong></label><textarea id="formsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars - (exercise.harness ? 2000 : 0)}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div>${html ? '<p class="tiny muted">The CSS goes between &lt;style&gt; and &lt;/style&gt;, at the top. The rest is the body of the page. Ctrl+Enter updates it at once.</p>' : `<p class="tiny muted">Regular expressions, classes and new do not work here. Ctrl+Enter runs the page.</p>${shorterHtml()}`}</div>
+<div class="panel"><label for="formsCode"><strong>${html ? "Your HTML and CSS" : git ? "Your commands, one on each line" : "Your JavaScript"}</strong></label><textarea id="formsCode" class="field atlas-code"${html ? ' data-keys="page"' : git ? ' data-keys="git"' : ""} spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars - (exercise.harness ? 2000 : 0)}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div>${html ? '<p class="tiny muted">The CSS goes between &lt;style&gt; and &lt;/style&gt;, at the top. The rest is the body of the page. Ctrl+Enter updates it at once.</p>' : git ? '<p class="tiny muted">The Enter key plays the commands. A line that starts with # is a note for you. Here you can correct a line; in a real terminal, a command that was played stays played.</p>' : `<p class="tiny muted">Regular expressions, classes and new do not work here. Ctrl+Enter runs the page.</p>${shorterHtml()}`}</div>
 <div class="panel atlas-panel-result" id="formsResultsPanel"><h2>Tests</h2><div id="formsResults" role="status">${resultsHtml()}</div></div>
 <div class="panel"><h2>Help</h2><div id="formsHelp">${helpHtml()}</div></div>
 <details class="panel" id="formsHistoryPanel"><summary>History</summary><div id="formsHistory">${historyHtml()}</div><div class="actions">${btn("Start again from the original code", "atlas-forms-start")}</div></details>
-</div><div class="atlas-side"><div class="panel"><h2>Page</h2><p class="tiny" id="formsMessage" role="status">${esc(view.message || defaultMessage())}</p>${html ? `<div class="actions"><button type="button" class="btn small" data-action="atlas-forms-width-phone" aria-pressed="${phone}">Phone width</button><button type="button" class="btn small" data-action="atlas-forms-width-full" aria-pressed="${!phone}">Full width</button></div>` : ""}<div id="formsPreview" class="forms-preview${html ? " page-preview" : ""}"${html ? ` data-phone="${phone}"` : ""}></div><div id="formsOutput">${outputHtml()}</div></div></div></div></div>`;
+</div><div class="atlas-side"><div class="panel"><h2>${git ? "Terminal" : "Page"}</h2><p class="tiny" id="formsMessage" role="status">${esc(view.message || defaultMessage())}</p>${html ? `<div class="actions"><button type="button" class="btn small" data-action="atlas-forms-width-phone" aria-pressed="${phone}">Phone width</button><button type="button" class="btn small" data-action="atlas-forms-width-full" aria-pressed="${!phone}">Full width</button></div>` : ""}<div id="formsPreview" class="${git ? "git-view" : `forms-preview${html ? " page-preview" : ""}`}"${html ? ` data-phone="${phone}"` : ""}></div><div id="formsOutput">${outputHtml()}</div></div></div></div></div>`;
   }
 
   function mount() {
@@ -448,6 +468,10 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
       frame.id = "pageFrame";
       frame.title = "Your page";
       host.append(frame);
+      drawPage();
+      return paint();
+    }
+    if (isGitItem(item())) {
       drawPage();
       return paint();
     }
@@ -479,7 +503,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     setHtml("formsOutput", outputHtml());
     paintResults();
     preview?.setInert(!view.run);
-    $("formsPreview").dataset.live = String(Boolean(view.run) || isPageItem(item()));
+    $("formsPreview").dataset.live = String(Boolean(view.run) || isRuleItem(item()));
   }
   function refreshHistory() {
     setHtml("formsHistory", historyHtml());

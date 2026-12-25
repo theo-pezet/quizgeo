@@ -85,3 +85,23 @@ def test_a_project_file_goes_back_only_when_the_code_is_saved(page, full):  # no
         p.locator("[data-action='py-pjopen-demo']").click()
         assert p.input_value("#pyCode") not in ("# one", "# two"), "the late save did not come back over it"
     assert p.errors == []
+
+
+def test_a_review_does_not_start_over_code_that_is_not_saved(page):  # noqa: F811
+    p = page
+    open_exercise(p)
+    run(p, p.input_value("#pyCode").replace("ctr = ...", "ctr = clicks / impressions * 100"), tests=True)
+    act(p, "py-home")
+    act(p, "py-reviews")
+    review = p.locator('[data-action^="py-revstart-"]', has_text="Review with").first
+    target = review.get_attribute("data-action")[len("py-revstart-"):].split("|")[0]
+    p.evaluate("(id) => { const b = document.createElement('button'); b.id = 'zz'; b.dataset.action = 'py-open-' + id; document.querySelector('main').append(b); b.click(); }", target)
+    p.locator(f"#pyCode[data-exercise='{target}']").wait_for()
+    p.evaluate(FULL)
+    p.fill("#pyCode", "# only on this screen")
+    act(p, "py-home")
+    act(p, "py-reviews")
+    p.locator('[data-action^="py-revstart-"]', has_text="Review with").first.click()
+    p.locator("#pyReviewRefused", has_text="nothing was replaced").wait_for()
+    p.evaluate("(id) => { const b = document.createElement('button'); b.dataset.action = 'py-open-' + id; document.querySelector('main').append(b); b.click(); }", target)
+    assert p.input_value("#pyCode") == "# only on this screen"

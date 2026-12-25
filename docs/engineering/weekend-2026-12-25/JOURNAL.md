@@ -200,3 +200,4 @@
 - Bibliothèque : onglet « Web », 78 leçons cherchables (D-113).
 - ATLAS : nouveau Module 1B « Pictures, tables and forms », sept activités et un projet, avec analyse de menace (D-114).
 - PR 129 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `71ed88c`.
+- ATLAS : Module 12 « Git: save, compare, share », neuf activités et un projet, simulateur comparé au vrai Git (D-115). Les touches de code du téléphone suivent la langue de l'exercice (page, Git).

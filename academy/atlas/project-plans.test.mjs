@@ -8,7 +8,7 @@ import { PROJECT_PLANS } from "./project-plans.mjs";
 
 const runner = await createNodeFormsRunner();
 async function passed(item, seed, code) {
-  if (C.isPageItem(item)) return C.gradeForms(item, seed, C.observePage(item, code)).checks.filter((c) => c.passed).map((c) => c.id);
+  if (C.isRuleItem(item)) return C.gradeForms(item, seed, C.observeRules(item, code)).checks.filter((c) => c.passed).map((c) => c.id);
   const observations = [];
   for (const scenario of C.buildFormsPlan(item, seed)) {
     const { result } = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? item.document, actions: scenario.actions, observeIds: scenario.observeIds });
@@ -64,6 +64,11 @@ const MISSING = {
     [4, "  button:hover { background: #124239; }\n", ""], [4, "  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }\n", ""],
     [3, cut("        <fieldset>", "      </form>")],
     [2, cut("        <table>", "      </div>\n      <h2>Order")],
+  ],
+  "atlas.forms-git-week": [
+    [3, "git merge winter\n", ""], [3, cut("git restore --source", "\ngit pull")],
+    [2, cut("git switch -c winter", "git switch main")],
+    [5, "git push\n", ""], [4, cut("git pull\n", "")],
   ],
   "atlas.forms-steps-evening": [
     [3, cut("function biggestOrder", "", "function biggestOrder(orders) {\n  return null;\n}\n")],

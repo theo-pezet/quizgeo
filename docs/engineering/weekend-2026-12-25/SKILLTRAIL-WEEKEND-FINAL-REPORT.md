@@ -86,6 +86,7 @@
 | Cas de la livraison | Finance, Python et ATLAS Module 9 sur la même question | Conseil final non noté automatiquement |
 | ATLAS Module 10 | Clavier, focus, annonces : 7 exercices, nouveau contrat de page | Aucun lecteur d’écran réel essayé |
 | ATLAS Module 11 | Débogage à partir d'une plainte : 6 exercices | Aucun apprenant réel |
+| ATLAS Module 12 | Git : enregistrer, comparer, annuler, branches, conflit, équipe : 10 exercices | Git simulé, comparé au vrai ; aucun apprenant réel |
 | ATLAS Module 1B | Images, tableaux, formulaires et états, en HTML et CSS : 8 exercices | Les contrôles lisent le code, pas l’écran ; aucun apprenant réel |
 | Bibliothèque « Python » et « Web » | Toutes les explications des leçons, avec recherche | — |
 | Historique du code (D-111, D-112) | Remettre une version ; un code non enregistré n’est jamais remplacé | Aucun essai sur un vrai appareil plein |
@@ -111,7 +112,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 114 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 115 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -167,7 +168,7 @@ Les 114 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 **Six points de vigilance**
 
-1. Beaucoup de contenu écrit en quatre jours (dix modules ATLAS, dix modules Python, un cas commun), sans apprenant ni relecture humaine.
+1. Beaucoup de contenu écrit en quatre jours (onze modules ATLAS, dix modules Python, un cas commun), sans apprenant ni relecture humaine.
 2. L'apprenant peut fausser les compteurs du code de la boutique. Le passeport est un carnet d'entraînement, pas un certificat.
 3. Les trois formats de brouillon d'ATLAS se ressemblent et doivent être corrigés ensemble, comme pour D-035.
 4. Les captures de téléphone viennent d'un navigateur de bureau à 390 et 320 px.

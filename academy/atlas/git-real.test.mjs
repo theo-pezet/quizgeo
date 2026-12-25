@@ -2,7 +2,8 @@
 // staging area, conflicts, branches, commits, server, short status and success.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runCommands, history, state, openRepository } from "./git-engine.mjs";
+import { runCommands, history, state } from "./git-engine.mjs";
+import { GIT_ITEMS } from "./git-curriculum.mjs";
 import { hasGit, realRepository } from "./git-real.mjs";
 
 const skip = hasGit() ? false : "the real Git is not installed here";
@@ -28,7 +29,7 @@ const tidy = (p) => ({ ...p, folder: noIds(p.folder), ...(p.status ? { index: no
 export function compare(setup, lines) {
   const real = realRepository(setup);
   try {
-    assert.deepEqual(tidy(picture(openRepository(setup))), tidy(real.picture()), "the starting folder");
+    assert.deepEqual(tidy(picture(runCommands(setup, "").repo)), tidy(real.picture()), "the starting folder");
     for (let i = 0; i < lines.length; i++) {
       const told = lines.slice(0, i + 1).join("\n");
       const { repo, steps } = runCommands(setup, told);
@@ -60,6 +61,10 @@ const SCENES = {
   "a colleague's branch": [{ remote: true, commits: [...TEAM.commits, { message: "Theirs", colleague: true, branch: "promo", files: { "p.txt": "p\n" } }] }, ["git switch promo", "git fetch", "git switch promo", "git log --oneline", "git switch main", "git merge promo", "git merge origin/main"]],
 };
 for (const [name, [setup, lines]] of Object.entries(SCENES)) test(`like the real Git: ${name}`, { skip }, () => compare(setup, lines));
+
+// Every solution of the module, and the start of every exercise. git pull and
+// git revert name commits by HEAD, never by an id: ids differ from the real ones.
+for (const item of GIT_ITEMS) test(`like the real Git: ${item.id}`, { skip }, () => compare(item.setup, item.solution.split("\n").filter((l) => l && !/^git show [0-9a-f]{7}$/.test(l))));
 
 // Random work, always the same: a generator with a fixed start.
 export function randomLines(seed, count) {

@@ -1,0 +1,46 @@
+# ATLAS Module 12 — Git
+
+Neuf activités et un projet. ATLAS enseignait à écrire des pages, jamais à en garder les versions ni à travailler à plusieurs.
+
+| Exercice | Idée |
+|---|---|
+| `forms-git-first` | `init`, `add`, `commit`, un message utile |
+| `forms-git-staging` | une idée par commit, `diff` |
+| `forms-git-read` | `log`, `show`, l'historique d'un fichier |
+| `forms-git-undo` | `restore`, `restore --staged` |
+| `forms-git-ignore` | `.gitignore`, une clé déjà enregistrée |
+| `forms-git-branches` | deux travaux en même temps |
+| `forms-git-conflict` | lire et résoudre un conflit |
+| `forms-git-share` | `push` refusé, `pull`, branche partagée |
+| `forms-git-back` | `reset` avant l'envoi, `revert` après |
+| `forms-git-week` | projet : une semaine complète |
+
+## Contrat `atlas-git@1`
+
+- L'apprenant écrit une liste de commandes. `git-engine.mjs` les joue depuis la première ligne, en mémoire, sur un petit dossier fictif. Rien n'est exécuté : ni shell, ni fichier, ni réseau, ni moteur JavaScript.
+- Les contrôles lisent le résultat (dossier, commits, serveur), jamais le texte des commandes. Toute méthode qui donne le bon résultat passe.
+- Même espace de travail, stockage, aides et passeport que les autres modules. Politique `atlas-git-durable@1`.
+
+## Fidélité au vrai Git
+
+`git-real.test.mjs` joue les mêmes commandes dans le vrai Git et compare, après chaque ligne : fichiers, zone d'attente, conflits, branches, messages, contenu de chaque branche, serveur, statut court, réussite ou refus. Il couvre 8 scénarios, les 10 solutions et 12 suites aléatoires fixes. Pendant l'écriture, environ 3 500 suites aléatoires ont été jouées ; elles ont fait corriger une douzaine d'écarts. Dans la dernière série, 718 suites sur 720 donnaient le même résultat.
+
+**Écarts connus :** un `merge` refusé alors que la zone d'attente contient un fichier absent du dossier ; `git add` d'un dossier devenu vide ; `restore --staged` d'un fichier en conflit absent de `HEAD`. Les noms des commits sont calculés autrement (ils restent les mêmes à chaque lecture). Le texte des réponses est proche de l'original, parfois raccourci.
+
+**Hors du cours, annoncé comme tel :** `stash`, `rebase`, `tag`, `clone`, `cherry-pick`, `config`, `--force`, `--amend`.
+
+## Menaces et protections
+
+| Menace | Protection |
+|---|---|
+| Lire ou écrire un vrai fichier | Le dossier est un objet JavaScript ; chemins absolus, `..` et `.git` refusés |
+| Exécuter une commande du système | Aucune exécution ; `|`, `&&`, `;`, `$(…)` et `` ` `` refusés avec une phrase |
+| Bloquer la page | 80 commandes, 30 fichiers, 80 commits, 400 lignes de réponse ; règles `*` comparées en temps linéaire (un essai avait bloqué la première version) |
+| Injecter du HTML par un nom ou un message | Tout passe par `esc` ; CSP inchangée |
+| Noms spéciaux (`__proto__`, `constructor`) | Refusés |
+
+## Limites
+
+- Pas de vrai éditeur de fichiers : `echo` réécrit le fichier. La leçon le dit.
+- On peut corriger une ligne déjà jouée, ce qu'un vrai terminal ne permet pas. La page le dit.
+- Aucun apprenant réel n'a essayé ce module.

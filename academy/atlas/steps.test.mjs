@@ -137,7 +137,7 @@ test("the shop's code fits, and an exercise never needs the DOM", () => {
 
 test("Modules 1B and 2B come after Modules 1 and 2, and no other number moves", () => {
   assert.deepEqual(C.inModuleOrder([1, 2, 3, "2B", 4, 11, "1B"].map((number) => ({ number }))).map((m) => m.number), [1, "1B", 2, "2B", 3, 4, 11]);
-  assert.deepEqual(C.FORMS_COURSES.map((c) => c.module), ["1B", "2B", 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(C.FORMS_COURSES.map((c) => c.module), ["1B", "2B", 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 });
 
 // Other right ways, in the words people bring from elsewhere.
