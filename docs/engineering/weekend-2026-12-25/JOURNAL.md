@@ -85,3 +85,4 @@
 - Messages des contrôles Python qui échouent rendus utiles (D-045).
 - PR 88 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `a6cf3b9`.
 - Finance : réponses négatives possibles sur téléphone, touche « ± » (D-046). Les calculs eux-mêmes étaient déjà comparés à des formules indépendantes sur 300 tirages.
+- PR 89 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `5212ac1`.
