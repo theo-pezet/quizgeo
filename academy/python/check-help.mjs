@@ -1,6 +1,8 @@
 // Says more about a check that failed with a message a beginner cannot use.
 // Reads the exercise's own tests, which the learner can already open.
 
+import { explainCheck } from "./errors.mjs";
+
 const MISSING = /^None$|(?:\bgot|\breturned|→) None$|'NoneType'|NoneType object/;
 
 // True when the check met None where it needed a value from the learner's code.
@@ -40,9 +42,16 @@ export function silentConditions(tests, name) {
 }
 
 const SHOWN = 4;
-// HTML for one failed check.
-export function failureHtml(esc, message, tests, name) {
-  if (message !== "The check failed.") return `<span class="tiny">${esc(message)}</span>`;
+// HTML for one failed check. `code` is what the learner ran; `told` holds the
+// advice already shown: several checks often fail for one cause.
+export function failureHtml(esc, message, tests, name, { code = "", told = new Set() } = {}) {
+  if (message !== "The check failed.") {
+    const found = explainCheck(message, code);
+    const advice = found && !told.has(found) ? found : "";
+    told.add(advice);
+    return `<span class="tiny">${esc(message)}</span>${advice ? `<br><span class="checkadvice">→ ${esc(advice)}</span>` : ""}`;
+  }
+  if (!tests) return `<span class="tiny">${esc(message)}</span>`;
   const { found, all } = silentConditions(tests, name);
   if (!found.length) return `<span class="tiny">${esc(message)} Open “See the tests” to read it.</span>`;
   const rest = found.length > SHOWN || !all ? "<br>The rest is in “See the tests”." : "";

@@ -819,8 +819,9 @@ export function createPythonUI(ctx) {
       ? `${a.passed} / ${a.total} passed. ${a.ok ? esc(currentOutcome.label) + "." : "Fix one test at a time, starting with the first."}`
       : `${a.passed} / ${a.total} test details shown. Not saved — not confirmed as evidence: ${esc(why)}`;
     const stuck = persisted && !a.ok ? codeStuckText(missesInARow(s.attemptsOf(ex.id), (x) => x.ok), 3 - (view[ex.id]?.hints ?? 0)) : "";
+    const help = { code: opCtx.launch?.code, told: new Set() };
     el.innerHTML =
-      r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br>${failureHtml(esc, t.message, ex.tests, t.name)}`}</li>`).join("") +
+      r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br>${failureHtml(esc, t.message, ex.tests, t.name, help)}`}</li>`).join("") +
       (r.tests.some((t) => !t.ok && returnedNothing(t.message)) ? '<li class="tiny" id="pyNothing"><strong>None</strong> means that your function gave nothing back. Check that it ends with <code>return</code> and the value, and does not only print it.</li>' : "") +
       (stuck ? `<li id="pyStuck">${esc(stuck)}</li>` : "") +
       `<li class="muted tiny">${persisted ? summary : summary}</li>`;
@@ -1512,8 +1513,9 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     if (withTests) {
       const el = document.getElementById("pyTests");
       const t = r.tests ?? [];
+      const help = { told: new Set() };
       el.innerHTML = t.length
-        ? t.map((x) => `<li class="${x.ok ? "pass" : "fail"}"><span>${esc(x.doc)}</span> <span class="tiny muted">${esc(x.file ?? "")}</span>${x.ok ? "" : `<br><span class="tiny">${esc(x.message)}</span>`}</li>`).join("") + `<li class="muted tiny">${t.filter((x) => x.ok).length} / ${t.length} passed. These are your own tests: they show what you chose to check, not a grade.</li>`
+        ? t.map((x) => `<li class="${x.ok ? "pass" : "fail"}"><span>${esc(x.doc)}</span> <span class="tiny muted">${esc(x.file ?? "")}</span>${x.ok ? "" : `<br>${failureHtml(esc, x.message, "", "", help)}`}</li>`).join("") + `<li class="muted tiny">${t.filter((x) => x.ok).length} / ${t.length} passed. These are your own tests: they show what you chose to check, not a grade.</li>`
         : `<li class="muted">No test file found: add a file named test_something.py (or put it in tests/).</li>`;
       if (r.type === "done") {
         const passed = t.filter((x) => x.ok).length;
