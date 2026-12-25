@@ -645,3 +645,28 @@
 **Constat.** Dans Towards AI Engineering, chaque activité demande 116 à 225 mots de consigne et souvent plus de 25 lignes : l'idée, NumPy et la validation arrivent ensemble.
 **Décision.** Neuf activités avant, en Python simple, une idée chacune. Le module existant ne change pas.
 **Test modifié.** `test_atlas_long_pages.py` (jamais publié) lit le nombre de modules dans le programme au lieu d'un nombre écrit à la main, qui a déjà cassé une fois.
+
+## D-095 — Des conseils d'erreur vérifiés sur les nouveaux modules
+
+**Méthode.** 48 erreurs de débutant provoquées dans le vrai Python de l'atelier, puis lecture du conseil affiché. Une vingtaine étaient vagues ou envoyaient sur une fausse piste.
+**Exemples.** Colonne `amount` absente : l'aide proposait `count`. Donnée `null` dans une réponse JSON : l'aide disait seulement d'ajouter `return`. `raise "texte"` : l'aide disait que l'arrêt était voulu.
+**Décision.** 20 conseils ajoutés ou corrigés, chacun lié au message réel dans `errors.test.mjs`.
+
+## D-096 — Un module de premiers graphiques
+
+**Constat.** 144 activités Python, deux seulement où l'on dessine, alors qu'un métier de croissance ou de données en demande chaque semaine.
+**Décision.** Huit activités, avec les pièges qui trompent un lecteur : axe coupé, dates traitées comme des textes, points reliés sans raison, deux échelles.
+**Page.** Un programme qui dessine sans rien écrire montre son graphique d'abord, sans console vide au-dessus ; le panneau est plus haut sur ordinateur quand il contient un graphique.
+**CI.** « Python scientific stack » joue deux fichiers de plus. Rien n'est retiré.
+
+## D-097 — La page Python sur téléphone
+
+**Constat.** Avec les nouveaux modules, la page faisait 25 973 px sur un écran de 390 px, soit une trentaine d'écrans.
+**Décision.** Un objectif par ligne (l'exercice le redonne en entier), « Not started » gardé pour les lecteurs d'écran seulement, et un retour « All modules » après chaque module. Résultat : 16 819 px.
+**Écarté.** Replier les modules : les tests publiés ouvrent un exercice directement dans la liste, et un exercice replié se cherche moins bien dans la page.
+**Aussi.** Premiers graphiques passe avant le premier regard sur les données, dont le texte annonce pandas « in the next module ».
+
+## D-098 — Les exercices pandas, NumPy et matplotlib passent enfin en CI
+
+**Constat.** « Python scientific stack » est le seul travail CI qui dispose de ces bibliothèques. Il ne démarrait qu'à la main ou sur l'ancienne branche `academy/forge`, et n'avait pas tourné depuis le 18 décembre. Les PR 120 à 122 affirment à tort que la CI a joué ces tests : ils n'avaient été joués que dans mon conteneur.
+**Décision.** Il démarre aussi sur chaque PR qui touche à l'atelier Python. Dépôt public : aucun coût.

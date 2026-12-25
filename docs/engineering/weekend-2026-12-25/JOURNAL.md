@@ -169,3 +169,8 @@
 - Premiers pas avec les données du web : huit activités (D-093). CI de la PR 120 en échec une fois (nombre de modules attendu), corrigée.
 - PR 120 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `4642367`.
 - Un premier modèle à la main : neuf activités avant le module IA (D-094).
+- PR 121 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `39ccdea`.
+- Aide aux erreurs relue sur 48 erreurs réelles des nouveaux modules : 20 conseils ajoutés ou corrigés (D-095).
+- Premiers graphiques : huit activités, graphique visible sans défiler (D-096).
+- Page Python sur téléphone : de 25 973 à 16 819 px, retour à la liste des modules (D-097).
+- CI : les exercices pandas, NumPy et matplotlib sont maintenant joués sur chaque PR Python (D-098). Ils ne l'étaient pas depuis le 18 décembre.

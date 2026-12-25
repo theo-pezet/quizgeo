@@ -7,7 +7,7 @@
 // evidence of correct behaviour on the tested cases only; hints and the
 // solution are recorded and shown; documentation and Stop cost nothing.
 
-import { focusModule } from "../module-path.mjs";
+import { focusHeading, focusModule } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { MODULES, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./content/index.mjs";
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
@@ -163,7 +163,7 @@ export function createPythonUI(ctx) {
       m.exercises
         .map((e) => {
           const stt = status(s, e.id);
-          return `<button class="listrow" data-action="py-open-${esc(e.id)}"><span class="grow"><strong>${esc(e.title)}</strong><small>${esc(kindLabel(e.kind))} · ${esc(e.goal)}</small></span><span class="status">${esc(stt.label)}</span><span aria-hidden="true">›</span></button>`;
+          return `<button class="listrow" data-action="py-open-${esc(e.id)}"><span class="grow"><strong>${esc(e.title)}</strong><small>${esc(kindLabel(e.kind))} · ${esc(e.goal)}</small></span><span class="status${stt.level === "new" ? " status-new" : ""}">${esc(stt.label)}</span><span aria-hidden="true">›</span></button>`;
         })
         .join("");
     return (
@@ -171,7 +171,7 @@ export function createPythonUI(ctx) {
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
       (storageNotice ? `<p class="notice" role="status">${esc(storageNotice)}</p>` : "") +
       pathHtml(s) +
-      MODULES.map((m, i) => `<div class="section"><div class="sectionhead"><h2>Module ${i} · ${esc(m.title)}</h2></div><p class="muted">${esc(m.summary)}</p><p class="tiny muted">${esc(m.recap)}</p><div class="rows">${rows(m)}</div></div>`).join("") +
+      MODULES.map((m, i) => `<div class="section"><div class="sectionhead"><h2>Module ${i} · ${esc(m.title)}</h2></div><p class="muted">${esc(m.summary)}</p><p class="tiny muted">${esc(m.recap)}</p><div class="rows">${rows(m)}</div><button type="button" class="link to-modules" data-action="py-goto-top">All modules <span aria-hidden="true">↑</span></button></div>`).join("") +
       `<div class="section"><h2>Reviews</h2><p class="muted">Consolidate a skill with another activity, when you like.</p><div class="actions">${btn("Python reviews", "py-reviews")}</div></div>` +
       `<div class="section"><h2>Projects</h2><p class="muted">Several files, an entry point and your own tests, like on a computer.</p><div class="actions">${btn("Your projects", "py-projects")}</div></div>` +
       `<div class="section"><h2>Your Python work</h2><p class="muted tiny">Saved on this device, separately from your Finance Lab progress. A test run is evidence of correct behaviour on the tested cases, not a certificate; local tests can be bypassed.</p><div class="actions">${btn("Export my Python work", "py-backup")}<label class="btn">Import Python work <input type="file" id="pyImport" accept=".json,application/json" hidden></label></div><p class="tiny" id="pyImportResult" role="status"></p></div>`
@@ -1661,7 +1661,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         return step ? ctx.go("python:" + step.e.id, "#pyTitle") : undefined;
       }
       case "goto":
-        return focusModule(arg);
+        return arg === "top" ? focusHeading(document.querySelector("#pyPath h3")) : focusModule(arg);
       case "open":
         if (!ex) return;
         return ctx.go("python:" + ex.id, "#pyTitle");

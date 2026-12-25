@@ -9,6 +9,10 @@ on:
   push:
     branches: ['academy/forge']
     paths: ['academy/python-runner/**', 'academy/python/**', 'academy/tools/fetch-pyodide-packages.py', 'academy/tools/serve-python.py', 'academy/tests/scientific/**', '.github/workflows/python-scientific-stack.yml']
+  # On pull requests too: the general CI has no pandas, NumPy or matplotlib, so
+  # the exercises that need them are only run here.
+  pull_request:
+    paths: ['academy/python-runner/**', 'academy/python/**', 'academy/tools/fetch-pyodide-packages.py', 'academy/tools/serve-python.py', 'academy/tests/scientific/**', '.github/workflows/python-scientific-stack.yml']
 permissions:
   contents: read
 jobs:
@@ -55,4 +59,6 @@ jobs:
       - name: Benchmark and checks in the runner
         run: python3 academy/tests/scientific/bench.py --out /tmp/bench.json
       - name: Python content tests with the scientific stack
-        run: node --test academy/python/content.test.mjs academy/python/pandas-steps.test.mjs
+        run: node --test academy/python/content.test.mjs academy/python/pandas-steps.test.mjs academy/python/chart-steps.test.mjs
+      - name: A chart on a phone, in the workspace
+        run: python3 -m pytest -q -p no:cacheprovider academy/tests/browser/test_python_charts.py

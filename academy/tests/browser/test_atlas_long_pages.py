@@ -106,3 +106,21 @@ def test_a_new_python_exercise_shows_the_words_it_needs(jspage):  # noqa: F811
     visit()
     assert not docs(), "work already started opens on the task alone"
     assert p.errors == []
+
+
+def test_python_list_is_short_on_a_phone_and_leads_back_to_the_modules(jspage):  # noqa: F811
+    p = jspage
+    p.set_viewport_size({"width": 390, "height": 844})
+    act(p, "lab")
+    act(p, "learn-tab-python")
+    act(p, "lab-1")
+    p.wait_for_selector("#pyPath")
+    rows = p.locator("[data-action^='py-open-']")
+    assert p.evaluate("document.documentElement.scrollHeight") / rows.count() < 130, "one long screen per exercise again"
+    first = rows.first
+    assert "Not started" in first.text_content(), "a screen reader still hears the state"
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    p.locator("[data-action='py-goto-top']").nth(5).click()
+    assert p.evaluate("document.activeElement.textContent") == "All modules"
+    header = p.evaluate("document.querySelector('.topbar, header').getBoundingClientRect().bottom")
+    assert p.evaluate("document.activeElement.getBoundingClientRect().top") >= header - 1, "the heading is under the top bar"
