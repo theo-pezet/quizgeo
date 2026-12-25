@@ -123,3 +123,4 @@
 - PR 103 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `a0e42ce`.
 - Projet transversal : « One question, three labs », le cas de la livraison, en Finance, Python et ATLAS Module 9 (D-064).
 - PR 104 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `be481dc`.
+- Retour arrière vers QA9 : défaut trouvé en Finance (enregistrement bloqué, sans perte), consigné ; corrigé pour QA12 et les suivantes (D-065).
