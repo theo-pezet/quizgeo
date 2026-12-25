@@ -32,3 +32,35 @@ def test_the_foot_of_the_menu_never_covers_a_link(browser, base_url):
         content = page.locator(".sidebar #nav button").last.bounding_box()
         assert foot["y"] >= content["y"] + content["height"], (height, size)
         page.context.close()
+
+
+def test_the_menu_makes_room_while_code_is_typed_with_the_keyboard_open(browser, base_url):
+    page = browser.new_context(viewport={"width": 390, "height": 380}, has_touch=True, is_mobile=True).new_page()
+    page.goto(base_url)
+    page.locator(".tabbar .tab").nth(1).click()
+    page.locator("#learn-tab-python").click()
+    page.locator("#main [data-action^='lab-']").first.click()
+    page.locator("[data-action='py-open-py0.top-campaigns']").first.click()
+    page.locator(".ws-panes [role=tab]", has_text="Code").click()
+    menu = page.locator(".tabbar")
+    assert menu.is_visible()
+    page.locator("#pyCode").focus()
+    page.locator("#codeKeys").wait_for()
+    assert not menu.is_visible()
+    keys = page.locator("#codeKeys").bounding_box()
+    assert abs(keys["y"] + keys["height"] - 380) < 2, "the signs take the free place"
+    page.locator("#pyCode").blur()
+    menu.wait_for()
+    page.context.close()
+
+
+def test_high_contrast_still_shows_what_is_selected(browser, base_url):
+    page = browser.new_context(viewport={"width": 1280, "height": 800}, forced_colors="active").new_page()
+    page.goto(base_url)
+    colour = "e => getComputedStyle(e).backgroundColor"
+    page.locator(".sidebar .nav.active").wait_for()
+    active, other = page.locator(".sidebar .nav.active").first, page.locator(".sidebar .nav:not(.active)").first
+    assert active.evaluate(colour) != other.evaluate(colour)
+    first = page.locator("#main .btn.primary").first
+    assert first.evaluate("e => getComputedStyle(e).borderTopWidth") == "3px"
+    page.context.close()

@@ -154,3 +154,4 @@
 - Une mission terminée s'affiche terminée ; ce qui reste à écrire est nommé (D-083).
 - Le texte suit la taille choisie dans le navigateur ; le pied du menu ne recouvre plus les liens (D-084).
 - PR 115 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7f2329e`.
+- Contraste élevé de Windows : page active, onglet et bouton principal visibles ; le menu laisse la place au code quand le clavier est ouvert (D-085).
