@@ -213,10 +213,22 @@ test("a copy that slides says which $ to write", () => {
   assert.match(say("sheet.pivot", "F3", pivot, "F2", shiftFormula(pivot, 1, 0, true)), /Write F\$1 in F2/);
 });
 
+test("a reference outside the sheet is a wrong answer, never a crash", () => {
+  for (const id of Object.keys(SHEET_SOLUTIONS)) {
+    const ex = EXERCISES[id + "@1"](2);
+    for (const f of ex.fields)
+      for (const formula of ["=A0", "=SUM(B2:B0)", "=B2+Z99", '=COUNTIF(A0:A9,"x")', "=XLOOKUP(A2,Z1:Z9,B2:B9)", "=1/0", `=${f.key}`]) {
+        const item = gradeSheet(ex.sheet, ex.fields, { ...SHEET_SOLUTIONS[id], [f.key]: formula }).items.find((i) => i.key === f.key);
+        assert.equal(item.status, "incorrect", `${id} ${f.key} ${formula}`);
+        assert.ok(item.message, `${id} ${f.key} ${formula}`);
+      }
+  }
+});
+
 test("a wrong answer is graded quickly, advice included", () => {
   const ex = EXERCISES["sheet.reconcile@1"](1);
   const wrong = Object.fromEntries(ex.fields.map((f) => [f.key, `=IFERROR(XLOOKUP(A2,$G$2:$G$6,$F$2:$F$6),SUMIFS($B$2:$B$7,$A$2:$A$7,"x",$B$2:$B$7,">"&B3))`]));
   const started = performance.now();
   gradeSheet(ex.sheet, ex.fields, wrong);
-  assert.ok(performance.now() - started < 3000, `${performance.now() - started} ms`);
+  assert.ok(performance.now() - started < 1500, `${performance.now() - started} ms`);
 });

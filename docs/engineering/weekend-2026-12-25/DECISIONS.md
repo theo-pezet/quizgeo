@@ -838,3 +838,10 @@
 **Données.** Messages et réponses écrits à la main, et présentés comme tels. Aucun modèle n'a été appelé.
 **Registre.** `PRACTICE_TEMPLATES`, pour ne pas modifier la liste des projets numérotés que des tests publiés fixent.
 **Limite.** Les coûts et les durées sont inventés ; ils se changent dans `config.py`.
+
+## D-121 — Tableur : un plantage corrigé, une correction quatre fois plus rapide
+
+**Plantage.** Dans les leçons de tableur sur les tableaux (jamais publiées), une formule qui vise la ligne 0, comme `=SUM(B2:B0)`, arrêtait la correction. Elle est maintenant refusée avec un message. Un test essaie sept références hors feuille sur chaque cellule de chaque exercice.
+**Lenteur.** Chercher un conseil relisait toutes les formules et recalculait toute la feuille à chaque essai. Les formules lues sont gardées, et seule la cellule voulue est calculée.
+**Preuve.** 1 632 corrections d'exercices anciens et nouveaux donnent exactement les mêmes résultats et messages avant et après. Total : 71 s puis 17 s ; pire cas : 0,65 s puis 0,13 s sur la machine de test.
+**Limite.** Le temps sur un vrai téléphone n'a pas été mesuré.

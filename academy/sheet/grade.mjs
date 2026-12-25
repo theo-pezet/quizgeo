@@ -41,7 +41,7 @@ export function gradeSheet(sheet, fields, answers) {
   // Only the message depends on this: a repair never changes the status.
   const isRight = (f, candidate) =>
     [{ cells: {}, expected: { [f.key]: f.expected } }, ...sheet.variants].every((v) =>
-      close(evaluateSheet({ ...sheet.cells, ...v.cells, ...formulas, [f.key]: candidate }, bounds, tables)[f.key], v.expected[f.key], f.decimals));
+      close(evaluateSheet({ ...sheet.cells, ...v.cells, ...formulas, [f.key]: candidate }, bounds, tables, [f.key])[f.key], v.expected[f.key], f.decimals));
   const whereItGoesWrong = (f) => repairAdvice(formulas[f.key], (candidate) => isRight(f, candidate), {
     key: f.key,
     cells: [...readable, ...fields.map((x) => x.key)].filter((k) => k !== f.key),
