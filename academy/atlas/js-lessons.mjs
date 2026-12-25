@@ -6,7 +6,7 @@
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { friendlyJsError } from "./js-diagnostics.mjs";
-import { errorHtml, jsHelp } from "./js-help.mjs";
+import { errorFrom, errorHtml, jsHelp } from "./js-help.mjs";
 import { buildAtlasJsDocument } from "./js-document.mjs";
 import {
   ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS as HELP, ATLAS_JS_MODULE2_WORK_ITEMS, createAtlasJsCurriculumSkippedResult, evaluateAtlasJsCurriculumScenario,
@@ -241,9 +241,12 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
 
   function whyHtml(result, plan) {
     const scenario = plan.scenarios.find((s) => s.id === result.scenarioId);
+    const error = result.reasonCode === "runtime-error" ? errorFrom(result.technical) : null;
+    const advice = error && jsHelp(view.resultCode, error);
+    if (advice) return `<p>Your code stopped with an error. ${errorHtml(esc, { ...error, help: advice })}${lineButton(error.line)}</p>`;
     if (result.reasonCode === "runtime-error" || usesPage()) return `<ul class="lesson-diff">${lessonDifferences(result).map((d) => `<li>${esc(d)}</li>`).join("")}</ul>`;
-    const advice = centAdvice(result.expectedDisplay, result.observedDisplay);
-    return `<p><code>${esc(callText(scenario))}</code></p><dl><dt>Expected</dt><dd>${esc(result.expectedDisplay)}</dd><dt>Returned</dt><dd>${esc(result.observedDisplay)}</dd></dl>${advice ? `<p class="lesson-cent">${esc(advice)}</p>` : ""}`;
+    const cent = centAdvice(result.expectedDisplay, result.observedDisplay);
+    return `<p><code>${esc(callText(scenario))}</code></p><dl><dt>Expected</dt><dd>${esc(result.expectedDisplay)}</dd><dt>Returned</dt><dd>${esc(result.observedDisplay)}</dd></dl>${cent ? `<p class="lesson-cent">${esc(cent)}</p>` : ""}`;
   }
   function resultsHtml() {
     const { module, item } = lesson();

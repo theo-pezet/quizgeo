@@ -594,3 +594,10 @@
 **Preuve.** 160 vrais messages, produits par ce moteur, sont figés dans les tests avec le conseil attendu.
 **Ce qui ne change pas.** L'erreur complète reste visible. La correction, les exercices et la notation sont intacts. Le conseil lit du texte, il n'exécute rien.
 **Limite.** Si une version future de Python ou de pandas change ses phrases, on retombe sur le conseil général. Les phrases n'ont pas eu de relecture humaine.
+
+## D-088 — JavaScript : un conseil pour chaque erreur courante, et sous un test qui échoue
+
+**Constat.** 96 lignes fautives passées dans le vrai moteur : une quarantaine n'avaient aucun conseil (`if 3 > 2`, une virgule oubliée dans un tableau, `const x;`), et quelques conseils étaient faux (`print("a")` : « mets des guillemets » ; `Math.rand` : « find ? »). Dans les Modules 2 et 3, un test qui échouait sur une erreur ne donnait ni conseil ni ligne.
+**Décision.** `js-help.mjs` couvre ces cas. Sous un test qui échoue, la page dit la cause, le conseil et propose « Go to line ».
+**Preuve.** 44 nouveaux cas passent par le vrai moteur dans les tests.
+**Ce qui ne change pas.** Le moteur, le contrat de langage, la correction et les exercices. La page de diagnostic reste comme elle est.
