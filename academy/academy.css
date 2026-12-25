@@ -1641,6 +1641,17 @@ td.answer .live {
   align-items: center;
   font-size: .8125rem;
 }
+/* A program that draws and prints nothing: the chart comes first, not an empty console. */
+.pyconsole:empty:has(+ #pyFigures img),
+h2:has(+ .pyconsole:empty + #pyFigures img) {
+  display: none;
+}
+/* A whole chart fits without scrolling inside the panel. */
+@media (min-width: 901px) {
+  .ws-out:has(#pyFigures img) {
+    max-height: 560px;
+  }
+}
 #pyFigures img {
   max-width: 100%;
   border: 1px solid var(--line);

@@ -665,6 +665,114 @@
    ]
   },
   {
+   "id": "python:py9.chart-bars",
+   "version": 1,
+   "module": "first-charts",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.charts-with-matplotlib.write"
+   ]
+  },
+  {
+   "id": "python:py9.chart-ranking",
+   "version": 1,
+   "module": "first-charts",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.charts-with-matplotlib.write",
+    "python.lists.write"
+   ]
+  },
+  {
+   "id": "python:py9.chart-time",
+   "version": 1,
+   "module": "first-charts",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write",
+    "python.charts-with-matplotlib.write"
+   ]
+  },
+  {
+   "id": "python:py9.chart-two-years",
+   "version": 1,
+   "module": "first-charts",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.charts-with-matplotlib.write"
+   ]
+  },
+  {
+   "id": "python:py9.chart-relation",
+   "version": 1,
+   "module": "first-charts",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.charts-with-matplotlib.write"
+   ]
+  },
+  {
+   "id": "python:py9.chart-repair",
+   "version": 1,
+   "module": "first-charts",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.charts-with-matplotlib.interpret",
+    "python.charts-with-matplotlib.write"
+   ]
+  },
+  {
+   "id": "python:py9.chart-message",
+   "version": 1,
+   "module": "first-charts",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.charts-with-matplotlib.write",
+    "python.string-formatting.write"
+   ]
+  },
+  {
+   "id": "python:py9.chart-choice",
+   "version": 1,
+   "module": "first-charts",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.charts-with-matplotlib.interpret"
+   ]
+  },
+  {
    "id": "python:py3.pd-columns",
    "version": 1,
    "module": "data-pandas",
@@ -2645,6 +2753,61 @@
    "from": "python:py3.channel-kpis",
    "type": "practises",
    "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py9.chart-bars",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py9.chart-ranking",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py9.chart-ranking",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.chart-time",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py9.chart-time",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py9.chart-two-years",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py9.chart-relation",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py9.chart-repair",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py9.chart-message",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py9.chart-message",
+   "type": "practises",
+   "to": "concept:string-formatting"
+  },
+  {
+   "from": "python:py9.chart-choice",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
   },
   {
    "from": "python:py3.pd-columns",
