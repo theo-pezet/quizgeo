@@ -25,6 +25,7 @@ import {
   atlasJsRecordIds,
   previewAtlasJsMerge,
   mergeAtlasJsData,
+  pruneAtlasJsHistory,
 } from "./js-storage.mjs";
 import {
   ATLAS_JS_DOM_WORK_ITEMS,
@@ -32,7 +33,7 @@ import {
   getAtlasJsDomItem,
   getAtlasJsDomReferential,
 } from "./js-dom-curriculum.mjs";
-import { formsRecordIds, mergeFormsData, validateFormsData } from "./forms-storage.mjs";
+import { formsRecordIds, mergeFormsData, thinFormsHistory, validateFormsData } from "./forms-storage.mjs";
 
 export const ATLAS_STATE_SCHEMA = "skilltrail.atlas";
 export const ATLAS_STATE_VERSION = 2;
@@ -830,6 +831,11 @@ export function mergeAtlasBackup(current, backupDoc) {
     next.forms = formsMerged.data;
     addFormsReport(report, formsMerged.report);
   }
+  // Two devices with a long history: the older results go here too, otherwise
+  // the whole import would be refused.
+  const records = () => next.attempts.length + Object.values(next.revisions).flat().length + atlasJsRecordIds(next.javascript).length + formsRecordIds(next.forms).length;
+  const before = records();
+  if (makeRoom(next)) report.dropped += before - records();
   validateAtlasStateStructure(next);
   return { state: next, report };
 }
@@ -925,6 +931,25 @@ export function supersededJsAttempts(container, keep) {
     for (const attempt of sorted) if (!stay.has(attempt)) drop.add(attempt);
   }
   return drop;
+}
+
+// Old versions and superseded results go before saving or exporting becomes
+// impossible. Drafts, help and every result that carries evidence stay.
+export function makeRoom(state) {
+  const size = () => utf8ByteLength(JSON.stringify(state));
+  if (size() <= ATLAS_LIMITS.largeStateBytes) return false;
+  for (const keep of [ATLAS_LIMITS.historyWhenLarge, ...ATLAS_LIMITS.historyWhenVeryLarge]) {
+    for (const list of Object.values(state.revisions ?? {})) list.splice(0, Math.max(0, list.length - keep));
+    for (const container of [state.javascript, state.javascript?.module3]) {
+      if (!container) continue;
+      const drop = supersededJsAttempts(container, keep);
+      if (drop.size) container.attempts = container.attempts.filter((a) => !drop.has(a));
+      for (const activityId of Object.keys(container.revisions ?? {})) pruneAtlasJsHistory(container, activityId, keep);
+    }
+    if (state.forms) thinFormsHistory(state.forms, keep);
+    if (size() <= ATLAS_LIMITS.veryLargeStateBytes) break;
+  }
+  return true;
 }
 
 function jsOutcomeLabel(attempt, ref) {
