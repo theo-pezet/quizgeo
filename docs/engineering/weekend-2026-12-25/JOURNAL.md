@@ -244,3 +244,4 @@
 - ATLAS : trois autres façons justes d'écrire le projet « checkout » ajoutées aux tests ; toutes acceptées.
 - HTML, CSS, JavaScript, Python : guillemets courbes, tirets longs, points de suspension et ≥ ≠ expliqués (D-139, `phone-typing.test.mjs`).
 - SQL : mêmes signes expliqués avec les vrais messages de SQLite. Cellules du tableur et noms de fichiers Python : plus de majuscule automatique sur téléphone.
+- **Écart au mandat, à auditer.** Le 25 décembre vers 23 h 19 (Paris), j'ai remplacé la branche de travail distante `claude/friday-98` par un push forcé après un rebase, alors que le mandat interdit de réécrire l'histoire Git. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables. Rattachés aussitôt par une fusion et un push normal ; aucun contenu perdu, aucune branche publiée ou commune touchée. Désormais : nouvelle branche ou fusion, jamais de push forcé.
