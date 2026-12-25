@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`2c3af12`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`7ee90ea`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -40,6 +40,10 @@
 | 95 | `b3870f9` | Première sauvegarde suggérée, conservation demandée au navigateur |
 | 96 | `e4b52a9` | Démarrage : plus de page vide pendant le chargement ou après un échec |
 | 97 | `76c61eb` | Coupures réseau : ATLAS et Python retrouvent leur exécuteur |
+| 98 | `ecc6aff` | CI : installation du navigateur et de Python plus robuste |
+| 99 | `2c3af12` | Deux onglets : bouton « Use this tab », jamais deux écritures à la fois |
+| 100 | `dedd33b` | Finance : 8 000 exercices tiennent là où 3 700 saturaient |
+| 101 | `7ee90ea` | Finance : 25 exercices revus, anciennes versions gardées |
 
 ## C. Développements
 
@@ -61,7 +65,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 60 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 62 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.

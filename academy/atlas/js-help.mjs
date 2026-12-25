@@ -35,6 +35,7 @@ export function namesIn(code) {
   for (const line of code.split("\n").map(withoutTexts)) {
     for (const m of line.matchAll(/\b(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g)) names.push(m[1]);
     for (const m of line.matchAll(/\bfunction\b[^(]*\(([^)]*)\)/g)) names.push(...wordsOf(m[1]));
+    for (const m of line.matchAll(/(?:\(([^()]*)\)|([A-Za-z_$][\w$]*))\s*=>/g)) names.push(...wordsOf(m[1] ?? m[2]));
   }
   return names;
 }
@@ -76,6 +77,17 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Arrow functions/)) return "Write function (a) { return …; } instead of (a) => ….";
   if (has(/^Template literals/)) return 'Join texts with + instead: "Total: " + total.';
   if (has(/^constructor calls with new/) && /\bthrow\b/.test(bare)) return 'Here, write throw Error("…") without new.';
+  if (has(/^constructor calls with new/)) return "new is not available here. To keep one value per name, use an object: const known = {}; then known[id] = value.";
+  if (has(/^Unterminated template/)) return "A text starts with a ` but no ` ends it.";
+  if (has(/^Expected } to close the \$\{/)) return "Inside `…`, each ${ needs one value and its own }.";
+  if (has(/^The arrow =>/)) return "Write => on the same line as the parentheses before it.";
+  if (has(/^Regular expression/)) return "Regular expressions do not work here. Use text.includes, text.indexOf, text.split or text.startsWith.";
+  if (has(/^Destructuring/)) return "Take each value by its name: const price = product.price;";
+  if (has(/^Default parameter/)) return "A parameter cannot have a default value here. Give the value in the call.";
+  if (has(/^switch /)) return "Write if (…) { … } else if (…) { … } else { … } instead of switch.";
+  if (has(/^(?:Optional chaining|Nullish)/)) return "Test the value yourself, for example: if (product) { … }.";
+  if (has(/^Bitwise operators/)) return "For “and”, write &&. For “or”, write ||.";
+  if (has(/^for\.\.\.in|^the in operator/)) return "To go through an array, write for (const item of items).";
   if (has(/^cannot (?:set|read) propert(?:y|ies).* of null/)) return "The page has no such element. Compare your selector with the HTML of the page, and check the # before an id or the . before a class.";
   if (has(/^cannot (?:set|read) propert(?:y|ies).* of undefined/)) return "The value before the dot does not exist. Check its spelling, or the position in the array: the first one is [0].";
   if (has(/^not a function$/) || has(/^object is not extensible$/)) {

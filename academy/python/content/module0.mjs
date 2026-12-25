@@ -219,7 +219,7 @@ def test_new_data():
     },
     {
       id: "py0.conversion-rate",
-      version: 1,
+      version: 2,
       kind: "function",
       title: "Conversion rate, safely",
       mobile: ["py-start-5", "py-3", "py-err-2"],
@@ -259,6 +259,8 @@ def test_new_data():
     for _ in range(30):
         visits = rnd.randint(1, 100000)
         conv = rnd.randint(0, visits)
+        if round(conv / visits * 100, 2) != round(conv * 100 / visits, 2):
+            continue   # exactly between two values: both ways of writing it are right
         assert conversion_rate(conv, visits) == round(conv / visits * 100, 2), f"conversion_rate({conv}, {visits})"
 `,
       wrong: [`def conversion_rate(conversions, visits):\n    print(round(conversions / visits * 100, 2))\n`, `def conversion_rate(conversions, visits):\n    return round(conversions / visits * 100, 2)\n`],
@@ -483,13 +485,13 @@ def test_new_data():
     },
     {
       id: "py0.split-budget",
-      version: 1,
+      version: 2,
       kind: "function",
       title: "Split a budget to the cent",
       mobile: ["py-4", "py-8", "py-start-5"],
       concepts: ["dictionaries", "arithmetic-operators", "functions", "loops"],
       goal: "Combine a dictionary, rounding and a loop so that the parts add up exactly.",
-      instructions: ["shares maps each channel to its share of the budget in % (they add up to 100).", "Write split_budget(total, shares): channel → amount in euros with 2 decimals, so that the amounts add up exactly to total.", "Rule: give each channel its share rounded down to the cent, then give the cents left over to the channel with the largest share (the first one listed if several are equal)."],
+      instructions: ["shares maps each channel to its share of the budget in % (they add up to 100).", "Write split_budget(total, shares): channel → amount in euros with 2 decimals, so that the amounts add up exactly to total.", "Rule: give each channel its share rounded down to the cent, then give the cents left over to the channel with the largest share (the first one listed if several are equal).", "Count in whole cents before rounding down: Python stores decimals approximately, and 1138.85 * 100 gives 113884.99999999999, which would round down to a cent too few."],
       starter: `def split_budget(total, shares):
     ...
 
@@ -541,7 +543,8 @@ def test_new_data():
         base = {k: math.floor(tc * v / 100) for k, v in shares.items()}
         big = max(shares, key=shares.get)
         base[big] += tc - sum(base.values())
-        assert r == {k: c / 100 for k, c in base.items()}, f"split_budget({total}, {shares})"
+        want = {k: c / 100 for k, c in base.items()}
+        assert r == want, f"split_budget({total}, {shares}) should be {want}; got {r}. One cent away? Work in whole cents: round(total * 100), then share, then round down."
 `,
       wrong: [`def split_budget(total, shares):\n    return {c: round(total * s / 100, 2) for c, s in shares.items()}\n`],
       hints: ["Work in whole cents (total × 100) to avoid decimal surprises, and convert back at the end.", "math.floor rounds down; the cents left over = total cents − the sum of the rounded-down parts.", "max(shares, key=shares.get) gives the channel with the largest share (the first one if equal)."],

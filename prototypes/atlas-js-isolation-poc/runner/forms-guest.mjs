@@ -106,6 +106,18 @@ export const FORMS_GUEST_CODE = String.raw`
   blocked("reset", "Set each value yourself.");
   blocked("submit", "Listen for the submit event instead.");
   blocked("elements", "Read each field with document.querySelector.");
+  // Common names that would otherwise be undefined, or fail without a reason.
+  [
+    ["innerText", "Use textContent."],
+    ["insertAdjacentHTML", "Use textContent: it never turns a customer's text into HTML."],
+    ["querySelectorAll", "Use document.querySelector('#id')."],
+    ["onclick", "Use addEventListener('click', yourFunction)."],
+    ["onsubmit", "Use addEventListener('submit', yourFunction)."],
+    ["oninput", "Use addEventListener('input', yourFunction)."],
+    ["onchange", "Use addEventListener('change', yourFunction)."],
+    ["firstChild", lists ? "To empty an element, use replaceChildren()." : "Use document.querySelector('#id')."],
+    ["childNodes", lists ? "Rebuild the list from your data instead of reading it back." : "Use document.querySelector('#id')."]
+  ].forEach(function (one) { if (!descriptor(Element.prototype, one[0])) blocked(one[0], one[1]); });
   freeze(Element.prototype);
 
   var page = {};

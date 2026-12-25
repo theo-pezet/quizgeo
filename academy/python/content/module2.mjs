@@ -229,13 +229,13 @@ def test_first_of_equals():
     },
     {
       id: "py2.validate-row",
-      version: 1,
+      version: 2,
       kind: "function",
       title: "Check a row before using it",
       mobile: ["py-err-4", "py-pratiques-1", "py-regex-1"],
       concepts: ["data-validation", "dictionaries", "dates-and-times"],
       goal: "List everything wrong with an input, instead of crashing on the first problem.",
-      instructions: ["Write problems(row) for a campaign row (a dictionary of text values, as read by csv.DictReader). Return a list of messages, empty when the row is fine:", "\"missing <field>\" for each of date, channel, spend, conversions that is absent or blank; \"bad date\" if date is not a real YYYY-MM-DD date; \"bad spend\" if spend is not a number or is negative; \"bad conversions\" if conversions is not a whole number ≥ 0.", "Check the fields in that order; a missing field gets no other message."],
+      instructions: ["Write problems(row) for a campaign row (a dictionary of text values, as read by csv.DictReader). Return a list of messages, empty when the row is fine:", "\"missing <field>\" for each of date, channel, spend, conversions that is absent or blank; \"bad date\" if date is not a real YYYY-MM-DD date; \"bad spend\" if spend is not a number or is negative; \"bad conversions\" if conversions is not a whole number ≥ 0.", "A missing field gets no other message. The order of the messages does not matter."],
       starter: `from datetime import date
 
 
@@ -285,11 +285,14 @@ print(problems({"date": "2026-02-30", "channel": "Search", "spend": "-5", "conve
 
 def test_example():
     """30 February and a negative spend are both reported."""
-    assert problems({"date": "2026-02-30", "channel": "Search", "spend": "-5", "conversions": "3"}) == ["bad date", "bad spend"]
+    got = problems({"date": "2026-02-30", "channel": "Search", "spend": "-5", "conversions": "3"})
+    assert sorted(got) == ["bad date", "bad spend"], f"expected 'bad date' and 'bad spend'; got {got}"
 
 def test_missing():
-    """Missing or blank fields are reported, in order, without other messages."""
-    assert problems({"date": "", "spend": "abc"}) == ["missing date", "missing channel", "missing conversions", "bad spend"], problems({"date": "", "spend": "abc"})
+    """Missing or blank fields are reported, without other messages about them."""
+    got = problems({"date": "", "spend": "abc"})
+    want = ["missing date", "missing channel", "bad spend", "missing conversions"]
+    assert sorted(got) == sorted(want), f"expected {want}; got {got}"
 
 def test_conversions():
     """Conversions must be a whole number ≥ 0: '2.5', '-1', 'two' are bad."""
@@ -310,7 +313,7 @@ def test_new_data():
         conv = rnd.choice(["0", "7", "-2", "3.0"])
         row = {"date": f"{y}-{m:02d}-{d:02d}", "channel": "C", "spend": spend, "conversions": conv}
         exp = ([] if good_date else ["bad date"]) + (["bad spend"] if spend in ("-3", "x") else []) + ([] if conv in ("0", "7") else ["bad conversions"])
-        assert problems(row) == exp, f"{row} → expected {exp}, got {problems(row)}"
+        assert sorted(problems(row)) == sorted(exp), f"{row} → expected {exp}, got {problems(row)}"
 `,
       wrong: [`def problems(row):\n    found = []\n    for f in ["date", "channel", "spend", "conversions"]:\n        if f not in row:\n            found.append(f"missing {f}")\n    return found\n`],
       hints: ["(row.get(field) or \"\").strip() is empty when the field is absent, None or blank.", "date.fromisoformat(\"2026-02-30\") raises ValueError: catch it to add \"bad date\".", "For conversions, text.isdigit() is True only for whole numbers without a sign."],
@@ -320,13 +323,13 @@ def test_new_data():
     },
     {
       id: "py2.handle-errors",
-      version: 1,
+      version: 2,
       kind: "function",
       title: "Keep going, and say what failed",
       mobile: ["py-err-4", "py-3"],
       concepts: ["exception-handling", "functions"],
       goal: "Raise errors where they happen and handle them where you can decide what to do.",
-      instructions: ["cpa(spend, conversions) must raise ValueError(\"no conversions\") when conversions is 0 and ValueError(\"negative spend\") when spend < 0; otherwise return spend / conversions rounded to 2 decimals.", "cpa_report(rows) takes (name, spend, conversions) tuples and returns (results, errors): results maps name → CPA for the rows that worked; errors maps name → the error message for the others. One bad row must not stop the report."],
+      instructions: ["cpa(spend, conversions) must raise ValueError(\"no conversions\") when conversions is 0 and ValueError(\"negative spend\") when spend < 0; otherwise return spend / conversions rounded to 2 decimals.", "cpa_report(rows) takes (name, spend, conversions) tuples and returns (results, errors): results maps name → CPA for the rows that worked; errors maps name → the error message for the others. One bad row must not stop the report.", "When both are wrong, either message is accepted."],
       starter: `def cpa(spend, conversions):
     return round(spend / conversions, 2)
 
@@ -385,12 +388,11 @@ def test_new_data():
     rows = [(f"c{i}", rnd.choice([-5, 0, rnd.randint(1, 900)]), rnd.choice([0, rnd.randint(1, 40)])) for i in range(30)]
     results, errors = cpa_report(rows)
     for n, s, c in rows:
-        if s < 0:
-            assert errors.get(n) == "negative spend", n
-        elif c == 0:
-            assert errors.get(n) == "no conversions", n
+        why = (["negative spend"] if s < 0 else []) + (["no conversions"] if c == 0 else [])
+        if why:
+            assert errors.get(n) in why, f"row {(n, s, c)}: errors should have {' or '.join(map(repr, why))}; got {errors.get(n)!r}"
         else:
-            assert results.get(n) == round(s / c, 2), n
+            assert results.get(n) == round(s / c, 2), f"row {(n, s, c)}: results should have {round(s / c, 2)}; got {results.get(n)!r}"
 `,
       wrong: [`def cpa(spend, conversions):\n    if spend < 0 or conversions == 0:\n        return None\n    return round(spend / conversions, 2)\n\ndef cpa_report(rows):\n    return {n: cpa(s, c) for n, s, c in rows}, {}\n`, `def cpa(spend, conversions):\n    if spend < 0:\n        raise ValueError("negative spend")\n    if conversions == 0:\n        raise ValueError("no conversions")\n    return round(spend / conversions, 2)\n\ndef cpa_report(rows):\n    results, errors = {}, {}\n    try:\n        for name, spend, conversions in rows:\n            results[name] = cpa(spend, conversions)\n    except ValueError as e:\n        errors["report"] = str(e)\n    return results, errors\n`],
       hints: ["In cpa, test the two bad cases first and raise ValueError(\"…\").", "In cpa_report, put try / except around the call for one row — inside the loop, so the loop continues.", "except ValueError as e: errors[name] = str(e)"],

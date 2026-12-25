@@ -2,9 +2,9 @@
 
 - **Mis à jour :** 2026-12-25, matin (UTC)
 - **En ligne :** QA9 (`d247bf7`, produit P9 `478d2dc`), 43/43 contrôles externes
-- **Prête à publier :** QA12, branche figée `academy/qa12-ready`, produit `e6bfbe6` (voir `RELEASES.md`). Elle remplace QA11 et QA10
-- **Branches ouvertes :** `claude/friday-*` (branches de travail). PR 61 à 99 fusionnées, sauf la 82, remplacée par la 83
-- **Avant lundi :** QA12 prête contient les PR 61 à 99. Refaire l’épingle et avancer `academy/qa12-ready` après chaque lot dont la CI est verte
+- **Prête à publier :** QA12, branche figée `academy/qa12-ready`, produit `21afebc` (voir `RELEASES.md`). Elle remplace QA11 et QA10
+- **Branches ouvertes :** `claude/friday-*` (branches de travail). PR 61 à 101 fusionnées, sauf la 82, remplacée par la 83
+- **Avant lundi :** QA12 prête contient les PR 61 à 101. Refaire l’épingle et avancer `academy/qa12-ready` après chaque lot dont la CI est verte
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 - **Rythme (Théo, 25 déc. matin) :** 6 % du quota hebdomadaire utilisés depuis jeudi 22 h ; il vise 100 % lundi à minuit (remise à zéro lundi 3 h, heure de Paris). Il faut environ trois fois plus de travail par heure : enchaîner les missions sans s'arrêter entre deux, préparer la suivante pendant la CI, choisir des chantiers plus grands. Le compteur n'est pas visible depuis la session : se recaler quand Théo donne un chiffre. La qualité et les limites du mandat passent avant le quota.
 - **Chantiers prévus :** 1) stockage Finance : fait (D-059) ; 2) relecture critique de tout le contenu, du point de vue d'un débutant ; 3) projet transversal Finance, Python et ATLAS ; 4) nouveaux modules si les trois premiers sont solides.
@@ -20,7 +20,7 @@
 | Module 8, exercices à refaire, historique HTML, page Backup, paquet QA12 | Fusionnés (PR 81) |
 | Listes Finance, dates de sauvegarde, notes QA12 (hors QA12) | Fusionnés (PR 83) |
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
-| Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 99) |
+| Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 101) |
 | Suite | Relecture critique par un apprenant débutant (ATLAS puis Finance), puis version suivante si le lot le justifie |
 | Rapport final | Lundi 28 décembre |
 

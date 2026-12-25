@@ -63,7 +63,7 @@
   },
   {
    "id": "python:py0.conversion-rate",
-   "version": 1,
+   "version": 2,
    "module": "reading-to-writing",
    "kind": "function",
    "project": null,
@@ -137,7 +137,7 @@
   },
   {
    "id": "python:py0.split-budget",
-   "version": 1,
+   "version": 2,
    "module": "reading-to-writing",
    "kind": "function",
    "project": null,
@@ -456,7 +456,7 @@
   },
   {
    "id": "python:py2.validate-row",
-   "version": 1,
+   "version": 2,
    "module": "errors-debugging-tests",
    "kind": "function",
    "project": null,
@@ -471,7 +471,7 @@
   },
   {
    "id": "python:py2.handle-errors",
-   "version": 1,
+   "version": 2,
    "module": "errors-debugging-tests",
    "kind": "function",
    "project": null,

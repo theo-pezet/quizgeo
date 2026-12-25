@@ -294,7 +294,7 @@ export function createFormsRuntime(tools) {
     dispose(active);
     const started = performance.now();
     if (request.type === "form-event") throw new Error("Unexpected request.");
-    const checked = validateSource(request.code);
+    const checked = validateSource(request.code, { syntax: 2 });
     if (!checked.ok) return result(request, started, 0, { status: "out_of_scope", validation: normalizeValidation(checked) });
     let session = null;
     let runStarted = started;
