@@ -171,3 +171,15 @@ test("tranche 3 review: merging works on a copy, enforces caps, skips cross-coll
   assert.equal(r3.updated, 1);
   assert.equal(q.code("py0.ctr"), "v1 edited");
 });
+
+test("a large workspace exported from here can be imported again", () => {
+  const a = openPythonStore(memory(), { now });
+  const code = "x = 1  # note\n".repeat(7000);
+  for (const id of ["py0.ctr", "py0.budget-reste"]) for (let i = 0; i < LIMITS.revisionsPerExercise; i++) assert.notEqual(a.save(id, code + i, "run"), false);
+  const file = JSON.stringify(exportBackup(a), null, 1);
+  assert.ok(file.length > LIMITS.importBytes, String(file.length));
+  const b = openPythonStore(memory(), { now });
+  const r = mergeBackup(b, file);
+  assert.equal(r.revisions, 2 * LIMITS.revisionsPerExercise);
+  assert.equal(b.code("py0.ctr"), a.code("py0.ctr"));
+});

@@ -30,7 +30,7 @@ import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
 import { focusModule } from "./module-path.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
 import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
-import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
+import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
   VERSION_V1,
@@ -1884,7 +1884,7 @@ function downloadText(filename, text) {
 }
 function download(at = new Date().toISOString()) {
   const bundle = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
-  downloadText(`skilltrail-academy-backup-${bundle.exportedAt.slice(0, 10)}.json`, JSON.stringify(bundle, null, 2));
+  downloadText(`skilltrail-academy-backup-${bundle.exportedAt.slice(0, 10)}.json`, JSON.stringify(bundle, null, 1));
   return bundle;
 }
 
@@ -2569,7 +2569,7 @@ document.addEventListener("change", async (e) => {
   if (e.target.id !== "importFile" || !e.target.files[0]) return;
   const file = e.target.files[0];
   try {
-    if (file.size > 5_000_000) throw Error("File too large.");
+    if (file.size > MAX_IMPORT_BYTES) throw Error("File too large.");
     const parsed = parseBackup(await file.text());
     importing = { parsed, preview: previewImport(state, parsed.records) };
   } catch (err) {

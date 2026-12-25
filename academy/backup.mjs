@@ -3,18 +3,23 @@
 //
 // A backup file holds the raw text of every Academy storage key (so even an
 // unreadable save travels with it, byte for byte) plus the readable state.
+// The current save is written once: its raw text is left out when it is
+// exactly the state.
 // Import accepts this format and also older exports (plain v3, v2 or v1
 // saves). Records are merged by id: known ids are skipped, ids with a
 // different content are reported as conflicts and the current version wins.
 
-import { merge, validate, fromLegacy, quarantinePrefix, storageKeys, prefKeys } from "./progress.mjs";
+import { key, merge, validate, fromLegacy, quarantinePrefix, storageKeys, prefKeys } from "./progress.mjs";
 
 export const FORMAT = "skilltrail.academy.backup";
-export const MAX_IMPORT_BYTES = 5_000_000;
+// Earlier versions wrote the current save twice, indented: a full browser
+// storage (about 5 million characters) then gave a file of about 15 MB.
+export const MAX_IMPORT_BYTES = 20_000_000;
 
 export function exportBundle(raw, state, at = new Date().toISOString()) {
+  const same = Boolean(state) && raw[key] === JSON.stringify(state);
   const keys = Object.keys(raw).filter(
-    (k) => storageKeys.includes(k) || prefKeys.includes(k) || k.startsWith(quarantinePrefix),
+    (k) => !(same && k === key) && (storageKeys.includes(k) || prefKeys.includes(k) || k.startsWith(quarantinePrefix)),
   );
   return {
     format: FORMAT,

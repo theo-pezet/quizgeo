@@ -233,3 +233,32 @@ test("Summit phase 2: restore brings lesson item seeds forward and keeps open it
   const res = submitItem(u, slotOf("math.ratios", "share"), { share: String(p.snapshot.fields[0].expected) });
   assert.equal(res.items[0].status, "correct");
 });
+
+test("a full browser storage can be exported and imported again, in both backup formats", async () => {
+  const { MAX_IMPORT_BYTES } = await import("./backup.mjs");
+  const { MAX_FINANCE_SECTION_CHARS } = await import("./global-backup.mjs");
+  const { store } = session();
+  const model = store.state.attempts.at(-1);
+  // Browsers keep about 5 million characters per site.
+  while (JSON.stringify(store.state).length < 4_900_000)
+    for (let i = 0; i < 100; i++) store.state.attempts.push({ ...structuredClone(model), id: `long-${store.state.attempts.length}` });
+  assert.ok(store.save());
+  const text = store.raw()[key];
+  const bundle = exportBundle(store.raw(), store.state);
+  assert.equal(Object.hasOwn(bundle.raw, key), false, "written once");
+  assert.ok(JSON.stringify(bundle).length <= MAX_FINANCE_SECTION_CHARS);
+  // Files of earlier versions held the save twice, with indentation.
+  const before = JSON.stringify({ ...bundle, raw: { ...bundle.raw, [key]: text } }, null, 2);
+  for (const file of [JSON.stringify(bundle, null, 1), before]) {
+    assert.ok(file.length <= MAX_IMPORT_BYTES, String(file.length));
+    assert.equal(parseBackup(file).records.attempts.length, store.state.attempts.length);
+  }
+});
+
+test("a save that differs from the open session is exported next to it", () => {
+  const { store } = session();
+  const saved = store.raw()[key];
+  note(store.state, "finance-v1-9", "Not saved yet.");
+  const bundle = exportBundle(store.raw(), store.state);
+  assert.equal(bundle.raw[key], saved);
+});

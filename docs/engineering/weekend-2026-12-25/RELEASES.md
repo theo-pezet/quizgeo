@@ -40,8 +40,8 @@
 
 ## QA12 — prête, non publiée (à publier à la place de QA11)
 
-- **Commit à taguer :** `71386f4440deb7f697c58e4970141017dbe52d77` (branche figée `academy/qa12-ready`), produit P12 `3ef862842ed9d77319873b678fcbcdb0610fda56`.
-- **Contenu :** QA11 + ATLAS Modules 7 et 8, touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. [PR 92](https://github.com/theo-pezet/quizgeo/pull/92), qui inclut les PR 73 à 91.
+- **Commit à taguer :** `e7d3f08916dad2cc845f2fac37e67a4c2e9b69cf` (branche figée `academy/qa12-ready`), produit P12 `4d4fb7eaf6aadf25c8e81ffdb502968b9be74b04`.
+- **Contenu :** QA11 + ATLAS Modules 7 et 8, touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. [PR 93](https://github.com/theo-pezet/quizgeo/pull/93), qui inclut les PR 73 à 92.
 - **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
 - **Publier :** [créer le tag](https://github.com/theo-pezet/quizgeo/releases/new?tag=academy-qa%2Fdeploy-2026-12-28-qa12&target=academy%2Fqa12-ready&title=Academy%20QA12&prerelease=1), puis [approuver](https://github.com/theo-pezet/quizgeo/actions/workflows/academy-qa-deploy.yml).
