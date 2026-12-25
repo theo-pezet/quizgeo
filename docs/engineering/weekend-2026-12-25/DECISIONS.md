@@ -517,3 +517,11 @@
 **Constat 3.** L'écran promettait « rien n'est effacé » même quand d'anciens enregistrements étaient écartés.
 **Décision.** Il annonce leur nombre avant et après. La fusion est faite sur une copie pour l'aperçu.
 **Vérifié.** Deux appareils pleins réunis dans Chromium (7 364 enregistrements, 1,8 s) ; tests Node avec un stockage limité.
+
+## D-078 — Python : persévérer ne fait plus régresser une compétence
+
+**Constat.** Un exercice garde 40 versions du code. La plus ancienne partait, remises à zéro comprises. Or c'est une remise à zéro (et 7 jours) qui permet à un succès de compter « seul » après un indice. Après 60 essais de plus, « seul » redevenait « avec aide » : reproduit.
+**Décision.** Une remise à zéro ne part que s'il ne reste rien d'autre à enlever.
+**Limite.** Un historique déjà raccourci par QA9 ne peut pas être reconstitué.
+
+**Firefox et WebKit.** Parcours au hasard lancé dans la CI, sur une branche jetable jamais fusionnée (`claude/walk-engines`). Résultats dans CHECKPOINT.md.

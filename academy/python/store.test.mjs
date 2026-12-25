@@ -212,3 +212,21 @@ test("too many attempts: the oldest go, but a skill once shown stays in the Pass
   assert.equal(levels(kept)[0][1], "independent");
   assert.equal(attemptsWithin(data, data.attempts.length), data.attempts, "nothing changes under the limit");
 });
+
+test("practising more on an exercise never takes back what was shown without help", () => {
+  let t = Date.UTC(2026, 0, 1);
+  const s = openPythonStore(memory(), { now: () => new Date((t += 1000)).toISOString() });
+  s.save("py0.ctr", "first try", "run");
+  s.help("py0.ctr", "hint-1");
+  t += 8 * 86_400_000;
+  s.save("py0.ctr", "starter", "reset");
+  s.save("py0.ctr", "on my own", "run");
+  s.attempt("py0.ctr", 1, 1, [{ name: "test_ctr_value", ok: true }]);
+  const status = () => pythonEvidence(s.data, {})["python.arithmetic-operators.write"].status;
+  assert.equal(status(), "independent");
+  for (let i = 0; i < 60; i++) s.save("py0.ctr", "again " + i, "run");
+  assert.equal(s.revisions("py0.ctr").length, LIMITS.revisionsPerExercise);
+  assert.equal(status(), "independent");
+  for (let i = 0; i < 60; i++) s.save("py0.ctr", "reset " + i, "reset");
+  assert.equal(s.revisions("py0.ctr").length, LIMITS.revisionsPerExercise, "the limit holds even with resets only");
+});

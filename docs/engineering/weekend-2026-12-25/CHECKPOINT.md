@@ -22,6 +22,9 @@
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
 | Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 111) |
 | Suite | PR 111 (Passeport long, deux appareils pleins) à fusionner quand sa CI est verte ; lire le parcours au hasard Firefox et WebKit (branche jetable `claude/walk-engines`) |
+| Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 110) |
+| Suite | PR 111 (Passeport long, deux appareils pleins) à fusionner quand sa CI est verte, puis `claude/friday-39` (D-078) |
+| Parcours au hasard Firefox et WebKit | Téléphone : 5 parcours finis, environ 19 000 actions, aucun défaut (alertes : consignes qui emploient « undefined »). Ordinateur, dix jours plus tard : relancé |
 | Rapport final | Lundi 28 décembre |
 
 **Règles pour la suite :** PR vers `academy/checkpoint-qa`, fusion quand la CI est verte. Aucun déploiement avant lundi : un seul tag et une seule approbation, donnés par Théo (la session ne peut pas créer de tag).
