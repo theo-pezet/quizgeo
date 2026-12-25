@@ -1,0 +1,83 @@
+// The simulated Git against the real one: same commands, then the same folder,
+// staging area, conflicts, branches, commits, server, short status and success.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { runCommands, history, state, openRepository } from "./git-engine.mjs";
+import { hasGit, realRepository } from "./git-real.mjs";
+
+const skip = hasGit() ? false : "the real Git is not installed here";
+const sort = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)));
+function picture(repo) {
+  const folder = sort(repo.files);
+  if (!repo.index) return { folder };
+  const line = (id) => ({ messages: history(repo, id).map((c) => c.message.split("\n")[0].replace(" of the shop's server", " of the server")).sort(), tree: sort(repo.commits[id].tree) });
+  const s = state(repo), code = { new: "A", modified: "M", deleted: "D" }, rows = {};
+  for (const { path, kind } of s.staged) rows[path] = code[kind] + " ";
+  for (const { path, kind } of s.changed) rows[path] = (rows[path]?.[0] ?? " ") + code[kind];
+  return {
+    folder, index: sort(Object.fromEntries(Object.entries(repo.index).filter(([p]) => !repo.conflicts.includes(p)))), conflicts: [...repo.conflicts].sort(),
+    status: [...Object.entries(rows).map(([p, c]) => `${c} ${p}`), ...s.untracked.map((p) => `?? ${p}`)].sort(), head: repo.head,
+    refs: sort(Object.fromEntries([...Object.entries(repo.branches), ...Object.entries(repo.tracking).map(([n, id]) => ["origin/" + n, id])].map(([n, id]) => [n, line(id)]))),
+    server: repo.remote ? sort(Object.fromEntries(Object.entries(repo.remote).map(([n, id]) => [n, line(id).messages && repo.commits[id].message.split("\n")[0].replace(" of the shop's server", " of the server")]))) : null,
+  };
+}
+// Conflicted lines of the short status are compared through "conflicts".
+// The ids of commits differ: they hold the date and the author.
+const noIds = (o) => o && Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.replace(/^>>>>>>> (parent of )?[0-9a-f]{7,40}/gm, ">>>>>>> $1id")]));
+const tidy = (p) => ({ ...p, folder: noIds(p.folder), ...(p.status ? { index: noIds(p.index), status: p.status.filter((l) => !p.conflicts.includes(l.slice(3))), refs: Object.fromEntries(Object.entries(p.refs).map(([k, v]) => [k, { ...v, tree: noIds(v.tree) }])) } : {}) });
+export function compare(setup, lines) {
+  const real = realRepository(setup);
+  try {
+    assert.deepEqual(tidy(picture(openRepository(setup))), tidy(real.picture()), "the starting folder");
+    for (let i = 0; i < lines.length; i++) {
+      const told = lines.slice(0, i + 1).join("\n");
+      const { repo, steps } = runCommands(setup, told);
+      const r = real.run(lines[i]);
+      assert.equal(steps.at(-1).code === 0, r.code === 0, `success of the last line\n${told}\n--- simulated\n${steps.at(-1).output.join("\n")}\n--- real (${r.code})\n${r.output}`);
+      assert.deepEqual(tidy(picture(repo)), tidy(real.picture()), `state after\n${told}\n--- real\n${r.output}`);
+    }
+  } finally { real.close(); }
+}
+
+const LINE = "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\n";
+const BASE = { commits: [{ message: "Start", files: { "a.txt": LINE, "b.txt": "b\n", "css/s.css": "x\n" } }, { message: "Second", files: { "b.txt": "b\nbb\n" } }] };
+const TEAM = {
+  remote: true,
+  commits: [
+    { message: "Start", files: { "a.txt": LINE, "b.txt": "b\n" } },
+    { message: "Colleague", colleague: true, author: "Ana", files: { "a.txt": LINE.replace("one", "ONE") } },
+    { message: "Mine", pushed: false, files: { "a.txt": LINE.replace("eight", "EIGHT") } },
+  ],
+};
+const SCENES = {
+  "a first commit": [{ files: { "a.txt": "a\n", "secret.env": "k\n" } }, ["git status", "git init", "git commit -m 'Empty'", "echo 'secret.env' > .gitignore", "git add .", "git status", "git commit -m 'First'", "git add secret.env", "git log --oneline", "git add nothing.txt"]],
+  "staging in two parts": [BASE, ["echo 'c' >> a.txt", "echo 'd' >> b.txt", "git add a.txt", "echo 'e' >> a.txt", "git status", "git diff", "git diff --staged", "git commit -m 'One'", "git restore b.txt", "git restore --staged a.txt", "git restore .", "git commit -m 'None'"]],
+  "a deleted file comes back": [BASE, ["rm a.txt", "git status", "git restore a.txt", "git rm b.txt", "git restore --staged b.txt", "git restore b.txt", "git restore --source HEAD~1 b.txt", "git rm --cached css/s.css", "git commit -m 'Untrack'", "git status"]],
+  "branches": [BASE, ["git switch -c x", "echo 'c' >> a.txt", "git switch main", "git commit -am 'On main'", "git switch x", "echo 'z' >> a.txt", "git switch main", "git commit -am 'X'", "git switch main", "git merge x", "git status", "git merge --abort", "git merge x", "echo 'both' > a.txt", "git commit -m 'Too soon'", "git add a.txt", "git commit -m 'Merged'", "git branch -d x", "git branch -d x"]],
+  "revert and reset": [BASE, ["git revert --no-edit HEAD", "git revert --no-edit HEAD", "git reset --soft HEAD~1", "git reset", "git reset --hard HEAD~1", "git reset --hard HEAD", "git revert HEAD~9"]],
+  "a revert that collides": [BASE, ["echo 'x' > b.txt", "git commit -am 'Third'", "git revert --no-edit HEAD~1", "git revert --abort", "git revert --no-edit HEAD~1", "echo 'y' > b.txt", "git add b.txt", "git revert --continue"]],
+  "a team": [TEAM, ["git push", "git fetch", "git status", "git push", "git pull", "git push", "git switch -c x", "echo 'n' > n.txt", "git add n.txt", "git commit -m 'New'", "git push", "git push -u origin x", "git branch -a", "git switch main", "git branch -d x", "git merge x", "git push"]],
+  "a colleague's branch": [{ remote: true, commits: [...TEAM.commits, { message: "Theirs", colleague: true, branch: "promo", files: { "p.txt": "p\n" } }] }, ["git switch promo", "git fetch", "git switch promo", "git log --oneline", "git switch main", "git merge promo", "git merge origin/main"]],
+};
+for (const [name, [setup, lines]] of Object.entries(SCENES)) test(`like the real Git: ${name}`, { skip }, () => compare(setup, lines));
+
+// Random work, always the same: a generator with a fixed start.
+export function randomLines(seed, count) {
+  let x = seed * 2654435761 >>> 0 || 1;
+  const pick = (list) => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return list[x % list.length]; };
+  const file = () => pick(["a.txt", "b.txt", "css/s.css", "new.txt", "."].slice(0, 4)), any = () => pick(["a.txt", "b.txt", "new.txt", "css", "."]);
+  const branch = () => pick(["main", "x", "y"]), word = () => pick(["red", "blue", "one", "two"]);
+  let n = 0;
+  return Array.from({ length: count }, () => pick([
+    () => `echo '${word()}' >> ${file()}`, () => `echo '${word()}' >> ${file()}`, () => `echo '${word()}' > ${file()}`, () => `rm ${file()}`,
+    () => `git add ${any()}`, () => `git add ${any()}`, () => `git commit -m 'c${++n}'`, () => `git commit -am 'c${++n}'`, () => `git commit -am 'c${++n}'`,
+    () => `git restore ${any()}`, () => `git restore --staged ${any()}`, () => `git restore --source HEAD~1 ${any()}`,
+    () => `git switch ${branch()}`, () => `git switch ${branch()}`, () => `git switch -c ${pick(["x", "y"])}`, () => `git merge ${branch()}`, () => `git merge ${branch()}`,
+    () => "git merge --abort", () => `git reset --${pick(["soft", "mixed", "hard"])} ${pick(["HEAD", "HEAD~1"])}`, () => `git reset ${file()}`, () => `git revert --no-edit ${pick(["HEAD", "HEAD~1"])}`,
+    () => "git revert --abort", () => `git rm ${pick(["", "--cached "])}${file()}`, () => `git branch -d ${branch()}`, () => "git pull", () => "git push", () => `git push -u origin ${branch()}`, () => "git fetch",
+    () => `echo '${pick(["new.txt", "*.css", "css/", "!new.txt"])}' >> .gitignore`,
+  ])());
+}
+test("like the real Git: random work", { skip }, () => {
+  for (let seed = 1; seed <= 12; seed++) compare(seed % 2 ? TEAM : BASE, randomLines(seed, 14));
+});
