@@ -944,3 +944,11 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Constat.** Du code collé depuis un document ou une messagerie arrive avec des guillemets courbes, un tiret long à la place de `--`, ou « … » en un seul caractère. Python et le JavaScript expliquaient les guillemets ; le HTML accusait un autre attribut, et les autres signes ne recevaient aucun conseil juste.
 
 **Décision.** Chaque laboratoire nomme le signe et dit quoi écrire. En HTML, un guillemet courbe dans une phrase ou à l'intérieur de guillemets droits reste une écriture normale. Rien n'est corrigé à la place de l'apprenant.
+
+## D-140 — Les conseils JavaScript mesurés sur des fautes glissées dans du code juste
+
+**Méthode.** Dix-sept fautes de débutant (parenthèse oubliée, `and` pour `&&`, point oublié, ligne perdue…) sont glissées au hasard dans les solutions des activités JavaScript, puis exécutées. Sur 1 067 programmes arrêtés, 971 recevaient un conseil ; plusieurs de ces conseils désignaient la mauvaise faute.
+
+**Décision.** 1 064 reçoivent maintenant un conseil, et les conseils trompeurs relevés sont remplacés : `and`/`or` venus de Python, `;` avant la parenthèse, point oublié, accolade manquante plus haut, `const` oublié. Quatorze de ces cas sont tenus par `atlas/js-slips.test.mjs`.
+
+**Limite.** Les chiffres disent qu'un conseil existe, pas qu'il est toujours le bon. La justesse a été relue par l'agent sur une liste regroupée, sans apprenant réel. 179 autres fautes n'arrêtent pas le programme : elles relèvent des tests de l'exercice.
