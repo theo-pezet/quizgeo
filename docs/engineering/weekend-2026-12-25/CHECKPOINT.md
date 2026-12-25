@@ -21,7 +21,7 @@
 | Listes Finance, dates de sauvegarde, notes QA12 (hors QA12) | Fusionnés (PR 83) |
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
 | Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 120) |
-| Suite | PR 120 (SQL, pandas, web ; D-091 à D-093) à fusionner quand sa CI est verte |
+| Suite | Un premier modèle à la main (D-094) : PR suivante, CI en cours. Ensuite : relecture des nouveaux modules |
 | Parcours au hasard Firefox et WebKit | Fini : 12 parcours, environ 60 000 actions, téléphone et ordinateur, aucun défaut (fausses alertes : consignes qui emploient « undefined ») |
 | Rapport final | Lundi 28 décembre |
 
