@@ -284,6 +284,18 @@ const FORMULAS = {
   },
   "bud.cash-profit": ({ customers, cac, monthly, months }) => ({ out: customers * cac, in: customers * monthly * months }),
   // Tables: the same figures, reached line by line and not by group.
+  "sheet.first-amounts": ({ rows }) => Object.fromEntries(rows.map((x, i) => ["D" + (i + 2), Array(x.quantity).fill(x.price).reduce((a, b) => a + b, 0)])),
+  "sheet.first-budget": ({ costs, budget }) => {
+    let left = budget;
+    for (const x of costs) left -= x;
+    return { B8: budget - left, B10: left };
+  },
+  "sheet.first-fee": ({ fee, orders }) => {
+    let all = 0;
+    const out = {};
+    orders.forEach((x, i) => (all += out["C" + (i + 4)] = fee + x));
+    return { ...out, C10: all };
+  },
   "sheet.sumif": ({ channels, rows }) => {
     const out = Object.fromEntries(channels.flatMap((_, i) => [["F" + (i + 2), 0], ["G" + (i + 2), 0]]));
     for (const x of rows) (out["F" + (channels.indexOf(x.channel) + 2)] += x.amount), out["G" + (channels.indexOf(x.channel) + 2)]++;
@@ -820,6 +832,7 @@ test("worked examples are arithmetically right", () => {
     "acq.first-order": [[80 * 0.3, 24], [24 - 30, -6], [1 / 0.3, 3.33], [1 / 0.4, 2.5], [1 / 0.5, 2]],
     "acq.incrementality": [[(1250 / 50000) * 100, 2.5], [(200 / 10000) * 100, 2], [0.005 * 50000, 250], [9000 / 900, 10], [9000 / 250, 36]],
     "fin.sheet": [[((40 - 16) / 40) * 100, 60], [10 - 4 / 2, 8]],
+    "fin.sheet-first": [[24 * 3, 72], [12 * 2, 24], [72 + 24, 96], [30 * 3, 90], [90 + 24, 114]],
     "fin.sheet-totals": [[80 + 120, 200], [200 / 2, 100]],
     "fin.sheet-lookup": [[3 * 12, 36]],
     "fin.sheet-report": [[(100 * 10 + 900 * 50) / 100, 460], [(460 / 1000) * 100, 46], [(10 + 50) / 2, 30]],

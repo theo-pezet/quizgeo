@@ -216,3 +216,4 @@
 - ATLAS : Module 1C, huit exercices pour écrire ses premières lignes de JavaScript (D-123).
 - SQL : quatre premières requêtes, un mot à la fois (D-124).
 - Accueil : un point de départ pour chaque matière à la première visite (D-125).
+- Tableur : leçon « Your first formulas » et conseils pour cinq erreurs de débutant (D-126). Première CI de la PR 134 rouge : un compteur de chapitres de mon propre test, corrigé.

@@ -868,3 +868,11 @@ Même constat que D-122 et D-123 : la première requête cumulait colonnes, deux
 ## D-125 — Accueil : un départ pour chaque matière
 
 À la première visite, l'accueil ne proposait que les ratios. Sous cette carte, inchangée, quatre lignes mènent au premier pas des autres matières : tableur, Python, bases de données, pages web (si ATLAS est disponible). Elles disparaissent dès qu'il y a du travail à reprendre. Un seul bouton orange reste à l'écran.
+
+## D-126 — Tableur : « Your first formulas », avant la leçon existante
+
+La première formule demandée était une marge en pourcentage, avec parenthèses. La nouvelle leçon `fin.sheet-first` n'a aucun prérequis : multiplier deux cellules, additionner une liste, réutiliser son total, fixer une cellule avec `$`. Elle a ses propres compétences (`analytics.sheet-start.*`) et ne prouve rien d'autre. `fin.sheet` (publiée) ne change pas. La carte « Spreadsheets » de l'accueil mène à la nouvelle leçon.
+
+Correcteur : cinq erreurs de débutant ont maintenant un conseil précis (`=` oublié, `SUM(B2,B6)`, `SUM(B2-B6)`, cellule vide lue, montant en trop), et une plage proposée ne contient plus de cellule vide à la fin. Un conseil n'est donné que si la formule réparée est juste sur la feuille et sur ses variantes ; aucun statut ne change. Le prix fixe est placé en B1 : sur un téléphone, F1 sortait de l'écran.
+
+Tests existants touchés : `test_lessons.py` (ajout des solutions des trois exercices, aucune assertion modifiée) ; `test_atlas_library.py` (jamais publié) compte 16 chapitres web au lieu de 15 depuis le Module 1C. C'était l'échec de la première CI de la PR 134.

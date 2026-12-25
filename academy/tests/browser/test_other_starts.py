@@ -5,7 +5,7 @@ from conftest import act
 from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
 
 STARTS = {
-    "Spreadsheets": "Working in a spreadsheet",
+    "Spreadsheets": "Your first formulas",
     "Python": "Your first line",
     "Databases": "Choose the columns",
     "Web pages": "Structure of an HTML document",
@@ -28,7 +28,7 @@ def test_each_start_opens_its_first_step(jspage, subject):  # noqa: F811
 def test_they_leave_once_there_is_work(jspage):  # noqa: F811
     p = jspage
     p.locator("#otherStarts .listrow").first.click()
-    p.locator("#main").get_by_text("Working in a spreadsheet").first.wait_for()
+    p.locator("#main").get_by_text("Your first formulas").first.wait_for()
     act(p, "home")
     p.wait_for_selector("#today")
     assert p.locator("#otherStarts").count() == 0

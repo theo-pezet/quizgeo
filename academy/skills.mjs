@@ -74,6 +74,9 @@ export const skills = {
   "acquisition.incrementality.recall": { label: "Know what a holdout measures", facet: "recall" },
   "acquisition.incrementality.interpret": { label: "Tell attributed from incremental", facet: "interpret" },
   // Summit phase 2 — spreadsheet
+  "analytics.sheet-start.recall": { label: "Read a cell name, a range and a formula", facet: "recall" },
+  "analytics.sheet-start.apply": { label: "Write first formulas: multiply, add up, fix a cell", facet: "apply" },
+  "analytics.sheet-start.interpret": { label: "Say what a formula does when a cell changes", facet: "interpret" },
   "analytics.spreadsheet.apply": { label: "Build spreadsheet formulas with references", facet: "apply" },
   "analytics.spreadsheet.recall": { label: "Know formula syntax and order of operations", facet: "recall" },
   "analytics.spreadsheet.interpret": { label: "Explain why references beat typed numbers", facet: "interpret" },

@@ -232,3 +232,30 @@ test("a wrong answer is graded quickly, advice included", () => {
   gradeSheet(ex.sheet, ex.fields, wrong);
   assert.ok(performance.now() - started < 1500, `${performance.now() - started} ms`);
 });
+
+test("first formulas: the beginner's slips are named", () => {
+  const cases = [
+    ["sheet.first-amounts", "D2", "B2*C2", /sign = is missing at the start.*Write =B2\*C2/],
+    ["sheet.first-amounts", "D3", "=B2*C2", /another row. Here: =B3\*C3/],
+    ["sheet.first-amounts", "D2", "=B2+C2", /Write × \(\*\) after B2/],
+    ["sheet.first-budget", "B8", "=SUM(B2,B6)", /only reads B2 and B6.*B2:B6/],
+    ["sheet.first-budget", "B8", "=SUM(B2-B6)", /takes away one cell.*B2:B6/],
+    ["sheet.first-budget", "B8", "=SUM(B2:B5)", /Use B2:B6\./],
+    ["sheet.first-budget", "B8", "=SUM(B2:B8)", /circular.*Use B2:B6\./],
+    ["sheet.first-budget", "B10", "=B8-B9", /sign is reversed/],
+    ["sheet.first-fee", "C5", "=B5+B2", /B2 is empty. Use B1: =B5\+B1/],
+    ["sheet.first-fee", "C10", "=SUM(C4:C8)+B1", /B1 is not needed here/],
+    ["sheet.first-fee", "C10", "=SUM(B4:B8)", /Use C4:C8/],
+  ];
+  for (const [id, key, formula, expected] of cases)
+    for (let seed = 1; seed <= 20; seed++) {
+      const ex = EXERCISES[id + "@1"](seed);
+      const item = gradeSheet(ex.sheet, ex.fields, { ...SHEET_SOLUTIONS[id], [key]: formula }).items.find((i) => i.key === key);
+      assert.equal(item.status, "incorrect", `${id} ${formula} seed ${seed}`);
+      assert.match(item.message ?? "", expected, `${id} ${formula} seed ${seed}`);
+    }
+  // Filled down without $: the copy says which $ to write.
+  const ex = EXERCISES["sheet.first-fee@1"](4);
+  const answers = { ...SHEET_SOLUTIONS["sheet.first-fee"], C4: "=B4+B1", C5: "=B5+B2" };
+  assert.match(gradeSheet(ex.sheet, ex.fields, answers).items.find((i) => i.key === "C5").message, /\$1.* in C4, then fill again/);
+});

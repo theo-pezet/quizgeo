@@ -7,9 +7,49 @@ const ex = (id, level, title, generator, cells, skill) => ({ id, level, title, g
 const block = (cols, from, to) => [...cols].flatMap((c) => Array.from({ length: to - from + 1 }, (_, i) => c + (from + i)));
 const q = (id, skill, question, options, explanation) => ({ id, skill, question, options, answer: 0, explanation });
 
-const TOTALS = "analytics.table-totals", LOOKUP = "analytics.table-lookup", CHECK = "analytics.table-checks", REPORT = "analytics.table-report";
+const TOTALS = "analytics.table-totals", LOOKUP = "analytics.table-lookup", CHECK = "analytics.table-checks", REPORT = "analytics.table-report", FIRST = "analytics.sheet-start";
 
 export const TABLE_LESSONS = [
+  {
+    id: "fin.sheet-first",
+    chapter: "business",
+    title: "Your first formulas",
+    minutes: 12,
+    summary: "Never used a spreadsheet? Multiply, add up, take away, and fill a column with one formula.",
+    prerequisites: [],
+    explain: [
+      "A spreadsheet is a grid. Columns have letters, lines have numbers. Each cell has a name made of both: B2 is column B, line 2.",
+      "A cell can hold a text, a number, or a formula. A formula starts with = and calculates: =B2*C2 multiplies what is in B2 by what is in C2. The signs are + to add, - to take away, * to multiply and / to divide.",
+      "Write the names of the cells, not their numbers. If you type =24*3, the result never changes. With =B2*C2, a new price in B2 gives a new result at once.",
+      "SUM adds up many cells: =SUM(D2:D4) adds everything from D2 to D4. The colon means “to”.",
+      "Fill down copies a formula to the lines below and moves the line numbers for you: =B2*C2 becomes =B3*C3. When a cell must not move, write $ before its letter and its number: $B$1.",
+    ],
+    formula: { name: "First formulas", text: "=B2*C2     =SUM(D2:D4)     =B9-B8     =B4+$B$1", note: "$B$1 stays B1 when you fill down." },
+    example: {
+      context: "A shop sells 3 lamps at €24 and 2 boxes at €12. The prices are in B2 and B3, the quantities in C2 and C3.",
+      steps: ["D2: =B2*C2 gives 24 × 3 = 72", "D3: =B3*C3 gives 12 × 2 = 24", "D4: =SUM(D2:D3) gives 72 + 24 = 96"],
+      answer: "€96. If the price of a lamp goes up to €30, you change B2 only: D2 becomes 90 and the total 114.",
+    },
+    mistakes: [
+      { title: "Forgetting the = sign", text: "B2*C2 without = is only a text. The cell shows what you typed." },
+      { title: "Typing the result", text: "72 looks right today. When the price changes, it is wrong, and nothing tells you." },
+      { title: "Letting a cell slide", text: "Filled down, =B4+B1 becomes =B5+B2. B2 is empty, so the delivery disappears without any error." },
+    ],
+    checks: [
+      q("cell", `${FIRST}.recall`, "Which cell is in column C, line 4?", ["C4", "4C", "D3"], "The letter of the column first, then the number of the line."),
+      q("equals", `${FIRST}.recall`, "You type B2*C2 and the cell shows B2*C2. What is missing?", ["The = sign at the start", "The word SUM at the start", "Parentheses around B2*C2"], "Without =, the spreadsheet takes it for a text."),
+      q("range", `${FIRST}.recall`, "What does =SUM(B2:B6) add up?", ["Five cells, from B2 to B6", "Only two cells, B2 and B6", "Every cell of the column B"], "The colon means “to”: B2, B3, B4, B5 and B6."),
+      q("follows", `${FIRST}.interpret`, "D2 holds =B2*C2. You change the price in B2. What happens to D2?", ["It changes at once", "It keeps its old result", "It shows an error"], "The formula reads the cell each time. This is why you write names of cells."),
+      q("dollar", `${FIRST}.interpret`, "=B4+$B$1 is filled down one line. What does it become?", ["=B5+$B$1", "=B5+$B$2", "=B4+$B$1"], "B4 moves to B5. The signs $ keep B1 in its place."),
+      q("typed", `${FIRST}.interpret`, "A colleague typed 96 in the total instead of a formula. What is the risk?", ["It stays 96 when the lines change", "The spreadsheet refuses to save it", "The other formulas stop working"], "A typed number does not follow. It is right today, and wrong after the next change."),
+    ],
+    exercises: [
+      ex("amounts", 1, "The amount of each line", "sheet.first-amounts", block("D", 2, 5), `${FIRST}.apply`),
+      ex("budget", 2, "A total, and what is left", "sheet.first-budget", ["B8", "B10"], `${FIRST}.apply`),
+      ex("fee", 3, "The same delivery for every order", "sheet.first-fee", [...block("C", 4, 8), "C10"], `${FIRST}.apply`),
+    ],
+    professional: "Budgets, quotes, price lists, reports: most of them are made of these four formulas. The people who read your sheet click on the cells to see how you got there.",
+  },
   {
     id: "fin.sheet-totals",
     chapter: "business",

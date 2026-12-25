@@ -61,6 +61,8 @@ export function gradeSheet(sheet, fields, answers) {
         method: "value",
         message: close(Number(raw.replace(",", ".")), f.expected, f.decimals)
           ? "The number is right, but it is typed in: type a formula (=…) so the cell follows the figures."
+          : /[A-Z]\$?\d|[A-Z]\(/i.test(raw)
+          ? `The sign = is missing at the start: without it, the cell only holds a text. Write =${raw.trim()}`
           : "This is a typed number, not a formula. Start with = and use cell references.",
       };
     const refs = references(parse(raw, tables), bounds);

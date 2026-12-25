@@ -869,7 +869,7 @@ function todayStartCard(tag = "h1") {
 // Not everyone comes for the ratios: the first step of each other subject.
 function otherStartsHtml() {
   const rows = [
-    ["Spreadsheets", "Write your first formulas on the numbers of a shop.", "l-lesson-fin.sheet"],
+    ["Spreadsheets", "Write your first formulas on the numbers of a shop.", "l-lesson-fin.sheet-first"],
     ["Python", "Your first line of code. You need no experience.", "py-open-py0.first-print"],
     ["Databases", "Your first questions in SQL, one word at a time.", "py-open-py8.first-columns"],
     ...(atlasUI ? [["Web pages", "What a page is made of, in HTML.", "atlas-open-atlas.html-document"]] : []),

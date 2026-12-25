@@ -55,6 +55,56 @@ function build(id, seed, { draw, cells, expected, labels, decimals = {}, ...text
 }
 const down = (col, from, to, make) => Object.fromEntries(Array.from({ length: to - from + 1 }, (_, i) => [`${col}${from + i}`, make(from + i, i)]));
 
+// ---------- The first formulas ----------
+
+const GOODS = ["Oak lamp", "Oak box", "Pine shelf", "Desk lamp", "Cork board", "Wine rack"];
+export function sheetFirstAmounts(seed) {
+  return build("sheet.first-amounts", seed, {
+    draw: (r) => ({ rows: mixed(r, GOODS).slice(0, 4).map((name) => ({ name, price: r.int(8, 60), quantity: r.int(2, 9) })) }),
+    cells: ({ rows }) => ({ ...grid(["Product", "Price", "Quantity"], rows.map((x) => [x.name, x.price, x.quantity])), D1: "Amount" }),
+    expected: ({ rows }) => down("D", 2, 5, (_, i) => rows[i].price * rows[i].quantity),
+    labels: (cell, { rows }) => `amount of the ${rows[cell[1] - 2].name.toLowerCase()} line`,
+    context: "Four lines of an order: a product, its price and how many pieces. The last column is empty.",
+    question: "In D2, multiply the price of line 2 by its quantity. Then do the same in D3, D4 and D5.",
+    hints: ["A formula starts with =. The price of line 2 is in B2, its quantity in C2.", "The sign that multiplies is the star: *.", "D2: =B2*C2, D3: =B3*C3, and so on. Fill down does the last three for you."],
+    steps: ["D2: =B2*C2", "D3: =B3*C3, D4: =B4*C4, D5: =B5*C5", "Fill down writes them for you: it moves the line number."],
+    takeaway: "One formula, four lines, and later four hundred. The formula names the cells, so it follows when a price changes.",
+  });
+}
+
+export function sheetFirstBudget(seed) {
+  return build("sheet.first-budget", seed, {
+    draw: (r, k) => {
+      const costs = Array.from({ length: 5 }, () => r.step(40, 400, 10));
+      const sum5 = sum(costs);
+      // In some variants, too much was spent.
+      return { costs, budget: k % 3 === 1 ? sum5 - r.step(10, 100, 10) : sum5 + r.step(20, 500, 10) };
+    },
+    cells: ({ costs, budget }) => ({ ...grid(["Cost", "Amount"], costs.map((x, i) => [["Photos", "Printing", "Stand", "Travel", "Samples"][i], x])), A8: "Total", A9: "Budget", B9: budget, A10: "Left" }),
+    expected: ({ costs, budget }) => ({ B8: sum(costs), B10: budget - sum(costs) }),
+    labels: (cell) => ({ B8: "total of the five costs", B10: "what is left of the budget" })[cell],
+    context: "The shop has a stand at a fair. The five costs are in B2 to B6, the budget is in B9.",
+    question: "In B8, add up the five costs. In B10, take this total away from the budget.",
+    hints: ["SUM adds up several cells at once. Between the parentheses: the first cell, a colon, the last cell.", "B10 uses the total you have just made: B8.", "B8: =SUM(B2:B6) and B10: =B9-B8"],
+    steps: ["B8: =SUM(B2:B6)", "B10: =B9-B8", "If B10 is below 0, the shop has spent more than its budget."],
+    takeaway: "Use your own result, B8, in the next formula. If a cost changes, the total changes, and what is left changes too.",
+  });
+}
+
+export function sheetFirstFee(seed) {
+  return build("sheet.first-fee", seed, {
+    draw: (r) => ({ fee: r.int(3, 12), orders: Array.from({ length: 5 }, () => r.int(15, 120)) }),
+    cells: ({ fee, orders }) => ({ A1: "Delivery", B1: fee, ...grid(["Order", "Products"], orders.map((x, i) => [`#${1001 + i}`, x]), "A", 4), C3: "To pay" }),
+    expected: ({ fee, orders }) => ({ ...down("C", 4, 8, (_, i) => orders[i] + fee), C10: sum(orders) + 5 * fee }),
+    labels: (cell) => (cell === "C10" ? "total to pay for the five orders" : `to pay for order #${997 + Number(cell[1])}`),
+    context: "Five orders. Each customer pays the products plus the delivery. The price of the delivery is written once, in B1.",
+    question: "In C4 to C8, add the delivery to the products. In C10, add up the five results.",
+    hints: ["C4 is the products of its line, B4, plus the delivery, B1.", "If you fill down =B4+B1, the next line reads B2, which is empty. The signs $ keep B1 in its place: $B$1.", "C4: =B4+$B$1, filled down to C8. C10: =SUM(C4:C8)"],
+    steps: ["C4: =B4+$B$1", "Filled down: =B5+$B$1, =B6+$B$1… B4 moves, B1 stays", "C10: =SUM(C4:C8)"],
+    takeaway: "Write a price once, in its own cell, and fix it with $. To change the delivery everywhere, you change one cell.",
+  });
+}
+
 // ---------- Totals by category ----------
 
 const orderRows = (r, n, channels, amounts) => {
@@ -458,6 +508,9 @@ export function sheetReport(seed) {
 }
 
 export const SHEET_SOLUTIONS = {
+  "sheet.first-amounts": down("D", 2, 5, (r) => `=B${r}*C${r}`),
+  "sheet.first-budget": { B8: "=SUM(B2:B6)", B10: "=B9-B8" },
+  "sheet.first-fee": { ...down("C", 4, 8, (r) => `=B${r}+$B$1`), C10: "=SUM(C4:C8)" },
   "sheet.sumif": { ...down("F", 2, 4, (r) => `=SUMIF($B$2:$B$11,E${r},$C$2:$C$11)`), ...down("G", 2, 4, (r) => `=COUNTIF($B$2:$B$11,E${r})`) },
   "sheet.threshold": { E3: '=COUNTIF(B2:B11,">="&E1)', E4: '=SUMIF(B2:B11,">="&E1)', E5: "=E4/SUM(B2:B11)*100", E6: '=AVERAGEIF(B2:B11,"<"&E1)' },
   "sheet.pivot": Object.fromEntries([2, 3, 4].flatMap((r) => ["F", "G", "H"].map((c) => [c + r, `=SUMIFS($C$2:$C$15,$A$2:$A$15,$E${r},$B$2:$B$15,${c}$1)`]))),
