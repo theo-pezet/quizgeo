@@ -1,0 +1,107 @@
+"""ATLAS Module 1B (pictures, tables and forms) in a real page. No JavaScript
+engine is needed: the learner's page is drawn in an iframe without scripts."""
+import pytest
+
+from conftest import act
+from test_atlas_forms import forms, open_item, run_tests, solution, write
+from test_atlas_js import _make_page, js_browser, js_origins, jspage, open_atlas  # noqa: F401
+
+ITEMS = ["pictures", "fit", "table", "fields", "choices", "states", "repair", "product"]
+
+
+def frame(p):
+    return p.frame_locator("#pageFrame")
+
+
+def inside(p, script):
+    """Reads the real page of the learner, as the browser drew it."""
+    return p.locator("#pageFrame").element_handle().content_frame().evaluate(script)
+
+
+@pytest.mark.parametrize("name", ITEMS)
+def test_every_solution_passes_and_fits_a_phone(jspage, name):  # noqa: F811
+    p = jspage
+    open_item(p, "page-" + name)
+    run_tests(p)
+    assert p.locator("#formsVerdict", has_text="All checks passed.").count() == 0
+    write(p, solution(p, "page-" + name))
+    p.click("#formsTest")
+    p.wait_for_selector("#formsVerdict:has-text('All checks passed.')")
+    p.wait_for_selector("#formsResultSaved[data-saved=saved]")
+    # What the checks read in the code is true in the browser.
+    p.click("[data-action='atlas-forms-width-phone']")
+    frame(p).locator("h1").wait_for()
+    assert inside(p, "innerWidth") <= 362
+    assert inside(p, "document.documentElement.scrollWidth <= innerWidth"), "the page slides sideways"
+    assert inside(p, "[...document.images].every((i) => i.naturalWidth > 0)"), "every picture is drawn"
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert p.errors == []
+
+
+def test_the_page_follows_the_code_and_the_keyboard(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "page-states")
+    starter = p.input_value("#formsCode")
+    write(p, solution(p, "page-states"))
+    p.click("#formsRun")
+    add = frame(p).locator("#add")
+    add.hover()
+    look = "(b, k) => getComputedStyle(b)[k]"
+    assert add.evaluate(look, "backgroundColor") == "rgb(18, 66, 57)"
+    sold = frame(p).locator("#sold")
+    sold.hover(force=True)
+    assert sold.evaluate(look, "backgroundColor") == "rgb(221, 225, 228)"
+    # Typing alone updates the page, once the learner pauses.
+    write(p, starter)
+    frame(p).locator("#add").wait_for()
+    p.wait_for_timeout(900)
+    assert frame(p).locator("#add").evaluate(look, "backgroundColor") == "rgb(143, 193, 185)"
+    assert p.errors == []
+
+
+def test_nothing_runs_and_nothing_leaves_the_page(jspage):  # noqa: F811
+    p = jspage
+    asked = []
+    open_item(p, "page-pictures")
+    p.on("request", lambda r: asked.append(r.url))
+    write(p, """<img src="https://example.com/a.png" alt="far away" onerror="parent.document.title='x'">
+<script>parent.document.title = 'owned'</script>
+<style>p { background: url(https://example.com/b.png); }</style>
+<form action="https://example.com/"><input name="a" value="1"><button id="go">Send</button></form><a id="far" href="https://example.com/">Far</a><p>Safe</p>""")
+    p.click("#formsRun")
+    frame(p).locator("p", has_text="Safe").wait_for()
+    frame(p).locator("#far").click()
+    assert p.get_attribute("#pageFrame", "sandbox") == ""
+    assert frame(p).locator("script, [onerror], [href], [action]").count() == 0
+    assert "owned" not in p.title() and [u for u in asked if "example.com" in u] == []
+    run_tests(p)
+    assert "is JavaScript" in p.inner_text("#formsResults") or "There is no picture called" in p.inner_text("#formsResults")
+
+
+def test_saved_work_help_place_and_passport(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "page-pictures")
+    assert "module 1b · activity 1 of 7" in p.inner_text(".ws-head").lower()
+    p.locator("#pagePictures summary").click()
+    assert p.locator("#pagePictures img").count() == 5
+    p.locator("[data-action='atlas-forms-hint']").click()
+    p.locator(".forms-hints li").wait_for()
+    write(p, solution(p, "page-pictures"))
+    run_tests(p)
+    data = forms(p)
+    assert data["attempts"][0]["observations"][0] == {"steps": [[None, ""]]}
+    p.reload()
+    p.wait_for_selector("#nav button")
+    open_atlas(p)
+    assert "1 of 8 passed" in p.inner_text("#atlasModule1BEntry")
+    act(p, "atlas-goto-1B")
+    assert p.locator("#atlasModule1BEntry h2").evaluate("(h) => h.getBoundingClientRect().top < innerHeight")
+    act(p, "skill")
+    assert p.locator("#module1BPassport [data-forms-skill='web.page-pictures.apply']").get_attribute("data-forms-evidence") == "with-help"
+    open_item(p, "page-pictures")
+    assert p.input_value("#formsCode") == solution(p, "page-pictures")
+    p.locator("#formsHistoryPanel summary").click()
+    p.locator("[data-action='atlas-forms-start']").click()
+    p.wait_for_timeout(700)
+    assert frame(p).locator("img").count() == 0, "the page went back too"
+    assert p.errors == []

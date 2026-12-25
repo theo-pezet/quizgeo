@@ -57,7 +57,7 @@ def test_its_place_is_between_modules_2_and_3(jspage):  # noqa: F811
     p.wait_for_selector("#nav button")
     open_atlas(p)
     heads = [h for h in p.locator("#main .sectionhead h2").all_inner_texts() if h.startswith("Module")]
-    assert [h.split(":")[0].split(" ·")[0] for h in heads[:5]] == ["Module 0", "Module 1", "Module 2", "Module 2B", "Module 3"]
+    assert [h.split(":")[0].split(" ·")[0] for h in heads[:6]] == ["Module 0", "Module 1", "Module 1B", "Module 2", "Module 2B", "Module 3"]
     assert "1 of 7 passed" in p.inner_text("#atlasModule2BEntry")
     for number in ["2", "2B", "3", "11"]:
         p.locator(f"[data-action=atlas-goto-{number}]").click()

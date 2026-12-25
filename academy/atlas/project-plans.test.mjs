@@ -8,6 +8,7 @@ import { PROJECT_PLANS } from "./project-plans.mjs";
 
 const runner = await createNodeFormsRunner();
 async function passed(item, seed, code) {
+  if (C.isPageItem(item)) return C.gradeForms(item, seed, C.observePage(item, code)).checks.filter((c) => c.passed).map((c) => c.id);
   const observations = [];
   for (const scenario of C.buildFormsPlan(item, seed)) {
     const { result } = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? item.document, actions: scenario.actions, observeIds: scenario.observeIds });
@@ -58,6 +59,12 @@ const MISSING = {
     [3, "  drawBasket();\n  news.textContent = product.name", "  news.textContent = product.name"], [3, /\ndrawBasket\(\);\n$/, "\n"],
     [2, cut("for (const product of products) {", "deliveryButton.addEventListener")],
   ],
+  "atlas.forms-page-product": [
+    [5, "    #product { grid-template-columns: 1fr 1fr; }\n", ""],
+    [4, "  button:hover { background: #124239; }\n", ""], [4, "  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }\n", ""],
+    [3, cut("        <fieldset>", "      </form>")],
+    [2, cut("        <table>", "      </div>\n      <h2>Order")],
+  ],
   "atlas.forms-steps-evening": [
     [3, cut("function biggestOrder", "", "function biggestOrder(orders) {\n  return null;\n}\n")],
     [2, "      names.push(order.customer);\n", ""],
@@ -82,7 +89,7 @@ test("each plan covers its project, and names every check once", () => {
   for (const [id, plan] of Object.entries(PROJECT_PLANS)) {
     const item = C.getFormsItem(id);
     assert.equal(item.kind, "project", id);
-    assert.deepEqual(plan.flatMap((step) => step.checks).sort(), Object.keys(item.checks).sort(), id);
+    assert.deepEqual(plan.flatMap((step) => step.checks).sort(), Object.keys(item.checks).filter((c) => !C.isPageItem(item) || c !== "clean").sort(), id);
     assert.ok(plan.length >= 3 && plan.length <= 5 && plan.every((step) => step.text.length < 200), id);
   }
   // The project of Module 11 is a list of complaints: its brief is the plan.

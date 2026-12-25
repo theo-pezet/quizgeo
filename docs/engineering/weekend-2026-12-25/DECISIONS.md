@@ -782,3 +782,10 @@
 **Décision.** Même principe que D-110 pour ATLAS : les 78 leçons « What you need to know », avec leur exemple, rangées par module et cherchables par mot ou par balise. Chaque leçon ouvre son exercice. Rien n'est enregistré, comme dans l'exercice.
 **Aussi corrigé.** Dans une sauvegarde, « Module 4 records » comptait en fait les Modules 2B et 4 à 11 : le libellé le dit.
 **Constat pour la suite.** En cherchant `alt`, aucun résultat : ATLAS n'enseigne ni les images, ni les tableaux, ni les états comme `:hover`. C'est le prochain manque à combler.
+
+## D-114 — ATLAS : le Module 1B enseigne les images, les tableaux et les formulaires
+
+**Constat.** Aucune leçon ne parlait de `alt`, de tableaux, d'étiquettes de champ ni de `:focus`. Un apprenant finissait onze modules sans savoir afficher une image.
+**Décision.** Sept activités et un projet entre les Modules 1 et 2, numérotés 1B pour ne déplacer aucun numéro déjà enregistré. Contrat séparé `atlas-page@1` : les listes de sécurité des Modules 0 et 1 restent identiques. Menaces, protections et limites : `atlas/IMAGES-TABLES-FORMS.md`.
+**Correcteur.** Chaque échec est une phrase précise (par exemple la ligne d’une balise non fermée). 61 erreurs plausibles échouent au contrôle prévu ; 13 solutions écrites autrement passent. Ces essais ont trouvé un écart avec les navigateurs (`<tbody>` ajouté tout seul), corrigé.
+**À auditer.** Limite de travaux enregistrés portée de 50 à 100 : après un retour à QA9, un travail qui touche plus de 50 de ces exercices serait refusé par l'ancienne page, sans être effacé.

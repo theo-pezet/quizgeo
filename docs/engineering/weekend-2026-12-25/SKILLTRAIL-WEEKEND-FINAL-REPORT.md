@@ -85,6 +85,9 @@
 | Cas de la livraison | Finance, Python et ATLAS Module 9 sur la même question | Conseil final non noté automatiquement |
 | ATLAS Module 10 | Clavier, focus, annonces : 7 exercices, nouveau contrat de page | Aucun lecteur d’écran réel essayé |
 | ATLAS Module 11 | Débogage à partir d'une plainte : 6 exercices | Aucun apprenant réel |
+| ATLAS Module 1B | Images, tableaux, formulaires et états, en HTML et CSS : 8 exercices | Les contrôles lisent le code, pas l’écran ; aucun apprenant réel |
+| Bibliothèque « Python » et « Web » | Toutes les explications des leçons, avec recherche | — |
+| Historique du code (D-111, D-112) | Remettre une version ; un code non enregistré n’est jamais remplacé | Aucun essai sur un vrai appareil plein |
 | ATLAS Module 2B | Listes et objets pas à pas : 7 exercices | Aucun apprenant réel |
 | Python, texte et motifs | 9 activités avant le nettoyeur UTM | Aucun apprenant réel |
 | Python, premières statistiques | 9 activités, hasard simulé, sans bibliothèque | Aucun apprenant réel |
@@ -107,7 +110,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 113 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 114 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -161,13 +164,14 @@ Les 113 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## I. Revue critique
 
-**Cinq points de vigilance**
+**Six points de vigilance**
 
-1. Quatre modules écrits en une journée, sans apprenant pour les essayer.
+1. Beaucoup de contenu écrit en quatre jours (dix modules ATLAS, dix modules Python, un cas commun), sans apprenant ni relecture humaine.
 2. L'apprenant peut fausser les compteurs du code de la boutique. Le passeport est un carnet d'entraînement, pas un certificat.
 3. Les trois formats de brouillon d'ATLAS se ressemblent et doivent être corrigés ensemble, comme pour D-035.
 4. Les captures de téléphone viennent d'un navigateur de bureau à 390 et 320 px.
-5. Trois versions préparées sans retour d'usage : un défaut visible seulement en ligne apparaîtrait tard.
+5. QA10 à QA12 préparées sans retour d'usage : un défaut visible seulement en ligne apparaîtrait tard.
+6. Premier chargement : 168 fichiers et 1,3 Mo compressés, contre environ 1 Mo lors de D-069. Le navigateur les garde ensuite. Charger un lab seulement quand on l'ouvre demanderait de revoir Today et le passeport : à décider avec une mesure sur Cloudflare.
 
 **Choix les moins certains :** refuser `fetch` et `await` aux apprenants ; la règle des 2 points du Module 8 ; le délai de 7 jours pour refaire un exercice.
 

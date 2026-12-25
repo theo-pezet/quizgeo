@@ -6,7 +6,7 @@ def test_find_a_lesson_and_open_its_exercise(jspage):  # noqa: F811
     p = jspage
     p.locator('#nav [data-nav="library"]').click()
     p.locator("#lib-tab-web").click()
-    assert p.locator("#webNotes > details").count() == 13
+    assert p.locator("#webNotes > details").count() == 14
     p.fill("#webSearch", "preventDefault")
     first = p.locator("#webNotes > details").first
     assert first.get_attribute("open") is not None and "preventDefault" in first.inner_text()

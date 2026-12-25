@@ -1,0 +1,1062 @@
+// ATLAS Module 1B — Pictures, tables and forms (atlas-page-curriculum@1).
+//
+// Modules 0 and 1 write text, links and layout. A shop also needs pictures,
+// a price table and a form. Here the learner writes HTML and CSS, not
+// JavaScript: page-engine.mjs reads the page, and each check says what is wrong
+// in one sentence, or nothing. That sentence is the fact an attempt stores.
+// Same workspace, storage, help and freezing rules as the other modules.
+import { contrast, paint, solidColor } from "./page-engine.mjs";
+import { splitCssValueTokens } from "./css.mjs";
+
+export const PAGE_POLICY = "atlas-page-durable@1";
+export const PAGE_SKILLS = Object.freeze({
+  "web.page-pictures.apply": "Show a picture and give the words that replace it",
+  "web.page-fit.apply": "Make pictures fit every screen without changing their shape",
+  "web.page-tables.apply": "Build a table that can be read cell by cell",
+  "web.page-fields.apply": "Give each field a label and the right type",
+  "web.page-groups.apply": "Offer choices: radio buttons, lists and help text",
+  "web.page-states.apply": "Show what can be clicked, and where the keyboard is",
+  "web.page-repair.apply": "Find the cause of a customer's complaint in HTML and CSS",
+});
+
+const CLEAN = "Every tag is closed, and every word of the code is known";
+const WIDTHS = [320, 900];
+const say = (v) => `“${v}”`;
+const first = (list, read) => { for (const value of list) { const problem = read(value); if (problem) return problem; } return ""; };
+const px = (v) => { const m = /^(-?[\d.]+)(px|rem|em)?$/.exec(v ?? ""); return m ? Number(m[1]) * (m[2] === "rem" || m[2] === "em" ? 16 : 1) : v === "thin" ? 1 : v === "medium" ? 3 : v === "thick" ? 5 : null; };
+const same = (a, b) => a.replace(/\s+/g, " ").trim().toLowerCase() === b.replace(/\s+/g, " ").trim().toLowerCase();
+const clean = { check: "clean", label: "Reading the code", wants: "no mistake in the tags, the attributes and the CSS", read: (page) => page.problems[0] ?? "" };
+
+// ---- Pictures --------------------------------------------------------------
+
+const picture = (page, src, within) => page.all("img", within).find((img) => img.attrs.src?.trim() === src) ?? null;
+
+function altProblem(page, img, others = []) {
+  const { src, alt } = img.attrs;
+  if (alt === undefined) return `${src} has no alt attribute. A screen reader then reads the name of the file.`;
+  const words = alt.trim();
+  if (!words) return `The alt of ${src} is empty. That says “skip this picture”, but this one shows something useful.`;
+  if (/\.(svg|png|jpe?g|webp)\b/i.test(words) || same(words, src.replace(/\.\w+$/, ""))) return `The alt of ${src} is ${say(words)}. That is the name of the file: say what the picture shows.`;
+  if (/^(an? |the )?(image|picture|photo|drawing|icon)\b/i.test(words)) return `The alt of ${src} starts with ${say(words.split(/\s+/).slice(0, 2).join(" "))}. A screen reader already says that it is an image: start with what it shows.`;
+  if (words.split(/\s+/).length < 3) return `The alt of ${src} is ${say(words)}. That is too short to replace the picture: say what a person sees.`;
+  if (words.length > 150) return `The alt of ${src} has ${words.length} characters. Keep one short sentence, and write the rest in the page.`;
+  const title = ["h1", "h2", "h3"].flatMap((tag) => page.all(tag)).find((h) => same(page.text(h), words));
+  if (title) return `The alt of ${src} repeats the title ${say(words)}. Say what the picture adds.`;
+  const twin = others.find((o) => o !== img && o.attrs.alt && same(o.attrs.alt, words));
+  return twin ? `${src} and ${twin.attrs.src} have the same alt. Two different pictures need different words.` : "";
+}
+
+function sizeProblem(img, width, height) {
+  const { src } = img.attrs;
+  if (img.attrs.width === undefined || img.attrs.height === undefined) return `${src} has no ${img.attrs.width === undefined ? "width" : "height"} attribute. The text below jumps when the picture arrives.`;
+  const [w, h] = [Number(img.attrs.width), Number(img.attrs.height)];
+  if (!(w > 0 && h > 0)) return `The width and the height of ${src} must be whole numbers, without px.`;
+  return Math.abs(w / h - width / height) < 0.02 ? "" : `${src} says ${w} by ${h}. The file is ${width} by ${height}: the shape is not the same.`;
+}
+
+// A percentage follows the box. A small fixed width is fine too.
+function widthProblem(page, img, name = img.attrs.src) {
+  return first(WIDTHS, (width) => {
+    const s = page.style(img, [], width);
+    const fits = (v) => v !== undefined && (/^[\d.]+%$/.test(v) ? parseFloat(v) <= 100 && parseFloat(v) > 0 : px(v) !== null && px(v) <= 280);
+    if (fits(s["max-width"]) || fits(s.width)) return "";
+    return s.width || (s["max-width"] && s["max-width"] !== "none") ? `${name} has ${s["max-width"] ? `max-width: ${s["max-width"]}` : `width: ${s.width}`}. On a phone it is wider than the page.` : `Nothing limits the width of ${name}. On a phone it is wider than the page.`;
+  });
+}
+function shapeProblem(page, img, name = img.attrs.src) {
+  return first(WIDTHS, (width) => {
+    const s = page.style(img, [], width);
+    if (s["object-fit"] === "cover" || s["object-fit"] === "contain") return "";
+    if (s.height && s.height !== "auto") return `${name} has height: ${s.height}. When its width changes, the picture is squashed.`;
+    return img.attrs.height !== undefined && s.height !== "auto" ? `The height attribute of ${name} still counts when CSS makes it narrower, so the picture is squashed. Write height: auto.` : "";
+  });
+}
+
+const PRODUCTS = [["lamp", "lamp.svg", 600, 450], ["shelf", "shelf.svg", 600, 450], ["workshop", "workshop.svg", 1200, 600]];
+const pictures = {
+  id: "atlas.forms-page-pictures", kind: "activity",
+  title: "A picture, and its words",
+  summary: "Add the pictures of the shop, and write what they show for people who cannot see them.",
+  skills: ["web.page-pictures.apply"],
+  concept: [
+    "<img> shows a picture. It has no closing tag. src is the name of the file.",
+    "alt is the text that replaces the picture. A screen reader reads it aloud, and the browser shows it when the file does not arrive. Write what a person needs to know: “A green lamp on a wooden table”, not “lamp” and not “picture of a lamp”.",
+    "Some pictures are only there to look nice. Give them an empty alt, written alt=\"\". A screen reader then skips them. Without any alt, it reads the name of the file, which helps nobody.",
+    "width and height are the size of the file in pixels, without px. The browser uses them to keep the right place before the picture arrives. Without them, the text jumps while the customer is reading.",
+  ],
+  example: '<h2>Harbor mug</h2>\n<img src="mug.svg" alt="A white mug with a blue anchor" width="400" height="400">\n\n<!-- A line under the title, only there to look nice -->\n<img src="line.svg" alt="" width="400" height="10">',
+  brief: "The page of the shop has its text, but no picture. Each comment gives the name and the size of a file. Look at the pictures of the shop, below, before you write their words.",
+  tasks: [
+    "Put lamp.svg in the article “Pier lamp”, shelf.svg in “Pine shelf” and workshop.svg in “Where we work”.",
+    "Give each of these three pictures an alt that says what it shows, in at least three words.",
+    "Put wave.svg under the main title. It is decoration: a screen reader must skip it.",
+    "Give each picture the width and the height of its file.",
+  ],
+  starter: `<style>
+  img { max-width: 100%; height: auto; }
+</style>
+
+<main>
+  <h1>Harbor &amp; Pine</h1>
+  <!-- wave.svg, 600 by 40, only there to look nice -->
+
+  <article id="lamp">
+    <h2>Pier lamp</h2>
+    <!-- lamp.svg, 600 by 450 -->
+    <p>A reading light for a small table.</p>
+  </article>
+
+  <article id="shelf">
+    <h2>Pine shelf</h2>
+    <!-- shelf.svg, 600 by 450 -->
+    <p>One metre of books, or of plants.</p>
+  </article>
+
+  <article id="workshop">
+    <h2>Where we work</h2>
+    <!-- workshop.svg, 1200 by 600 -->
+    <p>We build everything by the old harbor.</p>
+  </article>
+</main>
+`,
+  solution: `<style>
+  img { max-width: 100%; height: auto; }
+</style>
+
+<main>
+  <h1>Harbor &amp; Pine</h1>
+  <img src="wave.svg" alt="" width="600" height="40">
+
+  <article id="lamp">
+    <h2>Pier lamp</h2>
+    <img src="lamp.svg" alt="A green lamp on a wooden table" width="600" height="450">
+    <p>A reading light for a small table.</p>
+  </article>
+
+  <article id="shelf">
+    <h2>Pine shelf</h2>
+    <img src="shelf.svg" alt="A pine shelf with three books and a plant" width="600" height="450">
+    <p>One metre of books, or of plants.</p>
+  </article>
+
+  <article id="workshop">
+    <h2>Where we work</h2>
+    <img src="workshop.svg" alt="A long wooden bench, with tools on the wall" width="1200" height="600">
+    <p>We build everything by the old harbor.</p>
+  </article>
+</main>
+`,
+  solutionNote: "Your words can be different. The checks cannot see whether an alt is true: read it without the picture, and ask yourself what is missing.",
+  hints: [
+    "The order of the attributes does not matter: <img src=\"…\" alt=\"…\" width=\"…\" height=\"…\">. There is no </img>.",
+    "For wave.svg, write alt=\"\" with nothing between the quotes. Leaving alt out is not the same thing.",
+    "Start each alt with what you see: “A green lamp…”. The numbers in the comments are the width, then the height.",
+  ],
+  checks: {
+    "in-place": "Each picture is in its place",
+    "words-useful": "Each useful picture has words that replace it",
+    "decoration-silent": "A screen reader skips the decoration",
+    "place-kept": "The text does not jump when the pictures arrive",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-pictures.apply": ["in-place", "words-useful", "decoration-silent", "place-kept"] },
+  rules: [
+    { check: "in-place", label: "Looking for the four files", wants: "three pictures in their articles, and wave.svg outside them", read: (page) => first(PRODUCTS, ([id, src]) => {
+      const box = page.byId(id);
+      return !box ? `The article with id="${id}" is missing.` : picture(page, src, box) ? "" : `${src} is not in the article ${say(page.text(page.all("h2", box)[0]))}.`;
+    }) || (picture(page, "wave.svg") ? (page.inside(picture(page, "wave.svg"), "article") ? "wave.svg is inside an article. It belongs under the main title." : "") : "wave.svg is not in the page.") },
+    { check: "words-useful", label: "Listening to the lamp, the shelf and the workshop", wants: "words that say what each picture shows", read: (page) => {
+      const found = PRODUCTS.map(([, src]) => picture(page, src));
+      return found.includes(null) ? `${PRODUCTS[found.indexOf(null)][1]} is not in the page yet.` : first(found, (img) => altProblem(page, img, found));
+    } },
+    { check: "decoration-silent", label: "Listening to the wave", wants: 'wave.svg has alt=""', read: (page) => {
+      const img = picture(page, "wave.svg");
+      if (!img) return "wave.svg is not in the page yet.";
+      if (img.attrs.alt === undefined) return "wave.svg has no alt attribute, so a screen reader reads the name of the file.";
+      return img.attrs.alt.trim() ? `The alt of wave.svg is ${say(img.attrs.alt)}. Every screen reader user has to listen to it for nothing.` : "";
+    } },
+    { check: "place-kept", label: "Loading the page slowly", wants: "the width and the height of each file", read: (page) => first([...PRODUCTS, ["", "wave.svg", 600, 40]], ([, src, w, h]) => { const img = picture(page, src); return img ? sizeProblem(img, w, h) : `${src} is not in the page yet.`; }) },
+    clean,
+  ],
+};
+
+// ---- Pictures that fit -----------------------------------------------------
+
+const thumbs = (page) => page.all("img").filter((img) => (img.attrs.class ?? "").split(/\s+/).includes("thumb"));
+const fit = {
+  id: "atlas.forms-page-fit", kind: "activity",
+  title: "Pictures that fit",
+  summary: "Keep a wide picture inside a phone, and give three different pictures the same frame.",
+  skills: ["web.page-fit.apply"],
+  concept: [
+    "A picture is drawn at its own size. A file of 1200 pixels is three times wider than a phone, and the whole page then slides sideways.",
+    "max-width: 100% means: never wider than the box around you. A small picture stays small, and a wide one shrinks. Add height: auto, or the height attribute keeps the old height and the picture is squashed.",
+    "Sometimes different pictures must have the same frame, as in a row of products. aspect-ratio: 1 / 1 makes a square frame. object-fit: cover fills it: the picture keeps its shape, and what is too long is cut off.",
+    "<figure> keeps a picture and its caption together. The caption goes in <figcaption>. It is for everybody; alt is for those who do not see the picture. They should not say the same thing.",
+  ],
+  example: '<style>\n  .photo { max-width: 100%; height: auto; }\n  .face { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }\n</style>\n\n<figure>\n  <img class="photo" src="team.svg" alt="Four people around a table" width="900" height="600">\n  <figcaption>The team on opening day</figcaption>\n</figure>',
+  brief: "On a phone, this page slides sideways, and the three products have three different heights. Press “Phone width” above your page to see it. The HTML is right, except the last picture, which has no caption.",
+  tasks: [
+    "No picture is wider than its box, on a phone or on a computer.",
+    "The picture of the workshop keeps its shape.",
+    "The three pictures with the class “thumb” fill the same square frame, and none is squashed.",
+    "Put the picture of the workshop in a figure, with a caption.",
+  ],
+  starter: `<style>
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* Your rules for the pictures */
+
+</style>
+
+<main>
+  <h1>New this week</h1>
+  <div class="row">
+    <img class="thumb" src="lamp.svg" alt="A green lamp on a table" width="600" height="450">
+    <img class="thumb" src="stool.svg" alt="A tall stool with four legs" width="400" height="600">
+    <img class="thumb" src="shelf.svg" alt="A pine shelf with books" width="600" height="450">
+  </div>
+
+  <h2>Where we work</h2>
+  <img src="workshop.svg" alt="A long bench with tools on the wall" width="1200" height="600">
+</main>
+`,
+  solution: `<style>
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  img { max-width: 100%; height: auto; }
+  .thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+  figure { margin: 0; }
+</style>
+
+<main>
+  <h1>New this week</h1>
+  <div class="row">
+    <img class="thumb" src="lamp.svg" alt="A green lamp on a table" width="600" height="450">
+    <img class="thumb" src="stool.svg" alt="A tall stool with four legs" width="400" height="600">
+    <img class="thumb" src="shelf.svg" alt="A pine shelf with books" width="600" height="450">
+  </div>
+
+  <h2>Where we work</h2>
+  <figure>
+    <img src="workshop.svg" alt="A long bench with tools on the wall" width="1200" height="600">
+    <figcaption>Our workshop, by the old harbor</figcaption>
+  </figure>
+</main>
+`,
+  solutionNote: "The first rule is for every picture, so the next one that you add will fit too. .thumb comes after it and adds only what is special. A figure has a wide margin of its own: figure { margin: 0; } removes it.",
+  hints: [
+    "Start with one rule for every picture: img { max-width: …; height: …; }. Look at the page at phone width after it.",
+    "A frame needs three things: a width of 100%, a shape (aspect-ratio) and a way to fill it (object-fit). Put them on .thumb.",
+    "If a thumb is still tall, its height attribute wins over aspect-ratio. height: auto gives the decision back to CSS. For the caption: <figure>, the img, <figcaption>…</figcaption>, </figure>.",
+  ],
+  checks: {
+    "never-wider": "No picture is wider than its box",
+    "keeps-shape": "The workshop keeps its shape",
+    "same-frame": "The three products fill the same square frame",
+    caption: "The workshop has its caption",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-fit.apply": ["never-wider", "keeps-shape", "same-frame", "caption"] },
+  rules: [
+    { check: "never-wider", label: "Opening the page on a phone and on a computer", wants: "every picture stays inside its box", read: (page) => (page.all("img").length < 4 ? "One of the four pictures is missing." : first(page.all("img"), (img) => widthProblem(page, img))) },
+    { check: "keeps-shape", label: "Making the window narrower", wants: "the height follows the width", read: (page) => { const img = picture(page, "workshop.svg"); return img ? shapeProblem(page, img) : "workshop.svg is missing."; } },
+    { check: "same-frame", label: "Comparing the three products", wants: "three square frames, filled, with nothing squashed", read: (page) => (thumbs(page).length !== 3 ? "The three pictures need the class “thumb”." : first(thumbs(page), (img) => first(WIDTHS, (width) => {
+      const s = page.style(img, [], width), { src } = img.attrs;
+      if (!["cover", "contain"].includes(s["object-fit"])) return `${src} has no object-fit that keeps its shape, so a square frame squashes it.`;
+      if (s["object-fit"] === "contain") return `${src} has object-fit: contain. It keeps its shape, but leaves empty bands: the frame is not filled.`;
+      const fixed = px(s.height);
+      if (fixed && fixed === px(s.width)) return "";
+      if (s.width !== "100%") return `${src} does not take the whole width of its place. Write width: 100%.`;
+      const [a, b = 1] = (s["aspect-ratio"] ?? "0").split("/").map(Number);
+      if (!a || a !== b) return s["aspect-ratio"] ? `${src} has aspect-ratio: ${s["aspect-ratio"]}. A square is 1 / 1.` : `Nothing gives ${src} a square frame.`;
+      return s.height === "auto" ? "" : `The height of ${src} is not auto, so its aspect-ratio is ignored.`;
+    }))) },
+    { check: "caption", label: "Reading under the workshop", wants: "a figure with the picture and a caption", read: (page) => {
+      const img = picture(page, "workshop.svg"), box = img && page.inside(img, "figure");
+      if (!img) return "workshop.svg is missing.";
+      if (!box) return "workshop.svg is not inside a <figure>.";
+      const caption = page.all("figcaption", box)[0];
+      if (!page.text(caption)) return caption ? "The <figcaption> is empty." : "The <figure> has no <figcaption>.";
+      return same(page.text(caption), img.attrs.alt ?? "") ? "The caption and the alt say the same thing. A screen reader reads it twice." : "";
+    } },
+    clean,
+  ],
+};
+
+// ---- Tables ------------------------------------------------------------------
+
+const rowsOf = (page, table) => page.all("tr", table).map((tr) => ({ tr, cells: tr.children.filter((c) => c.tag === "th" || c.tag === "td") }));
+const PRICES = [["France", "€4.90", "€12.00"], ["Portugal", "€6.50", "€15.00"], ["Norway", "€9.00", "€21.00"]];
+const COLUMNS = ["Country", "Standard", "Express"];
+const theTable = (page) => page.all("table")[0] ?? null;
+
+const valuesProblem = (columns, lines) => (page) => {
+  const table = theTable(page);
+  if (!table) return "There is no table yet.";
+  const [head, ...rows] = rowsOf(page, table);
+  const words = (row) => row?.cells.map((c) => page.text(c)) ?? [];
+  if (!same(words(head).join("|"), columns.join("|"))) return `The first row says ${say(words(head).join(", "))}. It should say ${say(columns.join(", "))}.`;
+  if (rows.length !== lines.length) return `The table has ${rows.length} row${rows.length === 1 ? "" : "s"} below the headings, not ${lines.length}.`;
+  return first(lines, (line, i) => { const got = words(rows[lines.indexOf(line)]); return same(got.join("|"), line.join("|")) ? "" : `One row says ${say(got.join(", "))}. It should say ${say(line.join(", "))}.`; });
+};
+const headingsProblem = (page) => {
+  const table = theTable(page);
+  if (!table) return "There is no table yet.";
+  const [head, ...rows] = rowsOf(page, table);
+  if (!head) return "The table has no row.";
+  return first(head.cells, (c) => (c.tag !== "th" ? `${say(page.text(c))} is in a <td>. The name of a column goes in a <th>.` : c.attrs.scope === "col" ? "" : `The heading ${say(page.text(c))} needs scope="col".`)) ||
+    first(rows, ({ cells: [c] }) => (!c ? "A row is empty." : c.tag !== "th" ? `${say(page.text(c))} is in a <td>. It is the name of its row: use a <th>.` : c.attrs.scope === "row" ? "" : `${say(page.text(c))} needs scope="row".`)) ||
+    first(rows.flatMap((r) => r.cells.slice(1)), (c) => (c.tag === "td" ? "" : `${say(page.text(c))} is a value, not a heading: use a <td>.`));
+};
+const captionProblem = (page) => { const table = theTable(page); if (!table) return "There is no table yet."; const c = page.all("caption", table)[0]; return !c ? "The table has no <caption>." : page.text(c) ? "" : "The <caption> is empty."; };
+const alignedProblem = (page) => { const table = theTable(page); if (!table) return "There is no table yet."; const cells = page.all("td", table); return cells.length ? first(cells, (c) => (["right", "end"].includes(page.inherited(c, "text-align")) ? "" : `${say(page.text(c))} is not on the right of its column.`)) : "The table has no value yet."; };
+const slideProblem = (page) => {
+  const table = theTable(page);
+  if (!table) return "There is no table yet.";
+  for (let up = page.parent(table); up; up = page.parent(up)) if (["auto", "scroll"].includes(page.style(up, [], 320)["overflow-x"])) return "";
+  return ["auto", "scroll"].includes(page.style(table, [], 320)["overflow-x"]) ? "overflow-x is on the table itself, where it does nothing. Put it on a <div> around the table." : "Nothing around the table can slide, so a narrow screen makes the whole page slide.";
+};
+
+const tables = {
+  id: "atlas.forms-page-table", kind: "activity",
+  title: "The price table",
+  summary: "Turn three sentences into a table that a screen reader can explain cell by cell.",
+  skills: ["web.page-tables.apply"],
+  concept: [
+    "A table is for facts with two directions, such as a price for each country and each way of sending. It is not for placing blocks side by side: Module 1 did that with grid.",
+    "<table> holds rows, <tr>. Each row holds cells: <th> for a heading, <td> for a value. <thead> holds the row of headings and <tbody> the others. <caption>, first inside the table, is its title.",
+    "scope says which cells a heading names: scope=\"col\" for its column, scope=\"row\" for its row. A screen reader can then say “Norway, Express, €21.00”. Without headings, it only says “€21.00”.",
+    "People compare numbers from right to left, so align them on the right. And a table cannot always shrink: put it in a <div> with overflow-x: auto. On a phone, the table slides and the page stays still.",
+  ],
+  example: '<style>\n  .slide { overflow-x: auto; }\n  td { text-align: right; }\n</style>\n\n<div class="slide">\n  <table>\n    <caption>Opening hours</caption>\n    <thead>\n      <tr><th scope="col">Day</th><th scope="col">Opens</th></tr>\n    </thead>\n    <tbody>\n      <tr><th scope="row">Monday</th><td>9:00</td></tr>\n    </tbody>\n  </table>\n</div>',
+  brief: "Customers keep asking the price of delivery, although the page says it. Three sentences are hard to compare. Make one table with a row for each country.",
+  tasks: [
+    "Replace the three sentences by a table with the columns Country, Standard and Express, and a row for each country, in the same order.",
+    "Give the table a caption.",
+    "Use heading cells for the names of the columns and of the countries, with the right scope.",
+    "Align the prices on the right.",
+    "On a phone, the table can slide without the page.",
+  ],
+  starter: `<style>
+  table { border-collapse: collapse; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid #c9d1d8; }
+
+</style>
+
+<main>
+  <h1>Delivery</h1>
+  <p>France: standard €4.90, express €12.00.</p>
+  <p>Portugal: standard €6.50, express €15.00.</p>
+  <p>Norway: standard €9.00, express €21.00.</p>
+</main>
+`,
+  solution: `<style>
+  table { border-collapse: collapse; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid #c9d1d8; }
+  td { text-align: right; }
+  .slide { overflow-x: auto; }
+</style>
+
+<main>
+  <h1>Delivery</h1>
+  <div class="slide">
+    <table>
+      <caption>Price of delivery by country</caption>
+      <thead>
+        <tr><th scope="col">Country</th><th scope="col">Standard</th><th scope="col">Express</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">France</th><td>€4.90</td><td>€12.00</td></tr>
+        <tr><th scope="row">Portugal</th><td>€6.50</td><td>€15.00</td></tr>
+        <tr><th scope="row">Norway</th><td>€9.00</td><td>€21.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+`,
+  solutionNote: "Only the values are in <td>, so one short rule aligns all the prices. The names of the countries are headings too: they name their row.",
+  hints: [
+    "Write the row of headings first: <tr>, three <th scope=\"col\">, </tr>. Then copy one row for each country.",
+    "In a row, the country is a <th scope=\"row\"> and the two prices are <td>. Write the prices with the € sign, as in the sentences.",
+    "For the phone: <div class=\"slide\"> around the table, and .slide { overflow-x: auto; } in the style. For the prices: td { text-align: right; }.",
+  ],
+  checks: {
+    "values-right": "The table gives the right prices",
+    "table-title": "The table has a title of its own",
+    "headings-named": "Each price can be read with its country and its column",
+    "numbers-right": "The prices are aligned on the right",
+    "table-slides": "On a phone, the table slides and the page does not",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-tables.apply": ["values-right", "table-title", "headings-named", "numbers-right", "table-slides"] },
+  rules: [
+    { check: "values-right", label: "Comparing with the three sentences", wants: "three columns, and the prices of the three countries", read: valuesProblem(COLUMNS, PRICES) },
+    { check: "table-title", label: "Reading the caption", wants: "a caption with some words", read: captionProblem },
+    { check: "headings-named", label: "Listening to the table", wants: "headings in <th> with their scope, values in <td>", read: headingsProblem },
+    { check: "numbers-right", label: "Comparing the prices", wants: "every price on the right", read: alignedProblem },
+    { check: "table-slides", label: "Opening the page on a phone", wants: "a box around the table with overflow-x: auto", read: slideProblem },
+    clean,
+  ],
+};
+
+// ---- Fields -------------------------------------------------------------------
+
+function labelOf(page, field) {
+  const id = field.attrs.id?.trim();
+  const label = (id && page.all("label").find((l) => l.attrs.for?.trim() === id)) || page.inside(field, "label");
+  if (!label) return "";
+  const own = (node) => (node === field || node.tag === "select" || node.tag === "textarea" ? "" : node.type === "text" ? node.text : node.children.map(own).join(""));
+  return own(label).replace(/\s+/g, " ").trim();
+}
+const nameField = (field) => (field.attrs.id ? `#${field.attrs.id}` : field.attrs.value ? `the field with value="${field.attrs.value}"` : `a field <${field.tag}>`);
+function labelProblem(page, field) {
+  if (labelOf(page, field)) return "";
+  const loose = page.all("label").find((l) => l.attrs.for && !page.byId(l.attrs.for.trim()));
+  return `${nameField(field)} has no label${loose ? `, and the label ${say(page.text(loose))} points to #${loose.attrs.for.trim()}, which does not exist` : ". Text next to a field does not name it"}.`;
+}
+const FIELDS = [["name", "text", "name"], ["email", "email", "email"], ["phone", "tel", "tel"], ["postcode", "text", "postal-code"]];
+const fieldsOf = (read) => (page) => first(FIELDS, (spec) => { const field = page.byId(spec[0]); return field?.tag === "input" ? read(page, field, spec) : `The input with id="${spec[0]}" is missing.`; });
+function sendProblem(page) {
+  const form = page.all("form")[0];
+  if (!form) return "There is no <form>.";
+  const send = page.all("button", form).find((b) => !b.attrs.type || same(b.attrs.type, "submit"));
+  if (!send) return page.all("button", form).length ? 'The button has type="button", so it does not send the form.' : page.all("button").length ? "The button is outside the form, so it sends nothing." : "The form has no button.";
+  return page.text(send) ? "" : "The button has no words.";
+}
+
+const fields = {
+  id: "atlas.forms-page-fields", kind: "activity",
+  title: "Fields that people can fill in",
+  summary: "Name each field, call the right keyboard, and let the phone fill in what it already knows.",
+  skills: ["web.page-fields.apply"],
+  concept: [
+    "A form is a <form> with fields and a button. Each field needs a <label>. The label and the field meet through an id: <label for=\"city\"> names <input id=\"city\">. Then a tap on the word opens the field, and a screen reader says the word.",
+    "placeholder is not a label: it disappears as soon as the customer types. Use it for an example, or not at all.",
+    "type tells the phone which keyboard to show: email has an @, tel has big digits. The browser also refuses an email without @. A postcode is not a number: some have letters, and some start with 0.",
+    "name is the name under which the answer is sent; a field without it is not sent. autocomplete says what the field is about, so that the browser can fill it in: name, email, tel, postal-code. required refuses an empty field.",
+  ],
+  example: '<form>\n  <label for="city">City</label>\n  <input id="city" name="city" autocomplete="address-level2" required>\n\n  <label for="site">Your website (optional)</label>\n  <input id="site" name="site" type="url" autocomplete="url">\n\n  <button>Save</button>\n</form>',
+  brief: "Half of the customers leave at this form. The words are next to the fields, but nothing connects them, and a phone shows the same keyboard everywhere. The ids are already right: keep them.",
+  tasks: [
+    "Give each field its own label. The label of the phone number says that it is optional.",
+    "Give email and phone the type that calls the right keyboard.",
+    "Give each field the name that is equal to its id, and the right autocomplete: name, email, tel and postal-code.",
+    "Every field is required, except the phone number.",
+    "Add a button that sends the form.",
+  ],
+  starter: `<style>
+  form { display: grid; gap: 6px; max-width: 360px; }
+  input { min-height: 44px; padding: 8px; }
+  button { min-height: 44px; margin-top: 12px; }
+</style>
+
+<main>
+  <h1>Your details</h1>
+  <form>
+    Name
+    <input id="name">
+
+    <input id="email" placeholder="Email">
+
+    Phone
+    <input id="phone">
+
+    Postcode
+    <input id="postcode">
+
+  </form>
+</main>
+`,
+  solution: `<style>
+  form { display: grid; gap: 6px; max-width: 360px; }
+  input { min-height: 44px; padding: 8px; }
+  button { min-height: 44px; margin-top: 12px; }
+</style>
+
+<main>
+  <h1>Your details</h1>
+  <form>
+    <label for="name">Name</label>
+    <input id="name" name="name" autocomplete="name" required>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+
+    <label for="phone">Phone (optional)</label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel">
+
+    <label for="postcode">Postcode</label>
+    <input id="postcode" name="postcode" autocomplete="postal-code" required>
+
+    <button>Continue</button>
+  </form>
+</main>
+`,
+  solutionNote: "In a form, a <button> without type sends the form. An <input> without type is a text field, which is right for a name and for a postcode. A label can also be written around its field.",
+  hints: [
+    "Start with one field: <label for=\"name\">Name</label>, then the input with id=\"name\". Tap on the word in your page: the field must open.",
+    "In your page, the email has only a placeholder. Write a real label, and type=\"email\" on the input. For the phone, the type is tel.",
+    "One complete field: <input id=\"postcode\" name=\"postcode\" autocomplete=\"postal-code\" required>. required has no value. The button goes before </form>.",
+  ],
+  checks: {
+    "labels-linked": "A tap on the word opens its field",
+    "right-keyboard": "A phone shows the right keyboard",
+    "filled-in": "The browser can fill in the form, and each answer has a name",
+    "required-right": "Only the phone number can stay empty, and the label says it",
+    "can-send": "A button sends the form",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-fields.apply": ["labels-linked", "right-keyboard", "filled-in", "required-right", "can-send"] },
+  rules: [
+    { check: "labels-linked", label: "Tapping on each word", wants: "a label for each field", read: fieldsOf((page, field) => labelProblem(page, field)) },
+    { check: "right-keyboard", label: "Opening each field on a phone", wants: "type email and tel, and plain text for the two others", read: fieldsOf((page, field, [id, type]) => { const got = (field.attrs.type ?? "text").trim().toLowerCase(); return got === type ? "" : got === "number" ? `#${id} has type="number". ${id === "postcode" ? "A postcode can start with 0 or have letters" : "It is not a quantity"}.` : `#${id} has type="${got}", not "${type}".`; }) },
+    { check: "filled-in", label: "Filling in the form in one tap", wants: "the right name and autocomplete on each field", read: fieldsOf((page, field, [id, , auto]) => (field.attrs.name?.trim() !== id ? (field.attrs.name ? `#${id} has name="${field.attrs.name}", not "${id}".` : `#${id} has no name, so its answer is not sent.`) : field.attrs.autocomplete?.trim().toLowerCase() === auto ? "" : field.attrs.autocomplete ? `#${id} has autocomplete="${field.attrs.autocomplete}", not "${auto}".` : `#${id} has no autocomplete.`)) },
+    { check: "required-right", label: "Leaving each field empty", wants: "three required fields, and an optional phone number", read: fieldsOf((page, field, [id]) => {
+      const required = field.attrs.required !== undefined;
+      if (id !== "phone") return required ? "" : `#${id} is not required.`;
+      return required ? "#phone is required, but it is optional." : /optional/i.test(labelOf(page, field)) ? "" : "The label of #phone does not say “optional”.";
+    }) },
+    { check: "can-send", label: "Sending the form", wants: "a button inside the form, with words", read: sendProblem },
+    clean,
+  ],
+};
+
+// ---- Choices ------------------------------------------------------------------
+
+const radiosOf = (page) => page.all("input").filter((i) => same(i.attrs.type ?? "", "radio"));
+const oneChoiceProblem = (page, name, values, chosen) => {
+  const radios = radiosOf(page);
+  if (radios.length !== values.length) return `There ${radios.length === 1 ? "is 1 radio button" : `are ${radios.length} radio buttons`}, not ${values.length}.`;
+  return first(radios, (r) => (r.attrs.name?.trim() === name ? "" : r.attrs.name ? `One radio button has name="${r.attrs.name}", not "${name}". With different names, both can be chosen.` : "One radio button has no name. Without the same name, both can be chosen.")) ||
+    first(values, (v) => (radios.some((r) => r.attrs.value?.trim() === v) ? "" : `No radio button has value="${v}".`)) ||
+    (chosen === null ? "" : radios.filter((r) => r.attrs.checked !== undefined).map((r) => r.attrs.value?.trim()).join() === chosen ? "" : `When the page opens, ${say(chosen)} is not the only one chosen.`);
+};
+const groupProblem = (page) => {
+  const radios = radiosOf(page);
+  if (!radios.length) return "There is no radio button yet.";
+  const box = page.inside(radios[0], "fieldset");
+  if (!box || radios.some((r) => page.inside(r, "fieldset") !== box)) return "The radio buttons are not together in one <fieldset>.";
+  const legend = box.children.find((c) => c.type === "element");
+  return legend?.tag === "legend" ? (page.text(legend) ? "" : "The <legend> is empty.") : "The <fieldset> does not start with a <legend>. A screen reader does not say what the choice is about.";
+};
+function listProblem(page, id, choices) {
+  const list = page.byId(id);
+  if (list?.tag !== "select") return `There is no <select> with id="${id}".`;
+  const options = page.all("option", list).map((o) => ({ words: page.text(o), value: (o.attrs.value ?? page.text(o)).trim() }));
+  if (!options[0] || options[0].value !== "") return "The first option does not have value=\"\", so a customer can forget to choose and send the first country.";
+  if (!options[0].words) return "The first option is empty. Write words such as “Choose a country”.";
+  if (!same(options.slice(1).map((o) => o.words).join("|"), choices.join("|"))) return `The list offers ${say(options.slice(1).map((o) => o.words).join(", "))}, not ${say(choices.join(", "))}.`;
+  if (new Set(options.map((o) => o.value)).size !== options.length || options.slice(1).some((o) => !o.value)) return "Two options have the same value, or one has none.";
+  return list.attrs.required === undefined ? `#${id} is not required, so the empty choice can be sent.` : list.attrs.name ? "" : `#${id} has no name, so the answer is not sent.`;
+}
+
+const groups = {
+  id: "atlas.forms-page-choices", kind: "activity",
+  title: "One choice, or several",
+  summary: "Offer a choice between two ways of delivery, a list of countries and a note with its help text.",
+  skills: ["web.page-groups.apply"],
+  concept: [
+    "A checkbox is yes or no. Radio buttons are one choice among several. What makes them a group is not their place in the page: it is the same name. With different names, all of them can be chosen.",
+    "value is what is sent when a button is chosen. Without it, the shop receives “on” and does not know which one. checked chooses one when the page opens.",
+    "Each radio button has its own label, but the question also needs words. Put the group in a <fieldset>, and the question in a <legend>, first inside it. A screen reader then says “Delivery, At home”.",
+    "<select> is a list of <option>. Give the first one value=\"\" and words such as “Choose a country”: with required, the customer has to choose. For a help text, write its id in the aria-describedby of the field: the screen reader reads it after the label.",
+  ],
+  example: '<fieldset>\n  <legend>Size</legend>\n  <input type="radio" id="small" name="size" value="small" checked>\n  <label for="small">Small</label>\n  <input type="radio" id="large" name="size" value="large">\n  <label for="large">Large</label>\n</fieldset>\n\n<label for="message">Text on the card</label>\n<input id="message" name="message" maxlength="40" aria-describedby="message-help">\n<p id="message-help">40 letters at most.</p>',
+  brief: "The delivery step was written in a hurry. A customer can choose both ways at the same time, the country is a free text, and nobody hears the limit of the note.",
+  tasks: [
+    "The two radio buttons are one choice, called delivery, with the values home and pickup. Home is chosen when the page opens.",
+    "Put them in a group with the title “Delivery”.",
+    "Replace the field #country by a list: first “Choose a country”, which cannot be sent, then France, Portugal and Norway. Keep the id and a name.",
+    "The note accepts 200 characters at most, and its help text is connected to it.",
+    "Every field has its label.",
+  ],
+  starter: `<style>
+  form { display: grid; gap: 8px; max-width: 360px; }
+  select, textarea, button { min-height: 44px; }
+</style>
+
+<main>
+  <h1>Delivery</h1>
+  <form>
+    <p>Delivery</p>
+    <div><input type="radio" id="home" name="home"> At home</div>
+    <div><input type="radio" id="pickup" name="pickup"> At the shop</div>
+
+    <label for="country">Country</label>
+    <input id="country" name="country">
+
+    <label for="note">Note for the driver</label>
+    <textarea id="note" name="note"></textarea>
+    <p id="note-help">200 characters at most.</p>
+
+    <button>Continue</button>
+  </form>
+</main>
+`,
+  solution: `<style>
+  form { display: grid; gap: 8px; max-width: 360px; }
+  select, textarea, button { min-height: 44px; }
+</style>
+
+<main>
+  <h1>Delivery</h1>
+  <form>
+    <fieldset>
+      <legend>Delivery</legend>
+      <div><input type="radio" id="home" name="delivery" value="home" checked> <label for="home">At home</label></div>
+      <div><input type="radio" id="pickup" name="delivery" value="pickup"> <label for="pickup">At the shop</label></div>
+    </fieldset>
+
+    <label for="country">Country</label>
+    <select id="country" name="country" required>
+      <option value="">Choose a country</option>
+      <option>France</option>
+      <option>Portugal</option>
+      <option>Norway</option>
+    </select>
+
+    <label for="note">Note for the driver</label>
+    <textarea id="note" name="note" maxlength="200" aria-describedby="note-help"></textarea>
+    <p id="note-help">200 characters at most.</p>
+
+    <button>Continue</button>
+  </form>
+</main>
+`,
+  solutionNote: "An <option> without value sends its own words. Two radio buttons need two ids, because a label points to one field, but the same name.",
+  hints: [
+    "Try your page: choose “At home”, then “At the shop”. If both stay chosen, look at their name.",
+    "A <fieldset> replaces the <p>, goes around the two radio buttons, and starts with <legend>Delivery</legend>. The words next to each button go in a label.",
+    "The list: <select id=\"country\" name=\"country\" required>, then <option value=\"\">Choose a country</option>, then one option for each country. For the note: maxlength=\"200\" and aria-describedby=\"note-help\".",
+  ],
+  checks: {
+    "one-choice": "Only one way of delivery can be chosen, and the shop knows which",
+    "group-named": "The question of the two buttons is heard",
+    "country-list": "The customer has to choose a country",
+    "note-helped": "The limit of the note is kept and heard",
+    "labels-linked": "Every field has its label",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-groups.apply": ["one-choice", "group-named", "country-list", "note-helped", "labels-linked"] },
+  rules: [
+    { check: "one-choice", label: "Choosing both ways", wants: "two radio buttons named delivery, with their values, and home chosen", read: (page) => oneChoiceProblem(page, "delivery", ["home", "pickup"], "home") },
+    { check: "group-named", label: "Listening to the choice", wants: "a fieldset that starts with a legend", read: (page) => groupProblem(page) },
+    { check: "country-list", label: "Sending without a country", wants: "a required list that starts with an empty choice", read: (page) => listProblem(page, "country", ["France", "Portugal", "Norway"]) },
+    { check: "note-helped", label: "Writing a long note", wants: "a limit of 200, and the help text connected", read: (page) => {
+      const note = page.byId("note"), help = page.byId("note-help");
+      if (note?.tag !== "textarea") return 'The <textarea> with id="note" is missing.';
+      if (note.attrs.maxlength?.trim() !== "200") return note.attrs.maxlength ? `The note stops at ${note.attrs.maxlength} characters, not 200.` : "Nothing stops the note at 200 characters.";
+      if (!page.text(help)) return "The help text #note-help is missing.";
+      return (note.attrs["aria-describedby"] ?? "").split(/\s+/).includes("note-help") ? "" : "Nothing connects the help text to the note.";
+    } },
+    { check: "labels-linked", label: "Tapping on each word", wants: "a label for each field", read: (page) => first([...page.all("input"), ...page.all("select"), ...page.all("textarea")], (f) => labelProblem(page, f)) },
+    clean,
+  ],
+};
+
+// ---- States --------------------------------------------------------------------
+
+const FOCUS = ["focus", "focus-visible"];
+function contrastProblem(page, el, states, when) {
+  const p = paint(page, el, states);
+  const [a, b] = [solidColor(p.color), solidColor(p.background)];
+  if (!a || !b) return `The colour ${a ? p.background : p.color} cannot be measured here. Write it as #rrggbb.`;
+  const ratio = contrast(a, b);
+  return ratio >= 4.5 ? "" : `${say(page.text(el))}${when}: ${p.color} on ${p.background} has a contrast of ${(Math.floor(ratio * 10) / 10).toFixed(1)}. It needs 4.5.`;
+}
+const look = (page, el, states) => JSON.stringify([paint(page, el, states), ...["text-decoration", "border", "border-color", "border-width", "opacity", "outline-style"].map((p) => page.style(el, states)[p] ?? null)]);
+function focusProblem(page, el) {
+  const s = page.style(el, FOCUS);
+  if (s["outline-style"] && s["outline-style"] !== "none" && (px(s["outline-width"] ?? "medium") ?? 0) >= 2) {
+    const [ring, behind] = [solidColor(s["outline-color"] === "currentcolor" || !s["outline-color"] ? paint(page, el, FOCUS).color : s["outline-color"]), solidColor(paint(page, page.parent(el) ?? el).background)];
+    return ring && behind && contrast(ring, behind) < 3 ? `The outline of ${say(page.text(el))} is almost the colour of the page. It needs a contrast of 3.` : "";
+  }
+  return s["outline-style"] === "none" ? `Nothing shows that the keyboard is on ${say(page.text(el))}: its outline is removed.` : s["outline-style"] ? `The outline of ${say(page.text(el))} is thinner than 2 pixels.` : `No rule shows the keyboard on ${say(page.text(el))}. Give it an outline of 2 pixels or more.`;
+}
+const buy = (page) => page.byId("add"), sold = (page) => page.byId("sold"), more = (page) => page.byId("more");
+const three = (read) => (page) => (buy(page)?.tag === "button" && sold(page)?.attrs.disabled !== undefined && more(page)?.tag === "a" ? read(page) : "Keep the two buttons and the link of the page, with their ids.");
+
+const states = {
+  id: "atlas.forms-page-states", kind: "activity",
+  title: "Hover, focus, sold out",
+  summary: "Show what can be clicked, where the keyboard is, and what does not work today.",
+  skills: ["web.page-states.apply"],
+  concept: [
+    "A rule can wait for a moment. button:hover is for the button under the mouse. A phone has no mouse, so hover may help but must never be the only sign.",
+    "People who use the keyboard move with the Tab key. The browser draws an outline around the element that has the focus. If you remove it, they are lost. Draw a better one with :focus-visible: outline: 3px solid, and outline-offset for a little air.",
+    ":disabled is for a button that does not work. It must look different, and it must not react to the mouse. A :hover rule also applies to a disabled button, so write the :disabled rule after it, with its own background.",
+    "Text must stand out from its background: a contrast of at least 4.5 to 1. White on black has 21. Count again under the mouse, where the colours change. And a finger needs about 44 pixels of height.",
+  ],
+  example: '<style>\n  .tab { min-height: 44px; color: #ffffff; background: #1d3f72; }\n  .tab:hover { background: #122a4f; }\n  .tab:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }\n  .tab:disabled { color: #4a4a4a; background: #dddddd; cursor: not-allowed; }\n</style>\n\n<button class="tab">Open</button>',
+  brief: "A designer found that the blue frame around the buttons “looked ugly” and removed it. Since then, nobody can use the shop with a keyboard. The words are also too pale, and the sold-out button looks alive. Change only the CSS. Press Tab in your page to try it.",
+  tasks: [
+    "The words of the first button have a contrast of 4.5 or more, also under the mouse.",
+    "The first button and the link change under the mouse.",
+    "With the keyboard, both show an outline of 2 pixels or more that is easy to see.",
+    "The sold-out button looks different from the first, and does not change under the mouse.",
+    "Both buttons are at least 44 pixels high.",
+  ],
+  starter: `<style>
+  button { padding: 6px 16px; border: 0; border-radius: 6px; color: #ffffff; background: #8fc1b9; }
+  button:hover { background: #a9d3cc; }
+  button:focus, a:focus { outline: none; }
+  a { color: #0b5cad; }
+</style>
+
+<main>
+  <h1>Pier lamp</h1>
+  <p>€24. In the shop since Monday.</p>
+  <button id="add">Add to basket</button>
+  <button id="sold" disabled>Large, sold out</button>
+  <p><a id="more" href="#delivery">Price of delivery</a></p>
+  <h2 id="delivery">Delivery</h2>
+  <p>€4.90 in France.</p>
+</main>
+`,
+  solution: `<style>
+  button { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 6px; color: #ffffff; background: #1b6257; }
+  button:hover { background: #124239; }
+  button:disabled { color: #4a4f54; background: #dde1e4; cursor: not-allowed; }
+  a { color: #0b5cad; }
+  a:hover { color: #073d73; text-decoration: none; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+</style>
+
+<main>
+  <h1>Pier lamp</h1>
+  <p>€24. In the shop since Monday.</p>
+  <button id="add">Add to basket</button>
+  <button id="sold" disabled>Large, sold out</button>
+  <p><a id="more" href="#delivery">Price of delivery</a></p>
+  <h2 id="delivery">Delivery</h2>
+  <p>€4.90 in France.</p>
+</main>
+`,
+  solutionNote: "button:hover and button:disabled weigh the same, so the last one wins: that is why :disabled comes after. The rule outline: none had to go, or to be replaced by a better outline.",
+  hints: [
+    "Start with the words: a darker background on button, such as #1b6257, and an even darker one on button:hover.",
+    "Remove the rule that says outline: none. Then write one rule for button:focus-visible and a:focus-visible, with outline: 3px solid and a strong colour.",
+    "After button:hover, write button:disabled { … } with another color and another background. Give button min-height: 44px, and write a rule for a:hover.",
+  ],
+  checks: {
+    readable: "The words of the button can be read, also under the mouse",
+    "reacts-hover": "The button and the link react to the mouse",
+    "focus-seen": "With the keyboard, you see where you are",
+    "sold-out-clear": "The sold-out button looks sold out, and stays still",
+    "big-enough": "Both buttons are big enough for a finger",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-states.apply": ["readable", "reacts-hover", "focus-seen", "sold-out-clear", "big-enough"] },
+  rules: [
+    { check: "readable", label: "Measuring the contrast", wants: "4.5 or more, with and without the mouse", read: three((page) => contrastProblem(page, buy(page), [], "") || contrastProblem(page, buy(page), ["hover"], " under the mouse") || contrastProblem(page, more(page), [], "") || contrastProblem(page, more(page), ["hover"], " under the mouse")) },
+    { check: "reacts-hover", label: "Moving the mouse over each", wants: "a visible change on the button and on the link", read: three((page) => first([buy(page), more(page)], (el) => (look(page, el, []) === look(page, el, ["hover"]) ? `${say(page.text(el))} looks the same under the mouse.` : ""))) },
+    { check: "focus-seen", label: "Pressing Tab", wants: "a clear outline of 2 pixels or more on both", read: three((page) => focusProblem(page, buy(page)) || focusProblem(page, more(page))) },
+    { check: "sold-out-clear", label: "Moving the mouse over the sold-out button", wants: "another look than the first button, and no change", read: three((page) => {
+      if (look(page, sold(page), []) === look(page, buy(page), [])) return "The sold-out button looks exactly like the other one.";
+      return look(page, sold(page), []) === look(page, sold(page), ["hover"]) ? "" : "The sold-out button changes under the mouse, as if it worked. Look at the order of :hover and :disabled.";
+    }) },
+    { check: "big-enough", label: "Pressing with a finger", wants: "min-height of 44px or more", read: three((page) => first([buy(page), sold(page)], (el) => { const s = page.style(el); const h = Math.max(px(s["min-height"]) ?? 0, px(s.height) ?? 0); return h >= 44 ? "" : `${say(page.text(el))} is ${h ? `${h} pixels high at least` : "as high as its text"}. Give it min-height: 44px.`; })) },
+    clean,
+  ],
+};
+
+// ---- Repair ---------------------------------------------------------------------
+
+const KEPT = ["Pine shelf", "€38", "Sizes", "Your order", "Send my order"];
+const repair = {
+  id: "atlas.forms-page-repair", kind: "activity",
+  title: "Six complaints, six causes",
+  summary: "Read what customers say about a page, and repair the HTML and the CSS behind it.",
+  skills: ["web.page-repair.apply"],
+  concept: [
+    "A customer describes what happens, never the cause. “The page moves sideways” can be a picture, a table or a wide box. Do the same thing as the customer first, and look.",
+    "Then ask which part of the code decides this. What a screen reader says comes from alt, label, th, legend. What a tap does comes from for and id. What the eye sees comes from the CSS.",
+    "Repair the smallest thing that explains the complaint, then try again. A page rewritten from zero loses what was right.",
+    "Some complaints have the same cause, and one line can hide two. After each repair, check the others again.",
+  ],
+  example: 'Complaint: “I tap on the word City and nothing happens.”\n\n<label for="town">City</label>\n<input id="city" name="city">\n\nCause: the label points to #town, and the field is #city.\nRepair: for="city". The rest of the page does not change.',
+  brief: "The page of the Pine shelf is online, and six messages arrived. Find the cause of each one. The code looks right at first, as real mistakes do.",
+  tasks: [
+    "“On my phone, the whole page moves sideways.”",
+    "“My screen reader says: shelf dot svg. What do you sell?”",
+    "“In your table I hear forty-five, sixty… of what?”",
+    "“I tap on the word Email and nothing happens.”",
+    "“I could choose Oak and Pine at the same time, and I received both.”",
+    "“I use the keyboard. In the form, I never know where I am.”",
+    "Do not lose anything: the titles, the price, the sizes and the form stay.",
+  ],
+  starter: `<style>
+  .photo { width: 600px; max-width: none; height: auto; }
+  table { border-collapse: collapse; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid #c9d1d8; }
+  form { display: grid; gap: 8px; max-width: 360px; }
+  input, button { min-height: 44px; }
+  :focus-visible { outline: 3px solid #b45309; }
+  form input:focus, form button:focus { outline: 0; }
+</style>
+
+<main>
+  <h1>Pine shelf</h1>
+  <img class="photo" src="shelf.svg" alt="shelf.svg" width="600" height="450">
+  <p>€38, made by the old harbor.</p>
+
+  <table>
+    <caption>Sizes</caption>
+    <tr><td>Model</td><td>Height (cm)</td><td>Width (cm)</td></tr>
+    <tr><td>Small</td><td>45</td><td>60</td></tr>
+    <tr><td>Large</td><td>90</td><td>100</td></tr>
+  </table>
+
+  <h2>Your order</h2>
+  <form>
+    <label for="mail">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+
+    <fieldset>
+      <legend>Wood</legend>
+      <input type="radio" id="oak" name="oak" value="oak" checked> <label for="oak">Oak</label>
+      <input type="radio" id="pine" name="pine" value="pine"> <label for="pine">Pine</label>
+    </fieldset>
+
+    <button>Send my order</button>
+  </form>
+</main>
+`,
+  solution: `<style>
+  .photo { max-width: 100%; height: auto; }
+  table { border-collapse: collapse; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid #c9d1d8; }
+  form { display: grid; gap: 8px; max-width: 360px; }
+  input, button { min-height: 44px; }
+  :focus-visible { outline: 3px solid #b45309; }
+</style>
+
+<main>
+  <h1>Pine shelf</h1>
+  <img class="photo" src="shelf.svg" alt="A pine shelf with three books and a plant" width="600" height="450">
+  <p>€38, made by the old harbor.</p>
+
+  <table>
+    <caption>Sizes</caption>
+    <tr><th scope="col">Model</th><th scope="col">Height (cm)</th><th scope="col">Width (cm)</th></tr>
+    <tr><th scope="row">Small</th><td>45</td><td>60</td></tr>
+    <tr><th scope="row">Large</th><td>90</td><td>100</td></tr>
+  </table>
+
+  <h2>Your order</h2>
+  <form>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+
+    <fieldset>
+      <legend>Wood</legend>
+      <input type="radio" id="oak" name="wood" value="oak" checked> <label for="oak">Oak</label>
+      <input type="radio" id="pine" name="wood" value="pine"> <label for="pine">Pine</label>
+    </fieldset>
+
+    <button>Send my order</button>
+  </form>
+</main>
+`,
+  solutionNote: "The outline was there, but a more precise rule removed it inside the form: form input:focus weighs more than :focus-visible. To find such a rule, look for every line that speaks of the same property.",
+  hints: [
+    "Sideways: which element has a fixed width larger than a phone? Screen reader: which attribute replaces a picture?",
+    "The table has only <td>. Which cells are names of columns or rows? For the email, compare the for of the label with the id of the field.",
+    "Two radio buttons are one choice when they have the same name. For the keyboard, one rule draws an outline, and another one, further down, removes it in the form.",
+  ],
+  checks: {
+    "stays-still": "The page does not move sideways",
+    "picture-heard": "The picture is heard with useful words",
+    "table-heard": "Each number is heard with its size and its model",
+    "email-opens": "A tap on Email opens the field",
+    "one-wood": "Only one wood can be chosen",
+    "keyboard-seen": "In the form, the keyboard is seen",
+    "nothing-lost": "The rest of the page is still there",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-repair.apply": ["stays-still", "picture-heard", "table-heard", "email-opens", "one-wood", "keyboard-seen", "nothing-lost"] },
+  rules: [
+    { check: "stays-still", label: "Opening the page on a phone", wants: "a picture that stays inside the page and keeps its shape", read: (page) => { const img = picture(page, "shelf.svg"); return img ? widthProblem(page, img) || shapeProblem(page, img) : "shelf.svg is missing."; } },
+    { check: "picture-heard", label: "Listening to the picture", wants: "words that say what the picture shows", read: (page) => { const img = picture(page, "shelf.svg"); return img ? altProblem(page, img) : "shelf.svg is missing."; } },
+    { check: "table-heard", label: "Listening to the table", wants: "headings in <th> with their scope, values in <td>", read: headingsProblem },
+    { check: "email-opens", label: "Tapping on the word Email", wants: "a label connected to #email", read: (page) => { const field = page.byId("email"); return field?.tag === "input" ? labelProblem(page, field) : 'The input with id="email" is missing.'; } },
+    { check: "one-wood", label: "Choosing Oak, then Pine", wants: "two radio buttons with the same name", read: (page) => {
+      const radios = radiosOf(page), names = new Set(radios.map((r) => r.attrs.name?.trim() ?? ""));
+      if (radios.length !== 2) return `There are ${radios.length} radio buttons, not 2.`;
+      if (names.has("")) return "A radio button has no name, so its answer is not sent.";
+      if (names.size > 1) return `The names are ${[...names].map(say).join(" and ")}. With different names, both can be chosen.`;
+      return radios.map((r) => r.attrs.value?.trim()).sort().join() === "oak,pine" ? "" : "The values oak and pine are no longer sent.";
+    } },
+    { check: "keyboard-seen", label: "Pressing Tab in the form", wants: "a clear outline on each field and on the button", read: (page) => first([...page.all("input"), ...page.all("button")], (el) => { const problem = focusProblem(page, el); return problem && `${nameField(el).replace("a field <button>", "The button")}: ${/removed/.test(problem) ? "its outline is removed" : "no clear outline shows the keyboard"}.`; }) },
+    { check: "nothing-lost", label: "Comparing with the page before", wants: "the same titles, price, sizes and form", read: (page) => {
+      const all = page.nodes.map((n) => page.text(n)).join(" ");
+      const lost = KEPT.find((words) => !all.includes(words));
+      if (lost) return `${say(lost)} is no longer in the page.`;
+      return valuesProblem(["Model", "Height (cm)", "Width (cm)"], [["Small", "45", "60"], ["Large", "90", "100"]])(page) || groupProblem(page) || sendProblem(page);
+    } },
+    clean,
+  ],
+};
+
+// ---- Project ----------------------------------------------------------------------
+
+const SIZES = [["Small", "30 cm", "€24"], ["Large", "45 cm", "€38"]];
+const tracks = (page, el, width) => {
+  const s = page.style(el, [], width);
+  if (s.display === "grid") return splitCssValueTokens(s["grid-template-columns"] ?? "").filter((t) => t !== "none").length || 1;
+  if (s.display === "flex") return /column/.test(s["flex-direction"] ?? "row") ? 1 : el.children.filter((c) => c.type === "element").length;
+  return 1;
+};
+const project = {
+  id: "atlas.forms-page-product", kind: "project",
+  title: "Project: the page of the Pier lamp",
+  summary: "Build a complete product page: a picture, its sizes, an order form, and two layouts.",
+  skills: ["web.page-pictures.apply", "web.page-fit.apply", "web.page-tables.apply", "web.page-fields.apply", "web.page-groups.apply", "web.page-states.apply"],
+  concept: [
+    "You know every part of this page. What is new is to put them together, and to keep each one right while you add the next.",
+    "Write the HTML first, from top to bottom, and read it as a text: a picture, a table, a form. Add the CSS afterwards. A page that is clear without CSS is clear for a screen reader too.",
+    "Start with the phone, in one column. Then add the second column in @media (min-width: 48rem), as in Module 1.",
+  ],
+  example: '<style>\n  .two { display: grid; gap: 24px; }\n  @media (min-width: 48rem) {\n    .two { grid-template-columns: 1fr 1fr; }\n  }\n</style>\n\n<div class="two">\n  <section>…</section>\n  <section>…</section>\n</div>',
+  brief: "The Pier lamp gets its own page, and you write all of it. The three ids in the page are the only thing decided for you.",
+  tasks: [
+    "In #photo, show lamp.svg (600 by 450) with useful words. It fits every screen, keeps its shape, and the text does not jump.",
+    "In #sizes, write a table with a caption and the columns Size, Height and Price: Small, 30 cm, €24, then Large, 45 cm, €38. Name the rows and the columns.",
+    "In #order, write a form: one choice of size (name size, values small and large) in a group with its question; a required email with the right type, name and autocomplete; a list #country of countries that starts with “Choose a country”, then France and Portugal; and a button that sends.",
+    "The words of the button have a contrast of 4.5, it changes under the mouse, it is at least 44 pixels high, and every field and the button show the keyboard.",
+    "#product has one column on a phone, and two columns from 48rem.",
+  ],
+  starter: `<style>
+
+</style>
+
+<main>
+  <h1>Pier lamp</h1>
+  <div id="product">
+    <section id="photo">
+    </section>
+    <section>
+      <h2>Sizes</h2>
+      <div id="sizes">
+      </div>
+      <h2>Order</h2>
+      <form id="order">
+      </form>
+    </section>
+  </div>
+</main>
+`,
+  solution: `<style>
+  img { max-width: 100%; height: auto; }
+  #product { display: grid; gap: 24px; }
+  #sizes { overflow-x: auto; }
+  table { border-collapse: collapse; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid #c9d1d8; }
+  td { text-align: right; }
+  form { display: grid; gap: 8px; max-width: 360px; }
+  input, select, button { min-height: 44px; }
+  button { border: 0; border-radius: 6px; color: #ffffff; background: #1b6257; }
+  button:hover { background: #124239; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (min-width: 48rem) {
+    #product { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<main>
+  <h1>Pier lamp</h1>
+  <div id="product">
+    <section id="photo">
+      <img src="lamp.svg" alt="A green lamp on a wooden table" width="600" height="450">
+    </section>
+    <section>
+      <h2>Sizes</h2>
+      <div id="sizes">
+        <table>
+          <caption>Height and price of each size</caption>
+          <thead>
+            <tr><th scope="col">Size</th><th scope="col">Height</th><th scope="col">Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Small</th><td>30 cm</td><td>€24</td></tr>
+            <tr><th scope="row">Large</th><td>45 cm</td><td>€38</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Order</h2>
+      <form id="order">
+        <fieldset>
+          <legend>Which size?</legend>
+          <input type="radio" id="small" name="size" value="small" checked> <label for="small">Small</label>
+          <input type="radio" id="large" name="size" value="large"> <label for="large">Large</label>
+        </fieldset>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="country">Country</label>
+        <select id="country" name="country" required>
+          <option value="">Choose a country</option>
+          <option>France</option>
+          <option>Portugal</option>
+        </select>
+        <button>Order the lamp</button>
+      </form>
+    </section>
+  </div>
+</main>
+`,
+  solutionNote: "One rule, :focus-visible, shows the keyboard everywhere, also on what you add later. The CSS starts with the phone: only one line changes for a wide screen.",
+  hints: [
+    "Go part by part, and run the tests after each one. The picture and its two CSS properties come from “Pictures that fit”.",
+    "For the table, use “The price table” again with other words. For the form, take the radio buttons and the list from “One choice, or several”, and the email from “Fields that people can fill in”.",
+    "#product { display: grid; } gives one column. In @media (min-width: 48rem) { … }, add grid-template-columns: 1fr 1fr. For the keyboard, :focus-visible { outline: 3px solid #b45309; } is enough for the whole page.",
+  ],
+  checks: {
+    "photo-right": "The picture is heard, and keeps its place",
+    "photo-fits": "The picture fits every screen",
+    "sizes-right": "The table can be read cell by cell",
+    "size-choice": "One size can be chosen, and the question is heard",
+    "order-sent": "The email and the country are asked well, and the form can be sent",
+    "button-clear": "The button is clear, with the mouse and with the keyboard",
+    "two-layouts": "One column on a phone, two on a wide screen",
+    clean: CLEAN,
+  },
+  skillChecks: {
+    "web.page-pictures.apply": ["photo-right"], "web.page-fit.apply": ["photo-fits"], "web.page-tables.apply": ["sizes-right"],
+    "web.page-fields.apply": ["order-sent"], "web.page-groups.apply": ["size-choice", "order-sent"], "web.page-states.apply": ["button-clear"],
+  },
+  rules: [
+    { check: "photo-right", label: "Listening to the picture", wants: "lamp.svg in #photo, with useful words and its size", read: (page) => { const box = page.byId("photo"), img = box && picture(page, "lamp.svg", box); return img ? altProblem(page, img) || sizeProblem(img, 600, 450) : "lamp.svg is not in #photo yet."; } },
+    { check: "photo-fits", label: "Making the window narrower", wants: "a picture that stays inside its box and keeps its shape", read: (page) => { const img = picture(page, "lamp.svg"); return img ? widthProblem(page, img) || shapeProblem(page, img) : "lamp.svg is not in the page yet."; } },
+    { check: "sizes-right", label: "Listening to the table", wants: "a caption, the right values, and headings with their scope", read: (page) => (page.byId("sizes") && page.all("table", page.byId("sizes")).length ? valuesProblem(["Size", "Height", "Price"], SIZES)(page) || captionProblem(page) || headingsProblem(page) : "There is no table in #sizes yet.") },
+    { check: "size-choice", label: "Choosing Small, then Large", wants: "one choice of two, in a group with its question", read: (page) => oneChoiceProblem(page, "size", ["small", "large"], null) || groupProblem(page) || first(radiosOf(page), (r) => labelProblem(page, r)) },
+    { check: "order-sent", label: "Filling in the form", wants: "a required email, a required country, and a button that sends", read: (page) => {
+      const email = page.all("input").find((i) => same(i.attrs.type ?? "", "email"));
+      if (!email) return "There is no field with type=\"email\".";
+      if (email.attrs.required === undefined) return "The email is not required.";
+      if (!email.attrs.name) return "The email has no name, so it is not sent.";
+      if (!same(email.attrs.autocomplete ?? "", "email")) return "The email has no autocomplete=\"email\".";
+      const list = page.byId("country");
+      return labelProblem(page, email) || listProblem(page, "country", ["France", "Portugal"]) || labelProblem(page, list) || sendProblem(page);
+    } },
+    { check: "button-clear", label: "Using the mouse, a finger and the Tab key", wants: "contrast, a change under the mouse, 44 pixels and a clear outline", read: (page) => {
+      const button = page.all("button")[0];
+      if (!button) return "There is no button yet.";
+      const s = page.style(button);
+      return contrastProblem(page, button, [], "") || contrastProblem(page, button, ["hover"], " under the mouse") ||
+        (look(page, button, []) === look(page, button, ["hover"]) ? "The button looks the same under the mouse." : "") ||
+        (Math.max(px(s["min-height"]) ?? 0, px(s.height) ?? 0) >= 44 ? "" : "The button is not 44 pixels high.") ||
+        first([button, ...page.all("input"), ...page.all("select")], (el) => (focusProblem(page, el) ? `No clear outline shows the keyboard on ${el === button ? "the button" : nameField(el)}.` : ""));
+    } },
+    { check: "two-layouts", label: "Turning from a phone to a computer", wants: "#product in one column at 375 pixels, and in two at 900", read: (page) => {
+      const box = page.byId("product");
+      if (!box) return "#product is missing.";
+      const [phone, wide] = [375, 900].map((w) => tracks(page, box, w));
+      return phone !== 1 ? `On a phone, #product has ${phone} columns.` : wide === 2 ? "" : `On a wide screen, #product has ${wide} column${wide === 1 ? "" : "s"}, not 2.`;
+    } },
+    clean,
+  ],
+};
+
+export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
+

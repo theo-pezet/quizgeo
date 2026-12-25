@@ -50,6 +50,13 @@ export const PROJECT_PLANS = Object.freeze({
     { text: "The focus after Remove. Send it to the next line, else to the last one, else to the title.", checks: ["remove-focus"] },
     { text: "The question. Show the dialog, and treat its three ways out: keep, Escape and yes.", checks: ["dialog-works"] },
   ],
+  "atlas.forms-page-product": [
+    { text: "The picture. Put it in #photo with its words and its size, then write the two properties that make it fit.", checks: ["photo-right", "photo-fits"] },
+    { text: "The table. Write the caption, the row of headings, then the two sizes.", checks: ["sizes-right"] },
+    { text: "The form. The choice of size with its question first, then the email, the list of countries and the button.", checks: ["size-choice", "order-sent"] },
+    { text: "The states. The colours of the button, its look under the mouse, its height, and one outline for the keyboard.", checks: ["button-clear"] },
+    { text: "The two layouts. One column first, then two in @media.", checks: ["two-layouts"] },
+  ],
   "atlas.forms-steps-evening": [
     { text: "One order, then the day. Write orderTotal, then earned, which uses it.", checks: ["earned"] },
     { text: "The names. Write notPaid.", checks: ["reminders"] },

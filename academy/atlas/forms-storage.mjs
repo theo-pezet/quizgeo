@@ -14,7 +14,7 @@ import { FORMS_LIMITS } from "./forms-protocol.mjs";
 export const FORMS_STATE_SCHEMA = "skilltrail.atlas.forms";
 export const FORMS_STATE_VERSION = 1;
 export const FORMS_STORAGE_LIMITS = Object.freeze({
-  works: 50, revisionsPerWork: 40, attemptsPerWork: 40, assistancePerWork: 200, scenarios: 20, seeKeys: 12, autosaveMergeMs: 120000,
+  works: 100, revisionsPerWork: 40, attemptsPerWork: 40, assistancePerWork: 200, scenarios: 20, seeKeys: 12, autosaveMergeMs: 120000,
 });
 export const FORMS_REVISION_KINDS = Object.freeze(["autosave", "check", "start", "restore"]);
 
