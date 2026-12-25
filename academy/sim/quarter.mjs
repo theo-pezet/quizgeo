@@ -212,27 +212,39 @@ export function observe(state) {
 }
 
 // ---------- Reference strategies (debrief) ----------
+// Hindsight: a total shared so that the next customer costs the same in every
+// channel, knowing the true curves (unavailable to the learner).
+function bestSplit(w, total) {
+  const marginal = (ch, x) => 1000 / (w.channels[ch].scale * w.channels[ch].elasticity * (Math.max(x, 1) / 1000) ** (w.channels[ch].elasticity - 1));
+  const budgets = Object.fromEntries(CHANNELS.map((ch) => [ch, 0]));
+  for (let left = total; left > 0; ) {
+    // each €1k (or what is left) where the next customer is cheapest
+    const step = Math.min(1000, left);
+    const ch = CHANNELS.filter((c) => budgets[c] + step <= w.channels[c].cap).sort((a, b) => marginal(a, budgets[a] + step) - marginal(b, budgets[b] + step))[0];
+    budgets[ch] += step;
+    left -= step;
+  }
+  return budgets;
+}
+
+// The learner's own monthly totals, shared in hindsight: the only difference
+// with the learner's quarter is the split between the channels.
+export function ownTotalsBestSplit(seed, months) {
+  const w = world(seed);
+  return months.map((m) => ({ budgets: bestSplit(w, CHANNELS.reduce((t, ch) => t + m.budgets[ch], 0)) }));
+}
+
 // Played with the same luck as the learner (common random numbers).
 export function referenceStrategies(seed) {
   const w = world(seed);
   const keep = { budgets: { ...w.reference } };
   // Aggressive: the whole monthly cap, as evenly as the platform limits allow.
   const all = { budgets: { Search: 25000, Social: 25000, Affiliates: 20000 } };
-  // Hindsight: equalise true marginal CAC across channels within the cap,
-  // knowing the true curves (unavailable to the learner).
-  const marginal = (ch, x) => 1000 / (w.channels[ch].scale * w.channels[ch].elasticity * (Math.max(x, 1) / 1000) ** (w.channels[ch].elasticity - 1));
-  const budgets = Object.fromEntries(CHANNELS.map((ch) => [ch, 0]));
-  const stepSize = 1000;
-  const total = CHANNELS.reduce((t, ch) => t + w.reference[ch], 0);
-  for (let left = total; left >= stepSize; left -= stepSize) {
-    // last quarter's total, each €1k where the next customer is cheapest
-    const ch = CHANNELS.filter((c) => budgets[c] + stepSize <= w.channels[c].cap).sort((a, b) => marginal(a, budgets[a] + stepSize) - marginal(b, budgets[b] + stepSize))[0];
-    budgets[ch] += stepSize;
-  }
+  const budgets = bestSplit(w, CHANNELS.reduce((t, ch) => t + w.reference[ch], 0));
   return [
     { id: "keep", name: "Keep last quarter's budgets", decisions: [keep, keep, keep] },
     { id: "all-in", name: "Full €70k cap each month", decisions: [all, all, all] },
-    { id: "hindsight", name: "Hindsight: same total, true curves known", decisions: [{ budgets }, { budgets }, { budgets }] },
+    { id: "hindsight", name: "Hindsight: last quarter's total, best split", decisions: [{ budgets }, { budgets }, { budgets }] },
   ];
 }
 

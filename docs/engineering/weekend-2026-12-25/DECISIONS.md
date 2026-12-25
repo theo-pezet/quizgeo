@@ -988,3 +988,11 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Décision.** `python/library-slips.mjs` lit la ligne en cause : `npsum`, `mean(` sans `np.`, `orders[price]` sans guillemets, `.sum` sans parenthèses, `.dtype()` en trop, `"0"` au lieu de `0`, une colonne écrite de deux façons. 326 messages deviennent plus précis. Hors de ces cas, l'ancien conseil reste.
 
 **Limite.** Mesuré avec NumPy 2.5 et pandas 3.0 sur Python 3.13 ; quatre exercices qui demandent SciPy n'ont pas pu être mesurés.
+
+## D-146 — Le jeu du trimestre compare le joueur à son propre budget
+
+**Constat.** Le bilan montrait « Hindsight: same total », mais ce total était celui du trimestre précédent, pas celui du joueur. Le modèle de réponse, lui, parlait bien du total du joueur.
+
+**Décision.** Une ligne de plus : les totaux mensuels du joueur, répartis au mieux entre les canaux, avec la même chance. Une phrase donne l'écart en clients. L'ancienne ligne reste, avec un nom exact. Les parties enregistrées ne changent pas.
+
+**Téléphone.** Au début d'un mois, la page s'ouvre sur les chiffres et non sur un champ, qui faisait sortir le clavier. L'auto-évaluation tient en deux rangées de deux réponses.
