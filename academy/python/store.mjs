@@ -21,7 +21,7 @@ export const SCHEMA = "skilltrail.python";
 // changes, so backups of both formats import.
 export const VERSION = 2;
 export const BACKUP_FORMAT = "skilltrail.python.backup";
-export const LIMITS = Object.freeze({ codeChars: 100_000, revisionsPerExercise: 40, attempts: 5000, help: 5000, importBytes: 5_000_000, version: 1000, seed: 2 ** 31, testsPerAttempt: 50 });
+export const LIMITS = Object.freeze({ codeChars: 100_000, revisionsPerExercise: 40, attempts: 5000, help: 5000, importBytes: 5_000_000, backupChars: 50_000_000, version: 1000, seed: 2 ** 31, testsPerAttempt: 50 });
 const AUTOSAVE_MERGE_MS = 120_000;
 const KINDS = ["autosave", "run", "test", "reset", "import", "start"];
 const HELP = ["hint-1", "hint-2", "hint-3", "solution"];
@@ -277,7 +277,9 @@ export function exportBackup(store, at = new Date().toISOString()) {
 // When both sides moved an exercise's head differently, ours stays the head
 // and theirs is kept in the history (a conflict is reported).
 export function mergeBackup(store, text) {
-  if (typeof text !== "string" || text.length > LIMITS.importBytes) throw Error("File too large or empty.");
+  // importBytes is the limit inside a global backup; a Python file on its own
+  // may hold everything this workspace can store (projects of 5 MB each).
+  if (typeof text !== "string" || text.length > LIMITS.backupChars) throw Error("File too large or empty.");
   let obj;
   try {
     obj = JSON.parse(text);

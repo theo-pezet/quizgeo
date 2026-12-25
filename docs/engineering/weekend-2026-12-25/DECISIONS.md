@@ -315,3 +315,10 @@
 **Ce qui reste toujours.** Les brouillons, les aides ouvertes, les résultats qui portent une preuve et toutes les vérifications des Modules 2 et 3. Un test compare le passeport avec et sans allègement : même statut pour chaque compétence.
 **Limites connues.** Les vérifications des Modules 2 et 3 ne sont jamais réduites : une limite existe encore, bien plus loin. Une fusion de deux très gros fichiers peut toujours être refusée, sans rien détruire.
 **Finance.** Même famille de limite, non traitée : le stockage du navigateur sature vers 3 700 exercices. L'écran affiche alors « Storage error » et invite à exporter. La vraie solution serait de passer à IndexedDB.
+
+## D-053 — Un fichier exporté peut toujours être réimporté
+
+**Constat.** L'export Finance écrivait la sauvegarde courante deux fois, avec une indentation : 2,8 fois la taille des données. L'import refusait au-delà de 5 Mo. D'après cette mesure, l'Academy aurait refusé son propre fichier vers 1 400 exercices (environ 1,3 Ko chacun), et la sauvegarde globale aurait été refusée vers 1 800. En Python, l'export natif était écrit sans limite puis refusé à l'import au-delà de 5 Mo, alors que la sauvegarde globale renvoie vers lui quand elle est trop grosse.
+**Décision.** Finance : le texte brut n'est plus écrit s'il est strictement identique à l'état ; s'il diffère, les deux restent. L'import accepte 20 Mo, ce qui couvre aussi les gros fichiers déjà téléchargés. Python : le fichier natif est accepté jusqu'à 50 Mo ; la limite de 5 Mo dans une sauvegarde globale ne change pas.
+**Compatibilité.** Même format. QA9 lit les nouveaux fichiers Finance, dans sa limite de 5 Mo, qu'ils atteignent bien plus tard.
+**Vérifié.** Un stockage de 4,9 millions de caractères s'exporte et se réimporte en entier, ancien et nouveau fichier.
