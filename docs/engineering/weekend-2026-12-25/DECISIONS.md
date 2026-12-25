@@ -562,3 +562,11 @@
 **Test modifié.** `test_atlas_delivery.py` attendait « started » après 4/4 ; il attend « passed ». Ce test n'était dans aucune version publiée.
 **« Business Finance » affiche toujours « Partly available ».** Ses deux leçons « prévues » (compte de résultat, bénéfice net) existent déjà au chapitre 5. Le chapitre y renvoie maintenant. Retirer la mention demande de changer un test publié : à décider lundi.
 **Suite de D-080.** Quand plus rien ne suit une réussite, Today propose d'écrire le texte de la mission résolue, sinon les révisions dues. Vérifié avec un apprenant qui a tout réussi : 63 exercices ATLAS joués un par un dans un seul navigateur, 74 leçons Finance, 103 exercices Python.
+
+## D-084 — Le texte suit la taille choisie dans le navigateur
+
+**Constat.** Toutes les tailles de texte étaient en pixels : le réglage « grande police » du navigateur, utilisé par des lecteurs malvoyants, n'avait aucun effet. Seul le zoom marchait.
+**Décision.** Les règles utilisent des tailles en `rem`. Avec le réglage normal, rien ne change. À 200 %, 21 pages ont été parcourues sur téléphone et ordinateur : rien ne dépasse.
+**Jetons du système de design.** Un test publié les exige mot pour mot, en pixels. Ils restent intacts, comme référence. Les tailles en `rem` (`--size-*`) sont à côté, et un nouveau test exige qu'elles soient égales aux jetons au réglage normal.
+**Limites voulues.** Les mots de la barre du bas et des onglets Task / Code / Console grandissent tant qu'ils tiennent sur une ligne. Le code garde son propre réglage (Settings → Code size).
+**Défaut trouvé en route.** Dans une fenêtre basse, même en taille normale, le pied du menu recouvrait les derniers liens. Le menu défile maintenant.

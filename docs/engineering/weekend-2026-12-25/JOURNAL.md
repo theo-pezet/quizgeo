@@ -151,3 +151,4 @@
 - Apprenant qui bloque : une piste après 2 erreurs (Finance) ou 3 échecs (Python, ATLAS) de suite (D-081).
 - Today après une absence : vraie prochaine leçon, vrai exercice, vraie mission ; le CAC compte enfin dans son chapitre (D-082).
 - Une mission terminée s'affiche terminée ; ce qui reste à écrire est nommé (D-083).
+- Le texte suit la taille choisie dans le navigateur ; le pied du menu ne recouvre plus les liens (D-084).
