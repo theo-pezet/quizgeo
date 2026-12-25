@@ -52,7 +52,12 @@ jobs:
   browser:
     name: browser (${{ matrix.part }})
     runs-on: ubuntu-latest
-    # The tests keep 15 minutes of their own: a slow download must not take them.
+    # The official image of the Playwright version in academy/tests/requirements.txt,
+    # with its browsers and their system packages: nothing comes from the Ubuntu
+    # mirrors, which have stopped whole runs. Change both versions together.
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.63.0-noble@sha256:72bd171a9ffc2b4b59532aaa6210e21014d07093120dc25528870c0b840da1f0
+      options: --ipc=host
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -99,18 +104,28 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: academy/tests/requirements.txt
-      - name: Install Playwright
+      - name: Install the test tools
+        run: python -m pip install -r academy/tests/requirements.txt
+      # The tests skip a browser that does not start. Here that is a failure.
+      - name: Every browser of this part starts
         env:
           PY_BROWSERS: ${{ matrix.browsers }}
+          HOME: /root
         run: |
-          pip install -r academy/tests/requirements.txt
-          # Chromium always (some tests start it whatever the part), then the
-          # browsers of this part. Fewer packages, fewer slow downloads.
-          python -m playwright install --with-deps $(echo "chromium,$PY_BROWSERS" | tr ',' '\n' | sort -u)
+          python - <<'PY'
+          import os
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              for name in sorted({"chromium", *os.environ["PY_BROWSERS"].split(",")}):
+                  browser = getattr(p, name).launch()
+                  print(name, browser.version)
+                  browser.close()
+          PY
       - name: Browser tests
         timeout-minutes: 15
         env:
           PY_BROWSERS: ${{ matrix.browsers }}
+          HOME: /root # Firefox refuses a home folder that belongs to someone else
         run: python -m pytest ${{ matrix.tests }} -v -p no:cacheprovider
 
   # One verdict under the original check name: green only if every part ran and

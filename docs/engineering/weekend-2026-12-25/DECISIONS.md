@@ -341,3 +341,10 @@
 **Constat.** L'adresse de chaque exécuteur est lue une seule fois. Si le réseau coupait à cet instant, les boutons « Run » d'ATLAS restaient éteints jusqu'au rechargement, et Python affirmait à tort « Python is not configured for this copy ». Quand l'exécuteur ATLAS ne répondait pas, le message parlait au développeur (« handshake », « local integration server »).
 **Décision.** ATLAS redemande l'adresse jusqu'à 3 fois en 10 secondes environ, seulement si la requête n'a reçu aucune réponse. Python dit que la connexion a été coupée et « Try again » repose vraiment la question. Les messages des leçons ATLAS disent quoi faire ; le détail technique reste dans l'atelier.
 **Sécurité.** Les règles sur les adresses acceptées ne changent pas : seule la lecture est répétée.
+
+## D-057 — Les tests navigateur tournent dans l'image officielle Playwright
+
+**Constat.** Chaque groupe de tests installait des paquets système depuis les miroirs Ubuntu. Le 25 décembre, un miroir très lent a fait annuler un groupe après 30 minutes, sans qu'un seul test démarre.
+**Décision.** Les groupes « browser » utilisent l'image officielle Playwright, à la version déjà épinglée (1.63.0) et figée par son empreinte. Elle contient les navigateurs et leurs paquets.
+**Protections.** Mêmes tests, mêmes navigateurs, même verdict final. Une étape en plus : si un navigateur ne démarre pas, le groupe échoue. Avant, les tests concernés pouvaient être sautés sans bruit.
+**À retenir.** Changer la version de Playwright demande de changer l'image en même temps. Le workflow de paquet installe toujours Chromium à l'ancienne manière.

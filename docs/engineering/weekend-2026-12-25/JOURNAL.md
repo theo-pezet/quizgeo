@@ -108,3 +108,4 @@
 - PR 96 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `e4b52a9`.
 - Coupures réseau : ATLAS et Python retrouvent leur exécuteur, messages réécrits pour l'apprenant (D-056).
 - PR 97 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `76c61eb`.
+- PR 97 : un job de CI (Python, Firefox et WebKit) annulé après 30 min. INCIDENT INFRASTRUCTUREL : miroir Ubuntu très lent, aucun test démarré. Job relancé.
