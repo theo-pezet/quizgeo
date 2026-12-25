@@ -41,5 +41,5 @@ def test_module_in_the_workspace_and_on_a_phone(page):  # noqa: F811
     p.set_viewport_size({"width": 390, "height": 844})
     assert p.evaluate("document.documentElement.scrollWidth") <= 390
     act(p, "py-home")
-    p.locator("#pyPath li", has_text="Module 7: SQL: ask a database a question").wait_for()
+    p.locator("#pyPath li", has_text="SQL: ask a database a question").wait_for()
     assert p.evaluate("document.documentElement.scrollWidth") <= 390
