@@ -1,0 +1,644 @@
+// Your first model, by hand: guess, rule, mistakes, learning, unseen data,
+// probability, one step of training. Plain Python and small lists, before the
+// "Towards AI Engineering" module, where the same ideas come with NumPy,
+// input validation and 25 to 40 lines per function.
+import { tests as kit, but } from "./web-steps.mjs";
+
+const NEAR = `
+def _near(got, expected, what="The result"):
+    assert got is not None and got is not ..., "Your function gives nothing back. Is the return missing?"
+    assert isinstance(got, (int, float)), f"{what}: a number is expected. Yours is: {got!r}."
+    assert abs(got - expected) < 1e-6, f"{what}: expected {round(expected, 4)}, yours is {round(got, 4)}."
+`;
+const tests = (body) => kit(NEAR + "\n" + body.trim());
+const step = (e) => ({ version: 1, kind: "function", mobile: ["py-ia-1"], ...e });
+
+const S = {
+  guess: `def average_guess(past):
+    return sum(past) / len(past)
+
+
+def mean_error(actual, guess):
+    return sum(abs(value - guess) for value in actual) / len(actual)
+
+
+last_week = [20, 22, 19, 25, 24]
+this_week = [21, 27, 18, 30, 24]
+guess = average_guess(last_week)
+print("guess:", guess, "mean error:", mean_error(this_week, guess))
+`,
+  rule: `def predict(days, limit):
+    return [1 if d >= limit else 0 for d in days]
+
+
+def accuracy(actual, predicted):
+    right = sum(1 for a, p in zip(actual, predicted) if a == p)
+    return right / len(actual)
+
+
+days = [3, 12, 75, 40, 90, 8]
+left = [0, 0, 1, 1, 1, 0]
+predicted = predict(days, 60)
+print(predicted, accuracy(left, predicted))
+`,
+  boxes: `def boxes(actual, predicted):
+    result = {"found": 0, "missed": 0, "false_alarm": 0, "quiet": 0}
+    for a, p in zip(actual, predicted):
+        if a == 1 and p == 1:
+            result["found"] += 1
+        elif a == 1:
+            result["missed"] += 1
+        elif p == 1:
+            result["false_alarm"] += 1
+        else:
+            result["quiet"] += 1
+    return result
+
+
+def share_found(actual, predicted):
+    b = boxes(actual, predicted)
+    leavers = b["found"] + b["missed"]
+    if leavers == 0:
+        return None
+    return b["found"] / leavers
+
+
+left = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+nobody = [0] * 10
+careful = [0, 0, 1, 0, 1, 0, 0, 0, 1, 1]
+print("nobody:", boxes(left, nobody), share_found(left, nobody))
+print("careful:", boxes(left, careful), share_found(left, careful))
+`,
+  learn: `def mistakes(days, left, limit):
+    return sum(1 for d, a in zip(days, left) if (d >= limit) != (a == 1))
+
+
+def best_limit(days, left):
+    best = None
+    for limit in sorted(set(days)):
+        if best is None or mistakes(days, left, limit) < mistakes(days, left, best):
+            best = limit
+    return best
+
+
+days = [3, 12, 75, 40, 90, 8, 35, 50]
+left = [0, 0, 1, 1, 1, 0, 0, 0]
+limit = best_limit(days, left)
+print("limit:", limit, "mistakes:", mistakes(days, left, limit))
+`,
+  unseen: `def accuracy(days, left, limit):
+    right = sum(1 for d, a in zip(days, left) if (d >= limit) == (a == 1))
+    return right / len(days)
+
+
+def best_limit(days, left):
+    return max(sorted(set(days)), key=lambda limit: accuracy(days, left, limit))
+
+
+def learn_and_judge(days, left, n):
+    limit = best_limit(days[:n], left[:n])
+    return {
+        "limit": limit,
+        "seen": accuracy(days[:n], left[:n], limit),
+        "new": accuracy(days[n:], left[n:], limit),
+    }
+
+
+days = [3, 12, 75, 40, 90, 8, 20, 45, 50, 80]
+left = [0, 0, 1, 1, 1, 0, 0, 0, 0, 1]
+print(learn_and_judge(days, left, 6))
+`,
+  split: `def split(rows):
+    customers = list(dict.fromkeys(row["customer"] for row in rows))
+    known = set(customers[:int(len(customers) * 0.75)])
+    train = [row for row in rows if row["customer"] in known]
+    test = [row for row in rows if row["customer"] not in known]
+    return train, test
+
+
+rows = [
+    {"customer": "Ada", "month": 1}, {"customer": "Emil", "month": 1},
+    {"customer": "Mina", "month": 1}, {"customer": "Noor", "month": 1},
+    {"customer": "Ada", "month": 2}, {"customer": "Emil", "month": 2},
+    {"customer": "Mina", "month": 2}, {"customer": "Noor", "month": 2},
+]
+train, test = split(rows)
+print("train:", [(r["customer"], r["month"]) for r in train])
+print("test: ", [(r["customer"], r["month"]) for r in test])
+`,
+  probability: `import math
+
+
+def probability(values, weights, bias):
+    score = bias + sum(v * w for v, w in zip(values, weights))
+    return 1 / (1 + math.exp(-score))
+
+
+# values: days since the last order, number of orders
+print(probability([40, 2], [0.05, -0.4], -1))
+print(probability([5, 9], [0.05, -0.4], -1))
+`,
+  train: `import math
+
+
+def probability(x, w, b):
+    return 1 / (1 + math.exp(-(w * x + b)))
+
+
+def one_step(xs, ys, w, b, rate):
+    errors = [probability(x, w, b) - y for x, y in zip(xs, ys)]
+    slope_w = sum(e * x for e, x in zip(errors, xs)) / len(xs)
+    slope_b = sum(errors) / len(xs)
+    return w - rate * slope_w, b - rate * slope_b
+
+
+months = [0.1, 0.4, 2.5, 1.3, 3.0, 0.3]
+left = [0, 0, 1, 1, 1, 0]
+w, b = 0, 0
+for i in range(200):
+    w, b = one_step(months, left, w, b, 0.5)
+print("w:", round(w, 2), "b:", round(b, 2))
+print([round(probability(x, w, b), 2) for x in months])
+`,
+};
+
+export const MODEL_STEPS = {
+  id: "first-model",
+  title: "Your first model, by hand",
+  summary: "Predict who will stop buying, with plain Python: a guess, a rule, its mistakes, a limit learned from data, a fair test, a probability, one step of training.",
+  recap: "On mobile: Python for AI. Here: you build each piece yourself, on lists short enough to check by hand. No library needed.",
+  exercises: [
+    step({
+      id: "py9.model-guess",
+      title: "The simplest prediction",
+      concepts: ["honest-model-evaluation", "functions"],
+      goal: "Make a first guess, and measure how far it is from what really happened.",
+      instructions: [
+        "Harbor & Pine sent 20, 22, 19, 25 and 24 parcels a day last week. How many per day this week?",
+        "Write average_guess(past): the average of the past numbers. It is a model already: the simplest one.",
+        "Write mean_error(actual, guess): on average, how many parcels is the guess wrong by, too high or too low? For 10 and 20 parcels and a guess of 15, the answer is 5.",
+      ],
+      starter: S.guess.replace("    return sum(past) / len(past)", "    ...").replace("    return sum(abs(value - guess) for value in actual) / len(actual)", "    ..."),
+      solution: S.guess,
+      tests: tests(`
+def test_guess():
+    """The average of last week is 22."""
+    _near(average_guess([20, 22, 19, 25, 24]), 22, "Guess")
+    _near(average_guess([3, 4]), 3.5, "Guess")
+
+def test_error():
+    """Too high and too low both count: they do not cancel each other."""
+    _near(mean_error([10, 20], 15), 5, "Mean error")
+    _near(mean_error([21, 27, 18, 30, 24], 22), 4, "Mean error")
+
+def test_new_data():
+    """Other weeks, different at every test run."""
+    r = _random.Random(SEED)
+    past, now = [[r.randint(5, 60) for _ in range(n)] for n in (6, 9)]
+    guess = sum(past) / 6
+    _near(average_guess(past), guess, "Guess")
+    _near(mean_error(now, guess), sum(abs(v - guess) for v in now) / 9, "Mean error")`),
+      wrong: [
+        but(S.guess, ["abs(value - guess)", "(value - guess)"]),
+        but(S.guess, ["for value in actual) / len(actual)", "for value in actual)"]),
+        but(S.guess, ["sum(past) / len(past)", "sorted(past)[len(past) // 2]"]),
+        but(S.guess, ["abs(value - guess) for value in actual) / len(actual)", "(value - guess) ** 2 for value in actual) / len(actual)"]),
+      ],
+      hints: [
+        "The average is the sum divided by how many there are: sum(past) / len(past).",
+        "10 and 20 against 15: the differences are -5 and +5. Their average is 0, but the guess is wrong both times.",
+        "abs(value - guess) removes the sign. Add these distances for every actual value, then divide by len(actual).",
+      ],
+      docs: [["Mean absolute error", "The average distance between the guess and the truth, in the same unit as the data: here, parcels."], ["Baseline", "The simplest guess is called a baseline. A clever model that does not beat it is worth nothing."]],
+      takeaway: "Start with the simplest guess and its error. Every later model must do better.",
+      skill: "python.honest-model-evaluation.write",
+    }),
+    step({
+      id: "py9.model-rule",
+      title: "Who is about to leave?",
+      concepts: ["honest-model-evaluation", "loops"],
+      goal: "Predict yes or no with a rule, and count how often it is right.",
+      instructions: [
+        "Some customers stop buying. The longer since their last order, the more likely. days holds the days since the last order; left holds what happened next: 1 the customer left, 0 the customer stayed.",
+        "Write predict(days, limit): a list with 1 for each number of days that is at least the limit, and 0 for the others.",
+        "Write accuracy(actual, predicted): the share of right predictions, between 0 and 1.",
+      ],
+      starter: S.rule.replace("    return [1 if d >= limit else 0 for d in days]", "    ...").replace(/    right = [^\n]*\n    return right \/ len\(actual\)/, "    ..."),
+      solution: S.rule,
+      tests: tests(`
+def test_predict():
+    """At least the limit gives 1. Exactly the limit counts."""
+    _expect(predict([3, 60, 59, 61], 60), [0, 1, 0, 1])
+
+def test_accuracy():
+    """Five right answers out of six; all right; none right."""
+    _near(accuracy([0, 0, 1, 1, 1, 0], [0, 0, 1, 0, 1, 0]), 5 / 6, "Accuracy")
+    _near(accuracy([1, 0], [1, 0]), 1, "Accuracy")
+    _near(accuracy([1, 0], [0, 1]), 0, "Accuracy")
+
+def test_new_data():
+    """Other customers, different at every test run."""
+    r = _random.Random(SEED)
+    days, left, limit = [r.randint(1, 100) for _ in range(12)], [r.randint(0, 1) for _ in range(12)], r.randint(20, 70)
+    expected = [1 if d >= limit else 0 for d in days]
+    _expect(predict(days, limit), expected)
+    _near(accuracy(left, expected), sum(a == p for a, p in zip(left, expected)) / 12, "Accuracy")`),
+      wrong: [
+        but(S.rule, ["d >= limit", "d > limit"]),
+        but(S.rule, ["1 if d >= limit else 0", "0 if d >= limit else 1"]),
+        but(S.rule, ["if a == p)", "if a == p == 1)"]),
+        but(S.rule, ["right / len(actual)", "right"]),
+      ],
+      hints: [
+        "predict looks at each number of days on its own: 1 if d >= limit, else 0.",
+        "zip(actual, predicted) gives the pairs: what happened, and what you said. A prediction is right when the two are equal, for 0 as for 1.",
+        "right = sum(1 for a, p in zip(actual, predicted) if a == p), then divide by the number of customers.",
+      ],
+      docs: [["Classification", "Predicting a group (leaves, stays) instead of a number."], ["Accuracy", "Right predictions ÷ all predictions."]],
+      takeaway: "A model can be one line: a number and a limit. What matters is that you can measure it.",
+      skill: "python.honest-model-evaluation.write",
+    }),
+    step({
+      id: "py9.model-boxes",
+      title: "80% right, and useless",
+      concepts: ["honest-model-evaluation", "dictionaries"],
+      goal: "Sort the predictions into four boxes, and see what accuracy hides.",
+      instructions: [
+        "Two customers out of ten left. A model that says “nobody leaves” is right 8 times out of 10. It helps no one.",
+        "Write boxes(actual, predicted), a dictionary with four counts: \"found\" (left, and we said so), \"missed\" (left, and we said nothing), \"false_alarm\" (stayed, and we said they would leave), \"quiet\" (stayed, and we said nothing).",
+        "Write share_found(actual, predicted): among the customers who left, the share that we found. If nobody left, return None: there is no share to give.",
+      ],
+      starter: S.boxes.replace(/    for a, p in zip[\s\S]*?    return result\n/, "    ...\n    return result\n").replace(/    b = boxes[\s\S]*?\/ leavers\n/, "    ...\n"),
+      solution: S.boxes,
+      tests: tests(`
+def test_four_boxes():
+    """One customer in each box, then several."""
+    _expect(boxes([1, 1, 0, 0], [1, 0, 1, 0]), {"found": 1, "missed": 1, "false_alarm": 1, "quiet": 1})
+    _expect(boxes([1, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 1]), {"found": 1, "missed": 2, "false_alarm": 2, "quiet": 1})
+
+def test_nobody_leaves():
+    """“Nobody leaves” is right 8 times out of 10 and finds 0% of the leavers."""
+    _near(share_found([0] * 8 + [1, 1], [0] * 10), 0, "Share found")
+
+def test_nobody_left():
+    """If nobody left, the share is None, not 0."""
+    got = share_found([0, 0, 0], [0, 1, 0])
+    assert got is None, f"Expected None, your function gives {got!r}."
+    _near(share_found([1, 0], [1, 1]), 1, "Share found")
+
+def test_new_data():
+    """Other customers, different at every test run."""
+    r = _random.Random(SEED)
+    actual, predicted = [1, 1, 0] + [r.randint(0, 1) for _ in range(15)], [1, 0, 1] + [r.randint(0, 1) for _ in range(15)]
+    n = lambda a, p: sum(1 for pair in zip(actual, predicted) if pair == (a, p))
+    _expect(boxes(actual, predicted), {"found": n(1, 1), "missed": n(1, 0), "false_alarm": n(0, 1), "quiet": n(0, 0)})
+    _near(share_found(actual, predicted), n(1, 1) / (n(1, 1) + n(1, 0)), "Share found")`),
+      wrong: [
+        but(S.boxes, ['result["missed"] += 1', 'result["false_alarm"] += 1'], ['        elif p == 1:\n            result["false_alarm"] += 1', '        elif p == 1:\n            result["missed"] += 1']),
+        but(S.boxes, ['b["found"] + b["missed"]', 'b["found"] + b["false_alarm"]']),
+        but(S.boxes, ["        return None", "        return 0"]),
+        but(S.boxes, ['return b["found"] / leavers', 'return (b["found"] + b["quiet"]) / len(actual)']),
+      ],
+      hints: [
+        "Go through zip(actual, predicted). Each pair (a, p) goes into one box: (1, 1) found, (1, 0) missed, (0, 1) false alarm, (0, 0) quiet.",
+        "result[\"found\"] += 1 adds one to a box. Use if, elif and else, so that each customer lands in one box only.",
+        "The customers who left are found + missed. If that is 0, return None; else return found / (found + missed).",
+      ],
+      docs: [["Their usual names", "found = true positive, missed = false negative, false_alarm = false positive, quiet = true negative. The table of the four is the confusion matrix."], ["Recall and precision", "The share found is the recall: found ÷ (found + missed). The precision asks another question: when we warn, how often is it true? found ÷ (found + false_alarm)."]],
+      takeaway: "When one answer is rare, accuracy flatters. Look at the four boxes.",
+      skill: "python.honest-model-evaluation.write",
+      objectives: { test_nobody_leaves: "python.honest-model-evaluation.interpret" },
+    }),
+    step({
+      id: "py9.model-learn",
+      title: "Let the data choose the limit",
+      concepts: ["honest-model-evaluation", "loops"],
+      goal: "Learn: try several rules, and keep the one with the fewest mistakes.",
+      instructions: [
+        "60 days was your idea. Past customers may know better.",
+        "Write mistakes(days, left, limit): how many customers the rule gets wrong. The rule says “leaves” when days is at least the limit.",
+        "Write best_limit(days, left): try each number found in days as a limit, and return the one with the fewest mistakes. If two are equal, return the smaller one.",
+      ],
+      starter: S.learn.replace(/    return sum\(1 for d, a[^\n]*/, "    ...").replace(/    best = None\n[\s\S]*?    return best\n/, "    ...\n").replace(/limit = best_limit[\s\S]*/, 'print("limit:", best_limit(days, left))\n'),
+      solution: S.learn,
+      tests: tests(`
+def _wrong(days, left, limit):
+    return sum(1 for d, a in zip(days, left) if (1 if d >= limit else 0) != a)
+
+def _best(days, left):
+    return min(sorted(set(days)), key=lambda limit: (_wrong(days, left, limit), limit))
+
+def test_mistakes():
+    """Missed customers and false alarms both count as mistakes."""
+    _expect(mistakes([10, 50, 80], [0, 1, 0], 50), 1)
+    _expect(mistakes([10, 50, 80], [1, 1, 0], 60), 3)
+    _expect(mistakes([10, 50], [0, 1], 50), 0)
+
+def test_best():
+    """The limit that separates the two groups is found, in any order."""
+    _expect(best_limit([3, 12, 75, 40, 90, 8], [0, 0, 1, 1, 1, 0]), 40)
+    _expect(best_limit([90, 40, 3], [1, 0, 0]), 90)
+
+def test_equal():
+    """Two limits with as many mistakes: the smaller one."""
+    _expect(best_limit([30, 20, 10], [1, 0, 1]), 10)
+    _expect(best_limit([40, 20, 10, 30], [1, 1, 0, 0]), 20)
+
+def test_new_data():
+    """Other customers, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(6):
+        days = r.sample(range(1, 120), 12)
+        left = [1 if d + r.randint(-35, 35) > 60 else 0 for d in days]
+        _expect(best_limit(days, left), _best(days, left))`),
+      wrong: [
+        but(S.learn, ["(d >= limit) != (a == 1)", "d >= limit and a == 0"]),
+        but(S.learn, ["mistakes(days, left, limit) < mistakes(days, left, best)", "mistakes(days, left, limit) <= mistakes(days, left, best)"]),
+        but(S.learn, ["sorted(set(days))", "days"]),
+        but(S.learn, ["mistakes(days, left, limit) < mistakes(days, left, best)", "mistakes(days, left, limit) > mistakes(days, left, best)"]),
+      ],
+      hints: [
+        "For one customer, the rule says d >= limit. It is a mistake when that differs from a == 1.",
+        "In best_limit, go through sorted(set(days)) and keep the best limit so far in a variable.",
+        "Replace the best only when the new limit has strictly fewer mistakes. As you go from small to large, the smaller one stays when they are equal.",
+      ],
+      docs: [["Training", "This is what training is: choose the numbers of a model so that it makes few mistakes on known cases. Here there is one number; a large model has billions."], ["sorted(set(days))", "Each value once, from small to large."]],
+      takeaway: "To learn is to try, count the mistakes, and keep the best.",
+      skill: "python.honest-model-evaluation.write",
+      objectives: { test_new_data: "python.loops.write" },
+    }),
+    step({
+      id: "py9.model-unseen",
+      title: "Judge it on customers it never saw",
+      concepts: ["honest-model-evaluation", "functions"],
+      goal: "Learn on one part of the data, and measure on the other.",
+      instructions: [
+        "The limit was chosen because it suits these customers. How good is it with new ones? Keep some aside to find out.",
+        "accuracy and best_limit are given. Write learn_and_judge(days, left, n): choose the limit with the first n customers only.",
+        "Return a dictionary: \"limit\", \"seen\" (accuracy on the first n customers) and \"new\" (accuracy on all the others).",
+      ],
+      starter: S.unseen.replace(/    limit = best_limit\(days\[:n\][\s\S]*?\n    }\n/, "    ...\n"),
+      solution: S.unseen,
+      tests: tests(`
+def _acc(days, left, limit):
+    return sum((1 if d >= limit else 0) == a for d, a in zip(days, left)) / len(days)
+
+def _want(days, left, n):
+    limit = min(sorted(set(days[:n])), key=lambda x: (-_acc(days[:n], left[:n], x), x))
+    return {"limit": limit, "seen": _acc(days[:n], left[:n], limit), "new": _acc(days[n:], left[n:], limit)}
+
+def _compare(got, want):
+    assert isinstance(got, dict) and set(got) == set(want), f"A dictionary with limit, seen and new is expected. Yours: {got!r}."
+    for key in want:
+        _near(got[key], want[key], key)
+
+def test_example():
+    """Perfect on the first six, right half of the time on the four others."""
+    days, left = [3, 12, 75, 40, 90, 8, 20, 45, 50, 80], [0, 0, 1, 1, 1, 0, 0, 0, 0, 1]
+    _compare(learn_and_judge(days, left, 6), {"limit": 40, "seen": 1.0, "new": 0.5})
+
+def test_no_peeking():
+    """If the answers of the new customers change, the limit does not."""
+    days = [10, 20, 30, 40, 15, 25, 35]
+    a = learn_and_judge(days, [0, 0, 1, 1, 0, 0, 1], 4)
+    b = learn_and_judge(days, [0, 0, 1, 1, 1, 1, 0], 4)
+    _compare(a, {"limit": 30, "seen": 1.0, "new": 1.0})
+    _compare(b, {"limit": 30, "seen": 1.0, "new": 0.0})
+
+def test_new_data():
+    """Other customers, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(4):
+        days = r.sample(range(1, 120), 20)
+        left = [1 if d + r.randint(-45, 45) > 60 else 0 for d in days]
+        _compare(learn_and_judge(days, left, 12), _want(days, left, 12))`),
+      wrong: [
+        but(S.unseen, ["best_limit(days[:n], left[:n])", "best_limit(days, left)"]),
+        but(S.unseen, ["best_limit(days[:n], left[:n])", "best_limit(days[n:], left[n:])"]),
+        but(S.unseen, ['"new": accuracy(days[n:], left[n:], limit)', '"new": accuracy(days, left, limit)']),
+        but(S.unseen, ['"new": accuracy(days[n:], left[n:], limit)', '"new": accuracy(days[n:], left[n:], best_limit(days[n:], left[n:]))']),
+      ],
+      hints: [
+        "days[:n] gives the first n values, days[n:] gives all the others.",
+        "Call best_limit once, with days[:n] and left[:n].",
+        "Then use the same limit twice: accuracy(days[:n], left[:n], limit) and accuracy(days[n:], left[n:], limit).",
+      ],
+      docs: [["Train and test", "The rows used to learn are the training set; the rows kept aside are the test set."], ["Overfitting", "Very good on what it saw, poor on the rest: the model learned these customers by heart."]],
+      takeaway: "The only score that counts is the one on data the model never saw.",
+      skill: "python.honest-model-evaluation.write",
+      objectives: { test_example: "python.honest-model-evaluation.interpret" },
+    }),
+    step({
+      id: "py9.model-same-people",
+      kind: "debug",
+      title: "Repair: the test that was too easy",
+      concepts: ["honest-model-evaluation", "dictionaries"],
+      goal: "Find how the model met its test customers before the test.",
+      instructions: [
+        "The table has one row per customer and per month. split(rows) cuts it: three quarters to learn, one quarter to test. The score is excellent, and in the shop the model is poor.",
+        "Run the code and read the names on both sides. Mina and Noor are in both: the model already knows them.",
+        "Repair split: take the customers in the order they first appear. All the rows of the first three quarters of the customers go to train, all the rows of the others go to test. With 4 customers: 3 and 1; when it does not fall right, round the first part down. Keep the order of the rows.",
+      ],
+      starter: but(S.split, [/    customers = [\s\S]*?    return train, test\n/.exec(S.split)[0], "    cut = int(len(rows) * 0.75)\n    return rows[:cut], rows[cut:]\n"]),
+      solution: S.split,
+      tests: tests(`
+def _rows(names):
+    seen = {}
+    out = []
+    for name in names:
+        seen[name] = seen.get(name, 0) + 1
+        out.append({"customer": name, "month": seen[name]})
+    return out
+
+def _try(names, known):
+    rows = _rows(names)
+    copy = [dict(row) for row in rows]
+    got = split(rows)
+    assert isinstance(got, tuple) and len(got) == 2, "split must return two lists: train, test."
+    show = lambda part: [(row["customer"], row["month"]) for row in part]
+    train, test = show(got[0]), show(got[1])
+    both = sorted({c for c, _ in train} & {c for c, _ in test})
+    assert not both, f"In both parts: {', '.join(both)}."
+    for name, part, want in [("train", train, [r for r in copy if r["customer"] in known]), ("test", test, [r for r in copy if r["customer"] not in known])]:
+        assert part == show(want), f"{name}: expected {show(want)}, yours is {part}."
+
+def test_nobody_in_both():
+    """The four customers of the example: three to learn, one to test."""
+    _try(["Ada", "Emil", "Mina", "Noor"] * 2, {"Ada", "Emil", "Mina"})
+
+def test_first_appearance():
+    """Customers count in the order they first appear, not in alphabetical order, and have different numbers of rows."""
+    _try(["Zoe", "Zoe", "Zoe", "Bo", "Mina", "Zoe", "Ada", "Bo", "Ada", "Ada"], {"Zoe", "Bo", "Mina"})
+
+def test_new_data():
+    """Other customers, different at every test run."""
+    r = _random.Random(SEED)
+    names = [f"C{r.randint(1, 9)}" for _ in range(30)]
+    order = list(dict.fromkeys(names))
+    _try(names, set(order[:len(order) * 3 // 4]))`),
+      wrong: [
+        but(S.split, ['list(dict.fromkeys(row["customer"] for row in rows))', 'sorted({row["customer"] for row in rows})']),
+        but(S.split, ["int(len(customers) * 0.75)", "len(customers) // 2"]),
+        but(S.split, [/    customers = [\s\S]*?    return train, test\n/.exec(S.split)[0], "    rows = sorted(rows, key=lambda r: r[\"customer\"])\n    cut = int(len(rows) * 0.75)\n    return rows[:cut], rows[cut:]\n"]),
+        but(S.split, ['    test = [row for row in rows if row["customer"] not in known]', "    test = rows[int(len(rows) * 0.75):]"]),
+      ],
+      hints: [
+        "Do not cut the rows: cut the list of customers. Then each row follows its customer.",
+        "list(dict.fromkeys(names)) gives each name once, in the order of first appearance.",
+        "known = set(customers[:int(len(customers) * 0.75)]). A row goes to train if row[\"customer\"] in known, else to test.",
+      ],
+      docs: [["Leak", "Information from the test that reaches the learning. The score goes up, and it means nothing."], ["Usual leaks", "The same person on both sides, the future used to predict the past, a column that is filled in only after the event."]],
+      takeaway: "A score that is too good is a clue. Look for what the model already knew.",
+      skill: "python.honest-model-evaluation.write",
+      objectives: { test_nobody_in_both: "python.honest-model-evaluation.interpret" },
+    }),
+    step({
+      id: "py9.model-probability",
+      title: "From a score to a probability",
+      concepts: ["logistic-regression-from-scratch", "functions"],
+      goal: "Mix several clues into one number between 0 and 1.",
+      instructions: [
+        "One clue is little. Days since the last order push towards leaving; a long list of orders pushes towards staying. Give each clue a weight, and add.",
+        "The score is: bias + value 1 × weight 1 + value 2 × weight 2, and so on. The bias is the starting point, before any clue.",
+        "A score can be any number. Turn it into a probability with 1 / (1 + e^(-score)): math.exp(-score) computes e^(-score).",
+        "Write probability(values, weights, bias), for any number of clues. A score of 0 gives 0.5.",
+      ],
+      starter: S.probability.replace(/    score = [\s\S]*?-score\)\)\n/, "    ...\n"),
+      solution: S.probability,
+      tests: tests(`
+import math as _math
+
+def test_zero():
+    """A score of 0 gives 0.5, even with clues that cancel each other."""
+    _near(probability([7], [0], 0), 0.5, "Probability")
+    _near(probability([2, 4], [2, -1], 0), 0.5, "Probability")
+
+def test_example():
+    """40 days and 2 orders: the score is 0.2, the probability about 0.55."""
+    _near(probability([40, 2], [0.05, -0.4], -1), 1 / (1 + _math.exp(-0.2)), "Probability")
+
+def test_up_and_down():
+    """Three clues. A higher score gives a higher probability, always between 0 and 1."""
+    low, high = probability([1, 1, 1], [-3, -2, -4], 1), probability([1, 1, 1], [3, 2, 4], 1)
+    _near(low, 1 / (1 + _math.exp(8)), "Probability for a score of -8")
+    _near(high, 1 / (1 + _math.exp(-10)), "Probability for a score of 10")
+
+def test_new_data():
+    """Other clues and weights, different at every test run."""
+    r = _random.Random(SEED)
+    n = r.randint(2, 5)
+    values, weights, bias = [r.randint(0, 9) for _ in range(n)], [r.randint(-10, 10) / 20 for _ in range(n)], r.choice([-1, 0.5, 2])
+    _near(probability(values, weights, bias), 1 / (1 + _math.exp(-(bias + sum(v * w for v, w in zip(values, weights))))), "Probability")`),
+      wrong: [
+        but(S.probability, ["score = bias + sum", "score = sum"]),
+        but(S.probability, ["math.exp(-score)", "math.exp(score)"]),
+        but(S.probability, ["return 1 / (1 + math.exp(-score))", "return min(1, max(0, score))"]),
+        but(S.probability, ["bias + sum(v * w for v, w in zip(values, weights))", "bias + values[0] * weights[0] + (values[1] * weights[1] if len(values) > 1 else 0)"]),
+      ],
+      hints: [
+        "First the score alone, and print it: for 40 days and 2 orders it must be -1 + 2 - 0.8 = 0.2.",
+        "sum(v * w for v, w in zip(values, weights)) works for any number of clues. Do not forget the bias.",
+        "Then return 1 / (1 + math.exp(-score)). The minus sign matters: without it, the probability goes down when the score goes up.",
+      ],
+      docs: [["Sigmoid", "The name of 1 / (1 + e^(-score)). It is flat near 0 and near 1, and steep in the middle."], ["Logistic regression", "Weights, a bias and a sigmoid: that is the whole model."]],
+      takeaway: "A weight says how much a clue pushes, and in which direction. The sigmoid turns the sum into a probability.",
+      skill: "python.logistic-regression-from-scratch.write",
+    }),
+    step({
+      id: "py9.model-one-step",
+      title: "One step of training",
+      concepts: ["logistic-regression-from-scratch", "loops"],
+      goal: "Correct a weight and a bias a little, in the direction that reduces the errors.",
+      instructions: [
+        "With one clue x, the model gives probability(x, w, b). It is given. At the start, w and b are 0: it says 0.5 for everyone.",
+        "For each customer, the error is probability - y, where y is 1 if the customer left. Said 0.5 and the customer left: the error is -0.5, too low.",
+        "Write one_step(xs, ys, w, b, rate). slope_w is the average of error × x, and slope_b is the average of the errors. Return the pair (w - rate × slope_w, b - rate × slope_b).",
+        "Compute both slopes before you change anything. The rest of the code repeats your step 200 times: watch the probabilities move.",
+      ],
+      starter: S.train.replace(/    errors = \[[\s\S]*?rate \* slope_b\n/, "    ...\n    return w, b\n"),
+      solution: S.train,
+      tests: tests(`
+import math as _math
+
+def _step(xs, ys, w, b, rate):
+    e = [1 / (1 + _math.exp(-(w * x + b))) - y for x, y in zip(xs, ys)]
+    return w - rate * sum(a * x for a, x in zip(e, xs)) / len(xs), b - rate * sum(e) / len(xs)
+
+def _compare(got, want):
+    assert isinstance(got, (tuple, list)) and len(got) == 2, f"A pair (w, b) is expected. Yours: {got!r}."
+    _near(got[0], want[0], "w")
+    _near(got[1], want[1], "b")
+
+def test_by_hand():
+    """Two customers, w = b = 0: the errors are 0.5 and -0.5, so w becomes 0.5 and b stays 0."""
+    _compare(one_step([1, 3], [0, 1], 0, 0, 1), (0.5, 0))
+
+def test_both_from_the_same_start():
+    """The bias uses the errors made before the weight changed."""
+    _compare(one_step([1, 2, 4], [0, 1, 1], 0.5, -1, 0.8), _step([1, 2, 4], [0, 1, 1], 0.5, -1, 0.8))
+
+def test_many_steps():
+    """After 300 steps, the customers who left have the high probabilities."""
+    xs, ys, w, b = [0.1, 0.4, 2.5, 1.3, 3.0, 0.3], [0, 0, 1, 1, 1, 0], 0, 0
+    for _ in range(300):
+        w, b = one_step(xs, ys, w, b, 0.5)
+    for x, y in zip(xs, ys):
+        p = 1 / (1 + _math.exp(-(w * x + b)))
+        assert (p > 0.5) == (y == 1), f"For x = {x}, the model says {p:.2f} and the answer is {y}."
+
+def test_new_data():
+    """Other customers and starts, different at every test run."""
+    r = _random.Random(SEED)
+    n = r.randint(3, 8)
+    case = ([r.randint(1, 30) / 10 for _ in range(n)], [r.randint(0, 1) for _ in range(n)], r.choice([-0.5, 0.3, 1]), r.choice([-1, 0.2]), r.choice([0.1, 0.5]))
+    _compare(one_step(*case), _step(*case))`),
+      wrong: [
+        but(S.train, ["w - rate * slope_w, b - rate * slope_b", "w + rate * slope_w, b + rate * slope_b"]),
+        but(S.train, ["zip(errors, xs)) / len(xs)", "zip(errors, xs))"], ["sum(errors) / len(xs)", "sum(errors)"]),
+        but(S.train, ["sum(e * x for e, x in zip(errors, xs))", "sum(errors)"]),
+        but(S.train, ["    slope_b = sum(errors) / len(xs)\n", "    w = w - rate * slope_w\n    slope_b = sum(probability(x, w, b) - y for x, y in zip(xs, ys)) / len(xs)\n"], ["return w - rate * slope_w, b", "return w, b"]),
+      ],
+      hints: [
+        "Start with the list of errors: errors = [probability(x, w, b) - y for x, y in zip(xs, ys)].",
+        "slope_w = sum(e * x for e, x in zip(errors, xs)) / len(xs), and slope_b = sum(errors) / len(xs).",
+        "Subtract, since the slope points to where the error grows: return w - rate * slope_w, b - rate * slope_b.",
+      ],
+      docs: [["Gradient descent", "Many small steps, each against the slope. All neural networks learn this way."], ["The rate", "The size of the step. Too small, it takes forever; too large, it jumps over the good place."]],
+      takeaway: "Training is this step, repeated: look at the errors, and move each number a little against them.",
+      skill: "python.logistic-regression-from-scratch.write",
+      objectives: { test_many_steps: "python.loops.write" },
+    }),
+    {
+      id: "py9.model-trust",
+      version: 1,
+      kind: "questions",
+      title: "Would you use this model?",
+      mobile: ["py-ia-1"],
+      concepts: ["honest-model-evaluation", "logistic-regression-from-scratch"],
+      goal: "Read a short report about a model, and decide what it allows you to say.",
+      instructions: ["Read the report, then answer. Nothing runs here."],
+      code: `Model: which customers will leave?
+1,000 customers kept aside. 50 of them left.
+
+               left   stayed
+we warned        30      120
+we said nothing  20      830
+
+accuracy of the model              86%
+accuracy of "nobody leaves"        95%
+
+weights:  days since last order   +0.05
+          number of orders        -0.40`,
+      questions: [
+        { id: "q_found", prompt: "Among the customers who left, what share did the model find?", options: ["86%", "20%: 30 of the 150 warned", "60%: 30 of the 50 who left", "3%: 30 of the 1,000"], answer: 2, explain: "30 found and 20 missed: 30 ÷ 50 = 60%. The 20% answers another question: when we warn, how often is it true?", skill: "python.honest-model-evaluation.interpret" },
+        { id: "q_baseline", prompt: "“Nobody leaves” is right more often: 95% against 86%. Is it the better model?", options: ["No: it finds none of the 50 leavers", "Yes: between two models, the higher accuracy wins", "Yes, as soon as there are 1,000 customers", "No: a model with weights is always better"], answer: 0, explain: "Accuracy is not what you need here. A model that finds no one cannot help you keep anyone.", skill: "python.honest-model-evaluation.interpret" },
+        { id: "q_cost", prompt: "A warning sends a €2 voucher. A customer kept is worth €60. What do you still need to know before you decide?", options: ["Nothing: 30 × €60 is far above 150 × €2, so we can start today", "The accuracy with one more decimal", "How many customers leave in another shop", "How many of them stay because of the voucher"], answer: 3, explain: "The model finds who may leave. It does not say that a voucher makes them stay: only a test with and without the voucher can.", skill: "python.honest-model-evaluation.interpret" },
+        { id: "q_weight", prompt: "What does the weight -0.40 for the number of orders say?", options: ["40% of customers with orders stay", "With more orders, the model finds leaving less likely", "Making people order once more will keep 40% of them", "Orders matter eight times more than days"], answer: 1, explain: "It describes the model, not a cause. And the two weights do not compare directly: one is per day, the other per order.", skill: "python.logistic-regression-from-scratch.interpret" },
+        { id: "q_seen", prompt: "A colleague finds 99% with the same data. The customers used for the score were also used to learn. What do you answer?", options: ["Great, let us use it", "Let it learn for longer, until the score reaches 100%", "Measure it again on customers it has never seen", "The 1% left must be errors in the data"], answer: 2, explain: "A model can learn its customers by heart. Only new customers show what it is worth.", skill: "python.honest-model-evaluation.interpret" },
+      ],
+      hints: ["For each percentage, ask: a share of what?", "Read the table by column (what happened) and by row (what we said).", "A model describes. It does not prove a cause."],
+      docs: [["Next", "Towards AI Engineering takes the same ideas with NumPy, several clues at once, and the checks that real data needs."]],
+      takeaway: "Before you trust a model, ask: compared with what, measured on whom, and what does a mistake cost?",
+    },
+  ],
+};

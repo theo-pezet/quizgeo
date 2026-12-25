@@ -639,3 +639,9 @@
 **Décision.** Un module court juste avant : réponse JSON, champ absent, adresse, statut, pages, page HTML enregistrée, puis une synthèse. Aucun réseau.
 **Test modifié.** `test_atlas_long_pages.py` (jamais publié) compte 11 modules Python au lieu de 9. La CI de la PR 120 a échoué une fois pour cette raison : je n'avais pas lancé ce fichier, rangé avec les tests ATLAS.
 **Deuxième correction.** Un titre de documentation réduit à « NaN » déclenchait le contrôle des trous dans le texte. Le titre a changé, le contrôle est intact. Tous les tests navigateur qui touchent à Python ont ensuite été joués ici (Chromium).
+
+## D-094 — Un premier modèle à la main avant le module IA
+
+**Constat.** Dans Towards AI Engineering, chaque activité demande 116 à 225 mots de consigne et souvent plus de 25 lignes : l'idée, NumPy et la validation arrivent ensemble.
+**Décision.** Neuf activités avant, en Python simple, une idée chacune. Le module existant ne change pas.
+**Test modifié.** `test_atlas_long_pages.py` (jamais publié) lit le nombre de modules dans le programme au lieu d'un nombre écrit à la main, qui a déjà cassé une fois.

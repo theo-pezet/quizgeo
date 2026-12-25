@@ -179,6 +179,15 @@ export const REFERENTIALS = Object.freeze({
   "py9.page-titles@1": freezeTests({"test_example":"python.string-methods.write","test_tag_inside":"python.web-scraping.write","test_only_titles":"python.web-scraping.write","test_new_data":"python.web-scraping.write"}),
   "py9.read-exchange@1": freezeTests({"q_total":"python.http-requests.interpret","q_null":"python.http-requests.interpret","q_404":"python.http-requests.interpret","q_503":"python.http-requests.interpret","q_scrape":"python.web-scraping.interpret"}),
   "py9.catalogue@1": freezeTests({"test_pages_and_order":"python.web-apis-and-secrets.write","test_prices":"python.data-validation.write","test_twice":"python.data-validation.write","test_failure":"python.http-requests.write","test_new_data":"python.web-apis-and-secrets.write"}),
+  "py9.model-guess@1": freezeTests({"test_guess":"python.honest-model-evaluation.write","test_error":"python.honest-model-evaluation.write","test_new_data":"python.honest-model-evaluation.write"}),
+  "py9.model-rule@1": freezeTests({"test_predict":"python.honest-model-evaluation.write","test_accuracy":"python.honest-model-evaluation.write","test_new_data":"python.honest-model-evaluation.write"}),
+  "py9.model-boxes@1": freezeTests({"test_four_boxes":"python.honest-model-evaluation.write","test_nobody_leaves":"python.honest-model-evaluation.interpret","test_nobody_left":"python.honest-model-evaluation.write","test_new_data":"python.honest-model-evaluation.write"}),
+  "py9.model-learn@1": freezeTests({"test_mistakes":"python.honest-model-evaluation.write","test_best":"python.honest-model-evaluation.write","test_equal":"python.honest-model-evaluation.write","test_new_data":"python.loops.write"}),
+  "py9.model-unseen@1": freezeTests({"test_example":"python.honest-model-evaluation.interpret","test_no_peeking":"python.honest-model-evaluation.write","test_new_data":"python.honest-model-evaluation.write"}),
+  "py9.model-same-people@1": freezeTests({"test_nobody_in_both":"python.honest-model-evaluation.interpret","test_first_appearance":"python.honest-model-evaluation.write","test_new_data":"python.honest-model-evaluation.write"}),
+  "py9.model-probability@1": freezeTests({"test_zero":"python.logistic-regression-from-scratch.write","test_example":"python.logistic-regression-from-scratch.write","test_up_and_down":"python.logistic-regression-from-scratch.write","test_new_data":"python.logistic-regression-from-scratch.write"}),
+  "py9.model-one-step@1": freezeTests({"test_by_hand":"python.logistic-regression-from-scratch.write","test_both_from_the_same_start":"python.logistic-regression-from-scratch.write","test_many_steps":"python.loops.write","test_new_data":"python.logistic-regression-from-scratch.write"}),
+  "py9.model-trust@1": freezeTests({"q_found":"python.honest-model-evaluation.interpret","q_baseline":"python.honest-model-evaluation.interpret","q_cost":"python.honest-model-evaluation.interpret","q_weight":"python.logistic-regression-from-scratch.interpret","q_seen":"python.honest-model-evaluation.interpret"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

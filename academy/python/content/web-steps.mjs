@@ -49,8 +49,8 @@ def _first_difference(got, expected, name):
     assert len(got) == len(expected), f"The list must have {len(expected)} element{'' if len(expected) == 1 else 's'}. Yours has {len(got)}."
 
 `;
-const tests = (body) => KIT + body.trim() + "\n";
-const but = (code, ...pairs) => {
+export const tests = (body) => KIT + body.trim() + "\n";
+export const but = (code, ...pairs) => {
   let out = code;
   for (const [from, to] of pairs) {
     if (!out.includes(from)) throw new Error("wrong answer not built: " + from);
@@ -622,7 +622,7 @@ Retry-After: 30
         { id: "q_total", prompt: "First exchange. Your program read page 1 (20 items) and this page (1 item). What should it notice?", options: ["Nothing: next is null, so all is read", "It has 21 items, and the server says there are 41", "The price is null, so the page must be asked again", "Page 2 must be read twice, to be sure"], answer: 1, explain: "next says that no page follows, and total says 41. The two do not agree: tell someone, instead of saving half a catalogue.", skill: "python.http-requests.interpret" },
         { id: "q_null", prompt: "What is the price of the Desk lamp?", options: ["€0", "The price of the item before it", "Free until the price is known", "Not known: the server sends null"], answer: 3, explain: "null means no value. Writing 0 would put a free lamp in the shop.", skill: "python.http-requests.interpret" },
         { id: "q_404", prompt: "Second exchange. Should the program ask for product 99 again in 30 seconds?", options: ["No: the server answered, and this product does not exist", "Yes: every error deserves a second try", "Yes, but with a longer address", "No: the server is broken"], answer: 0, explain: "404 is an answer. Trying again is for problems that pass: 503, 429 or a cut connection.", skill: "python.http-requests.interpret" },
-        { id: "q_503", prompt: "Third exchange. json.loads stops on this answer. What is the right repair?", options: ["Remove the HTML tags, then call json.loads", "Return an empty stock, so the program goes on", "Look at the status first, wait 30 seconds, then ask again a few times at most", "Ask again at once, until it works"], answer: 2, explain: "503 means not now, and Retry-After says how long to wait. An empty stock would be a false answer, and asking without a pause makes things worse.", skill: "python.http-requests.interpret" },
+        { id: "q_503", prompt: "Third exchange. json.loads stops on this answer. What is the right repair?", options: ["Remove the HTML tags, then call json.loads", "Return an empty stock, so that the rest of the program goes on", "Check the status, wait 30 seconds, then ask again", "Ask again at once, until it works"], answer: 2, explain: "503 means not now, and Retry-After says how long to wait. An empty stock would be a false answer, and asking without a pause makes things worse.", skill: "python.http-requests.interpret" },
         { id: "q_scrape", prompt: "A page was saved in March. Your program reads “€24” in it today. What can you write in a report?", options: ["“The lamp costs €24”", "“The lamp cost €24 on the page saved in March”", "“The lamp has cost €24 since March”", "Nothing: a saved page proves nothing at all"], answer: 1, explain: "A saved page tells what was shown that day. For today's price, look today.", skill: "python.web-scraping.interpret" },
       ],
       hints: ["Compare what each field says with the others.", "4xx is about your question; 5xx is about the server.", "null is not a number."],
