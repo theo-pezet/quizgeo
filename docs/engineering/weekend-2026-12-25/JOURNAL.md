@@ -132,3 +132,4 @@
 - PR 107 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `c73e3cc`.
 - Vitesse mesurée : 2,7 s sur 4G normale, 7,9 s sur 4G lente ; pas de découpage avant publication (D-069).
 - ATLAS : défaut sérieux trouvé et corrigé, l'enregistrement se bloquait vers 25 à 30 essais par exercice des Modules 2 et 3 (D-070).
+- ATLAS : une horloge corrigée ne bloque plus l'enregistrement des Modules 2 et 3 (D-071).

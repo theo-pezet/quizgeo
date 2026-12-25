@@ -164,6 +164,15 @@ async function writeTransaction(db, text, expectedRev, metaPrev, now) {
   }
 }
 
+// The latest date among the records of one exercise of Modules 0 to 3 and `at`.
+export function latestWorkDate(doc, activityId, at) {
+  const records = [...(doc?.revisions?.[activityId] ?? []), ...[...(doc?.attempts ?? []), ...(doc?.helpEvents ?? [])].filter((r) => r.activityId === activityId)];
+  for (const js of [doc?.javascript, doc?.javascript?.module3]) {
+    records.push(...(js?.revisions?.[activityId] ?? []), ...(js?.attempts ?? []).filter((r) => r.activityId === activityId), ...(js?.assistanceEvents ?? []).filter((r) => r.itemId === activityId));
+  }
+  return records.reduce((last, r) => (Date.parse(r.at) > Date.parse(last) ? r.at : last), at);
+}
+
 export function applyAtlasDraft(doc, { activityId, html, css, kind = "autosave", at, id = newRevisionId() }) {
   if (typeof activityId !== "string" || !activityId || !atlasWorkItem(activityId)) throw Error("ATLAS draft: unknown work item.");
   if (typeof html !== "string" || typeof css !== "string") throw Error("ATLAS draft: HTML and CSS must be strings.");

@@ -458,3 +458,9 @@
 **Compatibilité.** Même format : QA9 lit un document allégé. Publier QA12 débloque quelqu'un qui aurait atteint la limite.
 
 **Les autres laboratoires, mesurés aussi.** Un résultat HTML/CSS pèse 0,6 Ko : la limite est à environ 5 000 essais. En Python, les plus anciens résultats laissent leur place après 5 000 essais, sans bloquer.
+
+## D-071 — Une horloge corrigée ne bloque plus les Modules 2 et 3
+
+**Constat.** Un appareil en avance de trois jours, puis remis à l'heure : toute vérification des Modules 2 et 3 était refusée (« check date must not precede existing revisions »), jusqu'à ce que la date rattrape son retard. Reproduit dans le navigateur, avant et après rechargement. Les Modules 4 et suivants traitaient déjà ce cas. QA9 a ce défaut.
+**Décision.** Un nouvel enregistrement des Modules 0 à 3 n'est jamais daté avant ce que l'exercice contient déjà, aides comprises. Les règles de stockage ne changent pas : c'est l'écran qui donne une date acceptable.
+**Limite connue.** Finance et Python enregistrent toujours. Mais une aide ouverte juste avant la correction de l'horloge y porte une date future : une réussite faite ensuite peut être comptée sans aide.

@@ -11,7 +11,7 @@ import { evaluateAtlasJsCurriculumScenario, getAtlasJsCurriculumPlan, summarizeA
 import { ATLAS_JS_DOM_WORK_ITEMS, evaluateAtlasJsDomScenario, getAtlasJsDomPlan, summarizeAtlasJsDomEvaluation } from "./js-dom-curriculum.mjs";
 import { appendAtlasJsAssistanceEvent, applyAtlasJsCheck, createAtlasJsAttemptFromSummary, createAtlasJsData, createStoredAtlasJsAssistanceEvent } from "./js-storage.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
-import { makeRoom } from "./storage.mjs";
+import { latestWorkDate, makeRoom } from "./storage.mjs";
 
 const size = (state) => utf8ByteLength(JSON.stringify(state));
 const T = Date.UTC(2026, 11, 25);
@@ -116,4 +116,18 @@ test("every ATLAS exercise checked many times: the whole document can still be e
   validateAtlasStateStructure(state);
   exportAtlasBackup(state);
   assert.ok(size(state) <= ATLAS_LIMITS.veryLargeStateBytes, String(size(state)));
+});
+
+test("new work is never dated before what the exercise already holds", () => {
+  const state = createAtlasState();
+  n = 0;
+  round(state, 0, true);
+  const id = state.javascript.attempts[0].activityId, last = state.javascript.attempts[0].at;
+  assert.equal(latestWorkDate(state, id, iso(-9999)), last);
+  assert.equal(latestWorkDate(state, id, iso(9999)), iso(9999), "a normal clock is used as it is");
+  assert.equal(latestWorkDate(state, "atlas.html-document", iso(-9999)), iso(-9999), "another exercise does not count");
+  const later = iso(500);
+  appendAtlasJsAssistanceEvent(state.javascript, createStoredAtlasJsAssistanceEvent({ id: "h", itemId: id, kind: HELP.hint, hintIndex: 1, at: later, sequence: 0 }));
+  assert.equal(latestWorkDate(state, id, iso(1)), later, "help already opened counts too");
+  assert.equal(latestWorkDate(null, id, last), last);
 });
