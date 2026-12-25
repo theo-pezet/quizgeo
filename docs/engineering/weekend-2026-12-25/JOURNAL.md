@@ -96,3 +96,4 @@
 - Aller-retour QA9 → QA12 → QA9 → QA12 rejoué sur le contenu de la PR 91, avec des exercices Finance ouverts dans des versions que QA9 ne connaît pas : ils s'affichent, et les données restent identiques à chaque passage. Audit axe : 0 problème, thèmes clair et sombre.
 - Finance : après une erreur, « New case » est le bouton principal (D-051).
 - PR 92 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `71386f4`.
+- Finance : 416 000 réponses fausses simulées sur tous les exercices. Aucun message de correction cassé, aucune erreur. Rapport final et point de reprise mis à jour.
