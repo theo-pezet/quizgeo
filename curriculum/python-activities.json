@@ -635,36 +635,6 @@
    ]
   },
   {
-   "id": "python:py3.profile",
-   "version": 1,
-   "module": "data-first-look",
-   "kind": "function",
-   "project": null,
-   "mobile": [
-    "py-9",
-    "py-data-1"
-   ],
-   "skills": [
-    "python.data-validation.write"
-   ]
-  },
-  {
-   "id": "python:py3.channel-kpis",
-   "version": 1,
-   "module": "data-first-look",
-   "kind": "function",
-   "project": null,
-   "mobile": [
-    "py-10",
-    "py-11",
-    "py-data-1"
-   ],
-   "skills": [
-    "python.data-validation.write",
-    "python.dictionaries.write"
-   ]
-  },
-  {
    "id": "python:py9.chart-bars",
    "version": 1,
    "module": "first-charts",
@@ -770,6 +740,36 @@
    ],
    "skills": [
     "python.charts-with-matplotlib.interpret"
+   ]
+  },
+  {
+   "id": "python:py3.profile",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-9",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py3.channel-kpis",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10",
+    "py-11",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.data-validation.write",
+    "python.dictionaries.write"
    ]
   },
   {
@@ -2720,41 +2720,6 @@
    "to": "concept:lists"
   },
   {
-   "from": "python:py3.profile",
-   "type": "practises",
-   "to": "concept:csv-and-json-stdlib"
-  },
-  {
-   "from": "python:py3.profile",
-   "type": "practises",
-   "to": "concept:data-validation"
-  },
-  {
-   "from": "python:py3.profile",
-   "type": "practises",
-   "to": "concept:dictionaries"
-  },
-  {
-   "from": "python:py3.channel-kpis",
-   "type": "practises",
-   "to": "concept:data-validation"
-  },
-  {
-   "from": "python:py3.channel-kpis",
-   "type": "practises",
-   "to": "concept:csv-and-json-stdlib"
-  },
-  {
-   "from": "python:py3.channel-kpis",
-   "type": "practises",
-   "to": "concept:dictionaries"
-  },
-  {
-   "from": "python:py3.channel-kpis",
-   "type": "practises",
-   "to": "concept:arithmetic-operators"
-  },
-  {
    "from": "python:py9.chart-bars",
    "type": "practises",
    "to": "concept:charts-with-matplotlib"
@@ -2808,6 +2773,41 @@
    "from": "python:py9.chart-choice",
    "type": "practises",
    "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py3.profile",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py3.profile",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.profile",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
   },
   {
    "from": "python:py3.pd-columns",

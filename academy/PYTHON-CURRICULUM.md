@@ -287,7 +287,7 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 
 ## 14. Premiers graphiques (25 décembre 2026)
 
-**`python/content/chart-steps.mjs`**, module `first-charts`, huit activités `py9.chart-*` entre First look et pandas : `bars`, `ranking`, `time` (un trou dans les dates), `two-years`, `relation`, `repair` (un axe coupé), `message`, `choice` (questions). Avant, la compétence `charts-with-matplotlib.write` ne reposait que sur deux activités.
+**`python/content/chart-steps.mjs`**, module `first-charts`, huit activités `py9.chart-*` juste avant First look : `bars`, `ranking`, `time` (un trou dans les dates), `two-years`, `relation`, `repair` (un axe coupé), `message`, `choice` (questions). Avant, la compétence `charts-with-matplotlib.write` ne reposait que sur deux activités.
 
 - Listes simples et matplotlib, sans pandas. Chaque fonction rend `ax`.
 - Les contrôles lisent ce que dit le graphique (barres, dates, points, légende, unité), jamais son style. Huit autres écritures justes passent (`chart-steps.test.mjs`).

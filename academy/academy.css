@@ -3684,6 +3684,31 @@ textarea,
   :is(.atlas-row, .listrow[data-action^="l-chapter-"]) .status {
     padding-left: 43px;
   }
+  /* 150 Python exercises on one page: one line for the goal, which the exercise
+     repeats in full, and no "Not started" for the eye (screen readers keep it). */
+  .listrow[data-action^="py-open-"] small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .listrow[data-action^="py-open-"] .status-new {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.module-path h3 {
+  scroll-margin-top: 70px;
+}
+.listrow[data-action^="py-open-"] {
+  position: relative;
+}
+.to-modules {
+  min-height: 44px;
+  margin-top: 6px;
 }
 
 p.tag {

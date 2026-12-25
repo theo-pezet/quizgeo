@@ -658,3 +658,10 @@
 **Décision.** Huit activités, avec les pièges qui trompent un lecteur : axe coupé, dates traitées comme des textes, points reliés sans raison, deux échelles.
 **Page.** Un programme qui dessine sans rien écrire montre son graphique d'abord, sans console vide au-dessus ; le panneau est plus haut sur ordinateur quand il contient un graphique.
 **CI.** « Python scientific stack » joue deux fichiers de plus. Rien n'est retiré.
+
+## D-097 — La page Python sur téléphone
+
+**Constat.** Avec les nouveaux modules, la page faisait 25 973 px sur un écran de 390 px, soit une trentaine d'écrans.
+**Décision.** Un objectif par ligne (l'exercice le redonne en entier), « Not started » gardé pour les lecteurs d'écran seulement, et un retour « All modules » après chaque module. Résultat : 16 819 px.
+**Écarté.** Replier les modules : les tests publiés ouvrent un exercice directement dans la liste, et un exercice replié se cherche moins bien dans la page.
+**Aussi.** Premiers graphiques passe avant le premier regard sur les données, dont le texte annonce pandas « in the next module ».

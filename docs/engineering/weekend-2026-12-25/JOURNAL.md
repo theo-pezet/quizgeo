@@ -172,3 +172,4 @@
 - PR 121 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `39ccdea`.
 - Aide aux erreurs relue sur 48 erreurs réelles des nouveaux modules : 20 conseils ajoutés ou corrigés (D-095).
 - Premiers graphiques : huit activités, graphique visible sans défiler (D-096).
+- Page Python sur téléphone : de 25 973 à 16 819 px, retour à la liste des modules (D-097).

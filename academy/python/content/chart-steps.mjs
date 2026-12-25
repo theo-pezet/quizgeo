@@ -130,7 +130,7 @@ export const CHART_STEPS = {
   id: "first-charts",
   title: "First charts",
   summary: "Draw what the numbers say, and nothing else: bars, a ranking, a line in time, two years, a relation. Repair a chart that lies, and choose the right one.",
-  recap: "On mobile: Python for data. Here: you draw, from short lists. The chart appears under the console.",
+  recap: "On mobile: Python for data. Here: you draw, from short lists. The chart appears with the results of your code.",
   exercises: [
     step({
       id: "py9.chart-bars",

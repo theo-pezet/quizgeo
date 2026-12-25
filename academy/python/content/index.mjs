@@ -27,7 +27,7 @@ MODULE3_PANDAS.exercises.unshift(...PANDAS_STEPS);
 MODULE5.exercises.push(...M5_EXTRA);
 
 // SQL (module8.mjs) comes before Web & Data Engineering, which builds on it.
-export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK, CHART_STEPS, MODULE3_PANDAS, MODULE4, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7];
+export const MODULES = [MODULE0, MODULE1, MODULE2, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, MODULE4, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7];
 for (const m of MODULES) m.exercises = m.exercises.map(withQuestionsV2);
 // Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
 export const SCIENTIFIC_MODULES = new Set([CHART_STEPS.id, MODULE3_PANDAS.id, MODULE4.id, MODULE5.id, MODULE7.id]);
