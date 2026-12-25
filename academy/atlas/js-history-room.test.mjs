@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createNodeFormsRunner } from "../tests/forms-node-runtime.mjs";
-import { atlasEvidence, createAtlasState, exportAtlasBackup, parseAtlasBackup, supersededJsAttempts, utf8ByteLength, validateAtlasStateStructure } from "./contract.mjs";
+import { atlasEvidence, createAtlasState, exportAtlasBackup, mergeAtlasBackup, parseAtlasBackup, supersededJsAttempts, utf8ByteLength, validateAtlasStateStructure } from "./contract.mjs";
 import * as C from "./forms-curriculum.mjs";
 import * as S from "./forms-storage.mjs";
 import { ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS as HELP, ATLAS_JS_MODULE2_WORK_ITEMS } from "./js-curriculum-content.mjs";
@@ -43,15 +43,15 @@ for (const m of MODULES) for (const item of m.items) for (const good of [true, f
   }));
 }
 
-let n = 0;
+let n = 0, notes = "", owner = "";
 // One check on every exercise of Modules 2 and 3. With help from round 20 on.
 function round(state, r, good) {
   state.javascript ??= createAtlasJsData();
   for (const m of MODULES) for (const item of m.items) {
-    const at = iso(++n), help = r >= 20 ? [`help-${item.id}`] : [];
+    const at = iso(++n), help = r >= 20 ? [`help${owner}-${item.id}`] : [];
     if (r === 20) appendAtlasJsAssistanceEvent(state.javascript, createStoredAtlasJsAssistanceEvent({ id: help[0], itemId: item.id, kind: HELP.hint, hintIndex: 1, at, sequence: 0 }));
     const attempt = createAtlasJsAttemptFromSummary(summaries.get(`${item.id} ${good} ${help.length}`), { id: `a${n}`, at, codeRevisionId: `r${n}`, assistanceEventIds: help });
-    applyAtlasJsCheck(state.javascript, { activityId: item.id, code: `${item.solutionCode}\n// ${r}`, attempt, at });
+    applyAtlasJsCheck(state.javascript, { activityId: item.id, code: `${item.solutionCode}\n// ${r}${notes}`, attempt, at });
   }
 }
 const both = (state) => [state.javascript, state.javascript.module3];
@@ -144,6 +144,29 @@ test("every ATLAS exercise checked many times: the whole document can still be e
   validateAtlasStateStructure(state);
   exportAtlasBackup(state);
   assert.ok(size(state) <= ATLAS_LIMITS.veryLargeStateBytes, String(size(state)));
+});
+
+test("two devices, each with a long history, can still be put together", () => {
+  const device = (first, passRound) => {
+    const state = createAtlasState();
+    n = first;
+    owner = `-${first}`;
+    for (let r = 0; r < 40; r++) { round(state, r, r === passRound); makeRoom(state); }
+    return state;
+  };
+  notes = " my own notes".repeat(300);
+  const here = device(0, 3), there = device(5000, 25);
+  notes = owner = "";
+  assert.ok(size(here) + size(there) > ATLAS_LIMITS.stateBytes, "together, they are above the limit");
+  const { state, report } = mergeAtlasBackup(here, JSON.parse(JSON.stringify(exportAtlasBackup(there))));
+  assert.ok(size(state) <= ATLAS_LIMITS.veryLargeStateBytes, String(size(state)));
+  assert.ok(report.dropped > 0, "what was left out is counted");
+  exportAtlasBackup(state);
+  for (const [id, [status, first]] of Object.entries(passport(here))) {
+    if (status !== "none") assert.deepEqual(passport(state)[id].slice(0, 2), [status, first], id);
+  }
+  // The newest evidence of the other device is there too.
+  for (const [id, [status, , last]] of Object.entries(passport(there))) if (status !== "none") assert.equal(passport(state)[id][2], last, id);
 });
 
 test("new work is never dated before what the exercise already holds", () => {

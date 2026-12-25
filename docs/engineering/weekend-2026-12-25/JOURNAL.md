@@ -137,3 +137,4 @@
 - ATLAS avec un long historique : pages et frappe nettement plus rapides sur appareil lent (D-073). PR 108, deuxième CI : deux échecs venant de mes tests, corrigés.
 - PR 108 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7ac4505`.
 - Bibliothèque : le bouton de retour à l'exercice plantait après un rechargement ; corrigé (D-074). Parcours au hasard : 5 500 actions.
+- Import : deux longs historiques peuvent être réunis ; l'écran dit en mots simples ce que le fichier apporte (D-075).
