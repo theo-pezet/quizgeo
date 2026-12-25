@@ -95,7 +95,7 @@ test("random templates: what is accepted compiles, and never hides code", () => 
 // Refused for a known reason, always with a message that says what to do.
 const REFUSED = {
   "atlas.forms-reading": [2], "atlas.forms-validating": [2], "atlas.forms-state": [1], "atlas.forms-submission": [2], "atlas.forms-list-catalogue": [3], "atlas.forms-list-search": [1, 2], "atlas.forms-list-cart": [2],
-  "atlas.forms-list-shop": [1], "atlas.forms-quality-checks": [2], "atlas.forms-quality-links": [1, 2], "atlas.forms-quality-privacy": [1, 3], "atlas.forms-quality-speed": [1, 2], "atlas.forms-quality-import": [1],
+  "atlas.forms-list-shop": [1], "atlas.forms-quality-checks": [2], "atlas.forms-quality-links": [1, 2], "atlas.forms-quality-privacy": [1, 3], "atlas.forms-quality-speed": [1, 2], "atlas.forms-quality-import": [1], "atlas.forms-debug-trace": [1], "atlas.forms-debug-cases": [1],
 };
 test("other right answers pass, or are refused with advice", async () => {
   const { jsHelp } = await import("./js-help.mjs");
