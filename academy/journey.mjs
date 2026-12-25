@@ -12,16 +12,28 @@ export const JOURNEY = Object.freeze([
   { stage: "Decide", lab: "finance", id: "mission.quarter", title: "Run a whole quarter", why: "Now decide with incomplete information, month after month.", make: "Three months of decisions, then your review", company: "Northwind Outdoor" },
 ].map(Object.freeze));
 
+// "The delivery question": one decision followed through the three labs. Each step
+// starts with what the previous one found; each lab also gives those figures, so a
+// learner can enter anywhere.
+export const DELIVERY_CASE = Object.freeze([
+  { stage: "1 · Understand", key: "case-hand", lab: "finance", id: "mission.delivery", title: "Calculate four orders by hand", why: "You cannot check a program if you do not know the result to expect.", make: "The result of four orders, today and with another limit" },
+  { stage: "2 · Calculate", key: "case-all", lab: "python", id: "harbor-pine-delivery", title: "Calculate the 120 orders", why: "Four orders are not the shop. Your program must first find your four results again.", make: "A file that compares five limits" },
+  { stage: "3 · Show", key: "case-page", lab: "atlas", id: "atlas.forms-case-delivery", title: "Build the page that helps to choose", why: "Nobody knows how many customers will leave. The owner must be able to try.", make: "A calculator that reads the file of step 2" },
+  { stage: "4 · Decide", key: "case-advice", lab: "finance", id: "mission.delivery", part: "recommend", title: "Write your advice", why: "A figure decides nothing. Someone must say what to do, and what could go wrong.", make: "Your recommendation to the owner, in about 200 words" },
+].map(Object.freeze));
+
 const LABS = { atlas: "ATLAS", python: "Python", finance: "Finance" };
 const TEXT = { passed: "Passed", started: "Started", new: "Not started", loading: "Checking…", error: "Could not be read" };
 
 // data: { atlas, atlasLoaded, atlasError, python, pythonLoaded, pythonError },
 // missions: [{ id, status }], where status is the text the Finance lab shows.
-export function journeySteps(data, missions, { atlas = true } = {}) {
-  return JOURNEY.filter((step) => atlas || step.lab !== "atlas").map((step) => {
+export function journeySteps(data, missions, { atlas = true, steps = JOURNEY } = {}) {
+  return steps.filter((step) => atlas || step.lab !== "atlas").map((step) => {
     const at = (state, action, text = TEXT[state]) => ({ ...step, labName: LABS[step.lab], state, action, text });
     if (step.lab === "finance") {
-      const status = missions.find((m) => m.id === step.id)?.status ?? TEXT.new;
+      const mission = missions.find((m) => m.id === step.id);
+      if (step.part === "recommend") return at(mission?.written ? "passed" : "new", `l-item-${step.id}|recommend`, mission?.written ? "Written" : TEXT.new);
+      const status = mission?.status ?? TEXT.new;
       return at(status === TEXT.new ? "new" : "started", "l-lesson-" + step.id, status);
     }
     const unread = !data[step.lab + "Loaded"] ? "loading" : data[step.lab + "Error"] ? "error" : null;

@@ -1,4 +1,4 @@
-// Other right answers for Modules 4 to 8, in the JavaScript that people meet
+// Other right answers for Modules 4 to 9, in the JavaScript that people meet
 // outside the lessons. forms-modern.test.mjs checks that the tests accept them.
 const q=(...ids)=>ids.map(i=>`const ${i.replace(/-(\w)/g,(m,a)=>a.toUpperCase())} = document.querySelector("#${i}");`).join("\n")+"\n";
 const data=`const products = JSON.parse(document.querySelector("#shop-data").textContent);\n`;
@@ -160,4 +160,19 @@ q("needed","results","decision")+li+`const rows = readVisits().filter((v) => !v.
 const get = (x) => { const mine = rows.filter((v) => v.version === x); const people = uniq(mine), orders = uniq(mine.filter((v) => v.ordered)); return { people, orders, rate: people ? orders / people : 0 }; };
 const a = get("A"), b = get("B"); results.append(li(\`A: \${a.orders} orders from \${a.people} visitors (\${(a.rate * 100).toFixed(1)}%)\`), li(\`B: \${b.orders} orders from \${b.people} visitors (\${(b.rate * 100).toFixed(1)}%)\`));
 const show = () => { const n = Number(needed.value); const d = (b.rate - a.rate) * 100; decision.textContent = !Number.isInteger(n) || n < 1 ? "Enter a whole number, 1 or more." : Math.min(a.people, b.people) < n ? \`Too early to decide: \${n} visitors needed in each version.\` : Math.abs(d) < 2 ? "No clear difference: keep version A." : d > 0 ? \`Choose version B: +\${d.toFixed(1)} points.\` : \`Keep version A: B is \${(-d).toFixed(1)} points lower.\`; }; needed.addEventListener("input", show); show();`],
+  "atlas.forms-case-delivery": [
+li + `const file = readLimits(), today = file.today, limits = file.limits;
+const $ = (id) => document.querySelector("#" + id);
+const est = (r, p) => r.result * 1 - r.new_result * (p / 100);
+const draw = () => {
+  const p = parseFloat($("leave").value);
+  if (Number.isNaN(p) || p < 0 || p > 100) { $("advice").textContent = "Enter a percentage from 0 to 100."; return; }
+  $("limits").textContent = "";
+  limits.forEach((r) => { $("limits").append(li(\`Free from €\${r.limit}: €\${Math.round(est(r, p))}\`)); });
+  const winner = [...limits].sort((a, b) => est(b, p) - est(a, p))[0];
+  const now = limits.filter((r) => r.limit === today)[0];
+  $("advice").textContent = winner.limit === today ? \`Keep today's limit: €\${today}.\` : \`Choose €\${winner.limit}: €\${Math.round(est(winner, p) - est(now, p))} more than today.\`;
+};
+$("leave").addEventListener("input", draw);
+draw();` ],
 };

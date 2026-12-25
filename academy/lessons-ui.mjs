@@ -1314,7 +1314,7 @@ export function createLessonsUI(ctx) {
       .filter((id) => lessonById[id])
       .map((mid) => {
         const m = lessonById[mid];
-        return { id: mid, title: m.title, summary: m.summary, minutes: m.minutes, status: missionStatus(m) };
+        return { id: mid, title: m.title, summary: m.summary, minutes: m.minutes, status: missionStatus(m), written: (recommendation(st(), noteKey(m)) ?? "").trim().length > 0 };
       });
   }
 

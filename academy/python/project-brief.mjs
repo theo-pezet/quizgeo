@@ -8,6 +8,7 @@ export const PROJECT_GOALS = Object.freeze({
   "api-data-pipeline": "Collect orders from a simulated API and store only the valid ones.",
   "churn-model": "Predict which customers may leave, and say how far to trust the result.",
   "harbor-pine-orders": "Find out which orders of the shop make money, then advise the shop.",
+  "harbor-pine-delivery": "Compare five delivery rules on every order of the shop, then say when the best one changes.",
 });
 
 const TO_WRITE = /\bNotImplementedError\b/;

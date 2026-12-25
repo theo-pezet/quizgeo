@@ -3488,14 +3488,14 @@ textarea,
 }
 
 /* Missions: the Harbor & Pine path */
-#journey .rows h3 {
+:is(#journey, #deliveryCase) .rows h3 {
   margin: 0;
   padding: 20px 12px 4px;
 }
-#journey .listrow .tag {
+:is(#journey, #deliveryCase) .listrow .tag {
   margin: 0;
 }
-#journey .listrow small {
+:is(#journey, #deliveryCase) .listrow small {
   display: block;
 }
 
@@ -3636,10 +3636,10 @@ textarea,
 
 /* Exercise lists on a phone: the state goes under the text, not beside it. */
 @media (max-width: 600px) {
-  :is(.atlas-row, #journey .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) {
+  :is(.atlas-row, :is(#journey, #deliveryCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) {
     flex-wrap: wrap;
   }
-  :is(.atlas-row, #journey .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) .status {
+  :is(.atlas-row, :is(#journey, #deliveryCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) .status {
     order: 1;
     flex-basis: 100%;
     text-align: left;

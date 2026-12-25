@@ -121,3 +121,4 @@
 - PR 102 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `c27856c`.
 - ATLAS : tous les modules essayés avec d'autres bonnes réponses. HTML et CSS : chaque ligne ignorée dit quoi écrire (D-063).
 - PR 103 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `a0e42ce`.
+- Projet transversal : « One question, three labs », le cas de la livraison, en Finance, Python et ATLAS Module 9 (D-064).

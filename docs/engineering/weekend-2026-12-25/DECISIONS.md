@@ -393,3 +393,13 @@
 **Notation inchangée.** Accepter ces écritures aurait demandé une nouvelle version de chaque exercice. Le gain est surtout dans le message, donc seul le message change.
 **JavaScript.** Module 2 : un montant faux d'un centime, ou pas arrondi, reçoit une explication. Le correcteur y reste strict, car cette édition est publiée et figée : jusqu'à 8 % des tirages peuvent refuser un arrondi fait avec `toFixed`. Module 8 (jamais publié) : l'entonnoir ne propose plus deux taux égaux seulement après arrondi.
 **Limite connue.** Dans le projet « collection page », la consigne ne dit pas que la navigation doit être en colonne sur mobile ; le message d'erreur et l'indice le disent.
+
+## D-064 — « Une question, trois laboratoires » : le cas de la livraison
+
+**Constat.** Le parcours « Run Harbor & Pine » enchaînait des projets sans lien entre leurs données. Aucun exercice ne montrait qu'un calcul, un programme et une page peuvent servir la même décision.
+**Décision.** Un cas en quatre étapes : « La livraison est offerte dès 50 €. Est-ce la bonne limite ? ». Finance calcule quatre commandes à la main. Python calcule les 120 commandes et doit d'abord retrouver ces quatre résultats. ATLAS (nouveau Module 9) transforme le fichier de Python en page pour la responsable. L'apprenant écrit enfin son conseil.
+**Ce que le cas apprend.** La meilleure limite change avec la part de clients qui partent : 200 €, puis 130 € vers 20 %, puis 50 € vers 79 %. Et 30 commandes, toujours une table seule, perdent de l'argent quelle que soit la limite.
+**Isolation.** Les laboratoires n'échangent pas les fichiers de l'apprenant : chaque étape fournit les chiffres dont elle a besoin. Aucun code apprenant ne lit les données d'un autre laboratoire. Runner, protocole et stockage inchangés.
+**Vérification.** Chiffres recalculés sans le modèle Python, et comparés à ce que le modèle écrit vraiment dans le Runner. 18 programmes faux refusés par le Module 9.
+**Écarté.** Transmettre automatiquement le fichier de Python à ATLAS : pratique, mais cela créerait un passage de données entre deux espaces isolés.
+**Test modifié.** `test_atlas_path.py` comptait 9 modules dans le parcours ATLAS ; il en compte 10, car le Module 9 existe vraiment.
