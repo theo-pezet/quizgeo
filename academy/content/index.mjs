@@ -1,6 +1,7 @@
 // Content entry point: chapters, lessons, and every generator an attempt
 // may reference (finance cases are registered in progress.mjs).
 import { RIGHT_V3, WRONG_V3 } from "./banks-v3.mjs";
+import { RIGHT_V4, WHY_V4 } from "./banks-v4.mjs";
 import { CHAPTERS } from "./program.mjs";
 import { MATH_LESSONS } from "./math.mjs";
 import { BUSINESS_LESSONS } from "./business.mjs";
@@ -56,15 +57,20 @@ for (const l of LESSONS)
 // bank.<lesson>@2 (Summit phase 3) draws from every question; @1 keeps
 // the questions it was published with.
 export const BANK_VERSION = 2;
-// Version 3 (banks-v3.mjs) rewrites wrong answers, for the lessons listed there.
-export const bankVersionOf = (lessonId) => (WRONG_V3[lessonId] ? 3 : BANK_VERSION);
+// Version 3 (banks-v3.mjs) rewrites wrong answers, and version 4 (banks-v4.mjs)
+// explanations, for the lessons listed there.
+const bankVersions = (lessonId) => [1, 2, ...(WRONG_V3[lessonId] ? [3] : []), ...(WHY_V4[lessonId] ? [4] : [])];
+export const bankVersionOf = (lessonId) => bankVersions(lessonId).at(-1);
 for (const l of LESSONS) {
   if (!l.checks?.length) continue;
-  for (const version of WRONG_V3[l.id] ? [1, 2, 3] : [1, 2]) {
+  for (const version of bankVersions(l.id)) {
   const published = l.checks.filter((c) => (c.since ?? 1) <= version);
-  const pool = version < 3 ? published : published.map((c) => {
-    const wrong = WRONG_V3[l.id][c.id];
-    return wrong ? { ...c, options: [RIGHT_V3[l.id]?.[c.id] ?? c.options[c.answer], ...wrong], answer: 0 } : c;
+  const pool = published.map((c) => {
+    const wrong = version >= 3 && WRONG_V3[l.id]?.[c.id];
+    const v3 = wrong ? { ...c, options: [RIGHT_V3[l.id]?.[c.id] ?? c.options[c.answer], ...wrong], answer: 0 } : c;
+    if (version < 4) return v3;
+    const right = RIGHT_V4[l.id]?.[c.id];
+    return { ...v3, ...(right ? { options: v3.options.map((o, i) => (i === v3.answer ? right : o)) } : {}), explanation: WHY_V4[l.id][c.id] ?? c.explanation };
   });
   if (!pool.length) continue;
   CHECKS[`bank.${l.id}@${version}`] = (seed) => {

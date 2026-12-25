@@ -410,3 +410,10 @@
 **Décision.** À la lecture, un exercice ouvert inconnu est rangé dans `openLater`, sans être modifié, et se rouvre dans la version qui le connaît. Si le même exercice a été ouvert entre-temps, c'est celui-là qui reste. Une donnée abîmée est toujours refusée. Les sauvegardes exportées suivent la même règle.
 **Limite.** QA9 est publiée et ne peut pas changer. Un retour de QA12 vers QA9 garde donc ce défaut, sans perte. Mieux vaut corriger QA12 par une nouvelle version que revenir à QA9.
 **Écarté.** Ranger dès maintenant ces exercices ailleurs dans la sauvegarde, pour que QA9 ne les voie pas : cela change le format lu par les tests publiés, pour une seule version ancienne.
+
+## D-066 — Questions rapides de Finance : des explications pour celui qui s'est trompé
+
+**Constat.** Relecture des 279 questions rapides. Les réponses sont justes, mais 260 explications faisaient moins de 62 caractères. Beaucoup étaient un rappel pour quelqu'un qui sait déjà : « At risk. », « SE ∝ 1/√n », « Two analyses. ».
+**Décision.** Une version 4 des banques : mêmes questions, mêmes réponses, 256 explications réécrites. Chacune dit pourquoi la réponse est juste, puis où est le piège habituel. Les versions 1 à 3 restent figées et utilisables.
+**Une réponse corrigée.** « Statistical significance answers whether the effect is probably not zero » reprenait l'erreur que la leçon sur la valeur p corrige. Elle devient « Whether the data would be surprising with no effect ».
+**Limite.** `math.ratios` reste en version 2 : un test publié nomme cette version. Ses quatre explications restent courtes. Textes relus par moi seulement, sans relecteur humain.
