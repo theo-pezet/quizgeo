@@ -21,7 +21,7 @@
 | Listes Finance, dates de sauvegarde, notes QA12 (hors QA12) | Fusionnés (PR 83) |
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
 | Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 113) |
-| Suite | PR 113 (Today : la suite après une réussite) à fusionner quand sa CI est verte ; puis d’autres situations réelles (débutant qui bloque, retour après un mois) |
+| Suite | PR 114 (débutant qui bloque, retour après un mois ; D-081, D-082) à fusionner quand sa CI est verte |
 | Parcours au hasard Firefox et WebKit | Fini : 12 parcours, environ 60 000 actions, téléphone et ordinateur, aucun défaut (fausses alertes : consignes qui emploient « undefined ») |
 | Rapport final | Lundi 28 décembre |
 
