@@ -328,7 +328,8 @@ export function paint(page, el, states = [], width = 900) {
 
 const BASE = `html, body { margin: 0; }
 body { padding: 16px; color: #20282b; background: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
-input, select, textarea, button { font: inherit; }`;
+input, select, textarea, button { font: inherit; }
+:where(a[data-outside]) { color: #0000ee; text-decoration: underline; }`;
 
 function draw(node) {
   if (node.type === "text") return escapeText(node.text);
@@ -339,8 +340,9 @@ function draw(node) {
   const attrs = Object.entries(node.attrs).filter(([name, value]) => !NOT_DRAWN.has(name) && !attributeProblem(tag, name, value)).map(([name, value]) => {
     let shown = value;
     if (name === "src") shown = shopPicture(value.trim()).uri;
-    // see render.mjs. The address of another site is never given to the preview.
-    if (name === "href") shown = "about:srcdoc" + (outsideLink(value) ? "#not-followed-here" : value.trim());
+    // The address of another site is never given to the preview: no href at all.
+    if (name === "href" && outsideLink(value)) return " data-outside";
+    if (name === "href") shown = "about:srcdoc" + value.trim(); // see render.mjs
     return ` ${name}="${escapeAttr(shown)}"`;
   }).join("");
   return VOID.has(tag) ? `<${tag}${attrs}>` : `<${tag}${attrs}>${node.children.map(draw).join("")}</${tag}>`;
