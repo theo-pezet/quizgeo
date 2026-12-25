@@ -307,3 +307,11 @@
 **Constat.** Après une réponse fausse, la correction s'affiche, et le bouton principal menait au niveau suivant.
 **Décision.** « New case » devient le bouton principal tant que tout n'est pas juste. Le niveau suivant reste accessible à côté.
 **Limite connue.** Les corrections écrivent « 1290 € » alors que l'énoncé écrit « €1,290 ». Un test publié attend ce format exact : à trancher à l'audit.
+
+## D-052 — ATLAS : un long historique n'empêche plus de sauvegarder
+
+**Constat.** Le document ATLAS est limité à 4 Mo, et son fichier de sauvegarde, indenté donc plus gros, à 5 Mo. Mesure : à 40 vérifications sur chacun des 29 exercices des Modules 4 à 8, l'export est refusé alors que l'enregistrement marche encore. Avec les Modules 0 à 3 en plus, l'enregistrement finirait aussi par être refusé. Aucun moyen d'alléger n'existait dans l'application.
+**Décision.** Au-delà de 2,5 Mo, chaque enregistrement réduit d'abord l'ancien historique à 10 versions et 10 résultats par exercice. L'écran n'affichait déjà que les 10 derniers résultats.
+**Ce qui reste toujours.** Les brouillons, les aides ouvertes, les résultats qui portent une preuve et toutes les vérifications des Modules 2 et 3. Un test compare le passeport avec et sans allègement : même statut pour chaque compétence.
+**Limites connues.** Les vérifications des Modules 2 et 3 ne sont jamais réduites : une limite existe encore, bien plus loin. Une fusion de deux très gros fichiers peut toujours être refusée, sans rien détruire.
+**Finance.** Même famille de limite, non traitée : le stockage du navigateur sature vers 3 700 exercices. L'écran affiche alors « Storage error » et invite à exporter. La vraie solution serait de passer à IndexedDB.

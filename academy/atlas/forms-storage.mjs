@@ -154,9 +154,9 @@ export function saveFormsDraft(data, { activityId, code, kind = "autosave", at }
 
 // Oldest first, but never the attempts that carry the evidence: a pass is
 // removed only when nothing else is left, and the first ones last.
-function trimAttempts(data, activityId) {
+function trimAttempts(data, activityId, keep = FORMS_STORAGE_LIMITS.attemptsPerWork) {
   const mine = data.attempts.filter((a) => a.activityId === activityId);
-  const excess = mine.length - FORMS_STORAGE_LIMITS.attemptsPerWork;
+  const excess = mine.length - keep;
   if (excess <= 0) return 0;
   const seen = new Set();
   const rank = new Map(mine.sort(byDate).map((a) => {
@@ -167,6 +167,12 @@ function trimAttempts(data, activityId) {
   const drop = new Set([...mine].sort((a, b) => rank.get(a) - rank.get(b)).slice(0, excess));
   data.attempts = data.attempts.filter((a) => !drop.has(a));
   return excess;
+}
+
+// A shorter history when the whole ATLAS document gets large (storage.mjs).
+export function thinFormsHistory(data, keep) {
+  for (const work of Object.keys(data.revisions)) data.revisions[work] = data.revisions[work].slice(-keep);
+  for (const work of new Set(data.attempts.map((a) => a.activityId))) trimAttempts(data, work, keep);
 }
 
 export function saveFormsAttempt(data, { activityId, code, seed, observations, at }) {

@@ -31,9 +31,10 @@ import {
   setAtlasJsPreference,
   cloneAtlasJsData,
   getAtlasJsModule,
+  pruneAtlasJsHistory,
 } from "./js-storage.mjs";
 import { atlasWorkItem } from "./content.mjs";
-import { createFormsData } from "./forms-storage.mjs";
+import { createFormsData, thinFormsHistory } from "./forms-storage.mjs";
 
 export const ATLAS_DB_NAME = "skilltrail-atlas";
 export const ATLAS_DB_VERSION = 1;
@@ -191,6 +192,19 @@ export function applyAtlasDraft(doc, { activityId, html, css, kind = "autosave",
   }
   while (list.length > ATLAS_LIMITS.revisionsPerWork) list.shift();
   return revision;
+}
+
+// Old versions and superseded results go before saving or exporting becomes
+// impossible. Drafts, help, every result that carries evidence and every
+// JavaScript check of Modules 2 and 3 stay.
+export function makeRoom(state) {
+  if (utf8ByteLength(JSON.stringify(state)) <= ATLAS_LIMITS.largeStateBytes) return false;
+  const keep = ATLAS_LIMITS.historyWhenLarge;
+  for (const list of Object.values(state.revisions ?? {})) list.splice(0, Math.max(0, list.length - keep));
+  for (const container of [state.javascript, state.javascript?.module3])
+    for (const activityId of Object.keys(container?.revisions ?? {})) pruneAtlasJsHistory(container, activityId, keep);
+  if (state.forms) thinFormsHistory(state.forms, keep);
+  return true;
 }
 
 export function createAtlasMemoryStore({ problem, now = () => new Date().toISOString() } = {}) {
@@ -403,6 +417,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
     try {
       next = cloneAtlasState(currentDoc);
       detail = mutator(next);
+      makeRoom(next);
       text = validateNext(next);
     } catch (e) {
       const error = Object.assign(Error(e?.message ?? String(e)), { name: e?.name && e.name !== "Error" ? e.name : "AtlasValidationError" });
