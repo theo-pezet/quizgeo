@@ -345,8 +345,8 @@ export function createPythonUI(ctx) {
     setStatus("Draft or activity changed — result discarded.");
     showResult("stale", "Result discarded — the draft changed", "The result belongs to an earlier version. Nothing was recorded for the current text; run again when ready.");
   }
-  function wsPanesHtml() {
-    return `<div class="ws-panes" role="tablist" aria-label="Workspace panels">${[["brief", "Task"], ["main", "Code"], ["out", "Console"]]
+  function wsPanesHtml(main = "Code", out = "Console") {
+    return `<div class="ws-panes" role="tablist" aria-label="Workspace panels">${[["brief", "Task"], ["main", main], ["out", out]]
       .map(([k, label]) => `<button type="button" role="tab" data-action="py-pane-${k}" data-pane-key="${k}" aria-selected="${pyPane === k}" tabindex="${pyPane === k ? 0 : -1}">${label}</button>`)
       .join("")}</div>`;
   }
@@ -380,7 +380,7 @@ export function createPythonUI(ctx) {
   <span class="spacer"></span>
   ${isQuestions ? "" : wsActionsHtml("Check my answer", `py-run-${ex.id}`, `py-test-${ex.id}`)}
  </header>
- ${wsPanesHtml()}
+ ${isQuestions ? wsPanesHtml("Questions", "Result") : wsPanesHtml()}
  <section class="ws-brief pybrief" aria-labelledby="pyTitle">
   <p class="tag">Python · ${esc(kindLabel(ex.kind))} · ${i + 1} of ${list.length}</p>
   ${reviewing[ex.id] ? `<p class="notice" role="status">Review · ${esc(PYTHON_SKILLS[reviewing[ex.id]]?.label ?? "")}. A fresh start: your earlier code for this exercise stays in its history. Hints and documentation are allowed — they are recorded, as always.</p>` : ""}
@@ -394,8 +394,8 @@ export function createPythonUI(ctx) {
   <h2>Help</h2>
   <ol class="pyhints">${ex.hints.slice(0, v.hints).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
   ${v.hints < 3 ? btn(["I need a hint", "Another hint", "Last hint"][v.hints], "py-hint-" + ex.id) : ""}
-  <details class="pydocs"><summary>See the tests</summary><p class="tiny muted">Tests marked “new data” draw different values at every test run.</p><pre class="pycode">${esc(ex.tests)}</pre></details>
-  <div class="pysolution">${v.solution ? `<h2>Solution</h2><pre class="pycode">${esc(ex.solution)}</pre><p class="tiny muted">${esc(ex.takeaway)}</p>` : btn("Show the solution", "py-solution-" + ex.id)}</div>
+  ${isQuestions ? "" : `<details class="pydocs"><summary>See the tests</summary><p class="tiny muted">Tests marked “new data” draw different values at every test run.</p><pre class="pycode">${esc(ex.tests)}</pre></details>`}
+  <div class="pysolution">${v.solution ? `<h2>Solution</h2>${isQuestions ? `<ol>${ex.questions.map((q) => `<li><strong>${esc(q.options[q.answer])}</strong> ${esc(q.explain)}</li>`).join("")}</ol>` : `<pre class="pycode">${esc(ex.solution)}</pre>`}<p class="tiny muted">${esc(ex.takeaway)}</p>` : btn("Show the solution", "py-solution-" + ex.id)}</div>
  </section>
  ${isQuestions ? questionsSection(ex) : ` <section class="ws-main pyeditor" aria-label="Code">
   <div class="between"><span class="pyfile">main.py · Python</span><span class="tiny muted" id="pySaved" role="status" data-state="${esc(saveState)}">${esc(saveText)}</span></div>
@@ -413,8 +413,8 @@ export function createPythonUI(ctx) {
    <div id="pyResult" class="ws-result neutral" role="status" aria-live="polite" data-result="none" hidden></div>
   </div>
   <div class="ws-outcols">
-   <div><div id="pyExplain" aria-live="polite"></div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyFigures"></div></div>
-   <div><h2>Checks</h2><ul id="pyTests" class="pytests"><li class="muted">${esc(stt.label)}. A test run checks your code on the examples and on new data.</li></ul></div>
+   <div${isQuestions ? " hidden" : ""}><div id="pyExplain" aria-live="polite"></div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyFigures"></div></div>
+   <div><h2>Checks</h2><ul id="pyTests" class="pytests"><li class="muted">${esc(stt.label)}. ${isQuestions ? "Your answers are checked together, once every question has one." : "A test run checks your code on the examples and on new data."}</li></ul></div>
   </div>
   ${ex.export ? projectGrid(ex) : ""}
   <div class="actions">${i > 0 ? btn("← Previous", "py-open-" + list[i - 1].id) : ""}${i < list.length - 1 ? btn("Next →", "py-open-" + list[i + 1].id) : ""}</div>
@@ -429,6 +429,7 @@ export function createPythonUI(ctx) {
   ${ex.code ? `<pre class="pycode" tabindex="0" role="region" aria-label="Code and output to read">${esc(ex.code)}</pre>` : ""}
   <form id="pyQuestions" data-exercise="${esc(ex.id)}">
   ${ex.questions.map((q, qi) => `<fieldset class="choice"><legend><strong>${qi + 1}. ${esc(q.prompt)}</strong></legend>${q.options.map((o, oi) => `<label><input type="radio" name="${esc(q.id)}" value="${oi}"${res?.chosen[q.id] === oi ? " checked" : ""}> ${esc(o)}</label>`).join("")}${res ? `<p class="tiny ${res.chosen[q.id] === q.answer ? "" : "pyfail"}">${res.chosen[q.id] === q.answer ? "✓ Right." : "✗ Not quite."} ${esc(q.explain)}</p>` : ""}</fieldset>`).join("")}
+  <p id="pyAnswerMsg" class="pyanswermsg" role="status"></p>
   <div class="actions">${btn("Check my answers", "py-answer-" + ex.id, true)}</div>
   </form>
  </section>
@@ -437,15 +438,21 @@ export function createPythonUI(ctx) {
   function answer(ex) {
     const form = document.getElementById("pyQuestions");
     const chosen = Object.fromEntries(ex.questions.map((q) => [q.id, form.querySelector(`input[name="${q.id}"]:checked`) ? Number(form.querySelector(`input[name="${q.id}"]:checked`).value) : null]));
-    if (Object.values(chosen).some((v) => v === null)) {
-      setStatus("Answer every question first.");
+    const say = (text) => {
+      setStatus(text);
+      document.getElementById("pyAnswerMsg").textContent = text;
+    };
+    const missing = ex.questions.flatMap((q, i) => (chosen[q.id] === null ? [i] : []));
+    if (missing.length) {
+      say(`Answer every question first. Still open: ${missing.map((i) => i + 1).join(", ")}.`);
+      form.querySelector(`input[name="${ex.questions[missing[0]].id}"]`).focus();
       return;
     }
     const results = ex.questions.map((q) => ({ name: q.id, ok: chosen[q.id] === q.answer }));
     const a = st().attempt(ex.id, ex.version, 0, results, "questions", reviewing[ex.id] ? { review: reviewing[ex.id] } : null, referenceKey(ex.id, ex.version));
     view[ex.id].answers = { chosen };
     rerender(ex, "#pyQuestions .tiny");
-    setStatus(`${a.passed} / ${a.total} right`);
+    say(`${a.passed} / ${a.total} right`);
     const el = document.getElementById("pyTests");
     if (el) {
       const label = a.ok ? attemptOutcome(st(), ex.id, a).label : status(st(), ex.id).label;
@@ -1756,7 +1763,10 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     const consoleNodes = codeFromStore ? null : document.getElementById("pyConsole")?.cloneNode(true);
     const resultNode = codeFromStore ? null : document.getElementById("pyResult")?.cloneNode(true);
     const keep = codeFromStore ? [] : ["pyExplain", "pyTests", "pyFigures"].map((id) => document.getElementById(id)?.innerHTML);
+    // Answers ticked but not checked yet survive a hint or the solution.
+    const ticked = [...document.querySelectorAll("#pyQuestions input:checked")].map((x) => [x.name, x.value]);
     ctx.go("python:" + ex.id, focus);
+    for (const [name, value] of ticked) document.querySelector(`#pyQuestions input[name="${name}"][value="${value}"]`).checked = true;
     if (!codeFromStore && code !== undefined) document.getElementById("pyCode").value = code;
     if (consoleNodes) document.getElementById("pyConsole").replaceWith(consoleNodes);
     if (!codeFromStore) {
