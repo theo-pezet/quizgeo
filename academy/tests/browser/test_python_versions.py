@@ -36,6 +36,20 @@ def test_an_exercise_goes_back_to_an_earlier_version(page):  # noqa: F811
     assert p.errors == [] and p.csp == []
 
 
+def test_saved_is_never_said_before_the_database_confirms(page):  # noqa: F811
+    p = page
+    open_exercise(p)
+    run(p, "print('first')")
+    run(p, "print('second')")
+    p.locator("#pyVersions summary").click()
+    p.locator("#pyVersionList li", has_text="on screen").wait_for()
+    # Read in the same task as the click: no write can be finished yet.
+    said = p.evaluate("""() => { document.querySelector('#pyVersionList button').click();
+      const el = document.getElementById('pySaved'); return [document.getElementById('pyCode').value, el.textContent, el.dataset.state]; }""")
+    assert said == ["print('first')", "Saving…", "saving"]
+    p.locator("#pySaved", has_text="Saved on this device").wait_for()
+
+
 def test_what_was_just_typed_is_in_the_history(page):  # noqa: F811
     p = page
     open_exercise(p)

@@ -775,3 +775,4 @@
 **Limite.** Le « Reset » annulé devient une version ordinaire. Importer ensuite une sauvegarde plus ancienne signale un conflit sur cette version ; la version locale est gardée.
 **Défaut de QA9 corrigé.** Dans un projet, taper puis remettre une version dans la demi-seconde laissait l'enregistrement en retard revenir par-dessus. Et avec un stockage plein, un projet affichait encore « saved ».
 **Vérifié.** `versions.test.mjs` (quatre règles, dont le passeport) et `test_python_versions.py`.
+**Complément (troisième CI).** Un échec de `test_python_versions.py` montrait un vrai défaut, présent aussi dans QA9 : une page redessinée pendant une écriture affichait déjà « Saved on this device ». La sauvegarde dit maintenant si une écriture attend sa confirmation (`writing()`), et la page affiche « Saving… » jusque-là, dans les exercices, les projets et l'indicateur général.

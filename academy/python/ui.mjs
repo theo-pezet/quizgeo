@@ -373,8 +373,9 @@ export function createPythonUI(ctx) {
     const code = s.code(ex.id) ?? ex.starter;
     const stt = status(s, ex.id);
     const failed = s.readOnly() ? null : s.problem() ?? backing?.error?.()?.message;
-    const saveText = s.readOnly() ? "Not saved in this tab" : failed ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : s.code(ex.id) !== undefined ? "Saved on this device" : "";
-    const saveState = s.readOnly() ? "readonly" : failed ? "notsaved" : s.code(ex.id) !== undefined ? "saved" : "";
+    const saving = showSavingAgain();
+    const saveText = saving ? "Saving…" : s.readOnly() ? "Not saved in this tab" : failed ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : s.code(ex.id) !== undefined ? "Saved on this device" : "";
+    const saveState = saving ? "saving" : s.readOnly() ? "readonly" : failed ? "notsaved" : s.code(ex.id) !== undefined ? "saved" : "";
     const phase = currentRunPhase();
     const isQuestions = ex.kind === "questions";
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>
@@ -919,6 +920,12 @@ export function createPythonUI(ctx) {
     else if (file) box.innerHTML = projectVersionsHtml(file);
   }
 
+  // A page drawn while a write is still on its way must not say "Saved" yet.
+  function showSavingAgain() {
+    if (st().readOnly() || st().problem() || backing?.error?.() || !backing?.writing?.()) return false;
+    queueMicrotask(() => { const el = document.getElementById("pySaved"); if (el?.dataset.state === "saving") void showSaved(el); });
+    return true;
+  }
   async function showSaved(el) {
     const n = ++saveSeq;
     savingWrites++;
@@ -1222,6 +1229,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     const f = p.files[pj.path];
     const paths = Object.keys(p.files).sort((a, b) => (a === p.entry ? -1 : b === p.entry ? 1 : a.localeCompare(b)));
     const failed = s.readOnly() ? null : s.problem() ?? backing?.error?.()?.message;
+    const saving = !pj.message && showSavingAgain();
     return `<div class="actions back">${btn("← Your projects", "py-projects")}</div>
 <div class="pyws ws" id="pyWorkspace" data-pane="${esc(pyPane)}" data-lab="python" data-run-state="${esc(currentRunPhase())}">
  <header class="ws-head">
@@ -1241,7 +1249,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   <p class="tiny muted">Your test files (test_*.py, tests/…) run with Skilltrail's small test runner: test_ functions and assert, no pytest fixtures. The export runs with pytest on your computer.</p>
  </section>
  <section class="ws-main pyeditor" aria-label="Code">
-  <div class="between"><span class="pyfile">${esc(pj.path)}</span><span class="tiny muted" id="pySaved" role="status" data-state="${s.readOnly() ? "readonly" : failed ? "notsaved" : "saved"}">${esc((failed && pj.message !== NOT_REPLACED ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : pj.message) || (s.readOnly() ? "Not saved in this tab" : "Saved on this device"))}</span></div>
+  <div class="between"><span class="pyfile">${esc(pj.path)}</span><span class="tiny muted" id="pySaved" role="status" data-state="${s.readOnly() ? "readonly" : failed ? "notsaved" : saving ? "saving" : "saved"}">${esc((failed && pj.message !== NOT_REPLACED ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : pj.message) || (s.readOnly() ? "Not saved in this tab" : saving ? "Saving…" : "Saved on this device"))}</span></div>
   <textarea id="pyCode" data-project="${esc(p.id)}" data-path="${esc(pj.path)}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" aria-label="${esc(pj.path)}" aria-describedby="pyKeys">${esc(headOf(f))}</textarea>
   <p class="tiny muted" id="pyKeys">Tab indents · Shift+Tab unindents · Run ${esc(p.entry)} with Ctrl/⌘+Enter or the Run button · Esc then Tab leaves the editor</p>
   <div class="actions">
@@ -2068,7 +2076,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem() };
     const el = document.getElementById("pySaved");
     const domState = el?.dataset.state;
-    if (domState === "saving" || timer || pendingEdit || savingWrites > 0) return { state: "saving", text: "Saving…" };
+    if (domState === "saving" || timer || pendingEdit || savingWrites > 0 || backing.writing?.()) return { state: "saving", text: "Saving…" };
     if (domState === "notsaved") return { state: "notsaved", text: el.textContent || "Not saved" };
     if (domState === "readonly") return { state: "readonly", text: el.textContent || "Read-only" };
     return { state: "saved", text: "Saved on this device" };
