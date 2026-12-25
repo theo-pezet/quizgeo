@@ -195,6 +195,8 @@ function advice(text, { message }, tables = false) {
     if (!new RegExp(`\\b${name}\\s*\\(`, "i").test(body)) return `“${name}” is not known. A formula points to cells, such as B2, not to their names.`;
     return null;
   }
+  const percent = /(\$?[A-Z]\$?\d+)\s*%/i.exec(body);
+  if (percent && /Unexpected character “%”/.test(message)) return `Here, % only follows a number. After a cell, divide by 100: ${percent[1].toUpperCase()}/100.`;
   if (/^[=]/.test(body)) return "One = at the start is enough.";
   if (/Unexpected character “[€£$]”/.test(message)) return "Type numbers without a currency sign: 3, not €3.";
   if (/Unexpected character “["'“”]”/.test(message)) return "Formulas of this sheet work with numbers only, without quotes.";
