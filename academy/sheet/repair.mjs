@@ -254,13 +254,15 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
 
   // The two ends of a list, joined by something else than a colon.
   for (const [i, t] of tokens.entries())
-    if (/^(SUM|AVERAGE|MIN|MAX)$/i.test(t) && tokens[i + 1] === "(" && isCell(tokens[i + 2]) && /^[,;-]$/.test(tokens[i + 3]) && isCell(tokens[i + 4]) && works(put(i + 3, 1, ":"))) {
+    if (/^(SUM|AVERAGE|MIN|MAX|COUNTA?)$/i.test(t) && tokens[i + 1] === "(" && isCell(tokens[i + 2]) && /^[,;-]$/.test(tokens[i + 3]) && isCell(tokens[i + 4]) && works(put(i + 3, 1, ":"))) {
       const [from, to] = [plain(tokens[i + 2]), plain(tokens[i + 4])];
       return `${tokens[i + 3] === "-" ? "The sign - takes away one cell from the other" : `This only reads ${from} and ${to}`}. For every cell from ${from} to ${to}, write a colon: ${from}:${to}.`;
     }
 
-  // A range that stops too early or goes too far.
-  for (const [i, t] of tokens.entries())
+  // A range that stops too early or goes too far. Two lists of different sizes
+  // can each be repaired: the one that ends on an empty cell is looked at first.
+  const endsOutside = ([i]) => isCell(tokens[i + 2]) && !cells.includes(plain(tokens[i + 2]));
+  for (const [i, t] of [...tokens.entries()].sort((a, b) => endsOutside(b) - endsOutside(a)))
     if (isCell(t) && tokens[i + 1] === ":" && isCell(tokens[i + 2])) {
       const [from, to] = [plain(t), plain(tokens[i + 2])];
       const move = (cell, by) => (from[0] === to[0] ? cell[0] + (Number(cell.slice(1)) + by) : String.fromCharCode(cell.charCodeAt(0) + by) + cell.slice(1));
