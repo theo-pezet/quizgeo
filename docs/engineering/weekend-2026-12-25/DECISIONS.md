@@ -766,3 +766,12 @@
 **Décision.** Une règle pour tous : si le code à l'écran n'est pas réellement enregistré, il reste (ou revient aussitôt) et la page dit « nothing was replaced ». L'ancien atelier JavaScript suit la même règle.
 **Aussi corrigé.** L'atelier Python affichait « Saved on this device » à côté d'un code que le navigateur avait refusé.
 **Vérifié.** Dix cas (cinq ateliers), avant et après l'échec de l'enregistrement automatique (`test_atlas_replace.py`), exécutés aussi sous Firefox et WebKit en CI. Aucun test publié n'a changé ; un test écrit ce week-end (`test_atlas_lessons.py`) attend maintenant la confirmation avant de lire l'éditeur.
+
+## D-112 — Python : l'historique promis existe enfin, et remettre un vieux code n'invente pas de réussite
+
+**Constat.** « Reset » promet : « Your current code stays in the history ». C'était vrai en mémoire, mais aucun écran ne montrait cet historique, y compris dans QA9. Dans les projets, la liste existait mais restait celle de l'ouverture de la page.
+**Décision.** Sous l'éditeur de chaque exercice : « History of your code », une ligne par version différente (12 au plus), et « Put back ». La liste suit chaque enregistrement. Pendant une révision (« Review »), elle est masquée : on y repart du code de départ.
+**Passeport.** Un « Reset » est un nouveau départ : les indices de plus de 7 jours cessent de compter. Remettre un code d'avant ce départ l'annule donc ; sinon un vieux code réussi avec aide passerait pour une réussite seul. Un départ déjà réussi garde sa preuve. Les genres de version ne changent pas : QA9 lit toujours ces données. À auditer.
+**Limite.** Le « Reset » annulé devient une version ordinaire. Importer ensuite une sauvegarde plus ancienne signale un conflit sur cette version ; la version locale est gardée.
+**Défaut de QA9 corrigé.** Dans un projet, taper puis remettre une version dans la demi-seconde laissait l'enregistrement en retard revenir par-dessus. Et avec un stockage plein, un projet affichait encore « saved ».
+**Vérifié.** `versions.test.mjs` (quatre règles, dont le passeport) et `test_python_versions.py`.

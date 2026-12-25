@@ -193,3 +193,5 @@
 - Python : plans de construction pour les longs exercices (D-108) ; énoncé coupé par un bloc de code ouvert, corrigé (D-109).
 - Bibliothèque : onglet « Python », 439 explications avec recherche (D-110).
 - PR 128, première CI : 12 sur 14. L'échec WebKit montrait une vraie perte de code quand le stockage est plein ; corrigée dans cinq ateliers (D-111).
+- PR 128, deuxième CI : 12 sur 14. Un de mes nouveaux tests attendait un message précis ; WebKit, plus lent, montrait l’autre message de refus. Le test accepte les deux et exige toujours que le code reste.
+- Python : historique du code visible et réutilisable dans chaque exercice, règle du passeport associée ; deux défauts des projets corrigés (D-112).

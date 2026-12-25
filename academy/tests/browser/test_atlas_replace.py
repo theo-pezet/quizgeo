@@ -1,4 +1,6 @@
 """Another version never takes the place of code that could not be saved."""
+import re
+
 import pytest
 from conftest import act as press
 from test_atlas_forms import open_item, write
@@ -8,6 +10,8 @@ from test_python import open_exercise, origins, page, pybrowser  # noqa: F401
 
 FULL = "() => { IDBObjectStore.prototype.put = () => { throw new DOMException('full', 'QuotaExceededError'); }; }"
 KEPT = "nothing was replaced"
+# A slow browser may have failed to save before the click: refused at once, in other words.
+REFUSED = re.compile("nothing was replaced|your code was left as it is|not overwritten")
 # Before the automatic save, and after it has failed: both happened on a slow machine.
 WAITS = pytest.mark.parametrize("wait", [0, 2000])
 
@@ -52,7 +56,7 @@ def test_javascript_lesson(jspage, wait):  # noqa: F811
     p.fill("#atlasJsCode", "// only copy")
     p.wait_for_timeout(wait)
     click_even_if_folded(p, "atlas-lesson-start")
-    p.locator("#lessonMessage").filter(has_text="your code was left as it is" if wait else KEPT).wait_for()
+    p.locator("#lessonMessage").filter(has_text=REFUSED).wait_for()
     assert p.input_value("#atlasJsCode") == "// only copy"
 
 
@@ -80,5 +84,5 @@ def test_diagnostic_workspace(jspage, wait):  # noqa: F811
     p.fill("#atlasJsCode", "// only copy")
     p.wait_for_timeout(wait)
     click_even_if_folded(p, "atlas-js-load-activity-starter")
-    p.locator("#main", has_text="not overwritten" if wait else KEPT).wait_for()
+    p.locator("#main", has_text=REFUSED).wait_for()
     assert p.input_value("#atlasJsCode") == "// only copy"
