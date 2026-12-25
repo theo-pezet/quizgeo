@@ -91,3 +91,4 @@
 - PR 90 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7965344`.
 - Finance : 44 exercices à choix passent en version 2, sans biais de longueur marqué (D-049). PR 90 ouverte pour D-047 et D-048.
 - Python : exercices de lecture réparés, « undefined » affiché deux fois, message invisible sur téléphone, réponses perdues (D-050).
+- PR 91 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `b33173e`.
