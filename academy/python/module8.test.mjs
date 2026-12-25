@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { MODULE8 } from "./content/module8.mjs";
 import { objectivesOf } from "./skills.mjs";
 import { EXERCISES } from "./content/index.mjs";
+import { sqlAdvice } from "./check-help.mjs";
 
 const PYODIDE = new URL("../python-runner/pyodide/", import.meta.url);
 const item = (name) => MODULE8.exercises.find((e) => e.id === "py8." + name);
@@ -109,4 +110,28 @@ test("every SQL skill can be shown again on another activity", () => {
 
 test("the tests never show a query that answers", () => {
   for (const e of MODULE8.exercises) if (e.kind !== "questions") assert.doesNotMatch(e.tests, /GROUP BY|ORDER BY|JOIN|\bWHERE\b/, e.id);
+});
+
+// The advice next to a wrong answer, on the messages the checks really give.
+const SLIPS = [
+  ["first-columns", "SELECT price, name FROM products", /not in the right columns/],
+  ["first-rows", { LAMPS: "SELECT name, price FROM products WHERE category = 'lamps'", CHEAP: "SELECT name, price FROM products WHERE price < 30" }, /letter by letter/],
+  ["first-rows", { LAMPS: "SELECT name, price FROM products WHERE category = 'Lamps'", CHEAP: "SELECT name, price FROM products WHERE price <= 30" }, /should not be there/],
+  ["first-rows", { LAMPS: "SELECT name, price FROM products", CHEAP: "SELECT name, price FROM products WHERE price < 30" }, /should not be there/],
+  ["first-order", "SELECT name, price FROM products ORDER BY price DESC LIMIT 2", /loses rows/],
+  ["null", { UNKNOWN: "SELECT id, name FROM customers WHERE city = NULL ORDER BY id", ELSEWHERE: "SELECT * FROM customers WHERE city IS NOT 'Lyon' ORDER BY id" }, /IS NULL/],
+  ["left-join", "SELECT c.id, c.name, COUNT(o.id) AS n FROM customers c JOIN orders o ON o.customer_id = c.id AND o.status = 'paid' GROUP BY c.id ORDER BY n DESC, c.id", /loses rows/],
+];
+
+test("the usual slips get their advice, and it never follows a right answer", { timeout: 240_000 }, async (t) => {
+  const run = await python();
+  if (!run) return t.skip("Pyodide is not in this checkout");
+  for (const [name, queries, expected] of SLIPS) {
+    const code = write(item(name), queries);
+    const failed = (await grade(run, item(name), code, 7)).filter((r) => !r.ok && r.passed !== true && r.status !== "passed");
+    const advice = failed.map((r) => sqlAdvice(r.message, code)).filter(Boolean);
+    assert.ok(advice.length && advice.every((a) => expected.test(a)), `${name}: ${JSON.stringify(failed)} → ${JSON.stringify(advice)}`);
+  }
+  assert.equal(sqlAdvice("The check failed.", "x = NULL"), null);
+  assert.equal(sqlAdvice("Expected: (3,). Your query gives: (4,)."), null);
 });

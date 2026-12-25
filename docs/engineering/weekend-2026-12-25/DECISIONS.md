@@ -920,3 +920,7 @@ Essai : quatre exercices réussis, retour quatre jours après. La révision de l
 ## D-135 — Un passeport vide mène à un premier exercice
 
 Le passeport d'un débutant disait trois fois « no skill practised yet », sans bouton. Tant qu'aucune compétence n'est pratiquée, il montre le même départ que « Today » et les autres sujets. Le bloc disparaît à la première compétence. Aucune règle de preuve ne change.
+
+## D-136 — SQL : dire pourquoi des lignes manquent
+
+Une requête correcte en syntaxe mais fausse recevait « 5 rows expected, your query gives 0 rows ». Un conseil s'ajoute à côté : majuscules d'un texte, `= NULL`, condition ou LIMIT trop large ou trop stricte, JOIN qui perd des lignes, colonnes inversées, ordre. Il lit le message du correcteur ; les tests, la note et les preuves ne changent pas. Contrôlé avec sept erreurs classiques sur les vrais messages. Il propose des causes probables, pas une certitude.

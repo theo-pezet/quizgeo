@@ -41,12 +41,28 @@ export function silentConditions(tests, name) {
   return { found, all };
 }
 
+// What usually explains a wrong SQL answer, from the rows the check compared.
+const ROWS = /^(\d+) rows? expected, your query gives (\d+) rows?\.(?: Missing: (\(.*?\))\.)?(?: Not expected: (\(.*\))\.)?$/s;
+const values = (row) => row.slice(1, -1).split(/,\s*/).filter(Boolean).sort().join("|");
+export function sqlAdvice(message, code = "") {
+  if (/^The rows are right, but not their order\./.test(message)) return "ORDER BY decides the order. For equal rows, add a second column after a comma.";
+  const m = String(message).match(ROWS);
+  if (!m) return null;
+  const [, , given, missing, extra] = m;
+  if (missing && extra && missing !== extra && values(missing) === values(extra)) return "The values are right, but not in the right columns: compare the order after SELECT with the task.";
+  if (/(?:=|<>|!=)\s*NULL\b/i.test(code)) return "Nothing is equal to NULL, not even NULL. Write IS NULL, or IS NOT NULL.";
+  if (given === "0") return "No row passes your conditions. SQL compares texts letter by letter, capitals and spaces included. Two conditions joined by AND must both be true for the same row.";
+  if (missing && !extra) return "Your query loses rows. A condition or LIMIT may be too strict (< or <=?), or a JOIN may drop the rows that have nothing in the other table.";
+  if (extra && !missing) return "Your query keeps rows that should not be there. A condition or LIMIT may be missing, or a comparison too wide (< or <=?).";
+  return null;
+}
+
 const SHOWN = 4;
 // HTML for one failed check. `code` is what the learner ran; `told` holds the
 // advice already shown: several checks often fail for one cause.
 export function failureHtml(esc, message, tests, name, { code = "", told = new Set() } = {}) {
   if (message !== "The check failed.") {
-    const found = explainCheck(message, code);
+    const found = sqlAdvice(message, code) ?? explainCheck(message, code);
     const advice = found && !told.has(found) ? found : "";
     told.add(advice);
     return `<span class="tiny">${esc(message)}</span>${advice ? `<br><span class="checkadvice">→ ${esc(advice)}</span>` : ""}`;
