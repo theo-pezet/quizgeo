@@ -531,3 +531,11 @@
 **Règle.** Quoi que fasse l'apprenant ensuite, une compétence ou un exercice réussi ne redescend pas. C'est maintenant vérifié par un test à actions tirées au hasard pour Python (8 400 actions). Avec l'ancien code, ce test montre aussi « Retained » qui redevenait « Shown on your own ».
 **ATLAS, Modules 4 à 10.** L'historique garde 40 essais par exercice, dont ceux qui prouvent une compétence. L'essai qui réussissait l'exercice entier pouvait partir s'il ne prouvait rien de nouveau : l'exercice n'était plus « réussi ». Corrigé, reproduit par un test.
 **Finance.** Aucun essai n'est jamais supprimé : pas concerné.
+
+## D-080 — Today propose la suite, pas l'exercice déjà réussi
+
+**Constat.** Après un exercice réussi, « Continue » ramenait au même exercice (« 7/7, all passed — Resume exercise »). Le cas se présente à chaque retour.
+**Décision.** Quand le dernier travail est réussi, un bouton « Next: … » mène à la prochaine activité non réussie du même labo, dans l'ordre du programme. Il passe devant ; « Resume » reste, avec la même priorité qu'avant (exigée par des tests publiés). On n'est jamais renvoyé en arrière vers une partie sautée.
+**Cas fréquent.** Ouvrir une leçon ouvre d'office son « quick check ». Si quelque chose a été réussi depuis, la suite s'affiche aussi.
+**« Today's concept »** montrait toujours le CAC. C'est maintenant une formule par jour, prise dans les leçons déjà travaillées, à retrouver de mémoire. La révéler compte comme une aide, comme dans la Bibliothèque.
+**« Solved on your own » avec 1/2.** Une réponse en partie juste s'affiche maintenant « Partly solved on your own ». Les données et les règles du Passeport ne changent pas.

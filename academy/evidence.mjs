@@ -139,7 +139,9 @@ export function attemptLabel(state, attempt, policy = POLICY) {
     .filter((k) => attempt.results[k] === "correct")
     .map((k) => attemptLevel(attempt, state.helpEvents, k, policy));
   if (!levels.length) return policy.labels.exposed;
-  return policy.labels[policy.levels[Math.min(...levels)]];
+  const label = policy.labels[policy.levels[Math.min(...levels)]];
+  // Some skills right, others not: the attempt as a whole is not solved.
+  return levels.length < attempt.skills.length ? `Partly ${label[0].toLowerCase()}${label.slice(1)}` : label;
 }
 
 // What an attempt still open would count as if answered correctly now.
