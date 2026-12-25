@@ -247,3 +247,5 @@
 - SQL : mêmes signes expliqués avec les vrais messages de SQLite. Cellules du tableur et noms de fichiers Python : plus de majuscule automatique sur téléphone.
 - **Écart au mandat, à auditer.** Le 25 décembre vers 23 h 19 (Paris), j'ai remplacé la branche de travail distante `claude/friday-98` par un push forcé après un rebase, alors que le mandat interdit de réécrire l'histoire Git. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables. Rattachés aussitôt par une fusion et un push normal ; aucun contenu perdu, aucune branche publiée ou commune touchée. Désormais : nouvelle branche ou fusion, jamais de push forcé.
 - PR 140 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `d480df9`.
+- Tableur : cinq messages corrigés après douze fautes types essayées sur 15 exercices (liste à tort accusée, COUNTA sans explication, texte appelé nombre, % après une cellule, nombre juste écrit avec virgule). `sheet/said-right.test.mjs`.
+- JavaScript : conseils mesurés sur 1 067 fautes glissées ; oubliés et trompeurs corrigés (D-140).

@@ -89,9 +89,20 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/hash syntax/)) return 'A selector is a text, so it needs quotes: querySelector("#status").';
   if ((m = has(/^Global identifier "([^"]+)"/))) {
     if (ELSEWHERE[m[1]]) return ELSEWHERE[m[1]];
+    // product.name without its dot.
+    const known = [...namesIn(code), ...extra, ...GLOBALS].filter((n) => n !== m[1] && n.length > 2 && m[1].startsWith(n)).sort((a, b) => b.length - a.length)[0];
+    const rest = known ? m[1].slice(known.length) : "";
+    if (rest && (MEMBERS.includes(rest) || new RegExp(`\\.${rest}\\b|\\b${rest}\\s*:`).test(code))) return `A dot is missing: ${known}.${rest}`;
     const near = closest(m[1], [...namesIn(code), ...extra, ...GLOBALS]);
+    if (near && new RegExp(`^\\s*${m[1].replaceAll("$", "\\$")}\\s*=[^=]`).test(bare)) return `${didYouMean(near)} If ${m[1]} is a new name, write const or let before it.`;
+    if (!near && known && /^[a-z]{3}/.test(rest)) return `Nothing is called ${m[1]} here. If ${rest} belongs to ${known}, write ${known}.${rest} with a dot.`;
     return near ? didYouMean(near) : `Nothing is called ${m[1]} here. If it is a text, put it between quotes. If it is a value, create it first with const or let.`;
   }
+  if (has(/^Expected (?:';' or a line break|"\)")/) && (m = /[\w$)\]"]\s+(and|or|not)\s+[\w$("!]/.exec(bare))) return `This is Python. JavaScript writes ${{ and: "&& for and", or: "|| for or", not: "! for not" }[m[1]]}.`;
+  if (has(/^(?:Expected "\)"|Unexpected token ";")/) && /;\s*\)\s*$/.test(bare)) return "The ; goes after the ), at the very end of the line.";
+  if (has(/^(?:Expected "\)"|Unexpected token "\)")/) && /^[\s});]*$/.test(bare)) return "This line closes something that is not open, or not finished. Look above: one { or } is probably missing.";
+  if (has(/^Expected (?:';' or a line break|"\)")/) && (m = /[)\]]([a-z]\w{2,})/.exec(bare)) && !WORDS.includes(m[1])) return `A dot is missing before ${m[1]}.`;
+  if (has(/^Destructuring/) && /\(\s*\{\s*$/.test(bare)) return "A ) is missing before the {.";
   if (has(/^Expected ';' or a line break/)) {
     if (/^\s*(def |elif |print\s)/.test(source)) return "This line looks like Python. JavaScript writes function name() { … } and console.log(…).";
     if (/\belse\s*\(/.test(bare)) return "else has no condition. With a condition, write else if (…) { … }.";
@@ -106,6 +117,19 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
     }
     return "Two things stand side by side with nothing between them. Look for a missing + or ( or quote, or a misspelled word.";
   }
+  // The Runner stops on the line after the missing {.
+  if (has(/^Function body must be a block/)) return "The { that opens the function is missing, at the end of the line above: function show(total) {";
+  if (has(/^Lexical declarations/)) return "The { is missing at the end of the line above, after if (…), else or for (…).";
+  if (has(/^Expected "\{"/)) return "A { is missing here, or at the end of the line above.";
+  if (has(/^for\.\.\.of without a declaration/)) return "Create the name inside the parentheses: for (const item of items) { … }.";
+  if (has(/^Unexpected "else"/)) return "else follows the } of its if: if (…) { … } else { … }. Look for a { or a } missing above, or a ; too many.";
+  if (has(/^Invalid assignment target/) && /[^=!<>]=[^=>]/.test(bare)) return "To compare two values, write === (three signs). One = gives a new value to one name.";
+  if (has(/^invalid array length/i) && /\.length\s*=[^=]/.test(bare)) return "To compare a length, write === (three signs): items.length === 0. One = changes the array.";
+  if (has(/^Unexpected character ["'][€£@]["']/)) return "This sign can only stand inside a text. Look for a missing quote on this line.";
+  if ((m = has(/^Unsupported event "([^"]+)"/))) {
+    const near = closest(m[1], ["input", "change", "submit", "click", "keydown"]);
+    if (near) return didYouMean(near);
+  }
   if (has(/^Unterminated string/)) return "A text starts with a quote, but no quote ends it on this line.";
   if (has(/^Expected "\)"/)) return "A parenthesis is open. Count the ( and the ) on this line.";
   if (has(/^Expected "\("/) && /\bfunction\b/.test(bare)) return "A function needs its parentheses, even with nothing inside: function show() { … }.";
@@ -114,7 +138,7 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Expected "\]"/)) return "A [ is open. Look for a missing ] at the end, or a missing comma between two values.";
   if (has(/^Expected "}"/)) return "Inside an object, a comma separates two pairs: { price: 24, name: \"Lamp\" }.";
   if (has(/^Expected ":"/) && /\?/.test(bare)) return "A ? needs its two answers, with : between them: total > 50 ? \"free\" : \"paid\".";
-  if (has(/^return is only supported inside/)) return "return only works inside a function. Look above for a } that closes the function too early.";
+  if (has(/^return is only supported inside/)) return "return only works inside a function. Look above for a } that closes the function too early, or a { missing after function (…).";
   if (has(/^const declarations require/)) return "const needs its value at once: const total = 0; Use let if the value comes later.";
   if (has(/^Invalid numeric literal/)) return "A name cannot start with a digit, and a number cannot touch letters.";
   if (has(/^try requires/)) return "After try { … }, add catch (error) { … }.";
@@ -122,6 +146,7 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Expected an identifier/) && /^\s*function\s*\(/.test(bare)) return "Give this function a name: function show(total) { … }.";
   if ((m = has(/^Unexpected token "(.+?)"/))) {
     if (/=\s+>/.test(bare)) return "Write => with no space inside.";
+    if (/^[=!]==?$/.test(m[1]) && count(bare, "(") !== count(bare, ")")) return "Count the ( and the ) on this line: one is missing.";
     if (/[-+*/%=<>&|,(]\s*[;)\]}]/.test(bare)) return `A value is missing just before ${m[1]}.`;
     if (m[1] === "}") return "There is one } too many, or the instruction before it is not finished.";
     if (m[1] === ")") return "There is one ) too many, or a value is missing before it.";

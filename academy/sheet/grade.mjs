@@ -59,14 +59,17 @@ export function gradeSheet(sheet, fields, answers) {
         ...base,
         status: "incorrect",
         method: "value",
-        message: close(Number(raw.replace(",", ".")), f.expected, f.decimals)
+        message: close(Number(raw.replace(",", ".")), f.expected, f.decimals) || (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(raw.trim()) && close(Number(raw.replaceAll(",", "")), f.expected, f.decimals))
           ? "The number is right, but it is typed in: type a formula (=…) so the cell follows the figures."
           : /[A-Z]\$?\d|[A-Z]\(/i.test(raw)
           ? `The sign = is missing at the start: without it, the cell only holds a text. Write =${raw.trim()}`
+          : !/\d/.test(raw)
+          ? "This is a text, not a formula. Start with = and use cell references."
           : "This is a typed number, not a formula. Start with = and use cell references.",
       };
     const refs = references(parse(raw, tables), bounds);
-    if (!refs.some((r) => readable.has(r) || r in formulas))
+    const outside = shown[f.key]?.code === "#REF!"; // a list that leaves the sheet, not a typed value
+    if (!outside && !refs.some((r) => readable.has(r) || r in formulas))
       return { ...base, status: "incorrect", method: "constant", message: `This formula only contains ${tables ? "typed values" : "numbers"}. Use cell references (like B2) so it follows the figures.` };
     const v = shown[f.key];
     // Built on another answer that is not right yet? Say so.
