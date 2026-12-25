@@ -1,0 +1,34 @@
+name: Academy random walk (throwaway)
+
+# Exploration only, on this branch: never merged, no secrets, no deployment.
+on:
+  push:
+    branches: ['claude/walk-engines']
+
+permissions:
+  contents: read
+
+jobs:
+  walk:
+    name: walk (${{ matrix.browser }}, ${{ matrix.seed }})
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.63.0-noble@sha256:72bd171a9ffc2b4b59532aaa6210e21014d07093120dc25528870c0b840da1f0
+      options: --ipc=host
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+        seed: [101, 102, 103]
+    steps:
+      - uses: actions/checkout@v4
+      - run: academy/python-runner/fetch-pyodide.sh
+      - run: python3 -m pip install --break-system-packages -r academy/tests/requirements.txt
+      - name: Phone, then computer ten days later
+        working-directory: academy/tests/browser
+        env:
+          HOME: /root
+        run: |
+          python3 random_walk.py --browser ${{ matrix.browser }} --seconds 360 --seeds ${{ matrix.seed }}; a=$?
+          python3 random_walk.py --browser ${{ matrix.browser }} --seconds 240 --seeds 9${{ matrix.seed }} --wide --days 10 && exit $a
