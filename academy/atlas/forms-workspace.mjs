@@ -6,7 +6,7 @@
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import {
-  FORMS_COURSES, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, newFormsSeed, observeFormsResult, withHarness,
+  FORMS_COURSES, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, newFormsSeed, observeFormsResult, withHarness,
 } from "./forms-curriculum.mjs";
 import { formsEvidence, formsVerdict, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
@@ -183,7 +183,9 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     }
   }
   // One sentence on what to do, when the cause is clear and in the learner's code.
-  const helpFor = (code, problem) => (problem?.line && problem.line <= code.split("\n").length ? jsHelp(code, problem, namesIn(item().harness?.(item().given) ?? "").filter((name) => !name.startsWith("shop"))) : "");
+  // An error below the learner's last line happened in the shop's code, which
+  // used what a function gave back: most often, nothing.
+  const helpFor = (code, problem) => (problem?.line > code.split("\n").length ? (/\bof undefined\b/.test(problem.message) ? "The shop's code used what one of your functions gave back, and there was nothing. Is a return missing, or written inside the loop?" : "") : problem?.line ? jsHelp(code, problem, namesIn(item().harness?.(item().given) ?? "").filter((name) => !name.startsWith("shop"))) : "");
   function failed(result) {
     view.run = null;
     view.error = result.status === "out_of_scope" ? scopeMessage(result.validation) : result.status === "stopped" ? null : { ...result.error, line: ownLine(result.error.line), message: RUN_FAILURES[result.status] ?? result.error.message };
@@ -279,8 +281,9 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   };
   const evidenceNow = (course) => formsEvidence(getStore()?.confirmedView().forms, course);
 
-  function homeEntryHtml() {
-    return requested ? FORMS_COURSES.map(courseHtml).join("") : "";
+  // Module 2B has its place after Module 2: the page asks for it apart.
+  function homeEntryHtml(modules = null) {
+    return requested ? FORMS_COURSES.filter((c) => (modules ? modules.includes(c.module) : c !== STEPS_COURSE)).map(courseHtml).join("") : "";
   }
   function courseHtml(course) {
     const evidence = evidenceNow(course);
@@ -307,7 +310,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const rows = grade.checks.map((check) => {
       const bad = grade.results.find((r) => r.check === check.id && !r.passed);
       let why = "";
-      if (bad?.failure) why = `<p>${RUN_FAILURES[bad.failure.status] ? esc(RUN_FAILURES[bad.failure.status]) : errorHtml(esc, { ...bad.failure, help: helpFor(view.resultCode, bad.failure) })}${lineButton(bad.failure.line)}</p>`;
+      if (bad?.failure) why = `<p>${RUN_FAILURES[bad.failure.status] ? esc(RUN_FAILURES[bad.failure.status]) : errorHtml(esc, { ...bad.failure, help: helpFor(view.resultCode, bad.failure) })}${lineButton(bad.failure.line <= view.resultCode.split("\n").length ? bad.failure.line : null)}</p>`;
       else if (bad) why = `<p>${esc(bad.where)}:</p><dl><dt>Expected</dt><dd>${esc(bad.expected)}</dd><dt>Your page</dt><dd>${esc(bad.actual)}</dd></dl>`;
       // One cause can fail several checks: explain it once.
       const same = why && told.get(why);
@@ -361,13 +364,13 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     queueMicrotask(mount);
     const exercise = item();
     const course = courseOf(exercise);
-    const ownLines = course.module >= 5;
+    const ownLines = course.module !== 4;
     return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${course.items.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
-<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>What the page must do</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
+<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>What ${course === STEPS_COURSE ? "your functions" : "the page"} must do</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
 <details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another page</h3>${snippet(exercise.example)}</details>
-<details><summary>HTML of the page</summary><p class="tiny muted">${ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>
+<details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>
 ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny muted">It runs after your code. You cannot change it. Its names start with “shop”.</p>${snippet(exercise.harness(exercise.given))}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">
 <div class="panel"><label for="formsCode"><strong>Your JavaScript</strong></label><textarea id="formsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars - (exercise.harness ? 2000 : 0)}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div><p class="tiny muted">Regular expressions, classes and new do not work here. Ctrl+Enter runs the page.</p>${shorterHtml()}</div>

@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`39ccdea`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`fcca525`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -64,6 +64,7 @@
 | 119 | `2471ed9` | ATLAS Module 11 : déboguer à partir d'une plainte |
 | 120 | `4642367` | Module SQL, premiers pas avec pandas et avec les données du web |
 | 121 | `39ccdea` | Un premier modèle à la main, avant le module IA |
+| 122 | `fcca525` | Premiers graphiques, aide aux erreurs, page Python plus courte, CI scientifique sur les PR |
 
 ## C. Développements
 
@@ -78,6 +79,7 @@
 | Cas de la livraison | Finance, Python et ATLAS Module 9 sur la même question | Conseil final non noté automatiquement |
 | ATLAS Module 10 | Clavier, focus, annonces : 7 exercices, nouveau contrat de page | Aucun lecteur d’écran réel essayé |
 | ATLAS Module 11 | Débogage à partir d'une plainte : 6 exercices | Aucun apprenant réel |
+| ATLAS Module 2B | Listes et objets pas à pas : 7 exercices | Aucun apprenant réel |
 | Module SQL | 14 activités, de `SELECT` aux fonctions de fenêtre | SQLite seulement ; aucun apprenant réel |
 | Premiers pas avec pandas | 10 activités avant le nettoyage de 60 lignes | Aucun apprenant réel |
 | Premiers pas avec le web | 8 activités : JSON, adresses, statuts, pages, HTML | Aucun réseau réel ; aucun apprenant réel |
@@ -93,7 +95,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 98 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 99 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.

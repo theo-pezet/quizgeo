@@ -220,13 +220,14 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
 
   // ---- Rendering --------------------------------------------------------
 
-  function homeHtml() {
+  // `after` gives what comes after the section of a module, by module number.
+  function homeHtml(after = {}) {
     if (!requested) return "";
     return MODULES.map((module) => {
       const { attempts = [], drafts = {} } = saved(module);
       const status = module.items.map((item) => lessonStatus(item, attempts, Boolean(drafts[item.id])));
       const rows = module.items.map((item, i) => `<button class="listrow atlas-row" type="button" data-action="atlas-lesson-open-${esc(item.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(titleOf(item))}</strong><small>${esc(item.summary)}</small></span><span class="status">${item.kind === "project" ? "Project" : `Activity ${item.number}`} · ${esc(status[i])}</span></button>`).join("");
-      return `<div class="section" id="atlasLessons-${module.id}"><div class="sectionhead"><h2>Module ${module.number}: ${esc(module.title)}</h2><span class="tag">${status.filter((s) => s.startsWith("Passed")).length} of ${module.items.length} passed</span></div><p class="muted">${esc(module.summary)}</p><div class="rows">${rows}</div></div>`;
+      return `<div class="section" id="atlasLessons-${module.id}"><div class="sectionhead"><h2>Module ${module.number}: ${esc(module.title)}</h2><span class="tag">${status.filter((s) => s.startsWith("Passed")).length} of ${module.items.length} passed</span></div><p class="muted">${esc(module.summary)}</p><div class="rows">${rows}</div></div>${after[module.number] ?? ""}`;
     }).join("");
   }
   const titleOf = (item) => item.title.replace(/^Mini-project [—-] /, "");

@@ -462,7 +462,7 @@ def test_new_data():
       ".agg(orders=(\"order\", \"count\"), revenue=(\"amount\", \"sum\"), …): new name = (column, computation).",
       "groupby(\"channel\", as_index=False) keeps channel as a column. Finish with sort_values on two columns.",
     ],
-    docs: [["groupby(column).agg(name=(column, \"sum\"), …)", "One row per group, one new column per computation: \"sum\", \"mean\", \"count\", \"max\"…"], ["as_index=False", "Keeps the group as an ordinary column. Without it, the group becomes the index, on the left of the table."]],
+    docs: [["groupby(column).agg(name=(column, \"sum\"), …)", "One row per group, one new column per computation: \"sum\", \"mean\", \"count\", \"max\"…"], ["as_index=False", "Keeps the group as an ordinary column. Without it, the group becomes the index, on the left of the table."], ["df[\"average\"].round(2)", "Rounds a whole column."]],
     takeaway: "Choose the rows, compute the columns, group, then sort: one line for each step.",
     skill: "python.pandas-aggregating.write",
   }),
