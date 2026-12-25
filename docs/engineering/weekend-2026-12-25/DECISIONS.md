@@ -645,3 +645,9 @@
 **Constat.** Dans Towards AI Engineering, chaque activité demande 116 à 225 mots de consigne et souvent plus de 25 lignes : l'idée, NumPy et la validation arrivent ensemble.
 **Décision.** Neuf activités avant, en Python simple, une idée chacune. Le module existant ne change pas.
 **Test modifié.** `test_atlas_long_pages.py` (jamais publié) lit le nombre de modules dans le programme au lieu d'un nombre écrit à la main, qui a déjà cassé une fois.
+
+## D-095 — Des conseils d'erreur vérifiés sur les nouveaux modules
+
+**Méthode.** 48 erreurs de débutant provoquées dans le vrai Python de l'atelier, puis lecture du conseil affiché. Une vingtaine étaient vagues ou envoyaient sur une fausse piste.
+**Exemples.** Colonne `amount` absente : l'aide proposait `count`. Donnée `null` dans une réponse JSON : l'aide disait seulement d'ajouter `return`. `raise "texte"` : l'aide disait que l'arrêt était voulu.
+**Décision.** 20 conseils ajoutés ou corrigés, chacun lié au message réel dans `errors.test.mjs`.

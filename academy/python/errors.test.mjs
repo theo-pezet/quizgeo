@@ -225,6 +225,27 @@ const REAL = [
   ["import sqlite3; c = sqlite3.connect(\":memory:\"); c.execute(\"SELECT (1\")", "sqlite3.OperationalError: incomplete input", "The SQL text ends too early: a bracket or a"],
   ["import json; json.loads('{\"a\": 1 \"b\": 2}')", "json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 9 (char 8)", "This text is not valid JSON at the line and"],
   ["total[3]", "TypeError: 'function' object is not subscriptable", "A function is called with ( ), not with ["],
+  // Met on purpose in the first steps with pandas, web data and models
+  ["import pandas as pd; df = pd.DataFrame({\"price\": [2]}); df.amount", "AttributeError: 'DataFrame' object has no attribute 'amount'. Did you mean: 'count'?", "A table has no column and no method named amount."],
+  ["df[\"order\", \"price\"]", "KeyError: ('order', 'price')", "Several columns go in a list", true],
+  ["orders.sort_values()", "TypeError: DataFrame.sort_values() missing 1 required positional argument: 'by'", "A function was called with fewer arguments than it has parameters. Missing: 'by'."],
+  ["orders.sort_values(\"price\", ascending=[True, False])", "ValueError: Length of ascending (2) != length of by (1)", "The two lists must go together: by has 1 column and"],
+  ["orders.groupby(\"channel\").mean()", "TypeError: dtype 'str' does not support operation 'mean'", "This calculation meets a column of texts."],
+  ["orders.merge(orders, on=\"product\", validate=\"one_to_one\")", "pandas.errors.MergeError: Merge keys are not unique in either left or right dataset; not a one-to-one merge.", "validate found a key that comes several times"],
+  ["pd.Series([1, None]).astype(int)", "pandas.errors.IntCastingNaNError: Cannot convert non-finite values (NA or inf) to integer.", "An empty cell has no whole number."],
+  ["order[\"customer\"][\"email\"]", "TypeError: 'NoneType' object is not subscriptable", "The value before [ ] is None. Either the data holds nothing"],
+  ["order[\"customer\"].get(\"email\")", "AttributeError: 'NoneType' object has no attribute 'get'", "The value before the dot is None. Either the data holds nothing"],
+  ["raise \"HTTP 500\"", "TypeError: exceptions must derive from BaseException", "raise needs an error, not a text"],
+  ["zip([1], [2])[0]", "TypeError: 'zip' object is not subscriptable", "This can be read with a for loop"],
+  ["[1, 2] >= 3", "TypeError: '>=' not supported between instances of 'list' and 'int'", "A list is compared with one number."],
+  ["math.exp([1, 2])", "TypeError: must be real number, not list", "This function takes one number, and it got a list."],
+  ["w, b = 0.5", "TypeError: cannot unpack non-iterable float object", "There are several names on the left and one number"],
+  ["round(None, 2)", "TypeError: type NoneType doesn't define __round__ method", "round() got None"],
+  ["exp(-1)", "NameError: name 'exp' is not defined", "exp is in the math module."],
+  ["urlencode({})", "NameError: name 'urlencode' is not defined", "Add this line at the top of the file: from urllib.parse import urlencode"],
+  ["T().feed(\"x\")", "TypeError: T.handle_data() takes 1 positional argument but 2 were given", "Python gives a method the object itself first."],
+  ["T().feed(\"x\")", "AttributeError: 'T' object has no attribute 'rawdata'", "Your class has its own __init__"],
+  ["self.titles.append(data)", "AttributeError: 'T' object has no attribute 'titles'", "This object has no titles yet."],
 ];
 
 test("each real message of the workspace gets advice about its own cause", () => {
