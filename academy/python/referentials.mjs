@@ -188,6 +188,14 @@ export const REFERENTIALS = Object.freeze({
   "py9.model-probability@1": freezeTests({"test_zero":"python.logistic-regression-from-scratch.write","test_example":"python.logistic-regression-from-scratch.write","test_up_and_down":"python.logistic-regression-from-scratch.write","test_new_data":"python.logistic-regression-from-scratch.write"}),
   "py9.model-one-step@1": freezeTests({"test_by_hand":"python.logistic-regression-from-scratch.write","test_both_from_the_same_start":"python.logistic-regression-from-scratch.write","test_many_steps":"python.loops.write","test_new_data":"python.logistic-regression-from-scratch.write"}),
   "py9.model-trust@1": freezeTests({"q_found":"python.honest-model-evaluation.interpret","q_baseline":"python.honest-model-evaluation.interpret","q_cost":"python.honest-model-evaluation.interpret","q_weight":"python.logistic-regression-from-scratch.interpret","q_seen":"python.honest-model-evaluation.interpret"}),
+  "py9.chart-bars@1": freezeTests({"test_bars":"python.charts-with-matplotlib.write","test_words":"python.charts-with-matplotlib.write","test_new_data":"python.charts-with-matplotlib.write"}),
+  "py9.chart-ranking@1": freezeTests({"test_ranking":"python.charts-with-matplotlib.write","test_numbers":"python.charts-with-matplotlib.write","test_new_data":"python.lists.write"}),
+  "py9.chart-time@1": freezeTests({"test_days":"python.dates-and-times.write","test_marks_and_words":"python.charts-with-matplotlib.write","test_new_data":"python.charts-with-matplotlib.write"}),
+  "py9.chart-two-years@1": freezeTests({"test_lines":"python.charts-with-matplotlib.write","test_words":"python.charts-with-matplotlib.write","test_new_data":"python.charts-with-matplotlib.write"}),
+  "py9.chart-relation@1": freezeTests({"test_points":"python.charts-with-matplotlib.write","test_words":"python.charts-with-matplotlib.write","test_new_data":"python.charts-with-matplotlib.write"}),
+  "py9.chart-repair@1": freezeTests({"test_from_zero":"python.charts-with-matplotlib.interpret","test_title":"python.charts-with-matplotlib.write","test_new_data":"python.charts-with-matplotlib.write"}),
+  "py9.chart-message@1": freezeTests({"test_tables":"python.charts-with-matplotlib.write","test_another_bar":"python.string-formatting.write","test_new_data":"python.charts-with-matplotlib.write"}),
+  "py9.chart-choice@1": freezeTests({"q_time":"python.charts-with-matplotlib.interpret","q_rank":"python.charts-with-matplotlib.interpret","q_relation":"python.charts-with-matplotlib.interpret","q_axis":"python.charts-with-matplotlib.interpret","q_none":"python.charts-with-matplotlib.interpret"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

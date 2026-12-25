@@ -284,3 +284,11 @@ Rien ne part sur le réseau : les réponses sont des textes ou une fonction donn
 **`python/content/model-steps.mjs`**, module `first-model`, neuf activités `py9.model-*` entre Web & Data Engineering et Towards AI Engineering : `guess` (la prédiction la plus simple et son erreur), `rule`, `boxes` (les quatre cases, le piège de l'exactitude), `learn` (choisir le seuil avec les données), `unseen` (juger sur des clients jamais vus), `same-people` (à réparer : les mêmes clients des deux côtés), `probability`, `one-step` (un pas d'entraînement), `trust` (questions).
 
 Python simple, listes courtes, aucune bibliothèque à télécharger. Le module suivant reprend les mêmes idées avec NumPy et la validation des entrées. Aucune compétence nouvelle.
+
+## 14. Premiers graphiques (25 décembre 2026)
+
+**`python/content/chart-steps.mjs`**, module `first-charts`, huit activités `py9.chart-*` entre First look et pandas : `bars`, `ranking`, `time` (un trou dans les dates), `two-years`, `relation`, `repair` (un axe coupé), `message`, `choice` (questions). Avant, la compétence `charts-with-matplotlib.write` ne reposait que sur deux activités.
+
+- Listes simples et matplotlib, sans pandas. Chaque fonction rend `ax`.
+- Les contrôles lisent ce que dit le graphique (barres, dates, points, légende, unité), jamais son style. Huit autres écritures justes passent (`chart-steps.test.mjs`).
+- matplotlib n'est pas dans la CI générale : ces tests et `test_python_charts.py` sont joués par « Python scientific stack ».

@@ -651,3 +651,10 @@
 **Méthode.** 48 erreurs de débutant provoquées dans le vrai Python de l'atelier, puis lecture du conseil affiché. Une vingtaine étaient vagues ou envoyaient sur une fausse piste.
 **Exemples.** Colonne `amount` absente : l'aide proposait `count`. Donnée `null` dans une réponse JSON : l'aide disait seulement d'ajouter `return`. `raise "texte"` : l'aide disait que l'arrêt était voulu.
 **Décision.** 20 conseils ajoutés ou corrigés, chacun lié au message réel dans `errors.test.mjs`.
+
+## D-096 — Un module de premiers graphiques
+
+**Constat.** 144 activités Python, deux seulement où l'on dessine, alors qu'un métier de croissance ou de données en demande chaque semaine.
+**Décision.** Huit activités, avec les pièges qui trompent un lecteur : axe coupé, dates traitées comme des textes, points reliés sans raison, deux échelles.
+**Page.** Un programme qui dessine sans rien écrire montre son graphique d'abord, sans console vide au-dessus ; le panneau est plus haut sur ordinateur quand il contient un graphique.
+**CI.** « Python scientific stack » joue deux fichiers de plus. Rien n'est retiré.

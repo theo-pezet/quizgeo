@@ -171,3 +171,4 @@
 - Un premier modèle à la main : neuf activités avant le module IA (D-094).
 - PR 121 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `39ccdea`.
 - Aide aux erreurs relue sur 48 erreurs réelles des nouveaux modules : 20 conseils ajoutés ou corrigés (D-095).
+- Premiers graphiques : huit activités, graphique visible sans défiler (D-096).
