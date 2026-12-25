@@ -99,18 +99,16 @@ jobs:
           node-version: 22
       - name: Fetch the Python runtime (Pyodide, npm)
         run: academy/python-runner/fetch-pyodide.sh
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      # The image's own Python (3.12): the runner's builds are for another Ubuntu.
       - name: Install the test tools
-        run: python -m pip install -r academy/tests/requirements.txt
+        run: python3 -m pip install --break-system-packages -r academy/tests/requirements.txt
       # The tests skip a browser that does not start. Here that is a failure.
       - name: Every browser of this part starts
         env:
           PY_BROWSERS: ${{ matrix.browsers }}
           HOME: /root
         run: |
-          python - <<'PY'
+          python3 - <<'PY'
           import os
           from playwright.sync_api import sync_playwright
           with sync_playwright() as p:
@@ -124,7 +122,7 @@ jobs:
         env:
           PY_BROWSERS: ${{ matrix.browsers }}
           HOME: /root # Firefox refuses a home folder that belongs to someone else
-        run: python -m pytest ${{ matrix.tests }} -v -p no:cacheprovider
+        run: python3 -m pytest ${{ matrix.tests }} -v -p no:cacheprovider
 
   # One verdict under the original check name: green only if every part ran and
   # passed. A cancelled or skipped part is not a pass.
