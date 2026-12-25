@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`d19c10e`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`f66b115`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -53,6 +53,7 @@
 | 108 | `7ac4505` | ATLAS : long historique, horloge corrigée, vitesse |
 | 109 | `a195b9a` | Bibliothèque : retour à l'exercice ouvert |
 | 110 | `d19c10e` | Changement d'appareil : deux longs historiques, écran d'import clair |
+| 111 | `f66b115` | Passeport lisible après des mois, deux appareils pleins réunis |
 
 ## C. Développements
 
@@ -76,7 +77,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 77 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 79 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.

@@ -174,7 +174,10 @@ function trimAttempts(data, activityId, keep = FORMS_STORAGE_LIMITS.attemptsPerW
   if (excess <= 0) return 0;
   const seen = new Set();
   const rank = new Map(mine.sort(byDate).map((a) => {
-    const fresh = Object.entries(formsVerdict(data, a).credits).map(([s, level]) => `${s}:${level}`).filter((k) => !seen.has(k));
+    const verdict = formsVerdict(data, a);
+    const facts = Object.entries(verdict.credits).map(([s, level]) => `${s}:${level}`);
+    if (verdict.passed) facts.push(`passed:${verdict.outcome}`); // the exercise as a whole
+    const fresh = facts.filter((k) => !seen.has(k));
     fresh.forEach((k) => seen.add(k));
     return [a, fresh.length ? 1 : 0];
   }));
