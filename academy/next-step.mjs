@@ -38,3 +38,29 @@ export function dailyPick(items, date) {
   const day = Math.floor((date.getTime() - date.getTimezoneOffset() * 60000) / 86400000);
   return items.length ? items[day % items.length] : null;
 }
+
+// How many times in a row the last tries failed (oldest first).
+export function missesInARow(attempts, ok) {
+  let n = 0;
+  while (n < attempts.length && !ok(attempts[attempts.length - 1 - n])) n++;
+  return n;
+}
+
+// Finance: from the second miss in a row, where to look. The first lesson this
+// one builds on that was never solved, if there is one.
+export const FINANCE_MISSES = 2;
+export function missingBasis(lesson, attempts, lessonById) {
+  const done = new Set(attempts.filter(solved).map((a) => a.lessonId));
+  return (lesson.prerequisites ?? []).map((id) => lessonById[id]).find((l) => l && !done.has(l.id)) ?? null;
+}
+
+// Code exercises: from the third failed check in a row.
+export const CODE_MISSES = 3;
+export function codeStuckText(misses, hintsLeft) {
+  if (misses < CODE_MISSES) return "";
+  return `${misses} checks in a row without a pass. ${
+    hintsLeft
+      ? "Take the next hint, in Help: one missing piece is often enough. A pass will then show as with help, and it is still progress."
+      : "All hints are open. Read a solution, close it, then write the code again yourself: that is a good way to learn too."
+  }`;
+}

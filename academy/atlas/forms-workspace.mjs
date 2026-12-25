@@ -3,11 +3,12 @@
 // The learner's code only ever runs in the isolated Runner. This page sends the
 // exercise page, the code and user gestures, shows what comes back, and grades
 // it here against the reference model (forms-curriculum.mjs).
+import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import {
   FORMS_COURSES, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, newFormsSeed, observeFormsResult, withHarness,
 } from "./forms-curriculum.mjs";
-import { formsEvidence, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
+import { formsEvidence, formsVerdict, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
 import { errorHtml, jsHelp, namesIn } from "./js-help.mjs";
@@ -315,8 +316,11 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       return `<li data-check="${esc(check.id)}" data-passed="${check.passed}"><strong><span aria-hidden="true">${check.passed ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${check.passed ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
     const next = courseOf(item()).items[item().number];
+    const forms = getStore()?.confirmedView().forms;
+    const mine = (forms?.attempts ?? []).filter((a) => a.activityId === item().id).slice(-20);
+    const stuck = grade.passed ? "" : codeStuckText(missesInARow(mine, (a) => formsVerdict(forms, a).passed), item().hints.length - help(item().id).filter((e) => e.kind === "hint").length);
     const state = { saving: "Saving this result…", saved: "Result saved on this device.", failed: "This result could not be saved and does not count in your passport." }[saved];
-    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p><ul class="forms-checks">${rows}</ul>${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : ""}`;
+    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p><ul class="forms-checks">${rows}</ul>${stuck ? `<p class="notice" id="formsStuck">${esc(stuck)}</p>` : ""}${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : ""}`;
   }
 
   function helpHtml() {

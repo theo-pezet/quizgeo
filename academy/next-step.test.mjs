@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dailyPick, nextAfter, nextFinanceStep, solved } from "./next-step.mjs";
+import { codeStuckText, dailyPick, missesInARow, missingBasis, nextAfter, nextFinanceStep, solved } from "./next-step.mjs";
 import { attemptLabel } from "./evidence.mjs";
 import { CHAPTERS, lessonById } from "./content/index.mjs";
 
@@ -43,4 +43,15 @@ test("the formula of the day changes every day and goes round all of them", () =
   assert.equal(on(25, 0), on(25, 23));
   assert.deepEqual([on(25, 9), on(26, 9), on(27, 9)].sort(), items);
   assert.equal(dailyPick([], new Date()), null);
+});
+
+test("repeated misses: counted in a row, and the first unsolved basis is named", () => {
+  const ok = (x) => x;
+  assert.deepEqual([[], [true], [false, true], [true, false, false], [false, false, false]].map((l) => missesInARow(l, ok)), [0, 0, 0, 2, 3]);
+  const markup = lessonById["fin.markup"];
+  assert.equal(missingBasis(markup, [], lessonById).id, markup.prerequisites[0]);
+  assert.equal(missingBasis(markup, [did(markup.prerequisites[0], "x", "correct")], lessonById), null);
+  assert.equal(codeStuckText(2, 3), "");
+  assert.match(codeStuckText(3, 1), /next hint/);
+  assert.match(codeStuckText(5, 0), /All hints are open/);
 });

@@ -8,6 +8,7 @@
 // solution are recorded and shown; documentation and Stop cost nothing.
 
 import { focusModule } from "../module-path.mjs";
+import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { MODULES, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./content/index.mjs";
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
@@ -817,9 +818,11 @@ export function createPythonUI(ctx) {
     const summary = persisted
       ? `${a.passed} / ${a.total} passed. ${a.ok ? esc(currentOutcome.label) + "." : "Fix one test at a time, starting with the first."}`
       : `${a.passed} / ${a.total} test details shown. Not saved — not confirmed as evidence: ${esc(why)}`;
+    const stuck = persisted && !a.ok ? codeStuckText(missesInARow(s.attemptsOf(ex.id), (x) => x.ok), 3 - (view[ex.id]?.hints ?? 0)) : "";
     el.innerHTML =
       r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br>${failureHtml(esc, t.message, ex.tests, t.name)}`}</li>`).join("") +
       (r.tests.some((t) => !t.ok && returnedNothing(t.message)) ? '<li class="tiny" id="pyNothing"><strong>None</strong> means that your function gave nothing back. Check that it ends with <code>return</code> and the value, and does not only print it.</li>' : "") +
+      (stuck ? `<li id="pyStuck">${esc(stuck)}</li>` : "") +
       `<li class="muted tiny">${persisted ? summary : summary}</li>`;
     if (!persisted) {
       showResult("partial", `Checks ran, but the attempt was not saved`, `${why} These results are not confirmed evidence and will not survive a reload. Your draft is kept.`);
