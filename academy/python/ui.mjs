@@ -162,7 +162,7 @@ export function createPythonUI(ctx) {
     const starts = PARTS.map((part) => MODULES.findIndex((m) => m.id === part.from));
     const parts = PARTS.map((part, n) => `<h4>${esc(part.title)}</h4><ol class="atlas-path">${links.slice(starts[n], starts[n + 1]).join("")}</ol>`).join("");
     const step = next
-      ? `<p><strong>${esc(next.e.title)}</strong><br><span class="tiny muted">Module ${next.module} · ${next.at ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.at ? "Continue" : "Start", "py-next", true)}</div>${next.at || !isFirstLine(next.e.id) ? "" : `<p class="tiny muted">Already write a little code? Start at <button type="button" class="link" data-action="py-open-${esc(AFTER_FIRST_LINES)}">${esc(exerciseById[AFTER_FIRST_LINES].title)}</button>.</p>`}`
+      ? `<p><strong>${esc(next.e.title)}</strong><br><span class="tiny muted">Module ${next.module} · ${next.at ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.at ? "Continue" : "Start", "py-next", true)}</div>${next.at || !isFirstLine(next.e.id) ? "" : `<p class="tiny muted">Already write a little code? Start at <button type="button" class="link" data-action="py-skipfirst">${esc(exerciseById[AFTER_FIRST_LINES].title)}</button>.</p>`}`
       : `<p>You have passed every exercise. Reviews, at the end of this page, keep your skills alive.</p>`;
     return `<div class="section panel module-path" id="pyPath"><h2>Your next step</h2>${step}<h3>All modules</h3>${parts}</div>`;
   }
@@ -1788,6 +1788,8 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         // Save what was just typed first: the page tells where the learner is.
         if (backing) flushAutosavePending();
         return ctx.go("python");
+      case "skipfirst":
+        return ctx.go("python:" + AFTER_FIRST_LINES, "#pyTitle");
       case "next": {
         const step = pathStep(st());
         return step ? ctx.go("python:" + step.e.id, "#pyTitle") : undefined;
