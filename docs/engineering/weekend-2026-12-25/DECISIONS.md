@@ -265,3 +265,10 @@
 **Constat.** J'ai lancé le code de départ des 86 exercices. Quand la fonction ne renvoie rien, l'élève lisait « None », « got None » ou « 'NoneType' object is not subscriptable ». D'autres contrôles disaient seulement « The check failed. »
 **Décision.** « None » est expliqué une fois, sous les contrôles. Un contrôle sans message montre ce qui devait être vrai, tiré des tests que l'élève peut déjà ouvrir.
 **Choix technique.** Tout se passe dans la page. Changer le Runner aurait obligé chaque navigateur à retélécharger Python. Exercices et preuves inchangés.
+
+## D-046 — Répondre par un nombre négatif sur téléphone
+
+**Constat.** 28 exercices de finance peuvent attendre une réponse négative, certains toujours (« Use a minus sign for a loss »). Les champs demandent le clavier numérique du téléphone. Celui de l'iPhone n'a pas de touche moins, ce qui rend ces réponses impossibles à taper. De plus, « −€120 », l'écriture affichée par l'application, était refusée.
+**Décision.** Sur écran tactile, chaque champ numérique a une touche « ± ». Elle est présente partout, pour ne pas trahir le signe attendu. Le signe est accepté avant ou après « € », en tiret court ou en vrai signe moins. Les séparateurs de milliers restent refusés.
+**Notation.** Inchangée : ces écritures étaient refusées avant d'être notées.
+**Limite.** Vérifié dans Chromium en mode tactile simulé, pas sur un iPhone réel. À essayer lundi.

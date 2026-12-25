@@ -50,6 +50,7 @@ import {
   abandonImportJournal,
 } from "./global-backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
+import { installSignKeys } from "./answer-sign.mjs";
 import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
 import { journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
@@ -2611,6 +2612,7 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("change", (e) => registry.dispatchChange(e.target));
 document.addEventListener("focusin", (e) => registry.dispatchFocusin(e.target));
 installCodeKeys(esc);
+installSignKeys();
 document.addEventListener("input", (e) => {
   registry.dispatchInput(e.target);
   const t = e.target;

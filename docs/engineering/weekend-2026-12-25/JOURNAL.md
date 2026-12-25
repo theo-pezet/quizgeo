@@ -83,3 +83,5 @@
 
 - Relecture de tous les exercices Python avec leur code de départ et leur solution. Défaut réel trouvé : `py6.export` refusait une bonne réponse environ 9 fois sur 100 (D-044, version 2). Contrôle permanent ajouté.
 - Messages des contrôles Python qui échouent rendus utiles (D-045).
+- PR 88 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `a6cf3b9`.
+- Finance : réponses négatives possibles sur téléphone, touche « ± » (D-046). Les calculs eux-mêmes étaient déjà comparés à des formules indépendantes sur 300 tirages.
