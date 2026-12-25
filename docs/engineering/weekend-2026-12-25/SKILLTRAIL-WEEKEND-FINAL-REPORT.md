@@ -48,8 +48,10 @@
 | 103 | `a0e42ce` | ATLAS : chaque ligne HTML ou CSS ignorée dit quoi écrire à la place |
 | 104 | `be481dc` | Le cas de la livraison : une question, trois laboratoires (Finance, Python, ATLAS Module 9) |
 | 105 | `a9f4a79` | Retour arrière plus sûr, 256 explications de Finance réécrites |
+| 106 | `8e36b3e` | ATLAS Module 10 : clavier, focus et annonces |
 | 106 | `8e36b3e` | ATLAS Module 10 : une boutique utilisable sans souris |
 | 105 | `a9f4a79` | Retour arrière plus sûr et explications de Finance plus claires |
+| 106 | `8e36b3e` | ATLAS Module 10 : clavier, focus et annonces |
 | 106 | `8e36b3e` | ATLAS Module 10 : une boutique utilisable sans souris |
 
 ## C. Développements
@@ -74,7 +76,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 67 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 68 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.

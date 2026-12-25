@@ -1,4 +1,4 @@
-// ATLAS workspace of Modules 4 to 8: forms, lists built from data, quality, servers, then measurement.
+// ATLAS workspace of Modules 4 to 10.
 //
 // The learner's code only ever runs in the isolated Runner. This page sends the
 // exercise page, the code and user gestures, shows what comes back, and grades
@@ -15,6 +15,16 @@ import { errorHtml, jsHelp, namesIn } from "./js-help.mjs";
 const PAGE = "atlas:forms:";
 const DRAFT_KEY = "skilltrail.atlas.forms.drafts";
 const SKILL_LABELS = { independent: "On your own", "with-help": "With guidance", "not-yet": "Not yet complete", none: "Not practised" };
+// The button that opened a hint or the solution is gone: continue on the new text,
+// unless the learner is already somewhere else.
+export function focusHelp(box, kind) {
+  const { activeElement } = document;
+  if (!box || (activeElement && activeElement !== document.body && !box.contains(activeElement))) return;
+  const next = box.querySelector(kind === "hint" ? ".forms-hints li:last-child" : kind === "solution" ? "[id$=Solution] h3" : ".notice");
+  if (!next) return;
+  next.tabIndex = -1;
+  next.focus();
+}
 export const RUN_FAILURES = {
   timeout: "Your code did not finish within 1 second. Look for a loop that never ends.",
   memory: "Your code used too much memory. Look for a list or a text that keeps growing.",
@@ -377,11 +387,17 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     setHtml("formsResults", resultsHtml());
     $("formsResultsPanel").dataset.outcome = !view.result || view.resultCode !== codeOf(view.id) ? "none" : view.result.grade.passed ? "pass" : "partial";
   }
+  let origin = null;
   function paint() {
     if (!$("formsWorkspace")) return;
     const focused = document.activeElement?.id;
     setHtml("formsActions", actionsHtml());
-    if (focused && document.activeElement?.id !== focused) ($(focused)?.disabled ? $("formsStop") : $(focused))?.focus();
+    // Run and Stop take turns being disabled: the focus follows, then comes back.
+    if (focused && document.activeElement?.id !== focused) {
+      const stopped = focused === "formsStop" && $(focused)?.disabled;
+      if (focused !== "formsStop") origin = focused;
+      ($(focused)?.disabled ? $(stopped ? origin ?? "formsRun" : "formsStop") : $(focused))?.focus();
+    }
     const message = view.message || defaultMessage();
     if ($("formsMessage").textContent !== message) $("formsMessage").textContent = message;
     setHtml("formsOutput", outputHtml());
@@ -400,7 +416,9 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     // Shown only once recorded, so opened help is never lost on a reload.
     const written = await write((forms, at) => saveFormsAssistance(forms, { activityId: id, kind, index, at }));
     const problem = written?.ok ? "" : '<p class="notice" id="formsHelpError">This help could not be recorded, so it was not opened. See the save status above.</p>';
-    if (view.id === id) setHtml("formsHelp", problem + helpHtml());
+    if (view.id !== id) return;
+    setHtml("formsHelp", problem + helpHtml());
+    focusHelp($("formsHelp"), written?.ok ? kind : null);
   }
   function click(action) {
     const name = action.slice("atlas-forms-".length);

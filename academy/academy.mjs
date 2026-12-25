@@ -269,17 +269,7 @@ function refreshTodayData(force = false) {
       if (changed && ["today", "learn", "missions"].includes(page)) {
         const apply = () => {
           if (!["today", "learn", "missions"].includes(page)) return;
-          const activeId = typeof document !== "undefined" ? document.activeElement?.id || null : null;
-          const hadFocus = typeof document !== "undefined" && document.activeElement && document.activeElement !== document.body;
-          render();
-          if (activeId && document.getElementById(activeId)) document.getElementById(activeId).focus();
-          else if (hadFocus) {
-            const h = document.querySelector("#main h1");
-            if (h) {
-              h.tabIndex = -1;
-              h.focus();
-            }
-          }
+          renderKeepingFocus();
         };
         if (pointerHeld) deferredRefreshRender = apply;
         else apply();
@@ -287,6 +277,22 @@ function refreshTodayData(force = false) {
     }
   })();
   return todayRefresh;
+}
+
+// Draws the page again without losing a keyboard user's place: the same
+// element if it is still there, else the title of the page.
+function renderKeepingFocus() {
+  const active = document.activeElement;
+  render();
+  if (!active || active === document.body || (active.isConnected && document.activeElement === active)) return;
+  const action = active.dataset?.action;
+  const same = (active.id && document.getElementById(active.id)) || (action && document.querySelector(`#main [data-action="${CSS.escape(action)}"]`));
+  if (same) return same.focus();
+  const h = document.querySelector("#main h1");
+  if (h) {
+    h.tabIndex = -1;
+    h.focus();
+  }
 }
 
 function financeHasData() {
@@ -1830,7 +1836,8 @@ function go(target, focus = "h1") {
     if (pendingFlush.length) Promise.allSettled(pendingFlush).then(() => refreshTodayData(true));
     else refreshTodayData(true);
   }
-  const el = document.querySelector(focus);
+  // Not every page has the element that was asked for: the title is always there.
+  const el = document.querySelector(focus) ?? document.querySelector("#main h1");
   if (el) {
     if (!el.matches("button,input")) el.tabIndex = -1;
     el.focus();
@@ -3137,7 +3144,7 @@ const pythonUI = createPythonUI({
     }
   },
   writable: () => tabWritable,
-  rerender: () => render(),
+  rerender: () => renderKeepingFocus(),
   onNativeExportInitiated: (scope) => recordExportDownload(scope),
 });
 // ATLAS stays a local development prototype: disabled by default, enabled
@@ -3153,7 +3160,7 @@ const atlasUI = atlasPreviewEnabled
       heading: (...a) => heading(...a),
       go: (t, f) => go(t, f),
       writable: () => tabWritable,
-      rerender: () => render(),
+      rerender: () => renderKeepingFocus(),
       onNativeExportInitiated: (scope) => recordExportDownload(scope),
       isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
     })
