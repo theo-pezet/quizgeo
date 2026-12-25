@@ -45,3 +45,9 @@ test("statuses follow the saved facts", () => {
 test("without ATLAS, its steps are not offered", () => {
   assert.deepEqual(Object.keys(states({}, [], { atlas: false })), ["harbor-pine-orders", "mission.qbr", "mission.quarter"]);
 });
+
+test("a finished mission is passed: solved, and its text written", () => {
+  const mission = (more) => [{ id: "mission.qbr", status: "4/4 steps solved", solved: true, finished: false, ...more }];
+  assert.equal(states({}, mission())["mission.qbr"], "started", "the recommendation is still to write");
+  assert.equal(states({}, mission({ finished: true }))["mission.qbr"], "passed");
+});

@@ -869,7 +869,7 @@ function otherReviewsHtml() {
 function todayTiles() {
   const due = lessonsUI.dueReviewCount();
   const missions = lessonsUI.missionSummaries();
-  const mission = missions.find((m) => !m.solved) ?? missions[0];
+  const mission = missions.find((m) => !m.finished) ?? missions[0];
   return `<div class="grid-3 today-tiles section">
     <button class="card tile" type="button" data-action="review"><span class="small muted">Reviews</span><b>${due ? `${due} to review` : "Nothing due yet"}</b><span class="small muted">Quick checks of past lessons</span><span class="go">Open reviews →</span></button>
     <button class="card tile" type="button" data-action="mission"><span class="small muted">Mission</span><b>${esc(mission ? mission.title.replace(/^Mission: /, "") : "Missions")}</b><span class="small muted">${esc(mission ? mission.status : "Professional cases")}</span><span class="go">Open missions →</span></button>

@@ -32,7 +32,8 @@ def test_the_case_goes_from_hand_to_page_to_advice(jspage):  # noqa: F811
 
     # 3. The page, with the real isolated Runner.
     act(p, "mission")
-    p.wait_for_selector("[data-journey='case-hand'][data-state=started]")
+    p.wait_for_selector("[data-journey='case-hand'][data-state=passed]")
+    assert "Next" in step(p, "case-all").inner_text()
     go(p, "case-page")
     p.wait_for_selector("#formsCode")
     assert "module 9" in p.inner_text(".ws-head").lower()
