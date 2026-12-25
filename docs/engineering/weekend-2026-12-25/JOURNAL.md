@@ -239,3 +239,4 @@
 - Accessibilité : le nom des boutons de navigation est leur texte (commande vocale), titre du panneau de mission au bon niveau. Reste une alerte d'une règle expérimentale d'axe sur « Search », sans effet.
 - Relecture : pandas (six réponses recalculées), première page HTML, premières lignes JavaScript. Un défaut trouvé et corrigé (D-137). Lenteur de `sheet/tables.test.mjs` examinée : 200 cas par exercice, gardés.
 - PR 139, premier passage de CI : échec justifié du test « rien ne sort de la page ». L'aperçu gardait un `href` inoffensif sur les liens externes ; il n'en garde plus aucun. Test inchangé.
+- PR 139 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `bb8ac89`.
