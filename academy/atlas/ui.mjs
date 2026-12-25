@@ -24,7 +24,7 @@ import {
   atlasEvidence,
   exportAtlasBackup,
   parseAtlasBackup,
-  previewAtlasMerge,
+  previewAtlasImportOutcome,
   mergeAtlasBackup,
   serializeAtlasBackup,
   utf8ByteLength,
@@ -1825,7 +1825,7 @@ export function createAtlasUI(ctx) {
         throw Error("This file is not valid JSON.");
       }
       const backup = parseAtlasBackup(parsed);
-      const preview = previewAtlasMerge(store.doc, backup);
+      const preview = previewAtlasImportOutcome(store.doc, backup);
       ui.importPreview = { fileName: file.name, size: file.size, backup, preview };
     } catch (e) {
       ui.importError = e?.message ?? String(e);

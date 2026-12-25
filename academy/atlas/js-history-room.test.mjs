@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createNodeFormsRunner } from "../tests/forms-node-runtime.mjs";
-import { atlasEvidence, createAtlasState, exportAtlasBackup, mergeAtlasBackup, parseAtlasBackup, supersededJsAttempts, utf8ByteLength, validateAtlasStateStructure } from "./contract.mjs";
+import { atlasEvidence, createAtlasState, exportAtlasBackup, mergeAtlasBackup, previewAtlasImportOutcome, parseAtlasBackup, supersededJsAttempts, utf8ByteLength, validateAtlasStateStructure } from "./contract.mjs";
 import * as C from "./forms-curriculum.mjs";
 import * as S from "./forms-storage.mjs";
 import { ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS as HELP, ATLAS_JS_MODULE2_WORK_ITEMS } from "./js-curriculum-content.mjs";
@@ -161,6 +161,7 @@ test("two devices, each with a long history, can still be put together", () => {
   const { state, report } = mergeAtlasBackup(here, JSON.parse(JSON.stringify(exportAtlasBackup(there))));
   assert.ok(size(state) <= ATLAS_LIMITS.veryLargeStateBytes, String(size(state)));
   assert.ok(report.dropped > 0, "what was left out is counted");
+  assert.equal(previewAtlasImportOutcome(here, exportAtlasBackup(there)).dropped, report.dropped, "and announced before the import");
   exportAtlasBackup(state);
   for (const [id, [status, first]] of Object.entries(passport(here))) {
     if (status !== "none") assert.deepEqual(passport(state)[id].slice(0, 2), [status, first], id);

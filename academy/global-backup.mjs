@@ -22,7 +22,7 @@
 
 import { parseBackup, previewImport, restoreSession, applyImport } from "./backup.mjs";
 import { openPythonStore, mergeBackup, LIMITS as PY_LIMITS, KEY as PY_KEY } from "./python/store.mjs";
-import { ATLAS_BACKUP_FORMAT, ATLAS_BACKUP_VERSION, ATLAS_BACKUP_VERSION_V1, parseAtlasBackup, previewAtlasMerge } from "./atlas/contract.mjs";
+import { ATLAS_BACKUP_FORMAT, ATLAS_BACKUP_VERSION, ATLAS_BACKUP_VERSION_V1, parseAtlasBackup, previewAtlasImportOutcome } from "./atlas/contract.mjs";
 import { ATLAS_LIMITS } from "./atlas/limits.mjs";
 
 export const FORMAT = "skilltrail.academy.global-backup";
@@ -507,7 +507,7 @@ export function previewPythonImport(currentData, nativeText) {
 }
 
 export function previewAtlasImport(currentAtlasState, backup) {
-  return previewAtlasMerge(currentAtlasState, backup, { alreadyParsed: true });
+  return previewAtlasImportOutcome(currentAtlasState, backup, { alreadyParsed: true });
 }
 
 export function previewGlobalImport(parsed, current) {

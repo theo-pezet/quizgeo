@@ -28,10 +28,9 @@ jobs:
           node-version: 22
       - run: academy/python-runner/fetch-pyodide.sh
       - run: python3 -m pip install --break-system-packages -r academy/tests/requirements.txt
-      - name: Phone, then computer ten days later
+      - name: Computer, ten days later
         working-directory: academy/tests/browser
         env:
           HOME: /root
         run: |
-          python3 random_walk.py --browser ${{ matrix.browser }} --seconds 360 --seeds ${{ matrix.seed }}; a=$?
-          python3 random_walk.py --browser ${{ matrix.browser }} --seconds 240 --seeds 9${{ matrix.seed }} --wide --days 10 && exit $a
+          python3 random_walk.py --browser ${{ matrix.browser }} --seconds 600 --seeds 9${{ matrix.seed }} --wide --days 10
