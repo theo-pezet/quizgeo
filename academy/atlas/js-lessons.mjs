@@ -4,6 +4,7 @@
 // workspace (js-workspace.mjs, kept as the diagnostic page). This file only
 // presents one exercise at a time, in the learner's words.
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
+import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { friendlyJsError } from "./js-diagnostics.mjs";
 import { errorHtml, jsHelp } from "./js-help.mjs";
 import { buildAtlasJsDocument } from "./js-document.mjs";
@@ -263,9 +264,11 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
       return `<li data-check="${esc(check.id)}" data-passed="${ok}"><strong><span aria-hidden="true">${ok ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${ok ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
     const done = summary.status === "passed";
+    const hintsLeft = item.hints.length - help(item.id).filter((e) => e.kind === HELP.hint).length;
+    const stuck = done ? "" : codeStuckText(missesInARow((saved(module).attempts ?? []).filter((a) => a.activityId === item.id), (a) => a.status === "passed"), hintsLeft);
     const next = ITEMS[ITEMS.findIndex((entry) => entry.item === item) + 1]?.item;
     const text = { saving: "Saving this result…", saved: "Result saved on this device.", failed: "This result could not be saved and does not count in your passport." }[state];
-    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="lessonVerdict"><strong>${done ? "All checks passed." : `${passed} of ${checks.length} checks passed.`}</strong> <span class="tiny muted" id="lessonResultSaved" data-saved="${state}">${text}</span></p><ul class="forms-checks">${rows}</ul>${done && next ? `<div class="actions">${btn(`Next: ${titleOf(next)}`, `atlas-lesson-open-${next.id}`, true)}</div>` : ""}`;
+    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="lessonVerdict"><strong>${done ? "All checks passed." : `${passed} of ${checks.length} checks passed.`}</strong> <span class="tiny muted" id="lessonResultSaved" data-saved="${state}">${text}</span></p><ul class="forms-checks">${rows}</ul>${stuck ? `<p class="notice" id="lessonStuck">${esc(stuck)}</p>` : ""}${done && next ? `<div class="actions">${btn(`Next: ${titleOf(next)}`, `atlas-lesson-open-${next.id}`, true)}</div>` : ""}`;
   }
 
   function helpHtml() {

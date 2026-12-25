@@ -539,3 +539,11 @@
 **Cas fréquent.** Ouvrir une leçon ouvre d'office son « quick check ». Si quelque chose a été réussi depuis, la suite s'affiche aussi.
 **« Today's concept »** montrait toujours le CAC. C'est maintenant une formule par jour, prise dans les leçons déjà travaillées, à retrouver de mémoire. La révéler compte comme une aide, comme dans la Bibliothèque.
 **« Solved on your own » avec 1/2.** Une réponse en partie juste s'affiche maintenant « Partly solved on your own ». Les données et les règles du Passeport ne changent pas.
+
+## D-081 — L'apprenant qui bloque reçoit une piste, pas la même page
+
+**Constat.** Rater quatre fois de suite le même exercice affichait quatre fois la même page, dans les trois labos.
+**Finance.** Dès la deuxième erreur de suite : revoir l'exemple, prendre un nouveau cas avec le premier indice. Si une leçon dont celle-ci dépend n'a jamais été réussie, elle est nommée, avec un bouton pour l'ouvrir.
+**Python et ATLAS.** Dès le troisième échec de suite : le prochain indice. S'ils sont tous ouverts : lire une solution, la fermer, réécrire.
+**Ce qui ne change pas.** Aucune aide ne s'ouvre seule et aucune règle du Passeport ne bouge : une réussite après un indice reste « avec aide », et le texte le dit.
+**À auditer.** Les seuils (2 et 3) sont des choix de conception, sans données d'apprenants réels.

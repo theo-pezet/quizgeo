@@ -23,6 +23,7 @@ import { uuid } from "./ids.mjs";
 import * as Q from "./sim/quarter.mjs";
 import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
 import { signKey } from "./answer-sign.mjs";
+import { FINANCE_MISSES, missesInARow, missingBasis, solved as isSolved } from "./next-step.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -950,6 +951,12 @@ export function createLessonsUI(ctx) {
     const inReview = currentPage.startsWith("review-item:");
     // After a mistake, the answer is on the screen: another case comes before the next level.
     const solved = score === r.items.length;
+    const misses = solved || inReview ? 0 : missesInARow(st().attempts.filter((a) => a.lessonId === l.id && a.itemId === itemId), isSolved);
+    const basis = misses >= FINANCE_MISSES ? missingBasis(l, st().attempts, lessonById) : null;
+    const stuck =
+      misses < FINANCE_MISSES || (l.kind === "mission" && !basis)
+        ? ""
+        : `<div class="notice stack" id="stuck"><p><strong>${misses} misses in a row on this exercise.</strong> One missing piece is usually enough to explain it.${l.kind === "mission" ? "" : " Read the worked example again, then take a new case with the first hint."}${basis ? ` This part builds on “${esc(basis.title)}”, not solved yet: starting there may be quicker.` : ""}</p><div class="actions">${l.kind === "mission" ? "" : btn("Back to the lesson", "l-tab-learn")}${basis ? btn(`Open: ${basis.title}`, "l-lesson-" + basis.id) : ""}</div></div>`;
     return `<div class="explain" id="review" tabindex="-1"><h3>${score}/${r.items.length} correct · ${attemptLabel(st(), r.attempt)}</h3>
  ${r.items
    .map(
@@ -958,7 +965,7 @@ export function createLessonsUI(ctx) {
    )
    .join("")}
  <ol class="workedsteps">${(ex?.steps ?? r.attempt.snapshot.steps ?? []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
- ${ex?.takeaway ? `<p><strong>In practice:</strong> ${esc(ex.takeaway)}</p>` : ""}</div>
+ ${ex?.takeaway ? `<p><strong>In practice:</strong> ${esc(ex.takeaway)}</p>` : ""}</div>${stuck}
  <div class="actions">${
    inReview
      ? btn(dueReviews(st()).length ? "Next review →" : "Back to reviews", "l-reviews", true) + btn("Open the lesson", "l-lesson-" + l.id)
