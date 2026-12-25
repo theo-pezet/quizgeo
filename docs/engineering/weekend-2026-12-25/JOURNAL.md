@@ -220,3 +220,4 @@
 - ATLAS Module 0A « Your first page », cinq activités et un projet (D-127) ; le prochain pas ne renvoie plus en arrière (D-128).
 - Deuxième CI de la PR 134 rouge : le lien « Start at Click-through rate » portait la même action que la ligne de la liste, ce qui cassait un test publié. Corrigé dans le produit.
 - PR 134 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `344b720`.
+- Recherche globale refaite dans `search.mjs` : débuts de mots, autres noms, texte des leçons (D-129).

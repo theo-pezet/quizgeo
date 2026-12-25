@@ -886,3 +886,7 @@ Le Module 0 (publié, inchangé) fait commencer par un doctype et deux `<meta>`,
 Les Modules 0A et 1C sont faits pour débuter. S'ils sont intacts et qu'un exercice plus avancé est réussi, l'accueil, l'onglet Learn et la page ATLAS ne les proposent plus comme étape suivante. Les modules web y sont aussi rangés dans leur vrai ordre ; avant, 1B et 1C suivaient tous les modules HTML par simple ajout.
 
 Tests jamais publiés mis à jour pour D-127 : `test_atlas_path.py`, `test_atlas_steps.py`, `test_atlas_first.py`, `test_atlas_library.py`, `steps.test.mjs`, `reference.test.mjs` (un module de plus, en tête). Aucun test publié n'a changé.
+
+## D-129 — Recherche : le début des mots, d'autres noms, le texte des leçons
+
+Essai de 60 mots qu'un débutant taperait. « git » trouvait « losin**g it** », « llm » « fu**llm**atch », « graph » « para**graph** » ; « image », « machine learning », « chatgpt » et « password » ne donnaient rien. Le moteur, sorti dans `search.mjs` (pur, testé), cherche au début des mots, essaie un autre nom et le dit (« Also looked for “picture” »), comprend « how to sort a list », et lit le texte des leçons s'il trouve moins de cinq résultats. Les solutions et le travail de l'apprenant n'y entrent toujours pas. Les leçons HTML et Git ont leur propre étiquette au lieu de « Experimental JavaScript ». Mesuré sur sept requêtes : moins de 3 ms par frappe sur cette machine. La liste des autres noms vient de mon jugement ; elle est à compléter avec de vraies recherches.
