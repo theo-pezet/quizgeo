@@ -167,3 +167,4 @@
 - Module SQL dans le laboratoire Python : 14 activités, conseils d'erreur SQL, fichiers lisibles dans la page (D-091).
 - Premiers pas avec pandas : dix activités avant le grand nettoyage (D-092).
 - Premiers pas avec les données du web : huit activités (D-093). CI de la PR 120 en échec une fois (nombre de modules attendu), corrigée.
+- Un premier modèle à la main : neuf activités avant le module IA (D-094).

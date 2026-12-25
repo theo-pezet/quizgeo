@@ -1708,6 +1708,129 @@
    ]
   },
   {
+   "id": "python:py9.model-guess",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write"
+   ]
+  },
+  {
+   "id": "python:py9.model-rule",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write"
+   ]
+  },
+  {
+   "id": "python:py9.model-boxes",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write",
+    "python.honest-model-evaluation.interpret"
+   ]
+  },
+  {
+   "id": "python:py9.model-learn",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write",
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.model-unseen",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.interpret",
+    "python.honest-model-evaluation.write"
+   ]
+  },
+  {
+   "id": "python:py9.model-same-people",
+   "version": 1,
+   "module": "first-model",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.interpret",
+    "python.honest-model-evaluation.write"
+   ]
+  },
+  {
+   "id": "python:py9.model-probability",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.logistic-regression-from-scratch.write"
+   ]
+  },
+  {
+   "id": "python:py9.model-one-step",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.logistic-regression-from-scratch.write",
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.model-trust",
+   "version": 1,
+   "module": "first-model",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.interpret",
+    "python.logistic-regression-from-scratch.interpret"
+   ]
+  },
+  {
    "id": "python:py7.numpy-shapes",
    "version": 1,
    "module": "towards-ai-engineering",
@@ -3347,6 +3470,96 @@
    "from": "python:py6.read-data",
    "type": "practises",
    "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py9.model-guess",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.model-guess",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.model-rule",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.model-rule",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.model-boxes",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.model-boxes",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.model-learn",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.model-learn",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.model-unseen",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.model-unseen",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.model-same-people",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.model-same-people",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.model-probability",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
+  },
+  {
+   "from": "python:py9.model-probability",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.model-one-step",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
+  },
+  {
+   "from": "python:py9.model-one-step",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.model-trust",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.model-trust",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
   },
   {
    "from": "python:py7.numpy-shapes",
