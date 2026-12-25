@@ -841,7 +841,8 @@ select.field {
   color: var(--ink-2);
   border-bottom: 2px solid var(--line-strong);
 }
-.table tr:last-child td {
+.table tr:last-child td,
+.table tbody tr:last-child th {
   border-bottom: 0;
 }
 .table tr.group td {
@@ -3982,3 +3983,6 @@ p.tag {
   .search-result { flex-direction: column; gap: 4px; }
   .search-dialog .btn kbd { display: none; }
 }
+
+/* A side panel title: a second-level heading, at the size of the third. */
+.side-title { font-size: var(--size-m); }

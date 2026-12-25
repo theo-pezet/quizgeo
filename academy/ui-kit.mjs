@@ -72,7 +72,7 @@ export const navHtml = (items, active) => {
         html += `<div class="navlabel">${esc(item.groupLabel ?? item.group)}</div>`;
       }
     }
-    html += `<button class="nav ${active === item.key ? "active" : ""}" type="button" ${active === item.key ? 'aria-current="page"' : ""} data-action="${esc(item.action)}" data-nav="${esc(item.key)}" aria-label="${esc(item.label)}${item.sub ? " — " + esc(item.sub) : ""}"${item.tip ? ` title="${esc(item.tip)}"` : ""}>${icon(item.icon)}<span>${esc(item.label)}${item.sub ? `<small>${esc(item.sub)}</small>` : ""}</span></button>`;
+    html += `<button class="nav ${active === item.key ? "active" : ""}" type="button" ${active === item.key ? 'aria-current="page"' : ""} data-action="${esc(item.action)}" data-nav="${esc(item.key)}"${item.tip ? ` title="${esc(item.tip)}"` : ""}>${icon(item.icon)}<span>${esc(item.label)}${item.sub ? ` <small>${esc(item.sub)}</small>` : ""}</span></button>`;
   }
   if (openSec) html += "</div>";
   return html;

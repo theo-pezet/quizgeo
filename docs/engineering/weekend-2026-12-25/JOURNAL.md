@@ -235,3 +235,4 @@
 - SQL : conseil quand des lignes manquent ou sont en trop (D-136).
 - Relecture critique : modèles de langage, données web, dates et premiers pas Python et SQL. Exemples, dates et chiffres recalculés ou relus, aucune erreur trouvée. Relecture faite par l'auteur, pas par un tiers.
 - HTML : liens vers un autre site acceptés à la lecture, neutralisés dans l'aperçu (D-137).
+- Accessibilité : le nom des boutons de navigation est leur texte (commande vocale), titre du panneau de mission au bon niveau. Reste une alerte d'une règle expérimentale d'axe sur « Search », sans effet.
