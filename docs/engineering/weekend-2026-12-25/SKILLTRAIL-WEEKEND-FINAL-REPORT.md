@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`2471ed9`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`4642367`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -62,6 +62,7 @@
 | 117 | `0df6536` | Conseils Python justes, erreurs classiques dans toutes les cases de Finance |
 | 118 | `452dbe4` | Conseils JavaScript et tableur : quoi écrire, et où est l'erreur |
 | 119 | `2471ed9` | ATLAS Module 11 : déboguer à partir d'une plainte |
+| 120 | `4642367` | Module SQL, premiers pas avec pandas et avec les données du web |
 
 ## C. Développements
 
