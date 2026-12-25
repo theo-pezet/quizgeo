@@ -1004,6 +1004,7 @@ export function createAtlasUI(ctx) {
     requested: jsRequested,
     persistence: jsPersistence,
     statusHtml: () => saveStatusHtml() + storageNoticeHtml(),
+    moduleEndHtml,
   });
 
   formsWorkspace = createFormsWorkspace({
@@ -1015,6 +1016,7 @@ export function createAtlasUI(ctx) {
     track: (promise) => trackStoreWrite(promise),
     statusHtml: () => saveStatusHtml() + storageNoticeHtml(),
     statusChanged: () => updateSaveStatusDom(),
+    moduleEndHtml,
   });
 
   // Once the Runner configuration settles, refresh the persisted-work notice
@@ -1191,6 +1193,12 @@ export function createAtlasUI(ctx) {
     const started = items.filter((item) => item.at).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
     return started ? { ...started, started: true } : items[0] ?? null;
   }
+  // After the last exercise of a module: the same step as the ATLAS home page.
+  function moduleEndHtml(id) {
+    const next = nextStep();
+    if (!next || next.id === id) return "";
+    return `<div class="module-end"><p>That was the last exercise of this module.</p><div class="actions">${btn(`Next: ${next.title}`, "atlas-next", true)} <span class="tiny muted">Module ${next.module.number}: ${esc(next.module.title)}</span></div></div>`;
+  }
   function pathHtml() {
     const next = nextStep();
     const links = pathModules().map((module) => {
@@ -1248,7 +1256,7 @@ export function createAtlasUI(ctx) {
     }
     const stuck = latest.outcome === "independent" || latest.outcome === "with-help" ? "" : codeStuckText(missesInARow(store.doc.attempts.filter((a) => a.activityId === id), (a) => a.passed), (atlasWorkItem(id)?.hints ?? []).length - shownHints(id, latest.version));
     const outcomeTag = latest.outcome === "independent" ? "Solved on your own" : latest.outcome === "with-help" ? "Solved with guidance" : "Not yet complete";
-    return `<p class="tag" id="atlasOutcomeTag">${esc(outcomeTag)}</p><p class="tiny" id="atlasResultSummary"><strong>${passed} / ${total} deterministic checks passed.</strong> ${helpText}</p><ul class="pytests" id="atlasChecks">${list}</ul>${stuck ? `<p class="notice" id="atlasStuck">${esc(stuck)}</p>` : ""}${diagnostics}<details class="tiny muted"><summary>Reference of this check</summary><code>${esc(latest.evaluationRef)}</code> · attempt <code>${esc(latest.id)}</code></details>`;
+    return `<p class="tag" id="atlasOutcomeTag">${esc(outcomeTag)}</p><p class="tiny" id="atlasResultSummary"><strong>${passed} / ${total} deterministic checks passed.</strong> ${helpText}</p><ul class="pytests" id="atlasChecks">${list}</ul>${stuck ? `<p class="notice" id="atlasStuck">${esc(stuck)}</p>` : ""}${latest.passed && ATLAS_WORK_ITEMS.at(-1).id === id ? moduleEndHtml(id) : ""}${diagnostics}<details class="tiny muted"><summary>Reference of this check</summary><code>${esc(latest.evaluationRef)}</code> · attempt <code>${esc(latest.id)}</code></details>`;
   }
 
   function renderWork(id) {

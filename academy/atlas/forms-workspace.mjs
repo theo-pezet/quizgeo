@@ -63,7 +63,7 @@ export function selectLine(editor, line) {
 
 export const isFormsPage = (page) => typeof page === "string" && page.startsWith(PAGE) && Boolean(getFormsItem(page.slice(PAGE.length)));
 
-export function createFormsWorkspace({ esc, btn, go, requested, store: getStore, track, statusHtml, statusChanged }) {
+export function createFormsWorkspace({ esc, btn, go, requested, store: getStore, track, statusHtml, statusChanged, moduleEndHtml }) {
   let client = null;
   let preview = null;
   let timer = null;
@@ -386,7 +386,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const stuck = grade.passed ? "" : codeStuckText(missesInARow(mine, (a) => formsVerdict(forms, a).passed), item().hints.length - help(item().id).filter((e) => e.kind === "hint").length);
     const todo = grade.passed ? null : planSteps().find((step) => !step.done);
     const state = { saving: "Saving this result…", saved: "Result saved on this device.", failed: "This result could not be saved and does not count in your passport." }[saved];
-    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p><ul class="forms-checks">${rows}</ul>${todo ? `<p id="formsNextStep"><strong>Next step:</strong> ${esc(todo.text)}</p>` : ""}${stuck ? `<p class="notice" id="formsStuck">${esc(stuck)}</p>` : ""}${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : ""}`;
+    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p><ul class="forms-checks">${rows}</ul>${todo ? `<p id="formsNextStep"><strong>Next step:</strong> ${esc(todo.text)}</p>` : ""}${stuck ? `<p class="notice" id="formsStuck">${esc(stuck)}</p>` : ""}${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : grade.passed && saved === "saved" ? moduleEndHtml(item().id) : ""}`;
   }
 
   // A step without its own check is done when the next one is.

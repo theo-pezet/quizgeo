@@ -68,7 +68,7 @@ export function lessonStatus(item, attempts, hasDraft) {
   return mine.length ? "Started" : hasDraft ? "Draft" : "New";
 }
 
-export function createLessons({ esc, btn, go, requested, persistence, statusHtml }) {
+export function createLessons({ esc, btn, go, requested, persistence, statusHtml, moduleEndHtml }) {
   let client = null;
   let preview = null;
   let availability = { status: "loading" };
@@ -270,9 +270,9 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     const done = summary.status === "passed";
     const hintsLeft = item.hints.length - help(item.id).filter((e) => e.kind === HELP.hint).length;
     const stuck = done ? "" : codeStuckText(missesInARow((saved(module).attempts ?? []).filter((a) => a.activityId === item.id), (a) => a.status === "passed"), hintsLeft);
-    const next = ITEMS[ITEMS.findIndex((entry) => entry.item === item) + 1]?.item;
+    const next = module.items[module.items.indexOf(item) + 1];
     const text = { saving: "Saving this result…", saved: "Result saved on this device.", failed: "This result could not be saved and does not count in your passport." }[state];
-    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="lessonVerdict"><strong>${done ? "All checks passed." : `${passed} of ${checks.length} checks passed.`}</strong> <span class="tiny muted" id="lessonResultSaved" data-saved="${state}">${text}</span></p><ul class="forms-checks">${rows}</ul>${stuck ? `<p class="notice" id="lessonStuck">${esc(stuck)}</p>` : ""}${done && next ? `<div class="actions">${btn(`Next: ${titleOf(next)}`, `atlas-lesson-open-${next.id}`, true)}</div>` : ""}`;
+    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="lessonVerdict"><strong>${done ? "All checks passed." : `${passed} of ${checks.length} checks passed.`}</strong> <span class="tiny muted" id="lessonResultSaved" data-saved="${state}">${text}</span></p><ul class="forms-checks">${rows}</ul>${stuck ? `<p class="notice" id="lessonStuck">${esc(stuck)}</p>` : ""}${done && next ? `<div class="actions">${btn(`Next: ${titleOf(next)}`, `atlas-lesson-open-${next.id}`, true)}</div>` : done && state === "saved" ? moduleEndHtml(item.id) : ""}`;
   }
 
   function helpHtml() {
