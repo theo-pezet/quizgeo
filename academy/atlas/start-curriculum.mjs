@@ -4,7 +4,7 @@
 // This module comes before, for someone who has never written HTML: a title
 // and a paragraph, tags that are not closed, a list, a link, a colour, and a
 // small page of their own. Same reader, rules and workspace as Module 1B.
-import { solidColor } from "./page-engine.mjs";
+import { outsideLink, solidColor } from "./page-engine.mjs";
 
 export const START_POLICY = "atlas-start-durable@1";
 export const START_SKILLS = Object.freeze({
@@ -307,7 +307,10 @@ const own = {
     } },
     { check: "jumps", label: "Clicking on the link", wants: "a link to an id of the page", read: (page) => {
       const all = page.all("a");
-      return all.length ? first(all, (a) => linkProblem(page, a)) : "There is no link in the page.";
+      if (!all.length) return "There is no link in the page.";
+      // A link to another site is welcome; it does not replace the one that jumps.
+      const inside = all.filter((a) => !outsideLink(a.attrs.href ?? ""));
+      return first(inside, (a) => linkProblem(page, a)) || (inside.length ? "" : 'Your links go to other places. Add one that goes to a part of this page: href="#…".');
     } },
     { check: "coloured", label: "Looking at the titles", wants: "a colour on the h1 or on the h2", read: (page) => {
       const all = [...page.all("h1"), ...page.all("h2")];
