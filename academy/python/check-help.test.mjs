@@ -27,3 +27,12 @@ test("a check without a message shows what must be true", () => {
   assert.match(failureHtml(plain, "The check failed.", TESTS, "test_a"), /The rest is in “See the tests”/);
   assert.match(failureHtml(plain, "got <b>", TESTS, "test_b"), />got &lt;b></);
 });
+
+test("the same advice is written once for several failed checks", () => {
+  const plain = (x) => x;
+  assert.equal(failureHtml(plain, "The check failed.", "", ""), '<span class="tiny">The check failed.</span>', "the learner's own tests have no “See the tests”");
+  const help = { code: "for i in 3: pass", told: new Set() };
+  const message = "TypeError: 'int' object is not iterable (line 1 of your code)";
+  assert.match(failureHtml(plain, message, "", "", help), /range\(5\)/);
+  assert.equal(failureHtml(plain, message, "", "", help), `<span class="tiny">${message}</span>`);
+});
