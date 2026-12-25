@@ -188,3 +188,4 @@
 - PR 126 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `aa2b0f2`.
 - Python : « Dates: first steps », huit activités, et liste des modules en quatre parties (D-105).
 - Conseils d’erreur : 79 erreurs provoquées, 42 règles ajoutées (D-106).
+- PR 127 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `95301ef`.
