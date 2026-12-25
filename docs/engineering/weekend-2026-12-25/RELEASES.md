@@ -40,7 +40,7 @@
 
 ## QA12 — prête, non publiée (à publier à la place de QA11)
 
-- **Commit à taguer :** `ca0ff646c45b67cef14f6f276c2d4b7cabda2b0d` (branche figée `academy/qa12-ready`), produit P12 `a26d323ea934037ba3de8af8345afdd3283d2164`.
+- **Commit à taguer :** `93df61a194748872bf881a54f6c7a6cc68de2c97` (branche figée `academy/qa12-ready`), produit P12 `4c8c1174ff32b90cd919936921c306769608e27e`.
 - **Contenu :** QA11 + ATLAS Modules 2B et 7 à 11, module SQL, premiers pas avec le texte, pandas, les graphiques, les statistiques, le web et un premier modèle, touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. [PR 125](https://github.com/theo-pezet/quizgeo/pull/125), qui inclut les PR 73 à 124.
 - **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.

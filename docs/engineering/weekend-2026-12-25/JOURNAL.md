@@ -181,3 +181,4 @@
 - Python : module de premiers pas avec le texte et les motifs, neuf activités (D-101). PR 123 verte.
 - PR 124 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `ca0ff64`.
 - Python : « Statistics: luck comes first », neuf activités (D-102) ; bloc de lecture des questions sans vide. PR 124 verte (14 sur 14).
+- PR 125 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `93df61a`.
