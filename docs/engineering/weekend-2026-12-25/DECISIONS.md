@@ -966,3 +966,11 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Constat.** Même méthode, avec vingt et une fautes de HTML et de CSS. Presque tout était déjà juste. Six cas restaient vagues : attribut mal tapé, `=` oublié, `{` oublié, balise mal tapée (l'app accusait la balise ouverte), couleur ou unité fausse dans `border` ou `padding`, propriétés du Module 1B sans suggestion.
 
 **Décision.** Ces cas reçoivent la correction à écrire. Les vraies balises que le cours n'utilise pas (`<details>`, `<nav>`…) ne sont pas appelées fautes de frappe. La lecture des pages et la notation ne changent pas. Tests : `atlas/page-slips.test.mjs`.
+
+## D-143 — SQL : la requête est lue pour nommer la faute
+
+**Constat.** SQLite dit surtout où il s'est arrêté (`near "products": syntax error`). Sur 430 requêtes fautives tirées des solutions du Module 8, environ 190 recevaient la même phrase générale.
+
+**Décision.** L'app relit la requête dans le code lancé (`python/sql-slips.mjs`) et nomme la faute : mot mal tapé, virgule, parenthèse ou guillemet manquant, `ON` oublié, `GROUP` sans `BY`, point oublié, nom écrit de deux façons. Il reste une trentaine de phrases générales. Si deux requêtes contiennent le mot en cause, elle ne devine pas.
+
+**Limite.** « … follow each other » propose une virgule ou un mot comme `FROM` ou `AS`, sans trancher.

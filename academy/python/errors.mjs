@@ -1,6 +1,7 @@
 // Explains a Python traceback in plain English: where (the line of the
 // learner's code), what, and the usual fix. The full traceback stays visible.
 // Each explanation names the mobile units that teach the error.
+import { oneSlip, sqlSlip } from "./sql-slips.mjs";
 
 const E = {
   SyntaxError: ["Python could not read this line: something is missing or misplaced.", "Look for a missing colon after if / for / def, an unclosed bracket or quote, or = used instead of ==.", ["py-err-1", "py-7"]],
@@ -255,13 +256,6 @@ function failedLine(stderr, code = "") {
 const KEYWORDS = "and as assert break class continue def del elif else except finally for from global if import in is lambda not or pass raise return try while with yield".split(" ");
 const CLOSES = { "(": ")", "[": "]", "{": "}" };
 const count = (text, sign) => text.split(sign).length - 1;
-// One letter missing, added, changed, or two swapped.
-function oneSlip(a, b) {
-  if (a === b || Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  while (i < a.length && a[i] === b[i]) i++;
-  return a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
-}
 function syntaxAdvice(message, code) {
   if (!code.trim()) return null;
   const bare = code.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""').replace(/#.*/, "");
@@ -299,6 +293,10 @@ function byRule({ type, message }, stderr, source) {
   const code = failedLine(stderr, source);
   if (type === "SyntaxError") {
     const text = syntaxAdvice(message, code);
+    if (text) return text;
+  }
+  if (type === "OperationalError") {
+    const text = sqlSlip(message, source);
     if (text) return text;
   }
   // losersappend for losers.append
@@ -413,7 +411,7 @@ export function explainCheck(message, code = "") {
   }
   const line = m[2] ? (code.split("\n")[m[2] - 1] ?? "") : "";
   const pandas = /^\s*(?:import|from) pandas\b/m.test(code) ? '  File "/pandas/"\n' : "";
-  return explain(`  File "main.py", line ${m[2] ?? m[4]}\n    ${line.trim()}\n${pandas}${m[1].replace(/\s*\n[\s\S]*$/, "")}\n`)?.fix ?? null;
+  return explain(`  File "main.py", line ${m[2] ?? m[4]}\n    ${line.trim()}\n${pandas}${m[1].replace(/\s*\n[\s\S]*$/, "")}\n`, code)?.fix ?? null;
 }
 
 export const KNOWN_ERRORS = Object.keys(E);
