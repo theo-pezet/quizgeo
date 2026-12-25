@@ -51,6 +51,9 @@ BUDGET_SHEETS = {
     "text-amounts": {"E3": "=COUNTA(B2:B10)", "E4": "=COUNT(B2:B10)", "E5": "=E3-E4", "E6": "=E1-SUM(B2:B10)"},
     "duplicates": {**{f"C{r}": f"=COUNTIF($A$2:$A$8,A{r})" for r in range(2, 9)}, **{f"D{r}": f"=IF(COUNTIF($A$2:A{r},A{r})=1,1,0)" for r in range(2, 9)}, "B10": "=SUMIF(D2:D8,1,B2:B8)", "B11": "=COUNTIF(D2:D8,0)"},
     "reconcile": {**{f"C{r}": f"=XLOOKUP(A{r},$F$2:$F$6,$G$2:$G$6,0)" for r in range(2, 8)}, **{f"D{r}": f"=B{r}-C{r}" for r in range(2, 8)}, "D9": "=SUM(D2:D7)", "D10": '=COUNTIF(D2:D7,"<>0")', "D11": "=COUNTIF(C2:C7,0)"},
+    "months": {**{f"C{r}": f"=XLOOKUP(A{r},$G$2:$G$5,$H$2:$H$5,0)" for r in range(2, 6)}, **{f"D{r}": f"=B{r}-C{r}" for r in range(2, 6)}, **{f"E{r}": f"=IF(C{r}=0,0,D{r}/C{r}*100)" for r in range(2, 6)}, "B7": "=SUM(B2:B5)", "C7": "=SUM(H2:H5)", "D7": "=B7-C7", "E7": "=D7/C7*100"},
+    "margin-report": {**{f"D{r}": f"=C{r}*XLOOKUP(B{r},$G$2:$G$5,$H$2:$H$5)" for r in range(2, 10)}, **{f"E{r}": f"=C{r}*XLOOKUP(B{r},$G$2:$G$5,$I$2:$I$5)" for r in range(2, 10)}, **{f"L{r}": f"=SUMIF($A$2:$A$9,K{r},$D$2:$D$9)" for r in range(2, 5)}, **{f"M{r}": f"=(L{r}-SUMIF($A$2:$A$9,K{r},$E$2:$E$9))/L{r}*100" for r in range(2, 5)}},
+    "report-checks": {**{f"E{r}": f"=IF(COUNTIF($A$2:A{r},A{r})=1,1,0)" for r in range(2, 10)}, **{f"F{r}": f"=E{r}*D{r}*XLOOKUP(C{r},$H$2:$H$5,$I$2:$I$5,0)" for r in range(2, 10)}, **{f"L{r}": f"=SUMIF($B$2:$B$9,K{r},$F$2:$F$9)" for r in range(2, 5)}, "L6": "=SUM(F2:F9)", "L7": "=L6-SUM(L2:L4)", "L8": "=COUNTIF(E2:E9,0)", "L9": "=COUNTIFS(F2:F9,0,E2:E9,1)"},
 }
 
 

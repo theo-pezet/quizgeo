@@ -205,3 +205,4 @@
 - Finance : trois leçons de tableur sur les tableaux (SUMIF, XLOOKUP, contrôles), correcteur à neuf variantes, comparé à LibreOffice (D-116).
 - PR 131 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `30fc97d`.
 - Bibliothèque : onglet « Compare », huit questions en tableur, SQL, Python et JavaScript (D-117).
+- Finance : leçon « Build the Monday report », trois niveaux, et trois conseils du correcteur corrigés ou ajoutés (D-118).

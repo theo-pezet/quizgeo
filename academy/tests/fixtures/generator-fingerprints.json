@@ -858,5 +858,16 @@
  "sheet.missing@1": "0783ccab07aabd2d",
  "sheet.text-amounts@1": "f8ee43fc98fdac94",
  "sheet.duplicates@1": "a48d3b49d87569b4",
- "sheet.reconcile@1": "b7da5415608530fc"
+ "sheet.reconcile@1": "b7da5415608530fc",
+ "sheet.months@1": "14c0d09aacf38e79",
+ "check.fin.sheet-report.first-step@1": "a5f9945dec952cdb",
+ "check.fin.sheet-report.rate@1": "35216dad7e77bee2",
+ "check.fin.sheet-report.order-of-work@1": "e917787dae9e7219",
+ "check.fin.sheet-report.stopped@1": "d267ae9dfa143d60",
+ "check.fin.sheet-report.gap@1": "d4208a8d3c4bf48f",
+ "check.fin.sheet-report.new-channel@1": "c366355d88c803bf",
+ "bank.fin.sheet-report@1": "1281274cd8799380",
+ "bank.fin.sheet-report@2": "1281274cd8799380",
+ "sheet.margin-report@1": "bd5510128a8da218",
+ "sheet.report-checks@1": "34c3ccf671df5af4"
 }

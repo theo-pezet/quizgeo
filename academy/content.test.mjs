@@ -340,6 +340,37 @@ const FORMULAS = {
     });
     return out;
   },
+  "sheet.months": ({ now, before }) => {
+    const last = new Map(before.map((x) => [x.channel, x.revenue])), out = { B7: 0, C7: 0 };
+    now.forEach((x, i) => {
+      const old = last.get(x.channel);
+      Object.assign(out, { ["C" + (i + 2)]: old ?? 0, ["D" + (i + 2)]: x.revenue - (old ?? 0), ["E" + (i + 2)]: old ? (x.revenue / old - 1) * 100 : 0 });
+      out.B7 += x.revenue;
+    });
+    for (const x of before) out.C7 += x.revenue;
+    return { ...out, D7: out.B7 - out.C7, E7: (out.B7 / out.C7 - 1) * 100 };
+  },
+  "sheet.margin-report": ({ channels, products, lines }) => {
+    const p = new Map(products.map((x) => [x.code, x])), out = {}, group = Object.fromEntries(channels.map((c) => [c, [0, 0]]));
+    lines.forEach((x, i) => {
+      const [revenue, cost] = [x.qty * p.get(x.code).price, x.qty * p.get(x.code).cost];
+      out["D" + (i + 2)] = revenue, out["E" + (i + 2)] = cost, group[x.channel][0] += revenue, group[x.channel][1] += cost;
+    });
+    channels.forEach((c, i) => ((out["L" + (i + 2)] = group[c][0]), (out["M" + (i + 2)] = (100 * (group[c][0] - group[c][1])) / group[c][0])));
+    return out;
+  },
+  "sheet.report-checks": ({ channels, products, lines }) => {
+    const price = new Map(products.map((x) => [x.code, x.price])), seen = new Set(), out = { L2: 0, L3: 0, L4: 0, L6: 0, L7: 0, L8: 0, L9: 0 };
+    lines.forEach((x, i) => {
+      const repeat = seen.has(x.id), revenue = repeat || !price.has(x.code) ? 0 : x.qty * price.get(x.code), at = channels.indexOf(x.channel);
+      seen.add(x.id);
+      out["E" + (i + 2)] = repeat ? 0 : 1, out["F" + (i + 2)] = revenue, out.L6 += revenue;
+      if (repeat) out.L8++;
+      else if (!price.has(x.code)) out.L9++;
+      out["L" + (at < 0 ? 7 : at + 2)] += revenue;
+    });
+    return out;
+  },
   "sheet.forecast": ({ g, start }) => {
     const out = {};
     let v = start;
@@ -791,6 +822,7 @@ test("worked examples are arithmetically right", () => {
     "fin.sheet": [[((40 - 16) / 40) * 100, 60], [10 - 4 / 2, 8]],
     "fin.sheet-totals": [[80 + 120, 200], [200 / 2, 100]],
     "fin.sheet-lookup": [[3 * 12, 36]],
+    "fin.sheet-report": [[(100 * 10 + 900 * 50) / 100, 460], [(460 / 1000) * 100, 46], [(10 + 50) / 2, 30]],
     "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
     "cust.basics": [[150000 / 3000, 50], [3000 / 2000, 1.5], [150000 / 2000, 75], [50 * 1.5, 75]],
     "cust.retention": [[5100 - 600, 4500], [(4500 / 5000) * 100, 90], [100 - 90, 10], [(5100 / 5000) * 100, 102], [Math.round(0.95 ** 12 * 100), 54], [5 * 12, 60]],

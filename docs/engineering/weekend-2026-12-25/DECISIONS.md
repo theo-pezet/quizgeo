@@ -815,3 +815,10 @@
 **Décision.** Huit questions sur deux petits tableaux, chacune en tableur, SQL, Python (pandas) et JavaScript, avec un piège à connaître et un lien vers l'exercice de chaque laboratoire. Trouvable aussi par la recherche.
 **Preuve.** Chaque ligne de code affichée est exécutée par les tests et doit donner la réponse écrite. pandas est vérifié par la CI scientifique.
 **Limite.** Rien n'est enregistré au passeport, comme pour les onglets « Python » et « Web ».
+
+## D-118 — Leçon « Build the Monday report »
+
+**Constat.** Les trois leçons de tableur donnent des outils séparés. Un vrai rapport demande un ordre : ligne par ligne, puis par groupe, puis les taux, puis ce qui manque.
+**Décision.** Une quatrième leçon : comparer deux mois quand un canal est nouveau et qu'un autre s'est arrêté, calculer revenu et marge par canal, et produire un rapport depuis un export brut avec quatre contrôles.
+**Correcteur.** Il accepte toute formule juste sur neuf variantes cachées. Deux conseils trompeurs, trouvés en essayant des erreurs types, sont corrigés : une colonne « à garder » oubliée, et un COUNTIF auquel il manque une condition. Une plage SUM prise dans la mauvaise colonne reçoit maintenant un conseil.
+**Limite.** La feuille du niveau 3 est plus large que l'écran, même sur ordinateur ; l'énoncé dit de la faire glisser. Certaines erreurs (moyenne au lieu d'un taux recalculé) sont refusées sans conseil propre.
