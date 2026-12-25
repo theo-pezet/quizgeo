@@ -333,3 +333,17 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 - D'autres écritures justes passent (`date-steps.test.mjs`). Aucune compétence nouvelle.
 
 La liste des modules de la page Python est rangée en quatre parties (`PARTS`, dans `content/index.mjs`).
+
+## 20. Plans for the longest exercises
+
+`python/plans.mjs` gives one way to build thirteen exercises whose solution adds
+30 lines or more to the start code (`py3.pd-clean`, eight of Module 6, four of
+Module 7). Each step has a text, a few lines to try and what they show. “Try step
+n” puts those lines under the learner's code, runs it and compares. It replaces
+the lines of another step, never lines that the learner wrote or changed.
+
+A plan is a way to work, not help: it opens for everyone and is not recorded. It
+lives outside the published exercises, so it needs no new version. The repair
+`py7.debug-leakage` has none: its steps would name the bugs to find.
+`plans.test.mjs` builds each exercise in the order of its plan. A new function
+exercise of that size fails the test until it has a plan.

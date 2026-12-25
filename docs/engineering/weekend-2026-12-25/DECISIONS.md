@@ -738,3 +738,18 @@
 **Décision.** Un conseil exact pour chacun. Quand la réponse du serveur est lue dans le mauvais ordre, le conseil rappelle : `status`, puis `data`.
 **Ce qui ne change pas.** Le moteur, le contrat de langage, la correction et les exercices.
 **Preuve.** 15 cas passent par le vrai moteur dans les tests.
+
+## D-108 — Python : un plan de construction pour les exercices les plus longs
+
+**Constat.** Des exercices des Modules 3, 6 et 7 demandent de 30 à 70 lignes de plus que le code de départ, sans palier, et un seul contrôle final.
+**Décision.** Ces exercices affichent « One way to build it, in n steps ». Chaque étape donne un texte, quelques lignes à essayer et ce qu'elles doivent afficher. Le bouton « Try step n » les place sous le code, lance le programme et compare. Il remplace les lignes d'une autre étape, jamais celles de l'apprenant.
+**Pas une aide.** Même choix que pour ATLAS (D-100) : rien n'est enregistré et « on your own » reste possible. À auditer.
+**Vérifié.** Un test construit chaque exercice dans l'ordre du plan : après une étape, ses lignes affichent le bon résultat alors que la suite n'est pas écrite, et l'étape d'après échoue encore. Un long exercice ajouté sans plan fait échouer ce test.
+**Trouvé en route.** Le code de départ de `py6.load-sqlite` charge deux fois : il plante à la première étape. L'exercice est publié, donc inchangé ; le plan le dit.
+**Exception.** La réparation `py7.debug-leakage` n'a pas de plan : il nommerait les défauts à trouver.
+
+## D-109 — Un bloc de code ouvert ne coupe plus l'énoncé
+
+**Constat.** Défaut présent dans QA9 : dans l'atelier Python, ouvrir « See the tests », un fichier ou la solution élargissait tout l'énoncé à 1 128 px. Le texte était coupé à droite, sur téléphone comme sur ordinateur.
+**Décision.** La colonne de l'énoncé garde sa largeur ; une longue ligne de code défile dans son bloc. Une règle de CSS.
+**Vérifié.** Tous les blocs ouverts, à 390 et à 1 280 px, dans un test.

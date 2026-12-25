@@ -23,6 +23,7 @@ import { lessonById } from "../content/index.mjs";
 import { createClient } from "./client.mjs";
 import { failureHtml, returnedNothing } from "./check-help.mjs";
 import { explain } from "./errors.mjs";
+import { PYTHON_PLANS, stepAtEnd, stepShown, withStep } from "./plans.mjs";
 import { zip } from "./zip.mjs";
 import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY } from "./evidence.mjs";
 import { referenceKey } from "./referentials.mjs";
@@ -393,6 +394,7 @@ export function createPythonUI(ctx) {
   ${ex.files || ex.dataFiles ? `<h2>Files</h2>${ex.dataFiles ? `<ul>${Object.keys(ex.dataFiles).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>` : ""}${Object.entries(ex.files ?? {}).map(([f, text]) => `<details class="pydocs"><summary>Read /data/${esc(f)}</summary><pre class="pycode">${esc(text)}</pre></details>`).join("")}` : ""}
   ${ex.mobile.length ? `<p class="tiny muted">Seen on mobile: ${ex.mobile.map((u) => `<span class="tag">${esc(MOBILE_TITLES[u] ?? u)}</span>`).join(" ")}</p>` : `<p class="tiny muted">Not on mobile: an Academy extension.</p>`}
   ${ex.summit?.length ? `<p class="tiny muted">In the Finance Lab: ${ex.summit.map((l) => `<span class="tag">${esc(lessonById[l]?.title ?? l)}</span>`).join(" ")}</p>` : ""}
+  ${planHtml(ex)}
   <details class="pydocs" id="pyDocs"${v.docs && !reviewing[ex.id] ? " open" : ""}><summary>Documentation (free to use)</summary>${ex.docs.map(([t, d]) => `<p><strong>${esc(t)}</strong> — ${esc(d)}</p>`).join("")}</details>
   <h2>Help</h2>
   <ol class="pyhints">${ex.hints.slice(0, v.hints).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
@@ -735,7 +737,7 @@ export function createPythonUI(ctx) {
     } else {
       runPhase = "done";
       setStatus(`Finished in ${secs} s`);
-      if (!withTests) showResult("neutral", "Run finished — not evaluated", "A run is never evidence. Nothing was added to your practice history; your draft is kept.");
+      if (!withTests && !showStep(ex, launch, r)) showResult("neutral", "Run finished — not evaluated", "A run is never evidence. Nothing was added to your practice history; your draft is kept.");
     }
     for (const png of r.figures) {
       const img = document.createElement("img");
@@ -748,6 +750,31 @@ export function createPythonUI(ctx) {
     activeOp = 0;
     syncRunUi();
     if (launchActivityMatches(launch)) finishRuns();
+  }
+
+  // One way to build a long exercise. It is a way to work, not help: nothing is recorded.
+  function planHtml(ex) {
+    const plan = PYTHON_PLANS[ex.id];
+    if (!plan) return "";
+    return `<details class="pydocs" id="pyPlan"><summary>One way to build it, in ${plan.steps.length} steps</summary><p class="tiny muted">You do not have to write everything at once. After each step, press its button: Academy adds a few lines under your code, runs it and compares. This is not help: it changes nothing in your results.</p>${plan.setup ? `<p class="tiny muted">Each step starts with these lines:</p><pre class="pycode">${esc(plan.setup)}</pre>` : ""}<ol class="forms-plan">${plan.steps.map((step, i) => `<li>${esc(step.text)}<pre class="pycode">${esc(step.code)}</pre><p class="tiny muted">It should show:</p><pre class="pycode">${esc(step.see)}</pre>${btn(`Try step ${i + 1}`, `py-step-${i}:${ex.id}`)}</li>`).join("")}</ol></details>`;
+  }
+  function tryStep(arg) {
+    const [i, id] = [Number(arg.split(":")[0]), arg.slice(arg.indexOf(":") + 1)];
+    const el = document.getElementById("pyCode");
+    if (!PYTHON_PLANS[id]?.steps[i] || el?.dataset.exercise !== id || running || operationPending) return;
+    el.value = withStep(PYTHON_PLANS[id], el.value, i);
+    input(el);
+    return execute(exerciseById[id], false);
+  }
+  function showStep(ex, launch, r) {
+    const plan = PYTHON_PLANS[ex.id];
+    const i = stepAtEnd(plan, launch.code);
+    if (i < 0) return false;
+    const works = stepShown(plan, i, r.out.filter(([k]) => k === "stdout").map(([, t]) => t).join(""));
+    const next = i + 1 < plan.steps.length ? `Go on with step ${i + 2}.` : "It was the last step: press Check my answer.";
+    showResult("neutral", works ? `Step ${i + 1} works` : `Step ${i + 1}: not the same yet`, `${works ? next : "Compare the end of the console with what the plan shows."} Nothing is recorded for a run.`);
+    if (!works) document.getElementById("pyExplain").innerHTML = `<div class="pyexplain"><p><strong>Step ${i + 1} should show:</strong></p><pre class="pycode">${esc(plan.steps[i].see)}</pre></div>`;
+    return true;
   }
 
   function showExplain(x) {
@@ -1703,6 +1730,8 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       case "retry":
         document.getElementById("pyExplain").textContent = "";
         return ensureRunner();
+      case "step":
+        return tryStep(arg);
       case "hint": {
         const v = view[arg];
         if (!ex || v.hints >= 3) return;

@@ -190,3 +190,4 @@
 - Conseils d’erreur : 79 erreurs provoquées, 42 règles ajoutées (D-106).
 - PR 127 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `95301ef`.
 - JavaScript : conseils propres au serveur, à la mémoire et aux listes (D-107).
+- Python : plans de construction pour les longs exercices (D-108) ; énoncé coupé par un bloc de code ouvert, corrigé (D-109).

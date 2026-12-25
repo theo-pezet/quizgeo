@@ -2558,6 +2558,8 @@ ol.trail button.t:hover {
   overflow: auto;
   min-width: 0;
   display: grid;
+  /* A long line of code scrolls in its own block: it never widens the text. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   align-content: start;
 }
