@@ -129,3 +129,4 @@
 - ATLAS Module 10 (accessibilité) : sept exercices et contrat `atlas-js-forms-access@1` (D-067).
 - PR 106 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `8e36b3e`.
 - Academy au clavier : focus gardé dans les ateliers ATLAS et entre les pages (D-068).
+- Vitesse mesurée : 2,7 s sur 4G normale, 7,9 s sur 4G lente ; pas de découpage avant publication (D-069).

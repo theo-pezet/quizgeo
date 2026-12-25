@@ -435,3 +435,16 @@
 **Vérification.** `test_atlas_focus.py`, cinq tests, sur trois moteurs en CI.
 **Restent.** Le nom vocal des boutons du menu sépare les mots par un tiret absent à l'écran ; quelques titres de panneau sautent un niveau. Sans effet sur l'usage au clavier.
 **Limite.** axe-core n'a pas été ajouté au dépôt. Aucun lecteur d'écran réel n'a été essayé.
+
+## D-069 — Vitesse de chargement : mesurée, laissée en l'état
+
+**Mesure.** Chromium en taille de téléphone, réseau et processeur ralentis, fichiers compressés. 145 modules, 3,8 Mo, environ 1 Mo sur le réseau.
+
+| Profil | Première visite | Deuxième visite | Premier affichage |
+|---|---|---|---|
+| 4G normale (9 Mbit/s) | 2,7 s | 2,0 s | 0,3 s |
+| 4G lente (1,6 Mbit/s) | 7,9 s | 4,8 s | 0,7 s |
+
+**Limite.** Serveur local en HTTP/1.1, donc plutôt pessimiste : 145 petites demandes passent mieux en HTTP/2. Non mesuré sur Cloudflare ni sur un vrai téléphone.
+**Décision.** Ne pas découper le chargement maintenant. Il faudrait rendre asynchrones des pages qui ne le sont pas, juste avant une publication. L'écran d'attente s'affiche en moins d'une seconde.
+**À revoir** si un essai réel dépasse cinq secondes : charger ATLAS (340 Ko) et les textes Python (237 Ko) à l'ouverture de leur laboratoire.
