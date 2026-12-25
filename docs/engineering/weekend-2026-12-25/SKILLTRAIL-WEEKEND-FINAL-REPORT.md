@@ -7,8 +7,8 @@
 ## A. Synthèse
 
 - **Demandé :** consolider les PR #57 et #58, les publier, écrire le Module 4 d'ATLAS, puis choisir la suite.
-- **Obtenu :** QA9 est en ligne avec ATLAS jusqu'au Module 4. QA12 est préparée, non publiée : Modules 5 à 10, lecture et saisie sur téléphone, aide aux erreurs, sauvegarde plus claire.
-- **État du produit :** les tests automatiques passent sur trois moteurs de navigateur. Personne n'a encore appris avec ces modules.
+- **Obtenu :** QA9 est en ligne avec ATLAS jusqu'au Module 4. QA12 est préparée, non publiée : ATLAS du Module 0A (partir de zéro) au Module 12 (Git), douze modules Python de premiers pas, SQL et modèles de langage, des leçons de tableur, l'aide aux erreurs, la suite proposée partout, des sauvegardes plus sûres.
+- **État du produit :** les tests automatiques passent sur trois moteurs de navigateur. Personne n'a encore appris avec ces modules : c'est la première limite de tout ce travail.
 - **Reste :** publier QA12, l'essayer sur un vrai téléphone, la faire essayer par un débutant.
 
 ## B. Traçabilité Git
@@ -108,6 +108,13 @@
 | Premiers pas avec le web | 8 activités : JSON, adresses, statuts, pages, HTML | Aucun réseau réel ; aucun apprenant réel |
 | Un premier modèle à la main | 9 activités avant le module IA | Aucun apprenant réel |
 | Premiers graphiques | 8 activités, dont un graphique trompeur à réparer | Aucun apprenant réel |
+| ATLAS Module 0A et 1C (D-123, D-127) | Première balise, première ligne de JavaScript : 11 exercices sans rien savoir | Contrôles statiques ; aucun vrai débutant |
+| Python et SQL, premières lignes (D-122, D-124) | Commencer sans avoir jamais codé | Un résultat tapé à la main passe dans les premières activités |
+| Finance, leçons de tableur | Première formule, SUMIF, XLOOKUP, contrôles, rapport du lundi : 5 leçons | Comparé à LibreOffice, pas à Excel |
+| Bibliothèque « Compare » | La même question en tableur, SQL, Python et JavaScript | — |
+| Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 11 activités | Aucun vrai modèle ; prix inventés |
+| Recherche (D-129) | Trouve par d'autres noms et dans le texte des leçons | Liste de synonymes issue de mon jugement |
+| Suite après une réussite (D-113, D-130, D-132) | Plus de cul-de-sac à la fin d'un module ou d'une leçon | — |
 | Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
 | Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
 | Questions rapides et choix (D-047 à D-049) | On ne peut plus deviner à la longueur ou à la place | Environ 320 formulations sans relecture humaine ; 4 étapes de mission inchangées |
@@ -146,9 +153,9 @@ Les 132 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 518 tests réussis à la PR 92.
-- **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local.
-- **Correcteur :** pour les Modules 4 à 8, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
+- **Node :** 750 tests réussis le 25 décembre au soir, 0 échec, et `python/content.test.mjs` lancé à part.
+- **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
+- **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).
 - **Paquet :** contrôles négatifs et simulation du site hébergé (6 tests).
 - **Accessibilité :** axe-core sur 21 écrans, clair et sombre, sans défaut détecté. Un audit automatique ne remplace pas un lecteur d'écran.
@@ -174,12 +181,12 @@ Les 132 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 **Six points de vigilance**
 
-1. Beaucoup de contenu écrit en quatre jours (onze modules ATLAS, dix modules Python, un cas commun), sans apprenant ni relecture humaine.
+1. Beaucoup de contenu écrit en quatre jours (plus de dix modules ATLAS, autant de modules Python, un cas commun), sans apprenant ni relecture humaine.
 2. L'apprenant peut fausser les compteurs du code de la boutique. Le passeport est un carnet d'entraînement, pas un certificat.
 3. Les trois formats de brouillon d'ATLAS se ressemblent et doivent être corrigés ensemble, comme pour D-035.
 4. Les captures de téléphone viennent d'un navigateur de bureau à 390 et 320 px.
 5. QA10 à QA12 préparées sans retour d'usage : un défaut visible seulement en ligne apparaîtrait tard.
-6. Premier chargement : 168 fichiers et 1,3 Mo compressés, contre environ 1 Mo lors de D-069. Le navigateur les garde ensuite. Charger un lab seulement quand on l'ouvre demanderait de revoir Today et le passeport : à décider avec une mesure sur Cloudflare.
+6. Premier chargement : 180 fichiers et 1,42 Mo compressés, contre environ 1 Mo lors de D-069 ; environ 10 s en 4G lente simulée. Le navigateur les garde ensuite. Charger un lab seulement quand on l'ouvre demanderait de revoir Today et le passeport : à décider avec une mesure sur Cloudflare.
 
 **Choix les moins certains :** refuser `fetch` et `await` aux apprenants ; la règle des 2 points du Module 8 ; le délai de 7 jours pour refaire un exercice.
 
@@ -193,6 +200,6 @@ Les 132 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 ## K. Recommandations
 
 1. Publier QA12, puis l'utiliser une heure sur téléphone avant d'ajouter du contenu.
-2. Faire essayer les Modules 0 et 4 par une personne qui débute.
+2. Faire essayer le Module 0A et « Your first line » (Python) par une personne qui n'a jamais codé.
 3. Réunir les trois formats de brouillon d'ATLAS.
 4. Ensuite seulement, choisir le module suivant.
