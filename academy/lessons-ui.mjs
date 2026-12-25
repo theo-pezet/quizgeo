@@ -22,6 +22,7 @@ import { stream } from "./sim/prng.mjs";
 import { uuid } from "./ids.mjs";
 import * as Q from "./sim/quarter.mjs";
 import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
+import { signKey } from "./answer-sign.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -773,7 +774,7 @@ export function createLessonsUI(ctx) {
       return `<fieldset class="choice"${err ? ' aria-invalid="true"' : ""}><legend><strong>${esc(f.label)}</strong></legend>${f.options
         .map((o, j) => `<label><input type="radio" name="${f.key}" value="${j}"${String(value) === String(j) ? " checked" : ""}> ${esc(o)}</label>`)
         .join("")}${err ? `<p class="fielderror" id="err-${f.key}">${esc(err)}</p>` : ""}</fieldset>`;
-    return `<label><strong>${esc(f.label)}</strong><input class="field" name="${f.key}" inputmode="decimal" autocomplete="off" maxlength="24" value="${esc(value)}"${err ? ` aria-invalid="true" aria-describedby="err-${f.key}"` : ""}${i === 0 ? " data-first" : ""}>${err ? `<span class="fielderror" id="err-${f.key}">${esc(err)}</span>` : ""}</label>`;
+    return `<div class="numfield"><label><strong>${esc(f.label)}</strong><input class="field" name="${f.key}" inputmode="decimal" autocomplete="off" maxlength="24" value="${esc(value)}"${err ? ` aria-invalid="true" aria-describedby="err-${f.key}"` : ""}${i === 0 ? " data-first" : ""}>${err ? `<span class="fielderror" id="err-${f.key}">${esc(err)}</span>` : ""}</label>${signKey(esc, f.key, f.label)}</div>`;
   }
 
   // ---------- Spreadsheet grid ----------

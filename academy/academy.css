@@ -3682,3 +3682,40 @@ p.tag {
   align-items: center;
   gap: 8px 16px;
 }
+
+/* The minus sign, for number pads that have none (answer-sign.mjs). */
+.signkey {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .numfield {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: flex-end;
+  }
+  .numfield > label {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+  .numfield:has(.fielderror) {
+    align-items: flex-start;
+  }
+  .numfield:has(.fielderror) .signkey {
+    margin-top: 26px;
+  }
+  .signkey {
+    display: block;
+    flex: none;
+    width: 48px;
+    height: 44px;
+    margin-bottom: 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 20px var(--font-mono);
+    cursor: pointer;
+  }
+}

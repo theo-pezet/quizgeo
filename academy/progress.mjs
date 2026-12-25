@@ -14,6 +14,7 @@
 
 import { generateCase, grade, parseAnswer } from "./finance-engine.mjs";
 import { generateCase2 } from "./sim/finance2.mjs";
+import { splitSign } from "./answer-sign.mjs";
 import { uuid, hash, canonical } from "./ids.mjs";
 import { checkGames, mergeGames } from "./games.mjs";
 import { metricSkill, registryVersion } from "./skills.mjs";
@@ -651,12 +652,13 @@ const UNIT_NAME = { "€": "euros", "%": "a percentage", "×": "a multiple (×)"
 // must be the metric's unit: "30.15 %" is not accepted as a CAC in euros.
 // Returns { text } (without the unit) or { error } explaining the mismatch.
 export function readAnswer(value, metric) {
-  let t = String(value ?? "").trim();
+  let { sign, rest: t } = splitSign(String(value ?? "").trim());
   let unit = null;
   const lead = /^(€|eur)\s*/i.exec(t);
   if (lead) {
     unit = "€";
     t = t.slice(lead[0].length);
+    if (!sign) ({ sign, rest: t } = splitSign(t));
   }
   const tail = /\s*(€|eur|euros?|%|x|×|pp|pts|points|percentage points)$/i.exec(t);
   if (tail) {
@@ -674,7 +676,7 @@ export function readAnswer(value, metric) {
           ? "This answer is a change in percentage points (pp), not a percentage."
           : `This value is in ${UNIT_NAME[unit]}, but the answer is expected in ${UNIT_NAME[expected]}.`,
     };
-  return { text: t };
+  return { text: sign + t };
 }
 
 // Calculator input: the unit is ignored (no metric involved).
@@ -682,8 +684,8 @@ export function readAnswer(value, metric) {
 // read as 72, 30.15, 1.6 and 1.6. Grouping separators stay refused:
 // "1,000" could mean one thousand or one.
 export function normalizeAnswer(value) {
-  return String(value ?? "")
-    .trim()
+  const { sign, rest } = splitSign(String(value ?? "").trim().replace(/^€\s*/, ""));
+  return sign + rest
     .replace(/^€\s*/, "")
     .replace(/\s*(%|€|x|×|EUR)$/i, "")
     .trim();
