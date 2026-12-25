@@ -830,3 +830,11 @@
 **Sans service réel.** Le modèle est simulé par une fonction aux réponses préparées. Aucun réseau, aucune clé, aucun coût, et des tests qui donnent toujours le même résultat.
 **Limite.** L'apprenant ne voit pas un vrai modèle se tromper. Les prix des exemples sont fictifs. Le contenu n'a pas été relu par une personne du métier.
 **À confirmer.** La notion `language-models-in-code`, ajoutée à la carte des compétences.
+
+## D-120 — Projet libre : « Should an assistant sort the messages? »
+
+**Constat.** Les onze activités de D-119 sont courtes. Il manquait un endroit où tout sert ensemble, jusqu'à une décision.
+**Décision.** Un projet libre de Harbor & Pine, à côté des deux premiers. Le prompt B a le meilleur score (36 sur 40 contre 33), mais rate 3 messages dangereux sur 8 contre 1. L'apprenant ajoute des mots d'alerte, mesure ce qu'ils réparent et la fausse alerte qu'ils créent, puis écrit sa recommandation.
+**Données.** Messages et réponses écrits à la main, et présentés comme tels. Aucun modèle n'a été appelé.
+**Registre.** `PRACTICE_TEMPLATES`, pour ne pas modifier la liste des projets numérotés que des tests publiés fixent.
+**Limite.** Les coûts et les durées sont inventés ; ils se changent dans `config.py`.

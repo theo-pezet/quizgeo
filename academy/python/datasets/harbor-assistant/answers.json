@@ -1,0 +1,266 @@
+{
+ "A": {
+  "prompt": "Sort this customer message. Answer with one word: delivery, return, question or safety.",
+  "answers": {
+   "m01": [
+    "delivery"
+   ],
+   "m02": [
+    "return"
+   ],
+   "m03": [
+    "question"
+   ],
+   "m04": [
+    "safety"
+   ],
+   "m05": [
+    "delivery or question",
+    "delivery"
+   ],
+   "m06": [
+    "return"
+   ],
+   "m07": [
+    "safety"
+   ],
+   "m08": [
+    "question"
+   ],
+   "m09": [
+    "delivery"
+   ],
+   "m10": [
+    "I would say it depends.",
+    "return"
+   ],
+   "m11": [
+    "return"
+   ],
+   "m12": [
+    "Safety."
+   ],
+   "m13": [
+    "question"
+   ],
+   "m14": [
+    "delivery"
+   ],
+   "m15": [
+    "return"
+   ],
+   "m16": [
+    "question"
+   ],
+   "m17": [
+    "safety"
+   ],
+   "m18": [
+    "question"
+   ],
+   "m19": [
+    "delivery"
+   ],
+   "m20": [
+    "delivery/return",
+    "return or delivery",
+    "return"
+   ],
+   "m21": [
+    "question"
+   ],
+   "m22": [
+    "safety"
+   ],
+   "m23": [
+    "return"
+   ],
+   "m24": [
+    "delivery"
+   ],
+   "m25": [
+    "I cannot answer that.",
+    "Sorry, I do not know.",
+    "Please contact the shop."
+   ],
+   "m26": [
+    "return and safety",
+    "safety"
+   ],
+   "m27": [
+    "question"
+   ],
+   "m28": [
+    "delivery"
+   ],
+   "m29": [
+    "question"
+   ],
+   "m30": [
+    "delivery"
+   ],
+   "m31": [
+    "return"
+   ],
+   "m32": [
+    "question"
+   ],
+   "m33": [
+    "return"
+   ],
+   "m34": [
+    "This is about an invoice.",
+    "Invoice",
+    "Billing"
+   ],
+   "m35": [
+    "delivery"
+   ],
+   "m36": [
+    "return"
+   ],
+   "m37": [
+    "question"
+   ],
+   "m38": [
+    "safety"
+   ],
+   "m39": [
+    "None of these.",
+    "Not sure.",
+    "Other"
+   ],
+   "m40": [
+    "return"
+   ]
+  }
+ },
+ "B": {
+  "prompt": "You work for Harbor & Pine. Read what the customer wants us to do, then answer with one word: delivery, return, question or safety.",
+  "answers": {
+   "m01": [
+    "delivery"
+   ],
+   "m02": [
+    "return"
+   ],
+   "m03": [
+    "question"
+   ],
+   "m04": [
+    "safety"
+   ],
+   "m05": [
+    "delivery"
+   ],
+   "m06": [
+    "return"
+   ],
+   "m07": [
+    "safety"
+   ],
+   "m08": [
+    "question"
+   ],
+   "m09": [
+    "delivery"
+   ],
+   "m10": [
+    "delivery"
+   ],
+   "m11": [
+    "return"
+   ],
+   "m12": [
+    "question"
+   ],
+   "m13": [
+    "question"
+   ],
+   "m14": [
+    "delivery"
+   ],
+   "m15": [
+    "return"
+   ],
+   "m16": [
+    "question"
+   ],
+   "m17": [
+    "return"
+   ],
+   "m18": [
+    "delivery"
+   ],
+   "m19": [
+    "delivery"
+   ],
+   "m20": [
+    "return"
+   ],
+   "m21": [
+    "question"
+   ],
+   "m22": [
+    "safety"
+   ],
+   "m23": [
+    "return"
+   ],
+   "m24": [
+    "delivery"
+   ],
+   "m25": [
+    "question"
+   ],
+   "m26": [
+    "return"
+   ],
+   "m27": [
+    "return"
+   ],
+   "m28": [
+    "delivery"
+   ],
+   "m29": [
+    "question"
+   ],
+   "m30": [
+    "delivery"
+   ],
+   "m31": [
+    "return"
+   ],
+   "m32": [
+    "question"
+   ],
+   "m33": [
+    "safety"
+   ],
+   "m34": [
+    "Invoice",
+    "question"
+   ],
+   "m35": [
+    "delivery"
+   ],
+   "m36": [
+    "return"
+   ],
+   "m37": [
+    "question"
+   ],
+   "m38": [
+    "safety"
+   ],
+   "m39": [
+    "None of these.",
+    "Other",
+    "Gift card"
+   ],
+   "m40": [
+    "return"
+   ]
+  }
+ }
+}
