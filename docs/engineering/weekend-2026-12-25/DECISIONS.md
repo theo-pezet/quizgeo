@@ -665,3 +665,8 @@
 **Décision.** Un objectif par ligne (l'exercice le redonne en entier), « Not started » gardé pour les lecteurs d'écran seulement, et un retour « All modules » après chaque module. Résultat : 16 819 px.
 **Écarté.** Replier les modules : les tests publiés ouvrent un exercice directement dans la liste, et un exercice replié se cherche moins bien dans la page.
 **Aussi.** Premiers graphiques passe avant le premier regard sur les données, dont le texte annonce pandas « in the next module ».
+
+## D-098 — Les exercices pandas, NumPy et matplotlib passent enfin en CI
+
+**Constat.** « Python scientific stack » est le seul travail CI qui dispose de ces bibliothèques. Il ne démarrait qu'à la main ou sur l'ancienne branche `academy/forge`, et n'avait pas tourné depuis le 18 décembre. Les PR 120 à 122 affirment à tort que la CI a joué ces tests : ils n'avaient été joués que dans mon conteneur.
+**Décision.** Il démarre aussi sur chaque PR qui touche à l'atelier Python. Dépôt public : aucun coût.

@@ -9,6 +9,10 @@ on:
   push:
     branches: ['academy/forge']
     paths: ['academy/python-runner/**', 'academy/python/**', 'academy/tools/fetch-pyodide-packages.py', 'academy/tools/serve-python.py', 'academy/tests/scientific/**', '.github/workflows/python-scientific-stack.yml']
+  # On pull requests too: the general CI has no pandas, NumPy or matplotlib, so
+  # the exercises that need them are only run here.
+  pull_request:
+    paths: ['academy/python-runner/**', 'academy/python/**', 'academy/tools/fetch-pyodide-packages.py', 'academy/tools/serve-python.py', 'academy/tests/scientific/**', '.github/workflows/python-scientific-stack.yml']
 permissions:
   contents: read
 jobs:
