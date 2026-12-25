@@ -250,3 +250,4 @@
 - Tableur : cinq messages corrigés après douze fautes types essayées sur 15 exercices (liste à tort accusée, COUNTA sans explication, texte appelé nombre, % après une cellule, nombre juste écrit avec virgule). `sheet/said-right.test.mjs`.
 - JavaScript : conseils mesurés sur 1 067 fautes glissées ; oubliés et trompeurs corrigés (D-140).
 - Python : 2 663 fautes glissées ; conseil fourre-tout ramené de 327 à 26 cas (D-141).
+- Python : dans l'atelier, une erreur à l'exécution ne montre pas sa ligne ; le conseil la lit maintenant dans le code lancé. Dix fautes vérifiées avec le Python 3.14 de l'atelier (`test_python_slips.py`).

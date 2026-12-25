@@ -242,11 +242,13 @@ const FIRST = [
   ["IndentationError", /^expected an indented block after function definition/, "The lines of a function start with 4 more spaces than its def. If it has no line yet, write pass."],
 ];
 
-// The learner's own line that failed, as the traceback shows it.
-function failedLine(stderr) {
+// The learner's own line that failed. The workspace shows it for a syntax error
+// only: for the others it is read in the code that ran.
+function failedLine(stderr, code = "") {
   const lines = stderr.split("\n");
   const at = lines.findLastIndex((l) => /File "main\.py", line \d+/.test(l));
-  return at < 0 ? "" : (lines[at + 1] ?? "");
+  if (at < 0) return "";
+  return /^ {4}/.test(lines[at + 1] ?? "") ? lines[at + 1] : (code.split("\n")[/line (\d+)/.exec(lines[at])[1] - 1] ?? "");
 }
 
 // Python often says only "invalid syntax". The line itself tells more.
@@ -284,6 +286,7 @@ function syntaxAdvice(message, code) {
     if ((m = /(?:""|[)\]])([a-z]\w{2,})\s*\(/.exec(bare))) return `A dot is missing before ${m[1]}.`;
     if ((m = /^\s*for\s+(\w+)\s+(\w+)\s+in\b/.exec(bare))) return `Two names take a comma between them: for ${m[1]}, ${m[2]} in …`;
     if (/^\s*from\s+[\w.]+\s+(?!import\b)\w+/.test(bare)) return "Write from module import name: the word import is missing or misspelled.";
+    if (/[\w)\]]\s+x\s+[\w(]/.test(bare)) return "To multiply, write * and not x.";
     if ((m = /^\s*(?:return|print\(|\w+\s*=).*?(?<![\w.])([A-Za-z_]\w*)\s+([A-Za-z_]\w*)/.exec(bare)) && !KEYWORDS.includes(m[1]) && !KEYWORDS.includes(m[2])) return `${m[1]} and ${m[2]} follow each other. Add the missing comma, or the sign between them.`;
     if ((m = /(?<![\w.])([A-Za-z_]\w*)\s+""/.exec(bare)) && !KEYWORDS.includes(m[1]) && !/^print$/.test(m[1])) return `${m[1]} and a text follow each other. Add the missing comma, or the sign between them.`;
     const unnamed = bare.replace(/([(,]\s*)\w+\s*=(?!=)/g, "$1"); // round(x, ndigits=2) is not a comparison
@@ -292,8 +295,8 @@ function syntaxAdvice(message, code) {
   return null;
 }
 
-function byRule({ type, message }, stderr) {
-  const code = failedLine(stderr);
+function byRule({ type, message }, stderr, source) {
+  const code = failedLine(stderr, source);
   if (type === "SyntaxError") {
     const text = syntaxAdvice(message, code);
     if (text) return text;
@@ -364,8 +367,9 @@ function precise({ type, message }, stderr) {
   return null;
 }
 
-// Returns null when the text holds no recognisable Python error.
-export function explain(stderr) {
+// Returns null when the text holds no recognisable Python error. `source` is
+// the main.py that ran.
+export function explain(stderr, source = "") {
   if (typeof stderr !== "string" || !stderr) return null;
   const lines = stderr.trimEnd().split("\n");
   let last = null;
@@ -391,7 +395,7 @@ export function explain(stderr) {
     detail = `A function was called with fewer arguments than it has parameters.${names ? ` Missing: ${names}.` : ""}`;
   }
   if (last.type === "ValueError" && /invalid literal for int\(\)/.test(last.message)) detail = "int() received text that is not a whole number (for example '12.5' or ' 12'). Use float() for decimals, and .strip() for spaces.";
-  detail = byRule(last, stderr) ?? precise(last, stderr) ?? detail;
+  detail = byRule(last, stderr, source) ?? precise(last, stderr) ?? detail;
   return { type: last.type, message: last.message, line, what: known?.[0] ?? WHAT[last.type] ?? `Python raised ${last.type}.`, fix: detail, mobile: known?.[2] ?? [] };
 }
 

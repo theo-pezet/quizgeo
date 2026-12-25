@@ -22,6 +22,7 @@ const CASES = [
   ["from math impot sqrt", /from module import name/],
   ["for a b in [(1, 2)]:\n    pass", /for a, b in/],
   ["stock = 1\nprint(stock \"left\")", /stock and a text follow each other/],
+  ["a = 3\nb = a / 2 x 100", /write \* and not x/],
   ["def f(a, b):\n    return a b", /a and b follow each other/],
   ["d = {\"a\": \"1\" \"b\": \"2\"}", /comma is missing between two pairs/],
   ["d = {\"a\": 1}\nx = int(d[\"a\")", /The \[ opened before it is still open\. Add \]/],
@@ -38,4 +39,10 @@ test("right writing is not blamed", { skip: real ? false : "needs Python 3.12" }
   assert.doesNotMatch(fix("print(round(2.5, ndigits=1) 3)"), /write ==/);
   assert.doesNotMatch(fix("datefromisoformat(\"2026-01-01\")"), /dot is missing/);
   assert.match(fix("else if 2 > 1:\n    pass"), /elif/);
+});
+
+test("an error while running reads its line in the code that ran", () => {
+  const stderr = 'Traceback (most recent call last):\n  File "main.py", line 2, in <module>\nNameError: name \'rowsappend\' is not defined\n';
+  assert.match(explain(stderr, "rows = []\nrowsappend(1)").fix, /dot is missing: rows\.append/);
+  assert.match(explain(stderr).fix, /Check the spelling/);
 });

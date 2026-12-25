@@ -742,7 +742,7 @@ export function createPythonUI(ctx) {
     } else if (r.type === "error") {
       runPhase = "error";
       setStatus(`Your code stopped on an error (${secs} s)`);
-      showExplain(explain(r.out.filter(([k]) => k === "stderr").map(([, t]) => t).join("")));
+      showExplain(explain(r.out.filter(([k]) => k === "stderr").map(([, t]) => t).join(""), code));
       if (!withTests) showResult("neutral", "Not evaluated — execution error", "Nothing was recorded; your draft is kept. Fix the error and run Check my answer when ready.");
     } else {
       runPhase = "done";
@@ -1586,7 +1586,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     } else if (r.type === "error") {
       runPhase = "error";
       setStatus(`Stopped on an error (${secs} s)`);
-      showExplain(explain(r.out.filter(([k]) => k === "stderr").map(([, t]) => t).join("")));
+      showExplain(explain(r.out.filter(([k]) => k === "stderr").map(([, t]) => t).join(""), p.entry === "main.py" ? files.find((x) => x.path === p.entry).text : ""));
       showResult("neutral", "Not evaluated — execution error", "Nothing was recorded as evidence; your project files are kept.");
     } else {
       runPhase = "done";
