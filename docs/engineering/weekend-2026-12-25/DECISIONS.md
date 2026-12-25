@@ -915,4 +915,12 @@ La recommandation demande « les deux ou trois chiffres derrière chaque décisi
 
 ## D-134 — Réviser seulement ce qui a été appris
 
-Essai : quatre exercices réussis, retour quatre jours après. La révision de la marge brute venait de la leçon sur la contribution, jamais ouverte, avec une notion inconnue. Une révision vient maintenant d'une leçon déjà pratiquée ; les autres leçons s'ajoutent quand elles le sont. Contrôlé pour chaque exercice de chaque leçon. Les délais, les preuves et la règle « deux réussites espacées, sur deux cas » ne changent pas. Défaut présent en QA9.
+Essai : quatre exercices réussis, retour quatre jours après. La révision de la marge brute venait de la leçon sur la contribution, jamais ouverte, avec une notion inconnue. Une révision vient maintenant d'une leçon déjà pratiquée ; les autres leçons s'ajoutent quand elles le sont. Contrôlé pour chaque exercice de chaque leçon. Python avait le même défaut, sous une autre forme : après les activités proches, la révision des opérations arithmétiques menait au module sur les modèles de langage. Les modules déjà pratiqués passent d'abord ; sinon l'écran et le passeport disent que l'activité est dans un module non commencé. ATLAS n'est pas concerné : il ne repropose que des exercices réussis. Les délais, les preuves et la règle « deux réussites espacées, sur deux cas » ne changent pas. Défaut présent en QA9.
+
+## D-135 — Un passeport vide mène à un premier exercice
+
+Le passeport d'un débutant disait trois fois « no skill practised yet », sans bouton. Tant qu'aucune compétence n'est pratiquée, il montre le même départ que « Today » et les autres sujets. Le bloc disparaît à la première compétence. Aucune règle de preuve ne change.
+
+## D-136 — SQL : dire pourquoi des lignes manquent
+
+Une requête correcte en syntaxe mais fausse recevait « 5 rows expected, your query gives 0 rows ». Un conseil s'ajoute à côté : majuscules d'un texte, `= NULL`, condition ou LIMIT trop large ou trop stricte, JOIN qui perd des lignes, colonnes inversées, ordre. Il lit le message du correcteur ; les tests, la note et les preuves ne changent pas. Contrôlé avec sept erreurs classiques sur les vrais messages. Il propose des causes probables, pas une certitude.
