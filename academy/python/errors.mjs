@@ -1,6 +1,7 @@
 // Explains a Python traceback in plain English: where (the line of the
 // learner's code), what, and the usual fix. The full traceback stays visible.
 // Each explanation names the mobile units that teach the error.
+import { librarySlip } from "./library-slips.mjs";
 import { oneSlip, sqlSlip } from "./sql-slips.mjs";
 
 const E = {
@@ -299,6 +300,8 @@ function byRule({ type, message }, stderr, source) {
     const text = sqlSlip(message, source);
     if (text) return text;
   }
+  const slip = librarySlip(type, message, code, source);
+  if (slip) return slip;
   // losersappend for losers.append
   const glued = type === "NameError" && /^name '\w+?((?:append|items|values|keys|get|split|strip|lower|upper|replace|join|sort|format|startswith|endswith|execute|fetchall|setdefault))' is not defined/.exec(message);
   const instead = /Did you mean: '(\w+)'/.exec(message)?.[1];
@@ -318,7 +321,7 @@ function byRule({ type, message }, stderr, source) {
   const alike = !asked || near.toLowerCase() === asked.toLowerCase() || near.replace(/s$/, "") === asked.replace(/s$/, "") || near[0] === asked[0];
   if (near && alike && !/^Can only use|^name '(?:pd|np|plt)'/.test(message)) return null;
   if (/^exceptions must derive from/.test(message)) return "raise needs an error, not a text: raise ValueError(\"why\").";
-  if (/^\s*raise\b/.test(code)) return "This line stops the program on purpose, with raise. The message says why: look at the test just above it.";
+  if (/^\s*raise\b/.test(code) && !/^(?:Syntax|Indentation|Tab)Error$/.test(type)) return "This line stops the program on purpose, with raise. The message says why: look at the test just above it.";
   for (const [kind, pattern, advice] of RULES) {
     const m = kind === type && message.match(pattern);
     const text = m && (typeof advice === "string" ? advice : advice(m, code, stderr));
@@ -330,6 +333,7 @@ function byRule({ type, message }, stderr, source) {
 // The usual fix for one exact message, or null when the message does not settle it.
 function precise({ type, message }, stderr) {
   const near = message.match(/Did you mean:? '([^']+)'\?/);
+  if (near && type === "TypeError" && /unexpected keyword argument/.test(message)) return `Did you mean ${near[1]}=? Spelling and capitals must match exactly.`;
   if (near && (type === "NameError" || type === "AttributeError" || type === "ImportError" || type === "ModuleNotFoundError"))
     return `Did you mean ${near[1]}? Spelling and capitals must match exactly.`;
   if (type === "TypeError" && /object is not callable/.test(message))

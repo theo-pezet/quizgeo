@@ -106,3 +106,20 @@ def test_quarter_shows_the_month_just_played_on_a_phone(page):
     assert "Quarter finished" in text and "deciding the next one" not in text
     assert page.evaluate("document.activeElement.id") == "quarterDebriefTitle"
     assert page.errors == []
+
+
+def test_quarter_on_a_phone(page, base_url):
+    page.set_viewport_size({"width": 390, "height": 844})
+    open_quarter(page)
+    act(page, "l-gstart-mission.quarter")
+    # The figures come first: no field is opened, so no keyboard hides them.
+    assert page.evaluate("document.activeElement.id") == "quarterMonthTitle"
+    for _ in range(3):
+        play(page, 25000)
+    text = page.inner_text(".quarter")
+    assert "Hindsight: your totals, best split" in text and "With the same money each month" in text
+    # The four answers of a question sit on two rows of two.
+    tops = page.eval_on_selector_all('input[name="risk"]', "els => els.map((e) => Math.round(e.getBoundingClientRect().top))")
+    assert tops[0] == tops[1] < tops[2] == tops[3]
+    assert page.evaluate("document.documentElement.scrollWidth") <= 390
+    assert page.evaluate(CONTRAST) == []
