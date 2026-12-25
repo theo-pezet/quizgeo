@@ -348,3 +348,10 @@
 **Décision.** Les groupes « browser » utilisent l'image officielle Playwright, à la version déjà épinglée (1.63.0) et figée par son empreinte. Elle contient les navigateurs et leurs paquets.
 **Protections.** Mêmes tests, mêmes navigateurs, même verdict final. Une étape en plus : si un navigateur ne démarre pas, le groupe échoue. Avant, les tests concernés pouvaient être sautés sans bruit.
 **À retenir.** Changer la version de Playwright demande de changer l'image en même temps. Le workflow de paquet installe toujours Chromium à l'ancienne manière.
+
+## D-058 — « Use this tab » : choisir l'onglet qui enregistre
+
+**Constat.** Un seul onglet enregistre à la fois. Avec un vieil onglet oublié, cas courant sur téléphone, le nouveau passait en lecture seule avec « browser locks are unavailable. Local writes disabled » et aucun moyen d'agir.
+**Décision.** Un bouton « Use this tab » demande la place à l'autre onglet. Celui-ci termine ses enregistrements, puis se recharge en lecture seule.
+**Protections.** Rien n'est pris de force : si l'autre onglet contient un travail non enregistré, il refuse et l'apprenant choisit en connaissance de cause. S'il importe ou exporte, il faut attendre. S'il ne répond pas, la page le dit et demande de le fermer. Jamais deux onglets n'écrivent ensemble : le verrou du navigateur reste la seule autorité.
+**Limites.** Un onglet encore ouvert sur QA9 ne connaît pas ce bouton : il faut le fermer. Le comportement d'un onglet mis en veille par un vrai téléphone n'est pas testé.
