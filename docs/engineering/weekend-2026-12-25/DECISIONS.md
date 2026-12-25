@@ -272,3 +272,11 @@
 **Décision.** Sur écran tactile, chaque champ numérique a une touche « ± ». Elle est présente partout, pour ne pas trahir le signe attendu. Le signe est accepté avant ou après « € », en tiret court ou en vrai signe moins. Les séparateurs de milliers restent refusés.
 **Notation.** Inchangée : ces écritures étaient refusées avant d'être notées.
 **Limite.** Vérifié dans Chromium en mode tactile simulé, pas sur un iPhone réel. À essayer lundi.
+
+## D-047 — Questions rapides du Finance Lab, version 3 : on ne peut plus deviner à la longueur
+
+**Constat.** Dans 218 des 279 questions en service (78 %), la bonne réponse était la plus longue, face à des « Yes », « No » ou « Nothing ». Avec trois choix, le hasard donnerait 33 %. Choisir la phrase la plus longue suffisait donc presque toujours, et la preuve inscrite au passeport valait peu.
+**Décision.** Version 3 : mauvaises réponses réécrites dans 216 questions, plausibles et aussi développées que la bonne. Questions, compétences et bonnes réponses inchangées, sauf une bonne réponse raccourcie. La bonne réponse est maintenant la plus longue dans 23 % des cas, la plus courte dans 28 %.
+**Compatibilité.** Les versions 1 et 2 restent disponibles pour les questions déjà ouvertes et les preuves passées. Les preuves de la version 2 ne sont pas retirées.
+**Garde-fou.** Un test refuse que la bonne réponse soit la plus longue, ou la plus courte, dans plus de 35 % des questions.
+**À relire à l'audit.** Les 216 formulations viennent d'une seule passe, sans relecture humaine. `math.ratios` reste en version 2, car un test publié exige cette version. Les questions à choix des exercices et des missions ont un biais proche et n'ont pas été reprises.
