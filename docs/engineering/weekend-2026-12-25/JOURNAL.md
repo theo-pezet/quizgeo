@@ -163,3 +163,7 @@
 - Tableur : une formule refusée dit quoi écrire ; une formule fausse dit où est l'erreur, preuve à l'appui (D-089).
 - PR 118 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `452dbe4`.
 - ATLAS Module 11 (débogage) : cinq activités et un projet, sans changement du Runner (D-090).
+- PR 119 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `2471ed9`.
+- Module SQL dans le laboratoire Python : 14 activités, conseils d'erreur SQL, fichiers lisibles dans la page (D-091).
+- Premiers pas avec pandas : dix activités avant le grand nettoyage (D-092).
+- Premiers pas avec les données du web : huit activités (D-093). CI de la PR 120 en échec une fois (nombre de modules attendu), corrigée.

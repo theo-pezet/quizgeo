@@ -665,6 +665,143 @@
    ]
   },
   {
+   "id": "python:py3.pd-columns",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-9",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-selecting.write",
+    "python.functions.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-filter",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10"
+   ],
+   "skills": [
+    "python.pandas-selecting.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-top",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10"
+   ],
+   "skills": [
+    "python.pandas-selecting.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-missing",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10"
+   ],
+   "skills": [
+    "python.pandas-cleaning.write",
+    "python.data-validation.write",
+    "python.pandas-selecting.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-groups",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-aggregating.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-shares",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10"
+   ],
+   "skills": [
+    "python.pandas-aggregating.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-merge",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-joining.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-repeated",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.pandas-joining.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-pivot",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.pandas-aggregating.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-predict",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-aggregating.interpret"
+   ]
+  },
+  {
    "id": "python:py3.pd-load",
    "version": 1,
    "module": "data-pandas",
@@ -1062,6 +1199,287 @@
     "python.time-series-in-pandas.interpret",
     "python.dates-and-times.interpret",
     "python.automation-and-scheduling.interpret"
+   ]
+  },
+  {
+   "id": "python:py8.select-where",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.write"
+   ]
+  },
+  {
+   "id": "python:py8.null",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py8.group",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.write"
+   ]
+  },
+  {
+   "id": "python:py8.predict",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.interpret"
+   ]
+  },
+  {
+   "id": "python:py8.join",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-joins.write"
+   ]
+  },
+  {
+   "id": "python:py8.left-join",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-joins.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py8.counted-twice",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "debug",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-joins.debug"
+   ]
+  },
+  {
+   "id": "python:py8.months",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write",
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py8.came-back",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write",
+    "python.sql-queries.write"
+   ]
+  },
+  {
+   "id": "python:py8.best-of-each",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py8.month-change",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py8.audit",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "debug",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-joins.debug",
+    "python.reviewing-generated-code.debug"
+   ]
+  },
+  {
+   "id": "python:py8.trust",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.interpret"
+   ]
+  },
+  {
+   "id": "python:py8.monday",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write",
+    "python.sql-joins.write",
+    "python.sql-queries.write"
+   ]
+  },
+  {
+   "id": "python:py9.json-answer",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write",
+    "python.web-apis-and-secrets.write"
+   ]
+  },
+  {
+   "id": "python:py9.missing-field",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1",
+    "py-4"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py9.build-address",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1",
+    "py-web-1"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write",
+    "python.http-requests.write"
+   ]
+  },
+  {
+   "id": "python:py9.status",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1",
+    "py-12"
+   ],
+   "skills": [
+    "python.http-requests.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py9.all-pages",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.http-requests.write",
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.page-titles",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.string-methods.write",
+    "python.web-scraping.write"
+   ]
+  },
+  {
+   "id": "python:py9.read-exchange",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-http-1",
+    "py-12"
+   ],
+   "skills": [
+    "python.http-requests.interpret",
+    "python.web-scraping.interpret"
+   ]
+  },
+  {
+   "id": "python:py9.catalogue",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1",
+    "py-web-1"
+   ],
+   "skills": [
+    "python.web-apis-and-secrets.write",
+    "python.data-validation.write",
+    "python.http-requests.write"
    ]
   },
   {
@@ -2106,6 +2524,86 @@
    "to": "concept:arithmetic-operators"
   },
   {
+   "from": "python:py3.pd-columns",
+   "type": "practises",
+   "to": "concept:pandas-reading-data"
+  },
+  {
+   "from": "python:py3.pd-columns",
+   "type": "practises",
+   "to": "concept:pandas-selecting"
+  },
+  {
+   "from": "python:py3.pd-filter",
+   "type": "practises",
+   "to": "concept:pandas-selecting"
+  },
+  {
+   "from": "python:py3.pd-top",
+   "type": "practises",
+   "to": "concept:pandas-selecting"
+  },
+  {
+   "from": "python:py3.pd-missing",
+   "type": "practises",
+   "to": "concept:pandas-cleaning"
+  },
+  {
+   "from": "python:py3.pd-missing",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.pd-groups",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-shares",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-merge",
+   "type": "practises",
+   "to": "concept:pandas-joining"
+  },
+  {
+   "from": "python:py3.pd-merge",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-repeated",
+   "type": "practises",
+   "to": "concept:pandas-joining"
+  },
+  {
+   "from": "python:py3.pd-repeated",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-pivot",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-predict",
+   "type": "practises",
+   "to": "concept:pandas-selecting"
+  },
+  {
+   "from": "python:py3.pd-predict",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-predict",
+   "type": "practises",
+   "to": "concept:pandas-joining"
+  },
+  {
    "from": "python:py3.pd-load",
    "type": "practises",
    "to": "concept:pandas-reading-data"
@@ -2394,6 +2892,231 @@
    "from": "python:py5.review-dashboard",
    "type": "practises",
    "to": "concept:automation-and-scheduling"
+  },
+  {
+   "from": "python:py8.select-where",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.select-where",
+   "type": "practises",
+   "to": "concept:sql-from-python"
+  },
+  {
+   "from": "python:py8.null",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.null",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py8.group",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.predict",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.join",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.join",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.left-join",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.left-join",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py8.counted-twice",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.counted-twice",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py8.months",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.months",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py8.came-back",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.came-back",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.best-of-each",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.best-of-each",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.month-change",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.month-change",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py8.audit",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.audit",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py8.trust",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.trust",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.monday",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.monday",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.monday",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py9.json-answer",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py9.json-answer",
+   "type": "practises",
+   "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py9.missing-field",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py9.missing-field",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py9.missing-field",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.build-address",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py9.build-address",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.status",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.status",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py9.all-pages",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.all-pages",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.page-titles",
+   "type": "practises",
+   "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py9.page-titles",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.read-exchange",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.read-exchange",
+   "type": "practises",
+   "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py9.catalogue",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py9.catalogue",
+   "type": "practises",
+   "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py9.catalogue",
+   "type": "practises",
+   "to": "concept:data-validation"
   },
   {
    "from": "python:py6.normalize-url",

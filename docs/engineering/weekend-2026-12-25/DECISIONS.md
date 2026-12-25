@@ -617,3 +617,25 @@
 **Défaut trouvé en regardant l'écran.** Le bug non signalé faisait échouer les cinq contrôles du projet dès l'ouverture : il était dévoilé et cachait les progrès. Chaque réparation fait maintenant passer son contrôle et lui seul, sous test.
 **Corrigé au passage.** Les panneaux des Modules 9 et 10 avaient l'identifiant HTML `undefined`.
 **Test modifié.** `test_atlas_path.py` (jamais publié) compte 12 modules au lieu de 11.
+
+## D-091 — SQL, de la première requête aux comparaisons
+
+**Constat.** Le laboratoire Python demandait des jointures, `NULL`, `HAVING` et des paramètres dès sa première activité SQL. Rien n'y menait. SQL est pourtant une compétence de base en analyse de données.
+**Décision.** Un module de 14 activités dans le laboratoire Python, sur une petite boutique. Le Runner contient déjà SQLite : aucun changement de sécurité, aucun téléchargement. Détails : `academy/PYTHON-CURRICULUM.md`, §10.
+**Place.** Avant Web & Data Engineering. Deux modules changent de numéro à l'écran ; aucun identifiant, aucune progression ne change.
+**Aussi.** Le contenu des fichiers texte d'un exercice se lit maintenant dans la page (« Read shop.sql »), pour tous les modules. Quatorze erreurs SQL courantes ont leur conseil, relevées sur la version de SQLite du Runner.
+**Vérifié.** Solutions justes sur 299 boutiques tirées au hasard ; toutes les réponses fausses échouent.
+
+## D-092 — Dix petites étapes avant le premier vrai fichier pandas
+
+**Constat.** J'ai mesuré chaque exercice Python (longueur de la consigne, de la solution). La marche la plus haute est dans le module pandas : 10 lignes, puis 60. Filtrer, trier, grouper et joindre une petite table n'étaient jamais travaillés seuls.
+**Décision.** Dix activités au début du module, dont la première jointure pandas du programme. Les activités publiées gardent leur identifiant, leur version et leur contenu ; leur rang dans le module change.
+**CI.** Le travail « Python scientific stack » joue un fichier de tests de plus. Rien n'est retiré.
+**Aussi.** Un fichier texte n'apparaît plus deux fois dans la page (nom, puis contenu).
+
+## D-093 — Huit petites étapes avant Web & Data Engineering
+
+**Constat.** Même mesure que D-092 : ce module s'ouvrait sur une fonction de 46 lignes, sans avoir fait lire une seule réponse JSON.
+**Décision.** Un module court juste avant : réponse JSON, champ absent, adresse, statut, pages, page HTML enregistrée, puis une synthèse. Aucun réseau.
+**Test modifié.** `test_atlas_long_pages.py` (jamais publié) compte 11 modules Python au lieu de 9. La CI de la PR 120 a échoué une fois pour cette raison : je n'avais pas lancé ce fichier, rangé avec les tests ATLAS.
+**Deuxième correction.** Un titre de documentation réduit à « NaN » déclenchait le contrôle des trous dans le texte. Le titre a changé, le contrôle est intact. Tous les tests navigateur qui touchent à Python ont ensuite été joués ici (Chromium).

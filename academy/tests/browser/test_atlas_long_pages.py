@@ -42,7 +42,7 @@ def test_python_home_gives_the_next_step(jspage):  # noqa: F811
     act(p, "learn-tab-python")
     act(p, "lab-1")
     path = p.locator("#pyPath")
-    assert "Click-through rate" in path.inner_text() and path.locator("li").count() == 9
+    assert "Click-through rate" in path.inner_text() and path.locator("li").count() == 11
     for number in (0, 8):
         path.locator(f"[data-action='py-goto-{number}']").click()
         assert p.evaluate("document.activeElement.textContent").startswith(f"Module {number}")
