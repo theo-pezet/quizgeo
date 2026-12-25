@@ -609,3 +609,11 @@
 **Garde-fou.** `IF` répond souvent 1 ou 0 : une réparation pourrait tomber juste par hasard. Seules les erreurs propres à `IF` y sont essayées.
 **Ce qui ne change pas.** Les formules acceptées, la correction et le résultat enregistré. Au plus 700 essais par formule.
 **Preuve.** 20 erreurs sur 25 tirages chacune, 33 formules refusées, un test dans la page.
+
+## D-090 — ATLAS Module 11 : déboguer à partir d'une plainte
+
+**Constat.** Trois exercices font réparer une page dont les bugs se voient. Aucun n'apprend une méthode quand il n'y a pas de message d'erreur, alors que c'est le cas le plus courant.
+**Décision.** Cinq activités et un projet : couper en deux, comparer pas à pas, données partagées, clic qui compte double, bug que seuls certains clients voient, puis quatre plaintes et un bug non signalé. Rien ne change dans le Runner ni dans le stockage. Détails : `academy/atlas/DEBUG.md`.
+**Défaut trouvé en regardant l'écran.** Le bug non signalé faisait échouer les cinq contrôles du projet dès l'ouverture : il était dévoilé et cachait les progrès. Chaque réparation fait maintenant passer son contrôle et lui seul, sous test.
+**Corrigé au passage.** Les panneaux des Modules 9 et 10 avaient l'identifiant HTML `undefined`.
+**Test modifié.** `test_atlas_path.py` (jamais publié) compte 12 modules au lieu de 11.

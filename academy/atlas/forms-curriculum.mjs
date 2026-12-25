@@ -14,6 +14,7 @@ import { button, checkbox, choice, click, enter, field, line, page, pick, status
 import { LIST_ITEMS, LIST_POLICY, LIST_SKILLS } from "./lists-curriculum.mjs";
 import { ACCESS_ITEMS, ACCESS_POLICY, ACCESS_SKILLS } from "./access-curriculum.mjs";
 import { CASE_ITEMS, CASE_POLICY, CASE_SKILLS } from "./case-curriculum.mjs";
+import { DEBUG_ITEMS, DEBUG_POLICY, DEBUG_SKILLS } from "./debug-curriculum.mjs";
 import { MEASURE_ITEMS, MEASURE_POLICY, MEASURE_SKILLS } from "./measure-curriculum.mjs";
 import { SERVER_ITEMS, SERVER_POLICY, SERVER_SKILLS } from "./server-curriculum.mjs";
 import { QUALITY_ITEMS, QUALITY_POLICY, QUALITY_SKILLS } from "./quality-curriculum.mjs";
@@ -511,8 +512,8 @@ const checkout = {
 export const FORMS_ITEMS = Object.freeze([reading, validating, errors, state, submission, debugging, checkout].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1 })));
 export const FORMS_ITEM_IDS = Object.freeze(FORMS_ITEMS.map((item) => item.id));
 
-// Modules 5 to 10 share the engine below, the workspace and the storage.
-export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS, ...CASE_ITEMS, ...ACCESS_ITEMS]);
+// Modules 5 to 11 share the engine below, the workspace and the storage.
+export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS, ...CASE_ITEMS, ...ACCESS_ITEMS, ...DEBUG_ITEMS]);
 export const FORMS_COURSE = Object.freeze({
   module: 4, title: "Forms and interactive apps", items: FORMS_ITEMS, skills: FORMS_SKILLS, policy: FORMS_POLICY,
   summary: "Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor & Pine shop.",
@@ -541,7 +542,11 @@ export const ACCESS_COURSE = Object.freeze({
   module: 10, title: "A shop everyone can use", items: ACCESS_ITEMS, skills: ACCESS_SKILLS, policy: ACCESS_POLICY,
   summary: "Make pages work with the keyboard and with a screen reader: say what is open, say what changed, and never lose the user's place. Ends with a complete shop page without a mouse.",
 });
-export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE, CASE_COURSE, ACCESS_COURSE]);
+export const DEBUG_COURSE = Object.freeze({
+  module: 11, title: "Debugging: from the complaint to the cause", items: DEBUG_ITEMS, skills: DEBUG_SKILLS, policy: DEBUG_POLICY,
+  summary: "Start from what a customer says: make it happen, make it smaller, find the first wrong step, and repair without breaking the rest. Ends with a page, four complaints and one bug that nobody reported.",
+});
+export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE, CASE_COURSE, ACCESS_COURSE, DEBUG_COURSE]);
 export const courseOf = (item) => FORMS_COURSES.find((course) => course.items.includes(item));
 
 export const getFormsItem = (id, version = null) => FORMS_ALL_ITEMS.find((item) => item.id === id && (version === null || item.version === version)) ?? null;
