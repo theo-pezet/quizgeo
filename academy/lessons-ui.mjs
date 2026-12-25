@@ -971,7 +971,7 @@ export function createLessonsUI(ctx) {
       misses < FINANCE_MISSES || (l.kind === "mission" && !basis)
         ? ""
         : `<div class="notice stack" id="stuck"><p><strong>${misses} misses in a row on this exercise.</strong> One missing piece is usually enough to explain it.${l.kind === "mission" ? "" : " Read the worked example again, then take a new case with the first hint."}${basis ? ` This part builds on “${esc(basis.title)}”, not solved yet: starting there may be quicker.` : ""}</p><div class="actions">${l.kind === "mission" ? "" : btn("Back to the lesson", "l-tab-learn")}${basis ? btn(`Open: ${basis.title}`, "l-lesson-" + basis.id) : ""}</div></div>`;
-    return `<div class="explain" id="review" tabindex="-1"><h3>${score}/${r.items.length} correct · ${attemptLabel(st(), r.attempt)}</h3>
+    return `<div class="explain" id="review" tabindex="-1"><h2>${score}/${r.items.length} correct · ${attemptLabel(st(), r.attempt)}</h2>
  ${r.items
    .map(
      (it) =>
