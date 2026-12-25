@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`d480df9`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`aa2d279`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -83,6 +83,7 @@
 | 138 | `d66560a` | Passeport vide qui mène à un exercice, révisions Python proches, conseils SQL (D-134 à D-136) |
 | 139 | `bb8ac89` | Liens vers un autre site en HTML, boutons nommés par leur texte (D-137) |
 | 140 | `d480df9` | Milliers avec une virgule, signes changés par un téléphone (D-138, D-139) |
+| 141 | `aa2d279` | Conseils du tableur et du JavaScript vérifiés sur des fautes glissées (D-140) |
 
 ## C. Développements
 
