@@ -703,3 +703,18 @@
 **Correction des simulations.** Le test compare avec la valeur exacte, calculée à part, avec une marge de plus de 4,5 erreurs types. Les répétitions sont limitées (800) : la CI, plus lente, avait dépassé son temps au premier essai. Un bon programme n'est donc presque jamais refusé par malchance, même s'il tire autrement.
 **Affichage.** Le texte à lire avant les questions prend la hauteur de son contenu. Il gardait 280 px, dont une grande partie vide sur téléphone.
 **Limite.** La formule simple de l'intervalle est refusée sous 5 commandes ; le module suivant enseigne une meilleure méthode.
+
+## D-103 — Python : lire une erreur, écrire un test qui peut échouer
+
+**Constat.** Deux activités seulement demandaient d'écrire des tests, puis venait une évolution de 134 lignes. Or vérifier du code, le sien ou celui d'une IA, est l'usage le plus courant aujourd'hui.
+**Décision.** Huit activités avant « Errors, debugging and tests » : lire trois erreurs, trouver un total faux sans message, deux premiers tests, la limite exacte, les cas oubliés, trois tests d'IA qui ne vérifient rien, montrer un bug par un test avant de le réparer, une erreur cachée par `except … pass`.
+**Correction.** Les tests de l'apprenant sont joués sur la bonne fonction, puis sur des versions fausses. Le message dit quelle version est passée et quelle valeur essayer.
+**Crédit.** Le total faux crédite l'écriture de boucles, pas la lecture d'erreurs : il n'y a aucun message à lire. Aucune compétence nouvelle.
+**Limite.** Les versions fausses viennent de mon jugement ; un bon test inhabituel qui ne vise aucune d'elles n'est pas récompensé.
+
+## D-104 — NumPy : un tableau entier à la fois
+
+**Constat.** Statistics importe NumPy dès sa première ligne. Le module IA commence par des fonctions de 14 à 29 lignes, dont une grande part vérifie les entrées. Aucune activité n'expliquait un masque, un axe ou une copie.
+**Décision.** Neuf activités après pandas et avant les statistiques : opération sur une colonne, masque, axes, morceaux de table, formes incompatibles (à réparer), copie ou vue (à réparer), produit `@`, mise à l'échelle, et cinq questions sur les formes.
+**Cas carrés.** Une table 2 × 2 est toujours testée : là, une erreur d'axe ne provoque aucun message et donne un résultat faux.
+**CI.** NumPy n'est pas dans la CI générale. Le nouveau fichier de tests est ajouté au travail « Python scientific stack ». Le module est inscrit dans `SCIENTIFIC_MODULES`, la liste explicite du produit.

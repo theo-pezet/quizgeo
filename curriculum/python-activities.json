@@ -514,6 +514,112 @@
    ]
   },
   {
+   "id": "python:py9.fix-read",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-err-1"
+   ],
+   "skills": [
+    "python.reading-tracebacks.read"
+   ]
+  },
+  {
+   "id": "python:py9.fix-print",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.fix-first-test",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py9.fix-edge",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py9.fix-odd-cases",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py9.fix-empty-tests",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test",
+    "python.reviewing-generated-code.debug"
+   ]
+  },
+  {
+   "id": "python:py9.fix-bug-first",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "regression",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test",
+    "python.testing-with-pytest.debug"
+   ]
+  },
+  {
+   "id": "python:py9.fix-hidden-error",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.exception-handling.write"
+   ]
+  },
+  {
    "id": "python:py2.traceback",
    "version": 1,
    "module": "errors-debugging-tests",
@@ -1118,6 +1224,125 @@
     "python.pandas-reading-data.write",
     "python.pandas-aggregating.write",
     "python.pandas-cleaning.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-whole",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-mask",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-table",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write",
+    "python.numpy-arrays.interpret"
+   ]
+  },
+  {
+   "id": "python:py9.array-part",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-shares",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.interpret"
+   ]
+  },
+  {
+   "id": "python:py9.array-copy",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-scores",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-scale",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write",
+    "python.numpy-arrays.interpret"
+   ]
+  },
+  {
+   "id": "python:py9.array-predict",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.interpret"
    ]
   },
   {
@@ -2864,6 +3089,81 @@
    "to": "concept:writing-code-from-scratch"
   },
   {
+   "from": "python:py9.fix-read",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py9.fix-print",
+   "type": "practises",
+   "to": "concept:debugging-and-logging"
+  },
+  {
+   "from": "python:py9.fix-print",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.fix-first-test",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-first-test",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.fix-edge",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-edge",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.fix-odd-cases",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-odd-cases",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.fix-empty-tests",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-empty-tests",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py9.fix-bug-first",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-bug-first",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py9.fix-hidden-error",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py9.fix-hidden-error",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
    "from": "python:py2.traceback",
    "type": "practises",
    "to": "concept:reading-tracebacks"
@@ -3272,6 +3572,81 @@
    "from": "python:py3.pd-monthly",
    "type": "practises",
    "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py9.array-whole",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-whole",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py9.array-mask",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-mask",
+   "type": "practises",
+   "to": "concept:comparisons-and-logic"
+  },
+  {
+   "from": "python:py9.array-table",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-part",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-part",
+   "type": "practises",
+   "to": "concept:slicing-and-comprehensions"
+  },
+  {
+   "from": "python:py9.array-shares",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-shares",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py9.array-copy",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-scores",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-scores",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py9.array-scale",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-scale",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py9.array-predict",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
   },
   {
    "from": "python:py9.stat-spread",

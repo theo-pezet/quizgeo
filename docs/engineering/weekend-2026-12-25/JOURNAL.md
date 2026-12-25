@@ -181,3 +181,7 @@
 - Python : module de premiers pas avec le texte et les motifs, neuf activités (D-101). PR 123 verte.
 - PR 124 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `ca0ff64`.
 - Python : « Statistics: luck comes first », neuf activités (D-102) ; bloc de lecture des questions sans vide. PR 124 verte (14 sur 14).
+- PR 125 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `93df61a`.
+- Python : « When it goes wrong: first steps », huit activités (D-103). Tests Node 644 et navigateur Python passés en local.
+- PR 125, première CI : 2 échecs. Une simulation dépassait la limite de temps de l'outil de test. Allégée, puis 14 sur 14.
+- Python : « NumPy: a whole table at once », neuf activités (D-104).
