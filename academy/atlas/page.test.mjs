@@ -1,0 +1,246 @@
+// ATLAS Module 1B: pictures, tables and forms, written in HTML and CSS.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import test from "node:test";
+import * as C from "./forms-curriculum.mjs";
+import * as S from "./forms-storage.mjs";
+import { PAGE_ITEMS, PAGE_SKILLS } from "./page-curriculum.mjs";
+import { PAGE_PREVIEW_CSP, contrast, pagePreview, readPage, solidColor } from "./page-engine.mjs";
+import { SHOP_PICTURES } from "./page-pictures.mjs";
+import { parseCss } from "./css.mjs";
+import { PREVIEW_CSP } from "./render.mjs";
+
+const item = (name) => PAGE_ITEMS.find((i) => i.id === `atlas.forms-page-${name}`);
+const grade = (exercise, code) => C.gradeForms(exercise, 0, C.observePage(exercise, code));
+const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
+const wrong = (exercise, code, check) => grade(exercise, code).results.find((r) => r.check === check).actual;
+
+test("every exercise is well formed, and every skill can be proven", () => {
+  const covered = new Set();
+  for (const i of PAGE_ITEMS) {
+    assert.deepEqual(Object.keys(i.skillChecks).sort(), [...i.skills].sort());
+    for (const [skill, checks] of Object.entries(i.skillChecks)) {
+      covered.add(skill);
+      assert.ok(checks.length && checks.every((c) => i.checks[c]), `${i.id} ${skill}`);
+    }
+    assert.deepEqual(i.rules.map((r) => r.check), Object.keys(i.checks), i.id);
+    assert.equal(i.hints.length, 3);
+    for (const text of [i.starter, i.solution, i.example]) assert.ok(text.length < 6000);
+    assert.equal(C.courseOf(i).module, "1B");
+  }
+  assert.deepEqual([...covered].sort(), Object.keys(PAGE_SKILLS).sort());
+  assert.equal(new Set(C.FORMS_ALL_ITEMS.map((i) => i.id)).size, C.FORMS_ALL_ITEMS.length);
+  assert.ok(C.FORMS_ALL_ITEMS.length <= S.FORMS_STORAGE_LIMITS.works, "every exercise can hold work at the same time");
+});
+
+test("each solution passes; each starter fails what it asks, and is clean code", () => {
+  for (const i of PAGE_ITEMS) {
+    const solved = grade(i, i.solution);
+    assert.deepEqual(failed(solved), [], i.id);
+    assert.ok(Object.values(solved.skills).every(Boolean));
+    const kept = i.id.endsWith("repair") ? ["clean", "nothing-lost"] : ["clean"];
+    assert.deepEqual(failed(grade(i, i.starter)), Object.keys(i.checks).filter((c) => !kept.includes(c)), i.id);
+    assert.notDeepEqual(failed(grade(i, "")), [], i.id);
+  }
+});
+
+test("examples are correct pages, apart from their pictures", () => {
+  for (const i of PAGE_ITEMS) {
+    if (i.id.endsWith("repair")) continue;
+    assert.deepEqual(readPage(i.example).problems.filter((p) => !p.startsWith("There is no picture called")), [], i.id);
+  }
+});
+
+// [exercise, mistake, text of the solution, replacement, checks that must fail, words of the explanation]
+const MUTANTS = [
+  ["pictures", "no alt on a product", ' alt="A green lamp on a wooden table"', "", ["words-useful"], "has no alt attribute"],
+  ["pictures", "empty alt on a product", 'alt="A green lamp on a wooden table"', 'alt=""', ["words-useful"], "skip this picture"],
+  ["pictures", "the name of the file", "A green lamp on a wooden table", "lamp.svg", ["words-useful"], "name of the file"],
+  ["pictures", "picture of", "A green lamp on a wooden table", "Picture of a lamp on a table", ["words-useful"], "already says that it is an image"],
+  ["pictures", "the title again", "A green lamp on a wooden table", "Pier lamp", ["words-useful"], "too short"],
+  ["pictures", "the same words twice", "A pine shelf with three books and a plant", "A green lamp on a wooden table", ["words-useful"], "same alt"],
+  ["pictures", "decoration without alt", '<img src="wave.svg" alt=""', '<img src="wave.svg"', ["decoration-silent"], "no alt attribute"],
+  ["pictures", "decoration that speaks", '<img src="wave.svg" alt=""', '<img src="wave.svg" alt="A blue wave"', ["decoration-silent"], "for nothing"],
+  ["pictures", "one height missing", ' width="1200" height="600"', ' width="1200"', ["place-kept"], "no height"],
+  ["pictures", "width and height the wrong way round", 'width="1200" height="600"', 'width="600" height="1200"', ["place-kept"], "shape is not the same"],
+  ["pictures", "px in the attribute", 'width="1200"', 'width="1200px"', ["place-kept", "clean"], "without px"],
+  ["pictures", "a file that does not exist", "lamp.svg", "lamp.png", ["in-place", "words-useful", "place-kept", "clean"], "There is no picture called"],
+  ["pictures", "two pictures exchanged", /lamp\.svg|shelf\.svg/g, (m) => (m === "lamp.svg" ? "shelf.svg" : "lamp.svg"), ["in-place"], "is not in the article"],
+  ["fit", "a width for a big screen", "max-width: 100%", "max-width: 1200px", ["never-wider"], "wider than the page"],
+  ["fit", "no height: auto", "img { max-width: 100%; height: auto; }", "img { max-width: 100%; }", ["keeps-shape", "same-frame"], "squashed"],
+  ["fit", "a fixed height", "img { max-width: 100%; height: auto; }", "img { max-width: 100%; height: 300px; }", ["keeps-shape", "same-frame"], "squashed"],
+  ["fit", "no object-fit", " object-fit: cover;", "", ["same-frame"], "object-fit"],
+  ["fit", "contain leaves bands", "object-fit: cover", "object-fit: contain", ["same-frame"], "empty bands"],
+  ["fit", "not a square", "1 / 1", "4 / 3", ["same-frame"], "A square is 1 / 1"],
+  ["fit", "no caption", /\n    <figcaption>.*<\/figcaption>/, "", ["caption"], "no <figcaption>"],
+  ["fit", "the caption repeats the alt", "Our workshop, by the old harbor", "A long bench with tools on the wall", ["caption"], "twice"],
+  ["table", "a wrong price", "€15.00", "€16.00", ["values-right"], "It should say"],
+  ["table", "two columns exchanged", '<th scope="col">Standard</th><th scope="col">Express</th>', '<th scope="col">Express</th><th scope="col">Standard</th>', ["values-right"], "first row"],
+  ["table", "headings in td", '<th scope="col">Standard</th>', "<td>Standard</td>", ["headings-named"], "<th>"],
+  ["table", "no scope", '<th scope="row">Norway</th>', "<th>Norway</th>", ["headings-named"], 'scope="row"'],
+  ["table", "no caption", "      <caption>Price of delivery by country</caption>\n", "", ["table-title"], "no <caption>"],
+  ["table", "numbers on the left", "  td { text-align: right; }\n", "", ["numbers-right"], "not on the right"],
+  ["table", "overflow on the table", ".slide {", "table {", ["table-slides"], "where it does nothing"],
+  ["table", "a title in a paragraph inside the table", "<caption>Price of delivery by country</caption>", "<p>Price of delivery by country</p>", ["table-title", "clean"], "cannot be directly inside <table>"],
+  ["fields", "the label points elsewhere", 'for="email"', 'for="mail"', ["labels-linked"], "does not exist"],
+  ["fields", "a placeholder as a label", '<label for="phone">Phone (optional)</label>', "", ["labels-linked", "required-right"], "no label"],
+  ["fields", "email as text", ' type="email"', "", ["right-keyboard"], 'not "email"'],
+  ["fields", "the postcode as a number", 'id="postcode"', 'id="postcode" type="number"', ["right-keyboard"], "start with 0"],
+  ["fields", "no name", ' name="email"', "", ["filled-in"], "not sent"],
+  ["fields", "autocomplete by hand", "postal-code", "postcode", ["filled-in"], "postal-code"],
+  ["fields", "phone required", 'type="tel"', 'type="tel" required', ["required-right"], "it is optional"],
+  ["fields", "nothing says optional", " (optional)", "", ["required-right"], "optional"],
+  ["fields", "a button that does nothing", "<button>", '<button type="button">', ["can-send"], "does not send"],
+  ["choices", "two names", 'name="delivery" value="pickup"', 'name="pickup" value="pickup"', ["one-choice"], "both can be chosen"],
+  ["choices", "no value", ' value="pickup"', "", ["one-choice"], 'value="pickup"'],
+  ["choices", "nothing chosen", " checked", "", ["one-choice"], "only one chosen"],
+  ["choices", "no question", "      <legend>Delivery</legend>\n", "", ["group-named"], "<legend>"],
+  ["choices", "France by accident", '      <option value="">Choose a country</option>\n', "", ["country-list"], "forget to choose"],
+  ["choices", "the empty choice can be sent", '<select id="country" name="country" required>', '<select id="country" name="country">', ["country-list"], "not required"],
+  ["choices", "help not connected", ' aria-describedby="note-help"', "", ["note-helped"], "Nothing connects"],
+  ["choices", "no limit", ' maxlength="200"', "", ["note-helped"], "200 characters"],
+  ["choices", "words without label", '<label for="home">At home</label>', "At home", ["labels-linked"], "does not name it"],
+  ["states", "pale words", "#1b6257", "#8fc1b9", ["readable"], "contrast"],
+  ["states", "pale under the mouse", "#124239", "#a9d3cc", ["readable"], "under the mouse"],
+  ["states", "nothing under the mouse", "  button:hover { background: #124239; }\n", "", ["reacts-hover"], "looks the same"],
+  ["states", "outline removed", "outline: 3px solid #b45309; outline-offset: 2px;", "outline: none;", ["focus-seen"], "removed"],
+  ["states", "outline too thin", "3px solid", "1px solid", ["focus-seen"], "thinner"],
+  ["states", "outline too pale", "3px solid #b45309", "3px solid #eeeeee", ["focus-seen"], "colour of the page"],
+  ["states", "disabled before hover", /(  button:hover .*\n)(  button:disabled .*\n)/, "$2$1", ["sold-out-clear"], "order of :hover and :disabled"],
+  ["states", "sold out like the others", /  button:disabled .*\n/, "", ["sold-out-clear"], "exactly like"],
+  ["states", "small buttons", "min-height: 44px; ", "", ["big-enough"], "44px"],
+  ["repair", "a new page loses the price", "€38, made", "Made", ["nothing-lost"], "€38"],
+  ["repair", "the outline only on the button", ":focus-visible {", "button:focus-visible {", ["keyboard-seen"], "#email"],
+  ["product", "one column everywhere", "    #product { grid-template-columns: 1fr 1fr; }\n", "", ["two-layouts"], "has 1 column"],
+  ["product", "two columns on a phone", "#product { display: grid; gap: 24px; }", "#product { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }", ["two-layouts"], "On a phone"],
+  ["product", "the table outside #sizes", '<div id="sizes">', '<div id="other">', ["sizes-right"], "#sizes"],
+];
+test("plausible mistakes fail the check that targets them, with a useful sentence", () => {
+  for (const [name, label, from, to, checks, words] of MUTANTS) {
+    const exercise = item(name), code = exercise.solution.replace(from, to);
+    assert.notEqual(code, exercise.solution, `${name}: ${label} no longer matches the solution`);
+    assert.deepEqual(failed(grade(exercise, code)), Object.keys(exercise.checks).filter((c) => checks.includes(c)), `${name}: ${label}`);
+    assert.ok(checks.some((c) => wrong(exercise, code, c).includes(words)), `${name}: ${label}: ${checks.map((c) => wrong(exercise, code, c))}`);
+  }
+});
+
+// Other right ways, in the words people bring from elsewhere.
+const change = (name, ...pairs) => pairs.reduce((code, [from, to]) => { const next = code.replace(from, to); assert.notEqual(next, code, `${name}: ${from}`); return next; }, item(name).solution);
+const OTHERS = [
+  ["pictures", change("pictures", [/<img src="lamp.svg" alt="(.*?)" width="600" height="450">/, '<figure><img height="450" width="600" alt="$1" src="lamp.svg" loading="lazy" /><figcaption>€24</figcaption></figure>'])],
+  ["pictures", `<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Harbor &amp; Pine</title></head>\n<body>\n${item("pictures").solution}</body>\n</html>`],
+  ["pictures", change("pictures", [/width="600" height="450"/g, 'width="300" height="225"'])],
+  ["fit", change("fit", ["img { max-width: 100%; height: auto; }", "main img { width: 100%; height: auto; }"], [".thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }", ".row > .thumb { aspect-ratio: 1; object-fit: cover; }"])],
+  ["fit", change("fit", [".thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }", ".thumb { width: 90px; height: 90px; object-fit: cover; }"])],
+  ["table", change("table", ["td { text-align: right; }", "tbody td:last-child, tbody td { text-align: end; }"], [/<\/?t(head|body)>\n/g, ""], ["overflow-x: auto", "overflow: auto"])],
+  ["table", change("table", ["td { text-align: right; }", "table { text-align: right; }"])],
+  ["fields", change("fields", ['<label for="name">Name</label>\n    <input id="name" name="name" autocomplete="name" required>', '<label>Name <input id="name" name="name" type="text" autocomplete="name" required=""></label>'], ["<button>", '<button type="submit">'])],
+  ["choices", change("choices", ["<option>France</option>", '<option value="FR">France</option>'], ['<input type="radio" id="home" name="delivery" value="home" checked> <label for="home">At home</label>', '<label><input type="radio" name="delivery" value="home" checked> At home</label>'])],
+  ["states", change("states", ["button { min-height", "#add, #sold { min-height"], ["button:hover {", "#add:hover {"], ["#1b6257", "teal"], ["#124239", "rgb(0, 60, 60)"], ["button:disabled {", "#sold:disabled {"], ["button:focus-visible, a:focus-visible", ":focus"])],
+  ["states", change("states", ["button:hover", "button:hover, button:focus"], ["2px; }", "2px; background: #ffffff; color: #000000; }"])],
+  ["repair", change("repair", ["  :focus-visible { outline: 3px solid #b45309; }\n", "  :focus-visible { outline: 3px solid #b45309; }\n  form input:focus, form button:focus { outline: 2px dashed navy; }\n"])],
+  ["product", change("product", ["#product { display: grid; gap: 24px; }", "#product { display: flex; flex-direction: column; gap: 24px; }"], ["#product { grid-template-columns: 1fr 1fr; }", "#product { flex-direction: row; }"])],
+];
+test("other right ways pass", () => {
+  for (const [name, code] of OTHERS) assert.deepEqual(grade(item(name), code).results.filter((r) => !r.passed).map((r) => [r.check, r.actual]), [], name + "\n" + code.slice(0, 300));
+});
+
+test("a tag that is not closed is named with its line", () => {
+  const first = (code) => readPage(code).problems[0] ?? "";
+  assert.match(first("<main>\n  <p>One\n</main>"), /<p> on line 2 is not closed\. Write <\/p> before <\/main>/);
+  assert.match(first("<style>\n  p { color: red; }\n</style>\n<main>\n  <p>One</p>"), /<main> on line 4 is never closed/);
+  assert.match(first("<p>One</p></div>"), /<\/div> on line 1 closes nothing/);
+  assert.match(first('<img src="lamp.svg" alt="A lamp>\n<p>Two</p>'), /does not end|quote is probably missing/);
+  assert.match(first('<img src="lamp.svg" alt="x"></img>'), /no closing tag/);
+  assert.match(first("<style>p { color: red; }\n<p>One</p>"), /Write <\/style>/);
+  assert.match(first("<p>One<ul><li>Two</li></ul></p>"), /<ul> cannot be inside <p>/);
+  assert.match(first("<table><td>1</td></table>"), /<td> must be directly inside <tr>/);
+  assert.match(first("<select>France</select>"), /directly inside <select>/);
+  assert.match(first('<p id="a">1</p><p id="a">2</p>'), /Two elements have id="a"/);
+  assert.match(first("<style>p { colour: red; }</style><p>One</p>"), /CSS: "colour" was ignored/);
+  assert.match(first('<p style="color:red">One</p>'), /write a rule in the <style> block/);
+  for (const good of ["<p>1 &lt; 2 & 3</p>", "<p title='it is \"fine\"'>One</p>", "<br><hr/>", "", "just words", "<!-- <p> --><p>One</p>", "<ul>\n<li>One</li>\n</ul>"]) assert.equal(first(good), "", good);
+});
+
+test("nothing a learner writes reaches the preview as code, an address or a file", () => {
+  const attacks = [
+    "<script>alert(1)</script>", '<img src="x" onerror="alert(1)">', '<img src="https://example.com/a.png" alt="a b c">', '<img src="data:image/svg+xml,<svg onload=alert(1)>" alt="">', '<img src="//example.com/a" srcset="https://example.com/b 2x">',
+    '<a href="javascript:alert(1)">x</a>', '<a href="https://example.com">x</a>', '<form action="https://example.com" method="post"><button formaction="https://example.com">x</button></form>', '<input type="image" src="https://example.com/x">', '<input type="file">',
+    '<iframe src="https://example.com"></iframe>', '<object data="https://example.com"></object>', '<svg><use href="https://example.com#a"/></svg>', '<link rel="stylesheet" href="https://example.com/a.css">', '<meta http-equiv="refresh" content="0;url=https://example.com">', '<base href="https://example.com/">',
+    "<style>@import url(https://example.com/a.css); p { background: url(https://example.com/a.png); }</style>", '<style>p[title="</style><script>alert(1)</script>"] { color: red; }</style>', "<style>p { color: red; } </style ><script>alert(1)</script>", '<style>input[value="a"] { background-image: url(https://example.com/a) }</style>',
+    '<video src="https://example.com/a.mp4" poster="https://example.com/a"></video>', '<p style="background:url(https://example.com)">x</p>', '<div id="x" onclick=alert(1)>x</div>', '"><script>alert(1)</script>', '<p title="&quot;><script>alert(1)</script>">x</p>', "<title></title><script>alert(1)</script>", "<textarea></textarea><script>alert(1)</script>",
+    "<td background=https://example.com/a>x</td>", "<html onload=alert(1)><body onload=alert(1) background=https://example.com>x</body></html>", "<template><script>alert(1)</script></template>", "<math><mtext><script>alert(1)</script></mtext></math>",
+  ];
+  for (const attack of attacks) {
+    const html = pagePreview(attack), own = html.slice(html.indexOf("<title>Your page</title>"));
+    assert.doesNotMatch(own, /<script|<iframe|<svg|<link|<base|<object|<video|<meta/i, attack);
+    assert.doesNotMatch(own, /\son[a-z]+=|https?:|javascript:|url\(|@import|srcset|formaction|action=/i, attack);
+    for (const [, uri] of own.matchAll(/ src="([^"]*)"/g)) assert.ok(Object.values(SHOP_PICTURES).some((p) => p.uri === uri), attack);
+    assert.equal(html.match(/<\/style>/g).length, 1, attack);
+  }
+  const shown = pagePreview('<img src="lamp.svg" alt="A &quot;good&quot; lamp"><a href="#one">1</a>');
+  assert.match(shown, /src="data:image\/svg\+xml,%3Csvg/);
+  assert.match(shown, /alt="A &quot;good&quot; lamp"/);
+  assert.match(shown, /href="about:srcdoc#one"/);
+});
+
+test("the older preview and the older CSS subset have not moved", () => {
+  assert.equal(PAGE_PREVIEW_CSP, PREVIEW_CSP.replace("img-src 'none'", "img-src data:"));
+  const css = parseCss("a:focus-visible { outline: 2px solid red; } img { object-fit: cover; } p { background: red; }");
+  assert.deepEqual(css.rules, []);
+  assert.equal(css.errors.length, 4 - 1);
+});
+
+test("the pictures are plain drawings", () => {
+  for (const [name, p] of Object.entries(SHOP_PICTURES)) {
+    const svg = decodeURIComponent(p.uri.slice("data:image/svg+xml,".length));
+    assert.match(svg, new RegExp(`^<svg xmlns="http://www.w3.org/2000/svg" width="${p.width}" height="${p.height}"`), name);
+    assert.doesNotMatch(svg.replace("http://www.w3.org/2000/svg", ""), /script|href|http|foreignObject|\son|style|url/i, name);
+  }
+});
+
+test("contrast is the WCAG formula", () => {
+  assert.equal(contrast(solidColor("#fff"), solidColor("black")), 21);
+  assert.ok(Math.abs(contrast(solidColor("#767676"), solidColor("white")) - 4.54) < 0.01);
+  assert.deepEqual(solidColor("rgb(0, 128, 128)"), [0, 128, 128]);
+  assert.deepEqual(solidColor("hsl(180, 100%, 25%)").map(Math.round), [0, 128, 128]);
+  assert.equal(solidColor("rgba(0,0,0,0.5)"), null);
+});
+
+test("an attempt stores what was wrong, and its verdict is always computed again", () => {
+  const data = S.createFormsData(), i = item("pictures");
+  const save = (code, minute) => S.saveFormsAttempt(data, { activityId: i.id, code, seed: 5, observations: C.observePage(i, code), at: new Date(Date.UTC(2026, 11, 25, 9, minute)).toISOString() });
+  save(i.starter, 0);
+  save(i.solution, 1);
+  assert.ok(S.validateFormsData(JSON.parse(JSON.stringify(data))));
+  const evidence = S.formsEvidence(data, C.PAGE_COURSE);
+  assert.deepEqual(evidence.verdicts.map((v) => v.outcome), ["not-yet", "independent"]);
+  assert.equal(evidence.skills["web.page-pictures.apply"].status, "independent");
+  // Facts for another number of rules, or of another shape, prove nothing.
+  for (const observations of [data.attempts[1].observations.slice(1), data.attempts[1].observations.map(() => ({ steps: [[null, true]] })), data.attempts[1].observations.map(() => ({ steps: [[null, null]] }))])
+    assert.equal(S.formsVerdict(data, { ...data.attempts[1], observations }).passed, false);
+});
+
+test("strange code never throws, and is read quickly", () => {
+  const long = "<div>".repeat(2000) + "<style>" + "a ".repeat(3000);
+  const odd = ["<", "<<<", "</", "<style", "<style>", "</style>", "<a b='", "\u0000", "<img src=lamp.svg alt=>", "&#0;", "<p>" + "x".repeat(11000), long.slice(0, 12000), "<style>" + "p:nth-child(".repeat(900) + "</style>", '<style>[a="' + "b ".repeat(5000) + '"] { color: red; }</style>', "<table>".repeat(1500), '="'.repeat(6000), "<a " + "x=\"' ".repeat(2000)];
+  const start = performance.now();
+  for (const code of odd) for (const i of PAGE_ITEMS) { grade(i, code); pagePreview(code); }
+  assert.ok(performance.now() - start < 8000, String(performance.now() - start));
+});
+
+// Frozen once published: any difference needs a new version, not a new value here.
+const FINGERPRINTS = {
+  "atlas.forms-page-choices@1": "b7f735c65e2d10b9f7cfa26d55db6f2b",
+  "atlas.forms-page-fields@1": "f6d80a6aeecf6ee4b46fe774a204a31b",
+  "atlas.forms-page-fit@1": "3796fcf1abe3559f23efc6281033c081",
+  "atlas.forms-page-pictures@1": "4a1fce074c09cb0d3b81ae6519d8165f",
+  "atlas.forms-page-product@1": "9171bb4917f8f52fdd363a7a038968c9",
+  "atlas.forms-page-repair@1": "1f09ec7f5cb9565c3a96c5648612fea7",
+  "atlas.forms-page-states@1": "304834fb7810d48fb1d81e339af4509f",
+  "atlas.forms-page-table@1": "e50dff7945439c3ea8765327907be988",
+};
+test("published exercises are frozen: v1 fingerprints", () => {
+  const facts = (i) => { const { solution, solutionNote, hints, concept, example, rules, ...frozen } = i; return { ...frozen, plan: C.buildFormsPlan(i, 0) }; };
+  assert.deepEqual(Object.fromEntries(PAGE_ITEMS.map((i) => [`${i.id}@${i.version}`, createHash("sha256").update(JSON.stringify(facts(i))).digest("hex").slice(0, 32)])), FINGERPRINTS);
+});

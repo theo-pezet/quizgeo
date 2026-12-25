@@ -557,7 +557,9 @@ function valueAdvice(prop, raw) {
 
 // Parse CSS into validated rules and diagnostics. Invalid or unsafe pieces
 // are skipped deterministically; they never reach sanitizeCss().
-export function parseCss(source) {
+// A dialect (Module 1B, page-engine.mjs) may read more selectors and
+// properties. Without one, the result is exactly what Modules 0 and 1 froze.
+export function parseCss(source, dialect = null) {
   const limitsExceeded = [];
   const errors = [];
   const removed = emptyCssRemoved();
@@ -665,7 +667,7 @@ export function parseCss(source) {
       }
       const body = text.slice(open + 1, close);
       i = close + 1;
-      const selectorParsed = validateSelectorList(selectorRaw);
+      const selectorParsed = validateSelectorList(selectorRaw) ?? dialect?.selector(selectorRaw) ?? null;
       if (!selectorParsed) {
         removed.selectors++;
         errors.push({ code: "css-selector", message: `The rule for "${selectorRaw.trim().slice(0, 60)}" was ignored: this course reads *, tags, .classes, #ids, and combinations such as .card h2.` });
@@ -703,12 +705,13 @@ export function parseCss(source) {
           errors.push({ code: "css-property", message: "CSS property is not supported and was ignored: " + prop.slice(0, 60) });
           continue;
         }
-        if (!isAllowedProperty(prop)) {
+        const own = dialect?.value(prop, rawValue); // undefined: not a property of the dialect
+        if (own === undefined && !isAllowedProperty(prop)) {
           removed.unknownProperties++;
           errors.push({ code: "css-property", message: `"${prop}" was ignored: ${propertyAdvice(prop)}` });
           continue;
         }
-        const value = validateCssValue(prop, rawValue);
+        const value = own === undefined ? validateCssValue(prop, rawValue) : own;
         if (value === null) {
           removed.unsafeValues++;
           errors.push({ code: "css-value", message: `"${prop}: ${rawValue.split(/\r?\n/)[0].slice(0, 40)}" was refused: ${valueAdvice(prop, rawValue)}` });

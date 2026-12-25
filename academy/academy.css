@@ -3463,6 +3463,33 @@ textarea,
 .forms-preview[data-live="true"] {
   border-color: var(--success);
 }
+.page-preview iframe {
+  display: block;
+  width: 100%;
+  height: min(70vh, 640px);
+  border: 0;
+}
+.page-preview { margin-top: 0.75rem; }
+.page-preview[data-phone="true"] { max-width: 362px; }
+.forms-workspace .btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.page-pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.page-pictures img {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: var(--radius-m);
+}
 .forms-console {
   max-height: 200px;
   overflow: auto;

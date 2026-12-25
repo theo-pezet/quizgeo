@@ -1,0 +1,358 @@
+// ATLAS Module 1B: reads and shows a page with pictures, tables and forms
+// (atlas-page@1). See IMAGES-TABLES-FORMS.md for the threat analysis.
+//
+// The learner writes one text: an optional <style> block, then HTML. It goes
+// through the tokenizer of Modules 0 and 1, then through the allowlists below.
+// Nothing of the text is copied: the preview is written again from the tree,
+// and shown in an iframe without scripts, network, forms or shared origin.
+import { escapeAttr, escapeText, bodyChildren, cleanText, elements, parseHtml, walk } from "./html.mjs";
+import { isFullyTransparentColor, isLengthToken, mediaMatchesViewport, parseCss, sanitizeCss, splitCssValueTokens, validateCssValue } from "./css.mjs";
+import { ATLAS_LIMITS } from "./limits.mjs";
+import { SHOP_PICTURES, shopPicture } from "./page-pictures.mjs";
+
+// The only difference with the CSP of Modules 0 and 1 is img-src data:, for the
+// shop's own drawings. A learner cannot write a data: address (see `src`).
+export const PAGE_PREVIEW_CSP =
+  "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; media-src 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'";
+
+// ---- What a page may contain ---------------------------------------------
+
+const VOID = new Set(["br", "hr", "img", "input", "meta"]);
+const DOCUMENT_TAGS = new Set(["html", "head", "body", "title", "meta"]); // accepted, never drawn
+const ID = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
+const text = (v) => v.length <= ATLAS_LIMITS.attributeChars && !/[\u0000-\u001f\u007f]/.test(v);
+const oneOf = (...values) => (v) => values.includes(v.trim().toLowerCase());
+const ids = (v) => v.trim() !== "" && v.trim().split(/\s+/).every((id) => ID.test(id));
+const id = (v) => ID.test(v.trim());
+const whole = (v) => /^\d{1,4}$/.test(v.trim());
+const number = (v) => /^-?\d{1,9}(\.\d{1,4})?$/.test(v.trim());
+const flag = () => true;
+const word = (v) => /^[A-Za-z][A-Za-z0-9_. -]{0,63}$/.test(v.trim());
+
+const COMMON = {
+  id, class: (v) => v.trim() !== "" && v.trim().split(/\s+/).every((c) => /^[A-Za-z_][A-Za-z0-9_-]{0,63}$/.test(c)), title: text, lang: (v) => /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(v.trim()), dir: oneOf("ltr", "rtl", "auto"),
+  role: oneOf("banner", "navigation", "main", "contentinfo", "region", "article", "complementary", "list", "listitem", "note", "presentation", "none", "group", "status", "alert"),
+  tabindex: oneOf("0", "-1"), "aria-label": text, "aria-labelledby": ids, "aria-describedby": ids, "aria-hidden": oneOf("true", "false"),
+};
+const FIELD = { name: word, required: flag, disabled: flag, autocomplete: word, "aria-invalid": oneOf("true", "false") };
+const cell = { colspan: whole, rowspan: whole, scope: oneOf("col", "row", "colgroup", "rowgroup") };
+export const PAGE_TAGS = Object.freeze({
+  ...Object.fromEntries("header nav main section article aside footer h1 h2 h3 h4 h5 h6 p ul ol li dl dt dd strong em b i small mark abbr code pre blockquote figure figcaption div span br hr table caption thead tbody tfoot tr legend".split(" ").map((tag) => [tag, {}])),
+  a: { href: (v) => /^#[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(v.trim()) },
+  img: { src: (v) => shopPicture(v.trim()) !== null, alt: text, width: whole, height: whole, loading: oneOf("lazy", "eager"), decoding: oneOf("async", "sync", "auto") },
+  th: { ...cell, abbr: text }, td: cell,
+  form: { novalidate: flag, autocomplete: word, name: word, action: text, method: oneOf("get", "post") },
+  label: { for: id }, fieldset: { disabled: flag, name: word },
+  input: { ...FIELD, type: oneOf("text", "email", "tel", "number", "radio", "checkbox", "date", "search", "url"), value: text, placeholder: text, checked: flag, readonly: flag, min: number, max: number, step: number, minlength: whole, maxlength: whole, inputmode: word, size: whole },
+  select: FIELD, optgroup: { label: text, disabled: flag }, option: { value: text, selected: flag, disabled: flag },
+  textarea: { ...FIELD, rows: whole, cols: whole, placeholder: text, minlength: whole, maxlength: whole, readonly: flag },
+  button: { type: oneOf("submit", "button", "reset"), disabled: flag, name: word, value: text },
+});
+// Correct in a real page, and without effect here: the preview never sends anything.
+const NOT_DRAWN = new Set(["action", "method", "autofocus"]);
+const PHRASE = new Set("a strong em b i small mark abbr code span br img input select textarea button label".split(" "));
+
+function attributeProblem(tag, name, value) {
+  const at = `<${tag}>`;
+  if (name.startsWith("on")) return `${name} on ${at} is JavaScript. This page is only HTML and CSS: remove it.`;
+  if (name === "style") return `Remove the style attribute of ${at} and write a rule in the <style> block.`;
+  const rule = Object.hasOwn(COMMON, name) ? COMMON[name] : Object.hasOwn(PAGE_TAGS[tag], name) ? PAGE_TAGS[tag][name] : null;
+  if (!rule) return `${name} is not an attribute of ${at} in this course. Check the spelling, or remove it.`;
+  if (rule(value)) return "";
+  if (name === "src") return `There is no picture called “${value.slice(0, 60)}”. The shop has ${Object.keys(SHOP_PICTURES).join(", ")}.`;
+  if (name === "href") return `Links stay inside this page: write the id of a part, for example href="#order".`;
+  if ((name === "width" || name === "height") && tag === "img") return `${name}="${value.slice(0, 20)}" is not a whole number. Write ${name}="600", without px.`;
+  return `${name}="${value.slice(0, 40)}" is not a value of ${name} on ${at} in this course.`;
+}
+
+// ---- Tags that are not closed --------------------------------------------
+
+const blank = (source, re) => source.replace(re, (m) => m.replace(/[^\n]/g, " "));
+const STYLE = /<style(?:\s[^>]*)?>([\s\S]*?)<\/style\s*>/gi;
+
+// The browser guesses when a tag is not closed. A learner needs to know where.
+function balanceProblem(html) {
+  const open = [];
+  const line = (at) => html.slice(0, at).split("\n").length;
+  const re = /<(\/?)([a-z][a-z0-9-]*)/gi;
+  for (let m; (m = re.exec(html)); ) {
+    const [, slash, raw] = m;
+    const tag = raw.toLowerCase();
+    let end = re.lastIndex, quote = "";
+    for (; end < html.length; end++) {
+      const ch = html[end];
+      if (quote) { if (ch === quote) quote = ""; }
+      else if (ch === '"' || ch === "'") quote = ch;
+      else if (ch === ">" || ch === "<") break;
+    }
+    if (html[end] !== ">") return `The tag <${slash}${tag} on line ${line(m.index)} does not end. A > or a quote is missing.`;
+    if (/=\s*(?:"[^"]*<[^"]*"|'[^']*<[^']*')/.test(html.slice(m.index, end))) return `A quote is probably missing in <${tag}> on line ${line(m.index)}.`;
+    re.lastIndex = end + 1;
+    if (VOID.has(tag)) {
+      if (slash) return `<${tag}> has no closing tag: remove </${tag}> on line ${line(m.index)}.`;
+      continue;
+    }
+    if (!slash) { open.push({ tag, at: m.index }); continue; }
+    const last = open.pop();
+    if (last?.tag === tag) continue;
+    if (last && open.some((o) => o.tag === tag)) return `<${last.tag}> on line ${line(last.at)} is not closed. Write </${last.tag}> before </${tag}>.`;
+    return `</${tag}> on line ${line(m.index)} closes nothing. ${last ? `The tag open at this place is <${last.tag}>, from line ${line(last.at)}.` : "Remove it, or write its opening tag."}`;
+  }
+  const last = open.at(-1);
+  return last ? `<${last.tag}> on line ${line(last.at)} is never closed. Write </${last.tag}>.` : "";
+}
+
+const PARENTS = { caption: ["table"], thead: ["table"], tbody: ["table"], tfoot: ["table"], tr: ["table", "thead", "tbody", "tfoot"], td: ["tr"], th: ["tr"], legend: ["fieldset"], figcaption: ["figure"], option: ["select", "optgroup"], optgroup: ["select"], li: ["ul", "ol"] };
+const CHILDREN = { table: ["caption", "thead", "tbody", "tfoot", "tr"], thead: ["tr"], tbody: ["tr"], tfoot: ["tr"], tr: ["td", "th"], select: ["option", "optgroup"], ul: ["li"], ol: ["li"] };
+const NEVER_INSIDE_ITSELF = new Set(["a", "button", "form", "label"]);
+
+function treeProblems(nodes) {
+  const out = [];
+  const seen = new Set();
+  const visit = (node, parents) => {
+    if (node.type !== "element") {
+      const inside = parents.at(-1);
+      if (CHILDREN[inside] && node.text.trim()) out.push(`“${node.text.trim().slice(0, 40)}” is directly inside <${inside}>. Put it in ${CHILDREN[inside].slice(-2).map((t) => `<${t}>`).join(" or ")}.`);
+      return;
+    }
+    const { tag } = node;
+    if (DOCUMENT_TAGS.has(tag)) { if (tag !== "head") for (const c of node.children) visit(c, parents); return; }
+    if (!Object.hasOwn(PAGE_TAGS, tag)) { out.push(`<${tag}> is not part of this course. Check the spelling, or remove it.`); return; }
+    const parent = parents.at(-1) ?? "body";
+    if (PARENTS[tag] && !PARENTS[tag].includes(parent)) out.push(`<${tag}> must be directly inside ${PARENTS[tag].map((t) => `<${t}>`).join(" or ")}, not in <${parent}>.`);
+    else if (CHILDREN[parent] && !CHILDREN[parent].includes(tag)) out.push(`<${tag}> cannot be directly inside <${parent}>.`);
+    else if (parents.includes("p") && !PHRASE.has(tag)) out.push(`<${tag}> cannot be inside <p>. Close the paragraph first.`);
+    else if (NEVER_INSIDE_ITSELF.has(tag) && parents.includes(tag)) out.push(`<${tag}> cannot be inside another <${tag}>.`);
+    for (const [name, value] of Object.entries(node.attrs)) {
+      if (NOT_DRAWN.has(name)) continue;
+      const problem = attributeProblem(tag, name, value);
+      if (problem) out.push(problem);
+    }
+    const own = node.attrs.id?.trim();
+    if (own) {
+      if (seen.has(own)) out.push(`Two elements have id="${own.slice(0, 40)}". An id is used once in a page.`);
+      seen.add(own);
+    }
+    for (const child of node.children) visit(child, [...parents, tag]);
+  };
+  for (const node of nodes) visit(node, []);
+  return out;
+}
+
+// ---- CSS: what Module 1B adds to the subset of Modules 0 and 1 -----------
+
+const NAME = "[A-Za-z][A-Za-z0-9_-]*";
+const PSEUDO = ":(?:hover|focus|focus-visible|focus-within|disabled|checked|required|first-child|last-child|nth-child\\((?:even|odd)\\))(?![A-Za-z-])";
+const PART = `(?:\\.${NAME}|#${NAME}|\\[[a-z-]+(?:="[A-Za-z0-9 _.-]*")?\\]|${PSEUDO})`;
+const COMPOUND = `(?:(?:\\*|${NAME})${PART}*|${PART}+)`;
+const SELECTOR = new RegExp(`^${COMPOUND}(?:(?: > | )${COMPOUND})*$`);
+const TOKENS = new RegExp(`\\*|\\.${NAME}|#${NAME}|\\[[a-z-]+(?:="[^"]*")?\\]|${PSEUDO}|${NAME}`, "g");
+
+const length = (v) => isLengthToken(v) && !/fr$/i.test(v);
+const keyword = (...values) => (v) => values.includes(v.toLowerCase());
+const color = (v) => validateCssValue("color", v) !== null;
+const outline = (v) => {
+  const tokens = splitCssValueTokens(v);
+  return tokens.length <= 3 && tokens.every((t) => ["none", "solid", "dashed", "dotted", "double", "auto", "thin", "medium", "thick"].includes(t.toLowerCase()) || length(t) || color(t));
+};
+const EXTRA = {
+  background: color, outline, "outline-color": color, "outline-width": length, "outline-style": keyword("none", "solid", "dashed", "dotted", "double", "auto"), "outline-offset": (v) => isLengthToken(v, { allowNegative: true }),
+  "object-fit": keyword("cover", "contain", "fill", "none", "scale-down"), "aspect-ratio": (v) => /^(?:auto|\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)$/i.test(v) && v.split("/").every((n) => /auto/i.test(n) || Number(n) > 0),
+  "border-collapse": keyword("collapse", "separate"), "caption-side": keyword("top", "bottom"), "vertical-align": keyword("top", "middle", "bottom", "baseline"),
+  "overflow-x": keyword("auto", "scroll", "hidden", "visible"), "accent-color": color, opacity: (v) => /^(?:0|1|1\.0|0?\.\d+)$/.test(v),
+  cursor: keyword("pointer", "not-allowed", "default", "auto", "text"), "list-style": keyword("none", "disc", "decimal"),
+};
+const dialect = {
+  selector(raw) {
+    if (raw.length > ATLAS_LIMITS.cssSelectorChars) return null;
+    const selectors = raw.split(",").map((s) => s.replace(/\s*>\s*/g, " > ").replace(/\s+/g, " ").replace(/'/g, '"').trim());
+    return selectors.every((s) => SELECTOR.test(s)) ? { selector: selectors.join(", "), selectors } : null;
+  },
+  value(prop, raw) {
+    if (!Object.hasOwn(EXTRA, prop)) return undefined;
+    const value = raw.replace(/\s+/g, " ").trim();
+    return value && value.length <= ATLAS_LIMITS.cssValueChars && !/[\\<>{};:@"']/.test(value) && EXTRA[prop](value) ? value : null;
+  },
+};
+
+const compiled = new Map();
+function compile(selector) {
+  if (!compiled.has(selector)) {
+    if (compiled.size > 500) compiled.clear();
+    const parts = [];
+    let child = false;
+    for (const token of selector.split(/ (?![^[]*\])/)) {
+      if (token === ">") { child = true; continue; }
+      parts.push({ child, tests: token.match(TOKENS) });
+      child = false;
+    }
+    const all = parts.flatMap((p) => p.tests);
+    compiled.set(selector, { parts, weight: all.filter((t) => t[0] === "#").length * 1e6 + all.filter((t) => /^[.[:]/.test(t)).length * 1e3 + all.filter((t) => /^[a-z]/i.test(t)).length });
+  }
+  return compiled.get(selector);
+}
+
+// ---- One page, ready to be read ------------------------------------------
+
+export function readPage(source) {
+  const code = typeof source === "string" ? source : "";
+  const plain = blank(code, /<!--[\s\S]*?(?:-->|$)/g);
+  const styles = [...plain.matchAll(STYLE)].map((m) => m[1]);
+  const html = blank(plain, STYLE);
+  const parsed = parseHtml(html);
+  const nodes = bodyChildren(parsed);
+  const css = parseCss(styles.join("\n"), dialect);
+  const inTree = treeProblems(nodes);
+  const root = { type: "root", children: nodes };
+  // Like a browser: rows written directly in a table get a <tbody>.
+  for (const table of elements(root, "table")) {
+    const body = { type: "element", tag: "tbody", attrs: {}, children: table.children.filter((c) => c.tag === "tr") };
+    if (body.children.length) table.children = table.children.flatMap((c) => (c === body.children[0] ? [body] : c.tag === "tr" ? [] : [c]));
+  }
+  const parents = new Map();
+  walk(root, (node) => { for (const c of node.children ?? []) parents.set(c, node); });
+  const parent = (el) => { const p = parents.get(el); return p?.type === "element" ? p : null; };
+
+  const loose = /<\/?style/i.test(html) ? "The <style> block is not closed. Write </style> after your last rule." : "";
+  const problems = [
+    loose || balanceProblem(html),
+    ...inTree,
+    ...css.errors.map((e) => `CSS: ${e.message}`),
+    parsed.limitsExceeded.length || css.limitsExceeded.length ? "The page is too long for this exercise." : "",
+  ].filter(Boolean);
+
+  function matches(el, { parts }, i, states) {
+    const ok = parts[i].tests.every((t) => {
+      if (t === "*") return true;
+      if (t[0] === ".") return (el.attrs.class ?? "").split(/\s+/).includes(t.slice(1));
+      if (t[0] === "#") return el.attrs.id?.trim() === t.slice(1);
+      if (t[0] === "[") { const [, name, value] = /^\[([a-z-]+)(?:="([^"]*)")?\]$/.exec(t); return el.attrs[name] !== undefined && (value === undefined || el.attrs[name] === value); }
+      if (t[0] !== ":") return el.tag === t.toLowerCase();
+      const name = t.slice(1);
+      if (["disabled", "checked", "required"].includes(name)) return el.attrs[name] !== undefined;
+      if (/child/.test(name)) {
+        const line = (parents.get(el)?.children ?? []).filter((c) => c.type === "element");
+        const place = line.indexOf(el) + 1;
+        return name === "first-child" ? place === 1 : name === "last-child" ? place === line.length : place % 2 === (name.includes("odd") ? 1 : 0);
+      }
+      return i === parts.length - 1 && states.includes(name === "focus-within" ? "focus" : name);
+    });
+    if (!ok) return false;
+    if (i === 0) return true;
+    for (let up = parent(el); up; up = parent(up)) {
+      if (matches(up, { parts }, i - 1, states)) return true;
+      if (parts[i].child) return false;
+    }
+    return false;
+  }
+
+  // The declarations that win on this element. states: "hover", "focus",
+  // "focus-visible". A disabled control still reacts to :hover, as in a browser.
+  function style(el, states = [], width = 900) {
+    const won = {};
+    css.rules.forEach((rule, order) => {
+      if (!mediaMatchesViewport(rule.media, width)) return;
+      const weight = Math.max(-1, ...rule.selectors.map(compile).filter((s) => matches(el, s, s.parts.length - 1, states)).map((s) => s.weight));
+      if (weight < 0) return;
+      const set = (prop, value) => { if (!won[prop] || weight >= won[prop].weight) won[prop] = { value, weight, order }; };
+      for (const prop of rule.declarationOrder) {
+        const value = rule.declarations[prop];
+        if (prop === "background") set("background-color", value);
+        else if (prop === "overflow") set("overflow-x", splitCssValueTokens(value)[0]);
+        else if (prop === "outline") {
+          const tokens = splitCssValueTokens(value).map((t) => t.toLowerCase());
+          set("outline-style", tokens.find((t) => EXTRA["outline-style"](t)) ?? "none");
+          set("outline-width", tokens.find((t) => length(t) || ["thin", "medium", "thick"].includes(t)) ?? "medium");
+          set("outline-color", tokens.find(color) ?? "currentcolor");
+        } else set(prop, value);
+      }
+    });
+    return Object.fromEntries(Object.entries(won).map(([prop, { value }]) => [prop, value.toLowerCase()]));
+  }
+  function inherited(el, prop, states, width) {
+    for (let node = el; node; node = parent(node)) {
+      const value = style(node, node === el ? states : [], width)[prop];
+      if (value !== undefined) return value;
+    }
+    return null;
+  }
+
+  return {
+    problems, css, nodes, parent, style, inherited,
+    all: (tag, within = root) => elements(within, tag).filter((el) => el !== within),
+    byId: (name) => elements(root).find((el) => el.attrs.id?.trim() === name) ?? null,
+    text: (node) => (node ? cleanText(node) : ""),
+    inside: (el, tag) => { for (let up = parent(el); up; up = parent(up)) if (up.tag === tag) return up; return null; },
+  };
+}
+
+// ---- Colours --------------------------------------------------------------
+
+const NAMED = { black: "000000", white: "ffffff", gray: "808080", grey: "808080", silver: "c0c0c0", lightgray: "d3d3d3", lightgrey: "d3d3d3", darkgray: "a9a9a9", darkgrey: "a9a9a9", dimgray: "696969", red: "ff0000", darkred: "8b0000", crimson: "dc143c", firebrick: "b22222", orange: "ffa500", darkorange: "ff8c00", gold: "ffd700", yellow: "ffff00", brown: "a52a2a", maroon: "800000", green: "008000", darkgreen: "006400", seagreen: "2e8b57", olive: "808000", lime: "00ff00", teal: "008080", darkcyan: "008b8b", cyan: "00ffff", blue: "0000ff", darkblue: "00008b", navy: "000080", midnightblue: "191970", royalblue: "4169e1", steelblue: "4682b4", dodgerblue: "1e90ff", purple: "800080", indigo: "4b0082", violet: "ee82ee", pink: "ffc0cb", beige: "f5f5dc", ivory: "fffff0", whitesmoke: "f5f5f5", tomato: "ff6347", coral: "ff7f50", salmon: "fa8072", lightblue: "add8e6", lightgreen: "90ee90", darkslategray: "2f4f4f", slategray: "708090", rebeccapurple: "663399" };
+// [r, g, b] from 0 to 255, or null when the colour is see-through or not known here.
+export function solidColor(value) {
+  const v = String(value ?? "").trim().toLowerCase();
+  const hex = NAMED[v] ?? (/^#[0-9a-f]{3}$/.test(v) ? [...v.slice(1)].map((c) => c + c).join("") : /^#[0-9a-f]{6}$/.test(v) ? v.slice(1) : null);
+  if (hex) return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const fn = /^(rgb|hsl)\(([^)]*)\)$/.exec(v);
+  if (!fn) return null;
+  const parts = fn[2].split(",").map((p) => p.trim());
+  if (fn[1] === "rgb") return parts.map((p) => (p.endsWith("%") ? parseFloat(p) * 2.55 : Number(p)));
+  const [h, s, l] = [parseFloat(parts[0]), parseFloat(parts[1]) / 100, parseFloat(parts[2]) / 100];
+  const k = (n) => (((n + h / 30) % 12) + 12) % 12;
+  return [0, 8, 4].map((n) => 255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))));
+}
+export function contrast(a, b) {
+  const light = (rgb) => rgb.map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const [x, y] = [light(a), light(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+}
+const OWN = { button: ["#000000", "#efefef"], a: ["#0000ee", null] }; // what browsers draw without CSS
+// The text and background of an element: { color, background } as written.
+export function paint(page, el, states = [], width = 900) {
+  const own = page.style(el, states, width);
+  const color = own.color ?? OWN[el.tag]?.[0] ?? page.inherited(el, "color", states, width) ?? "#20282b";
+  let background = null;
+  for (let node = el; node && !background; node = page.parent(node)) {
+    const value = page.style(node, node === el ? states : [], width)["background-color"] ?? (node.tag === "button" ? OWN.button[1] : null);
+    if (value && !isFullyTransparentColor(value)) background = value;
+  }
+  return { color, background: background ?? "#ffffff" };
+}
+
+// ---- The preview -----------------------------------------------------------
+
+const BASE = `html, body { margin: 0; }
+body { padding: 16px; color: #20282b; background: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+input, select, textarea, button { font: inherit; }`;
+
+function draw(node) {
+  if (node.type === "text") return escapeText(node.text);
+  if (node.type !== "element") return "";
+  const { tag } = node;
+  if (DOCUMENT_TAGS.has(tag)) return tag === "html" || tag === "body" ? node.children.map(draw).join("") : "";
+  if (!Object.hasOwn(PAGE_TAGS, tag)) return "";
+  const attrs = Object.entries(node.attrs).filter(([name, value]) => !NOT_DRAWN.has(name) && !attributeProblem(tag, name, value)).map(([name, value]) => {
+    let shown = value;
+    if (name === "src") shown = shopPicture(value.trim()).uri;
+    if (name === "href") shown = "about:srcdoc" + value.trim(); // see render.mjs
+    return ` ${name}="${escapeAttr(shown)}"`;
+  }).join("");
+  return VOID.has(tag) ? `<${tag}${attrs}>` : `<${tag}${attrs}>${node.children.map(draw).join("")}</${tag}>`;
+}
+
+export function pagePreview(source) {
+  const page = readPage(source);
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${escapeAttr(PAGE_PREVIEW_CSP)}">
+<title>Your page</title>
+<style>${BASE}
+${sanitizeCss(page.css)}</style>
+</head>
+<body>${page.nodes.map(draw).join("")}</body>
+</html>`;
+}

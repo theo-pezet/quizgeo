@@ -16,6 +16,7 @@ test("many checks on every exercise: the backup stays possible, the evidence sta
   const facts = new Map();
   for (const item of C.FORMS_ALL_ITEMS) {
     const run = async (code) => {
+      if (C.isPageItem(item)) return C.observePage(item, code);
       const seen = [];
       for (const s of C.buildFormsPlan(item, 4)) seen.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(code, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
       return seen;
@@ -40,7 +41,7 @@ test("many checks on every exercise: the backup stays possible, the evidence sta
   assert.throws(() => exportAtlasBackup(before), /UTF-8 bytes/);
 
   const after = fill(true);
-  assert.ok(size(after) <= ATLAS_LIMITS.largeStateBytes, String(size(after)));
+  assert.ok(size(after) <= ATLAS_LIMITS.veryLargeStateBytes, String(size(after)));
   const backup = exportAtlasBackup(after);
   assert.deepEqual(parseAtlasBackup(JSON.parse(JSON.stringify(backup))).data.forms, after.forms);
   const [kept, full] = [after, before].map((s) => S.formsEvidence(s.forms));
@@ -54,6 +55,7 @@ test("an exercise passed once stays passed, even when it proved nothing new", as
   let shown = 0;
   for (const item of C.FORMS_ALL_ITEMS.filter((i) => i.skills.length > 1)) {
     const run = async (code) => {
+      if (C.isPageItem(item)) return C.observePage(item, code);
       const seen = [];
       for (const s of C.buildFormsPlan(item, 4)) seen.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(code, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
       return seen;

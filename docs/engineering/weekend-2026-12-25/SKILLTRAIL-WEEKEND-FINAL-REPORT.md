@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`95301ef`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`8bc707b`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -70,6 +70,7 @@
 | 125 | `93df61a` | Python : premières statistiques |
 | 126 | `aa2b0f2` | Python : erreurs et tests, NumPy |
 | 127 | `95301ef` | Python : dates, conseils d’erreur |
+| 128 | `8bc707b` | Python : plans, historique du code ; Bibliothèque « Python » ; code non enregistré jamais remplacé |
 
 ## C. Développements
 
@@ -84,6 +85,9 @@
 | Cas de la livraison | Finance, Python et ATLAS Module 9 sur la même question | Conseil final non noté automatiquement |
 | ATLAS Module 10 | Clavier, focus, annonces : 7 exercices, nouveau contrat de page | Aucun lecteur d’écran réel essayé |
 | ATLAS Module 11 | Débogage à partir d'une plainte : 6 exercices | Aucun apprenant réel |
+| ATLAS Module 1B | Images, tableaux, formulaires et états, en HTML et CSS : 8 exercices | Les contrôles lisent le code, pas l’écran ; aucun apprenant réel |
+| Bibliothèque « Python » et « Web » | Toutes les explications des leçons, avec recherche | — |
+| Historique du code (D-111, D-112) | Remettre une version ; un code non enregistré n’est jamais remplacé | Aucun essai sur un vrai appareil plein |
 | ATLAS Module 2B | Listes et objets pas à pas : 7 exercices | Aucun apprenant réel |
 | Python, texte et motifs | 9 activités avant le nettoyeur UTM | Aucun apprenant réel |
 | Python, premières statistiques | 9 activités, hasard simulé, sans bibliothèque | Aucun apprenant réel |
@@ -106,7 +110,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 112 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 114 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -160,13 +164,14 @@ Les 112 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## I. Revue critique
 
-**Cinq points de vigilance**
+**Six points de vigilance**
 
-1. Quatre modules écrits en une journée, sans apprenant pour les essayer.
+1. Beaucoup de contenu écrit en quatre jours (dix modules ATLAS, dix modules Python, un cas commun), sans apprenant ni relecture humaine.
 2. L'apprenant peut fausser les compteurs du code de la boutique. Le passeport est un carnet d'entraînement, pas un certificat.
 3. Les trois formats de brouillon d'ATLAS se ressemblent et doivent être corrigés ensemble, comme pour D-035.
 4. Les captures de téléphone viennent d'un navigateur de bureau à 390 et 320 px.
-5. Trois versions préparées sans retour d'usage : un défaut visible seulement en ligne apparaîtrait tard.
+5. QA10 à QA12 préparées sans retour d'usage : un défaut visible seulement en ligne apparaîtrait tard.
+6. Premier chargement : 168 fichiers et 1,3 Mo compressés, contre environ 1 Mo lors de D-069. Le navigateur les garde ensuite. Charger un lab seulement quand on l'ouvre demanderait de revoir Today et le passeport : à décider avec une mesure sur Cloudflare.
 
 **Choix les moins certains :** refuser `fetch` et `await` aux apprenants ; la règle des 2 points du Module 8 ; le délai de 7 jours pour refaire un exercice.
 

@@ -129,8 +129,8 @@ test("every ATLAS exercise checked many times: the whole document can still be e
   const runner = await createNodeFormsRunner();
   const seen = new Map();
   for (const item of C.FORMS_ALL_ITEMS) {
-    const facts = [];
-    for (const s of C.buildFormsPlan(item, 4)) facts.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(item.solution, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
+    const facts = C.isPageItem(item) ? C.observePage(item, item.solution) : [];
+    for (const s of C.isPageItem(item) ? [] : C.buildFormsPlan(item, 4)) facts.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(item.solution, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
     seen.set(item, facts);
   }
   const state = createAtlasState();

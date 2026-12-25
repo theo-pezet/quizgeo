@@ -1,17 +1,22 @@
-// ATLAS workspace of Modules 4 to 10.
+// ATLAS workspace of Modules 1B, 2B and 4 to 11.
 //
 // The learner's code only ever runs in the isolated Runner. This page sends the
 // exercise page, the code and user gestures, shows what comes back, and grades
 // it here against the reference model (forms-curriculum.mjs).
+//
+// Module 1B has no JavaScript: its page is read and drawn here (page-engine.mjs),
+// in an iframe without scripts, and the Runner is not needed.
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import {
-  FORMS_COURSES, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, newFormsSeed, observeFormsResult, withHarness,
+  FORMS_COURSES, PAGE_COURSE, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, isPageItem, newFormsSeed, observeFormsResult, observePage, withHarness,
 } from "./forms-curriculum.mjs";
 import { PROJECT_PLANS } from "./project-plans.mjs";
 import { formsEvidence, formsVerdict, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
+import { pagePreview } from "./page-engine.mjs";
+import { SHOP_PICTURES } from "./page-pictures.mjs";
 import { errorHtml, jsHelp, namesIn } from "./js-help.mjs";
 
 const PAGE = "atlas:forms:";
@@ -59,6 +64,8 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   let client = null;
   let preview = null;
   let timer = null;
+  let drawing = null;
+  let phone = false;
   let availability = { status: "loading" };
   const drafts = new Map(); // id -> code typed but not confirmed saved
   const view = { id: null, busy: null, message: "", console: [], error: null, run: null, reloaded: false, result: null, resultCode: null, ranCode: null };
@@ -127,7 +134,28 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   }
   function edited() {
     if (view.busy === "run") view.message = "";
+    if (isPageItem(item())) {
+      clearTimeout(drawing);
+      drawing = setTimeout(drawPage, 500); // once the learner pauses
+    }
     paintResults();
+  }
+
+  // ---- Module 1B: the page itself ---------------------------------------
+
+  function drawPage() {
+    clearTimeout(drawing);
+    const frame = $("pageFrame");
+    if (!frame || !isPageItem(item())) return;
+    const html = pagePreview(codeOf(view.id));
+    if (frame.srcdoc !== html) frame.srcdoc = html;
+  }
+  async function testPage(exercise, code, mine) {
+    const { id } = exercise;
+    const seed = newFormsSeed();
+    const observations = observePage(exercise, code);
+    drawPage();
+    await record(id, code, seed, observations, mine);
   }
 
   // ---- Running ----------------------------------------------------------
@@ -166,6 +194,10 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 
   async function run() {
     if (view.busy) return;
+    if (isPageItem(item())) {
+      void save(view.id);
+      return drawPage();
+    }
     const mine = ++ticket;
     const code = codeOf(view.id);
     void save(view.id);
@@ -238,6 +270,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     Object.assign(view, { busy: "test", message: "Preparing the tests…", error: null, run: null, result: null, console: [], reloaded: false });
     queue = [];
     paint();
+    if (isPageItem(exercise)) return testPage(exercise, code, mine);
     if (!(await connect(mine))) return;
     const seed = newFormsSeed();
     const plan = buildFormsPlan(exercise, seed);
@@ -259,7 +292,10 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       }
       observations.push(observeFormsResult(scenario, result));
     }
-    view.result = { grade: gradeForms(exercise, seed, observations), saved: "saving" };
+    await record(id, code, seed, observations, mine);
+  }
+  async function record(id, code, seed, observations, mine) {
+    view.result = { grade: gradeForms(getFormsItem(id), seed, observations), saved: "saving" };
     view.resultCode = code;
     stopWith("");
     const written = await write((forms, at) => saveFormsAttempt(forms, { activityId: id, code, seed, observations, at }));
@@ -288,9 +324,9 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   };
   const evidenceNow = (course) => formsEvidence(getStore()?.confirmedView().forms, course);
 
-  // Module 2B has its place after Module 2: the page asks for it apart.
+  // Modules 1B and 2B have their place after Modules 1 and 2: the page asks for them apart.
   function homeEntryHtml(modules = null) {
-    return requested ? FORMS_COURSES.filter((c) => (modules ? modules.includes(c.module) : c !== STEPS_COURSE)).map(courseHtml).join("") : "";
+    return requested ? FORMS_COURSES.filter((c) => (modules ? modules.includes(c.module) : c !== STEPS_COURSE && c !== PAGE_COURSE)).map(courseHtml).join("") : "";
   }
   function courseHtml(course) {
     const evidence = evidenceNow(course);
@@ -310,6 +346,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   }
 
   function resultsHtml() {
+    if (!view.result && isPageItem(item())) return `<p class="muted">Run tests when your page does what the brief asks. ${Object.keys(item().checks).length} checks read your HTML and your CSS, and say what they find.</p>`;
     if (!view.result) return `<p class="muted">Run tests when the page does what the brief asks. ${Object.keys(item().checks).length} checks use your page like several customers, some with new values each time.</p>`;
     const { grade, saved } = view.result;
     const passed = grade.checks.filter((c) => c.passed).length;
@@ -364,10 +401,11 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   }
 
   function actionsHtml() {
+    if (isPageItem(item())) return `<button class="btn" id="formsRun" type="button" data-action="atlas-forms-run">Update page</button><button class="btn primary" id="formsTest" type="button" data-action="atlas-forms-test"${view.busy ? " disabled" : ""}>Run tests</button>`;
     const off = availability.status === "ready" ? "" : " disabled";
     return `<button class="btn" id="formsRun" type="button" data-action="atlas-forms-run"${view.busy ? " disabled" : off}>Run page</button><button class="btn primary" id="formsTest" type="button" data-action="atlas-forms-test"${view.busy ? " disabled" : off}>Run tests</button><button class="btn" id="formsStop" type="button" data-action="atlas-forms-stop"${view.busy ? "" : " disabled"}>Stop</button>`;
   }
-  const defaultMessage = () => (availability.status === "ready" ? "Press Run page to try your code in the page." : availability.status === "loading" ? "Looking for the JavaScript engine…" : JS_ENGINE_TEXT.absent);
+  const defaultMessage = () => (isPageItem(item()) ? "It follows your code. You can type in the fields and press Tab. Nothing is sent." : availability.status === "ready" ? "Press Run page to try your code in the page." : availability.status === "loading" ? "Looking for the JavaScript engine…" : JS_ENGINE_TEXT.absent);
 
   function render(page) {
     const id = page.slice(PAGE.length);
@@ -384,25 +422,35 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const exercise = item();
     const course = courseOf(exercise);
     const ownLines = course.module !== 4;
+    const html = isPageItem(exercise);
     return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${course.items.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
-<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>What ${course === STEPS_COURSE ? "your functions" : "the page"} must do</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
+<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>${exercise.id === "atlas.forms-page-repair" ? "What the customers say" : `What ${course === STEPS_COURSE ? "your functions" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
 ${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also build the page in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
 <details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another page</h3>${snippet(exercise.example)}</details>
-<details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>
+${html ? `<details id="pagePictures"><summary>Pictures of the shop</summary><p class="tiny muted">Write only the name of the file in src. Pictures from other sites are not loaded here.</p><ul class="page-pictures">${Object.entries(SHOP_PICTURES).map(([name, p]) => `<li><img src="${esc(p.uri)}" alt="${esc(p.shows)}" width="${p.width}" height="${p.height}"><span><strong>${esc(name)}</strong><br>${p.width} by ${p.height}</span></li>`).join("")}</ul></details>` : `<details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>`}
 ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny muted">It runs after your code. You cannot change it. Its names start with “shop”.</p>${snippet(exercise.harness(exercise.given))}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">
-<div class="panel"><label for="formsCode"><strong>Your JavaScript</strong></label><textarea id="formsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars - (exercise.harness ? 2000 : 0)}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div><p class="tiny muted">Regular expressions, classes and new do not work here. Ctrl+Enter runs the page.</p>${shorterHtml()}</div>
+<div class="panel"><label for="formsCode"><strong>${html ? "Your HTML and CSS" : "Your JavaScript"}</strong></label><textarea id="formsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars - (exercise.harness ? 2000 : 0)}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div>${html ? '<p class="tiny muted">The CSS goes between &lt;style&gt; and &lt;/style&gt;, at the top. The rest is the body of the page. Ctrl+Enter updates it at once.</p>' : `<p class="tiny muted">Regular expressions, classes and new do not work here. Ctrl+Enter runs the page.</p>${shorterHtml()}`}</div>
 <div class="panel atlas-panel-result" id="formsResultsPanel"><h2>Tests</h2><div id="formsResults" role="status">${resultsHtml()}</div></div>
 <div class="panel"><h2>Help</h2><div id="formsHelp">${helpHtml()}</div></div>
 <details class="panel" id="formsHistoryPanel"><summary>History</summary><div id="formsHistory">${historyHtml()}</div><div class="actions">${btn("Start again from the original code", "atlas-forms-start")}</div></details>
-</div><div class="atlas-side"><div class="panel"><h2>Page</h2><p class="tiny" id="formsMessage" role="status">${esc(view.message || defaultMessage())}</p><div id="formsPreview" class="forms-preview"></div><div id="formsOutput">${outputHtml()}</div></div></div></div></div>`;
+</div><div class="atlas-side"><div class="panel"><h2>Page</h2><p class="tiny" id="formsMessage" role="status">${esc(view.message || defaultMessage())}</p>${html ? `<div class="actions"><button type="button" class="btn small" data-action="atlas-forms-width-phone" aria-pressed="${phone}">Phone width</button><button type="button" class="btn small" data-action="atlas-forms-width-full" aria-pressed="${!phone}">Full width</button></div>` : ""}<div id="formsPreview" class="forms-preview${html ? " page-preview" : ""}"${html ? ` data-phone="${phone}"` : ""}></div><div id="formsOutput">${outputHtml()}</div></div></div></div></div>`;
   }
 
   function mount() {
     const host = $("formsPreview");
-    if (!host || host.shadowRoot) return;
+    if (!host || host.shadowRoot || host.firstChild) return;
+    if (isPageItem(item())) {
+      const frame = document.createElement("iframe");
+      frame.setAttribute("sandbox", ""); // no scripts, no forms, no shared origin
+      frame.id = "pageFrame";
+      frame.title = "Your page";
+      host.append(frame);
+      drawPage();
+      return paint();
+    }
     view.run = null; // the page is drawn again from its HTML
     preview = mountFormsPreview(host, gesture);
     preview.show(item().document);
@@ -431,7 +479,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     setHtml("formsOutput", outputHtml());
     paintResults();
     preview?.setInert(!view.run);
-    $("formsPreview").dataset.live = String(Boolean(view.run));
+    $("formsPreview").dataset.live = String(Boolean(view.run) || isPageItem(item()));
   }
   function refreshHistory() {
     setHtml("formsHistory", historyHtml());
@@ -457,6 +505,11 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     else if (name === "run") void run();
     else if (name === "test") void test();
     else if (name === "stop") stop();
+    else if (name === "width-phone" || name === "width-full") {
+      phone = name === "width-phone";
+      $("formsPreview").dataset.phone = String(phone);
+      for (const button of document.querySelectorAll('[data-action^="atlas-forms-width-"]')) button.setAttribute("aria-pressed", String((button.dataset.action === "atlas-forms-width-phone") === phone));
+    }
     else if (name === "hint") void assist("hint", help(view.id).filter((e) => e.kind === "hint").length + 1);
     else if (name === "solution") void assist("solution", null);
     else if (name === "start") void replaceCode(item().starter, "start").then(refreshHistory);

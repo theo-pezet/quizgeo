@@ -1,0 +1,40 @@
+# ATLAS Module 1B — Images, tableaux et formulaires
+
+Sept activités et un projet, entre les Modules 1 et 2. Aucune leçon d'ATLAS ne parlait d'images, de tableaux, d'étiquettes de formulaire ni des états `:hover` et `:focus`, alors que toute boutique en a besoin.
+
+| Exercice | Idée |
+|---|---|
+| `forms-page-pictures` | `alt` utile, `alt` vide, place réservée |
+| `forms-page-fit` | `max-width`, `object-fit`, `aspect-ratio`, `figure` |
+| `forms-page-table` | `caption`, `th`, `scope`, chiffres à droite, défilement |
+| `forms-page-fields` | `label`, `type`, `name`, `autocomplete`, `required` |
+| `forms-page-choices` | boutons radio, `fieldset`, `select`, aide reliée |
+| `forms-page-states` | `:hover`, `:focus-visible`, `:disabled`, contraste |
+| `forms-page-repair` | six plaintes de clients, six causes |
+| `forms-page-product` | projet : une page produit complète |
+
+## Contrat `atlas-page@1`
+
+- L'apprenant écrit un seul texte : un bloc `<style>`, puis le HTML. `page-engine.mjs` le lit avec l'analyseur des Modules 0 et 1, puis ses propres listes d'éléments, d'attributs et de propriétés. Les Modules 0 et 1, et leur aperçu, ne changent pas (test dédié).
+- Chaque contrôle rend une phrase qui décrit le problème, ou un texte vide. Cette phrase est le fait enregistré dans la tentative ; le verdict est toujours recalculé.
+- Même espace de travail, stockage (`skilltrail.atlas.forms` v1), aides et passeport que les Modules 2B et 4 à 11. Politique `atlas-page-durable@1`. Aucun moteur JavaScript n'est nécessaire.
+
+## Menaces et protections
+
+| Menace | Protection |
+|---|---|
+| Script, gestionnaire d'événement | Listes fermées, page réécrite depuis l'arbre, `sandbox=""`, `script-src 'none'` |
+| Appel réseau, suivi par une image | `src` n'accepte que cinq noms de fichiers ; le dessin est remplacé par un `data:` écrit par Academy. `url()`, `@import`, `srcset`, `data:` refusés |
+| Formulaire qui envoie des données | `action` et `method` jamais dessinés, `sandbox` sans `allow-forms`, `form-action 'none'` |
+| Navigation vers un autre site | `href` n'accepte que `#id` |
+| Page qui sort de son cadre | iframe sans origine partagée |
+
+La seule différence de CSP avec les Modules 0 et 1 est `img-src data:`. 31 attaques sont essayées dans `page.test.mjs`, et une page hostile dans un vrai navigateur.
+
+## Limites
+
+- Les contrôles lisent le code, pas l'écran. Ils ne savent pas si un `alt` dit vrai ; l'exercice le dit.
+- Une balise fermante facultative (`</td>`, `</li>`) est exigée : le message donne la ligne.
+- `:invalid`, `srcset`, `<picture>` et les polices ne sont pas enseignés.
+- Le bac à sable bloque l'envoi avant la validation du navigateur : le message « champ obligatoire » n'apparaît pas dans l'aperçu.
+- La limite d'exercices enregistrés passe de 50 à 100. Une version antérieure du site refuse, sans l'effacer, un travail qui touche plus de 50 de ces exercices.
