@@ -1901,8 +1901,7 @@ export function createAtlasUI(ctx) {
     const jsDomProject = getAtlasJsDomItem("atlas.js-dom-interactive-cart");
     if (jsDomProject) projectIds.add(jsDomProject.id);
     const projectAttempts = evidence.attempts.filter((attempt) => projectIds.has(attempt.activityId) && !attempt.experimental).reverse();
-    const projectHtml = projectAttempts.length
-      ? `<div class="tablewrap"><table class="table" id="atlasPassportProjectsTable"><thead><tr><th scope="col">Date</th><th scope="col">Project</th><th scope="col">Result</th><th scope="col">Checks</th><th scope="col">Skills demonstrated</th></tr></thead><tbody>${projectAttempts
+    const projectRows = projectAttempts
           .map((attempt) => {
             const credited = attempt.creditedSkills;
             const project = ATLAS_PROJECTS.find((entry) => entry.id === attempt.activityId)
@@ -1917,8 +1916,10 @@ export function createAtlasUI(ctx) {
               ? credited.map((skill) => `<code>${esc(skill)}</code>`).join(", ") + (notYet.length ? `<br><span class="tiny muted">Not yet: ${notYet.map((skill) => `<code>${esc(skill)}</code>`).join(", ")}</span>` : "")
               : "No skill credited") + reevaluationHtml;
             return `<tr data-atlas-project-attempt="${esc(attempt.id)}"${attempt.source === "javascript" ? ' data-atlas-project-source="javascript"' : ""}><td>${esc(attempt.at.slice(0, 10))}</td><td>${esc(project?.title ?? attempt.activityId)}</td><td>${esc(attempt.outcomeLabel)}</td><td>${attempt.passedChecks} / ${attempt.totalChecks}${attempt.source === "javascript" ? " tests" : ""}</td><td class="tiny">${skillsCell}</td></tr>`;
-          })
-          .join("")}</tbody></table></div>`
+          });
+    const projectTable = (rows, id = "") => `<div class="tablewrap"><table class="table"${id}><thead><tr><th scope="col">Date</th><th scope="col">Project</th><th scope="col">Result</th><th scope="col">Checks</th><th scope="col">Skills demonstrated</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+    const projectHtml = projectRows.length
+      ? projectTable(projectRows.slice(0, 10), ' id="atlasPassportProjectsTable"') + (projectRows.length > 10 ? `<details><summary>${projectRows.length - 10} older project result${projectRows.length === 11 ? "" : "s"}</summary>${projectTable(projectRows.slice(10))}</details>` : "")
       : '<p class="muted tiny" id="atlasPassportNoProject">No project attempt recorded yet.</p>';
     const experimentalRows = evidence.experimental ?? [];
     const experimentalSummary = experimentalRows.length
@@ -1947,10 +1948,9 @@ export function createAtlasUI(ctx) {
           : "";
         const creditsText = baseCreditsText + reevaluationText;
         return `<li data-atlas-attempt="${esc(attempt.id)}" data-atlas-known="${attempt.known ? "true" : "false"}" data-atlas-reevaluation="${esc(reevaluation.join(" "))}"${attempt.source === "javascript" ? ` data-atlas-attempt-source="javascript"${attempt.durable ? ' data-atlas-durable-credit="true"' : ' data-atlas-experimental-credit="false"'}` : ""}><strong>${esc(attempt.at.slice(0, 10))}</strong> — ${esc(title)} (${esc(kind)}) — <strong>${esc(attempt.outcomeLabel)}</strong> — ${attempt.passedChecks} / ${attempt.totalChecks} ${attempt.source === "javascript" ? "tests" : "checks"} — ${attempt.helpCount} hint${attempt.helpCount === 1 ? "" : "s"} — <code>${esc(attempt.evaluationRef)}</code><br><span class="tiny muted">${creditsText}</span></li>`;
-      })
-      .join("");
+      });
     const historyHtml = evidence.attempts.length
-      ? `<ol class="tiny" id="atlasPassportHistory">${historyRows}</ol>`
+      ? `<ol class="tiny" id="atlasPassportHistory">${historyRows.slice(0, 20).join("")}</ol>${historyRows.length > 20 ? `<details id="atlasPassportOlder"><summary>${historyRows.length - 20} older result${historyRows.length === 21 ? "" : "s"}</summary><ol class="tiny" start="21">${historyRows.slice(20).join("")}</ol></details>` : ""}`
       : '<p class="muted tiny" id="atlasPassportNoHistory">No ATLAS attempt recorded yet.</p>';
     return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny">A skill counts when one saved check passes every point linked to it. A project can prove some of its skills and not others. “On your own” means no hint or solution had been opened before. Drafts, previews and free runs do not count. These are practice records kept on this device, not a certificate.</p>${storageNotice}${unresolvedNotice}<div class="tablewrap"><table class="table" id="atlasPassportSkills"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">On your own</th><th scope="col">With guidance</th><th scope="col">Not yet complete</th><th scope="col">Retention</th></tr></thead><tbody>${skillRows}</tbody></table></div><p class="tiny muted" id="atlasPassportRetention"><strong>${esc(evidence.retention.label)}.</strong> ${esc(evidence.retention.reason)}</p><h3>Projects</h3><div id="atlasPassportProjects">${projectHtml}</div><h3>Check history</h3>${historyHtml}<h3 id="atlasReferenceTitle">Technical reference</h3><p class="tiny muted">The exact rules, for whoever checks this record. You do not need them to learn.</p><div class="reference-box" role="region" aria-labelledby="atlasReferenceTitle" tabindex="0">${experimentalSummary}<p class="tiny muted" id="atlasPassportPolicy">Policy reference: <code>${esc(evidence.policyId)}</code>. ${esc(ATLAS_EVIDENCE_POLICY.executionRule)}</p><p class="tiny muted" id="atlasPassportJsPolicy">JavaScript durable policies: <code>atlas-js-module2-durable@3</code> and <code>atlas-js-module3-durable@5</code> (historical <code>atlas-js-module3-durable@4</code> readable under JSDOM-PASS-001 eligibility) — ${esc(ATLAS_EVIDENCE_POLICY.javascriptRule)}</p></div><p class="muted tiny">ATLAS is included in the complete global version 2 backup (Finance, Python, ATLAS and preferences); it is not part of the version 1 compatibility export. ${btn("Open the ATLAS module", "atlas-home")}</p></div>${formsWorkspace.passportHtml()}`;
   }

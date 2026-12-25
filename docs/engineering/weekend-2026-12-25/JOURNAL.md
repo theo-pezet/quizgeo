@@ -139,3 +139,4 @@
 - Bibliothèque : le bouton de retour à l'exercice plantait après un rechargement ; corrigé (D-074). Parcours au hasard : 5 500 actions.
 - PR 109 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `a195b9a`.
 - Import : deux longs historiques peuvent être réunis ; l'écran dit en mots simples ce que le fichier apporte (D-075).
+- Passeport : historique replié après des mois de travail ; missions non comptées comme leçons (D-076).
