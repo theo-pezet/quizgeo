@@ -140,3 +140,4 @@
 - PR 109 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `a195b9a`.
 - Import : deux longs historiques peuvent être réunis ; l'écran dit en mots simples ce que le fichier apporte (D-075).
 - PR 110 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `d19c10e`.
+- Passeport : historique replié après des mois de travail ; missions non comptées comme leçons (D-076).

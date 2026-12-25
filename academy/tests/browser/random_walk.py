@@ -1,11 +1,14 @@
 """Random walk through the whole Academy: clicks, typing and keys, with a seed.
 
 Not a CI test (pytest does not collect it): it looks for what nobody thought of.
-    python random_walk.py --seconds 90 --seeds 1 2 3 [--wide]
+    python random_walk.py --seconds 90 --seeds 1 2 3 [--wide] [--days 10] [--work FOLDER]
+--days moves the clock forward (reviews become due). --work starts from saved
+work: finance.json, python.json and atlas.json, each the raw text of that store.
 Reports script errors, broken texts (undefined, NaN…), pages without a title and
 pages wider than the screen, each with the last actions that led there.
 """
 import argparse
+import pathlib
 import random
 import re
 import time
@@ -61,14 +64,45 @@ def act_at_random(p, r):
     return f"field {tag} {sort}"
 
 
-def walk(browser, url, seed, seconds, wide):
+LOAD = """async ({ finance, python, atlas }) => {
+  if (finance) localStorage.setItem('skilltrail.academy.finance.v3', finance);
+  for (const [name, text] of [['skilltrail-python', python], ['skilltrail-atlas', atlas]]) {
+    if (!text) continue;
+    const db = await new Promise((ok, no) => { const q = indexedDB.open(name, 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+    const t = db.transaction('kv', 'readwrite'), s = t.objectStore('kv');
+    const [state, meta] = await Promise.all(['state', 'meta'].map((k) => new Promise((ok) => { const q = s.get(k); q.onsuccess = () => ok(q.result); })));
+    s.put({ rev: 1, ...state, text }, 'state');
+    if (name === 'skilltrail-atlas' && !meta) { const now = new Date().toISOString(), doc = JSON.parse(text); s.put({ schema: doc.schema, version: doc.version, rev: 1, createdAt: now, updatedAt: now }, 'meta'); }
+    await new Promise((ok) => (t.oncomplete = ok));
+    db.close();
+  }
+}"""
+FORWARD = """(() => { const Real = Date, more = DAYS * 86400e3;
+  globalThis.Date = class extends Real { constructor(...a) { a.length ? super(...a) : super(Real.now() + more); } static now() { return Real.now() + more; } }; })()"""
+
+
+def saved_work(folder):
+    files = {name: pathlib.Path(folder) / f"{name}.json" for name in ("finance", "python", "atlas")}
+    return {name: f.read_text(encoding="utf-8") for name, f in files.items() if f.exists()}
+
+
+def walk(browser, url, seed, seconds, wide, days=0, work=None):
     r, found, trail, titles = random.Random(seed), {}, [], set()
     context = browser.new_context(viewport={"width": 1280, "height": 800} if wide else {"width": 390, "height": 844})
     p = context.new_page()
     p.set_default_timeout(1500)
     p.on("pageerror", lambda e: found.setdefault(f"script error: {str(e)[:200]}", trail[-8:]))
     p.on("dialog", lambda d: d.dismiss())
+    if days:
+        p.add_init_script(FORWARD.replace("DAYS", str(days)))
     p.goto(url)
+    if work:
+        p.wait_for_selector("#nav button", state="attached", timeout=10000)
+        p.evaluate(LOAD, saved_work(work))
+        p.reload()
+        p.wait_for_selector("#nav button", state="attached", timeout=10000)
+        p.wait_for_timeout(1500)
+        print("starts with:", p.inner_text("#main")[:160].replace("\n", " / "))
     end, steps = time.time() + seconds, 0
     while time.time() < end:
         steps += 1
@@ -104,13 +138,15 @@ if __name__ == "__main__":
     args.add_argument("--seconds", type=int, default=90)
     args.add_argument("--seeds", type=int, nargs="+", default=[1])
     args.add_argument("--wide", action="store_true")
+    args.add_argument("--days", type=int, default=0)
+    args.add_argument("--work")
     args.add_argument("--browser", default="chromium")
     a = args.parse_args()
     academy, _, _, servers = serve_atlas_js.start(0, 0, 0)
     try:
         with sync_playwright() as pw:
             browser = getattr(pw, a.browser).launch()
-            bad = [walk(browser, f"{academy}/?atlas=1&atlas-js=1", seed, a.seconds, a.wide) for seed in a.seeds]
+            bad = [walk(browser, f"{academy}/?atlas=1&atlas-js=1", seed, a.seconds, a.wide, a.days, a.work) for seed in a.seeds]
             browser.close()
     finally:
         serve_atlas_js.stop(servers)

@@ -500,3 +500,10 @@
 **Décision.** Une phrase simple avant et après : ce que le fichier ajoute, par laboratoire, et que rien n'est effacé ni remplacé. Les décomptes exacts, exigés par des tests publiés, restent dessous dans un encadré.
 **Au passage.** « 00 duplicates » corrigé.
 **Limite.** Avant l'import, l'écran n'annonce pas encore combien d'anciens enregistrements seront écartés ; il le dit après.
+
+## D-076 — Des mois de travail : un Passeport qui reste lisible
+
+**Constat.** Avec 2 000 exercices faits, le Passeport s'affichait sur environ 220 000 pixels de haut sur téléphone : l'historique complet, une ligne par essai. Même défaut pour l'historique et les projets ATLAS.
+**Décision.** Les 20 derniers résultats restent visibles (10 pour les projets) ; les plus anciens sont repliés sous « N older results ». Rien n'est supprimé. La page fait maintenant environ 37 500 pixels, surtout le tableau des compétences.
+**Au passage.** Learn affichait « 77 lessons practised » sur 74 : quatre missions étaient comptées comme des leçons. Seules les leçons comptent désormais.
+**Outil.** Le parcours au hasard sait partir d'un travail existant (`--work`) et avancer l'horloge (`--days`) : 6 parcours, environ 4 000 actions, aucun défaut.
