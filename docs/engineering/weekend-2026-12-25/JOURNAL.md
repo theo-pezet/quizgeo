@@ -243,3 +243,4 @@
 - Tableur : neuf façons d'écrire une formule juste (point-virgule, minuscules, noms français, guillemets courbes…) essayées sur 15 exercices : acceptées ou expliquées, rien à corriger.
 - ATLAS : trois autres façons justes d'écrire le projet « checkout » ajoutées aux tests ; toutes acceptées.
 - HTML, CSS, JavaScript, Python : guillemets courbes, tirets longs, points de suspension et ≥ ≠ expliqués (D-139, `phone-typing.test.mjs`).
+- SQL : mêmes signes expliqués avec les vrais messages de SQLite. Cellules du tableur et noms de fichiers Python : plus de majuscule automatique sur téléphone.

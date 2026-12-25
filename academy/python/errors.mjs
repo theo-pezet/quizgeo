@@ -141,6 +141,11 @@ const RULES = [
   ["OperationalError", /^near "(.+?)": syntax error/, (m) => `SQL stopped at “${m[1]}”. The mistake is on this word or just before it: a wrong spelling (FORM for FROM), a missing comma, or a bracket left open.`],
   ["OperationalError", /^incomplete input/, "The SQL text ends too early: a bracket or a quote is still open, or the last condition has no end."],
   ["OperationalError", /^no such table: (\S+)/, (m) => `The database has no table ${m[1]}. Check its name, and that it is created before this line.`],
+  // Signs changed by a phone or a document: SQL takes them for letters.
+  ["OperationalError", /^(?:no such column: [“”‘’„]|near "[^"]*[“”‘’„])/, "The quotes around this text are curly. SQL needs straight single quotes: 'Paris'."],
+  ["OperationalError", /^near "[≥≤≠×÷]/, "SQL does not know this sign. Write >=, <=, <>, * or /."],
+  ["OperationalError", /^near "[—–−]/, "This dash is too long: SQL needs -, and -- before a note."],
+  ["OperationalError", /^near "[^"]*\u00a0/, "There is a special space in this query, often copied from a web page. Delete it and type a normal space."],
   ["OperationalError", /^no such column: (\w+)\.(\w+)/, (m) => `Either ${m[1]} is not in FROM or JOIN, or it has no column ${m[2]}. If the table has a short name in the query, use that name.`],
   ["OperationalError", /^no such column: (\S+)/, (m) => `No column is named ${m[1]}. Check its name; a text goes between single quotes: 'Paris'.`],
   ["OperationalError", /^ambiguous column name: (\S+)/, (m) => `Two tables have a column ${m[1]}. Say which one: sales.${m[1]}.`],

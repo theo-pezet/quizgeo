@@ -44,3 +44,12 @@ test("Python: the messages of the real interpreter get their explanation", () =>
   assert.match(says("print(…)", "invalid character '…' (U+2026)"), /looks like three dots/);
   assert.match(says("a =\u00a01", "invalid non-printable character U+00A0"), /special space/);
 });
+
+test("SQL inside Python: the messages of SQLite get their explanation", () => {
+  const says = (message) => explain(`Traceback (most recent call last):\n  File "main.py", line 3, in <module>\n    db.execute(query)\nsqlite3.OperationalError: ${message}\n`).fix;
+  for (const message of ["no such column: ‘Web’", "no such column: “Web”", "near \"shop’\": syntax error"]) assert.match(says(message), /quotes around this text are curly/, message);
+  assert.match(says("near \"≥\": syntax error"), /Write >=/);
+  assert.match(says("near \"—\": syntax error"), /dash is too long/);
+  assert.match(says("near \"select\u00a0\": syntax error"), /special space/);
+  assert.match(says("no such column: Web"), /No column is named Web/);
+});
