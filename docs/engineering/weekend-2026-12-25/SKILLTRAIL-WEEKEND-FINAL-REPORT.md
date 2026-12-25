@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`7ee90ea`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`c27856c`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -44,6 +44,7 @@
 | 99 | `2c3af12` | Deux onglets : bouton « Use this tab », jamais deux écritures à la fois |
 | 100 | `dedd33b` | Finance : 8 000 exercices tiennent là où 3 700 saturaient |
 | 101 | `7ee90ea` | Finance : 25 exercices revus, anciennes versions gardées |
+| 102 | `c27856c` | Bonnes réponses écrites autrement acceptées (Python v2, JavaScript moderne dans ATLAS) |
 
 ## C. Développements
 
