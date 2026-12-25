@@ -272,4 +272,134 @@ $("confirm").addEventListener("keydown", (e) => { if (e.key === "Escape") close(
 $("yes").addEventListener("click", () => { rows = []; $("basket").replaceChildren(); refresh(); say("Basket emptied."); close($("title")); });
 $("deliveryButton").addEventListener("click", () => { $("delivery").hidden = !$("delivery").hidden; $("deliveryButton").setAttribute("aria-expanded", !$("delivery").hidden); });
 refresh();`],
+// Module 11: other ways to repair, and other methods.
+"atlas.forms-debug-guilty":[`const all = nightOrders();
+const breaks = (list) => { try { exportOrders(list); return false; } catch { return true; } };
+const find = (list) => {
+  if (list.length === 1) return list[0];
+  const half = Math.ceil(list.length / 2), left = list.slice(0, half);
+  return find(breaks(left) ? left : list.slice(half));
+};
+document.querySelector("#answer").textContent = breaks(all) ? \`Order \${find(all)} stops the export.\` : "The export works.";`,
+`let low = 0;
+let high = nightOrders().length;
+const list = nightOrders();
+function ok(from, to) { try { exportOrders(list.slice(from, to)); return true; } catch (e) { return false; } }
+const text = document.querySelector("#answer");
+if (ok(low, high)) { text.textContent = "The export works."; }
+else {
+  while (high - low > 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (ok(low, middle)) { low = middle; }
+    if (!ok(low, middle) && middle > low) { high = middle; }
+  }
+  text.textContent = "Order " + list[low] + " stops the export.";
+}`],
+"atlas.forms-debug-trace":[`const { start, lines } = stockJournal();
+const sign = { sale: -1, return: 1, delivery: 1 };
+const wrong = lines.map((line, i) => ({ ...line, n: i + 1, want: (i ? lines[i - 1].stock : start) + sign[line.kind] * line.quantity })).filter((line) => line.stock !== line.want);
+const [first] = wrong;
+document.querySelector("#first").textContent = first ? \`Line \${first.n} (\${first.kind}): \${first.stock} written, \${first.want} expected.\` : "No mistake.";
+document.querySelector("#cause").textContent = !first ? "Nothing to repair." : wrong.every((line) => line.kind === first.kind) ? \`All mistakes: \${first.kind}\` : "Several kinds of mistakes.";`,
+`const journal = stockJournal();
+let last = journal.start, one = null, several = false;
+document.querySelector("#first").textContent = "No mistake.";
+document.querySelector("#cause").textContent = "Nothing to repair.";
+for (let i = 0; i < journal.lines.length; i++) {
+  const row = journal.lines[i];
+  let good = last;
+  if (row.kind === "sale") { good -= row.quantity; } else { good += row.quantity; }
+  last = row.stock;
+  if (good === row.stock) continue;
+  if (one === null) { one = row.kind; document.querySelector("#first").textContent = "Line " + (i + 1) + " (" + row.kind + "): " + row.stock + " written, " + good + " expected."; }
+  if (one !== row.kind) several = true;
+  document.querySelector("#cause").textContent = several ? "Several kinds of mistakes." : "All mistakes: " + one;
+}`],
+"atlas.forms-debug-shared":[`const list = document.querySelector("#prices");
+const real = readProducts();
+let order = real, factor = 1;
+const draw = () => list.replaceChildren(...order.map((p) => { const li = document.createElement("li"); li.textContent = \`\${p.name}: €\${(p.price * factor).toFixed(2)}\`; return li; }));
+const on = (id, change) => document.getElementById(id).addEventListener("click", () => { change(); draw(); });
+on("cheap", () => { order = [...real].sort((a, b) => a.price - b.price); });
+on("shop", () => { order = real; });
+on("offer", () => { factor = 0.9; });
+on("normal", () => { factor = 1; });
+draw();`,
+`const list = document.querySelector("#prices");
+let cheap = false, off = false;
+function draw() {
+  const products = readProducts().map(function (p) { return { name: p.name, price: off ? p.price - p.price * 10 / 100 : p.price }; });
+  if (cheap) { products.sort(function (a, b) { return a.price - b.price; }); }
+  list.textContent = "";
+  for (const p of products) { const line = document.createElement("li"); line.textContent = p.name + ": €" + p.price.toFixed(2); list.append(line); }
+}
+document.querySelector("#cheap").addEventListener("click", function () { cheap = true; draw(); });
+document.querySelector("#shop").addEventListener("click", function () { cheap = false; draw(); });
+document.querySelector("#offer").addEventListener("click", function () { off = true; draw(); });
+document.querySelector("#normal").addEventListener("click", function () { off = false; draw(); });
+draw();`],
+"atlas.forms-debug-twice":[q("quantity","total","orders","more","less","send")+li+`let n = 1; const price = lampPrice();
+const draw = () => { quantity.textContent = \`Quantity: \${n}\`; total.textContent = \`Total: €\${n * price}\`; };
+more.addEventListener("click", () => { n = Math.min(10, n + 1); draw(); });
+less.addEventListener("click", () => { n = Math.max(1, n - 1); draw(); });
+send.addEventListener("click", () => { orders.append(li(\`\${n} lamp\${n > 1 ? "s" : ""} ordered\`)); n = 1; draw(); });
+draw();`,
+`const price = lampPrice();
+let quantity = 1;
+let ready = false;
+function draw() {
+  document.querySelector("#quantity").textContent = "Quantity: " + quantity;
+  document.querySelector("#total").textContent = "Total: €" + price * quantity;
+  if (ready) { return; }
+  ready = true;
+  document.querySelector("#more").addEventListener("click", function () { if (quantity < 10) { quantity++; } draw(); });
+  document.querySelector("#less").addEventListener("click", function () { if (quantity > 1) { quantity--; } draw(); });
+  document.querySelector("#send").addEventListener("click", function () {
+    const line = document.createElement("li");
+    line.textContent = quantity === 1 ? "1 lamp ordered" : quantity + " lamps ordered";
+    document.querySelector("#orders").append(line);
+    quantity = 1;
+    draw();
+  });
+}
+draw();`],
+"atlas.forms-debug-cases":[q("email","answer","find")+`const key = (t) => t.trim().toLowerCase();
+find.addEventListener("click", () => {
+  const who = readCustomers().find((c) => key(c.email) === key(email.value));
+  const n = who?.orders?.length ?? 0;
+  answer.textContent = who ? \`\${who.name}: \${n} order\${n === 1 ? "" : "s"}\` : "No customer with this address.";
+});`,
+`const known = {};
+for (const c of readCustomers()) { known[c.email.toUpperCase().trim()] = c; }
+document.querySelector("#find").addEventListener("click", function () {
+  const c = known[document.querySelector("#email").value.toUpperCase().trim()];
+  const answer = document.querySelector("#answer");
+  if (c === undefined) { answer.textContent = "No customer with this address."; return; }
+  const orders = c.orders || [];
+  answer.textContent = c.name + ": " + orders.length + (orders.length === 1 ? " order" : " orders");
+});`],
+"atlas.forms-debug-monday":[`const $ = (id) => document.getElementById(id);
+let basket = [], coupon = false;
+function draw() {
+  const sum = basket.reduce((n, i) => n + i.quantity * priceOf(i.name), 0);
+  $("basket").replaceChildren(...basket.map((i) => {
+    const line = document.createElement("li"), b = document.createElement("button");
+    line.textContent = \`\${i.name} x\${i.quantity}: €\${i.quantity * priceOf(i.name)}\`;
+    b.textContent = \`Remove \${i.name}\`;
+    b.addEventListener("click", () => { basket = basket.filter((o) => o !== i); draw(); });
+    line.append(b);
+    return line;
+  }));
+  const fee = sum > 0 && sum < 50 ? 5 : 0;
+  $("delivery").textContent = \`Delivery: €\${fee}\`;
+  $("total").textContent = \`Total: €\${(sum - (coupon ? sum / 10 : 0) + fee).toFixed(2)}\`;
+  $("send").disabled = !basket.length;
+}
+$("add").addEventListener("click", () => {
+  const name = $("product").value, more = parseInt($("quantity").value, 10), old = basket.find((i) => i.name === name);
+  if (old) old.quantity += more; else basket = [...basket, { name, quantity: more }];
+  draw();
+});
+$("apply").addEventListener("click", () => { if ($("code").value.trim().toUpperCase() === "WELCOME") coupon = true; draw(); });
+draw();`],
 };
