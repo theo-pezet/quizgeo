@@ -884,3 +884,5 @@ Le Module 0 (publié, inchangé) fait commencer par un doctype et deux `<meta>`,
 ## D-128 — Le « prochain pas » d'ATLAS ne renvoie plus un apprenant avancé au début
 
 Les Modules 0A et 1C sont faits pour débuter. S'ils sont intacts et qu'un exercice plus avancé est réussi, l'accueil, l'onglet Learn et la page ATLAS ne les proposent plus comme étape suivante. Les modules web y sont aussi rangés dans leur vrai ordre ; avant, 1B et 1C suivaient tous les modules HTML par simple ajout.
+
+Tests jamais publiés mis à jour pour D-127 : `test_atlas_path.py`, `test_atlas_steps.py`, `test_atlas_first.py`, `test_atlas_library.py`, `steps.test.mjs`, `reference.test.mjs` (un module de plus, en tête). Aucun test publié n'a changé.
