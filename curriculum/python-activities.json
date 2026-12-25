@@ -1227,6 +1227,125 @@
    ]
   },
   {
+   "id": "python:py9.array-whole",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-mask",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-table",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write",
+    "python.numpy-arrays.interpret"
+   ]
+  },
+  {
+   "id": "python:py9.array-part",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-shares",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.interpret"
+   ]
+  },
+  {
+   "id": "python:py9.array-copy",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-scores",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py9.array-scale",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write",
+    "python.numpy-arrays.interpret"
+   ]
+  },
+  {
+   "id": "python:py9.array-predict",
+   "version": 1,
+   "module": "arrays-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.interpret"
+   ]
+  },
+  {
    "id": "python:py9.stat-spread",
    "version": 1,
    "module": "stats-first-steps",
@@ -3453,6 +3572,81 @@
    "from": "python:py3.pd-monthly",
    "type": "practises",
    "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py9.array-whole",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-whole",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py9.array-mask",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-mask",
+   "type": "practises",
+   "to": "concept:comparisons-and-logic"
+  },
+  {
+   "from": "python:py9.array-table",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-part",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-part",
+   "type": "practises",
+   "to": "concept:slicing-and-comprehensions"
+  },
+  {
+   "from": "python:py9.array-shares",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-shares",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py9.array-copy",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-scores",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-scores",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py9.array-scale",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py9.array-scale",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py9.array-predict",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
   },
   {
    "from": "python:py9.stat-spread",

@@ -711,3 +711,10 @@
 **Correction.** Les tests de l'apprenant sont joués sur la bonne fonction, puis sur des versions fausses. Le message dit quelle version est passée et quelle valeur essayer.
 **Crédit.** Le total faux crédite l'écriture de boucles, pas la lecture d'erreurs : il n'y a aucun message à lire. Aucune compétence nouvelle.
 **Limite.** Les versions fausses viennent de mon jugement ; un bon test inhabituel qui ne vise aucune d'elles n'est pas récompensé.
+
+## D-104 — NumPy : un tableau entier à la fois
+
+**Constat.** Statistics importe NumPy dès sa première ligne. Le module IA commence par des fonctions de 14 à 29 lignes, dont une grande part vérifie les entrées. Aucune activité n'expliquait un masque, un axe ou une copie.
+**Décision.** Neuf activités après pandas et avant les statistiques : opération sur une colonne, masque, axes, morceaux de table, formes incompatibles (à réparer), copie ou vue (à réparer), produit `@`, mise à l'échelle, et cinq questions sur les formes.
+**Cas carrés.** Une table 2 × 2 est toujours testée : là, une erreur d'axe ne provoque aucun message et donne un résultat faux.
+**CI.** NumPy n'est pas dans la CI générale. Le nouveau fichier de tests est ajouté au travail « Python scientific stack ». Le module est inscrit dans `SCIENTIFIC_MODULES`, la liste explicite du produit.

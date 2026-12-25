@@ -13,6 +13,7 @@ import { MODULE8 } from "./module8.mjs";
 import { M0_EXTRA, M2_EXTRA, M3_EXTRA, M5_EXTRA } from "./consolidation.mjs";
 import { CHART_STEPS } from "./chart-steps.mjs";
 import { MODEL_STEPS } from "./model-steps.mjs";
+import { ARRAY_STEPS } from "./array-steps.mjs";
 import { TEST_STEPS } from "./test-steps.mjs";
 import { STAT_STEPS } from "./stat-steps.mjs";
 import { TEXT_STEPS } from "./text-steps.mjs";
@@ -30,10 +31,10 @@ MODULE3_PANDAS.exercises.unshift(...PANDAS_STEPS);
 MODULE5.exercises.push(...M5_EXTRA);
 
 // SQL (module8.mjs) comes before Web & Data Engineering, which builds on it.
-export const MODULES = [MODULE0, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, STAT_STEPS, MODULE4, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7];
+export const MODULES = [MODULE0, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, ARRAY_STEPS, STAT_STEPS, MODULE4, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7];
 for (const m of MODULES) m.exercises = m.exercises.map(withQuestionsV2);
 // Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
-export const SCIENTIFIC_MODULES = new Set([CHART_STEPS.id, MODULE3_PANDAS.id, MODULE4.id, MODULE5.id, MODULE7.id]);
+export const SCIENTIFIC_MODULES = new Set([CHART_STEPS.id, MODULE3_PANDAS.id, ARRAY_STEPS.id, MODULE4.id, MODULE5.id, MODULE7.id]);
 export const EXERCISES = MODULES.flatMap((m) => m.exercises.map((e) => ({ ...e, module: m.id })));
 export const exerciseById = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
 export const moduleOf = (id) => MODULES.find((m) => m.exercises.some((e) => e.id === id));

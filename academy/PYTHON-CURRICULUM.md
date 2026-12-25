@@ -316,3 +316,11 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 - Les tests de l'apprenant sont joués sur la fonction juste puis sur des versions fausses, comme `py2.tests-cpa`.
 - Les erreurs montrées dans les questions sont comparées à celles que Python donne vraiment (`test-steps.test.mjs`).
 - Aucune compétence nouvelle.
+
+## 18. Premiers tableaux NumPy (25 décembre 2026)
+
+**`python/content/array-steps.mjs`**, module `arrays-first-steps`, neuf activités `py9.array-*` après pandas et avant les premières statistiques : `whole`, `mask`, `table`, `part`, `shares` (formes à réparer), `copy` (vue ou copie), `scores` (`@`), `scale`, `predict` (questions).
+
+- NumPy est la seule bibliothèque demandée. Les tests ont toujours une table carrée, où une erreur d'axe reste silencieuse.
+- D'autres écritures justes passent, et les réponses des questions viennent de NumPy (`array-steps.test.mjs`, joué par « Python scientific stack »).
+- Aucune compétence nouvelle.

@@ -59,6 +59,6 @@ jobs:
       - name: Benchmark and checks in the runner
         run: python3 academy/tests/scientific/bench.py --out /tmp/bench.json
       - name: Python content tests with the scientific stack
-        run: node --test academy/python/content.test.mjs academy/python/pandas-steps.test.mjs academy/python/chart-steps.test.mjs
+        run: node --test academy/python/content.test.mjs academy/python/pandas-steps.test.mjs academy/python/chart-steps.test.mjs academy/python/array-steps.test.mjs
       - name: A chart on a phone, in the workspace
         run: python3 -m pytest -q -p no:cacheprovider academy/tests/browser/test_python_charts.py

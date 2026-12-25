@@ -222,6 +222,15 @@ export const REFERENTIALS = Object.freeze({
   "py9.fix-empty-tests@1": freezeTests({"test_right_function":"python.testing-with-pytest.test","test_two_words_can_fail":"python.reviewing-generated-code.debug","test_small_letters_can_fail":"python.reviewing-generated-code.debug","test_extra_spaces_can_fail":"python.testing-with-pytest.test"}),
   "py9.fix-bug-first@1": freezeTests({"test_shows_the_bug":"python.testing-with-pytest.test","test_right_function":"python.testing-with-pytest.debug","test_repaired":"python.testing-with-pytest.debug","test_still_works":"python.testing-with-pytest.debug","test_new_data":"python.testing-with-pytest.debug"}),
   "py9.fix-hidden-error@1": freezeTests({"test_example":"python.exception-handling.write","test_all_good":"python.exception-handling.write","test_nothing_good":"python.exception-handling.write","test_other_errors_are_not_hidden":"python.exception-handling.write","test_new_data":"python.exception-handling.write"}),
+  "py9.array-whole@1": freezeTests({"test_example":"python.numpy-arrays.write","test_rounded":"python.numpy-arrays.write","test_prices_unchanged":"python.numpy-arrays.write","test_new_data":"python.numpy-arrays.write"}),
+  "py9.array-mask@1": freezeTests({"test_example":"python.numpy-arrays.write","test_none":"python.numpy-arrays.write","test_new_data":"python.numpy-arrays.write"}),
+  "py9.array-table@1": freezeTests({"test_example":"python.numpy-arrays.write","test_square":"python.numpy-arrays.interpret","test_new_data":"python.numpy-arrays.write"}),
+  "py9.array-part@1": freezeTests({"test_weekend":"python.numpy-arrays.write","test_without_first":"python.numpy-arrays.write","test_new_data":"python.numpy-arrays.write"}),
+  "py9.array-shares@1": freezeTests({"test_example":"python.numpy-arrays.interpret","test_square":"python.numpy-arrays.interpret","test_new_data":"python.numpy-arrays.interpret"}),
+  "py9.array-copy@1": freezeTests({"test_result":"python.numpy-arrays.write","test_first_figures_stay":"python.numpy-arrays.write","test_part_of_a_table":"python.numpy-arrays.write","test_new_data":"python.numpy-arrays.write"}),
+  "py9.array-scores@1": freezeTests({"test_example":"python.numpy-arrays.write","test_no_delivery":"python.numpy-arrays.write","test_new_data":"python.numpy-arrays.write"}),
+  "py9.array-scale@1": freezeTests({"test_example":"python.numpy-arrays.write","test_square":"python.numpy-arrays.interpret","test_table_unchanged":"python.numpy-arrays.write","test_new_data":"python.numpy-arrays.write"}),
+  "py9.array-predict@1": freezeTests({"q_axis":"python.numpy-arrays.interpret","q_broadcast":"python.numpy-arrays.interpret","q_mask":"python.numpy-arrays.interpret","q_product":"python.numpy-arrays.interpret","q_view":"python.numpy-arrays.interpret"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;
