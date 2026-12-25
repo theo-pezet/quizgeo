@@ -561,3 +561,4 @@
 **Décision.** Une mission est terminée quand ses étapes sont résolues, son texte écrit et, pour le trimestre, le bilan fait. Sinon la page dit ce qui manque : « 4/4 steps solved · recommendation to write ». Dans le cas « livraison », le calcul et l'avis restent deux étapes séparées.
 **Test modifié.** `test_atlas_delivery.py` attendait « started » après 4/4 ; il attend « passed ». Ce test n'était dans aucune version publiée.
 **« Business Finance » affiche toujours « Partly available ».** Ses deux leçons « prévues » (compte de résultat, bénéfice net) existent déjà au chapitre 5. Le chapitre y renvoie maintenant. Retirer la mention demande de changer un test publié : à décider lundi.
+**Suite de D-080.** Quand plus rien ne suit une réussite, Today propose d'écrire le texte de la mission résolue, sinon les révisions dues. Vérifié avec un apprenant qui a tout réussi : 63 exercices ATLAS joués un par un dans un seul navigateur, 74 leçons Finance, 103 exercices Python.
