@@ -176,7 +176,7 @@ export function createLessonsUI(ctx) {
     const g = m.game ? gamesOf(st(), m.game).at(-1) : null;
     const played = g ? ` · quarter: ${g.closedAt ? "debriefed" : g.months.length === Q.MONTHS ? "played, debrief to do" : `month ${g.months.length}/${Q.MONTHS}`}` : "";
     const text = m.game ? "review" : "recommendation";
-    return done || wrote || g ? `${done}/${m.exercises.length} steps solved${played}${wrote ? ` · ${text} written` : done === m.exercises.length ? ` · ${text} to write` : ""}` : "Not started";
+    return done || wrote || g || attemptsOf(m.id).length ? `${done}/${m.exercises.length} steps solved${played}${wrote ? ` · ${text} written` : done === m.exercises.length ? ` · ${text} to write` : ""}` : "Not started";
   }
   function mission(m) {
     const c = CHAPTERS.find((x) => x.id === m.chapter);

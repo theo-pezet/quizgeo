@@ -123,3 +123,17 @@ def test_quarter_on_a_phone(page, base_url):
     assert tops[0] == tops[1] < tops[2] == tops[3]
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
     assert page.evaluate(CONTRAST) == []
+
+
+def test_a_mission_with_a_wrong_answer_is_started(page, base_url):
+    act(page, "lab")
+    act(page, "lab-0")
+    act(page, "l-chapter-budgeting")
+    act(page, "l-lesson-mission.qbr")
+    assert "Not started" in page.inner_text("aside")
+    act(page, "l-item-mission.qbr|pnl")
+    for i in range(3):
+        page.locator("main form input[type=text], main form input:not([type])").nth(i).fill("1")
+    page.locator("main form button.primary").first.click()
+    page.wait_for_selector("text=€190,000 = −4.32%")
+    assert "0/4 steps solved" in page.inner_text("aside") and "Not started" not in page.inner_text("aside")

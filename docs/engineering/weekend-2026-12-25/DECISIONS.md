@@ -996,3 +996,11 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Décision.** Une ligne de plus : les totaux mensuels du joueur, répartis au mieux entre les canaux, avec la même chance. Une phrase donne l'écart en clients. L'ancienne ligne reste, avec un nom exact. Les parties enregistrées ne changent pas.
 
 **Téléphone.** Au début d'un mois, la page s'ouvre sur les chiffres et non sur un champ, qui faisait sortir le clavier. L'auto-évaluation tient en deux rangées de deux réponses.
+
+## D-147 — Finance : la correction montre toujours le calcul
+
+**Constat.** Dans 20 exercices et 5 étapes de mission, la correction donnait un résultat sans son calcul (« Growth: 50% », « operating profit −€4,904 »). Or on la lit surtout après s'être trompé. L'étape « Three plans » ne rappelait pas non plus le chiffre d'affaires, le taux et les coûts fixes, donnés trois étapes plus tôt.
+
+**Décision.** Nouvelles versions : mêmes cas, mêmes questions, mêmes réponses attendues, étapes de calcul ajoutées (`exercises/shown.mjs`). Les versions publiées restent. Un test relit chaque calcul affiché, sur 150 cas par exercice, et refuse une égalité fausse.
+
+**Aussi.** Une mission où l'on a répondu faux affichait « Not started ». Elle affiche « 0/4 steps solved ».

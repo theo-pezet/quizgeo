@@ -19,12 +19,13 @@ import { ANALYTICS_LESSONS, EXECUTIVE_LESSONS } from "./analytics.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
 import { OPTIONS_V2 } from "../exercises/options-v2.mjs";
 import { REVISED } from "../exercises/revised.mjs";
+import { SHOWN_STEPS } from "../exercises/shown.mjs";
 import { BANKS } from "./banks.mjs";
 import { rng } from "../exercises/kit.mjs";
 
 export { CHAPTERS };
 // Lessons name version 1 of an exercise; the latest version is the one served.
-const latest = (id) => (REVISED[id] ? REVISED[id].from + 1 : OPTIONS_V2[id] ? 2 : null);
+const latest = (id) => (SHOWN_STEPS[id] ? SHOWN_STEPS[id].from + 1 : REVISED[id] ? REVISED[id].from + 1 : OPTIONS_V2[id] ? 2 : null);
 const served = (e) => (latest(e.generator.id) ? { ...e, generator: { ...e.generator, version: latest(e.generator.id) } } : e);
 export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...TABLE_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...DELIVERY_MISSIONS, ...ANALYTICS_LESSONS, ...EXECUTIVE_LESSONS, ...QUARTER_MISSIONS].map((l) =>
   l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])], ...(l.exercises ? { exercises: l.exercises.map(served) } : {}) },
