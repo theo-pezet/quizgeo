@@ -570,3 +570,18 @@
 **Jetons du système de design.** Un test publié les exige mot pour mot, en pixels. Ils restent intacts, comme référence. Les tailles en `rem` (`--size-*`) sont à côté, et un nouveau test exige qu'elles soient égales aux jetons au réglage normal.
 **Limites voulues.** Les mots de la barre du bas et des onglets Task / Code / Console grandissent tant qu'ils tiennent sur une ligne. Le code garde son propre réglage (Settings → Code size).
 **Défaut trouvé en route.** Dans une fenêtre basse, même en taille normale, le pied du menu recouvrait les derniers liens. Le menu défile maintenant.
+
+## D-085 — Contraste élevé et clavier ouvert
+
+**Contraste élevé (Windows).** Le système remplace les couleurs : la page active, l'onglet choisi et le bouton principal ne se distinguaient plus. Ils utilisent maintenant les couleurs du système. Les graphiques gardent les leurs, sur leur propre fond.
+**Clavier du téléphone ouvert.** Dans les navigateurs qui réduisent la page, la barre de navigation prenait 61 des 380 pixels restants. Elle se cache pendant qu'on tape du code, et revient ensuite.
+**Téléphone couché.** Vérifié sur quatre pages : rien à corriger.
+**Non testé.** Un vrai Windows en contraste élevé et un vrai clavier de téléphone : ce sont des simulations dans Chromium.
+
+## D-086 — Nommer l'erreur, pas seulement dire « incorrect »
+
+**Constat.** 98 exercices chiffrés de Finance sur 179 ne reconnaissaient aucune erreur classique : on y lisait « incorrect » et le corrigé.
+**Décision.** Un module à part, `typical-mistakes.mjs`, calcule avec les données du cas les mauvaises réponses que l'on fait vraiment (division à l'envers, coûts fixes oubliés, CAC moyen à la place du marginal, variance à la place de l'écart type…) et dit ce qui s'est passé. Il reconnaît aussi la réponse d'une autre case.
+**Ce qui ne change pas.** La note, les énoncés, les versions des exercices et les références : seul le texte affiché après une erreur est nouveau. Une réponse enregistrée garde le même résultat.
+**Garde-fous.** Testé sur 60 cas par exercice : jamais de message pour la bonne réponse, chaque message peut apparaître, aucun exercice chiffré n'est muet. La règle « autre case » ignore les petits nombres entiers, égaux par hasard.
+**Limite.** Les erreurs retenues viennent de mon jugement, pas d'apprenants observés. Les phrases n'ont pas eu de relecture humaine.
