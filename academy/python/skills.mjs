@@ -37,6 +37,8 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("testing-with-pytest", "test", "Write tests that catch real mistakes"),
   S("testing-with-pytest", "debug", "Change code without breaking existing behaviour (regression)"),
   S("pandas-reading-data", "write", "Load a file with pandas and inspect it before trusting it"),
+  S("pandas-selecting", "write", "Choose, sort and compute rows and columns with pandas"),
+  S("pandas-joining", "write", "Join tables with pandas without losing or repeating rows"),
   S("pandas-cleaning", "write", "Clean data with written, counted rules"),
   S("pandas-aggregating", "write", "Aggregate by group and compute ratios from totals"),
   S("pandas-aggregating", "interpret", "Interpret aggregated figures and their limits"),

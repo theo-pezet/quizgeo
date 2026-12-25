@@ -55,4 +55,4 @@ jobs:
       - name: Benchmark and checks in the runner
         run: python3 academy/tests/scientific/bench.py --out /tmp/bench.json
       - name: Python content tests with the scientific stack
-        run: node --test academy/python/content.test.mjs
+        run: node --test academy/python/content.test.mjs academy/python/pandas-steps.test.mjs

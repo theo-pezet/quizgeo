@@ -625,3 +625,10 @@
 **Place.** Avant Web & Data Engineering. Deux modules changent de numéro à l'écran ; aucun identifiant, aucune progression ne change.
 **Aussi.** Le contenu des fichiers texte d'un exercice se lit maintenant dans la page (« Read shop.sql »), pour tous les modules. Quatorze erreurs SQL courantes ont leur conseil, relevées sur la version de SQLite du Runner.
 **Vérifié.** Solutions justes sur 299 boutiques tirées au hasard ; toutes les réponses fausses échouent.
+
+## D-092 — Dix petites étapes avant le premier vrai fichier pandas
+
+**Constat.** J'ai mesuré chaque exercice Python (longueur de la consigne, de la solution). La marche la plus haute est dans le module pandas : 10 lignes, puis 60. Filtrer, trier, grouper et joindre une petite table n'étaient jamais travaillés seuls.
+**Décision.** Dix activités au début du module, dont la première jointure pandas du programme. Les activités publiées gardent leur identifiant, leur version et leur contenu ; leur rang dans le module change.
+**CI.** Le travail « Python scientific stack » joue un fichier de tests de plus. Rien n'est retiré.
+**Aussi.** Un fichier texte n'apparaît plus deux fois dans la page (nom, puis contenu).

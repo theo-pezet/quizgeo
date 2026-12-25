@@ -263,3 +263,12 @@ L'audit de clôture confirme le périmètre livré : **9 entrées de modules, 10
 **Compétences ajoutées (5) :** `sql-queries.write/interpret`, `sql-joins.write/debug`, `sql-analysis.write`. Chacune repose sur au moins deux activités.
 
 **Limites.** SQLite seulement ; les différences avec PostgreSQL sont signalées, pas pratiquées. `INSERT`, `UPDATE`, index et droits ne sont pas traités ici. Aucun apprenant réel n'a essayé ce module.
+
+## 11. Premiers pas avec pandas (25 décembre 2026)
+
+**`python/content/pandas-steps.mjs`** ajoute dix activités au début du module pandas : `py3.pd-columns`, `pd-filter`, `pd-top`, `pd-missing`, `pd-groups`, `pd-shares`, `pd-merge`, `pd-repeated` (à réparer), `pd-pivot`, `pd-predict` (questions). Avant elles, le module passait de la lecture d'un fichier à un nettoyage de 60 lignes. La notion `pandas-joining` était dans la carte, sans aucun exercice.
+
+- Une table de 12 commandes, vérifiable à la main ; un outil par activité ; le même piège qu'en SQL (lignes perdues ou répétées par une jointure).
+- Lignes attendues calculées sans pandas, sur le fichier, sur de petits cas exacts et sur des tables tirées à chaque essai.
+- 15 autres écritures justes passent (`pandas-steps.test.mjs`, aussi joué par le travail CI « Python scientific stack »).
+- **Compétences ajoutées (2) :** `pandas-selecting.write`, `pandas-joining.write`.

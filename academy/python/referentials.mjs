@@ -161,6 +161,16 @@ export const REFERENTIALS = Object.freeze({
   "py8.audit@1": freezeTests({"test_which_orders":"python.sql-joins.debug","test_which_price":"python.sql-joins.debug","test_which_customer":"python.sql-joins.debug","test_new_data":"python.reviewing-generated-code.debug"}),
   "py8.trust@1": freezeTests({"q_avg":"python.sql-queries.interpret","q_notin":"python.sql-queries.interpret","q_rows":"python.sql-queries.interpret","q_distinct":"python.sql-queries.interpret","q_change":"python.sql-queries.interpret","q_where":"python.sql-queries.interpret"}),
   "py8.monday@1": freezeTests({"test_asleep":"python.sql-analysis.write","test_asleep_edges":"python.sql-analysis.write","test_short":"python.sql-joins.write","test_short_edges":"python.sql-queries.write","test_shares":"python.sql-analysis.write","test_new_data":"python.sql-analysis.write"}),
+  "py3.pd-columns@1": freezeTests({"test_amount":"python.pandas-selecting.write","test_not_changed":"python.functions.write","test_total":"python.pandas-selecting.write","test_new_data":"python.pandas-selecting.write"}),
+  "py3.pd-filter@1": freezeTests({"test_example":"python.pandas-selecting.write","test_limits":"python.pandas-selecting.write","test_new_data":"python.pandas-selecting.write"}),
+  "py3.pd-top@1": freezeTests({"test_example":"python.pandas-selecting.write","test_same_amount":"python.pandas-selecting.write","test_new_data":"python.pandas-selecting.write"}),
+  "py3.pd-missing@1": freezeTests({"test_summary":"python.pandas-cleaning.write","test_no_rating":"python.data-validation.write","test_to_ask":"python.pandas-selecting.write","test_new_data":"python.pandas-cleaning.write"}),
+  "py3.pd-groups@1": freezeTests({"test_example":"python.pandas-aggregating.write","test_small_table":"python.pandas-aggregating.write","test_new_data":"python.pandas-aggregating.write"}),
+  "py3.pd-shares@1": freezeTests({"test_example":"python.pandas-aggregating.write","test_two_channels":"python.pandas-aggregating.write","test_new_data":"python.pandas-aggregating.write"}),
+  "py3.pd-merge@1": freezeTests({"test_example":"python.pandas-joining.write","test_nothing_lost":"python.data-validation.write","test_new_data":"python.pandas-joining.write"}),
+  "py3.pd-repeated@1": freezeTests({"test_sold":"python.pandas-joining.write","test_example":"python.pandas-joining.write","test_new_data":"python.pandas-joining.write"}),
+  "py3.pd-pivot@1": freezeTests({"test_example":"python.pandas-aggregating.write","test_several_orders":"python.pandas-aggregating.write","test_new_data":"python.pandas-aggregating.write"}),
+  "py3.pd-predict@1": freezeTests({"q_mean":"python.pandas-aggregating.interpret","q_merge":"python.pandas-aggregating.interpret","q_filter":"python.pandas-aggregating.interpret","q_count":"python.pandas-aggregating.interpret","q_sort":"python.pandas-aggregating.interpret","q_total":"python.pandas-aggregating.interpret"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

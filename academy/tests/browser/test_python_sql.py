@@ -23,7 +23,7 @@ def test_from_a_wrong_query_to_a_saved_pass(page):  # noqa: F811
     p = page
     open_exercise(p, EX)
     right = solution(p, EX)
-    p.locator("summary", has_text="Read shop.sql").click()
+    p.locator("summary", has_text="Read /data/shop.sql").click()
     assert "'Pine shelf', 'Storage', 35, 3" in p.locator(".ws-brief details[open] pre", has_text="CREATE TABLE").inner_text()
     check(p, EX, right.replace("price <= 50", "price < 50"))
     text = p.inner_text("#pyTests")

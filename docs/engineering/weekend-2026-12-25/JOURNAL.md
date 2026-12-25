@@ -165,3 +165,4 @@
 - ATLAS Module 11 (débogage) : cinq activités et un projet, sans changement du Runner (D-090).
 - PR 119 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `2471ed9`.
 - Module SQL dans le laboratoire Python : 14 activités, conseils d'erreur SQL, fichiers lisibles dans la page (D-091).
+- Premiers pas avec pandas : dix activités avant le grand nettoyage (D-092).

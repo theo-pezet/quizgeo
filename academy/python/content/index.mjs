@@ -11,6 +11,7 @@ import { MODULE7 } from "./module7.mjs";
 import { MODULE8 } from "./module8.mjs";
 
 import { M0_EXTRA, M2_EXTRA, M3_EXTRA, M5_EXTRA } from "./consolidation.mjs";
+import { PANDAS_STEPS } from "./pandas-steps.mjs";
 import { withQuestionsV2 } from "./questions-v2.mjs";
 
 // Second activities for single-activity skills (tranche 5, lot C), placed
@@ -18,6 +19,8 @@ import { withQuestionsV2 } from "./questions-v2.mjs";
 MODULE0.exercises.push(...M0_EXTRA);
 MODULE2.exercises.push(...M2_EXTRA);
 MODULE3_PANDAS.exercises.push(...M3_EXTRA);
+// One tool at a time, before the first real export.
+MODULE3_PANDAS.exercises.unshift(...PANDAS_STEPS);
 MODULE5.exercises.push(...M5_EXTRA);
 
 // SQL (module8.mjs) comes before Web & Data Engineering, which builds on it.

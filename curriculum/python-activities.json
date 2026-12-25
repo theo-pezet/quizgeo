@@ -665,6 +665,143 @@
    ]
   },
   {
+   "id": "python:py3.pd-columns",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-9",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-selecting.write",
+    "python.functions.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-filter",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10"
+   ],
+   "skills": [
+    "python.pandas-selecting.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-top",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10"
+   ],
+   "skills": [
+    "python.pandas-selecting.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-missing",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10"
+   ],
+   "skills": [
+    "python.pandas-cleaning.write",
+    "python.data-validation.write",
+    "python.pandas-selecting.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-groups",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-aggregating.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-shares",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10"
+   ],
+   "skills": [
+    "python.pandas-aggregating.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-merge",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-joining.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-repeated",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.pandas-joining.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-pivot",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.pandas-aggregating.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-predict",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-aggregating.interpret"
+   ]
+  },
+  {
    "id": "python:py3.pd-load",
    "version": 1,
    "module": "data-pandas",
@@ -2267,6 +2404,86 @@
    "from": "python:py3.channel-kpis",
    "type": "practises",
    "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py3.pd-columns",
+   "type": "practises",
+   "to": "concept:pandas-reading-data"
+  },
+  {
+   "from": "python:py3.pd-columns",
+   "type": "practises",
+   "to": "concept:pandas-selecting"
+  },
+  {
+   "from": "python:py3.pd-filter",
+   "type": "practises",
+   "to": "concept:pandas-selecting"
+  },
+  {
+   "from": "python:py3.pd-top",
+   "type": "practises",
+   "to": "concept:pandas-selecting"
+  },
+  {
+   "from": "python:py3.pd-missing",
+   "type": "practises",
+   "to": "concept:pandas-cleaning"
+  },
+  {
+   "from": "python:py3.pd-missing",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.pd-groups",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-shares",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-merge",
+   "type": "practises",
+   "to": "concept:pandas-joining"
+  },
+  {
+   "from": "python:py3.pd-merge",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-repeated",
+   "type": "practises",
+   "to": "concept:pandas-joining"
+  },
+  {
+   "from": "python:py3.pd-repeated",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-pivot",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-predict",
+   "type": "practises",
+   "to": "concept:pandas-selecting"
+  },
+  {
+   "from": "python:py3.pd-predict",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-predict",
+   "type": "practises",
+   "to": "concept:pandas-joining"
   },
   {
    "from": "python:py3.pd-load",
