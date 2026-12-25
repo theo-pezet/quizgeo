@@ -485,7 +485,7 @@
   },
   {
    "id": "python:py2.ai-explain",
-   "version": 1,
+   "version": 2,
    "module": "errors-debugging-tests",
    "kind": "questions",
    "project": null,
@@ -607,7 +607,7 @@
   },
   {
    "id": "python:py2.traceback-chain",
-   "version": 1,
+   "version": 2,
    "module": "errors-debugging-tests",
    "kind": "questions",
    "project": null,
@@ -621,7 +621,7 @@
   },
   {
    "id": "python:py2.ai-sort",
-   "version": 1,
+   "version": 2,
    "module": "errors-debugging-tests",
    "kind": "questions",
    "project": null,
@@ -723,7 +723,7 @@
   },
   {
    "id": "python:py3.pd-read-results",
-   "version": 1,
+   "version": 2,
    "module": "data-pandas",
    "kind": "questions",
    "project": null,
@@ -883,7 +883,7 @@
   },
   {
    "id": "python:py4.read-stats",
-   "version": 1,
+   "version": 2,
    "module": "statistics",
    "kind": "questions",
    "project": null,
@@ -1006,7 +1006,7 @@
   },
   {
    "id": "python:py5.read-time",
-   "version": 1,
+   "version": 2,
    "module": "time-series",
    "kind": "questions",
    "project": null,
@@ -1048,7 +1048,7 @@
   },
   {
    "id": "python:py5.review-dashboard",
-   "version": 1,
+   "version": 2,
    "module": "time-series",
    "kind": "questions",
    "project": null,
@@ -1264,7 +1264,7 @@
   },
   {
    "id": "python:py6.read-api",
-   "version": 1,
+   "version": 2,
    "module": "web-data",
    "kind": "questions",
    "project": null,
@@ -1278,7 +1278,7 @@
   },
   {
    "id": "python:py6.read-data",
-   "version": 1,
+   "version": 2,
    "module": "web-data",
    "kind": "questions",
    "project": null,
@@ -1472,7 +1472,7 @@
   },
   {
    "id": "python:py7.read-model",
-   "version": 1,
+   "version": 2,
    "module": "towards-ai-engineering",
    "kind": "questions",
    "project": null,
@@ -1485,7 +1485,7 @@
   },
   {
    "id": "python:py7.ai-audit",
-   "version": 1,
+   "version": 2,
    "module": "towards-ai-engineering",
    "kind": "questions",
    "project": null,

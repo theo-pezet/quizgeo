@@ -280,3 +280,11 @@
 **Compatibilité.** Les versions 1 et 2 restent disponibles pour les questions déjà ouvertes et les preuves passées. Les preuves de la version 2 ne sont pas retirées.
 **Garde-fou.** Un test refuse que la bonne réponse soit la plus longue, ou la plus courte, dans plus de 35 % des questions.
 **À relire à l'audit.** Les 216 formulations viennent d'une seule passe, sans relecture humaine. `math.ratios` reste en version 2, car un test publié exige cette version. Les questions à choix des exercices et des missions ont un biais proche et n'ont pas été reprises.
+
+## D-048 — Questions de lecture Python, version 2
+
+**Constat.** Dans 61 des 66 questions, la bonne réponse était la deuxième de la liste, toujours au même endroit, et c'était aussi presque toujours la plus longue. Cocher partout la deuxième réponse donnait 92 % de réussite.
+**Décision.** Version 2 de 11 exercises : réponses réécrites avec des longueurs comparables, et bonnes réponses réparties sur les quatre places (12, 18, 20, 16). Le détail retiré des bonnes réponses reste dans l'explication affichée après la correction. La plus longue est la bonne dans 30 % des cas.
+**Compatibilité.** Mêmes questions, mêmes compétences. Les référentiels de la version 1 sont intacts et ceux de la version 2 sont ajoutés : les anciennes preuves restent lisibles.
+**Garde-fou.** Un test limite les deux biais, longueur et place.
+**À relire à l'audit.** Formulations sans relecture humaine. `py2.traceback` reste en version 1, car un test publié coche ses réponses par leur place.

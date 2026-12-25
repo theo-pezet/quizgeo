@@ -10,6 +10,7 @@ import { MODULE6 } from "./module6.mjs";
 import { MODULE7 } from "./module7.mjs";
 
 import { M0_EXTRA, M2_EXTRA, M3_EXTRA, M5_EXTRA } from "./consolidation.mjs";
+import { withQuestionsV2 } from "./questions-v2.mjs";
 
 // Second activities for single-activity skills (tranche 5, lot C), placed
 // at the end of their modules so earlier numbering stays as it was.
@@ -19,6 +20,7 @@ MODULE3_PANDAS.exercises.push(...M3_EXTRA);
 MODULE5.exercises.push(...M5_EXTRA);
 
 export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK, MODULE3_PANDAS, MODULE4, MODULE5, MODULE6, MODULE7];
+for (const m of MODULES) m.exercises = m.exercises.map(withQuestionsV2);
 // Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
 export const SCIENTIFIC_MODULES = new Set([MODULE3_PANDAS.id, MODULE4.id, MODULE5.id, MODULE7.id]);
 export const EXERCISES = MODULES.flatMap((m) => m.exercises.map((e) => ({ ...e, module: m.id })));
