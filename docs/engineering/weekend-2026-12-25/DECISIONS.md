@@ -329,3 +329,9 @@
 **Décision.** Page Today : à partir de 10 réponses vérifiées sans aucun fichier enregistré, une ligne le signale et ouvre Backup. Elle disparaît au premier téléchargement. Page Backup : un bouton demande au navigateur de garder le travail, et la page affiche sa vraie réponse.
 **Choix.** La demande part seulement au clic : Firefox affiche une question à l'écran, elle ne doit pas surprendre. Si le navigateur ne sait pas répondre, rien n'est affiché.
 **Limite.** L'accord du navigateur n'empêche pas l'apprenant d'effacer lui-même ses données. La réponse réelle de Chrome, Firefox et Safari en ligne n'est pas testée : les tests la simulent.
+
+## D-055 — Ne plus laisser une page vide au démarrage
+
+**Constat.** L'Academy s'affiche quand ses 138 fichiers sont arrivés. En attendant, la page était vide. Si un seul fichier échouait, elle le restait, avec « Loading… » et aucune explication. Mesure sans compression, processeur ralenti 4 fois : 5 s en 4G, 22 s en 3G.
+**Décision.** Un message d'attente est écrit dans la page elle-même. Un petit script chargé avant le reste, `start-guard.js`, détecte un fichier manquant ou un démarrage en erreur : il l'explique, précise que le travail enregistré n'est pas touché et propose « Try again ». Sans JavaScript, la page le dit aussi.
+**Limite.** Un serveur qui ne répond jamais, sans erreur, laisse le message d'attente. Le temps de chargement lui-même ne change pas.

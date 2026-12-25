@@ -6,6 +6,7 @@
     <title>Skilltrail Academy</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%231f2a2e%27/%3E%3Cpath d=%27M5 18V6h4v8h4V10h5v8M5 18h14%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3C/svg%3E" />
     <script src="theme-init.js"></script>
+    <script src="start-guard.js"></script>
     <link rel="stylesheet" href="academy.css" />
     <!-- modules: node academy/tools/preload.mjs -->
     <link rel="modulepreload" href="academy.mjs" />
@@ -209,7 +210,12 @@
         <section class="save-panel card" id="saveIndicatorPanel" aria-label="Save status details" hidden></section>
         <div role="alert" id="warning"></div>
         <div id="recovery"></div>
-        <main class="content" id="main" tabindex="-1"></main>
+        <main class="content" id="main" tabindex="-1">
+          <div class="card hero stack" id="start">
+            <p class="muted">Loading the Academy…</p>
+            <noscript><p>The Academy needs JavaScript. Turn it on in your browser, then reload this page.</p></noscript>
+          </div>
+        </main>
       </div>
     </div>
     <div class="search-overlay" id="globalSearch" hidden>

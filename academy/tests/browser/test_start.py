@@ -1,0 +1,53 @@
+"""What a learner sees before the Academy has started, and when it cannot."""
+import pytest
+
+
+@pytest.fixture
+def blank(context):
+    page = context.new_page()
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.set_default_timeout(5000)
+    return page
+
+
+def test_a_missing_file_is_explained_and_can_be_tried_again(blank, base_url):
+    blank.route("**/atlas/checks.mjs", lambda r: r.abort())
+    blank.goto(base_url)
+    alert = blank.get_by_role("alert").filter(has_text="could not start")
+    alert.wait_for()
+    assert "Your saved work is not affected" in alert.inner_text()
+    assert not blank.locator("#saveIndicator").is_visible(), "no endless Loading…"
+    assert blank.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    blank.unroute("**/atlas/checks.mjs")
+    blank.get_by_role("button", name="Try again").click()
+    blank.wait_for_selector("#today")
+    assert blank.locator("#start").count() == 0
+    assert blank.locator("#saveIndicator").is_visible()
+
+
+def test_a_start_that_breaks_is_explained_too(blank, base_url):
+    blank.route("**/keep-work.mjs", lambda r: r.fulfill(content_type="text/javascript", body='throw Error("broken");'))
+    blank.goto(base_url)
+    blank.get_by_role("alert").filter(has_text="could not start").wait_for()
+
+
+def test_waiting_is_not_an_empty_page(blank, base_url):
+    held = []
+    blank.route("**/atlas/checks.mjs", lambda r: held.append(r))
+    blank.goto(base_url, wait_until="commit")
+    blank.get_by_text("Loading the Academy…").wait_for()
+    for _ in range(50):
+        if held:
+            break
+        blank.wait_for_timeout(100)
+    held[0].continue_()
+    blank.wait_for_selector("#today")
+    assert blank.locator("#start").count() == 0
+
+
+def test_without_javascript_the_page_says_so(browser, base_url):
+    context = browser.new_context(java_script_enabled=False)
+    page = context.new_page()
+    page.goto(base_url)
+    assert "needs JavaScript" in page.inner_text("#main")
+    context.close()

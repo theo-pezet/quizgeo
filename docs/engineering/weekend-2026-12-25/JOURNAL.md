@@ -104,3 +104,4 @@
 - Rappel de première sauvegarde sur Today, et demande au navigateur de garder le travail depuis Backup (D-054).
 - PR 95, premier passage de la CI : ÉCHEC (13 tests de sauvegarde). Vrai défaut : la réponse du navigateur redessinait la page Backup et pouvait perdre le fichier choisi. Corrigé, avec un test qui échoue sur l'ancien code.
 - PR 95 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `b3870f9`.
+- Démarrage : message d'attente, et explication avec « Try again » si un fichier ne se charge pas (D-055).
