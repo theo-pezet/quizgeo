@@ -169,3 +169,4 @@
 - Premiers pas avec les données du web : huit activités (D-093). CI de la PR 120 en échec une fois (nombre de modules attendu), corrigée.
 - PR 120 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `4642367`.
 - Un premier modèle à la main : neuf activités avant le module IA (D-094).
+- Aide aux erreurs relue sur 48 erreurs réelles des nouveaux modules : 20 conseils ajoutés ou corrigés (D-095).

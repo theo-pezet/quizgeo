@@ -40,6 +40,9 @@ const TWO_TESTS = "This compares a whole column (or array), so there are many an
 const KINDS = { list: "a list", str: "a text", dict: "a dictionary", tuple: "a tuple", int: "a number", float: "a number", set: "a set" };
 const said = (type) => KINDS[type] ?? `a ${type}`;
 
+// Names that a learner forgets to import, and where they live.
+const IMPORTS = { Path: "pathlib", urlencode: "urllib.parse", quote: "urllib.parse", urlsplit: "urllib.parse", HTMLParser: "html.parser", Counter: "collections", defaultdict: "collections", timedelta: "datetime" };
+
 // The advice for one exact message: [error type, message, advice]. First match
 // wins. The messages are those of the workspace's Python (3.14), pandas, NumPy
 // and SQLite; `code` is the learner's line that failed.
@@ -48,6 +51,8 @@ const RULES = [
   ["ValueError", /too many values to unpack/, "There are more values on the right than names on the left. Print the value first, then write one name for each part."],
   ["ValueError", /not enough values to unpack/, "There are fewer values on the right than names on the left. Print the value first: a separator may be missing in the text."],
   ["TypeError", /'(?:int|float)' object is not iterable/, (m, code) => (/\bin\s+len\(/.test(code) ? "len() gives one number. To read every item, write “for item in values”. For the positions, write range(len(values))." : /\bfor\b/.test(code) ? "A number cannot be repeated by itself. To repeat 5 times, write range(5)." : "A list was expected here, and this is one number.")],
+  ["TypeError", /'NoneType' object is not subscriptable/, "The value before [ ] is None. Either the data holds nothing here (null in JSON), or a function has no return. Print it, then decide what to do with None."],
+  ["TypeError", /'(zip|map|filter|generator|dict_keys|dict_values|dict_items|set)' object is not subscriptable/, (m) => (m[1] === "set" ? "A set has no order, so no first item. Make a list: sorted(values)." : "This can be read with a for loop, but not by position. Make a list first: list(…)[0].")],
   ["TypeError", /'(int|float)' object is not subscriptable/, "Square brackets [ ] read an item of a list, a text or a dictionary. This value is one number."],
   ["TypeError", /'(?:function|builtin_function_or_method|method|type)' object is not subscriptable/, "A function is called with ( ), not with [ ]."],
   ["TypeError", /^string indices must be integers/, "This value is a text, so [ ] needs a position. If you wanted a column or a key, you have one text and not the whole row: print it to see."],
@@ -61,6 +66,11 @@ const RULES = [
   ["TypeError", /can't multiply sequence by non-int of type 'float'/, "One value is a text or a list, not a number. Convert the text with float() before you multiply."],
   ["TypeError", /'str' object does not support item assignment/, "A text cannot be changed in place. Build a new one, for example with .replace()."],
   ["TypeError", /'tuple' object does not support item assignment/, "A tuple ( ) cannot be changed. Use a list [ ] if its items must change."],
+  ["TypeError", /^'[<>]=?' not supported between instances of 'list' and '(?:int|float)'|^'[<>]=?' not supported between instances of '(?:int|float)' and 'list'/, "A list is compared with one number. Compare each item, in a for loop: [x >= 3 for x in values]."],
+  ["TypeError", /^must be real number, not (list|str|NoneType)/, (m) => (m[1] === "list" ? "This function takes one number, and it got a list. Call it for each item, in a for loop." : m[1] === "str" ? "This function takes a number, and it got a text. Convert it with float()." : "This function takes a number, and it got None: the value is missing, or a function has no return.")],
+  ["TypeError", /^cannot unpack non-iterable (?:int|float) object/, "There are several names on the left and one number on the right. Look at what the function returns: it may need “return a, b”."],
+  ["TypeError", /^type NoneType doesn't define __round__/, "round() got None: the value is missing, or a function has no return. Test for None before you round."],
+  ["TypeError", /^\w+\.(\w+)\(\) takes (\d+) positional arguments? but (\d+) (?:was|were) given/, (m) => (Number(m[3]) === Number(m[2]) + 1 ? `Python gives a method the object itself first. Look for a missing self: def ${m[1]}(self${m[2] === "0" ? "" : ", …"}). If it is there, the call has one value too many.` : null)],
   ["TypeError", /got an unexpected keyword argument '(\w+)'/, (m) => `This function has no parameter named ${m[1]}. Check its name in the def line, or in the documentation.`],
   ["TypeError", /^sequence item \d+: expected str instance/, "join() needs texts. Convert each value first: \", \".join(str(x) for x in values)."],
   ["TypeError", /^can only join an iterable/, "join() takes a list of texts, not one value."],
@@ -86,8 +96,11 @@ const RULES = [
   // Names, attributes, imports
   ["NameError", /^name '(\w+)' is not defined\. Did you forget to import/, (m) => `Add this line at the top of the file: import ${m[1]}`],
   ["NameError", /^name '(pd|np|plt)' is not defined/, (m) => `Add this line at the top of the file: import ${{ pd: "pandas as pd", np: "numpy as np", plt: "matplotlib.pyplot as plt" }[m[1]]}`],
+  ["NameError", /^name '(exp|sqrt|log|floor|ceil|pi)' is not defined/, (m) => `${m[1]} is in the math module. Write import math at the top of the file, then math.${m[1]}.`],
+  ["NameError", /^name '(\w+)' is not defined/, (m) => (Object.hasOwn(IMPORTS, m[1]) ? `Add this line at the top of the file: from ${IMPORTS[m[1]]} import ${m[1]}` : null)],
   ["NameError", /^name '(null|undefined)' is not defined/, "In Python, “no value” is written None."],
   ["AttributeError", /^'NoneType' object has no attribute '(?:group|groups|start|end|span)'/, "The pattern was not found in the text, so re gave None. Test the result with “if match:” before .group()."],
+  ["AttributeError", /^'NoneType' object has no attribute '(?:get|keys|values|items|lower|upper|strip|split|replace)'/, "The value before the dot is None. Either the data holds nothing here (null in JSON), or a function has no return. Print it, then decide what to do with None."],
   ["AttributeError", /^'NoneType' object has no attribute/, "The value before the dot is None. Some methods change a list and give nothing back: write values.append(3) or values.sort() alone, without “x =”. Or a function of yours has no return."],
   ["AttributeError", /^'list' object has no attribute '(?:push|add)'/, "To add an item to a list, write .append()."],
   ["AttributeError", /^'list' object has no attribute '(\w+)'/, (m) => (/^(?:lower|upper|strip|split|replace|get|keys|items|values|startswith|endswith)$/.test(m[1]) ? `.${m[1]}() works on one item, not on the whole list. Use a for loop, or take one item with [0].` : null)],
@@ -102,10 +115,16 @@ const RULES = [
   // Tables: pandas, NumPy, SQL
   ["ValueError", /truth value of (?:a|an) (?:Series|DataFrame|array)/, TWO_TESTS],
   ["TypeError", /unsupported operand type\(s\) for [&|]|Cannot perform 'r?(?:and|or)_'/, "Put each condition in its own brackets: (a > 1) & (b == \"x\"). Without them, Python does the & first."],
+  ["KeyError", /^\('/, (m, code, stderr) => (/\/pandas\/|\bpd\.|\bdf\b/.test(stderr) ? "Several columns go in a list, inside the brackets: df[[\"order\", \"price\"]]." : null)],
+  ["ValueError", /^Length of ascending \((\d+)\) != length of by \((\d+)\)/, (m) => `The two lists must go together: by has ${m[2]} column${m[2] === "1" ? "" : "s"} and ascending has ${m[1]} answer${m[1] === "1" ? "" : "s"}.`],
+  ["TypeError", /^dtype '(?:str|object)' does not support operation '(\w+)'|^agg function failed/, "This calculation meets a column of texts. Choose the column of numbers first: df.groupby(\"channel\")[\"price\"].mean()."],
+  ["MergeError", /^Merge keys are not unique/, "validate found a key that comes several times, so merge would repeat rows. Group that table first, to have one row per key."],
+  ["IntCastingNaNError", /./, "An empty cell has no whole number. Choose what to do first: dropna(), or fillna(0) if an empty cell really means 0."],
   ["KeyError", /not in index/, "One of these columns does not exist. Print df.columns to see the exact names."],
   ["KeyError", /./, (m, code, stderr) => (/\/pandas\/|\bpd\.|\bdf\b/.test(stderr) ? "No column or row has this name. Print df.columns to see the exact names: capitals and spaces count." : /DictReader/.test(stderr) ? "No column has this name. Print the row: with a CSV file, the separator may be another one, such as ;" : null)],
   ["ValueError", /^Length of values \((\d+)\) does not match length of index \((\d+)\)/, (m) => `The new column has ${m[1]} values and the table has ${m[2]} rows. There must be one value for each row.`],
   ["ValueError", /^All arrays must be of the same length/, "Every column needs the same number of values. Count them with len()."],
+  ["AttributeError", /^'\w+' object has no attribute '(?:rawdata|lasttag|convert_charrefs)'/, "Your class has its own __init__, so the parser was never started. Write super().__init__() as the first line in it."],
   ["AttributeError", /^'(?:DataFrame|Series)' object has no attribute '(\w+)'/, (m) => (m[1] === "sort" ? "To sort a table, write .sort_values(\"column\")." : `A table has no column and no method named ${m[1]}. Print df.columns to see the exact names.`)],
   ["TypeError", /^Cannot perform reduction|Could not convert .* to numeric/, "One column is made of texts. Choose the number columns first, or add numeric_only=True."],
   ["TypeError", /'(DataFrame|Series)' object is not callable/, "A column or a row is chosen with [ ], not with ( )."],
@@ -174,7 +193,11 @@ function failedLine(stderr) {
 function byRule({ type, message }, stderr) {
   const code = failedLine(stderr);
   // Python's own suggestion is better, except where pandas proposes any near name.
-  if (/Did you mean:? '/.test(message) && !/^Can only use|^name '(?:pd|np|plt)'/.test(message)) return null;
+  const near = message.match(/Did you mean:? '([^']+)'/)?.[1];
+  const asked = near && message.match(/^'(?:DataFrame|Series)' object has no attribute '(\w+)'/)?.[1];
+  const alike = !asked || near.toLowerCase() === asked.toLowerCase() || near.replace(/s$/, "") === asked.replace(/s$/, "") || near[0] === asked[0];
+  if (near && alike && !/^Can only use|^name '(?:pd|np|plt)'/.test(message)) return null;
+  if (/^exceptions must derive from/.test(message)) return "raise needs an error, not a text: raise ValueError(\"why\").";
   if (/^\s*raise\b/.test(code)) return "This line stops the program on purpose, with raise. The message says why: look at the test just above it.";
   for (const [kind, pattern, advice] of RULES) {
     const m = kind === type && message.match(pattern);
@@ -191,6 +214,10 @@ function precise({ type, message }, stderr) {
     return `Did you mean ${near[1]}? Spelling and capitals must match exactly.`;
   if (type === "TypeError" && /object is not callable/.test(message))
     return "Brackets ( ) right after a value call it like a function. Look for a missing * or comma, or a variable that has the name of a function.";
+  if (type === "AttributeError" && /^'[A-Z]\w*' object has no attribute '\w+'$/.test(message) && !/^'(?:DataFrame|Series|NoneType|Path|PosixPath|Index|Timestamp|Connection|Cursor)'/.test(message)) {
+    const name = message.match(/attribute '(\w+)'/)[1];
+    if (/\bself\./.test(stderr)) return `This object has no ${name} yet. Create it in __init__: self.${name} = …`;
+  }
   if (type === "TypeError" && /takes \d+ positional arguments? but \d+ (?:was|were) given/.test(message)) return "A function was called with more arguments than it has parameters.";
   if (type === "IndentationError") {
     if (/expected an indented block/.test(message)) return "The line after a colon (if, for, def…) must start with 4 more spaces.";
@@ -236,7 +263,10 @@ export function explain(stderr) {
     detail = CONVERT;
   if (last.type === "TypeError" && /ellipsis/.test(last.message)) detail = "There is still a ... placeholder in your code: replace it with your own expression.";
   if (last.type === "TypeError" && /'NoneType'/.test(last.message)) detail = "A value is None: often a function that prints instead of returning. Add return.";
-  if (last.type === "TypeError" && /missing \d+ required positional argument/.test(last.message)) detail = "A function was called with fewer arguments than it has parameters.";
+  if (last.type === "TypeError" && /missing \d+ required positional argument/.test(last.message)) {
+    const names = last.message.match(/arguments?: (.+)$/)?.[1];
+    detail = `A function was called with fewer arguments than it has parameters.${names ? ` Missing: ${names}.` : ""}`;
+  }
   if (last.type === "ValueError" && /invalid literal for int\(\)/.test(last.message)) detail = "int() received text that is not a whole number (for example '12.5' or ' 12'). Use float() for decimals, and .strip() for spaces.";
   detail = byRule(last, stderr) ?? precise(last, stderr) ?? detail;
   return { type: last.type, message: last.message, line, what: known?.[0] ?? WHAT[last.type] ?? `Python raised ${last.type}.`, fix: detail, mobile: known?.[2] ?? [] };
