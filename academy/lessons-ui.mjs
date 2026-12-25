@@ -1321,7 +1321,7 @@ export function createLessonsUI(ctx) {
       .filter((id) => lessonById[id])
       .map((mid) => {
         const m = lessonById[mid];
-        return { id: mid, title: m.title, summary: m.summary, minutes: m.minutes, status: missionStatus(m), written: (recommendation(st(), noteKey(m)) ?? "").trim().length > 0 };
+        return { id: mid, title: m.title, summary: m.summary, minutes: m.minutes, status: missionStatus(m), solved: m.exercises.every((x) => attemptsOf(mid).some((a) => a.itemId === x.id && isSolved(a))), written: (recommendation(st(), noteKey(m)) ?? "").trim().length > 0 };
       });
   }
 

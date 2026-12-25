@@ -148,3 +148,4 @@
 - PR 112 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `eb6a709`.
 - Today : « Next » après une réussite, une formule par jour à retrouver de mémoire, « Partly solved » (D-080).
 - Apprenant qui bloque : une piste après 2 erreurs (Finance) ou 3 échecs (Python, ATLAS) de suite (D-081).
+- Today après une absence : vraie prochaine leçon, vrai exercice, vraie mission ; le CAC compte enfin dans son chapitre (D-082).
