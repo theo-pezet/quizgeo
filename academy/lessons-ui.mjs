@@ -23,7 +23,7 @@ import { uuid } from "./ids.mjs";
 import * as Q from "./sim/quarter.mjs";
 import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
 import { signKey } from "./answer-sign.mjs";
-import { FINANCE_MISSES, missesInARow, missingBasis, solved as isSolved } from "./next-step.mjs";
+import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, solved as isSolved } from "./next-step.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -74,8 +74,8 @@ export function createLessonsUI(ctx) {
 
   function status(lesson) {
     const done = attemptsOf(lesson.id).length;
-    const items = (lesson.exercises?.length ?? 0) + (lesson.checks?.length ?? 0);
-    const practised = new Set(attemptsOf(lesson.id).map((a) => a.itemId)).size;
+    const items = lessonItems(lesson).length;
+    const practised = new Set(attemptsOf(lesson.id).map((a) => itemDone(a.itemId ?? ""))).size;
     if (lesson.kind === "workspace") return done ? `${done} attempt${done === 1 ? "" : "s"}` : "Not started";
     return practised ? `${practised}/${items} practised` : "Not started";
   }
@@ -963,6 +963,8 @@ export function createLessonsUI(ctx) {
     const inReview = currentPage.startsWith("review-item:");
     // After a mistake, the answer is on the screen: another case comes before the next level.
     const solved = score === r.items.length;
+    // Nothing left at a higher level: the same next step as Today.
+    const after = solved && !inReview && (isCheck || !next) ? nextFinanceStep(st().attempts, { lessonId: l.id, itemId }, { chapters: CHAPTERS, lessonById }) : null;
     const misses = solved || inReview ? 0 : missesInARow(st().attempts.filter((a) => a.lessonId === l.id && a.itemId === itemId), isSolved);
     const basis = misses >= FINANCE_MISSES ? missingBasis(l, st().attempts, lessonById) : null;
     const stuck =
@@ -983,8 +985,8 @@ export function createLessonsUI(ctx) {
      ? btn(dueReviews(st()).length ? "Next review →" : "Back to reviews", "l-reviews", true) + btn("Open the lesson", "l-lesson-" + l.id)
      : l.kind === "mission"
        ? btn("Retry this step", "l-retry-" + ref) + btn(next ? `Step ${next.level} →` : "Write the recommendation →", "l-item-" + l.id + "|" + (next ? next.id : "recommend"), true)
-       : (isCheck ? btn("Try another question", "l-next-" + ref, true) : btn("Retry this case", "l-retry-" + ref) + btn("New case →", "l-next-" + ref, !next || !solved)) +
-       (!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, solved) : "")
+       : (isCheck ? btn("Try another question", "l-next-" + ref, !after) : btn("Retry this case", "l-retry-" + ref) + btn("New case →", "l-next-" + ref, !after && (!next || !solved))) +
+       (!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, solved) : after ? btn(`Next: ${after.title} →`, after.action, true) : "")
  }</div>`;
   }
 

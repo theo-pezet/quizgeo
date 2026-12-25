@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { codeStuckText, dailyPick, missesInARow, missingBasis, nextAfter, nextFinanceStep, paceOffers, solved } from "./next-step.mjs";
+import { codeStuckText, dailyPick, lessonItems, missesInARow, missingBasis, nextAfter, nextFinanceStep, paceOffers, solved } from "./next-step.mjs";
 import { attemptLabel } from "./evidence.mjs";
-import { CHAPTERS, lessonById } from "./content/index.mjs";
+import { CHAPTERS, itemOf, lessonById } from "./content/index.mjs";
 
 const did = (lessonId, itemId, ...results) => ({ id: `${lessonId}|${itemId}`, lessonId, itemId, skills: results.map((_, i) => `s${i}`), results: Object.fromEntries(results.map((r, i) => [`s${i}`, r])), startedAt: "2026-12-25T10:00:00.000Z" });
 const next = (attempts) => nextFinanceStep(attempts, attempts.at(-1), { chapters: CHAPTERS, lessonById });
@@ -19,14 +19,21 @@ test("Finance: the next exercise of the lesson, then its checks, then the next l
   const attempts = [did("fin.markup", markup.exercises[0].id, "correct")];
   assert.deepEqual(next(attempts), { title: markup.exercises[1].title, action: `l-item-fin.markup|${markup.exercises[1].id}` });
   for (const x of markup.exercises.slice(1)) attempts.push(did("fin.markup", x.id, "correct", "correct"));
-  assert.equal(next(attempts).title, "Quick check 1");
-  for (const x of markup.checks) attempts.push(did("fin.markup", x.id, "correct"));
+  assert.deepEqual(next(attempts), { title: "Quick check", action: "l-item-fin.markup|check" });
+  attempts.push(did("fin.markup", "check", "correct"));
   assert.deepEqual(next(attempts), { title: after.title, action: "l-lesson-" + after.id });
+  // An early attempt named the question. An exercise and a question may share an id.
+  assert.equal(next([...attempts.slice(0, -1), did("fin.markup", "check-" + markup.checks[0].id, "correct")]).title, after.title);
+  assert.equal(next([did("fin.revenue", "units-price", "correct"), did("fin.revenue", "net-revenue", "correct"), did("fin.revenue", "vat", "correct")]).title, "Quick check");
   // A mission stays in its own steps.
   const steps = lessonById["mission.qbr"].exercises;
   assert.equal(next([did("mission.qbr", steps[0].id, "correct")]).title, steps[1].title);
   assert.equal(next([did("mission.qbr", steps.at(-1).id, "correct")]), null);
   assert.equal(next([{ mode: "pro", results: {} }]), null);
+});
+
+test("every step it can name opens a real item", () => {
+  for (const id of CHAPTERS.flatMap((c) => c.lessons)) for (const item of lessonItems(lessonById[id])) assert.ok(itemOf(id, item), `${id}|${item}`);
 });
 
 test("half a success is not called solved", () => {

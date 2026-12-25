@@ -902,3 +902,7 @@ En marchant dans les pas d'un débutant : réussir le projet d'un module ATLAS, 
 ## D-131 — Finance : dire quel calcul a été fait
 
 Une réponse fausse sans erreur typique connue n'avait que la correction. Dernier recours, après tous les diagnostics propres aux exercices : la réponse est un nombre de l'énoncé, ou un autre calcul sur les deux bons nombres (« You calculated 800 − 120. Here, divide: 120 ÷ 800. »). Le bon calcul n'est affirmé que si la même opération, aux mêmes places, donne la réponse du cas affiché et de huit autres cas du même exercice. Contrôle sur des cas jamais utilisés : plus de mille messages, tous exacts. Seul le texte change, ni la note, ni la preuve, ni les exercices publiés.
+
+## D-132 — Finance : la suite est proposée sur la correction, et le quick check compte pour un
+
+Après le dernier niveau réussi, l'écran n'offrait que « New case ». Il propose maintenant la même suite que « Today » : le quick check, puis la leçon suivante. En l'écrivant, un défaut à moi, jamais publié, est apparu : « Today » proposait « Quick check 2 » avec une action qui n'existe pas (le quick check est un seul élément, qui tire dans une banque), et 24 questions sur 309 portent le même identifiant qu'un exercice de leur leçon. Un test vérifie désormais que chaque suite possible ouvre un élément réel. La liste d'un chapitre comptait aussi chaque question : une leçon entièrement faite restait à « 4/7 practised » (défaut présent en QA9), elle affiche « 4/4 ».

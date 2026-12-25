@@ -224,3 +224,4 @@
 - Fin de module : le bouton « Next » existe partout (D-130). Mesure du poids de la première visite et proposition.
 - PR 135 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `86049b1`.
 - Finance : le correcteur nomme le calcul fait avec les chiffres de l'énoncé (D-131).
+- Finance : la correction mène au quick check puis à la leçon suivante ; compte des éléments d'une leçon corrigé (D-132).
