@@ -7,7 +7,7 @@
 ## A. Synthèse
 
 - **Demandé :** consolider les PR #57 et #58, les publier, écrire le Module 4 d'ATLAS, puis choisir la suite.
-- **Obtenu :** QA9 est en ligne avec ATLAS jusqu'au Module 4. QA12 est préparée, non publiée : ATLAS du Module 0A (partir de zéro) au Module 12 (Git), douze modules Python de premiers pas, SQL et modèles de langage, des leçons de tableur, l'aide aux erreurs, la suite proposée partout, des sauvegardes plus sûres.
+- **Obtenu :** QA9 est en ligne avec ATLAS jusqu'au Module 4. QA12 est préparée, non publiée : ATLAS du Module 0A (partir de zéro) au Module 12 (Git), dix nouveaux modules Python (premiers pas, SQL, modèles de langage), des leçons de tableur, l'aide aux erreurs, la suite proposée partout, des sauvegardes plus sûres.
 - **État du produit :** les tests automatiques passent sur trois moteurs de navigateur. Personne n'a encore appris avec ces modules : c'est la première limite de tout ce travail.
 - **Reste :** publier QA12, l'essayer sur un vrai téléphone, la faire essayer par un débutant.
 
