@@ -2,9 +2,9 @@
 
 - **Mis à jour :** 2026-12-25, fin de matinée (UTC)
 - **En ligne :** QA9 (`d247bf7`, produit P9 `478d2dc`), 43/43 contrôles externes
-- **Prête à publier :** QA12, branche figée `academy/qa12-ready`, produit `83e854f` (voir `RELEASES.md`). Elle remplace QA11 et QA10
-- **Branches ouvertes :** `claude/friday-*` (branches de travail). PR 61 à 123 fusionnées, sauf la 82, remplacée par la 83
-- **Avant lundi :** QA12 prête contient les PR 61 à 123. Refaire l’épingle et avancer `academy/qa12-ready` après chaque lot dont la CI est verte
+- **Prête à publier :** QA12, branche figée `academy/qa12-ready`, produit `a26d323` (voir `RELEASES.md`). Elle remplace QA11 et QA10
+- **Branches ouvertes :** `claude/friday-*` (branches de travail). PR 61 à 124 fusionnées, sauf la 82, remplacée par la 83
+- **Avant lundi :** QA12 prête contient les PR 61 à 124. Refaire l’épingle et avancer `academy/qa12-ready` après chaque lot dont la CI est verte
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 - **Rythme (Théo, 25 déc. matin) :** 6 % du quota hebdomadaire utilisés depuis jeudi 22 h ; il vise 100 % lundi à minuit (remise à zéro lundi 3 h, heure de Paris). Il faut environ trois fois plus de travail par heure : enchaîner les missions sans s'arrêter entre deux, préparer la suivante pendant la CI, choisir des chantiers plus grands. Le compteur n'est pas visible depuis la session : se recaler quand Théo donne un chiffre. La qualité et les limites du mandat passent avant le quota.
 - **Chantiers :** stockage Finance, relecture critique, cas transversal, Module 10 (accessibilité) : faits. En cours : solidité dans des conditions réelles (D-068 à D-080 : clavier, vitesse, long historique, horloge, session expirée, parcours au hasard).
@@ -20,8 +20,8 @@
 | Module 8, exercices à refaire, historique HTML, page Backup, paquet QA12 | Fusionnés (PR 81) |
 | Listes Finance, dates de sauvegarde, notes QA12 (hors QA12) | Fusionnés (PR 83) |
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
-| Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 123) |
-| Suite | Plans de projet ATLAS et module Python « texte et motifs » (D-100, D-101) : PR suivante, CI en cours |
+| Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 124) |
+| Suite | Module Python « premières statistiques » (D-102) : PR suivante, CI en cours |
 | Parcours au hasard Firefox et WebKit | Fini : 12 parcours, environ 60 000 actions, téléphone et ordinateur, aucun défaut (fausses alertes : consignes qui emploient « undefined ») |
 | Rapport final | Lundi 28 décembre |
 

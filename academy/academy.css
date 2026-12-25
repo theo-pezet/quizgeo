@@ -2674,10 +2674,13 @@ ol.trail button.t:hover {
   min-height: 110px;
   margin: 0;
 }
-.ws-main #pyCode,
-.ws-main .pycode {
+.ws-main #pyCode {
   flex: 1;
   min-height: 280px;
+}
+/* Text to read before the questions: as tall as what it holds. */
+.ws-main .pycode {
+  flex: none;
 }
 .ws-main #pyCode {
   width: 100%;

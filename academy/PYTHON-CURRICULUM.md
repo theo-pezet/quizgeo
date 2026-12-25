@@ -300,3 +300,11 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 - Un ou deux signes nouveaux par activité ; la dernière question demande quand un motif est inutile.
 - **Compétences ajoutées (2) :** `regular-expressions.read`, `regular-expressions.debug`.
 - 15 autres écritures justes passent, dont plusieurs sans aucun motif (`text-steps.test.mjs`) ; le code des questions est exécuté.
+
+## 16. Premières statistiques (25 décembre 2026)
+
+**`python/content/stat-steps.mjs`**, module `stats-first-steps`, neuf activités `py9.stat-*` juste avant Statistics : `spread`, `median`, `day`, `chance`, `shuffle` (test A/B par mélange), `interval`, `again` (bootstrap), `early` (arrêt trop tôt, à réparer), `trust` (questions).
+
+- Python simple, sans bibliothèque. Les fonctions qui tirent au sort reçoivent un générateur `rng` : même graine, même résultat.
+- Les simulations sont comparées à la valeur exacte, avec une marge de plus de 4,5 erreurs types ; d'autres façons de tirer passent (`stat-steps.test.mjs`).
+- Aucune compétence nouvelle.
