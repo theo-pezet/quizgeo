@@ -3609,6 +3609,12 @@ textarea,
   margin: 0 0 10px;
 }
 
+/* Keyboard open on a phone: while code is typed, the lines come before the menu. */
+@media (max-width: 767px) and (max-height: 480px) {
+  body:has(#codeKeys:not([hidden])) .tabbar {
+    display: none;
+  }
+}
 /* Signs for writing code on a phone (code-keys.mjs). */
 #codeKeys {
   position: fixed;
@@ -3751,5 +3757,44 @@ p.tag {
     color: var(--ink);
     font: 700 1.25rem var(--font-mono);
     cursor: pointer;
+  }
+}
+
+/* High contrast (Windows and others): the system replaces our colours, so what
+   was said by colour alone is said again with the system's own. */
+@media (forced-colors: active) {
+  .nav.active,
+  .tabs button.active,
+  .tabbar .tab.active,
+  .seg button[aria-pressed="true"],
+  .seg button[aria-selected="true"],
+  .labtabs button[aria-selected="true"],
+  .ws-panes [role="tab"][aria-selected="true"],
+  .session.selected,
+  .search-result.active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .nav.active *,
+  .session.selected *,
+  .search-result.active * {
+    color: HighlightText;
+  }
+  .btn.primary:not(:disabled),
+  .btn.next-step {
+    border: 3px solid Highlight;
+  }
+  /* The state is written next to it; the dot keeps a shape. */
+  .save-chip .save-dot,
+  ol.trail .dot {
+    border: 1px solid CanvasText;
+  }
+  /* A chart keeps its colours, on its own background. */
+  figure.chart,
+  .legend {
+    forced-color-adjust: none;
+    background: var(--surface);
+    color: var(--ink);
   }
 }
