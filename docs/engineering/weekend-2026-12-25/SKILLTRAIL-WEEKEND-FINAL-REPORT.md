@@ -49,10 +49,6 @@
 | 104 | `be481dc` | Le cas de la livraison : une question, trois laboratoires (Finance, Python, ATLAS Module 9) |
 | 105 | `a9f4a79` | Retour arrière plus sûr, 256 explications de Finance réécrites |
 | 106 | `8e36b3e` | ATLAS Module 10 : clavier, focus et annonces |
-| 106 | `8e36b3e` | ATLAS Module 10 : une boutique utilisable sans souris |
-| 105 | `a9f4a79` | Retour arrière plus sûr et explications de Finance plus claires |
-| 106 | `8e36b3e` | ATLAS Module 10 : clavier, focus et annonces |
-| 106 | `8e36b3e` | ATLAS Module 10 : une boutique utilisable sans souris |
 
 ## C. Développements
 
