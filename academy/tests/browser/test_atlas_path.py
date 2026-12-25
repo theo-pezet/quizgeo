@@ -8,7 +8,7 @@ def test_next_step_follows_the_learner(jspage):  # noqa: F811
     p = jspage
     open_atlas(p)
     path = p.locator("#atlasPath")
-    assert "Structure of an HTML document" in path.inner_text() and path.locator("li").count() == 12
+    assert "Structure of an HTML document" in path.inner_text() and path.locator("li").count() == p.locator("#main h2", has_text="Module ").count()
     path.get_by_role("button", name="Start").click()
     p.wait_for_selector("#main h1:has-text('Structure of an HTML document')")
     # Started later in the path: it becomes the next step, until it is passed.

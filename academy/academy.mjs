@@ -1063,10 +1063,11 @@ function learnAtlasPanel() {
   ];
   const trail = all.map((m, i) => {
     const { ids } = m;
+    const number = m.title.match(/^Module (\w+)/)?.[1] ?? i;
     const p = ids.filter((id) => passed.has(id)).length;
     const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet ? ((nowSet = true), "now") : "";
     const meta = !loaded ? (todayData.atlasError ? "Could not be read" : "Opening saved work…") : `${p}/${ids.length} activities passed`;
-    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span>${trailLink(`learn-module-atlas-${i}`, m.title, cls === "done" ? " (done)" : cls === "now" ? " (current)" : "")}<span class="small muted">${esc(meta)}</span></li>`;
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : number}</span>${trailLink(`learn-module-atlas-${number}`, m.title, cls === "done" ? " (done)" : cls === "now" ? " (current)" : "")}<span class="small muted">${esc(meta)}</span></li>`;
   }).join("");
   return `<div class="labpanel">
     <div class="card stack"><div class="row"><h2>ATLAS · Web development</h2><span class="chip exp">Experimental</span><span class="spacer"></span><span class="small muted">${loaded ? `${passed.size} activit${passed.size === 1 ? "y" : "ies"} passed` : todayData.atlasError ? "Could not be read" : "Opening saved work…"}</span></div>

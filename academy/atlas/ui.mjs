@@ -34,6 +34,7 @@ import { openAtlasStore, createAtlasMemoryStore, latestWorkDate } from "./storag
 import { isAtlasHosted, isAtlasJsWorkspaceRequested } from "./activation.mjs";
 import { createAtlasJsWorkspace } from "./js-workspace.mjs";
 import { createFormsWorkspace, isFormsPage } from "./forms-workspace.mjs";
+import { inModuleOrder } from "./forms-curriculum.mjs";
 import { createLessons, isLessonPage } from "./js-lessons.mjs";
 import { newAtlasJsId, createAtlasJsAttemptFromSummary } from "./js-storage.mjs";
 import { getAtlasJsCurriculumItem } from "./js-curriculum-content.mjs";
@@ -1149,7 +1150,7 @@ export function createAtlasUI(ctx) {
       storageNoticeHtml() +
       pathHtml() +
       modulesHtml +
-      lessons.homeHtml() +
+      lessons.homeHtml({ 2: formsWorkspace.homeEntryHtml(["2B"]) }) +
       formsWorkspace.homeEntryHtml() +
       jsPersistedSummaryHtml() +
       jsWorkspace.homeEntryHtml() +
@@ -1169,7 +1170,7 @@ export function createAtlasUI(ctx) {
         return { id, title: atlasWorkItem(id).title, draftAt: store?.getDraft(id)?.updatedAt ?? null, attemptAt: mine.at(-1)?.at ?? null, lastPassed: Boolean(mine.at(-1)?.passed), passed: mine.some((a) => a.passed), action: "atlas-open-" + id };
       }),
     }));
-    return [...htmlModules, ...lessons.progress(), ...formsWorkspace.progress()];
+    return inModuleOrder([...htmlModules, ...lessons.progress(), ...formsWorkspace.progress()]);
   }
   // The unfinished exercise touched last, else the first one not passed.
   function nextStep() {
@@ -2022,7 +2023,7 @@ export function createAtlasUI(ctx) {
         at: typeof attempt?.at === "string" ? attempt.at : null,
         outcome: typeof attempt?.outcome === "string" ? attempt.outcome : null,
       })),
-      jsModules: [...lessons.progress(), ...formsWorkspace.progress()],
+      jsModules: inModuleOrder([...lessons.progress(), ...formsWorkspace.progress()]),
       jsLastActivityId: typeof js?.preferences?.lastActivityId === "string" ? js.preferences.lastActivityId : null,
       jsAssistanceCount: jsAssistance.length,
       checkedCount: attempts.length + jsAttempts.length + (module3.attempts?.length ?? 0) + formsSummary.attempts,

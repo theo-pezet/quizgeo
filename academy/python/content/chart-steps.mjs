@@ -420,7 +420,7 @@ def test_new_data():
         "ax.scatter(spend, orders) draws one point per day.",
         "Keep the two lists as they are. If you sort them separately, each day gets the orders of another one.",
       ],
-      docs: [["ax.scatter(x, y)", "One point for each pair."], ["What it proves", "Points that rise together show a relation. Not a cause: before Christmas, both the ads and the orders go up."]],
+      docs: [["ax.scatter(x, y)", "One point for each pair."], ["ax.set_xlabel(text)", "The label of the horizontal axis, as set_ylabel for the vertical one."], ["What it proves", "Points that rise together show a relation. Not a cause: before Christmas, both the ads and the orders go up."]],
       takeaway: "One point per case shows a relation. It does not say what causes it.",
     }),
     step({

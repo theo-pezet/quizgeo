@@ -670,3 +670,11 @@
 
 **Constat.** « Python scientific stack » est le seul travail CI qui dispose de ces bibliothèques. Il ne démarrait qu'à la main ou sur l'ancienne branche `academy/forge`, et n'avait pas tourné depuis le 18 décembre. Les PR 120 à 122 affirment à tort que la CI a joué ces tests : ils n'avaient été joués que dans mon conteneur.
 **Décision.** Il démarre aussi sur chaque PR qui touche à l'atelier Python. Dépôt public : aucun coût.
+
+## D-099 — ATLAS Module 2B : listes et objets, pas à pas
+
+**Constat.** Une seule activité présentait les tableaux, les objets et les boucles, et sa correction est presque l'exemple. Ensuite viennent le moteur de commande, puis des modules entiers qui parcourent des listes d'objets.
+**Décision.** Six petites activités et un projet, une idée à la fois. L'apprenant écrit des fonctions ; le code de la boutique, visible, les appelle et montre le résultat dans la page. Détail dans `academy/atlas/STEPS.md`.
+**Numéro.** 2B, affiché entre 2 et 3. Renuméroter aurait changé le sens des numéros déjà enregistrés ou écrits.
+**Aussi.** Quand le code de la boutique échoue parce qu'une fonction n'a rien rendu, le message parle du `return`. L'ancien bouton « Go to line » pouvait proposer une ligne hors du code de l'apprenant ; il n'apparaît plus dans ce cas.
+**Écarté.** Enrichir l'activité publiée du Module 2 : il aurait fallu une nouvelle version et garder l'ancienne, pour un texte encore plus dense.
