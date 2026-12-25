@@ -294,7 +294,7 @@ function stripCssComments(source, errors) {
     if (ch === "/" && source[i + 1] === "*") {
       const end = source.indexOf("*/", i + 2);
       if (end < 0) {
-        errors.push({ code: "css-comment", message: "Unterminated CSS comment was ignored." });
+        errors.push({ code: "css-comment", message: "A comment was opened with /* and never closed with */; the rest was ignored." });
         return out;
       }
       i = end + 1;
@@ -505,6 +505,56 @@ export function mediaMatchesViewport(media, viewportWidth) {
   return media.feature === "min-width" ? viewportWidth >= media.px : viewportWidth <= media.px;
 }
 
+// Correct CSS that this course does not read: say what to write instead. The
+// advice changes no result; an unknown property is still ignored and counted.
+const INSTEAD = {
+  background: "write background-color, for example background-color: #246b59;",
+  "background-image": "use a plain background-color here; images are not part of this course.",
+  font: "write the longhands: font-family, font-size, font-weight and line-height.",
+  flex: "write the longhand: flex-grow: 1; does the same job here.",
+  "flex-flow": "write flex-direction and flex-wrap on two lines.",
+  "grid-gap": "this is the old name; write gap.",
+  "grid-template": "write grid-template-columns.",
+  "margin-inline": "write margin-left and margin-right, or margin: 0 auto;",
+  "margin-block": "write margin-top and margin-bottom.",
+  "padding-inline": "write padding-left and padding-right.",
+  "padding-block": "write padding-top and padding-bottom.",
+  "place-items": "write align-items and justify-items.",
+  "place-content": "write align-content and justify-content.",
+  float: "use display: flex on the parent instead.",
+  position: "the exercises are solved with flex and grid, without position.",
+};
+const DECORATIVE = "it is valid CSS, but not part of this course. Remove the line to pass this check.";
+function propertyAdvice(prop) {
+  if (Object.hasOwn(INSTEAD, prop)) return INSTEAD[prop];
+  if (/^(box-shadow|text-shadow|cursor|transition|transform|opacity|outline|list-style|animation|filter)/.test(prop)) return DECORATIVE;
+  const near = [...ALLOWED_PROPERTIES].find((name) => oneEditApart(prop, name));
+  return near ? `did you mean ${near}?` : "check the spelling, or remove the line.";
+}
+// One letter missing, added, replaced or two neighbours swapped.
+function oneEditApart(a, b) {
+  if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+  let start = 0, end = 0;
+  while (start < a.length && a[start] === b[start]) start++;
+  while (end < Math.min(a.length, b.length) - start && a.at(-1 - end) === b.at(-1 - end)) end++;
+  const [x, y] = [a.slice(start, a.length - end), b.slice(start, b.length - end)];
+  return (x.length <= 1 && y.length <= 1) || (x.length === 2 && x[0] === y[1] && x[1] === y[0]);
+}
+function valueAdvice(prop, raw) {
+  const value = raw.toLowerCase();
+  if (/[\s;][a-z-]+\s*:/.test(value) && !/[()<]/.test(value)) return "a semicolon is probably missing at the end of this line.";
+  if (value.includes("!important")) return "remove !important; a rule placed later, or a more precise selector, is enough.";
+  if (/repeat\s*\(\s*\d/.test(value)) return "write each column, for example 1fr 1fr 1fr instead of repeat(3, 1fr).";
+  if (/\b(?:calc|min|max|clamp|minmax|var|fit-content)\s*\(/.test(value)) return "functions are not part of this course; write a plain length such as 1rem, 50% or 1fr.";
+  if (/url\s*\(/.test(value)) return "external files are never loaded here.";
+  if (/^-?(?:\d*\.)?\d+$/.test(value) && Number(value) !== 0) return `add a unit, for example ${value}px or ${value}rem.`;
+  if (/\d\s+(?:px|rem|em|%|vh|vw)\b/.test(value)) return "no space between the number and its unit: 16px, not 16 px.";
+  if (/^[0-9a-f]{6}$|^[0-9a-f]{3}$/.test(value) && /color/.test(prop)) return `a hexadecimal colour starts with #: #${value}.`;
+  if (/#/.test(value) && /color/.test(prop)) return "a hexadecimal colour has 3 or 6 characters after #, from 0 to 9 and a to f.";
+  if (prop === "font-size") return "write a length such as 2rem or 32px.";
+  return "check the spelling. Accepted: plain colours, lengths with a unit, font names and the usual keywords.";
+}
+
 // Parse CSS into validated rules and diagnostics. Invalid or unsafe pieces
 // are skipped deterministically; they never reach sanitizeCss().
 export function parseCss(source) {
@@ -545,7 +595,7 @@ export function parseCss(source) {
       while (i < end && /\s/.test(text[i])) i++;
       if (i >= end) break;
       if (text[i] === "}") {
-        errors.push({ code: "css-malformed", message: "Unexpected closing brace in CSS was ignored." });
+        errors.push({ code: "css-malformed", message: "There is one closing } too many; it was ignored." });
         removed.malformed++;
         i++;
         continue;
@@ -575,8 +625,8 @@ export function parseCss(source) {
             errors.push({
               code: "css-at-rule",
               message: media
-                ? "Nested @media blocks are not supported in this prototype and were ignored."
-                : "This @media condition is not supported in this prototype (only a single min-width or max-width length is accepted) and was ignored.",
+                ? "One @media block was inside another and was ignored. Close the first one before opening the next."
+                : "This @media condition was ignored. Write one condition only, for example @media (min-width: 48rem) { … }.",
             });
             const close = findBlockEnd(j + 1, end);
             i = close < 0 ? end : close + 1;
@@ -584,7 +634,7 @@ export function parseCss(source) {
           }
           const close = findBlockEnd(j + 1, end);
           if (close < 0) {
-            errors.push({ code: "css-malformed", message: "Unclosed CSS block was ignored." });
+            errors.push({ code: "css-malformed", message: "A rule was ignored because its closing } is missing." });
             removed.malformed++;
             break;
           }
@@ -593,7 +643,7 @@ export function parseCss(source) {
           continue;
         }
         removed.atRules[name] = (removed.atRules[name] ?? 0) + 1;
-        errors.push({ code: "css-at-rule", message: `CSS at-rule @${name} is not supported in this prototype and was ignored.` });
+        errors.push({ code: "css-at-rule", message: `@${name} was ignored: only @media is part of this course.` });
         if (text[j] === "{") {
           const close = findBlockEnd(j + 1, end);
           i = close < 0 ? end : close + 1;
@@ -602,14 +652,14 @@ export function parseCss(source) {
       }
       const open = text.indexOf("{", i);
       if (open < 0 || open >= end) {
-        errors.push({ code: "css-malformed", message: "CSS rule without a block was ignored." });
+        errors.push({ code: "css-malformed", message: "The end of the stylesheet was ignored: a rule needs a selector and then { … }." });
         removed.malformed++;
         break;
       }
       const selectorRaw = text.slice(i, open);
       const close = findBlockEnd(open + 1, end);
       if (close < 0) {
-        errors.push({ code: "css-malformed", message: "Unclosed CSS block was ignored." });
+        errors.push({ code: "css-malformed", message: "A rule was ignored because its closing } is missing." });
         removed.malformed++;
         break;
       }
@@ -618,7 +668,7 @@ export function parseCss(source) {
       const selectorParsed = validateSelectorList(selectorRaw);
       if (!selectorParsed) {
         removed.selectors++;
-        errors.push({ code: "css-selector", message: "Unsupported or malformed CSS selector was ignored: " + selectorRaw.trim().slice(0, 60) });
+        errors.push({ code: "css-selector", message: `The rule for "${selectorRaw.trim().slice(0, 60)}" was ignored: this course reads *, tags, .classes, #ids, and combinations such as .card h2.` });
         continue;
       }
       if (rules.length >= ATLAS_LIMITS.cssRules) {
@@ -626,7 +676,7 @@ export function parseCss(source) {
         continue;
       }
       if (body.includes("{")) {
-        errors.push({ code: "css-malformed", message: "Nested CSS blocks are not supported in this prototype." });
+        errors.push({ code: "css-malformed", message: "A rule was opened inside another one and was ignored. A closing } is probably missing just before it." });
         removed.malformed++;
         continue;
       }
@@ -643,7 +693,7 @@ export function parseCss(source) {
         const colon = trimmed.indexOf(":");
         if (colon < 1) {
           removed.malformed++;
-          errors.push({ code: "css-malformed", message: "Malformed CSS declaration was ignored: " + trimmed.slice(0, 60) });
+          errors.push({ code: "css-malformed", message: `"${trimmed.slice(0, 60)}" was ignored: a declaration is written property: value; and the colon is missing.` });
           continue;
         }
         const prop = trimmed.slice(0, colon).trim().toLowerCase();
@@ -655,13 +705,13 @@ export function parseCss(source) {
         }
         if (!isAllowedProperty(prop)) {
           removed.unknownProperties++;
-          errors.push({ code: "css-property", message: `CSS property "${prop}" is not supported in this prototype and was ignored.` });
+          errors.push({ code: "css-property", message: `"${prop}" was ignored: ${propertyAdvice(prop)}` });
           continue;
         }
         const value = validateCssValue(prop, rawValue);
         if (value === null) {
           removed.unsafeValues++;
-          errors.push({ code: "css-value", message: `CSS value for "${prop}" was refused (only safe colours, lengths, fonts and keywords are accepted).` });
+          errors.push({ code: "css-value", message: `"${prop}: ${rawValue.split(/\r?\n/)[0].slice(0, 40)}" was refused: ${valueAdvice(prop, rawValue)}` });
           continue;
         }
         rawDeclarations.push([prop, value]);

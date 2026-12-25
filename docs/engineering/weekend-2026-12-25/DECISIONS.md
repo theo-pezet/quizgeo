@@ -385,3 +385,11 @@
 **Aide.** Dépliant « Shorter ways of writing » dans l'atelier. Quatorze messages nouveaux disent quoi faire (`new`, `switch`, expressions régulières, `onclick`, `firstChild`…).
 **Test modifié.** Dans `js-help.test.mjs`, deux cas affirmaient que ces écritures étaient refusées dans l'atelier. Ils vérifient maintenant la même phrase d'aide sur les Modules 2 et 3, où la règle demeure.
 **Résultat.** 18 de ces 35 réponses passent, contre 6 avant. Les 17 autres utilisent ce qui reste hors du contrat et reçoivent un conseil précis.
+
+## D-063 — ATLAS, HTML et CSS : dire quoi écrire à la place
+
+**Constat.** J'ai essayé 85 variantes sur les 14 exercices des Modules 0 et 1. Les corrections sont justes. Mais un CSS correct hors du cours (`background:`, `flex: 1`, `repeat(3, 1fr)`) recevait « is not supported in this prototype and was ignored », sans la suite. Une faute de frappe ou un point-virgule oublié recevait le même message.
+**Décision.** Chaque ligne ignorée dit quoi écrire : « write background-color », « did you mean width? », « a semicolon is probably missing at the end of this line ». Le mot « prototype » disparaît de ces messages.
+**Notation inchangée.** Accepter ces écritures aurait demandé une nouvelle version de chaque exercice. Le gain est surtout dans le message, donc seul le message change.
+**JavaScript.** Module 2 : un montant faux d'un centime, ou pas arrondi, reçoit une explication. Le correcteur y reste strict, car cette édition est publiée et figée : jusqu'à 8 % des tirages peuvent refuser un arrondi fait avec `toFixed`. Module 8 (jamais publié) : l'entonnoir ne propose plus deux taux égaux seulement après arrondi.
+**Limite connue.** Dans le projet « collection page », la consigne ne dit pas que la navigation doit être en colonne sur mobile ; le message d'erreur et l'indice le disent.

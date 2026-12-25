@@ -13,8 +13,8 @@ function describeRemoved(removed) {
   for (const [attr, count] of Object.entries(removed.attributes ?? {})) parts.push(`${attr} attribute x${count}`);
   if (removed.eventAttributes) parts.push(`event attributes x${removed.eventAttributes}`);
   if (removed.styleAttributes) parts.push(`inline style attributes x${removed.styleAttributes}`);
-  if (removed.unsafeUrls) parts.push(`unsafe URLs x${removed.unsafeUrls}`);
-  if (removed.limits) parts.push(`limit-overflow items x${removed.limits}`);
+  if (removed.unsafeUrls) parts.push(`links outside the page x${removed.unsafeUrls}`);
+  if (removed.limits) parts.push(`items over the size limit x${removed.limits}`);
   return parts;
 }
 
@@ -25,7 +25,7 @@ function describeCssRemoved(removed) {
   if (removed.unknownProperties) parts.push(`unsupported properties x${removed.unknownProperties}`);
   if (removed.unsafeValues) parts.push(`unsafe or invalid values x${removed.unsafeValues}`);
   if (removed.malformed) parts.push(`malformed CSS pieces x${removed.malformed}`);
-  if (removed.limits) parts.push(`limit-overflow CSS items x${removed.limits}`);
+  if (removed.limits) parts.push(`CSS items over the size limit x${removed.limits}`);
   return parts;
 }
 
@@ -39,20 +39,20 @@ export function evaluateAtlasWork(workOrId, { html = "", css = "" } = {}) {
   const cssRemoved = cssRemovedTotal(parsedCss.removed);
   const diagnostics = [];
   if (limitsExceeded.length) {
-    diagnostics.push({ code: "limits", message: "Some input exceeded the prototype limits and was ignored: " + limitsExceeded.join(", ") + "." });
+    diagnostics.push({ code: "limits", message: "The code is longer than this exercise accepts, and the end was ignored: " + limitsExceeded.join(", ") + "." });
   }
   if (htmlRemoved) {
     const parts = describeRemoved(safe.removed);
     diagnostics.push({
       code: "html-removed",
-      message: "The safe preview removed unsupported or unsafe HTML: " + (parts.join(", ") || "unsupported content") + ". Use only supported semantic tags, text, safe classes/ids and internal #fragment links; scripts, event handlers, styles, external URLs, forms, images and embedded content are not accepted.",
+      message: "Unsupported or unsafe HTML was removed from the page: " + (parts.join(", ") || "unsupported content") + ". These exercises use text, structure tags, classes, ids and links to a place in the page such as #contact. Images, forms, scripts, style attributes and links to other sites are valid elsewhere, but not part of this course.",
     });
   }
   if (cssRemoved || parsedCss.errors.length) {
     const parts = describeCssRemoved(parsedCss.removed);
     diagnostics.push({
       code: "css-removed",
-      message: "Only safe, supported CSS was kept" + (parts.length ? ": removed " + parts.join(", ") : "") + ". @import, url(), expression(), external resources and unsupported properties/values are refused.",
+      message: "Some CSS was ignored" + (parts.length ? ": " + parts.join(", ") : "") + ". What to write instead:",
     });
   }
   for (const err of parsedCss.errors.slice(0, 4)) {
@@ -84,7 +84,7 @@ export function evaluateAtlasWork(workOrId, { html = "", css = "" } = {}) {
     id: "safe-content",
     label: "Safe, supported HTML and CSS",
     ok: safeOk,
-    message: safeOk ? "Pass" : diagnostics.map((d) => d.message).join(" ") || "Some content was removed by the safe preview.",
+    message: safeOk ? "Pass" : "Part of your code was left out. The notes under this list say what, and what to write instead.",
   });
   const passed = checks.filter((c) => c.ok).length;
   return {

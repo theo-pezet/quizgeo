@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getLesson, isLessonPage, lessonDifferences, lessonParagraphs, lessonStatus } from "./js-lessons.mjs";
+import { getLesson, isLessonPage, centAdvice, lessonDifferences, lessonParagraphs, lessonStatus } from "./js-lessons.mjs";
 import { ATLAS_JS_MODULE2_WORK_ITEMS, evaluateAtlasJsCurriculumScenario, getAtlasJsCurriculumPlan } from "./js-curriculum.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./js-dom-curriculum.mjs";
 import { describeAtlasSessionSlot } from "../labs-atlas.mjs";
@@ -49,4 +49,10 @@ test("a lesson is cut into short paragraphs without losing a word", () => {
     assert.equal(parts.join(" "), explanation);
     assert.ok(parts.length > 1);
   }
+});
+
+test("an amount one cent away, or not rounded, says where the cent comes from", () => {
+  assert.match(centAdvice("147.82 (number)", "147.83 (number)"), /One cent away/);
+  assert.match(centAdvice("22.28", "22.275"), /not rounded/);
+  for (const [want, got] of [["86.4", "86.4"], ["86.4", "96"], ["9.9", "0"], ["\"a\"", "\"b\""], ["true", "false"], ["100", "undefined"], ["12", "error (TypeError)"]]) assert.equal(centAdvice(want, got), "", `${want} ${got}`);
 });

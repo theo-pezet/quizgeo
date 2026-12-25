@@ -46,6 +46,14 @@ export function lessonDifferences(result) {
   if (result.reasonCode === "runtime-error") return [result.explanation.replace(/^Test failed\s*[—-]\s*(the solution raised an error: )?/, (_, known) => (known ? "Your code stopped with an error. " : ""))];
   return result.explanation.replace(/^Test failed - /, "").replace(/\.$/, "").split(/; (?=#[\w-]+(?::| classes:) )/);
 }
+// A cent of difference looks like a mystery: say where it comes from.
+export function centAdvice(expected, returned) {
+  const [want, got] = [expected, returned].map((text) => Number(/^-?\d+(?:\.\d+)?(?:e-?\d+)?/.exec(text)?.[0] ?? NaN));
+  const gap = Math.abs(want - got);
+  if (!(gap > 0 && gap < 0.0101)) return "";
+  if (gap < 0.0051 && Math.round(got * 100) / 100 !== got) return "The amount is right, but not rounded to the cent. Round the final result.";
+  return gap > 0.0099 ? "One cent away. Calculate in the order of the brief, and round once, at the end: JavaScript keeps decimals approximately, so another order can fall on the other side of a half cent." : "";
+}
 // Long lesson texts, two sentences at a time: easier to read on a phone.
 export function lessonParagraphs(text) {
   const sentences = text.split(/(?<=[.!?]) (?=[A-Z])/);
@@ -233,7 +241,8 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
   function whyHtml(result, plan) {
     const scenario = plan.scenarios.find((s) => s.id === result.scenarioId);
     if (result.reasonCode === "runtime-error" || usesPage()) return `<ul class="lesson-diff">${lessonDifferences(result).map((d) => `<li>${esc(d)}</li>`).join("")}</ul>`;
-    return `<p><code>${esc(callText(scenario))}</code></p><dl><dt>Expected</dt><dd>${esc(result.expectedDisplay)}</dd><dt>Returned</dt><dd>${esc(result.observedDisplay)}</dd></dl>`;
+    const advice = centAdvice(result.expectedDisplay, result.observedDisplay);
+    return `<p><code>${esc(callText(scenario))}</code></p><dl><dt>Expected</dt><dd>${esc(result.expectedDisplay)}</dd><dt>Returned</dt><dd>${esc(result.observedDisplay)}</dd></dl>${advice ? `<p class="lesson-cent">${esc(advice)}</p>` : ""}`;
   }
   function resultsHtml() {
     const { module, item } = lesson();
