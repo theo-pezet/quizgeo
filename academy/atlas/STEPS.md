@@ -18,7 +18,7 @@ L'apprenant écrit seulement des fonctions. Le code de la boutique (`harness`), 
 
 - **Numéro 2B.** Les numéros des autres modules figurent dans des travaux enregistrés, des sauvegardes et des documents : ils ne bougent pas. `inModuleOrder` donne la place à l'écran.
 - Un `return` oublié fait échouer le code de la boutique, pas celui de l'apprenant : le message le dit et ne propose plus une ligne qui n'existe pas dans son code.
-- 38 programmes faux échouent au contrôle prévu et 15 solutions écrites autrement passent, sur cinq graines.
+- 38 programmes faux échouent au contrôle prévu et 14 solutions écrites autrement passent, sur cinq graines.
 
 ## Limites
 

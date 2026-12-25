@@ -292,3 +292,11 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 - Listes simples et matplotlib, sans pandas. Chaque fonction rend `ax`.
 - Les contrôles lisent ce que dit le graphique (barres, dates, points, légende, unité), jamais son style. Huit autres écritures justes passent (`chart-steps.test.mjs`).
 - matplotlib n'est pas dans la CI générale : ces tests et `test_python_charts.py` sont joués par « Python scientific stack ».
+
+## 15. Premiers pas avec le texte et les motifs (25 décembre 2026)
+
+**`python/content/text-steps.mjs`**, module `text-first-steps`, neuf activités `py9.text-*` entre le Module 0 et « Text and files » : `pieces`, `ends`, `search`, `shape` (`fullmatch`), `findall`, `groups`, `replace` (`re.sub`), `greedy` (un motif à réparer), `choice` (questions). Avant, les expressions régulières avaient une seule activité, suivie d'un outil de 153 lignes qui en utilise partout.
+
+- Un ou deux signes nouveaux par activité ; la dernière question demande quand un motif est inutile.
+- **Compétences ajoutées (2) :** `regular-expressions.read`, `regular-expressions.debug`.
+- 15 autres écritures justes passent, dont plusieurs sans aucun motif (`text-steps.test.mjs`) ; le code des questions est exécuté.

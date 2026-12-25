@@ -678,3 +678,20 @@
 **Numéro.** 2B, affiché entre 2 et 3. Renuméroter aurait changé le sens des numéros déjà enregistrés ou écrits.
 **Aussi.** Quand le code de la boutique échoue parce qu'une fonction n'a rien rendu, le message parle du `return`. L'ancien bouton « Go to line » pouvait proposer une ligne hors du code de l'apprenant ; il n'apparaît plus dans ce cas.
 **Écarté.** Enrichir l'activité publiée du Module 2 : il aurait fallu une nouvelle version et garder l'ancienne, pour un texte encore plus dense.
+
+## D-100 — Un plan de construction pour les projets ATLAS
+
+**Constat.** J'ai mesuré les corrections : de 20 à 40 lignes pour une activité, puis 92 à 103 lignes d'un coup pour trois projets, depuis une page presque vide.
+**Décision.** Huit projets affichent « One way to build it, step by step » : trois à cinq étapes, chacune reliée aux contrôles qu'elle doit faire passer. Après un test, les étapes qui marchent sont cochées et la suivante est rappelée sous les résultats.
+**Vérifié.** Un test construit chaque projet dans l'ordre du plan : après chaque étape, ses contrôles passent alors que le reste n'est pas écrit, et les étapes suivantes restent à faire.
+**Pas une aide.** Le plan n'ajoute ni code ni règle à l'énoncé et s'ouvre pour tous : il ne change pas « on your own ». À auditer, c'est un choix pédagogique.
+**Hors des exercices figés.** Le plan est dans `atlas/project-plans.mjs` : l'améliorer ne demande pas de nouvelle version.
+**Exception.** Le projet du Module 11 est une liste de plaintes : son énoncé est déjà le plan.
+
+## D-101 — Python : premiers pas avec le texte et les motifs
+
+**Constat.** Les expressions régulières avaient une seule activité, `py1.regex`, avec deux motifs denses. L'activité suivante du même thème est un outil en six parties, de 37 à 153 lignes, qui en utilise partout.
+**Décision.** Un module de neuf activités avant « Text and files » : couper et nettoyer, début et fin, puis un motif à la fois (`search`, `fullmatch`, `findall`, groupes, `sub`), une réparation (le motif trop gourmand) et cinq questions.
+**Deux compétences ajoutées.** Lire un motif avant de le lancer, réparer un motif. Les anciennes ne changent pas.
+**Message d'erreur.** Un motif qui ne trouve rien rend `None`, comme un `return` oublié : le message cite les deux causes et le texte testé.
+**Vérifié.** 300 tirages par solution, chaque mauvaise réponse échoue à tous les tirages, 15 solutions écrites autrement passent, et les réponses des questions viennent de Python lui-même.

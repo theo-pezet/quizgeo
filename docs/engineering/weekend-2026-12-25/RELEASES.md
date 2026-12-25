@@ -40,8 +40,8 @@
 
 ## QA12 — prête, non publiée (à publier à la place de QA11)
 
-- **Commit à taguer :** `fcca52541a62d84b9591729b96d8f0b8c7e58788` (branche figée `academy/qa12-ready`), produit P12 `80d43b51f672166ac40fb3435eb4c732b24ac89f`.
-- **Contenu :** QA11 + ATLAS Modules 2B et 7 à 11, module SQL, premiers pas avec pandas, les graphiques, le web et un premier modèle, touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. [PR 123](https://github.com/theo-pezet/quizgeo/pull/123), qui inclut les PR 73 à 122.
+- **Commit à taguer :** `fe09e646dcc5c1ca41e0c4080fe87db553778ad2` (branche figée `academy/qa12-ready`), produit P12 `83e854f95070030c97992a99505b29e4dadf676a`.
+- **Contenu :** QA11 + ATLAS Modules 2B et 7 à 11, module SQL, premiers pas avec le texte, pandas, les graphiques, le web et un premier modèle, touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. [PR 124](https://github.com/theo-pezet/quizgeo/pull/124), qui inclut les PR 73 à 123.
 - **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
 - **Publier :** [créer le tag](https://github.com/theo-pezet/quizgeo/releases/new?tag=academy-qa%2Fdeploy-2026-12-28-qa12&target=academy%2Fqa12-ready&title=Academy%20QA12&prerelease=1), puis [approuver](https://github.com/theo-pezet/quizgeo/actions/workflows/academy-qa-deploy.yml).

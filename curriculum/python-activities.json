@@ -216,6 +216,128 @@
    ]
   },
   {
+   "id": "python:py9.text-pieces",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-5"
+   ],
+   "skills": [
+    "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py9.text-ends",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-5",
+    "py-6"
+   ],
+   "skills": [
+    "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py9.text-search",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.regular-expressions.write"
+   ]
+  },
+  {
+   "id": "python:py9.text-shape",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.regular-expressions.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py9.text-findall",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.regular-expressions.write"
+   ]
+  },
+  {
+   "id": "python:py9.text-groups",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.regular-expressions.write"
+   ]
+  },
+  {
+   "id": "python:py9.text-replace",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.regular-expressions.write",
+    "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py9.text-greedy",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.regular-expressions.debug"
+   ]
+  },
+  {
+   "id": "python:py9.text-choice",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-regex-1",
+    "py-6"
+   ],
+   "skills": [
+    "python.regular-expressions.read",
+    "python.string-methods.write"
+   ]
+  },
+  {
    "id": "python:py1.campaign-name",
    "version": 1,
    "module": "text-and-files",
@@ -2383,6 +2505,106 @@
    "from": "python:py0.budget-printout",
    "type": "practises",
    "to": "concept:string-formatting"
+  },
+  {
+   "from": "python:py9.text-pieces",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.text-pieces",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.text-ends",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.text-ends",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.text-ends",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.text-search",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.text-search",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.text-shape",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.text-shape",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py9.text-findall",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.text-findall",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.text-findall",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py9.text-groups",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.text-groups",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py9.text-replace",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.text-replace",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.text-greedy",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.text-greedy",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py9.text-choice",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.text-choice",
+   "type": "practises",
+   "to": "concept:string-methods"
   },
   {
    "from": "python:py1.campaign-name",
