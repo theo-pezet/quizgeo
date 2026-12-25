@@ -4,7 +4,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openPythonStore, status, exportBackup, mergeBackup, KEY, LIMITS } from "./store.mjs";
+import { attemptsWithin, openPythonStore, status, exportBackup, mergeBackup, KEY, LIMITS } from "./store.mjs";
+import { pythonEvidence } from "./evidence.mjs";
 import { explain } from "./errors.mjs";
 import { zip, crc32 } from "./zip.mjs";
 
@@ -193,4 +194,21 @@ test("help opened before the device clock was put back still counts", () => {
   s.attempt("py0.margin", 1, 1, [{ name: "test_x", ok: true }]);
   assert.equal(status(s, "py0.ctr").level, "after-solution");
   assert.deepEqual(s.data.attempts.map((a) => a.at.slice(0, 10)), ["2026-12-20", "2026-12-17"], "only the exercise that had help is concerned");
+});
+
+test("too many attempts: the oldest go, but a skill once shown stays in the Passport", () => {
+  const at = (i) => new Date(Date.UTC(2026, 0, 1) + i * 60_000).toISOString();
+  const one = (i, exerciseId, ok, passedTests) => ({ id: `t-${i}`, exerciseId, version: 1, at: at(i), seed: 1, mode: "tests", passed: passedTests.length, total: 1, ok, passedTests, failed: ok ? [] : ["test_ctr_value"] });
+  // One success long ago, help opened later, then thousands of other checks.
+  const data = { exercises: {}, help: [{ id: "h", exerciseId: "py0.ctr", type: "solution", at: at(10) }] };
+  data.attempts = [one(0, "py0.ctr", false, []), one(1, "py0.ctr", true, ["test_ctr_value"])];
+  for (let i = 20; i < LIMITS.attempts + 500; i++) data.attempts.push(one(i, "py0.ctr", i % 2 === 0, i % 2 ? [] : ["test_ctr_value"]));
+  const kept = attemptsWithin(data, LIMITS.attempts);
+  assert.equal(kept.length, LIMITS.attempts);
+  assert.equal(kept[0].id, "t-1", "the failed check before it is gone");
+  assert.equal(kept.at(-1).id, data.attempts.at(-1).id);
+  const levels = (attempts) => Object.entries(pythonEvidence({ ...data, attempts }, {})).filter(([, e]) => e.status !== "none").map(([k, e]) => [k, e.status, e.firstSuccess.attemptId]);
+  assert.deepEqual(levels(kept), levels(data.attempts));
+  assert.equal(levels(kept)[0][1], "independent");
+  assert.equal(attemptsWithin(data, data.attempts.length), data.attempts, "nothing changes under the limit");
 });

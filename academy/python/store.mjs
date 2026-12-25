@@ -95,6 +95,26 @@ export function validate(s) {
   return s;
 }
 
+// The oldest attempts go first when there are too many, but not the first
+// success of each kind on an exercise (since its last reset): the Passport is
+// computed from these records, and a skill once shown must not disappear.
+export function attemptsWithin(data, cap) {
+  const extra = data.attempts.length - cap;
+  if (extra <= 0) return data.attempts;
+  const oldestFirst = [...data.attempts].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
+  const resets = {};
+  const seen = new Set(), proofs = new Set();
+  for (const a of oldestFirst) {
+    if (!a.passedTests?.length) continue;
+    resets[a.exerciseId] ??= (data.exercises[a.exerciseId]?.revisions ?? []).filter((r) => r.kind === "reset").map((r) => r.at);
+    const kind = [a.exerciseId, a.version, resets[a.exerciseId].filter((at) => at <= a.at).length, ...[...a.passedTests].sort()].join("|");
+    if (!seen.has(kind)) proofs.add(a);
+    seen.add(kind);
+  }
+  const drop = new Set([...oldestFirst.filter((a) => !proofs.has(a)), ...oldestFirst.filter((a) => proofs.has(a))].slice(0, extra));
+  return data.attempts.filter((a) => !drop.has(a));
+}
+
 // storage: a Web Storage-like object. writable: this tab may write (the
 // Academy tab lock). Returns an object; `problem` tells the interface what
 // went wrong, if anything.
@@ -213,7 +233,7 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       const at = data.help.reduce((last, h) => (h.exerciseId === exerciseId && h.at > last ? h.at : last), now());
       const a = { id: uuid(), exerciseId, version, at, seed, mode, passed: passedTests.length, total: list.length, ok: list.length > 0 && passedTests.length === list.length, passedTests, failed: list.filter((r) => !r.ok).map((r) => r.name), ...(context?.review ? { context: { review: String(context.review) } } : {}), ...(evaluationRef ? { evaluationRef } : {}) };
       data.attempts.push(a);
-      if (data.attempts.length > LIMITS.attempts) data.attempts.splice(0, data.attempts.length - LIMITS.attempts);
+      data.attempts = attemptsWithin(data, LIMITS.attempts);
       persist();
       return a;
     },
@@ -352,7 +372,8 @@ export function mergeBackup(store, text) {
     const cap = LIMITS[k];
     if (d[k].length > cap) {
       report.dropped += d[k].length - cap;
-      d[k].splice(0, d[k].length - cap); // the oldest records go first
+      if (k === "attempts") d.attempts = attemptsWithin(d, cap);
+      else d[k].splice(0, d[k].length - cap); // the oldest records go first
     }
   }
   for (const [pid, p] of Object.entries(incoming.projects ?? {})) {

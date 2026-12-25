@@ -394,8 +394,7 @@ export function thinAttempt(a) {
 }
 
 const kept = new WeakSet(); // attempts whose text cannot be reproduced
-export function thinHistory(s) {
-  let left = THIN_PER_SAVE;
+export function thinHistory(s, left = THIN_PER_SAVE) {
   for (let i = s.attempts.length - FULL_ATTEMPTS - 1; i >= 0 && left; i--) {
     const a = s.attempts[i];
     if (a.mode !== "exercise" || !a.snapshot || kept.has(a)) continue;
@@ -555,8 +554,16 @@ export function openStore(storage, writable, warn) {
           return false;
         }
         thinHistory(state);
-        const next = JSON.stringify(state);
-        storage.setItem(key, next);
+        let next = JSON.stringify(state);
+        try {
+          storage.setItem(key, next);
+        } catch {
+          // The browser is out of room, for example after putting two devices
+          // together: every old text goes at once, then one more try.
+          thinHistory(state, Infinity);
+          next = JSON.stringify(state);
+          storage.setItem(key, next);
+        }
         snapshot[key] = next;
         return true;
       } catch {

@@ -2209,6 +2209,12 @@ function journalConflictHtml() {
 // The short answer first; the exact counts stay below, in a scrolling box.
 const countText = (n, one) => `${n.toLocaleString("en-GB")} ${one}${n === 1 ? "" : "s"}`;
 const perLab = (counts) => Object.entries(counts).filter(([, n]) => n).map(([name, n]) => `${name} ${n.toLocaleString("en-GB")}`).join(", ");
+const keptText = (verb, dropped) => {
+  const now = verb === "have";
+  return dropped
+    ? `Nothing you ${verb} here ${now ? "is" : "was"} replaced. To make room, ${countText(dropped, "old record")} ${now ? "will not be" : dropped === 1 ? "was not" : "were not"} kept; the most recent work ${now ? "stays" : "stayed"}.`
+    : `Nothing you ${verb} here ${now ? "is" : "was"} erased or replaced.`;
+};
 function globalPreviewSummary(preview) {
   const { finance, python, atlas } = preview;
   const counts = { Finance: finance.added, Python: python.revisions + python.attempts + python.help, ATLAS: atlas?.added ?? 0 };
@@ -2216,7 +2222,7 @@ function globalPreviewSummary(preview) {
     ? `This file adds ${countText(preview.totals.added, "item")} to this device${perLab(counts) ? ` (${perLab(counts)})` : ""}.`
     : "Everything in this file is already on this device.";
   const different = preview.conflicts.length ? ` ${countText(preview.conflicts.length, "item")} differ${preview.conflicts.length === 1 ? "s" : ""} from yours: your current version stays.` : "";
-  return `<p id="globalPreviewSummary"><strong>${added}</strong> ${preview.totals.added ? "An item is a saved version, a result or a hint opened. " : ""}Nothing you have here is erased or replaced.${different}</p>`;
+  return `<p id="globalPreviewSummary"><strong>${added}</strong> ${preview.totals.added ? "An item is a saved version, a result or a hint opened. " : ""}${keptText("have", (atlas?.dropped ?? 0) + (python.dropped ?? 0))}${different}</p>`;
 }
 function globalPreviewHtml() {
   if (journalConflict) return journalConflictHtml();
@@ -2586,7 +2592,7 @@ async function confirmGlobalImport() {
   if (result.ok) {
     const counts = { Finance: r.finance?.added ?? 0, Python: (r.python?.revisions ?? 0) + (r.python?.attempts ?? 0) + (r.python?.help ?? 0), ATLAS: r.atlas?.added ?? 0 };
     const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
-    const lead = `${total ? `${countText(total, "item")} from the file ${total === 1 ? "is" : "are"} now on this device (${perLab(counts)}).` : "Your work was already on this device."} Nothing you had here was erased or replaced.`;
+    const lead = `${total ? `${countText(total, "item")} from the file ${total === 1 ? "is" : "are"} now on this device (${perLab(counts)}).` : "Your work was already on this device."} ${keptText("had", (r.atlas?.dropped ?? 0) + (r.python?.dropped ?? 0))}`;
     globalOutcome = { kind: "success", title: "Global import complete.", lead, lines };
   } else {
     globalOutcome = { kind: "error", title: result.partial ? "Global import incomplete — review the section results." : "Global import failed — no success was saved.", lines };

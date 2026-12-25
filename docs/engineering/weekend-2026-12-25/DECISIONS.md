@@ -499,7 +499,7 @@
 **Constat 2.** L'écran d'import n'affichait que des décomptes techniques (« JSDOM-PASS-001 eligibility »), au moment où l'on a le plus besoin d'être rassuré.
 **Décision.** Une phrase simple avant et après : ce que le fichier ajoute, par laboratoire, et que rien n'est effacé ni remplacé. Les décomptes exacts, exigés par des tests publiés, restent dessous dans un encadré.
 **Au passage.** « 00 duplicates » corrigé.
-**Limite.** Avant l'import, l'écran n'annonce pas encore combien d'anciens enregistrements seront écartés ; il le dit après.
+**Complété par D-077.** Le nombre d'anciens enregistrements écartés est maintenant annoncé avant l'import.
 
 ## D-076 — Des mois de travail : un Passeport qui reste lisible
 
@@ -507,3 +507,13 @@
 **Décision.** Les 20 derniers résultats restent visibles (10 pour les projets) ; les plus anciens sont repliés sous « N older results ». Rien n'est supprimé. La page fait maintenant environ 37 500 pixels, surtout le tableau des compétences.
 **Au passage.** Learn affichait « 77 lessons practised » sur 74 : quatre missions étaient comptées comme des leçons. Seules les leçons comptent désormais.
 **Outil.** Le parcours au hasard sait partir d'un travail existant (`--work`) et avancer l'horloge (`--days`) : 6 parcours, environ 4 000 actions, aucun défaut.
+
+## D-077 — Deux appareils bien remplis : Finance et Python
+
+**Constat 1 (Finance).** Réunir deux appareils de 2 000 exercices chacun échouait : le navigateur refusait la taille, alors que l'allègement des anciens textes (100 par enregistrement) aurait suffi. L'onglet cessait ensuite d'enregistrer jusqu'au rechargement.
+**Décision.** Si le navigateur refuse, tous les anciens textes reproductibles sont allégés d'un coup, puis un second essai a lieu. Si c'est encore trop gros, le refus reste net et le travail enregistré n'est pas touché.
+**Constat 2 (Python).** Au-delà de 5 000 essais, les plus anciens partaient sans distinction. Une compétence prouvée une seule fois, il y a longtemps, pouvait disparaître du Passeport ou passer à « avec aide ». Cela valait aussi sans import.
+**Décision.** Le premier succès de chaque sorte sur un exercice (depuis sa dernière remise à zéro) part en dernier.
+**Constat 3.** L'écran promettait « rien n'est effacé » même quand d'anciens enregistrements étaient écartés.
+**Décision.** Il annonce leur nombre avant et après. La fusion est faite sur une copie pour l'aperçu.
+**Vérifié.** Deux appareils pleins réunis dans Chromium (7 364 enregistrements, 1,8 s) ; tests Node avec un stockage limité.

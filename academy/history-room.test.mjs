@@ -36,6 +36,28 @@ test("an old attempt loses only a text its generator gives back exactly", () => 
   assert.ok(thinned > s.attempts.length * 0.95, `${thinned} of ${s.attempts.length}`);
 });
 
+test("when the browser is out of room, all old texts go before giving up", () => {
+  const full = answered(400);
+  const storage = memory();
+  const { setItem } = storage;
+  let room = JSON.stringify(full).length * 0.6;
+  storage.setItem = (k, v) => {
+    if (v.length > room) throw Error("QuotaExceededError");
+    setItem(k, v);
+  };
+  const warnings = [];
+  const store = P.openStore(storage, true, (m) => warnings.push(m));
+  Object.assign(store.state, full);
+  assert.ok(store.save(), "saved after making room");
+  assert.deepEqual([warnings, store.blocked()], [[], false]);
+  assert.equal(JSON.parse(storage.getItem(P.key)).attempts.length, 400);
+  room = 1000;
+  const before = storage.getItem(P.key);
+  assert.equal(store.save(), false, "still too big: refused");
+  assert.equal(storage.getItem(P.key), before, "and the saved work is untouched");
+  assert.equal(warnings.length, 1);
+});
+
 test("a text that differs, or a generator unknown here, is kept", () => {
   const [a] = answered(1).attempts;
   const edited = { ...a, snapshot: { ...a.snapshot, question: "Another wording" } };
