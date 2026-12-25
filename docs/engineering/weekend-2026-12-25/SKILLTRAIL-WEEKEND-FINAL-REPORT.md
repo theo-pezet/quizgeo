@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`b33173e`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`71386f4`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -34,6 +34,7 @@
 | 89 | `5212ac1` | Réponses négatives possibles sur téléphone (touche ±) |
 | 90 | `7965344` | Questions : ni la longueur ni la place ne donnent la réponse |
 | 91 | `b33173e` | Exercices de lecture Python réparés, choix Finance équilibrés |
+| 92 | `71386f4` | Après une erreur, un nouveau cas ; toutes les pages Python contrôlées |
 
 ## C. Développements
 
