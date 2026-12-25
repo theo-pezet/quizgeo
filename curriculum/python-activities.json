@@ -1065,6 +1065,169 @@
    ]
   },
   {
+   "id": "python:py8.select-where",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.write"
+   ]
+  },
+  {
+   "id": "python:py8.null",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py8.group",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.write"
+   ]
+  },
+  {
+   "id": "python:py8.predict",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.interpret"
+   ]
+  },
+  {
+   "id": "python:py8.join",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-joins.write"
+   ]
+  },
+  {
+   "id": "python:py8.left-join",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-joins.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py8.counted-twice",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "debug",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-joins.debug"
+   ]
+  },
+  {
+   "id": "python:py8.months",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write",
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py8.came-back",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write",
+    "python.sql-queries.write"
+   ]
+  },
+  {
+   "id": "python:py8.best-of-each",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py8.month-change",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py8.audit",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "debug",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-joins.debug",
+    "python.reviewing-generated-code.debug"
+   ]
+  },
+  {
+   "id": "python:py8.trust",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.interpret"
+   ]
+  },
+  {
+   "id": "python:py8.monday",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write",
+    "python.sql-joins.write",
+    "python.sql-queries.write"
+   ]
+  },
+  {
    "id": "python:py6.normalize-url",
    "version": 1,
    "module": "web-data",
@@ -2394,6 +2557,141 @@
    "from": "python:py5.review-dashboard",
    "type": "practises",
    "to": "concept:automation-and-scheduling"
+  },
+  {
+   "from": "python:py8.select-where",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.select-where",
+   "type": "practises",
+   "to": "concept:sql-from-python"
+  },
+  {
+   "from": "python:py8.null",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.null",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py8.group",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.predict",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.join",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.join",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.left-join",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.left-join",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py8.counted-twice",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.counted-twice",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py8.months",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.months",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py8.came-back",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.came-back",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.best-of-each",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.best-of-each",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.month-change",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.month-change",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py8.audit",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.audit",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py8.trust",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.trust",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.monday",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.monday",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.monday",
+   "type": "practises",
+   "to": "concept:sql-queries"
   },
   {
    "from": "python:py6.normalize-url",

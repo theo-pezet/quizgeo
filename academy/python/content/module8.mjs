@@ -1,0 +1,1003 @@
+// Module 8 — SQL: ask a database a question. Starts from the first SELECT and
+// ends with window functions, on one small shop (Harbor & Pine, fictional).
+// The learner writes SQL in a text; Python only opens the database and prints.
+// Tests compute the expected rows in Python, never with another query, and run
+// the learner's query on shops drawn at each test run. See ../../SQL-MODULE.md.
+
+const SHOP = `CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);
+CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, category TEXT, price INTEGER, stock INTEGER);
+CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, placed TEXT, status TEXT, delivery INTEGER);
+CREATE TABLE lines (order_id INTEGER, product_id INTEGER, quantity INTEGER, price INTEGER);
+
+INSERT INTO customers VALUES
+  (1, 'Ada Lund', 'Lyon'), (2, 'Noor Haddad', NULL), (3, 'Emil Berg', 'Porto'),
+  (4, 'Mina Sato', 'Lyon'), (5, 'Hugo Blanc', 'Ghent'), (6, 'Ada Lund', 'Porto'),
+  (7, 'Lena Roy', NULL);
+
+INSERT INTO products VALUES
+  (1, 'Oak lamp', 'Lamps', 24, 12), (2, 'Paper lantern', 'Lamps', 12, 0),
+  (3, 'Desk lamp', 'Lamps', 50, 6), (4, 'Pine shelf', 'Storage', 35, 3),
+  (5, 'Oak box', 'Storage', 12, 30), (6, 'Wine rack', 'Storage', 51, 4),
+  (7, 'Harbor table', 'Tables', 120, NULL), (8, 'Birch desk', 'Tables', 180, 2),
+  (9, 'Gift card', 'Gifts', 30, NULL);
+
+INSERT INTO orders VALUES
+  (1, 1, '2025-12-20 10:15', 'paid', 5), (2, 3, '2026-01-01 00:05', 'paid', 0),
+  (3, 1, '2026-01-14 09:30', 'paid', 5), (4, 4, '2026-02-03 17:45', 'cancelled', 5),
+  (5, 5, '2026-02-11 12:00', 'paid', 0), (6, 6, '2026-02-27 20:10', 'paid', 5),
+  (7, 1, '2026-03-09 08:20', 'paid', 0), (8, 3, '2026-03-31 18:40', 'paid', 5),
+  (9, 5, '2026-04-02 11:05', 'cancelled', 0), (10, 6, '2026-04-18 14:30', 'paid', 0),
+  (11, 1, '2026-05-06 16:00', 'paid', 5), (12, 3, '2026-06-12 10:10', 'paid', 0);
+
+INSERT INTO lines VALUES
+  (1, 1, 1, 22), (1, 5, 2, 12), (2, 4, 1, 35), (3, 1, 2, 24), (4, 7, 1, 120),
+  (5, 7, 1, 110), (5, 5, 1, 12), (6, 2, 3, 12), (7, 6, 1, 51), (7, 1, 1, 24),
+  (7, 5, 1, 12), (8, 4, 2, 35), (9, 8, 1, 180), (10, 3, 1, 50), (10, 2, 1, 12),
+  (11, 5, 4, 12), (11, 4, 1, 35), (12, 4, 4, 35), (12, 1, 1, 24);
+`;
+const FILES = { "shop.sql": SHOP };
+
+const TABLES = [
+  ["The tables", "customers (id, name, city) · products (id, name, category, price, stock) · orders (id, customer_id, placed, status, delivery) · lines (order_id, product_id, quantity, price). One order has one line per product."],
+  ["What the columns hold", "Prices are whole euros. lines.price is the price paid that day; products.price is today's price. placed is a text such as 2026-03-31 18:40. status is paid or cancelled. city and stock can be NULL: not known, or made to order."],
+];
+
+const START = `import sqlite3
+from pathlib import Path
+
+shop = sqlite3.connect(":memory:")
+shop.executescript(Path("/data/shop.sql").read_text())
+
+`;
+const SHOW = `
+result = shop.execute(QUERY)
+print([column[0] for column in result.description])
+for row in result:
+    print(row)
+`;
+const showAll = (names) => `
+for query in [${names.join(", ")}]:
+    result = shop.execute(query)
+    print([column[0] for column in result.description])
+    for row in result:
+        print(row)
+    print()
+`;
+const one = (sql) => `${START}QUERY = """\n${sql.trim()}\n"""\n${SHOW}`;
+const several = (queries) => `${START}${Object.entries(queries).map(([name, sql]) => `${name} = """\n${sql.trim()}\n"""\n`).join("\n")}${showAll(Object.keys(queries))}`;
+
+// ---------- What every test uses ----------
+const KIT = `import random as _random
+import sqlite3 as _sqlite3
+from pathlib import Path as _Path
+from types import SimpleNamespace as _Row
+
+_TABLES = {
+    "customers": ["id", "name", "city"],
+    "products": ["id", "name", "category", "price", "stock"],
+    "orders": ["id", "customer_id", "placed", "status", "delivery"],
+    "lines": ["order_id", "product_id", "quantity", "price"],
+}
+
+def _open(**tables):
+    """A shop in a new database, and its rows as Python objects."""
+    db = _sqlite3.connect(":memory:")
+    for name, columns in _TABLES.items():
+        db.execute(f"CREATE TABLE {name} ({', '.join(columns)})")
+        db.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in columns)})", tables[name])
+    return _Row(db=db, **{name: [_Row(**dict(zip(columns, row))) for row in tables[name]] for name, columns in _TABLES.items()})
+
+def _example():
+    db = _sqlite3.connect(":memory:")
+    db.executescript(_Path("/data/shop.sql").read_text())
+    return _open(**{name: db.execute(f"SELECT * FROM {name}").fetchall() for name in _TABLES})
+
+def _shop(seed):
+    """Another shop, different at every test run."""
+    r = _random.Random(seed)
+    people = ["Ada Lund", "Noor Haddad", "Emil Berg", "Mina Sato", "Hugo Blanc", "Lena Roy", "Omar Diallo", "Ida Holm"]
+    r.shuffle(people)
+    cities = ["Lyon", None, "Porto", "Lyon", None, "Ghent"] + [r.choice(["Lyon", "Porto", "Ghent", None]) for _ in range(3)]
+    r.shuffle(cities)
+    customers = [(i + 1, name, city) for i, (name, city) in enumerate(zip(people + [people[0]], cities))]
+    goods = ["Oak lamp", "Paper lantern", "Desk lamp", "Pine shelf", "Oak box", "Wine rack", "Harbor table", "Birch desk", "Cork board"]
+    r.shuffle(goods)
+    kinds = ["Lamps", "Lamps", "Lamps", "Storage", "Storage", "Storage", "Tables", "Tables", "Gifts"]
+    prices = [50, 51, 49, r.randint(5, 48), r.randint(5, 48), r.randint(60, 200), r.randint(60, 200), r.randint(60, 200), r.randint(5, 48)]
+    prices[4] = prices[3]
+    r.shuffle(prices)
+    products = [(i + 1, n, k, p, r.choice([0, 2, 5, 20, 20, None])) for i, (n, k, p) in enumerate(zip(goods, kinds, prices))]
+    products = [(i, n, k, p, 7 if p in (50, 49) or prices.count(p) > 1 else s) for i, n, k, p, s in products]
+    days = ["2026-01-01 00:00", "2026-03-31 18:20", "2026-04-01 00:00", "2025-12-31 23:50", "2026-06-01 00:00", "2026-05-31 21:00"]
+    days += [f"2026-{r.randint(1, 6):02d}-{r.randint(1, 28):02d} {r.randint(8, 21):02d}:{r.randint(0, 59):02d}" for _ in range(22)]
+    # Customer 7 only cancelled, customer 8 never ordered; 1 and 9 share a name.
+    orders = [(i + 1, r.choice([1, 2, 3, 4, 9]), day, "paid" if i < 6 or r.random() < 0.75 else "cancelled", r.choice([0, 5, 5])) for i, day in enumerate(days)]
+    orders += [(29, 7, "2026-02-10 10:00", "cancelled", 5), (30, 5, "2026-02-12 10:00", "paid", 5), (31, 6, "2026-01-20 10:00", "paid", 5), (32, 6, "2026-05-20 10:00", "cancelled", 0)]
+    unsold = r.randint(1, 8)
+    today = {p[0]: p[3] for p in products}
+    lines = [(o[0], p, r.randint(1, 3), max(1, today[p] - r.choice([0, 0, 2, 3]))) for o in orders for p in r.sample([p for p in today if p != unsold], r.randint(1, 3))]
+    return _open(customers=customers, products=products, orders=orders, lines=lines)
+
+def _round(value, digits):
+    """Like SQL: 12.25 becomes 12.3 (Python alone gives 12.2)."""
+    return round(value + 1e-9, digits)
+
+def _same(a, b):
+    if a is None or b is None or isinstance(a, str) or isinstance(b, str):
+        return a == b
+    return abs(a - b) < 0.011
+
+def _equal(row, other):
+    return len(row) == len(other) and all(_same(a, b) for a, b in zip(row, other))
+
+def _rows(n):
+    return f"{n} row{'' if n == 1 else 's'}"
+
+def _check(query, s, expected, *columns):
+    assert isinstance(query, str) and query.strip(), "Write your SQL between the triple quotes."
+    got = [tuple(row) for row in s.db.execute(query)]
+    if len(got) == len(expected) and all(_equal(a, b) for a, b in zip(got, expected)):
+        return
+    if got and len(got[0]) != len(columns):
+        raise AssertionError(f"Each row must have {len(columns)} values: {', '.join(columns)}. Yours have {len(got[0])}.")
+    left, extra = list(got), []
+    missing = []
+    for row in expected:
+        at = next((i for i, other in enumerate(left) if _equal(row, other)), None)
+        if at is None:
+            missing.append(row)
+        else:
+            left.pop(at)
+    if not missing and not left:
+        raise AssertionError(f"The rows are right, but not their order. First row expected: {expected[0]}. Yours: {got[0]}.")
+    if len(expected) == len(got) == 1:
+        raise AssertionError(f"Expected: {expected[0]}. Your query gives: {got[0]}.")
+    text = f"{_rows(len(expected))} expected, your query gives {_rows(len(got))}."
+    if missing:
+        text += f" Missing: {missing[0]}."
+    if left:
+        text += f" Not expected: {tuple(left[0])}."
+    raise AssertionError(text)
+
+def _paid(s):
+    return [o for o in s.orders if o.status == "paid"]
+
+def _lines_of(s, orders):
+    ids = {o.id for o in orders}
+    return [l for l in s.lines if l.order_id in ids]
+
+def _money(lines):
+    return sum(l.quantity * l.price for l in lines)
+
+`;
+// expected(s) is written once per exercise and used on the example and on new shops.
+const tests = (expected, body) => KIT + expected.trim() + "\n\n" + body.trim() + "\n";
+const NEW = (query, call = "_expected", columns) => `    for i in range(4):
+        s = _shop(SEED + i)
+        _check(${query}, s, ${call}(s), ${columns})`;
+const cols = (...names) => names.map((n) => JSON.stringify(n)).join(", ");
+
+const DEFAULTS = { version: 1, mobile: [], files: FILES };
+const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...TABLES] : undefined });
+
+const Q = {
+  where: `
+SELECT name, price
+FROM products
+WHERE price <= 50 AND stock > 0
+ORDER BY price, name`,
+  unknown: `
+SELECT id, name
+FROM customers
+WHERE city IS NULL
+ORDER BY id`,
+  elsewhere: `
+SELECT id, name, city
+FROM customers
+WHERE city <> 'Lyon' OR city IS NULL
+ORDER BY id`,
+  group: `
+SELECT category, COUNT(*) AS products, ROUND(AVG(price), 2) AS average
+FROM products
+GROUP BY category
+HAVING COUNT(*) >= 2
+ORDER BY average DESC, category`,
+  join: `
+SELECT products.name, SUM(lines.quantity) AS sold, SUM(lines.quantity * lines.price) AS revenue
+FROM lines
+JOIN products ON products.id = lines.product_id
+JOIN orders ON orders.id = lines.order_id
+WHERE orders.status = 'paid'
+GROUP BY products.id
+ORDER BY revenue DESC, products.name`,
+  left: `
+SELECT customers.id, customers.name, COUNT(orders.id) AS orders
+FROM customers
+LEFT JOIN orders ON orders.customer_id = customers.id AND orders.status = 'paid'
+GROUP BY customers.id
+ORDER BY orders DESC, customers.id`,
+  twiceBad: `
+SELECT COUNT(*) AS orders, SUM(lines.quantity * lines.price) AS products, SUM(orders.delivery) AS delivery
+FROM orders
+JOIN lines ON lines.order_id = orders.id
+WHERE orders.status = 'paid'`,
+  twice: `
+WITH amounts AS (
+  SELECT order_id, SUM(quantity * price) AS amount
+  FROM lines
+  GROUP BY order_id
+)
+SELECT COUNT(*) AS orders, SUM(amounts.amount) AS products, SUM(orders.delivery) AS delivery
+FROM orders
+JOIN amounts ON amounts.order_id = orders.id
+WHERE orders.status = 'paid'`,
+  months: `
+SELECT strftime('%Y-%m', orders.placed) AS month,
+       COUNT(DISTINCT orders.id) AS orders,
+       SUM(lines.quantity * lines.price) AS revenue
+FROM orders
+JOIN lines ON lines.order_id = orders.id
+WHERE orders.status = 'paid'
+  AND orders.placed >= '2026-01-01'
+  AND orders.placed < '2026-04-01'
+GROUP BY month
+ORDER BY month`,
+  back: `
+WITH buyers AS (
+  SELECT customer_id, COUNT(*) AS orders
+  FROM orders
+  WHERE status = 'paid'
+  GROUP BY customer_id
+)
+SELECT COUNT(*) AS customers,
+       SUM(orders >= 2) AS came_back,
+       ROUND(100.0 * SUM(orders >= 2) / COUNT(*), 1) AS share
+FROM buyers`,
+  best: `
+WITH sales AS (
+  SELECT products.category, products.name, SUM(lines.quantity) AS sold
+  FROM lines
+  JOIN products ON products.id = lines.product_id
+  JOIN orders ON orders.id = lines.order_id
+  WHERE orders.status = 'paid'
+  GROUP BY products.id
+), ranked AS (
+  SELECT *, RANK() OVER (PARTITION BY category ORDER BY sold DESC) AS place
+  FROM sales
+)
+SELECT category, name, sold
+FROM ranked
+WHERE place = 1
+ORDER BY category, name`,
+  change: `
+WITH months AS (
+  SELECT strftime('%Y-%m', orders.placed) AS month, SUM(lines.quantity * lines.price) AS revenue
+  FROM orders
+  JOIN lines ON lines.order_id = orders.id
+  WHERE orders.status = 'paid'
+  GROUP BY month
+)
+SELECT month, revenue,
+       revenue - LAG(revenue) OVER (ORDER BY month) AS change,
+       SUM(revenue) OVER (ORDER BY month) AS so_far
+FROM months
+ORDER BY month`,
+  auditBad: `
+SELECT customers.id, customers.name, SUM(lines.quantity * products.price) AS spent
+FROM customers
+JOIN orders ON orders.customer_id = customers.id
+JOIN lines ON lines.order_id = orders.id
+JOIN products ON products.id = lines.product_id
+GROUP BY customers.name
+ORDER BY spent DESC, customers.id
+LIMIT 3`,
+  audit: `
+SELECT customers.id, customers.name, SUM(lines.quantity * lines.price) AS spent
+FROM customers
+JOIN orders ON orders.customer_id = customers.id
+JOIN lines ON lines.order_id = orders.id
+WHERE orders.status = 'paid'
+GROUP BY customers.id
+ORDER BY spent DESC, customers.id
+LIMIT 3`,
+  asleep: `
+SELECT customers.id, customers.name, strftime('%Y-%m-%d', MAX(orders.placed)) AS last_day
+FROM customers
+JOIN orders ON orders.customer_id = customers.id
+WHERE orders.status = 'paid'
+GROUP BY customers.id
+HAVING MAX(orders.placed) < '2026-04-01'
+ORDER BY last_day, customers.id`,
+  short: `
+SELECT products.name, SUM(lines.quantity) AS sold, products.stock
+FROM products
+JOIN lines ON lines.product_id = products.id
+JOIN orders ON orders.id = lines.order_id
+WHERE orders.status = 'paid' AND orders.placed >= '2026-06-01'
+GROUP BY products.id
+HAVING sold > products.stock
+ORDER BY products.name`,
+  shares: `
+WITH sales AS (
+  SELECT products.category, SUM(lines.quantity * lines.price) AS revenue
+  FROM lines
+  JOIN products ON products.id = lines.product_id
+  JOIN orders ON orders.id = lines.order_id
+  WHERE orders.status = 'paid'
+  GROUP BY products.category
+)
+SELECT category, revenue, ROUND(100.0 * revenue / (SELECT SUM(revenue) FROM sales), 1) AS share
+FROM sales
+ORDER BY revenue DESC, category`,
+};
+const but = (sql, ...pairs) => {
+  let out = sql;
+  for (const [from, to] of pairs) {
+    if (!out.includes(from)) throw new Error("wrong answer not built: " + from);
+    out = out.replace(from, to);
+  }
+  return out;
+};
+
+export const MODULE8 = {
+  id: "sql-questions",
+  title: "SQL: ask a database a question",
+  summary: "From the first SELECT to window functions: choose, group, join, compare months — and see when a number that looks right is wrong.",
+  recap: "On mobile: SQL from Python. Here: you write the queries yourself, on the database of a small shop. You only need Module 0 to start.",
+  exercises: [
+    ex({
+      id: "py8.select-where",
+      kind: "program",
+      title: "Your first query: what can we sell today?",
+      mobile: ["py-sql-1"],
+      concepts: ["sql-queries", "sql-from-python"],
+      goal: "Choose columns, keep some rows, and put them in order.",
+      instructions: [
+        "The shop keeps its data in a small database. shop.sql fills it, and the start code already opens it. You write the SQL, between the triple quotes.",
+        "A customer wants a present for at most €50. Give the name and the price of each product that costs €50 or less and is in stock (stock is more than 0).",
+        "Cheapest first. For the same price, in the alphabetical order of the names.",
+      ],
+      starter: one("SELECT name, price, stock\nFROM products"),
+      solution: one(Q.where),
+      tests: tests(`
+def _expected(s):
+    rows = [(p.name, p.price) for p in s.products if p.price <= 50 and p.stock is not None and p.stock > 0]
+    return sorted(rows, key=lambda row: (row[1], row[0]))`, `
+def test_example():
+    """In the shop of the exercise, the right products come in the right order."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("name", "price")})
+
+def test_limits():
+    """A product at exactly 50 is kept; one at 51, or with a stock of 0, is not."""
+    s = _open(customers=[], orders=[], lines=[], products=[(1, "Fifty", "Lamps", 50, 1), (2, "Fifty-one", "Lamps", 51, 9), (3, "Sold out", "Lamps", 10, 0), (4, "Made to order", "Lamps", 20, None)])
+    _check(QUERY, s, [("Fifty", 50)], ${cols("name", "price")})
+
+def test_new_data():
+    """Other shops, different at every test run, with products at the same price."""
+${NEW("QUERY", "_expected", cols("name", "price"))}`),
+      wrong: [but(Q.where, ["<= 50", "< 50"]), but(Q.where, [" AND stock > 0", ""]), but(Q.where, ["ORDER BY price, name", "ORDER BY price DESC, name"]), but(Q.where, ["ORDER BY price, name", "ORDER BY name"]), but(Q.where, ["name, price\n", "name, price, stock\n"]), but(Q.where, ["AND", "OR"])].map(one),
+      hints: [
+        "A query says three things in this order: SELECT the columns, FROM the table, WHERE the rows to keep.",
+        "Two conditions together: WHERE price <= 50 AND stock > 0.",
+        "ORDER BY goes last. Two columns give the second one the ties: ORDER BY price, name.",
+      ],
+      docs: [["SELECT … FROM … WHERE … ORDER BY …", "Always in this order. SELECT chooses columns, WHERE keeps rows, ORDER BY sorts. Without ORDER BY, the database may give the rows in any order."], ["Comparing", "= equal, <> different, <, <=, >, >=. A text goes between single quotes: 'Lamps'."]],
+      takeaway: "Columns after SELECT, rows after WHERE, order after ORDER BY.",
+      skill: "python.sql-queries.write",
+    }),
+    ex({
+      id: "py8.null",
+      kind: "program",
+      title: "Not known is not a value",
+      concepts: ["sql-queries", "data-validation"],
+      goal: "Find rows where a value is missing — and stop losing them without noticing.",
+      instructions: [
+        "Some customers never told us their city. The database then holds NULL, which means “not known”.",
+        "UNKNOWN: the id and name of the customers whose city is not known, by id.",
+        "ELSEWHERE: the team in Lyon meets its customers in person, and everybody else gets a letter. Give the id, name and city of every customer who is not known to be in Lyon — those without a city too — by id.",
+      ],
+      starter: several({ UNKNOWN: "SELECT id, name\nFROM customers\nWHERE city = NULL\nORDER BY id", ELSEWHERE: "SELECT id, name, city\nFROM customers\nWHERE city <> 'Lyon'\nORDER BY id" }),
+      solution: several({ UNKNOWN: Q.unknown, ELSEWHERE: Q.elsewhere }),
+      tests: tests(`
+def _unknown(s):
+    return sorted((c.id, c.name) for c in s.customers if c.city is None)
+
+def _elsewhere(s):
+    return [(c.id, c.name, c.city) for c in sorted(s.customers, key=lambda c: c.id) if c.city != "Lyon"]`, `
+def test_unknown():
+    """UNKNOWN gives the customers without a city."""
+    s = _example()
+    _check(UNKNOWN, s, _unknown(s), ${cols("id", "name")})
+
+def test_elsewhere():
+    """ELSEWHERE gives the customers of other cities and those without a city."""
+    s = _example()
+    _check(ELSEWHERE, s, _elsewhere(s), ${cols("id", "name", "city")})
+
+def test_new_data():
+    """Both queries, on other customers (different at every test run)."""
+    for i in range(4):
+        s = _shop(SEED + i)
+        _check(UNKNOWN, s, _unknown(s), ${cols("id", "name")})
+        _check(ELSEWHERE, s, _elsewhere(s), ${cols("id", "name", "city")})`),
+      wrong: [
+        { UNKNOWN: but(Q.unknown, ["IS NULL", "= ''"]), ELSEWHERE: Q.elsewhere },
+        { UNKNOWN: Q.unknown, ELSEWHERE: but(Q.elsewhere, [" OR city IS NULL", ""]) },
+        { UNKNOWN: Q.unknown, ELSEWHERE: but(Q.elsewhere, ["city <> 'Lyon' OR ", ""]) },
+        { UNKNOWN: Q.unknown, ELSEWHERE: but(Q.elsewhere, ["IS NULL", "= NULL"]) },
+        { UNKNOWN: but(Q.unknown, ["IS NULL", "IS NOT NULL"]), ELSEWHERE: Q.elsewhere },
+      ].map(several),
+      hints: [
+        "Run the start code: no error, and no unknown city. Is NULL equal to NULL? SQL answers: not known.",
+        "To ask if a value is missing, write city IS NULL (or IS NOT NULL).",
+        "city <> 'Lyon' is not true when city is NULL, so the row is lost. Add those rows: … OR city IS NULL.",
+      ],
+      docs: [["NULL", "A value that is not known. Every comparison with it (=, <>, <) gives “not known”, and WHERE keeps a row only when the answer is yes."], ["IS NULL, IS NOT NULL", "The two questions that work on a missing value."]],
+      takeaway: "WHERE with <> silently drops the rows where the value is missing.",
+      skill: "python.sql-queries.write",
+      objectives: { test_elsewhere: "python.data-validation.write" },
+    }),
+    ex({
+      id: "py8.group",
+      kind: "program",
+      title: "One row per category",
+      concepts: ["sql-queries"],
+      goal: "Turn many rows into a few: count, average, and keep only the groups that matter.",
+      instructions: [
+        "For each category of products, give its name, its number of products and the average price, rounded to 2 decimals.",
+        "An average over one product says little: keep only the categories with at least 2 products.",
+        "Highest average first. For the same average, in the alphabetical order of the categories.",
+      ],
+      starter: one("SELECT category, COUNT(*) AS products\nFROM products"),
+      solution: one(Q.group),
+      tests: tests(`
+def _expected(s):
+    prices = {}
+    for p in s.products:
+        prices.setdefault(p.category, []).append(p.price)
+    rows = [(c, len(ps), _round(sum(ps) / len(ps), 2)) for c, ps in prices.items() if len(ps) >= 2]
+    return sorted(rows, key=lambda row: (-row[2], row[0]))`, `
+def test_example():
+    """In the shop of the exercise: each category once, with its count and its average price."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("category", "number of products", "average price")})
+
+def test_small_groups():
+    """A category with one product is left out; one with exactly two is kept; two products at the same price both count."""
+    s = _open(customers=[], orders=[], lines=[], products=[(1, "A", "One", 90, 1), (2, "B", "Two", 10, None), (3, "C", "Two", 15, 0), (4, "D", "Three", 10, 1), (5, "E", "Three", 10, 1), (6, "F", "Three", 40, 1)])
+    _check(QUERY, s, [("Three", 3, 20), ("Two", 2, 12.5)], ${cols("category", "number of products", "average price")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("category", "number of products", "average price"))}`),
+      wrong: [but(Q.group, ["HAVING COUNT(*) >= 2\n", ""]), but(Q.group, [">= 2", "> 2"]), but(Q.group, ["COUNT(*) AS", "COUNT(stock) AS"]), but(Q.group, ["average DESC", "average"]), but(Q.group, ["AVG(price)", "AVG(DISTINCT price)"]), but(Q.group, ["ROUND(AVG(price), 2)", "SUM(price) / COUNT(*)"])].map(one),
+      hints: [
+        "The start code gives one row for the whole table. GROUP BY category gives one row per category.",
+        "The average is AVG(price), and ROUND(AVG(price), 2) keeps two decimals.",
+        "WHERE looks at products, before the groups exist. To keep groups, use HAVING COUNT(*) >= 2, after GROUP BY.",
+      ],
+      docs: [["GROUP BY", "Puts the rows with the same value together. The result has one row per group; COUNT, SUM, AVG, MIN and MAX work inside each group."], ["WHERE or HAVING?", "WHERE keeps rows before grouping. HAVING keeps groups after it."], ["AS", "Gives a name to a column, which ORDER BY can use."]],
+      takeaway: "WHERE chooses rows, GROUP BY makes groups, HAVING chooses groups.",
+      skill: "python.sql-queries.write",
+    }),
+    ex({
+      id: "py8.predict",
+      kind: "questions",
+      files: undefined,
+      title: "Say the result before you run it",
+      concepts: ["sql-queries"],
+      goal: "Read a query like the database does: rows first, then groups, then columns.",
+      instructions: ["Read the table and answer. Nothing runs here: work it out."],
+      code: `products
+id | name          | category | price | stock
+ 1 | Oak lamp      | Lamps    |    24 |    12
+ 2 | Paper lantern | Lamps    |    12 |     0
+ 3 | Pine shelf    | Storage  |    35 |  NULL
+ 4 | Oak box       | Storage  |    12 |    30`,
+      questions: [
+        { id: "q_count", prompt: "SELECT COUNT(*), COUNT(stock) FROM products", options: ["4 and 2", "4 and 4", "3 and 3", "4 and 3"], answer: 3, explain: "COUNT(*) counts rows. COUNT(stock) counts the rows where stock is known: 0 is known, NULL is not.", skill: "python.sql-queries.interpret" },
+        { id: "q_not", prompt: "SELECT name FROM products WHERE stock <> 0", options: ["Oak lamp and Oak box", "Oak lamp, Pine shelf and Oak box", "Pine shelf only", "All four products"], answer: 0, explain: "For Pine shelf, NULL <> 0 is “not known”, so WHERE does not keep it.", skill: "python.sql-queries.interpret" },
+        { id: "q_rows", prompt: "SELECT category, SUM(price) FROM products WHERE price < 30 GROUP BY category. How many rows, and what is the sum for Storage?", options: ["Two rows, and 47 for Storage", "One row: Storage has a product that costs more than 30", "Two rows, and 12 for Storage", "Three rows, one per product"], answer: 2, explain: "WHERE runs first and drops Pine shelf (35). Two categories are left, and Storage only holds Oak box.", skill: "python.sql-queries.interpret" },
+        { id: "q_having", prompt: "SELECT category FROM products GROUP BY category HAVING MAX(price) < 30", options: ["Lamps and Storage", "Lamps", "Storage", "An error: HAVING needs COUNT"], answer: 1, explain: "HAVING looks at each whole group. The highest price is 24 for Lamps and 35 for Storage.", skill: "python.sql-queries.interpret" },
+        { id: "q_avg", prompt: "SELECT AVG(stock) FROM products", options: ["10.5, the total of 42 shared by 4 products", "An error, because one stock is missing", "NULL, because one stock is missing", "14, the total of 42 shared by 3 products"], answer: 3, explain: "AVG leaves NULL out of the total and out of the count. If a missing stock means 0 for you, say it: AVG(COALESCE(stock, 0)) gives 10.5.", skill: "python.sql-queries.interpret" },
+        { id: "q_limit", prompt: "SELECT name FROM products ORDER BY price LIMIT 1. Two products cost €12. What do you get?", options: ["Both products at €12", "One of the two, and nothing says which one", "Always Paper lantern, since it was added first", "An error: the first place is shared"], answer: 1, explain: "LIMIT 1 gives one row. When the order leaves a tie, the choice is up to the database. Add a second column to ORDER BY.", skill: "python.sql-queries.interpret" },
+      ],
+      hints: ["The database works in this order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.", "A comparison with NULL never says yes.", "COUNT(column), SUM and AVG leave NULL out."],
+      docs: [["Order of work", "FROM finds the rows, WHERE keeps some, GROUP BY makes groups, HAVING keeps some groups, SELECT computes the columns, ORDER BY sorts, LIMIT cuts."]],
+      takeaway: "Read a query in the order the database works, not from top to bottom.",
+    }),
+    ex({
+      id: "py8.join",
+      kind: "program",
+      title: "What did each product bring in?",
+      concepts: ["sql-joins", "sql-queries"],
+      goal: "Bring together facts that live in three tables.",
+      instructions: [
+        "The name of a product is in products. The quantity and the price paid are in lines. Whether the order was paid is in orders.",
+        "For each product sold in paid orders, give its name, the quantity sold and the revenue: quantity × the price paid that day.",
+        "Highest revenue first. For the same revenue, in the alphabetical order of the names.",
+      ],
+      starter: one("SELECT products.name, lines.quantity, lines.price\nFROM lines\nJOIN products ON products.id = lines.product_id"),
+      solution: one(Q.join),
+      tests: tests(`
+def _expected(s):
+    paid = _lines_of(s, _paid(s))
+    rows = []
+    for p in s.products:
+        mine = [l for l in paid if l.product_id == p.id]
+        if mine:
+            rows.append((p.name, sum(l.quantity for l in mine), _money(mine)))
+    return sorted(rows, key=lambda row: (-row[2], row[0]))`, `
+def test_example():
+    """In the shop of the exercise: quantity and revenue of each product sold."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("name", "quantity", "revenue")})
+
+def test_cancelled():
+    """A cancelled order brings in nothing."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon")], products=[(1, "Oak lamp", "Lamps", 24, 5), (2, "Oak box", "Storage", 12, 5)],
+              orders=[(1, 1, "2026-01-05 10:00", "paid", 5), (2, 1, "2026-01-06 10:00", "cancelled", 5)], lines=[(1, 1, 2, 24), (2, 1, 1, 24), (2, 2, 3, 12)])
+    _check(QUERY, s, [("Oak lamp", 2, 48)], ${cols("name", "quantity", "revenue")})
+
+def test_price_of_the_day():
+    """Revenue uses the price paid, even when today's price is another one."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon")], products=[(1, "Oak lamp", "Lamps", 30, 5)],
+              orders=[(1, 1, "2026-01-05 10:00", "paid", 0), (2, 1, "2026-02-05 10:00", "paid", 0)], lines=[(1, 1, 1, 20), (2, 1, 2, 24)])
+    _check(QUERY, s, [("Oak lamp", 3, 68)], ${cols("name", "quantity", "revenue")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("name", "quantity", "revenue"))}`),
+      wrong: [but(Q.join, ["WHERE orders.status = 'paid'\n", ""]), but(Q.join, ["quantity * lines.price", "quantity * products.price"]), but(Q.join, ["SUM(lines.quantity) AS", "COUNT(*) AS"]), but(Q.join, ["SUM(lines.quantity * lines.price)", "SUM(lines.quantity) * lines.price"]), but(Q.join, ["products.id = lines.product_id", "products.id = lines.order_id"]), but(Q.join, ["revenue DESC", "sold DESC"])].map(one),
+      hints: [
+        "JOIN … ON says which rows go together. Add a second one: JOIN orders ON orders.id = lines.order_id.",
+        "Keep paid orders with WHERE orders.status = 'paid', then make one group per product: GROUP BY products.id.",
+        "In each group: SUM(lines.quantity), and SUM(lines.quantity * lines.price) for the revenue. Multiply inside the SUM.",
+      ],
+      docs: [["JOIN … ON", "Puts next to each row of one table the rows of another one that match the condition. A row without a match disappears."], ["table.column", "Says which table a column comes from. Two tables here have a column price, and three have an id."], ["GROUP BY the id", "Two products could have the same name. Their ids are always different."]],
+      takeaway: "Join on the ids, multiply before you add, and choose the price that was paid.",
+      skill: "python.sql-joins.write",
+    }),
+    ex({
+      id: "py8.left-join",
+      kind: "program",
+      title: "Those who never ordered",
+      concepts: ["sql-joins", "data-validation"],
+      goal: "Keep the rows without a match: a zero is an answer too.",
+      instructions: [
+        "Give the id and name of every customer, with their number of paid orders. A customer without a paid order must appear, with 0.",
+        "Two customers can have the same name: they are two rows.",
+        "Most orders first. For the same number, by customer id.",
+      ],
+      starter: one("SELECT customers.id, customers.name, COUNT(*) AS orders\nFROM customers\nJOIN orders ON orders.customer_id = customers.id\nWHERE orders.status = 'paid'\nGROUP BY customers.id"),
+      solution: one(Q.left),
+      tests: tests(`
+def _expected(s):
+    rows = [(c.id, c.name, sum(o.customer_id == c.id for o in _paid(s))) for c in s.customers]
+    return sorted(rows, key=lambda row: (-row[2], row[0]))`, `
+def test_example():
+    """In the shop of the exercise: every customer, with the number of paid orders."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("id", "name", "number of orders")})
+
+def test_never_ordered():
+    """A customer who never ordered is in the list, with 0 and not 1."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon"), (2, "Emil Berg", None)], products=[], lines=[], orders=[(1, 1, "2026-01-05 10:00", "paid", 0)])
+    _check(QUERY, s, [(1, "Ada Lund", 1), (2, "Emil Berg", 0)], ${cols("id", "name", "number of orders")})
+
+def test_only_cancelled():
+    """A customer who cancelled the only order is in the list, with 0."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon"), (2, "Emil Berg", None)], products=[], lines=[], orders=[(1, 1, "2026-01-05 10:00", "cancelled", 0), (2, 2, "2026-01-05 10:00", "paid", 0)])
+    _check(QUERY, s, [(2, "Emil Berg", 1), (1, "Ada Lund", 0)], ${cols("id", "name", "number of orders")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("id", "name", "number of orders"))}`),
+      wrong: [but(Q.left, ["LEFT JOIN", "JOIN"]), but(Q.left, ["COUNT(orders.id)", "COUNT(*)"]), but(Q.left, [" AND orders.status = 'paid'", "\nWHERE orders.status = 'paid'"]), but(Q.left, [" AND orders.status = 'paid'", "\nWHERE orders.status = 'paid' OR orders.id IS NULL"]), but(Q.left, [" AND orders.status = 'paid'", ""]), but(Q.left, ["GROUP BY customers.id", "GROUP BY customers.name"])].map(one),
+      hints: [
+        "JOIN drops the customers without an order. LEFT JOIN keeps every row of the first table, with NULL when nothing matches.",
+        "Now COUNT(*) says 1 for them: it counts the row. COUNT(orders.id) counts the orders that exist.",
+        "WHERE orders.status = 'paid' runs after the join and drops the NULL rows again. Put this condition in the ON: … AND orders.status = 'paid'.",
+      ],
+      docs: [["LEFT JOIN", "Keeps every row of the left table. When nothing matches, the columns of the right table are NULL."], ["ON or WHERE?", "A condition in ON says what counts as a match. A condition in WHERE runs afterwards and removes rows, also the ones LEFT JOIN had kept."]],
+      takeaway: "After a LEFT JOIN, a condition on the right table belongs in ON.",
+      skill: "python.sql-joins.write",
+      objectives: { test_only_cancelled: "python.data-validation.write" },
+    }),
+    ex({
+      id: "py8.counted-twice",
+      kind: "debug",
+      title: "Repair: the delivery that was counted twice",
+      concepts: ["sql-joins", "reviewing-generated-code"],
+      goal: "A join can repeat rows. Find which total it makes too high, and repair it.",
+      instructions: [
+        "The report must have one row for all paid orders: the number of orders, the revenue of the products, and the delivery that customers paid.",
+        "It runs without an error and has been sent every month. The accountant finds a much smaller amount for delivery.",
+        "Find why, and repair the query. The three numbers must be right.",
+      ],
+      starter: one(Q.twiceBad),
+      solution: one(Q.twice),
+      tests: tests(`
+def _expected(s):
+    paid = _paid(s)
+    return [(len(paid), _money(_lines_of(s, paid)), sum(o.delivery for o in paid))]`, `
+def test_one_order():
+    """One order of three products, with a delivery of 5: one order, and 5 for delivery."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon")], products=[(i, f"Product {i}", "Lamps", 10, 5) for i in (1, 2, 3)],
+              orders=[(1, 1, "2026-01-05 10:00", "paid", 5)], lines=[(1, 1, 1, 10), (1, 2, 1, 10), (1, 3, 2, 10)])
+    _check(QUERY, s, [(1, 40, 5)], ${cols("orders", "products", "delivery")})
+
+def test_same_delivery():
+    """Two orders that each paid 5 for delivery make 10."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon")], products=[(1, "Oak lamp", "Lamps", 10, 5), (2, "Oak box", "Storage", 12, 5)],
+              orders=[(1, 1, "2026-01-05 10:00", "paid", 5), (2, 1, "2026-01-06 10:00", "paid", 5), (3, 1, "2026-01-07 10:00", "cancelled", 5)], lines=[(1, 1, 1, 10), (2, 1, 1, 10), (2, 2, 1, 12), (3, 1, 1, 10)])
+    _check(QUERY, s, [(2, 32, 10)], ${cols("orders", "products", "delivery")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("orders", "products", "delivery"))}`),
+      wrong: [but(Q.twiceBad, ["COUNT(*)", "COUNT(DISTINCT orders.id)"], ["SUM(orders.delivery)", "SUM(DISTINCT orders.delivery)"]), but(Q.twiceBad, ["COUNT(*)", "COUNT(DISTINCT orders.id)"]), but(Q.twice, ["\nWHERE orders.status = 'paid'", ""]), but(Q.twiceBad, ["COUNT(*)", "COUNT(DISTINCT orders.id)"], ["SUM(orders.delivery)", "5 * COUNT(DISTINCT orders.id)"])].map(one),
+      hints: [
+        "Remove the SUM and COUNT, and look at the joined rows of order 1: how many times is its delivery there?",
+        "An order with three lines gives three rows, so its delivery is added three times. SUM(DISTINCT …) is no repair: two orders can both pay 5.",
+        "First make one row per order: WITH amounts AS (SELECT order_id, SUM(quantity * price) AS amount FROM lines GROUP BY order_id). Then join orders to amounts.",
+      ],
+      docs: [["A join repeats rows", "One order and its three lines make three rows, and everything from the order is there three times. Adding up a column of the order then counts it three times."], ["WITH name AS ( … )", "Gives a name to a first query, which the next one uses like a table."]],
+      takeaway: "Before you add up after a join, ask: how many rows does one order have now?",
+      skill: "python.sql-joins.debug",
+    }),
+    ex({
+      id: "py8.months",
+      kind: "program",
+      title: "The first quarter, up to the last evening",
+      concepts: ["sql-analysis", "dates-and-times"],
+      goal: "Group by month, and choose a period without losing its last day.",
+      instructions: [
+        "For January, February and March 2026, give the month (like 2026-01), the number of paid orders and the revenue of their products.",
+        "One row per month, in the order of time. The column placed holds a day and a time, such as 2026-03-31 18:40.",
+        "The whole of 31 March belongs to the quarter. 1 April does not, even at 00:00.",
+      ],
+      starter: one("SELECT orders.placed, orders.id, lines.quantity * lines.price\nFROM orders\nJOIN lines ON lines.order_id = orders.id\nWHERE orders.status = 'paid'\n  AND orders.placed BETWEEN '2026-01-01' AND '2026-03-31'"),
+      solution: one(Q.months),
+      tests: tests(`
+def _expected(s):
+    months = {}
+    for o in _paid(s):
+        if o.placed[:7] in ("2026-01", "2026-02", "2026-03"):
+            months.setdefault(o.placed[:7], []).append(o)
+    return [(m, len(orders), _money(_lines_of(s, orders))) for m, orders in sorted(months.items())]`, `
+def test_example():
+    """In the shop of the exercise: one row per month of the quarter."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("month", "number of orders", "revenue")})
+
+def test_edges():
+    """1 January at 00:00 and 31 March at 23:59 are in; 31 December and 1 April at 00:00 are out."""
+    days = ["2025-12-31 23:59", "2026-01-01 00:00", "2026-03-31 23:59", "2026-04-01 00:00"]
+    s = _open(customers=[(1, "Ada Lund", "Lyon")], products=[(1, "Oak lamp", "Lamps", 24, 5), (2, "Oak box", "Storage", 12, 5)],
+              orders=[(i, 1, day, "paid", 0) for i, day in enumerate(days, 1)], lines=[(i, 1, 1, 24) for i in (1, 2, 3, 4)] + [(3, 2, 1, 12)])
+    _check(QUERY, s, [("2026-01", 1, 24), ("2026-03", 1, 36)], ${cols("month", "number of orders", "revenue")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("month", "number of orders", "revenue"))}`),
+      wrong: [but(Q.months, ["< '2026-04-01'", "<= '2026-03-31'"]), but(Q.months, ["< '2026-04-01'", "<= '2026-04-01 00:00'"]), but(Q.months, ["COUNT(DISTINCT orders.id)", "COUNT(*)"]), but(Q.months, ["%Y-%m", "%m"]), but(Q.months, [">= '2026-01-01'", "> '2026-01-01 00:00'"]), but(Q.months, ["orders.status = 'paid'\n  AND ", ""])].map(one),
+      hints: [
+        "The text 2026-03-31 18:40 comes after 2026-03-31, so BETWEEN … AND '2026-03-31' loses that evening.",
+        "Say it with the first moment that is out: placed >= '2026-01-01' AND placed < '2026-04-01'.",
+        "strftime('%Y-%m', orders.placed) gives the month: group by it. An order has several lines, so count COUNT(DISTINCT orders.id).",
+      ],
+      docs: [["Dates in SQLite", "Dates are texts, year first, so they sort in the order of time. strftime('%Y-%m', placed) gives the month."], ["A period", "Start included, end excluded: placed >= first day AND placed < day after the last one. It works for days, hours, and every length of month."], ["Other databases", "The idea is the same, the function is not: date_trunc('month', placed) in PostgreSQL, for example."]],
+      takeaway: "From the first day included to the next one excluded: no evening is lost.",
+      skill: "python.sql-analysis.write",
+      objectives: { test_edges: "python.dates-and-times.write" },
+    }),
+    ex({
+      id: "py8.came-back",
+      kind: "program",
+      title: "How many customers came back?",
+      concepts: ["sql-analysis", "sql-queries"],
+      goal: "Answer in two steps: first one row per customer, then one row for the shop.",
+      instructions: [
+        "Give one row with three values: the number of customers with at least one paid order, the number of those with at least two, and the share of the second in the first.",
+        "The share is a percentage with 1 decimal, for example 66.7.",
+      ],
+      starter: one("SELECT customer_id, COUNT(*) AS orders\nFROM orders\nWHERE status = 'paid'\nGROUP BY customer_id"),
+      solution: one(Q.back),
+      tests: tests(`
+def _expected(s):
+    counts = {}
+    for o in _paid(s):
+        counts[o.customer_id] = counts.get(o.customer_id, 0) + 1
+    back = sum(n >= 2 for n in counts.values())
+    return [(len(counts), back, _round(100 * back / len(counts), 1))]`, `
+def test_example():
+    """In the shop of the exercise: customers, those who came back, and the share."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("customers", "came back", "share in %")})
+
+def test_share_has_decimals():
+    """Two customers out of three make 66.7, and not 66 or 0."""
+    s = _open(customers=[(1, "Ada", None), (2, "Emil", None), (3, "Mina", None), (4, "Noor", None)], products=[], lines=[],
+              orders=[(i, c, "2026-01-05 10:00", "paid", 0) for i, c in enumerate([1, 1, 2, 2, 2, 3], 1)] + [(7, 3, "2026-01-06 10:00", "cancelled", 0), (8, 4, "2026-01-06 10:00", "cancelled", 0)])
+    _check(QUERY, s, [(3, 2, 66.7)], ${cols("customers", "came back", "share in %")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("customers", "came back", "share in %"))}`),
+      wrong: [but(Q.back, ["100.0 *", "100 *"]), but(Q.back, ["  WHERE status = 'paid'\n", ""]), but(Q.back, ["ROUND(100.0 * SUM(orders >= 2) / COUNT(*), 1)", "ROUND(1.0 * SUM(orders >= 2) / COUNT(*), 1)"]), but(Q.back, ["/ COUNT(*), 1)", "/ (SELECT COUNT(*) FROM customers), 1)"]), but(Q.back, ["SUM(orders >= 2) AS", "SUM(orders > 2) AS"])].map(one),
+      hints: [
+        "The start code is the first step: one row per customer. Put it in WITH buyers AS ( … ), then write SELECT … FROM buyers.",
+        "COUNT(*) counts the buyers. SUM(CASE WHEN orders >= 2 THEN 1 ELSE 0 END) counts those who came back.",
+        "Two whole numbers divided give a whole number in SQLite: 2 / 3 is 0. Start with 100.0, then ROUND(…, 1).",
+      ],
+      docs: [["WITH … AS", "One step per name. Read it like a recipe: buyers first, then the question about buyers."], ["CASE WHEN … THEN … ELSE … END", "Gives a value that depends on a condition. Adding up ones and zeros counts the rows that match."], ["Whole numbers", "In SQLite and PostgreSQL, 2 / 3 gives 0. Write 2.0 / 3, or start with 100.0 for a percentage."]],
+      takeaway: "One question about customers needs one row per customer first.",
+      skill: "python.sql-analysis.write",
+      objectives: { test_share_has_decimals: "python.sql-queries.write" },
+    }),
+    ex({
+      id: "py8.best-of-each",
+      kind: "program",
+      title: "The best seller of each category",
+      concepts: ["sql-analysis", "sql-joins"],
+      goal: "Compare rows inside their group, without losing the rows.",
+      instructions: [
+        "For each category, give the product that sold the most in paid orders: category, name and quantity sold.",
+        "If two products share the first place, give both. A category without a sale does not appear.",
+        "In the alphabetical order of the categories, then of the names.",
+      ],
+      starter: one("SELECT products.category, products.name, SUM(lines.quantity) AS sold\nFROM lines\nJOIN products ON products.id = lines.product_id\nJOIN orders ON orders.id = lines.order_id\nWHERE orders.status = 'paid'\nGROUP BY products.id\nORDER BY sold DESC"),
+      solution: one(Q.best),
+      tests: tests(`
+def _expected(s):
+    sold = {}
+    for l in _lines_of(s, _paid(s)):
+        sold[l.product_id] = sold.get(l.product_id, 0) + l.quantity
+    best = {}
+    for p in s.products:
+        if p.id in sold:
+            best[p.category] = max(best.get(p.category, 0), sold[p.id])
+    return sorted((p.category, p.name, sold[p.id]) for p in s.products if p.id in sold and sold[p.id] == best[p.category])`, `
+def test_example():
+    """In the shop of the exercise: the best seller of each category."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("category", "name", "quantity sold")})
+
+def test_shared_first_place():
+    """Two products that sold the same quantity are both given."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon")], orders=[(1, 1, "2026-01-05 10:00", "paid", 0), (2, 1, "2026-01-06 10:00", "cancelled", 0)],
+              products=[(1, "Oak lamp", "Lamps", 24, 5), (2, "Desk lamp", "Lamps", 50, 5), (3, "Paper lantern", "Lamps", 12, 5), (4, "Oak box", "Storage", 12, 5)],
+              lines=[(1, 1, 3, 24), (1, 2, 3, 50), (1, 3, 1, 12), (2, 4, 9, 12)])
+    _check(QUERY, s, [("Lamps", "Desk lamp", 3), ("Lamps", "Oak lamp", 3)], ${cols("category", "name", "quantity sold")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("category", "name", "quantity sold"))}`),
+      wrong: [but(Q.best, ["RANK()", "ROW_NUMBER()"]), but(Q.best, ["PARTITION BY category ", ""]), but(Q.best, ["sold DESC)", "sold)"]), but(Q.best, ["  WHERE orders.status = 'paid'\n", ""]), "SELECT category, name, MAX(sold) AS sold FROM (SELECT products.category, products.name, SUM(lines.quantity) AS sold FROM lines JOIN products ON products.id = lines.product_id JOIN orders ON orders.id = lines.order_id WHERE orders.status = 'paid' GROUP BY products.id) GROUP BY category ORDER BY category, name"].map(one),
+      hints: [
+        "The start code gives the quantity of every product. Name this step: WITH sales AS ( … ). ORDER BY can wait for the end.",
+        "Second step, a place in each category: RANK() OVER (PARTITION BY category ORDER BY sold DESC) AS place.",
+        "WHERE cannot use place in the same query. Give the second step a name too, then write SELECT … FROM ranked WHERE place = 1.",
+      ],
+      docs: [["function() OVER ( … )", "Computes over a window of rows and keeps every row. PARTITION BY says who is compared with whom, ORDER BY in which order."], ["ROW_NUMBER, RANK, DENSE_RANK", "For 9, 9, 5: ROW_NUMBER gives 1, 2, 3 and picks a winner for you; RANK gives 1, 1, 3; DENSE_RANK gives 1, 1, 2."]],
+      takeaway: "GROUP BY folds the rows of a group. OVER compares them and keeps them.",
+      skill: "python.sql-analysis.write",
+    }),
+    ex({
+      id: "py8.month-change",
+      kind: "program",
+      title: "Better than last month?",
+      concepts: ["sql-analysis", "time-series-in-pandas"],
+      goal: "Put each month next to the one before, and keep a running total.",
+      instructions: [
+        "For each month with a paid order, give the month (like 2026-01), the revenue of the products, the change from the month on the row above, and the total since the first month.",
+        "The first month has nothing before it: its change is NULL (None in Python), not 0.",
+        "In the order of time.",
+      ],
+      starter: one("SELECT strftime('%Y-%m', orders.placed) AS month, SUM(lines.quantity * lines.price) AS revenue\nFROM orders\nJOIN lines ON lines.order_id = orders.id\nWHERE orders.status = 'paid'\nGROUP BY month"),
+      solution: one(Q.change),
+      tests: tests(`
+def _expected(s):
+    months = {}
+    for o in _paid(s):
+        months[o.placed[:7]] = months.get(o.placed[:7], 0) + _money(_lines_of(s, [o]))
+    rows, before, total = [], None, 0
+    for month in sorted(months):
+        total += months[month]
+        rows.append((month, months[month], None if before is None else months[month] - before, total))
+        before = months[month]
+    return rows`, `
+def test_example():
+    """In the shop of the exercise: revenue, change and running total of each month."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("month", "revenue", "change", "total so far")})
+
+def test_first_month_and_fall():
+    """The first change is None, and a month that sells less has a negative change."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon")], products=[(1, "Oak lamp", "Lamps", 24, 5)], orders=[(1, 1, "2026-02-05 10:00", "paid", 5), (2, 1, "2025-12-05 10:00", "paid", 5), (3, 1, "2026-01-05 10:00", "paid", 5)], lines=[(1, 1, 1, 20), (2, 1, 2, 20), (3, 1, 4, 20)])
+    _check(QUERY, s, [("2025-12", 40, None, 40), ("2026-01", 80, 40, 120), ("2026-02", 20, -60, 140)], ${cols("month", "revenue", "change", "total so far")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("month", "revenue", "change", "total so far"))}`),
+      wrong: [but(Q.change, ["LAG(revenue)", "LEAD(revenue)"]), but(Q.change, ["LAG(revenue)", "LAG(revenue, 1, 0)"]), but(Q.change, ["SUM(revenue) OVER (ORDER BY month)", "SUM(revenue) OVER ()"]), but(Q.change, ["revenue - LAG(revenue) OVER (ORDER BY month)", "LAG(revenue) OVER (ORDER BY month) - revenue"]), but(Q.change, ["'%Y-%m'", "'%m'"])].map(one),
+      hints: [
+        "Name the start query with WITH months AS ( … ), then write SELECT month, revenue, … FROM months ORDER BY month.",
+        "LAG(revenue) OVER (ORDER BY month) gives the revenue of the row above.",
+        "The change is revenue - LAG(revenue) OVER (ORDER BY month). The running total is SUM(revenue) OVER (ORDER BY month).",
+      ],
+      docs: [["LAG and LEAD", "The value of the row before, and of the row after, in the order given in OVER. NULL when there is none."], ["SUM(…) OVER (ORDER BY …)", "Adds up from the first row to this one. With OVER (), it gives the total of all rows on each one."], ["A month without a sale", "It has no row at all, so the change then compares with an older month. Say it in your report, or start from a list of months."]],
+      takeaway: "LAG looks one row up. Check that this row really is last month.",
+      skill: "python.sql-analysis.write",
+    }),
+    ex({
+      id: "py8.audit",
+      kind: "debug",
+      title: "Audit: an assistant wrote “our three best customers”",
+      concepts: ["sql-joins", "reviewing-generated-code"],
+      goal: "Read a query that looks professional, runs, and is wrong three times.",
+      instructions: [
+        "The question: the three customers who spent the most on products in paid orders. Give their id, name and amount spent, at the price paid that day. Highest amount first; for the same amount, the smallest id first.",
+        "An AI assistant wrote the query. It runs, and the names look right. It holds three mistakes.",
+        "Find them and repair the query. Each check below looks at one mistake.",
+      ],
+      starter: one(Q.auditBad),
+      solution: one(Q.audit),
+      tests: tests(`
+def _expected(s):
+    spent = {}
+    for o in _paid(s):
+        spent[o.customer_id] = spent.get(o.customer_id, 0) + _money(_lines_of(s, [o]))
+    names = {c.id: c.name for c in s.customers}
+    return sorted(((c, names[c], amount) for c, amount in spent.items()), key=lambda row: (-row[2], row[0]))[:3]
+
+def _case(orders, lines, name="Emil Berg", today=20):
+    """Four customers, and products that cost 20 today."""
+    return _open(customers=[(1, "Ada Lund", "Lyon"), (2, name, None), (3, "Mina Sato", None), (4, "Noor Haddad", None)], products=[(1, "Oak lamp", "Lamps", today, 5), (2, "Oak box", "Storage", 20, 5)], orders=orders, lines=lines)
+
+def _orders(*status):
+    return [(i, i, "2026-01-05 10:00", state, 0) for i, state in enumerate(status, 1)]`, `
+def test_which_orders():
+    """An order that was not paid does not count."""
+    s = _case(_orders("paid", "cancelled", "paid", "paid"), [(1, 1, 3, 20), (2, 1, 9, 20), (3, 1, 2, 20), (4, 1, 1, 20)])
+    _check(QUERY, s, [(1, "Ada Lund", 60), (3, "Mina Sato", 40), (4, "Noor Haddad", 20)], ${cols("id", "name", "amount spent")})
+
+def test_which_price():
+    """The amount is what the customer really paid."""
+    s = _case(_orders("paid", "paid", "paid", "paid"), [(1, 1, 3, 15), (2, 1, 4, 10), (3, 2, 1, 20), (4, 2, 2, 20)])
+    _check(QUERY, s, [(1, "Ada Lund", 45), (2, "Emil Berg", 40), (4, "Noor Haddad", 40)], ${cols("id", "name", "amount spent")})
+
+def test_which_customer():
+    """Two different customers stay two rows."""
+    s = _case(_orders("paid", "paid", "paid", "paid"), [(1, 1, 2, 20), (2, 1, 3, 20), (3, 1, 4, 20), (4, 1, 1, 20)], name="Ada Lund")
+    _check(QUERY, s, [(3, "Mina Sato", 80), (2, "Ada Lund", 60), (1, "Ada Lund", 40)], ${cols("id", "name", "amount spent")})
+
+def test_new_data():
+    """Everything together, on other shops (different at every test run)."""
+${NEW("QUERY", "_expected", cols("id", "name", "amount spent"))}`),
+      wrong: [but(Q.audit, ["WHERE orders.status = 'paid'\n", ""]), but(Q.audit, ["GROUP BY customers.id", "GROUP BY customers.name"]), but(Q.auditBad, ["GROUP BY customers.name", "WHERE orders.status = 'paid'\nGROUP BY customers.id"]), but(Q.audit, ["LIMIT 3", ""])].map(one),
+      hints: [
+        "Compare the question with the query, word by word: “paid orders”, “three customers”, “at the price paid that day”.",
+        "Where does the query look at the status? And which of the two columns named price does it use?",
+        "Two people can have the same name. What makes a customer unique is customers.id.",
+      ],
+      docs: [["How to audit a query", "1. Say what one row of the result is. 2. Follow each word of the question into the query. 3. Try one case that you can compute by hand."], ["A query that runs", "The database checks the grammar, never the meaning. An answer that looks right can be wrong."]],
+      takeaway: "Check a query against the question, not against its looks.",
+      skill: "python.sql-joins.debug",
+      objectives: { test_new_data: "python.reviewing-generated-code.debug" },
+    }),
+    ex({
+      id: "py8.trust",
+      kind: "questions",
+      files: undefined,
+      title: "Which number would you send?",
+      concepts: ["sql-joins", "sql-queries"],
+      goal: "Four colleagues send you a query and its result. Decide what to answer.",
+      instructions: ["The tables are those of the shop: customers, products, orders and lines. Answer from what you did in this module."],
+      questions: [
+        { id: "q_avg", prompt: "“Our average order is €23.” The query is SELECT AVG(quantity * price) FROM lines. What does €23 measure?", options: ["The average of a line. An order with three products counts as three.", "The average order, as the colleague says", "The average order, with cancelled orders left out", "The average amount spent per customer"], answer: 0, explain: "One row of lines is one product in one order. For the average order, first add up the lines of each order, then take the average.", skill: "python.sql-queries.interpret" },
+        { id: "q_notin", prompt: "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) gives no row, but you know customers without orders. One order has customer_id NULL. What happened?", options: ["The sub-query is too long for NOT IN", "The customers without orders were deleted", "NOT IN needs an ORDER BY to compare", "With a NULL in the list, NOT IN can never say yes"], answer: 3, explain: "“Is 8 different from a value that is not known?” Nobody knows, so no row is kept. Use NOT EXISTS, or a LEFT JOIN with WHERE orders.id IS NULL.", skill: "python.sql-queries.interpret" },
+        { id: "q_rows", prompt: "orders has 40 rows. You join customers on customers.id = orders.customer_id and get 38 rows. What is the best next step?", options: ["Nothing: a join always loses a few rows", "Look at the two orders whose customer is missing or not known", "Write DISTINCT, to have clean rows", "Multiply the totals by 40 / 38"], answer: 1, explain: "Each order should find exactly one customer. Two did not: a LEFT JOIN with WHERE customers.id IS NULL shows which ones.", skill: "python.sql-queries.interpret" },
+        { id: "q_distinct", prompt: "After a join, each customer appears several times. A colleague adds DISTINCT, and the list looks right. What is the risk?", options: ["DISTINCT sorts the rows from Z to A", "There is none, since the list looks right", "The join still repeats rows, so a sum or a count added later will be wrong", "DISTINCT removes the customers without a city"], answer: 2, explain: "DISTINCT hides the repetition in this list only. Know why rows repeat, and make one row per customer before you compute.", skill: "python.sql-queries.interpret" },
+        { id: "q_change", prompt: "A table shows “April: +120% on the row above”. The row above is February: March has no row. What do you write?", options: ["“Up 120% in one month”", "“Up 120% on February. Nothing was sold in March, or March is missing: I am checking.”", "“March brought 0, so growth is endless”", "“Up 60% per month over two months”"], answer: 1, explain: "LAG compares with the row above, not with last month. No row can mean no sale or no data: these are two different stories.", skill: "python.sql-queries.interpret" },
+        { id: "q_where", prompt: "customers LEFT JOIN orders … WHERE orders.placed >= '2026-01-01'. Which customers are in the result?", options: ["All customers, with NULL for those without an order", "Only customers who never ordered", "Only customers with an order since 1 January", "All customers who ordered at least once, at any time"], answer: 2, explain: "WHERE runs after the join. For a customer without an order, NULL >= '2026-01-01' is not a yes, so the row goes.", skill: "python.sql-queries.interpret" },
+      ],
+      hints: ["For each query, ask first: what is one row here?", "NULL never says yes to a comparison.", "LAG looks at rows, not at the calendar."],
+      docs: [["One row is…", "Finish this sentence for each step of a query: “one row is one order”, “one row is one product in one order”. Most wrong totals come from a step where the sentence changed."]],
+      takeaway: "“What is one row?” finds most wrong numbers.",
+    }),
+    ex({
+      id: "py8.monday",
+      kind: "program",
+      title: "The Monday meeting: three questions, no recipe",
+      concepts: ["sql-analysis", "sql-joins", "sql-queries"],
+      goal: "Nobody tells you which tool to use. Read the question, choose the steps, check the edges.",
+      instructions: [
+        "Only paid orders count, for the three questions.",
+        "ASLEEP — “Who has not bought since the end of March?” The customers who bought before 1 April 2026 and never since: id, name and the day of their last order (like 2026-02-27). Oldest day first, then by id.",
+        "SHORT — “What did we sell in June that we could not sell again?” The products whose quantity sold since 1 June 2026 is more than their stock: name, quantity sold and stock, by name. A product without a stock number is made to order: it is never short.",
+        "SHARES — “Where does the money come from?” The revenue of each category and its share of the total, in % with 1 decimal. Highest revenue first, then by category.",
+      ],
+      starter: several({ ASLEEP: "SELECT id, name\nFROM customers", SHORT: "SELECT name, stock\nFROM products", SHARES: "SELECT category\nFROM products" }),
+      solution: several({ ASLEEP: Q.asleep, SHORT: Q.short, SHARES: Q.shares }),
+      tests: tests(`
+def _asleep(s):
+    last = {}
+    for o in _paid(s):
+        last[o.customer_id] = max(last.get(o.customer_id, ""), o.placed)
+    rows = [(c.id, c.name, last[c.id][:10]) for c in s.customers if c.id in last and last[c.id] < "2026-04-01"]
+    return sorted(rows, key=lambda row: (row[2], row[0]))
+
+def _short(s):
+    june = _lines_of(s, [o for o in _paid(s) if o.placed >= "2026-06-01"])
+    rows = [(p.name, sum(l.quantity for l in june if l.product_id == p.id), p.stock) for p in s.products]
+    return sorted(row for row in rows if row[2] is not None and row[1] > row[2])
+
+def _shares(s):
+    kind = {p.id: p.category for p in s.products}
+    revenue = {}
+    for l in _lines_of(s, _paid(s)):
+        revenue[kind[l.product_id]] = revenue.get(kind[l.product_id], 0) + l.quantity * l.price
+    total = sum(revenue.values())
+    return sorted(((c, r, _round(100 * r / total, 1)) for c, r in revenue.items()), key=lambda row: (-row[1], row[0]))`, `
+def test_asleep():
+    """ASLEEP gives the customers whose last paid order is before 1 April."""
+    s = _example()
+    _check(ASLEEP, s, _asleep(s), ${cols("id", "name", "day of the last order")})
+
+def test_asleep_edges():
+    """31 March in the evening is before; 1 April at 00:00 is not; a cancelled order in May wakes nobody."""
+    s = _open(customers=[(1, "Ada", None), (2, "Emil", None), (3, "Mina", None), (4, "Noor", None)], products=[], lines=[],
+              orders=[(1, 1, "2026-03-31 23:50", "paid", 0), (2, 2, "2026-04-01 00:00", "paid", 0), (3, 3, "2026-01-05 10:00", "paid", 0), (4, 3, "2026-05-05 10:00", "cancelled", 0), (5, 4, "2026-02-01 10:00", "cancelled", 0)])
+    _check(ASLEEP, s, [(3, "Mina", "2026-01-05"), (1, "Ada", "2026-03-31")], ${cols("id", "name", "day of the last order")})
+
+def test_short():
+    """SHORT gives the products that sold more since 1 June than what is left."""
+    s = _example()
+    _check(SHORT, s, _short(s), ${cols("name", "quantity sold", "stock")})
+
+def test_short_edges():
+    """As many sold as left is not short; a stock of 0 is; made to order never is; two orders add up; May does not count."""
+    s = _open(customers=[(1, "Ada", None)], products=[(1, "Equal", "A", 10, 3), (2, "Empty", "A", 10, 0), (3, "To order", "A", 10, None), (4, "May", "A", 10, 1), (5, "Two orders", "A", 10, 3)],
+              orders=[(1, 1, "2026-06-01 00:00", "paid", 0), (2, 1, "2026-05-31 23:00", "paid", 0), (3, 1, "2026-06-09 10:00", "cancelled", 0), (4, 1, "2026-06-20 10:00", "paid", 0)],
+              lines=[(1, 1, 2, 10), (1, 2, 1, 10), (1, 3, 8, 10), (1, 5, 2, 10), (2, 4, 5, 10), (3, 1, 9, 10), (4, 1, 1, 10), (4, 5, 2, 10)])
+    _check(SHORT, s, [("Empty", 1, 0), ("Two orders", 4, 3)], ${cols("name", "quantity sold", "stock")})
+
+def test_shares():
+    """SHARES gives each category that sold, its revenue and its share of the total."""
+    s = _example()
+    _check(SHARES, s, _shares(s), ${cols("category", "revenue", "share in %")})
+
+def test_new_data():
+    """The three queries, on other shops (different at every test run)."""
+    for i in range(4):
+        s = _shop(SEED + i)
+        _check(ASLEEP, s, _asleep(s), ${cols("id", "name", "day of the last order")})
+        _check(SHORT, s, _short(s), ${cols("name", "quantity sold", "stock")})
+        _check(SHARES, s, _shares(s), ${cols("category", "revenue", "share in %")})`),
+      wrong: [
+        { ASLEEP: but(Q.asleep, ["HAVING MAX(orders.placed) < '2026-04-01'\n", ""], ["orders.status = 'paid'", "orders.status = 'paid' AND orders.placed < '2026-04-01'"]), SHORT: Q.short, SHARES: Q.shares },
+        { ASLEEP: but(Q.asleep, ["WHERE orders.status = 'paid'\n", ""]), SHORT: Q.short, SHARES: Q.shares },
+        { ASLEEP: but(Q.asleep, ["< '2026-04-01'", "<= '2026-03-31'"]), SHORT: Q.short, SHARES: Q.shares },
+        { ASLEEP: Q.asleep, SHORT: but(Q.short, ["HAVING sold > products.stock", "HAVING sold > COALESCE(products.stock, 0)"]), SHARES: Q.shares },
+        { ASLEEP: Q.asleep, SHORT: but(Q.short, ["sold > products.stock", "sold >= products.stock"]), SHARES: Q.shares },
+        { ASLEEP: Q.asleep, SHORT: but(Q.short, ["GROUP BY products.id\nHAVING sold > products.stock", "GROUP BY products.id, orders.id\nHAVING sold > products.stock"]), SHARES: Q.shares },
+        { ASLEEP: Q.asleep, SHORT: Q.short, SHARES: but(Q.shares, ["100.0 *", "100 *"]) },
+        { ASLEEP: Q.asleep, SHORT: Q.short, SHARES: but(Q.shares, ["(SELECT SUM(revenue) FROM sales)", "(SELECT SUM(quantity * price) FROM lines)"]) },
+      ].map(several),
+      hints: [
+        "ASLEEP: one row per customer, then keep those whose latest order is old. MAX(orders.placed) works on these texts, and HAVING keeps groups.",
+        "SHORT: join products, lines and orders, keep June in WHERE, group by product, then compare the sum with the stock in HAVING. NULL never says yes.",
+        "SHARES: first the revenue per category in WITH sales AS ( … ). Then 100.0 * revenue / (SELECT SUM(revenue) FROM sales).",
+      ],
+      docs: [["From a question to a query", "1. What is one row of the answer? 2. Which tables hold the facts? 3. Which rows count? 4. Which edges could go wrong: a missing value, the last day, two equal names?"], ["A query inside a query", "(SELECT SUM(revenue) FROM sales) gives one value, which you can use in a calculation."]],
+      takeaway: "Decide what one row of the answer is. The rest follows.",
+      skill: "python.sql-analysis.write",
+      objectives: { test_short: "python.sql-joins.write", test_short_edges: "python.sql-queries.write" },
+    }),
+  ],
+};
+// Fields that are not set are absent, like in the other modules.
+for (const e of MODULE8.exercises) for (const k of Object.keys(e)) if (e[k] === undefined) delete e[k];

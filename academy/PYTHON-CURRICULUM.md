@@ -246,3 +246,20 @@ Tests are plain functions with `assert`, in the pytest style. **pytest is not of
 ## 9. Clôture technique FORGE (18 décembre 2026 — `academy/forge-final-gate`)
 
 L'audit de clôture confirme le périmètre livré : **9 entrées de modules, 103 activités** (91 exercices codables et 12 activités de questions), **61 compétences Python** (chacune pratiquée par au moins deux activités), **106 référentiels append-only** inchangés, **7 projets disponibles**. Les sept projets ont été exécutés dans le Runner réel : les gabarits incomplets échouent sur leurs `NotImplementedError` de façon attendue et les implémentations de référence passent tous leurs tests et produisent les sorties de référence ; l'export/réimport ZIP, la persistance et la fusion de sauvegarde sont vérifiés, sans réseau ni API facturable. Le texte d'aide à l'import ZIP mentionne désormais `.html` (correctif UX-005). Aucun résultat attendu, référentiel, test existant ou tolérance scientifique n'a été modifié pour obtenir ces résultats. Détails, limites et réserves dans `FORGE-FINAL-GATE-01-REPORT.md` (racine du checkout de travail).
+
+## 10. Module SQL (25 décembre 2026)
+
+**`python/content/module8.mjs`**, identifiant `sql-questions`, 14 activités (10 à écrire, 2 à réparer, 2 de questions). Il est placé avant Web & Data Engineering, qui demandait déjà du SQL sans l'avoir enseigné. À l'écran, c'est le Module 7 ; Web & Data et Towards AI passent à 8 et 9. Les identifiants enregistrés ne changent pas.
+
+| Étape | Activités (`py8.*`) | Piège travaillé |
+|---|---|---|
+| Une table | `select-where`, `null`, `group`, `predict` | limite incluse, valeur manquante, `WHERE` ou `HAVING` |
+| Plusieurs tables | `join`, `left-join`, `counted-twice` | prix du jour, lignes perdues, lignes répétées |
+| Analyse | `months`, `came-back`, `best-of-each`, `month-change` | dernier soir du mois, division entière, ex æquo, mois absent |
+| Jugement | `audit`, `trust`, `monday` | requête d'assistant fausse trois fois ; questions sans méthode donnée |
+
+**Correction.** Les lignes attendues sont calculées en Python, jamais par une autre requête : les tests visibles ne donnent pas la réponse. La requête est jouée sur la boutique de l'exercice, sur de petits cas exacts et sur quatre boutiques tirées à chaque essai. Toute requête qui donne les bonnes lignes passe (`module8.test.mjs` : 18 autres écritures).
+
+**Compétences ajoutées (5) :** `sql-queries.write/interpret`, `sql-joins.write/debug`, `sql-analysis.write`. Chacune repose sur au moins deux activités.
+
+**Limites.** SQLite seulement ; les différences avec PostgreSQL sont signalées, pas pratiquées. `INSERT`, `UPDATE`, index et droits ne sont pas traités ici. Aucun apprenant réel n'a essayé ce module.

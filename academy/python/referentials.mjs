@@ -147,6 +147,20 @@ export const REFERENTIALS = Object.freeze({
   "py0.split-budget@2": freezeTests({"test_simple":"python.dictionaries.write","test_adds_up":"python.arithmetic-operators.write","test_new_data":"python.arithmetic-operators.write"}),
   "py2.validate-row@2": freezeTests({"test_good_row":"python.data-validation.write","test_example":"python.data-validation.write","test_missing":"python.data-validation.write","test_conversions":"python.data-validation.write","test_new_data":"python.data-validation.write"}),
   "py2.handle-errors@2": freezeTests({"test_cpa_raises":"python.exception-handling.write","test_report_keeps_going":"python.exception-handling.write","test_new_data":"python.exception-handling.write"}),
+  "py8.select-where@1": freezeTests({"test_example":"python.sql-queries.write","test_limits":"python.sql-queries.write","test_new_data":"python.sql-queries.write"}),
+  "py8.null@1": freezeTests({"test_unknown":"python.sql-queries.write","test_elsewhere":"python.data-validation.write","test_new_data":"python.sql-queries.write"}),
+  "py8.group@1": freezeTests({"test_example":"python.sql-queries.write","test_small_groups":"python.sql-queries.write","test_new_data":"python.sql-queries.write"}),
+  "py8.predict@1": freezeTests({"q_count":"python.sql-queries.interpret","q_not":"python.sql-queries.interpret","q_rows":"python.sql-queries.interpret","q_having":"python.sql-queries.interpret","q_avg":"python.sql-queries.interpret","q_limit":"python.sql-queries.interpret"}),
+  "py8.join@1": freezeTests({"test_example":"python.sql-joins.write","test_cancelled":"python.sql-joins.write","test_price_of_the_day":"python.sql-joins.write","test_new_data":"python.sql-joins.write"}),
+  "py8.left-join@1": freezeTests({"test_example":"python.sql-joins.write","test_never_ordered":"python.sql-joins.write","test_only_cancelled":"python.data-validation.write","test_new_data":"python.sql-joins.write"}),
+  "py8.counted-twice@1": freezeTests({"test_one_order":"python.sql-joins.debug","test_same_delivery":"python.sql-joins.debug","test_new_data":"python.sql-joins.debug"}),
+  "py8.months@1": freezeTests({"test_example":"python.sql-analysis.write","test_edges":"python.dates-and-times.write","test_new_data":"python.sql-analysis.write"}),
+  "py8.came-back@1": freezeTests({"test_example":"python.sql-analysis.write","test_share_has_decimals":"python.sql-queries.write","test_new_data":"python.sql-analysis.write"}),
+  "py8.best-of-each@1": freezeTests({"test_example":"python.sql-analysis.write","test_shared_first_place":"python.sql-analysis.write","test_new_data":"python.sql-analysis.write"}),
+  "py8.month-change@1": freezeTests({"test_example":"python.sql-analysis.write","test_first_month_and_fall":"python.sql-analysis.write","test_new_data":"python.sql-analysis.write"}),
+  "py8.audit@1": freezeTests({"test_which_orders":"python.sql-joins.debug","test_which_price":"python.sql-joins.debug","test_which_customer":"python.sql-joins.debug","test_new_data":"python.reviewing-generated-code.debug"}),
+  "py8.trust@1": freezeTests({"q_avg":"python.sql-queries.interpret","q_notin":"python.sql-queries.interpret","q_rows":"python.sql-queries.interpret","q_distinct":"python.sql-queries.interpret","q_change":"python.sql-queries.interpret","q_where":"python.sql-queries.interpret"}),
+  "py8.monday@1": freezeTests({"test_asleep":"python.sql-analysis.write","test_asleep_edges":"python.sql-analysis.write","test_short":"python.sql-joins.write","test_short_edges":"python.sql-queries.write","test_shares":"python.sql-analysis.write","test_new_data":"python.sql-analysis.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;
