@@ -196,6 +196,15 @@ export const REFERENTIALS = Object.freeze({
   "py9.chart-repair@1": freezeTests({"test_from_zero":"python.charts-with-matplotlib.interpret","test_title":"python.charts-with-matplotlib.write","test_new_data":"python.charts-with-matplotlib.write"}),
   "py9.chart-message@1": freezeTests({"test_tables":"python.charts-with-matplotlib.write","test_another_bar":"python.string-formatting.write","test_new_data":"python.charts-with-matplotlib.write"}),
   "py9.chart-choice@1": freezeTests({"q_time":"python.charts-with-matplotlib.interpret","q_rank":"python.charts-with-matplotlib.interpret","q_relation":"python.charts-with-matplotlib.interpret","q_axis":"python.charts-with-matplotlib.interpret","q_none":"python.charts-with-matplotlib.interpret"}),
+  "py9.text-pieces@1": freezeTests({"test_example":"python.string-methods.write","test_empty_value":"python.string-methods.write","test_new_data":"python.string-methods.write"}),
+  "py9.text-ends@1": freezeTests({"test_example":"python.string-methods.write","test_ends":"python.string-methods.write","test_drafts":"python.string-methods.write","test_new_data":"python.string-methods.write"}),
+  "py9.text-search@1": freezeTests({"test_example":"python.regular-expressions.write","test_lengths":"python.regular-expressions.write","test_first_one":"python.regular-expressions.write","test_no_number":"python.regular-expressions.write","test_new_data":"python.regular-expressions.write"}),
+  "py9.text-shape@1": freezeTests({"test_good_codes":"python.regular-expressions.write","test_only_the_code":"python.regular-expressions.write","test_digits_counted":"python.data-validation.write","test_new_data":"python.regular-expressions.write"}),
+  "py9.text-findall@1": freezeTests({"test_example":"python.regular-expressions.write","test_only_prices":"python.regular-expressions.write","test_end_of_sentence":"python.regular-expressions.write","test_nothing":"python.regular-expressions.write","test_new_data":"python.regular-expressions.write"}),
+  "py9.text-groups@1": freezeTests({"test_example":"python.regular-expressions.write","test_types":"python.regular-expressions.write","test_x_in_the_name":"python.regular-expressions.write","test_other_shapes":"python.regular-expressions.write","test_new_data":"python.regular-expressions.write"}),
+  "py9.text-replace@1": freezeTests({"test_tidy":"python.regular-expressions.write","test_tidy_changes_nothing_else":"python.string-methods.write","test_hide":"python.regular-expressions.write","test_new_data":"python.regular-expressions.write"}),
+  "py9.text-greedy@1": freezeTests({"test_one_name":"python.regular-expressions.debug","test_two_names":"python.regular-expressions.debug","test_any_name":"python.regular-expressions.debug","test_no_name":"python.regular-expressions.debug","test_new_data":"python.regular-expressions.debug"}),
+  "py9.text-choice@1": freezeTests({"q_all":"python.regular-expressions.read","q_none":"python.regular-expressions.read","q_full":"python.regular-expressions.read","q_point":"python.regular-expressions.read","q_need":"python.string-methods.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

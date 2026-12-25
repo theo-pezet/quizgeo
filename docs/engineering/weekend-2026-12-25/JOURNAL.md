@@ -178,3 +178,4 @@
 - ATLAS Module 2B : sept exercices sur les listes et les objets, entre les Modules 2 et 3 (D-099).
 - PR 123 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `fe09e64`.
 - ATLAS : plan par étapes pour huit projets, coché par les tests (D-100).
+- Python : module de premiers pas avec le texte et les motifs, neuf activités (D-101). PR 123 verte.

@@ -292,3 +292,11 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 - Listes simples et matplotlib, sans pandas. Chaque fonction rend `ax`.
 - Les contrôles lisent ce que dit le graphique (barres, dates, points, légende, unité), jamais son style. Huit autres écritures justes passent (`chart-steps.test.mjs`).
 - matplotlib n'est pas dans la CI générale : ces tests et `test_python_charts.py` sont joués par « Python scientific stack ».
+
+## 15. Text and patterns: first steps (`text-first-steps`)
+
+Nine activities between Module 0 and "Text and files" (`content/text-steps.mjs`, ids `py9.text-*`). Regular expressions had one activity, followed by a tool of 153 lines that uses them everywhere.
+
+Order: pieces of a line, beginnings and ends, `re.search`, `re.fullmatch`, `re.findall`, groups, `re.sub`, a greedy pattern to repair, five questions. Each activity adds one or two signs of the pattern language. The last question asks when a pattern is not needed.
+
+New skills: `python.regular-expressions.read` and `python.regular-expressions.debug`. `text-steps.test.mjs` checks other right ways of writing, some without any pattern, and runs the code of the questions.

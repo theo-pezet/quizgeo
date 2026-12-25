@@ -687,3 +687,11 @@
 **Pas une aide.** Le plan n'ajoute ni code ni règle à l'énoncé et s'ouvre pour tous : il ne change pas « on your own ». À auditer, c'est un choix pédagogique.
 **Hors des exercices figés.** Le plan est dans `atlas/project-plans.mjs` : l'améliorer ne demande pas de nouvelle version.
 **Exception.** Le projet du Module 11 est une liste de plaintes : son énoncé est déjà le plan.
+
+## D-101 — Python : premiers pas avec le texte et les motifs
+
+**Constat.** Les expressions régulières avaient une seule activité, `py1.regex`, avec deux motifs denses. L'activité suivante du même thème est un outil en six parties, de 37 à 153 lignes, qui en utilise partout.
+**Décision.** Un module de neuf activités avant « Text and files » : couper et nettoyer, début et fin, puis un motif à la fois (`search`, `fullmatch`, `findall`, groupes, `sub`), une réparation (le motif trop gourmand) et cinq questions.
+**Deux compétences ajoutées.** Lire un motif avant de le lancer, réparer un motif. Les anciennes ne changent pas.
+**Message d'erreur.** Un motif qui ne trouve rien rend `None`, comme un `return` oublié : le message cite les deux causes et le texte testé.
+**Vérifié.** 300 tirages par solution, chaque mauvaise réponse échoue à tous les tirages, 14 solutions écrites autrement passent, et les réponses des questions viennent de Python lui-même.

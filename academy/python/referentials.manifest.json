@@ -172,6 +172,15 @@
     "py9.model-unseen@1": "80df744a8fca40466b1b4836719e63c85fcb4f9c5c4751aa7b7627caa0c708ad",
     "py9.page-titles@1": "a9bdab423b21cdbda8d0d5efbd23a966382d49fee80fee87e3df97e6fcf3f9d3",
     "py9.read-exchange@1": "19477a99c3a486ca026473be45d4bc2828a87c6f0920f5849c492358ab3ff979",
-    "py9.status@1": "923e0a1a68257fe3748b573f1063a9032e0bc87c9abbebe25d07d27ae597bc52"
+    "py9.status@1": "923e0a1a68257fe3748b573f1063a9032e0bc87c9abbebe25d07d27ae597bc52",
+    "py9.text-choice@1": "a387ba06f7a22d2575e54b1bdc43395b9c3746247eb557733e5d023b177c79e0",
+    "py9.text-ends@1": "2f23081d7815cde04f300ab2e6162ff292ccc36e7271f3ecc05bcdc0603e5b53",
+    "py9.text-findall@1": "7ce606efeede69bdfc6d85c1b75bd5791a6393677147a322a07ec2d0fc7a2fcd",
+    "py9.text-greedy@1": "322fa4976ca66c9ecbd171ca872254edc929dda3eafee22e9495812b129334a6",
+    "py9.text-groups@1": "fff8a99a1738fe99b16613a501d7b906be1089c049c50827b2aba490578eb178",
+    "py9.text-pieces@1": "3f7619c42153b6518eafb01e5db97b54060fc5c1465a680637d2c17b28c5e003",
+    "py9.text-replace@1": "030edcdf1a0a4fdca2d1f437852b34e6b9e2f93bf7083581aca764c8f41fcad6",
+    "py9.text-search@1": "a843066db6abdeaae8c30f0cb899b97f27b1b9ded70a94cd3ff1cef26af3702d",
+    "py9.text-shape@1": "9bdffac5ffbfc290edbd4b1fb10e4ad75c166607e4ca07710a699a68dfaffec6"
   }
 }
