@@ -82,6 +82,9 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   let m;
   if (has(/^Unexpected character "[“”‘’«»„]"/)) return 'These quotes are curly. Code needs straight ones: " or \'. Text copied from a chat or a document often has curly quotes.';
   if (has(/^Unexpected character "[\u00a0\u2000-\u200b\u202f\ufeff]"/)) return "There is a special space on this line, often copied from a web page. Delete it and type a normal space.";
+  if (has(/^Unexpected character "[–—−]"/)) return "This dash is too long: phones and documents often write it in place of two short ones. Code needs -, and -- to take away 1.";
+  if (has(/^Unexpected character "…"/)) return "This is one single character that looks like three dots. Write three dots: ...";
+  if (has(/^Unexpected character "[×÷≠≤≥]"/)) return "JavaScript does not know this sign. Write *, /, !==, <= or >=.";
   if (has(/hash syntax/) && /^\s*#/.test(source)) return "A comment starts with //, not with #.";
   if (has(/hash syntax/)) return 'A selector is a text, so it needs quotes: querySelector("#status").';
   if ((m = has(/^Global identifier "([^"]+)"/))) {

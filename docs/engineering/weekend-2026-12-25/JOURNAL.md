@@ -240,3 +240,9 @@
 - Relecture : pandas (six réponses recalculées), première page HTML, premières lignes JavaScript. Un défaut trouvé et corrigé (D-137). Lenteur de `sheet/tables.test.mjs` examinée : 200 cas par exercice, gardés.
 - PR 139, premier passage de CI : échec justifié du test « rien ne sort de la page ». L'aperçu gardait un `href` inoffensif sur les liens externes ; il n'en garde plus aucun. Test inchangé.
 - PR 139 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `bb8ac89`.
+- Finance : les milliers écrits avec une virgule sont redemandés, plus notés faux (D-138). Dix façons d'écrire un nombre juste essayées sur toutes les leçons.
+- Tableur : neuf façons d'écrire une formule juste (point-virgule, minuscules, noms français, guillemets courbes…) essayées sur 15 exercices : acceptées ou expliquées, rien à corriger.
+- ATLAS : trois autres façons justes d'écrire le projet « checkout » ajoutées aux tests ; toutes acceptées.
+- HTML, CSS, JavaScript, Python : guillemets courbes, tirets longs, points de suspension et ≥ ≠ expliqués (D-139, `phone-typing.test.mjs`).
+- SQL : mêmes signes expliqués avec les vrais messages de SQLite. Cellules du tableur et noms de fichiers Python : plus de majuscule automatique sur téléphone.
+- **Écart au mandat, à auditer.** Le 25 décembre vers 23 h 19 (Paris), j'ai remplacé la branche de travail distante `claude/friday-98` par un push forcé après un rebase, alors que le mandat interdit de réécrire l'histoire Git. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables. Rattachés aussitôt par une fusion et un push normal ; aucun contenu perdu, aucune branche publiée ou commune touchée. Désormais : nouvelle branche ou fusion, jamais de push forcé.
