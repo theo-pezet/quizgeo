@@ -20,6 +20,7 @@ import { PRACTICE_TEMPLATES } from "./content/harbor-pine.mjs";
 import { PROJECT_TEMPLATES } from "./content/projects.mjs";
 import { lessonById } from "../content/index.mjs";
 import { createClient } from "./client.mjs";
+import { failureHtml, returnedNothing } from "./check-help.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
 import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY } from "./evidence.mjs";
@@ -810,7 +811,8 @@ export function createPythonUI(ctx) {
       ? `${a.passed} / ${a.total} passed. ${a.ok ? esc(currentOutcome.label) + "." : "Fix one test at a time, starting with the first."}`
       : `${a.passed} / ${a.total} test details shown. Not saved — not confirmed as evidence: ${esc(why)}`;
     el.innerHTML =
-      r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br><span class="tiny">${esc(t.message)}</span>`}</li>`).join("") +
+      r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br>${failureHtml(esc, t.message, ex.tests, t.name)}`}</li>`).join("") +
+      (r.tests.some((t) => !t.ok && returnedNothing(t.message)) ? '<li class="tiny" id="pyNothing"><strong>None</strong> means that your function gave nothing back. Check that it ends with <code>return</code> and the value, and does not only print it.</li>' : "") +
       `<li class="muted tiny">${persisted ? summary : summary}</li>`;
     if (!persisted) {
       showResult("partial", `Checks ran, but the attempt was not saved`, `${why} These results are not confirmed evidence and will not survive a reload. Your draft is kept.`);

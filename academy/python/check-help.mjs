@@ -1,0 +1,50 @@
+// Says more about a check that failed with a message a beginner cannot use.
+// Reads the exercise's own tests, which the learner can already open.
+
+const MISSING = /^None$|(?:\bgot|\breturned|→) None$|'NoneType'|NoneType object/;
+
+// True when the check met None where it needed a value from the learner's code.
+// An error inside the learner's own code has its line number instead.
+export function returnedNothing(message) {
+  return MISSING.test(message) && !/of your code\)$/.test(message);
+}
+
+// The conditions of a test that have no message of their own, in order.
+// `all` is false when one of them goes on over several lines and is left out.
+export function silentConditions(tests, name) {
+  const lines = tests.split("\n");
+  const start = lines.findIndex((line) => line.startsWith(`def ${name}(`));
+  const found = [];
+  let all = true;
+  if (start < 0) return { found, all };
+  for (const line of lines.slice(start + 1)) {
+    if (/^\S/.test(line)) break;
+    const text = line.trim().match(/^assert (.+)$/)?.[1];
+    if (!text) continue;
+    let depth = 0, quote = "", message = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quote) {
+        if (c === "\\") i++;
+        else if (c === quote) quote = "";
+      } else if (c === '"' || c === "'") quote = c;
+      else if ("([{".includes(c)) depth++;
+      else if (")]}".includes(c)) depth--;
+      else if (c === "," && !depth) message = true;
+    }
+    if (message) continue;
+    if (depth || quote) all = false;
+    else found.push(text.replace(/\s+# .*$/, ""));
+  }
+  return { found, all };
+}
+
+const SHOWN = 4;
+// HTML for one failed check.
+export function failureHtml(esc, message, tests, name) {
+  if (message !== "The check failed.") return `<span class="tiny">${esc(message)}</span>`;
+  const { found, all } = silentConditions(tests, name);
+  if (!found.length) return `<span class="tiny">${esc(message)} Open “See the tests” to read it.</span>`;
+  const rest = found.length > SHOWN || !all ? "<br>The rest is in “See the tests”." : "";
+  return `<span class="tiny">${found.length > 1 ? "Each of these must be true:" : "This must be true:"}${found.slice(0, SHOWN).map((c) => `<br><code>${esc(c)}</code>`).join("")}${rest}</span>`;
+}

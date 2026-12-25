@@ -252,3 +252,16 @@
 **Constat.** Une fois ouverte, la leçon était un bloc de texte allant jusqu'à mille caractères, avec l'exemple en dessous.
 **Décision.** L'exemple vient d'abord, puis « In detail » en paragraphes de deux phrases. Aucun mot ne change : les textes publiés sont versionnés, seule leur présentation bouge.
 **À voir à l'audit.** Dans « Updating page content », le contrôle « Cart title… » échoue aussi quand seuls le prix et le stock sont faux, car il compare toute la page. Le détail affiché reste exact. Changer cela demanderait une version 2 de l'exercice.
+
+## D-044 — `py6.export` passe en version 2 : une bonne réponse était parfois refusée
+
+**Constat.** Une solution officielle a échoué pendant une relecture. Le contrôle aléatoire de `py6.export` tirait parfois une remise supérieure au montant, que l'énoncé demande de refuser. Mesure : 52 refus sur 600 tirages, soit environ 9 %. Le défaut était en ligne depuis la publication de l'exercice.
+**Décision.** Version 2 : les montants tirés vont de 2 à 100 €, au-dessus de la plus grande remise (1,50 €). Le référentiel v1 reste intact, et les preuves déjà obtenues restent lisibles.
+**Recherche du même défaut ailleurs.** Aucun autre cas : 90 autres exercices Python (200 à 300 tirages, 34 pour `py4.bootstrap`), Modules 2 et 4 à 8 d'ATLAS, et les 6 activités du Module 3. Le projet du Module 3 n'a pas été passé sur de nombreux tirages.
+**Pour que cela ne revienne pas.** `tests/scientific/check_seeds.py` passe les 57 solutions en Python standard sur 60 tirages à chaque CI, contre quelques-uns avant.
+
+## D-045 — Un contrôle Python qui échoue dit quelque chose d'utile
+
+**Constat.** J'ai lancé le code de départ des 86 exercices. Quand la fonction ne renvoie rien, l'élève lisait « None », « got None » ou « 'NoneType' object is not subscriptable ». D'autres contrôles disaient seulement « The check failed. »
+**Décision.** « None » est expliqué une fois, sous les contrôles. Un contrôle sans message montre ce qui devait être vrai, tiré des tests que l'élève peut déjà ouvrir.
+**Choix technique.** Tout se passe dans la page. Changer le Runner aurait obligé chaque navigateur à retélécharger Python. Exercices et preuves inchangés.

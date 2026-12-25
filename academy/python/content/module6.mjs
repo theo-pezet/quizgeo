@@ -2448,7 +2448,7 @@ print(load_orders(conn, rows), load_orders(conn, rows))
     },
     {
       id: "py6.export",
-      version: 1,
+      version: 2,
       kind: "function",
       project: "api-data-pipeline",
       title: "Deterministic CSV and JSON exports",
@@ -2646,7 +2646,7 @@ def test_random_rows_shuffled():
     rnd = _random.Random(SEED)
     d = _dir()
     try:
-        rows = [_row(i, round(rnd.random() * 100, 2), rnd.choice([None, 0, 1.5])) for i in range(20)]
+        rows = [_row(i, round(2 + rnd.random() * 98, 2), rnd.choice([None, 0, 1.5])) for i in range(20)]
         a = export_orders(rows, d)
         with open(a["json"], "rb") as f: j1 = f.read()
         rnd.shuffle(rows)

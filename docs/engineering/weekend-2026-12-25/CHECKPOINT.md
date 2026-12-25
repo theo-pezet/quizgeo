@@ -2,9 +2,9 @@
 
 - **Mis à jour :** 2026-12-24, soir
 - **En ligne :** QA9 (`d247bf7`, produit P9 `478d2dc`), 43/43 contrôles externes
-- **Prête à publier :** QA12, branche figée `academy/qa12-ready`, produit `60204b0` (voir `RELEASES.md`). Elle remplace QA11 et QA10
-- **Branches ouvertes :** `claude/friday` (branche de travail). PR 61 à 86 fusionnées, sauf la 82, remplacée par la 83
-- **Avant lundi :** QA12 prête contient les PR 61 à 86. Refaire l’épingle et avancer `academy/qa12-ready` après chaque lot dont la CI est verte (PR 87 en cours)
+- **Prête à publier :** QA12, branche figée `academy/qa12-ready`, produit `c8b04b0` (voir `RELEASES.md`). Elle remplace QA11 et QA10
+- **Branches ouvertes :** `claude/friday` (branche de travail). PR 61 à 87 fusionnées, sauf la 82, remplacée par la 83
+- **Avant lundi :** QA12 prête contient les PR 61 à 87. Refaire l’épingle et avancer `academy/qa12-ready` après chaque lot dont la CI est verte
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 
 | Mission | État |
