@@ -198,6 +198,9 @@ function compile(selector) {
 
 // ---- One page, ready to be read ------------------------------------------
 
+// class=“offer”: curly quotes open no value, so the next words become attributes.
+// A curly quote inside a straight one, or in a text, is ordinary writing.
+const CURLY_ATTRIBUTE = /<[a-z][a-z0-9]*(?:\s+[a-z-]+(?:=(?:"[^"]*"|'[^']*'|[^\s"'<>=“”„‘’«»]+))?)*\s+([a-z-]+)\s?=\s?[“”„‘’«»]/i;
 export function readPage(source) {
   const code = typeof source === "string" ? source : "";
   const plain = blank(code, /<!--[\s\S]*?(?:-->|$)/g);
@@ -218,9 +221,10 @@ export function readPage(source) {
   const parent = (el) => { const p = parents.get(el); return p?.type === "element" ? p : null; };
 
   const loose = /<\/?style/i.test(html) ? "The <style> block is not closed. Write </style> after your last rule." : "";
+  const curly = CURLY_ATTRIBUTE.exec(html);
   const problems = [
-    loose || balanceProblem(html),
-    ...inTree,
+    loose || (curly ? `The quotes around the value of ${curly[1].toLowerCase()} are curly. HTML needs straight ones: ${curly[1].toLowerCase()}="…". Phones and documents often change them.` : balanceProblem(html)),
+    ...(curly ? [] : inTree),
     ...css.errors.map((e) => `CSS: ${e.message}`),
     parsed.limitsExceeded.length || css.limitsExceeded.length ? "The page is too long for this exercise." : "",
   ].filter(Boolean);
