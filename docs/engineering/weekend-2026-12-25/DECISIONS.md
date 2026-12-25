@@ -898,3 +898,7 @@ En marchant dans les pas d'un débutant : réussir le projet d'un module ATLAS, 
 ## Proposition, non engagée — alléger la première visite
 
 180 modules, 1,42 Mo compressé, dont 0,95 Mo de cours Python et web. « Today », la recherche et le passeport lisent les listes d'exercices dès l'ouverture : charger un laboratoire seulement quand on l'ouvre demande un catalogue généré (titres, versions, compétences) et touche tous les laboratoires. À décider avec l'audit : gain sur la première visite seulement, risque sur le calcul des preuves.
+
+## D-131 — Finance : dire quel calcul a été fait
+
+Une réponse fausse sans erreur typique connue n'avait que la correction. Dernier recours, après tous les diagnostics propres aux exercices : la réponse est un nombre de l'énoncé, ou un autre calcul sur les deux bons nombres (« You calculated 800 − 120. Here, divide: 120 ÷ 800. »). Le bon calcul n'est affirmé que si la même opération, aux mêmes places, donne la réponse du cas affiché et de huit autres cas du même exercice. Contrôle sur des cas jamais utilisés : plus de mille messages, tous exacts. Seul le texte change, ni la note, ni la preuve, ni les exercices publiés.

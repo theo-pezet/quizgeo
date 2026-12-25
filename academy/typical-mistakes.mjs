@@ -351,3 +351,48 @@ export function typicalMistake(id, ex, fields, key, x) {
   const other = fields.find((f) => f.key !== key && f.type !== "choice" && f.unit === field.unit && same(x, f.expected, f.decimals));
   return other ? `This is the answer to another box: “${other.label}”.` : null;
 }
+
+// ---- Last chance: what was done with the figures of the question ---------
+
+const SIGNS = [["+", (a, b) => a + b, "add"], ["−", (a, b) => a - b, "take away"], ["×", (a, b) => a * b, "multiply"], ["÷", (a, b) => a / b, "divide"]];
+const givensOf = (data) => (data ?? []).map((d) => {
+  const m = /^[+€]*([\d,]+(?:\.\d+)?) ?([%×]?)$/.exec(String(d.value));
+  return m && { label: d.label, text: String(d.value).replace(/^[+€]+/, ""), value: Number(m[1].replaceAll(",", "")), percent: m[2] === "%" };
+});
+// One calculation on two figures, by their places: 48 ÷ 160, 160 − 48…
+function calculate(givens, { i, j, sign, by100 }) {
+  const a = givens[i], b = givens[j];
+  if (!a || !b) return NaN;
+  const share = (d, other) => (d.percent && !other.percent && (sign === "×" || sign === "÷") ? d.value / 100 : d.value);
+  return SIGNS.find(([s]) => s === sign)[1](share(a, b), share(b, a)) * (by100 ? 100 : 1);
+}
+function calculations(givens, inPercent) {
+  const all = [];
+  for (let i = 0; i < givens.length; i++) for (let j = 0; j < givens.length; j++) {
+    if (i === j) continue;
+    for (const [sign] of SIGNS) if (i < j || sign === "−" || sign === "÷") all.push({ i, j, sign, by100: false });
+    if (inPercent) all.push({ i, j, sign: "÷", by100: true });
+  }
+  return all;
+}
+
+// `data`: the figures shown with the question; `others`: ({ data, fields }) other
+// cases of the same exercise. The right calculation is known only when the same
+// one, on two figures, gives the answer of every case: never by chance.
+export function fromTheFigures(data, others, field, x) {
+  if (same(x, field.expected, field.decimals) || (Number.isInteger(x) && Math.abs(x) < 10)) return null;
+  const givens = givensOf(data);
+  const copied = givens.find((d) => d && same(x, d.value, field.decimals));
+  if (copied) return `This is a figure of the question: “${copied.label}”. The answer is calculated from it.`;
+  if (givens.length > 8 || others.length < 5) return null;
+  const all = calculations(givens, field.unit === "%");
+  const cases = others.map((o) => [givensOf(o.data), o.fields.find((f) => f.key === field.key)]).concat([[givens, field]]);
+  const right = all.filter((c) => cases.every(([g, f]) => f && same(f.expected, calculate(g, c), f.decimals)));
+  if (right.length !== 1) return null;
+  const [good] = right;
+  const done = all.find((c) => c !== good && Math.min(c.i, c.j) === Math.min(good.i, good.j) && Math.max(c.i, c.j) === Math.max(good.i, good.j) && same(x, calculate(givens, c), field.decimals));
+  if (!done) return null;
+  const written = (c) => `${givens[c.i].text} ${c.sign} ${givens[c.j].text}${c.by100 ? " × 100" : ""}`;
+  if (done.sign !== good.sign) return `You calculated ${written(done)}. Here, ${SIGNS.find(([s]) => s === good.sign)[2]}: ${written(good)}.`;
+  return done.i === good.i ? null : `You calculated ${written(done)}. It is the other way round: ${written(good)}.`;
+}
