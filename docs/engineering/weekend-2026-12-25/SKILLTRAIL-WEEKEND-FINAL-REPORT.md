@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`5212ac1`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`7965344`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -32,6 +32,7 @@
 | 87 | `9fe2268` | Exemple d'abord dans les leçons des Modules 2 et 3 ; paquet QA12 refait |
 | 88 | `a6cf3b9` | Correction de `py6.export` (v2), contrôle multi-tirages permanent, contrôles Python expliqués |
 | 89 | `5212ac1` | Réponses négatives possibles sur téléphone (touche ±) |
+| 90 | `7965344` | Questions : ni la longueur ni la place ne donnent la réponse |
 
 ## C. Développements
 

@@ -88,3 +88,4 @@
 - PR 89 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `5212ac1`.
 - Finance : mauvaises réponses de 216 questions réécrites, pour que la longueur ne trahisse plus la bonne (D-047). Tableur : « 1,5 » dans une formule reçoit un conseil précis.
 - Python : dans 61 des 66 questions de lecture, la bonne réponse était la deuxième ; 11 exercices passent en version 2 (D-048).
+- PR 90 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7965344`.
