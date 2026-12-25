@@ -13,6 +13,7 @@ import { MODULE8 } from "./module8.mjs";
 import { M0_EXTRA, M2_EXTRA, M3_EXTRA, M5_EXTRA } from "./consolidation.mjs";
 import { CHART_STEPS } from "./chart-steps.mjs";
 import { MODEL_STEPS } from "./model-steps.mjs";
+import { FIRST_LINES } from "./first-lines.mjs";
 import { LLM_STEPS } from "./llm-steps.mjs";
 import { DATE_STEPS } from "./date-steps.mjs";
 import { ARRAY_STEPS } from "./array-steps.mjs";
@@ -26,6 +27,8 @@ import { withQuestionsV2 } from "./questions-v2.mjs";
 // Second activities for single-activity skills (tranche 5, lot C), placed
 // at the end of their modules so earlier numbering stays as it was.
 MODULE0.exercises.push(...M0_EXTRA);
+// The very first lines come before the first formula; the exercises after them are unchanged.
+MODULE0.exercises.unshift(...FIRST_LINES);
 MODULE2.exercises.push(...M2_EXTRA);
 MODULE3_PANDAS.exercises.push(...M3_EXTRA);
 // One tool at a time, before the first real export.

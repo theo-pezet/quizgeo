@@ -24,6 +24,17 @@
 const freezeTests = (tests) => Object.freeze(tests);
 
 export const REFERENTIALS = Object.freeze({
+  "py0.first-print@1": freezeTests({"test_text":"python.python-programs.write","test_only_this":"python.python-programs.write"}),
+  "py0.first-order@1": freezeTests({"test_first":"python.python-programs.write","test_story":"python.python-programs.write"}),
+  "py0.first-name@1": freezeTests({"test_total":"python.python-programs.write","test_shown":"python.python-programs.write"}),
+  "py0.first-quotes@1": freezeTests({"test_shop":"python.python-programs.write","test_stock":"python.python-programs.write"}),
+  "py0.first-error@1": freezeTests({"test_shown":"python.python-programs.write","test_names":"python.python-programs.write"}),
+  "py0.first-change@1": freezeTests({"test_stock":"python.python-programs.write","test_shown":"python.python-programs.write"}),
+  "py0.first-sentence@1": freezeTests({"test_name":"python.python-programs.write","test_sentence":"python.python-programs.write"}),
+  "py0.first-list@1": freezeTests({"test_products":"python.python-programs.write","test_done":"python.python-programs.write"}),
+  "py0.first-total@1": freezeTests({"test_total":"python.python-programs.write","test_shown":"python.python-programs.write"}),
+  "py0.first-choice@1": freezeTests({"test_low":"python.python-programs.write","test_all":"python.python-programs.write"}),
+  "py0.first-function@1": freezeTests({"test_small":"python.python-programs.write","test_free":"python.python-programs.write","test_new_amounts":"python.python-programs.write"}),
   "py0.ctr@1": freezeTests({"test_ctr_value":"python.arithmetic-operators.write","test_printed":"python.python-programs.write"}),
   "py0.text-to-numbers@1": freezeTests({"test_types":"python.variables-and-types.write","test_cpa":"python.variables-and-types.write","test_printed":"python.variables-and-types.write"}),
   "py0.pacing@1": freezeTests({"test_example":"python.arithmetic-operators.write","test_exact_weeks":"python.arithmetic-operators.write","test_new_data":"python.arithmetic-operators.write"}),

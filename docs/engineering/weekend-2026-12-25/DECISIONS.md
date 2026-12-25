@@ -845,3 +845,11 @@
 **Lenteur.** Chercher un conseil relisait toutes les formules et recalculait toute la feuille à chaque essai. Les formules lues sont gardées, et seule la cellule voulue est calculée.
 **Preuve.** 1 632 corrections d'exercices anciens et nouveaux donnent exactement les mêmes résultats et messages avant et après. Total : 71 s puis 17 s ; pire cas : 0,65 s puis 0,13 s sur la machine de test.
 **Limite.** Le temps sur un vrai téléphone n'a pas été mesuré.
+
+## D-122 — Python : partir vraiment de zéro
+
+**Constat.** En suivant le parcours d'un débutant sur téléphone : le premier exercice Python demandait une formule de pourcentage, le troisième une fonction.
+**Décision.** Onze activités très courtes avant lui, une idée à la fois : afficher, ordre des lignes, variable, guillemets, première erreur, valeur qui change, phrase, liste, total, choix, première fonction. Elles sont dans le Module 0 : aucun numéro de module ne change, aucun exercice publié non plus.
+**Passeport.** Elles ne comptent que pour « un programme qui affiche son résultat ». Une réponse tapée à la main (`total = 72`) passe : le programme n'est pas relancé avec d'autres nombres. C'est accepté pour des premiers pas, et c'est la raison de cette règle. La fonction finale, elle, est vérifiée sur de nouveaux montants.
+**Orientation.** « Your next step » commence ici, avec un lien pour ceux qui savent déjà coder. Quelqu'un qui a déjà travaillé plus loin n'y est jamais renvoyé.
+**À faire valider.** Les textes, par une personne qui n'a jamais codé.

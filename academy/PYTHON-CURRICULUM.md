@@ -355,3 +355,9 @@ exercise of that size fails the test until it has a plan.
 Aucun modèle réel n'est appelé : `ask` est une fonction donnée à l'apprenant, avec des réponses préparées. Pas de réseau, pas de clé, pas de coût. Une notion ajoutée à la carte (`language-models-in-code`, extension Academy) et trois compétences (`write`, `debug`, `interpret`). `llm-steps.test.mjs` vérifie que d'autres écritures justes passent.
 
 **Projet libre associé (`content/harbor-assistant.mjs`, `PRACTICE_TEMPLATES`) :** « Should an assistant sort the messages? ». Quarante messages triés à la main, les réponses enregistrées de deux prompts, trois fonctions à écrire (`sort_message`, `judge`, `month_cost`), puis une recommandation. Données : `tools/make-assistant-dataset.py`. Les chiffres du corrigé sont recalculés sans Python par `harbor-assistant.test.mjs`, qui exécute aussi le programme et refuse huit erreurs typiques.
+
+## 22. Les toutes premières lignes (25 décembre 2026)
+
+**`python/content/first-lines.mjs`**, onze activités `py0.first-*` au début du Module 0 : `print`, `order`, `name`, `quotes`, `error`, `change`, `sentence`, `list`, `total`, `choice`, `function`. Avant, le premier exercice demandait un pourcentage et le troisième une fonction : rien pour quelqu'un qui n'a jamais écrit de code. Les exercices publiés suivent, inchangés et dans le même ordre ; les modules gardent leur numéro.
+
+Programmes de dix lignes au plus, aucune ligne plus large qu'un téléphone. Toutes prouvent seulement « Write a program that prints its result » : elles sont trop petites pour prouver les boucles ou les conditions. Une personne qui a déjà travaillé plus loin n'y est pas renvoyée ; une personne qui sait déjà coder a un lien pour les passer.

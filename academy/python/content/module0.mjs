@@ -11,7 +11,7 @@ export const MODULE0 = {
   id: "reading-to-writing",
   title: "From reading to writing",
   summary: "Variables, types, operations, conditions, loops, functions, lists and dictionaries — written, run and tested on marketing tasks.",
-  recap: "On mobile you read code and predicted what it prints (Getting started and Structures). Here you write it: a blank line is harder than a multiple choice, and that is the point.",
+  recap: "Never written code? The first eleven activities start from zero, one idea at a time. After them: on mobile you read code and predicted what it prints (Getting started and Structures). Here you write it: a blank line is harder than a multiple choice, and that is the point.",
   exercises: [
     {
       id: "py0.ctr",
