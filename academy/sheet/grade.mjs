@@ -4,6 +4,7 @@
 // do not, on their own, prove understanding — the correction says so.
 
 import { parse, evaluateSheet, references, isError, sheetBounds } from "./formula.mjs";
+import { repairAdvice } from "./repair.mjs";
 
 const close = (x, expected, decimals) => typeof x === "number" && Math.abs(x - expected) <= 0.5 * 10 ** -decimals + 1e-9;
 const show = (v) => (isError(v) ? v.code : typeof v === "number" ? String(Math.round(v * 10000) / 10000) : String(v));
@@ -33,6 +34,18 @@ export function gradeSheet(sheet, fields, answers) {
   const bounds = sheetBounds(sheet.cells, fields.map((f) => f.key));
   const shown = evaluateSheet({ ...sheet.cells, ...formulas }, bounds);
   const variantValues = sheet.variants.map((v) => evaluateSheet({ ...sheet.cells, ...v.cells, ...formulas }, bounds));
+  // Only the message depends on this: a repair never changes the status.
+  const isRight = (f, candidate) =>
+    [{ cells: {}, expected: { [f.key]: f.expected } }, ...sheet.variants].every((v) =>
+      close(evaluateSheet({ ...sheet.cells, ...v.cells, ...formulas, [f.key]: candidate }, bounds)[f.key], v.expected[f.key], f.decimals));
+  const whereItGoesWrong = (f) => repairAdvice(formulas[f.key], (candidate) => isRight(f, candidate), {
+    key: f.key,
+    cells: [...inputs, ...fields.map((x) => x.key)].filter((k) => k !== f.key),
+    numbers: sheet.cells,
+    percents: new Set([...inputs].filter((k) => /%/.test(String(sheet.cells["A" + k.slice(1)] ?? "")) || /%/.test(String(sheet.cells[k[0] + "1"] ?? "")))),
+    others: Object.entries(formulas).filter(([k, text]) => k !== f.key && text.startsWith("=") && isRight(fields.find((x) => x.key === k), text)),
+  });
+  const builtOn = (names) => (names.length ? `This formula uses ${names.join(", ")}, which ${names.length === 1 ? "is" : "are"} not right yet. Fix ${names.length === 1 ? "it" : "them"} first.` : null);
   const items = fields.map((f) => {
     const raw = formulas[f.key];
     const base = { key: f.key, label: f.label, unit: "", type: "formula", answer: raw, expected: f.expected, value: show(shown[f.key]) };
@@ -49,15 +62,13 @@ export function gradeSheet(sheet, fields, answers) {
     if (!refs.some((r) => inputs.has(r) || r in formulas))
       return { ...base, status: "incorrect", method: "constant", message: "This formula only contains numbers. Use cell references (like B2) so it follows the figures." };
     const v = shown[f.key];
-    if (isError(v)) return { ...base, status: "incorrect", method: "error", message: `${v.code} ${v.message}` };
-    if (!close(v, f.expected, f.decimals)) {
-      // Built on another answer that is not right yet? Say so.
-      const wrongInputs = refs.filter((ref) => ref in formulas && ref !== f.key && !close(shown[ref], fields.find((x) => x.key === ref)?.expected, fields.find((x) => x.key === ref)?.decimals ?? 2));
-      return { ...base, status: "incorrect", method: "formula", message: wrongInputs.length ? `This formula uses ${wrongInputs.join(", ")}, which ${wrongInputs.length === 1 ? "is" : "are"} not right yet. Fix ${wrongInputs.length === 1 ? "it" : "them"} first.` : null };
-    }
+    // Built on another answer that is not right yet? Say so.
+    const wrongInputs = refs.filter((ref) => ref in formulas && ref !== f.key && !close(shown[ref], fields.find((x) => x.key === ref)?.expected, fields.find((x) => x.key === ref)?.decimals ?? 2));
+    if (isError(v)) return { ...base, status: "incorrect", method: "error", message: [`${v.code} ${v.message}`, builtOn(wrongInputs) ?? whereItGoesWrong(f)].filter(Boolean).join(" ") };
+    if (!close(v, f.expected, f.decimals)) return { ...base, status: "incorrect", method: "formula", message: builtOn(wrongInputs) ?? whereItGoesWrong(f) };
     const fails = sheet.variants.filter((variant, i) => !close(variantValues[i][f.key], variant.expected[f.key], f.decimals));
     if (fails.length)
-      return { ...base, status: "incorrect", method: "not-general", message: "Right with these figures, but not when they change: a figure may be typed inside the formula instead of its cell, or a reference may point to the wrong cell." };
+      return { ...base, status: "incorrect", method: "not-general", message: "Right with these figures, but not when they change: " + (whereItGoesWrong(f) ?? "a figure may be typed inside the formula instead of its cell, or a reference may point to the wrong cell.") };
     return { ...base, status: "correct", method: "formula", message: null };
   });
   return { items };
