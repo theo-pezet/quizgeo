@@ -238,3 +238,4 @@
 - HTML : liens vers un autre site acceptés à la lecture, neutralisés dans l'aperçu (D-137).
 - Accessibilité : le nom des boutons de navigation est leur texte (commande vocale), titre du panneau de mission au bon niveau. Reste une alerte d'une règle expérimentale d'axe sur « Search », sans effet.
 - Relecture : pandas (six réponses recalculées), première page HTML, premières lignes JavaScript. Un défaut trouvé et corrigé (D-137). Lenteur de `sheet/tables.test.mjs` examinée : 200 cas par exercice, gardés.
+- Finance : les milliers écrits avec une virgule sont redemandés, plus notés faux (D-138). Dix façons d'écrire un nombre juste essayées sur toutes les leçons.

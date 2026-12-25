@@ -12,6 +12,7 @@ import {
   recommendation,
   recommendations,
   compute,
+  decimalNote,
   readAnswer,
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
@@ -2793,8 +2794,10 @@ document.addEventListener("submit", (e) => {
     const rounded = r === null ? null : round2(r);
     form.querySelector("output").textContent =
       r === null ? "Use valid numbers and a nonzero divisor." : fmtPlain(rounded);
-    $("calcExact").textContent =
-      r !== null && r !== rounded ? "Rounded to 2 decimals. Exact: " + String(+r.toPrecision(12)) : "";
+    $("calcExact").textContent = r === null ? "" : [
+      r !== rounded ? "Rounded to 2 decimals. Exact: " + String(+r.toPrecision(12)) : "",
+      ...new Set([decimalNote(values.left), decimalNote(values.right)]),
+    ].filter(Boolean).join(" ");
     form.querySelector('[data-action="calc-reuse"]').hidden = r === null;
     form.dataset.result = r === null ? "" : String(+r.toPrecision(12));
     return;

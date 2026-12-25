@@ -829,6 +829,21 @@ export function beginItem(s, lessonId, itemId, opts = {}) {
 // method: 26.325 can be written 26.32 or 26.33. Whole numbers stay strict.
 const lastDigit = (f, x) => f.decimals >= 2 && Math.abs(f.expected) >= 1 && Math.abs(x - f.expected) <= 10 ** -f.decimals + 1e-9;
 
+const near = (f, x) => Math.abs(x - f.expected) <= 0.5 * 10 ** -f.decimals + 1e-9;
+
+// “156,800” is a decimal for some people, and thousands for others and on our
+// own pages. Read as a decimal it would be marked wrong without a word: ask.
+const asThousands = (text) => /^([+-]?)([1-9]\d{0,2}),(\d{3})$/.exec(String(text).trim().replaceAll("−", "-"));
+// For the calculator, which gives its result and says how it read the number.
+export function decimalNote(text) {
+  const m = asThousands(text);
+  return m ? `“${String(text).trim()}” was read as ${Number(`${m[1]}${m[2]}.${m[3]}`)}. If you mean thousands, write ${m[1]}${m[2]}${m[3]}.` : "";
+}
+function twoReadings(text) {
+  const m = asThousands(text);
+  return m ? `“${text}” can be read in two ways. Write ${m[1]}${m[2]}${m[3]}, or ${m[1]}${m[2]}.${m[3]} with a dot for a decimal.` : null;
+}
+
 // Generic checks that apply to any numeric answer, after the exercise's own.
 function generalDiagnosis(f, x) {
   if (f.unit === "%" && Math.abs(x * 100 - f.expected) < 0.01 && f.expected !== 0)
@@ -868,6 +883,7 @@ export function submitItem(s, slot, answers) {
     const x = r.error ? null : parseNumber(r.text);
     if (r.error) errors[f.key] = r.error;
     else if (x === null) errors[f.key] = "Enter a number, using a dot or a comma for decimals and no thousands separators.";
+    else if (twoReadings(r.text) && !near(f, x)) errors[f.key] = twoReadings(r.text);
     else read[f.key] = x;
   }
   if (Object.keys(errors).length) return { errors };
@@ -877,7 +893,7 @@ export function submitItem(s, slot, answers) {
   } catch {}
   const items = p.snapshot.fields.map((f) => {
     const x = read[f.key];
-    const exact = f.type === "choice" ? x === f.expected : Math.abs(x - f.expected) <= 0.5 * 10 ** -f.decimals + 1e-9;
+    const exact = f.type === "choice" ? x === f.expected : near(f, x);
     const typical = exact || f.type === "choice" ? null : (ex?.diagnose?.(f.key, x) ?? null);
     const ok = exact || (f.type !== "choice" && !typical && lastDigit(f, x));
     const message = ok || f.type === "choice" ? null : (typical ?? typicalMistake(p.generator?.id, ex, p.snapshot.fields, f.key, x) ?? generalDiagnosis(f, x) ?? fromTheFigures(p.snapshot.data, otherCases(p.generator), f, x) ?? fromTheSteps(ex?.steps, f, x));
