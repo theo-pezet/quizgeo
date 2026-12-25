@@ -177,10 +177,43 @@ const NEW = (query, call = "_expected", columns) => `    for i in range(4):
         _check(${query}, s, ${call}(s), ${columns})`;
 const cols = (...names) => names.map((n) => JSON.stringify(n)).join(", ");
 
+// Before ORDER BY is taught, the rows may come in any order.
+const ANY = `
+
+def _any(query, s, expected, *columns):
+    try:
+        _check(query, s, expected, *columns)
+    except AssertionError as e:
+        if not str(e).startswith("The rows are right"):
+            raise`;
+
 const DEFAULTS = { version: 1, mobile: [], files: FILES };
 const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...TABLES] : undefined });
 
 const Q = {
+  columns: `
+SELECT name, price
+FROM products`,
+  lamps: `
+SELECT name, price
+FROM products
+WHERE category = 'Lamps'`,
+  cheap: `
+SELECT name, price
+FROM products
+WHERE price < 30`,
+  dearest: `
+SELECT name, price
+FROM products
+ORDER BY price DESC, name
+LIMIT 3`,
+  paidCount: `
+SELECT COUNT(*) AS paid
+FROM orders
+WHERE status = 'paid'`,
+  pieces: `
+SELECT SUM(quantity) AS pieces
+FROM lines`,
   where: `
 SELECT name, price
 FROM products
@@ -342,18 +375,177 @@ const but = (sql, ...pairs) => {
 export const MODULE8 = {
   id: "sql-questions",
   title: "SQL: ask a database a question",
-  summary: "From the first SELECT to window functions: choose, group, join, compare months — and see when a number that looks right is wrong.",
+  summary: "From one table and its columns to window functions: choose, group, join, compare months — and see when a number that looks right is wrong.",
   recap: "On mobile: SQL from Python. Here: you write the queries yourself, on the database of a small shop. You only need Module 0 to start.",
   exercises: [
     ex({
+      id: "py8.first-columns",
+      kind: "program",
+      title: "Choose the columns",
+      mobile: ["py-sql-1"],
+      concepts: ["sql-queries"],
+      goal: "Read a table, and keep only the columns you need.",
+      instructions: [
+        "A database keeps its data in tables. A table looks like a sheet: rows and columns. SQL is the language to ask it questions.",
+        "You write only between the two groups of three quotes. The Python around them opens the shop's database and shows the answer.",
+        "Run the start code: SELECT * gives every column of products. Now keep two columns only: the name and the price, in this order.",
+      ],
+      starter: one("SELECT *\nFROM products"),
+      solution: one(Q.columns),
+      tests: tests(`
+def _expected(s):
+    return [(p.name, p.price) for p in s.products]${ANY}`, `
+def test_example():
+    """The name and the price of the nine products."""
+    s = _example()
+    _any(QUERY, s, _expected(s), ${cols("name", "price")})
+
+def test_new_data():
+    """The same question to other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("name", "price")).replace("_check", "_any")}`),
+      wrong: [but(Q.columns, ["name, price", "price, name"]), but(Q.columns, ["name, price", "name"]), but(Q.columns, ["products", "lines"])].map(one),
+      hints: ["The star means “every column”. Put the names of two columns in its place.", "A comma goes between the two names.", "SELECT name, price"],
+      docs: [["SELECT … FROM …", "SELECT says which columns, FROM says which table."], ["Capital letters", "SELECT or select: SQL reads both. Capitals help people see its words."]],
+      takeaway: "SELECT chooses the columns. Ask only for what you need: the answer is easier to read.",
+      skill: "python.sql-queries.read",
+    }),
+    ex({
+      id: "py8.first-rows",
+      kind: "program",
+      title: "Keep some rows",
+      mobile: ["py-sql-1"],
+      concepts: ["sql-queries"],
+      goal: "Keep only the rows that match, with a text, then with a number.",
+      instructions: [
+        "WHERE goes after FROM. It keeps the rows for which something is true: WHERE city = 'Lyon' keeps the customers in Lyon.",
+        "A text goes between single quotes, written exactly as in the table. A number has no quotes.",
+        "LAMPS: the name and the price of the products of the category Lamps.",
+        "CHEAP: the name and the price of the products that cost less than 30.",
+      ],
+      starter: several({ LAMPS: "SELECT name, price\nFROM products", CHEAP: "SELECT name, price\nFROM products" }),
+      solution: several({ LAMPS: Q.lamps, CHEAP: Q.cheap }),
+      tests: tests(`
+def _lamps(s):
+    return [(p.name, p.price) for p in s.products if p.category == "Lamps"]
+
+def _cheap(s):
+    return [(p.name, p.price) for p in s.products if p.price < 30]${ANY}`, `
+def test_lamps():
+    """LAMPS gives the lamps, and nothing else."""
+    s = _example()
+    _any(LAMPS, s, _lamps(s), ${cols("name", "price")})
+
+def test_cheap():
+    """CHEAP gives the products under 30. A product at exactly 30 is not one of them."""
+    s = _example()
+    _any(CHEAP, s, _cheap(s), ${cols("name", "price")})
+
+def test_new_data():
+    """Both questions to other shops, different at every test run."""
+    for i in range(4):
+        s = _shop(SEED + i)
+        _any(LAMPS, s, _lamps(s), ${cols("name", "price")})
+        _any(CHEAP, s, _cheap(s), ${cols("name", "price")})`),
+      wrong: [several({ LAMPS: Q.lamps, CHEAP: but(Q.cheap, ["< 30", "<= 30"]) }), several({ LAMPS: but(Q.lamps, ["'Lamps'", "'lamps'"]), CHEAP: Q.cheap }), several({ LAMPS: Q.lamps, CHEAP: but(Q.cheap, ["< 30", "> 30"]) }), several({ LAMPS: Q.cheap, CHEAP: Q.cheap })],
+      hints: ["Add one line at the end of each query. It starts with WHERE.", "LAMPS looks at the column category, CHEAP at the column price.", "WHERE category = 'Lamps' and WHERE price < 30"],
+      docs: [["WHERE", "Keeps the rows for which the comparison is true."], ["Comparing", "= equal, <> different, < smaller, > greater, <= and >= accept the number itself."]],
+      takeaway: "SELECT chooses columns, WHERE chooses rows.",
+      skill: "python.sql-queries.read",
+    }),
+    ex({
+      id: "py8.first-order",
+      kind: "program",
+      title: "The three most expensive products",
+      mobile: ["py-sql-1"],
+      concepts: ["sql-queries"],
+      goal: "Sort the rows, and keep the first ones.",
+      instructions: [
+        "Without an order, a database may give its rows in any order. ORDER BY price sorts from the smallest to the largest. ORDER BY price DESC starts with the largest.",
+        "LIMIT 3 keeps the first three rows. It is always the last line.",
+        "Give the name and the price of the three most expensive products, the most expensive first. For the same price, use the alphabetical order of the names: write a comma, then name.",
+      ],
+      starter: one("SELECT name, price\nFROM products\nORDER BY price"),
+      solution: one(Q.dearest),
+      tests: tests(`
+def _expected(s):
+    return sorted([(p.name, p.price) for p in s.products], key=lambda row: (-row[1], row[0]))[:3]`, `
+def test_example():
+    """The three most expensive products, in order."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("name", "price")})
+
+def test_same_price():
+    """Two products at the same price come in alphabetical order."""
+    s = _open(customers=[], orders=[], lines=[], products=[(1, "Wine rack", "Storage", 60, 1), (2, "Cork board", "Storage", 60, 1), (3, "Oak box", "Storage", 12, 1), (4, "Birch desk", "Tables", 90, 1)])
+    _check(QUERY, s, [("Birch desk", 90), ("Cork board", 60), ("Wine rack", 60)], ${cols("name", "price")})
+
+def test_new_data():
+    """The same question to other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("name", "price"))}`),
+      wrong: [but(Q.dearest, [" DESC", ""]), but(Q.dearest, ["\nLIMIT 3", ""]), but(Q.dearest, ["price DESC, name", "price DESC, name DESC"]), but(Q.dearest, ["price DESC, name", "name, price DESC"])].map(one),
+      hints: ["DESC goes just after price. It is short for “descending”.", "ORDER BY price DESC, name sorts by price, and uses the name only when two prices are the same.", "ORDER BY price DESC, name — then, on the next line, LIMIT 3"],
+      docs: [["ORDER BY", "Sorts. DESC: largest first. A second column, after a comma, decides between equal rows."], ["LIMIT", "Keeps the first rows. Sort first: without ORDER BY, “the first three” means nothing."]],
+      takeaway: "Sort, then cut: a top 3 is ORDER BY and LIMIT together.",
+      skill: "python.sql-queries.read",
+    }),
+    ex({
+      id: "py8.first-count",
+      kind: "program",
+      title: "Count and add up",
+      mobile: ["py-sql-1"],
+      concepts: ["sql-queries"],
+      goal: "Get one number from many rows.",
+      instructions: [
+        "COUNT(*) counts the rows. SUM(price) adds up a column. The answer is one row, with one number.",
+        "AS gives a name to the result: COUNT(*) AS customers.",
+        "PAID: how many orders are paid? The table is orders, and its column status holds paid or cancelled. Call the result paid.",
+        "PIECES: how many pieces are there in all the lines? The table is lines, and its column is quantity. Call the result pieces.",
+      ],
+      starter: several({ PAID: "SELECT *\nFROM orders", PIECES: "SELECT *\nFROM lines" }),
+      solution: several({ PAID: Q.paidCount, PIECES: Q.pieces }),
+      tests: tests(`
+def _count(s):
+    return [(len(_paid(s)),)]
+
+def _pieces(s):
+    return [(sum(l.quantity for l in s.lines),)]
+
+def _name(query, s, name):
+    got = s.db.execute(query).description[0][0]
+    assert got.lower() == name, f"The result is called {got}. Write AS {name} after the calculation."`, `
+def test_paid():
+    """PAID counts the paid orders, and calls the number paid."""
+    s = _example()
+    _check(PAID, s, _count(s), "paid")
+    _name(PAID, s, "paid")
+
+def test_pieces():
+    """PIECES adds up the quantities, and calls the total pieces."""
+    s = _example()
+    _check(PIECES, s, _pieces(s), "pieces")
+    _name(PIECES, s, "pieces")
+
+def test_new_data():
+    """Both questions to other shops, different at every test run."""
+    for i in range(4):
+        s = _shop(SEED + i)
+        _check(PAID, s, _count(s), "paid")
+        _check(PIECES, s, _pieces(s), "pieces")`),
+      wrong: [several({ PAID: but(Q.paidCount, ["\nWHERE status = 'paid'", ""]), PIECES: Q.pieces }), several({ PAID: Q.paidCount, PIECES: but(Q.pieces, ["SUM(quantity)", "COUNT(*)"]) }), several({ PAID: Q.paidCount, PIECES: but(Q.pieces, ["SUM(quantity)", "COUNT(quantity)"]) }), several({ PAID: but(Q.paidCount, [" AS paid", ""]), PIECES: Q.pieces })],
+      hints: ["Put the calculation in the place of the star.", "PAID needs a WHERE too: status = 'paid'.", "SELECT COUNT(*) AS paid FROM orders WHERE status = 'paid' — and SELECT SUM(quantity) AS pieces FROM lines"],
+      docs: [["COUNT(*), SUM(…), AVG(…), MIN(…), MAX(…)", "Count, add up, average, smallest, largest."], ["AS", "The name of the column in the answer."]],
+      takeaway: "COUNT(*) counts rows; SUM adds what is in them. A line with 4 pieces is one row.",
+      skill: "python.sql-queries.read",
+    }),
+    ex({
       id: "py8.select-where",
       kind: "program",
-      title: "Your first query: what can we sell today?",
+      title: "What can we sell today?",
       mobile: ["py-sql-1"],
       concepts: ["sql-queries", "sql-from-python"],
       goal: "Choose columns, keep some rows, and put them in order.",
       instructions: [
-        "The shop keeps its data in a small database. shop.sql fills it, and the start code already opens it. You write the SQL, between the triple quotes.",
+        "Now everything in one query: columns, rows and order. As before, you write between the triple quotes.",
         "A customer wants a present for at most €50. Give the name and the price of each product that costs €50 or less and is in stock (stock is more than 0).",
         "Cheapest first. For the same price, in the alphabetical order of the names.",
       ],

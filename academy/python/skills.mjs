@@ -69,6 +69,7 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("web-apis-and-secrets", "interpret", "Explain safe API-key handling and secret-free logs"),
   S("sql-from-python", "write", "Create SQLite schemas and query them with parameters"),
   S("sql-from-python", "interpret", "Explain joins, NULL aggregates and parameterised queries"),
+  S("sql-queries", "read", "Read one table in SQL: choose columns, keep rows, sort and count"),
   S("sql-queries", "write", "Write SQL that filters, sorts and groups, missing values included"),
   S("sql-queries", "interpret", "Predict what an SQL query returns, and say what its numbers mean"),
   S("sql-joins", "write", "Join tables in SQL without losing or repeating rows"),

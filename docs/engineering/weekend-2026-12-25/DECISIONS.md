@@ -860,3 +860,11 @@
 **Décision.** Sept activités et un projet avant le Module 2, sur le moteur du Module 2B, sans changer le Runner ni ses limites. Détails et limites : `academy/atlas/FIRST.md`.
 **Aussi.** Quand un nom attendu manque, le message distingue une valeur d'une fonction. L'éditeur est plus court quand il y a peu de lignes à écrire : les boutons restent proches sur téléphone.
 **À auditer.** Les cinq premières activités acceptent un résultat tapé à la main ; elles donnent pourtant des compétences au passeport, propres à ce module (`web.first-*`), jamais celles du Module 2.
+
+## D-124 — SQL : quatre premières requêtes
+
+Même constat que D-122 et D-123 : la première requête cumulait colonnes, deux conditions et double tri. Quatre activités passent avant, un mot de SQL à la fois. Compétence séparée (`python.sql-queries.read`). Le module n'a jamais été publié : `py8.select-where` garde sa requête, seuls son titre et sa première consigne changent.
+
+## D-125 — Accueil : un départ pour chaque matière
+
+À la première visite, l'accueil ne proposait que les ratios. Sous cette carte, inchangée, quatre lignes mènent au premier pas des autres matières : tableur, Python, bases de données, pages web (si ATLAS est disponible). Elles disparaissent dès qu'il y a du travail à reprendre. Un seul bouton orange reste à l'écran.

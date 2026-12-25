@@ -2011,6 +2011,58 @@
    ]
   },
   {
+   "id": "python:py8.first-columns",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.read"
+   ]
+  },
+  {
+   "id": "python:py8.first-rows",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.read"
+   ]
+  },
+  {
+   "id": "python:py8.first-order",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.read"
+   ]
+  },
+  {
+   "id": "python:py8.first-count",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.read"
+   ]
+  },
+  {
    "id": "python:py8.select-where",
    "version": 1,
    "module": "sql-questions",
@@ -4563,6 +4615,26 @@
    "from": "python:py5.review-dashboard",
    "type": "practises",
    "to": "concept:automation-and-scheduling"
+  },
+  {
+   "from": "python:py8.first-columns",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.first-rows",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.first-order",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.first-count",
+   "type": "practises",
+   "to": "concept:sql-queries"
   },
   {
    "from": "python:py8.select-where",

@@ -43,6 +43,10 @@ function write(exercise, queries) {
 
 const PAID = "FROM lines JOIN products ON products.id = product_id JOIN orders ON orders.id = order_id WHERE status = 'paid'";
 const OTHERS = [
+  ["first-columns", "select products.name, products.price from products order by price;"],
+  ["first-rows", { LAMPS: "SELECT name, price FROM products WHERE category LIKE 'lamps' ORDER BY price", CHEAP: "SELECT name, price FROM products WHERE NOT price >= 30" }],
+  ["first-order", "SELECT name, price FROM products ORDER BY 2 DESC, 1 ASC LIMIT 3"],
+  ["first-count", { PAID: "SELECT SUM(status = 'paid') AS paid FROM orders", PIECES: 'SELECT TOTAL(quantity) AS "Pieces" FROM lines' }],
   ["select-where", "select name, price from products where not price > 50 and stock >= 1 order by 2, 1;"],
   ["null", { UNKNOWN: "SELECT id, name FROM customers WHERE city IS NULL", ELSEWHERE: "SELECT * FROM customers WHERE city IS NOT 'Lyon' ORDER BY id" }],
   ["null", { UNKNOWN: "SELECT id, name FROM customers WHERE COALESCE(city, '') = '' ORDER BY id", ELSEWHERE: "SELECT * FROM customers WHERE COALESCE(city, '?') <> 'Lyon' ORDER BY id" }],
@@ -99,7 +103,7 @@ test("start codes run, and no check passes before the learner writes", { timeout
 
 test("every SQL skill can be shown again on another activity", () => {
   const skills = new Set(MODULE8.exercises.flatMap((e) => Object.values(objectivesOf(e))).filter((s) => s.startsWith("python.sql-")));
-  assert.equal(skills.size, 5);
+  assert.equal(skills.size, 6);
   for (const s of skills) assert.ok(EXERCISES.filter((e) => Object.values(objectivesOf(e)).includes(s)).length >= 2, s);
 });
 

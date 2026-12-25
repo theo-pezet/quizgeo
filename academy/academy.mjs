@@ -864,7 +864,17 @@ function todayStartCard(tag = "h1") {
     <div class="stack"><span class="eyebrow">Start here</span><${t} id="today-start-title">Start with the foundations</${t}>
     <p class="muted">Ratios, percentages, margins and break-even: short lessons you can read without calculating, then practise step by step.</p>
     <div class="row"><button class="btn primary" type="button" data-action="l-lesson-math.ratios">Start: Fractions and ratios →</button><button class="btn" type="button" data-action="l-overview">Open the programme</button></div></div>
-  </section>`;
+  </section>${otherStartsHtml()}`;
+}
+// Not everyone comes for the ratios: the first step of each other subject.
+function otherStartsHtml() {
+  const rows = [
+    ["Spreadsheets", "Write your first formulas on the numbers of a shop.", "l-lesson-fin.sheet"],
+    ["Python", "Your first line of code. You need no experience.", "py-open-py0.first-print"],
+    ["Databases", "Your first questions in SQL, one word at a time.", "py-open-py8.first-columns"],
+    ...(atlasUI ? [["Web pages", "What a page is made of, in HTML.", "atlas-open-atlas.html-document"]] : []),
+  ];
+  return `<section class="section" id="otherStarts" aria-labelledby="other-starts-title"><h2 id="other-starts-title">Or start with something else</h2><div class="rows">${rows.map(([title, text, action]) => `<button class="listrow" type="button" data-action="${action}"><span class="grow"><strong>${title}</strong><small>${text}</small></span><span aria-hidden="true">›</span></button>`).join("")}</div></section>`;
 }
 // Reviews are planned in Finance only. Python and ATLAS have their own way to
 // come back to a skill: say where, to a learner who has worked there.

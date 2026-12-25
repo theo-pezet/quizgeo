@@ -361,3 +361,7 @@ Aucun modèle réel n'est appelé : `ask` est une fonction donnée à l'apprenan
 **`python/content/first-lines.mjs`**, onze activités `py0.first-*` au début du Module 0 : `print`, `order`, `name`, `quotes`, `error`, `change`, `sentence`, `list`, `total`, `choice`, `function`. Avant, le premier exercice demandait un pourcentage et le troisième une fonction : rien pour quelqu'un qui n'a jamais écrit de code. Les exercices publiés suivent, inchangés et dans le même ordre ; les modules gardent leur numéro.
 
 Programmes de dix lignes au plus, aucune ligne plus large qu'un téléphone. Toutes prouvent seulement « Write a program that prints its result » : elles sont trop petites pour prouver les boucles ou les conditions. Une personne qui a déjà travaillé plus loin n'y est pas renvoyée ; une personne qui sait déjà coder a un lien pour les passer.
+
+## 23. Les premières requêtes SQL (25 décembre 2026)
+
+Quatre activités `py8.first-*` au début du module SQL : `columns` (`SELECT`), `rows` (`WHERE`), `order` (`ORDER BY`, `LIMIT`), `count` (`COUNT`, `SUM`, `AS`). Avant, la première requête demandait des colonnes, deux conditions et un double tri. Elles ont leur propre compétence, « Read one table in SQL », pour ne pas prouver à elles seules « Write SQL that filters, sorts and groups ». Tant que `ORDER BY` n'a pas été vu, l'ordre des lignes ne compte pas.
