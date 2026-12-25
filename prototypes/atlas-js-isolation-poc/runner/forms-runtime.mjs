@@ -4,7 +4,7 @@
 // subset validator first, fresh QuickJS runtime and context, no Promise, no
 // Proxy, no eval, same memory, stack, time and host-call budgets. Free runs use
 // this profile too, so code accepted by Run is accepted by Run tests.
-import { FORMS_LIMITS, FORMS_LIST_LIMITS, FORMS_MESSAGE_VERSION, FORMS_RESULT_KINDS, validateFormsDocument } from "/shared/forms-protocol.mjs";
+import { FORMS_LIMITS, FORMS_LIST_LIMITS, FORMS_MESSAGE_VERSION, FORMS_MOVES, FORMS_RESULT_KINDS, validateFormsDocument } from "/shared/forms-protocol.mjs";
 import { createFormsDom, formsError } from "./forms-dom.mjs";
 import { FORMS_GUEST_CODE } from "./forms-guest.mjs";
 
@@ -68,7 +68,7 @@ export function createFormsRuntime(tools) {
     register("__atlas_forms_listen", (refHandle, typeHandle, handler) => {
       const step = guard(session);
       const type = read(typeHandle);
-      if (!EVENT_TYPES.has(type)) throw formsError("UnsupportedEventError", `Unsupported event "${String(type).slice(0, 30)}". Use input, change, submit or click.`);
+      if (!EVENT_TYPES.has(type) && !(dom.keys && type === "keydown")) throw formsError("UnsupportedEventError", `Unsupported event "${String(type).slice(0, 30)}". Use input, change, submit${dom.keys ? ", click or keydown" : " or click"}.`);
       const max = dom.lists ? FORMS_LIST_LIMITS.listeners : LIMITS.maxListeners;
       if ((dom.lists ? step.listeners++ : session.listeners.length) >= max) {
         step.interruptReason ??= "dom_limit";
@@ -90,6 +90,7 @@ export function createFormsRuntime(tools) {
       register("__atlas_forms_clear", (ref) => { guard(session); dom.clear(read(ref)); return context.undefined; });
       register("__atlas_forms_remove", (ref) => { guard(session); dom.remove(read(ref)); return context.undefined; });
     }
+    if (dom.keys) register("__atlas_forms_active", () => { guard(session); return write(dom.activeRef()); });
     register("__atlas_forms_log", (...args) => {
       const step = guard(session);
       const described = args.slice(0, FORMS_LIMITS.consoleArgs + 1).map((arg) => describeConsoleArg(context, arg));
@@ -186,7 +187,7 @@ export function createFormsRuntime(tools) {
   }
 
   // Dispatches one event along the ancestor chain, as a browser does.
-  function fire(session, type, node) {
+  function fire(session, type, node, key = null) {
     const { context, dom } = session;
     const target = dom.path(node)[0];
     let prevented = false;
@@ -194,15 +195,17 @@ export function createFormsRuntime(tools) {
       let stopped = false;
       for (const listener of session.listeners.filter((l) => l.ref === current && l.type === type)) {
         const args = [context.newString(type), context.newString(target), context.newString(current)];
+        const named = key === null ? null : context.newString(key);
         let result = null;
         try {
-          result = check(session, context.callFunction(session.dispatchHandle, context.undefined, [listener.handler, ...args, prevented ? context.true : context.false]));
+          result = check(session, context.callFunction(session.dispatchHandle, context.undefined, [listener.handler, ...args, prevented ? context.true : context.false, ...(named ? [named] : [])]));
           const flags = context.getString(result.value);
           prevented = flags.includes("p");
           stopped ||= flags.includes("s");
         } finally {
           release(result);
           args.forEach(release);
+          release(named);
         }
       }
       if (stopped) break;
@@ -223,8 +226,15 @@ export function createFormsRuntime(tools) {
   // What a user can really do: a missing or disabled control ignores the action.
   function perform(session, { type, target, value }) {
     const { dom } = session;
-    const node = type === "press" ? dom.buttonIn(target, value.item, value.button) : dom.byId(target) ?? (dom.lists && type === "click" ? dom.byRef(target) : null);
-    if (!node || node.disabled) return null;
+    if (type === "key") {
+      // Keys go where the focus is. With the focus lost, nothing hears them.
+      if (!dom.keys) return null;
+      if (FORMS_MOVES.includes(value)) dom.move(value === "Shift+Tab");
+      else if (dom.focusedNode()) fire(session, "keydown", dom.focusedNode(), value);
+      return null;
+    }
+    const node = type === "press" ? dom.buttonIn(target, value.item, value.button) : dom.byId(target) ?? ((dom.lists && type === "click") || (dom.keys && type === "focus") ? dom.byRef(target) : null);
+    if (!node || node.disabled || (dom.keys && dom.hiddenNode(node))) return null;
     if (type === "focus") {
       dom.op(node.ref, "focus");
       return null;

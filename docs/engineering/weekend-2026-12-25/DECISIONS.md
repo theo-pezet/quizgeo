@@ -417,3 +417,13 @@
 **Décision.** Une version 4 des banques : mêmes questions, mêmes réponses, 256 explications réécrites. Chacune dit pourquoi la réponse est juste, puis où est le piège habituel. Les versions 1 à 3 restent figées et utilisables.
 **Une réponse corrigée.** « Statistical significance answers whether the effect is probably not zero » reprenait l'erreur que la leçon sur la valeur p corrige. Elle devient « Whether the data would be surprising with no effect ».
 **Limite.** `math.ratios` reste en version 2 : un test publié nomme cette version. Ses quatre explications restent courtes. Textes relus par moi seulement, sans relecteur humain.
+
+## D-067 — ATLAS Module 10 : une boutique utilisable sans souris
+
+**Constat.** Les Modules 4 à 9 apprennent à faire marcher une page, pas à la rendre utilisable au clavier ou avec un lecteur d'écran. Le correcteur ne pouvait pas le vérifier : il ne connaissait ni les touches, ni les éléments masqués, ni un focus perdu.
+**Décision.** Sept exercices : questions qui s'ouvrent, annonce d'un résultat, focus après un retrait, onglets aux flèches, dialogue, réparation à partir de quatre messages de clients, et une boutique complète sans souris.
+**Contrat.** `atlas-js-forms-access@1`, choisi par la page seule, contient `@2`. Un test publié emploie `atlas-js-forms@3` comme exemple de contrat inconnu : j'ai pris un autre nom plutôt que modifier ce test. Les pages plus anciennes restent identiques.
+**Menaces.** Sept touches nommées seulement, jamais une lettre : le code apprenant ne peut pas lire une saisie. Tab ne lui est jamais donné, donc aucune page ne piège le clavier. `aria-modal` et `aria-hidden` refusés : ils rendraient muet le reste d'Academy. Analyse complète dans `academy/atlas/ACCESS.md`.
+**Vérification.** 53 programmes faux refusés par le contrôle visé, 7 autres bonnes réponses acceptées, parcours complet au clavier dans un vrai navigateur.
+**Test modifié.** `test_atlas_path.py` compte 11 modules au lieu de 10, car le Module 10 existe.
+**Limite.** Aucun lecteur d'écran réel n'a été essayé.

@@ -7,7 +7,7 @@
 ## A. Synthèse
 
 - **Demandé :** consolider les PR #57 et #58, les publier, écrire le Module 4 d'ATLAS, puis choisir la suite.
-- **Obtenu :** QA9 est en ligne avec ATLAS jusqu'au Module 4. QA12 est préparée, non publiée : Modules 5 à 8, lecture et saisie sur téléphone, aide aux erreurs, sauvegarde plus claire.
+- **Obtenu :** QA9 est en ligne avec ATLAS jusqu'au Module 4. QA12 est préparée, non publiée : Modules 5 à 10, lecture et saisie sur téléphone, aide aux erreurs, sauvegarde plus claire.
 - **État du produit :** les tests automatiques passent sur trois moteurs de navigateur. Personne n'a encore appris avec ces modules.
 - **Reste :** publier QA12, l'essayer sur un vrai téléphone, la faire essayer par un débutant.
 
@@ -47,6 +47,7 @@
 | 102 | `c27856c` | Bonnes réponses écrites autrement acceptées (Python v2, JavaScript moderne dans ATLAS) |
 | 103 | `a0e42ce` | ATLAS : chaque ligne HTML ou CSS ignorée dit quoi écrire à la place |
 | 104 | `be481dc` | Le cas de la livraison : une question, trois laboratoires (Finance, Python, ATLAS Module 9) |
+| 105 | `a9f4a79` | Retour arrière plus sûr, 256 explications de Finance réécrites |
 | 105 | `a9f4a79` | Retour arrière plus sûr et explications de Finance plus claires |
 
 ## C. Développements
@@ -60,6 +61,7 @@
 | Module 7 : serveur | Attente, échecs, commande unique, réponses en retard | Ni `fetch` ni `await` écrits par l'apprenant |
 | Module 8 : mesurer | Événements, consentement, entonnoir, test A/B | Règle simple, pas de test statistique |
 | Cas de la livraison | Finance, Python et ATLAS Module 9 sur la même question | Conseil final non noté automatiquement |
+| ATLAS Module 10 | Clavier, focus, annonces : 7 exercices, nouveau contrat de page | Aucun lecteur d’écran réel essayé |
 | Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
 | Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
 | Questions rapides et choix (D-047 à D-049) | On ne peut plus deviner à la longueur ou à la place | Environ 320 formulations sans relecture humaine ; 4 étapes de mission inchangées |
@@ -70,7 +72,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 66 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 67 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -117,7 +119,7 @@ Les 66 décisions, leurs raisons et les solutions écartées sont dans `DECISION
 ## H. Sécurité et intégrité
 
 - Le code de l'apprenant reste isolé, et la CSP n'a pas été assouplie.
-- Le Runner JavaScript a changé une fois depuis QA9, pour le Module 5 : contrat `atlas-js-forms@2`, avec plus d'appels et d'écouteurs permis par action. Temps, mémoire, pile et taille de page restent ceux de la version 1, et les anciens modules gardent la version 1. Les Modules 6 à 8 n'ont pas touché au Runner. À auditer.
+- Le Runner JavaScript a changé deux fois depuis QA9. Pour le Module 5 : contrat `atlas-js-forms@2`, avec plus d'appels et d'écouteurs permis par action. Temps, mémoire, pile et taille de page restent ceux de la version 1, et les anciens modules gardent la version 1. Pour le Module 10 : contrat `atlas-js-forms-access@1` (sept touches nommées, focus, éléments masqués), sans changer les limites (`academy/atlas/ACCESS.md`). À auditer.
 - Cloudflare Access n'a pas été modifié. Aucun secret lu ni écrit.
 - Épingles de QA7, Personal Alpha et application mobile : non modifiées.
 - Dépense supplémentaire : aucune.

@@ -1,16 +1,18 @@
-// atlas-js-forms@1 and @2 — virtual document with form controls (Worker side).
+// atlas-js-forms@1, @2 and atlas-js-forms-access@1 — virtual document with form controls (Worker side).
 // Built from a validated tree; never touches a real DOM. Node references given
 // to the guest are opaque "_nN" tokens, never HTML ids.
-import { FORMS_CREATE_TAGS, FORMS_LIMITS, FORMS_LIST_CONTRACT, FORMS_LIST_LIMITS, isFormsClass, sanitizeFormValue } from "/shared/forms-protocol.mjs";
+import { FORMS_BUTTON_STATES, FORMS_CREATE_TAGS, FORMS_LIMITS, FORMS_LIST_LIMITS, formsHasKeys, formsHasLists, isFormsClass, isFormsLabel, sanitizeFormValue } from "/shared/forms-protocol.mjs";
 
 export function formsError(name, message) {
   return Object.assign(new Error(message), { name });
 }
 
 const CONTROLS = new Set(["input", "select", "button"]);
+const ACCESS = new Set([...FORMS_BUTTON_STATES, "aria-label", "tabindex"]);
 
 export function createFormsDom(document) {
-  const lists = document.contract === FORMS_LIST_CONTRACT;
+  const lists = formsHasLists(document.contract);
+  const keys = formsHasKeys(document.contract);
   const refs = new Map();
   let created = 0; // by the learner, during this step
   let serial = 0;
@@ -54,6 +56,38 @@ export function createFormsDom(document) {
   const text = (node) => (node.tag === undefined ? node.text : node.children.map(text).join(""));
   const isText = (node) => node.tag === "input" && node.attrs.type !== "checkbox";
   const valueOf = (node) => (node.tag === "select" ? node.children.find((o) => o.selected)?.value ?? "" : node.tag === "input" || node.tag === "option" ? node.value : null);
+
+  // ---- Access contract: what is hidden cannot be used, and the focus can be lost --
+  const isHidden = (node) => { for (let n = node; n?.tag; n = n.parent) if (n.attrs.hidden !== undefined) return true; return false; };
+  const focusable = (node) => attached(node) && !node.disabled && (CONTROLS.has(node.tag) || (keys && node.attrs.tabindex !== undefined)) && !(keys && isHidden(node));
+  const dropFocus = () => { if (focused && !focusable(focused)) focused = null; };
+  function setAccess(node, name, value) {
+    if (value === null) { delete node.attrs[name]; dropFocus(); return; }
+    if (name === "tabindex") {
+      if (value !== "0" && value !== "-1") throw formsError("TypeError", 'tabindex must be "0" or "-1" here. A higher number would change the order of the whole page.');
+    } else if (name === "aria-label") {
+      if (!isFormsLabel(value)) throw formsError("TypeError", "aria-label needs a short text.");
+    } else {
+      if (node.tag !== "button") throw formsError("TypeError", `${name} belongs on the button, not on <${node.tag}>.`);
+      if (value !== "true" && value !== "false") throw formsError("TypeError", `${name} must be "true" or "false".`);
+    }
+    node.attrs[name] = value;
+  }
+  // Where Tab goes: the next usable control in the order of the page. With no
+  // focus, it starts again from the top (or from the end for Shift+Tab).
+  function move(back) {
+    const all = [];
+    const visit = (node) => { for (const child of node.children) if (child.tag) { if (focusable(child) && child.attrs.tabindex !== "-1") all.push(child); visit(child); } };
+    visit(root);
+    if (focused && !all.includes(focused)) { // on a tabindex="-1" element: leave from its place
+      const order = [];
+      const list = (node) => { for (const child of node.children) if (child.tag) { order.push(child); list(child); } };
+      list(root);
+      const here = order.indexOf(focused);
+      focused = (back ? all.filter((n) => order.indexOf(n) < here).at(-1) : all.find((n) => order.indexOf(n) > here)) ?? null;
+    } else focused = all[focused ? all.indexOf(focused) + (back ? -1 : 1) : back ? all.length - 1 : 0] ?? null;
+  }
+  const nameOf = (node) => (node.attrs["aria-label"] ?? label(node)).slice(0, FORMS_LIST_LIMITS.itemChars);
 
   function setValue(node, value) {
     if (node.tag === "select") for (const option of node.children) option.selected = option.value === value;
@@ -164,12 +198,23 @@ export function createFormsDom(document) {
         if (arg && focused === node) focused = null;
         return undefined;
       case "focus":
-        if (control && !node.disabled && attached(node)) focused = node;
+        if (focusable(node)) focused = node;
+        return undefined;
+      case "hidden": return keys ? node.attrs.hidden !== undefined : undefined;
+      case "setHidden":
+        if (node.tag === "main") throw formsError("TypeError", "The main part of the page cannot be hidden.");
+        if (arg) node.attrs.hidden = "";
+        else delete node.attrs.hidden;
+        dropFocus();
         return undefined;
       case "getAttribute":
+        if (keys && ACCESS.has(arg)) return node.attrs[arg] ?? null;
         if (arg !== "aria-invalid") throw formsError("UnsupportedApiError", 'Only the "aria-invalid" attribute is available here. Use value, checked, disabled, textContent or classList.');
         return control ? node.invalid : null;
       case "setAttribute":
+        if (keys && arg === "hidden") throw formsError("UnsupportedApiError", "Use the hidden property: panel.hidden = true or panel.hidden = false.");
+        if (keys && ACCESS.has(arg)) return setAccess(node, arg, arg2);
+        if (keys && arg !== "aria-invalid") throw formsError("UnsupportedApiError", `The attributes available here are ${[...ACCESS].join(", ")} and aria-invalid.`);
         if (arg !== "aria-invalid") throw formsError("UnsupportedApiError", 'Only the "aria-invalid" attribute can be set here. Use value, checked, disabled, textContent or classList.');
         if (!control) throw formsError("TypeError", "aria-invalid belongs on the form control, not on another element.");
         if (arg2 !== null && arg2 !== "true" && arg2 !== "false") throw formsError("TypeError", 'aria-invalid must be "true" or "false".');
@@ -198,7 +243,7 @@ export function createFormsDom(document) {
 
   function reading(id) {
     const node = byId(id);
-    if (!node) return { id, exists: false, text: "", classes: [], value: null, checked: null, disabled: null, invalid: null, focused: false, ...(lists ? { items: null } : {}) };
+    if (!node) return { id, exists: false, text: "", classes: [], value: null, checked: null, disabled: null, invalid: null, focused: false, ...(lists ? { items: null } : {}), ...(keys ? { hidden: null, expanded: null, selected: null, pressed: null, tabindex: null, label: null, within: null } : {}) };
     const control = CONTROLS.has(node.tag);
     return {
       id, exists: true,
@@ -210,6 +255,12 @@ export function createFormsDom(document) {
       invalid: control ? node.invalid : null,
       focused: focused === node,
       ...(lists ? { items: itemsOf(node) } : {}),
+      ...(keys ? {
+        hidden: isHidden(node),
+        expanded: node.attrs["aria-expanded"] ?? null, selected: node.attrs["aria-selected"] ?? null, pressed: node.attrs["aria-pressed"] ?? null,
+        tabindex: node.attrs.tabindex ?? null, label: node.attrs["aria-label"] ?? null,
+        within: focused && focused !== node && find((n) => n === focused, node) ? nameOf(focused) : null,
+      } : {}),
     };
   }
 
@@ -230,12 +281,13 @@ export function createFormsDom(document) {
   return {
     lists, beginStep, create, append,
     tooMany: () => created >= FORMS_LIST_LIMITS.created, clear, buttonIn,
+    keys, move, hiddenNode: isHidden, focusedNode: () => focused, activeRef: () => focused?.ref ?? null,
     byRef: (ref) => { const node = refs.get(ref); return node && attached(node) ? node : null; },
     remove: (ref) => { const node = get(ref); if (node.tag === "main") throw formsError("TypeError", "The main part of the page cannot be removed."); detach(node); },
     query, op, byId, setValue, path, reading, isText,
     formOf(node) { let n = node; while (n && n.tag !== "form") n = n.parent; return n?.tag === "form" ? n : null; },
     submitButton: (form) => find((n) => n.tag === "button" && n.attrs.type === "submit", form),
     snapshot: () => ({ contract: document.contract, nodes: root.children.filter((c) => c.tag !== "script").map(serialize) }),
-    focus: () => (focused && attached(focused) ? focused.id : null),
+    focus: () => (focused && attached(focused) ? focused.id ?? (keys ? focused.ref : null) : null),
   };
 }

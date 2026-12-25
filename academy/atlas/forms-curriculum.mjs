@@ -9,9 +9,10 @@
 // and are graded again from this file. Changing a page, a rule, a scenario or a
 // generator requires a new item version with the old definition kept
 // (forms.test.mjs pins a fingerprint of every version).
-import { FORMS_LIMITS, sanitizeFormValue } from "./forms-protocol.mjs";
+import { FORMS_LIMITS, formsHasKeys, sanitizeFormValue } from "./forms-protocol.mjs";
 import { button, checkbox, choice, click, enter, field, line, page, pick, status, type } from "./forms-page.mjs";
 import { LIST_ITEMS, LIST_POLICY, LIST_SKILLS } from "./lists-curriculum.mjs";
+import { ACCESS_ITEMS, ACCESS_POLICY, ACCESS_SKILLS } from "./access-curriculum.mjs";
 import { CASE_ITEMS, CASE_POLICY, CASE_SKILLS } from "./case-curriculum.mjs";
 import { MEASURE_ITEMS, MEASURE_POLICY, MEASURE_SKILLS } from "./measure-curriculum.mjs";
 import { SERVER_ITEMS, SERVER_POLICY, SERVER_SKILLS } from "./server-curriculum.mjs";
@@ -510,8 +511,8 @@ const checkout = {
 export const FORMS_ITEMS = Object.freeze([reading, validating, errors, state, submission, debugging, checkout].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1 })));
 export const FORMS_ITEM_IDS = Object.freeze(FORMS_ITEMS.map((item) => item.id));
 
-// Modules 5 to 9 share the engine below, the workspace and the storage.
-export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS, ...CASE_ITEMS]);
+// Modules 5 to 10 share the engine below, the workspace and the storage.
+export const FORMS_ALL_ITEMS = Object.freeze([...FORMS_ITEMS, ...LIST_ITEMS, ...QUALITY_ITEMS, ...SERVER_ITEMS, ...MEASURE_ITEMS, ...CASE_ITEMS, ...ACCESS_ITEMS]);
 export const FORMS_COURSE = Object.freeze({
   module: 4, title: "Forms and interactive apps", items: FORMS_ITEMS, skills: FORMS_SKILLS, policy: FORMS_POLICY,
   summary: "Read what a customer types, check it, explain errors and control what is sent. Ends with a complete checkout for the Harbor & Pine shop.",
@@ -536,7 +537,11 @@ export const CASE_COURSE = Object.freeze({
   module: 9, title: "Case: the delivery question", items: CASE_ITEMS, skills: CASE_SKILLS, policy: CASE_POLICY,
   summary: "One project, the last step of a case that also uses Finance and Python: a page that helps the shop's owner choose. You can do it without the other steps.",
 });
-export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE, CASE_COURSE]);
+export const ACCESS_COURSE = Object.freeze({
+  module: 10, title: "A shop everyone can use", items: ACCESS_ITEMS, skills: ACCESS_SKILLS, policy: ACCESS_POLICY,
+  summary: "Make pages work with the keyboard and with a screen reader: say what is open, say what changed, and never lose the user's place. Ends with a complete shop page without a mouse.",
+});
+export const FORMS_COURSES = Object.freeze([FORMS_COURSE, LIST_COURSE, QUALITY_COURSE, SERVER_COURSE, MEASURE_COURSE, CASE_COURSE, ACCESS_COURSE]);
 export const courseOf = (item) => FORMS_COURSES.find((course) => course.items.includes(item));
 
 export const getFormsItem = (id, version = null) => FORMS_ALL_ITEMS.find((item) => item.id === id && (version === null || item.version === version)) ?? null;
@@ -593,6 +598,10 @@ function openPage(document) {
     if (!id) continue;
     w[id] = textOf(node);
     if (node.tag === "ul") w[`${id}.items`] = "";
+    if (formsHasKeys(document.contract)) {
+      const state = (name) => (node.attrs[name] === undefined ? null : node.attrs[name] === "true");
+      Object.assign(w, { [`${id}.hidden`]: node.attrs.hidden !== undefined, [`${id}.expanded`]: state("aria-expanded"), [`${id}.selected`]: state("aria-selected"), [`${id}.pressed`]: state("aria-pressed"), [`${id}.tabindex`]: node.attrs.tabindex ?? null, [`${id}.within`]: null });
+    }
     if (!["input", "select", "button"].includes(node.tag)) continue;
     w[`${id}.disabled`] = node.attrs.disabled !== undefined;
     w[`${id}.invalid`] = false;
@@ -622,6 +631,8 @@ function trace(document, actions, model, given) {
         submitted = model ? "prevented" : "unprevented";
         model?.on({ type: "submit", target }, w);
       }
+    } else if (action.type === "key") {
+      model?.on({ type: "key", key: action.value }, w);
     } else if (action.type === "press") {
       model?.on({ type: "press", target, ...action.value }, w);
     } else if (!w[`${target}.disabled`]) {
@@ -670,6 +681,7 @@ export function buildFormsPlan(item, seed) {
 
 // ---- Observation and grading -------------------------------------------
 
+const STATES = ["expanded", "selected", "pressed"]; // aria-… attributes of a button, null when absent
 function readKey(readings, key) {
   const [id, property, name] = key.split(".");
   const r = readings.find((x) => x.id === id);
@@ -677,6 +689,7 @@ function readKey(readings, key) {
   if (!property) return r.text;
   if (property === "items") return r.items === null ? null : r.items.join(" | ").slice(0, FORMS_LIMITS.valueChars);
   if (property === "invalid") return r.invalid === "true";
+  if (STATES.includes(property)) return r[property] === null ? null : r[property] === "true";
   if (property === "class") return r.classes.includes(name);
   return r[property];
 }
@@ -708,8 +721,10 @@ export function validateFormsObservation(scenario, observed) {
     step.slice(1).every((v) => v === null || typeof v === "boolean" || (typeof v === "string" && v.length <= 500)));
 }
 
+const KEY_NAMES = { ArrowLeft: "the left arrow", ArrowRight: "the right arrow", ArrowUp: "the up arrow", ArrowDown: "the down arrow" };
 const describeAction = (item, action) => {
   const node = [...walk(item.document.nodes)].find((n) => n.attrs?.id === action.target);
+  if (action.type === "key") return `pressing ${KEY_NAMES[action.value] ?? action.value}`;
   if (action.type === "submit") return "pressing Enter in the form";
   if (action.type === "press") return `clicking “${action.value.button}” in line ${action.value.item} of #${action.target}`;
   if (action.type === "click") return `clicking “${textOf(node)}”`;
@@ -721,7 +736,11 @@ const describeValue = (key, value) => {
   const [id, property, name] = key.split(".");
   const quoted = (v) => (v === null ? "missing from the page" : v === "" ? "empty" : `“${v}”`);
   if (!property) return `#${id} is ${quoted(value)}`;
+  if (property === "within") return value === null ? `the focus is not in #${id}` : `the focus is on “${value}” in #${id}`;
+  if (STATES.includes(property)) return value === null ? `#${id} has no aria-${property}` : `#${id} has aria-${property}="${value}"`;
+  if (property === "tabindex") return value === null ? `#${id} has no tabindex` : `#${id} has tabindex="${value}"`;
   if (value === null) return `#${id} is missing from the page`;
+  if (property === "hidden") return `#${id} is ${value ? "hidden" : "visible"}`;
   if (property === "items") return value ? `#${id} shows ${value.split(" | ").map((v) => `“${v}”`).join(", ")}` : `#${id} has no line`;
   if (property === "class") return `#${id} ${value ? "has" : "does not have"} the class ${name}`;
   if (property === "invalid") return `#${id} ${value ? "is" : "is not"} marked aria-invalid`;
