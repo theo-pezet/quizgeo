@@ -1221,6 +1221,27 @@ td.answer .live {
 .sheethelp {
   padding-left: 18px;
 }
+/* The whole formula of the cell in use: longer than the cell on tables. */
+.sheetline {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+}
+.sheetline code {
+  margin-left: 8px;
+  overflow-wrap: anywhere;
+}
+.sheetline ~ .sheetwrap .sheetcell {
+  scroll-margin-top: 110px;
+}
+table.sheet tbody th {
+  white-space: nowrap;
+}
 
 /* Summit phase 3: line charts, data tables, interactive demo */
 .chart.line polyline {

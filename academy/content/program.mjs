@@ -12,7 +12,7 @@ export const CHAPTERS = [
     id: "business",
     title: "Business Finance",
     summary: "From revenue to contribution and break-even: what a sale really brings.",
-    lessons: ["fin.revenue", "fin.cogs", "fin.gross-profit", "fin.gross-margin", "fin.markup", "fin.cost-behaviour", "fin.contribution", "fin.break-even", "fin.month", "fin.sheet"],
+    lessons: ["fin.revenue", "fin.cogs", "fin.gross-profit", "fin.gross-margin", "fin.markup", "fin.cost-behaviour", "fin.contribution", "fin.break-even", "fin.month", "fin.sheet", "fin.sheet-totals", "fin.sheet-lookup", "fin.sheet-check"],
     missions: ["mission.delivery"],
     planned: ["Income statement", "Net profit"],
     meanwhile: "bud.pnl",

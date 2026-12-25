@@ -28,6 +28,17 @@
 // Errors are values, as in spreadsheets: #SYNTAX!, #NAME?, #REF!, #VALUE!,
 // #DIV/0!, #CIRC!. They propagate through calculations.
 
+// A sheet with `tables: true` also reads the additions of tables.mjs
+// (sheet-tables@1), passed here as `tables`:
+//   joined     := expr ("&" expr)*              primary += text
+//   text       := '"' characters without quotes '"'
+//   function  += SUMIF, COUNTIF, XLOOKUP… (args may hold ranges)
+//               | "IFERROR" "(" joined sep joined ")"
+//   condition += ("AND" | "OR") "(" condition (sep condition)* ")"
+// Without it, nothing changes: the same formulas are read and refused.
+
+import { MAX_TEXT, TABLE_FUNCTIONS, band, criterion, position, sameText } from "./tables.mjs";
+
 export const MAX_COLS = 13; // A–M: a label column and 12 months
 export const MAX_ROWS = 30;
 // Limits that keep every formula cheap to read and evaluate (Summit
@@ -61,9 +72,13 @@ export const isError = (v) => v instanceof FormulaError;
 const colIndex = (letter) => letter.charCodeAt(0) - 65;
 export const cellName = (col, row) => String.fromCharCode(65 + col) + row;
 
-function tokenize(text) {
+// Signs written as in a book become the ones of a formula, one for one, and
+// never inside a text between quotes.
+const plainSigns = (text) => text.replace(STRAIGHT, '"').replace(/"[^"]*"|[×÷−]/g, (m) => ({ "×": "*", "÷": "/", "−": "-" })[m] ?? m);
+const STRAIGHT = /[“”„«»]/g; // a phone types these for "
+function tokenize(text, tables = false) {
   if (text.length > MAX_LENGTH) throw err("#SYNTAX!", `Formulas are limited to ${MAX_LENGTH} characters in this sheet.`);
-  const src = text.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  const src = tables ? plainSigns(text) : text.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
   const tokens = [];
   let i = 0;
   while (i < src.length) {
@@ -78,7 +93,15 @@ function tokenize(text) {
       i += cmp[0].length;
       continue;
     }
-    if ("+-*/(),;:".includes(c)) {
+    if (tables && c === '"') {
+      const end = src.indexOf('"', i + 1);
+      if (end < 0) throw err("#SYNTAX!", 'A text starts and ends with a quote: "Search".');
+      if (end - i - 1 > MAX_TEXT) throw err("#SYNTAX!", `A text is limited to ${MAX_TEXT} characters in this sheet.`);
+      tokens.push({ t: "text", v: src.slice(i + 1, end), text: src.slice(i, end + 1) });
+      i = end + 1;
+      continue;
+    }
+    if (("+-*/(),;:" + (tables ? "&" : "")).includes(c)) {
       tokens.push({ t: c });
       i++;
       continue;
@@ -111,13 +134,13 @@ function tokenize(text) {
 // the parser accepts are moved; a reference pushed outside the sheet makes
 // the moved formula an error, as in spreadsheets. The result is rebuilt
 // from tokens, so it can contain nothing the grammar does not allow.
-export function shiftFormula(text, dRow, dCol = 0) {
-  parse(text); // throws on anything the grammar does not allow
+export function shiftFormula(text, dRow, dCol = 0, tables = false) {
+  parse(text, tables); // throws on anything the grammar does not allow
   const body = text.trim().slice(1);
-  const src = body.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  const src = tables ? plainSigns(body) : body.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
   let out = "",
     last = 0;
-  for (const tok of tokenize(body)) {
+  for (const tok of tokenize(body, tables)) {
     if (tok.t !== "cell") continue;
     const col = tok.absCol ? tok.col : tok.col + dCol;
     const row = tok.absRow ? tok.row : tok.row + dRow;
@@ -136,8 +159,33 @@ function sameLetters(a, b) {
   const without = (long, short) => long.length === short.length + 1 && [...long].some((_, i) => long.slice(0, i) + long.slice(i + 1) === short);
   return sorted(a) === sorted(b) || without(a, b) || without(b, a);
 }
-function advice(text, { message }) {
+const TABLE_NAMES = { SOMMESI: "SUMIF", "SOMMESIENS": "SUMIFS", NBSI: "COUNTIF", NBSIENS: "COUNTIFS", MOYENNESI: "AVERAGEIF", NB: "COUNT", NBVAL: "COUNTA", RECHERCHEV: "VLOOKUP", RECHERCHEX: "XLOOKUP", SIERREUR: "IFERROR", HLOOKUP: "XLOOKUP", LOOKUP: "XLOOKUP", INDEX: "XLOOKUP", MATCH: "XLOOKUP", FAUX: "FALSE", VRAI: "TRUE" };
+// What only a sheet for tables can say. Null: the usual advice applies.
+function tableAdvice(body, message) {
+  const known = [...FUNCTIONS, ...TABLE_FUNCTIONS];
+  // SOMME.SI, NB.SI.ENS…: the French names have dots.
+  const dotted = TABLE_NAMES[/\b([A-Z]+(?:\.[A-Z]+)+)\s*\(/i.exec(body)?.[1].toUpperCase().replaceAll(".", "")];
+  if (dotted) return `Here, use ${dotted}: write ${dotted}(…).`;
+  const name = /^Unknown function “([A-Z]+)”/.exec(message)?.[1];
+  if (["FAUX", "VRAI"].includes(name)) return `Here, write ${TABLE_NAMES[name]} at the end.`;
+  if (name && !new RegExp(`\\b${name}\\s*\\(`, "i").test(body)) return `“${name}” is not known. A text goes between quotes: "${name[0] + name.slice(1).toLowerCase()}". A cell is written like B2.`;
+  if (name) {
+    const near = TABLE_NAMES[name] ?? OTHER_NAMES[name] ?? known.find((f) => f.length > 2 && sameLetters(name, f));
+    return near ? `Here, use ${near}: write ${near}(…).` : null;
+  }
+  const loose = /[,;(]\s*(<>|<=|>=|<|>)\s*(\$?[A-Z]\$?\d+|\d+(?:\.\d+)?)/i.exec(body.replace(/"[^"]*"/g, (t) => "_".repeat(t.length)));
+  if (loose && /^Unexpected “[<>]/.test(message)) return /^\d/.test(loose[2]) ? `A comparison used as a criterion goes between quotes: "${loose[1]}${loose[2]}".` : `Put the sign between quotes and join the cell with &: "${loose[1]}"&${loose[2]}.`;
+  if (/Unexpected character “[‘’']”/.test(message)) return 'A text goes between double quotes: "Search".';
+  const called = new RegExp(`\\b(${TABLE_FUNCTIONS.join("|")})\\b(?!\\s*\\()`, "i").exec(body);
+  if (called) return `Open a parenthesis after ${called[1].toUpperCase()}: ${called[1].toUpperCase()}(…).`;
+  return null;
+}
+function advice(text, { message }, tables = false) {
   const body = text.trim().slice(1);
+  if (tables) {
+    const own = tableAdvice(plainSigns(body), message);
+    if (own) return own;
+  }
   if (!/^(Unexpected|Unknown|The formula ends)/.test(message)) return null; // already precise
   const count = (sign) => body.split(sign).length - 1;
   const name = /^Unknown function “([A-Z]+)”/.exec(message)?.[1];
@@ -167,18 +215,18 @@ function advice(text, { message }) {
   return null;
 }
 
-export function parse(text) {
+export function parse(text, tables = false) {
   try {
-    return read(text);
+    return read(text, tables);
   } catch (error) {
-    const better = isError(error) && typeof text === "string" && text.trim().startsWith("=") && text.length <= MAX_LENGTH ? advice(text, error) : null;
+    const better = isError(error) && typeof text === "string" && text.trim().startsWith("=") && text.length <= MAX_LENGTH ? advice(text, error, tables) : null;
     throw better ? err(error.code, better) : error;
   }
 }
 
-function read(text) {
+function read(text, tables) {
   if (typeof text !== "string" || !text.trim().startsWith("=")) throw err("#SYNTAX!", "A formula starts with =.");
-  const tokens = tokenize(text.trim().slice(1));
+  const tokens = tokenize(text.trim().slice(1), tables);
   if (!tokens.length) throw err("#SYNTAX!", "The formula is empty.");
   let pos = 0,
     depth = 0;
@@ -210,41 +258,63 @@ function read(text) {
     }
     return primary();
   }
+  // Texts joined with &: the whole formula, an argument, a branch of IF.
+  function joined() {
+    let node = expr();
+    while (tables && peek()?.t === "&") pos++, (node = { type: "join", a: node, b: expr() });
+    return node;
+  }
+  function condition() {
+    if (tables && peek()?.t === "name" && ["AND", "OR"].includes(peek().v)) {
+      const { v: name } = tokens[pos++];
+      take("(");
+      deeper();
+      const all = [condition()];
+      while (peek()?.t === "," || peek()?.t === ";") pos++, all.push(condition());
+      take(")");
+      depth--;
+      return { type: "all", name, args: all };
+    }
+    const a = joined();
+    const op = peek()?.t === "cmp" ? tokens[pos++].op : null;
+    if (!op) throw err("#SYNTAX!", "IF starts with a comparison, as in IF(B2>=100, …, …): =, <>, <, <=, > or >=.");
+    return { type: "cmp", op, a, b: joined() };
+  }
   function primary() {
     const tok = peek();
     if (!tok) throw err("#SYNTAX!", "The formula ends too early.");
     if (tok.t === "num") return pos++, { type: "num", v: tok.v };
     if (tok.t === "cell") return pos++, { type: "ref", col: tok.col, row: tok.row, text: tok.text };
+    if (tok.t === "text") return pos++, { type: "text", v: tok.v };
     if (tok.t === "(") {
       pos++;
       deeper();
-      const inner = expr();
+      const inner = joined();
       take(")");
       depth--;
       return inner;
     }
     if (tok.t === "name") {
       pos++;
-      if (!FUNCTIONS.includes(tok.v)) throw err("#NAME?", `Unknown function “${tok.v}”. Available: ${FUNCTIONS.join(", ")}.`);
+      const known = tables ? [...FUNCTIONS, ...TABLE_FUNCTIONS] : FUNCTIONS;
+      if (tables && ["AND", "OR"].includes(tok.v)) throw err("#SYNTAX!", `${tok.v} only works as the first part of IF: IF(${tok.v}(B2>0, C2>0), 1, 0).`);
+      if (!known.includes(tok.v)) throw err("#NAME?", `Unknown function “${tok.v}”. Available: ${known.join(", ")}.`);
       take("(");
       deeper();
       const args = [];
       if (tok.v === "IF") {
-        const a = expr();
-        const op = peek()?.t === "cmp" ? tokens[pos++].op : null;
-        if (!op) throw err("#SYNTAX!", "IF starts with a comparison, as in IF(B2>=100, …, …): =, <>, <, <=, > or >=.");
-        const condition = { type: "cmp", op, a, b: expr() };
+        const test = condition();
         const sep = () => {
           if (peek()?.t !== "," && peek()?.t !== ";") throw err("#SYNTAX!", "IF needs three parts: IF(condition, value if true, value if false).");
           pos++;
         };
         sep();
-        const yes = expr();
+        const yes = joined();
         sep();
-        const no = expr();
+        const no = joined();
         take(")");
         depth--;
-        return { type: "if", condition, yes, no };
+        return { type: "if", condition: test, yes, no };
       }
       if (peek()?.t !== ")")
         do {
@@ -253,7 +323,8 @@ function read(text) {
             pos += 2;
             const to = take("cell");
             args.push({ type: "range", from: { col: from.col, row: from.row }, to: { col: to.col, row: to.row }, text: `${from.text}:${to.text}` });
-          } else args.push(expr());
+          } else if (tables && tok.v === "VLOOKUP" && args.length === 3 && ["TRUE", "FALSE"].includes(peek()?.v)) args.push({ type: "num", v: tokens[pos++].v === "TRUE" ? 1 : 0 });
+          else args.push(joined());
         } while ((peek()?.t === "," || peek()?.t === ";") && pos++ >= 0);
       take(")");
       depth--;
@@ -261,8 +332,8 @@ function read(text) {
     }
     throw err("#SYNTAX!", `Unexpected “${tok.text ?? tok.t}”.`);
   }
-  const tree = expr();
-  if (tokens[pos]?.t === ":") throw err("#SYNTAX!", "A range like B2:B5 only works inside SUM, AVERAGE, MIN or MAX.");
+  const tree = joined();
+  if (tokens[pos]?.t === ":") throw err("#SYNTAX!", tables ? "A range like B2:B5 only works inside a function such as SUM or SUMIF." : "A range like B2:B5 only works inside SUM, AVERAGE, MIN or MAX.");
   if (tokens[pos]?.t === "cmp") throw err("#SYNTAX!", `A comparison (${tokens[pos].op}) only works as the first part of IF.`);
   if (/(?<![A-Z\d.])\d+,\d/i.test(text) && tokens[pos]?.t === ",") throw err("#SYNTAX!", "In a formula, decimals use a dot: 1.5, not 1,5.");
   if (pos < tokens.length) throw err("#SYNTAX!", `Unexpected “${tokens[pos].text ?? tokens[pos].v ?? tokens[pos].t}” after the end of the formula.`);
@@ -284,7 +355,7 @@ export function references(tree, bounds = { cols: MAX_COLS, rows: MAX_ROWS }) {
     if (n.a) walk(n.a);
     if (n.b) walk(n.b);
     for (const k of ["condition", "yes", "no"]) if (n[k]) walk(n[k]);
-    (n.args ?? []).forEach(walk);
+    (n.args ?? []).forEach(walk); // of a function, or of AND and OR
   })(tree);
   return [...out];
 }
@@ -293,7 +364,7 @@ export function references(tree, bounds = { cols: MAX_COLS, rows: MAX_ROWS }) {
 // label, or a string starting with "=" (a formula). `bounds` is the area
 // shown (see sheetBounds). Returns name -> value (number, string or
 // FormulaError).
-export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }) {
+export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }, tables = false) {
   const inGrid = (col, row) => col >= 0 && col < bounds.cols && row >= 1 && row <= bounds.rows;
   const values = {},
     visiting = new Set();
@@ -307,7 +378,7 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
       visiting.add(name);
       let v;
       try {
-        v = evalNode(parse(raw));
+        v = evalNode(parse(raw, tables));
       } catch (e) {
         v = isError(e) ? e : err("#SYNTAX!", "This formula cannot be read.");
       }
@@ -346,7 +417,157 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
     }
     return out;
   }
+  // ---------- Sheets for tables ----------
+  // A range as a table: { rows, cols, at(row, col) }, `at` gives undefined
+  // for an empty cell. An error in a cell stays a value: only what is really
+  // read makes the result an error.
+  function table(name, a) {
+    if (a?.type === "ref") a = { type: "range", from: a, to: a, text: a.text };
+    if (a?.type !== "range") return err("#VALUE!", `${name} needs a range here, such as B2:B9.`);
+    if (!inGrid(a.from.col, a.from.row) || !inGrid(a.to.col, a.to.row)) return err("#REF!", `${a.text} is outside the sheet.`);
+    const [left, top] = [Math.min(a.from.col, a.to.col), Math.min(a.from.row, a.to.row)];
+    return {
+      text: a.text,
+      rows: Math.abs(a.to.row - a.from.row) + 1,
+      cols: Math.abs(a.to.col - a.from.col) + 1,
+      at: (r, c) => {
+        const cell = cellName(left + c, top + r);
+        return cells[cell] === undefined || cells[cell] === null || cells[cell] === "" ? undefined : valueOf(cell);
+      },
+    };
+  }
+  const flat = (t) => Array.from({ length: t.rows * t.cols }, (_, i) => t.at(Math.floor(i / t.cols), i % t.cols));
+  const ONLY = { SUMIF: [2, 3, "SUMIF(where to look, what to look for, what to add)"], AVERAGEIF: [2, 3, "AVERAGEIF(where to look, what to look for, what to average)"], COUNTIF: [2, 2, "COUNTIF(where to look, what to look for)"] };
+
+  function conditional(name, args) {
+    const several = name.endsWith("S");
+    if (!several && (args.length < ONLY[name][0] || args.length > ONLY[name][1])) return err("#VALUE!", `Write ${ONLY[name][2]}.`);
+    const counting = name.startsWith("COUNT");
+    if (several && (args.length < (counting ? 2 : 3) || args.length % 2 !== (counting ? 0 : 1))) return err("#VALUE!", counting ? "Write COUNTIFS(range, criterion, range, criterion…)." : `Write ${name}(what to ${name === "SUMIFS" ? "add" : "average"}, range, criterion, range, criterion…).`);
+    const pairs = several && !counting ? args.slice(1) : name === "COUNTIFS" ? args : args.slice(0, 2);
+    const target = counting ? null : table(name, several ? args[0] : (args[2] ?? args[0]));
+    if (isError(target)) return target;
+    const tests = [];
+    for (let i = 0; i < pairs.length; i += 2) {
+      const range = table(name, pairs[i]);
+      if (isError(range)) return range;
+      const shape = target ?? tests[0]?.range;
+      if (shape && (shape.rows !== range.rows || shape.cols !== range.cols)) return err("#VALUE!", `${range.text} and ${shape.text} must have the same size.`);
+      if (pairs[i + 1].type === "range") return err("#VALUE!", `What to look for is one cell or one text, not the range ${pairs[i + 1].text}.`);
+      const wanted = evalNode(pairs[i + 1]);
+      if (isError(wanted)) return wanted;
+      const holds = criterion(wanted);
+      if (typeof holds === "string") return err("#VALUE!", holds);
+      tests.push({ range, holds });
+    }
+    const lists = tests.map((t) => flat(t.range));
+    const kept = lists[0].map((_, i) => i).filter((i) => tests.every((t, k) => !isError(lists[k][i]) && t.holds(lists[k][i])));
+    if (counting) return kept.length;
+    const all = flat(target);
+    const values = kept.map((i) => all[i]);
+    const broken = values.find(isError);
+    if (broken) return broken;
+    const xs = values.filter((v) => typeof v === "number");
+    const sum = xs.reduce((s, x) => s + x, 0);
+    if (name.startsWith("SUM")) return sum;
+    return xs.length ? sum / xs.length : err("#DIV/0!", `${name} found no number to average.`);
+  }
+
+  const missing = (v) => err("#N/A", `${typeof v === "string" ? `“${v}”` : v} is not in the list.`);
+  function lookup(name, args) {
+    const wanted = args[0]?.type === "range" ? err("#VALUE!", `${name} looks for one value: a cell, not the range ${args[0].text}.`) : evalNode(args[0]);
+    if (isError(wanted)) return wanted;
+    if (name === "XLOOKUP") {
+      if (args.length > 4) return err("#VALUE!", "Here, XLOOKUP takes four parts at most: XLOOKUP(value, where to look, what to bring back, if not found).");
+      const [where, back] = [table(name, args[1]), table(name, args[2])];
+      if (isError(where)) return where;
+      if (isError(back)) return back;
+      if (where.rows > 1 && where.cols > 1) return err("#VALUE!", `XLOOKUP looks in one column: ${where.text} has ${where.cols}.`);
+      if (where.rows !== back.rows || where.cols !== back.cols) return err("#VALUE!", `${where.text} and ${back.text} must have the same size.`);
+      const i = position(wanted, flat(where));
+      return i < 0 ? (args[3] ? evalNode(args[3]) : missing(wanted)) : (flat(back)[i] ?? 0);
+    }
+    const from = table(name, args[1]);
+    if (isError(from)) return from;
+    const col = num(evalNode(args[2]));
+    if (isError(col)) return col;
+    if (!Number.isInteger(col) || col < 1) return err("#VALUE!", "The column number of VLOOKUP is 1 for the first column of the table, 2 for the next one.");
+    if (col > from.cols) return err("#REF!", `${from.text} has ${from.cols} column${from.cols > 1 ? "s" : ""}: there is no column ${col}.`);
+    const near = args[3] ? num(evalNode(args[3])) : 1;
+    if (isError(near)) return near;
+    const first = Array.from({ length: from.rows }, (_, r) => from.at(r, 0));
+    const i = near ? band(wanted, first) : position(wanted, first);
+    if (i === null) return err("#N/A", "Without FALSE at the end, VLOOKUP needs a first column sorted from smallest to largest. This one is not.");
+    return i < 0 ? missing(wanted) : (from.at(i, col - 1) ?? 0);
+  }
+
+  function tableCall(name, args) {
+    if (name === "XLOOKUP" && args.length < 3) return err("#VALUE!", "Write XLOOKUP(value, where to look, what to bring back).");
+    if (name === "VLOOKUP" && (args.length < 3 || args.length > 4)) return err("#VALUE!", "Write VLOOKUP(value, table, column number, FALSE).");
+    if (name === "XLOOKUP" || name === "VLOOKUP") return lookup(name, args);
+    if (name === "IFERROR") {
+      if (args.length !== 2 || args.some((a) => a.type === "range")) return err("#VALUE!", "Write IFERROR(formula, value if it fails).");
+      const v = evalNode(args[0]);
+      return isError(v) && v.code !== "#CIRC!" ? evalNode(args[1]) : v;
+    }
+    if (name === "ABS") {
+      const v = args.length === 1 && args[0].type !== "range" ? num(evalNode(args[0])) : err("#VALUE!", "ABS takes one number.");
+      return isError(v) ? v : Math.abs(v);
+    }
+    if (name === "COUNT" || name === "COUNTA") {
+      let n = 0;
+      for (const a of args) {
+        const t = a.type === "range" || a.type === "ref" ? table(name, a) : null;
+        if (isError(t)) return t;
+        for (const v of t ? flat(t) : [evalNode(a)]) if (name === "COUNTA" ? v !== undefined : typeof v === "number") n++;
+      }
+      return args.length ? n : err("#VALUE!", `${name} needs a range, such as B2:B9.`);
+    }
+    return conditional(name, args);
+  }
+
+  // true, false, or an error.
+  function holds(c) {
+    if (c.type === "all") {
+      let result = c.name === "AND";
+      for (const part of c.args) {
+        const v = holds(part);
+        if (isError(v)) return v;
+        result = c.name === "AND" ? result && v : result || v;
+      }
+      return result;
+    }
+    const [a, b] = [evalNode(c.a), evalNode(c.b)];
+    if (isError(a)) return a;
+    if (isError(b)) return b;
+    if (c.op === "=" || c.op === "<>") {
+      const same = typeof a === "string" && typeof b === "string" ? sameText(a, b) : a === b;
+      return c.op === "=" ? same : !same;
+    }
+    for (const v of [a, b]) if (typeof v === "string") return err("#VALUE!", `“${v}” is text: ${c.op} compares numbers.`);
+    return { "<": a < b, "<=": a <= b, ">": a > b, ">=": a >= b }[c.op];
+  }
+
   function evalNode(n) {
+    if (tables)
+      switch (n.type) {
+        case "text":
+          return n.v;
+        case "ref":
+          return cellValue(n.col, n.row, n.text);
+        case "join": {
+          // An empty cell joins as nothing, not as 0.
+          const part = (x) => (x.type === "ref" && inGrid(x.col, x.row) && [undefined, null, ""].includes(cells[cellName(x.col, x.row)]) ? "" : evalNode(x));
+          const [a, b] = [part(n.a), part(n.b)];
+          return isError(a) ? a : isError(b) ? b : `${a}${b}`.slice(0, MAX_LENGTH);
+        }
+        case "if": {
+          const yes = holds(n.condition);
+          return isError(yes) ? yes : evalNode(yes ? n.yes : n.no);
+        }
+        case "call":
+          if (TABLE_FUNCTIONS.includes(n.name)) return tableCall(n.name, n.args);
+      }
     switch (n.type) {
       case "num":
         return n.v;
@@ -401,7 +622,7 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
         return num(evalNode(holds ? n.yes : n.no));
       }
       case "range":
-        return err("#VALUE!", `A range like ${n.text} only works inside SUM, AVERAGE, MIN or MAX.`);
+        return err("#VALUE!", `A range like ${n.text} only works inside ${tables ? "a function such as SUM or SUMIF" : "SUM, AVERAGE, MIN or MAX"}.`);
     }
     return err("#SYNTAX!", "This formula cannot be read.");
   }
@@ -431,9 +652,9 @@ export function csvField(v) {
   if (typeof v !== "number" && INJECTION.test(text)) text = "'" + text;
   return /[",\r\n;]/.test(text) || text !== text.trim() ? `"${text.replace(/"/g, '""')}"` : text;
 }
-export function toCSV(cells, bounds, mode = "values") {
+export function toCSV(cells, bounds, mode = "values", tables = false) {
   if (mode !== "values" && mode !== "formulas") throw RangeError("mode is values or formulas");
-  const values = evaluateSheet(cells, bounds);
+  const values = evaluateSheet(cells, bounds, tables);
   const rows = [];
   for (let r = 1; r <= bounds.rows; r++) {
     const row = [];
@@ -443,7 +664,7 @@ export function toCSV(cells, bounds, mode = "values") {
       if (mode === "formulas" && typeof raw === "string" && raw.trim().startsWith("=")) {
         let ok = true;
         try {
-          parse(raw);
+          parse(raw, tables);
         } catch {
           ok = false;
         }

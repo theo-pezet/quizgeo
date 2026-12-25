@@ -202,3 +202,4 @@
 - PR 129 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `71ed88c`.
 - ATLAS : Module 12 « Git: save, compare, share », neuf activités et un projet, simulateur comparé au vrai Git (D-115). Les touches de code du téléphone suivent la langue de l'exercice (page, Git).
 - PR 130 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `4576371`.
+- Finance : trois leçons de tableur sur les tableaux (SUMIF, XLOOKUP, contrôles), correcteur à neuf variantes, comparé à LibreOffice (D-116).

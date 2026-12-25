@@ -799,3 +799,12 @@
 **À auditer.** Les messages jugés trop vagues (« First commit », « update ») sont refusés : c'est un choix de cours. Écarts connus et limites : `atlas/GIT.md`.
 
 **Complément de D-111 (Python).** Commencer une révision remplaçait le code de l'exercice même quand il n'avait pas pu être enregistré. La révision attend maintenant la confirmation de la base ; sinon elle ne commence pas et le dit.
+
+## D-116 — Finance : trois leçons de tableur sur les tableaux
+
+**Constat.** Le tableur s'arrêtait à SOMME, MOYENNE et SI. Or le travail quotidien, c'est regrouper une liste (SUMIF), rapprocher deux tableaux (XLOOKUP, VLOOKUP) et contrôler un export.
+**Décision.** Trois leçons à la suite de « Working in a spreadsheet » : totaux par catégorie, recherche, contrôles. Neuf exercices, 18 questions, neuf compétences. Le langage est étendu seulement pour les feuilles qui le demandent ; les anciennes lisent et refusent exactement les mêmes formules.
+**Correcteur.** Mesuré, puis renforcé : avec trois variantes cachées, une plage trop courte passait 39 fois sur 200. Avec neuf variantes qui placent les cas pièges, plus jamais.
+**Preuve.** 3 912 résultats comparés à LibreOffice ; un défaut trouvé et corrigé. Écarts restants et limites : `academy/sheet/TABLES.md`.
+**Écarté.** Un dixième chapitre : un test publié fixe le programme à neuf. Les leçons sont donc dans « Business Finance ».
+**À auditer.** Deux tests publiés ont été complétés, sans rien retirer : les réponses de référence des nouveaux exercices (`content.test.mjs`, `test_lessons.py`).
