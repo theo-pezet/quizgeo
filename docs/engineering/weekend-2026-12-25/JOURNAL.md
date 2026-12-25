@@ -113,3 +113,4 @@
 - Deux onglets : bouton « Use this tab », sans jamais deux écritures en même temps (D-058).
 - PR 99 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `2c3af12`.
 - Finance : 8 000 exercices tiennent là où 3 700 saturaient, sans perte (D-059).
+- Finance : arrondis et fautes de langue corrigés dans 25 exercices, nouvelle version de chacun (D-060).

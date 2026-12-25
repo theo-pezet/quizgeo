@@ -790,6 +790,10 @@ export function beginItem(s, lessonId, itemId, opts = {}) {
   return p;
 }
 
+// One cent away on an amount of €1 or more is a matter of rounding, not of
+// method: 26.325 can be written 26.32 or 26.33. Whole numbers stay strict.
+const lastDigit = (f, x) => f.decimals >= 2 && Math.abs(f.expected) >= 1 && Math.abs(x - f.expected) <= 10 ** -f.decimals + 1e-9;
+
 // Generic checks that apply to any numeric answer, after the exercise's own.
 function generalDiagnosis(f, x) {
   if (f.unit === "%" && Math.abs(x * 100 - f.expected) < 0.01 && f.expected !== 0)
@@ -829,8 +833,10 @@ export function submitItem(s, slot, answers) {
   } catch {}
   const items = p.snapshot.fields.map((f) => {
     const x = read[f.key];
-    const ok = f.type === "choice" ? x === f.expected : Math.abs(x - f.expected) <= 0.5 * 10 ** -f.decimals + 1e-9;
-    const message = ok || f.type === "choice" ? null : (ex?.diagnose?.(f.key, x) ?? generalDiagnosis(f, x));
+    const exact = f.type === "choice" ? x === f.expected : Math.abs(x - f.expected) <= 0.5 * 10 ** -f.decimals + 1e-9;
+    const typical = exact || f.type === "choice" ? null : (ex?.diagnose?.(f.key, x) ?? null);
+    const ok = exact || (f.type !== "choice" && !typical && lastDigit(f, x));
+    const message = ok || f.type === "choice" ? null : (typical ?? generalDiagnosis(f, x));
     return { key: f.key, label: f.label, unit: f.unit, type: f.type, options: f.options, status: ok ? "correct" : "incorrect", answer: x, expected: f.expected, message };
   });
   return finish(s, slot, p, { items }, answers);

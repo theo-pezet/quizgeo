@@ -14,6 +14,7 @@ import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
 import * as exe from "./executive.mjs";
 import { OPTIONS_V2, withOptionsV2 } from "./options-v2.mjs";
+import { REVISED, revise } from "./revised.mjs";
 
 export const EXERCISES = {
   "math.share@1": math.shareOfTotal,
@@ -189,6 +190,7 @@ export const EXERCISES = {
   "exec.voi@1": exe.valueOfInformation,
 };
 for (const id of Object.keys(OPTIONS_V2)) EXERCISES[`${id}@2`] = withOptionsV2(id, EXERCISES[`${id}@1`]);
+for (const [id, { from }] of Object.entries(REVISED)) EXERCISES[`${id}@${from + 1}`] = revise(id, EXERCISES[`${id}@${from}`]);
 
 export function exerciseFor(ref) {
   const make = EXERCISES[`${ref.id}@${ref.version}`];
