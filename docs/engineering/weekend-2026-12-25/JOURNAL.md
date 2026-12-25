@@ -213,3 +213,4 @@
 - Tableur : plantage sur une référence hors feuille corrigé, correction quatre fois plus rapide à résultats identiques (D-121).
 - PR 133 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `1f7e5db`.
 - Python : onze premières lignes pour partir de zéro, jouées en entier dans un vrai navigateur à la taille d'un téléphone (D-122).
+- ATLAS : Module 1C, huit exercices pour écrire ses premières lignes de JavaScript (D-123).

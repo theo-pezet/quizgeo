@@ -1159,7 +1159,7 @@ export function createAtlasUI(ctx) {
       storageNoticeHtml() +
       pathHtml() +
       modulesHtml +
-      formsWorkspace.homeEntryHtml(["1B"]) +
+      formsWorkspace.homeEntryHtml(["1B", "1C"]) +
       lessons.homeHtml({ 2: formsWorkspace.homeEntryHtml(["2B"]) }) +
       formsWorkspace.homeEntryHtml() +
       jsPersistedSummaryHtml() +

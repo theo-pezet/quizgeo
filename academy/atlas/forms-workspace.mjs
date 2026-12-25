@@ -1,4 +1,4 @@
-// ATLAS workspace of Modules 1B, 2B and 4 to 12.
+// ATLAS workspace of Modules 1B, 1C, 2B and 4 to 12.
 //
 // The learner's code only ever runs in the isolated Runner. This page sends the
 // exercise page, the code and user gestures, shows what comes back, and grades
@@ -10,7 +10,7 @@
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import {
-  FORMS_COURSES, PAGE_COURSE, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, isGitItem, isPageItem, isRuleItem, newFormsSeed, observeFormsResult, observeRules, withHarness,
+  FIRST_COURSE, FORMS_COURSES, PAGE_COURSE, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, isGitItem, isPageItem, isRuleItem, newFormsSeed, observeFormsResult, observeRules, withHarness,
 } from "./forms-curriculum.mjs";
 import { PROJECT_PLANS } from "./project-plans.mjs";
 import { formsEvidence, formsVerdict, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
@@ -201,7 +201,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const scopeMessage = ({ message, line }) => {
     if (!line || ownLine(line)) return { name: "Not run", message, line };
     const missing = /^Global identifier "([^"]+)"/.exec(message)?.[1];
-    return { name: "Not run", line: null, message: missing ? `The shop's code calls ${missing}, but your code does not define it. Write function ${missing}.` : `${message} Check the end of your code: a } or a ) may be missing.` };
+    return { name: "Not run", line: null, message: missing ? (new RegExp(`^(const|let) ${missing}\\b`, "m").test(getFormsItem(view.id)?.solution ?? "") ? `The shop's code reads ${missing}, but your code does not create it. Keep its line: ${missing} = …` : `The shop's code calls ${missing}, but your code does not define it. Write function ${missing}.`) : `${message} Check the end of your code: a } or a ) may be missing.` };
   };
   // A command that did not produce a usable result, in the learner's words.
   function transportMessage(answer) {
@@ -341,9 +341,9 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   };
   const evidenceNow = (course) => formsEvidence(getStore()?.confirmedView().forms, course);
 
-  // Modules 1B and 2B have their place after Modules 1 and 2: the page asks for them apart.
+  // Modules 1B, 1C and 2B have their place after Modules 1 and 2: the page asks for them apart.
   function homeEntryHtml(modules = null) {
-    return requested ? FORMS_COURSES.filter((c) => (modules ? modules.includes(c.module) : c !== STEPS_COURSE && c !== PAGE_COURSE)).map(courseHtml).join("") : "";
+    return requested ? FORMS_COURSES.filter((c) => (modules ? modules.includes(c.module) : ![PAGE_COURSE, FIRST_COURSE, STEPS_COURSE].includes(c))).map(courseHtml).join("") : "";
   }
   function courseHtml(course) {
     const evidence = evidenceNow(course);
@@ -446,13 +446,13 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${course.items.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
-<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>${exercise.id === "atlas.forms-page-repair" ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
+<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>${exercise.id === "atlas.forms-page-repair" ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : course === FIRST_COURSE ? "your code" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
 ${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also ${git ? "work" : "build the page"} in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
 <details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another ${git ? "shop" : "page"}</h3>${snippet(exercise.example)}</details>
 ${html ? `<details id="pagePictures"><summary>Pictures of the shop</summary><p class="tiny muted">Write only the name of the file in src. Pictures from other sites are not loaded here.</p><ul class="page-pictures">${Object.entries(SHOP_PICTURES).map(([name, p]) => `<li><img src="${esc(p.uri)}" alt="${esc(p.shows)}" width="${p.width}" height="${p.height}"><span><strong>${esc(name)}</strong><br>${p.width} by ${p.height}</span></li>`).join("")}</ul></details>` : git ? `<details id="gitCommands"><summary>Commands of this course</summary>${gitCommandsHtml(esc)}</details>` : `<details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>`}
 ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny muted">It runs after your code. You cannot change it. Its names start with “shop”.</p>${snippet(exercise.harness(exercise.given))}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">
-<div class="panel"><label for="formsCode"><strong>${html ? "Your HTML and CSS" : git ? "Your commands, one on each line" : "Your JavaScript"}</strong></label><textarea id="formsCode" class="field atlas-code"${html ? ' data-keys="page"' : git ? ' data-keys="git"' : ""} spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars - (exercise.harness ? 2000 : 0)}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div>${html ? '<p class="tiny muted">The CSS goes between &lt;style&gt; and &lt;/style&gt;, at the top. The rest is the body of the page. Ctrl+Enter updates it at once.</p>' : git ? '<p class="tiny muted">The Enter key plays the commands. A line that starts with # is a note for you. Here you can correct a line; in a real terminal, a command that was played stays played.</p>' : `<p class="tiny muted">Regular expressions, classes and new do not work here. Ctrl+Enter runs the page.</p>${shorterHtml()}`}</div>
+<div class="panel"><label for="formsCode"><strong>${html ? "Your HTML and CSS" : git ? "Your commands, one on each line" : "Your JavaScript"}</strong></label><textarea id="formsCode" class="field atlas-code${exercise.solution.split("\n").length <= 14 ? " short" : ""}"${html ? ' data-keys="page"' : git ? ' data-keys="git"' : ""} spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${FORMS_LIMITS.codeChars - (exercise.harness ? 2000 : 0)}">${esc(codeOf(id))}</textarea><div class="actions" id="formsActions">${actionsHtml()}</div>${html ? '<p class="tiny muted">The CSS goes between &lt;style&gt; and &lt;/style&gt;, at the top. The rest is the body of the page. Ctrl+Enter updates it at once.</p>' : git ? '<p class="tiny muted">The Enter key plays the commands. A line that starts with # is a note for you. Here you can correct a line; in a real terminal, a command that was played stays played.</p>' : `<p class="tiny muted">Regular expressions, classes and new do not work here. Ctrl+Enter runs the page.</p>${shorterHtml()}`}</div>
 <div class="panel atlas-panel-result" id="formsResultsPanel"><h2>Tests</h2><div id="formsResults" role="status">${resultsHtml()}</div></div>
 <div class="panel"><h2>Help</h2><div id="formsHelp">${helpHtml()}</div></div>
 <details class="panel" id="formsHistoryPanel"><summary>History</summary><div id="formsHistory">${historyHtml()}</div><div class="actions">${btn("Start again from the original code", "atlas-forms-start")}</div></details>

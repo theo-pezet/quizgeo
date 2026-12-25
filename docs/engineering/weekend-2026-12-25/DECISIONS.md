@@ -853,3 +853,10 @@
 **Passeport.** Elles ne comptent que pour « un programme qui affiche son résultat ». Une réponse tapée à la main (`total = 72`) passe : le programme n'est pas relancé avec d'autres nombres. C'est accepté pour des premiers pas, et c'est la raison de cette règle. La fonction finale, elle, est vérifiée sur de nouveaux montants.
 **Orientation.** « Your next step » commence ici, avec un lien pour ceux qui savent déjà coder. Quelqu'un qui a déjà travaillé plus loin n'y est jamais renvoyé.
 **À faire valider.** Les textes, par une personne qui n'a jamais codé.
+
+## D-123 — ATLAS : Module 1C, les premières lignes de JavaScript
+
+**Constat.** Même saut qu'en Python (D-122) : le premier exercice JavaScript demandait une fonction à trois paramètres et un texte exact.
+**Décision.** Sept activités et un projet avant le Module 2, sur le moteur du Module 2B, sans changer le Runner ni ses limites. Détails et limites : `academy/atlas/FIRST.md`.
+**Aussi.** Quand un nom attendu manque, le message distingue une valeur d'une fonction. L'éditeur est plus court quand il y a peu de lignes à écrire : les boutons restent proches sur téléphone.
+**À auditer.** Les cinq premières activités acceptent un résultat tapé à la main ; elles donnent pourtant des compétences au passeport, propres à ce module (`web.first-*`), jamais celles du Module 2.

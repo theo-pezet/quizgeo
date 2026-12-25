@@ -3490,6 +3490,10 @@ textarea,
 .forms-workspace .atlas-code {
   min-height: 420px;
 }
+/* A few lines to write: the buttons stay near them on a phone. */
+.forms-workspace .atlas-code.short {
+  min-height: 260px;
+}
 .forms-workspace summary {
   cursor: pointer;
   font-weight: 700;

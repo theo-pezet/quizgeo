@@ -64,6 +64,11 @@ export const PROJECT_PLANS = Object.freeze({
     { text: "The work of Ana. Pull, read the conflict in prices.txt, write the three lines, and finish the merge.", checks: ["prices-agreed", "team-kept"] },
     { text: "The server. Push main, and read git status one last time.", checks: ["all-sent"] },
   ],
+  "atlas.forms-first-receipt": [
+    { text: "The delivery. Write delivery, as in the last activity.", checks: ["delivery"] },
+    { text: "The sentence. Write receiptLine, and compare it with the example, space by space.", checks: ["line"] },
+    { text: "The amount. Write toPay: calculate the total, then add what delivery gives back.", checks: ["to-pay"] },
+  ],
   "atlas.forms-steps-evening": [
     { text: "One order, then the day. Write orderTotal, then earned, which uses it.", checks: ["earned"] },
     { text: "The names. Write notPaid.", checks: ["reminders"] },

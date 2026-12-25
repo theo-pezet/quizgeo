@@ -9,6 +9,8 @@ import { ATLAS_LIMITS } from "./limits.mjs";
 import { makeRoom } from "./storage.mjs";
 
 const size = (state) => utf8ByteLength(JSON.stringify(state));
+// A start code that cannot be read is never graded, so never saved: another wrong program takes its place.
+const startOf = (item) => (item.id === "atlas.forms-first-repair" ? item.solution.replace("product +", "price +") : item.starter);
 const T = Date.UTC(2026, 11, 25);
 
 test("many checks on every exercise: the backup stays possible, the evidence stays", async () => {
@@ -21,7 +23,7 @@ test("many checks on every exercise: the backup stays possible, the evidence sta
       for (const s of C.buildFormsPlan(item, 4)) seen.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(code, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
       return seen;
     };
-    facts.set(item, { good: await run(item.solution), bad: await run(item.starter) });
+    facts.set(item, { good: await run(item.solution), bad: await run(startOf(item)) });
   }
   // With the old rule alone, the document becomes too large to export.
   const fill = (room) => {
@@ -60,7 +62,7 @@ test("an exercise passed once stays passed, even when it proved nothing new", as
       for (const s of C.buildFormsPlan(item, 4)) seen.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(code, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
       return seen;
     };
-    const good = await run(item.solution), bad = await run(item.starter);
+    const good = await run(item.solution), bad = await run(startOf(item));
     const data = S.createFormsData();
     let n = 0;
     const attempt = (observations) => S.saveFormsAttempt(data, { activityId: item.id, code: `// ${++n}`, seed: 4, observations, at: new Date(T + n * 60000).toISOString() });
