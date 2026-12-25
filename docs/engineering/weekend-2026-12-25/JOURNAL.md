@@ -206,3 +206,8 @@
 - PR 131 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `30fc97d`.
 - Bibliothèque : onglet « Compare », huit questions en tableur, SQL, Python et JavaScript (D-117).
 - Finance : leçon « Build the Monday report », trois niveaux, et trois conseils du correcteur corrigés ou ajoutés (D-118).
+- PR 132 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `14ad6bc`.
+- Mesure du premier chargement : 174 fichiers, 1,37 Mo compressés. Page prête en 3 s environ en 4G et 9 à 10 s en 4G lente (processeur ralenti 4 fois, serveur local HTTP/1.1, sans Cloudflare). Le poids est réparti : pas de gain simple, découpage laissé à plus tard.
+- Python : module « A language model in your program », onze activités sans modèle réel (D-119).
+- Python : projet libre « Should an assistant sort the messages? », avec données, corrigé recalculé et test dans le vrai Runner (D-120).
+- Tableur : plantage sur une référence hors feuille corrigé, correction quatre fois plus rapide à résultats identiques (D-121).

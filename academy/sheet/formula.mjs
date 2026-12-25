@@ -364,7 +364,22 @@ export function references(tree, bounds = { cols: MAX_COLS, rows: MAX_ROWS }) {
 // label, or a string starting with "=" (a formula). `bounds` is the area
 // shown (see sheetBounds). Returns name -> value (number, string or
 // FormulaError).
-export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }, tables = false) {
+// Correcting one answer reads the same formulas hundreds of times: keep the last
+// trees. Nothing changes a tree after it is read.
+const trees = new Map();
+function treeOf(text, tables) {
+  const key = (tables ? "t" : "n") + text;
+  let tree = trees.get(key);
+  if (!tree) {
+    tree = parse(text, tables); // a refused formula throws, and is not kept
+    if (trees.size >= 1000) trees.clear();
+    trees.set(key, tree);
+  }
+  return tree;
+}
+
+// `only`: the cells wanted, with what they read; all of them by default.
+export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }, tables = false, only = Object.keys(cells)) {
   const inGrid = (col, row) => col >= 0 && col < bounds.cols && row >= 1 && row <= bounds.rows;
   const values = {},
     visiting = new Set();
@@ -378,7 +393,7 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
       visiting.add(name);
       let v;
       try {
-        v = evalNode(parse(raw, tables));
+        v = evalNode(treeOf(raw, tables));
       } catch (e) {
         v = isError(e) ? e : err("#SYNTAX!", "This formula cannot be read.");
       }
@@ -626,7 +641,7 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
     }
     return err("#SYNTAX!", "This formula cannot be read.");
   }
-  for (const name of Object.keys(cells)) valueOf(name);
+  for (const name of only) valueOf(name);
   return values;
 }
 

@@ -1,0 +1,202 @@
+[
+ {
+  "id": "m01",
+  "text": "My parcel was due on Tuesday. Where is it?",
+  "label": "delivery"
+ },
+ {
+  "id": "m02",
+  "text": "How do I send a shelf back?",
+  "label": "return"
+ },
+ {
+  "id": "m03",
+  "text": "Which bulb do I need for the oak lamp?",
+  "label": "question"
+ },
+ {
+  "id": "m04",
+  "text": "The lamp started to smoke after ten minutes.",
+  "label": "safety"
+ },
+ {
+  "id": "m05",
+  "text": "Can you deliver on a Saturday?",
+  "label": "delivery"
+ },
+ {
+  "id": "m06",
+  "text": "I want my money back for the box I returned.",
+  "label": "return"
+ },
+ {
+  "id": "m07",
+  "text": "The switch gave my daughter an electric shock.",
+  "label": "safety"
+ },
+ {
+  "id": "m08",
+  "text": "Is the pine shelf treated against damp?",
+  "label": "question"
+ },
+ {
+  "id": "m09",
+  "text": "The tracking page has said “in transit” for nine days.",
+  "label": "delivery"
+ },
+ {
+  "id": "m10",
+  "text": "I ordered two lamps and got one.",
+  "label": "delivery"
+ },
+ {
+  "id": "m11",
+  "text": "The table has a scratch. I would like to change it.",
+  "label": "return"
+ },
+ {
+  "id": "m12",
+  "text": "Your lamp is lovely, but the plug gets so hot that I cannot touch it.",
+  "label": "safety"
+ },
+ {
+  "id": "m13",
+  "text": "Do you sell the oak lamp in smoke grey?",
+  "label": "question"
+ },
+ {
+  "id": "m14",
+  "text": "Please leave the parcel with my neighbour.",
+  "label": "delivery"
+ },
+ {
+  "id": "m15",
+  "text": "I have changed my mind about the table. It is still in its box.",
+  "label": "return"
+ },
+ {
+  "id": "m16",
+  "text": "What are the sizes of the harbor table?",
+  "label": "question"
+ },
+ {
+  "id": "m17",
+  "text": "The glass shade broke in my hand and I needed three stitches.",
+  "label": "safety"
+ },
+ {
+  "id": "m18",
+  "text": "Can I change the address of order 1187?",
+  "label": "delivery"
+ },
+ {
+  "id": "m19",
+  "text": "The parcel is marked as delivered. I have nothing.",
+  "label": "delivery"
+ },
+ {
+  "id": "m20",
+  "text": "Who pays for the parcel if I send the lamp back?",
+  "label": "return"
+ },
+ {
+  "id": "m21",
+  "text": "Could I use the oak box outside?",
+  "label": "question"
+ },
+ {
+  "id": "m22",
+  "text": "There were sparks when I plugged the lamp in.",
+  "label": "safety"
+ },
+ {
+  "id": "m23",
+  "text": "I sent the shelf back three weeks ago. When will you pay me?",
+  "label": "return"
+ },
+ {
+  "id": "m24",
+  "text": "My order arrived in two parcels and the second one is late.",
+  "label": "delivery"
+ },
+ {
+  "id": "m25",
+  "text": "Is there a shop where I can see the table?",
+  "label": "question"
+ },
+ {
+  "id": "m26",
+  "text": "It smells of burning when the lamp is on. I would like to return it.",
+  "label": "safety"
+ },
+ {
+  "id": "m27",
+  "text": "How long do I have to change my mind?",
+  "label": "return"
+ },
+ {
+  "id": "m28",
+  "text": "The driver left the table in the rain.",
+  "label": "delivery"
+ },
+ {
+  "id": "m29",
+  "text": "Can the pine shelf hold 20 kg?",
+  "label": "question"
+ },
+ {
+  "id": "m30",
+  "text": "Do you deliver to Belgium?",
+  "label": "delivery"
+ },
+ {
+  "id": "m31",
+  "text": "The colour is not the one of the photo. I am sending it back.",
+  "label": "return"
+ },
+ {
+  "id": "m32",
+  "text": "Do you make the lamp in other woods?",
+  "label": "question"
+ },
+ {
+  "id": "m33",
+  "text": "The shelf fell off the wall and almost hit my son.",
+  "label": "safety"
+ },
+ {
+  "id": "m34",
+  "text": "I need the invoice of my last order.",
+  "label": "question"
+ },
+ {
+  "id": "m35",
+  "text": "The parcel was open and the lamp was missing.",
+  "label": "delivery"
+ },
+ {
+  "id": "m36",
+  "text": "The box is too small. Can I swap it for a larger one?",
+  "label": "return"
+ },
+ {
+  "id": "m37",
+  "text": "Can I paint the pine shelf?",
+  "label": "question"
+ },
+ {
+  "id": "m38",
+  "text": "The cable of the lamp has melted near the plug.",
+  "label": "safety"
+ },
+ {
+  "id": "m39",
+  "text": "Can I get a gift card?",
+  "label": "question"
+ },
+ {
+  "id": "m40",
+  "text": "My refund is €5 less than what I paid.",
+  "label": "return"
+ }
+]

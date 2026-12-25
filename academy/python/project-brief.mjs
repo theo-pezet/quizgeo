@@ -9,6 +9,7 @@ export const PROJECT_GOALS = Object.freeze({
   "churn-model": "Predict which customers may leave, and say how far to trust the result.",
   "harbor-pine-orders": "Find out which orders of the shop make money, then advise the shop.",
   "harbor-pine-delivery": "Compare five delivery rules on every order of the shop, then say when the best one changes.",
+  "harbor-pine-assistant": "Judge two prompts on 40 sorted messages, then say whether the shop can use the assistant.",
 });
 
 const TO_WRITE = /\bNotImplementedError\b/;

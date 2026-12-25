@@ -180,7 +180,7 @@ function tableRepair(tokens, { works, cells, numbers, key }) {
 // `percents`: cells labelled as a percentage. `key`: the answer cell.
 // `others`: [cell, formula] of the other answers.
 export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, percents = new Set(), others = [], tables = false }) {
-  const source = tables ? shiftFormula(text, 0, 0, true).slice(1) : text.trim().slice(1).replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  const source = tables ? (copyTo(text, key, key, true) ?? text.trim()).slice(1) : text.trim().slice(1).replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
   const tokens = source.match(TOKEN) ?? [];
   const has = (signs) => tokens.some((t) => signs.includes(t));
   let tries = 0;

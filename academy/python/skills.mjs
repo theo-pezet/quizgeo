@@ -81,6 +81,9 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("logistic-regression-from-scratch", "write", "Implement sigmoid, log-loss, gradients, training and prediction in NumPy"),
   S("logistic-regression-from-scratch", "interpret", "Interpret probabilities, coefficients, loss and thresholds honestly"),
   S("honest-model-evaluation", "write", "Split, scale without leakage, compute confusion metrics, baselines and thresholds"),
+  S("language-models-in-code", "write", "Use a language model's answers in a program: cost, limits, checks before use"),
+  S("language-models-in-code", "debug", "Repair a program that lets a language model do too much"),
+  S("language-models-in-code", "interpret", "Judge a system built on a language model: errors, cost, data, who decides"),
   S("honest-model-evaluation", "interpret", "Explain imbalance, baselines, overfitting, leakage and causal limits"),
 ]));
 
