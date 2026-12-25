@@ -216,6 +216,7 @@ export function parse(text) {
   const tree = expr();
   if (tokens[pos]?.t === ":") throw err("#SYNTAX!", "A range like B2:B5 only works inside SUM, AVERAGE, MIN or MAX.");
   if (tokens[pos]?.t === "cmp") throw err("#SYNTAX!", `A comparison (${tokens[pos].op}) only works as the first part of IF.`);
+  if (/(?<![A-Z\d.])\d+,\d/i.test(text) && tokens[pos]?.t === ",") throw err("#SYNTAX!", "In a formula, decimals use a dot: 1.5, not 1,5.");
   if (pos < tokens.length) throw err("#SYNTAX!", `Unexpected “${tokens[pos].text ?? tokens[pos].v ?? tokens[pos].t}” after the end of the formula.`);
   return tree;
 }

@@ -239,3 +239,9 @@ test("IF: a limited comparison grammar, and only the selected branch is evaluate
   // A safe IF is exported as a formula; CSV stays protected.
   assert.ok(toCSV({ A1: "=IF(B1>0,1,0)" }, { cols: 1, rows: 1 }, "formulas").startsWith('"=IF(B1>0,1,0)"'));
 });
+
+test("a comma used for decimals is named", () => {
+  assert.throws(() => parse("=B2*1,5"), /decimals use a dot/);
+  assert.throws(() => parse("=B2,5"), (e) => !/decimals/.test(e.message));
+  assert.doesNotThrow(() => parse("=ROUND(B2*1.5,2)"));
+});

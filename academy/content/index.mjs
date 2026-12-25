@@ -1,5 +1,6 @@
 // Content entry point: chapters, lessons, and every generator an attempt
 // may reference (finance cases are registered in progress.mjs).
+import { RIGHT_V3, WRONG_V3 } from "./banks-v3.mjs";
 import { CHAPTERS } from "./program.mjs";
 import { MATH_LESSONS } from "./math.mjs";
 import { BUSINESS_LESSONS } from "./business.mjs";
@@ -49,10 +50,16 @@ for (const l of LESSONS)
 // bank.<lesson>@2 (Summit phase 3) draws from every question; @1 keeps
 // the questions it was published with.
 export const BANK_VERSION = 2;
+// Version 3 (banks-v3.mjs) rewrites wrong answers, for the lessons listed there.
+export const bankVersionOf = (lessonId) => (WRONG_V3[lessonId] ? 3 : BANK_VERSION);
 for (const l of LESSONS) {
   if (!l.checks?.length) continue;
-  for (const version of [1, 2]) {
-  const pool = l.checks.filter((c) => (c.since ?? 1) <= version);
+  for (const version of WRONG_V3[l.id] ? [1, 2, 3] : [1, 2]) {
+  const published = l.checks.filter((c) => (c.since ?? 1) <= version);
+  const pool = version < 3 ? published : published.map((c) => {
+    const wrong = WRONG_V3[l.id][c.id];
+    return wrong ? { ...c, options: [RIGHT_V3[l.id]?.[c.id] ?? c.options[c.answer], ...wrong], answer: 0 } : c;
+  });
   if (!pool.length) continue;
   CHECKS[`bank.${l.id}@${version}`] = (seed) => {
     const c = pool[(seed - 1 + pool.length * 1000) % pool.length];
@@ -87,7 +94,7 @@ export function itemOf(lessonId, itemId) {
   const lesson = lessonById[lessonId];
   if (!lesson) return null;
   if (itemId === "check" && lesson.checks?.length)
-    return { kind: "check", ref: { id: `bank.${lessonId}`, version: BANK_VERSION }, skillOf: null, title: "Quick check" };
+    return { kind: "check", ref: { id: `bank.${lessonId}`, version: bankVersionOf(lessonId) }, skillOf: null, title: "Quick check" };
   const check = lesson.checks?.find((c) => "check-" + c.id === itemId);
   if (check)
     return { kind: "check", ref: { id: `check.${lessonId}.${check.id}`, version: 1 }, skillOf: { choice: check.skill }, title: "Quick check" };
