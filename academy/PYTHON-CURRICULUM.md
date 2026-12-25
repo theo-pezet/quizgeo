@@ -324,3 +324,12 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 - NumPy est la seule bibliothèque demandée. Les tests ont toujours une table carrée, où une erreur d'axe reste silencieuse.
 - D'autres écritures justes passent, et les réponses des questions viennent de NumPy (`array-steps.test.mjs`, joué par « Python scientific stack »).
 - Aucune compétence nouvelle.
+
+## 19. Premières dates (25 décembre 2026)
+
+**`python/content/date-steps.mjs`**, module `dates-first-steps`, huit activités `py9.date-*` juste avant Dates, time series and automation : `between`, `latest`, `due`, `monday`, `month`, `holes` (à réparer), `zone`, `fair` (à réparer).
+
+- Bibliothèque standard seulement. Fuseau fixe (heure d'hiver de Paris) ; l'heure d'été est traitée au module suivant.
+- D'autres écritures justes passent (`date-steps.test.mjs`). Aucune compétence nouvelle.
+
+La liste des modules de la page Python est rangée en quatre parties (`PARTS`, dans `content/index.mjs`).

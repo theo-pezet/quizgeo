@@ -1588,6 +1588,111 @@
    ]
   },
   {
+   "id": "python:py9.date-between",
+   "version": 1,
+   "module": "dates-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py9.date-latest",
+   "version": 1,
+   "module": "dates-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py9.date-due",
+   "version": 1,
+   "module": "dates-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py9.date-monday",
+   "version": 1,
+   "module": "dates-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py9.date-month",
+   "version": 1,
+   "module": "dates-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py9.date-holes",
+   "version": 1,
+   "module": "dates-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py9.date-zone",
+   "version": 1,
+   "module": "dates-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.interpret",
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py9.date-fair",
+   "version": 1,
+   "module": "dates-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write"
+   ]
+  },
+  {
    "id": "python:py5.parse-dates",
    "version": 1,
    "module": "time-series",
@@ -3847,6 +3952,76 @@
    "from": "python:py4.read-stats",
    "type": "practises",
    "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py9.date-between",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py9.date-latest",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py9.date-latest",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.date-due",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py9.date-due",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.date-monday",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py9.date-monday",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py9.date-month",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py9.date-month",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.date-holes",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py9.date-holes",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.date-zone",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py9.date-fair",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py9.date-fair",
+   "type": "practises",
+   "to": "concept:conditionals"
   },
   {
    "from": "python:py5.parse-dates",

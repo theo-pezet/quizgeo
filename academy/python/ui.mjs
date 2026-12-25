@@ -9,7 +9,7 @@
 
 import { focusHeading, focusModule } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
-import { MODULES, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./content/index.mjs";
+import { MODULES, PARTS, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./content/index.mjs";
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
 import { openIdbStorage } from "./idb.mjs";
@@ -151,11 +151,13 @@ export function createPythonUI(ctx) {
     const links = MODULES.map((m, i) => {
       const passed = m.exercises.filter((e) => !["new", "tried"].includes(status(s, e.id).level)).length;
       return `<li><button type="button" data-action="py-goto-${i}"><span>Module ${i}: ${esc(m.title)}</span><span class="tiny muted">${passed} of ${m.exercises.length} passed</span></button></li>`;
-    }).join("");
+    });
+    const starts = PARTS.map((part) => MODULES.findIndex((m) => m.id === part.from));
+    const parts = PARTS.map((part, n) => `<h4>${esc(part.title)}</h4><ol class="atlas-path">${links.slice(starts[n], starts[n + 1]).join("")}</ol>`).join("");
     const step = next
       ? `<p><strong>${esc(next.e.title)}</strong><br><span class="tiny muted">Module ${next.module} · ${next.at ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.at ? "Continue" : "Start", "py-next", true)}</div>`
       : `<p>You have passed every exercise. Reviews, at the end of this page, keep your skills alive.</p>`;
-    return `<div class="section panel module-path" id="pyPath"><h2>Your next step</h2>${step}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
+    return `<div class="section panel module-path" id="pyPath"><h2>Your next step</h2>${step}<h3>All modules</h3>${parts}</div>`;
   }
   function overview() {
     const s = st();

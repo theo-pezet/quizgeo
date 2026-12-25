@@ -3408,6 +3408,11 @@ textarea,
 .module-path h3 {
   margin-top: 20px;
 }
+.module-path h4 {
+  margin: 20px 0 4px;
+  color: var(--brand-ink);
+  font-size: var(--size-s);
+}
 #main h2[tabindex] {
   scroll-margin-top: 80px;
 }

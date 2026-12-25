@@ -718,3 +718,9 @@
 **Décision.** Neuf activités après pandas et avant les statistiques : opération sur une colonne, masque, axes, morceaux de table, formes incompatibles (à réparer), copie ou vue (à réparer), produit `@`, mise à l'échelle, et cinq questions sur les formes.
 **Cas carrés.** Une table 2 × 2 est toujours testée : là, une erreur d'axe ne provoque aucun message et donne un résultat faux.
 **CI.** NumPy n'est pas dans la CI générale. Le nouveau fichier de tests est ajouté au travail « Python scientific stack ». Le module est inscrit dans `SCIENTIFIC_MODULES`, la liste explicite du produit.
+
+## D-105 — Python : premières dates, et une page rangée en quatre parties
+
+**Dates.** Le module sur les séries temporelles s'ouvrait sur trois formats de date, puis les semaines ISO et pandas. Huit activités le précèdent : jours entre deux dates, dates écrites jour d'abord, échéance hors week-end, lundi de la semaine, total par mois et année, jours manquants (à réparer), jour local d'un paiement en UTC, comparaison juste d'un mois inachevé (à réparer).
+**Limite.** Le fuseau est fixe, heure d'hiver de Paris. L'heure d'été vient dans le module suivant, avec de vrais fuseaux.
+**Page Python.** La liste compte maintenant 18 modules. Elle est rangée en quatre parties : écrire du Python, lire et montrer des données, chiffres et temps, bases, web et modèles. L'ordre et les liens ne changent pas ; un test vérifie que chaque module y est une fois.

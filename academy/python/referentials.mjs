@@ -231,6 +231,14 @@ export const REFERENTIALS = Object.freeze({
   "py9.array-scores@1": freezeTests({"test_example":"python.numpy-arrays.write","test_no_delivery":"python.numpy-arrays.write","test_new_data":"python.numpy-arrays.write"}),
   "py9.array-scale@1": freezeTests({"test_example":"python.numpy-arrays.write","test_square":"python.numpy-arrays.interpret","test_table_unchanged":"python.numpy-arrays.write","test_new_data":"python.numpy-arrays.write"}),
   "py9.array-predict@1": freezeTests({"q_axis":"python.numpy-arrays.interpret","q_broadcast":"python.numpy-arrays.interpret","q_mask":"python.numpy-arrays.interpret","q_product":"python.numpy-arrays.interpret","q_view":"python.numpy-arrays.interpret"}),
+  "py9.date-between@1": freezeTests({"test_example":"python.dates-and-times.write","test_leap_year":"python.dates-and-times.write","test_same_day":"python.dates-and-times.write","test_new_data":"python.dates-and-times.write"}),
+  "py9.date-latest@1": freezeTests({"test_month_counts":"python.dates-and-times.write","test_year_counts":"python.dates-and-times.write","test_one":"python.dates-and-times.write","test_new_data":"python.dates-and-times.write"}),
+  "py9.date-due@1": freezeTests({"test_working_day":"python.dates-and-times.write","test_saturday":"python.dates-and-times.write","test_sunday":"python.dates-and-times.write","test_friday":"python.dates-and-times.write","test_new_data":"python.dates-and-times.write"}),
+  "py9.date-monday@1": freezeTests({"test_thursday":"python.dates-and-times.write","test_monday":"python.dates-and-times.write","test_sunday":"python.dates-and-times.write","test_new_year":"python.dates-and-times.write","test_new_data":"python.dates-and-times.write"}),
+  "py9.date-month@1": freezeTests({"test_example":"python.dates-and-times.write","test_nothing":"python.dates-and-times.write","test_new_data":"python.dates-and-times.write"}),
+  "py9.date-holes@1": freezeTests({"test_example":"python.dates-and-times.write","test_end_of_month":"python.dates-and-times.write","test_new_year":"python.dates-and-times.write","test_nothing_missing":"python.dates-and-times.write","test_any_order":"python.dates-and-times.write","test_new_data":"python.dates-and-times.write"}),
+  "py9.date-zone@1": freezeTests({"test_late_evening":"python.dates-and-times.interpret","test_afternoon":"python.dates-and-times.write","test_new_year":"python.dates-and-times.interpret","test_other_clock":"python.dates-and-times.write","test_new_data":"python.dates-and-times.write"}),
+  "py9.date-fair@1": freezeTests({"test_example":"python.dates-and-times.write","test_today_does_not_count":"python.dates-and-times.write","test_january":"python.dates-and-times.write","test_first_day":"python.dates-and-times.write","test_new_data":"python.dates-and-times.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

@@ -124,3 +124,19 @@ def test_python_list_is_short_on_a_phone_and_leads_back_to_the_modules(jspage): 
     assert p.evaluate("document.activeElement.textContent") == "All modules"
     header = p.evaluate("document.querySelector('.topbar, header').getBoundingClientRect().bottom")
     assert p.evaluate("document.activeElement.getBoundingClientRect().top") >= header - 1, "the heading is under the top bar"
+
+
+def test_python_modules_are_grouped_in_parts(jspage):  # noqa: F811
+    p = jspage
+    act(p, "lab")
+    act(p, "learn-tab-python")
+    act(p, "lab-1")
+    p.wait_for_selector("#pyPath")
+    parts = p.locator("#pyPath h4")
+    assert parts.count() == p.locator("#pyPath ol").count() == 4
+    links = p.locator("#pyPath ol button").all_inner_texts()
+    modules = [t for t in p.locator("#main h2").all_inner_texts() if t.startswith("Module ")]
+    assert [t.split("\n")[0].replace(": ", " · ", 1) for t in links] == modules, "each module once, in order"
+    p.locator("#pyPath ol button").last.click()
+    assert p.evaluate("document.activeElement.textContent") == modules[-1]
+    assert p.errors == []
