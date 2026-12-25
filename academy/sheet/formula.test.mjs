@@ -47,7 +47,7 @@ test("syntax errors and unknown names are refused by the parser", () => {
 });
 
 test("formulas are never executed as JavaScript", () => {
-  for (const file of ["formula.mjs", "grade.mjs"]) {
+  for (const file of ["formula.mjs", "grade.mjs", "repair.mjs"]) {
     const src = readFileSync(new URL(file, import.meta.url), "utf8").replace(/\/\/.*$/gm, "");
     assert.doesNotMatch(src, /\beval\s*\(|new\s+Function|Function\s*\(|import\s*\(/, file);
   }
@@ -291,4 +291,58 @@ test("a refused formula says what to write instead", () => {
     ["=IF(B2>50,1", /IF needs three parts/],
     ["=B2*B3 =", /only works as the first part of IF/],
   ]) assert.match(refusal(text), expected, text);
+});
+
+test("a wrong formula says where it goes wrong, proven by the repair", () => {
+  const solutions = { "sheet.margins": { D2: "=(B2-C2)/B2*100", D3: "=(B3-C3)/B3*100", D4: "=(B4-C4)/B4*100" }, "sheet.totals": { B6: "=SUM(B2:B5)", C6: "=SUM(C2:C5)", E6: "=B6/C6" }, "sheet.break-even": { B7: "=B1-B2-B3-B1*B4/100", B8: "=B5/B7" }, ...SHEET_SOLUTIONS, ...STAT_SOLUTIONS };
+  const say = (name, cell, formula, seed) => {
+    const ex = EXERCISES[name + "@1"](seed);
+    const item = gradeSheet(ex.sheet, ex.fields, { ...solutions[name], [cell]: formula }).items.find((i) => i.key === cell);
+    assert.equal(item.status, "incorrect", `${name} ${cell} ${formula}`);
+    return item.message;
+  };
+  for (const [name, cell, formula, expected] of [
+    ["sheet.margins", "D2", "=B2-C2/B2*100", /before \+ and −.*=\(B2-C2\)\/B2\*100/],
+    ["sheet.margins", "D2", "=(B2-C2)/B2", /as a fraction.*multiply by 100/],
+    ["sheet.margins", "D2", "=(C2-B2)/B2*100", /sign is reversed/],
+    ["sheet.margins", "D2", "=C2/B2*100", /100 minus this result/],
+    ["sheet.margins", "D3", "=(B2-C2)/B2*100", /another row.*=\(B3-C3\)\/B3\*100/],
+    ["sheet.margins", "D2", "=(B2+C2)/B2*100", /One sign is wrong/],
+    ["sheet.margins", "D2", "=(B2-C2)/C2*100", /C2 is not the right cell here. Use B2/],
+    ["sheet.totals", "B6", "=SUM(B2:B4)", /Use B2:B5/],
+    ["sheet.totals", "B6", "=AVERAGE(B2:B5)", /asks for SUM, not AVERAGE/],
+    ["sheet.totals", "C6", "=C2+C3+C4", /C5 is missing/],
+    ["sheet.totals", "E6", "=C6/B6", /upside down/],
+    ["sheet.break-even", "B7", "=B1-B2-B3-B1*B4", /B4 is a percentage/],
+    ["sheet.forecast", "B5", "=B4*(1+B2/100)", /#VALUE!.*B1 must not move. Write \$B\$1 in B4/],
+    ["sheet.scenarios", "C4", "=C2*C7*C8/100", /B7 and B8 must not move/],
+    ["sheet.variance", "E3", "=C3/B3*100", /Subtract 100/],
+    ["sheet.cohorts", "F2", "=SUM(B2:D2)", /Use B2:E2/],
+    ["sheet.cohorts", "F5", "=SUM(B5:F5)", /#CIRC!.*Use B5:E5/],
+    ["sheet.stats-spread", "C2", "=B2-$B$11", /multiply this result by itself/],
+    ["sheet.stats-spread", "B13", "=B12", /square root/],
+    ["sheet.stats-spread", "B12", "=SUM(C2:C9)/8", /Divide by 7, not by 8/],
+  ])
+    for (let seed = 1; seed <= 25; seed++) {
+      if (name === "sheet.forecast" || name === "sheet.scenarios") {
+        const ex = EXERCISES[name + "@1"](seed);
+        const items = gradeSheet(ex.sheet, ex.fields, { ...solutions[name], B4: name === "sheet.forecast" ? "=B3*(1+B1/100)" : "=B2*B7*B8/100", [cell]: formula }).items;
+        assert.match(items.find((i) => i.key === cell).message, expected, name);
+      } else assert.match(say(name, cell, formula, seed), expected, `${formula} seed ${seed}`);
+    }
+});
+
+test("advice on IF: only the slips it can prove, and nothing at random", () => {
+  const ex = EXERCISES["sheet.stats-compare@1"](3);
+  const right = STAT_SOLUTIONS["sheet.stats-compare"];
+  const all = (make) => gradeSheet(ex.sheet, ex.fields, { ...right, ...Object.fromEntries([3, 4, 5, 6, 7, 8, 9].map((r) => ["D" + r, make(r)])) }).items.filter((i) => /^D[3-9]$/.test(i.key) && i.status === "incorrect");
+  const turned = all((r) => `=IF(B${r}>$E$1,1,0)`);
+  assert.ok(turned.length && turned.every((i) => /wrong way round|figures/.test(i.message)), JSON.stringify(turned.map((i) => i.message)));
+  const swapped = all((r) => `=IF(B${r}<$E$1,0,1)`);
+  assert.ok(swapped.length && swapped.every((i) => /wrong order|wrong way round/.test(i.message)), JSON.stringify(swapped.map((i) => i.message)));
+});
+
+test("no advice when no small repair is right", () => {
+  const ex = EXERCISES["sheet.margins@1"](5);
+  assert.equal(gradeSheet(ex.sheet, ex.fields, { D2: "=B2*C2*B3", D3: "=(B3-C3)/B3*100", D4: "=(B4-C4)/B4*100" }).items[0].message, null);
 });

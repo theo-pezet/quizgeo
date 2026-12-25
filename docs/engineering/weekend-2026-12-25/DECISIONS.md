@@ -601,3 +601,11 @@
 **Décision.** `js-help.mjs` couvre ces cas. Sous un test qui échoue, la page dit la cause, le conseil et propose « Go to line ».
 **Preuve.** 44 nouveaux cas passent par le vrai moteur dans les tests.
 **Ce qui ne change pas.** Le moteur, le contrat de langage, la correction et les exercices. La page de diagnostic reste comme elle est.
+
+## D-089 — Tableur de Finance : dire où la formule se trompe, et le prouver
+
+**Constat.** Une formule refusée disait « Unexpected “X” » ; une formule lisible mais fausse ne disait rien du tout.
+**Décision.** Une formule refusée dit quoi écrire (`SOMME` → `SUM`, `x` → `*`, `1 000` → `1000`…). Pour une formule fausse, `sheet/repair.mjs` essaie de petites réparations : parenthèses, plage trop courte, `$` oublié, pourcentage non divisé, division inversée. Le conseil n'apparaît que si la formule réparée est juste sur les chiffres montrés **et** sur les trois jeux cachés.
+**Garde-fou.** `IF` répond souvent 1 ou 0 : une réparation pourrait tomber juste par hasard. Seules les erreurs propres à `IF` y sont essayées.
+**Ce qui ne change pas.** Les formules acceptées, la correction et le résultat enregistré. Au plus 700 essais par formule.
+**Preuve.** 20 erreurs sur 25 tirages chacune, 33 formules refusées, un test dans la page.

@@ -56,3 +56,21 @@ def test_a_classic_mistake_is_named_and_stays_incorrect(page):
     assert page.locator("#review").inner_text().count("Fixed costs are missing.") == 1
     assert saved(page)["attempts"][-1]["fieldResults"] == {"low": "incorrect", "base": "correct", "high": "correct"}
     assert page.errors == []
+
+
+def test_a_wrong_or_unreadable_sheet_formula_says_what_to_write(page):
+    open_lesson(page, "business", "fin.sheet")
+    act(page, "l-tab-practice")
+    write = lambda cell, formula: page.fill(f'#item input[name="{cell}"]', formula)  # noqa: E731
+    write("D2", "=B2-C2/B2*100")
+    write("D3", "=(B2-C2)/B2*100")
+    write("D4", "=(B4-C4) x 100")
+    page.click("#item button.primary")
+    assert "To multiply, write * and not x." in page.inner_text("#err-D4")
+    write("D4", "=(B4-C4)/B4*100")
+    page.click("#item button.primary")
+    review = page.inner_text("#review")
+    assert "Parentheses change the order: =(B2-C2)/B2*100" in review
+    assert "This formula reads another row. Here: =(B3-C3)/B3*100" in review
+    assert saved(page)["attempts"][-1]["fieldResults"] == {"D2": "incorrect", "D3": "incorrect", "D4": "correct"}
+    assert page.errors == []

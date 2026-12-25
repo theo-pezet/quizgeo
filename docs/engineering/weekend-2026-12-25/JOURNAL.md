@@ -160,3 +160,4 @@
 - Python : 160 vraies erreurs vérifiées, conseil juste pour chacune, y compris sous une vérification qui échoue (D-087).
 - PR 117 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `0df6536`.
 - JavaScript : 44 erreurs courantes de plus ont leur conseil, aussi sous un test qui échoue, avec la ligne (D-088).
+- Tableur : une formule refusée dit quoi écrire ; une formule fausse dit où est l'erreur, preuve à l'appui (D-089).
