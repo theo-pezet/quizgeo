@@ -288,3 +288,10 @@
 **Compatibilité.** Mêmes questions, mêmes compétences. Les référentiels de la version 1 sont intacts et ceux de la version 2 sont ajoutés : les anciennes preuves restent lisibles.
 **Garde-fou.** Un test limite les deux biais, longueur et place.
 **À relire à l'audit.** Formulations sans relecture humaine. `py2.traceback` reste en version 1, car un test publié coche ses réponses par leur place.
+
+## D-049 — Choix des exercices Finance, version 2
+
+**Constat.** Dans 51 des 72 exercices et étapes de mission qui comportent un choix, la bonne réponse était toujours la plus longue.
+**Décision.** 44 exercices passent en version 2 : mêmes chiffres, même ordre, même bonne réponse, même correction ; seul le texte des réponses change (`exercises/options-v2.mjs`). Un test vérifie que rien d'autre ne change et limite le biais à 40 % pour les choix de trois réponses ou plus.
+**Compatibilité.** Les versions 1 et leurs empreintes sont intactes : un exercice déjà ouvert se termine dans sa version.
+**Limite connue.** Quatre étapes de mission gardent leur texte, car une mission commencée ne doit pas changer en route. Les questions oui/non ne sont pas concernées. Formulations sans relecture humaine.

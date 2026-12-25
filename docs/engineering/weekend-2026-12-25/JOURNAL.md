@@ -89,3 +89,4 @@
 - Finance : mauvaises réponses de 216 questions réécrites, pour que la longueur ne trahisse plus la bonne (D-047). Tableur : « 1,5 » dans une formule reçoit un conseil précis.
 - Python : dans 61 des 66 questions de lecture, la bonne réponse était la deuxième ; 11 exercices passent en version 2 (D-048).
 - PR 90 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7965344`.
+- Finance : 44 exercices à choix passent en version 2, sans biais de longueur marqué (D-049). PR 90 ouverte pour D-047 et D-048.

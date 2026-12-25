@@ -14,12 +14,15 @@ import { MISSIONS as EXP_MISSIONS, STEPS as EXP_STEPS } from "./mission-exp.mjs"
 import { MISSIONS as QUARTER_MISSIONS, STEPS as QUARTER_STEPS } from "./mission-quarter.mjs";
 import { ANALYTICS_LESSONS, EXECUTIVE_LESSONS } from "./analytics.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
+import { OPTIONS_V2 } from "../exercises/options-v2.mjs";
 import { BANKS } from "./banks.mjs";
 import { rng } from "../exercises/kit.mjs";
 
 export { CHAPTERS };
+// Lessons name version 1 of an exercise; those with new wordings are served in version 2.
+const served = (e) => (OPTIONS_V2[e.generator.id] ? { ...e, generator: { ...e.generator, version: 2 } } : e);
 export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...ANALYTICS_LESSONS, ...EXECUTIVE_LESSONS, ...QUARTER_MISSIONS].map((l) =>
-  l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])] },
+  l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])], ...(l.exercises ? { exercises: l.exercises.map(served) } : {}) },
 );
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
 
