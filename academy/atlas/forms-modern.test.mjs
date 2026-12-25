@@ -99,16 +99,16 @@ const REFUSED = {
 };
 test("other right answers pass, or are refused with advice", async () => {
   const { jsHelp } = await import("./js-help.mjs");
-  for (const [id, codes] of Object.entries(OTHER_ANSWERS)) for (const [index, code] of codes.entries()) {
+  for (const [id, codes] of Object.entries(OTHER_ANSWERS)) for (const [index, code] of codes.entries()) for (const seed of [12345, 77, 2026]) {
     const item = C.getFormsItem(id), label = `${id} ${index + 1}`, observations = [];
     let problem = null;
-    for (const scenario of C.buildFormsPlan(item, 12345)) {
+    for (const scenario of C.buildFormsPlan(item, seed)) {
       const { result } = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? item.document, actions: scenario.actions, observeIds: scenario.observeIds });
       problem ??= result.status === "out_of_scope" ? result.validation : result.error;
       if (result.status === "out_of_scope") break;
       observations.push(C.observeFormsResult(scenario, result));
     }
     if (REFUSED[id]?.includes(index + 1)) assert.ok(problem && (jsHelp(code, problem) || problem.name === "UnsupportedApiError"), `${label}: ${JSON.stringify(problem)}`);
-    else assert.ok(!problem && C.gradeForms(item, 12345, observations).passed, `${label}: ${JSON.stringify(problem)}`);
+    else assert.ok(!problem && C.gradeForms(item, seed, observations).passed, `${label}: ${JSON.stringify(problem)}`);
   }
 });

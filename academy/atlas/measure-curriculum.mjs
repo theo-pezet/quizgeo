@@ -231,9 +231,14 @@ const funnel = {
   scenarios(r) {
     const make = (check, label, given, generated = false) => ({ check, label, given, generated, see: ["steps.items", "status"], actions: [] });
     const seen = r.int(14, 20), added = r.int(7, 12);
+    let ordered = r.int(2, 6);
+    // 57.9% and 58.3% are both written 58%. Whether they are equal is not a
+    // question for a beginner, so this pair is not drawn.
+    const same = (x, y) => Math.round(x * 100) === Math.round(y * 100) && x !== y;
+    if (same(added / seen, ordered / added)) ordered = ordered === 6 ? 5 : ordered + 1;
     return [
       make("people-once", "Ten visitors", [10, 4, 3]),
-      make("people-once", "Another day", [seen, added, r.int(2, 6)], true),
+      make("people-once", "Another day", [seen, added, ordered], true),
       make("rates-right", "A rate to round", [7, 6, 2]),
       make("advice-right", "People leave at the last step", [8, 6, 1]),
       make("advice-right", "Two equal rates", [8, 4, 2]),
