@@ -142,3 +142,4 @@
 - PR 110 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `d19c10e`.
 - Passeport : historique replié après des mois de travail ; missions non comptées comme leçons (D-076).
 - Deux appareils pleins : Finance s'allège au lieu d'échouer ; les preuves Python anciennes ne disparaissent plus (D-077).
+- PR 111 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `f66b115`.
