@@ -49,3 +49,32 @@ def test_reading_exercise_on_a_phone(page):
     assert "conv is None" in solution.inner_text() and solution.locator("li").count() == 3
     assert "undefined" not in page.locator("#pyWorkspace").text_content()
     assert page.errors == []
+
+
+BROKEN = """() => [...document.querySelectorAll("#main *")]
+  .filter((e) => !e.children.length && /^(undefined|null|NaN|\\[object .*\\])$/.test(e.textContent.trim()) && !e.closest("code"))
+  .map((e) => e.outerHTML.slice(0, 80))"""
+
+
+def test_every_exercise_page_is_complete_with_its_hints_and_solution(page):
+    """Every activity, all help open, at phone width: no hole in the text, no page wider than the screen."""
+    click = lambda name: page.evaluate("a => document.querySelector(`[data-action=\"${a}\"]`).click()", name)
+    page.set_viewport_size({"width": 390, "height": 844})
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    ids = page.evaluate("import('/python/content/index.mjs').then(m => m.EXERCISES.map(e => e.id))")
+    assert len(ids) > 90
+    for ex_id in ids:
+        if not page.locator(f'[data-action="py-open-{ex_id}"]').count():
+            click("py-home")
+        click("py-open-" + ex_id)
+        for _ in range(3):
+            click("py-hint-" + ex_id)
+        click("py-solution-" + ex_id)
+        assert page.locator(".pyhints li").count() == 3, ex_id
+        assert page.locator(".pysolution").text_content().strip(), ex_id
+        assert page.evaluate(BROKEN) == [], ex_id
+        for pane in ("brief", "main", "out"):
+            click("py-pane-" + pane)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{ex_id} {pane}"
+    assert page.errors == []

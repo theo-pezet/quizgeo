@@ -91,3 +91,7 @@
 - PR 90 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7965344`.
 - Finance : 44 exercices à choix passent en version 2, sans biais de longueur marqué (D-049). PR 90 ouverte pour D-047 et D-048.
 - Python : exercices de lecture réparés, « undefined » affiché deux fois, message invisible sur téléphone, réponses perdues (D-050).
+- PR 91 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `b33173e`.
+- Parcours automatique des pages, aides et solutions ouvertes, à 390 px : 246 activités Finance, toutes les activités Python (test permanent) et 58 pages ATLAS. Aucun texte cassé, aucun débordement. Orthographe de 11 000 textes vérifiée par dictionnaire : aucune faute trouvée.
+- Aller-retour QA9 → QA12 → QA9 → QA12 rejoué sur le contenu de la PR 91, avec des exercices Finance ouverts dans des versions que QA9 ne connaît pas : ils s'affichent, et les données restent identiques à chaque passage. Audit axe : 0 problème, thèmes clair et sombre.
+- Finance : après une erreur, « New case » est le bouton principal (D-051).

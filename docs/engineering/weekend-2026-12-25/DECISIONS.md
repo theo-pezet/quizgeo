@@ -301,3 +301,9 @@
 **Constat.** Dans les 12 exercices de lecture, « See the tests » et « Show the solution » affichaient « undefined ». Sur téléphone, les questions étaient cachées sous un onglet « Code ». S'il manquait une réponse, le message s'écrivait dans un onglet caché : le bouton semblait ne rien faire. Demander un indice effaçait les réponses cochées.
 **Décision.** Onglets « Task / Questions / Result » ; plus de section de tests ; la solution donne chaque bonne réponse avec son explication ; le message, placé près du bouton, nomme les questions sans réponse et y mène ; les réponses cochées sont conservées. Dans tous les exercices à choix, un filet sépare les réponses.
 **Contrôle.** `test_python_questions.py`, dans la partie « pages » de la CI (Chromium).
+
+## D-051 — Finance : après une erreur, le bouton principal propose un nouveau cas
+
+**Constat.** Après une réponse fausse, la correction s'affiche, et le bouton principal menait au niveau suivant.
+**Décision.** « New case » devient le bouton principal tant que tout n'est pas juste. Le niveau suivant reste accessible à côté.
+**Limite connue.** Les corrections écrivent « 1290 € » alors que l'énoncé écrit « €1,290 ». Un test publié attend ce format exact : à trancher à l'audit.
