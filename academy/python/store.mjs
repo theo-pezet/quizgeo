@@ -95,6 +95,15 @@ export function validate(s) {
   return s;
 }
 
+// Which old version goes when an exercise holds too many: never the current
+// one or the start, and a reset only when nothing else is left. Resets are the
+// moments after which a success counts as done again without help.
+function oldestToDrop(revisions, head) {
+  const free = (r) => r.id !== head && r.kind !== "start";
+  const i = revisions.findIndex((r) => free(r) && r.kind !== "reset");
+  return i >= 0 ? i : revisions.findIndex(free);
+}
+
 // The oldest attempts go first when there are too many, but not the first
 // success of each kind on an exercise (since its last reset): the Passport is
 // computed from these records, and a skill once shown must not disappear.
@@ -200,9 +209,9 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
         const r = { id: uuid(), at, kind, code };
         e.revisions.push(r);
         e.head = r.id;
-        // Cap the history; never drop the head or "start".
+        // Cap the history.
         while (e.revisions.length > LIMITS.revisionsPerExercise) {
-          const i = e.revisions.findIndex((x) => x.id !== e.head && x.kind !== "start");
+          const i = oldestToDrop(e.revisions, e.head);
           if (i < 0) break;
           e.revisions.splice(i, 1);
         }
@@ -345,7 +354,7 @@ export function mergeBackup(store, text) {
     }
     // Same cap as when saving: the oldest go first; the head and "start" stay.
     while (mine.revisions.length > LIMITS.revisionsPerExercise) {
-      const i = mine.revisions.findIndex((x) => x.id !== mine.head && x.kind !== "start");
+      const i = oldestToDrop(mine.revisions, mine.head);
       if (i < 0) break;
       mine.revisions.splice(i, 1);
       report.dropped++;
