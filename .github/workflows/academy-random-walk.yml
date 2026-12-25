@@ -23,6 +23,9 @@ jobs:
         seed: [101, 102, 103]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: academy/python-runner/fetch-pyodide.sh
       - run: python3 -m pip install --break-system-packages -r academy/tests/requirements.txt
       - name: Phone, then computer ten days later
