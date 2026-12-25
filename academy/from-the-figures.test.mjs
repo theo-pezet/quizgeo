@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { LESSONS, exerciseFor, itemOf } from "./content/index.mjs";
-import { fromTheFigures } from "./typical-mistakes.mjs";
+import { fromTheFigures, fromTheSteps } from "./typical-mistakes.mjs";
 import { beginItem, load, submitItem } from "./progress.mjs";
 
 const refs = LESSONS.flatMap((l) => (l.exercises ?? []).map((x) => itemOf(l.id, x.id).ref));
@@ -69,4 +69,17 @@ test("the learner reads it after a real answer", () => {
   const [total, part] = open.snapshot.data.map((d) => Number(d.value.replaceAll(",", "")));
   const { items } = submitItem(s, slot, { share: String(total - part) });
   assert.match(items[0].message, /^You calculated .* Here, divide: /);
+});
+
+test("a result on the way is recognised; an operand or the answer is not", () => {
+  const field = { key: "orders", unit: "", expected: 50, decimals: 0 };
+  const steps = ["Clicks: 200,000 × 1% = 2,000", "Orders: 2,000 × 2.5% = 50", "Check: 0.5 = 12 × 3"];
+  assert.equal(fromTheSteps(steps, field, 2000), "This figure is on the way, but the question asks for another one: “Clicks: 200,000 × 1% = 2,000”");
+  for (const x of [50, 12, 200000, 7, 999]) assert.equal(fromTheSteps(steps, field, x), null, String(x));
+  assert.equal(fromTheSteps(undefined, field, 2000), null);
+  assert.match(fromTheSteps(["Difference: €10 − €25 = −€15"], field, -15), /on the way/);
+});
+
+test("no message from the steps on a right answer, whatever the exercise", () => {
+  for (const ref of refs) for (const ex of casesOf(ref, 1, 6)) for (const f of ex.fields) if (f.type !== "choice" && typeof f.expected === "number") assert.equal(fromTheSteps(ex.steps, f, f.expected), null, ref.id);
 });

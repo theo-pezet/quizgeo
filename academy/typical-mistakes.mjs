@@ -396,3 +396,16 @@ export function fromTheFigures(data, others, field, x) {
   if (done.sign !== good.sign) return `You calculated ${written(done)}. Here, ${SIGNS.find(([s]) => s === good.sign)[2]}: ${written(good)}.`;
   return done.i === good.i ? null : `You calculated ${written(done)}. It is the other way round: ${written(good)}.`;
 }
+
+// The learner stopped on the way: the answer is a result written in the worked
+// calculation (“Clicks: 200,000 × 1% = 2,000”).
+export function fromTheSteps(steps, field, x) {
+  if (same(x, field.expected, field.decimals) || (Number.isInteger(x) && Math.abs(x) < 10)) return null;
+  for (const step of steps ?? []) {
+    for (const [, sign, text] of step.matchAll(/[=→] ?([−-]?)[€]?(\d[\d,]*(?:\.\d+)?)(?![\d.,]*\d)(?! ?[×÷+−*/^-])/g)) {
+      const value = Number(text.replaceAll(",", "")) * (sign ? -1 : 1);
+      if (same(x, value, field.decimals)) return `This figure is on the way, but the question asks for another one: “${step}”`;
+    }
+  }
+  return null;
+}
