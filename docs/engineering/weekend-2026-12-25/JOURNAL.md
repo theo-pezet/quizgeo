@@ -222,3 +222,4 @@
 - PR 134 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `344b720`.
 - Recherche globale refaite dans `search.mjs` : débuts de mots, autres noms, texte des leçons (D-129).
 - Fin de module : le bouton « Next » existe partout (D-130). Mesure du poids de la première visite et proposition.
+- PR 135 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `86049b1`.

@@ -40,7 +40,7 @@
 
 ## QA12 — prête, non publiée (à publier à la place de QA11)
 
-- **Commit à taguer :** `344b720bdd93b46211b7c7bbd89b7f3f6a096afd` (branche figée `academy/qa12-ready`), produit P12 `33a0a5fbd1b59fc2e0b2d912eb73d2c169b6b22a`.
+- **Commit à taguer :** `86049b1d426eaf8a86865939cf00cb48c1682075` (branche figée `academy/qa12-ready`), produit P12 `ae366fcb1cff461bf5d978aa32004084ae983b1c`.
 - **Contenu :** QA11 + ATLAS Modules 1B, 2B et 7 à 12 (dont Git), module SQL, premiers pas avec le texte, les tests, pandas, NumPy, les graphiques, les statistiques, les dates, les plans de construction, l’historique du code, la Bibliothèque « Python », « Web » et « Compare », le web, un premier modèle et l’usage d’un modèle de langage, quatre leçons de tableur sur les tableaux (SUMIF, XLOOKUP, contrôles, rapport), touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. Partir de zéro en Python, JavaScript, SQL, tableur et HTML, recherche par autres noms, suite proposée à la fin de chaque module. [PR 135](https://github.com/theo-pezet/quizgeo/pull/135), qui inclut les PR 73 à 134.
 - **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
