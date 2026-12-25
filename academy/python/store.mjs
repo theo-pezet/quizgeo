@@ -209,7 +209,9 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       if (evaluationRef !== null && (!isReferenceKey(evaluationRef) || evaluationRef !== referenceKey(exerciseId, version))) throw Error("bad evaluation reference");
       const list = results.slice(0, LIMITS.testsPerAttempt);
       const passedTests = list.filter((r) => r.ok).map((r) => r.name);
-      const a = { id: uuid(), exerciseId, version, at: now(), seed, mode, passed: passedTests.length, total: list.length, ok: list.length > 0 && passedTests.length === list.length, passedTests, failed: list.filter((r) => !r.ok).map((r) => r.name), ...(context?.review ? { context: { review: String(context.review) } } : {}), ...(evaluationRef ? { evaluationRef } : {}) };
+      // Help already opened counts even if the device clock was put back since.
+      const at = data.help.reduce((last, h) => (h.exerciseId === exerciseId && h.at > last ? h.at : last), now());
+      const a = { id: uuid(), exerciseId, version, at, seed, mode, passed: passedTests.length, total: list.length, ok: list.length > 0 && passedTests.length === list.length, passedTests, failed: list.filter((r) => !r.ok).map((r) => r.name), ...(context?.review ? { context: { review: String(context.review) } } : {}), ...(evaluationRef ? { evaluationRef } : {}) };
       data.attempts.push(a);
       if (data.attempts.length > LIMITS.attempts) data.attempts.splice(0, data.attempts.length - LIMITS.attempts);
       persist();

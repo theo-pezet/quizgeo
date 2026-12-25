@@ -183,3 +183,14 @@ test("a large workspace exported from here can be imported again", () => {
   assert.equal(r.revisions, 2 * LIMITS.revisionsPerExercise);
   assert.equal(b.code("py0.ctr"), a.code("py0.ctr"));
 });
+
+test("help opened before the device clock was put back still counts", () => {
+  let day = "2026-12-20";
+  const s = openPythonStore(memory(), { now: () => `${day}T10:00:00.000Z` });
+  s.help("py0.ctr", "solution");
+  day = "2026-12-17"; // the clock was three days ahead
+  s.attempt("py0.ctr", 1, 1, [{ name: "test_ctr_value", ok: true }]);
+  s.attempt("py0.margin", 1, 1, [{ name: "test_x", ok: true }]);
+  assert.equal(status(s, "py0.ctr").level, "after-solution");
+  assert.deepEqual(s.data.attempts.map((a) => a.at.slice(0, 10)), ["2026-12-20", "2026-12-17"], "only the exercise that had help is concerned");
+});
