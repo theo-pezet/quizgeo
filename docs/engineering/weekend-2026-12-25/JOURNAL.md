@@ -241,3 +241,4 @@
 - PR 139, premier passage de CI : échec justifié du test « rien ne sort de la page ». L'aperçu gardait un `href` inoffensif sur les liens externes ; il n'en garde plus aucun. Test inchangé.
 - Finance : les milliers écrits avec une virgule sont redemandés, plus notés faux (D-138). Dix façons d'écrire un nombre juste essayées sur toutes les leçons.
 - Tableur : neuf façons d'écrire une formule juste (point-virgule, minuscules, noms français, guillemets courbes…) essayées sur 15 exercices : acceptées ou expliquées, rien à corriger.
+- ATLAS : trois autres façons justes d'écrire le projet « checkout » ajoutées aux tests ; toutes acceptées.
