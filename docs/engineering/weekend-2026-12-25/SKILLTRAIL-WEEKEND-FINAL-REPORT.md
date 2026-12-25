@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`fcca525`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`fe09e64`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -65,6 +65,7 @@
 | 120 | `4642367` | Module SQL, premiers pas avec pandas et avec les données du web |
 | 121 | `39ccdea` | Un premier modèle à la main, avant le module IA |
 | 122 | `fcca525` | Premiers graphiques, aide aux erreurs, page Python plus courte, CI scientifique sur les PR |
+| 123 | `fe09e64` | ATLAS Module 2B : listes et objets pas à pas |
 
 ## C. Développements
 
