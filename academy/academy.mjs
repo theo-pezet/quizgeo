@@ -1678,8 +1678,12 @@ function calculator() {
  <label>Second number<input class="field" name="right"></label>
  <button class="btn">Calculate</button> <output aria-live="polite"></output><p class="tiny muted" id="calcExact"></p><button type="button" class="btn" data-action="calc-reuse" hidden>Use as first number</button></form></details>`;
 }
+// Back from the Library to the session of this visit, else to the exercise
+// opened last.
 function resume() {
-  return `<div class="actions">${returnMode ? btn("← Return to session", "mode-" + returnMode) : ""}</div>
+  const open = financeCandidates().filter((c) => c.key.startsWith("pending:")).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
+  const back = returnMode ? btn("← Return to session", "mode-" + returnMode) : open ? btn(open.action.startsWith("mode-") ? "← Return to session" : `← Return to ${open.title}`, open.action) : "";
+  return `<div class="actions">${back}</div>
  ${pending() ? '<p class="notice" id="aid" role="status">Opening a formula is recorded as using a reference, and its worked example as guidance, for that metric only. The calculator is never counted.</p>' : ""}`;
 }
 function feedback(result, d) {
@@ -1852,6 +1856,7 @@ function lessonSeen() {
   if (step >= 2) help(state, "worked-example", [metricSkill.paidMediaCAC], "worked lesson");
 }
 function setMode(m) {
+  if (!["learn", "train", "pro"].includes(m)) return;
   mode = m;
   session = ["learn", "train", "pro"].indexOf(m);
   returnMode = m;
@@ -3525,7 +3530,6 @@ function start(writable) {
       "beforeend",
       `<p class="tiny">${differ} record${differ === 1 ? "" : "s"} from an older save differ${differ === 1 ? "s" : ""} from the version already saved here. The saved version was kept; the older save is unchanged. ${btn("Export backup", "export")}</p>`,
     );
-  returnMode = Object.keys(state.pending).at(-1);
   render();
   pythonUI.prepare();
   atlasUI?.prepare();

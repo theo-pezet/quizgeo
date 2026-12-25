@@ -463,7 +463,7 @@
 
 **Constat.** Un appareil en avance de trois jours, puis remis à l'heure : toute vérification des Modules 2 et 3 était refusée (« check date must not precede existing revisions »), jusqu'à ce que la date rattrape son retard. Reproduit dans le navigateur, avant et après rechargement. Les Modules 4 et suivants traitaient déjà ce cas. QA9 a ce défaut.
 **Décision.** Un nouvel enregistrement des Modules 0 à 3 n'est jamais daté avant ce que l'exercice contient déjà, aides comprises. Les règles de stockage ne changent pas : c'est l'écran qui donne une date acceptable.
-**Limite connue.** Finance et Python enregistrent toujours. Mais une aide ouverte juste avant la correction de l'horloge y porte une date future : une réussite faite ensuite peut être comptée sans aide.
+**Finance et Python.** L'enregistrement n'y a jamais été bloqué. En Python, une aide ouverte avant la correction de l'horloge portait une date future, et la réussite suivante pouvait compter « sans aide » : corrigé, une réussite n'est jamais datée avant l'aide déjà ouverte. En Finance, l'aide est liée à l'exercice et non à la date.
 
 ## D-072 — Réseau coupé, session expirée, échec WebKit non expliqué
 
@@ -481,3 +481,13 @@
 
 **Deux tests corrigés, pas l'application.** `test_atlas_clock.py` utilisait une attente interdite par la sécurité de la page. `test_tabs.py` (ajouté aujourd'hui, jamais publié) supposait lequel de deux onglets en attente obtiendrait la place, alors que les deux sont possibles.
 **Suite de D-072.** Après la correction de date, le lot ATLAS sous WebKit est vert. Cela ne prouve pas la cause du premier échec.
+**Finance et Python, mesurés de la même façon.** 2 000 exercices Finance : écrans sous 0,6 s, 1 s à la première leçon ouverte. 4 000 résultats Python : 0,25 s au pire. Rien à changer.
+
+## D-074 — « ← Return to session » plantait dans la Bibliothèque
+
+**Constat.** Trouvé par un parcours automatique au hasard (clics et saisies, écran de téléphone). Chemin réel : ouvrir un exercice Finance, recharger la page, aller à la Bibliothèque, puis « ← Return to session ». Rien ne se passait à l'écran, et l'accueil affichait ensuite « undefined » jusqu'au rechargement. QA9 a ce défaut. Aucune donnée n'est perdue.
+**Cause.** Le bouton datait d'avant les leçons : il prenait tout exercice ouvert pour l'ancienne séance d'entraînement.
+**Décision.** Le bouton ramène à l'exercice ouvert et le nomme (« ← Return to Percentages »), même sans rechargement. Un mode inconnu est ignoré.
+**Vérifié.** Test navigateur du chemin complet. Trois nouveaux parcours au hasard, 2 750 actions sur une centaine d'écrans chacun : aucune erreur, aucun texte cassé, aucun débordement.
+**Outil gardé.** `academy/tests/browser/random_walk.py`, à lancer à la main avec une graine ; hors CI, pour ne pas la rendre instable.
+**Limite.** Chromium seulement. Les téléchargements et la restauration sont exclus de ces parcours.
