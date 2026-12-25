@@ -35,6 +35,9 @@ export const ATLAS_LIMITS = Object.freeze({
   // 1.5 times larger than the stored document and must stay under backupBytes.
   largeStateBytes: 2500000,
   historyWhenLarge: 10,
+  // Still above this size: even less history, so the backup file stays possible.
+  veryLargeStateBytes: 3200000,
+  historyWhenVeryLarge: Object.freeze([5, 3]),
   // Legacy alias kept for existing callers; it is enforced in UTF-8 bytes.
   stateChars: 4000000,
   backupBytes: 5000000,

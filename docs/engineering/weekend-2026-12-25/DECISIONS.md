@@ -448,3 +448,11 @@
 **Limite.** Serveur local en HTTP/1.1, donc plutôt pessimiste : 145 petites demandes passent mieux en HTTP/2. Non mesuré sur Cloudflare ni sur un vrai téléphone.
 **Décision.** Ne pas découper le chargement maintenant. Il faudrait rendre asynchrones des pages qui ne le sont pas, juste avant une publication. L'écran d'attente s'affiche en moins d'une seconde.
 **À revoir** si un essai réel dépasse cinq secondes : charger ATLAS (340 Ko) et les textes Python (237 Ko) à l'ouverture de leur laboratoire.
+
+## D-070 — ATLAS : les vérifications des Modules 2 et 3 sont allégées aussi
+
+**Constat.** D-052 disait que la limite restante était « bien plus loin ». C'était faux, et je ne l'avais pas mesuré. Une vérification de ces modules pèse 8,5 Ko en moyenne (jusqu'à 18). Vers 25 à 30 essais par exercice, le document atteint 4 Mo : ATLAS n'enregistre alors plus rien, dans aucun module. Un débutant persévérant peut y arriver. QA9 a ce défaut.
+**Décision.** Au-delà de 2,5 Mo, on garde par exercice les 10 dernières vérifications, plus la première et la dernière preuve de chaque compétence et de chaque réussite. Les vérifications d'une ancienne édition restent toutes : elles ne peuvent plus être refaites. Si le document dépasse encore 3,2 Mo, l'historique descend à 5, puis 3.
+**Vérification.** 60 essais sur chacun des 14 exercices : sans allègement, enregistrement refusé ; avec, tout passe et le passeport garde les mêmes statuts et les mêmes dates. 40 essais sur tous les exercices des Modules 2 à 10 : l'export reste possible.
+**Ce qui change à l'écran.** Le nombre d'anciennes vérifications affiché peut baisser. Aucune donnée n'est retirée tant que le document est petit.
+**Compatibilité.** Même format : QA9 lit un document allégé. Publier QA12 débloque quelqu'un qui aurait atteint la limite.
