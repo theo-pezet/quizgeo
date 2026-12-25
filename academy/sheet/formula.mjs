@@ -128,7 +128,55 @@ export function shiftFormula(text, dRow, dCol = 0) {
   return "=" + out + src.slice(last);
 }
 
+// The same refusal, with what to write instead when the cause is clear. The
+// grammar is untouched: a formula refused before is still refused.
+const OTHER_NAMES = { SOMME: "SUM", TOTAL: "SUM", MOYENNE: "AVERAGE", MEAN: "AVERAGE", AVG: "AVERAGE", SI: "IF", ARRONDI: "ROUND", RACINE: "SQRT", SQR: "SQRT", MINIMUM: "MIN", MAXIMUM: "MAX" };
+function sameLetters(a, b) {
+  const sorted = (w) => [...w].sort().join("");
+  const without = (long, short) => long.length === short.length + 1 && [...long].some((_, i) => long.slice(0, i) + long.slice(i + 1) === short);
+  return sorted(a) === sorted(b) || without(a, b) || without(b, a);
+}
+function advice(text, { message }) {
+  const body = text.trim().slice(1);
+  if (!/^(Unexpected|Unknown|The formula ends)/.test(message)) return null; // already precise
+  const count = (sign) => body.split(sign).length - 1;
+  const name = /^Unknown function “([A-Z]+)”/.exec(message)?.[1];
+  if (name) {
+    const near = OTHER_NAMES[name] ?? FUNCTIONS.find((f) => f.length > 2 && sameLetters(name, f));
+    if (near) return `Here, this function is called ${near}: write ${near}(…).`;
+    if (!new RegExp(`\\b${name}\\s*\\(`, "i").test(body)) return `“${name}” is not known. A formula points to cells, such as B2, not to their names.`;
+    return null;
+  }
+  if (/^[=]/.test(body)) return "One = at the start is enough.";
+  if (/Unexpected character “[€£$]”/.test(message)) return "Type numbers without a currency sign: 3, not €3.";
+  if (/Unexpected character “["'“”]”/.test(message)) return "Formulas of this sheet work with numbers only, without quotes.";
+  if (/Unexpected character “\^”/.test(message) || /\*\s*\*/.test(body)) return "There is no power sign here. Multiply the cell by itself: B2*B2.";
+  if (/\d\s*\.\.+\s*[A-Z]/i.test(body)) return "Between the first and the last cell, write one colon: B2:B5.";
+  if (/^Unexpected “,”/.test(message) && /(?<![A-Z\d.$])\d+,\d/i.test(body)) return "In a formula, decimals use a dot: 1.5, not 1,5.";
+  if (/(?<![A-Z\d.$])\d{1,3}[ \u00a0\u202f]\d{3}(?!\d)/i.test(body)) return "Write numbers without spaces: 1000, not 1 000.";
+  if (/Unexpected “X(?:\d*|[A-Z]\d+)”/.test(message)) return "To multiply, write * and not x.";
+  if (/^\d+[A-Z]\b/i.test(body)) return "A cell starts with its letter: B2, not 2B.";
+  const called = /\b(SUM|AVERAGE|MIN|MAX|ROUND|SQRT|IF)\b(?!\s*\()/i.exec(body);
+  if (called) return `Open a parenthesis after ${called[1].toUpperCase()}: ${called[1].toUpperCase()}(…).`;
+  if (/[-+*/(,;:]\s*$/.test(body)) return "A cell or a number is missing at the end.";
+  if (/[-+*/(,;]\s*\)/.test(body) && /^Unexpected “\)”/.test(message)) return "A cell or a number is missing just before ).";
+  if (count("(") > count(")")) return "A parenthesis is open: add the missing ).";
+  if (count(")") > count("(")) return "There is one ) too many.";
+  if (/^Unexpected “[,;]” after the end/.test(message)) return "A comma only separates the parts of a function, as in ROUND(B2, 2).";
+  if (/^Unexpected “(?:[A-Z]+\$?\d*|[\d.]+)” after the end/.test(message)) return "A sign is missing between two values: + - * or /.";
+  return null;
+}
+
 export function parse(text) {
+  try {
+    return read(text);
+  } catch (error) {
+    const better = isError(error) && typeof text === "string" && text.trim().startsWith("=") && text.length <= MAX_LENGTH ? advice(text, error) : null;
+    throw better ? err(error.code, better) : error;
+  }
+}
+
+function read(text) {
   if (typeof text !== "string" || !text.trim().startsWith("=")) throw err("#SYNTAX!", "A formula starts with =.");
   const tokens = tokenize(text.trim().slice(1));
   if (!tokens.length) throw err("#SYNTAX!", "The formula is empty.");

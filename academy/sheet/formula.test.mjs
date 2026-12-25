@@ -245,3 +245,50 @@ test("a comma used for decimals is named", () => {
   assert.throws(() => parse("=B2,5"), (e) => !/decimals/.test(e.message));
   assert.doesNotThrow(() => parse("=ROUND(B2*1.5,2)"));
 });
+
+test("a refused formula says what to write instead", () => {
+  const refusal = (text) => {
+    try {
+      parse(text);
+    } catch (e) {
+      return `${e.code} ${e.message}`;
+    }
+    return "accepted";
+  };
+  for (const [text, expected] of [
+    ["=SOMME(B2:B4)", /#NAME\? .*write SUM\(/],
+    ["=MOYENNE(B2:B4)", /write AVERAGE\(/],
+    ["=SI(B2>50;1;0)", /write IF\(/],
+    ["=SUMM(B2:B4)", /write SUM\(/],
+    ["=AVERGE(B2:B4)", /write AVERAGE\(/],
+    ["=ROUNDUP(B2)", /Unknown function “ROUNDUP”/],
+    ["=units*price", /“UNITS” is not known.*such as B2/],
+    ["=B2 x 3", /write \* and not x/],
+    ["=B2x3", /write \* and not x/],
+    ["=B2xB3", /write \* and not x/],
+    ["=SUM B2:B4", /Open a parenthesis after SUM/],
+    ["=€3*B2", /without a currency sign/],
+    ["=B2*3)", /one \) too many/],
+    ["=(B2*3", /add the missing \)/],
+    ["=SUM(B2:B4", /add the missing \)/],
+    ["=B2*", /missing at the end/],
+    ["=B2*(B3+)", /missing just before \)/],
+    ["=B2 B3", /sign is missing/],
+    ["=B2 100", /sign is missing/],
+    ["=2B", /starts with its letter/],
+    ["=B2*1 000", /1000, not 1 000/],
+    ["=B2*1,2", /1\.5, not 1,5/],
+    ["=(B2*1,2)", /1\.5, not 1,5/],
+    ["=B2,5", /comma only separates/],
+    ["==B2*3", /One = at the start/],
+    ["=B2^2", /B2\*B2/],
+    ["=B2**2", /B2\*B2/],
+    ["=SUM(B2..B4)", /one colon/],
+    ['=IF(B2>50,"yes","no")', /without quotes/],
+    // Already precise: kept word for word.
+    ["=B2:B4", /only works inside SUM/],
+    ["=IF(B2)", /IF starts with a comparison/],
+    ["=IF(B2>50,1", /IF needs three parts/],
+    ["=B2*B3 =", /only works as the first part of IF/],
+  ]) assert.match(refusal(text), expected, text);
+});
