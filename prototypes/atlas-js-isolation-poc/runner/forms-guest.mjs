@@ -14,6 +14,10 @@ export const FORMS_GUEST_CODE = String.raw`
   delete globalThis.__atlas_forms_create; delete globalThis.__atlas_forms_append;
   delete globalThis.__atlas_forms_clear; delete globalThis.__atlas_forms_remove;
   var lists = typeof create === "function";
+  // Present for a page with the access contract only.
+  var active = globalThis.__atlas_forms_active;
+  delete globalThis.__atlas_forms_active;
+  var keys = typeof active === "function";
 
   // Captured before learner code, so later changes to globals cannot reach here.
   var freeze = Object.freeze, define = Object.defineProperty, descriptor = Object.getOwnPropertyDescriptor;
@@ -103,6 +107,20 @@ export const FORMS_GUEST_CODE = String.raw`
     blocked("appendChild", "The page structure is fixed; change text, values and classes.");
     blocked("remove", "The page structure is fixed; change text, values and classes.");
   }
+  if (keys) {
+    property("hidden", "hidden", "setHidden", toFlag);
+    blocked("tabIndex", "Use setAttribute('tabindex', '-1').");
+    blocked("ariaExpanded", "Use setAttribute('aria-expanded', 'true').");
+    blocked("ariaSelected", "Use setAttribute('aria-selected', 'true').");
+    blocked("ariaPressed", "Use setAttribute('aria-pressed', 'true').");
+    blocked("ariaLabel", "Use setAttribute('aria-label', 'Remove Oak lamp').");
+    blocked("onkeydown", "Use addEventListener('keydown', yourFunction).");
+    blocked("blur", "Move the focus to a useful place with focus().");
+    blocked("toggleAttribute", "Use the hidden property, or setAttribute with 'true' or 'false'.");
+    blocked("showModal", "Use dialog.hidden = false, then focus() on a button.");
+    blocked("contains", "Compare document.activeElement with the elements you know.");
+    blocked("closest", "Keep the elements you need in variables.");
+  }
   blocked("reset", "Set each value yourself.");
   blocked("submit", "Listen for the submit event instead.");
   blocked("elements", "Read each field with document.querySelector.");
@@ -131,13 +149,14 @@ export const FORMS_GUEST_CODE = String.raw`
   } });
   if (lists) define(page, "createElement", { enumerable: true, value: function (tag) { return wrap(create(StringOf(tag))); } });
   (lists ? ["querySelectorAll", "addEventListener", "forms"] : ["querySelectorAll", "createElement", "addEventListener", "forms"]).forEach(function (name) {
-    define(page, name, { get: function () { throw unsupported("document." + name, "Use document.querySelector('#id')."); } });
+    define(page, name, { get: function () { throw unsupported("document." + name, keys && name === "addEventListener" ? "Listen on the element that contains the buttons: a key press goes up to its parents." : "Use document.querySelector('#id')."); } });
   });
+  if (keys) define(page, "activeElement", { enumerable: true, get: function () { var ref = active(); return ref === null ? null : wrap(ref); } });
   define(globalThis, "document", { value: freeze(page), enumerable: true });
   define(globalThis, "console", { value: freeze({ log: function () { apply(log, null, arguments); } }), enumerable: true });
 
   // Runs one listener. Returns "p" (default prevented), "s" (stopped), "ps" or "".
-  function dispatch(handler, type, targetRef, currentRef, alreadyPrevented) {
+  function dispatch(handler, type, targetRef, currentRef, alreadyPrevented, key) {
     var prevented = alreadyPrevented, stopped = false, target = wrap(targetRef), current = wrap(currentRef);
     var event = {
       type: type, target: target, currentTarget: current,
@@ -145,6 +164,7 @@ export const FORMS_GUEST_CODE = String.raw`
       preventDefault: function () { prevented = true; },
       stopPropagation: function () { stopped = true; }
     };
+    if (typeof key === "string") define(event, "key", { enumerable: true, value: key });
     freeze(event);
     apply(handler, current, [event]);
     return (prevented ? "p" : "") + (stopped ? "s" : "");

@@ -1,4 +1,4 @@
-// Other right answers for Modules 4 to 9, in the JavaScript that people meet
+// Other right answers for Modules 4 to 10, in the JavaScript that people meet
 // outside the lessons. forms-modern.test.mjs checks that the tests accept them.
 const q=(...ids)=>ids.map(i=>`const ${i.replace(/-(\w)/g,(m,a)=>a.toUpperCase())} = document.querySelector("#${i}");`).join("\n")+"\n";
 const data=`const products = JSON.parse(document.querySelector("#shop-data").textContent);\n`;
@@ -175,4 +175,101 @@ const draw = () => {
 };
 $("leave").addEventListener("input", draw);
 draw();` ],
+"atlas.forms-access-questions": [`const pairs = [["q1", "a1"], ["q2", "a2"], ["q3", "a3"]].map((ids) => ids.map((id) => document.getElementById(id)));
+let current = null;
+const paint = () => pairs.forEach((pair, i) => { pair[1].hidden = i !== current; pair[0].setAttribute("aria-expanded", i === current); });
+pairs.forEach((pair, i) => pair[0].addEventListener("click", () => { current = current === i ? null : i; paint(); }));`],
+"atlas.forms-access-results": [data + `const $ = (id) => document.getElementById(id);
+for (const p of products) { const li = document.createElement("li"); li.textContent = \`\${p.name}: €\${p.price}\`; p.li = li; $("products").append(li); }
+$("stock").addEventListener("click", () => {
+  const on = $("stock").getAttribute("aria-pressed") !== "true";
+  $("stock").setAttribute("aria-pressed", on);
+  const shown = on ? products.filter((p) => p.stock > 0) : products;
+  $("products").replaceChildren(...shown.map((p) => p.li));
+  $("found").textContent = shown.length ? \`\${shown.length} product\${shown.length > 1 ? "s" : ""}\` : "No product in stock.";
+});`],
+"atlas.forms-access-removal": [`let rows = JSON.parse(document.querySelector("#shop-data").textContent).map((name) => {
+  const li = document.createElement("li"), button = document.createElement("button"), row = { li, button };
+  button.textContent = "Remove"; button.setAttribute("aria-label", \`Remove \${name}\`);
+  li.append(\`\${name} \`, button);
+  document.querySelector("#basket").append(li);
+  button.addEventListener("click", () => {
+    const at = rows.indexOf(row);
+    const next = rows[at + 1] || rows[at - 1];
+    rows = rows.filter((r) => r !== row);
+    li.remove();
+    document.querySelector("#news").textContent = \`\${name} removed.\`;
+    (next ? next.button : document.querySelector("#title")).focus();
+  });
+  return row;
+});`],
+"atlas.forms-access-tabs": [`const names = ["About", "Size", "Care"];
+const tab = (n) => document.querySelector("#tab" + n), panel = (n) => document.querySelector("#" + n.toLowerCase());
+function open(name) { for (const n of names) { const on = n === name; tab(n).setAttribute("aria-selected", on); tab(n).setAttribute("tabindex", on ? 0 : -1); panel(n).hidden = !on; } }
+names.forEach((name, i) => {
+  tab(name).addEventListener("click", () => open(name));
+  tab(name).addEventListener("keydown", (event) => {
+    const to = { ArrowRight: names[i + 1] || names[0], ArrowLeft: names[i - 1] || names[2], Home: names[0], End: names[2] }[event.key];
+    if (!to) return;
+    event.preventDefault();
+    open(to);
+    tab(to).focus();
+  });
+});
+open("About");`],
+"atlas.forms-access-dialog": [q("title", "basket", "empty", "confirm", "keep", "yes", "news") + `const hide = (next) => { confirm.hidden = true; next.focus(); };
+empty.addEventListener("click", () => { confirm.hidden = false; keep.focus(); });
+keep.addEventListener("click", () => hide(empty));
+keep.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(empty); });
+yes.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(empty); });
+yes.addEventListener("click", () => { basket.textContent = ""; news.textContent = "Your basket is empty."; hide(title); empty.disabled = true; });`],
+"atlas.forms-access-repair": [`const $ = (id) => document.getElementById(id);
+const prices = { natural: 49, black: 55, blue: 59 };
+const ids = Object.keys(prices);
+ids.forEach((id) => {
+  $(id).setAttribute("aria-pressed", "false");
+  $(id).addEventListener("click", () => {
+    ids.forEach((other) => { $(other).setAttribute("aria-pressed", other === id); $(other).classList.toggle("chosen", other === id); });
+    $("price").textContent = $("news").textContent = \`\${$(id).textContent}: €\${prices[id]}\`;
+  });
+});
+const guide = (open) => { $("guide").hidden = !open; $("guideButton").setAttribute("aria-expanded", open); $("guideButton").focus(); };
+$("guideButton").addEventListener("click", () => guide($("guide").hidden));
+$("close").addEventListener("click", () => guide(false));
+$("guide").addEventListener("keydown", (e) => { if (e.key === "Escape") guide(false); });`],
+"atlas.forms-access-basket": [data + `const $ = (id) => document.getElementById(id);
+let rows = [];
+const say = (t) => { $("news").textContent = t; };
+const make = (text, name, onclick) => { const b = document.createElement("button"); b.textContent = text; b.setAttribute("aria-label", \`\${text} \${name}\`); b.addEventListener("click", onclick); return b; };
+function refresh() {
+  let sum = 0;
+  rows.forEach((row) => { sum += row.p.price * row.n; row.words.textContent = \`\${row.p.name} × \${row.n} \`; });
+  $("total").textContent = rows.length ? \`Total: €\${sum}\` : "Your basket is empty.";
+  $("empty").hidden = rows.length === 0;
+}
+for (const p of products) {
+  const li = document.createElement("li");
+  li.append(\`\${p.name}: €\${p.price} \`, make("Add", p.name, () => {
+    if (!rows.some((r) => r.p === p)) {
+      const line = document.createElement("li"), words = document.createElement("span");
+      const remove = make("Remove", p.name, () => {
+        const at = rows.findIndex((r) => r.p === p), next = rows[at + 1] || rows[at - 1];
+        rows = rows.filter((r) => r.p !== p); line.remove(); refresh(); say(\`\${p.name} removed.\`);
+        (next ? next.remove : $("title")).focus();
+      });
+      line.append(words, remove);
+      rows.push({ p, n: 0, words, remove });
+      $("basket").append(line);
+    }
+    rows.find((r) => r.p === p).n += 1; refresh(); say(\`\${p.name} added.\`);
+  }));
+  $("products").append(li);
+}
+const close = (next) => { $("confirm").hidden = true; next.focus(); };
+$("empty").addEventListener("click", () => { $("confirm").hidden = false; $("keep").focus(); });
+$("keep").addEventListener("click", () => close($("empty")));
+$("confirm").addEventListener("keydown", (e) => { if (e.key === "Escape") close($("empty")); });
+$("yes").addEventListener("click", () => { rows = []; $("basket").replaceChildren(); refresh(); say("Basket emptied."); close($("title")); });
+$("deliveryButton").addEventListener("click", () => { $("delivery").hidden = !$("delivery").hidden; $("deliveryButton").setAttribute("aria-expanded", !$("delivery").hidden); });
+refresh();`],
 };
