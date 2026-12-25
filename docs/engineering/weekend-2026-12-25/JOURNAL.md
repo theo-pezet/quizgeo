@@ -249,3 +249,4 @@
 - PR 140 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `d480df9`.
 - Tableur : cinq messages corrigés après douze fautes types essayées sur 15 exercices (liste à tort accusée, COUNTA sans explication, texte appelé nombre, % après une cellule, nombre juste écrit avec virgule). `sheet/said-right.test.mjs`.
 - JavaScript : conseils mesurés sur 1 067 fautes glissées ; oubliés et trompeurs corrigés (D-140).
+- Python : 2 663 fautes glissées ; conseil fourre-tout ramené de 327 à 26 cas (D-141).

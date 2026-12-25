@@ -249,8 +249,62 @@ function failedLine(stderr) {
   return at < 0 ? "" : (lines[at + 1] ?? "");
 }
 
+// Python often says only "invalid syntax". The line itself tells more.
+const KEYWORDS = "and as assert break class continue def del elif else except finally for from global if import in is lambda not or pass raise return try while with yield".split(" ");
+const CLOSES = { "(": ")", "[": "]", "{": "}" };
+const count = (text, sign) => text.split(sign).length - 1;
+// One letter missing, added, changed, or two swapped.
+function oneSlip(a, b) {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+function syntaxAdvice(message, code) {
+  if (!code.trim()) return null;
+  const bare = code.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""').replace(/#.*/, "");
+  let m;
+  const oddQuotes = /["']/.test(bare.replaceAll('""', ""));
+  if (/^\s*(?:if|elif|else|for|while|def|class|try|with)\b.*\{\s*$/.test(bare) && /never closed|invalid syntax|expected ':'/.test(message)) return "Python has no { } around a block. End this line with a colon, and start the next lines with 4 spaces.";
+  if (/^invalid character '[€£$%]'|^leading zeros/.test(message) && oddQuotes) return "A quote is missing on this line: part of a text is read as code.";
+  if (/^leading zeros/.test(message)) return "A number cannot start with 0. Write 7, not 07. A decimal needs its dot: 0.25.";
+  if ((m = /^closing parenthesis '(.)' does not match opening parenthesis '(.)'/.exec(message))) return `The ${m[2]} opened before it is still open. Add ${CLOSES[m[2]]} before this ${m[1]}, or remove the bracket that is too many.`;
+  if (/^(?:invalid syntax|expected ':')/.test(message)) {
+    if (/Maybe you meant '=='/.test(message)) return null;
+    const first = /^\s*([A-Za-z]+)\b/.exec(bare)?.[1] ?? "";
+    const words = (bare.match(/(?<![\w.])[A-Za-z]+\b(?!\s*[(=.])/g) ?? []).filter((w) => !KEYWORDS.includes(w));
+    const capital = words.find((w) => KEYWORDS.includes(w.toLowerCase()));
+    if (capital) return `Python writes ${capital.toLowerCase()} without a capital.`;
+    if (/^\s*\w+\s+\S/.test(bare) && !KEYWORDS.includes(first)) {
+      const near = KEYWORDS.find((k) => k.length > 2 && oneSlip(first, k));
+      if (near) return `Did you mean ${near}?`;
+    }
+    if (/"[^"]*"\s+"[^"]*"\s*:/.test(code)) return "A comma is missing between two pairs: {\"a\": 1, \"b\": 2}.";
+    for (const [opening, closing] of Object.entries(CLOSES)) if (count(bare, opening) > count(bare, closing) && !/[([{,]\s*$/.test(bare)) return `Count the ${opening} and the ${closing} on this line: one ${closing} is missing.`;
+    if ((m = /(?:""|[)\]])([a-z]\w{2,})\s*\(/.exec(bare))) return `A dot is missing before ${m[1]}.`;
+    if ((m = /^\s*for\s+(\w+)\s+(\w+)\s+in\b/.exec(bare))) return `Two names take a comma between them: for ${m[1]}, ${m[2]} in …`;
+    if (/^\s*from\s+[\w.]+\s+(?!import\b)\w+/.test(bare)) return "Write from module import name: the word import is missing or misspelled.";
+    if ((m = /^\s*(?:return|print\(|\w+\s*=).*?(?<![\w.])([A-Za-z_]\w*)\s+([A-Za-z_]\w*)/.exec(bare)) && !KEYWORDS.includes(m[1]) && !KEYWORDS.includes(m[2])) return `${m[1]} and ${m[2]} follow each other. Add the missing comma, or the sign between them.`;
+    if ((m = /(?<![\w.])([A-Za-z_]\w*)\s+""/.exec(bare)) && !KEYWORDS.includes(m[1]) && !/^print$/.test(m[1])) return `${m[1]} and a text follow each other. Add the missing comma, or the sign between them.`;
+    const unnamed = bare.replace(/([(,]\s*)\w+\s*=(?!=)/g, "$1"); // round(x, ndigits=2) is not a comparison
+    if (!/forgot a comma/.test(message) && /\b(?:if|while|elif|assert|return|not|and|or)\b.*[^=!<>:+\-*/]=(?!=)/.test(unnamed)) return "To compare two values, write == (two signs). One = gives a value to a name.";
+  }
+  return null;
+}
+
 function byRule({ type, message }, stderr) {
   const code = failedLine(stderr);
+  if (type === "SyntaxError") {
+    const text = syntaxAdvice(message, code);
+    if (text) return text;
+  }
+  // losersappend for losers.append
+  const glued = type === "NameError" && /^name '\w+?((?:append|items|values|keys|get|split|strip|lower|upper|replace|join|sort|format|startswith|endswith|execute|fetchall|setdefault))' is not defined/.exec(message);
+  const instead = /Did you mean: '(\w+)'/.exec(message)?.[1];
+  if (glued && !/'\w*from(?:iso)?(?:format|keys)'/.test(message) && !/'\w+isoformat'/.test(message) && (!instead || message.includes(`'${instead}${glued[1]}'`))) {
+    const [whole] = /'\w+'/.exec(message), start = whole.slice(1, -1 - glued[1].length);
+    if (new RegExp(`\\b${start}${glued[1]}\\s*\\(`).test(code)) return `A dot is missing: ${start}.${glued[1]}(…)`;
+  }
   if (!/^\s*raise\b/.test(code))
     for (const [kind, pattern, advice] of FIRST) {
       const m = kind === type && message.match(pattern);
@@ -294,6 +348,7 @@ function precise({ type, message }, stderr) {
   if (/invalid character '[÷×−–—]'/.test(message)) return "Python does not know this sign. Use / to divide, * to multiply and - to subtract.";
   if (/invalid character '[≠≤≥]'/.test(message)) return "Python does not know this sign. Write !=, <= or >=.";
   if (/invalid character '…'/.test(message)) return "This is one single character that looks like three dots. Python has no use for it here: write the missing code.";
+  if (/^invalid character '[^\x00-\u024f]'/.test(message)) return "This sign can only stand inside a text or after a #. Look for a missing quote on this line, or on a line above.";
   if (/^invalid non-printable character/.test(message)) return "There is a special space on this line, often copied from a web page. Delete it and type a normal space.";
   const open = message.match(/^'([([{])' was never closed/);
   if (open) return `Add the missing ${{ "(": ")", "[": "]", "{": "}" }[open[1]]} on this line.`;
