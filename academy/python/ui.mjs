@@ -201,7 +201,8 @@ export function createPythonUI(ctx) {
     const m = moduleOf(ex.id);
     const list = m?.exercises ?? [];
     const i = list.findIndex((e) => e.id === ex.id);
-    return i >= 0 && list[i + 1] ? list[i + 1].id : null;
+    // After the last exercise of a module: the first one of the module that follows.
+    return i < 0 ? null : (list[i + 1] ?? MODULES[MODULES.indexOf(m) + 1]?.exercises[0])?.id ?? null;
   }
   function currentRunPhase() {
     if (operationPending) return "loading";

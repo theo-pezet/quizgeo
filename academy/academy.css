@@ -3963,3 +3963,6 @@ p.tag {
     color: var(--ink);
   }
 }
+
+.module-end { margin-top: 1rem; }
+.module-end .actions { align-items: center; }

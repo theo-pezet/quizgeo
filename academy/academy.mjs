@@ -34,8 +34,9 @@ import { focusModule } from "./module-path.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
+import { searchAcademy, searchEntry, searchNormalize } from "./search.mjs";
 import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved } from "./next-step.mjs";
-import { FORMS_COURSES, getFormsItem, inModuleOrder, modulesToFollow } from "./atlas/forms-curriculum.mjs";
+import { FORMS_COURSES, getFormsItem, inModuleOrder, isGitItem, isPageItem, modulesToFollow } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
@@ -1290,38 +1291,13 @@ let searchActive = -1;
 let searchIndexReady = false;
 let searchBuildPromise = null;
 
-function searchNormalize(value) {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/œ/gi, "oe")
-    .replace(/æ/gi, "ae")
-    .toLowerCase()
-    .replace(/[‐‑‒–—−]/g, "-")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-function searchCompact(value) {
-  return searchNormalize(value).replace(/ /g, "");
-}
-
 function buildSearchIndex() {
   const entries = [];
   const add = (entry) => {
     const title = String(entry.title ?? "").trim();
     if (!title) return;
     const subtitle = String(entry.subtitle ?? "").trim();
-    const keywords = String(entry.keywords ?? "");
-    const blob = [title, subtitle, keywords, entry.category ?? ""].join(" ");
-    entries.push({
-      ...entry,
-      title,
-      subtitle,
-      titleN: searchNormalize(title),
-      titleC: searchCompact(title),
-      hayN: searchNormalize(blob),
-      hayC: searchCompact(blob),
-    });
+    entries.push(searchEntry({ ...entry, title, subtitle }, entries.length));
   };
 
   for (const pageEntry of SEARCH_PAGES) add({ kind: "page", category: "Page", ...pageEntry });
@@ -1337,6 +1313,7 @@ function buildSearchIndex() {
       title: lesson.title,
       subtitle: lesson.summary || chapter,
       keywords: [chapter, lesson.summary ?? "", formulaBits, isMission ? "professional mission case recommendation" : "finance lesson concept"].join(" "),
+      lesson: [...(lesson.explain ?? []), ...(lesson.mistakes ?? []).flatMap((m) => [m.title, m.text]), lesson.professional ?? ""].join(" "),
       action: `l-lesson-${lesson.id}`,
     });
   }
@@ -1396,6 +1373,7 @@ function buildSearchIndex() {
       title: exercise.title,
       subtitle: exercise.goal || module?.title || "Python workspace exercise",
       keywords: [exercise.goal ?? "", module?.title ?? "", module?.summary ?? "", exercise.kind ?? "", "python code exercise workspace"].join(" "),
+      lesson: [].concat(exercise.instructions ?? []).filter((x) => typeof x === "string").join(" "),
       action: `py-open-${exercise.id}`,
     });
   }
@@ -1425,10 +1403,11 @@ function buildSearchIndex() {
       for (const [module, action, item] of found) {
         add({
           kind: "atlas-js",
-          category: "Experimental JavaScript",
+          category: isPageItem(item) ? "HTML and CSS" : isGitItem(item) ? "Git" : "Experimental JavaScript",
           title: item.title,
           subtitle: item.summary,
-          keywords: [item.brief, item.kind === "project" ? "mini-project project" : "activity", (item.objectives ?? []).join(" "), `atlas javascript module ${module}`].join(" "),
+          keywords: [item.brief, item.kind === "project" ? "mini-project project" : "activity", (item.objectives ?? []).join(" "), `atlas ${isPageItem(item) ? "html css web page" : isGitItem(item) ? "git" : "javascript"} module ${module}`].join(" "),
+          lesson: (item.concept ?? []).join(" "),
           action: action + item.id,
         });
       }
@@ -1452,36 +1431,6 @@ async function ensureSearchIndex() {
     })();
   }
   return searchBuildPromise;
-}
-
-function filterSearchEntries(query) {
-  const qn = searchNormalize(query);
-  const qc = searchCompact(query);
-  if (!qc) return [];
-  const scored = [];
-  for (const entry of searchEntries) {
-    let score = 0;
-    if (entry.titleC === qc) score = 1000;
-    else if (entry.titleC.startsWith(qc)) score = 800;
-    else if (entry.titleC.includes(qc)) score = 600;
-    else if (entry.hayC.includes(qc)) score = 300;
-    else {
-      const tokens = qn.split(" ").filter(Boolean);
-      if (tokens.length > 1 && tokens.every((tok) => entry.hayN.includes(tok))) score = 200;
-      else continue;
-    }
-    if (entry.titleN === qn) score += 120;
-    else if (entry.titleN.includes(qn)) score += 60;
-    const pos = entry.hayC.indexOf(qc);
-    if (pos >= 0) score += Math.max(0, 40 - Math.min(40, Math.floor(pos / 8)));
-    const kindWeight = { lesson: 8, formula: 7, python: 6, atlas: 5, "atlas-js": 4, mission: 3, word: 2, page: 1 };
-    score += kindWeight[entry.kind] ?? 0;
-    // An explanation comes first for its own name only: activities before texts.
-    if (entry.kind === "note" && score < 800) score -= 150;
-    scored.push({ entry, score });
-  }
-  scored.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
-  return scored.map((x) => x.entry);
 }
 
 function searchResultHtml(entry, index, active) {
@@ -1508,7 +1457,7 @@ function renderSearchResults(query = $("globalSearchInput")?.value ?? "") {
     results.innerHTML = `<div class="search-empty"><p><strong>Search published lessons, exercises, formulas, glossary words and pages.</strong></p><p class="tiny muted">Try <button type="button" class="linkish" data-action="search-example" data-query="CAC">CAC</button>, <button type="button" class="linkish" data-action="search-example" data-query="break-even">break-even</button>, <button type="button" class="linkish" data-action="search-example" data-query="percentages">percentages</button>, <button type="button" class="linkish" data-action="search-example" data-query="Python variables">Python variables</button> or <button type="button" class="linkish" data-action="search-example" data-query="Evidence">Evidence</button>.</p><p class="tiny muted">Local only. Your drafts, code, answers, notes, recommendations, histories and backups are never indexed or searched.</p></div>`;
     return;
   }
-  const all = filterSearchEntries(q);
+  const { results: all, also } = searchAcademy(searchEntries, q);
   const limit = 30;
   searchResults = all.slice(0, limit);
   if (!all.length) {
@@ -1516,7 +1465,7 @@ function renderSearchResults(query = $("globalSearchInput")?.value ?? "") {
     results.innerHTML = `<div class="search-empty" role="status"><p><strong>No matching content.</strong></p><p class="tiny muted">Nothing in the published lessons, exercises, formulas, glossary or pages matches “${esc(q)}”. Try a shorter word, check the spelling, or browse <button type="button" class="linkish" data-action="learn-tab-finance">Learn</button>, <button type="button" class="linkish" data-action="book">Library</button> or <button type="button" class="linkish" data-action="mission">Missions</button>.</p></div>`;
     return;
   }
-  status.textContent = `${all.length} result${all.length === 1 ? "" : "s"} for “${q}”${all.length > limit ? ` (showing the first ${limit} ranked matches)` : ""}.`;
+  status.textContent = `${all.length} result${all.length === 1 ? "" : "s"} for “${q}”${all.length > limit ? ` (showing the first ${limit} ranked matches)` : ""}.${also ? ` Also looked for “${also}”.` : ""}`;
   results.innerHTML = searchResults.map((entry, i) => searchResultHtml(entry, i, false)).join("");
   updateSearchActive(-1);
 }

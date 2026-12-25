@@ -1,0 +1,123 @@
+// Global search: how a question finds published content. Pure functions; the
+// index is made in academy.mjs from titles, summaries and lessons. Solutions,
+// answers and the learner's own work are never in it.
+
+export function searchNormalize(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/œ/gi, "oe")
+    .replace(/æ/gi, "ae")
+    .toLowerCase()
+    .replace(/[‐‑‒–—−]/g, "-")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+export const searchCompact = (value) => searchNormalize(value).replace(/ /g, "");
+
+// Words of a question that say nothing about the subject.
+const SMALL = new Set("a an and are can do does for from how i in is it me my of on or the this to what when where which why with you your".split(" "));
+
+// What people type → what Academy calls it. The second search only adds results.
+export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
+  "image, images, photo, photos, img": "picture",
+  "color, colors": "colour",
+  "excel, google sheets, sheets, libreoffice": "spreadsheet",
+  "graph, graphs, plot, visualisation, visualization": "chart",
+  "ai, artificial intelligence, chatgpt, gpt, llm, llms, claude, gemini": "language model",
+  "machine learning, ml, prediction": "predict",
+  "password, passwords, secret, secrets, token": "api keys",
+  "mean": "average",
+  "phone, smartphone, responsive": "mobile",
+  "pivot, pivot table": "totals by category",
+  "database, databases": "sql",
+  "looping, iterate, iteration, for loop, while loop": "loop",
+  "condition, conditions, conditional, if else, if statement": "choice",
+  "array, arrays": "list",
+  "crash, exception, exceptions": "error",
+  "debug, debugging": "bug",
+  "website, webpage, web page": "page",
+  "sales, turnover": "revenue",
+  "clv, lifetime value": "ltv",
+  "github, gitlab, version control": "git",
+  "accessibility, a11y, blind": "screen reader",
+  "beginner, beginners, start, getting started": "your first",
+  "split test, experiment": "a/b test",
+  "tax, taxes": "vat",
+}).flatMap(([typed, found]) => typed.split(", ").map((word) => [word, found]))));
+
+export function searchEntry(entry, order = 0) {
+  const { lesson = "", ...shown } = entry;
+  const titleN = searchNormalize(entry.title);
+  return { ...shown, order, titleN, titleC: titleN.replace(/ /g, ""), hayN: searchNormalize([entry.title, entry.subtitle, entry.keywords, entry.category].filter(Boolean).join(" ")), lesson, lessonN: null };
+}
+
+// Finds the letters of a word or phrase from the start of a word, whatever the
+// spaces: “breakeven”, “break even” and “break-even” are one question.
+// Letters that jump over a space must end with a word: “api” is not “a picture”.
+// “tests” also finds “test”.
+function finder(question) {
+  const asked = question.length > 3 ? question.replace(/([^s])s$/, "$1") : question;
+  const letters = [...asked.replace(/ /g, "")].join(" ?");
+  const text = `(?:${asked}|${letters}s?(?: |$))`;
+  return { first: new RegExp(`^${text}`), start: new RegExp(`(?:^| )${text}`), whole: new RegExp(`(?:^| )${letters}s?(?: |$)`) };
+}
+const WEIGHT = { lesson: 8, formula: 7, python: 6, atlas: 5, "atlas-js": 4, mission: 3, word: 2, page: 1 };
+
+function search(entries, query) {
+  const compact = searchCompact(query);
+  if (!compact) return new Map();
+  const asked = searchNormalize(query), phrase = finder(asked);
+  const kept = asked.split(" ").filter((word) => !SMALL.has(word));
+  const words = kept.some((word) => word.length === 1) ? [] : kept.map(finder); // “b test” is not any test
+  const found = new Map(), inside = new Map();
+  for (const entry of entries) {
+    let score;
+    if (entry.titleC === compact) score = 1000;
+    else if (phrase.first.test(entry.titleN)) score = 800;
+    else if (phrase.start.test(entry.titleN)) score = 600;
+    else if (phrase.start.test(entry.hayN)) score = 300;
+    else if (words.length && words.every((word) => word.start.test(entry.hayN))) score = 200;
+    else {
+      // In the middle of a word: only when nothing better exists.
+      if (compact.length > 3 && entry.hayN.replace(/ /g, "").includes(compact)) inside.set(entry, 20 + (WEIGHT[entry.kind] ?? 0));
+      continue;
+    }
+    if (phrase.whole.test(entry.titleN)) score += 60;
+    else if (phrase.whole.test(entry.hayN)) score += 30;
+    else if (words.length && words.every((word) => word.whole.test(entry.titleN))) score += 60;
+    const at = entry.hayN.replace(/ /g, "").indexOf(compact);
+    if (at >= 0) score += Math.max(0, 40 - Math.min(40, Math.floor(at / 8)));
+    score += WEIGHT[entry.kind] ?? 0;
+    // An explanation comes first for its own name only: activities before texts.
+    if (entry.kind === "note" && entry.titleC !== compact && score < 1000) score -= 150;
+    found.set(entry, score);
+  }
+  return found.size ? found : inside;
+}
+
+const FEW = 5;
+// { results, also }: the entries from best to worst, and the other name that
+// was looked for as well, if any.
+export function searchAcademy(entries, query) {
+  const scores = search(entries, query);
+  const asked = searchNormalize(query);
+  const bare = asked.split(" ").filter((word) => !SMALL.has(word)).join(" ");
+  const other = Object.hasOwn(SYNONYMS, asked) ? SYNONYMS[asked] : Object.hasOwn(SYNONYMS, bare) ? SYNONYMS[bare] : null;
+  let also = null;
+  if (other)
+    for (const [entry, score] of search(entries, other)) {
+      const mine = score * 0.35;
+      if (mine > (scores.get(entry) ?? 0)) scores.set(entry, mine), (also = other);
+    }
+  // Last chance: the words of the lessons themselves.
+  if (scores.size < FEW && searchCompact(query).length > 2) {
+    const phrase = finder(asked);
+    for (const entry of entries) {
+      if (!entry.lesson || scores.has(entry)) continue;
+      entry.lessonN ??= searchNormalize(entry.lesson);
+      if (phrase.start.test(entry.lessonN)) scores.set(entry, phrase.whole.test(entry.lessonN) ? 15 : 10);
+    }
+  }
+  return { results: [...scores].sort((a, b) => b[1] - a[1] || a[0].order - b[0].order).map(([entry]) => entry), also };
+}
