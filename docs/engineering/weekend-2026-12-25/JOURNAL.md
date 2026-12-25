@@ -145,3 +145,4 @@
 - PR 111 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `f66b115`.
 - Python : une compétence prouvée seul ne redevient plus « avec aide » quand on s'exerce davantage (D-078).
 - Une réussite ne disparaît plus de l'historique (ATLAS, Python), avec un test au hasard (D-079).
+- Today : « Next » après une réussite, une formule par jour à retrouver de mémoire, « Partly solved » (D-080).
