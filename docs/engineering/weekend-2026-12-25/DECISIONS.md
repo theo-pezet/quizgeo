@@ -924,3 +924,9 @@ Le passeport d'un débutant disait trois fois « no skill practised yet », sans
 ## D-136 — SQL : dire pourquoi des lignes manquent
 
 Une requête correcte en syntaxe mais fausse recevait « 5 rows expected, your query gives 0 rows ». Un conseil s'ajoute à côté : majuscules d'un texte, `= NULL`, condition ou LIMIT trop large ou trop stricte, JOIN qui perd des lignes, colonnes inversées, ordre. Il lit le message du correcteur ; les tests, la note et les preuves ne changent pas. Contrôlé avec sept erreurs classiques sur les vrais messages. Il propose des causes probables, pas une certitude.
+
+## D-137 — Un lien vers un autre site n'est plus une faute
+
+Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son projet refusait toute page contenant un tel lien. Les adresses `https://`, `mailto:` et `tel:` sont maintenant lues dans les pages HTML (Modules 0A, 1B et 2B). Le projet demande toujours un lien vers une partie de la page.
+
+**Isolation inchangée.** L'adresse n'est jamais transmise à l'aperçu, qui affiche un lien sans destination. Contrôlé : clic sans effet, aucune requête extérieure, adresses `javascript:`, `data:`, `file:` et incomplètes toujours refusées. `http://` est refusé avec une explication.

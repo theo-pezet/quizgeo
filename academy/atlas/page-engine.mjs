@@ -36,9 +36,13 @@ const COMMON = {
 };
 const FIELD = { name: word, required: flag, disabled: flag, autocomplete: word, "aria-invalid": oneOf("true", "false") };
 const cell = { colspan: whole, rowspan: whole, scope: oneOf("col", "row", "colgroup", "rowgroup") };
+// The address of another site, a mail or a phone number. It is read, never
+// followed: the preview shows the link without its address.
+export const outsideLink = (v) => v.length <= 300 && /^(?:https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:[/?#:][^\s"'<>]*)?|mailto:[^\s"'<>@]+@[^\s"'<>@]+|tel:\+?[0-9 .-]+)$/i.test(v.trim());
+
 export const PAGE_TAGS = Object.freeze({
   ...Object.fromEntries("header nav main section article aside footer h1 h2 h3 h4 h5 h6 p ul ol li dl dt dd strong em b i small mark abbr code pre blockquote figure figcaption div span br hr table caption thead tbody tfoot tr legend".split(" ").map((tag) => [tag, {}])),
-  a: { href: (v) => /^#[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(v.trim()) },
+  a: { href: (v) => /^#[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(v.trim()) || outsideLink(v) },
   img: { src: (v) => shopPicture(v.trim()) !== null, alt: text, width: whole, height: whole, loading: oneOf("lazy", "eager"), decoding: oneOf("async", "sync", "auto") },
   th: { ...cell, abbr: text }, td: cell,
   form: { novalidate: flag, autocomplete: word, name: word, action: text, method: oneOf("get", "post") },
@@ -60,7 +64,7 @@ function attributeProblem(tag, name, value) {
   if (!rule) return `${name} is not an attribute of ${at} in this course. Check the spelling, or remove it.`;
   if (rule(value)) return "";
   if (name === "src") return `There is no picture called “${value.slice(0, 60)}”. The shop has ${Object.keys(SHOP_PICTURES).join(", ")}.`;
-  if (name === "href") return `Links stay inside this page: write the id of a part, for example href="#order".`;
+  if (name === "href") return /^http:/i.test(value.trim()) ? "Write https:// and not http://: without the s, anyone on the way can read or change the page." : `This address is not understood. For a part of this page, write # and its id: href="#order". For another site, write its whole address: href="https://…".`;
   if ((name === "width" || name === "height") && tag === "img") return `${name}="${value.slice(0, 20)}" is not a whole number. Write ${name}="600", without px.`;
   return `${name}="${value.slice(0, 40)}" is not a value of ${name} on ${at} in this course.`;
 }
@@ -324,7 +328,8 @@ export function paint(page, el, states = [], width = 900) {
 
 const BASE = `html, body { margin: 0; }
 body { padding: 16px; color: #20282b; background: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
-input, select, textarea, button { font: inherit; }`;
+input, select, textarea, button { font: inherit; }
+:where(a[data-outside]) { color: #0000ee; text-decoration: underline; }`;
 
 function draw(node) {
   if (node.type === "text") return escapeText(node.text);
@@ -335,6 +340,8 @@ function draw(node) {
   const attrs = Object.entries(node.attrs).filter(([name, value]) => !NOT_DRAWN.has(name) && !attributeProblem(tag, name, value)).map(([name, value]) => {
     let shown = value;
     if (name === "src") shown = shopPicture(value.trim()).uri;
+    // The address of another site is never given to the preview: no href at all.
+    if (name === "href" && outsideLink(value)) return " data-outside";
     if (name === "href") shown = "about:srcdoc" + value.trim(); // see render.mjs
     return ` ${name}="${escapeAttr(shown)}"`;
   }).join("");

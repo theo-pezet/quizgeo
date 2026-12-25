@@ -234,3 +234,8 @@
 - Passeport vide : un premier exercice proposé (D-135).
 - SQL : conseil quand des lignes manquent ou sont en trop (D-136).
 - Relecture critique : modèles de langage, données web, dates et premiers pas Python et SQL. Exemples, dates et chiffres recalculés ou relus, aucune erreur trouvée. Relecture faite par l'auteur, pas par un tiers.
+- PR 138 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `d66560a`.
+- HTML : liens vers un autre site acceptés à la lecture, neutralisés dans l'aperçu (D-137).
+- Accessibilité : le nom des boutons de navigation est leur texte (commande vocale), titre du panneau de mission au bon niveau. Reste une alerte d'une règle expérimentale d'axe sur « Search », sans effet.
+- Relecture : pandas (six réponses recalculées), première page HTML, premières lignes JavaScript. Un défaut trouvé et corrigé (D-137). Lenteur de `sheet/tables.test.mjs` examinée : 200 cas par exercice, gardés.
+- PR 139, premier passage de CI : échec justifié du test « rien ne sort de la page ». L'aperçu gardait un `href` inoffensif sur les liens externes ; il n'en garde plus aucun. Test inchangé.

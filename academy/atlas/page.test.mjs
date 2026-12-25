@@ -244,3 +244,14 @@ test("published exercises are frozen: v1 fingerprints", () => {
   const facts = (i) => { const { solution, solutionNote, hints, concept, example, rules, ...frozen } = i; return { ...frozen, plan: C.buildFormsPlan(i, 0) }; };
   assert.deepEqual(Object.fromEntries(PAGE_ITEMS.map((i) => [`${i.id}@${i.version}`, createHash("sha256").update(JSON.stringify(facts(i))).digest("hex").slice(0, 32)])), FINGERPRINTS);
 });
+
+test("the address of another site is read, and never given to the preview", () => {
+  for (const href of ["https://www.example.org/soup?a=1#top", "https://example.org", "mailto:ada@example.org", "tel:+33 1 23 45 67 89"]) {
+    const code = `<p><a href="${href}">Elsewhere</a></p>`;
+    assert.deepEqual(readPage(code).problems, [], href);
+    assert.match(pagePreview(code), /<a data-outside>Elsewhere<\/a>/);
+    assert.doesNotMatch(pagePreview(code).replace(/<meta[^>]*>/g, ""), /example\.org|mailto|tel:|https/i, href);
+  }
+  for (const href of ["javascript:alert(1)", "JaVaScRiPt:alert(1)", "data:text/html,x", "//example.org", "file:///etc", "https://", "https://example", "https:example.org", "blob:https://example.org/1", "https://example.org/a b", " javascript:1"]) assert.equal(readPage(`<p><a href="${href}">x</a></p>`).problems.length, 1, href);
+  assert.match(readPage('<p><a href="http://example.org">x</a></p>').problems[0], /https:\/\//);
+});

@@ -194,7 +194,7 @@ export function createLessonsUI(ctx) {
       `<div class="actions back">${btn("← " + esc(c.title), "l-chapter-" + c.id)}</div>` +
       heading("PROFESSIONAL MISSION", esc(m.title.replace(/^Mission: /, "")), esc(m.summary)) +
       `<div class="tabs" role="group" aria-label="Mission part">${tabs.map(([k, label]) => `<button class="${current === k ? "active" : ""}" aria-pressed="${current === k}" data-action="l-item-${m.id}|${k}">${esc(label)}</button>`).join("")}</div>` +
-      `<div class="workspace">${body}<aside><div class="panel"><h3>Mission</h3><p class="muted tiny">${esc(missionStatus(m))}</p><p class="muted tiny">${esc(m.professional)}</p>${calculator()}</div></aside></div>`
+      `<div class="workspace">${body}<aside><div class="panel"><h2 class="side-title">Mission</h2><p class="muted tiny">${esc(missionStatus(m))}</p><p class="muted tiny">${esc(m.professional)}</p>${calculator()}</div></aside></div>`
     );
   }
   // What the corrections of the steps have shown, to write with the figures in sight.
