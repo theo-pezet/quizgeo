@@ -101,3 +101,4 @@
 - PR 93 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `e7d3f08`.
 - Export puis import de gros volumes : Finance (vers 1 400 exercices) et Python (au-delà de 5 Mo) refusaient leur propre fichier. Corrigé, ancien format toujours lu (D-053).
 - PR 94 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `68c78cc`.
+- Rappel de première sauvegarde sur Today, et demande au navigateur de garder le travail depuis Backup (D-054).

@@ -29,6 +29,7 @@ import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
 import { focusModule } from "./module-path.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
+import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
 import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
@@ -143,6 +144,7 @@ let page = "today",
   libraryTab = "formulas";
 // Read-only Today/Learn data loaded asynchronously from the existing stores.
 // `*Loaded` distinguishes "not read yet" from "read and empty".
+let keepWork = ""; // answer of the browser, see keep-work.mjs
 const todayData = { python: null, pythonLoaded: false, pythonError: null, atlas: null, atlasLoaded: false, atlasError: null };
 let todayRefresh = null;
 let todayRefreshSeq = 0;
@@ -853,7 +855,7 @@ function todayPage() {
       </div>`
     : "";
   const reminder = returning ? backupReminderInfo() : null;
-  const reminderHtml = reminder ? `<p class="notice tiny" id="todayBackupReminder" role="status">${esc(reminder.text)} ${btn("Open Backup", "backup")}</p>` : "";
+  const reminderHtml = reminder ? `<p class="notice tiny" id="todayBackupReminder" role="status">${esc(reminder.text)} ${btn("Open Backup", "backup")}</p>` : info.loaded && firstBackupMissing() ? `<p class="notice tiny row" id="todayFirstBackup" role="status"><span>Your work is in this browser only, and you have not saved a copy yet. It takes one click.</span> ${btn("Open Backup", "backup")}</p>` : "";
   const atlas = todayData.atlas;
   const jsUnavailable = Boolean(atlasUI && atlas && atlas.jsAvailable === false && atlas.jsHasData);
   let jsUnavailableHtml = "";
@@ -1610,7 +1612,10 @@ function render() {
     main.innerHTML = html;
     main._html = html;
   }
-  if (page === "backup") restoreGlobalImportFileInput();
+  if (page === "backup") {
+    restoreGlobalImportFileInput();
+    if (!keepWork) void refreshKeepWork(keepState());
+  }
   scheduleSaveIndicatorUpdate();
 }
 const definitions = [
@@ -2028,6 +2033,12 @@ function globalCompleteExportEntry(info = readExportMetadata()) {
   const atlasAvailable = backupSectionPresence().atlas;
   return latestExportEntry(info.completeScopes, atlasAvailable ? ["globalV2"] : ["globalV1", "globalV2"]);
 }
+function firstBackupMissing() {
+  const info = readExportMetadata();
+  if (!info.readable || !info.schemaOk) return false;
+  const checked = (state?.attempts?.length ?? 0) + (todayData.python?.attempts?.length ?? 0) + (todayData.atlas?.checkedCount ?? 0);
+  return firstBackupDue({ checked, downloads: { ...info.scopes, ...info.invalidScopes } });
+}
 function backupReminderInfo() {
   const info = readExportMetadata();
   if (!info.readable || !info.schemaOk) return null;
@@ -2233,6 +2244,7 @@ function backupPage() {
     `<div class="section panel card" id="exportPanel"><h2>Save a copy of your work</h2>
   <p>Your work is in this browser only. If you clear its data or lose this device, it is gone. Save a file from time to time and keep it somewhere else.</p>
   <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : primaryButtons}</div>
+  <div class="section" id="keepWork" role="status" tabindex="-1">${KEEP_TEXT[keepWork] ? `<p>${KEEP_TEXT[keepWork]}</p>${keepWork === "ask" ? `<div class="actions">${btn("Ask it to keep my work", "keep-work")}</div>` : ""}` : ""}</div>
   <h3>What the file holds</h3>
   ${referenceBox("What the file holds", `<p class="muted tiny"><strong>Export all my Skilltrail data</strong> with a global backup. ${atlasAvailable ? "Global version 2 includes Finance &amp; Analytics, the Python workspace, ATLAS (including saved JavaScript Module 2 work, preserved even when the JavaScript editor is disabled) and supported preferences; a separate version 1 compatibility export remains available for QA6 and does not contain ATLAS." : "In this normal mode ATLAS is disabled and its section is unavailable, so a complete global version 2 backup cannot be produced here. The export button creates an explicit global version 1 compatibility backup for Finance &amp; Analytics, the Python workspace and supported preferences; ATLAS is not included."}</p>${sectionSummary}<p class="tiny muted">A local backup is a practice record, not a certificate and not tamper-proof. Keep it private. Version 1 compatibility exports stay readable and importable; version 2 adds the ATLAS section additively.</p>`)}
   <h3>Save one part only</h3>
@@ -2868,6 +2880,8 @@ document.addEventListener("click", (e) => {
         backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
       }
       break;
+    case "keep-work":
+      return void refreshKeepWork(askToKeep(), true);
     case "global-export":
       return void exportGlobal();
     case "global-export-v1":
@@ -3142,6 +3156,14 @@ const registry = createLabRegistry([
 loadVersion().then((loaded) => showVersion(document.getElementById("versionBadge"), loaded));
 
 // ---------- Lot 4 — import file preservation, global save indicator ----------
+async function refreshKeepWork(answer, focus = false) {
+  const next = await answer;
+  if (!next || next === keepWork) return;
+  keepWork = next;
+  if (page !== "backup") return;
+  render();
+  if (focus) $("keepWork")?.focus();
+}
 function restoreGlobalImportFileInput() {
   const file = globalImport?.file;
   const input = $("globalImportFile");

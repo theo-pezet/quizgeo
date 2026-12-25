@@ -2016,6 +2016,7 @@ export function createAtlasUI(ctx) {
       jsModules: [...lessons.progress(), ...formsWorkspace.progress()],
       jsLastActivityId: typeof js?.preferences?.lastActivityId === "string" ? js.preferences.lastActivityId : null,
       jsAssistanceCount: jsAssistance.length,
+      checkedCount: attempts.length + jsAttempts.length + (module3.attempts?.length ?? 0) + formsSummary.attempts,
       unsavedHtmlDrafts,
       unsavedJsDrafts,
       unsavedCount,
