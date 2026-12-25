@@ -3,7 +3,7 @@
 // Same exercises, Runner, corrector and saved records as the full JavaScript
 // workspace (js-workspace.mjs, kept as the diagnostic page). This file only
 // presents one exercise at a time, in the learner's words.
-import { createAtlasJsClient, loadAtlasJsRunnerConfig } from "./js-client.mjs";
+import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import { friendlyJsError } from "./js-diagnostics.mjs";
 import { errorHtml, jsHelp } from "./js-help.mjs";
 import { buildAtlasJsDocument } from "./js-document.mjs";
@@ -92,18 +92,18 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     if (kind === "test") view.result = null;
     paint();
     client ??= createAtlasJsClient();
-    let reason = "";
+    let started = true;
     if (!client.connected()) {
       view.message = "Starting the JavaScript engine…";
       paint();
       try {
-        if (!(await client.start())) reason = "It is not set up on this page.";
-      } catch (error) {
-        reason = error.message;
+        started = Boolean(await client.start());
+      } catch {
+        started = false;
       }
       if (mine !== ticket) return null;
     }
-    if (reason) { stopWith(`The JavaScript engine is not available, so nothing was run. ${reason} Your code is saved as usual.`); return null; }
+    if (!started) { stopWith(JS_ENGINE_TEXT.notStarted); return null; }
     return mine;
   }
   const lostAnswer = () => stopWith("The JavaScript engine did not answer correctly and was restarted. Nothing was recorded. Try again.");
@@ -282,7 +282,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     const picker = usesPage() ? "" : `<label class="lesson-example" for="lessonExample">Example <select id="lessonExample" class="field"${off}>${examples().map((s, i) => `<option value="${i}"${i === view.example ? " selected" : ""}>${esc(s.label)}</option>`).join("")}</select></label>`;
     return `${picker}<button class="btn" id="lessonRun" type="button" data-action="atlas-lesson-run"${off}>${usesPage() ? "Run page" : "Run example"}</button><button class="btn primary" id="lessonTest" type="button" data-action="atlas-lesson-test"${off}>Run tests</button><button class="btn" id="lessonStop" type="button" data-action="atlas-lesson-stop"${view.busy ? "" : " disabled"}>Stop</button>`;
   }
-  const defaultMessage = () => (availability.status === "ready" ? (usesPage() ? "Press Run page to try your code in the page." : "Press Run example to call your function with real values.") : availability.status === "loading" ? "Looking for the JavaScript engine…" : "The JavaScript engine is not available here. You can read and write code, but not run it.");
+  const defaultMessage = () => (availability.status === "ready" ? (usesPage() ? "Press Run page to try your code in the page." : "Press Run example to call your function with real values.") : availability.status === "loading" ? "Looking for the JavaScript engine…" : JS_ENGINE_TEXT.absent);
 
   function render(page) {
     const id = page.slice(PAGE.length);

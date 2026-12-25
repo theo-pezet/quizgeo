@@ -59,6 +59,25 @@ async function readPythonRunnerOrigin() {
   }
 }
 
+// The Runner address is read once per page: a short network cut at that moment
+// must not turn every Run button off. Only a request without answer is resent.
+async function fetchThroughCut(url, waits = [1000, 3000, 6000]) {
+  for (const wait of waits) {
+    try {
+      return await fetch(url, { cache: "no-store" });
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, wait));
+    }
+  }
+  return fetch(url, { cache: "no-store" });
+}
+
+// What a learner reads; the technical reason stays in the workbench.
+export const JS_ENGINE_TEXT = Object.freeze({
+  absent: "The JavaScript engine is not available here. You can read and write code, but not run it. If your connection was cut, reload the page.",
+  notStarted: "The JavaScript engine did not start, so nothing was run. Check your connection, then try again. Your code is saved as usual.",
+});
+
 // Reads the local-only Runner origin configuration. The tracked source file
 // contains {"runnerOrigin": null}; only the local integration server/hosted
 // configuration may provide a real Runner origin, and it must differ from the
@@ -67,7 +86,7 @@ async function readPythonRunnerOrigin() {
 export function loadAtlasJsRunnerConfig() {
   configPromise ??= (async () => {
     try {
-      const response = await fetch(new URL("./js-runner-origin.json", import.meta.url), { cache: "no-store" });
+      const response = await fetchThroughCut(new URL("./js-runner-origin.json", import.meta.url));
       if (!response.ok) return { status: "unavailable", reason: `JavaScript Runner configuration unavailable (HTTP ${response.status}).` };
       const data = await response.json();
       if (!isRecord(data)) return { status: "unavailable", reason: "JavaScript Runner configuration is invalid." };
