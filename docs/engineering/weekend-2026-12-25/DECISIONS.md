@@ -776,3 +776,9 @@
 **Défaut de QA9 corrigé.** Dans un projet, taper puis remettre une version dans la demi-seconde laissait l'enregistrement en retard revenir par-dessus. Et avec un stockage plein, un projet affichait encore « saved ».
 **Vérifié.** `versions.test.mjs` (quatre règles, dont le passeport) et `test_python_versions.py`.
 **Complément (troisième CI).** Un échec de `test_python_versions.py` montrait un vrai défaut, présent aussi dans QA9 : une page redessinée pendant une écriture affichait déjà « Saved on this device ». La sauvegarde dit maintenant si une écriture attend sa confirmation (`writing()`), et la page affiche « Saving… » jusque-là, dans les exercices, les projets et l'indicateur général.
+
+## D-113 — Bibliothèque : un onglet « Web »
+
+**Décision.** Même principe que D-110 pour ATLAS : les 78 leçons « What you need to know », avec leur exemple, rangées par module et cherchables par mot ou par balise. Chaque leçon ouvre son exercice. Rien n'est enregistré, comme dans l'exercice.
+**Aussi corrigé.** Dans une sauvegarde, « Module 4 records » comptait en fait les Modules 2B et 4 à 11 : le libellé le dit.
+**Constat pour la suite.** En cherchant `alt`, aucun résultat : ATLAS n'enseigne ni les images, ni les tableaux, ni les états comme `:hover`. C'est le prochain manque à combler.

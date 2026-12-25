@@ -197,3 +197,4 @@
 - Python : historique du code visible et réutilisable dans chaque exercice, règle du passeport associée ; deux défauts des projets corrigés (D-112).
 - PR 128, troisième CI : 13 sur 14. L'échec restant était un vrai défaut : « Saved on this device » affiché avant la confirmation de l'écriture. Corrigé, avec un test qui ne dépend pas de la vitesse (complément de D-112).
 - PR 128 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `8bc707b`.
+- Bibliothèque : onglet « Web », 78 leçons cherchables (D-113).
