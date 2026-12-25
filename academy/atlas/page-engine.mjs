@@ -7,6 +7,7 @@
 // and shown in an iframe without scripts, network, forms or shared origin.
 import { escapeAttr, escapeText, bodyChildren, cleanText, elements, parseHtml, walk } from "./html.mjs";
 import { isFullyTransparentColor, isLengthToken, mediaMatchesViewport, parseCss, sanitizeCss, splitCssValueTokens, validateCssValue } from "./css.mjs";
+import { closest } from "./js-help.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
 import { SHOP_PICTURES, shopPicture } from "./page-pictures.mjs";
 
@@ -61,9 +62,13 @@ function attributeProblem(tag, name, value) {
   if (name.startsWith("on")) return `${name} on ${at} is JavaScript. This page is only HTML and CSS: remove it.`;
   if (name === "style") return `Remove the style attribute of ${at} and write a rule in the <style> block.`;
   const rule = Object.hasOwn(COMMON, name) ? COMMON[name] : Object.hasOwn(PAGE_TAGS[tag], name) ? PAGE_TAGS[tag][name] : null;
+  if (!rule && /["']/.test(name)) return `The = is missing in ${at}: write ${name.replace(/["'].*/, "")}="…".`;
+  const near = rule ? null : closest(name, [...Object.keys(COMMON), ...Object.keys(PAGE_TAGS[tag])]);
+  if (near) return `${name} is not an attribute of ${at}. Did you mean ${near}?`;
   if (!rule) return `${name} is not an attribute of ${at} in this course. Check the spelling, or remove it.`;
   if (rule(value)) return "";
   if (name === "src") return `There is no picture called “${value.slice(0, 60)}”. The shop has ${Object.keys(SHOP_PICTURES).join(", ")}.`;
+  if (name === "href" && ID.test(value.trim())) return `For the part of this page with id="${value.trim()}", write a # first: href="#${value.trim()}". For another site, write its whole address: href="https://…".`;
   if (name === "href") return /^http:/i.test(value.trim()) ? "Write https:// and not http://: without the s, anyone on the way can read or change the page." : `This address is not understood. For a part of this page, write # and its id: href="#order". For another site, write its whole address: href="https://…".`;
   if ((name === "width" || name === "height") && tag === "img") return `${name}="${value.slice(0, 20)}" is not a whole number. Write ${name}="600", without px.`;
   return `${name}="${value.slice(0, 40)}" is not a value of ${name} on ${at} in this course.`;
@@ -73,6 +78,20 @@ function attributeProblem(tag, name, value) {
 
 const blank = (source, re) => source.replace(re, (m) => m.replace(/[^\n]/g, " "));
 const STYLE = /<style(?:\s[^>]*)?>([\s\S]*?)<\/style\s*>/gi;
+
+// <aticle>: named before the tags that no longer match because of it.
+function misspelledTag(html) {
+  const known = [...Object.keys(PAGE_TAGS), "style"];
+  for (const m of html.matchAll(/<(\/?)([a-z][a-z0-9]*)(?=[\s>\/])/gi)) {
+    const tag = m[2].toLowerCase();
+    if (known.includes(tag) || DOCUMENT_TAGS.has(tag) || VOID.has(tag) || ELSEWHERE.has(tag)) continue;
+    const near = tag === "ig" || tag === "im" ? "img" : closest(tag, known);
+    if (near) return `<${m[1]}${tag}> on line ${html.slice(0, m.index).split("\n").length} is not a tag. Did you mean <${m[1]}${near}>?`;
+  }
+  return "";
+}
+// Real tags that this course does not use: not spelling mistakes.
+const ELSEWHERE = new Set("u s i b tt del ins sub sup dl dt dd div pre code kbd samp var q cite dfn time data link base area map nav menu col colgroup audio video embed object iframe script template slot svg path math canvas dialog details summary progress meter output datalist picture source track wbr hgroup search address blockquote center font big".split(" "));
 
 // The browser guesses when a tag is not closed. A learner needs to know where.
 function balanceProblem(html) {
@@ -167,6 +186,7 @@ const EXTRA = {
   cursor: keyword("pointer", "not-allowed", "default", "auto", "text"), "list-style": keyword("none", "disc", "decimal"),
 };
 const dialect = {
+  properties: Object.keys(EXTRA), // for the spelling advice
   selector(raw) {
     if (raw.length > ATLAS_LIMITS.cssSelectorChars) return null;
     const selectors = raw.split(",").map((s) => s.replace(/\s*>\s*/g, " > ").replace(/\s+/g, " ").replace(/'/g, '"').trim());
@@ -223,7 +243,7 @@ export function readPage(source) {
   const loose = /<\/?style/i.test(html) ? "The <style> block is not closed. Write </style> after your last rule." : "";
   const curly = CURLY_ATTRIBUTE.exec(html);
   const problems = [
-    loose || (curly ? `The quotes around the value of ${curly[1].toLowerCase()} are curly. HTML needs straight ones: ${curly[1].toLowerCase()}="…". Phones and documents often change them.` : balanceProblem(html)),
+    misspelledTag(html) || loose || (curly ? `The quotes around the value of ${curly[1].toLowerCase()} are curly. HTML needs straight ones: ${curly[1].toLowerCase()}="…". Phones and documents often change them.` : balanceProblem(html)),
     ...(curly ? [] : inTree),
     ...css.errors.map((e) => `CSS: ${e.message}`),
     parsed.limitsExceeded.length || css.limitsExceeded.length ? "The page is too long for this exercise." : "",

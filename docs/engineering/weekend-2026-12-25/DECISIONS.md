@@ -960,3 +960,9 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Décision.** Il n'en reste que 26. L'app lit la ligne fautive et nomme la faute : `Return` avec majuscule, mot-clé mal tapé, crochet oublié avant une parenthèse, `=` pour `==`, virgule entre deux paires, point oublié, accolades venues de JavaScript, guillemet manquant. Quinze cas et plus sont tenus par `python/slips.test.mjs`.
 
 **Limites.** L'atelier utilise Python 3.14 (Pyodide), la mesure Python 3.13 : certains messages diffèrent. NumPy et pandas ne sont pas dans la mesure. Justesse relue par l'agent, pas par un débutant.
+
+## D-142 — HTML et CSS : la première phrase nomme la faute
+
+**Constat.** Même méthode, avec vingt et une fautes de HTML et de CSS. Presque tout était déjà juste. Six cas restaient vagues : attribut mal tapé, `=` oublié, `{` oublié, balise mal tapée (l'app accusait la balise ouverte), couleur ou unité fausse dans `border` ou `padding`, propriétés du Module 1B sans suggestion.
+
+**Décision.** Ces cas reçoivent la correction à écrire. Les vraies balises que le cours n'utilise pas (`<details>`, `<nav>`…) ne sont pas appelées fautes de frappe. La lecture des pages et la notation ne changent pas. Tests : `atlas/page-slips.test.mjs`.

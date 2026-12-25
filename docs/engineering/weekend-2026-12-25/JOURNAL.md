@@ -252,3 +252,4 @@
 - PR 141 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `aa2d279`.
 - Python : 2 663 fautes glissées ; conseil fourre-tout ramené de 327 à 26 cas (D-141).
 - Python : dans l'atelier, une erreur à l'exécution ne montre pas sa ligne ; le conseil la lit maintenant dans le code lancé. Dix fautes vérifiées avec le Python 3.14 de l'atelier (`test_python_slips.py`).
+- HTML et CSS : six messages vagues remplacés par la correction à écrire (D-142).
