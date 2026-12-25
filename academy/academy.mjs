@@ -460,7 +460,7 @@ function financeCandidates() {
   if (attempts.length) {
     const last = [...attempts].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
     if (last.lessonId && lessonById[last.lessonId]) {
-      const next = solved(last) ? nextFinanceStep(attempts, last, { chapters: CHAPTERS, lessonById }) : null;
+      const next = solved(last) ? (nextFinanceStep(attempts, last, { chapters: CHAPTERS, lessonById }) ?? missionText(last.lessonId) ?? dueReviewsStep()) : null;
       // Reading a lesson opens its quick check without touching it. Something
       // solved since then leads to what follows, as if it were not open.
       if (next) for (const c of out) if (c.key.startsWith("pending:ex:") && c.action !== next.action && Date.parse(c.at) < Date.parse(last.at)) c.next = next;
@@ -622,7 +622,7 @@ function pythonCandidates() {
   const passed = new Set(attempts.filter((a) => a?.ok).map((a) => a.exerciseId));
   const nextOf = (exId, att) => {
     const id = att?.ok ? nextAfter(PY_MODULES.flatMap((m) => m.exercises.map((e) => e.id)), passed, exId) : null;
-    return id ? { title: pyExerciseById[id].title, action: "py-open-" + id } : null;
+    return id ? { title: pyExerciseById[id].title, action: "py-open-" + id } : att?.ok ? dueReviewsStep() : null;
   };
   const attemptDetail = (att) => `Last test run · ${att.passed}/${att.total} tests passed${att.ok ? " (all passed)" : ""}.`;
   const savedExercises = d?.exercises && typeof d.exercises === "object" ? d.exercises : {};
@@ -735,7 +735,7 @@ function atlasCandidates() {
   ];
   const nextOf = (id, ok) => {
     const next = ok ? nextAfter(steps.map((x) => x.id), new Set(steps.filter((x) => x.passed).map((x) => x.id)), id) : null;
-    return next ? steps.find((x) => x.id === next) : null;
+    return next ? steps.find((x) => x.id === next) : ok ? dueReviewsStep() : null;
   };
   const htmlLatest = new Map();
   for (const a of s.htmlAttempts ?? []) {
@@ -829,6 +829,13 @@ function resumeCandidate() {
   })[0];
 }
 
+// Nothing new after this success: the text of a solved mission, else the
+// reviews that are due.
+function missionText(id) {
+  const m = lessonsUI.missionSummaries().find((x) => x.id === id);
+  return m?.solved && !m.written ? { title: lessonById[id].game ? "Write the review" : "Write the recommendation", action: `l-item-${id}|recommend` } : null;
+}
+const dueReviewsStep = () => (lessonsUI.dueReviewCount() ? { title: "Reviews", action: "review" } : null);
 function todayResumeCard(c) {
   return `<section class="card hero" id="today-resume" data-game-id="${esc(c.gameId ?? "")}" aria-labelledby="today-resume-title">
     <div class="stack">
@@ -869,7 +876,7 @@ function otherReviewsHtml() {
 function todayTiles() {
   const due = lessonsUI.dueReviewCount();
   const missions = lessonsUI.missionSummaries();
-  const mission = missions.find((m) => !m.solved) ?? missions[0];
+  const mission = missions.find((m) => !m.finished) ?? missions[0];
   return `<div class="grid-3 today-tiles section">
     <button class="card tile" type="button" data-action="review"><span class="small muted">Reviews</span><b>${due ? `${due} to review` : "Nothing due yet"}</b><span class="small muted">Quick checks of past lessons</span><span class="go">Open reviews →</span></button>
     <button class="card tile" type="button" data-action="mission"><span class="small muted">Mission</span><b>${esc(mission ? mission.title.replace(/^Mission: /, "") : "Missions")}</b><span class="small muted">${esc(mission ? mission.status : "Professional cases")}</span><span class="go">Open missions →</span></button>

@@ -34,7 +34,9 @@ export function journeySteps(data, missions, { atlas = true, steps = JOURNEY } =
       const mission = missions.find((m) => m.id === step.id);
       if (step.part === "recommend") return at(mission?.written ? "passed" : "new", `l-item-${step.id}|recommend`, mission?.written ? "Written" : TEXT.new);
       const status = mission?.status ?? TEXT.new;
-      return at(status === TEXT.new ? "new" : "started", "l-lesson-" + step.id, status);
+      // A case with its own "advice" step: the calculation is over once solved.
+      const over = steps.some((s) => s.id === step.id && s.part) ? mission?.solved : mission?.finished;
+      return at(over ? "passed" : status === TEXT.new ? "new" : "started", "l-lesson-" + step.id, status);
     }
     const unread = !data[step.lab + "Loaded"] ? "loading" : data[step.lab + "Error"] ? "error" : null;
     if (step.lab === "python") {

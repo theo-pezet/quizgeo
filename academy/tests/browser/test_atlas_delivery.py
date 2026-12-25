@@ -32,7 +32,8 @@ def test_the_case_goes_from_hand_to_page_to_advice(jspage):  # noqa: F811
 
     # 3. The page, with the real isolated Runner.
     act(p, "mission")
-    p.wait_for_selector("[data-journey='case-hand'][data-state=started]")
+    p.wait_for_selector("[data-journey='case-hand'][data-state=passed]")
+    assert "Next" in step(p, "case-all").inner_text()
     go(p, "case-page")
     p.wait_for_selector("#formsCode")
     assert "module 9" in p.inner_text(".ws-head").lower()
@@ -66,3 +67,21 @@ def test_the_case_fits_a_phone(jspage):  # noqa: F811
     open_item(p, "case-delivery")
     assert p.evaluate("document.documentElement.scrollWidth") <= 320
     assert p.errors == []
+
+
+def test_today_leads_to_the_text_of_a_solved_mission(jspage):
+    p = jspage
+    p.wait_for_selector('#today[data-today-loaded="true"]')
+    act(p, "mission")
+    act(p, "l-lesson-mission.delivery")
+    for item in ("today", "limit", "leave", "compare"):
+        act(p, f"l-item-mission.delivery|{item}")
+        fill_expected(p, f"ex:mission.delivery/{item}")
+        p.click("#item button.primary")
+    p.locator("aside", has_text="4/4 steps solved").wait_for()
+    act(p, "home")
+    following = p.locator("#today-resume .next-step")
+    assert following.inner_text() == "Next: Write the recommendation →"
+    following.click()
+    assert p.locator("#main textarea").first.is_visible()
+    assert not p.errors

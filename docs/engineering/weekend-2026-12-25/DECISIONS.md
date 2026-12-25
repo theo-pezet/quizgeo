@@ -554,3 +554,19 @@
 **Décision.** « Choose your pace » mène à du vrai travail : *Light* = la prochaine leçon jamais ouverte, *Training* = la première leçon commencée où il reste un exercice, *Deep work* = la première mission inachevée. Un débutant garde l'exemple guidé. La tuile Mission suit la même règle.
 **Défaut trouvé en route.** La leçon CAC est un atelier, enregistré sans nom de leçon : elle n'était jamais comptée comme pratiquée sur la page Learn, et son chapitre ne pouvait pas s'afficher terminé. Une seule règle (`practisedLessons`) sert maintenant partout.
 **Reviews** ne planifie que la Finance. La page dit maintenant où revoir Python et ATLAS, à ceux qui y ont déjà travaillé.
+
+## D-083 — Une mission a une fin
+
+**Constat (apprenant qui a tout terminé).** Une mission résolue restait « Started » pour toujours. Dans le parcours Harbor & Pine, « Next » restait donc bloqué dessus.
+**Décision.** Une mission est terminée quand ses étapes sont résolues, son texte écrit et, pour le trimestre, le bilan fait. Sinon la page dit ce qui manque : « 4/4 steps solved · recommendation to write ». Dans le cas « livraison », le calcul et l'avis restent deux étapes séparées.
+**Test modifié.** `test_atlas_delivery.py` attendait « started » après 4/4 ; il attend « passed ». Ce test n'était dans aucune version publiée.
+**« Business Finance » affiche toujours « Partly available ».** Ses deux leçons « prévues » (compte de résultat, bénéfice net) existent déjà au chapitre 5. Le chapitre y renvoie maintenant. Retirer la mention demande de changer un test publié : à décider lundi.
+**Suite de D-080.** Quand plus rien ne suit une réussite, Today propose d'écrire le texte de la mission résolue, sinon les révisions dues. Vérifié avec un apprenant qui a tout réussi : 63 exercices ATLAS joués un par un dans un seul navigateur, 74 leçons Finance, 103 exercices Python.
+
+## D-084 — Le texte suit la taille choisie dans le navigateur
+
+**Constat.** Toutes les tailles de texte étaient en pixels : le réglage « grande police » du navigateur, utilisé par des lecteurs malvoyants, n'avait aucun effet. Seul le zoom marchait.
+**Décision.** Les règles utilisent des tailles en `rem`. Avec le réglage normal, rien ne change. À 200 %, 21 pages ont été parcourues sur téléphone et ordinateur : rien ne dépasse.
+**Jetons du système de design.** Un test publié les exige mot pour mot, en pixels. Ils restent intacts, comme référence. Les tailles en `rem` (`--size-*`) sont à côté, et un nouveau test exige qu'elles soient égales aux jetons au réglage normal.
+**Limites voulues.** Les mots de la barre du bas et des onglets Task / Code / Console grandissent tant qu'ils tiennent sur une ligne. Le code garde son propre réglage (Settings → Code size).
+**Défaut trouvé en route.** Dans une fenêtre basse, même en taille normale, le pied du menu recouvrait les derniers liens. Le menu défile maintenant.

@@ -121,7 +121,7 @@ export function createLessonsUI(ctx) {
             .join("")}</div></div>`
         : "") +
       (c.planned.length
-        ? `<div class="section"><h2>Planned in this chapter</h2><ul class="muted">${c.planned.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`
+        ? `<div class="section"><h2>Planned in this chapter</h2><ul class="muted">${c.planned.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>${c.meanwhile ? `<p class="muted">Already explained in another chapter: <strong>${esc(lessonById[c.meanwhile].title)}</strong>.</p><div class="actions">${btn("Open that lesson", "l-lesson-" + c.meanwhile)}</div>` : ""}</div>`
         : "")
     );
   }
@@ -175,7 +175,8 @@ export function createLessonsUI(ctx) {
     const wrote = (recommendation(st(), noteKey(m)) ?? "").trim().length > 0;
     const g = m.game ? gamesOf(st(), m.game).at(-1) : null;
     const played = g ? ` · quarter: ${g.closedAt ? "debriefed" : g.months.length === Q.MONTHS ? "played, debrief to do" : `month ${g.months.length}/${Q.MONTHS}`}` : "";
-    return done || wrote || g ? `${done}/${m.exercises.length} steps solved${played}${wrote ? ` · ${m.game ? "review" : "recommendation"} written` : ""}` : "Not started";
+    const text = m.game ? "review" : "recommendation";
+    return done || wrote || g ? `${done}/${m.exercises.length} steps solved${played}${wrote ? ` · ${text} written` : done === m.exercises.length ? ` · ${text} to write` : ""}` : "Not started";
   }
   function mission(m) {
     const c = CHAPTERS.find((x) => x.id === m.chapter);
@@ -1321,7 +1322,10 @@ export function createLessonsUI(ctx) {
       .filter((id) => lessonById[id])
       .map((mid) => {
         const m = lessonById[mid];
-        return { id: mid, title: m.title, summary: m.summary, minutes: m.minutes, status: missionStatus(m), solved: m.exercises.every((x) => attemptsOf(mid).some((a) => a.itemId === x.id && isSolved(a))), written: (recommendation(st(), noteKey(m)) ?? "").trim().length > 0 };
+        const solved = m.exercises.every((x) => attemptsOf(mid).some((a) => a.itemId === x.id && isSolved(a)));
+        const written = (recommendation(st(), noteKey(m)) ?? "").trim().length > 0;
+        const played = !m.game || Boolean(gamesOf(st(), m.game).at(-1)?.closedAt);
+        return { id: mid, title: m.title, summary: m.summary, minutes: m.minutes, status: missionStatus(m), solved, written, finished: solved && written && played };
       });
   }
 
