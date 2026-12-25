@@ -724,3 +724,10 @@
 **Dates.** Le module sur les séries temporelles s'ouvrait sur trois formats de date, puis les semaines ISO et pandas. Huit activités le précèdent : jours entre deux dates, dates écrites jour d'abord, échéance hors week-end, lundi de la semaine, total par mois et année, jours manquants (à réparer), jour local d'un paiement en UTC, comparaison juste d'un mois inachevé (à réparer).
 **Limite.** Le fuseau est fixe, heure d'hiver de Paris. L'heure d'été vient dans le module suivant, avec de vrais fuseaux.
 **Page Python.** La liste compte maintenant 18 modules. Elle est rangée en quatre parties : écrire du Python, lire et montrer des données, chiffres et temps, bases, web et modèles. L'ordre et les liens ne changent pas ; un test vérifie que chaque module y est une fois.
+
+## D-106 — Conseils d'erreur sur les dates, le hasard, les motifs, les tests et NumPy
+
+**Méthode.** Celle de D-095 : 79 erreurs de débutant provoquées dans le vrai Python de l'atelier, puis lecture du conseil affiché.
+**Constat.** La plupart étaient vagues (« Print the values and their type() »). Trois étaient faux : un deux-points oublié après `except` parlait d'alignement, `values.round()` proposait `count`, une colonne absente d'un tableau parlait de liste vide.
+**Décision.** 42 règles ajoutées : chacune dit la cause et ce qu'il faut écrire. Ils sont lus avant la suggestion « Did you mean » de Python.
+**Vérifié.** 38 erreurs rejouées dans le vrai Python (`errors-steps.test.mjs`) et 12 messages de NumPy enregistrés, car NumPy n'est pas dans la CI générale. Les tests déjà en place passent sans changement.
