@@ -29,7 +29,7 @@ import {
   serializeAtlasBackup,
   utf8ByteLength,
 } from "./contract.mjs";
-import { openAtlasStore, createAtlasMemoryStore } from "./storage.mjs";
+import { openAtlasStore, createAtlasMemoryStore, latestWorkDate } from "./storage.mjs";
 import { isAtlasHosted, isAtlasJsWorkspaceRequested } from "./activation.mjs";
 import { createAtlasJsWorkspace } from "./js-workspace.mjs";
 import { createFormsWorkspace, isFormsPage } from "./forms-workspace.mjs";
@@ -147,6 +147,13 @@ export function createAtlasUI(ctx) {
   function validDraftEdit(edit) {
     return Boolean(edit && atlasWorkItem(edit.id) && typeof edit.html === "string" && typeof edit.css === "string");
   }
+  // The time to write on new work of an exercise: now, but never before what
+  // it already holds. A device clock that was ahead, then corrected, must not
+  // stop anyone from saving.
+  function timeFor(id, at = new Date().toISOString()) {
+    return latestWorkDate(store?.doc, id, at);
+  }
+
   function noteUnsaved(edit, at = new Date().toISOString()) {
     if (!validDraftEdit(edit)) return 0;
     const seq = Number.isInteger(edit.seq) && edit.seq > 0 ? edit.seq : ++editSeq;
@@ -313,7 +320,7 @@ export function createAtlasUI(ctx) {
     return list;
   }
   function confirmedJsAssistanceIds() {
-    const js = store?.confirmedSnapshot?.().javascript;
+    const js = store?.confirmedView?.().javascript;
     return new Set([...(js?.assistanceEvents ?? []), ...(js?.module3?.assistanceEvents ?? [])].map((event) => event.id));
   }
   function validJsDraftEdit(edit) {
@@ -438,7 +445,7 @@ export function createAtlasUI(ctx) {
         delete drafts[id];
         continue;
       }
-      const res = await store.saveDraft(id, d.html, d.css, "import");
+      const res = await store.saveDraft(id, d.html, d.css, "import", { at: timeFor(id) });
       if (res.ok) {
         delete drafts[id];
         savedAny = true;
@@ -474,7 +481,7 @@ export function createAtlasUI(ctx) {
         if (current && (current.seq ?? 0) <= (Number(d.seq) || 0)) unsavedJsDrafts.delete(id);
         continue;
       }
-      const res = await store.saveJsDraft(id, d.code, "import");
+      const res = await store.saveJsDraft(id, d.code, "import", { at: timeFor(id) });
       if (res.ok) {
         delete jsDrafts[id];
         jsSavedAny = true;
@@ -649,14 +656,14 @@ export function createAtlasUI(ctx) {
     const seq = ++editSeq;
     if (now.html === next.html && now.css === next.css) return say("This code is already on screen.");
     if (!saved || saved.html !== now.html || saved.css !== now.css) {
-      const at = new Date().toISOString();
+      const at = timeFor(id);
       const edit = { id, ...now, seq, at };
       noteUnsaved(edit, at);
       const kept = await trackStoreWrite(store.saveDraft(id, now.html, now.css, "manual", { at }), edit);
       if (!kept?.ok) return say("Your code could not be saved, so nothing was replaced.");
       if (editSeq !== seq) return say("You typed something new, so nothing was replaced.");
     }
-    const at = new Date().toISOString();
+    const at = timeFor(id);
     const edit = { id, ...next, seq: ++editSeq, at };
     noteUnsaved(edit, at);
     ui.stale[id] = Boolean(latestAttempt(id));
@@ -677,7 +684,7 @@ export function createAtlasUI(ctx) {
     if (!pendingEdit || !store) return null;
     const edit = pendingEdit;
     pendingEdit = null;
-    const promise = store.saveDraft(edit.id, edit.html, edit.css, kind);
+    const promise = store.saveDraft(edit.id, edit.html, edit.css, kind, { at: timeFor(edit.id) });
     const tracked = trackStoreWrite(promise, edit);
     return tracked;
   }
@@ -739,11 +746,11 @@ export function createAtlasUI(ctx) {
     if (!pendingJsEdit || !store) return Promise.resolve(null);
     const edit = pendingJsEdit;
     pendingJsEdit = null;
-    const at = edit.at ?? new Date().toISOString();
+    const at = timeFor(edit.id, edit.at);
     return trackJsWrite(store.saveJsDraft(edit.id, edit.code, kind, { at }), edit, { kind });
   }
 
-  function saveJsDraftNow(activityId, code, kind = "manual", { at = new Date().toISOString() } = {}) {
+  function saveJsDraftNow(activityId, code, kind = "manual", { at = timeFor(activityId) } = {}) {
     if (!store) return Promise.resolve({ ok: false, error: Object.assign(Error("ATLAS storage is not ready."), { name: "AtlasStorageUnavailableError" }) });
     if (jsTimer) {
       clearTimeout(jsTimer);
@@ -759,7 +766,7 @@ export function createAtlasUI(ctx) {
 
   function scheduleJsDraft(activityId, code) {
     if (!store) return;
-    const at = new Date().toISOString();
+    const at = timeFor(activityId);
     const edit = { id: activityId, code, seq: ++jsEditSeq, at };
     pendingJsEdit = edit;
     noteUnsavedJs(edit, at);
@@ -780,7 +787,7 @@ export function createAtlasUI(ctx) {
       if (!pendingJsEdit) return;
       const pending = pendingJsEdit;
       pendingJsEdit = null;
-      trackJsWrite(store.saveJsDraft(pending.id, pending.code, "autosave", { at: pending.at }), pending, { kind: "autosave" });
+      trackJsWrite(store.saveJsDraft(pending.id, pending.code, "autosave", { at: timeFor(pending.id, pending.at) }), pending, { kind: "autosave" });
     }, 350);
   }
 
@@ -798,7 +805,7 @@ export function createAtlasUI(ctx) {
     // that arrives while an earlier preservation write is still in flight.
     let ownSeq = jsEditSeq;
     const writeInternal = (code, kind) => {
-      const at = new Date().toISOString();
+      const at = timeFor(activityId);
       const seq = ++jsEditSeq;
       ownSeq = seq;
       const edit = { id: activityId, code, seq, at };
@@ -864,7 +871,7 @@ export function createAtlasUI(ctx) {
       updateJsPersistenceViews();
       return { ok: false, error };
     }
-    const at = new Date().toISOString();
+    const at = timeFor(item.id);
     const codeRevisionId = newAtlasJsId("atlas-js-revision");
     const attemptId = newId("atlas-js-attempt");
     let attempt;
@@ -919,7 +926,7 @@ export function createAtlasUI(ctx) {
       return saved ? { code: saved.code, updatedAt: saved.updatedAt } : null;
     },
     getConfirmedJs() {
-      const snapshot = store?.confirmedSnapshot?.() ?? (store?.doc ? structuredClone(store.doc) : null);
+      const snapshot = store?.confirmedView?.() ?? (store?.doc ? structuredClone(store.doc) : null);
       return snapshot?.javascript ?? null;
     },
     getAssistanceEvents(moduleId = "all") {
@@ -1706,7 +1713,7 @@ export function createAtlasUI(ctx) {
       pendingEdit = null;
       const draft = currentEditorDraft(id);
       const result = evaluateAtlasWork(item, { html: draft.html, css: draft.css });
-      const at = new Date().toISOString();
+      const at = timeFor(id);
       const helpEventIds = helpEventsFor(id, item.version).map((e) => e.id);
       const attempt = createAtlasAttempt({
         id: newId("atlas-attempt"),
@@ -1771,7 +1778,7 @@ export function createAtlasUI(ctx) {
       if (!pendingEdit) return;
       const edit = pendingEdit;
       pendingEdit = null;
-      trackStoreWrite(store.saveDraft(edit.id, edit.html, edit.css, "autosave"), edit);
+      trackStoreWrite(store.saveDraft(edit.id, edit.html, edit.css, "autosave", { at: timeFor(edit.id) }), edit);
     }, 350);
   }
 
@@ -1857,7 +1864,7 @@ export function createAtlasUI(ctx) {
     // in-flight or failed write are never credited here. If a write fails, the
     // passport says so explicitly; if one is still saving, it refreshes when
     // the transaction settles.
-    const data = store.confirmedSnapshot();
+    const data = store.confirmedView();
     const evidence = atlasEvidence(data);
     const storageError = store.error();
     const validationError = !storageError && lastWriteError ? lastWriteError : null;
@@ -1962,7 +1969,7 @@ export function createAtlasUI(ctx) {
     ]);
     const jsAvail = jsWorkspace?.availability?.() ?? { requested: false, ready: false, status: "disabled", reason: "" };
     const info = statusInfo();
-    const doc = store?.confirmedSnapshot?.() ?? null;
+    const doc = store?.confirmedView?.() ?? null;
     const drafts = doc?.drafts && typeof doc.drafts === "object" ? doc.drafts : {};
     const attempts = Array.isArray(doc?.attempts) ? doc.attempts : [];
     const helpEvents = Array.isArray(doc?.helpEvents) ? doc.helpEvents : [];

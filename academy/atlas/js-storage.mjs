@@ -511,6 +511,21 @@ function validateDomAttemptResultsAgainstPlan(attempt, plan) {
   }
 }
 
+// A plan depends only on the exercise, its edition and the seed. Every saved
+// check is compared with its plan at each save, so plans already built are kept:
+// building them again made typing slow with a long history.
+const plans = new Map();
+function frozenPlan(build, itemId, seed, version) {
+  const key = `${itemId}@${version}#${seed}`;
+  let plan = plans.get(key);
+  if (!plan) {
+    plan = build(itemId, { seed, version });
+    if (plans.size >= 600) plans.clear();
+    plans.set(key, plan);
+  }
+  return plan;
+}
+
 function validateAttemptRecord(attempt, { revisionsById, assistanceById, seenIds }) {
   if (!isRecord(attempt)) throw Error("ATLAS JavaScript attempt must be an object.");
   const allowed = [
@@ -634,12 +649,12 @@ function validateAttemptRecord(attempt, { revisionsById, assistanceById, seenIds
   let domPlan = null;
   if (referential && module2Item) {
     if (attempt.version === 2) {
-      plan = getAtlasJsCurriculumV2Plan(module2Item.id, { seed: attempt.seed });
+      plan = frozenPlan(getAtlasJsCurriculumV2Plan, module2Item.id, attempt.seed, 2);
     } else if (attempt.version === module2Item.version) {
-      plan = getAtlasJsCurriculumPlan(module2Item.id, { seed: attempt.seed });
+      plan = frozenPlan(getAtlasJsCurriculumPlan, module2Item.id, attempt.seed, attempt.version);
     }
   } else if (referential && module3Item && attempt.version >= 2) {
-    domPlan = getAtlasJsDomPlan(module3Item.id, { seed: attempt.seed, version: attempt.version });
+    domPlan = frozenPlan(getAtlasJsDomPlan, module3Item.id, attempt.seed, attempt.version);
   }
   if (plan) {
     validateAttemptResultsAgainstPlan(attempt, plan);

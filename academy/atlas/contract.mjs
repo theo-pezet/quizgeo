@@ -902,6 +902,31 @@ function jsAttemptSkillCredits(attempt, ref) {
   return jsAttemptSkillCreditAudit(attempt, ref).credits;
 }
 
+// Which checks of a JavaScript section (Module 2 or 3) a shorter history may
+// lose: older than the `keep` latest of their exercise, and neither the first
+// nor the last evidence of a skill or a pass. Checks of an older edition are
+// always kept: they can no longer be made again.
+export function supersededJsAttempts(container, keep) {
+  const byWork = new Map();
+  for (const attempt of container?.attempts ?? []) byWork.set(attempt.activityId, [...(byWork.get(attempt.activityId) ?? []), attempt]);
+  const drop = new Set();
+  for (const list of byWork.values()) {
+    const sorted = [...list].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    const stay = new Set(sorted.slice(-keep));
+    const facts = new Map();
+    for (const attempt of sorted) {
+      const ref = jsAttemptReference(attempt) ?? domAttemptReference(attempt);
+      if (ref?.durableCredit !== true) stay.add(attempt);
+      const proves = Object.entries(jsAttemptSkillCredits(attempt, ref)).map((e) => e.join(":"));
+      if (attempt.status === "passed") proves.push(`passed:${attempt.outcome}`);
+      for (const fact of proves) facts.set(fact, [facts.get(fact)?.[0] ?? attempt, attempt]);
+    }
+    for (const [first, last] of facts.values()) stay.add(first).add(last);
+    for (const attempt of sorted) if (!stay.has(attempt)) drop.add(attempt);
+  }
+  return drop;
+}
+
 function jsOutcomeLabel(attempt, ref) {
   if (!ref) return "Historical reference not recognised — not credited";
   if (ref.durableCredit !== true) return "Experimental history — not credited";

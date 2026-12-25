@@ -129,3 +129,9 @@
 - ATLAS Module 10 (accessibilité) : sept exercices et contrat `atlas-js-forms-access@1` (D-067).
 - PR 106 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `8e36b3e`.
 - Academy au clavier : focus gardé dans les ateliers ATLAS et entre les pages (D-068).
+- PR 107 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `c73e3cc`.
+- Vitesse mesurée : 2,7 s sur 4G normale, 7,9 s sur 4G lente ; pas de découpage avant publication (D-069).
+- ATLAS : défaut sérieux trouvé et corrigé, l'enregistrement se bloquait vers 25 à 30 essais par exercice des Modules 2 et 3 (D-070).
+- ATLAS : une horloge corrigée ne bloque plus l'enregistrement des Modules 2 et 3 (D-071).
+- PR 108 : un échec WebKit non reproduit ; diagnostic ajouté aux rapports, correction de date jointe à la même PR (D-072). Réseau coupé et session expirée : comportement vérifié.
+- ATLAS avec un long historique : pages et frappe nettement plus rapides sur appareil lent (D-073). PR 108, deuxième CI : deux échecs venant de mes tests, corrigés.

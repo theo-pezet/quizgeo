@@ -435,3 +435,49 @@
 **Vérification.** `test_atlas_focus.py`, cinq tests, sur trois moteurs en CI.
 **Restent.** Le nom vocal des boutons du menu sépare les mots par un tiret absent à l'écran ; quelques titres de panneau sautent un niveau. Sans effet sur l'usage au clavier.
 **Limite.** axe-core n'a pas été ajouté au dépôt. Aucun lecteur d'écran réel n'a été essayé.
+
+## D-069 — Vitesse de chargement : mesurée, laissée en l'état
+
+**Mesure.** Chromium en taille de téléphone, réseau et processeur ralentis, fichiers compressés. 145 modules, 3,8 Mo, environ 1 Mo sur le réseau.
+
+| Profil | Première visite | Deuxième visite | Premier affichage |
+|---|---|---|---|
+| 4G normale (9 Mbit/s) | 2,7 s | 2,0 s | 0,3 s |
+| 4G lente (1,6 Mbit/s) | 7,9 s | 4,8 s | 0,7 s |
+
+**Limite.** Serveur local en HTTP/1.1, donc plutôt pessimiste : 145 petites demandes passent mieux en HTTP/2. Non mesuré sur Cloudflare ni sur un vrai téléphone.
+**Décision.** Ne pas découper le chargement maintenant. Il faudrait rendre asynchrones des pages qui ne le sont pas, juste avant une publication. L'écran d'attente s'affiche en moins d'une seconde.
+**À revoir** si un essai réel dépasse cinq secondes : charger ATLAS (340 Ko) et les textes Python (237 Ko) à l'ouverture de leur laboratoire.
+
+## D-070 — ATLAS : les vérifications des Modules 2 et 3 sont allégées aussi
+
+**Constat.** D-052 disait que la limite restante était « bien plus loin ». C'était faux, et je ne l'avais pas mesuré. Une vérification de ces modules pèse 8,5 Ko en moyenne (jusqu'à 18). Vers 25 à 30 essais par exercice, le document atteint 4 Mo : ATLAS n'enregistre alors plus rien, dans aucun module. Un débutant persévérant peut y arriver. QA9 a ce défaut.
+**Décision.** Au-delà de 2,5 Mo, on garde par exercice les 10 dernières vérifications, plus la première et la dernière preuve de chaque compétence et de chaque réussite. Les vérifications d'une ancienne édition restent toutes : elles ne peuvent plus être refaites. Si le document dépasse encore 3,2 Mo, l'historique descend à 5, puis 3.
+**Vérification.** 60 essais sur chacun des 14 exercices : sans allègement, enregistrement refusé ; avec, tout passe et le passeport garde les mêmes statuts et les mêmes dates. 40 essais sur tous les exercices des Modules 2 à 10 : l'export reste possible.
+**Ce qui change à l'écran.** Le nombre d'anciennes vérifications affiché peut baisser. Aucune donnée n'est retirée tant que le document est petit.
+**Compatibilité.** Même format : QA9 lit un document allégé. Publier QA12 débloque quelqu'un qui aurait atteint la limite.
+
+**Les autres laboratoires, mesurés aussi.** Un résultat HTML/CSS pèse 0,6 Ko : la limite est à environ 5 000 essais. En Python, les plus anciens résultats laissent leur place après 5 000 essais, sans bloquer.
+
+## D-071 — Une horloge corrigée ne bloque plus les Modules 2 et 3
+
+**Constat.** Un appareil en avance de trois jours, puis remis à l'heure : toute vérification des Modules 2 et 3 était refusée (« check date must not precede existing revisions »), jusqu'à ce que la date rattrape son retard. Reproduit dans le navigateur, avant et après rechargement. Les Modules 4 et suivants traitaient déjà ce cas. QA9 a ce défaut.
+**Décision.** Un nouvel enregistrement des Modules 0 à 3 n'est jamais daté avant ce que l'exercice contient déjà, aides comprises. Les règles de stockage ne changent pas : c'est l'écran qui donne une date acceptable.
+**Limite connue.** Finance et Python enregistrent toujours. Mais une aide ouverte juste avant la correction de l'horloge y porte une date future : une réussite faite ensuite peut être comptée sans aide.
+
+## D-072 — Réseau coupé, session expirée, échec WebKit non expliqué
+
+**Réseau ou session.** Onglet ouvert, puis tout le réseau coupé, ou toute réponse remplacée par une page de connexion : les sept pages d'Academy marchent, le code reste enregistré, l'attente est limitée à une vingtaine de secondes et un nouvel essai suffit au retour du réseau. Le message d'ATLAS ajoute maintenant de recharger la page si la connexion marche : la session peut avoir expiré.
+**Échec de CI non expliqué.** PR 108, WebKit, un test publié sur 92 (`test_curriculum_module2_stale_results_and_no_durable_credit`) : l'état « saved » n'est pas venu en 10 secondes. Non reproduit en 14 passages sous Chromium. Cause possible, non prouvée : le défaut de date de D-071. Aucun test n'est modifié ni ignoré.
+**Pour la prochaine fois.** Quand un test navigateur échoue, le rapport affiche aussi l'état d'enregistrement que montrait la page.
+
+## D-073 — Un long historique ne ralentit plus ATLAS
+
+**Constat.** Historique plein (2,1 Mo), processeur ralenti quatre fois pour imiter un téléphone : chaque pause de frappe figeait l'écran 0,4 à 0,6 s, chaque page 0,4 à 0,9 s.
+**Causes.** À chaque enregistrement, le plan de tests de tous les anciens résultats était reconstruit et la taille mesurée trois fois. À chaque page, le document entier était copié jusqu'à neuf fois et tous les résultats des Modules 4 à 10 recorrigés.
+**Décision.** Garder en mémoire ce qui ne peut pas changer : le plan (exercice, édition, graine), la correction (avec les faits enregistrés dans la clé) et une copie du dernier document confirmé. Aucun contrôle n'est retiré : un test altère des résultats déjà vus et vérifie qu'ils sont toujours refusés.
+**Résultat, mêmes conditions.** Frappe : 0,24 à 0,29 s. Pages Learn et Today : moins de 0,1 s. Passeport : 0,39 s. Correction des Modules 4 à 10 : de 137 à 4 ms, sans ralentissement.
+**Sécurité.** La copie partagée ne doit jamais être modifiée par un écran. Vérifié en la gelant le temps des suites ATLAS (135 tests navigateur) : aucun écran n'y écrit.
+
+**Deux tests corrigés, pas l'application.** `test_atlas_clock.py` utilisait une attente interdite par la sécurité de la page. `test_tabs.py` (ajouté aujourd'hui, jamais publié) supposait lequel de deux onglets en attente obtiendrait la place, alors que les deux sont possibles.
+**Suite de D-072.** Après la correction de date, le lot ATLAS sous WebKit est vert. Cela ne prouve pas la cause du premier échec.

@@ -22,6 +22,7 @@ import {
   migrateAtlasStateDocument,
   isValidAtlasDate,
   utf8ByteLength,
+  supersededJsAttempts,
 } from "./contract.mjs";
 import {
   newAtlasJsId,
@@ -163,6 +164,15 @@ async function writeTransaction(db, text, expectedRev, metaPrev, now) {
   }
 }
 
+// The latest date among the records of one exercise of Modules 0 to 3 and `at`.
+export function latestWorkDate(doc, activityId, at) {
+  const records = [...(doc?.revisions?.[activityId] ?? []), ...[...(doc?.attempts ?? []), ...(doc?.helpEvents ?? [])].filter((r) => r.activityId === activityId)];
+  for (const js of [doc?.javascript, doc?.javascript?.module3]) {
+    records.push(...(js?.revisions?.[activityId] ?? []), ...(js?.attempts ?? []).filter((r) => r.activityId === activityId), ...(js?.assistanceEvents ?? []).filter((r) => r.itemId === activityId));
+  }
+  return records.reduce((last, r) => (Date.parse(r.at) > Date.parse(last) ? r.at : last), at);
+}
+
 export function applyAtlasDraft(doc, { activityId, html, css, kind = "autosave", at, id = newRevisionId() }) {
   if (typeof activityId !== "string" || !activityId || !atlasWorkItem(activityId)) throw Error("ATLAS draft: unknown work item.");
   if (typeof html !== "string" || typeof css !== "string") throw Error("ATLAS draft: HTML and CSS must be strings.");
@@ -195,15 +205,21 @@ export function applyAtlasDraft(doc, { activityId, html, css, kind = "autosave",
 }
 
 // Old versions and superseded results go before saving or exporting becomes
-// impossible. Drafts, help, every result that carries evidence and every
-// JavaScript check of Modules 2 and 3 stay.
+// impossible. Drafts, help and every result that carries evidence stay.
 export function makeRoom(state) {
-  if (utf8ByteLength(JSON.stringify(state)) <= ATLAS_LIMITS.largeStateBytes) return false;
-  const keep = ATLAS_LIMITS.historyWhenLarge;
-  for (const list of Object.values(state.revisions ?? {})) list.splice(0, Math.max(0, list.length - keep));
-  for (const container of [state.javascript, state.javascript?.module3])
-    for (const activityId of Object.keys(container?.revisions ?? {})) pruneAtlasJsHistory(container, activityId, keep);
-  if (state.forms) thinFormsHistory(state.forms, keep);
+  const size = () => utf8ByteLength(JSON.stringify(state));
+  if (size() <= ATLAS_LIMITS.largeStateBytes) return false;
+  for (const keep of [ATLAS_LIMITS.historyWhenLarge, ...ATLAS_LIMITS.historyWhenVeryLarge]) {
+    for (const list of Object.values(state.revisions ?? {})) list.splice(0, Math.max(0, list.length - keep));
+    for (const container of [state.javascript, state.javascript?.module3]) {
+      if (!container) continue;
+      const drop = supersededJsAttempts(container, keep);
+      if (drop.size) container.attempts = container.attempts.filter((a) => !drop.has(a));
+      for (const activityId of Object.keys(container.revisions ?? {})) pruneAtlasJsHistory(container, activityId, keep);
+    }
+    if (state.forms) thinFormsHistory(state.forms, keep);
+    if (size() <= ATLAS_LIMITS.veryLargeStateBytes) break;
+  }
   return true;
 }
 
@@ -284,6 +300,7 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
     onError: () => () => {},
     snapshot: () => cloneAtlasState(doc),
     confirmedSnapshot: () => cloneAtlasState(confirmedDoc),
+    confirmedView: () => cloneAtlasState(confirmedDoc),
     storageInfo: () => ({ engine: "memory", database: null, databaseVersion: null, store: null, stateVersion: ATLAS_STATE_VERSION, rev: 0, fresh: true, writable: false }),
     meta: () => null,
     close: () => {},
@@ -343,6 +360,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
   // in-memory writes are visible to the editor but never used as passport
   // evidence until they are actually committed (or on any storage failure).
   let confirmedDoc = cloneAtlasState(doc);
+  let view = { of: null, copy: null };
   let storedRev = stateRec?.rev ?? 0;
   let queuedRev = storedRev;
   let chain = Promise.resolve();
@@ -360,12 +378,9 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
     }
   }
 
+  // The size limit is part of the validation.
   function validateNext(next) {
     validateAtlasStateStructure(next);
-    const bytes = utf8ByteLength(JSON.stringify(next));
-    if (bytes > ATLAS_LIMITS.stateBytes) {
-      throw Error("ATLAS work is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes, above the " + ATLAS_LIMITS.stateBytes.toLocaleString("en-GB") + "-byte storage limit and was not saved. Export or trim older drafts/revisions.");
-    }
     return JSON.stringify(next);
   }
 
@@ -573,6 +588,12 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
     },
     snapshot: () => cloneAtlasState(currentDoc),
     confirmedSnapshot: () => cloneAtlasState(confirmedDoc),
+    // The same facts, copied once per confirmed save and shared by every reader:
+    // for display only, never to be changed.
+    confirmedView() {
+      if (view.of !== confirmedDoc) view = { of: confirmedDoc, copy: cloneAtlasState(confirmedDoc) };
+      return view.copy;
+    },
     storageInfo: () => ({
       engine: "IndexedDB",
       database: ATLAS_DB_NAME,

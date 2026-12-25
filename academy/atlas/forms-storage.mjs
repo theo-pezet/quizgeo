@@ -91,13 +91,27 @@ export const formsRecordIds = (data) => (data ? [...Object.values(data.revisions
 
 const assistanceBefore = (data, attempt) => data.assistanceEvents.filter((e) => e.activityId === attempt.activityId && e.version === attempt.version && e.at <= attempt.at);
 
+// The grade of saved facts never changes, and every page asks for all of them.
+// The key holds the facts themselves, so other facts are always graded again.
+const grades = new Map();
+function savedGrade(item, attempt) {
+  const key = `${item.id}@${item.version}#${attempt.seed}:${JSON.stringify(attempt.observations)}`;
+  let grade = grades.get(key);
+  if (!grade) {
+    grade = gradeForms(item, attempt.seed, attempt.observations);
+    if (grades.size >= 1000) grades.clear();
+    grades.set(key, grade);
+  }
+  return grade;
+}
+
 export function formsVerdict(data, attempt) {
   const base = { id: attempt.id, activityId: attempt.activityId, version: attempt.version, at: attempt.at, known: false, passed: false, passedChecks: 0, totalChecks: 0, credits: {}, grade: null };
   const item = getFormsItem(attempt.activityId, attempt.version);
   if (!item) return base;
   let grade;
   try {
-    grade = gradeForms(item, attempt.seed, attempt.observations);
+    grade = savedGrade(item, attempt);
   } catch {
     return base; // facts that do not fit the frozen exercise prove nothing
   }

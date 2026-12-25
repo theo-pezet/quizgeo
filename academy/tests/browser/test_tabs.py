@@ -63,10 +63,19 @@ def test_the_tab_that_asks_goes_before_one_that_only_waits(page, context, base_u
     writable(asking)
     assert "Another tab is active" in waiting.inner_text("#warning")
     asking.close()
-    waiting.locator('[data-action="resume-writing"]').wait_for()
+    # Either of the two waiting tabs may get the lock.
+    resume = '[data-action="resume-writing"]'
+    for _ in range(80):
+        holder = next((tab for tab in (waiting, page) if tab.locator(resume).is_visible()), None)
+        if holder:
+            break
+        page.wait_for_timeout(100)
+    assert holder, "one of the waiting tabs is offered to save"
+    other = page if holder is waiting else waiting
+    assert not other.locator(resume).is_visible()
     # Holding the lock without writing: it still lets the tab that asks pass.
-    page.get_by_role("button", name="Use this tab").click()
-    writable(page)
+    other.get_by_role("button", name="Use this tab").click()
+    writable(other)
 
 
 def test_a_tab_that_does_not_answer_is_said_so(page, context, base_url):
