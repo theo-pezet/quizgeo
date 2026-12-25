@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`95301ef`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`8bc707b`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -70,6 +70,7 @@
 | 125 | `93df61a` | Python : premières statistiques |
 | 126 | `aa2b0f2` | Python : erreurs et tests, NumPy |
 | 127 | `95301ef` | Python : dates, conseils d’erreur |
+| 128 | `8bc707b` | Python : plans, historique du code ; Bibliothèque « Python » ; code non enregistré jamais remplacé |
 
 ## C. Développements
 
