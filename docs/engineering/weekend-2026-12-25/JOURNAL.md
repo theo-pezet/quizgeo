@@ -191,3 +191,5 @@
 - PR 127 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `95301ef`.
 - JavaScript : conseils propres au serveur, à la mémoire et aux listes (D-107).
 - Python : plans de construction pour les longs exercices (D-108) ; énoncé coupé par un bloc de code ouvert, corrigé (D-109).
+- Bibliothèque : onglet « Python », 439 explications avec recherche (D-110).
+- PR 128, première CI : 12 sur 14. L'échec WebKit montrait une vraie perte de code quand le stockage est plein ; corrigée dans cinq ateliers (D-111).

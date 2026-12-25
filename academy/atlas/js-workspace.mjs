@@ -1983,8 +1983,22 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.error = "";
     state.staleCleared = false;
     state.notice = `Starter code for ${item.title} loaded in the editor. Your previous code was kept as a saved revision before the starter was saved as a new revision; hints and reference-solution consultations already received remain counted; no code was executed. Click Run for free execution or Run tests for Module 2 evaluation.`;
-    if (persistence) void persistence.replaceDraft(item.id, previousCode, item.starterCode, "start");
+    if (persistence) keepUnlessSaved(item.id, previousCode, item.starterCode, "start");
     rerender();
+  }
+
+  // The editor already shows the other version: if the learner's own code could
+  // not be saved, it comes back and the notice says so.
+  function keepUnlessSaved(id, previousCode, code, kind) {
+    const { editorScope } = state;
+    void persistence.replaceDraft(id, previousCode, code, kind).then((result) => {
+      if (result?.ok || state.code !== code || state.editorScope !== editorScope) return;
+      if (id !== (editorScope === "module3" ? state.domActivityId : state.activityId)) return;
+      state.code = previousCode;
+      state.inputRevision += 1;
+      state.notice = "Your code could not be saved, so nothing was replaced.";
+      rerender();
+    });
   }
 
   function loadDomStarter() {
@@ -2013,7 +2027,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.error = "";
     state.staleCleared = false;
     state.notice = `Starter code for ${item.title} loaded in the editor (Module 3 @5 local durable edition, saved locally on this device). Your previous code was kept as a saved revision before the starter was saved as a new revision; hints and solution consultations already received remain counted as assistance for later attempts and never rewrite earlier proofs. No code was executed. Click Run for free execution or Run tests for host-controlled click scenarios.`;
-    if (persistence) void persistence.replaceDraft(item.id, previousCode, item.starterCode, "start");
+    if (persistence) keepUnlessSaved(item.id, previousCode, item.starterCode, "start");
     rerender();
   }
 
@@ -2153,7 +2167,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.error = "";
     state.staleCleared = false;
     state.notice = `Saved revision ${revision.kind} from ${String(revision.at).slice(0, 19).replace("T", " ")} restored in the editor. Your previous code is preserved as a saved revision before this restored code is saved as a new restore revision.`;
-    if (persistence && typeof revision.code === "string") void persistence.replaceDraft(item.id, previousCode, revision.code, "restore");
+    if (persistence && typeof revision.code === "string") keepUnlessSaved(item.id, previousCode, revision.code, "restore");
     rerender();
   }
 
@@ -2185,7 +2199,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.error = "";
     state.staleCleared = false;
     state.notice = `Saved Module 3 revision ${revision.kind} from ${String(revision.at).slice(0, 19).replace("T", " ")} restored in the editor. Your previous code is preserved as a saved revision before this restored code is saved as a new restore revision. Saved locally in the Module 3 @5 durable local edition; confirmed saved attempts can credit in the local Skill passport; historical @4 evidence remains readable under JSDOM-PASS-001 eligibility; @1/@2/@3 never credit.`;
-    if (persistence && typeof revision.code === "string") void persistence.replaceDraft(item.id, previousCode, revision.code, "restore");
+    if (persistence && typeof revision.code === "string") keepUnlessSaved(item.id, previousCode, revision.code, "restore");
     rerender();
   }
 

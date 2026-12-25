@@ -753,3 +753,16 @@
 **Constat.** Défaut présent dans QA9 : dans l'atelier Python, ouvrir « See the tests », un fichier ou la solution élargissait tout l'énoncé à 1 128 px. Le texte était coupé à droite, sur téléphone comme sur ordinateur.
 **Décision.** La colonne de l'énoncé garde sa largeur ; une longue ligne de code défile dans son bloc. Une règle de CSS.
 **Vérifié.** Tous les blocs ouverts, à 390 et à 1 280 px, dans un test.
+
+## D-110 — Bibliothèque : un onglet « Python »
+
+**Constat.** 467 courtes explications (`sorted`, `groupby`, `LEFT JOIN`…) n'existaient qu'à l'intérieur des activités : impossible de les retrouver sans se souvenir de laquelle.
+**Décision.** Troisième onglet, « Python » : 439 explications rangées par module, un champ de recherche qui accepte aussi les signes (`//`, `%`), et un lien vers l'activité. Les textes répétés dans trois activités ou plus décrivent leurs données : ils sont laissés de côté. La recherche générale les trouve par leur nom.
+**Passeport.** Rien n'est enregistré. C'est déjà la règle dans l'activité, où cette documentation est « free to use ».
+
+## D-111 — Un code qui n'a pas pu être enregistré n'est plus jamais remplacé
+
+**Constat.** La CI de la PR 128 a échoué une fois, sous WebKit. Ce n'était pas du hasard : sur une machine lente, l'enregistrement automatique avait le temps d'échouer avant le clic sur « Start again ». L'atelier HTML croyait alors le code enregistré et l'effaçait de l'écran. La même perte, stockage plein, a été reproduite dans les formulaires, les leçons JavaScript et l'atelier Python.
+**Décision.** Une règle pour tous : si le code à l'écran n'est pas réellement enregistré, il reste (ou revient aussitôt) et la page dit « nothing was replaced ». L'ancien atelier JavaScript suit la même règle.
+**Aussi corrigé.** L'atelier Python affichait « Saved on this device » à côté d'un code que le navigateur avait refusé.
+**Vérifié.** Dix cas (cinq ateliers), avant et après l'échec de l'enregistrement automatique (`test_atlas_replace.py`), exécutés aussi sous Firefox et WebKit en CI. Aucun test publié n'a changé ; un test écrit ce week-end (`test_atlas_lessons.py`) attend maintenant la confirmation avant de lire l'éditeur.

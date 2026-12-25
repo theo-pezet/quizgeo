@@ -663,8 +663,12 @@ export function createAtlasUI(ctx) {
       noteUnsaved(edit, at);
       const kept = await trackStoreWrite(store.saveDraft(id, now.html, now.css, "manual", { at }), edit);
       if (!kept?.ok) return say("Your code could not be saved, so nothing was replaced.");
-      if (editSeq !== seq) return say("You typed something new, so nothing was replaced.");
+    } else {
+      // The automatic save may still be on its way, or have failed.
+      await store.flush();
+      if (!store.canWrite()) return say("Your code could not be saved, so nothing was replaced.");
     }
+    if (editSeq !== seq) return say("You typed something new, so nothing was replaced.");
     const at = timeFor(id);
     const edit = { id, ...next, seq: ++editSeq, at };
     noteUnsaved(edit, at);
@@ -820,10 +824,15 @@ export function createAtlasUI(ctx) {
     if (previousCode !== nextCode && (!saved || saved.code !== previousCode)) {
       const preserved = await writeInternal(previousCode, "manual");
       if (!preserved?.ok) return preserved;
-      if (superseded()) return { ok: true, superseded: true };
+    } else {
+      // The automatic save may still be on its way, or have failed.
+      await store.flush();
     }
     if (superseded()) return { ok: true, superseded: true };
-    return writeInternal(nextCode, nextKind);
+    const replaced = store.canWrite() ? await writeInternal(nextCode, nextKind) : { ok: false, error: store.error() };
+    // Not saved: the learner's own code stays the one in hand.
+    if (!replaced?.ok && !superseded()) jsPersistence.rememberCurrentDraft(activityId, previousCode);
+    return replaced;
   }
 
   async function flushPendingJsAssistance() {

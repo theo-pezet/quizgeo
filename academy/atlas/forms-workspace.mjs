@@ -112,6 +112,12 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   async function replaceCode(code, kind) {
     const { id } = view;
     await save(id);
+    if (view.id !== id) return;
+    // Still waiting: it could not be saved, or something new was typed.
+    if (drafts.has(id)) {
+      view.message = "Your code could not be saved, so nothing was replaced.";
+      return paint();
+    }
     drafts.set(id, code);
     const editor = $("formsCode");
     if (editor) editor.value = code;

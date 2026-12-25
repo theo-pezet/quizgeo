@@ -380,9 +380,14 @@ ${usesPage() ? `<details><summary>HTML of the page</summary>${snippet(body)}</de
       return paint();
     }
     touched = true;
-    const written = persistence.replaceDraft(view.id, before, code, kind);
-    $("atlasJsCode").value = code;
-    return written.then(paint);
+    const { id } = view;
+    return persistence.replaceDraft(id, before, code, kind).then((result) => {
+      const editor = $("atlasJsCode");
+      if (view.id !== id || !editor) return;
+      if (!result?.ok) view.message = "Your code could not be saved, so nothing was replaced.";
+      else if (!result.superseded && editor.value === before) editor.value = code;
+      paint();
+    });
   }
   function click(action) {
     const name = action.slice("atlas-lesson-".length);

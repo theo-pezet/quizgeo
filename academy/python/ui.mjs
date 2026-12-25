@@ -372,8 +372,9 @@ export function createPythonUI(ctx) {
     const i = list.findIndex((e) => e.id === ex.id);
     const code = s.code(ex.id) ?? ex.starter;
     const stt = status(s, ex.id);
-    const saveText = s.readOnly() ? "Not saved in this tab" : s.code(ex.id) !== undefined ? "Saved on this device" : "";
-    const saveState = s.readOnly() ? "readonly" : s.code(ex.id) !== undefined ? "saved" : "";
+    const failed = s.readOnly() ? null : s.problem() ?? backing?.error?.()?.message;
+    const saveText = s.readOnly() ? "Not saved in this tab" : failed ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : s.code(ex.id) !== undefined ? "Saved on this device" : "";
+    const saveState = s.readOnly() ? "readonly" : failed ? "notsaved" : s.code(ex.id) !== undefined ? "saved" : "";
     const phase = currentRunPhase();
     const isQuestions = ex.kind === "questions";
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>
@@ -1673,6 +1674,31 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   }
 
   // ---------- Events from the shell ----------
+  // The starting code comes back at once. If the code it replaces could not be
+  // saved, that code returns to the screen: it exists nowhere else.
+  function replaceWithStarter(ex, current) {
+    const broken = () => st().readOnly() || st().problem() || backing?.error?.();
+    const show = (text, codeFromStore) => {
+      rerender(ex, "#pyCode", codeFromStore);
+      const tests = document.getElementById("pyTests");
+      if (tests) tests.innerHTML = `<li class="muted">${text}</li>`;
+    };
+    const refused = "Your code could not be saved, so nothing was replaced.";
+    if (broken()) return show(refused, false);
+    st().save(ex.id, ex.starter, "reset");
+    editRevision++;
+    if (!running && !operationPending) runPhase = "idle";
+    show("Starting code restored. Run the tests to check this version.", true);
+    void Promise.resolve(backing?.flush?.()).then(() => {
+      const editor = document.getElementById("pyCode");
+      if (!broken() || editor?.dataset.exercise !== ex.id || editor.value !== ex.starter) return;
+      st().save(ex.id, current, "autosave");
+      editRevision++;
+      editor.value = current;
+      show(refused, false);
+    });
+  }
+
   function click(action) {
     const [verb, ...rest] = action.slice(3).split("-");
     const arg = rest.join("-");
@@ -1759,13 +1785,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         pendingEdit = null;
         const current = document.getElementById("pyCode").value;
         saveNow(ex.id, current, "autosave");
-        st().save(ex.id, ex.starter, "reset");
-        editRevision++;
-        if (!running && !operationPending) runPhase = "idle";
-        rerender(ex, "#pyCode", true);
-        const testsEl = document.getElementById("pyTests");
-        if (testsEl) testsEl.innerHTML = '<li class="muted">Starting code restored. Run the tests to check this version.</li>';
-        return;
+        return replaceWithStarter(ex, current);
       }
       case "export":
         return ex && download("main.py", new Blob([document.getElementById("pyCode").value], { type: "text/x-python" }));
