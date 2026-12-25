@@ -230,3 +230,4 @@
 - Missions : « Figures of your steps » à côté du texte à écrire (D-133).
 - Révisions Finance : seulement dans les leçons déjà pratiquées (D-134).
 - Recherche sur téléphone : étiquette au-dessus du titre, lisible à 320 px et en texte 200 %.
+- Passeport vide : un premier exercice proposé (D-135).

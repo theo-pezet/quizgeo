@@ -916,3 +916,7 @@ La recommandation demande « les deux ou trois chiffres derrière chaque décisi
 ## D-134 — Réviser seulement ce qui a été appris
 
 Essai : quatre exercices réussis, retour quatre jours après. La révision de la marge brute venait de la leçon sur la contribution, jamais ouverte, avec une notion inconnue. Une révision vient maintenant d'une leçon déjà pratiquée ; les autres leçons s'ajoutent quand elles le sont. Contrôlé pour chaque exercice de chaque leçon. Les délais, les preuves et la règle « deux réussites espacées, sur deux cas » ne changent pas. Défaut présent en QA9.
+
+## D-135 — Un passeport vide mène à un premier exercice
+
+Le passeport d'un débutant disait trois fois « no skill practised yet », sans bouton. Tant qu'aucune compétence n'est pratiquée, il montre le même départ que « Today » et les autres sujets. Le bloc disparaît à la première compétence. Aucune règle de preuve ne change.
