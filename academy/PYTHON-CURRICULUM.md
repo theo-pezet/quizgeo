@@ -308,3 +308,11 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 - Python simple, sans bibliothèque. Les fonctions qui tirent au sort reçoivent un générateur `rng` : même graine, même résultat.
 - Les simulations sont comparées à la valeur exacte, avec une marge de plus de 4,5 erreurs types ; d'autres façons de tirer passent (`stat-steps.test.mjs`).
 - Aucune compétence nouvelle.
+
+## 17. Premiers pas avec les erreurs et les tests (25 décembre 2026)
+
+**`python/content/test-steps.mjs`**, module `tests-first-steps`, huit activités `py9.fix-*` juste avant Errors, debugging and tests : `read` (questions), `print`, `first-test`, `edge`, `odd-cases`, `empty-tests` (des tests d'IA qui ne vérifient rien), `bug-first`, `hidden-error`.
+
+- Les tests de l'apprenant sont joués sur la fonction juste puis sur des versions fausses, comme `py2.tests-cpa`.
+- Les erreurs montrées dans les questions sont comparées à celles que Python donne vraiment (`test-steps.test.mjs`).
+- Aucune compétence nouvelle.

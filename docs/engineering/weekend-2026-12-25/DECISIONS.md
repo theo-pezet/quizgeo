@@ -703,3 +703,11 @@
 **Correction des simulations.** Le test compare avec la valeur exacte, calculée à part, avec une marge de plus de 4,5 erreurs types. Les répétitions sont limitées (800) : la CI, plus lente, avait dépassé son temps au premier essai. Un bon programme n'est donc presque jamais refusé par malchance, même s'il tire autrement.
 **Affichage.** Le texte à lire avant les questions prend la hauteur de son contenu. Il gardait 280 px, dont une grande partie vide sur téléphone.
 **Limite.** La formule simple de l'intervalle est refusée sous 5 commandes ; le module suivant enseigne une meilleure méthode.
+
+## D-103 — Python : lire une erreur, écrire un test qui peut échouer
+
+**Constat.** Deux activités seulement demandaient d'écrire des tests, puis venait une évolution de 134 lignes. Or vérifier du code, le sien ou celui d'une IA, est l'usage le plus courant aujourd'hui.
+**Décision.** Huit activités avant « Errors, debugging and tests » : lire trois erreurs, trouver un total faux sans message, deux premiers tests, la limite exacte, les cas oubliés, trois tests d'IA qui ne vérifient rien, montrer un bug par un test avant de le réparer, une erreur cachée par `except … pass`.
+**Correction.** Les tests de l'apprenant sont joués sur la bonne fonction, puis sur des versions fausses. Le message dit quelle version est passée et quelle valeur essayer.
+**Crédit.** Le total faux crédite l'écriture de boucles, pas la lecture d'erreurs : il n'y a aucun message à lire. Aucune compétence nouvelle.
+**Limite.** Les versions fausses viennent de mon jugement ; un bon test inhabituel qui ne vise aucune d'elles n'est pas récompensé.

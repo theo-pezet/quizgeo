@@ -514,6 +514,112 @@
    ]
   },
   {
+   "id": "python:py9.fix-read",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-err-1"
+   ],
+   "skills": [
+    "python.reading-tracebacks.read"
+   ]
+  },
+  {
+   "id": "python:py9.fix-print",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.fix-first-test",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py9.fix-edge",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py9.fix-odd-cases",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py9.fix-empty-tests",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test",
+    "python.reviewing-generated-code.debug"
+   ]
+  },
+  {
+   "id": "python:py9.fix-bug-first",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "regression",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test",
+    "python.testing-with-pytest.debug"
+   ]
+  },
+  {
+   "id": "python:py9.fix-hidden-error",
+   "version": 1,
+   "module": "tests-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-test-1"
+   ],
+   "skills": [
+    "python.exception-handling.write"
+   ]
+  },
+  {
    "id": "python:py2.traceback",
    "version": 1,
    "module": "errors-debugging-tests",
@@ -2862,6 +2968,81 @@
    "from": "python:py1.utm-6",
    "type": "practises",
    "to": "concept:writing-code-from-scratch"
+  },
+  {
+   "from": "python:py9.fix-read",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py9.fix-print",
+   "type": "practises",
+   "to": "concept:debugging-and-logging"
+  },
+  {
+   "from": "python:py9.fix-print",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.fix-first-test",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-first-test",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.fix-edge",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-edge",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.fix-odd-cases",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-odd-cases",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.fix-empty-tests",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-empty-tests",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py9.fix-bug-first",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py9.fix-bug-first",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py9.fix-hidden-error",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py9.fix-hidden-error",
+   "type": "practises",
+   "to": "concept:data-validation"
   },
   {
    "from": "python:py2.traceback",
