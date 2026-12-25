@@ -34,6 +34,8 @@ const WHAT = {
   EOFError: "The program waited for text that never came.",
   StopIteration: "There was nothing left to read.",
   UnsupportedOperation: "The file is not open for this use.",
+  AxisError: "This direction does not exist in the array.",
+  _UFuncOutputCastingError: "The result does not fit in this array.",
 };
 const CONVERT = "Text and numbers were mixed in one operation. Convert the text with int() or float(), or the number with str() / an f-string, depending on what you want.";
 const TWO_TESTS = "This compares a whole column (or array), so there are many answers, not one. To combine two conditions, write & or |, each condition in its own brackets: (a > 1) & (b < 5). To test all of it, add .any() or .all().";
@@ -63,7 +65,7 @@ const RULES = [
   ["TypeError", /object of type '(?:int|float)' has no len\(\)/, "len() counts the items of a list or the characters of a text. A number has no length."],
   ["TypeError", /unhashable type: '(\w+)'/, (m) => `A dictionary key (or an item of a set) cannot be ${said(m[1])}. Use a text, a number or a tuple.`],
   ["TypeError", /can't multiply sequence by non-int of type 'str'/, "Both values are texts. Convert them with int() or float() before you multiply."],
-  ["TypeError", /can't multiply sequence by non-int of type 'float'/, "One value is a text or a list, not a number. Convert the text with float() before you multiply."],
+  ["TypeError", /can't multiply sequence by non-int of type 'float'/, "One value is a text or a list, not a number. Convert the text with float() before you multiply. For a list, make an array: np.array(values) * 1.2."],
   ["TypeError", /'str' object does not support item assignment/, "A text cannot be changed in place. Build a new one, for example with .replace()."],
   ["TypeError", /'tuple' object does not support item assignment/, "A tuple ( ) cannot be changed. Use a list [ ] if its items must change."],
   ["TypeError", /^'[<>]=?' not supported between instances of 'list' and '(?:int|float)'|^'[<>]=?' not supported between instances of '(?:int|float)' and 'list'/, "A list is compared with one number. Compare each item, in a for loop: [x >= 3 for x in values]."],
@@ -183,6 +185,58 @@ const RULES = [
   ["SyntaxError", /^invalid syntax$/, (m, code) => (/(?:[-+*/%=,]|\b(?:and|or|not|in))\s*$/.test(code) ? "The line stops too early: a value is missing at its end." : null)],
 ];
 
+// Met in the first steps with arrays, dates, chance, patterns and tests. They
+// are read before Python's “Did you mean”, which proposes count for round.
+const FIRST = [
+  // Arrays
+  ["AttributeError", /^'(?:list|tuple)' object has no attribute '(?:mean|std|sum|round|shape|reshape|max|min|astype|T)'/, (m) => (/'(?:sum|max|min|round)'$/.test(m[0]) ? "A list has no such method. Write sum(values), max(values) or min(values), or round each item in a loop. With NumPy, make an array first: np.array(values)." : "This is a list, and only a NumPy array can do this. Make one first: np.array(values).")],
+  ["AttributeError", /^'numpy\.ndarray' object has no attribute '(?:append|add|push)'/, "An array keeps its size. Add the item to a list first, then make the array: np.array(values)."],
+  ["TypeError", /^only integer scalar arrays can be converted to a scalar index/, "A list cannot be read with an array between [ ]. Make an array first: np.array(values)[mask]."],
+  ["TypeError", /^'numpy\.ndarray' object is not callable/, "The values of an array are read with [ ], not with ( )."],
+  ["AxisError", /^axis (-?\d+) is out of bounds for array of dimension (\d+)/, (m) => (m[2] === "2" ? `There is no axis ${m[1]}. A table has two: axis=0 goes down the rows, axis=1 goes across the columns.` : `There is no axis ${m[1]}: this array has ${m[2]} dimension${m[2] === "1" ? ", so only axis=0" : "s"}. Print its .shape.`)],
+  ["IndexError", /^index (-?\d+) is out of bounds for axis (\d+) with size (\d+)/, (m) => (m[3] === "0" ? "This array is empty: it has no value to read." : `Positions start at 0 and the last one is ${Number(m[3]) - 1}, or -1. There is no ${m[2] === "0" ? "row (or value)" : m[2] === "1" ? "column" : "position"} ${m[1]} here.`)],
+  ["IndexError", /^too many indices for array: array is (\d+)-dimensional/, (m) => (m[1] === "1" ? "This array is a simple line of values, without rows and columns. Read it with one position only: values[0]." : "There are more positions between [ ] than dimensions. Print the .shape.")],
+  ["IndexError", /^boolean index did not match/, "The mask and the array do not have the same length. Make the mask from the array you are reading: values[values > 10]."],
+  ["ValueError", /^cannot reshape array of size (\d+)/, (m) => `The new shape must hold exactly ${m[1]} values: rows × columns = ${m[1]}. Write -1 for one of the two, and NumPy computes it.`],
+  ["ValueError", /^setting an array element with a sequence/, "The rows do not all have the same length, so they do not make a table. Count the values of each row."],
+  ["_UFuncOutputCastingError", /./, "This array holds whole numbers, and the result has decimals. Make a new array: values = values * 1.2, not values *= 1.2."],
+  ["TypeError", /^The 'out' kwarg is necessary when using the string|^the resolved dtypes are not compatible|dtype\('<U\d+'\)/, "This array holds texts, not numbers. Convert it first: values.astype(float)."],
+  // Dates
+  ["ValueError", /^Invalid isoformat string/, "fromisoformat reads 2026-02-28: year, month, day, with 2 digits each and -. For another order, use datetime.strptime(text, \"%d/%m/%Y\")."],
+  ["TypeError", /^unsupported operand type\(s\) for [-+]=?: 'datetime\.(?:date|datetime)' and '(?:int|float)'/, "Python does not know 30 of what. Write the unit: day + timedelta(days=30)."],
+  ["TypeError", /'(?:datetime\.)?timedelta' and '(?:int|float)'|'(?:int|float)' and '(?:datetime\.)?timedelta'/, "One value is a duration, the other one a number. Take the number of days of the duration: (b - a).days."],
+  ["TypeError", /^unsupported operand type\(s\) for -: 'str' and 'str'/, (m, code) => (/\d{4}-\d\d|date|day|deliver|order/i.test(code) ? "Both values are texts. For dates, convert them with date.fromisoformat() first. For numbers, use int() or float()." : null)],
+  ["TypeError", /offset-naive and offset-aware/, "One moment has a time zone and the other has none. Give both a zone, for example datetime(2026, 1, 1, tzinfo=timezone.utc)."],
+  ["TypeError", /^tzinfo argument must be/, "A time zone is expected, not a number of hours. Write timezone(timedelta(hours=1))."],
+  ["TypeError", /^fromisoformat: argument must be str/, "This value is not a text. It may already be a date: print its type()."],
+  ["TypeError", /unexpected keyword argument '(?:months?|years?)'/, "timedelta counts days, hours and weeks. Months and years do not all have the same length: build the date with date(year, month, day)."],
+  ["ValueError", /^time data '[^']*%/, "The two values are in the wrong order. First the text to read, then the format: datetime.strptime(text, \"%d/%m/%Y\")."],
+  ["ValueError", /^unconverted data remains: ?(.*)/, (m) => `The format ends before the text: “${m[1].trim()}” is left over. Add what is missing to the format, or cut the text.`],
+  ["AttributeError", /^'datetime\.date' object has no attribute '(?:astimezone|hour|minute|second|tzinfo|timestamp)'/, "This is a day, without a time. Keep the full moment, a datetime, and take .date() from it at the end."],
+  ["AttributeError", /^module 'datetime' has no attribute '(\w+)'/, () => "The module and the class have the same name. Write from datetime import date, datetime at the top, then date.fromisoformat(…)."],
+  ["TypeError", /^'module' object is not callable/, (m, code) => (/\bdatetime\(/.test(code) ? "The module and the class have the same name. Write from datetime import datetime at the top, or datetime.datetime(…)." : /\brandom\(/.test(code) ? "random is the module. Call one of its functions: random.random()." : "This is a module: call one of its functions, with a dot: module.function().")],
+  ["TypeError", /between instances of '(?:builtin_function_or_method|method|function)' and|between instances of '\w+' and '(?:builtin_function_or_method|method|function)'/, "One side is a function that was not called. Add ( ) after its name, for example day.weekday()."],
+  ["TypeError", /^'(?:int|tuple)' object is not callable/, (m, code) => { const name = code.match(/\.(days|seconds|year|month|day|hour|minute|shape|size|ndim)\(/)?.[1]; return name ? `.${name} is a value, not a function. Remove the ( ) after it.` : null; }],
+  // Chance
+  ["IndexError", /^Cannot choose from an empty/, "The list is empty, so there is nothing to draw from it."],
+  ["ValueError", /^Sample larger than population/, "sample never takes the same item twice, so it cannot take more items than the list has. choices(values, k=10) can take one again."],
+  ["TypeError", /^(?:Random\.)?random\(\) takes no arguments/, "random() takes nothing: it gives a number between 0 and 1. To choose a seed, write rng = random.Random(7), then rng.random()."],
+  ["TypeError", /'complex'/, "This is the square root of a negative number. Look at the calculation just before it: a difference may be the wrong way round."],
+  ["TypeError", /^object of type 'NoneType' has no len\(\)/, "This value is None. Some methods change a list and give nothing back: write rng.shuffle(values) or values.sort() alone, without “x =”. Or a function of yours has no return."],
+  // Patterns
+  ["TypeError", /^'NoneType' object is not subscriptable/, (m, code) => (/\bre\.|\bmatch\b|\bfound\b/.test(code) ? "The pattern was not found in the text, so re gave None. Test the result with “if match:” before you read it." : /\.(?:sort|shuffle|append|reverse|extend)\(/.test(code) ? "This method changes the list and gives nothing back. Write it alone on its line, then use the list." : null)],
+  ["TypeError", /^expected string or bytes-like object, got '(\w+)'/, (m) => (m[1] === "list" ? "The pattern is searched in one text, and this is a list. Use a for loop to look at each text." : m[1] === "NoneType" ? "The pattern is searched in a text, and this is None: the value is missing." : "The pattern is searched in a text, and this is a number. Convert it with str().")],
+  ["TypeError", /^first argument must be string or compiled pattern/, "The pattern comes first, and it is a text: re.findall(r\"\\d+\", text)."],
+  ["IndexError", /^no such group/, "The pattern has no group with this number or name. A group is a pair of ( ) in the pattern; the first one is number 1."],
+  ["AttributeError", /^'list' object has no attribute '(?:group|groups)'/, "findall already gives the texts, in a list. Read them with [0] or a for loop: .group() is for search and fullmatch."],
+  // Errors and tests
+  ["SyntaxError", /^expected ':'/, (m, code) => (/^\s*else\s+if\b/.test(code) ? null : "Add a colon at the end of this line.")],
+  ["SyntaxError", /^expected 'except' or 'finally' block/, "A try needs its except just after it. Write except ValueError: at the same level as try, then what to do."],
+  ["TypeError", /^catching classes that do not inherit/, "After except, write the name of the error without quotes: except ValueError:"],
+  ["ModuleNotFoundError", /^No module named 'pytest'/, "pytest is not available here, and you do not need it: write functions whose name starts with test_, with assert, and Academy runs them."],
+  ["IndentationError", /^expected an indented block after function definition/, "The lines of a function start with 4 more spaces than its def. If it has no line yet, write pass."],
+];
+
 // The learner's own line that failed, as the traceback shows it.
 function failedLine(stderr) {
   const lines = stderr.split("\n");
@@ -192,6 +246,12 @@ function failedLine(stderr) {
 
 function byRule({ type, message }, stderr) {
   const code = failedLine(stderr);
+  if (!/^\s*raise\b/.test(code))
+    for (const [kind, pattern, advice] of FIRST) {
+      const m = kind === type && message.match(pattern);
+      const text = m && (typeof advice === "string" ? advice : advice(m, code, stderr));
+      if (text) return text;
+    }
   // Python's own suggestion is better, except where pandas proposes any near name.
   const near = message.match(/Did you mean:? '([^']+)'/)?.[1];
   const asked = near && message.match(/^'(?:DataFrame|Series)' object has no attribute '(\w+)'/)?.[1];

@@ -40,8 +40,8 @@
 
 ## QA12 — prête, non publiée (à publier à la place de QA11)
 
-- **Commit à taguer :** `93df61a194748872bf881a54f6c7a6cc68de2c97` (branche figée `academy/qa12-ready`), produit P12 `4c8c1174ff32b90cd919936921c306769608e27e`.
-- **Contenu :** QA11 + ATLAS Modules 2B et 7 à 11, module SQL, premiers pas avec le texte, les tests, pandas, NumPy, les graphiques, les statistiques, le web et un premier modèle, touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. [PR 126](https://github.com/theo-pezet/quizgeo/pull/126), qui inclut les PR 73 à 125.
+- **Commit à taguer :** `aa2b0f2d84b02ce5ca1d286f7ecec361fe61348d` (branche figée `academy/qa12-ready`), produit P12 `f9edb00f5d5095afe361b532d6968c8e06efdbf4`.
+- **Contenu :** QA11 + ATLAS Modules 2B et 7 à 11, module SQL, premiers pas avec le texte, les tests, pandas, NumPy, les graphiques, les statistiques, les dates, le web et un premier modèle, touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. [PR 127](https://github.com/theo-pezet/quizgeo/pull/127), qui inclut les PR 73 à 126.
 - **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
 - **Publier :** [créer le tag](https://github.com/theo-pezet/quizgeo/releases/new?tag=academy-qa%2Fdeploy-2026-12-28-qa12&target=academy%2Fqa12-ready&title=Academy%20QA12&prerelease=1), puis [approuver](https://github.com/theo-pezet/quizgeo/actions/workflows/academy-qa-deploy.yml).
