@@ -49,6 +49,32 @@ test("many checks on every exercise: the backup stays possible, the evidence sta
   assert.deepEqual(after.forms.drafts, before.forms.drafts);
 });
 
+test("an exercise passed once stays passed, even when it proved nothing new", async () => {
+  const runner = await createNodeFormsRunner();
+  let shown = 0;
+  for (const item of C.FORMS_ALL_ITEMS.filter((i) => i.skills.length > 1)) {
+    const run = async (code) => {
+      const seen = [];
+      for (const s of C.buildFormsPlan(item, 4)) seen.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(code, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
+      return seen;
+    };
+    const good = await run(item.solution), bad = await run(item.starter);
+    const data = S.createFormsData();
+    let n = 0;
+    const attempt = (observations) => S.saveFormsAttempt(data, { activityId: item.id, code: `// ${++n}`, seed: 4, observations, at: new Date(T + n * 60000).toISOString() });
+    // Every skill first, one answer wrong each time, then the whole exercise.
+    for (let wrong = 0; wrong < good.length; wrong++) attempt(good.map((o, i) => (i === wrong ? bad[i] : o)));
+    if (S.formsEvidence(data, { items: [item], skills: {} }).passedItemIds.length) continue;
+    const credited = new Set(data.attempts.flatMap((a) => Object.keys(S.formsVerdict(data, a).credits)));
+    if (credited.size < item.skills.length) continue;
+    shown++;
+    attempt(good);
+    for (let i = 0; i < 60; i++) attempt(bad);
+    assert.ok(data.attempts.some((a) => S.formsVerdict(data, a).passed), item.id);
+  }
+  assert.ok(shown > 0, "at least one exercise shows the case");
+});
+
 test("a normal history is left alone; a large one keeps the newest versions", () => {
   const state = createAtlasState();
   const id = "atlas.html-document";
