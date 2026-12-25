@@ -368,6 +368,7 @@ const flags = (args, known) => {
     if (paths || !a.startsWith("-") || a === "-") { rest.push(a); continue; }
     if (a === "--") { paths = true; seen["--"] = rest.length; continue; }
     const rule = known[a];
+    if (rule === undefined && own(known, "-" + a)) fail(`Two dashes here: -${a}`, 129);
     if (rule === undefined) return NOT_HERE(a);
     if (rule === "value") { if (args[++i] === undefined) fail(`error: switch \`${a.replace(/^-+/, "")}' requires a value`, 129); seen[a] = args[i]; } else seen[a] = true;
   }
@@ -426,7 +427,7 @@ const GIT = {
   },
   commit(repo, args, out) {
     const { seen, rest } = flags(args.flatMap((a) => (a === "-am" ? ["-a", "-m"] : a.startsWith("--message=") ? ["-m", a.slice(10)] : [a])), { "-m": "value", "--message": "value", "-a": 1, "--all": 1, "--no-edit": 1 });
-    if (rest.length) fail(`error: pathspec '${rest[0]}' did not match any file(s) known to git\nWrite the message between quotes.`);
+    if (rest.length) fail(`error: pathspec '${rest[0]}' did not match any file(s) known to git\n${seen["-m"] === undefined && seen["--message"] === undefined ? 'The message comes after -m: git commit -m "What changed"' : "Write the message between quotes."}`);
     if (repo.conflicts.length && !(seen["-a"] || seen["--all"])) fail(["error: Committing is not possible because you have unmerged files.", "hint: Fix them up in the work tree, and then use 'git add/rm <file>'", ...repo.conflicts.map((p) => `U\t${p}`), "fatal: Exiting because of an unresolved conflict."].join("\n"), 128);
     const before = [repo.index, repo.conflicts];
     const giveUp = (text) => { [repo.index, repo.conflicts] = before; fail(text); };
@@ -786,7 +787,24 @@ function play(repo, line, out) {
     return GIT[verb](repo, more, out);
   }
   if (own(SHELL, name)) return SHELL[name](repo, rest, out);
-  fail(`${name}: command not found${/^Git$|^GIT$/.test(name) ? ". Write git in small letters." : ["add", "commit", "status", "push", "pull", "merge", "switch", "log"].includes(name) ? `. Did you mean git ${name}?` : ""}`, 127);
+  const joined = /^git-?([a-z]+)$/.exec(name)?.[1];
+  if (joined && own(GIT, joined)) fail(`${name}: command not found. Write a space after git: git ${joined}`, 127);
+  if (["gti", "gt", "got", "igt", "gitt", "it", "gi"].includes(name)) fail(`${name}: command not found. Did you mean git?`, 127);
+  fail(`${name}: command not found${/^Git$|^GIT$/.test(name) ? ". Write git in small letters." : own(GIT, name) ? `. Did you mean git ${name}?` : ""}`, 127);
+}
+
+// What Git does not say: a name written almost like one that exists.
+const OPTIONS = { oneline: "--oneline", staged: "--staged", cached: "--cached", soft: "--soft", hard: "--hard", source: "--source", c: "-c", d: "-d", a: "-a", m: "-m" };
+function nearName(repo, message) {
+  if (/comes after -m/.test(message)) return ""; // said already
+  const word = /^(?:fatal|error): (?:pathspec|ambiguous argument) '([^']+)'|^cat: (.+): No such|^rm: cannot remove '([^']+)'|^fatal: invalid reference: (.+)$|^merge: (\S+) - not something/m.exec(message);
+  const name = word?.slice(1).find(Boolean);
+  if (!name || /\s/.test(name)) return "";
+  if (own(OPTIONS, name)) return `An option starts with dashes: ${OPTIONS[name]}`;
+  const branch = word[4] ?? word[5];
+  const known = branch ? Object.keys(repo.branches) : [...new Set([...Object.keys(repo.files), ...Object.keys(repo.index ?? {})])].sort();
+  const near = known.filter((k) => k !== name && (k.startsWith(name + ".") || distance(k, name) <= (name.length > 4 ? 2 : 1)));
+  return near.length === 1 ? `Did you mean ${near[0]}?` : "";
 }
 
 // Plays every line from the top, on a fresh copy of the folder.
@@ -810,6 +828,8 @@ export function runCommands(setup, source) {
       if (!(e instanceof GitError)) throw e;
       code = e.code;
       out.push(...e.message.split("\n"));
+      const near = nearName(repo, e.message);
+      if (near) out.push(near);
     }
     const output = out.flatMap((l) => l.split("\n")).slice(0, Math.max(0, room));
     room -= output.length;

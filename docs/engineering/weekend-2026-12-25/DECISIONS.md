@@ -969,8 +969,14 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 
 ## D-143 — SQL : la requête est lue pour nommer la faute
 
-**Constat.** SQLite dit surtout où il s'est arrêté (`near "products": syntax error`). Sur 430 requêtes fautives tirées des solutions du Module 8, environ 190 recevaient la même phrase générale.
+**Constat.** SQLite dit surtout où il s'est arrêté (`near "products": syntax error`). Sur 430 requêtes fautives tirées des solutions du Module 8, 214 recevaient la même phrase générale.
 
-**Décision.** L'app relit la requête dans le code lancé (`python/sql-slips.mjs`) et nomme la faute : mot mal tapé, virgule, parenthèse ou guillemet manquant, `ON` oublié, `GROUP` sans `BY`, point oublié, nom écrit de deux façons. Il reste une trentaine de phrases générales. Si deux requêtes contiennent le mot en cause, elle ne devine pas.
+**Décision.** L'app relit la requête dans le code lancé (`python/sql-slips.mjs`) et nomme la faute : mot mal tapé, virgule, parenthèse ou guillemet manquant, `ON` oublié, `GROUP` sans `BY`, point oublié, nom écrit de deux façons. Il en reste 33. Si deux requêtes contiennent le mot en cause, elle ne devine pas.
 
 **Limite.** « … follow each other » propose une virgule ou un mot comme `FROM` ou `AS`, sans trancher.
+
+## D-144 — Git : ce que Git ne dit pas
+
+**Constat.** `git commit "message"` répondait « mets le message entre guillemets » alors qu'il y était. `gti`, `gitstatus`, `-oneline`, un fichier ou une branche mal tapés ne recevaient aucune piste.
+
+**Décision.** Le message de Git reste en premier. Une ligne de l'Academy suit : `-m` attendu, deux tirets, espace après `git`, ou nom proche s'il n'y en a qu'un. L'état du dépôt et la notation ne changent pas ; la comparaison avec le vrai Git passe toujours. Tests : `atlas/git-slips.test.mjs`.
