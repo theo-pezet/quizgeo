@@ -26,7 +26,7 @@ import { failureHtml, returnedNothing } from "./check-help.mjs";
 import { explain } from "./errors.mjs";
 import { PYTHON_PLANS, stepAtEnd, stepShown, withStep } from "./plans.mjs";
 import { zip } from "./zip.mjs";
-import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY } from "./evidence.mjs";
+import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY, practisedFirst } from "./evidence.mjs";
 import { referenceKey } from "./referentials.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 
@@ -1116,16 +1116,17 @@ export function createPythonUI(ctx) {
     const s = st();
     const ev = pythonEvidence(s.data, exerciseById);
     const seen = new Set((s.data.help ?? []).filter((h) => h.type === "solution").map((h) => h.exerciseId));
+    const near = practisedFirst(exerciseById, s.data.attempts, (x) => moduleOf(x)?.id);
     const rows = Object.entries(PYTHON_SKILLS)
       .filter(([id]) => ev[id].status !== "none")
       .map(([id, sk]) => {
         const e = ev[id];
-        const plan = reviewPlan(id, ev, exerciseById, Date.now(), PY_POLICY, seen);
+        const plan = reviewPlan(id, ev, near.exercises, Date.now(), PY_POLICY, seen);
         const pick = plan.candidates[0];
         return `<div class="section"><h2>${esc(sk.label)}</h2>
 <p class="tiny"><span class="tag">${esc(STATUS_LABELS[e.status])}</span> First success: ${esc(e.firstSuccess ? `${exerciseById[e.firstSuccess.exerciseId]?.title ?? e.firstSuccess.exerciseId} (${e.firstSuccess.at.slice(0, 10)}, ${e.firstSuccess.level === "independent" ? "on your own" : "with help"})` : "—")} · On new data: ${e.generalisations} · Reviews passed: ${e.reviews} · Activities for this skill: ${plan.activities}</p>
 <p class="muted">${esc(plan.message)}</p>
-${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-" + pick.id + "|" + id)}</div>` : ""}</div>`;
+${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-" + pick.id + "|" + id)}</div>${near.known(pick.id) ? "" : `<p class="tiny muted">It is in “${esc(moduleOf(pick.id)?.title ?? "")}”, a module you have not started: it may use ideas you have not seen yet.</p>`}` : ""}</div>`;
       })
       .join("");
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>` +
@@ -2031,11 +2032,12 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   function passport() {
     const s = st();
     const ev = pythonEvidence(s.data, exerciseById);
+    const near = practisedFirst(exerciseById, s.data.attempts, (x) => moduleOf(x)?.id);
     const rows = Object.entries(PYTHON_SKILLS)
       .map(([id, sk]) => {
         const e = ev[id];
-        const next = nextActivity(id, ev, exerciseById);
-        const nextText = next ? (next.ready ? `Next: ${next.exercise.title}` : `From ${next.availableFrom.slice(0, 10)}: ${next.exercise.title}`) : "";
+        const next = nextActivity(id, ev, near.exercises);
+        const nextText = next ? (next.ready ? `Next: ${next.exercise.title}` : `From ${next.availableFrom.slice(0, 10)}: ${next.exercise.title}`) + (near.known(next.exercise.id) ? "" : " (in a module not started yet)") : "";
         return `<tr data-practised="${e.status !== "none"}"><td>${esc(sk.label)}<br><span class="tiny muted">${esc(FACETS[sk.facet])}</span></td><td>${esc(STATUS_LABELS[e.status])}</td><td>${e.proofs.length}${e.generalisations ? ` <span class="tiny muted">(+${e.generalisations} on new data)</span>` : ""}</td><td class="tiny">${esc(nextText)}</td></tr>`;
       })
       .join("");

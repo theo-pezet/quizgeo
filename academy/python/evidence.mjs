@@ -141,3 +141,13 @@ export function nextActivity(skill, ev, exercises, now = Date.now(), policy = PY
   }
   return { exercise: candidates[0], reason: e.status === "with-help" ? "on your own" : "first proof", ready: true };
 }
+
+// The same exercises, those of the modules already practised first: a skill
+// comes back far ahead in the programme, among ideas not seen yet.
+// moduleIdOf(exerciseId) gives a module id, or nothing for an unknown exercise.
+export function practisedFirst(exercises, attempts, moduleIdOf) {
+  const modules = new Set((attempts ?? []).map((a) => moduleIdOf(a.exerciseId)).filter(Boolean));
+  const known = (id) => modules.has(moduleIdOf(id));
+  const ids = Object.keys(exercises);
+  return { exercises: Object.fromEntries([...ids.filter(known), ...ids.filter((id) => !known(id))].map((id) => [id, exercises[id]])), known };
+}
