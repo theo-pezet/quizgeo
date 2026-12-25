@@ -102,6 +102,7 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
   let cache = state?.text ?? null;
   let rev = state?.rev ?? 0;
   let queue = Promise.resolve();
+  let writing = 0; // writes the database has not confirmed yet
   let error = null;
   const listeners = new Set();
   const storage = {
@@ -111,9 +112,10 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
       if (error) throw error;
       cache = text;
       const expected = rev;
+      writing++;
       queue = queue.then(async () => {
-        if (error) return;
         try {
+          if (error) return;
           const tx = db.transaction("kv", "readwrite");
           const store = tx.objectStore("kv");
           const current = await req(store.get("state"));
@@ -127,6 +129,8 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
         } catch (e) {
           error = e.name === "QuotaExceededError" ? Object.assign(Error("This browser has no room left to save your Python work. Export it, then free some space."), { name: e.name }) : e.name === "ConflictError" ? e : Object.assign(Error("Saving failed: " + (e.message || e.name)), { name: e.name });
           listeners.forEach((f) => f(error));
+        } finally {
+          writing--;
         }
       });
       rev = expected + 1; // the next write expects the one queued just now
@@ -139,5 +143,5 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
     tx.objectStore("kv").put(meta, "meta");
     await done(tx);
   }
-  return { storage, report, flush: () => queue, onError: (f) => listeners.add(f), error: () => error, acceptLegacy, close: () => db.close(), meta: () => meta };
+  return { storage, report, flush: () => queue, writing: () => writing > 0, onError: (f) => listeners.add(f), error: () => error, acceptLegacy, close: () => db.close(), meta: () => meta };
 }

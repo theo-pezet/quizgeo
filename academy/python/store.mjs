@@ -218,9 +218,22 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       }
       return persist();
     },
-    restore(exerciseId, revisionId) {
-      const r = data.exercises[exerciseId]?.revisions.find((x) => x.id === revisionId);
-      return r ? api.save(exerciseId, r.code, "reset") : false;
+    // An earlier version comes back on top. A reset is a fresh start for the
+    // passport (old hints stop counting): code from before it undoes it, so that
+    // old code never counts as new work. A fresh start already passed stays.
+    putBack(exerciseId, revisionId) {
+      const e = data.exercises[exerciseId];
+      const r = e?.revisions.find((x) => x.id === revisionId);
+      if (!r) return false;
+      const passed = data.attempts.filter((a) => a.exerciseId === exerciseId && a.total > 0 && a.passed === a.total);
+      const resets = e.revisions.filter((x) => x.kind === "reset" && x.at > r.at).sort((a, b) => (a.at < b.at ? 1 : -1));
+      let until = null;
+      for (const reset of resets) {
+        if (passed.some((a) => a.at >= reset.at && (until === null || a.at < until))) break;
+        until = reset.at;
+        reset.kind = "run";
+      }
+      return api.save(exerciseId, r.code, "run");
     },
     help(exerciseId, type) {
       if (!HELP.includes(type)) throw Error("bad help");

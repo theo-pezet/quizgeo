@@ -188,3 +188,11 @@
 - PR 126 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `aa2b0f2`.
 - Python : « Dates: first steps », huit activités, et liste des modules en quatre parties (D-105).
 - Conseils d’erreur : 79 erreurs provoquées, 42 règles ajoutées (D-106).
+- PR 127 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `95301ef`.
+- JavaScript : conseils propres au serveur, à la mémoire et aux listes (D-107).
+- Python : plans de construction pour les longs exercices (D-108) ; énoncé coupé par un bloc de code ouvert, corrigé (D-109).
+- Bibliothèque : onglet « Python », 439 explications avec recherche (D-110).
+- PR 128, première CI : 12 sur 14. L'échec WebKit montrait une vraie perte de code quand le stockage est plein ; corrigée dans cinq ateliers (D-111).
+- PR 128, deuxième CI : 12 sur 14. Un de mes nouveaux tests attendait un message précis ; WebKit, plus lent, montrait l’autre message de refus. Le test accepte les deux et exige toujours que le code reste.
+- Python : historique du code visible et réutilisable dans chaque exercice, règle du passeport associée ; deux défauts des projets corrigés (D-112).
+- PR 128, troisième CI : 13 sur 14. L'échec restant était un vrai défaut : « Saved on this device » affiché avant la confirmation de l'écriture. Corrigé, avec un test qui ne dépend pas de la vitesse (complément de D-112).

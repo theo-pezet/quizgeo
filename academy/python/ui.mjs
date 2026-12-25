@@ -23,6 +23,7 @@ import { lessonById } from "../content/index.mjs";
 import { createClient } from "./client.mjs";
 import { failureHtml, returnedNothing } from "./check-help.mjs";
 import { explain } from "./errors.mjs";
+import { PYTHON_PLANS, stepAtEnd, stepShown, withStep } from "./plans.mjs";
 import { zip } from "./zip.mjs";
 import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY } from "./evidence.mjs";
 import { referenceKey } from "./referentials.mjs";
@@ -371,8 +372,10 @@ export function createPythonUI(ctx) {
     const i = list.findIndex((e) => e.id === ex.id);
     const code = s.code(ex.id) ?? ex.starter;
     const stt = status(s, ex.id);
-    const saveText = s.readOnly() ? "Not saved in this tab" : s.code(ex.id) !== undefined ? "Saved on this device" : "";
-    const saveState = s.readOnly() ? "readonly" : s.code(ex.id) !== undefined ? "saved" : "";
+    const failed = s.readOnly() ? null : s.problem() ?? backing?.error?.()?.message;
+    const saving = showSavingAgain();
+    const saveText = saving ? "Saving…" : s.readOnly() ? "Not saved in this tab" : failed ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : s.code(ex.id) !== undefined ? "Saved on this device" : "";
+    const saveState = saving ? "saving" : s.readOnly() ? "readonly" : failed ? "notsaved" : s.code(ex.id) !== undefined ? "saved" : "";
     const phase = currentRunPhase();
     const isQuestions = ex.kind === "questions";
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>
@@ -393,6 +396,7 @@ export function createPythonUI(ctx) {
   ${ex.files || ex.dataFiles ? `<h2>Files</h2>${ex.dataFiles ? `<ul>${Object.keys(ex.dataFiles).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>` : ""}${Object.entries(ex.files ?? {}).map(([f, text]) => `<details class="pydocs"><summary>Read /data/${esc(f)}</summary><pre class="pycode">${esc(text)}</pre></details>`).join("")}` : ""}
   ${ex.mobile.length ? `<p class="tiny muted">Seen on mobile: ${ex.mobile.map((u) => `<span class="tag">${esc(MOBILE_TITLES[u] ?? u)}</span>`).join(" ")}</p>` : `<p class="tiny muted">Not on mobile: an Academy extension.</p>`}
   ${ex.summit?.length ? `<p class="tiny muted">In the Finance Lab: ${ex.summit.map((l) => `<span class="tag">${esc(lessonById[l]?.title ?? l)}</span>`).join(" ")}</p>` : ""}
+  ${planHtml(ex)}
   <details class="pydocs" id="pyDocs"${v.docs && !reviewing[ex.id] ? " open" : ""}><summary>Documentation (free to use)</summary>${ex.docs.map(([t, d]) => `<p><strong>${esc(t)}</strong> — ${esc(d)}</p>`).join("")}</details>
   <h2>Help</h2>
   <ol class="pyhints">${ex.hints.slice(0, v.hints).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
@@ -409,6 +413,7 @@ export function createPythonUI(ctx) {
    ${ex.export ? btn("Export the project (.zip)", "py-zip-" + ex.id) : ""}
    ${v.confirmReset ? `<span class="pyconfirm">Replace your code with the starting code? Your current code stays in the history. ${btn("Yes, reset", "py-resetyes-" + ex.id)} ${btn("Cancel", "py-resetno-" + ex.id)}</span>` : btn("Reset…", "py-reset-" + ex.id)}
   </div>
+  <details class="pydocs" id="pyVersions"><summary>History of your code</summary><div id="pyVersionList">${versionsHtml(ex)}</div></details>
  </section>
  `} <section class="ws-out pyresults" aria-label="Results">
   <div class="ws-statusrow">
@@ -735,7 +740,7 @@ export function createPythonUI(ctx) {
     } else {
       runPhase = "done";
       setStatus(`Finished in ${secs} s`);
-      if (!withTests) showResult("neutral", "Run finished — not evaluated", "A run is never evidence. Nothing was added to your practice history; your draft is kept.");
+      if (!withTests && !showStep(ex, launch, r)) showResult("neutral", "Run finished — not evaluated", "A run is never evidence. Nothing was added to your practice history; your draft is kept.");
     }
     for (const png of r.figures) {
       const img = document.createElement("img");
@@ -748,6 +753,31 @@ export function createPythonUI(ctx) {
     activeOp = 0;
     syncRunUi();
     if (launchActivityMatches(launch)) finishRuns();
+  }
+
+  // One way to build a long exercise. It is a way to work, not help: nothing is recorded.
+  function planHtml(ex) {
+    const plan = PYTHON_PLANS[ex.id];
+    if (!plan) return "";
+    return `<details class="pydocs" id="pyPlan"><summary>One way to build it, in ${plan.steps.length} steps</summary><p class="tiny muted">You do not have to write everything at once. After each step, press its button: Academy adds a few lines under your code, runs it and compares. This is not help: it changes nothing in your results.</p>${plan.setup ? `<p class="tiny muted">Each step starts with these lines:</p><pre class="pycode">${esc(plan.setup)}</pre>` : ""}<ol class="forms-plan">${plan.steps.map((step, i) => `<li>${esc(step.text)}<pre class="pycode">${esc(step.code)}</pre><p class="tiny muted">It should show:</p><pre class="pycode">${esc(step.see)}</pre>${btn(`Try step ${i + 1}`, `py-step-${i}:${ex.id}`)}</li>`).join("")}</ol></details>`;
+  }
+  function tryStep(arg) {
+    const [i, id] = [Number(arg.split(":")[0]), arg.slice(arg.indexOf(":") + 1)];
+    const el = document.getElementById("pyCode");
+    if (!PYTHON_PLANS[id]?.steps[i] || el?.dataset.exercise !== id || running || operationPending) return;
+    el.value = withStep(PYTHON_PLANS[id], el.value, i);
+    input(el);
+    return execute(exerciseById[id], false);
+  }
+  function showStep(ex, launch, r) {
+    const plan = PYTHON_PLANS[ex.id];
+    const i = stepAtEnd(plan, launch.code);
+    if (i < 0) return false;
+    const works = stepShown(plan, i, r.out.filter(([k]) => k === "stdout").map(([, t]) => t).join(""));
+    const next = i + 1 < plan.steps.length ? `Go on with step ${i + 2}.` : "It was the last step: press Check my answer.";
+    showResult("neutral", works ? `Step ${i + 1} works` : `Step ${i + 1}: not the same yet`, `${works ? next : "Compare the end of the console with what the plan shows."} Nothing is recorded for a run.`);
+    if (!works) document.getElementById("pyExplain").innerHTML = `<div class="pyexplain"><p><strong>Step ${i + 1} should show:</strong></p><pre class="pycode">${esc(plan.steps[i].see)}</pre></div>`;
+    return true;
   }
 
   function showExplain(x) {
@@ -861,6 +891,41 @@ export function createPythonUI(ctx) {
   let saveSeq = 0;
   let editRevision = 0;
   let savingWrites = 0;
+  const NOT_REPLACED = "Your code could not be saved, so nothing was replaced.";
+  const storageBroken = () => Boolean(st().readOnly() || st().problem() || backing?.error?.());
+
+  const when = (at) => new Date(at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+  const VERSION_KINDS = { run: "run", test: "tests run", reset: "starting code", import: "imported" };
+  // Every different version of the code, the latest first. Nothing during a
+  // review: it starts from the starting code.
+  function versionsHtml(ex) {
+    if (reviewing[ex.id]) return '<p class="tiny muted">Your earlier versions come back after this review.</p>';
+    const s = st();
+    const onScreen = s.code(ex.id);
+    const seen = new Set();
+    const list = s.revisions(ex.id).reverse().filter((r) => !seen.has(r.code) && seen.add(r.code)).slice(0, 12);
+    const lines = (n) => `${n} line${n === 1 ? "" : "s"}`;
+    return list.length
+      ? `<ul class="forms-list">${list.map((r) => `<li>${esc(when(r.at))}, ${lines(r.code.trim().split("\n").length)}${VERSION_KINDS[r.kind] ? ", " + VERSION_KINDS[r.kind] : ""} ${r.code === onScreen ? '<span class="tiny muted">on screen</span>' : `<button type="button" class="linkish" data-action="py-version-${esc(r.id)}">Put back</button>`}</li>`).join("")}</ul><p class="tiny muted">Putting a version back adds it on top: nothing is erased.</p>`
+      : '<p class="tiny muted">Nothing saved yet.</p>';
+  }
+  const projectVersionsHtml = (f) => `${[...f.revisions].reverse().slice(0, 12).map((r) => `<p class="between"><span class="tiny">${esc(r.at.slice(0, 16).replace("T", " "))} · ${esc(r.kind)}${r.id === f.head ? " · current" : ""}</span>${r.id === f.head ? "" : btn("Put back", "py-pjrev-" + r.id)}</p>`).join("")}<p class="tiny muted">Putting a version back adds it on top: nothing is erased.</p>`;
+  // The list follows each save; it never moves under the learner's focus.
+  function refreshVersions() {
+    const box = document.getElementById("pyVersionList");
+    const { exercise, project, path } = document.getElementById("pyCode")?.dataset ?? {};
+    if (!box || box.contains(document.activeElement)) return;
+    const file = project && st().project(project)?.files[path];
+    if (exercise) box.innerHTML = versionsHtml(exerciseById[exercise]);
+    else if (file) box.innerHTML = projectVersionsHtml(file);
+  }
+
+  // A page drawn while a write is still on its way must not say "Saved" yet.
+  function showSavingAgain() {
+    if (st().readOnly() || st().problem() || backing?.error?.() || !backing?.writing?.()) return false;
+    queueMicrotask(() => { const el = document.getElementById("pySaved"); if (el?.dataset.state === "saving") void showSaved(el); });
+    return true;
+  }
   async function showSaved(el) {
     const n = ++saveSeq;
     savingWrites++;
@@ -878,6 +943,7 @@ export function createPythonUI(ctx) {
     } else {
       el.dataset.state = "saved";
       el.textContent = "Saved on this device";
+      refreshVersions();
     }
   }
   function showInputSaveState(el) {
@@ -1162,7 +1228,8 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     if (!p.files[pj.path]) pj.path = p.entry;
     const f = p.files[pj.path];
     const paths = Object.keys(p.files).sort((a, b) => (a === p.entry ? -1 : b === p.entry ? 1 : a.localeCompare(b)));
-    const history = [...f.revisions].reverse().slice(0, 12);
+    const failed = s.readOnly() ? null : s.problem() ?? backing?.error?.()?.message;
+    const saving = !pj.message && showSavingAgain();
     return `<div class="actions back">${btn("← Your projects", "py-projects")}</div>
 <div class="pyws ws" id="pyWorkspace" data-pane="${esc(pyPane)}" data-lab="python" data-run-state="${esc(currentRunPhase())}">
  <header class="ws-head">
@@ -1178,11 +1245,11 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   <div class="rows pyfiles" role="list">${paths.map((x) => `<div role="listitem" class="between"><button class="linkish${x === pj.path ? " current" : ""}" data-action="py-pjfile-${esc(x)}" aria-current="${x === pj.path}">${esc(x)}</button><span class="tiny muted">${x === p.entry ? "entry point" : esc(p.files[x].type)}</span></div>`).join("")}</div>
   <div class="actions"><label class="tiny">New file <input id="pyNewFile" maxlength="120" autocomplete="off" placeholder="cleaner.py, data/x.csv, tests/test_x.py"></label>${btn("Add", "py-pjadd")}</div>
   ${p.deleted?.length ? `<details class="pydocs"><summary>Deleted files (${p.deleted.length})</summary>${p.deleted.map((d, i) => `<p class="between"><span>${esc(d.path)} <span class="tiny muted">${esc(d.at.slice(0, 16).replace("T", " "))}</span></span>${btn("Restore", "py-pjrestore-" + i)}</p>`).join("")}</details>` : ""}
-  <details class="pydocs"><summary>History of ${esc(pj.path)}</summary>${history.map((r) => `<p class="between"><span class="tiny">${esc(r.at.slice(0, 16).replace("T", " "))} · ${esc(r.kind)}${r.id === f.head ? " · current" : ""}</span>${r.id === f.head ? "" : btn("Put back", "py-pjrev-" + r.id)}</p>`).join("")}<p class="tiny muted">Putting a version back adds it on top: nothing is erased.</p></details>
+  <details class="pydocs"><summary>History of ${esc(pj.path)}</summary><div id="pyVersionList">${projectVersionsHtml(f)}</div></details>
   <p class="tiny muted">Your test files (test_*.py, tests/…) run with Skilltrail's small test runner: test_ functions and assert, no pytest fixtures. The export runs with pytest on your computer.</p>
  </section>
  <section class="ws-main pyeditor" aria-label="Code">
-  <div class="between"><span class="pyfile">${esc(pj.path)}</span><span class="tiny muted" id="pySaved" role="status" data-state="${s.readOnly() ? "readonly" : "saved"}">${esc(pj.message || (s.readOnly() ? "Not saved in this tab" : "Saved on this device"))}</span></div>
+  <div class="between"><span class="pyfile">${esc(pj.path)}</span><span class="tiny muted" id="pySaved" role="status" data-state="${s.readOnly() ? "readonly" : failed ? "notsaved" : saving ? "saving" : "saved"}">${esc((failed && pj.message !== NOT_REPLACED ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : pj.message) || (s.readOnly() ? "Not saved in this tab" : saving ? "Saving…" : "Saved on this device"))}</span></div>
   <textarea id="pyCode" data-project="${esc(p.id)}" data-path="${esc(pj.path)}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" aria-label="${esc(pj.path)}" aria-describedby="pyKeys">${esc(headOf(f))}</textarea>
   <p class="tiny muted" id="pyKeys">Tab indents · Shift+Tab unindents · Run ${esc(p.entry)} with Ctrl/⌘+Enter or the Run button · Esc then Tab leaves the editor</p>
   <div class="actions">
@@ -1238,6 +1305,11 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   function saveProjectNow(kind = "autosave") {
     const el = document.getElementById("pyCode");
     if (!el?.dataset.project) return true;
+    // This save holds what was waiting: a late one would undo what comes next.
+    if (pendingEdit && pendingEdit.project === el.dataset.project && pendingEdit.path === el.dataset.path) {
+      clearTimeout(timer);
+      timer = pendingEdit = null;
+    }
     const r = st().saveProjectFile(el.dataset.project, el.dataset.path, el.value, kind);
     const saved = document.getElementById("pySaved");
     if (saved) {
@@ -1301,6 +1373,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
             savedEl.dataset.state = "saved";
             savedEl.textContent = "Saved on this device";
           }
+          refreshVersions();
         }
         record.state = state;
         return state;
@@ -1592,17 +1665,31 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         return show(r, `${arg} moved to “Deleted files”.`);
       }
       case "pjrestore": {
+        saveProjectNow();
         const r = s.restoreProjectFile(pj.id, Number(arg));
         if (r.ok) editRevision++;
         return show(r, "File restored.");
       }
       case "pjentry": {
+        saveProjectNow();
         const r = s.setProjectEntry(pj.id, arg);
         if (r.ok) editRevision++;
         return show(r, `${arg} is now the entry point.`);
       }
       case "pjrev": {
-        const r = s.restoreProjectRevision(pj.id, pj.path, arg);
+        const { id, path } = pj;
+        const current = document.getElementById("pyCode").value;
+        saveProjectNow();
+        await backing?.flush?.();
+        const editor = document.getElementById("pyCode");
+        if (pj.id !== id || pj.path !== path || editor?.value !== current) return;
+        if (storageBroken()) {
+          pj.message = NOT_REPLACED;
+          projectRerender();
+          document.getElementById("pyCode").value = current;
+          return;
+        }
+        const r = s.restoreProjectRevision(id, path, arg);
         if (r.ok) editRevision++;
         return show(r, "That version is back on top.");
       }
@@ -1646,6 +1733,34 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   }
 
   // ---------- Events from the shell ----------
+  // Another version comes on screen at once. If the code it replaces could not
+  // be saved, that code returns to the screen: it exists nowhere else.
+  function replaceCode(ex, next, write, done) {
+    if (timer) clearTimeout(timer);
+    timer = null;
+    pendingEdit = null;
+    const current = document.getElementById("pyCode").value;
+    saveNow(ex.id, current, "autosave");
+    const show = (text, codeFromStore) => {
+      rerender(ex, "#pyCode", codeFromStore);
+      const tests = document.getElementById("pyTests");
+      if (tests) tests.innerHTML = `<li class="muted">${text}</li>`;
+    };
+    if (storageBroken()) return show(NOT_REPLACED, false);
+    write();
+    editRevision++;
+    if (!running && !operationPending) runPhase = "idle";
+    show(done, true);
+    void Promise.resolve(backing?.flush?.()).then(() => {
+      const editor = document.getElementById("pyCode");
+      if (!storageBroken() || editor?.dataset.exercise !== ex.id || editor.value !== next) return;
+      st().save(ex.id, current, "autosave");
+      editRevision++;
+      editor.value = current;
+      show(NOT_REPLACED, false);
+    });
+  }
+
   function click(action) {
     const [verb, ...rest] = action.slice(3).split("-");
     const arg = rest.join("-");
@@ -1703,6 +1818,8 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       case "retry":
         document.getElementById("pyExplain").textContent = "";
         return ensureRunner();
+      case "step":
+        return tryStep(arg);
       case "hint": {
         const v = view[arg];
         if (!ex || v.hints >= 3) return;
@@ -1723,20 +1840,13 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         return rerender(ex, '[data-action^="py-reset-"]');
       case "resetyes": {
         view[arg].confirmReset = false;
-        if (timer) {
-          clearTimeout(timer);
-          timer = null;
-        }
-        pendingEdit = null;
-        const current = document.getElementById("pyCode").value;
-        saveNow(ex.id, current, "autosave");
-        st().save(ex.id, ex.starter, "reset");
-        editRevision++;
-        if (!running && !operationPending) runPhase = "idle";
-        rerender(ex, "#pyCode", true);
-        const testsEl = document.getElementById("pyTests");
-        if (testsEl) testsEl.innerHTML = '<li class="muted">Starting code restored. Run the tests to check this version.</li>';
-        return;
+        return replaceCode(ex, ex.starter, () => st().save(ex.id, ex.starter, "reset"), "Starting code restored. Run the tests to check this version.");
+      }
+      case "version": {
+        const shown = exerciseById[document.getElementById("pyCode")?.dataset.exercise];
+        const version = shown && !reviewing[shown.id] && st().revisions(shown.id).find((r) => r.id === arg);
+        if (!version) return;
+        return replaceCode(shown, version.code, () => st().putBack(shown.id, arg), "Earlier version restored. The one you had is in the history. Run the tests to check this version.");
       }
       case "export":
         return ex && download("main.py", new Blob([document.getElementById("pyCode").value], { type: "text/x-python" }));
@@ -1966,7 +2076,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem() };
     const el = document.getElementById("pySaved");
     const domState = el?.dataset.state;
-    if (domState === "saving" || timer || pendingEdit || savingWrites > 0) return { state: "saving", text: "Saving…" };
+    if (domState === "saving" || timer || pendingEdit || savingWrites > 0 || backing.writing?.()) return { state: "saving", text: "Saving…" };
     if (domState === "notsaved") return { state: "notsaved", text: el.textContent || "Not saved" };
     if (domState === "readonly") return { state: "readonly", text: el.textContent || "Read-only" };
     return { state: "saved", text: "Saved on this device" };

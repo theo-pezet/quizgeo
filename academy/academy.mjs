@@ -24,6 +24,7 @@ import { createAtlasUI } from "./atlas/ui.mjs";
 import { isAtlasHosted, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
 import { lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
 import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
+import { findReference, pythonReference } from "./python/reference.mjs";
 import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
 import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
@@ -73,7 +74,7 @@ const NAV_MAIN = [
   { key: "passport", label: "Passport", action: "skill", icon: "passport", sub: "What you can prove", group: "primary" },
 ];
 const NAV_SECONDARY = [
-  { key: "library", label: "Library", action: "book", icon: "book", sub: "Formulas and words", group: "secondary" },
+  { key: "library", label: "Library", action: "book", icon: "book", sub: "Formulas, words, Python", group: "secondary" },
   { key: "backup", label: "Backup", action: "backup", icon: "backup", sub: "Keep your work safe", group: "secondary" },
   { key: "settings", label: "Settings", action: "settings", icon: "settings", sub: "Preferences on this device", group: "secondary" },
 ];
@@ -1176,16 +1177,29 @@ function workspace() {
       )}</div><div class="workspace"><div class="lesson"><span class="eyebrow">${learn ? "WORKED EXAMPLE · NO TEST" : train ? "GUIDED PRACTICE" : "E-COMMERCE PROFITABILITY"}</span><h2>${learn ? labels[step] : train ? "Calculate paid-media CAC" : "Should the business scale its campaign?"}</h2><p>${learn ? ["Imagine 300 first-time buyers and 100 returning buyers from one month of ads. Only the 300 new buyers count here. We measure ad spend alone. Full CAC would also include costs such as staff and agency fees.", "Divide the advertising spend by the number of new customers attributed to those ads.", "Split €12,000 equally across 300 buyers. Cancel two zeros on each side to get 120 ÷ 3. Check by multiplying €40 by 300 to recover the budget.", "If each first order contributes €32 after variable costs but before ads, you are €8 short per buyer. At €50 contribution, €10 remains before overhead. The same €40 CAC can lead to different decisions."][step] : train ? "Calculate the advertising-only cost per new customer. Hints are available at any time." : "Your manager proposes doubling the advertising budget. Explain whether the information provided is enough to support that decision."}</p>${learn ? `<div class="data"><div class="datum"><small>Advertising spend</small><strong>€12,000</strong></div><div class="datum"><small>Ad-attributed new customers</small><strong>300</strong></div></div>${step >= 1 ? '<div class="explain"><div class="formula">Paid-media CAC = <span class="fraction"><span>Ad spend</span><span>New attributed customers</span></span></div>' + (step >= 2 ? "<strong>€12,000 ÷ 300 = €40</strong>" : "") + "</div>" : ""}${step === 3 ? '<div class="notice">Next evidence: contribution margin per customer, retention, full acquisition costs and incremental lift.</div>' : ""}<div class="actions">${step > 0 ? btn("← Back", "step-back") : ""}${step < 3 ? btn("Continue →", "step-next", true) : btn("Continue to training →", "mode-train", true)}</div>` : practice(train)}</div><aside><div class="panel"><h3>${learn ? "Lesson outline" : train ? "Your support toolkit" : "Decision toolkit"}</h3>${learn ? `<ol class="steps">${labels.map((l, i) => `<li class="${i === step ? "current" : ""}"><span class="stepnum">${i < step ? "✓" : i + 1}</span>${l}</li>`).join("")}</ol>` : `<p class="muted tiny">${train ? "Use hints whenever you need them. Your passport shows what you solved with support and what you solved on your own." : "Open-ended reasoning requires a rubric and review; no automatic mastery claim."}</p>`}<div class="actions">${btn("Formula library", "book")}</div>${calculator()}</div><div class="panel" style="margin-top:12px"><h3>Why this matters</h3><p class="muted tiny">As a marketing director, you need to connect acquisition costs to the economics of the business, not simply memorize a KPI.</p></div></aside></div>`
   );
 }
+const LIBRARY_TABS = Object.freeze(["formulas", "words", "python"]);
+// The free documentation of the Python activities: nothing is recorded here.
+let pythonNotes = null;
+const pythonNoteHtml = (e) => `<div class="refnote"><p><strong>${esc(e.title)}</strong> — ${esc(e.text)}</p><p class="tiny muted">In the activity <button type="button" class="linkish" data-action="py-open-${esc(e.exercise)}">${esc(e.activity)}</button></p></div>`;
+function pythonNotesHtml(query) {
+  pythonNotes ??= pythonReference(PY_MODULES);
+  const found = findReference(pythonNotes, query);
+  const count = `<p class="tiny muted" role="status">${found.length ? `${found.length} explanation${found.length > 1 ? "s" : ""}` : "Nothing found. Try one word, or the name of a function."}</p>`;
+  if (query.trim()) return count + found.slice(0, 60).map(pythonNoteHtml).join("") + (found.length > 60 ? '<p class="tiny muted">Only the first 60 are shown: add a word.</p>' : "");
+  return count + PY_MODULES.map((m) => [m.title, found.filter((e) => e.module === m.title)]).map(([title, list]) => `<details><summary>${esc(title)} <span class="tiny muted">${list.length}</span></summary>${list.map(pythonNoteHtml).join("")}</details>`).join("");
+}
 function library() {
-  const tab = libraryTab === "words" ? "words" : "formulas";
+  const tab = LIBRARY_TABS.includes(libraryTab) ? libraryTab : "formulas";
   return (
     heading(
       "LIBRARY",
-      "Formulas and words",
-      "Every formula used in the labs and every Academy word, in one place.",
+      "Formulas, words and Python",
+      "Every formula used in the labs, every Academy word and the explanations of the Python activities, in one place.",
     ) +
-    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Academy words</button></div>` +
-    (tab === "words"
+    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Academy words</button><button type="button" role="tab" id="lib-tab-python" aria-selected="${tab === "python"}" aria-controls="libpanel" tabindex="${tab === "python" ? 0 : -1}" data-action="library-tab-python">Python</button></div>` +
+    (tab === "python"
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-python" class="section"><input class="field filter" id="pythonSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the Python explanations" placeholder="Search sorted, groupby, %, LEFT JOIN…"><div class="panel" id="pythonNotes">${pythonNotesHtml("")}</div></div>`
+      : tab === "words"
       ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><div class="tablewrap"><table class="table"><caption class="sr">Academy words</caption><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>${ACADEMY_WORDS.map(([w, d], wi) => `<tr data-academy-word="${esc(w)}" data-word-index="${wi}"><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div></div>`
       : `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-formulas" class="section"><input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div></div>`)
   );
@@ -1218,7 +1232,7 @@ const SEARCH_PAGES = Object.freeze([
   { title: "Learn", route: "learn", subtitle: "Labs, chapters, lessons and your path", keywords: "learn labs finance python atlas path chapters lessons coming later" },
   { title: "Missions", route: "missions", subtitle: "Run Harbor & Pine, finance missions and recommendations", keywords: "harbor pine company journey missions professional cases deep work recommendations" },
   { title: "Passport", route: "passport", subtitle: "Skills, evidence and practice history", keywords: "passport skills evidence practice history levels" },
-  { title: "Library", route: "library", subtitle: "Formulas and Academy glossary", keywords: "library formulas glossary words definitions" },
+  { title: "Library", route: "library", subtitle: "Formulas, Academy glossary and Python explanations", keywords: "library formulas glossary words definitions python reference documentation cheat sheet" },
   { title: "Backup", route: "backup", subtitle: "Export or merge a backup file", keywords: "backup export import restore merge save download file" },
   { title: "Settings", route: "settings", subtitle: "Theme, animations, code size, line wrap and shortcuts", keywords: "settings preferences theme dark light system motion code size wrap shortcuts" },
   { title: "Reviews", route: "review", subtitle: "Optional reviews of earlier skills", keywords: "reviews review practice retention" },
@@ -1331,6 +1345,9 @@ function buildSearchIndex() {
     });
   }
 
+  for (const e of (pythonNotes ??= pythonReference(PY_MODULES)))
+    add({ kind: "note", category: "Python explanation", title: e.title, subtitle: e.text, keywords: e.activity, query: e.title });
+
   if (atlasUI) {
     for (const item of ATLAS_WORK_ITEMS) {
       if (!item?.id || !item?.title) continue;
@@ -1404,6 +1421,8 @@ function filterSearchEntries(query) {
     if (pos >= 0) score += Math.max(0, 40 - Math.min(40, Math.floor(pos / 8)));
     const kindWeight = { lesson: 8, formula: 7, python: 6, atlas: 5, "atlas-js": 4, mission: 3, word: 2, page: 1 };
     score += kindWeight[entry.kind] ?? 0;
+    // An explanation comes first for its own name only: activities before texts.
+    if (entry.kind === "note" && score < 800) score -= 150;
     scored.push({ entry, score });
   }
   scored.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
@@ -1528,6 +1547,14 @@ async function activateSearchResult(index) {
       target.focus();
       target.scrollIntoView?.({ block: "nearest" });
     } else input?.focus();
+    return;
+  }
+  if (entry.kind === "note") {
+    libraryTab = "python";
+    go("library", "#pythonSearch");
+    const input = $("pythonSearch");
+    input.value = entry.query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
     return;
   }
   if (entry.kind === "word") {
@@ -2732,6 +2759,7 @@ document.addEventListener("input", (e) => {
   const t = e.target;
   if (t.id === "settings-code-size") applyCodeSizeControl(t.value);
   if (t.id === "globalSearchInput") renderSearchResults(t.value);
+  if (t.id === "pythonSearch" && $("pythonNotes")) $("pythonNotes").innerHTML = pythonNotesHtml(t.value);
   if (t.id === "search" && $("formulaList")) $("formulaList").innerHTML = formulaItems(t.value);
   if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
   if (t.id === "decision") {
@@ -2847,7 +2875,7 @@ document.addEventListener("click", (e) => {
     return seek(50);
   }
   if (a.startsWith("library-tab-")) {
-    libraryTab = a.slice("library-tab-".length) === "words" ? "words" : "formulas";
+    libraryTab = LIBRARY_TABS.find((tab) => a === "library-tab-" + tab) ?? "formulas";
     render();
     document.getElementById("lib-tab-" + libraryTab)?.focus();
     return;

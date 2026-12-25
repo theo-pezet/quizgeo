@@ -169,7 +169,8 @@ def test_work_is_shared_with_the_diagnostic_workspace_and_survives_a_reload(jspa
     wait_until(p, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
     assert p.input_value("#atlasJsCode") == item_of(p, "functions")["starter"]
     p.locator("[data-action^='atlas-lesson-restore-']").nth(1).click()
-    assert p.input_value("#atlasJsCode") == "// after\n"
+    # The editor changes once the save is confirmed.
+    wait_until(p, "document.getElementById('atlasJsCode').value === '// after\\n'")
     assert p.errors == []
 
 

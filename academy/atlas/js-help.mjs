@@ -5,7 +5,7 @@ const WORDS = ["const", "let", "var", "function", "if", "else", "for", "of", "wh
 const GLOBALS = ["document", "console", "Math", "Number", "String", "Object", "Array", "JSON", "parseInt", "parseFloat", "isNaN", "undefined"];
 const MEMBERS = [
   "addEventListener", "querySelector", "getElementById", "createElement", "textContent", "classList", "append", "appendChild", "replaceChildren", "setAttribute", "removeAttribute", "getAttribute",
-  "preventDefault", "value", "checked", "disabled", "focus", "dataset", "closest", "trim", "toLowerCase", "toUpperCase", "toFixed", "includes", "startsWith", "endsWith", "indexOf", "slice", "split", "replace",
+  "preventDefault", "value", "checked", "disabled", "hidden", "className", "contains", "add", "remove", "toggle", "focus", "dataset", "closest", "trim", "toLowerCase", "toUpperCase", "toFixed", "includes", "startsWith", "endsWith", "indexOf", "slice", "split", "replace",
   "push", "filter", "map", "forEach", "find", "sort", "join", "length", "log", "round", "stringify", "parse", "target",
 ];
 
@@ -50,6 +50,14 @@ const ELSEWHERE = {
   range: "To repeat, write for (let i = 0; i < 3; i++) { … }.",
   str: "To make a text from a number, write String(…).",
   int: "To make a number from a text, write Number(…).",
+};
+// Tools of a full browser that this page does not have.
+const BROWSER = {
+  fetch: "There is no real server here. Use the function given in the brief, with a function that receives the answer.",
+  setTimeout: "There is no clock here. The buttons of the page say when something happens.",
+  setInterval: "There is no clock here. The buttons of the page say when something happens.",
+  window: "window is not available here. Use document, or the functions given in the brief.",
+  localStorage: "The browser's memory is not available directly. Use the functions given in the brief.",
 };
 const MATH = ["round", "floor", "ceil", "max", "min", "abs"];
 // What a method works on, when it works on one kind of value only.
@@ -119,6 +127,8 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (/\d,\d/.test(bare) && has(/^Expected an identifier/)) return "Decimals use a dot: 1.5, not 1,5.";
   if (has(/^Object shorthand/) && /[{,]\s*(?:[\w$]+|"")\s*=/.test(bare)) return "Inside an object, write a colon between the name and the value: { price: 24 }.";
   if (has(/^Object shorthand/)) return "Inside an object, each pair is name: value, with commas between pairs: { price: 24, name: \"Lamp\" }.";
+  if (has(/^(?:await|async) /)) return "async and await do not work here. Give a function instead: it runs when the answer arrives.";
+  if ((m = has(/^Identifier "([^"]+)" is outside/)) && BROWSER[m[1]]) return BROWSER[m[1]];
   if ((m = has(/^Identifier "([^"]+)" is outside/))) return `${m[1]} is not available here. Use only what the brief gives you.`;
   if ((m = has(/^Identifier "([^"]+)" has already been declared/))) return `${m[1]} exists already. To give it a new value, write ${m[1]} = … without const or let.`;
   if (has(/is read-only/) && /\b(?:if|while)\s*\([^=!<>]*[^=!<>]=[^=>]/.test(bare)) return "To compare two values, write === (three signs). One = gives a new value.";
@@ -138,6 +148,10 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Bitwise operators/)) return "For “and”, write &&. For “or”, write ||.";
   if (has(/^for\.\.\.in|^the in operator/)) return "To go through an array, write for (const item of items).";
   if (has(/^Unsupported selector/) && /getElementById\(\s*["']#/.test(source)) return "getElementById takes the id alone, without #.";
+  if (has(/^cannot read property 'Symbol\.iterator' of/)) return `This for … of has nothing to go through: the value after “of” is ${/null$/.test(message) ? "null: it is empty. Test it first" : "undefined. Check its spelling, and look at it with console.log"}.`;
+  if (has(/^cannot read property '(?:then|catch)' of undefined/)) return "This function gives nothing back, so .then has nothing to work on. Give it a function, which runs when the answer arrives.";
+  if (has(/^cannot convert to object/)) return "This value is null or undefined, so it has no names to read. Test it first, or look where it gets its value.";
+  if (has(/^value is not iterable/) && /\baskServer\b/.test(code)) return "for … of needs an array. When the server answers, your function receives two values in this order: status, then data. Look at both with console.log.";
   if (has(/^value is not iterable/)) return "for … of goes through an array (or the letters of a text). This value is something else: look at it with console.log.";
   if (has(/^(?:expecting property name|Unexpected end of JSON|unexpected token: )/) && /JSON\.parse/.test(code)) return "This text is not JSON. It may be empty or undefined, or its names and texts have no double quotes: {\"price\": 24}.";
   if (has(/^Execution exceeded the \d+ ms/)) return "The code never ended. In a loop, the value of the condition must change until the loop stops.";
@@ -157,6 +171,10 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
       const near = MEMBERS.includes(member) ? null : closest(member, MEMBERS);
       if (near) return didYouMean(near);
     }
+    if (has(/^not/) && (m = /\.\s*(textContent|value|checked|disabled|hidden|className)\s*\(/.exec(bare))) return `${m[1]} is a value, not a function. Write element.${m[1]} = …`;
+    if (has(/^not/) && /\.\s*length\s*\(/.test(bare)) return "length is a value, not a function: write items.length, without ( ).";
+    if (has(/^not/) && /\.\s*contains\s*\(/.test(bare) && !/classList/.test(bare)) return "For a text or an array, write .includes(…).";
+    if (has(/^not/) && /\.\s*(?:add|append)\s*\(/.test(bare) && !/classList/.test(bare)) return "To add to an array, write .push(…). To add an element to the page, write .append(…).";
     const calls = [...bare.matchAll(/\.\s*([A-Za-z]+)\s*\(/g)].map(([, name]) => name).filter((name) => name !== "log");
     if (has(/^not/) && calls.length === 1 && WORKS_ON[calls[0]]) return `.${calls[0]}() works on ${WORKS_ON[calls[0]]}. The value before it is something else: look at it with console.log.`;
     return has(/^not/) ? "What stands before the ( ) is not a function. Check its spelling and its type." : "Elements have no property with this name. Check its spelling.";

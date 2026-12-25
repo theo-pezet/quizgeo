@@ -731,3 +731,48 @@
 **Constat.** La plupart étaient vagues (« Print the values and their type() »). Trois étaient faux : un deux-points oublié après `except` parlait d'alignement, `values.round()` proposait `count`, une colonne absente d'un tableau parlait de liste vide.
 **Décision.** 42 règles ajoutées : chacune dit la cause et ce qu'il faut écrire. Ils sont lus avant la suggestion « Did you mean » de Python.
 **Vérifié.** 38 erreurs rejouées dans le vrai Python (`errors-steps.test.mjs`) et 12 messages de NumPy enregistrés, car NumPy n'est pas dans la CI générale. Les tests déjà en place passent sans changement.
+
+## D-107 — JavaScript : les conseils propres au serveur, à la mémoire et aux listes
+
+**Constat.** D-088 couvrait les erreurs générales. 47 nouvelles lignes fautives, propres aux modules récents, montrent des trous : `await`, `async` et `Object.keys(null)` sans aucun conseil ; `.then`, `fetch`, `setTimeout`, `.length()` et `.contains()` avec un conseil trop général.
+**Décision.** Un conseil exact pour chacun. Quand la réponse du serveur est lue dans le mauvais ordre, le conseil rappelle : `status`, puis `data`.
+**Ce qui ne change pas.** Le moteur, le contrat de langage, la correction et les exercices.
+**Preuve.** 15 cas passent par le vrai moteur dans les tests.
+
+## D-108 — Python : un plan de construction pour les exercices les plus longs
+
+**Constat.** Des exercices des Modules 3, 6 et 7 demandent de 30 à 70 lignes de plus que le code de départ, sans palier, et un seul contrôle final.
+**Décision.** Ces exercices affichent « One way to build it, in n steps ». Chaque étape donne un texte, quelques lignes à essayer et ce qu'elles doivent afficher. Le bouton « Try step n » les place sous le code, lance le programme et compare. Il remplace les lignes d'une autre étape, jamais celles de l'apprenant.
+**Pas une aide.** Même choix que pour ATLAS (D-100) : rien n'est enregistré et « on your own » reste possible. À auditer.
+**Vérifié.** Un test construit chaque exercice dans l'ordre du plan : après une étape, ses lignes affichent le bon résultat alors que la suite n'est pas écrite, et l'étape d'après échoue encore. Un long exercice ajouté sans plan fait échouer ce test.
+**Trouvé en route.** Le code de départ de `py6.load-sqlite` charge deux fois : il plante à la première étape. L'exercice est publié, donc inchangé ; le plan le dit.
+**Exception.** La réparation `py7.debug-leakage` n'a pas de plan : il nommerait les défauts à trouver.
+
+## D-109 — Un bloc de code ouvert ne coupe plus l'énoncé
+
+**Constat.** Défaut présent dans QA9 : dans l'atelier Python, ouvrir « See the tests », un fichier ou la solution élargissait tout l'énoncé à 1 128 px. Le texte était coupé à droite, sur téléphone comme sur ordinateur.
+**Décision.** La colonne de l'énoncé garde sa largeur ; une longue ligne de code défile dans son bloc. Une règle de CSS.
+**Vérifié.** Tous les blocs ouverts, à 390 et à 1 280 px, dans un test.
+
+## D-110 — Bibliothèque : un onglet « Python »
+
+**Constat.** 467 courtes explications (`sorted`, `groupby`, `LEFT JOIN`…) n'existaient qu'à l'intérieur des activités : impossible de les retrouver sans se souvenir de laquelle.
+**Décision.** Troisième onglet, « Python » : 439 explications rangées par module, un champ de recherche qui accepte aussi les signes (`//`, `%`), et un lien vers l'activité. Les textes répétés dans trois activités ou plus décrivent leurs données : ils sont laissés de côté. La recherche générale les trouve par leur nom.
+**Passeport.** Rien n'est enregistré. C'est déjà la règle dans l'activité, où cette documentation est « free to use ».
+
+## D-111 — Un code qui n'a pas pu être enregistré n'est plus jamais remplacé
+
+**Constat.** La CI de la PR 128 a échoué une fois, sous WebKit. Ce n'était pas du hasard : sur une machine lente, l'enregistrement automatique avait le temps d'échouer avant le clic sur « Start again ». L'atelier HTML croyait alors le code enregistré et l'effaçait de l'écran. La même perte, stockage plein, a été reproduite dans les formulaires, les leçons JavaScript et l'atelier Python.
+**Décision.** Une règle pour tous : si le code à l'écran n'est pas réellement enregistré, il reste (ou revient aussitôt) et la page dit « nothing was replaced ». L'ancien atelier JavaScript suit la même règle.
+**Aussi corrigé.** L'atelier Python affichait « Saved on this device » à côté d'un code que le navigateur avait refusé.
+**Vérifié.** Dix cas (cinq ateliers), avant et après l'échec de l'enregistrement automatique (`test_atlas_replace.py`), exécutés aussi sous Firefox et WebKit en CI. Aucun test publié n'a changé ; un test écrit ce week-end (`test_atlas_lessons.py`) attend maintenant la confirmation avant de lire l'éditeur.
+
+## D-112 — Python : l'historique promis existe enfin, et remettre un vieux code n'invente pas de réussite
+
+**Constat.** « Reset » promet : « Your current code stays in the history ». C'était vrai en mémoire, mais aucun écran ne montrait cet historique, y compris dans QA9. Dans les projets, la liste existait mais restait celle de l'ouverture de la page.
+**Décision.** Sous l'éditeur de chaque exercice : « History of your code », une ligne par version différente (12 au plus), et « Put back ». La liste suit chaque enregistrement. Pendant une révision (« Review »), elle est masquée : on y repart du code de départ.
+**Passeport.** Un « Reset » est un nouveau départ : les indices de plus de 7 jours cessent de compter. Remettre un code d'avant ce départ l'annule donc ; sinon un vieux code réussi avec aide passerait pour une réussite seul. Un départ déjà réussi garde sa preuve. Les genres de version ne changent pas : QA9 lit toujours ces données. À auditer.
+**Limite.** Le « Reset » annulé devient une version ordinaire. Importer ensuite une sauvegarde plus ancienne signale un conflit sur cette version ; la version locale est gardée.
+**Défaut de QA9 corrigé.** Dans un projet, taper puis remettre une version dans la demi-seconde laissait l'enregistrement en retard revenir par-dessus. Et avec un stockage plein, un projet affichait encore « saved ».
+**Vérifié.** `versions.test.mjs` (quatre règles, dont le passeport) et `test_python_versions.py`.
+**Complément (troisième CI).** Un échec de `test_python_versions.py` montrait un vrai défaut, présent aussi dans QA9 : une page redessinée pendant une écriture affichait déjà « Saved on this device ». La sauvegarde dit maintenant si une écriture attend sa confirmation (`writing()`), et la page affiche « Saving… » jusque-là, dans les exercices, les projets et l'indicateur général.

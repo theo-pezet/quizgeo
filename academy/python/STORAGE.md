@@ -53,6 +53,7 @@ Tested: Node unit tests on an in-memory IndexedDB stand-in (migration, idempoten
 
 - **Autosave.** The code is saved 0.5 s after typing stops. An autosave replaces the previous autosave if that one is less than 2 minutes old.
 - **Kept revisions.** Run, Test and Reset create revisions that are kept. Reset keeps the replaced code in the history.
+- **Putting a version back** adds a `run` revision on top. A reset starts a new line of evidence (old hints stop counting), so putting back code from before a reset turns that reset into a `run` revision, unless the exercise was fully passed since. Old code never becomes a new proof.
 - **Cap.** At most 40 revisions per exercise. The oldest go first; the head is never removed.
 
 ## Evidence

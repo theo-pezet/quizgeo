@@ -129,3 +129,24 @@ test("an error kept as text finds its parts again", () => {
   assert.deepEqual(errorFrom("TimeoutError: Execution exceeded the 1000 ms limit."), { name: "TimeoutError", message: "Execution exceeded the 1000 ms limit.", line: null });
   for (const other of ["", null, undefined, "expected 3"]) assert.equal(errorFrom(other), null);
 });
+
+test("mistakes of the pages with a server, a memory and lists get their own advice", async () => {
+  for (const [code, expected] of [
+    ["async function a() {}", /async and await do not work/],
+    ['const d = await askServer("/products");', /async and await do not work/],
+    ['fetch("/products");', /no real server/],
+    ["setTimeout(function () {}, 100);", /no clock/],
+    ['localStorage.setItem("a", "b");', /functions given in the brief/],
+    ["function ask() {}\nask().then(function () {});", /gives nothing back/],
+    ["const data = {};\nfor (const p of data.products) { }", /value after “of” is undefined/],
+    ["const data = null;\nfor (const p of data) { }", /null: it is empty/],
+    ["Object.keys(null);", /no names to read/],
+    ['document.querySelector("#status").textContent("a");', /textContent is a value/],
+    ["const a = [1];\na.length();", /without \( \)/],
+    ['"abc".contains("a");', /\.includes/],
+    ["const a = [1];\na.add(2);", /\.push/],
+    ['document.querySelector("#status").classList.toggel("x");', /mean toggle\?/],
+  ]) assert.match(await help(code), expected, code);
+  const data = "function askServer(path, answer) { answer(200, []); }\naskServer(\"/products\", function (data) {\n  for (const p of data) { }\n});";
+  assert.match(await help(data), /status, then data/);
+});
