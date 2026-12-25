@@ -158,3 +158,4 @@
 - Finance : l'erreur classique est nommée dans tous les exercices chiffrés, sans changer la note (D-086).
 - PR 116 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `bb8a63f`.
 - Python : 160 vraies erreurs vérifiées, conseil juste pour chacune, y compris sous une vérification qui échoue (D-087).
+- PR 117 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `0df6536`.

@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`bb8a63f`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`0df6536`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -59,6 +59,7 @@
 | 114 | `b552bc2` | Une piste pour qui bloque, du vrai travail pour qui revient |
 | 115 | `7f2329e` | Missions terminées et texte à la taille du navigateur |
 | 116 | `bb8a63f` | Erreurs classiques nommées en Finance, contraste élevé |
+| 117 | `0df6536` | Conseils Python justes, erreurs classiques dans toutes les cases de Finance |
 
 ## C. Développements
 
