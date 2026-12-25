@@ -322,3 +322,10 @@
 **Décision.** Finance : le texte brut n'est plus écrit s'il est strictement identique à l'état ; s'il diffère, les deux restent. L'import accepte 20 Mo, ce qui couvre aussi les gros fichiers déjà téléchargés. Python : le fichier natif est accepté jusqu'à 50 Mo ; la limite de 5 Mo dans une sauvegarde globale ne change pas.
 **Compatibilité.** Même format. QA9 lit les nouveaux fichiers Finance, dans sa limite de 5 Mo, qu'ils atteignent bien plus tard.
 **Vérifié.** Un stockage de 4,9 millions de caractères s'exporte et se réimporte en entier, ancien et nouveau fichier.
+
+## D-054 — Protéger le travail de celui qui n'a jamais sauvegardé
+
+**Constat.** Tout le travail est dans le navigateur. Le rappel de sauvegarde ne s'affichait que pour ceux qui avaient déjà fait une sauvegarde. Et l'Academy ne demandait jamais au navigateur de garder les données quand l'appareil manque de place.
+**Décision.** Page Today : à partir de 10 réponses vérifiées sans aucun fichier enregistré, une ligne le signale et ouvre Backup. Elle disparaît au premier téléchargement. Page Backup : un bouton demande au navigateur de garder le travail, et la page affiche sa vraie réponse.
+**Choix.** La demande part seulement au clic : Firefox affiche une question à l'écran, elle ne doit pas surprendre. Si le navigateur ne sait pas répondre, rien n'est affiché.
+**Limite.** L'accord du navigateur n'empêche pas l'apprenant d'effacer lui-même ses données. La réponse réelle de Chrome, Firefox et Safari en ligne n'est pas testée : les tests la simulent.
