@@ -78,3 +78,8 @@
 - Modules 2 et 3 : exemple d'abord, explication en paragraphes courts (D-043).
 - PR 86 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `4acd926`, dont le contenu est identique à celui testé. PR 87 : le contrôle « package » a refusé un produit différent de l'épingle, comme prévu ; épingle refaite.
 - PR 87 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `9fe2268`.
+
+## Vendredi 25 décembre
+
+- Relecture de tous les exercices Python avec leur code de départ et leur solution. Défaut réel trouvé : `py6.export` refusait une bonne réponse environ 9 fois sur 100 (D-044, version 2). Contrôle permanent ajouté.
+- Messages des contrôles Python qui échouent rendus utiles (D-045).
