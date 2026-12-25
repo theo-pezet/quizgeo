@@ -306,5 +306,5 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 **`python/content/stat-steps.mjs`**, module `stats-first-steps`, neuf activités `py9.stat-*` juste avant Statistics : `spread`, `median`, `day`, `chance`, `shuffle` (test A/B par mélange), `interval`, `again` (bootstrap), `early` (arrêt trop tôt, à réparer), `trust` (questions).
 
 - Python simple, sans bibliothèque. Les fonctions qui tirent au sort reçoivent un générateur `rng` : même graine, même résultat.
-- Les simulations sont comparées à la valeur exacte, avec une marge de plus de six erreurs types ; d'autres façons de tirer passent (`stat-steps.test.mjs`).
+- Les simulations sont comparées à la valeur exacte, avec une marge de plus de 4,5 erreurs types ; d'autres façons de tirer passent (`stat-steps.test.mjs`).
 - Aucune compétence nouvelle.

@@ -383,11 +383,11 @@ print(chance_of(random.Random(7), 100, 0.05, 9, 2000))
       tests: tests(EXACT + `
 def test_nine():
     """9 orders or more, when the usual is 5: about 6 days in 100."""
-    _close(chance_of(_random.Random(SEED), 100, 0.05, 9, 2000), _at_least(9, 100, 0.05), 0.035, "Share of days with 9 orders or more")
+    _close(chance_of(_random.Random(SEED), 100, 0.05, 9, 800), _at_least(9, 100, 0.05), 0.04, "Share of days with 9 orders or more")
 
 def test_at_least():
     """“At least 5” includes the days with exactly 5."""
-    _close(chance_of(_random.Random(SEED + 1), 100, 0.05, 5, 2000), _at_least(5, 100, 0.05), 0.07, "Share of days with 5 orders or more")
+    _close(chance_of(_random.Random(SEED + 1), 100, 0.05, 5, 800), _at_least(5, 100, 0.05), 0.085, "Share of days with 5 orders or more")
 
 def test_sure_things():
     """At least 0 orders: always, so 1. At least 11 orders from 10 visitors: never, so 0."""
@@ -399,7 +399,7 @@ def test_new_data():
     r = _random.Random(SEED)
     visitors, rate = r.randint(30, 80), r.choice([0.1, 0.2, 0.3])
     orders = round(visitors * rate) + r.randint(0, 3)
-    _close(chance_of(_random.Random(SEED + 2), visitors, rate, orders, 2000), _at_least(orders, visitors, rate), 0.07, f"{orders} orders or more from {visitors} visitors at {rate}")`),
+    _close(chance_of(_random.Random(SEED + 2), visitors, rate, orders, 800), _at_least(orders, visitors, rate), 0.085, f"{orders} orders or more from {visitors} visitors at {rate}")`),
       wrong: [
         but(S.chance, [">= orders", "> orders"]),
         but(S.chance, [">= orders", "== orders"]),
@@ -454,12 +454,12 @@ def _groups(ka, na, kb, nb):
 def test_example():
     """6 and 13 orders from 100 visitors: luck does as much in about 15 mixes out of 100."""
     a, b = _groups(6, 100, 13, 100)
-    _close(lucky_share(_random.Random(SEED), a, b, 2000), _by_luck(6, 100, 13, 100), 0.05, "Share of mixes")
+    _close(lucky_share(_random.Random(SEED), a, b, 800), _by_luck(6, 100, 13, 100), 0.06, "Share of mixes")
 
 def test_clear_difference():
     """5 orders against 30 from 100 visitors: luck almost never does that."""
     a, b = _groups(5, 100, 30, 100)
-    _close(lucky_share(_random.Random(SEED), a, b, 500), 0, 0.02, "Share of mixes")
+    _close(lucky_share(_random.Random(SEED), a, b, 200), 0, 0.02, "Share of mixes")
 
 def test_no_difference():
     """Two equal groups: every mix does at least as much, so the share is 1."""
@@ -467,9 +467,9 @@ def test_no_difference():
     _close(lucky_share(_random.Random(SEED), a, b, 200), 1, 1e-9, "Share of mixes")
 
 def test_other_sizes():
-    """Groups of different sizes: 30 visitors against 90."""
-    a, b = _groups(12, 30, 18, 90)
-    _close(lucky_share(_random.Random(SEED), a, b, 2000), _by_luck(12, 30, 18, 90), 0.03, "Share of mixes, 30 and 90 visitors")
+    """Groups of different sizes: 10 visitors against 20."""
+    a, b = _groups(6, 10, 6, 20)
+    _close(lucky_share(_random.Random(SEED), a, b, 800), _by_luck(6, 10, 6, 20), 0.07, "Share of mixes, 10 and 20 visitors")
 
 def test_lists_unchanged():
     """The two lists stay as they were."""
@@ -607,7 +607,7 @@ def test_values_can_repeat():
 
 def test_interval():
     """For the twelve baskets, about 95% of the averages are between €35 and €67."""
-    got = average_interval(_random.Random(SEED), BASKETS, 2000)
+    got = average_interval(_random.Random(SEED), BASKETS, 1500)
     assert isinstance(got, (tuple, list)) and len(got) == 2, f"A pair is expected. Yours is: {got!r}."
     _close(got[0], 34.9, 2.5, "Low")
     _close(got[1], 67.2, 3.0, "High")

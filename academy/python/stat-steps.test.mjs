@@ -40,7 +40,7 @@ test("other right ways of writing pass", { timeout: 120_000 }, async (t) => {
       const failed = harness.get("run_tests")(ns, x.tests, seed, "").toJs({ dict_converter: Object.fromEntries }).filter((r) => !r.ok);
       assert.deepEqual(failed.map((r) => `${r.name}: ${r.message}`), [], `${x.id}\n${code}`);
       // Simulations must stay short on a phone, several times slower than here.
-      assert.ok(Date.now() - start < 4000, `${x.id} took ${Date.now() - start} ms`);
+      assert.ok(Date.now() - start < 2000, `${x.id} took ${Date.now() - start} ms`);
     }
   }
 });
@@ -48,7 +48,7 @@ test("other right ways of writing pass", { timeout: 120_000 }, async (t) => {
 test("a fair simulation almost never fails its own check", () => {
   // The margins of the tests, in standard errors of what they measure.
   const se = (p, times) => Math.sqrt((p * (1 - p)) / times);
-  for (const [margin, p, times] of [[0.035, 0.063, 2000], [0.07, 0.564, 2000], [0.07, 0.5, 2000], [0.05, 0.146, 2000], [0.03, 0.049, 2000]]) assert.ok(margin / se(p, times) > 6, `${margin} for ${p}`);
+  for (const [margin, p, times] of [[0.04, 0.063, 800], [0.085, 0.564, 800], [0.085, 0.5, 800], [0.06, 0.146, 800], [0.07, 0.235, 800]]) assert.ok(margin / se(p, times) > 4.5, `${margin} for ${p}`);
   assert.ok(0.7 / Math.sqrt((100 * 0.05 * 0.95) / 400) > 6);
 });
 
