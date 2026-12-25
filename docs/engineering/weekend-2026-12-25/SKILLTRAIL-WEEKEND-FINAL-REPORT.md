@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`7ac4505`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`a195b9a`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -51,6 +51,7 @@
 | 106 | `8e36b3e` | ATLAS Module 10 : clavier, focus et annonces |
 | 107 | `c73e3cc` | Le clavier garde sa place dans Academy |
 | 108 | `7ac4505` | ATLAS : long historique, horloge corrigée, vitesse |
+| 109 | `a195b9a` | Bibliothèque : retour à l'exercice ouvert |
 
 ## C. Développements
 
