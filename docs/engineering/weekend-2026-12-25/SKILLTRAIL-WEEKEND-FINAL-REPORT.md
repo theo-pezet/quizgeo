@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`e4b52a9`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`76c61eb`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -39,6 +39,7 @@
 | 94 | `68c78cc` | Sauvegardes : un fichier exporté peut toujours être réimporté |
 | 95 | `b3870f9` | Première sauvegarde suggérée, conservation demandée au navigateur |
 | 96 | `e4b52a9` | Démarrage : plus de page vide pendant le chargement ou après un échec |
+| 97 | `76c61eb` | Coupures réseau : ATLAS et Python retrouvent leur exécuteur |
 
 ## C. Développements
 
