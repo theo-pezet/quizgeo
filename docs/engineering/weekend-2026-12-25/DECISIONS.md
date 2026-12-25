@@ -489,4 +489,5 @@
 **Cause.** Le bouton datait d'avant les leçons : il prenait tout exercice ouvert pour l'ancienne séance d'entraînement.
 **Décision.** Le bouton ramène à l'exercice ouvert et le nomme (« ← Return to Percentages »), même sans rechargement. Un mode inconnu est ignoré.
 **Vérifié.** Test navigateur du chemin complet. Trois nouveaux parcours au hasard, 2 750 actions sur une centaine d'écrans chacun : aucune erreur, aucun texte cassé, aucun débordement.
+**Outil gardé.** `academy/tests/browser/random_walk.py`, à lancer à la main avec une graine ; hors CI, pour ne pas la rendre instable.
 **Limite.** Chromium seulement. Les téléchargements et la restauration sont exclus de ces parcours.
