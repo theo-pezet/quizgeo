@@ -123,7 +123,7 @@
 | Finance, leçons de tableur | Première formule, SUMIF, XLOOKUP, contrôles, rapport du lundi : 5 leçons | Comparé à LibreOffice, pas à Excel |
 | Bibliothèque « Compare » | La même question en tableur, SQL, Python et JavaScript | — |
 | Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 11 activités | Aucun vrai modèle ; prix inventés |
-| Conseils mesurés (D-140 à D-144) | Des milliers de fautes glissées dans du code juste : JavaScript, Python, HTML, CSS, SQL, Git et tableur disent mieux quoi corriger | On mesure qu'un conseil existe, pas qu'il aide un vrai débutant |
+| Conseils mesurés (D-140 à D-145) | Des milliers de fautes glissées dans du code juste : JavaScript, Python, HTML, CSS, SQL, Git et tableur disent mieux quoi corriger | On mesure qu'un conseil existe, pas qu'il aide un vrai débutant |
 | Nombres et signes du téléphone (D-138, D-139) | « 156,800 » n'est plus noté faux ; les guillemets courbes sont expliqués | Aucun vrai clavier de téléphone essayé |
 | Recherche (D-129) | Trouve par d'autres noms et dans le texte des leçons | Liste de synonymes issue de mon jugement |
 | Suite après une réussite (D-113, D-130, D-132) | Plus de cul-de-sac à la fin d'un module ou d'une leçon | — |
@@ -137,7 +137,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 144 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 145 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.

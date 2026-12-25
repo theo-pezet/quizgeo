@@ -256,3 +256,4 @@
 - HTML et CSS : six messages vagues remplacés par la correction à écrire (D-142).
 - SQL : 430 requêtes fautives ; phrase générale ramenée de 214 à 33 (D-143).
 - Git : message faux sur `git commit "…"` corrigé, pistes pour les noms mal tapés (D-144).
+- NumPy et pandas : 326 conseils plus précis sur 1 264 programmes fautifs, deux conseils faux corrigés (D-145).
