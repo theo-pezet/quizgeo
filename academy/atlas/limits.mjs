@@ -30,6 +30,11 @@ export const ATLAS_LIMITS = Object.freeze({
   // Both limits are measured in real UTF-8 bytes (not UTF-16 code units):
   // state is the stored JSON document, backup is the final indented JSON file.
   stateBytes: 4000000,
+  // Above this size, saving first shortens old history to `historyWhenLarge`
+  // entries per exercise. Well below stateBytes: the indented backup is up to
+  // 1.5 times larger than the stored document and must stay under backupBytes.
+  largeStateBytes: 2500000,
+  historyWhenLarge: 10,
   // Legacy alias kept for existing callers; it is enforced in UTF-8 bytes.
   stateChars: 4000000,
   backupBytes: 5000000,

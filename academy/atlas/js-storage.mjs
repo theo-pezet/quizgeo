@@ -889,7 +889,7 @@ export function atlasJsRecordIds(data) {
   return ids;
 }
 
-export function pruneAtlasJsHistory(container, activityId) {
+export function pruneAtlasJsHistory(container, activityId, keep = ATLAS_LIMITS.jsRevisionsPerWork) {
   const list = container.revisions[activityId] ?? [];
   const droppedRevisions = [];
   // A confirmed evaluated attempt is evidence: its check revision is never
@@ -900,7 +900,7 @@ export function pruneAtlasJsHistory(container, activityId) {
       .filter((attempt) => attempt && typeof attempt.codeRevisionId === "string")
       .map((attempt) => attempt.codeRevisionId),
   );
-  let ordinaryOverflow = list.filter((revision) => !evidenceRevisionIds.has(revision.id)).length - ATLAS_LIMITS.jsRevisionsPerWork;
+  let ordinaryOverflow = list.filter((revision) => !evidenceRevisionIds.has(revision.id)).length - keep;
   if (ordinaryOverflow > 0) {
     let index = 0;
     while (index < list.length && ordinaryOverflow > 0) {

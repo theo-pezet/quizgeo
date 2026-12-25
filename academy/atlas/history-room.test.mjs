@@ -1,0 +1,61 @@
+// A long practice history never makes saving, or the backup file, impossible.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createNodeFormsRunner } from "../tests/forms-node-runtime.mjs";
+import { createAtlasState, exportAtlasBackup, parseAtlasBackup, utf8ByteLength } from "./contract.mjs";
+import * as C from "./forms-curriculum.mjs";
+import * as S from "./forms-storage.mjs";
+import { ATLAS_LIMITS } from "./limits.mjs";
+import { makeRoom } from "./storage.mjs";
+
+const size = (state) => utf8ByteLength(JSON.stringify(state));
+const T = Date.UTC(2026, 11, 25);
+
+test("many checks on every exercise: the backup stays possible, the evidence stays", async () => {
+  const runner = await createNodeFormsRunner();
+  const facts = new Map();
+  for (const item of C.FORMS_ALL_ITEMS) {
+    const run = async (code) => {
+      const seen = [];
+      for (const s of C.buildFormsPlan(item, 4)) seen.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(code, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
+      return seen;
+    };
+    facts.set(item, { good: await run(item.solution), bad: await run(item.starter) });
+  }
+  // With the old rule alone, the document becomes too large to export.
+  const fill = (room) => {
+    const state = createAtlasState();
+    state.forms = S.createFormsData();
+    let n = 0;
+    for (let round = 0; round < 45; round++) {
+      for (const [item, { good, bad }] of facts) {
+        const pass = round === 0 || round > 30;
+        S.saveFormsAttempt(state.forms, { activityId: item.id, code: `${item.solution}\n// ${round} ${"note ".repeat(300)}`, seed: 4, observations: pass ? good : bad, at: new Date(T + ++n * 60000).toISOString() });
+      }
+      if (room) makeRoom(state);
+    }
+    return state;
+  };
+  const before = fill(false);
+  assert.throws(() => exportAtlasBackup(before), /UTF-8 bytes/);
+
+  const after = fill(true);
+  assert.ok(size(after) <= ATLAS_LIMITS.largeStateBytes, String(size(after)));
+  const backup = exportAtlasBackup(after);
+  assert.deepEqual(parseAtlasBackup(JSON.parse(JSON.stringify(backup))).data.forms, after.forms);
+  const [kept, full] = [after, before].map((s) => S.formsEvidence(s.forms));
+  for (const [id, skill] of Object.entries(full.skills)) assert.equal(kept.skills[id].status, skill.status, id);
+  assert.deepEqual(kept.passedItemIds, full.passedItemIds);
+  assert.deepEqual(after.forms.drafts, before.forms.drafts);
+});
+
+test("a normal history is left alone; a large one keeps the newest versions", () => {
+  const state = createAtlasState();
+  const id = "atlas.html-document";
+  state.revisions[id] = Array.from({ length: 40 }, (_, i) => ({ id: `r${i}`, at: new Date(T + i * 1000).toISOString(), kind: "autosave", html: "x", css: "" }));
+  assert.equal(makeRoom(state), false);
+  assert.equal(state.revisions[id].length, 40);
+  state.drafts[id] = { html: "x".repeat(ATLAS_LIMITS.largeStateBytes), css: "", updatedAt: new Date(T).toISOString() };
+  assert.equal(makeRoom(state), true);
+  assert.deepEqual(state.revisions[id].map((r) => r.id), Array.from({ length: ATLAS_LIMITS.historyWhenLarge }, (_, i) => `r${30 + i}`));
+});
