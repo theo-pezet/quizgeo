@@ -6,6 +6,8 @@
 - **Branches ouvertes :** `claude/friday-*` (branches de travail). PR 61 à 99 fusionnées, sauf la 82, remplacée par la 83
 - **Avant lundi :** QA12 prête contient les PR 61 à 99. Refaire l’épingle et avancer `academy/qa12-ready` après chaque lot dont la CI est verte
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
+- **Rythme (Théo, 25 déc. matin) :** 6 % du quota hebdomadaire utilisés depuis jeudi 22 h ; il vise 100 % lundi à minuit (remise à zéro lundi 3 h, heure de Paris). Il faut environ trois fois plus de travail par heure : enchaîner les missions sans s'arrêter entre deux, préparer la suivante pendant la CI, choisir des chantiers plus grands. Le compteur n'est pas visible depuis la session : se recaler quand Théo donne un chiffre. La qualité et les limites du mandat passent avant le quota.
+- **Chantiers prévus :** 1) stockage Finance sans limite proche ; 2) relecture critique de tout le contenu, du point de vue d'un débutant ; 3) projet transversal Finance, Python et ATLAS ; 4) nouveaux modules si les trois premiers sont solides.
 
 | Mission | État |
 |---|---|
