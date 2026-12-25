@@ -204,3 +204,4 @@
 - PR 130 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `4576371`.
 - Finance : trois leçons de tableur sur les tableaux (SUMIF, XLOOKUP, contrôles), correcteur à neuf variantes, comparé à LibreOffice (D-116).
 - PR 131 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `30fc97d`.
+- Bibliothèque : onglet « Compare », huit questions en tableur, SQL, Python et JavaScript (D-117).

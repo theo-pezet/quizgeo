@@ -2150,6 +2150,36 @@ button.tile {
 .libtabs {
   margin-top: var(--space-4);
 }
+.comparetables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-block: 1rem;
+}
+.comparetables .table {
+  width: auto;
+}
+.comparetables caption {
+  text-align: left;
+  font-weight: 700;
+}
+#compareList h3 {
+  margin: 1.2rem 0 .4rem;
+  font-size: 1rem;
+}
+#compareList pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#compareList .linkish {
+  text-align: left;
+}
+.comparetrap {
+  margin-top: 1rem;
+  padding: 10px 12px;
+  border-left: 3px solid var(--brand);
+  background: var(--brand-soft);
+}
 .labtabs {
   display: flex;
   gap: 6px;

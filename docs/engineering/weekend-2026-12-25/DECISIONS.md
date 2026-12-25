@@ -808,3 +808,10 @@
 **Preuve.** 3 912 résultats comparés à LibreOffice ; un défaut trouvé et corrigé. Écarts restants et limites : `academy/sheet/TABLES.md`.
 **Écarté.** Un dixième chapitre : un test publié fixe le programme à neuf. Les leçons sont donc dans « Business Finance ».
 **À auditer.** Deux tests publiés ont été complétés, sans rien retirer : les réponses de référence des nouveaux exercices (`content.test.mjs`, `test_lessons.py`).
+
+## D-117 — Bibliothèque : un onglet « Compare »
+
+**Constat.** Les laboratoires enseignent les mêmes gestes (grouper, filtrer, rapprocher deux tableaux) sans jamais le dire. Un apprenant qui connaît SUMIF ne sait pas que GROUP BY répond à la même question.
+**Décision.** Huit questions sur deux petits tableaux, chacune en tableur, SQL, Python (pandas) et JavaScript, avec un piège à connaître et un lien vers l'exercice de chaque laboratoire. Trouvable aussi par la recherche.
+**Preuve.** Chaque ligne de code affichée est exécutée par les tests et doit donner la réponse écrite. pandas est vérifié par la CI scientifique.
+**Limite.** Rien n'est enregistré au passeport, comme pour les onglets « Python » et « Web ».
