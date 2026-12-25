@@ -44,7 +44,59 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "beginner, beginners, start, getting started": "your first",
   "split test, experiment": "a/b test",
   "tax, taxes": "vat",
-}).flatMap(([typed, found]) => typed.split(", ").map((word) => [word, found]))));
+  // French, for learners who know the idea before its English name.
+  "moyenne, moyennes": "average",
+  "médiane": "median",
+  "écart type": "standard deviation",
+  "marge, marges, marge brute": "margin",
+  "chiffre d'affaires, ventes": "revenue",
+  "bénéfice, bénéfices, résultat": "profit",
+  "coût, coûts, coût fixe, charges": "cost",
+  "seuil de rentabilité, point mort": "break-even",
+  "trésorerie": "cash",
+  "prévision, prévisions": "forecast",
+  "pourcentage, pourcentages": "percentage",
+  "tva": "vat",
+  "client, clients": "customer",
+  "commande, commandes": "order",
+  "livraison": "delivery",
+  "publicité, pub": "advertising",
+  "taux de conversion": "conversion rate",
+  "panier moyen": "aov",
+  "fidélisation": "retention",
+  "tableur, feuille de calcul": "spreadsheet",
+  "recherchev, recherchex": "vlookup",
+  "somme.si": "sumif",
+  "graphique, graphiques, courbe": "chart",
+  "tableau, tableaux": "table",
+  "boucle, boucles": "loop",
+  "liste, listes": "list",
+  "dictionnaire, dictionnaires": "dictionary",
+  "fonction, fonctions": "function",
+  "fichier, fichiers": "file",
+  "erreur, erreurs": "error",
+  "trier": "sort",
+  "filtrer": "filter",
+  "base de données": "sql",
+  "jointure, jointures": "join",
+  "chaîne, chaîne de caractères, texte": "text",
+  "lien, liens": "link",
+  "image de produit, photographie": "picture",
+  "couleur, couleurs": "colour",
+  "bouton, boutons": "button",
+  "formulaire, formulaires": "form",
+  "titre, titres": "title",
+  "clavier": "keyboard",
+  "accessibilité": "screen reader",
+  "serveur": "server",
+  "mot de passe, mots de passe": "api keys",
+  "hasard, probabilité, probabilités": "probability",
+  "intervalle de confiance": "confidence interval",
+  "ia, intelligence artificielle, modèle de langage": "language model",
+  "apprentissage automatique": "predict",
+  "débutant, débuter, commencer": "your first",
+  "sauvegarde, sauvegarder": "backup",
+}).flatMap(([typed, found]) => typed.split(", ").map((word) => [searchNormalize(word), found]))));
 
 export function searchEntry(entry, order = 0) {
   const { lesson = "", ...shown } = entry;
@@ -74,7 +126,7 @@ function search(entries, query) {
   for (const entry of entries) {
     let score;
     if (entry.titleC === compact) score = 1000;
-    else if (phrase.first.test(entry.titleN)) score = 800;
+    else if (phrase.first.test(entry.titleN)) score = phrase.whole.test(entry.titleN) ? 800 : 640; // “margin” before “marginal”
     else if (phrase.start.test(entry.titleN)) score = 600;
     else if (phrase.start.test(entry.hayN)) score = 300;
     else if (words.length && words.every((word) => word.start.test(entry.hayN))) score = 200;
