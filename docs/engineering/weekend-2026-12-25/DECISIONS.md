@@ -456,3 +456,4 @@
 **Vérification.** 60 essais sur chacun des 14 exercices : sans allègement, enregistrement refusé ; avec, tout passe et le passeport garde les mêmes statuts et les mêmes dates. 40 essais sur tous les exercices des Modules 2 à 10 : l'export reste possible.
 **Ce qui change à l'écran.** Le nombre d'anciennes vérifications affiché peut baisser. Aucune donnée n'est retirée tant que le document est petit.
 **Compatibilité.** Même format : QA9 lit un document allégé. Publier QA12 débloque quelqu'un qui aurait atteint la limite.
+**Les autres laboratoires, mesurés aussi.** Un résultat HTML/CSS pèse 0,6 Ko : la limite est à environ 5 000 essais. En Python, les plus anciens résultats laissent leur place après 5 000 essais, sans bloquer.
