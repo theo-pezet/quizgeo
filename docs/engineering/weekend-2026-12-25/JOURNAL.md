@@ -211,3 +211,4 @@
 - Python : module « A language model in your program », onze activités sans modèle réel (D-119).
 - Python : projet libre « Should an assistant sort the messages? », avec données, corrigé recalculé et test dans le vrai Runner (D-120).
 - Tableur : plantage sur une référence hors feuille corrigé, correction quatre fois plus rapide à résultats identiques (D-121).
+- PR 133 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `1f7e5db`.

@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`14ad6bc`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`1f7e5db`).
 - **Fusions :** toutes par commit de fusion, sans réécriture d'historique.
 
 | PR | Fusion | Sujet |
@@ -75,6 +75,7 @@
 | 130 | `4576371` | ATLAS Module 12 : Git ; révision Python jamais commencée sur un code non enregistré |
 | 131 | `30fc97d` | Finance : trois leçons de tableur sur les tableaux (SUMIF, XLOOKUP, contrôles) |
 | 132 | `14ad6bc` | Bibliothèque « Compare » et leçon « Build the Monday report » |
+| 133 | `1f7e5db` | Python : module « A language model in your program », projet libre, tableur corrigé |
 
 ## C. Développements
 
