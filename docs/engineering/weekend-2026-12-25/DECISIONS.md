@@ -930,3 +930,11 @@ Une requête correcte en syntaxe mais fausse recevait « 5 rows expected, your q
 Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son projet refusait toute page contenant un tel lien. Les adresses `https://`, `mailto:` et `tel:` sont maintenant lues dans les pages HTML (Modules 0A, 1B et 2B). Le projet demande toujours un lien vers une partie de la page.
 
 **Isolation inchangée.** L'adresse n'est jamais transmise à l'aperçu, qui affiche un lien sans destination. Contrôlé : clic sans effet, aucune requête extérieure, adresses `javascript:`, `data:`, `file:` et incomplètes toujours refusées. `http://` est refusé avec une explication.
+
+## D-138 — « 156,800 » n'est plus noté faux
+
+**Constat.** Les pages Finance écrivent « €156,800 », mais une réponse tapée ainsi était lue 156,8 et notée fausse, sans explication. Tous les champs dont la réponse dépasse 1 000 étaient concernés. Défaut présent en QA9.
+
+**Décision.** La virgule reste une décimale, règle publiée. Quand l'écriture a deux sens et que la lecture décimale est fausse, l'app demande de préciser : rien n'est noté ni enregistré, la saisie reste. La calculatrice donne son résultat et dit comment elle a lu le nombre.
+
+**À auditer.** Cette question dit indirectement que la lecture décimale n'est pas la bonne réponse. Jugé préférable à une faute injuste.
