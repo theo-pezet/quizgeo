@@ -107,3 +107,21 @@ def pro_answers(p):
 
 def saved(p):
     return p.evaluate("JSON.parse(localStorage.getItem('skilltrail.academy.finance.v3'))")
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """When a browser test fails, the report also says what the page showed about saving."""
+    outcome = yield
+    report = outcome.get_result()
+    if report.when != "call" or not report.failed:
+        return
+    for name, value in item.funcargs.items():
+        if not hasattr(value, "evaluate") or not hasattr(value, "url"):
+            continue
+        try:
+            shown = value.evaluate("""() => ['#saveIndicator', '#atlasSaveStatus', '#warning', '#atlasJsPersistenceNotice'].map((s) => {
+              const el = document.querySelector(s); return el && `${s}: ${el.getAttribute('aria-label') ?? ''} ${el.innerText}`.slice(0, 400); }).filter(Boolean).join('\\n')""")
+        except Exception as error:  # the page may be closed
+            shown = f"not available: {error}"
+        report.sections.append((f"page state ({name})", shown))

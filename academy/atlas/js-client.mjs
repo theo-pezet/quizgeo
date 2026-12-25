@@ -75,7 +75,7 @@ async function fetchThroughCut(url, waits = [1000, 3000, 6000]) {
 // What a learner reads; the technical reason stays in the workbench.
 export const JS_ENGINE_TEXT = Object.freeze({
   absent: "The JavaScript engine is not available here. You can read and write code, but not run it. If your connection was cut, reload the page.",
-  notStarted: "The JavaScript engine did not start, so nothing was run. Check your connection, then try again. Your code is saved as usual.",
+  notStarted: "The JavaScript engine did not start, so nothing was run. Check your connection, then try again. Your code is saved as usual. If your connection works, reload the page: you may need to sign in again.",
 });
 
 // Reads the local-only Runner origin configuration. The tracked source file

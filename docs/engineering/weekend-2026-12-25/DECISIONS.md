@@ -464,3 +464,9 @@
 **Constat.** Un appareil en avance de trois jours, puis remis à l'heure : toute vérification des Modules 2 et 3 était refusée (« check date must not precede existing revisions »), jusqu'à ce que la date rattrape son retard. Reproduit dans le navigateur, avant et après rechargement. Les Modules 4 et suivants traitaient déjà ce cas. QA9 a ce défaut.
 **Décision.** Un nouvel enregistrement des Modules 0 à 3 n'est jamais daté avant ce que l'exercice contient déjà, aides comprises. Les règles de stockage ne changent pas : c'est l'écran qui donne une date acceptable.
 **Limite connue.** Finance et Python enregistrent toujours. Mais une aide ouverte juste avant la correction de l'horloge y porte une date future : une réussite faite ensuite peut être comptée sans aide.
+
+## D-072 — Réseau coupé, session expirée, échec WebKit non expliqué
+
+**Réseau ou session.** Onglet ouvert, puis tout le réseau coupé, ou toute réponse remplacée par une page de connexion : les sept pages d'Academy marchent, le code reste enregistré, l'attente est limitée à une vingtaine de secondes et un nouvel essai suffit au retour du réseau. Le message d'ATLAS ajoute maintenant de recharger la page si la connexion marche : la session peut avoir expiré.
+**Échec de CI non expliqué.** PR 108, WebKit, un test publié sur 92 (`test_curriculum_module2_stale_results_and_no_durable_credit`) : l'état « saved » n'est pas venu en 10 secondes. Non reproduit en 14 passages sous Chromium. Cause possible, non prouvée : le défaut de date de D-071. Aucun test n'est modifié ni ignoré.
+**Pour la prochaine fois.** Quand un test navigateur échoue, le rapport affiche aussi l'état d'enregistrement que montrait la page.
