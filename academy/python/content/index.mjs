@@ -13,6 +13,7 @@ import { MODULE8 } from "./module8.mjs";
 import { M0_EXTRA, M2_EXTRA, M3_EXTRA, M5_EXTRA } from "./consolidation.mjs";
 import { CHART_STEPS } from "./chart-steps.mjs";
 import { MODEL_STEPS } from "./model-steps.mjs";
+import { LLM_STEPS } from "./llm-steps.mjs";
 import { DATE_STEPS } from "./date-steps.mjs";
 import { ARRAY_STEPS } from "./array-steps.mjs";
 import { TEST_STEPS } from "./test-steps.mjs";
@@ -32,7 +33,7 @@ MODULE3_PANDAS.exercises.unshift(...PANDAS_STEPS);
 MODULE5.exercises.push(...M5_EXTRA);
 
 // SQL (module8.mjs) comes before Web & Data Engineering, which builds on it.
-export const MODULES = [MODULE0, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, ARRAY_STEPS, STAT_STEPS, MODULE4, DATE_STEPS, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7];
+export const MODULES = [MODULE0, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, ARRAY_STEPS, STAT_STEPS, MODULE4, DATE_STEPS, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7, LLM_STEPS];
 for (const m of MODULES) m.exercises = m.exercises.map(withQuestionsV2);
 // Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
 // The list of modules, in four parts: where the course is going. Each part

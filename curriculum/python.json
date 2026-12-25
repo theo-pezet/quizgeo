@@ -703,6 +703,18 @@
     "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
     "date": "2026-12-15"
    }
+  },
+  {
+   "id": "language-models-in-code",
+   "labels": {
+    "en": "A language model in a program: cost, checks, search, limits"
+   },
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson on the code around a model; needed for AI work in Academy. Practised offline, with prepared answers: no service is called.",
+    "by": "Claude (interim technical lead, December 2026; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-25"
+   }
   }
  ],
  "projects": [

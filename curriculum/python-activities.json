@@ -2702,6 +2702,160 @@
     "python.logistic-regression-from-scratch.interpret",
     "python.reviewing-generated-code.debug"
    ]
+  },
+  {
+   "id": "python:py9.llm-cost",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.arithmetic-operators.write",
+    "python.language-models-in-code.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-next-word",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.dictionaries.write",
+    "python.language-models-in-code.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-memory",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write",
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-label",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write",
+    "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-json",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-again",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-search",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write",
+    "python.lists.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-quotes",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write",
+    "python.dictionaries.write",
+    "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-exam",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-actions",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.debug",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-trust",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.interpret",
+    "python.honest-model-evaluation.interpret"
+   ]
   }
  ],
  "availableProjects": [
@@ -4885,6 +5039,116 @@
   },
   {
    "from": "python:py7.ai-audit",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.llm-cost",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-cost",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.llm-next-word",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-next-word",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.llm-memory",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-memory",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.llm-label",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-label",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.llm-json",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-json",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py9.llm-again",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-again",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.llm-search",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-search",
+   "type": "practises",
+   "to": "concept:tuples-and-sets"
+  },
+  {
+   "from": "python:py9.llm-quotes",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-quotes",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.llm-exam",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-exam",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.llm-actions",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-actions",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.llm-trust",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-trust",
    "type": "practises",
    "to": "concept:honest-model-evaluation"
   }

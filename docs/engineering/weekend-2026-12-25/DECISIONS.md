@@ -822,3 +822,11 @@
 **Décision.** Une quatrième leçon : comparer deux mois quand un canal est nouveau et qu'un autre s'est arrêté, calculer revenu et marge par canal, et produire un rapport depuis un export brut avec quatre contrôles.
 **Correcteur.** Il accepte toute formule juste sur neuf variantes cachées. Deux conseils trompeurs, trouvés en essayant des erreurs types, sont corrigés : une colonne « à garder » oubliée, et un COUNTIF auquel il manque une condition. Une plage SUM prise dans la mauvaise colonne reçoit maintenant un conseil.
 **Limite.** La feuille du niveau 3 est plus large que l'écran, même sur ordinateur ; l'énoncé dit de la faire glisser. Certaines erreurs (moyenne au lieu d'un taux recalculé) sont refusées sans conseil propre.
+
+## D-119 — Python : un modèle de langage dans un programme
+
+**Constat.** Le module « Towards AI Engineering » s'arrête à la régression logistique. Rien n'apprend à utiliser un modèle de langage, alors que c'est l'usage le plus courant aujourd'hui.
+**Décision.** Onze activités courtes sur le code autour du modèle : coût, mémoire, réponses à vérifier, essais limités, recherche, citations, comparaison de deux prompts, actions limitées.
+**Sans service réel.** Le modèle est simulé par une fonction aux réponses préparées. Aucun réseau, aucune clé, aucun coût, et des tests qui donnent toujours le même résultat.
+**Limite.** L'apprenant ne voit pas un vrai modèle se tromper. Les prix des exemples sont fictifs. Le contenu n'a pas été relu par une personne du métier.
+**À confirmer.** La notion `language-models-in-code`, ajoutée à la carte des compétences.

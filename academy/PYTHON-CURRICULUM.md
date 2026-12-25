@@ -347,3 +347,9 @@ lives outside the published exercises, so it needs no new version. The repair
 `py7.debug-leakage` has none: its steps would name the bugs to find.
 `plans.test.mjs` builds each exercise in the order of its plan. A new function
 exercise of that size fails the test until it has a plan.
+
+## 21. Un modèle de langage dans un programme (25 décembre 2026)
+
+**`python/content/llm-steps.mjs`**, module `language-model-steps`, onze activités `py9.llm-*` à la fin du parcours : `cost` (tokens et prix, la conversation relue à chaque tour), `next-word` (un modèle minuscule), `memory` (tenir dans une limite), `label` et `json` (vérifier la réponse), `again` (nombre d'essais), `search` (trouver la page avant de demander), `quotes` (vérifier les citations), `exam` (comparer deux prompts), `actions` (à réparer : une lettre qui donne des ordres), `trust` (questions).
+
+Aucun modèle réel n'est appelé : `ask` est une fonction donnée à l'apprenant, avec des réponses préparées. Pas de réseau, pas de clé, pas de coût. Une notion ajoutée à la carte (`language-models-in-code`, extension Academy) et trois compétences (`write`, `debug`, `interpret`). `llm-steps.test.mjs` vérifie que d'autres écritures justes passent.
