@@ -314,7 +314,7 @@
 **Décision.** Au-delà de 2,5 Mo, chaque enregistrement réduit d'abord l'ancien historique à 10 versions et 10 résultats par exercice. L'écran n'affichait déjà que les 10 derniers résultats.
 **Ce qui reste toujours.** Les brouillons, les aides ouvertes, les résultats qui portent une preuve et toutes les vérifications des Modules 2 et 3. Un test compare le passeport avec et sans allègement : même statut pour chaque compétence.
 **Limites connues.** Les vérifications des Modules 2 et 3 ne sont jamais réduites : une limite existe encore, bien plus loin. Une fusion de deux très gros fichiers peut toujours être refusée, sans rien détruire.
-**Finance.** Même famille de limite, non traitée : le stockage du navigateur sature vers 3 700 exercices. L'écran affiche alors « Storage error » et invite à exporter. La vraie solution serait de passer à IndexedDB.
+**Finance (traité depuis, voir D-059).** Même famille de limite : le stockage du navigateur sature vers 3 700 exercices. L'écran affiche alors « Storage error » et invite à exporter. La vraie solution serait de passer à IndexedDB.
 
 ## D-053 — Un fichier exporté peut toujours être réimporté
 
@@ -355,3 +355,10 @@
 **Décision.** Un bouton « Use this tab » demande la place à l'autre onglet. Celui-ci termine ses enregistrements, puis se recharge en lecture seule.
 **Protections.** Rien n'est pris de force : si l'autre onglet contient un travail non enregistré, il refuse et l'apprenant choisit en connaissance de cause. S'il importe ou exporte, il faut attendre. S'il ne répond pas, la page le dit et demande de le fermer. Jamais deux onglets n'écrivent ensemble : le verrou du navigateur reste la seule autorité.
 **Limites.** Un onglet encore ouvert sur QA9 ne connaît pas ce bouton : il faut le fermer. Le comportement d'un onglet mis en veille par un vrai téléphone n'est pas testé.
+
+## D-059 — Finance : plus du double d'exercices avant la limite du navigateur
+
+**Constat.** L'historique Finance tient dans une mémoire de 5 Mo. Elle était pleine vers 3 700 exercices. La copie de l'énoncé représente 61 % de chaque réponse enregistrée, alors que le générateur, figé et contrôlé par empreinte, le redonne à l'identique.
+**Décision.** Au-delà des 50 dernières réponses, l'énoncé est retiré seulement si le générateur redonne exactement le même texte. Réponses, résultats, dates et compétences ne changent pas. Capacité mesurée : 8 000 exercices occupent 4,7 Mo au lieu de 11,5 Mo.
+**Compatibilité.** QA9 lit ces données sans conflit (vérifié avec son vrai code). Un ancien fichier de sauvegarde importé est reconnu comme le même travail.
+**Pourquoi pas IndexedDB.** Le retour à QA9 ferait disparaître l'historique déplacé. Le gain ne justifie pas ce risque avant un usage réel. La limite existe toujours, vers 8 900 exercices.

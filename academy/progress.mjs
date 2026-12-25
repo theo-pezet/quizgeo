@@ -347,6 +347,38 @@ export function fromLegacy(s, version) {
   return { attempts, helpEvents, notes: legacyNotes(s) };
 }
 
+// ---------- Room for a long history ----------
+
+// The exercise text is more than half of a stored attempt, and the frozen
+// generator reproduces it. Past the most recent attempts, the text is left
+// out when the generator gives back exactly the same one, and only then.
+// Nothing else changes: answers, results and dates stay as they were.
+export const FULL_ATTEMPTS = 50;
+const THIN_PER_SAVE = 100;
+
+export function thinAttempt(a) {
+  if (a.mode !== "exercise" || !a.snapshot || !a.generator) return a;
+  try {
+    if (canonical(shownOf(exerciseFor(a.generator))) !== canonical(a.snapshot)) return a;
+  } catch {
+    return a;
+  }
+  return { ...a, snapshot: null, snapshotSource: "generator" };
+}
+
+const kept = new WeakSet(); // attempts whose text cannot be reproduced
+export function thinHistory(s) {
+  let left = THIN_PER_SAVE;
+  for (let i = s.attempts.length - FULL_ATTEMPTS - 1; i >= 0 && left; i--) {
+    const a = s.attempts[i];
+    if (a.mode !== "exercise" || !a.snapshot || kept.has(a)) continue;
+    left--;
+    const thin = thinAttempt(a);
+    if (thin === a) kept.add(a);
+    else s.attempts[i] = thin;
+  }
+}
+
 // ---------- Merging (migration and import) ----------
 
 // Adds records whose id is unknown. A known id with identical content is a
@@ -367,7 +399,7 @@ export function merge(s, incoming) {
         s[kind].push(r);
         byId.set(r.id, r);
         report.added++;
-      } else if (canonical(existing) === canonical(r)) report.duplicates++;
+      } else if (canonical(existing) === canonical(r) || (kind === "attempts" && canonical(thinAttempt(existing)) === canonical(thinAttempt(r)))) report.duplicates++;
       else report.conflicts.push({ kind, id: r.id });
     }
   }
@@ -495,6 +527,7 @@ export function openStore(storage, writable, warn) {
           stop("Progress changed elsewhere.");
           return false;
         }
+        thinHistory(state);
         const next = JSON.stringify(state);
         storage.setItem(key, next);
         snapshot[key] = next;
