@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { codeStuckText, dailyPick, missesInARow, missingBasis, nextAfter, nextFinanceStep, solved } from "./next-step.mjs";
+import { codeStuckText, dailyPick, missesInARow, missingBasis, nextAfter, nextFinanceStep, paceOffers, solved } from "./next-step.mjs";
 import { attemptLabel } from "./evidence.mjs";
 import { CHAPTERS, lessonById } from "./content/index.mjs";
 
@@ -51,7 +51,24 @@ test("repeated misses: counted in a row, and the first unsolved basis is named",
   const markup = lessonById["fin.markup"];
   assert.equal(missingBasis(markup, [], lessonById).id, markup.prerequisites[0]);
   assert.equal(missingBasis(markup, [did(markup.prerequisites[0], "x", "correct")], lessonById), null);
+  assert.equal(missingBasis(lessonById["acq.blended"], [], lessonById).id, "acq.cac");
+  assert.equal(missingBasis(lessonById["acq.blended"], [{ mode: "train", results: { cac: "correct" } }], lessonById), null, "the CAC workspace counts");
   assert.equal(codeStuckText(2, 3), "");
   assert.match(codeStuckText(3, 1), /next hint/);
   assert.match(codeStuckText(5, 0), /All hints are open/);
+});
+
+test("pace: the next lesson, the first unfinished practice, the first unfinished mission", () => {
+  const all = { chapters: CHAPTERS, lessonById };
+  assert.deepEqual(paceOffers([], all), [null, null, null]);
+  const [first, second] = CHAPTERS[0].lessons;
+  const one = lessonById[first].exercises;
+  const [light, training, deep] = paceOffers([did(first, one[0].id, "correct")], all);
+  assert.equal(light.action, `l-lesson-${second}`);
+  assert.equal(training.action, `l-item-${first}|${one[1].id}`);
+  assert.equal(lessonById[deep.action.slice(9)].kind, "mission");
+  const everything = Object.values(lessonById).flatMap((l) => (l.exercises ?? []).map((x) => did(l.id, x.id, "correct")));
+  assert.equal(paceOffers(everything, all)[0].action, "l-lesson-acq.cac");
+  everything.push({ mode: "train", results: { cac: "partial" } }); // the CAC workspace
+  assert.deepEqual(paceOffers(everything, all), [null, null, null]);
 });

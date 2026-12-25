@@ -50,7 +50,7 @@ export function missesInARow(attempts, ok) {
 // one builds on that was never solved, if there is one.
 export const FINANCE_MISSES = 2;
 export function missingBasis(lesson, attempts, lessonById) {
-  const done = new Set(attempts.filter(solved).map((a) => a.lessonId));
+  const done = practisedLessons(attempts.filter(solved));
   return (lesson.prerequisites ?? []).map((id) => lessonById[id]).find((l) => l && !done.has(l.id)) ?? null;
 }
 
@@ -63,4 +63,35 @@ export function codeStuckText(misses, hintsLeft) {
       ? "Take the next hint, in Help: one missing piece is often enough. A pass will then show as with help, and it is still progress."
       : "All hints are open. Read a solution, close it, then write the code again yourself: that is a good way to learn too."
   }`;
+}
+
+// The lessons with at least one attempt. The CAC lesson is a workspace: its
+// attempts carry a mode and no lesson.
+export function practisedLessons(attempts) {
+  const ids = new Set(attempts.map((a) => a?.lessonId ?? (a && a.mode !== "exercise" ? "acq.cac" : null)));
+  ids.delete(null);
+  return ids;
+}
+
+// "Choose your pace" once lessons have been practised: something real to do in
+// each. Light: the next lesson never practised. Training: the first practised
+// lesson with an exercise still to solve. Deep work: the first unfinished
+// mission, in the order of the programme. null: nothing of that kind (or a first visit), the page keeps its
+// first example.
+export function paceOffers(attempts, { chapters, lessonById }) {
+  const programme = chapters.flatMap((c) => c.lessons).map((id) => lessonById[id]).filter(Boolean);
+  const practised = practisedLessons(attempts);
+  const known = programme.filter((l) => practised.has(l.id));
+  if (!known.length) return [null, null, null];
+  const done = new Set(attempts.filter((a) => a?.itemId && solved(a)).map((a) => `${a.lessonId}|${a.itemId}`));
+  const left = (l) => (l.exercises ?? []).filter((x) => !done.has(`${l.id}|${x.id}`));
+  const reached = programme.indexOf(known.at(-1));
+  const lesson = programme.slice(reached + 1).find((l) => !practised.has(l.id)) ?? programme.find((l) => !practised.has(l.id));
+  const toFinish = known.find((l) => left(l).length);
+  const mission = chapters.flatMap((c) => c.missions ?? []).map((id) => lessonById[id]).find((l) => l && left(l).length);
+  return [
+    lesson ? { title: lesson.title, text: lesson.summary, action: `l-lesson-${lesson.id}` } : null,
+    toFinish ? { title: toFinish.title, text: `${left(toFinish).length} of ${toFinish.exercises.length} exercises still to solve here. Hints are there whenever you need them.`, action: `l-item-${toFinish.id}|${left(toFinish)[0].id}` } : null,
+    mission ? { title: mission.title.replace(/^Mission: /, ""), text: mission.summary, action: `l-lesson-${mission.id}` } : null,
+  ];
 }

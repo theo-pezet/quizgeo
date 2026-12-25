@@ -40,3 +40,22 @@ def test_the_formula_of_the_day_comes_from_practised_work_and_counts_as_help(pag
     assert "base × rate" in formula.inner_text()
     labels = page.evaluate("JSON.parse(localStorage.getItem('skilltrail.academy.finance.v3')).helpEvents.map((e) => e.label)")
     assert "Percentages formula" in labels
+
+
+def test_each_pace_opens_real_work_once_a_lesson_is_practised(page):
+    title = page.locator(".featurecopy h2")
+    assert title.inner_text() == "Understand customer acquisition cost"
+    open_lesson(page, "math", "math.percentages")
+    act(page, "l-tab-practice")
+    fill_expected(page, "ex:math.percentages/percent-of")
+    page.click("#item button.primary")
+    page.locator("#review").wait_for()
+    for pace, wanted in (("0", "h1"), ("1", "#item"), ("2", "h1")):
+        act(page, "home")
+        act(page, "session-" + pace)
+        name = title.inner_text()
+        assert "acquisition cost" not in name
+        page.locator(".featurecopy .btn").click()
+        page.locator("#main " + wanted).first.wait_for()
+        assert name in page.inner_text("#main")
+    assert page.errors == []

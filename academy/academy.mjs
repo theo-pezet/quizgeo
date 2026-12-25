@@ -31,7 +31,7 @@ import { focusModule } from "./module-path.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
-import { dailyPick, nextAfter, nextFinanceStep, solved } from "./next-step.mjs";
+import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved } from "./next-step.mjs";
 import { FORMS_COURSES } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
@@ -856,9 +856,20 @@ function todayStartCard(tag = "h1") {
     <div class="row"><button class="btn primary" type="button" data-action="l-lesson-math.ratios">Start: Fractions and ratios →</button><button class="btn" type="button" data-action="l-overview">Open the programme</button></div></div>
   </section>`;
 }
+// Reviews are planned in Finance only. Python and ATLAS have their own way to
+// come back to a skill: say where, to a learner who has worked there.
+function otherReviewsHtml() {
+  const rows = [
+    pythonHasData() ? ["Python", "Another activity on a skill you have already shown, whenever you like.", "Python reviews", "py-reviews"] : null,
+    atlasUI && atlasHasData() ? ["ATLAS · Web development", "Exercises you passed at least a week ago come back under “Practise again”.", "Open ATLAS", "atlas-home"] : null,
+  ].filter(Boolean);
+  if (!rows.length) return "";
+  return `<div class="section" id="otherReviews"><h2>In your other labs</h2><div class="rows">${rows.map(([lab, text, label, action]) => `<div class="listrow"><span class="grow"><strong>${lab}</strong><small>${text}</small></span>${btn(label, action)}</div>`).join("")}</div></div>`;
+}
 function todayTiles() {
   const due = lessonsUI.dueReviewCount();
-  const mission = lessonsUI.missionSummaries()[0];
+  const missions = lessonsUI.missionSummaries();
+  const mission = missions.find((m) => !m.solved) ?? missions[0];
   return `<div class="grid-3 today-tiles section">
     <button class="card tile" type="button" data-action="review"><span class="small muted">Reviews</span><b>${due ? `${due} to review` : "Nothing due yet"}</b><span class="small muted">Quick checks of past lessons</span><span class="go">Open reviews →</span></button>
     <button class="card tile" type="button" data-action="mission"><span class="small muted">Mission</span><b>${esc(mission ? mission.title.replace(/^Mission: /, "") : "Missions")}</b><span class="small muted">${esc(mission ? mission.status : "Professional cases")}</span><span class="go">Open missions →</span></button>
@@ -868,13 +879,14 @@ function todayTiles() {
 // One formula a day to find again from memory, among the lessons already
 // practised. Opening it counts as help, like in the Library (data-lesson).
 function formulaOfTheDay() {
-  const practised = new Set((state?.attempts ?? []).map((a) => a?.lessonId));
+  const practised = practisedLessons(state?.attempts ?? []);
   const l = dailyPick(LESSONS.filter((x) => x.formula && practised.has(x.id)), new Date());
   if (!l) return `<span class="visual-label">A first formula</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>`;
   return `<span class="visual-label">Today’s formula</span><p id="formulaOfTheDay">From memory: ${esc(l.title)}</p><p class="tiny muted">${esc(l.formula.name)}. Say it or write it down before you look.</p><details data-lesson="${esc(l.id)}"><summary>Show the formula</summary><div class="formula">${l.formula.text.split(/\s{3,}|\n/).map(esc).join("<br>")}</div>${l.formula.note ? `<p class="tiny muted">${esc(l.formula.note)}</p>` : ""}${btn("Open the lesson", "l-lesson-" + l.id)}</details>`;
 }
 function sessionPacesHtml() {
-  return `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual">${formulaOfTheDay()}${btn("Open formula library", "book")}</div></div>`;
+  const offer = paceOffers(state?.attempts ?? [], { chapters: CHAPTERS, lessonById })[session];
+  return `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${offer ? esc(offer.title) : ["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${offer ? esc(offer.text) : ["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(offer ? ["Open lesson →", "Continue training →", "Open mission →"][session] : ["Explore lesson →", "Start training →", "Open case →"][session], offer?.action ?? "start", true)}</div><div class="featurevisual">${formulaOfTheDay()}${btn("Open formula library", "book")}</div></div>`;
 }
 function todayPage() {
   const info = todayStateInfo();
@@ -974,7 +986,7 @@ const trailLink = (action, title, state) => `<button type="button" class="t" dat
 function learnFinancePanel() {
   const idx = registry.indexOf("finance");
   const attempts = Array.isArray(state?.attempts) ? state.attempts : [];
-  const practised = new Set(attempts.filter((a) => a?.lessonId).map((a) => a.lessonId));
+  const practised = practisedLessons(attempts);
   const lessonsTotal = CHAPTERS.reduce((n, c) => n + c.lessons.length, 0);
   // Missions are recorded like lessons, but they are not lessons of a chapter.
   const lessonsDone = CHAPTERS.flatMap((c) => c.lessons).filter((id) => practised.has(id)).length;
@@ -1598,7 +1610,7 @@ function render() {
   let crumb;
   let activeKey;
   if (owned) {
-    html = owned.html;
+    html = page === "review" ? owned.html + otherReviewsHtml() : owned.html;
     crumb = owned.crumb;
     activeKey = reviewsPage ? "today" : "learn";
   } else if (page === "today") {
