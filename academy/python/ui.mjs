@@ -17,6 +17,8 @@ import { openIdbStorage } from "./idb.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
 import { loadDataFiles } from "./datafiles.mjs";
+import { codeText } from "./code-text.mjs";
+import { BRIEFS } from "./content/briefs.mjs";
 import { PROJECT_GOALS, filesToWrite, instructionsHtml, writtenAnswer } from "./project-brief.mjs";
 import { PRACTICE_TEMPLATES } from "./content/harbor-pine.mjs";
 import { PROJECT_TEMPLATES } from "./content/projects.mjs";
@@ -407,17 +409,17 @@ export function createPythonUI(ctx) {
   ${reviewing[ex.id] ? `<p class="notice" role="status">Review · ${esc(PYTHON_SKILLS[reviewing[ex.id]]?.label ?? "")}. A fresh start: your earlier code for this exercise stays in its history. Hints and documentation are allowed — they are recorded, as always.</p>` : ""}
   <p><strong>${esc(ex.goal)}</strong></p>
   ${ex.requires?.length ? `<p class="tiny muted">Uses ${esc(ex.requires.join(" and "))}. The first run downloads ${ex.requires.length > 1 ? "them" : "it"} once into this browser (a few seconds; about 8 MB for pandas, 18 MB with matplotlib); later runs reuse the copy.</p>` : ""}
-  ${ex.instructions.map((p) => `<p>${esc(p)}</p>`).join("")}
+  ${BRIEFS[ex.id] ? `<div class="pyrules">${instructionsHtml(BRIEFS[ex.id], "Code of the brief")}</div>` : ex.instructions.map((p) => `<p>${codeText(p)}</p>`).join("")}
   ${ex.files || ex.dataFiles ? `<h2>Files</h2>${ex.dataFiles ? `<ul>${Object.keys(ex.dataFiles).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>` : ""}${Object.entries(ex.files ?? {}).map(([f, text]) => `<details class="pydocs"><summary>Read /data/${esc(f)}</summary><pre class="pycode">${esc(text)}</pre></details>`).join("")}` : ""}
   ${ex.mobile.length ? `<p class="tiny muted">Seen on mobile: ${ex.mobile.map((u) => `<span class="tag">${esc(MOBILE_TITLES[u] ?? u)}</span>`).join(" ")}</p>` : `<p class="tiny muted">Not on mobile: an Academy extension.</p>`}
   ${ex.summit?.length ? `<p class="tiny muted">In the Finance Lab: ${ex.summit.map((l) => `<span class="tag">${esc(lessonById[l]?.title ?? l)}</span>`).join(" ")}</p>` : ""}
   ${planHtml(ex)}
-  <details class="pydocs" id="pyDocs"${v.docs && !reviewing[ex.id] ? " open" : ""}><summary>Documentation (free to use)</summary>${ex.docs.map(([t, d]) => `<p><strong>${esc(t)}</strong> — ${esc(d)}</p>`).join("")}</details>
+  <details class="pydocs" id="pyDocs"${v.docs && !reviewing[ex.id] ? " open" : ""}><summary>Documentation (free to use)</summary>${ex.docs.map(([t, d]) => `<p><strong>${esc(t)}</strong> — ${codeText(d)}</p>`).join("")}</details>
   <h2>Help</h2>
-  <ol class="pyhints">${ex.hints.slice(0, v.hints).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
+  <ol class="pyhints">${ex.hints.slice(0, v.hints).map((h) => `<li>${codeText(h)}</li>`).join("")}</ol>
   ${v.hints < 3 ? btn(["I need a hint", "Another hint", "Last hint"][v.hints], "py-hint-" + ex.id) : ""}
   ${isQuestions ? "" : `<details class="pydocs"><summary>See the tests</summary><p class="tiny muted">Tests marked “new data” draw different values at every test run.</p><pre class="pycode">${esc(ex.tests)}</pre></details>`}
-  <div class="pysolution">${v.solution ? `<h2>Solution</h2>${isQuestions ? `<ol>${ex.questions.map((q) => `<li><strong>${esc(q.options[q.answer])}</strong> ${esc(q.explain)}</li>`).join("")}</ol>` : `<pre class="pycode">${esc(ex.solution)}</pre>`}<p class="tiny muted">${esc(ex.takeaway)}</p>` : btn("Show the solution", "py-solution-" + ex.id)}</div>
+  <div class="pysolution">${v.solution ? `<h2>Solution</h2>${isQuestions ? `<ol>${ex.questions.map((q) => `<li><strong>${esc(q.options[q.answer])}</strong> ${esc(q.explain)}</li>`).join("")}</ol>` : `<pre class="pycode">${esc(ex.solution)}</pre>`}<p class="tiny muted">${codeText(ex.takeaway)}</p>` : btn("Show the solution", "py-solution-" + ex.id)}</div>
  </section>
  ${isQuestions ? questionsSection(ex) : ` <section class="ws-main pyeditor" aria-label="Code">
   <div class="between"><span class="pyfile">main.py · Python</span><span class="tiny muted" id="pySaved" role="status" data-state="${esc(saveState)}">${esc(saveText)}</span></div>

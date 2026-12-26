@@ -278,3 +278,4 @@
 - PR 149 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `e7848e2`.
 - HTML, CSS et tableur : mesure par fautes glissées, rien à changer (D-157).
 - Téléphone : les listes de modules Python et ATLAS sont repliées, deux fois plus courtes (D-158).
+- Python : 37 longues consignes en listes, code mis en évidence partout (D-159).

@@ -37,3 +37,26 @@ def test_a_check_stopped_by_a_python_error_says_how_to_fix_it_once(page):  # noq
     run(p, "def top_campaigns():\n    return []", tests=True, ex="py0.top-campaigns")
     assert "Take the def line of the start code again." in p.inner_text("#pyTests")
     assert p.errors == [] and p.csp == []
+
+
+def test_a_long_brief_is_a_list_that_fits_a_phone(page):  # noqa: F811
+    from phone import unfold_and_click
+
+    p = page
+    for width in (320, 390):
+        p.set_viewport_size({"width": width, "height": 844})
+        for ex, items in (("py6.transform", 12), ("py2.traceback-chain", 0), ("py4.ab-test", 12)):
+            act(p, "lab")
+            p.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+            unfold_and_click(p, "py-open-" + ex)
+            rules = p.locator(".pyrules")
+            rules.wait_for()
+            assert rules.locator("li").count() >= items
+            assert p.evaluate("document.documentElement.scrollWidth") <= width
+            assert rules.evaluate("(e) => [...e.querySelectorAll('pre, li, p')].every((x) => x.scrollWidth <= x.clientWidth + 1)"), ex
+    # A shorter brief shows its code as code.
+    act(p, "lab")
+    p.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    unfold_and_click(p, "py-open-py0.pacing")
+    assert "pacing(budget, days)" in p.locator(".pybrief code").all_inner_texts()
+    assert p.errors == []
