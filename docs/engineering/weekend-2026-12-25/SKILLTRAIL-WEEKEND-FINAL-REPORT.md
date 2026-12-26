@@ -96,8 +96,7 @@
 | 150 | `ba6d8ab` | Listes de modules repliées sur téléphone (D-158) |
 | 151 | `f389727` | Consignes longues en listes, code mis en évidence (D-159) |
 | 152 | `69082ff` | Formules visibles, raisons des mauvaises réponses Python (D-160, D-161) |
-| 153 | `2237772` | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
-| Python : recopier la correction d'une question compte « avec aide » (D-162) ; robustesse mesurée (D-163) |
+| 153 | `2237772` | Python : recopier la correction d'une question compte « avec aide » (D-162) ; robustesse mesurée (D-163) |
 | 154 | `93c833b` | Python : quatre activités ajoutées (D-164) ; un indice sur des questions s'efface après 7 jours |
 
 ## C. Développements
@@ -176,6 +175,7 @@ Les 166 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Consignes Python avancées en blocs de 50 à 101 mots, code confondu avec le texte (D-159) | Règles écrites à la suite dans un même paragraphe | 37 consignes en listes, code mis en évidence, comparaison automatique avec l'original |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
+| ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
 | Python : recopier la correction d'une question donnait « Shown on your own » (D-162) | La correction affichée n'était pas comptée comme une aide | Nouvelle règle `python-questions@1`, sans toucher aux données |
 | Bonne réponse reconnaissable sans savoir (D-047 à D-049) | Longueur dans 78 % des questions Finance, deuxième place dans 61 des 66 questions Python | Nouvelles versions, tests qui limitent le biais |
 | Message Git faux : « mets des guillemets » alors qu'ils y étaient (D-144) | Un seul message pour deux fautes | Corrigé : `-m` attendu |
