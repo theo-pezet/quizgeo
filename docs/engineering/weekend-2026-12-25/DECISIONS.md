@@ -2424,3 +2424,16 @@ Trouvé pendant la relecture, puis vérifié avec le vrai Git : un élève qui l
 **Contrôles.** Quatre scénarios nouveaux comparés au vrai Git, 160 suites aléatoires à l'écriture sans écart, quatre défauts volontaires tous refusés (le dernier après un contrôle ajouté), dix erreurs d'élève expliquées, 320 px.
 
 **Limites.** L'installation de Git, l'éditeur de texte qu'il ouvre parfois et la connexion à GitHub (mot de passe, clé) ne sont pas simulés. Certains ordinateurs inventent un nom au lieu de refuser. `pull.rebase true` est expliqué, pas joué. Revu seulement par son auteur.
+
+## D-284 — Python : passer de cette page à son propre ordinateur
+
+Même recherche que D-283, côté Python. Les projets à emporter donnent `python -m venv .venv` ou `cd …`, mais aucune activité n'apprenait à lire un terminal. Deux activités, à la fin du premier module de fichiers :
+
+- `py9.file-walk`, fonction : suivre un chemin de dossier en dossier (`..`, `.`, adresse complète) et dire quel fichier `open` lira vraiment ;
+- `py9.file-computer`, lecture : le premier soir dans un terminal. Commande absente, fichier cherché ailleurs, paquet absent, environnement virtuel, fenêtre rouverte le lendemain, dossier à ne pas envoyer.
+
+Deux compétences nouvelles : `files-and-paths.write` et `modules-and-packages.read`. Le plan de cursus disait ce dernier sujet « théorie seulement » (à confirmer par Théo) : je l'ai pratiqué par lecture, sans rien installer.
+
+**Défauts trouvés en route.** Mes tests aléatoires ont refusé ma propre solution (`a//..`) : corrigée. Et une capture sur téléphone a montré qu'une réponse contenant du code se coupait en colonnes, dans toutes les questions Python ; ce défaut venait d'un changement de ce week-end, absent de QA9. Corrigé, avec un test ; 31 activités de lecture parcourues, aucun autre cas.
+
+**Limites.** Transcription écrite à la main pour un Mac, avec une note pour Windows ; les messages de fichier et de module ont été comparés à un vrai Python sous Linux, pas ceux de `zsh`. Aucun ordinateur Mac ou Windows essayé. Les adresses Windows sont seulement expliquées.

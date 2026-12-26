@@ -109,3 +109,15 @@ def test_right_answers_read_in_the_correction_count_with_help(page):
     text = page.inner_text("#pyPassport")
     assert "Shown with help" in text and "Shown on your own" not in text and "questions v1" in text
     assert page.errors == []
+
+
+def test_an_option_with_code_reads_as_one_sentence(page):
+    """The option is one block: a file name does not leave for a column of its own."""
+    page.set_viewport_size({"width": 390, "height": 844})
+    _open(page, "py9.file-computer")
+    act(page, "py-pane-main")
+    label = page.locator('#pyQuestions label', has_text="has a mistake in its first line")
+    assert label.locator("code").count() == 1
+    assert label.evaluate("l => [...l.children].map(c => c.tagName).join()") == "INPUT,SPAN"
+    assert label.locator("code").evaluate("c => c.getClientRects().length") == 1
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

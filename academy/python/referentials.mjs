@@ -335,6 +335,8 @@ export const REFERENTIALS = Object.freeze({
   "py9.srv-session@1": freezeTests({"test_known":"python.web-backends.write","test_unknown":"python.web-backends.write","test_silence":"python.web-backends.write","test_longest":"python.web-backends.write","test_close_all":"python.dictionaries.write","test_keep":"python.web-backends.write","test_new_data":"python.web-backends.write"}),
   "py9.srv-cookie@1": freezeTests({"q_image":"python.web-backends.read","q_get":"python.web-backends.read","q_same":"python.web-backends.read","q_token":"python.web-backends.read","q_http":"python.web-backends.read","q_cors":"python.web-backends.read"}),
   "py9.links-in@1": freezeTests({"test_name_of_the_site":"python.seo-technical-audit.write","test_sites_and_not_links":"python.dictionaries.write","test_only_lost_pages":"python.seo-technical-audit.write","test_links_without_a_recommendation":"python.seo-technical-audit.write","test_order":"python.seo-technical-audit.write","test_new_links":"python.seo-technical-audit.write"}),
+  "py9.file-walk@1": freezeTests({"test_down":"python.files-and-paths.write","test_up":"python.files-and-paths.write","test_full_address":"python.files-and-paths.write","test_same_place":"python.files-and-paths.write","test_opens":"python.files-and-paths.write","test_random_walks":"python.files-and-paths.write"}),
+  "py9.file-computer@1": freezeTests({"q_name":"python.modules-and-packages.read","q_folder":"python.modules-and-packages.read","q_module":"python.modules-and-packages.read","q_venv":"python.modules-and-packages.read","q_morning":"python.modules-and-packages.read","q_send":"python.modules-and-packages.read"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;
