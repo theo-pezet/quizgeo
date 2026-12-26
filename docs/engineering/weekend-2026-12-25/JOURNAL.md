@@ -371,3 +371,4 @@
 - Deux leçons de canal, valeur d'un clic et e-mail, six exercices (D-208).
 - Mission « The bigger basket », première du chapitre de statistiques (D-209).
 - Mission « Who made the sale? », première du chapitre avancé (D-210). Seul le chapitre de mathématiques n’a pas de mission.
+- PR 177 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `7644c8c`.
