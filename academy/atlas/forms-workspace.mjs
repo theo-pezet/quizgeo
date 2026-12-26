@@ -7,6 +7,7 @@
 // Module 1B has no JavaScript: its page is read and drawn here (page-engine.mjs),
 // in an iframe without scripts, and the Runner is not needed. Module 12 has Git
 // commands: git-engine.mjs plays them in memory, and git-view.mjs shows the result.
+import { moduleRows } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import {
@@ -343,13 +344,13 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const evidenceNow = (course) => formsEvidence(getStore()?.confirmedView().forms, course);
 
   // Modules 0A, 1B, 1C and 2B have their place around Modules 0, 1 and 2: the page asks for them apart.
-  function homeEntryHtml(modules = null) {
-    return requested ? FORMS_COURSES.filter((c) => (modules ? modules.includes(c.module) : ![START_COURSE, PAGE_COURSE, FIRST_COURSE, STEPS_COURSE].includes(c))).map(courseHtml).join("") : "";
+  function homeEntryHtml(modules = null, here = null) {
+    return requested ? FORMS_COURSES.filter((c) => (modules ? modules.includes(c.module) : ![START_COURSE, PAGE_COURSE, FIRST_COURSE, STEPS_COURSE].includes(c))).map((c) => courseHtml(c, here)).join("") : "";
   }
-  function courseHtml(course) {
+  function courseHtml(course, here) {
     const evidence = evidenceNow(course);
     const rows = course.items.map((exercise) => `<button class="listrow atlas-row" type="button" data-action="atlas-forms-open-${esc(exercise.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(exercise.title)}</strong><small>${esc(exercise.summary)}</small></span><span class="status">${exercise.kind === "project" ? "Project" : `Activity ${exercise.number}`} · ${esc(badge(evidence, exercise))}</span></button>`).join("");
-    return `<div class="section" id="${{ 4: "atlasFormsEntry", 5: "atlasListsEntry", 6: "atlasQualityEntry", 7: "atlasServerEntry", 8: "atlasMeasureEntry" }[course.module] ?? `atlasModule${course.module}Entry`}" data-atlas-module="atlas.module-${course.module}"><div class="sectionhead"><h2>Module ${course.module}: ${esc(course.title)}</h2><span class="tag">${evidence.passedItemIds.length} of ${course.items.length} passed</span></div><p class="muted">${esc(course.summary)}</p><div class="rows">${rows}</div></div>`;
+    return `<div class="section" id="${{ 4: "atlasFormsEntry", 5: "atlasListsEntry", 6: "atlasQualityEntry", 7: "atlasServerEntry", 8: "atlasMeasureEntry" }[course.module] ?? `atlasModule${course.module}Entry`}" data-atlas-module="atlas.module-${course.module}"><div class="sectionhead"><h2>Module ${course.module}: ${esc(course.title)}</h2><span class="tag">${evidence.passedItemIds.length} of ${course.items.length} passed</span></div><p class="muted">${esc(course.summary)}</p>${moduleRows("atlas", course.module, course.items.length, rows, course.module === here)}</div>`;
   }
 
   // General reference, the same everywhere: opening it is not help on the exercise.

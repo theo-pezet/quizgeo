@@ -3925,6 +3925,19 @@ textarea,
 .listrow[data-action^="py-open-"] {
   position: relative;
 }
+.modulerows {
+  padding: 0;
+  border: 0;
+}
+.modulerows:not([open]) + .to-modules {
+  display: none;
+}
+.modulerows > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--brand-ink);
+  font-weight: 700;
+}
 .to-modules {
   min-height: 44px;
   margin-top: 6px;

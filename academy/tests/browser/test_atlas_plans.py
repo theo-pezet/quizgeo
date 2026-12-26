@@ -1,4 +1,5 @@
 """Projects show a way to build them, and tick the steps that work."""
+from phone import open_item_on_phone
 from test_atlas_forms import open_item, run_tests, solution, write
 from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
 
@@ -34,6 +35,6 @@ def test_a_step_without_check_says_what_to_do(jspage):  # noqa: F811
     open_item(p, "measure-split")
     assert p.locator("#formsPlan").count() == 0
     p.set_viewport_size({"width": 320, "height": 800})
-    open_item(p, "list-shop")
+    open_item_on_phone(p, "list-shop")
     assert p.evaluate("document.documentElement.scrollWidth") <= 320
     assert p.errors == []

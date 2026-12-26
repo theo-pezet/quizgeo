@@ -141,7 +141,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 157 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 158 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -161,6 +161,7 @@ Les 157 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Exercice réussi qui redevenait « en cours » (D-035) | Le même code enregistré deux fois changeait de date | Corrigé, test ajouté |
 | `py6.export` refusait une bonne réponse, environ 9 % du temps (D-044) | Cas aléatoire contraire à l’énoncé, en ligne depuis la publication | Version 2, contrôle multi-tirages permanent |
 | Douze exercices Python acceptaient une erreur que leur consigne interdit (D-157) | Limites exactes jamais testées (`>` pour `>=`) ; mesuré avec 4 534 programmes fautifs | Un test de plus et une nouvelle version pour chacun |
+| Sur téléphone, les accueils Python et ATLAS dépassaient vingt écrans (D-158) | Tous les exercices de tous les modules étaient affichés | Modules repliés sauf celui en cours : 9 733 et 8 419 px |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | Bonne réponse reconnaissable sans savoir (D-047 à D-049) | Longueur dans 78 % des questions Finance, deuxième place dans 61 des 66 questions Python | Nouvelles versions, tests qui limitent le biais |

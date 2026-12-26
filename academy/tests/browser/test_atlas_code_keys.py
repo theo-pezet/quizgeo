@@ -1,5 +1,6 @@
 """Writing code on a phone: the row of signs, and the indentation of a new line."""
 from conftest import act
+from phone import open_item_on_phone
 from test_atlas_forms import forms, open_item, run_tests, solution
 from test_atlas_js import _make_page, js_browser, js_origins  # noqa: F401
 
@@ -21,7 +22,7 @@ def _touch_only(p):
 def test_signs_on_a_phone(js_browser, js_origins):  # noqa: F811
     context, p = _phone(js_browser, js_origins["academy"] + "/?atlas=1&atlas-js=1")
     try:
-        open_item(p, "server-states")
+        open_item_on_phone(p, "server-states")
         bar = p.locator("#codeKeys")
         assert bar.is_hidden()
         code = p.locator("#formsCode")
