@@ -1295,3 +1295,16 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Défaut trouvé en regardant la page sur téléphone.** Dans les tableaux de Finance, un montant pouvait se couper : « €45,00 » puis « 0 ». Onze exercices touchés, dont neuf anciens. Corrigé : aucun mot ni chiffre coupé à 390 px ; à 320 px, deux tableaux défilent dans leur cadre.
 
 **À auditer.** La formulation des douze questions, et le nom « Retention rate » pour la part des clients du trimestre passé qui rachètent. Après un retour à QA9, un exercice de cette leçon laissé ouvert arrête l'enregistrement de Finance, comme pour toute leçon créée après QA9.
+
+## D-172 — Téléphone : plus de mots ni de montants coupés, l'établi JavaScript reprend sa largeur
+
+**Origine.** Le défaut trouvé avec D-171 (« €45,00 / 0 ») avait échappé à toutes les vérifications précédentes, qui cherchaient seulement un débordement de la page. Un détecteur de mots coupés a donc été passé à 390 et 320 px sur les pages communes, toutes les leçons et corrections de Finance (tableurs exclus), les 225 pages Python et les 122 pages ATLAS.
+
+**Trouvé et corrigé.**
+- **Établi JavaScript d'ATLAS** : deux bandeaux portaient des noms de zones d'une autre grille et créaient une seconde colonne. À 320 px, l'éditeur faisait 153 px de large et la page 39 000 px de haut. Une seule colonne maintenant ; l'éditeur double aussi de largeur sur ordinateur. C'est la page technique secondaire, pas celle des leçons.
+- **Bibliothèque, « Academy words »** : « Missio / n », « Passp / ort ».
+- **Finance** : une ligne pouvait finir par « − » et la suivante commencer par « €14 », ce qui se lit comme un gain. Le signe reste avec son montant.
+
+**Laissé.** Quelques morceaux de code dans des phrases (`products?q`, `$G$9`) se coupent encore à 390 ou 320 px ; le sens ne change pas.
+
+**Non vérifié.** Les écrans après une réponse en Python et ATLAS, et un téléphone réel.

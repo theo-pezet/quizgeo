@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`c291c76`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`69fb107`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -103,6 +103,7 @@
 | 157 | `7822475` | ATLAS : « Practise again » propose d'abord ce qui a été réussi avec un indice (D-168) |
 | 158 | `0150561` | ATLAS modules 7, 8 et 10 : quatre activités sur des gestes courants (D-169) |
 | 159 | `c291c76` | Recherche : les mots de tous les jours pour le web (D-170) |
+| 160 | `69fb107` | Finance : choisir soi-même la mesure (D-171) |
 
 ## C. Développements
 
@@ -159,7 +160,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 171 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 172 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -182,6 +183,8 @@ Les 171 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Sur téléphone, les accueils Python et ATLAS dépassaient vingt écrans (D-158) | Tous les exercices de tous les modules étaient affichés | Modules repliés sauf celui en cours : 9 733 et 8 419 px |
 | Consignes Python avancées en blocs de 50 à 101 mots, code confondu avec le texte (D-159) | Règles écrites à la suite dans un même paragraphe | 37 consignes en listes, code mis en évidence, comparaison automatique avec l'original |
 | Sur téléphone, des montants coupés en deux dans les tableaux de Finance (« €45,00 / 0 ») (D-171) | Une règle permettait de couper partout | Corrigé, un test le vérifie à 390 et 320 px |
+| Établi JavaScript en deux colonnes étroites sur téléphone (39 000 px de haut) (D-172) | Deux bandeaux créaient une seconde colonne | Une colonne, testé à 1280, 390 et 320 px |
+| Finance : « − » en fin de ligne, « €14 » à la suivante (D-172) | Le navigateur peut couper entre le signe et « € » | Le signe reste avec son montant |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -194,7 +197,7 @@ Les 171 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 931 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
+- **Node :** 932 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).
