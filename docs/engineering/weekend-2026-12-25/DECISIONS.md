@@ -1775,3 +1775,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Trois outils réclament 3 600 commandes, l'entreprise en a 3 000. On additionne, on essaie deux règles de partage, puis on coupe chaque canal dans la moitié des régions. La décision se prend avec les deux bouts de l'intervalle : les publicités sociales gagnent même au plus bas, la recherche perd même au plus haut. On commence par les publicités sur le nom de l'entreprise, faciles à remettre.
 
 **Limites.** L'intervalle ne compte que le hasard des commandes ; de vraies régions varient davantage. L'énoncé dit que les deux moitiés vendaient autant avant le test. Chiffres inventés, textes relus par moi seul. Retour à QA9 : même effet que D-196.
+
+## D-211 — Projet Python : « Write the Monday report once »
+
+**Manque.** La mission du lundi s'arrêtait au tableur. La suite naturelle est de ne plus refaire ce travail chaque semaine.
+
+**Décision.** Un projet Python avec les mêmes commandes (dès la n° 701, ligne par ligne) et quatre semaines avant elles. Trois fonctions à écrire, neuf tests. Le programme donné écrit le rapport de n'importe quelle semaine et prévient quand l'export s'arrête trop tôt. Nouveau parcours « The report of every Monday » sur la page Missions : à la main, le message, puis le programme.
+
+**Contrôle.** 22 erreurs habituelles essayées, toutes refusées ; une autre écriture juste passe. Ce banc a trouvé une faiblesse dans un de mes tests (modifier l'export d'origine n'était pas vu) : corrigé avant publication.
+
+**Limites.** Chiffres inventés, textes relus par moi seul. Retour à QA9 avec ce projet commencé : son code accepte un modèle inconnu, donc le travail reste, sans sa consigne ni son corrigé (lu dans le code, non essayé).
