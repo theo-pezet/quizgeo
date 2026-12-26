@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { PRACTICE_TEMPLATES } from "./content/harbor-pine.mjs";
 import { PROJECT_TEMPLATES } from "./content/projects.mjs";
-import { PROJECT_GOALS, filesToWrite, instructionsHtml, writtenAnswer } from "./project-brief.mjs";
+import { MODULES } from "./content/index.mjs";
+import { PROJECT_AFTER, PROJECT_GOALS, filesToWrite, instructionsHtml, writtenAnswer } from "./project-brief.mjs";
 
 const ALL = { ...PROJECT_TEMPLATES, ...PRACTICE_TEMPLATES };
 
@@ -35,4 +36,10 @@ test("instructions: blocks, and nothing becomes live HTML", () => {
     '<p>One two <code>x &lt; y</code>.</p><h3>Do</h3><ol><li><strong>First</strong></li><li>Second more</li></ol><ul><li>a</li><li>b</li></ul><pre class="pycode" tabindex="0" role="region" aria-label="Commands">run me\n\nagain</pre><p>End</p>');
   const hostile = instructionsHtml('<img src=x onerror=alert(1)>\n\n[x](javascript:alert(1))\n\n```\n</pre><script>1</script>\n```\n\n`"><b>`');
   assert.doesNotMatch(hostile, /<img|<script|<b>|<a /);
+});
+
+test("each project follows a module, in the order of the lab", () => {
+  assert.deepEqual(Object.keys(PROJECT_AFTER).sort(), Object.keys(ALL).sort());
+  const places = Object.values(PROJECT_AFTER).map((id) => MODULES.findIndex((m) => m.id === id));
+  assert.ok(places.every((n, i) => n >= 0 && n >= (places[i - 1] ?? 0)), places.join());
 });

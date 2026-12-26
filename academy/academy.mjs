@@ -1611,26 +1611,26 @@ function openSearchExample(query) {
 function career() {
   return learnPage();
 }
-function pathRows(steps, startNote) {
+function pathRows(steps) {
   const known = steps.every((step) => step.state !== "loading");
   const next = known ? steps.find((step) => step.state !== "passed") : null;
   let stage = "";
   return steps.map((step) => {
     const head = step.stage === stage ? "" : `<h3>${esc((stage = step.stage))}</h3>`;
     const other = step.company ? ` <span>Case: ${esc(step.company)}, another fictional shop.</span>` : "";
-    return `${head}<button class="listrow" type="button" data-action="${esc(step.action)}" data-journey="${esc(step.key ?? step.id)}" data-state="${step.state}"><span class="grow"><strong>${esc(step.title)}${step === next ? ' <span class="tag">Next</span>' : ""}</strong><small>${esc(step.why)}</small><small>${esc(step.make)}.${step.lab === "python" && step.state === "new" ? ` ${startNote}` : ""}${other}</small></span><span class="status">${esc(step.labName)} · ${esc(step.text)}</span><span aria-hidden="true">›</span></button>`;
+    return `${head}<button class="listrow" type="button" data-action="${esc(step.action)}" data-journey="${esc(step.key ?? step.id)}" data-state="${step.state}"><span class="grow"><strong>${esc(step.title)}${step === next ? ' <span class="tag">Next</span>' : ""}</strong><small>${esc(step.why)}</small><small>${esc(step.make)}.${other}</small></span><span class="status">${esc(step.labName)} · ${esc(step.text)}</span><span aria-hidden="true">›</span></button>`;
   }).join("");
 }
 function journeySection() {
-  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI) }), "Create it from “Harbor &amp; Pine — Do our orders make money?”.");
+  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI) }));
   return `<div class="section" id="journey"><div class="sectionhead"><h2>Run Harbor &amp; Pine</h2><span class="tag">Optional</span></div><p class="muted">Harbor &amp; Pine is a fictional shop that sells wooden furniture and lamps. Build it, sell, then decide with figures: one project from each step of a company's life. Do them in any order. If one is too hard, its lab teaches what you need first.</p><div class="rows">${rows}</div></div>`;
 }
 function deliveryCase() {
-  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: DELIVERY_CASE }), "Create it from “Harbor &amp; Pine — From which amount should delivery be free?”.");
+  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: DELIVERY_CASE }));
   return `<div class="section" id="deliveryCase"><div class="sectionhead"><h2>One question, three labs</h2><span class="tag">Case</span></div><p class="muted">Harbor &amp; Pine offers free delivery from €50. Is it the right limit? Follow one decision from the first calculation to the final advice: by hand, with Python, then with a page for the owner. The same orders are used from start to end. Each step also gives you the figures of the previous one, so you can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
 function searchCase() {
-  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: SEARCH_CASE }), "Create it from “Harbor &amp; Pine — Which pages should we improve first?”.");
+  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: SEARCH_CASE }));
   return `<div class="section" id="searchCase"><div class="sectionhead"><h2>From a search to a sale</h2><span class="tag">Case</span></div><p class="muted">People search, see the shop in a list of results, and few open it. Which page deserves the work, and what must change in it? Calculate by hand, read the whole report with Python, repair the page, write your plan, then check what it really changed. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
 // What the page holds, before its forty rows: where to go, how far you are.

@@ -1659,3 +1659,15 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Limite.** « practised » veut dire un exercice réussi, pas la leçon maîtrisée.
 
 **Suite.** Sur Today, « Deep work » proposait toujours la première mission du programme. Il propose maintenant la mission commencée, sinon celle dont le plus de leçons ont été pratiquées, sinon la première.
+
+## D-200 — Les projets Python se lisent avant de se créer
+
+**Défaut.** Dix projets guidés existaient, mais la page « Your projects » montrait un réglage d'éditeur, puis une liste déroulante réglée sur « Empty project ». Aucun but, aucun niveau, aucun lien depuis les modules. Les cas de la page Missions demandaient de retrouver un titre dans cette liste. Défaut présent dans QA9.
+
+**Décision.** Chaque projet a une ligne dépliable : but, module à connaître avant, nombre de fichiers à écrire, consignes. « Start this project » le crée, « Continue » rouvre le même. Les modules et les cas de Missions mènent droit au bon projet. Le formulaire reste, pour ses propres idées.
+
+**Écarté.** Créer le projet dès le clic sur un lien : un projet ne se supprime pas, un clic de curiosité laisserait une trace.
+
+**Sûreté.** Un projet personnel qui porte déjà le nom n'est jamais touché : le guidé prend « -2 ».
+
+**Limite.** L'ordre et les modules conseillés sont mon jugement. « Written » veut dire que le code manquant a été remplacé, pas que les tests passent.

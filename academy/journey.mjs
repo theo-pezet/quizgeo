@@ -51,7 +51,7 @@ export function journeySteps(data, missions, { atlas = true, steps = JOURNEY } =
     if (step.lab === "python") {
       const mine = Object.entries(data.python?.projects ?? {}).filter(([, p]) => p?.template === step.id).map(([name]) => name);
       // The lab does not record whether a project is finished, so neither do we.
-      return at(unread ?? (mine.length ? "started" : "new"), mine.length ? "py-pjopen-" + mine[0] : "py-projects");
+      return at(unread ?? (mine.length ? "started" : "new"), mine.length ? "py-pjopen-" + mine[0] : "py-pjshow-" + step.id);
     }
     const { htmlAttempts = [], htmlDrafts = [], jsModules = [] } = data.atlas ?? {};
     const forms = step.id.startsWith("atlas.forms-");

@@ -13,6 +13,20 @@ export const PROJECT_GOALS = Object.freeze({
   "harbor-pine-assistant": "Judge two prompts on 40 sorted messages, then say whether the shop can use the assistant.",
 });
 
+// The module that teaches what each project needs, in the order of the lab.
+export const PROJECT_AFTER = Object.freeze({
+  "harbor-pine-orders": "text-and-files",
+  "harbor-pine-delivery": "text-and-files",
+  "harbor-pine-search": "text-and-files",
+  "campaign-report": "data-pandas",
+  "ab-reanalysis": "statistics",
+  "weekly-report": "time-series",
+  "seo-crawl-audit": "web-data",
+  "api-data-pipeline": "web-data",
+  "churn-model": "towards-ai-engineering",
+  "harbor-pine-assistant": "language-model-steps",
+});
+
 const TO_WRITE = /\bNotImplementedError\b/;
 // Files the template leaves to the learner, with their state in this project.
 export function filesToWrite(template, contentOf) {

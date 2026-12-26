@@ -56,7 +56,7 @@ test("the search case: each step exists, and its status follows the labs", () =>
   for (const s of SEARCH_CASE) assert.ok({ atlas: getFormsItem, python: (id) => PRACTICE_TEMPLATES[id], finance: (id) => lessonById[id] }[s.lab](s.id), s.id);
   const go = (data, missions, options) => journeySteps({ ...empty, ...data }, missions, { steps: SEARCH_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
   assert.deepEqual(go({}, []), [
-    ["seo-hand", "new", "l-lesson-mission.seo"], ["seo-all", "new", "py-projects"],
+    ["seo-hand", "new", "l-lesson-mission.seo"], ["seo-all", "new", "py-pjshow-harbor-pine-search"],
     ["seo-page", "new", "atlas-forms-open-atlas.forms-page-search"], ["seo-advice", "new", "l-item-mission.seo|recommend"], ["seo-proof", "new", "l-lesson-mission.proof"],
   ]);
   const atlas = { jsModules: [{ items: [{ id: "atlas.forms-page-search", passed: true }] }] };
