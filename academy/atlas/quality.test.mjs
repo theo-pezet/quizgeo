@@ -19,7 +19,7 @@ async function grade(exercise, seed, code) {
     const answer = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
     assert.equal(answer.type, "result", answer.reason);
     if (answer.result.status === "out_of_scope") {
-      assert.match(answer.result.validation.message, /^Global identifier "(check|canOpen|forSupport|pageAfter|reviewHtml)"/);
+      assert.match(answer.result.validation.message, /^Global identifier "(check|canOpen|forSupport|linkHtml|pageAfter|reviewHtml)"/);
       return null;
     }
     observations.push(C.observeFormsResult(scenario, answer.result));
@@ -41,6 +41,7 @@ const FINGERPRINTS = {
   "atlas.forms-quality-lists@1": "c123f02b3464741525242601340f0f9b",
   "atlas.forms-quality-privacy@1": "9be5aab8bccd983da960008d5cdd60e0",
   "atlas.forms-quality-reviews@1": "dc59f734f48de0fd45f674cb41f2777c",
+  "atlas.forms-quality-site@1": "0d4ace80e92a19187e923e7b69945a0d",
   "atlas.forms-quality-speed@1": "b579263239a68059e600a362ccaef283",
 };
 function fingerprint(exercise) {
@@ -140,6 +141,17 @@ const MUTANTS = [
   ["reviews", "only the first <", 'replaceAll("<"', 'replace("<"', ["no-tag"]],
   ["reviews", "forgets >", '\n    .replaceAll(">", "&gt;")', "", ["no-tag", "name-closed"]],
   ["reviews", "removes script only", 'text\n    .replaceAll("&", "&amp;")', 'text.replaceAll("script", "")\n    .replaceAll("&", "&amp;")', ["no-tag"]],
+  ["site", "every address is a link", 'start.startsWith("https://") || start.startsWith("http://")', "true", ["no-code"]],
+  ["site", "a list of the forbidden", 'start.startsWith("https://") || start.startsWith("http://")', '!start.startsWith("javascript:")', ["no-code"]],
+  ["site", "https:// anywhere", 'start.startsWith("https://")', 'start.includes("https://")', ["no-code"]],
+  ["site", "http refused", ' || start.startsWith("http://")', "", ["links"]],
+  ["site", "only http", 'start.startsWith("https://") || start.startsWith("http://")', 'start.startsWith("http")', ["no-code"]],
+  ["site", "small letters only", "const start = address.toLowerCase()", "const start = address", ["links"]],
+  ["site", "the address in small letters", "escapeText(address)", "escapeText(start)", ["links"]],
+  ["site", "keeps the spaces", "customer.address.trim()", "customer.address", ["links"]],
+  ["site", "the address is not escaped", "escapeText(address)", "address", ["links", "closed"]],
+  ["site", "the name is not escaped", "escapeText(customer.name)", "customer.name", ["closed"]],
+  ["site", "forgets the quote", '\n    .replaceAll("\\"", "&quot;")', "", ["closed"]],
   ["draft", "never saves", '    store.setItem("draft", JSON.stringify({ text: review.value, day: today() }));\n', "", ["kept"]],
   ["draft", "forgets the day", "text: review.value, day: today()", "text: review.value, day: 0", ["kept", "refused"]],
   ["draft", "keeps an empty draft", '    store.removeItem("draft");\n  } else', '    store.setItem("draft", JSON.stringify({ text: "", day: today() }));\n  } else', ["kept"]],
@@ -218,6 +230,12 @@ const reviewHtml = (r) => '<p title="' + safe(r.name) + '">' + safe(r.text) + "<
     ["reviews", `const safe = (text) => text.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
 function reviewHtml(review) {
   return \`<p title="\${safe(review.name)}">\${safe(review.text)}</p>\`;
+}`],
+    ["site", `const safe = (text) => text.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
+function linkHtml(person) {
+  const link = person.address.trim();
+  const good = ["http://", "https://"].some((begin) => link.slice(0, begin.length).toLowerCase() === begin);
+  return good ? '<a href="' + safe(link) + '" rel="ugc">' + safe(person.name) + "</a>" : "<span>" + safe(person.name) + "</span>";
 }`],
     ["draft", `const store = openStore(), field = document.querySelector("#review"), say = (words) => { document.querySelector("#status").textContent = words; };
 let old = null;
