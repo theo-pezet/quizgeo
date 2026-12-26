@@ -1,6 +1,6 @@
 # ATLAS Module 8: measure and improve
 
-Five exercises: recording events, asking for consent, a funnel, an A/B split, then the report of an A/B test.
+Seven exercises: recording events, asking for consent, measuring a form without keeping what people type (`form`), two uses with two answers (`purposes`), a funnel, an A/B split, then the report of an A/B test. `form` and `purposes` came later (D-169).
 
 ## How it works
 

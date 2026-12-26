@@ -28,7 +28,9 @@ const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 const FINGERPRINTS = {
   "atlas.forms-server-latest@1": "f206c9f9b45566c0eecd2530ab6fcc30",
   "atlas.forms-server-once@1": "7b4e80a481eac05de2de9341edb502f9",
-  "atlas.forms-server-order@1": "30a3369ac23fc2f1fdc7632a5dc6d1d6",
+  // The project moved from rank 5 to 6 (D-169); with the old rank it is still 30a3369ac23fc2f1….
+  "atlas.forms-server-order@1": "479c2ef49af1cb12f83a4897317e8292",
+  "atlas.forms-server-remember@1": "61616673a604c906fe7aeb76eee0ba27",
   "atlas.forms-server-retry@1": "2fe1812e59591119ace7839aaede1830",
   "atlas.forms-server-states@1": "658ad80996b0f02ccb87cabcb4b737ff",
 };
@@ -101,6 +103,14 @@ const MUTANTS = [
   ["latest", "keeps the old results", "  results.replaceChildren();\n", "", ["search-works", "empty-field"]],
   ["latest", "keeps the spaces", "search.value.trim()", "search.value", ["search-works", "empty-field"]],
   ["latest", "only the first answer counts", "mine !== last", "mine !== 1", ["late-answers"]],
+  ["remember", "shows whatever arrives", "    show();\n  });", '    message.textContent = name + ": €" + data.price;\n  });', ["late-answers"]],
+  ["remember", "saves under the current choice", "prices[name] = data.price", "prices[country.value] = data.price", ["late-answers", "asked-once"]],
+  ["remember", "asks every time", "|| asked[name]", "", ["asked-once"]],
+  ["remember", "marks it as asked too late", "  asked[name] = true;\n  askServer(\"/delivery/\" + name, function (status, data) {\n", "  askServer(\"/delivery/\" + name, function (status, data) {\n    asked[name] = true;\n", ["asked-once"]],
+  ["remember", "asks for no country", 'name === "" || asked', "asked", ["price-shown", "late-answers"]],
+  ["remember", "never says it waits", '"Checking…"', '""', ["price-shown", "late-answers"]],
+  ["remember", "throws the late answer away", "    prices[name] = data.price;", "    if (name === country.value) { prices[name] = data.price; }", ["asked-once"]],
+  ["remember", "forgets to write after the answer", "    show();\n  });", "  });", ["price-shown"]],
   ["order", "retry stays closed", "      retry.disabled = false;\n", "", ["load-again"]],
   ["order", "retry stays open", "  retry.disabled = true;\n", "", ["load-again"]],
   ["order", "21 is allowed", "count <= 20", "count <= 21", ["quantity-rule"]],
@@ -148,6 +158,21 @@ field.addEventListener("input", function () {
   if (!text) { say("Type a product name."); return; }
   say("Searching…");
   askServer("/search?q=" + text, function (status, names) { if (turn === mine) { show(names); say("Results: " + names.length); } });
+});`],
+    // One object: null means "asked, not known yet".
+    ["remember", `const field = document.getElementById("country");
+const known = {};
+const show = () => {
+  const price = known[field.value];
+  document.getElementById("status").textContent = !field.value ? "Choose a country." : price === null ? "Checking…" : field.value + ": €" + price;
+};
+field.addEventListener("change", () => {
+  const name = field.value;
+  if (name && known[name] === undefined) {
+    known[name] = null;
+    askServer("/delivery/" + name, (status, data) => { known[name] = data.price; show(); });
+  }
+  show();
 });`],
     // The learner makes their own keys.
     ["once", `const q = document.querySelector("#quantity"), b = document.querySelector("#send"), s = document.querySelector("#status");

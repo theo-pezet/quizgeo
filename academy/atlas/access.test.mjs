@@ -28,11 +28,13 @@ const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 
 // Frozen once published: any difference needs a new version, not a new value here.
 const FINGERPRINTS = {
-  "atlas.forms-access-basket@1": "e40e2a0435dff36bb3847bda86667755",
-  "atlas.forms-access-dialog@1": "08d171b18cd10a6bc11901eee7185553",
+  // Basket, dialog and repair moved one rank (D-169); with their old rank they are still e40e2a04…, 08d171b1… and 874d6e12….
+  "atlas.forms-access-basket@1": "9cc9f7043671db6371215d2b416d6870",
+  "atlas.forms-access-dialog@1": "7ba8699542c44015d609d001aeb932a8",
+  "atlas.forms-access-menu@1": "a994bdc936435facf993bf583c4717ee",
+  "atlas.forms-access-repair@1": "00d20afafea5bbd1f6fbee9bd35c8acd",
   "atlas.forms-access-questions@1": "bdfccc0d23145bfca6dcbb058ad62bd8",
   "atlas.forms-access-removal@1": "7b0a02a0198a347d4e44a157b2308579",
-  "atlas.forms-access-repair@1": "874d6e1208672bd3b1ce12ae4facddac",
   "atlas.forms-access-results@1": "2bad0c652e8bf26dc4bac9f31c3750d5",
   "atlas.forms-access-tabs@1": "6bab97e96588f14a59e6ff19154412ef",
 };
@@ -119,6 +121,19 @@ const MUTANTS = [
   ["tabs", "opens nothing", "select(0);\n", "", ["opens-first"]],
   ["tabs", "forgets Home", 'event.key === "Home"', "false", ["home-end"]],
   ["tabs", "counts Enter as an arrow on the click", "    select(i);\n", "    select((i + 1) % 3);\n", ["click-selects"]],
+  ["menu", "gives the focus before showing", "  choices.hidden = false;\n  sort.setAttribute(\"aria-expanded\", \"true\");\n  move(0);", "  move(0);\n  choices.hidden = false;\n  sort.setAttribute(\"aria-expanded\", \"true\");", ["opens"]],
+  ["menu", "does not say that it is open", '  sort.setAttribute("aria-expanded", "true");\n', "", ["opens", "arrows"]],
+  ["menu", "opens with a click only", 'sort.addEventListener("keydown"', 'sort.addEventListener("input"', ["opens", "escape-closes"]],
+  ["menu", "chooses while moving", "  lines[at].focus();\n", '  lines[at].focus();\n  sort.textContent = "Sort: " + lines[at].textContent;\n', ["opens", "arrows", "ends"]],
+  ["menu", "stops at the last line", "(at + 1) % lines.length", "Math.min(at + 1, 3)", ["ends"]],
+  ["menu", "breaks above the first line", "(at - 1 + lines.length) % lines.length", "Math.max(at - 1, 0)", ["ends"]],
+  ["menu", "forgets End", 'event.key === "End"', "false", ["ends"]],
+  ["menu", "Escape does nothing", 'event.key === "Escape"', "false", ["escape-closes"]],
+  ["menu", "Escape chooses", '"Escape") {\n    closeMenu();', '"Escape") {\n    sort.textContent = "Sort: " + lines[at].textContent;\n    closeMenu();', ["escape-closes"]],
+  ["menu", "loses the focus on closing", "  sort.focus();\n", "", ["escape-closes", "chooses"]],
+  ["menu", "opens where it was left", "  move(0);\n}", "  move(at);\n}", ["escape-closes"]],
+  ["menu", "stays open after a choice", "    closeMenu();\n  });\n}", "  });\n}", ["chooses"]],
+  ["menu", "a second click does not close it", "  if (choices.hidden) {", "  if (true) {", ["chooses"]],
   ["dialog", "leaves the focus behind", "  keep.focus();\n", "", ["opens-safe"]],
   ["dialog", "puts the focus on the dangerous button", "  keep.focus();\n", "  yes.focus();\n", ["opens-safe"]],
   ["dialog", "asks for the focus before it shows the dialog", "  dialog.hidden = false;\n  keep.focus();\n", "  keep.focus();\n  dialog.hidden = false;\n", ["opens-safe"]],
@@ -157,6 +172,21 @@ test("plausible wrong programs fail the check that targets their mistake", async
       for (const check of expected) assert.ok(got.includes(check), `${name}, ${label}, seed ${seed}: ${check} should fail, got ${got}`);
     }
   }
+});
+
+test("the menu can be written another way", async () => {
+  const code = `const get = (id) => document.getElementById(id);
+const ids = ["cheap", "dear", "name", "recent"];
+const show = (on) => { get("choices").hidden = !on; get("sort").setAttribute("aria-expanded", on ? "true" : "false"); get(on ? "cheap" : "sort").focus(); };
+get("sort").addEventListener("click", () => show(get("choices").hidden));
+get("sort").addEventListener("keydown", (event) => { if (event.key === "ArrowDown") { show(true); } });
+get("choices").addEventListener("keydown", (event) => {
+  const here = ids.indexOf(document.activeElement.id);
+  const next = { ArrowDown: here === 3 ? 0 : here + 1, ArrowUp: here === 0 ? 3 : here - 1, Home: 0, End: 3 }[event.key];
+  if (event.key === "Escape") { show(false); } else if (next !== undefined) { get(ids[next]).focus(); }
+});
+ids.forEach((id) => get(id).addEventListener("click", (event) => { get("sort").textContent = "Sort: " + event.target.textContent; show(false); }));`;
+  for (const seed of SEEDS) assert.deepEqual(failed(await grade(item("menu"), seed, code)), [], `seed ${seed}`);
 });
 
 // ---- The page contract ---------------------------------------------------

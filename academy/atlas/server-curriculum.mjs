@@ -6,7 +6,7 @@
 // therefore choose the order and the failures, with the same result every time.
 // The shop code holds the server's data, never what the page should show.
 import { FORMS_LIST_CONTRACT } from "./forms-protocol.mjs";
-import { button, click, el, field, line, type } from "./forms-page.mjs";
+import { button, choice, click, el, field, line, pick, type } from "./forms-page.mjs";
 
 export const SERVER_POLICY = "atlas-server-durable@1";
 export const SERVER_SKILLS = Object.freeze({
@@ -357,6 +357,89 @@ function askServer(path, answer) {
   },
 };
 
+// ---- 5. Ask once -------------------------------------------------------
+
+const COUNTRIES = ["France", "Norway", "Portugal"];
+const PRICES = { France: 6, Norway: 14, Portugal: 9 };
+const remember = {
+  id: "atlas.forms-server-remember",
+  kind: "activity",
+  title: "Ask once, remember the answer",
+  summary: "Keep each answer, and always show the one for the current choice.",
+  skills: ["web.server-latest.apply"],
+  document: page("Delivery price", choice("Country", "country", [["", "Choose"], ...COUNTRIES.map((c) => [c, c])]), status("status"), server(plain("arrives", "The oldest answer arrives"), plain("overtakes", "The newest answer arrives"))),
+  given: PRICES,
+  harness: (prices) => `${QUEUE}
+document.querySelector("#overtakes").addEventListener("click", function () {
+  const shopNext = (shopWaiting || []).pop();
+  if (shopNext) { shopNext.reply(); }
+});
+function askServer(path, answer) {
+  shopReceive({ reply: function () {
+    const shopPrice = ${js(prices)}[path.replace("/delivery/", "")];
+    if (shopPrice === undefined) { answer(404, null); return; }
+    answer(200, { price: shopPrice });
+  } });
+}`,
+  concept: [
+    "In the last activity, a late answer was thrown away. That is right for a search. But a delivery price stays true: if the visitor comes back to Norway, why ask again?",
+    "Keep every answer in an object, with the country as its key. A saved answer is shown at once, and the server works less.",
+    "Then never show “the answer that just arrived”. Write one function that looks at the current choice and at what you know, and call it after each change and after each answer. A late answer can no longer show the wrong price: it only fills the object.",
+    "Some answers must not be kept for long. A price can change tomorrow and a stock can change in a minute.",
+  ],
+  example: 'const known = {};\n\nfunction show() {\n  const city = field.value;\n  if (known[city] === undefined) {\n    message.textContent = "Not known yet";\n  } else {\n    message.textContent = known[city] + "°";\n  }\n}',
+  brief: "Visitors compare countries and go back and forth. The page asks the server each time, and sometimes shows the price of another country. Fix both.",
+  tasks: [
+    'When a country is chosen for the first time, call askServer("/delivery/" + country, …). The status is always 200, and data looks like { price: 14 }.',
+    "While its price is not known, write in #status: “Checking…”. Once it is known: “Norway: €14”",
+    "#status always speaks about the country chosen now. The answer for another country changes nothing on the page, but keep it.",
+    "Ask for each country only once, even if the visitor comes back before its answer has arrived.",
+    "If the visitor chooses the first line (its value is empty), ask nothing and write “Choose a country.”",
+  ],
+  starter: 'const country = document.querySelector("#country");\nconst message = document.querySelector("#status");\n\ncountry.addEventListener("change", function () {\n  askServer("/delivery/" + country.value, function (status, data) {\n    // Which country is chosen now?\n  });\n});\n',
+  solution: 'const country = document.querySelector("#country");\nconst message = document.querySelector("#status");\nconst prices = {};\nconst asked = {};\n\nfunction show() {\n  const name = country.value;\n  if (name === "") {\n    message.textContent = "Choose a country.";\n  } else if (prices[name] === undefined) {\n    message.textContent = "Checking…";\n  } else {\n    message.textContent = name + ": €" + prices[name];\n  }\n}\n\ncountry.addEventListener("change", function () {\n  const name = country.value;\n  show();\n  if (name === "" || asked[name]) {\n    return;\n  }\n  asked[name] = true;\n  askServer("/delivery/" + name, function (status, data) {\n    prices[name] = data.price;\n    show();\n  });\n});\n',
+  solutionNote: "Two objects, two questions: did we ask, and do we know? The constant name belongs to one question, so the price is saved under the right country even when the choice has changed. If the server could fail, you would also set asked[name] back to false, so that the visitor can try again.",
+  hints: [
+    "const name = country.value; inside the change function: the answer's function will still remember this name.",
+    "In the answer's function, first save: prices[name] = data.price; Then call the function that writes in #status. It reads country.value again.",
+    "Mark the country as asked before calling askServer, not when the answer arrives.",
+  ],
+  checks: { "price-shown": "The price of the chosen country is shown", "late-answers": "A late answer never changes the wrong price", "asked-once": "Each country is asked only once" },
+  skillChecks: { "web.server-latest.apply": ["price-shown", "late-answers", "asked-once"] },
+  model: {
+    load(w, prices) { Object.assign(w, { prices, known: [], sent: [], waiting: [] }); },
+    on({ target }, w) {
+      if (target === "arrives" || target === "overtakes") {
+        const at = target === "overtakes" ? w.waiting.length - 1 : 0;
+        if (w.waiting[at]) w.known = [...w.known, w.waiting[at]];
+        w.waiting = w.waiting.filter((_, i) => i !== at);
+        if (!w.sent.length) return;
+      }
+      const name = w["country.value"];
+      if (name && !w.sent.includes(name)) { asked(w); w.sent = [...w.sent, name]; w.waiting = [...w.waiting, name]; }
+      w.status = !name ? "Choose a country." : w.known.includes(name) ? `${name}: €${w.prices[name]}` : "Checking…";
+    },
+  },
+  scenarios(r) {
+    const choose = (name) => pick("country", name);
+    const newest = click("overtakes");
+    const see = ["status", "asked"];
+    const others = Object.fromEntries(COUNTRIES.map((name, i) => [name, 5 + i * 10 + r.int(0, 9)]));
+    const first = r.int(0, 2);
+    const [a, b, c] = [0, 1, 2].map((i) => COUNTRIES[(first + i) % 3]);
+    return [
+      { check: "price-shown", label: "One country", given: PRICES, actions: [choose("Norway"), answer] },
+      { check: "price-shown", label: "Two countries, then none", given: PRICES, actions: [choose("France"), answer, choose("Portugal"), answer, choose("")] },
+      { check: "late-answers", label: "The first answer arrives last", given: PRICES, actions: [choose("Norway"), choose("France"), newest, answer] },
+      { check: "late-answers", label: "No country when the answer arrives", given: PRICES, actions: [choose("Portugal"), choose(""), answer] },
+      { check: "late-answers", label: "Three countries, other prices", generated: true, given: others, actions: [choose(a), choose(b), choose(c), newest, answer, answer] },
+      { check: "asked-once", label: "Back to a known country", given: PRICES, actions: [choose("Norway"), answer, choose("France"), answer, choose("Norway"), choose("France")] },
+      { check: "asked-once", label: "Back before the answer", given: PRICES, actions: [choose("Norway"), choose("France"), choose("Norway"), answer, answer, choose("France")] },
+      { check: "asked-once", label: "Back and forth, other prices", generated: true, given: others, actions: [choose(a), choose(b), newest, choose(a), answer, choose(b), choose(c), answer, choose(a)] },
+    ].map((s) => ({ see, ...s }));
+  },
+};
+
 // ---- Project ------------------------------------------------------------
 
 const goodQuantity = (text) => /^\d+$/.test(text) && Number(text) >= 1 && Number(text) <= 20;
@@ -458,4 +541,4 @@ const project = {
     ];
   },
 };
-export const SERVER_ITEMS = Object.freeze([states, retry, once, latest, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 7 })));
+export const SERVER_ITEMS = Object.freeze([states, retry, once, latest, remember, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 7 })));

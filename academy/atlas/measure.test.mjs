@@ -28,9 +28,12 @@ const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 const FINGERPRINTS = {
   "atlas.forms-measure-consent@1": "d8a43330db9fee91af0023aa57e39f63",
   "atlas.forms-measure-events@1": "fe75fb2f0594c84d9c0088a28c1f27a3",
-  "atlas.forms-measure-funnel@1": "efdddbaa69f56d418a1ba010d2517bde",
-  "atlas.forms-measure-report@1": "83ad02b3768a7acd32fb92efd2dcd654",
-  "atlas.forms-measure-split@1": "e193cf5c570ae659fa25e2359cc0447c",
+  // Funnel, split and report moved two ranks (D-169); with their old rank they are still efdddbaa…, e193cf5c… and 83ad02b3….
+  "atlas.forms-measure-form@1": "a7b33741fe0bc13a6f754b614e5c3f9c",
+  "atlas.forms-measure-funnel@1": "d52a0c507553ddd478b8b7292cf9d570",
+  "atlas.forms-measure-purposes@1": "838cf999368d99f24dc5344af47ce5f7",
+  "atlas.forms-measure-report@1": "c49056e02317493ba8f586eb131aef0f",
+  "atlas.forms-measure-split@1": "4aa3b06604a20eb46181a1908b2953bb",
 };
 function fingerprint(exercise) {
   const { solution, solutionNote, hints, concept, example, ...frozen } = exercise;
@@ -94,6 +97,20 @@ const MUTANTS = [
   ["consent", "a refusal is final", 'choice = "yes";', 'choice = choice === "no" ? "no" : "yes";', ["mind-changed"]],
   ["consent", "a refusal after a yes is ignored", 'choice = "no";', 'choice = choice === "yes" ? "yes" : "no";', ["mind-changed"]],
   ["consent", "does not ask", 'message.textContent = "May we measure your visit?";', "", ["waits-for-choice"]],
+  ["form", "starts at each letter", "    started = true;\n", "", ["started-once"]],
+  ["form", "only listens to the first field", 'email.addEventListener("input", start);\n', "", ["started-once"]],
+  ["form", "starts when the page opens", "let started = false;", 'let started = true;\nrecord("form_started", {});', ["refusals-named"]],
+  ["form", "records what was typed", '{ field: "email" }', "{ field: email.value }", ["refusals-named"]],
+  ["form", "one name for both fields", '{ field: "email" }', '{ field: "person" }', ["refusals-named"]],
+  ["form", "adds the email to the event", 'record("form_sent", {});', 'record("form_sent", { email: email.value });', ["sent-counted"]],
+  ["form", "counts clicks as sent", 'join.addEventListener("click", function () {\n', 'join.addEventListener("click", function () {\n  record("form_sent", {});\n', ["refusals-named", "sent-counted"]],
+  ["purposes", "reads the boxes when measuring", "  if (mayCount) {\n    record", "  if (statistics.checked) {\n    record", ["nothing-by-default"]],
+  ["purposes", "yes by default", "let mayCount = false;", "let mayCount = true;", ["nothing-by-default"]],
+  ["purposes", "one yes for everything", "mayAdvertise = adverts.checked;", "mayAdvertise = statistics.checked;", ["each-use"]],
+  ["purposes", "loses the second use", '  }\n  if (mayAdvertise) {\n    record', '  } else if (mayAdvertise) {\n    record', ["each-use"]],
+  ["purposes", "leaves the boxes ticked", "  statistics.checked = false;\n  adverts.checked = false;\n", "", ["refuse-all"]],
+  ["purposes", "refusal only on the screen", "  mayCount = false;\n  mayAdvertise = false;\n  say();", '  message.textContent = "Everything is refused.";', ["refuse-all"]],
+  ["purposes", "does not ask", 'message.textContent = "Choose what we may do.";', "", ["nothing-by-default"]],
   ["funnel", "counts events, not people", " && people.indexOf(event.visitor) === -1", "", ["people-once"]],
   ["funnel", "order rate from all visitors", "rate(ordered, added)", "rate(ordered, seen)", ["people-once", "rates-right"]],
   ["funnel", "cuts instead of rounding", "Math.round(", "Math.floor(", ["rates-right"]],
@@ -135,6 +152,25 @@ test("plausible wrong programs fail the check that targets their mistake", async
 
 test("other correct ways of writing the code pass", async () => {
   const alternatives = [
+    ["form", `const field = (id) => document.getElementById(id);
+let count = 0;
+const once = () => { count += 1; if (count === 1) { record("form_started", {}); } };
+["person", "email"].forEach((id) => field(id).addEventListener("input", once));
+const refuse = (id, text) => { field("status").textContent = text; record("form_refused", { field: id }); };
+field("join").addEventListener("click", () => {
+  if (field("person").value.trim().length === 0) { refuse("person", "Enter your first name."); }
+  else if (field("email").value.indexOf("@") < 0) { refuse("email", "This email has no @."); }
+  else { field("status").textContent = "Welcome!"; record("form_sent", {}); field("join").disabled = true; }
+});`],
+    ["purposes", `const names = ["statistics", "adverts"];
+let accepted = [];
+const box = (name) => document.getElementById(name);
+const say = (text) => { document.getElementById("status").textContent = text; };
+const save = () => { accepted = names.filter((n) => box(n).checked); say(accepted.length > 0 ? "Saved: " + accepted.join(" and ") : "Everything is refused."); };
+say("Choose what we may do.");
+document.getElementById("save").addEventListener("click", save);
+document.getElementById("none").addEventListener("click", () => { names.forEach((n) => { box(n).checked = false; }); save(); });
+document.getElementById("look").addEventListener("click", () => { for (const purpose of accepted) { record("looked", { purpose }); } });`],
     // Details in another variable, record before the message.
     ["consent", `const say = function (text) { document.getElementById("status").textContent = text; };
 let allowed = null, kept = [];
