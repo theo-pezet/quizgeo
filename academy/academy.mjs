@@ -66,6 +66,7 @@ import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
 import { createAtlasLabDefinition } from "./labs-atlas.mjs";
 import { loadVersion, showVersion } from "./version.mjs";
+import { cardTables } from "./card-tables.mjs";
 
 // Sentier V2 navigation (Lot 2). Visible buttons keep the historical action
 // names where existing journeys/tests rely on them (lab, mission, skill, book,
@@ -1875,7 +1876,7 @@ function practiceHistory() {
 function passport() {
   const sections = registry.passportSections().map(({ lab, html }) => {
     const rows = html.match(/data-practised="(?:true|false)"(?! data-group)/g) ?? [];
-    return { lab, html, total: rows.length, practised: rows.filter((r) => r.includes("true")).length };
+    return { lab, html: cardTables(html), total: rows.length, practised: rows.filter((r) => r.includes("true")).length };
   });
   const summary = sections.map((s) => `<li><button type="button" data-action="passport-goto-${esc(s.lab.id)}"><span>${esc(s.lab.name)}</span><span class="tiny muted">${s.practised} skill${s.practised === 1 ? "" : "s"} practised</span></button></li>`).join("");
   const labs = sections.map((s) => `<div id="passport-${esc(s.lab.id)}">${s.practised || !s.total ? "" : `<p class="notice passport-empty">${esc(s.lab.name)}: no skill practised yet. Pass an exercise and it appears here.</p>`}${s.html}</div>`).join("");
@@ -1890,7 +1891,7 @@ function passport() {
  <p class="muted tiny">This Finance-only backup keeps your Finance &amp; Analytics progress, attempts, help, notes, simulator games and theme preference, including Finance saves that could not be read. It does not include Python work. To save everything, use Backup in the navigation. Importing adds what is missing and never replaces what you already have.</p>
  <label class="tiny">Restore or merge a Finance backup <input type="file" id="importFile" accept=".json,application/json"></label>
  <div id="importPreview" role="status">${importView()}</div></div>
- <div class="section panel"><div class="sectionhead"><h2>Practice history</h2></div>
+ <div class="section panel"><div class="sectionhead"><h2>Practice history</h2></div><p class="muted tiny">Finance &amp; Analytics only. The other labs keep the results of each exercise on its own page.</p>
  ${practiceHistory()}
  ${Object.entries(recommendations(state))
    .map(
