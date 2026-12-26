@@ -1308,3 +1308,17 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Laissé.** Quelques morceaux de code dans des phrases (`products?q`, `$G$9`) se coupent encore à 390 ou 320 px ; le sens ne change pas.
 
 **Non vérifié.** Les écrans après une réponse en Python et ATLAS, et un téléphone réel.
+
+## D-173 — ATLAS : emporter sa page en vrais fichiers
+
+**Constat.** En Python, un projet s'exporte en .zip. Dans ATLAS, rien ne sortait de l'Academy, sauf une sauvegarde JSON : impossible d'ouvrir seul la page construite, ou de la montrer à quelqu'un.
+
+**Décision.** Un bouton « Download this page (.zip) » sous chaque page d'ATLAS : `index.html`, `style.css`, `script.js`, les images utilisées et un `README.txt`. Il est absent là où il n'y a pas de page (module 2, Git).
+
+**Honnêteté.** Le README sépare ce que l'apprenant a écrit de ce que l'exercice donnait, et demande de le dire à la personne à qui on montre la page. Le téléchargement ne compte jamais comme preuve.
+
+**Sécurité.** Aucun code n'est exécuté pour fabriquer les fichiers : du texte entre, du texte sort. Le code tourne ensuite dans la page ouverte par la personne, hors de l'Academy, comme si elle l'avait copié elle-même. Le Runner, son contrat et la CSP ne changent pas. Limite : le code d'une sauvegarde reçue d'un inconnu serait emporté tel quel.
+
+**Vérification croisée.** Les 477 scénarios de test des 69 exercices sont rejoués sur les pages téléchargées, avec leurs solutions et de vrais gestes, dans un navigateur sans Runner. Résultat attendu partout. C'est la première preuve directe que la page simulée se comporte comme une vraie, pour les solutions de référence. Le code d'un apprenant peut encore révéler un écart.
+
+**Limites.** Sur un téléphone, ouvrir un .zip est peu pratique. Les pages de « Talk to a server » jouent un faux serveur, ce que dit le README. Les scénarios du module 3 ne sont pas rejoués ; son panier est ouvert et cliqué.

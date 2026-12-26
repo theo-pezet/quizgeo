@@ -21,6 +21,7 @@ import {
 } from "./js-dom-curriculum.mjs";
 import { createStoredAtlasJsAssistanceEvent } from "./js-storage.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
+import { takeAwayHtml } from "./take-away.mjs";
 import { RUN_FAILURES, consoleValue, focusHelp, selectLine } from "./forms-workspace.mjs";
 
 const PAGE = "atlas:lesson:";
@@ -331,7 +332,7 @@ ${usesPage() ? `<details><summary>HTML of the page</summary>${snippet(body)}</de
 <div class="panel atlas-panel-result" id="lessonResultsPanel"><h2>Tests</h2><div id="lessonResults" role="status">${resultsHtml()}</div></div>
 <div class="panel"><h2>Help</h2><div id="lessonHelp">${helpHtml()}</div></div>
 <details class="panel" id="lessonHistoryPanel"><summary>History</summary><div id="lessonHistory">${historyHtml()}</div><div class="actions">${btn("Start again from the original code", "atlas-lesson-start")}</div></details>
-</div><div class="atlas-side"><div class="panel"><h2>${usesPage() ? "Page" : "Result"}</h2><p class="tiny" id="lessonMessage" role="status">${esc(view.message || defaultMessage())}</p>${usesPage() ? '<div id="lessonPreview" class="forms-preview"></div>' : ""}<div id="lessonOutputs">${outputHtml()}</div></div></div></div></div>`;
+</div><div class="atlas-side"><div class="panel"><h2>${usesPage() ? "Page" : "Result"}</h2><p class="tiny" id="lessonMessage" role="status">${esc(view.message || defaultMessage())}</p>${usesPage() ? '<div id="lessonPreview" class="forms-preview"></div>' : ""}<div id="lessonOutputs">${outputHtml()}</div>${usesPage() ? takeAwayHtml : ""}</div></div></div></div>`;
   }
   function mount() {
     const host = $("lessonPreview");
