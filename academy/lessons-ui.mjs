@@ -813,12 +813,20 @@ export function createLessonsUI(ctx) {
     const line = document.getElementById("sheetLine");
     if (line) line.innerHTML = lineOf(el.dataset.cell, { [el.dataset.cell]: el.value });
   }
+  // On a phone most sheets are wider than the screen, and the cells to fill are
+  // often on the right, out of sight: say so, and give a way to reach them.
+  function showWide() {
+    const wrap = document.querySelector(".sheetwrap"), wide = document.getElementById("sheetWide");
+    if (wrap && wide) wide.hidden = wrap.scrollWidth <= wrap.clientWidth + 1;
+  }
+  if (typeof window !== "undefined") window.addEventListener("resize", showWide);
   function grid(slot, sheet, fields) {
+    if (typeof requestAnimationFrame !== "undefined") requestAnimationFrame(showWide);
     const answer = new Set(fields.map((f) => f.key));
     const { cols, rows } = sheetBounds(sheet.cells, [...answer]);
     const values = livePreview(slot, sheet, fields);
     // Formulas on tables are longer than a cell: the whole one is shown above.
-    let html = `${sheet.tables ? `<p class="sheetline" id="sheetLine">${lineOf(shownCell(fields), drafts[slot])}</p>` : ""}<div class="sheetwrap"><table class="sheet" role="grid" aria-label="Spreadsheet"><thead><tr><th scope="col"></th>${Array.from({ length: cols }, (_, c) => `<th scope="col">${String.fromCharCode(65 + c)}</th>`).join("")}</tr></thead><tbody>`;
+    let html = `${sheet.tables ? `<p class="sheetline" id="sheetLine">${lineOf(shownCell(fields), drafts[slot])}</p>` : ""}<p class="tiny muted sheetwide" id="sheetWide" hidden>Wider than your screen: slide it, or <button type="button" class="linkish" data-action="l-tocell">go to ${shownCell(fields)}</button></p><div class="sheetwrap"><table class="sheet" role="grid" aria-label="Spreadsheet"><thead><tr><th scope="col"></th>${Array.from({ length: cols }, (_, c) => `<th scope="col">${String.fromCharCode(65 + c)}</th>`).join("")}</tr></thead><tbody>`;
     for (let r = 1; r <= rows; r++) {
       html += `<tr><th scope="row">${r}</th>`;
       for (let c = 0; c < cols; c++) {
@@ -842,7 +850,7 @@ export function createLessonsUI(ctx) {
     // Inside the answer form: type="button" so they never submit it.
     const tool = (label, action) => btn(label, action).replace("<button", '<button type="button"');
     html += `<div class="actions sheettools">${tool("Fill down", "l-filldown")}${tool("Fill right", "l-fillright")}${tool("Download values (CSV)", "l-csv-values")}${tool("Download formulas (CSV)", "l-csv-formulas")}</div><p class="tiny muted" id="sheetToolNote" role="status"></p>`;
-    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells. Fill down (Ctrl+D) and Fill right (Ctrl+R) copy the formula of the selected cell into the answer cells below it or to its right, moving references that have no $. Absolute references such as $B$2 stay fixed. Downloads open in any spreadsheet; work done there is not recorded.</p>`;
+    return html + `<details class="tiny muted sheethow"><summary>How this sheet works</summary><p>Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells. Fill down (Ctrl+D) and Fill right (Ctrl+R) copy the formula of the selected cell into the answer cells below it or to its right, moving references that have no $. Absolute references such as $B$2 stay fixed. Downloads open in any spreadsheet; work done there is not recorded.</p></details>`;
   }
   // Fill down: from `from` into the answer cells directly below it, in the
   // same column, while they are answer cells. Returns the cells filled.
@@ -1148,7 +1156,9 @@ export function createLessonsUI(ctx) {
         const start = live ? live.start : known ? known.start : fallback;
         const end = live ? live.end : known ? known.end : Number.isInteger(target.selectionEnd) ? target.selectionEnd : start;
         const insert = target.value === "" ? "=" + arg : arg;
-        target.focus();
+        // The formula line shows what was added: keep the sheet where it is, the
+        // next reference is often beside this one.
+        target.focus({ preventScroll: Boolean(document.getElementById("sheetLine")) });
         target.setRangeText(insert, start, end, "end");
         target.selectionStart = target.selectionEnd = start + insert.length;
         input(target);
@@ -1156,6 +1166,12 @@ export function createLessonsUI(ctx) {
         const note = document.getElementById("sheetToolNote");
         if (note) note.textContent = `Inserted ${arg} into ${target.dataset.cell}.`;
         return;
+      }
+      case "tocell": {
+        const cells = [...document.querySelectorAll("#item .sheetcell")];
+        const cell = cells.find((c) => c.dataset.cell === lastCell) ?? cells[0];
+        cell?.scrollIntoView({ block: "center", inline: "center" });
+        return cell?.focus({ preventScroll: true });
       }
       case "filldown":
         return sheetTool("filldown");
