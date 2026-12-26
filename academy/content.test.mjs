@@ -142,6 +142,23 @@ const FORMULAS = {
     const cost = after * high - before * low, extra = ((after - before) / per) * brings;
     return { cost, extra, result: extra - cost };
   },
+  "acq.creator-views": ({ large, small, lampCost }) => {
+    const paid = (c) => (1000 * (c.fee + lampCost)) / ((c.followers * c.share) / 100), a = paid(large), b = paid(small);
+    assert.ok(Number.isInteger(large.views) && Number.isInteger(small.views) && Math.abs(a - b) > 0.1 * Math.min(a, b), "clearly different prices");
+    return { large: a, small: b, choice: b < a ? 1 : 0 };
+  },
+  "acq.creator-days": ({ before, after, code, leaves, off, fee }) => {
+    const usual = (before * 7) / 14, added = after - usual;
+    assert.ok(Number.isInteger(usual) && code !== added && code <= after, "the code never tells the truth alone");
+    return { usual, added, result: added * leaves - code * off - fee };
+  },
+  "acq.creator-deal": ({ order, part, fee, expected }) => {
+    const cost = (n) => (n * order * part) / 100;
+    let equal = 0;
+    while (cost(equal) < fee) equal++;
+    assert.ok(cost(equal) === fee && expected !== equal);
+    return { equal, part: cost(expected), choice: cost(expected) > fee ? 0 : 1 };
+  },
   "cust.cart-steps": ({ counts }) => {
     const lost = [0, 1, 2].map((i) => (counts[i] - counts[i + 1]) / counts[i]), weak = lost.indexOf(Math.max(...lost));
     assert.ok([...lost].sort((a, b) => b - a)[1] < lost[weak] - 0.02, "one step is clearly the weakest");
@@ -1005,6 +1022,7 @@ test("worked examples are arithmetically right", () => {
     "fin.sheet-report": [[(100 * 10 + 900 * 50) / 100, 460], [(460 / 1000) * 100, 46], [(10 + 50) / 2, 30]],
     "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
     "acq.click-value": [[(10 / 400) * 100, 2.5], [40 * 0.025, 1], [1 * 0.5, 0.5], [0.2 * 500, 100], [1 * 20, 20]],
+    "acq.creators": [[140 / 2, 70], [100 - 70, 30], [30 * 12, 360], [360 - 18 * 2 - 250, 74]],
     "cust.carts": [[100 - (240 / 1000) * 100, 76], [(600 / 1000) * 100, 60], [(300 / 600) * 100, 50], [(240 / 300) * 100, 80]],
     "cust.email": [[10000 - 200, 9800], [(245 / 9800) * 100, 2.5], [49 * 20, 980], [(980 / 9800) * 1000, 100], [(900 / 20000) * 1000, 45], [(300 / 3000) * 1000, 100]],
     "fin.promotions": [[50 - 30, 20], [50 * 0.9 - 30, 15], [300 * 20, 6000], [6000 / 15, 400], [Math.round((400 / 300 - 1) * 100), 33], [Math.round((5 / 20) * 100), 25], [20 - 50 * 0.2, 10]],

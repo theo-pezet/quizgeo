@@ -2003,3 +2003,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Le corrigé est lu par un vrai navigateur : les mêmes mots, une seule balise, un seul attribut. Huit erreurs types refusées, deux autres écritures acceptées. Le laboratoire n'accepte pas les expressions régulières, réponse la plus courante ailleurs : le message conseille maintenant `replaceAll`.
 
 **Limites.** Ni adresses dans `href`, ni texte dans un script : autres contextes, non traités. Placé après le projet du module, pour ne pas toucher aux exercices figés. Aucun changement du moteur d'isolation. Inconnu de QA9.
+
+## D-234 — Finance : « Pay a creator for a video? »
+
+**Pourquoi.** « influencer », « social media », « tiktok » ne menaient à rien.
+
+**Contenu.** Leçon `acq.creators`, à la fin du chapitre Acquisition, trois exercices : prix de 1 000 vues, produit donné compris ; commandes ajoutées, par les jours d'avant et d'après, face à ce que dit le code ; forfait ou part de chaque vente. Formules indépendantes, erreurs types, explications des mauvais choix.
+
+**Limites.** Chiffres inventés. Avant/après suppose que rien d'autre n'a changé (dit). La mention « publicité » est rappelée sans citer de loi. Le hasard d'une semaine à l'autre n'est pas calculé. Inconnu de QA9.

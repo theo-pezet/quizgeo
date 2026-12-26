@@ -102,6 +102,9 @@ export const skills = {
   "analytics.sheet-dates.recall": { label: "Know how a sheet stores and moves a date", facet: "recall" },
   "analytics.sheet-dates.interpret": { label: "Choose two periods that can be compared", facet: "interpret" },
   // Summit phase 3 — Customer Economics
+  "acquisition.creators.apply": { label: "Compute what a paid video costs and adds", facet: "apply" },
+  "acquisition.creators.recall": { label: "Know what followers, views and codes count", facet: "recall" },
+  "acquisition.creators.interpret": { label: "Choose a creator and a contract", facet: "interpret" },
   "acquisition.click-value.apply": { label: "Compute what a click is worth", facet: "apply" },
   "acquisition.click-value.recall": { label: "Know what makes the value of a click", facet: "recall" },
   "acquisition.click-value.interpret": { label: "Choose the searches and the bids to keep", facet: "interpret" },

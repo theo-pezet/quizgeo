@@ -19,6 +19,7 @@ import * as survey from "./survey.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
 import * as carts from "./carts.mjs";
+import * as creators from "./creators.mjs";
 import * as channels from "./channels.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
@@ -75,6 +76,9 @@ export const EXERCISES = {
   "acq.click-value@1": channels.clickValue,
   "acq.search-words@1": channels.searchWords,
   "acq.higher-bid@1": channels.higherBid,
+  "acq.creator-views@1": creators.creatorViews,
+  "acq.creator-days@1": creators.creatorDays,
+  "acq.creator-deal@1": creators.creatorDeal,
   "cust.email-rates@1": channels.emailRates,
   "cust.email-compare@1": channels.emailCompare,
   "cust.email-more@1": channels.emailMore,

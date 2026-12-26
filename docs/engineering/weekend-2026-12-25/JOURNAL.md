@@ -405,3 +405,4 @@
 - Leçon Finance sur les paniers abandonnés : l’étape à réparer, ce qu’une relance ajoute, le prix d’une remise (D-231).
 - Finance : une ligne par question, sans changer un mot (D-232).
 - ATLAS : un avis de client qui devient du code (XSS), et comment l’empêcher (D-233).
+- Finance : payer un créateur pour une vidéo, ce qu’elle ajoute vraiment, forfait ou commission (D-234).

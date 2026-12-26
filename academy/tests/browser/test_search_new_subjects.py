@@ -12,6 +12,8 @@ import pytest
     ("npv", "Is it worth buying?"),
     ("abandoned cart", "Carts that nobody pays for"),
     ("upsell", "The bigger basket"),
+    ("influencer", "Pay a creator for a video?"),
+    ("tiktok", "Pay a creator for a video?"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

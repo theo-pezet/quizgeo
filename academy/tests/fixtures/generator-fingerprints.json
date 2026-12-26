@@ -1080,5 +1080,16 @@
  "bank.cust.carts@1": "78bbd003e1a907a3",
  "bank.cust.carts@2": "78bbd003e1a907a3",
  "bank.bud.invest@1": "abc7ac9d44c466b4",
- "bank.bud.invest@2": "abc7ac9d44c466b4"
+ "bank.bud.invest@2": "abc7ac9d44c466b4",
+ "acq.creator-views@1": "10c6194521a17fa3",
+ "acq.creator-days@1": "edf9de635753aac0",
+ "acq.creator-deal@1": "5205f61f8f31e20f",
+ "check.acq.creators.followers@1": "8a6fcc81ae8e4ced",
+ "check.acq.creators.code@1": "b5fd8301db482e31",
+ "check.acq.creators.said@1": "839d0d119f14e8e0",
+ "check.acq.creators.holiday@1": "34b432215ccc1f93",
+ "check.acq.creators.small@1": "c0c2a9859f154712",
+ "check.acq.creators.risk@1": "f5a5f45db7cf1824",
+ "bank.acq.creators@1": "916234ede27077ce",
+ "bank.acq.creators@2": "916234ede27077ce"
 }
