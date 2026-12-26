@@ -194,6 +194,7 @@ Les 170 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).
+- **Passage rejoué le 26 décembre**, avec les règles d'aide D-162 et D-165 et les exercices ajoutés : aucune donnée changée à l'ouverture, brouillons gardés. Après un retour à QA9, un exercice refait seul s'y affiche de nouveau « with help » ; QA12 redonne le bon niveau.
 - **Paquet :** contrôles négatifs et simulation du site hébergé (6 tests).
 - **Robustesse (D-163) :** 607 démarrages avec des données volontairement faussées et 8 183 actions au hasard : aucun plantage, aucune donnée effacée. Chromium seulement.
 - **Accessibilité :** axe-core sur 21 écrans, clair et sombre, sans défaut détecté. Un audit automatique ne remplace pas un lecteur d'écran.
