@@ -428,3 +428,4 @@
 - CI : groupe « pages » arrêté par sa limite de temps, sans échec ; groupes coupés, contrôle de couverture ajouté (D-251).
 - PR 186 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `b74df41`.
 - Python : module « Classes and objects: first steps », sept activités (D-252).
+- Python : module « On the side of the server », six activités (D-253). Liens vers les modules rendus indépendants de leur rang (D-254).

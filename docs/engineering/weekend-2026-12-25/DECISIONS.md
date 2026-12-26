@@ -2155,3 +2155,19 @@ Mesure par exercice du contrôle limité à 300 s : `py9.llm-doubt` et `py9.stat
 **Contrôles.** 150 tirages par corrigé, réponses fausses refusées sur 100 tirages, 12 autres bonnes écritures acceptées, réponses des questions calculées par Python. Mutations survivantes : seulement dans les lignes d'exemple.
 
 **Limites.** Pas de `@property`, de méthode de classe ni de `Protocol`. Les types écrits ne sont pas vérifiés par Python (dit). Inconnu de QA9 : retour en arrière comme les autres modules nouveaux.
+
+## D-253 — Python : du côté du serveur, premiers pas
+
+**Lacune.** « web-backends » était prévue au programme et jamais pratiquée ; « webhook » et « backend » ne trouvaient rien. Un assistant écrit vite un serveur qui marche en démonstration et laisse tout passer.
+
+**Contenu.** Module `server-first-steps`, six activités après les premières données web : répondre à une adresse, revérifier une commande sur le serveur (prix jamais lu dans le message), réparer l'accès à la commande d'un autre, ne traiter un paiement qu'une fois, vérifier une signature, puis lire un serveur écrit par un assistant. Trois compétences, deux mots au lexique, alias de recherche.
+
+**Isolation.** Rien n'écoute le réseau : une requête est un texte donné à une fonction. Le Runner ne change pas.
+
+**Contrôles.** 150 tirages par corrigé ; réponses fausses refusées ; autres écritures acceptées ; le code des questions est exécuté. `==` à la place de `compare_digest` est refusé en observant l'appel.
+
+**Limites.** Ni Flask ni FastAPI installés (dit) ; mots de passe, sessions, limites de débit et injections SQL côté serveur non traités ici. Première place d'OWASP confirmée sur owasp.org (édition 2025, « maintains its position »).
+
+## D-254 — Liens vers les modules Python : par leur nom, plus par leur rang
+
+La page des laboratoires prévus visait « le module 18 ». En insérant les classes (D-252), le lien menait au mauvais module : trouvé par la passe complète et par la CI de la PR 187, avant fusion. Le rang est désormais calculé depuis l'identifiant.

@@ -24,6 +24,8 @@ import pytest
     ("utf-8-sig", "The export of a French spreadsheet"),
     ("lead scoring", "Sell to companies: from a contact to a contract"),
     ("object oriented", "A product that knows its price"),
+    ("webhook", "The message that arrives twice"),
+    ("backend", "A question comes in"),
     ("semantic search", "Same meaning, other words"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),

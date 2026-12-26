@@ -39,6 +39,8 @@ export const CODE_WORDS = [
     ["API", "interface de programmation", "A door made for programs: your code asks a question at an address, and receives data and not a page.", "py9.json-answer", "Application programming interface"],
     ["JSON", "format JSON", "A way to write lists and names with values as text. Most programs use it to talk to each other.", "py9.json-answer", "JavaScript Object Notation"],
     ["HTTP status", "code de statut HTTP", "The number that comes with every answer: 200 all is well, 404 not found, 500 the server has a problem.", "py9.status"],
+    ["Server", "serveur", "The program that receives a request and sends the answer. What it checks cannot be changed by the visitor.", "py9.srv-route"],
+    ["Webhook", "webhook, appel automatique", "A message that a service sends to your server by itself when something happens, such as a payment.", "py9.srv-once"],
     ["CSV", "fichier CSV", "A table saved as text: one line for each row, with a comma or a semicolon between the columns.", "py9.file-rows", "Comma-separated values"],
     ["Encoding", "encodage", "The way letters are written in a file. When the wrong one is used to read it, é becomes Ã©. UTF-8 is the usual one.", "py9.file-lines"],
     ["Cache", "cache", "An answer kept for some time, so as not to ask again. It can be out of date.", "atlas.forms-server-remember"],
