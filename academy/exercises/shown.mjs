@@ -30,7 +30,7 @@ export const SHOWN_STEPS = {
   "exp.ztest": {
     from: 2,
     follow: { z: [{ from: ["se"], value: (v, x) => (100 * (x.k2 - x.k1)) / x.n / v.se }] },
-    steps: (x, f) => (steps) => swap(2, `Difference: (${num(x.k2, 0)} − ${num(x.k1, 0)}) ÷ ${num(x.n, 0)} = ${num((100 * (x.k2 - x.k1)) / x.n, 3)} points`, steps[2])(steps),
+    steps: (x, f) => (steps) => swap(2, `Difference: (${num(x.k2, 0)} − ${num(x.k1, 0)}) ÷ ${num(x.n, 0)} = ${num((100 * (x.k2 - x.k1)) / x.n, 3)} ${num((100 * (x.k2 - x.k1)) / x.n, 3) === "1" ? "point" : "points"}`, steps[2])(steps),
   },
   "exp.mde": { from: 2, follow: { rel: [{ from: ["mde"], value: (v, x) => v.mde / x.p }] }, steps: (x, f) => { const mde = 2.8 * Math.sqrt((2 * x.p * (1 - x.p)) / x.n) * 100; return swap(1, `× 2.8 = ${num(mde, 4)} points, so ${n2(f.mde)}`, `Relative: ${num(mde, 4)} ÷ ${n2(100 * x.p)} = ${pct(f.rel)} of the baseline`); } },
   "exp.small-win": { from: 2, steps: (x, f) => (steps) => swap(0, `Relative lift: ${num(x.k2, 0)} ÷ ${num(x.k1, 0)} − 1 = ${pct(f.rel)} (same number of users in both groups)`, `Absolute lift: (${num(x.k2, 0)} − ${num(x.k1, 0)}) ÷ ${num(x.n, 0)} = ${num((100 * (x.k2 - x.k1)) / x.n, 4)} points; ${steps[0].split("; ")[2]}`)(steps) },

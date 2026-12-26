@@ -13,6 +13,7 @@
 //   merged into v3 on every start, which is idempotent.
 
 import { fromTheFigures, fromTheSteps, typicalMistake } from "./typical-mistakes.mjs";
+import { whyNot } from "./why-not.mjs";
 import { generateCase, grade, parseAnswer } from "./finance-engine.mjs";
 import { generateCase2 } from "./sim/finance2.mjs";
 import { splitSign } from "./answer-sign.mjs";
@@ -896,7 +897,7 @@ export function submitItem(s, slot, answers) {
     const exact = f.type === "choice" ? x === f.expected : near(f, x);
     const typical = exact || f.type === "choice" ? null : (ex?.diagnose?.(f.key, x) ?? null);
     const ok = exact || (f.type !== "choice" && !typical && lastDigit(f, x));
-    const message = ok || f.type === "choice" ? null : (typical ?? typicalMistake(p.generator?.id, ex, p.snapshot.fields, f.key, x) ?? generalDiagnosis(f, x) ?? fromTheFigures(p.snapshot.data, otherCases(p.generator), f, x) ?? fromTheSteps(ex?.steps, f, x));
+    const message = ok ? null : f.type === "choice" ? whyNot(p.generator?.id, f.options[x]) : (typical ?? typicalMistake(p.generator?.id, ex, p.snapshot.fields, f.key, x) ?? generalDiagnosis(f, x) ?? fromTheFigures(p.snapshot.data, otherCases(p.generator), f, x) ?? fromTheSteps(ex?.steps, f, x));
     return { key: f.key, label: f.label, unit: f.unit, type: f.type, options: f.options, status: ok ? "correct" : "incorrect", answer: x, expected: f.expected, message };
   });
   return finish(s, slot, p, { items: followedFrom(ex, items) }, answers);

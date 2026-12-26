@@ -1,0 +1,254 @@
+// Why the option that was ticked is wrong. The correction explains the right
+// answer; this explains the learner's own choice. Only the text shown after a
+// mistake: the exercise, the grading and the reference do not change.
+//
+// exercise id -> [[start of the option, reason], …]. An option that is right in
+// some cases says why it is wrong when it is.
+
+export const WHY_NOT = {
+  "math.headline": [["Up ", "Points and percent are not the same measure. Points are the difference between the two rates; the percent compares this difference with the starting rate."]],
+  "fin.break-even-ads": [
+    ["Yes", "The orders sold are below the number needed: the contribution does not cover the fixed costs and the ads."],
+    ["No", "The orders sold reach the number needed: the contribution covers the fixed costs and the ads."],
+  ],
+  "acq.cpc-cpa": [
+    ["€0", "A CPA of €0 would mean that conversions were free. Here the money was spent, and there was no conversion to divide it by."],
+    ["€", "That would be the cost of one conversion. There was none, so there is nothing to divide by."],
+  ],
+  "acq.paid-blended": [
+    ["Paid-media CAC", "Here the free customers weigh more than the other marketing costs: spreading everything over all customers gives the lower figure."],
+    ["Blended CAC", "Here the other marketing costs weigh more than the free customers: the blended figure is the higher one."],
+  ],
+  "acq.double": [
+    ["The shop's accounts miss", "The accounts are the reference: they count each order once. The platforms are the ones that count an order twice."],
+    ["The shop's accounts include VAT", "VAT would make the shop's total larger, not smaller than A + B."],
+  ],
+  "acq.be-roas": [
+    ["Yes", "The reported ROAS is below break-even: each euro of ads brings back less than one euro of contribution."],
+    ["No", "The reported ROAS reaches break-even: the contribution pays for the ads."],
+  ],
+  "acq.max-cac": [
+    ["Yes", "The CAC is higher than the contribution of the first order: each new customer starts with a loss."],
+    ["No", "The CAC is not higher than the contribution of the first order, so this strict rule is respected."],
+  ],
+  "acq.incremental": [
+    ["The attributed CPA", "Some of these orders would have happened without the ads. Counting them makes the ads look cheaper than they are."],
+    ["Neither", "CTR counts clicks. It does not say whether the ads brought orders, nor at what cost."],
+  ],
+  "cust.driver": [
+    ["More customers", "Compare the three changes in percent: another one is larger than the change in customers."],
+    ["More orders per customer", "Compare the three changes in percent: another one is larger than the change in frequency."],
+    ["Bigger orders", "Compare the three changes in percent: another one is larger than the change in AOV."],
+  ],
+  "cust.cohort-compare": [
+    ["The discount cohort", "It is ahead in month 1 only. Later months show who keeps buying, and it falls behind."],
+    ["Neither", "Read the last month of the table: the two cohorts are not at the same level."],
+  ],
+  "cust.ltv-contribution": [
+    ["The revenue LTV", "Part of this revenue pays for the products and their delivery. It is not available to pay the CAC back."],
+    ["Either", "The revenue LTV is several times larger, so its ratio to CAC is several times larger too."],
+  ],
+  "cust.ltv-cac": [
+    ["Euros of profit", "The LTV here is contribution: fixed costs are not paid yet, so it is not profit."],
+    ["Number of years", "Both figures are in euros, so the ratio is a number of euros per euro. It is not a duration."],
+  ],
+  "cust.optimistic": [
+    ["Yes: the plan", "The plan rests on the hoped-for retention. The real cohort gives less, and buying more customers does not make them stay longer."],
+    ["Yes: CAC is low", "A CAC is low or high only next to what a customer brings. Here a customer brings less than the CAC."],
+  ],
+  "bud.pnl-net": [
+    ["Net profit", "Interest and tax are in it. Marketing does not decide them, so the figure can move without any change in marketing."],
+    ["Revenue", "Revenue ignores what the products cost. It can grow while each order loses money."],
+  ],
+  "bud.budget-bottomup": [
+    ["Enough", "The budget from above is smaller than what the target costs."],
+    ["Not enough", "The budget from above covers what the target costs."],
+  ],
+  "bud.variance": [
+    ["Favourable", "More was spent than planned. For a cost, a positive variance lowers the profit."],
+    ["Unfavourable", "Less was spent than planned. For a cost, a negative variance raises the profit."],
+  ],
+  "bud.allocation-value": [
+    ["Channel A", "It brings more customers, but each one is worth less. Compare the LTV received per euro spent."],
+    ["Both", "Equal shares put money in the channel that returns less per euro. Spreading can be a choice, but it does not come from these figures."],
+  ],
+  "bud.sensitivity": [
+    ["Advertising", "How fast a cost can be changed is another question. Here, compare the euros lost: the change in advertising costs less than the change in orders."],
+    ["Orders or AOV", "Compare the euros lost: here the change in advertising costs more."],
+  ],
+  "bud.cash-profit": [
+    ["Always", "The money goes out first and comes back month by month. A profitable customer is also paid for in advance."],
+    ["Never", "Here the money comes back within the horizon. Growth uses cash for a time, not for ever."],
+  ],
+  "stat.centre": [
+    ["The mean", "It does use every value, and this is the problem here: one viral day moves it far from an ordinary day."],
+    ["Neither", "Most of the days are close to each other. The value in the middle describes them well."],
+  ],
+  "stat.percentile": [
+    ["The average parcel", "“Half of them take longer” describes the median. Here only about one parcel in ten takes longer."],
+    ["90% of parcels", "They arrive within this time, not at exactly this time: most of them are faster."],
+  ],
+  "stat.spread": [
+    ["Both the same", "The mean tells how much is sold over the week. The stock must also cover the best day, which depends on the spread."],
+    ["B:", "It also sells less on bad days: the total is the same. Large swings make the stock harder to plan."],
+  ],
+  "stat.which": [
+    ["Population", "Read who the figures are for: they are used to say something about a larger group, so they are a sample."],
+    ["Sample", "Everyone of interest was measured. Nothing larger is estimated, so this is the population."],
+  ],
+  "stat.skew": [
+    ["Left-skewed", "Very small spenders would pull the mean below the median. Here the mean is above."],
+    ["Symmetric", "In a symmetric distribution, the mean and the median are close. Here the gap is large."],
+  ],
+  "stat.independence": [
+    ["Yes", "Independent would mean the same share of buyers among openers as among everyone. The two shares are different."],
+    ["No", "The share of buyers among openers is the same as among everyone: knowing that someone opened changes nothing."],
+  ],
+  "stat.bias": [
+    ["The sample was too small", "A larger survey of the same people would give the same error, only with more confidence."],
+    ["Satisfaction", "An opinion can be measured with a scale. The problem is who was asked."],
+  ],
+  "stat.lln": [
+    ["The page gets better", "The true rate stays the same during the whole chart. What changes is how close the observed rate is to it."],
+    ["Early visitors", "Every visitor has the same chance in this simulation. A few visitors are enough to make the rate jump."],
+  ],
+  "stat.se-mean": [
+    ["The standard error", "It describes how precise the mean is. It shrinks with more orders, while the orders stay as different as before."],
+    ["Both", "They answer two questions: the standard deviation is about the orders, the standard error about their mean."],
+  ],
+  "stat.ci": [
+    ["There is a 95%", "A very common reading, but this interval is already calculated: the true rate is in it or not. The 95% is how often the method succeeds over many samples."],
+    ["95% of the visitors", "A visitor buys or does not buy: visitors have no rate. The interval is about the rate of the whole page."],
+  ],
+  "stat.correlation": [
+    ["Nothing", "The two series do move together, and this is information. It is only not enough to name the cause."],
+    ["That each euro", "r measures how closely two series move together. It is neither an amount per euro nor a proof of cause."],
+  ],
+  "stat.selection": [
+    ["Yes: such a large", "The size of the difference does not say where it comes from. The people who installed the app were different before."],
+    ["Yes, as long as", "More customers make the difference more precise. They do not remove the way each customer chose a group."],
+  ],
+  "exp.unit": [
+    ["Page views", "The same person would see one version, then the other. The groups would no longer be separate."],
+    ["Sessions", "Someone who comes back starts a new session, and could then get the other version."],
+    ["Users", "Read what receives the change. An email goes to a recipient, who may have no account. A TV campaign reaches a whole region, where people cannot be split."],
+    ["Recipients", "Recipients are for something that is sent, such as an email. Read who or what receives the change here."],
+  ],
+  "exp.allocation": [
+    ["So that the test ends", "Random assignment does not reduce the number of users needed. It makes the comparison fair."],
+    ["So that both groups", "Sizes can differ, on purpose or by chance. What matters is that nobody chooses who goes where."],
+  ],
+  "exp.guardrail": [
+    ["Yes", "The guardrail moved by more than the limit set before the test. A better primary metric does not cancel that."],
+    ["No", "The guardrail stayed within the limit set before the test."],
+  ],
+  "exp.mde": [["Yes", "The number of users is fixed in this plan, and it can only detect larger effects. A smaller one would often be missed."]],
+  "exp.duration": [
+    ["Analyse every day", "Each look is a new chance to cross the limit by luck. Stopping at the first one makes false wins much more frequent."],
+    ["Stop when the trend", "A calm curve can be calm by chance, and the eye chooses the moment it likes. The date has to be chosen before."],
+  ],
+  "exp.pvalues": [
+    ["The treatment improves", "A p-value is not the size of the effect. A tiny effect can have a small p-value with many users."],
+    ["There is a 97%", "This turns the sentence around. The p-value supposes that there is no difference; it cannot give the chance that the treatment works."],
+    ["There is a 3%", "This turns the sentence around. The p-value starts from “no difference” and describes the data, not the chance that this idea is true."],
+  ],
+  "exp.ztest": [
+    ["Yes", "Compare |z| with 1.96: it does not go past it."],
+    ["No", "Compare |z| with 1.96: it goes past it."],
+  ],
+  "exp.newcombe": [
+    ["Yes", "Look at the signs of the two bounds: they are the same, so 0 is outside."],
+    ["No", "Look at the signs of the two bounds: one is negative and the other positive, so 0 is inside."],
+  ],
+  "exp.n": [
+    ["Fewer users", "It is the opposite: a small effect is harder to tell from chance, so it needs more users."],
+    ["The same", "The lift is in the formula, squared and under the division: a smaller lift gives a larger number."],
+  ],
+  "exp.power-read": [
+    ["It proves", "No test proves that there is no effect. It may only have been too small to see it."],
+    ["It shows", "A test is well designed before it starts. This figure is calculated from the result, so it cannot judge the design."],
+  ],
+  "exp.which-test": [
+    ["Fisher", "The smallest of the four counts is at least 10, so the z-test can be used. Remember the people who did not convert."],
+    ["Two-proportion", "One of the four counts is below 10. Remember to look at every count, not only at the totals."],
+  ],
+  "exp.peek": [
+    ["Use a smaller sample", "The number of looks is the problem, not the number of users. A smaller sample also detects less."],
+    ["Look more often", "Each look adds a chance of a false win. More looks make it worse."],
+  ],
+  "exp.srm": [
+    ["No", "Such a gap would almost never come from chance. Something put the users in the wrong place, and the results cannot be read yet."],
+    ["Yes", "This gap is one that chance produces often. Nothing here says that the assignment is broken."],
+  ],
+  "exp.novelty": [
+    ["A broken test", "An effect can change with time: people get used to a new page. The regular fall is the clue."],
+    ["Seasonality", "Both groups live the same weeks. A better week raises both, and the lift compares them with each other."],
+  ],
+  "ana.attribution": [
+    ["Yes: linear", "Counting every contact is still a rule for sharing. Nobody knows which orders would have come without them."],
+    ["Yes: last-click", "The last ad may only be the last thing seen before an order that was already decided."],
+  ],
+  "ana.regression": [
+    ["Yes, as long as", "R² describes the weeks observed. It says nothing about a spend that was never tried."],
+    ["Yes: the line", "The drawing continues, but customers do not have to follow it: ads usually bring less and less as the spend grows."],
+  ],
+  "ana.r2": [
+    ["It makes the slope causal", "Deciding both together is exactly the problem: the sale and the spend rise in the same weeks, and cannot be told apart."],
+    ["None", "A high R² says that the points are close to the line. It does not say what moved them."],
+  ],
+  "ana.geo-design": [
+    ["Use national TV", "The control regions would see the campaign too, and there would be nothing left to compare with."],
+    ["Choose neighbouring", "People travel and share local media between neighbouring cities: the control would receive part of the campaign."],
+  ],
+  "ana.forecast": [["Naive", "Compare the two mean errors: this one is larger. It repeats September, and does not know that the end of the year is busier."]],
+  "ana.leakage": [
+    ["None", "They may represent the year better, but the model then learns from the future, which nobody has on the day of the forecast."],
+    ["The test set", "Its size can be chosen freely with both methods. The order of the weeks is the problem."],
+  ],
+  "exec.kpi": [["", "Ask what the leaders would decide with this figure. It can move without saying whether the objective is reached and paid for."]],
+  "exec.missing": [
+    ["Website sessions", "They would describe the traffic, not whether the extra spend earned money."],
+    ["The number of campaigns", "This describes how the money was spent. The slide claims a result, and this does not test it."],
+    ["The office costs", "They do not depend on the ads, so they do not help to judge them."],
+  ],
+  "exec.ev": [
+    ["A:", "Check the two conditions of A: the worst case must be bearable, and the expected value higher. One of them fails."],
+    ["B:", "Check both conditions of A: its worst case is bearable here, and its expected value is higher."],
+  ],
+  "exec.tree": [
+    ["Leave them out", "The board would see one figure and miss the loss that may come with it."],
+    ["As measured facts", "Using a number in a calculation does not make it measured. The team chose these probabilities."],
+  ],
+  "exec.voi": [
+    ["Yes", "Compare the value of the information with its cost: here it costs more."],
+    ["No", "Compare the value of the information with its cost: here it is worth more."],
+  ],
+  "exec.headline": [
+    ["Many metrics", "The reader still has to find the message alone, in the charts."],
+    ["Q", "This is the title of a file. It says what the page is about, not what happened."],
+    ["Everything is on track", "The result is below the plan. This sentence hides the point that needs a decision."],
+  ],
+  "exec.chart": [
+    ["Remove the axis labels", "The bars would still be out of proportion, and nobody could notice it any more."],
+    ["Use 3D bars", "Depth makes the lengths harder to compare, and the axis is still cut."],
+  ],
+  "exec.quality": [
+    ["A great decision", "This judges by the result. The same choice could have ended badly; look at what was known before."],
+    ["Impossible to judge", "What was known, the options and the risk are already there to be judged. The next results add luck, good or bad."],
+    ["A bad decision", "This judges by the result. The expected value was good and the risk was known; the bad case simply happened."],
+  ],
+  "mission.quarter.cash": [
+    ["Ad spend", "Ads are a cost, and they are paid this month: they lower cash and profit by the same amount."],
+    ["Revenue", "The customers of this shop pay when they order: revenue enters cash the same month."],
+    ["Fixed costs", "They are paid this month: they lower cash and profit by the same amount."],
+  ],
+  "mission.quarter.luck": [
+    ["The decision was good", "Good results can follow a weak decision when the month is lucky. Compare with what was expected."],
+    ["The decision was bad", "The reference knew things that you could not know. It shows what was possible, not what you should have seen."],
+    ["Nothing", "One month does not prove much, but it separates what was expected from what came by luck."],
+  ],
+};
+
+export function whyNot(id, option) {
+  return WHY_NOT[id]?.find(([start]) => String(option).startsWith(start))?.[1] ?? null;
+}
