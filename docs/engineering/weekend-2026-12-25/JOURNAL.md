@@ -336,3 +336,4 @@
 - PR 167 : un test de navigateur cherchait un bouton par son nom et non par son texte ; test corrigé, nouvelle CI.
 - Tableur : 288 réécritures des formules ; un `ROUND` placé trop tôt est maintenant expliqué (D-192).
 - Finance : 27 façons d'écrire les réponses chiffrées ; « 1.290 » pour 1290 était compté faux, la page demande maintenant de préciser (D-193).
+- SQL : 176 réécritures des 16 leçons, aucun refus injuste ; un texte entre guillemets doubles qui porte le nom d'un résultat reçoit maintenant la bonne explication.

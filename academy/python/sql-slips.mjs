@@ -28,6 +28,11 @@ export function sqlSlip(message, source) {
   const queries = source ? queriesIn(source) : [];
   let m = /^near "([^"]+)": syntax error|^no such (?:column|table|function): (?:\w+\.)?(\w+)/.exec(message);
   if (/^a JOIN clause is required before ON/.test(message)) return "The word JOIN is missing before the table that ON speaks about.";
+  // WHERE status = "paid", next to COUNT(*) AS paid: double quotes hold a name.
+  if (/^misuse of aggregate/.test(message))
+    for (const q of queries)
+      for (const [, text] of q.matchAll(/(?:=|<>|!=|\bIN\s*\(|\bLIKE)\s*"([^"\n]+)"/gi))
+        if (new RegExp(`\\bAS\\s+${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\w)`, "i").test(q)) return `In SQL, double quotes hold a name, and ${text} is also the name of a result here. For a text, use single quotes: '${text}'.`;
   if (!m) return null;
   const word = m[1] ?? m[2];
   const with_ = queries.filter((q) => q.toUpperCase().includes(word.toUpperCase()));
