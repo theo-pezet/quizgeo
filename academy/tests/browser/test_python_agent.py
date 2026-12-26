@@ -22,3 +22,14 @@ def test_the_model_uses_two_tools_then_answers(page):  # noqa: F811
     assert "the model reads: oak lamp, parcel P7" in out and "Your lamp is in Lyon since Tuesday." in out, out
     assert p.get_by_text("All tests passed on these cases").first.is_visible()
     saved(p, lambda s: any(a["exerciseId"] == ex and a["ok"] for a in s["attempts"]))
+
+
+def test_meaning_and_not_words(page):  # noqa: F811
+    p, ex = page, "py9.llm-meaning"
+    open_exercise(p, ex)
+    right = solution(p, ex)
+    check(p, ex, right.replace("best, best_score = title, score", "return title"))
+    assert "Refunds" in p.inner_text("#pyTests") and "Paying" in p.inner_text("#pyTests")
+    check(p, ex, right)
+    assert "Do you sell chairs?   None" in p.inner_text("#pyConsole")
+    assert p.get_by_text("All tests passed on these cases").first.is_visible()

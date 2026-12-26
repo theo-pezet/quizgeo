@@ -22,6 +22,7 @@ import { stream } from "./sim/prng.mjs";
 import { uuid } from "./ids.mjs";
 import * as Q from "./sim/quarter.mjs";
 import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
+import { wordsHere } from "./trade-words.mjs";
 import { cardTables } from "./card-tables.mjs";
 import { levelOf, showSpaces } from "./sheet/texts.mjs";
 import { dateText, isDay } from "./sheet/dates.mjs";
@@ -155,12 +156,18 @@ export function createLessonsUI(ctx) {
     );
   }
 
+  // The words of the job that another lesson teaches: their meaning, here.
+  function wordsHtml(l) {
+    const words = wordsHere(l);
+    return words.length ? `<details class="wordshere"><summary>Words used here: ${esc(words.map((w) => w.word).join(", "))}</summary><dl>${words.map((w) => `<dt>${esc(w.word)}${w.long ? ` <span class="muted">${esc(w.long)}</span>` : ""}</dt><dd>${esc(w.text)} <span class="muted">In French: <span lang="fr">${esc(w.fr)}</span>.</span></dd>`).join("")}</dl></details>` : "";
+  }
   function learn(l) {
     const exampleOpen = shownExample.has(l.id);
     return `<div class="workspace"><div class="lesson">
  <span class="eyebrow">EXPLANATION · ${l.minutes} MIN</span>
  ${l.explain.map((p) => `<p>${formulaText(p)}</p>`).join("")}
  <div class="explain"><div class="formula">${formulaLines(l.formula.text)}</div>${l.formula.note ? `<p class="tiny muted">${lines(l.formula.note)}</p>` : ""}</div>
+ ${wordsHtml(l)}
  <h2>Worked example</h2>
  <p>${formulaText(l.example.context)}</p>
  ${exampleOpen ? `<ol class="workedsteps">${l.example.steps.map((s) => `<li>${formulaText(s)}</li>`).join("")}</ol><p><strong>Answer:</strong> ${formulaText(l.example.answer)}</p>` : btn("Show the worked example", "l-example-" + l.id)}
@@ -202,7 +209,7 @@ export function createLessonsUI(ctx) {
     const tabs = [["brief", "Brief"], ...m.exercises.map((e) => [e.id, `${e.level} · ${e.title}`]), ...(m.game ? [["quarter", "The quarter"]] : []), ["recommend", m.game ? "Quarter review" : "Recommendation"]];
     const body =
       current === "brief"
-        ? `<div class="lesson">${m.brief.map((p) => `<p>${esc(p)}</p>`).join("")}${m.dossier ? table(m.dossier) : ""}<p class="tag">Fictional company · invented figures</p>${missionBasis(m)}<div class="actions">${btn("Start step 1 →", `l-item-${m.id}|${m.exercises[0].id}`, true)}</div></div>`
+        ? `<div class="lesson">${m.brief.map((p) => `<p>${esc(p)}</p>`).join("")}${m.dossier ? table(m.dossier) : ""}${wordsHtml(m)}<p class="tag">Fictional company · invented figures</p>${missionBasis(m)}<div class="actions">${btn("Start step 1 →", `l-item-${m.id}|${m.exercises[0].id}`, true)}</div></div>`
         : current === "recommend"
           ? recommend(m)
           : current === "quarter" && m.game

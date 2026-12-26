@@ -418,3 +418,8 @@
 - Python : trois premières marches avec les fichiers (D-242).
 - Python : l’export d’un tableur français, et un conseil d’erreur CSV qui ne se montrait jamais (D-243).
 - ATLAS : trois outils JavaScript dits là où il les faut (D-244).
+- PR 185 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `9001f2d`.
+- Lexique de 62 mots du métier, avec leur nom français, et leur sens dans chaque leçon qui les emploie (D-245).
+- Finance : vendre à des entreprises, du contact au contrat (D-246). Passe Node complète après D-244.
+- IA : comparer des sens avec des listes de nombres (D-247).
+- CI : groupe « pages » arrêté par sa limite de temps, sans échec ; groupes coupés, contrôle de couverture ajouté (D-251).

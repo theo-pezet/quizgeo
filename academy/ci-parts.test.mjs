@@ -1,0 +1,25 @@
+// The browser tests are cut into parts that run side by side. A file left out of
+// every part would look green without ever running.
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import test from "node:test";
+
+const workflow = readFileSync(new URL("../.github/workflows/academy-tests.yml", import.meta.url), "utf8");
+const files = readdirSync(new URL("./tests/browser/", import.meta.url)).filter((f) => /^test_.*\.py$/.test(f));
+const parts = [...workflow.matchAll(/- part: (.+)\n\s+browsers: (.+)\n\s+tests: (.+)\n/g)].map(([, name, browsers, tests]) => ({ name, browsers: browsers.split(","), tests: tests.split(" ") }));
+// The shell's patterns: * is any text, [a-z] one letter among these.
+const pattern = (glob) => new RegExp("^" + glob.replace(/\./g, "\\.").replace(/\*/g, ".*") + "$");
+const FOLDER = "academy/tests/browser";
+function filesOf({ tests }) {
+  const without = tests.filter((x) => x.startsWith("--ignore-glob=")).map((x) => pattern(x.slice(14)));
+  const wanted = tests.filter((x) => !x.startsWith("--"));
+  return files.filter((f) => wanted.some((x) => x === FOLDER || pattern(x).test(`${FOLDER}/${f}`)) && !without.some((x) => x.test(`${FOLDER}/${f}`)));
+}
+
+test("every browser test file runs in exactly one part, for each browser", () => {
+  assert.ok(files.length > 100 && parts.length > 10);
+  const runs = (browser, f) => parts.filter((p) => p.browsers.includes(browser) && filesOf(p).includes(f)).map((p) => p.name);
+  for (const f of files) assert.equal(runs("chromium", f).length, 1, `${f}: ${runs("chromium", f)}`);
+  for (const f of files.filter((x) => x.startsWith("test_atlas") || x === "test_python.py"))
+    for (const browser of ["firefox", "webkit"]) assert.equal(runs(browser, f).length, 1, `${f}, ${browser}: ${runs(browser, f)}`);
+});

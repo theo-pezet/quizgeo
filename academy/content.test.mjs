@@ -152,6 +152,22 @@ const FORMULAS = {
     assert.ok(Number.isInteger(usual) && code !== added && code <= after, "the code never tells the truth alone");
     return { usual, added, result: added * leaves - code * off - fee };
   },
+  "acq.lead-source": ({ fair, ads }) => {
+    const a = fair.cost / fair.contracts, b = ads.cost / ads.contracts;
+    assert.ok(Math.abs(a - b) > 0.2 * Math.min(a, b) && [fair, ads].every((s) => s.contacts > s.quotes && s.quotes > s.contracts && s.cost / s.contacts > 1), "a clear answer, and fewer people at each step");
+    return { fair: a, ads: b, choice: a < b ? 0 : 1 };
+  },
+  "acq.open-quotes": ({ quotes, chances, signed, goal }) => {
+    let paper = 0, worth = 0;
+    for (const { amount, stage, days } of quotes) { paper += amount; if (days <= 90) worth += amount * (chances[stage] / 100); }
+    assert.ok(quotes.filter((x) => x.days > 90).length === 1 && quotes.every((x) => x.days < 45 || x.days > 110) && goal > signed + worth);
+    return { paper, expected: worth, missing: goal - (signed + worth) };
+  },
+  "acq.lead-goal": ({ goal, size, win, quoted, delay, left }) => {
+    const quotes = goal / size / (win / 100), contacts = quotes / (quoted / 100);
+    assert.ok([goal / size, quotes, contacts].every((x) => Math.abs(x - Math.round(x)) < 1e-9) && Math.abs(delay - left) >= 3 && left > 0);
+    return { quotes, contacts, choice: left < delay ? 1 : 0 };
+  },
   "acq.creator-deal": ({ order, part, fee, expected }) => {
     const cost = (n) => (n * order * part) / 100;
     let equal = 0;
@@ -1052,6 +1068,7 @@ test("worked examples are arithmetically right", () => {
     "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
     "acq.click-value": [[(10 / 400) * 100, 2.5], [40 * 0.025, 1], [1 * 0.5, 0.5], [0.2 * 500, 100], [1 * 20, 20]],
     "acq.creators": [[140 / 2, 70], [100 - 70, 30], [30 * 12, 360], [360 - 18 * 2 - 250, 74]],
+    "acq.leads": [[60000 / 6000, 10], [10 / 0.25, 40], [40 / 0.2, 200], [8000 * 0.5 + 10000 * 0.2, 6000]],
     "cust.carts": [[100 - (240 / 1000) * 100, 76], [(600 / 1000) * 100, 60], [(300 / 600) * 100, 50], [(240 / 300) * 100, 80]],
     "cust.email": [[10000 - 200, 9800], [(245 / 9800) * 100, 2.5], [49 * 20, 980], [(980 / 9800) * 1000, 100], [(900 / 20000) * 1000, 45], [(300 / 3000) * 1000, 100]],
     "fin.promotions": [[50 - 30, 20], [50 * 0.9 - 30, 15], [300 * 20, 6000], [6000 / 15, 400], [Math.round((400 / 300 - 1) * 100), 33], [Math.round((5 / 20) * 100), 25], [20 - 50 * 0.2, 10]],

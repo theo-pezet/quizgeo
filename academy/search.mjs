@@ -69,6 +69,8 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "negative keyword, negative keywords, mots clés négatifs, search terms, search terms report, google ads": "words waste our money",
   "page speed, site speed, loading time, load time, core web vitals, web vitals, slow page, slow website, image weight, image size, compress images, vitesse de page": "seconds to see a lamp",
   "npv, net present value, present value, discounting, investment, roi of a project, capex, loan, interest rate, sunk cost, valeur actuelle nette, van, investissement, emprunt": "worth buying",
+  "embedding, embeddings, semantic search, vector, vectors, vector database, cosine similarity, similarity": "same meaning",
+  "b2b, lead, leads, lead generation, lead scoring, mql, sales pipeline, sales funnel, win rate, quotation, prospect, prospects, sales team, devis": "contact to a contract",
   "influencer, influencers, influencer marketing, social media, content creator, ugc, sponsored post, tiktok, instagram, youtube, followers, affiliate, affiliation, commission": "creator",
   "abandoned cart, abandoned carts, cart abandonment, checkout, checkout rate, basket abandonment, cart recovery, panier abandonné, paniers abandonnés": "nobody pays",
   "upsell, upselling, cross sell, cross selling, bundle": "bigger basket",

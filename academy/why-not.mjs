@@ -417,6 +417,14 @@ export const WHY_NOT = {
     ["The large account", "It has more followers, but what counts is the price of 1,000 views, and here it is higher."],
     ["The small account", "A larger part of its followers watch, but what counts is the price of 1,000 views, and here it is higher."],
   ],
+  "acq.lead-source": [
+    ["The trade fair", "Its contacts are often serious, but here one contract costs more. Compare the last step."],
+    ["The adverts", "They bring more contacts, but few of them sign: here one contract costs more."],
+  ],
+  "acq.lead-goal": [
+    ["Most contracts can be", "Half of the contracts take more weeks than the quarter has left."],
+    ["Most contracts will be", "The quarter has more weeks left than half of the contracts need."],
+  ],
   "acq.creator-deal": [
     ["The fee", "With so few orders, a part of each sale costs less than the fee. Compare the two amounts."],
     ["A part of", "With so many orders, a part of each sale costs more than the fee. Compare the two amounts."],
