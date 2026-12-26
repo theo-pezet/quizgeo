@@ -80,10 +80,10 @@ test("the open day: the card, the links, the figures, then the answer", () => {
 });
 
 test("the advert: the page, a fair trial, the searches, then the answer", () => {
-  for (const s of ADVERT_CASE) assert.ok({ atlas: getFormsItem, finance: (id) => lessonById[id] }[s.lab](s.id), s.id);
+  for (const s of ADVERT_CASE) assert.ok({ atlas: getFormsItem, python: (id) => PRACTICE_TEMPLATES[id], finance: (id) => lessonById[id] }[s.lab](s.id), s.id);
   const go = (options) => journeySteps(empty, [], { steps: ADVERT_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
-  assert.deepEqual(go(), [["advert-page", "new", "atlas-forms-open-atlas.forms-page-landing"], ["advert-trial", "new", "atlas-forms-open-atlas.forms-measure-split"], ["advert-count", "new", "l-lesson-mission.advert"], ["advert-answer", "new", "l-item-mission.advert|recommend"]]);
-  assert.equal(go({ atlas: false }).length, 2);
+  assert.deepEqual(go(), [["advert-page", "new", "atlas-forms-open-atlas.forms-page-landing"], ["advert-trial", "new", "atlas-forms-open-atlas.forms-measure-split"], ["advert-count", "new", "l-lesson-mission.advert"], ["advert-answer", "new", "l-item-mission.advert|recommend"], ["advert-words", "new", "py-pjshow-harbor-pine-adverts"]]);
+  assert.equal(go({ atlas: false }).length, 3);
 });
 
 test("a Python project counts once the learner has finished it", () => {

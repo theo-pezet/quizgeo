@@ -2489,6 +2489,21 @@
    ]
   },
   {
+   "id": "python:py9.slow-page",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.seo-technical-audit.write",
+    "python.lists.write"
+   ]
+  },
+  {
    "id": "python:py9.why-hidden",
    "version": 1,
    "module": "web-first-steps",
@@ -5220,6 +5235,21 @@
    "from": "python:py9.sitemap",
    "type": "practises",
    "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py9.slow-page",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py9.slow-page",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.slow-page",
+   "type": "practises",
+   "to": "concept:lists"
   },
   {
    "from": "python:py9.why-hidden",

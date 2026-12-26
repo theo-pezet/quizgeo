@@ -17,6 +17,8 @@ import * as promotion from "./promotion.mjs";
 import * as stock from "./stock.mjs";
 import * as survey from "./survey.mjs";
 import * as market from "./market.mjs";
+import * as invest from "./invest.mjs";
+import * as carts from "./carts.mjs";
 import * as channels from "./channels.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
@@ -76,6 +78,9 @@ export const EXERCISES = {
   "cust.email-rates@1": channels.emailRates,
   "cust.email-compare@1": channels.emailCompare,
   "cust.email-more@1": channels.emailMore,
+  "cust.cart-steps@1": carts.cartSteps,
+  "cust.cart-reminder@1": carts.cartReminder,
+  "cust.cart-discount@1": carts.cartDiscount,
   "acq.ctr@1": acq.ctr,
   "acq.cvr@1": acq.conversionRate,
   "acq.funnel@1": acq.funnel,
@@ -156,6 +161,9 @@ export const EXERCISES = {
   "bud.stock-point@1": stock.stockPoint,
   "bud.stock-order@1": stock.stockOrder,
   "bud.stock-empty@1": stock.stockEmpty,
+  "bud.invest-payback@1": invest.investPayback,
+  "bud.invest-today@1": invest.investToday,
+  "bud.invest-later@1": invest.investLater,
   "stat.survey-score@1": survey.surveyScore,
   "stat.survey-silent@1": survey.surveySilent,
   "stat.survey-change@1": survey.surveyChange,

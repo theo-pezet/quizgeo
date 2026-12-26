@@ -1,4 +1,4 @@
-"""Search engines and a shop: the first reason that hides a page, and the two files."""
+"""Search engines and a shop: the first reason that hides a page, the two files, and a slow page."""
 import pytest
 
 from test_python import HAS_PYODIDE, open_exercise, origins, page, pybrowser, saved  # noqa: F401
@@ -21,7 +21,7 @@ def test_from_the_wrong_reason_to_the_first_one(page):  # noqa: F811
     saved(p, lambda s: any(a["exerciseId"] == ex and a["ok"] for a in s["attempts"]))
 
 
-@pytest.mark.parametrize("ex", ["py9.robots", "py9.sitemap"])
+@pytest.mark.parametrize("ex", ["py9.robots", "py9.sitemap", "py9.slow-page"])
 def test_the_model_answers_pass(page, ex):  # noqa: F811
     open_exercise(page, ex)
     check(page, ex, solution(page, ex))

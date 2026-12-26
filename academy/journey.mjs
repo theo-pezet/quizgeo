@@ -56,6 +56,7 @@ export const ADVERT_CASE = Object.freeze([
   { stage: "2 · Compare", key: "advert-trial", lab: "atlas", id: "atlas.forms-measure-split", title: "Show two versions, fairly", why: "The new page looks better. To know, the same person must always see the same version.", make: "A JavaScript function that shares the visitors out" },
   { stage: "3 · Count", key: "advert-count", lab: "finance", id: "mission.advert", title: "Find the clicks that bring money", why: "Even with a better page, the total is close to zero. One search takes what the others bring.", make: "Four short calculations: a lamp, a click, each search, and what the advert really adds" },
   { stage: "4 · Decide", key: "advert-answer", lab: "finance", id: "mission.advert", part: "recommend", title: "Answer the owner", why: "“Adverts do not work for small shops. Shall we stop?”", make: "Your answer, in about 180 words" },
+  { stage: "5 · Go further", key: "advert-words", lab: "python", id: "harbor-pine-adverts", title: "Read the small searches, word by word", why: "Two months later, 73 searches of 77 are too small to judge. Their words are not.", make: "A Python program, and the list of the words to block" },
 ].map(Object.freeze));
 
 function pythonFinished(data, name) {

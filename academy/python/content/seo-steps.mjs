@@ -115,6 +115,38 @@ pages = [
 for page in pages:
     print(page["path"], "->", why_hidden(page, blocked))
 `,
+  slow: `FILES = [
+    {"name": "page.html", "kb": 24},
+    {"name": "style.css", "kb": 41},
+    {"name": "chat.js", "kb": 610},
+    {"name": "workshop.jpg", "kb": 2900, "width": 4800},
+    {"name": "lamp.jpg", "kb": 420, "width": 1440},
+    {"name": "wave.png", "kb": 9, "width": 720},
+]
+SHOWN = {"workshop.jpg": 360, "lamp.jpg": 360, "wave.png": 360}
+
+
+def seconds(files, megabits):
+    kilobytes = sum(f["kb"] for f in files)
+    return kilobytes * 8 / 1000 / megabits
+
+
+def too_large(files, shown):
+    result = []
+    for f in files:
+        if "width" not in f:
+            continue
+        needed = 2 * shown[f["name"]]
+        if f["width"] > needed:
+            smaller = f["kb"] * (needed / f["width"]) ** 2
+            result.append((f["name"], f["kb"] - smaller))
+    return sorted(result, key=lambda pair: pair[1], reverse=True)
+
+
+print(f"The page: {seconds(FILES, 4):.1f} seconds")
+for name, saved in too_large(FILES, SHOWN):
+    print(f"  {name}: about {saved:.0f} KB for nothing, {saved * 8 / 1000 / 4:.1f} seconds")
+`,
 };
 
 const LOOP = `    best, answer = -1, True
@@ -266,6 +298,87 @@ def test_new_sites():
     takeaway: "Two lists that should be the same never stay so. Compare them with a program, each week, in both directions.",
     skill: "python.seo-technical-audit.write",
     objectives: { test_unknown: "python.data-validation.write", test_twice: "python.data-validation.write" },
+  }),
+  step({
+    id: "py9.slow-page",
+    title: "Eight seconds to see a lamp",
+    concepts: ["seo-technical-audit", "functions", "lists"],
+    goal: "Find out why a page is slow on a phone, and which pictures to make smaller first.",
+    instructions: [
+      "On a phone, the page of the shop takes eight seconds to arrive. Many people leave before. FILES says what the page asks for, with the weight of each file in kilobytes (KB). A picture also has its real width, in points.",
+      "Write seconds(files, megabits): the time to receive all the files. Be careful with the units: a connection is sold in megabits per second, and 1 kilobyte is 8 kilobits. 1 megabit is 1,000 kilobits. Do not round.",
+      "Write too_large(files, shown). shown gives the width of each picture on the phone. A good screen needs 2 points for each unit of this width: shown at 360, a picture needs 720 points. When it has more, it is too large.",
+      "For each picture that is too large, give a pair: its name, and the KB that it could save. A picture that is half as wide is also half as high, so it weighs about a quarter: new weight = weight × (width needed ÷ real width)². The largest saving comes first.",
+    ],
+    starter: S.slow.replace(/def seconds[\s\S]*?reverse=True\)\n/, "def seconds(files, megabits):\n    ...\n\n\ndef too_large(files, shown):\n    ...\n").replace(/print\(f"The page[\s\S]*$/, "print(seconds(FILES, 4))\nprint(too_large(FILES, SHOWN))\n"),
+    solution: S.slow,
+    tests: tests(`
+def _near(got, expected, what):
+    assert isinstance(got, (int, float)), f"{what}: a number is expected. Yours is: {got!r}. Is a return missing?"
+    assert abs(got - expected) < 0.01, f"{what}: {expected:.2f} is expected. Yours is {got:.2f}."
+
+def _pairs(files, shown, expected):
+    got = too_large(files, shown)
+    assert isinstance(got, list), f"A list is expected. Yours is: {got!r}. Is a return missing?"
+    assert [p[0] for p in got] == [name for name, _ in expected], f"In this order: {[name for name, _ in expected]}. Yours is: {[p[0] for p in got]}."
+    for (name, saved), (_, good) in zip(got, expected):
+        _near(saved, good, f"KB saved on {name}")
+
+def test_seconds():
+    """500 KB are 4,000 kilobits: 1 second at 4 megabits per second."""
+    _near(seconds([{"name": "a", "kb": 500}], 4), 1, "500 KB at 4 megabits")
+    _near(seconds([{"name": "a", "kb": 100}, {"name": "b.jpg", "kb": 150, "width": 900}], 8), 0.25, "250 KB at 8 megabits")
+
+def test_nothing_to_receive():
+    """No file: 0 second, and no picture."""
+    _near(seconds([], 4), 0, "No file")
+    _pairs([], {}, [])
+
+def test_one_picture():
+    """1,440 points for a place of 360: 720 are enough, so a quarter of the weight."""
+    _pairs([{"name": "a.jpg", "kb": 400, "width": 1440}], {"a.jpg": 360}, [("a.jpg", 300)])
+
+def test_good_size():
+    """A picture with just enough points, or fewer, is not in the list."""
+    _pairs([{"name": "a.jpg", "kb": 90, "width": 720}, {"name": "b.jpg", "kb": 90, "width": 300}], {"a.jpg": 360, "b.jpg": 360}, [])
+
+def test_order():
+    """The largest saving first, and not the largest picture. Other files are left out."""
+    files = [{"name": "x.js", "kb": 900}, {"name": "wide.png", "kb": 40, "width": 8000}, {"name": "heavy.jpg", "kb": 800, "width": 1000}]
+    _pairs(files, {"wide.png": 200, "heavy.jpg": 250}, [("heavy.jpg", 600), ("wide.png", 39.9)])
+    assert files[0]["name"] == "x.js" and "width" not in files[0], "The files must stay as they were."
+
+def test_new_pages():
+    """Other pages, different at every test run."""
+    r = _random.Random(SEED)
+    files = [{"name": f"p{n}.jpg", "kb": r.randint(20, 3000), "width": r.randint(300, 5000)} for n in range(8)]
+    shown = {f["name"]: r.randint(100, 900) for f in files}
+    files.insert(r.randint(0, 8), {"name": "app.js", "kb": r.randint(50, 900)})
+    speed = r.choice([2, 5, 10])
+    _near(seconds(files, speed), sum(f["kb"] for f in files) / 125 / speed, "This page")
+    big = [(f["name"], f["kb"] * (1 - (2 * shown[f["name"]] / f["width"]) ** 2)) for f in files if f.get("width", 0) > 2 * shown.get(f["name"], 9999)]
+    _pairs(files, shown, sorted(big, key=lambda p: -p[1]))`),
+    wrong: [
+      but(S.slow, ["kilobytes * 8 / 1000", "kilobytes / 1000"]),
+      but(S.slow, ["kilobytes * 8 / 1000", "kilobytes * 8 / 1024"]),
+      but(S.slow, [") ** 2", ")"]),
+      but(S.slow, ["2 * shown", "shown"]),
+      but(S.slow, ['f["width"] > needed', "True"]),
+      but(S.slow, ['f["width"] > needed', 'f["width"] >= needed']),
+      but(S.slow, ['f["kb"] - smaller', "smaller"]),
+      but(S.slow, [", reverse=True", ""]),
+      but(S.slow, ["key=lambda pair: pair[1], ", ""]),
+      but(S.slow, ["sorted(result, key=lambda pair: pair[1], reverse=True)", "result"]),
+    ],
+    hints: [
+      "seconds: add the KB, multiply by 8 for the kilobits, divide by 1,000 for the megabits, then divide by the speed.",
+      "too_large: a file without \"width\" is not a picture, so skip it. needed = 2 * shown[f[\"name\"]]. Compare it with f[\"width\"].",
+      "The new weight is f[\"kb\"] * (needed / f[\"width\"]) ** 2, and the saving is the old weight minus this one. Then sorted(result, key=lambda pair: pair[1], reverse=True).",
+    ],
+    docs: [["What this leaves out", "A page also waits for the server, and for the programs to run: chat.js costs more than its weight. The browser asks for several files at once, and can show the text before the pictures."], ["Where the real figures are", "In the browser, open the developer tools, then “Network”: it lists each file with its weight. The square is only an estimate: make the smaller picture, and look."]],
+    takeaway: "Before you change the code of a slow page, weigh it. One photo straight from the camera is often heavier than all the rest.",
+    skill: "python.seo-technical-audit.write",
+    objectives: { test_seconds: "python.functions.write", test_order: "python.lists.write" },
   }),
   step({
     id: "py9.why-hidden",

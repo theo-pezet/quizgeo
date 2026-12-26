@@ -1660,7 +1660,7 @@ function opendayCase() {
 }
 function advertCase() {
   const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: ADVERT_CASE }));
-  return `<div class="section" id="advertCase"><div class="sectionhead"><h2>An advert that loses money</h2><span class="tag">Case</span></div><p class="muted">The shop pays for 2,000 clicks a week, and almost nobody buys. Repair the page, compare it fairly with the old one, find the searches that waste the money, then answer the owner. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
+  return `<div class="section" id="advertCase"><div class="sectionhead"><h2>An advert that loses money</h2><span class="tag">Case</span></div><p class="muted">The shop pays for 2,000 clicks a week, and almost nobody buys. Repair the page, compare it fairly with the old one, find the searches that waste the money, then answer the owner. The last step needs some Python, and you can stop before it. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
 // What the page holds, before its forty rows: where to go, how far you are.
 function missionsMap() {

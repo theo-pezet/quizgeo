@@ -1943,3 +1943,43 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées par ailleurs ; commandes et visites entières ; l'hypothèse la moins sûre l'est toujours nettement. Erreurs types nommées, dont l'année comparée à un mois. Navigateur : ordinateur et téléphone.
 
 **Limites.** Chiffres inventés, dits comme tels par le cadre fictif. « Le plus grand rapport » ne regarde pas ce que coûte la vérification. Relue par moi seul. Inconnue de QA9.
+
+## D-228 — Projet Python « Which words waste our money? »
+
+**Pourquoi.** La mission sur la publicité juge trois recherches à la main. Dans un vrai rapport, presque toutes les lignes ont trop peu de clics pour être jugées. Les spécialistes les lisent mot par mot : c'est le bon usage d'un petit programme.
+
+**Contenu.** 77 recherches inventées, dont 73 de moins de 100 clics. Trois fonctions : découper, additionner par mot, compter ce qu'on arrête (chaque recherche une seule fois). L'apprenant écrit ensuite lui-même sa liste dans `BLOCKED`. Les chiffres ne suffisent pas : « bedside » perd 34 €, et ces gens veulent la lampe ; « kids » n'a aucune commande, et on n'en attendait qu'une. Dernière étape, facultative, du cas « An advert that loses money ».
+
+**Contrôle.** Chiffres du corrigé recalculés sans Python ; 15 erreurs types refusées, dont l'ordre à égalité (un premier test la laissait passer par chance, corrigé) ; une autre écriture donne la même page ; essai dans le navigateur et avec pytest.
+
+**Limites.** Données inventées. Pluriels non réunis, c'est dit. Les commandes attendues supposent que tous les clics se valent. Le corrigé rappelle qu'une partie de la perte est due au hasard. Inconnu de QA9 : même remarque que D-211.
+
+## D-229 — Python : pourquoi cette page est-elle lente ?
+
+**Pourquoi.** « page speed » et « core web vitals » ne menaient à rien. La cause la plus fréquente est une photo trop grande, et il suffit de peser la page pour la voir.
+
+**Contenu.** « Eight seconds to see a lamp », dans « Web data: first steps ». Le temps de réception (kilo-octets contre mégabits : le piège du facteur 8), puis les images trop grandes pour leur place et ce qu'elles coûtent pour rien (largeur divisée par deux, poids divisé par quatre).
+
+**Contrôle.** 300 tirages sans refus injuste ; 10 erreurs types refusées sur 60 tirages chacune ; 46 variantes automatiques, les 19 acceptées ne touchent que les données d'exemple et l'affichage. Une autre écriture passe, arrondie au centième.
+
+**Limites.** Le poids en fonction de la surface est une estimation, c'est dit. Le serveur, les programmes et les mesures « Core Web Vitals » elles-mêmes ne sont pas enseignés : seulement annoncés comme absents. Inconnue de QA9.
+
+## D-230 — Leçon « Is it worth buying? Payback, and money that comes later »
+
+**Pourquoi.** Aucune leçon ne parlait d'un achat qui sert plusieurs années : retour sur investissement, argent reçu plus tard, emprunt. Un responsable marketing demande pourtant ce genre de budget.
+
+**Contenu.** Chapitre budget. Une machine et le mois où elle est payée ; trois années ramenées à aujourd'hui, avec une fois sur deux environ un total simple qui dit oui et un calcul juste qui dit non ; une remise si l'on paie aujourd'hui, contre un an de délai. Compétences `budget.invest.*`.
+
+**Contrôle.** Réponses recalculées autrement (mois par mois, année par année) ; 20 000 cas parcourus sans texte cassé ; erreurs types nommées, dont le total simple. Navigateur : ordinateur et téléphone.
+
+**Limites.** Impôts, amortissement comptable et inflation laissés de côté. Le taux de l'emprunt sert seul de référence. Réponses au centime : arrondir chaque année séparément peut être refusé, la consigne le dit. Relue par moi seul. Inconnue de QA9.
+
+## D-231 — Leçon « Carts that nobody pays for »
+
+**Pourquoi.** « abandoned cart » et « checkout » ne menaient à rien. C'est un sujet quotidien du commerce en ligne, et deux erreurs y coûtent cher : compter tous les paniers comme des ventes perdues, et croire les commandes que l'outil de relance s'attribue.
+
+**Contenu.** Chapitre clients. L'étape qui perd la plus grande part (environ une fois sur quatre, ce n'est pas celle qui perd le plus de monde) ; une relance envoyée à une moitié tirée au sort ; la même relance avec une remise, qui rapporte plus de commandes et souvent moins d'argent. Compétences `customer.carts.*`.
+
+**Contrôle.** Réponses recalculées autrement ; 20 000 cas parcourus ; erreurs types nommées. Navigateur : ordinateur et téléphone. « upsell » mène aussi à la mission du panier plus gros.
+
+**Limites.** Chiffres inventés. « Plus de la moitié des paniers ne sont jamais payés » est un ordre de grandeur courant, sans source citée. Le hasard sur la différence entre les deux moitiés est signalé, pas calculé (les leçons d'expériences le font). Relue par moi seul. Inconnue de QA9.
