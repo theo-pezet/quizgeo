@@ -425,6 +425,10 @@ export const WHY_NOT = {
     ["Spent more", "In pounds, which is what they pay, the sales went down. The rate only changes the euros."],
     ["Spent less", "In pounds, which is what they pay, the sales went up. The rate only changes the euros."],
   ],
+  "acq.copy-promise": [
+    ["Text A", "Text A leaves fewer orders once the cancelled ones are taken away. Its clicks do not pay the shop."],
+    ["Text B", "Text B leaves fewer orders once the cancelled ones are taken away. Its clicks do not pay the shop."],
+  ],
   "exec.position-message": [
     ["Sentence A", "Fewer people could say both after sentence A. A better part among those who understood does not bring back the others."],
     ["Sentence B", "Fewer people could say both after sentence B. A better part among those who understood does not bring back the others."],

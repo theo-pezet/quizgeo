@@ -19,7 +19,7 @@ async function grade(exercise, seed, code) {
     const answer = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
     assert.equal(answer.type, "result", answer.reason);
     if (answer.result.status === "out_of_scope") {
-      assert.match(answer.result.validation.message, /^Global identifier "campaignLink"/);
+      assert.match(answer.result.validation.message, /^Global identifier "(campaignLink|sourceReport)"/);
       return null;
     }
     observations.push(C.observeFormsResult(scenario, answer.result));
@@ -38,6 +38,7 @@ const FINGERPRINTS = {
   "atlas.forms-measure-links@1": "8a39390f57424a55419dcd949d93e181",
   "atlas.forms-measure-purposes@1": "838cf999368d99f24dc5344af47ce5f7",
   "atlas.forms-measure-report@1": "c49056e02317493ba8f586eb131aef0f",
+  "atlas.forms-measure-sources@1": "faeac8e3d58595b9a40379af83c1176f",
   "atlas.forms-measure-split@1": "4aa3b06604a20eb46181a1908b2953bb",
 };
 function fingerprint(exercise) {
@@ -129,6 +130,19 @@ const MUTANTS = [
   ["split", "counts clicks", "ordered.indexOf(current) !== -1", "false", ["ordered-once"]],
   ["split", "forgets who ordered", "  current = visitor;\n", "  current = visitor;\n  ordered.pop();\n", ["ordered-once"]],
   ["split", "a click without a visitor", "current === null || ", "", ["ordered-once"]],
+  ["sources", "capitals stay", ".toLowerCase()", "", ["one-line"]],
+  ["sources", "_ stays", '.replaceAll("_", "-")', "", ["one-line"]],
+  ["sources", "only the first +", '.replaceAll("+", "-")', '.replace("+", "-")', ["one-line"]],
+  ["sources", "%20 stays", '.replaceAll("%20", "-")', "", ["one-line"]],
+  ["sources", "reads after the #", 'address.split("#")[0]', "address", ["right-value"]],
+  ["sources", "a name that looks like it", 'part.startsWith("utm_source=")', 'part.includes("utm_source=")', ["right-value"]],
+  ["sources", "without the =", 'part.startsWith("utm_source=")', 'part.startsWith("utm_source")', ["right-value"]],
+  ["sources", "an empty name", ' || "unknown"', "", ["unknown-shown"]],
+  ["sources", "hides the unknown", "    const source = sourceOf(visit.address);\n", '    const source = sourceOf(visit.address);\n    if (source === "unknown") {\n      continue;\n    }\n', ["unknown-shown"]],
+  ["sources", "each visit is an order", "visit.paid > 0", "visit.paid >= 0", ["figures"]],
+  ["sources", "the smallest first", "b.sales - a.sales", "a.sales - b.sales", ["figures"]],
+  ["sources", "equal sales in any order", " || a.visits - b.visits", "", ["figures"]],
+  ["sources", "the most visits first", "a.visits - b.visits", "b.visits - a.visits", ["figures"]],
   ["links", "capitals stay", ".trim().toLowerCase()", ".trim()", ["one-name"]],
   ["links", "spaces at the ends stay", "text.trim()", "text", ["one-name"]],
   ["links", "_ stays", ' || letter === "_"', "", ["one-name"]],
@@ -192,6 +206,21 @@ document.getElementById("save").addEventListener("click", save);
 document.getElementById("none").addEventListener("click", () => { names.forEach((n) => { box(n).checked = false; }); save(); });
 document.getElementById("look").addEventListener("click", () => { for (const purpose of accepted) { record("looked", { purpose }); } });`],
     // Cut into words instead of reading letters.
+    ["sources", `const sourceReport = (visits) => {
+  const names = [], rows = [];
+  visits.forEach((v) => {
+    const values = (v.address.split("#")[0].split("?")[1] || "").split("&").map((p) => p.split("="));
+    const mine = values.filter((p) => p[0] === "utm_source" && p[1]);
+    const name = mine.length ? mine[0][1].split("%20").join("-").split("+").join("-").split("_").join("-").toLowerCase() : "unknown";
+    if (names.indexOf(name) === -1) { names.push(name); rows.push({ source: name, visits: 0, orders: 0, sales: 0 }); }
+    const row = rows[names.indexOf(name)];
+    row.visits += 1;
+    row.orders += v.paid ? 1 : 0;
+    row.sales += v.paid;
+  });
+  rows.sort((a, b) => (a.sales === b.sales ? a.visits - b.visits : b.sales - a.sales));
+  return rows;
+};`],
     ["links", `const words = (t) => t.toLowerCase().split("_").join(" ").split(" ").filter((w) => w !== "").join("-");
 const bad = (t) => t === "" || t.split("").some((c) => !((c >= "a" && c <= "z") || (c >= "0" && c <= "9") || c === "-"));
 const campaignLink = (address, source, medium, campaign) => {

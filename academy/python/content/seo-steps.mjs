@@ -271,6 +271,37 @@ ROWS = [
 for search, pages in rivals(ROWS).items():
     print(f"{search}: {' and '.join(pages)}")
 `,
+  inbound: `def site_of(address):
+    site = address.split("//")[1].split("/")[0].lower()
+    return site.removeprefix("www.")
+
+
+def worth_repairing(links, alive):
+    sites = {}
+    for link in links:
+        words = link["rel"].split()
+        if "nofollow" in words or "ugc" in words or "sponsored" in words:
+            continue
+        if link["to"] not in alive:
+            sites.setdefault(link["to"], set()).add(site_of(link["from"]))
+    return sorted(((page, len(found)) for page, found in sites.items()), key=lambda x: (-x[1], x[0]))
+
+
+ALIVE = {"/", "/lamps", "/desks", "/guides/oak"}
+LINKS = [
+    {"from": "https://www.oak-news.example/ten-lamps", "to": "/lamps/reef", "rel": ""},
+    {"from": "https://oak-news.example/winter", "to": "/lamps/reef", "rel": "noopener"},
+    {"from": "https://Small-Homes.example/", "to": "/lamps/reef", "rel": ""},
+    {"from": "https://forum.wood.example/t/12", "to": "/lamps/reef", "rel": "ugc nofollow"},
+    {"from": "https://town.example/shops?page=1", "to": "/workshop-day", "rel": ""},
+    {"from": "https://town.example/shops?page=2", "to": "/workshop-day", "rel": ""},
+    {"from": "https://town.example/news", "to": "/workshop-day", "rel": ""},
+    {"from": "https://paid-list.example/", "to": "/old-sale", "rel": "sponsored"},
+    {"from": "https://oak-news.example/care", "to": "/guides/oak", "rel": ""},
+]
+for page, sites in worth_repairing(LINKS, ALIVE):
+    print(f"{page}: {sites} {'site' if sites == 1 else 'sites'}")
+`,
 };
 
 const LOOP = `    best, answer = -1, True
@@ -885,5 +916,83 @@ def test_new_report():
     takeaway: "More pages do not mean more visits. Two pages that answer the same need share the links and the clicks. One good page is often better.",
     skill: "python.seo-technical-audit.write",
     objectives: { test_several_months: "python.dictionaries.write", test_most_clicks_first: "python.lists.write" },
+  }),
+  step({
+    id: "py9.links-in",
+    title: "They recommend a page that is gone",
+    concepts: ["seo-technical-audit", "dictionaries", "string-methods"],
+    goal: "Find the lost pages that other sites still recommend, and repair the most useful ones first.",
+    instructions: [
+      "A link from another site is called a backlink. It brings visitors, and it is one of the signs that a search engine uses to know which pages people trust. When the page of the shop is gone, the visitors and the sign are lost. A redirect brings them back.",
+      "Write site_of(address). It gives the name of the site, in small letters and without \"www.\" at the start: \"https://www.Oak-News.example/ten-lamps\" gives \"oak-news.example\".",
+      "Each link says from which address it comes, to which page of the shop it goes, and its rel: a text with zero, one or several words. Leave out the links whose rel holds nofollow, ugc or sponsored: their site says that it does not vouch for them.",
+      "Write worth_repairing(links, alive). For each page that is not in alive, count the different sites that link to it. Give a list of pairs (page, number of sites): most sites first, and alphabetical order when they are equal.",
+    ],
+    starter: S.inbound.replace(/def site_of[\s\S]*?\n\n\nALIVE/, "def site_of(address):\n    ...\n\n\ndef worth_repairing(links, alive):\n    ...\n\n\nALIVE").replace(/for page, sites in worth[\s\S]*$/, "print(site_of(LINKS[0][\"from\"]))\nprint(worth_repairing(LINKS, ALIVE))\n"),
+    solution: S.inbound,
+    tests: tests(`
+def _link(source, to="/old", rel=""):
+    return {"from": source, "to": to, "rel": rel}
+
+def test_name_of_the_site():
+    """One name, however the address is written."""
+    for address, expected in [("https://www.Oak-News.example/ten-lamps", "oak-news.example"), ("http://oak-news.example", "oak-news.example"), ("https://forum.wood.example/t/12?p=2", "forum.wood.example"), ("https://awww.example/www.html", "awww.example"), ("https://a.example/go/https://b.example/x", "a.example")]:
+        _said(site_of(address), expected, address)
+
+def test_sites_and_not_links():
+    """Three links from one site count as one site."""
+    links = [_link("https://a.example/1"), _link("https://www.a.example/2"), _link("https://A.example/3"), _link("https://b.example/")]
+    _said(worth_repairing(links, {"/"}), [("/old", 2)], "Four links, two sites")
+
+def test_only_lost_pages():
+    """A page that is still there needs no repair."""
+    _said(worth_repairing([_link("https://a.example/", "/lamps"), _link("https://a.example/", "/gone")], {"/lamps"}), [("/gone", 1)], "One page is gone")
+    _said(worth_repairing([], {"/lamps"}), [], "No link")
+
+def test_links_without_a_recommendation():
+    """nofollow, ugc and sponsored are left out, also next to other words. noopener says nothing about trust."""
+    links = [_link("https://a.example/", rel="nofollow"), _link("https://b.example/", rel="noopener ugc"), _link("https://c.example/", rel="sponsored noopener"), _link("https://d.example/", rel="noopener")]
+    _said(worth_repairing(links, set()), [("/old", 1)], "Four links, one recommendation")
+    _said(worth_repairing(links[:3], set()), [], "No recommendation at all")
+
+def test_order():
+    """Most sites first, then alphabetical order. A page with many links from one site comes after."""
+    links = [_link(f"https://a.example/{n}", "/many-links") for n in range(9)] + [_link("https://a.example/", "/two"), _link("https://b.example/", "/two"), _link("https://b.example/", "/also-one")]
+    _said(worth_repairing(links, set()), [("/two", 2), ("/also-one", 1), ("/many-links", 1)], "Three pages")
+
+def test_new_links():
+    """Other links, different at every test run."""
+    r = _random.Random(SEED)
+    pages, names = ["/a", "/b", "/c", "/d"], ["one", "two", "three", "four", "five"]
+    alive, rels = {r.choice(pages)}, ["", "", "noopener", "nofollow", "ugc noopener", "sponsored"]
+    links, sites = [], {}
+    for n in range(30):
+        name, page, rel = r.choice(names), r.choice(pages), r.choice(rels)
+        links.append(_link(f"https://{r.choice(['', 'www.'])}{r.choice([name, name.title()])}.example/{n}", page, rel))
+        if page not in alive and rel in ("", "noopener"):
+            sites.setdefault(page, set()).add(name)
+    _said(worth_repairing(links, alive), sorted([(page, len(found)) for page, found in sites.items()], key=lambda x: (-x[1], x[0])), "30 links")`),
+    wrong: [
+      but(S.inbound, [".lower()", ""]),
+      but(S.inbound, ['.removeprefix("www.")', '.replace("www.", "")']),
+      but(S.inbound, ['.removeprefix("www.")', ""]),
+      but(S.inbound, ['.split("//")[1]', '.split("//")[-1]']),
+      but(S.inbound, ['set()).add(site_of(link["from"]))', 'set()).add(link["from"])']),
+      but(S.inbound, ['link["to"] not in alive', "True"]),
+      but(S.inbound, ['"nofollow" in words or "ugc" in words or "sponsored" in words', '"nofollow" in words']),
+      but(S.inbound, ['"nofollow" in words or "ugc" in words or "sponsored" in words', 'link["rel"] in ("nofollow", "ugc", "sponsored")']),
+      but(S.inbound, ['"nofollow" in words or "ugc" in words or "sponsored" in words', "words"]),
+      but(S.inbound, ["(-x[1], x[0])", "-x[1]"]),
+      but(S.inbound, ["(-x[1], x[0])", "(x[1], x[0])"]),
+    ],
+    hints: [
+      "address.split(\"//\")[1] takes away https:. The name ends at the next \"/\". removeprefix(\"www.\") takes these letters away only at the start.",
+      "A set keeps each name once: sites.setdefault(page, set()).add(name). At the end, len gives the number of different sites.",
+      "link[\"rel\"].split() gives the words, and an empty list for an empty text. For the order: key=lambda pair: (-pair[1], pair[0]).",
+    ],
+    docs: [["Sites, and not links", "A site that writes your address at the bottom of all its pages gives you hundreds of links, and one recommendation. Tools call these sites referring domains."], ["How to get more", "Make something that others want to show: a guide, a test, figures that nobody else has. Then tell the people who write about it. Do not buy links to rise in the results: search engines forbid it, unless the link says sponsored."]],
+    takeaway: "Before you look for new links, repair those that you already have. Send each lost address to the page that answers the same need, and not to the home page.",
+    skill: "python.seo-technical-audit.write",
+    objectives: { test_sites_and_not_links: "python.dictionaries.write" },
   }),
 ];

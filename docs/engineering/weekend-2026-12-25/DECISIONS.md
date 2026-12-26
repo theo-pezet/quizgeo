@@ -2369,3 +2369,21 @@ Le module serveur avait onze exercices et aucun projet pour les réunir. L'appre
 Second exercice pour `web.security-text.apply`. Il comble une limite notée en D-233 : `javascript:` passe dans un `href` même quand le texte est échappé. L'apprenant écrit la liste de ce qui est accepté (`https://`, `http://`) et non celle de ce qui est interdit, puis échappe l'adresse. Onze programmes faux refusés, une autre écriture acceptée. Runner inchangé.
 
 **Limites.** Le code produit une ligne de HTML, il n'est pas cliqué. Les adresses de courriel et les adresses internes sont refusées par la consigne. Une adresse acceptée peut mener à un faux site : c'est dit dans la note.
+
+## D-276 — ATLAS : lire les liens d'une campagne
+
+Second exercice pour `web.measure-links.apply`. Le premier fabrique les liens ; celui-ci les lit : retrouver `utm_source`, nettoyer le nom, compter visites, commandes et ventes par source, et montrer « unknown » au lieu de cacher ce qu'on ignore. Treize programmes faux refusés, une autre écriture acceptée. Runner inchangé.
+
+**Limites.** Chaque commande est donnée à la visite où elle est payée : la note le dit et en montre le défaut. Le coût des actions n'est pas dans l'exercice. Seuls `+` et `%20` sont traités dans les adresses.
+
+## D-277 — Marketing : écrire des mots qui vendent, et qui sont vrais
+
+Copywriting, storytelling, appel à l'action et carte de chaleur ne donnaient aucun résultat dans l'outil. La leçon part d'un fait, cherche le bénéfice, le place là où il est lu, puis juge un texte sur les commandes qui restent et non sur les clics. Elle refuse les faux témoignages et la fausse urgence. Trois exercices, six questions, quatre mots de la Bibliothèque.
+
+**Limites.** Chiffres et phrases inventés. L'apprenant classe et calcule : ses propres textes ne sont pas notés. Le tri entre fait, bénéfice et phrase vide est relu par moi seul. « Interdit dans beaucoup de pays » est dit sans citer de loi. L'effet du déplacement d'un bloc suppose que les gens s'arrêtent au même endroit : c'est dit.
+
+## D-278 — SEO : les liens venus d'autres sites
+
+« backlink » ne donnait aucun résultat. Le nouvel exercice Python `py9.links-in` prend le cas le plus rentable : les pages perdues que d'autres sites recommandent encore. L'apprenant compte les sites et non les liens, laisse de côté `nofollow`, `ugc` et `sponsored`, puis classe les redirections à faire. Onze réponses fausses refusées ; 150 tirages sans échec ; les seules mutations qui passent touchent la ligne d'affichage.
+
+**Limites.** Liens inventés. Les moteurs peuvent tenir compte d'un lien `nofollow` ; ici il est laissé de côté par la consigne. La qualité d'un site n'est pas jugée. L'achat de liens est refusé dans le texte.
