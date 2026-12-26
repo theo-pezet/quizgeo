@@ -64,6 +64,35 @@ export function lessonParagraphs(text) {
   const sentences = text.split(/(?<=[.!?]) (?=[A-Z])/);
   return sentences.flatMap((_, i) => (i % 2 ? [] : [sentences.slice(i, i + 2).join(" ")]));
 }
+// The project asks for a data check that no earlier exercise has shown. Its own
+// text (published) stays as it is: this panel of the page gives the tools, on
+// another object than the one to check.
+const CHECK_TOOLS = Object.freeze({
+  "atlas.js-order-engine": Object.freeze({
+    title: "New here: look at a value before you trust it",
+    rows: Object.freeze([
+      ["typeof value", "Says the kind of a value, as a text: \"number\", \"string\", \"boolean\", \"object\" or \"undefined\"."],
+      ["value === null", "null means “no value”. Ask it first: typeof null is also \"object\", and reading a property of null stops the program."],
+      ["Array.isArray(value)", "true for a list. Needed because typeof [] is \"object\" too."],
+      ["isFinite(value)", "false for Infinity and for NaN, the result of an impossible calculation. Both have the kind \"number\"."],
+      ["!test", "Turns true into false, and false into true: !isFinite(price) means “price is not a real number”."],
+      ["a || b", "true when at least one of the two is true. JavaScript stops at the first true: what follows is not read."],
+    ]),
+    code: `function validParcel(parcel) {
+  if (parcel === null || typeof parcel !== "object" || Array.isArray(parcel)) {
+    return false;
+  }
+  if (typeof parcel.weight !== "number" || !isFinite(parcel.weight)) {
+    return false;
+  }
+  return parcel.weight > 0;
+}
+console.log(validParcel({ weight: 2.5 }), validParcel(null), validParcel({ weight: "2.5" }));`,
+    output: "true false false",
+    note: "Each line refuses one kind of wrong data, then the next line can read further without danger.",
+  }),
+});
+export const checkTools = (id) => (Object.hasOwn(CHECK_TOOLS, id) ? CHECK_TOOLS[id] : null);
 // A saved attempt counts for the exercise only under its current version.
 export function lessonStatus(item, attempts, hasDraft) {
   const mine = attempts.filter((a) => a.activityId === item.id && a.evaluationRef === item.evaluationRef);
@@ -236,6 +265,8 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
   }
   const titleOf = (item) => item.title.replace(/^Mini-project [—-] /, "");
   const snippet = (code) => `<pre class="forms-snippet" tabindex="0">${esc(code)}</pre>`;
+  // Closed under its own title: a project first shows the task.
+  const toolsHtml = (tools) => (tools ? `<details id="lessonTools"><summary>${esc(tools.title)}</summary><dl>${tools.rows.map(([code, text]) => `<dt><code>${esc(code)}</code></dt><dd>${esc(text)}</dd>`).join("")}</dl><h3>An example</h3>${snippet(tools.code)}<p class="tiny">Console: <code>${esc(tools.output)}</code></p><p>${esc(tools.note)}</p></details>` : "");
   const lineButton = (line) => (line ? ` <button type="button" class="linkish" data-action="atlas-lesson-line-${line}">Go to line ${line}</button>` : "");
 
   function outputHtml() {
@@ -331,7 +362,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${module.number} · ${item.kind === "project" ? "Project" : `Activity ${item.number} of ${module.items.length - 1}`}</span></div><h1>${esc(titleOf(item))}</h1></header>
 ${statusHtml()}
 <div class="panel" id="lessonBrief"><p>${codeText(item.brief)}</p><h2>What your code must do</h2><ol>${item.tasks.map((task) => `<li>${codeText(task)}</li>`).join("")}</ol>
-<details id="lessonConcept"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${example ? `<h3>${esc(example.title)}</h3>${snippet(example.code)}${example.expectedOutput ? `<p class="tiny">Console: <code>${esc(example.expectedOutput)}</code></p>` : ""}<p>${esc(example.note ?? "")}</p><h3>In detail</h3>` : ""}${lessonParagraphs(item.explanation).map((text) => `<p>${codeText(text)}</p>`).join("")}</details>
+<details id="lessonConcept"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${example ? `<h3>${esc(example.title)}</h3>${snippet(example.code)}${example.expectedOutput ? `<p class="tiny">Console: <code>${esc(example.expectedOutput)}</code></p>` : ""}<p>${esc(example.note ?? "")}</p><h3>In detail</h3>` : ""}${lessonParagraphs(item.explanation).map((text) => `<p>${codeText(text)}</p>`).join("")}</details>${toolsHtml(checkTools(item.id))}
 ${usesPage() ? `<details><summary>HTML of the page</summary>${snippet(body)}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">
 <div class="panel"><label for="atlasJsCode"><strong>Your JavaScript</strong></label><textarea id="atlasJsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${MAX_CODE}">${esc(codeOf(id))}</textarea><div class="actions" id="lessonActions">${actionsHtml()}</div><p class="tiny muted">Use function, const, let, if, for and objects. Arrow functions and template literals are not supported here yet. Ctrl+Enter runs your code.</p></div>

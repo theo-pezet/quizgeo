@@ -2129,3 +2129,11 @@ Mesure par exercice du contrôle limité à 300 s : `py9.llm-doubt` et `py9.stat
 **Contenu.** `code-words.mjs` : 51 mots (code, pages web, données, bases, Git, IA), avec nom français, définition et activité où le mot se pratique. Trouvés par le filtre de la Bibliothèque et par la recherche générale. Sans le laboratoire web, le mot reste lisible, sans lien. Un essai vérifie que chaque activité existe et parle du sujet ; onze montrent la chose sans dire le terme, et sont déclarées dans l'essai.
 
 **Limites.** Définitions et traductions relues par moi seul. Pas de « Words used here » dans les activités de code. Affichage seulement, rien n'est enregistré.
+
+## D-250 — Projet JavaScript « moteur de commandes » : les outils manquants sont montrés
+
+**Mesure.** Même méthode que D-244, sur les modules JavaScript 2 et 3 : chaque notion est expliquée avant d'être demandée, sauf dans ce projet, qui exige `typeof`, `Array.isArray`, `isFinite`, `!` et l'essai de `null` sans les avoir montrés ; seul le dernier indice les nommait, et lire un indice compte comme une aide.
+
+**Décision.** Un encart fermé « New here: look at a value before you trust it », sur la page de l'exercice : six outils et un exemple sur un autre objet (un colis). Le texte publié, les essais et la correction ne changent pas ; ouvrir l'encart n'est pas une aide. L'essai exécute l'exemple dans le vrai bac à sable.
+
+**Limites.** Absent de l'ancienne page de diagnostic. Le projet reste long (cinq fonctions).
