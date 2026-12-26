@@ -313,3 +313,5 @@
 - Correcteurs CSS comparés à Chrome sur des pages tirées au hasard : Modules 0 et 1 exacts ; Modules 0A et 1B ignoraient `body` ; corrigé (D-175).
 - Tests d'isolation du Runner ATLAS (42) ajoutés à la CI, qui les ignorait (D-176).
 - 627 morceaux de code, coupés ou confondus avec la phrase, sont mis en forme en entier (D-177).
+- Finance relue au téléphone : compétences comptées deux fois au passeport, formules coupées au mauvais endroit, titres coupés, codes dans l'historique ; corrigé (D-178).
+- CI de la PR 164 : 31 tests d'isolation sur 32 réussis au premier passage. Le dernier appelle `git`, qui refusait de lire le dossier dans le conteneur ; dossier déclaré sûr dans le workflow, test inchangé.

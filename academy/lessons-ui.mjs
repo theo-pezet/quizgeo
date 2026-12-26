@@ -22,7 +22,7 @@ import { stream } from "./sim/prng.mjs";
 import { uuid } from "./ids.mjs";
 import * as Q from "./sim/quarter.mjs";
 import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
-import { formulaText } from "./sheet/formula-text.mjs";
+import { formulaLines, formulaText } from "./sheet/formula-text.mjs";
 import { signKey } from "./answer-sign.mjs";
 import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, solved as isSolved } from "./next-step.mjs";
 
@@ -150,7 +150,7 @@ export function createLessonsUI(ctx) {
     return `<div class="workspace"><div class="lesson">
  <span class="eyebrow">EXPLANATION · ${l.minutes} MIN</span>
  ${l.explain.map((p) => `<p>${formulaText(p)}</p>`).join("")}
- <div class="explain"><div class="formula">${lines(l.formula.text)}</div>${l.formula.note ? `<p class="tiny muted">${lines(l.formula.note)}</p>` : ""}</div>
+ <div class="explain"><div class="formula">${formulaLines(l.formula.text)}</div>${l.formula.note ? `<p class="tiny muted">${lines(l.formula.note)}</p>` : ""}</div>
  <h2>Worked example</h2>
  <p>${formulaText(l.example.context)}</p>
  ${exampleOpen ? `<ol class="workedsteps">${l.example.steps.map((s) => `<li>${formulaText(s)}</li>`).join("")}</ol><p><strong>Answer:</strong> ${formulaText(l.example.answer)}</p>` : btn("Show the worked example", "l-example-" + l.id)}
@@ -1333,12 +1333,15 @@ export function createLessonsUI(ctx) {
 
   // ---------- Passport ----------
 
+  // A skill has one row, where it is first taught: a second one, in another
+  // chapter, would count the same proof twice.
   function passportRows() {
+    const listed = new Set();
     return CHAPTERS.filter((c) => c.lessons.length)
       .map((c) => {
         const rows = c.lessons
           .flatMap((lid) => lessonSkills(lessonById[lid]).map((k) => [lid, k]))
-          .filter(([, k], i, all) => all.findIndex(([, x]) => x === k) === i)
+          .filter(([, k]) => !listed.has(k) && listed.add(k))
           .map(([lid, k]) => {
             const e = skillEvidence(st(), k);
             return `<tr data-practised="${e.attempts > 0}"><th>${esc(REGISTRY[k].label)}<br><small class="muted">${esc(lessonById[lid].title)} · ${REGISTRY[k].facet}</small></th><td>${e.label}</td><td>${e.attempts ? e.correct + "/" + e.attempts : "—"}</td><td>${e.independent || "—"}</td></tr>`;

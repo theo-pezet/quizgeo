@@ -1378,3 +1378,17 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** 627 morceaux nouveaux, dont environ la moitié relus un par un, aucun ancien morceau perdu, aucun caractère perdu. Cinq leçons regardées à 390 pixels.
 
 **À savoir.** C'est une lecture par règles : quelques cas restent dans la phrase, par exemple un `;` juste après un appel, ou un nom simple comme `sort` ou `push`.
+
+## D-178 — Finance et la barre du téléphone relues à l'œil
+
+**Trouvé** en refaisant sur un téléphone simulé le trajet leçon, exercice faux, tableur, passeport.
+
+- **Passeport : 36 compétences sur 230 avaient plusieurs lignes** quand plusieurs chapitres les travaillent. Un seul exercice de marge brute donnait « 2 skills practised » et deux lignes identiques.
+- **Une formule coupée au mauvais endroit devenait fausse.** « Gross profit = net revenue − COGS = units × (price − unit cost) » s'affichait avec « COGS = units × (price − unit cost) » seul sur sa ligne.
+- La barre du haut montrait « ATLAS · Exper… » : le nom du laboratoire prenait la place du titre.
+- L'historique affichait un code (`fin.gp@1-1`) au lieu du nom de l'exercice.
+- Dans une phrase, `spend < 0` n'était pas mis en forme alors que `cpa(spend, conversions)` l'était.
+
+**Décision.** Une compétence a une seule ligne, dans le premier chapitre qui l'enseigne ; ses preuves comptent toujours, d'où qu'elles viennent. Une formule est coupée d'abord avant un signe « = ». Sur téléphone, la barre ne garde que le titre. L'historique nomme l'exercice.
+
+**Conséquence.** Le nombre de compétences pratiquées en Finance peut baisser à l'écran : il était trop haut. Aucune donnée enregistrée ne change.

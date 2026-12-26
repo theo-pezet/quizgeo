@@ -594,6 +594,10 @@ a.btn {
   padding: 10px 0;
   font-weight: 700;
 }
+/* A formula is cut before its “=” first: see formulaLines. */
+.formula-part {
+  display: inline-block;
+}
 .fraction {
   display: inline-flex;
   flex-direction: column;
@@ -1122,6 +1126,7 @@ textarea:focus-visible {
   padding: 0;
 }
 .steps.plain li {
+  display: block; /* the result under the name of the level, not beside it */
   margin: 8px 0;
 }
 .fielderror {
@@ -4129,3 +4134,17 @@ p.tag {
 
 /* A side panel title: a second-level heading, at the size of the third. */
 .side-title { font-size: var(--size-m); }
+
+/* “How this sheet works” ends with a line; the main button does not touch it. */
+.sheethow {
+  margin-bottom: 14px;
+}
+
+/* The bar at the top of a phone has room for the name of the page, not for its
+   lab too. The line above the title already says which exercise it is. */
+@media (max-width: 767px) {
+  .crumb-lab,
+  .pybrief > .tag {
+    display: none;
+  }
+}
