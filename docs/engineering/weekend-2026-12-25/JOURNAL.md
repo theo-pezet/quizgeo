@@ -471,3 +471,4 @@
 - Python : « Where am I? » et « The first evening on your own computer » (D-284) ; réponses coupées en colonnes sur téléphone réparées.
 - Web : « It worked on my computer », contrôler les liens d'un site avant la mise en ligne (D-285).
 - Finance : vendre par une place de marché ou un revendeur (D-286) ; passe Node complète sur une copie après D-285 : 1 108 réussis, 0 échec.
+- Finance : se comparer aux autres, part de marché et point de comparaison (D-287).

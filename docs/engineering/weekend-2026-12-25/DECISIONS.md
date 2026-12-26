@@ -2453,3 +2453,9 @@ Aucune leçon ne parlait de vendre ailleurs que sur son propre site, alors que c
 **Contrôle de route.** La même recherche que le défaut de D-284 (texte coupé en colonnes sur téléphone) a été faite sur 358 écrans de Finance, réponses fausses comprises, et 110 activités web : aucun autre cas.
 
 **Limites.** Chiffres inventés ; « entre 30 et 50 % » pour un revendeur est un ordre de grandeur courant, sans source citée. La règle européenne sur le prix imposé est dite en une phrase, sans texte de loi. La part de clients déplacés vient d'une enquête, et la leçon le dit. Retours, publicité payée sur la place de marché et TVA d'autres pays laissés de côté.
+
+## D-287 — Finance : se comparer aux autres
+
+« 1,8 % de conversion, est-ce bien ? » Le mot « benchmark » n'apparaissait que deux fois, sans explication. Leçon `exec.benchmark`, chapitre 9 : la part de marché (grandir et perdre du terrain à la fois), la comparaison à visiteurs égaux (le total trompe, les groupes disent la vérité), et l'écart à combler en premier, compté en euros. Les deux réponses sortent aussi souvent l'une que l'autre dans chaque exercice à choix.
+
+**Limites.** Chiffres et études inventés. Aucune source réelle de comparaison n'est conseillée. Le troisième exercice compte les retours sur les commandes d'aujourd'hui, et ne chiffre ni le travail à faire ni les retours des commandes ajoutées.

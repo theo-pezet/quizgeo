@@ -49,6 +49,7 @@ import pytest
     ("Bayes", "The alarm that is usually wrong"),
     ("brand awareness", "Be known by people who do not buy today"),
     ("sell on amazon", "Sell through somebody else: a marketplace, a reseller"),
+    ("industry average", "Compare yourself with the others: benchmarks and market share"),
     ("creative brief", "Work with an agency: the brief, the price, the way out"),
     ("install Python", "The first evening on your own computer"),
     ("venv", "The first evening on your own computer"),

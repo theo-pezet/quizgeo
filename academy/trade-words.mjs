@@ -70,6 +70,8 @@ export const TRADE_WORDS = [
     ["Persona", "Persona", "portrait d'un client type", "A portrait of a typical customer, built from real conversations, used to write for somebody.", "exec.position"],
     ["OKR", "Objectives and key results", "objectifs et résultats clés", "One sentence that says what should change, and two or three results with a number that show it.", "exec.goals"],
     ["Brief", "", "cahier des charges, brief", "The page that tells an agency the problem, the expected result, the budget and the date.", "exec.agency"],
+    ["Benchmark", "", "point de comparaison", "A figure of others, put next to yours: the shops of your trade, a competitor, or your own past.", "exec.benchmark"],
+    ["Market share", "", "part de marché", "Your sales, divided by the sales of all the shops of the market in the same year.", "exec.benchmark"],
     ["ICE", "Impact, confidence, ease", "impact, confiance, facilité", "Three marks for each idea, put together to choose an order.", "exec.goals"],
     ["RICE", "Reach, impact, confidence, effort", "portée, impact, confiance, effort", "Like ICE, with the number of people reached, and divided by the work.", "exec.goals"],
     ["Cohort", "", "cohorte", "The people who started in the same period, followed together.", "cust.cohorts"],

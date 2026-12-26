@@ -741,6 +741,25 @@ const FORMULAS = {
     assert.ok(large.stuck > small.stuck && Math.abs(colour - form) > 0.1 * Math.max(colour, form), "a clear difference");
     return { colour, form, choice: colour > form ? 0 : 1 };
   },
+  "exec.benchmark-share": ({ market, own, market2, own2 }) => {
+    const before = own / (market / 100), after = own2 / (market2 / 100);
+    assert.ok(Math.abs(after / before - 1) > 0.03, "a clear difference");
+    return { up: (own2 / own) * 100 - 100, all: (market2 / market) * 100 - 100, before, after, choice: after > before ? 0 : 1 };
+  },
+  "exec.benchmark-mix": ({ phone, theirs, p, d, sp, sd }) => {
+    // One thousand visits, counted one group after the other.
+    const rate = (mobile, a, b) => (mobile * 10 * a + (1000 - mobile * 10) * b) / 1000;
+    const ours = rate(phone, p, d), sector = rate(theirs, sp, sd), same = rate(phone, sp, sd);
+    assert.ok(sector > ours + 0.1 && Math.abs(ours - same) > 0.1 && p > sp === d > sd, "the totals look bad, and the answer is clear");
+    return { ours, sector, same, choice: same < ours ? 0 : 1 };
+  },
+  "exec.benchmark-gap": ({ visits, conv, theirs, left, back, others, cost }) => {
+    const orders = visits * (conv / 100), goal = visits * ((conv + theirs) / 200);
+    const sentBack = orders * (back / 100), goalBack = orders * ((back + others) / 200);
+    const a = (goal - orders) * left, b = (sentBack - goalBack) * cost;
+    assert.ok(Math.abs(a - b) > 0.2 * Math.max(a, b), "a clear difference");
+    return { orders, a, b, choice: b < a ? 0 : 1 };
+  },
   "exec.agency-fee": ({ part, fixed, spend }) => {
     const same = fixed / (part / 100);
     assert.ok(Math.abs(spend / same - 1) > 0.2, "a clear difference");
@@ -1247,6 +1266,7 @@ test("worked examples are arithmetically right", () => {
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
     "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.interviews": [[1 - 0.25, 0.75], [Math.round(1000 * 0.75 ** 5) / 1000, 0.237], [100 - 23.7, 76.3], [Math.round(100 - 100 * 0.75 ** 10), 94]],
+    "exec.benchmark": [[(4.4 - 4) / 4 * 100, 10], [(60 - 50) / 50 * 100, 20], [4 / 50 * 100, 8], [Math.round(4.4 / 60 * 1e4) / 100, 7.33], [90 * 1.5 / 100 + 10 * 3.5 / 100, 1.7]],
     "exec.agency": [[5000 * 0.1, 500], [800 / 0.1, 8000], [600 + 5 * 800, 4600]],
     "acq.resale": [[120 / 1.2, 100], [100 * 0.6, 60], [60 - 35, 25], [50 * 20, 1000], [10 * 45, 450], [1000 - 450, 550]],
     "acq.reach": [[90000 / 30000, 3], [Math.round(100 - 70 * 0.5), 65], [14 - 8, 6], [11 - 9, 2], [6 - 2, 4], [Math.round(50 * 0.7), 35]],

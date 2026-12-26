@@ -538,6 +538,22 @@ export const TYPICAL = {
   "stat.interviews-repair": (r) => Object.fromEntries([["colour", r.small], ["form", r.large]].map(([key, x]) => [key, [
     [x.visitors * x.stuck, "Divide by the number of people in the trial."], [x.visitors - (x.visitors * x.stuck) / r.n, "These visitors go on. Count those who are stopped."], [x.visitors / r.n, "This is for one person stopped. Multiply by the number of people stopped."],
   ]])),
+  "exec.benchmark-share": (r, want) => ({
+    up: [[(100 * (r.own2 - r.own)) / r.own2, "Divide by the sales of last year, where the rise starts."], [want.after - want.before, "This is the change of the market share, in points. The question asks for our sales."]],
+    all: [[(100 * (r.market2 - r.market)) / r.market2, "Divide by the sales of last year, where the rise starts."]],
+    before: [[(100 * r.own) / (r.market - r.own), "All the shops include ours. Divide by the whole market."], [(100 * r.own) / r.market2, "Both figures must be of last year."], [r.own / r.market, "This is a share as a number. The field wants a percentage: multiply by 100."]],
+    after: [[(100 * r.own2) / r.market, "Both figures must be of this year: the market moved too."], [r.own2 / r.market2, "This is a share as a number. The field wants a percentage: multiply by 100."]],
+  }),
+  "exec.benchmark-mix": (r) => ({
+    ours: [[(r.p + r.d) / 2, "This gives the same weight to both. Most of our visits come from a phone."], [r.p + r.d, "Each rate counts only for its share of the visits."]],
+    sector: [[(r.sp + r.sd) / 2, "Each rate counts for its share of the visits in the study."], [(r.phone * r.sp + (100 - r.phone) * r.sd) / 100, "These are our shares of visits. Keep them for the next question."]],
+    same: [[(r.theirs * r.p + (100 - r.theirs) * r.d) / 100, "The other way round: this is our conversion with the visitors of the study. Take their rates and our visits."], [(r.theirs * r.sp + (100 - r.theirs) * r.sd) / 100, "These are the visits of the study. Use the shares of our own visits."]],
+  }),
+  "exec.benchmark-gap": (r, want) => ({
+    orders: [[r.visits * r.conv, "A percentage is out of 100: divide by 100."], [(r.visits * r.theirs) / 100, "This is with the conversion of the others."]],
+    a: [[want.a * 2, "This closes the whole gap. The team thinks that it can close half of it."], [want.a / r.left, "This is a number of orders. Multiply it by what one order leaves."], [((r.visits * (r.conv + r.theirs)) / 200) * r.left, "This counts all the orders. Count only those that are added."]],
+    b: [[want.b * 2, "This closes the whole gap. The team thinks that it can close half of it."], [want.b / r.cost, "This is a number of orders. Multiply it by what one order sent back costs."], [((r.visits * (r.back - r.others)) / 200) * r.cost, "The returns are a part of the orders, and not of the visits."]],
+  }),
   "exec.agency-fee": (r) => ({
     now: [[r.spend, "This is the budget of the adverts. The agency takes only a part of it."], [r.spend + (r.spend * r.part) / 100, "This counts the adverts too. Both agencies leave them out: count the agency only."], [r.fixed, "This is agency B."]],
     same: [[(r.fixed * r.part) / 100, "This is a part of the fixed price. Look for the budget whose part makes the fixed price: divide."], [r.fixed * r.part, "Divide by the percentage, and do not multiply."], [r.fixed / r.part, "A percentage is out of 100: multiply by 100."]],
