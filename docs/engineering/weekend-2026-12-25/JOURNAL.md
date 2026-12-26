@@ -288,3 +288,4 @@
 - Robustesse : 607 démarrages avec des données faussées et 8 183 actions au hasard, aucun défaut (D-163).
 - PR 153 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `2237772`.
 - Python : quatre activités ajoutées, plus aucune compétence ne tient à un seul exercice (D-164). Un indice sur des questions s'efface après 7 jours (D-162).
+- PR 154 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `93c833b`.
