@@ -1467,3 +1467,17 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** Réponses et chiffres de l'avis modèle recalculés par un test indépendant. Les contrôles existants ont refusé la première version (bonne réponse toujours la plus longue, boutique non annoncée comme fictive) ; corrigé avant tout commit.
 
 **À savoir.** Chiffres inventés, un seul mois comparé : l'avis modèle le dit. Les pages « non modifiées » supposent la même saison pour tous les produits.
+
+## D-185 — Python : un contrôle qui échoue dit ce que le code a donné
+
+**Pourquoi.** 340 contrôles des exercices sur 1 356 n'avaient pas de message. L'apprenant lisait la condition attendue, jamais son propre résultat. Une centaine d'autres montraient une valeur seule, sans dire si c'était la sienne ou la bonne. C'est le moment où un débutant abandonne.
+
+**Décision.** Comme `pytest`, le Runner lit le contrôle avant de l'exécuter. En cas d'échec, il montre la condition, la valeur de chaque côté, ce qui a été donné à la fonction et, pour une liste ou un dictionnaire, où est la première différence. Les tests écrits par l'apprenant dans ses projets en profitent aussi. Les messages déjà rédigés par un exercice ne changent pas.
+
+**Ce qui ne change pas.** Aucun exercice, aucun test publié, aucune version. Chaque côté est calculé une seule fois, dans le même ordre. Le verdict reste celui de Python.
+
+**Vérifié.** Ancien et nouveau `harness.py` comparés sur 2 390 programmes (bonnes réponses, mauvaises réponses, réponses abîmées automatiquement) : 8 594 contrôles, même verdict partout. 794 échecs montrent maintenant les valeurs.
+
+**Sécurité.** `harness.py` est modifié, sans fichier ajouté au Runner. Un message reste sous 600 signes. Il est affiché comme du texte, jamais comme du HTML. Une valeur qui refuse de s'afficher ne casse pas le contrôle.
+
+**À savoir.** 27 échecs sur 821 gardent la condition seule, car elle porte sur toute une boucle ou un « ou ». Les programmes abîmés viennent de règles automatiques, pas de vrais débutants. Relu par moi seul.
