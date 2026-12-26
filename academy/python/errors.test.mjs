@@ -276,3 +276,19 @@ test("a check that fails on a Python error gets the same advice, with the learne
   assert.match(explainCheck("AttributeError: 'NoneType' object has no attribute 'append' (line 2 of your code)", code), /gives? nothing back|give nothing back/);
   for (const silent of ["got 3, expected 4", "The check failed.", "", "Error rate is 3 (line 2 of your code)", "AttributeError: 'NoneType' object has no attribute 'x'"]) assert.equal(explainCheck(silent, code), null, silent);
 });
+
+test("a CSV file: the separator, then the invisible sign, and only for a column", () => {
+  const program = (options, encoding, line) => `import csv\nwith open("a.csv", encoding="${encoding}") as f:\n    for row in csv.DictReader(f${options}):\n        ${line}\n`;
+  const says = (source, key) => explain(`  File "main.py", line 4, in <module>\n    ${source.split("\n")[3].trim()}\nKeyError: '${key}'\n`, source).fix;
+  assert.match(says(program("", "utf-8", 'print(row["Produit"])'), "Produit"), /separator may be another one/);
+  assert.match(says(program(', delimiter=";"', "utf-8", 'print(row["Produit"])'), "Produit"), /\\ufeff.*utf-8-sig/);
+  assert.match(says(program(', delimiter=";"', "utf-8-sig", 'print(row["Produit"])'), "Produit"), /Print the row/);
+  assert.match(says(program("", "utf-8", 'totals[row["channel"]] += 1'), "Search"), /exact key/);
+});
+
+test("thousands cut by a space, as a French file writes them", () => {
+  const says = (text) => explain(`  File "main.py", line 1\n    float(x)\nValueError: could not convert string to float: '${text}'\n`).fix;
+  for (const text of ["1 234,50", "1\\xa0234,50", "1\\u202f234", "-12 000 500,5"]) assert.match(says(text), /cut the thousands/, text);
+  assert.match(says("12 34"), /more than a number/);
+  assert.match(says("1234,50"), /not 1,200\.50/);
+});

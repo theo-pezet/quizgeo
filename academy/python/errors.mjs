@@ -89,7 +89,7 @@ const RULES = [
   ["TypeError", /^can only concatenate list/, "+ joins two lists. To add one item, write values.append(item)."],
   ["TypeError", /unsupported operand type\(s\) for [-+*/%]+: (?:'list' and '\w+'|'\w+' and 'list')/, "A calculation does not apply to a whole list. Use sum(values) or len(values), or a for loop for each item."],
   ["ValueError", /^invalid literal for int\(\) with base 10: '\s*'$/, "The text is empty. Decide what an empty cell means, and test for it before int()."],
-  ["ValueError", /^could not convert string to float: (?:np\.str_\()?'(.*?)'/, (m) => (!m[1].trim() ? "The text is empty. Decide what an empty cell means, and test for it before float()." : /^\s*[\d\s.,]*,\d*\s*$/.test(m[1]) ? "float() reads 1200.50, not 1,200.50 nor 1200,50. Remove or replace the comma first, with .replace()." : /\d/.test(m[1]) ? "The text holds more than a number (a currency sign, a unit…). Remove the rest first, with .replace() or .strip()." : "This text is not a number. Look at the data: a header, a missing value or another column may have been read.")],
+  ["ValueError", /^could not convert string to float: (?:np\.str_\()?'(.*?)'/, (m) => (!m[1].trim() ? "The text is empty. Decide what an empty cell means, and test for it before float()." : /^-?\d{1,3}(?:(?: |\\xa0|\\u202f)\d{3})+(?:,\d*)?$/.test(m[1]) ? "The spaces cut the thousands. Remove them with .replace(): the sign can also be \\u00a0 or \\u202f. Then replace a decimal comma with a point." : /^\s*[\d\s.,]*,\d*\s*$/.test(m[1]) ? "float() reads 1200.50, not 1,200.50 nor 1200,50. Remove or replace the comma first, with .replace()." : /\d/.test(m[1]) ? "The text holds more than a number (a currency sign, a unit…). Remove the rest first, with .replace() or .strip()." : "This text is not a number. Look at the data: a header, a missing value or another column may have been read.")],
   ["ValueError", /math domain error|expected a (?:non-?negative|positive) input/, "This calculation does not exist for this number: no square root of a negative one, no logarithm of 0. Test the value first."],
   ["ValueError", /iterable argument is empty|empty sequence/, "The list is empty, so it has no smallest or largest value. Test for it first, or write max(values, default=0)."],
   ["StatisticsError", /at least/, "The list has too few values for this calculation. Test its length first."],
@@ -125,7 +125,7 @@ const RULES = [
   ["MergeError", /^Merge keys are not unique/, "validate found a key that comes several times, so merge would repeat rows. Group that table first, to have one row per key."],
   ["IntCastingNaNError", /./, "An empty cell has no whole number. Choose what to do first: dropna(), or fillna(0) if an empty cell really means 0."],
   ["KeyError", /not in index/, "One of these columns does not exist. Print df.columns to see the exact names."],
-  ["KeyError", /./, (m, code, stderr) => (/\/pandas\/|\bpd\.|\bdf\b/.test(stderr) ? "No column or row has this name. Print df.columns to see the exact names: capitals and spaces count." : /DictReader/.test(stderr) ? "No column has this name. Print the row: with a CSV file, the separator may be another one, such as ;" : null)],
+  ["KeyError", /./, (m, code, stderr, source) => (/\/pandas\/|\bpd\.|\bdf\b/.test(stderr) ? "No column or row has this name. Print df.columns to see the exact names: capitals and spaces count." : fromCsv(m.input, stderr, code, source) ? (/delimiter\s*=/.test(source) && !/utf-8-sig/.test(source) ? "No column has this name. Print the row: if the first name starts with \\ufeff, open the file with encoding=\"utf-8-sig\"." : "No column has this name. Print the row: with a CSV file, the separator may be another one, such as ;") : null)],
   ["ValueError", /^Length of values \((\d+)\) does not match length of index \((\d+)\)/, (m) => `The new column has ${m[1]} values and the table has ${m[2]} rows. There must be one value for each row.`],
   ["ValueError", /^All arrays must be of the same length/, "Every column needs the same number of values. Count them with len()."],
   ["AttributeError", /^'\w+' object has no attribute '(?:rawdata|lasttag|convert_charrefs)'/, "Your class has its own __init__, so the parser was never started. Write super().__init__() as the first line in it."],
@@ -290,6 +290,10 @@ function syntaxAdvice(message, code) {
   return null;
 }
 
+// The key is written on the line that failed, in a program that reads a CSV file.
+// totals[row["channel"]] fails on a value of the file: its name is not a column.
+const fromCsv = (message, stderr, code, source) => /DictReader/.test(stderr) || (/DictReader/.test(source) && /^'[^']+'$/.test(message) && new RegExp(`\\[\\s*["']${message.slice(1, -1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["']\\s*\\]`).test(code));
+
 function byRule({ type, message }, stderr, source) {
   const code = failedLine(stderr, source);
   if (type === "SyntaxError") {
@@ -324,7 +328,7 @@ function byRule({ type, message }, stderr, source) {
   if (/^\s*raise\b/.test(code) && !/^(?:Syntax|Indentation|Tab)Error$/.test(type)) return "This line stops the program on purpose, with raise. The message says why: look at the test just above it.";
   for (const [kind, pattern, advice] of RULES) {
     const m = kind === type && message.match(pattern);
-    const text = m && (typeof advice === "string" ? advice : advice(m, code, stderr));
+    const text = m && (typeof advice === "string" ? advice : advice(m, code, stderr, source));
     if (text) return text;
   }
   return null;

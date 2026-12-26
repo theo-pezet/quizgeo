@@ -32,3 +32,13 @@ def test_each_sale_has_one_last_visit(page):  # noqa: F811
     check(p, ex, right)
     assert "('unknown', 1, 95)" in p.inner_text("#pyConsole")
     assert p.get_by_text("All tests passed on these cases").first.is_visible()
+
+
+def test_a_question_in_two_steps(page):  # noqa: F811
+    p, ex = page, "py8.two-steps"
+    open_exercise(p, ex)
+    check(p, ex, p.input_value("#pyCode"))
+    assert "Each row must have 3 values" in p.inner_text("#pyTests")
+    check(p, ex, solution(p, ex))
+    assert "['orders', 'average', 'largest']" in p.inner_text("#pyConsole")
+    assert p.get_by_text("All tests passed on these cases").first.is_visible()

@@ -1103,5 +1103,16 @@
  "bank.acq.creators@1": "916234ede27077ce",
  "bank.acq.creators@2": "916234ede27077ce",
  "bank.bud.finance-words@1": "2d06ed8306cd1707",
- "bank.bud.finance-words@2": "2d06ed8306cd1707"
+ "bank.bud.finance-words@2": "2d06ed8306cd1707",
+ "stat.interviews-enough@1": "0d0545fd03b19c04",
+ "stat.interviews-people@1": "9821dad69f0ad461",
+ "stat.interviews-repair@1": "bb6c5ca2f9c44590",
+ "check.stat.interviews.past@1": "b0add6352d780d9c",
+ "check.stat.interviews.silent@1": "11e0b4e5dfd83c3e",
+ "check.stat.interviews.five@1": "2e4e7e957894f393",
+ "check.stat.interviews.lead@1": "b8b6cca118d2987d",
+ "check.stat.interviews.who@1": "c4d02235e99687c5",
+ "check.stat.interviews.figure@1": "9038ac09a43cf501",
+ "bank.stat.interviews@1": "ac1c64fea0732851",
+ "bank.stat.interviews@2": "ac1c64fea0732851"
 }

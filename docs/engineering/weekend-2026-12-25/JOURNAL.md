@@ -412,3 +412,9 @@
 - Python : la boucle d’un agent, avec ses outils et sa limite (D-237).
 - Finance : EBITDA, amortissement et besoin en fonds de roulement (D-238).
 - Python : un contrôle trop lourd allégé, après un échec de CI sur la PR 184 (D-239).
+- PR 184 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `c18cf10`.
+- Statistiques : parler à dix clients, et ce que dix personnes permettent de dire (D-240).
+- SQL : une question en deux étapes, avec `WITH`, avant d’en avoir besoin (D-241).
+- Python : trois premières marches avec les fichiers (D-242).
+- Python : l’export d’un tableur français, et un conseil d’erreur CSV qui ne se montrait jamais (D-243).
+- ATLAS : trois outils JavaScript dits là où il les faut (D-244).

@@ -54,6 +54,7 @@ document.querySelector("#tries").textContent = (shopTries || 0) > ${mostTries(or
   concept: [
     "“It does not work” is not yet a problem you can solve. First make it fail again yourself. Then make it smaller: the smallest list that still fails tells you where to look.",
     "Trying items one by one is slow. Cut the list in two and try the first half. If it fails, the problem is there. If it works, the problem is in the other half. Each try removes half of the list: 100, 50, 25, 13, 7, 4, 2, 1.",
+    "Two tools help here. while (condition) { … } repeats its lines as long as the condition is true: something inside must change, or it never stops. Math.floor(7 / 2) gives 3: it takes the decimals away, because a position is a whole number.",
     "The same method finds which change broke a program, which line of a file is wrong or which setting causes a problem. Programmers call it bisection.",
   ],
   example: 'function works(list) {\n  try {\n    printLabels(list);\n    return true;\n  } catch (error) {\n    return false;\n  }\n}\n\nconst firstHalf = labels.slice(0, 4);\nconst secondHalf = labels.slice(4);\nconsole.log(works(firstHalf), works(secondHalf));',

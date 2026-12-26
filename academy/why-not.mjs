@@ -440,6 +440,15 @@ export const WHY_NOT = {
     ["Orders of", "Its lowest and its highest are close to each other. Another line moves the total more: compare highest ÷ lowest."],
     ["Amount of", "Its lowest and its highest are close to each other. Another line moves the total more: compare highest ÷ lowest."],
   ],
+  "stat.interviews-people": [
+    ["The first problem", "It was said many times, but by very few people. Count the people."],
+    ["The second problem", "It was said many times, but by very few people. Count the people."],
+    ["The text", "Fewer people spoke of it. Compare the three figures of the last column."],
+  ],
+  "stat.interviews-repair": [
+    ["The choice of the colour", "Many visitors arrive there, but few are stopped. The form stops more people in a month."],
+    ["The form", "It stops most of those who arrive there, but few visitors do. The choice of the colour stops more people in a month."],
+  ],
   "stat.survey-silent": [
     ["Right: enough", "The number of answers makes the margin smaller. It does not change who answers: here, the regular customers answer much more."],
     ["Too bad", "It happens in some surveys. Here, look at the table: the group with the better score is the one that answers more."],

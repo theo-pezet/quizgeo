@@ -2051,3 +2051,41 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Fait.** La CI de la PR 184 a refusé la solution modèle de `py9.llm-doubt` : plus de 5 secondes. Le garde-temps de ce test Node trace chaque ligne de Python ; ici, 0,8 seconde avec la trace et 0,13 sans. L'apprenant n'est donc pas touché ; la machine de CI était probablement chargée, ce qui n'est pas prouvé.
 
 **Correction.** Le contrôle « même graine, même résultat » fait 40 séries d'un tirage au lieu de 12 séries de 60. Il est aussi sévère (les réponses fausses échouent sur 200 tirages) et ne pèse presque plus. L'exercice n'a jamais été publié : pas de nouvelle version. Le garde-temps ne change pas.
+
+## D-240 — Finance, statistiques : « Talk to ten customers »
+
+**Pourquoi.** « customer interview », « usability test », « user research » ne menaient à rien. Les chiffres disent où les gens partent, jamais pourquoi.
+
+**Contenu.** Leçon `stat.interviews`, après les enquêtes : poser des questions qui ne contiennent pas la réponse, regarder sans aider. Trois exercices : la chance de rencontrer un problème avec quelques personnes ; compter les gens et non les phrases ; quoi réparer d'abord. La leçon répète qu'un petit groupe ne donne pas une part de tous les clients.
+
+**Limites.** Suppose des personnes tirées au hasard (dit). L'ordre de réparation ignore la valeur des commandes et le coût du travail. Chiffres inventés. L'entretien lui-même ne se pratique pas dans l'application. Inconnu de QA9.
+
+## D-241 — SQL : « How much is an average order? », la marche qui manquait
+
+**Défaut de progression.** `WITH` était exigé dans six corrigés et expliqué pour la première fois dans le dernier indice d'une réparation.
+
+**Contenu.** `py8.two-steps`, juste avant cette réparation : le code de départ fait la première étape ; l'apprenant la nomme, puis calcule la moyenne et le maximum. Six réponses fausses refusées (dont la moyenne par ligne), deux autres écritures acceptées (sous-requête, deux `WITH`), 300 tirages.
+
+**Limites.** Un `WITH` à la fois ; pas de requête récursive. Les exercices suivants ne changent pas. Inconnu de QA9.
+
+## D-242 — Python : lire, relire et écrire un fichier, une idée à la fois
+
+**Défaut de progression.** Méthode : pour chaque notion, comparer le premier exercice qui l'emploie dans son corrigé et le premier qui l'explique. `with open`, `DictReader`, `DictWriter`, `int`/`float` sur du texte et le regroupement arrivaient ensemble dans `py1.csv-totals` ; aucun exercice ne lisait un fichier avant.
+
+**Contenu.** `py9.file-lines`, `py9.file-rows`, `py9.file-write`, juste avant lui. Pièges tenus par les essais : dernière ligne sans fin, virgule dans un nom, colonnes dans un autre ordre, ancien fichier remplacé. 18 réponses fausses refusées, six autres écritures acceptées, 900 tirages.
+
+**Limites.** Oublier `encoding` ou `newline` n'est pas refusé : sans effet dans l'Academy, dit dans la documentation de l'exercice. Séparateur virgule seulement (le point-virgule des tableurs français n'est pas traité ici). Inconnus de QA9.
+
+## D-243 — Python : l'export d'un tableur français
+
+**Contenu.** `py9.file-french`, après `py1.csv-totals` : point-virgule, « 1 234,50 » avec ses trois espaces possibles, signe invisible (BOM) collé au nom de la première colonne. Ce fichier n'était traité qu'en pandas, bien plus loin.
+
+**Défaut corrigé.** Le conseil « le séparateur est peut-être `;` » exigeait `DictReader` sur la ligne même de l'erreur : jamais vrai dans un programme normal. Il lit maintenant le programme, et ne parle de colonne que si le nom est écrit sur la ligne (`totals[row["channel"]]` garde l'ancien conseil). Deux conseils de plus : signe invisible, milliers coupés par une espace. Défaut présent dans QA9.
+
+**Limites.** Tableur non ouvert : fichier fabriqué selon le format connu. Encodage Windows ancien (cp1252) non traité. La lecture française des nombres est donnée, pas devinée.
+
+## D-244 — ATLAS : `while`, `Math.floor` et `Array.isArray` sont dits là où il les faut
+
+Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre outils employés par un corrigé sans être nommés auparavant. Deux étaient indispensables : `while` avec `Math.floor` (« find the guilty order ») et `Array.isArray` (« data you did not write »). Deux phrases ajoutées aux leçons ; énoncés, corrigés et contrôles inchangés. `every` et `Math.min` restent des raccourcis facultatifs.
+
+**Limites.** La comparaison lit des mots, pas la compréhension. Les modules 2 et 3 (JavaScript) n'ont pas été passés par elle.

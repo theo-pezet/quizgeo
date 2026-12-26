@@ -3,6 +3,7 @@
 // f-strings, splitting, urllib.parse, regular expressions, CSV files);
 // the project then grows one script, step by step, from guided to
 // autonomous. The final script runs as is with a local Python 3.10+.
+import { FILE_EXPORTS, FILE_STEPS } from "./file-steps.mjs";
 
 const CSV_URLS = `url
 https://shop.example.com/sale?utm_source=Newsletter&utm_medium=email&utm_campaign=Spring%20Sale
@@ -918,6 +919,7 @@ def test_new_data():
       docs: [["re.findall", "re.findall(r'id=(\\d+)', 'id=4 id=7') → ['4', '7']."], ["re.fullmatch", "Returns a match only if the whole string matches the pattern."]],
       takeaway: "A regular expression is a rule too: test its edges (double separators, capitals, empty).",
     },
+    ...FILE_STEPS,
     {
       id: "py1.csv-totals",
       version: 1,
@@ -988,6 +990,7 @@ def test_new_file():
       docs: [["Opening files", "open(path, newline='', encoding='utf-8') is the safe way for CSV."], ["Files here", "Your program can read and write in /data; files are reset at every run."]],
       takeaway: "Reading, aggregating and writing a file is the skeleton of every reporting script.",
     },
+    ...FILE_EXPORTS,
     ...PROJECT_STEPS,
   ],
 };

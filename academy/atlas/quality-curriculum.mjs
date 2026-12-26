@@ -109,7 +109,7 @@ const input = {
   concept: [
     "Data that comes from a file, a form or another company can be cut, wrong or written to cause harm. Check it once, at the entrance, before any other code uses it.",
     "JSON.parse stops the program when the text is not valid JSON. With try { ... } catch (error) { ... } you decide what happens instead.",
-    'Valid JSON can still hold anything. typeof value === "string" checks the kind of value. Beware: typeof null is "object", so test value !== null before you read value.name.',
+    'Valid JSON can still hold anything. typeof value === "string" checks the kind of value. Beware: typeof null is "object", so test value !== null before you read value.name. It is also "object" for an array: only Array.isArray(value) recognises one.',
   ],
   example: 'let settings = null;\ntry {\n  settings = JSON.parse(text);\n} catch (error) {\n  console.log("Not valid JSON");\n}\n\nfunction isAge(value) {\n  return typeof value === "number" && value % 1 === 0 && value >= 0 && value <= 130;\n}',
   brief: "A partner sends its orders as text. One line out of ten is wrong. Accept the good lines, count the others, and survive a broken file.",

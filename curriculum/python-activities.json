@@ -582,6 +582,48 @@
    ]
   },
   {
+   "id": "python:py9.file-lines",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-13"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write"
+   ]
+  },
+  {
+   "id": "python:py9.file-rows",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-13"
+   ],
+   "skills": [
+    "python.variables-and-types.write",
+    "python.csv-and-json-stdlib.write"
+   ]
+  },
+  {
+   "id": "python:py9.file-write",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-13"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write",
+    "python.data-validation.write",
+    "python.string-formatting.write"
+   ]
+  },
+  {
    "id": "python:py1.csv-totals",
    "version": 1,
    "module": "text-and-files",
@@ -594,6 +636,21 @@
    ],
    "skills": [
     "python.csv-and-json-stdlib.write"
+   ]
+  },
+  {
+   "id": "python:py9.file-french",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-13"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write",
+    "python.string-methods.write",
+    "python.data-validation.write"
    ]
   },
   {
@@ -2215,6 +2272,17 @@
    "skills": [
     "python.sql-joins.write",
     "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py8.two-steps",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.write"
    ]
   },
   {
@@ -3862,6 +3930,36 @@
    "to": "concept:lists"
   },
   {
+   "from": "python:py9.file-lines",
+   "type": "practises",
+   "to": "concept:files-and-paths"
+  },
+  {
+   "from": "python:py9.file-lines",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py9.file-rows",
+   "type": "practises",
+   "to": "concept:files-and-paths"
+  },
+  {
+   "from": "python:py9.file-rows",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py9.file-write",
+   "type": "practises",
+   "to": "concept:files-and-paths"
+  },
+  {
+   "from": "python:py9.file-write",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
    "from": "python:py1.csv-totals",
    "type": "practises",
    "to": "concept:csv-and-json-stdlib"
@@ -3875,6 +3973,21 @@
    "from": "python:py1.csv-totals",
    "type": "practises",
    "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.file-french",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py9.file-french",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py9.file-french",
+   "type": "practises",
+   "to": "concept:string-methods"
   },
   {
    "from": "python:py1.utm-1",
@@ -5050,6 +5163,16 @@
    "from": "python:py8.left-join",
    "type": "practises",
    "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py8.two-steps",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.two-steps",
+   "type": "practises",
+   "to": "concept:sql-joins"
   },
   {
    "from": "python:py8.counted-twice",

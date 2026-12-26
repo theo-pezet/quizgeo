@@ -354,6 +354,22 @@ FROM customers
 LEFT JOIN orders ON orders.customer_id = customers.id AND orders.status = 'paid'
 GROUP BY customers.id
 ORDER BY orders DESC, customers.id`,
+  amounts: `
+SELECT order_id, SUM(quantity * lines.price) AS amount
+FROM lines
+JOIN orders ON orders.id = lines.order_id
+WHERE orders.status = 'paid'
+GROUP BY order_id`,
+  twoSteps: `
+WITH amounts AS (
+  SELECT order_id, SUM(quantity * lines.price) AS amount
+  FROM lines
+  JOIN orders ON orders.id = lines.order_id
+  WHERE orders.status = 'paid'
+  GROUP BY order_id
+)
+SELECT COUNT(*) AS orders, ROUND(AVG(amount), 2) AS average, MAX(amount) AS largest
+FROM amounts`,
   twiceBad: `
 SELECT COUNT(*) AS orders, SUM(lines.quantity * lines.price) AS products, SUM(orders.delivery) AS delivery
 FROM orders
@@ -945,6 +961,61 @@ ${NEW("QUERY", "_expected", cols("id", "name", "number of orders"))}`),
       takeaway: "After a LEFT JOIN, a condition on the right table belongs in ON.",
       skill: "python.sql-joins.write",
       objectives: { test_only_cancelled: "python.data-validation.write" },
+    }),
+    ex({
+      id: "py8.two-steps",
+      kind: "program",
+      title: "How much is an average order?",
+      concepts: ["sql-queries", "sql-joins"],
+      goal: "Answer a question that needs two steps: first a small table, then a question about it.",
+      instructions: [
+        "An order has several lines, and no table holds its amount. So you need two steps: the amount of each order, then the average of these amounts.",
+        "The start code does the first step: one row per paid order, with its amount. Run it and look.",
+        "Give a name to this query with WITH amounts AS ( … ). Then write a second query that reads FROM amounts, as if it were a table.",
+        "The result is one row: the number of paid orders, the average amount rounded to two decimals, and the largest amount.",
+      ],
+      starter: one(Q.amounts),
+      solution: one(Q.twoSteps),
+      tests: tests(`
+def _expected(s):
+    amounts = [_money([l for l in s.lines if l.order_id == o.id]) for o in _paid(s)]
+    return [(len(amounts), _round(sum(amounts) / len(amounts), 2), max(amounts))]`, `
+def test_two_orders():
+    """An order of three lines (60) and one of a single line (20): 40 on average, and not 20."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon")], products=[(i, f"Product {i}", "Lamps", 20, 5) for i in (1, 2, 3)],
+              orders=[(1, 1, "2026-01-05 10:00", "paid", 5), (2, 1, "2026-01-06 10:00", "paid", 5)], lines=[(1, 1, 1, 20), (1, 2, 1, 20), (1, 3, 1, 20), (2, 1, 1, 20)])
+    _check(QUERY, s, [(2, 40, 60)], ${cols("orders", "average", "largest")})
+
+def test_cancelled():
+    """A cancelled order does not count, even when it is the largest."""
+    s = _open(customers=[(1, "Ada Lund", "Lyon")], products=[(1, "Oak lamp", "Lamps", 24, 5)],
+              orders=[(1, 1, "2026-01-05 10:00", "paid", 5), (2, 1, "2026-01-06 10:00", "cancelled", 5)], lines=[(1, 1, 2, 24), (2, 1, 9, 24)])
+    _check(QUERY, s, [(1, 48, 48)], ${cols("orders", "average", "largest")})
+
+def test_example():
+    """In the shop of the exercise."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("orders", "average", "largest")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("orders", "average", "largest"))}`),
+      wrong: [
+        `SELECT COUNT(*), ROUND(AVG(quantity * lines.price), 2), MAX(quantity * lines.price)\nFROM lines\nJOIN orders ON orders.id = lines.order_id\nWHERE orders.status = 'paid'`,
+        `SELECT COUNT(DISTINCT order_id), ROUND(AVG(quantity * lines.price), 2), MAX(quantity * lines.price)\nFROM lines\nJOIN orders ON orders.id = lines.order_id\nWHERE orders.status = 'paid'`,
+        but(Q.twoSteps, ["  WHERE orders.status = 'paid'\n", ""]),
+        but(Q.twoSteps, ["SUM(quantity * lines.price)", "SUM(lines.price)"]),
+        but(Q.twoSteps, ["ROUND(AVG(amount), 2)", "SUM(amount) / COUNT(*)"]),
+        but(Q.twoSteps, ["COUNT(*) AS orders, ROUND(AVG(amount), 2) AS average, MAX(amount) AS largest\nFROM amounts", "COUNT(*) AS orders, ROUND(AVG(amount), 2) AS average, MAX(amount) AS largest\nFROM amounts\nGROUP BY order_id"]),
+      ].map(one),
+      hints: [
+        "AVG(quantity * price) without the first step gives the average line, and not the average order.",
+        "Put WITH amounts AS ( before the start query, and ) after it. The name amounts now works like a table, with two columns: order_id and amount.",
+        "Under the closing bracket: SELECT COUNT(*), ROUND(AVG(amount), 2), MAX(amount) FROM amounts. There is no comma or semicolon between the two parts.",
+      ],
+      docs: [["WITH name AS ( … )", "Gives a name to a query, for the query that follows. Nothing is saved in the database. It is also called a common table expression, or CTE."], ["Other ways", "A query in brackets after FROM does the same: this is a subquery. WITH reads from top to bottom, and is easier to check step by step."]],
+      takeaway: "When a question holds two calculations, such as the average of a sum, write two steps. Run the first one alone, look at it, then ask your question.",
+      skill: "python.sql-queries.write",
     }),
     ex({
       id: "py8.counted-twice",
