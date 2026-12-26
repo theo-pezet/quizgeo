@@ -2401,4 +2401,4 @@ Relecture complète des leçons Finance et marketing ajoutées depuis QA9 et des
 - la leçon de copywriting affirmait qu'une lampe de 6 W « ne chauffe jamais » et que « vos enfants peuvent la toucher ». C'est faux et risqué, dans une leçon sur la vérité. Remplacé par une lampe à batterie, corrigé avant la fusion de la PR 196 ;
 - trois corrections désignaient une réponse par sa place (« la deuxième est… ») alors que l'écran mélange l'ordre. Textes repris ; pour les deux leçons déjà fusionnées, par une version 4 et sans toucher aux précédentes. `content/answer-places.test.mjs` refuse maintenant cette formulation dans toutes les questions rapides.
 
-**Limites.** Relecture faite par la même personne que l'écriture : ce n'est pas une revue indépendante. Les missions et les exercices Python et web n'ont pas été relus dans cette passe.
+**Limites.** Relecture faite par la même personne que l'écriture : ce n'est pas une revue indépendante. Les douze missions ajoutées ont été relues ensuite sur un seul cas chacune, avec les chiffres sensibles recalculés (dates, intervalles, seuils) : rien à corriger. Les exercices Python et web n'ont pas été relus dans cette passe.
