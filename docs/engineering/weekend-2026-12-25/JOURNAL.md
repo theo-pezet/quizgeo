@@ -398,3 +398,4 @@
 - Python : robots.txt, sitemap, et la première cause qui cache une page (D-226).
 - Leçon Finance « How large is this market? » : la part servie, « seulement 1 % », l’hypothèse à vérifier d’abord (D-227).
 - Balayage : 492 829 tirages au hasard sur les 152 exercices Python de la bibliothèque standard et 28 autres bonnes écritures. Aucune bonne réponse refusée.
+- Projet Python « Which words waste our money? » : 77 recherches lues mot par mot, relié au cas de la publicité (D-228).

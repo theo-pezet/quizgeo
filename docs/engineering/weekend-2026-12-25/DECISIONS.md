@@ -1943,3 +1943,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées par ailleurs ; commandes et visites entières ; l'hypothèse la moins sûre l'est toujours nettement. Erreurs types nommées, dont l'année comparée à un mois. Navigateur : ordinateur et téléphone.
 
 **Limites.** Chiffres inventés, dits comme tels par le cadre fictif. « Le plus grand rapport » ne regarde pas ce que coûte la vérification. Relue par moi seul. Inconnue de QA9.
+
+## D-228 — Projet Python « Which words waste our money? »
+
+**Pourquoi.** La mission sur la publicité juge trois recherches à la main. Dans un vrai rapport, presque toutes les lignes ont trop peu de clics pour être jugées. Les spécialistes les lisent mot par mot : c'est le bon usage d'un petit programme.
+
+**Contenu.** 77 recherches inventées, dont 73 de moins de 100 clics. Trois fonctions : découper, additionner par mot, compter ce qu'on arrête (chaque recherche une seule fois). L'apprenant écrit ensuite lui-même sa liste dans `BLOCKED`. Les chiffres ne suffisent pas : « bedside » perd 34 €, et ces gens veulent la lampe ; « kids » n'a aucune commande, et on n'en attendait qu'une. Dernière étape, facultative, du cas « An advert that loses money ».
+
+**Contrôle.** Chiffres du corrigé recalculés sans Python ; 15 erreurs types refusées, dont l'ordre à égalité (un premier test la laissait passer par chance, corrigé) ; une autre écriture donne la même page ; essai dans le navigateur et avec pytest.
+
+**Limites.** Données inventées. Pluriels non réunis, c'est dit. Les commandes attendues supposent que tous les clics se valent. Le corrigé rappelle qu'une partie de la perte est due au hasard. Inconnu de QA9 : même remarque que D-211.
