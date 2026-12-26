@@ -6,7 +6,7 @@ from conftest import act
 from test_atlas_forms import forms, open_item, run_tests, solution, write
 from test_atlas_js import _make_page, js_browser, js_origins, jspage, open_atlas  # noqa: F401
 
-ITEMS = ["pictures", "fit", "table", "fields", "choices", "states", "repair", "product", "search"]
+ITEMS = ["pictures", "fit", "table", "fields", "choices", "states", "repair", "product", "search", "letter-repair"]
 
 
 def frame(p):
@@ -81,7 +81,7 @@ def test_nothing_runs_and_nothing_leaves_the_page(jspage):  # noqa: F811
 def test_saved_work_help_place_and_passport(jspage):  # noqa: F811
     p = jspage
     open_item(p, "page-pictures")
-    assert "module 1b · activity 1 of 8" in p.inner_text(".ws-head").lower()
+    assert "module 1b · activity 1 of 9" in p.inner_text(".ws-head").lower()
     p.locator("#pagePictures summary").click()
     assert p.locator("#pagePictures img").count() == 5
     p.locator("[data-action='atlas-forms-hint']").click()
@@ -93,7 +93,7 @@ def test_saved_work_help_place_and_passport(jspage):  # noqa: F811
     p.reload()
     p.wait_for_selector("#nav button")
     open_atlas(p)
-    assert "1 of 9 passed" in p.inner_text("#atlasModule1BEntry")
+    assert "1 of 10 passed" in p.inner_text("#atlasModule1BEntry")
     act(p, "atlas-goto-1B")
     assert p.locator("#atlasModule1BEntry h2").evaluate("(h) => h.getBoundingClientRect().top < innerHeight")
     act(p, "skill")
@@ -112,11 +112,30 @@ def test_the_result_above_the_page_follows_the_code(jspage):  # noqa: F811
     act(p, "mission")
     p.locator("#searchCase [data-journey='seo-page']").click()
     p.wait_for_selector("#formsCode")
-    assert "Activity 8 of 8" in p.inner_text(".ws-head") or "ACTIVITY 8 OF 8" in p.inner_text(".ws-head")
+    assert "Activity 8 of 9" in p.inner_text(".ws-head") or "ACTIVITY 8 OF 9" in p.inner_text(".ws-head")
     result = frame(p).get_by_role("note", name="In a list of results")
     result.get_by_text("Welcome to our website!").wait_for()
     p.fill("#formsCode", p.input_value("#formsCode").replace("<title>Harbor &amp; Pine", "<title><b>Pine</b> shelves " + "and more " * 9))
     result.get_by_text("<b>Pine</b> shelves and more").wait_for()
     assert "…" in result.inner_text() and result.locator("b").count() == 0
     assert p.locator("#pagePictures").count() == 0
+    assert p.errors == []
+
+
+def test_the_letter_reaches_the_shop_with_its_address(jspage):  # noqa: F811
+    """What the form really sends, before and after the repair, and the shape of the picture."""
+    p = jspage
+    open_item(p, "page-letter-repair")
+    p.locator("#formsBrief h2", has_text="What the customers say").wait_for()
+    sent = """(form) => { form.querySelector('input').value = 'ana@example.com'; return [...new FormData(form)].map((f) => f.join('=')).join() }"""
+    shape = "(i) => i.getBoundingClientRect().width / i.getBoundingClientRect().height"
+    p.click("[data-action='atlas-forms-width-phone']")
+    frame(p).locator("h1").wait_for()
+    assert frame(p).locator("form").evaluate(sent) == ""
+    assert frame(p).locator("img").evaluate(shape) < 1
+    write(p, solution(p, "page-letter-repair"))
+    p.click("#formsRun")
+    frame(p).locator("li").nth(2).wait_for()
+    assert frame(p).locator("form").evaluate(sent) == "email=ana@example.com"
+    assert abs(frame(p).locator("img").evaluate(shape) - 2) < 0.05
     assert p.errors == []

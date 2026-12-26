@@ -67,7 +67,7 @@ def test_saved_and_shown_everywhere(jspage):  # noqa: F811
     p.reload()
     p.wait_for_selector("#nav button")
     open_atlas(p)
-    assert "1 of 8 passed" in p.inner_text("#atlasQualityEntry") and "0 of 6 passed" in p.inner_text("#atlasListsEntry")
+    assert "1 of 8 passed" in p.inner_text("#atlasQualityEntry") and "0 of 7 passed" in p.inner_text("#atlasListsEntry")
     act(p, "skill")
     assert p.locator("#qualityPassport [data-forms-skill='web.security-privacy.apply']").get_attribute("data-forms-evidence") == "independent"
     assert p.locator("#listsPassport").count() == 0

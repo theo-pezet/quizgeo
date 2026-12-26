@@ -1,6 +1,6 @@
 # ATLAS Module 1B — Images, tableaux et formulaires
 
-Sept activités, un projet, puis une activité sur les résultats de recherche, entre les Modules 1 et 2. Aucune leçon d'ATLAS ne parlait d'images, de tableaux, d'étiquettes de formulaire ni des états `:hover` et `:focus`, alors que toute boutique en a besoin.
+Sept activités, un projet, puis une activité sur les résultats de recherche et une seconde page à réparer, entre les Modules 1 et 2. Aucune leçon d'ATLAS ne parlait d'images, de tableaux, d'étiquettes de formulaire ni des états `:hover` et `:focus`, alors que toute boutique en a besoin.
 
 | Exercice | Idée |
 |---|---|
@@ -13,6 +13,7 @@ Sept activités, un projet, puis une activité sur les résultats de recherche, 
 | `forms-page-repair` | six plaintes de clients, six causes |
 | `forms-page-product` | projet : une page produit complète |
 | `forms-page-search` | `<title>`, description, plan de titres, texte des liens |
+| `forms-page-letter-repair` | un formulaire qui n'envoie rien : champ sans `name`, `type`, étiquette, contraste, image, liste |
 
 ## Contrat `atlas-page@1`
 

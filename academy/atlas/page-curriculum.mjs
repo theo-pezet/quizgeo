@@ -1233,5 +1233,124 @@ const project = {
   ],
 };
 
-export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
+// ---- A second page to repair ----------------------------------------------------
+
+const LETTER = ["News from the workshop", "new lamps and shelves", "a visit to the workshop", "small prices for our readers", "One letter a month. You can stop at any time.", "Sign up"];
+const letterField = (read) => (page) => { const field = page.byId("email"); return field?.tag === "input" ? read(page, field) : 'The input with id="email" is missing.'; };
+const letter = {
+  id: "atlas.forms-page-letter-repair", kind: "activity",
+  title: "Nobody receives the letter",
+  summary: "Six new messages about one small page, and one mistake that loses every address.",
+  skills: ["web.page-repair.apply"],
+  concept: [
+    "A small page can lose all its customers. A form that looks right, and that sends without an error, can still send nothing useful.",
+    "What a form sends is a list of names with their values. A field without a name is not in the list: the person sees “thank you”, and the shop receives an empty message. Before a page goes online, fill in the form yourself, and check what arrives.",
+    "The words of a placeholder disappear at the first letter. They can give an example, but they do not replace a label.",
+    "The type of a field changes the keyboard of a phone: email brings the @, tel brings the figures. It also checks the answer before it is sent.",
+    "Lines that start with a dash look like a list. A screen reader says “list, three items” only when the code says so, with <ul> and <li>.",
+  ],
+  example: 'Complaint: “I wrote my phone number, and nobody called.”\n\n<label for="phone">Phone</label>\n<input id="phone" type="tel">\n\nCause: the field has no name, so the number is never sent.\nRepair: name="phone". The rest of the page does not change.',
+  brief: "Harbor & Pine wants to write to its customers once a month. The page has been online for three weeks: 400 people pressed Sign up, and the shop has no address at all. Six messages arrived.",
+  tasks: [
+    "“I signed up three weeks ago, and I have received nothing.”",
+    "“On my phone, the keyboard has no @.”",
+    "“I started to write, and I forgot what the field was for.”",
+    "“I cannot read the grey words outside, in the sun.”",
+    "“On my phone, the workshop looks stretched, very tall and thin.”",
+    "“My screen reader says one long sentence with dashes. Is it a list?”",
+    "Do not lose anything: the title, the three lines, the small words and the button stay.",
+  ],
+  starter: `<style>
+  main { color: #1f2a30; background: #ffffff; }
+  .photo { width: 100%; height: 450px; }
+  .small { color: #a3adb5; }
+  form { display: grid; gap: 8px; max-width: 360px; }
+  input, button { min-height: 44px; }
+  button { border: 0; border-radius: 6px; color: #ffffff; background: #1b6257; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+</style>
+
+<main>
+  <h1>News from the workshop</h1>
+  <img class="photo" src="workshop.svg" alt="A long bench with tools on the wall" width="1200" height="600">
+  <p>In each letter:<br>
+  - new lamps and shelves<br>
+  - a visit to the workshop<br>
+  - small prices for our readers</p>
+
+  <form>
+    <input id="email" type="text" placeholder="Your email" autocomplete="email" required>
+    <p class="small">One letter a month. You can stop at any time.</p>
+    <button>Sign up</button>
+  </form>
+</main>
+`,
+  solution: `<style>
+  main { color: #1f2a30; background: #ffffff; }
+  .photo { width: 100%; height: auto; }
+  .small { color: #5b6770; }
+  form { display: grid; gap: 8px; max-width: 360px; }
+  input, button { min-height: 44px; }
+  button { border: 0; border-radius: 6px; color: #ffffff; background: #1b6257; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+</style>
+
+<main>
+  <h1>News from the workshop</h1>
+  <img class="photo" src="workshop.svg" alt="A long bench with tools on the wall" width="1200" height="600">
+  <p>In each letter:</p>
+  <ul>
+    <li>new lamps and shelves</li>
+    <li>a visit to the workshop</li>
+    <li>small prices for our readers</li>
+  </ul>
+
+  <form>
+    <label for="email">Your email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <p class="small">One letter a month. You can stop at any time.</p>
+    <button>Sign up</button>
+  </form>
+</main>
+`,
+  solutionNote: "The mistake that costs the most is the one that nobody sees on the screen: the missing name. The 400 addresses are lost, and the shop can only ask again. The other five are small, and each one makes some people leave.",
+  hints: [
+    "Three messages are about the same line: the <input>. Compare it with the fields you wrote in “Fields that people can fill in”.",
+    "The input needs a name, type=\"email\", and a <label> with its for. For the picture, look at its height in the CSS.",
+    "For the grey words, choose a darker colour until the contrast is 4.5. For the three lines, write a <ul> with three <li>, without the dashes.",
+  ],
+  checks: {
+    "address-sent": "The address is really sent",
+    "right-keyboard": "The phone shows the right keyboard",
+    "field-named": "The field keeps its name while people write",
+    "words-read": "The small words can be read",
+    "shape-kept": "The picture keeps its shape",
+    "list-heard": "The three lines are heard as a list",
+    "nothing-lost": "The rest of the page is still there",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-repair.apply": ["address-sent", "right-keyboard", "field-named", "words-read", "shape-kept", "list-heard", "nothing-lost"] },
+  rules: [
+    { check: "address-sent", label: "Filling in the form, then reading what arrives", wants: "a field with a name, and a button that sends", read: letterField((page, field) => (field.attrs.name?.trim() ? sendProblem(page) : "#email has no name. The form is sent without the address.")) },
+    { check: "right-keyboard", label: "Tapping in the field on a phone", wants: 'type="email"', read: letterField((page, field) => (same(field.attrs.type ?? "text", "email") ? "" : `#email has type="${field.attrs.type ?? "text"}". The phone shows a keyboard without @, and any words are accepted.`)) },
+    { check: "field-named", label: "Writing the first letters", wants: "a label connected to #email, which stays on the screen", read: letterField((page, field) => { const problem = labelProblem(page, field); return problem && field.attrs.placeholder ? `${problem} The placeholder disappears at the first letter.` : problem; }) },
+    { check: "words-read", label: "Reading the page in the sun", wants: "a contrast of 4.5 for all the words", read: (page) => first(["p", "li", "label", "h1"].flatMap((tag) => page.all(tag)).filter((el) => page.text(el)), (el) => contrastProblem(page, el, [], "")) },
+    { check: "shape-kept", label: "Making the window narrower", wants: "a picture that fits, and keeps its shape", read: (page) => { const img = picture(page, "workshop.svg"); return img ? widthProblem(page, img) || shapeProblem(page, img) : "workshop.svg is missing."; } },
+    { check: "list-heard", label: "Listening to the three lines", wants: "a list with three items", read: (page) => {
+      const lists = [...page.all("ul"), ...page.all("ol")];
+      if (!lists.length) return "The three lines are one paragraph. There is no <ul> in the page.";
+      const items = lists.flatMap((l) => page.all("li", l)).map(page.text), missing = LETTER.slice(1, 4).find((words) => !items.some((t) => t.includes(words)));
+      if (missing) return `${say(missing)} is not in an <li>.`;
+      const dash = items.find((t) => /^[-–—•*]/.test(t));
+      return dash ? `${say(dash)} starts with a sign. The list draws its own dots: remove it.` : items.length === 3 ? "" : `The list has ${items.length} items, not 3.`;
+    } },
+    { check: "nothing-lost", label: "Comparing with the page before", wants: "the same title, lines, small words and button", read: (page) => {
+      const all = page.nodes.map((n) => page.text(n)).join(" ").replace(/\s+/g, " "), missing = LETTER.find((words) => !all.includes(words));
+      return missing ? `${say(missing)} is no longer in the page.` : picture(page, "workshop.svg") ? "" : "workshop.svg is no longer in the page.";
+    } },
+    clean,
+  ],
+};
+
+export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
 

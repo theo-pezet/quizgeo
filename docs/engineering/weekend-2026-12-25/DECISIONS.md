@@ -1511,3 +1511,18 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Restent à un seul exercice :** `decision-tool` et `debug-repair` (des projets), `forms-debug` (son test publié fixe la liste du module), `lists-debug`, `page-repair`, `page-search`.
 
 **À savoir.** Après un retour à QA9, ces modules n'existent pas : rien n'est perdu, rien n'est affiché. Textes relus par moi seul.
+
+## D-188 — ATLAS : deux autres pages à réparer, et des images qui se déforment vraiment
+
+**Pourquoi.** Suite de D-187 : `lists-debug` (Module 5) et `page-repair` (Module 1B) n'avaient encore qu'un exercice.
+
+**Décision.**
+- *Repair the restock page* (Module 5) : aucune erreur dans la console, mais des résultats faux. Quatre remarques, deux causes : des prix gardés en texte, et la confusion entre ce qui est affiché et la liste entière.
+- *Nobody receives the letter* (Module 1B) : une page d'inscription. Le défaut le plus coûteux ne se voit pas : le champ n'a pas de `name`, donc l'adresse n'est jamais envoyée.
+- Les cinq dessins de la boutique portent `preserveAspectRatio="none"`. Avant, une mauvaise hauteur laissait des bandes vides alors que les leçons parlent d'une image écrasée. Trouvé en regardant la capture de la nouvelle page.
+
+**Ce qui ne change pas.** Exercices existants (empreintes identiques), compétences, Runner, stockage. Le module ajouté à la fin garde les numéros figés.
+
+**Vérifié.** 17 erreurs habituelles refusées, une autre écriture correcte acceptée pour chacune, chaque remarque reproduite dans un vrai navigateur (dont le contenu réellement envoyé par le formulaire, avant et après). Les images des solutions comparées avant et après : identiques, à un lissage de bord près.
+
+**Limites.** Textes relus par moi seul. Dans un fichier .zip téléchargé avant cette version, les dessins gardent l'ancien comportement.
