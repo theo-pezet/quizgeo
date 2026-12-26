@@ -346,3 +346,4 @@
 - Parcours au hasard refait après D-192 à D-197 : 2 297 actions en 3 tirages, aucun plantage, aucun texte cassé (Chromium).
 - Suite Node complète relancée : 990 réussis, 0 échec (avant D-198).
 - Nouvelle mission sans code : faut-il relancer les clients silencieux ? (D-198). 253 tests Node voisins et 11 tests navigateur des missions réussis.
+- Le brief des huit missions nomme les leçons utiles et marque celles déjà pratiquées (D-199).

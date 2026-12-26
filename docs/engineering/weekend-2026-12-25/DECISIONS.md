@@ -1649,3 +1649,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Ce que la mission dit aussi.** L'écart de l'e-mail simple (40 contre 28 sur 400) peut tenir en partie au hasard : le corrigé le dit et garde un groupe sans message. L'e-mail ne part qu'aux personnes qui l'ont accepté.
 
 **Limites.** Chiffres inventés. Textes relus par moi seul. La mission enseigne une conduite, pas le droit. Retour à QA9 avec un exercice de cette mission ouvert : même effet que D-196.
+
+## D-199 — Le brief d'une mission nomme les leçons utiles
+
+**Défaut.** Les leçons sur lesquelles une mission s'appuie n'étaient écrites que dans la page du chapitre. Depuis la page Missions, la recherche ou Today, un débutant ouvrait la mission sans le savoir. Défaut présent dans QA9.
+
+**Décision.** Le brief liste ces leçons, avec leur durée, un lien, et « ✓ practised » dès qu'un exercice de la leçon est réussi. C'est un conseil, jamais un verrou.
+
+**Limite.** « practised » veut dire un exercice réussi, pas la leçon maîtrisée.
