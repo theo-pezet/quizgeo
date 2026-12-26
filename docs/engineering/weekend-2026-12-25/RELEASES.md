@@ -40,7 +40,7 @@
 
 ## QA12 — prête, non publiée (à publier à la place de QA11)
 
-- **Commit à taguer :** `2f9f8d84b66e598aaac38c9037f0b502e6905c07` (branche figée `academy/qa12-ready`), produit P12 `91d0dbb28cd13c31467c74c0764a2993c176af5c`.
+- **Commit à taguer :** `554a17e75a51545ee1f0fbc46362227346533de7` (branche figée `academy/qa12-ready`), produit P12 `54b069ed5fd42218d64da27faf1f0c142b6b9b65`.
 - **Contenu :** QA11 + ATLAS Modules 1B, 2B et 7 à 12 (dont Git), module SQL, premiers pas avec le texte, les tests, pandas, NumPy, les graphiques, les statistiques, les dates, les plans de construction, l’historique du code, la Bibliothèque « Python », « Web » et « Compare », le web, un premier modèle et l’usage d’un modèle de langage, quatre leçons de tableur sur les tableaux (SUMIF, XLOOKUP, contrôles, rapport), touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. Partir de zéro en Python, JavaScript, SQL, tableur et HTML, recherche par autres noms, suite proposée à la fin de chaque module. Finance : l’erreur de calcul est nommée, la correction mène à la suite. [PR 169](https://github.com/theo-pezet/quizgeo/pull/169), qui inclut les PR 73 à 168 ; mission « The SEO plan », rapport de recherche en Python, titre et description d’une page.
 - **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
