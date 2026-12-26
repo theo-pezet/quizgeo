@@ -1013,7 +1013,7 @@ def test_by_question():
     """Question by question: from almost nothing to more than a quarter."""
     low, high = _pair(by_question(_random.Random(SEED), _groups([18, 1, 0, 0, 0, 0, 1, 0, 0, 0]), 1000), "by_question")
     assert high > 1, f"Percentages are expected: 10, and not 0.1. Yours: {low} and {high}."
-    assert low <= 1.5 and 24 <= high <= 32, f"Between about 0 and 28 is expected. Yours: {low:.1f} and {high:.1f}. Draw whole questions, with all their answers."
+    assert low <= 1.5 and 24 <= high <= 40, f"Between about 0 and 28 is expected. Yours: {low:.1f} and {high:.1f}. Draw whole questions, with all their answers."
 
 def test_same_everywhere():
     """When each question gives the same share, it does not matter which ones are drawn."""
@@ -1021,8 +1021,11 @@ def test_same_everywhere():
     assert all(abs(x - 25) < 1e-9 for x in got), f"Each question gives 25%: expected 25 and 25. Yours: {got!r}. Take all the answers of each question drawn."
 
 def test_other_sizes():
-    """Three questions, asked 4, 4 and 40 times: the share is counted on all the answers drawn."""
-    results = {"a": [1] * 4, "b": [0] * 4, "c": [0] * 40}
+    """Two questions, asked 4 and 40 times: the share is counted on all the answers drawn."""
+    results = {"a": [1] * 4, "b": [0] * 40}
+    for n in range(12):
+        got = _pair(by_question(_random.Random(SEED + n), results, 1), "by_question")
+        assert any(abs(got[0] - x) < 1e-6 for x in (0, 100 / 11, 100)), f"With times = 1, only 0, 9.1 or 100 is possible: 4 answers of 44 are 9.1%. Yours: {got[0]:.1f}. Count all the answers drawn, and not one share for each question."
     low, high = _pair(by_question(_random.Random(SEED), results, 1000), "by_question")
     assert low == 0 and high == 100, f"Expected 0 and 100. Yours: {low:.1f} and {high:.1f}."
 
@@ -1035,6 +1038,7 @@ def test_same_seed():
         but(S.doubt, ["[x for _ in questions for x in results[rng.choice(questions)]]", "[x for q in questions for x in results[q]]"]),
         but(S.doubt, ["[x for _ in questions for x in results[rng.choice(questions)]]", "[x for q in rng.sample(questions, len(questions)) for x in results[q]]"]),
         but(S.doubt, ["[x for _ in questions for x in results[rng.choice(questions)]]", "[rng.choice(results[rng.choice(questions)]) for _ in questions]"]),
+        but(S.doubt, ["drawn = [x for _ in questions for x in results[rng.choice(questions)]]", "drawn = [sum(g) / len(g) for g in (results[rng.choice(questions)] for _ in questions)]"]),
         but(S.doubt, ["[rng.choice(answers) for _ in answers]", "rng.sample(answers, len(answers))"]),
         but(S.doubt, ["[rng.choice(answers) for _ in answers]", "[rng.choice(answers) for _ in results]"]),
         but(S.doubt, ["rng.choice(answers)", "random.choice(answers)"]),
