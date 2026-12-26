@@ -328,3 +328,4 @@
 - ATLAS : « NaN », « undefined », « null » et « [object Object] » sont expliqués quand la page les affiche par erreur ; 734 échecs relus sur 67 exercices (D-186).
 - PR 166 : CI verte (14 contrôles).
 - ATLAS : un second cas pour l'audit d'accessibilité et pour la recherche dans l'historique Git (D-187).
+- PR 167 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `0eec367`.

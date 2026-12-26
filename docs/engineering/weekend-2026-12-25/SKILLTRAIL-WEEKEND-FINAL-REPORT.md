@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`b2d3438`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`0eec367`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -110,6 +110,7 @@
 | 164 | `5fde743` | Pages ATLAS : le correcteur voit body ; isolation du Runner dans la CI ; code lisible (D-175 à D-177) |
 | 165 | `5a56fd9` | Finance sur tous les écrans ; cas complet sur la recherche (D-178 à D-183) |
 | 166 | `b2d3438` | Python : un contrôle dit ce qu'il a vu ; mission « Did the work pay? » (D-184, D-185) |
+| 167 | `0eec367` | Mots « NaN » et « undefined » expliqués ; deux seconds cas à refaire (D-186, D-187) |
 
 ## C. Développements
 
