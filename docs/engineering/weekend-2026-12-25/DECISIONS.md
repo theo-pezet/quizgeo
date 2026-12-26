@@ -1436,3 +1436,22 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** Chiffres recalculés sans Python. 17 erreurs habituelles refusées par les tests du projet (moyenne des positions non pondérée, taux arrondi trop tôt, deux mois comptés pour un…). Une autre écriture correcte donne la même sortie. Essai complet dans le vrai Runner, Chromium.
 
 **À savoir.** Données inventées, produites par `tools/make-search-dataset.py`. Le Runner n'est pas touché.
+
+## D-183 — ATLAS : la page dans une liste de résultats, et le cas « From a search to a sale »
+
+**Pourquoi.** Aucun exercice d'ATLAS n'apprenait à écrire le titre et la description qu'on voit avant d'ouvrir une page. La mission SEO (D-181) et le projet Python (D-182) finissaient donc sans la page elle-même.
+
+**Décision.**
+- Une neuvième étape au Module 1B, après le projet pour ne pas changer les numéros déjà figés. L'apprenant répare la page des étagères : titre, description, un sujet et trois parties, texte des liens.
+- L'aperçu montre d'abord une imitation du résultat de recherche. Elle suit le code.
+- Une promesse se vérifie : chaque chiffre du résultat doit être dans la page. « Three days » et « 3 days » sont la même promesse. « best » est refusé, car rien ne le prouve.
+- La page Missions a un second cas en quatre étapes : calculer à la main, lire le rapport, réparer la page, décider.
+- La recherche comprend « seo », « google », « meta description ».
+
+**Sécurité.** `page-engine.mjs` lit maintenant `<title>` et les `<meta>`. Leur texte passe par `escapeText`, dans un bloc écrit par Academy ; aucune adresse n'est un lien. CSP et bac à sable inchangés. Trois attaques ajoutées aux tests.
+
+**Corrigé au passage.** Dans tout le Module 1B, un document complet (`<html>`, `<head>`) téléchargé en .zip se retrouvait à l'intérieur d'un autre. Le compteur aurait affiché « Activity 9 of 8 ».
+
+**Vérifié.** 20 erreurs habituelles refusées avec leur explication, trois autres façons correctes acceptées, écrans regardés à 390 px et à 1280 px.
+
+**À savoir.** La coupe à 60 et 160 signes est approximative. Les contrôles comparent des chiffres, pas le sens des phrases. Textes relus par moi seul.

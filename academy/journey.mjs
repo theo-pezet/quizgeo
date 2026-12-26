@@ -22,6 +22,14 @@ export const DELIVERY_CASE = Object.freeze([
   { stage: "4 · Decide", key: "case-advice", lab: "finance", id: "mission.delivery", part: "recommend", title: "Write your advice", why: "A figure decides nothing. Someone must say what to do, and what could go wrong.", make: "Your recommendation to the owner, in about 200 words" },
 ].map(Object.freeze));
 
+// "The search question": from three searches by hand to the page itself.
+export const SEARCH_CASE = Object.freeze([
+  { stage: "1 · Understand", key: "seo-hand", lab: "finance", id: "mission.seo", title: "Calculate three searches by hand", why: "The search shown the most is not always the one that pays.", make: "The visits, the orders and the month when the work is paid back" },
+  { stage: "2 · Calculate", key: "seo-all", lab: "python", id: "harbor-pine-search", title: "Read the whole report", why: "Three searches are not the shop. The report has two months and seven pages.", make: "A ranking of the pages, in euros" },
+  { stage: "3 · Repair", key: "seo-page", lab: "atlas", id: "atlas.forms-page-search", title: "Repair the page of the shelves", why: "The page is seen 9,000 times a month, and its title says nothing about shelves.", make: "A title, a description and an outline that keep their promise" },
+  { stage: "4 · Decide", key: "seo-advice", lab: "finance", id: "mission.seo", part: "recommend", title: "Write your plan", why: "Nobody can promise a place in the results. Say what to do first, and how you will know that it works.", make: "Your recommendation to the owner, in about 200 words" },
+].map(Object.freeze));
+
 const LABS = { atlas: "ATLAS", python: "Python", finance: "Finance" };
 const TEXT = { passed: "Passed", started: "Started", new: "Not started", loading: "Checking…", error: "Could not be read" };
 

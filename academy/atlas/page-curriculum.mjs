@@ -5,7 +5,7 @@
 // JavaScript: page-engine.mjs reads the page, and each check says what is wrong
 // in one sentence, or nothing. That sentence is the fact an attempt stores.
 // Same workspace, storage, help and freezing rules as the other modules.
-import { contrast, paint, solidColor } from "./page-engine.mjs";
+import { RESULT_LENGTH, contrast, paint, solidColor } from "./page-engine.mjs";
 import { splitCssValueTokens } from "./css.mjs";
 
 export const PAGE_POLICY = "atlas-page-durable@1";
@@ -16,6 +16,7 @@ export const PAGE_SKILLS = Object.freeze({
   "web.page-fields.apply": "Give each field a label and the right type",
   "web.page-groups.apply": "Offer choices: radio buttons, lists and help text",
   "web.page-states.apply": "Show what can be clicked, and where the keyboard is",
+  "web.page-search.apply": "Write the title, the description and the headings that a search result shows",
   "web.page-repair.apply": "Find the cause of a customer's complaint in HTML and CSS",
 });
 
@@ -904,6 +905,175 @@ const repair = {
   ],
 };
 
+// ---- What a search result shows ----------------------------------------------
+
+const SHELVES = /\bshel(?:f|ves)\b/i, PINE = /\bpine\b/i, SHOP_NAME = /harbor\s*(?:&|and)\s*pine/i;
+const VAGUE = /^(?:click|tap|press)?\s*(?:here|this|link|this link|this page|more|read more|see more|learn more|know more|find out more|details)?[\s.…!→>]*$/i;
+const BOAST = /\b(?:best|cheapest|number one|amazing|incredible)\b|(?:#|\bn(?:o|°|º)\.? ?)1\b/i;
+const described = (page) => page.head.metas.filter((m) => m.name?.trim().toLowerCase() === "description");
+const describedText = (page) => described(page)[0]?.content?.replace(/\s+/g, " ").trim() ?? "";
+const pageText = (page) => page.nodes.filter((n) => n.tag !== "title").map(page.text).join(" ");
+// “Three days” and “3 days” are the same promise.
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const figuresOf = (words) => words.toLowerCase().replace(new RegExp(`\\b(?:${WORDS.join("|")})\\b`, "g"), (w) => WORDS.indexOf(w)).replace(/(\d),(?=\d{3}\b)/g, "$1").match(/\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+
+function resultTitleProblem(page) {
+  const { titles } = page.head;
+  if (!titles.length) return "The page has no <title>. Write one inside <head>.";
+  if (titles.length > 1) return `The page has ${titles.length} <title>. A page has one.`;
+  const [title] = titles, shop = title.search(SHOP_NAME), rest = title.replace(SHOP_NAME, "");
+  if (!title) return "The <title> is empty.";
+  if (!SHELVES.test(rest) || !PINE.test(rest)) return `The title is ${say(title)}. Someone who searches “pine wall shelves” does not see these words in it.`;
+  if ((rest.match(/\bshel(?:f|ves)\b/gi) ?? []).length > 2) return `The title says “shelf” or “shelves” ${rest.match(/\bshel(?:f|ves)\b/gi).length} times. Repeating a word looks like spam: once is enough.`;
+  if (shop < 0) return "The title does not name the shop. People choose a result they can recognise: add Harbor & Pine at the end.";
+  if (shop < title.search(SHELVES)) return "The title starts with the name of the shop. Start with what the page sells: the end is cut first.";
+  return title.length > RESULT_LENGTH.title ? `The title has ${title.length} characters. After about ${RESULT_LENGTH.title}, the end is cut.` : "";
+}
+function descriptionProblem(page) {
+  const all = described(page), words = describedText(page);
+  if (!all.length) return 'There is no <meta name="description" content="…"> in the page.';
+  if (all.length > 1) return `The page has ${all.length} descriptions. Keep one.`;
+  if (!words) return "The description has no content.";
+  if (!SHELVES.test(words)) return `The description is ${say(words.slice(0, 80))}. It does not say what this page sells.`;
+  if (same(words, page.head.titles[0] ?? "")) return "The description repeats the title. Add what helps to choose: a size, a price, the delivery.";
+  if (words.length < 70) return `The description has ${words.length} characters. There is room for about ${RESULT_LENGTH.description}: add what helps to choose, such as a size, a price or the delivery.`;
+  if (words.length > RESULT_LENGTH.description) return `The description has ${words.length} characters. After about ${RESULT_LENGTH.description}, the end is cut.`;
+  return figuresOf(words).length || /\bdeliver/i.test(words) ? "" : "The description gives no fact. Say a size, a price or the time of delivery: that is what people compare.";
+}
+function promiseProblem(page) {
+  const words = `${page.head.titles[0] ?? ""} ${describedText(page)}`;
+  if (!SHELVES.test(describedText(page))) return "The description does not speak of the shelves yet, so there is no promise to compare.";
+  const boast = BOAST.exec(words);
+  if (boast) return `${say(boast[0])} is not a fact that the page can prove. Say what is true and useful.`;
+  const known = figuresOf(pageText(page));
+  const strange = figuresOf(words).find((n) => !known.includes(n));
+  return strange === undefined ? "" : `The result says ${strange}, and the page never gives this figure. People leave when a promise is not kept.`;
+}
+const HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"];
+function outlineProblem(page) {
+  const ones = page.all("h1");
+  if (ones.length !== 1) return ones.length ? `The page has ${ones.length} <h1>. Keep one: the subject of the page.` : "The page has no <h1>.";
+  const h1 = page.text(ones[0]);
+  if (!SHELVES.test(h1) || !PINE.test(h1.replace(SHOP_NAME, ""))) return `The <h1> says ${say(h1)}. Someone who arrives here does not read the subject of the page.`;
+  for (const part of ["Which size?", "Delivery", "How to hang it"]) {
+    const node = HEADINGS.flatMap((tag) => page.all(tag)).find((h) => same(page.text(h), part));
+    if (!node) return `“${part}” is not a heading any more. Keep the words of the three parts.`;
+    if (node.tag !== "h2") return `“${part}” is in <${node.tag}>. It is a part of the page, just under the <h1>: use <h2>. The size of the letters is for the CSS.`;
+  }
+  return "";
+}
+const linkProblem = (page) => {
+  for (const target of ["#hang", "#delivery"]) if (!page.all("a").some((a) => a.attrs.href?.trim() === target)) return `No link goes to ${target} any more.`;
+  return first(page.all("a"), (a) => (!page.text(a) ? "A link has no words: nobody can see it or hear it." : VAGUE.test(page.text(a)) ? `A link says ${say(page.text(a))}. Read alone, it does not say where it goes: put the subject in the link.` : ""));
+};
+
+const search = {
+  id: "atlas.forms-page-search", kind: "activity",
+  title: "The page in a list of results",
+  summary: "Write the title and the description that people see before they open the page, then an outline that keeps the promise.",
+  skills: ["web.page-search.apply"],
+  address: "harbor-and-pine.example › shelves",
+  concept: [
+    "In a list of results, people see your page before they open it: a title, an address and one or two lines. The title comes from <title>. The lines often come from <meta name=\"description\" content=\"…\">. Both are written in <head>, and the page itself does not show them.",
+    "Start the title with what the page offers, in the words people search, and finish with the name of the shop. After about 60 characters the end is cut, and after about 160 for the description. Each page of a site needs its own.",
+    "The description does not move a page up. It helps a person choose: a size, a price, a delivery time. Write only what the page says. A search engine may also take other words of the page.",
+    "Then the page must keep the promise. One <h1> says its subject. An <h2> starts each part. The words of a link say where it goes: “click here” says nothing to a person, to a screen reader or to a search engine.",
+    "Nobody can buy or promise a place with these tags. They help the page to be understood and chosen.",
+  ],
+  example: '<head>\n  <title>Oak desk lamp with a green shade | Harbor &amp; Pine</title>\n  <meta name="description" content="A small oak lamp for reading, 38 cm high. €24, delivered in three days.">\n</head>\n<body>\n  <h1>Oak desk lamp</h1>\n  <h2>Size and light</h2>\n  <p>38 cm high. €24, delivered in three days.</p>\n  <p>See <a href="#bulbs">which bulbs fit the lamp</a>.</p>\n  <h2 id="bulbs">Bulbs</h2>\n  <p>Any small bulb.</p>\n</body>',
+  brief: "9,000 people a month see the page of the pine wall shelves in a list of results, and 90 open it. Its title is the name of the shop. The top of the preview imitates the result: change it, then repair the page itself.",
+  tasks: [
+    "Title: what the page sells first, with the words “pine” and “shelves”, then Harbor & Pine. 60 characters at most.",
+    "Description: 70 to 160 characters, with at least one fact that helps to choose.",
+    "Promise only what the page says: every figure of the result is in the page, and no “best”.",
+    "One h1 with the subject of the page, and an h2 for each of the three parts.",
+    "Two links say “click here” and “more”: give them words that say where they go.",
+  ],
+  starter: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor &amp; Pine</title>
+  <meta name="description" content="Welcome to our website!">
+</head>
+<body>
+  <main>
+    <h1>Welcome!</h1>
+    <p>Wall shelves in solid pine, made by the old harbor.</p>
+    <p>To know how to hang them, <a href="#hang">click here</a>.</p>
+
+    <h4>Which size?</h4>
+    <p>60 cm wide: €35. 100 cm wide: €52. Both are 20 cm deep.</p>
+    <p>We deliver everywhere in Europe: <a href="#delivery">more</a>.</p>
+
+    <h4 id="delivery">Delivery</h4>
+    <p>Three days in France, five days in the rest of Europe. Free from €50.</p>
+
+    <h4 id="hang">How to hang it</h4>
+    <p>Two screws are enough for 15 kg of books.</p>
+  </main>
+</body>
+</html>
+`,
+  solution: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine</title>
+  <meta name="description" content="Solid pine wall shelves, 60 or 100 cm wide, from €35. Two screws are enough to hang them. Delivered in three days in France.">
+</head>
+<body>
+  <main>
+    <h1>Pine wall shelves</h1>
+    <p>Wall shelves in solid pine, made by the old harbor.</p>
+    <p>See <a href="#hang">how to hang a shelf</a>.</p>
+
+    <h2>Which size?</h2>
+    <p>60 cm wide: €35. 100 cm wide: €52. Both are 20 cm deep.</p>
+    <p>We deliver everywhere in Europe: <a href="#delivery">delivery times and prices</a>.</p>
+
+    <h2 id="delivery">Delivery</h2>
+    <p>Three days in France, five days in the rest of Europe. Free from €50.</p>
+
+    <h2 id="hang">How to hang it</h2>
+    <p>Two screws are enough for 15 kg of books.</p>
+  </main>
+</body>
+</html>
+`,
+  solutionNote: "Other words are right too. Read your result as a customer would, next to three other shops: which one would you open? In a real shop, compare the clicks before and after the change, for a few weeks.",
+  hints: [
+    "Only the text between <title> and </title>, and the content of the description, are in the result. Everything else is in <body>.",
+    "For the title, write the words of the search first, one useful detail, then | Harbor &amp; Pine. For the description, look for the facts in the page: sizes, prices, days, screws.",
+    "<title>Pine wall shelves, … | Harbor &amp; Pine</title>. Then replace Welcome! with the subject, and h4 with h2 in the opening and in the closing tag. “click here” becomes “how to hang a shelf”.",
+  ],
+  checks: {
+    "title-says": "The title says what the page sells, then names the shop",
+    "description-helps": "The description helps to choose",
+    "promise-kept": "The result promises only what the page says",
+    outline: "One subject, and three parts under it",
+    "links-speak": "Each link says where it goes",
+    "nothing-lost": "The sizes, the prices and the delivery are still there",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-search.apply": ["title-says", "description-helps", "promise-kept", "outline", "links-speak"] },
+  rules: [
+    { check: "title-says", label: "Reading the title in the list", wants: "pine shelves first, then Harbor & Pine, in 60 characters at most", read: resultTitleProblem },
+    { check: "description-helps", label: "Reading the lines under it", wants: "what the page sells and a fact, in 70 to 160 characters", read: descriptionProblem },
+    { check: "promise-kept", label: "Comparing the result with the page", wants: "the same figures, and nothing that cannot be proven", read: promiseProblem },
+    { check: "outline", label: "Reading only the headings", wants: "one <h1> with the subject, then three <h2>", read: outlineProblem },
+    { check: "links-speak", label: "Reading only the links", wants: "words that say where each link goes", read: linkProblem },
+    { check: "nothing-lost", label: "Looking for the facts of the page", wants: "both sizes and prices, and both delivery times", read: (page) => {
+      const known = figuresOf(pageText(page));
+      const lost = [["60 cm", 60], ["€35", 35], ["100 cm", 100], ["€52", 52], ["Three days", 3], ["five days", 5], ["€50", 50], ["15 kg", 15]].find(([, n]) => !known.includes(n));
+      return lost ? `${say(lost[0])} is not in the page any more.` : page.head.lang ? "" : 'The language of the page is lost. Write <html lang="en">.';
+    } },
+    clean,
+  ],
+};
+
 // ---- Project ----------------------------------------------------------------------
 
 const SIZES = [["Small", "30 cm", "€24"], ["Large", "45 cm", "€38"]];
@@ -1063,5 +1233,5 @@ const project = {
   ],
 };
 
-export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
+export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
 

@@ -4,7 +4,7 @@ import test from "node:test";
 import { atlasWorkItem } from "./atlas/content.mjs";
 import { getFormsItem } from "./atlas/forms-curriculum.mjs";
 import { lessonById } from "./content/index.mjs";
-import { JOURNEY, journeySteps } from "./journey.mjs";
+import { JOURNEY, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { PRACTICE_TEMPLATES } from "./python/content/harbor-pine.mjs";
 
 const empty = { atlas: null, atlasLoaded: true, atlasError: null, python: null, pythonLoaded: true, pythonError: null };
@@ -50,4 +50,18 @@ test("a finished mission is passed: solved, and its text written", () => {
   const mission = (more) => [{ id: "mission.qbr", status: "4/4 steps solved", solved: true, finished: false, ...more }];
   assert.equal(states({}, mission())["mission.qbr"], "started", "the recommendation is still to write");
   assert.equal(states({}, mission({ finished: true }))["mission.qbr"], "passed");
+});
+
+test("the search case: each step exists, and its status follows the labs", () => {
+  for (const s of SEARCH_CASE) assert.ok({ atlas: getFormsItem, python: (id) => PRACTICE_TEMPLATES[id], finance: (id) => lessonById[id] }[s.lab](s.id), s.id);
+  const go = (data, missions, options) => journeySteps({ ...empty, ...data }, missions, { steps: SEARCH_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
+  assert.deepEqual(go({}, []), [
+    ["seo-hand", "new", "l-lesson-mission.seo"], ["seo-all", "new", "py-projects"],
+    ["seo-page", "new", "atlas-forms-open-atlas.forms-page-search"], ["seo-advice", "new", "l-item-mission.seo|recommend"],
+  ]);
+  const atlas = { jsModules: [{ items: [{ id: "atlas.forms-page-search", passed: true }] }] };
+  const python = { projects: { mine: { template: "harbor-pine-search" } } };
+  const mission = [{ id: "mission.seo", status: "4/4 steps solved", solved: true, finished: true, written: true }];
+  assert.deepEqual(go({ atlas, python }, mission).map(([, state]) => state), ["passed", "started", "passed", "passed"]);
+  assert.equal(go({}, [], { atlas: false }).length, 3);
 });

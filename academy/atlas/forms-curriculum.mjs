@@ -562,7 +562,7 @@ export const STEPS_COURSE = Object.freeze({
 // CSS there: page-engine.mjs reads the page, and the Runner is not used.
 export const PAGE_COURSE = Object.freeze({
   module: "1B", title: "Pictures, tables and forms", items: PAGE_ITEMS, skills: PAGE_SKILLS, policy: PAGE_POLICY,
-  summary: "Show pictures that everyone can understand, build a price table, ask the right questions in a form, and show what can be clicked. Ends with a complete product page.",
+  summary: "Show pictures that everyone can understand, build a price table, ask the right questions in a form, and show what can be clicked. Ends with a complete product page, then with the way a list of results shows a page.",
 });
 // Before Module 2, for someone who has never written code.
 export const FIRST_COURSE = Object.freeze({

@@ -314,8 +314,15 @@ export function readPage(source) {
     return null;
   }
 
+  // What <head> says about the page. It is read, never drawn.
+  const head = {
+    titles: elements(parsed.root, "title").map(cleanText),
+    metas: elements(parsed.root, "meta").map((m) => m.attrs),
+    lang: top.attrs.lang?.trim() ?? "",
+  };
+
   return {
-    problems, css, nodes, parent, above, style, inherited,
+    problems, css, nodes, parent, above, style, inherited, head,
     all: (tag, within = root) => elements(within, tag).filter((el) => el !== within),
     byId: (name) => elements(root).find((el) => el.attrs.id?.trim() === name) ?? null,
     text: (node) => (node ? cleanText(node) : ""),
@@ -381,7 +388,23 @@ function draw(node) {
   return VOID.has(tag) ? `<${tag}${attrs}>` : `<${tag}${attrs}>${node.children.map(draw).join("")}</${tag}>`;
 }
 
-export function pagePreview(source) {
+// How a search engine may show the page: an imitation, above the page itself.
+// Long texts are cut near the usual length; real results are cut by width.
+export const RESULT_LENGTH = Object.freeze({ title: 60, description: 160 });
+export function searchResult(page, address) {
+  const cut = (words, size) => (words.length > size ? words.slice(0, size).replace(/\s+\S*$/, "") + " …" : words);
+  const description = page.head.metas.find((m) => m.name?.trim().toLowerCase() === "description")?.content?.replace(/\s+/g, " ").trim() ?? "";
+  return {
+    address,
+    title: cut(page.head.titles[0] ?? "", RESULT_LENGTH.title) || address,
+    description: cut(description, RESULT_LENGTH.description),
+  };
+}
+function drawResult({ address, title, description }) {
+  return `<div role="note" aria-label="In a list of results" style="margin:0 0 24px;padding:12px 16px;border:1px solid #5f6b70;border-radius:8px;background:#ffffff;color:#20282b;font-size:1rem;text-align:left"><small style="color:#4d5156">In a list of results (an imitation)<br>${escapeText(address)}</small><br><span style="color:#1a0dab;font-size:1.15rem">${escapeText(title)}</span><br><span style="color:#4d5156">${escapeText(description || "No description: the search engine takes some words of your page.")}</span></div>`;
+}
+
+export function pagePreview(source, { address = "" } = {}) {
   const page = readPage(source);
   return `<!doctype html>
 <html lang="en">
@@ -393,6 +416,6 @@ export function pagePreview(source) {
 <style>${BASE}
 ${sanitizeCss(page.css)}</style>
 </head>
-<body>${page.nodes.map(draw).join("")}</body>
+<body>${address ? drawResult(searchResult(page, address)) : ""}${page.nodes.map(draw).join("")}</body>
 </html>`;
 }

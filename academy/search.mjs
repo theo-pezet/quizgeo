@@ -60,6 +60,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "refresh, reload, export my data, move to another device": "backup",
   "kpi, kpis, indicator, indicators": "metric",
   "subtotal, sum": "total",
+  "seo, google, search engine, search engines, search console, ranking, meta description, title tag, snippet, serp, référencement": "list of results",
   "coupon, coupons, promo code, voucher": "discount",
   "cpa, cost per acquisition": "cac",
   // French, for learners who know the idea before its English name.

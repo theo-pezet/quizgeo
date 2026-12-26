@@ -62,7 +62,7 @@ import {
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
 import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
-import { DELIVERY_CASE, journeySteps } from "./journey.mjs";
+import { DELIVERY_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
@@ -1629,6 +1629,10 @@ function deliveryCase() {
   const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: DELIVERY_CASE }), "Create it from “Harbor &amp; Pine — From which amount should delivery be free?”.");
   return `<div class="section" id="deliveryCase"><div class="sectionhead"><h2>One question, three labs</h2><span class="tag">Case</span></div><p class="muted">Harbor &amp; Pine offers free delivery from €50. Is it the right limit? Follow one decision from the first calculation to the final advice: by hand, with Python, then with a page for the owner. The same orders are used from start to end. Each step also gives you the figures of the previous one, so you can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
+function searchCase() {
+  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: SEARCH_CASE }), "Create it from “Harbor &amp; Pine — Which pages should we improve first?”.");
+  return `<div class="section" id="searchCase"><div class="sectionhead"><h2>From a search to a sale</h2><span class="tag">Case</span></div><p class="muted">People search, see the shop in a list of results, and few open it. Which page deserves the work, and what must change in it? Calculate by hand, read the whole report with Python, repair the page, then write your plan. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
+}
 function missions() {
   return (
     heading(
@@ -1638,6 +1642,7 @@ function missions() {
     ) +
     journeySection() +
     deliveryCase() +
+    searchCase() +
     (lessonsUI.missionRows() ? `<div class="section"><h2>Finance &amp; Analytics missions</h2><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
     `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">The Python lab${atlasUI ? " and ATLAS have projects of their own" : " has projects of its own"}: open ${atlasUI ? "a lab" : "the lab"} from Learn.</div>`
   );
