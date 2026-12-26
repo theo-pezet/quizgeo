@@ -10,6 +10,7 @@ export const ALREADY_HERE = Object.freeze({
     mission("mission.seo", "Mission: The SEO plan"),
     mission("mission.proof", "Mission: Did the work pay?"),
     mission("mission.answers", "Mission: Do AI assistants recommend us?"),
+    python("py9.llm-named", "Who is in the answers?"),
     web("page-search", "The page in a list of results"),
     web("page-guide", "A good guide that nobody opens"),
     web("page-data", "The price that nobody changed"),
@@ -24,6 +25,7 @@ export const ALREADY_HERE = Object.freeze({
   "marketing-strategy": Object.freeze([
     item("Customer Economics", "Finance", "l-chapter-customer"),
     mission("mission.quiet", "Mission: Should we win back quiet customers?"),
+    mission("mission.price", "Mission: Should the lamp cost more?"),
     mission("mission.delivery", "Mission: The delivery question"),
     mission("ana.rfm", "RFM segmentation"),
     python("py8.cohorts", "Do the customers of January come back?"),

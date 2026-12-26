@@ -13,10 +13,10 @@
 | | QA9 (en ligne) | QA12 (prête) |
 |---|---|---|
 | Activités web (ATLAS) | 35 | 130 |
-| Exercices Python et SQL | 103 | 229 |
-| Leçons et missions Finance et marketing | 77 | 98 |
-| Exercices dans ces leçons | 185 | 258 |
-| dont missions | 3 | 13 |
+| Exercices Python et SQL | 103 | 231 |
+| Leçons et missions Finance et marketing | 77 | 100 |
+| Exercices dans ces leçons | 185 | 265 |
+| dont missions | 3 | 14 |
 
 1. **On peut partir de zéro** en HTML, JavaScript, Python, SQL et tableur.
 2. **Du travail d'entreprise :** Git, mesure d'audience, accessibilité, débogage à partir d'une plainte de client, plan SEO, rapport du lundi, liens de campagne, textes écrits par un assistant IA.

@@ -303,6 +303,21 @@ export const WHY_NOT = {
     ["Never again", "The day paid for itself, and one message could bring 14 more people. That is worth a second try."],
     ["Pay to share", "The group has the lowest rate, 5%. Bring the 49 people who already had a place first: it is free."],
   ],
+  "mission.price.lose": [
+    ["Because January is a good", "The figures use an ordinary month. The season is not the reason."],
+    ["Because the owner wants", "Choosing a comparison because it helps your idea is the mistake to avoid. Here, there is a better reason."],
+    ["Because the figures of today", "They are known: €16 for a lamp, €8,000 for the month."],
+  ],
+  "mission.price.trial": [
+    ["The price costs 17%", "The south lost 8% too, and its price did not change. That part is the season."],
+    ["The price costs exactly", "Taking the season out is right. But these are a few hundred lamps: “exactly” is too strong."],
+    ["The trial proves nothing", "Two regions differ, but you compare each one with itself. The trial says something, with a doubt."],
+  ],
+  "mission.price.month": [
+    ["Keep €40", "Revenue falls by €200, and the 50 lamps that are not sold do not cost anything either: €1,150 more is left."],
+    ["Raise it to €50", "Nothing was tried at €50. The trial says something about €44 only."],
+    ["Wait for a trial", "A small shop will not get one, and each month at €40 costs about €1,150. This decision can be undone."],
+  ],
   "mission.answers.asked": [
     ["An answer that names a competitor", "It is a normal answer to a buyer. What matters is that the shop is in it or not."],
     ["Ten answers", "Ten is rather few, as each answer is drawn again. The fault is in two of the questions."],
@@ -382,6 +397,11 @@ export const WHY_NOT = {
     ["New lamps", "It brought more in all, because its list is much longer. For 1,000 e-mails, it brings less."],
     ["Light for your desk", "It went to the right people, and still brings less for 1,000 e-mails. Look at the message itself."],
     ["Both the same", "Compare the two amounts for 1,000 e-mails: they are different."],
+  ],
+  "bud.stock-order": [
+    ["The big order", "Its price for one lamp is lower, but the lamps left in autumn lose more than that. Compare the two totals."],
+    ["The small batches", "Nothing is left in autumn, but each lamp costs more. Here, the price off is worth more than the lamps left."],
+    ["Both the same", "Compare the two totals: they are different."],
   ],
   "fin.promo-result": [
     ["It earned money, even", "Add the two changes. Together they are below 0: the shop would have more money without the promotion."],

@@ -1,0 +1,16 @@
+"""New subjects are found with the words that people use for them."""
+import pytest
+
+
+@pytest.mark.parametrize("typed, found", [
+    ("raise the price", "Should the lamp cost more?"),
+    ("inflation", "Should the lamp cost more?"),
+    ("AI overviews", "Do AI assistants recommend us?"),
+    ("visibility", "Do AI assistants recommend us?"),
+    ("inventory", "Stock: when to order, and how many"),
+    ("emailing", "E-mail: read a newsletter in euros"),
+])
+def test_a_word_of_the_trade_leads_to_the_subject(page, typed, found):
+    page.click("#globalSearchBtn")
+    page.fill("#globalSearchInput", typed)
+    page.locator("#globalSearchResults", has_text=found).wait_for(timeout=5000)

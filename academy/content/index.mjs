@@ -6,6 +6,7 @@ import { CHAPTERS } from "./program.mjs";
 import { MATH_LESSONS } from "./math.mjs";
 import { BUSINESS_LESSONS } from "./business.mjs";
 import { PROMOTION_LESSONS } from "./promotion-lessons.mjs";
+import { STOCK_LESSONS } from "./stock-lessons.mjs";
 import { CLICK_LESSONS, EMAIL_LESSONS } from "./channel-lessons.mjs";
 import { TABLE_LESSONS } from "./tables.mjs";
 import { TEXT_LESSONS } from "./text-lessons.mjs";
@@ -20,6 +21,7 @@ import { MISSIONS as QUIET_MISSIONS, STEPS as QUIET_STEPS } from "./mission-quie
 import { MISSIONS as MONDAY_MISSIONS, STEPS as MONDAY_STEPS } from "./mission-monday.mjs";
 import { MISSIONS as OPENDAY_MISSIONS, STEPS as OPENDAY_STEPS } from "./mission-openday.mjs";
 import { MISSIONS as ANSWERS_MISSIONS, STEPS as ANSWERS_STEPS } from "./mission-answers.mjs";
+import { MISSIONS as PRICE_MISSIONS, STEPS as PRICE_STEPS } from "./mission-price.mjs";
 import { MISSIONS as BASKET_MISSIONS, STEPS as BASKET_STEPS } from "./mission-basket.mjs";
 import { MISSIONS as CLAIMS_MISSIONS, STEPS as CLAIMS_STEPS } from "./mission-claims.mjs";
 import { MISSIONS as PROOF_MISSIONS, STEPS as PROOF_STEPS } from "./mission-proof.mjs";
@@ -39,7 +41,7 @@ export { CHAPTERS };
 // Lessons name version 1 of an exercise; the latest version is the one served.
 const latest = (id) => (SHOWN_STEPS[id] ? SHOWN_STEPS[id].from + 1 : REVISED[id] ? REVISED[id].from + 1 : OPTIONS_V2[id] ? 2 : null);
 const served = (e) => (latest(e.generator.id) ? { ...e, generator: { ...e.generator, version: latest(e.generator.id) } } : e);
-export const LESSONS = [...MATH_LESSONS, ...OPENDAY_MISSIONS, ...BUSINESS_LESSONS, ...PROMOTION_LESSONS, ...TABLE_LESSONS, ...TEXT_LESSONS, ...ACQUISITION_LESSONS, ...CLICK_LESSONS, ...SEO_MISSIONS, ...PROOF_MISSIONS, ...CUSTOMER_LESSONS, ...EMAIL_LESSONS, ...QUIET_MISSIONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...BASKET_MISSIONS, ...ANSWERS_MISSIONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...MONDAY_MISSIONS, ...DELIVERY_MISSIONS, ...DRAFTS_MISSIONS, ...ANALYTICS_LESSONS, ...CLAIMS_MISSIONS, ...EXECUTIVE_LESSONS, ...QUARTER_MISSIONS].map((l) =>
+export const LESSONS = [...MATH_LESSONS, ...OPENDAY_MISSIONS, ...BUSINESS_LESSONS, ...PROMOTION_LESSONS, ...TABLE_LESSONS, ...TEXT_LESSONS, ...ACQUISITION_LESSONS, ...CLICK_LESSONS, ...SEO_MISSIONS, ...PROOF_MISSIONS, ...CUSTOMER_LESSONS, ...EMAIL_LESSONS, ...QUIET_MISSIONS, ...BUDGET_LESSONS, ...STOCK_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...BASKET_MISSIONS, ...PRICE_MISSIONS, ...ANSWERS_MISSIONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...MONDAY_MISSIONS, ...DELIVERY_MISSIONS, ...DRAFTS_MISSIONS, ...ANALYTICS_LESSONS, ...CLAIMS_MISSIONS, ...EXECUTIVE_LESSONS, ...QUARTER_MISSIONS].map((l) =>
   l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])], ...(l.exercises ? { exercises: l.exercises.map(served) } : {}) },
 );
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
@@ -107,7 +109,7 @@ for (const l of LESSONS) {
 
 // Mission steps: one fixed professional case each (not in EXERCISES, whose
 // generators must vary with the seed).
-export const GENERATORS = { ...EXERCISES, ...CHECKS, ...MISSION_STEPS, ...EXP_STEPS, ...DELIVERY_STEPS, ...SEO_STEPS, ...PROOF_STEPS, ...OPENDAY_STEPS, ...BASKET_STEPS, ...ANSWERS_STEPS, ...CLAIMS_STEPS, ...DRAFTS_STEPS, ...QUIET_STEPS, ...MONDAY_STEPS, ...QUARTER_STEPS };
+export const GENERATORS = { ...EXERCISES, ...CHECKS, ...MISSION_STEPS, ...EXP_STEPS, ...DELIVERY_STEPS, ...SEO_STEPS, ...PROOF_STEPS, ...OPENDAY_STEPS, ...BASKET_STEPS, ...PRICE_STEPS, ...ANSWERS_STEPS, ...CLAIMS_STEPS, ...DRAFTS_STEPS, ...QUIET_STEPS, ...MONDAY_STEPS, ...QUARTER_STEPS };
 
 export function exerciseFor(ref) {
   const make = GENERATORS[`${ref.id}@${ref.version}`];

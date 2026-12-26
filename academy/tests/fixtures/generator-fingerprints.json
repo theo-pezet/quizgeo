@@ -1017,5 +1017,20 @@
  "mission.answers.asked@1": "d14f641da480f92f",
  "mission.answers.chance@1": "75e6a2a1041f9ba2",
  "mission.answers.brings@1": "b0da2481ada33f60",
- "mission.answers.price@1": "caf85a4102dd1ac7"
+ "mission.answers.price@1": "caf85a4102dd1ac7",
+ "bud.stock-point@1": "9c05e115c3cebcbc",
+ "bud.stock-order@1": "2463758a8b9f2b31",
+ "bud.stock-empty@1": "b77ceb85ef4eba35",
+ "check.bud.stock.point@1": "d6c2b7f5a255c6b4",
+ "check.bud.stock.safety@1": "ab42a83d37ba869f",
+ "check.bud.stock.longer@1": "dc94375d52d565b9",
+ "check.bud.stock.campaign@1": "fc825f919fc73c8c",
+ "check.bud.stock.sold-out@1": "dcfa3dfde1873c94",
+ "check.bud.stock.never@1": "fa834afd3e719eb7",
+ "bank.bud.stock@1": "d3a6d6c8eb51cc17",
+ "bank.bud.stock@2": "d3a6d6c8eb51cc17",
+ "mission.price.wood@1": "e101ce5d152bfcdd",
+ "mission.price.lose@1": "8aeacd3d01ecff3d",
+ "mission.price.trial@1": "c7c944e5b42c220b",
+ "mission.price.month@1": "ea464d8589823847"
 }

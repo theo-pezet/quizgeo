@@ -384,3 +384,9 @@
 - Page Learn : les laboratoires prévus montrent le travail déjà disponible ; sommaire des Missions avec les laboratoires utilisés (D-216).
 - Mission « Do AI assistants recommend us? » : questions choisies, hasard, valeur des visites, prix (D-217).
 - Page Missions sur téléphone : étape suivante en entier, les autres en court (D-218).
+- PR 180 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `cd53467`.
+- Module 18 de Python : compter qui est nommé, et le doute quand les réponses se ressemblent (D-219).
+- Mission « Should the lamp cost more? » : hausse d'un prix, essai par région, décision réversible (D-220).
+- Recherche : « raise the price », « inflation », « AI overviews », « visibility », « emailing » mènent au bon contenu.
+- Leçon Finance « Stock: when to order, and how many » : point de commande, grosse commande, rupture pendant une campagne (D-221).
+- CI de la PR 181 rouge, à raison : le contrôle au hasard de « 200 answers, or ten questions? » refusait une bonne réponse environ 2 fois sur 100, et la leçon « Stock » coupait un chapitre en deux dans la bibliothèque. Les deux sont corrigés. Le contrôle des tirages donne maintenant à chaque exercice ses propres tirages, et accepte une durée plus longue.

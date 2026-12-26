@@ -162,6 +162,9 @@ export const skills = {
   "budget.cash.apply": { label: "Forecast a month of cash", facet: "apply" },
   "budget.cash.recall": { label: "Know how cash differs from profit", facet: "recall" },
   "budget.cash.interpret": { label: "Judge whether growth is cash-safe", facet: "interpret" },
+  "budget.stock.apply": { label: "Find when to order again, and what a stock costs", facet: "apply" },
+  "budget.stock.recall": { label: "Know what the order point is made of", facet: "recall" },
+  "budget.stock.interpret": { label: "Weigh a big order or an empty shelf", facet: "interpret" },
   // Summit phase 4 — Applied Statistics
   "stats.centre.apply": { label: "Compute mean, median and mode", facet: "apply" },
   "stats.centre.recall": { label: "Know mean, median and mode", facet: "recall" },
