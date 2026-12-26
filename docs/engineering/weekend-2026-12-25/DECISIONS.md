@@ -2313,3 +2313,25 @@ Sixième étape, « Protect » : le projet D-261 n'était visible que dans la li
 **Garde-fou.** Un nouveau test regarde chaque leçon : la bonne réponse ne peut être nettement la plus longue (plus de 15 %) que dans un tiers des questions.
 
 **Limite.** Réponses relues par moi seul. Le contrôle mesure la longueur, pas la plausibilité.
+
+## D-269 — Questions Python : même contrôle, activité par activité
+
+Même défaut que D-268. « Which number would you send? » laissait deviner 5 réponses sur 6. Mauvaises réponses étoffées dans trois activités absentes de QA9 ; questions, bonnes réponses, places et explications inchangées. Un test regarde désormais chaque activité.
+
+## D-270 — Python : la fin d'une visite, et la page qui agit au nom d'un autre
+
+**Lacunes.** Durée de session, déconnexion et cookies (limites de D-265) ; CSRF et CORS (D-263).
+
+**Contenu.** `py9.srv-session` : fin après 30 minutes de silence ou 8 heures, fermeture de toutes les visites d'une personne sauf une. `py9.srv-cookie` : six questions sur une page étrangère qui annule une commande (GET qui change, `SameSite`, jeton CSRF, `HttpOnly`, CORS).
+
+**Sources.** Fiches OWASP « Session Management » et « CSRF Prevention », lues dans leur dépôt : 2 à 5 minutes ou 15 à 30 minutes de silence selon le risque, `SameSite` comme défense complémentaire, aucun changement par GET.
+
+**Contrôles.** 200 tirages, dix réponses fausses refusées, 26 mutants dont 6 survivants, tous dans la démonstration.
+
+**Limites.** Aucun vrai navigateur ni cookie dans l'exercice. Les 8 heures sont un choix. Les protections par défaut des navigateurs sont citées sans détail. Absent de QA9.
+
+## D-271 — ATLAS : le brouillon qui revient
+
+Second exercice pour `web.quality-storage.apply`, qui n'en avait qu'un. Enregistrer un avis à chaque changement, le rendre à l'ouverture, refuser un brouillon de plus de 7 jours ou abîmé, tout effacer après l'envoi. Dix programmes faux refusés, une autre écriture acceptée. Runner inchangé.
+
+**Limites.** Les 7 jours sont un choix. L'envoi au serveur n'est pas simulé : la note dit d'attendre sa réponse sur une vraie page.

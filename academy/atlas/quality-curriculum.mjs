@@ -7,7 +7,7 @@
 // learner's code so that line numbers stay right. It provides functions or uses
 // the ones the learner wrote. It holds no expected value: those stay in Academy.
 import { FORMS_LIST_CONTRACT } from "./forms-protocol.mjs";
-import { button, click, el, line } from "./forms-page.mjs";
+import { button, click, el, enter, field, line, type } from "./forms-page.mjs";
 
 export const QUALITY_POLICY = "atlas-quality-durable@1";
 export const QUALITY_SKILLS = Object.freeze({
@@ -709,4 +709,108 @@ shopShow();`,
   },
 };
 
-export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project, reviews, basket].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));
+// ---- 11. A draft that comes back --------------------------------------------
+
+const keptDraft = (d) => (d ? `“${d.text}”, day ${d.day}` : "nothing");
+const keptText = (text) => {
+  if (text === null) return "nothing";
+  try { const d = JSON.parse(text); return `“${d.text}”, day ${d.day}`; } catch { return "something that cannot be read"; }
+};
+const goodDraft = (d, now) => d !== null && typeof d === "object" && typeof d.text === "string" && d.text.trim() !== "" && typeof d.day === "number" && now - d.day <= 7;
+
+const draft = {
+  id: "atlas.forms-quality-draft",
+  kind: "activity",
+  title: "The review that was lost at the last word",
+  summary: "Keep what a visitor is writing, bring it back, and clean up after it is sent.",
+  skills: ["web.quality-storage.apply"],
+  document: page("Your review of the oak lamp", el("form", { id: "form", novalidate: "" }, field("Your review", "review", { type: "text" }), button("send", "Send")), line("status", "", { role: "status" }), el("section", {}, el("h2", {}, "What the browser keeps"), line("kept", "–"))),
+  given: { text: js({ text: "The light is warm, but", day: 18 }), now: 20 },
+  harness: ({ text, now }) => `var shopText;
+function today() { return ${js(now)}; }
+function openStore() {
+  if (shopText === undefined) { shopText = ${js(text)}; }
+  return {
+    getItem: function (key) { return key === "draft" ? shopText : null; },
+    setItem: function (key, value) { if (key === "draft") { shopText = String(value); shopShow(); } },
+    removeItem: function (key) { if (key === "draft") { shopText = null; shopShow(); } }
+  };
+}
+function shopShow() {
+  let shopKept = "nothing";
+  if (shopText !== null) {
+    shopKept = "something that cannot be read";
+    try {
+      const shopDraft = JSON.parse(shopText);
+      shopKept = "“" + shopDraft.text + "”, day " + shopDraft.day;
+    } catch (error) {}
+  }
+  document.querySelector("#kept").textContent = shopKept;
+}
+openStore();
+shopShow();`,
+  concept: [
+    "Somebody writes for five minutes on a phone. A call comes, the browser closes the page, and the text is gone. Many people will not start again. A draft kept in the browser avoids this.",
+    "Save at each change, with the input event: there is no safe moment to wait for. removeItem(name) takes a text away from the store.",
+    "Keep the day with the text. A draft of last year surprises people, and on a shared computer it shows them the words of somebody else.",
+    "Clean up: when the text is sent, or when the field is empty again, the draft must go. If not, the review that was already sent comes back at the next visit.",
+  ],
+  example: 'const store = openStore(); // on a real page: localStorage\nconst note = document.querySelector("#note");\n\nnote.addEventListener("input", function () {\n  store.setItem("note", JSON.stringify({ text: note.value, day: today() }));\n});\n\nstore.removeItem("note"); // the note is no longer needed',
+  brief: "Half-written reviews disappear when the page closes. Keep the draft. openStore() gives an object that works like localStorage, and today() gives the number of the day.",
+  tasks: [
+    'Each time #review changes, save {"text": …, "day": …} under the name "draft", as JSON: the text of the field, and today(). If the field is empty or holds only spaces, remove the draft instead.',
+    "When the page opens, put the text of the draft back in #review, and write in #status: Your draft is back.",
+    "Leave the field empty and write nothing if there is no draft, if it cannot be read, or if it is more than 7 days old. The text must be a text, and the day a number.",
+    "When the form is sent, keep the page open. With an empty text, write in #status: Write your review first. Otherwise write: Thank you for your review. Then empty the field and remove the draft.",
+  ],
+  starter: 'const store = openStore();\nconst review = document.querySelector("#review");\nconst message = document.querySelector("#status");\n\ndocument.querySelector("#form").addEventListener("submit", function (event) {\n  event.preventDefault();\n  // Check the text, say thank you, clean up.\n});\n',
+  solution: 'const store = openStore();\nconst review = document.querySelector("#review");\nconst message = document.querySelector("#status");\n\nfunction readDraft() {\n  let draft = null;\n  try {\n    draft = JSON.parse(store.getItem("draft"));\n  } catch (error) {\n    return "";\n  }\n  if (typeof draft !== "object" || draft === null) {\n    return "";\n  }\n  if (typeof draft.text !== "string" || typeof draft.day !== "number") {\n    return "";\n  }\n  return today() - draft.day <= 7 ? draft.text : "";\n}\n\nconst text = readDraft();\nif (text.trim() !== "") {\n  review.value = text;\n  message.textContent = "Your draft is back";\n}\n\nreview.addEventListener("input", function () {\n  if (review.value.trim() === "") {\n    store.removeItem("draft");\n  } else {\n    store.setItem("draft", JSON.stringify({ text: review.value, day: today() }));\n  }\n});\n\ndocument.querySelector("#form").addEventListener("submit", function (event) {\n  event.preventDefault();\n  if (review.value.trim() === "") {\n    message.textContent = "Write your review first";\n    return;\n  }\n  message.textContent = "Thank you for your review";\n  review.value = "";\n  store.removeItem("draft");\n});\n',
+  solutionNote: "Changing review.value in the code does not fire an input event: the draft must be removed on its own line. On a real page, remove it only when the server has answered that it received the review.",
+  hints: [
+    'review.addEventListener("input", …) runs at each letter. Save review.value and today() in one object, with JSON.stringify.',
+    "Write a function that reads the draft and gives a text, or \"\" when something is wrong: no draft, not an object, no text, no day, too old.",
+    "A draft written on day 13 is still good on day 20: today() - draft.day <= 7. After sending: the message, an empty field, store.removeItem.",
+  ],
+  checks: { "kept": "The draft is saved at each change", "back": "A good draft comes back", "refused": "An old or damaged draft stays away", "cleaned": "Nothing is left after sending" },
+  skillChecks: { "web.quality-storage.apply": ["kept", "back", "refused", "cleaned"] },
+  model: {
+    load(w, { text, now }) {
+      const d = parse(text);
+      Object.assign(w, { now, draft: d });
+      w.kept = keptText(text);
+      if (goodDraft(d, now)) { w["review.value"] = d.text; w.status = "Your draft is back"; }
+    },
+    on(event, w) {
+      const now = w["review.value"];
+      if (event.type === "edit") w.draft = now.trim() ? { text: now, day: w.now } : null;
+      if (event.type === "submit") {
+        w.status = now.trim() ? "Thank you for your review" : "Write your review first";
+        if (now.trim()) { w["review.value"] = ""; w.draft = null; }
+      }
+      w.kept = keptDraft(w.draft);
+    },
+  },
+  scenarios(r) {
+    const now = r.int(30, 300), words = r.pick(["Solid, and easy to clean", "A little too tall for my desk", "My cat loves the box"]);
+    const at = (check, label, text, day, actions = [], more = {}) => ({ check, label, see: ["review.value", "status", "kept"], actions, given: { text: text === null || typeof text === "string" ? text : js(text), now: day }, ...more });
+    return [
+      at("kept", "A first text", null, 20, [type("review", "Very"), type("review", "Very good lamp")]),
+      at("kept", "The draft goes on, two days later", { text: "The light is warm, but", day: 18 }, 20, [type("review", "The light is warm, but weak")]),
+      at("kept", "The text is taken away", { text: "Bad", day: 19 }, 20, [type("review", "  ")]),
+      at("kept", "Another text", null, now, [type("review", words)], { generated: true }),
+      at("back", "A draft of two days ago", { text: "The light is warm, but", day: 18 }, 20),
+      at("back", "Exactly 7 days", { text: "I bought it for", day: 13 }, 20),
+      at("back", "Another draft", { text: words, day: now - r.int(0, 6) }, now, [], { generated: true }),
+      at("refused", "8 days, then a new text", { text: "I bought it for", day: 12 }, 20, [type("review", "New")]),
+      at("refused", "A text cut in the middle", '{"text":"The li', 20, [type("review", "New")]),
+      at("refused", "Not a draft", r.pick(["null", "12", '"hello"']), 20, [type("review", words)], { generated: true }),
+      at("refused", "The text is a number", { text: 12, day: 19 }, 20, [type("review", "New")]),
+      at("refused", "The day is written as a text", { text: "Hello", day: "19" }, 20, [type("review", "New")]),
+      at("cleaned", "Sent", null, 20, [type("review", "Very good lamp"), enter("form")]),
+      at("cleaned", "A draft that came back, and is sent", { text: words, day: now - 1 }, now, [enter("form")], { generated: true }),
+      at("cleaned", "Sent twice", null, 20, [type("review", "Good"), enter("form"), enter("form")]),
+    ];
+  },
+};
+
+export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project, reviews, basket, draft].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));

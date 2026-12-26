@@ -20,6 +20,14 @@ export const WHY_WRONG = {
     q_day: ["Search engines are not the first problem: people themselves are stopped.", null, "A certificate does not change the speed.", "The DNS gives the number of the machine. It does not replace the certificate."],
     q_lock: ["Anybody can get a certificate, also a false shop.", "https says nothing about the code behind it.", "What the shop does with the number after it arrives is another question.", null],
   },
+  "py9.srv-cookie@1": {
+    q_image: ["No click is needed: the browser loads the images of a page by itself.", "The browser hopes for a picture, but the shop runs its code before it answers.", null, "The stranger's page sees no text of the shop: only an image that does not load."],
+    q_get: ["True, and it is not serious here: Ada may know the number of her own order.", null, "404 means that there is nothing at this address. A success is 200 or 204.", "Nobody types it. The length changes nothing."],
+    q_same: [null, "It leaves all the same. What is missing is the proof that Ada is signed in.", "SameSite asks nothing of the visitor.", "Without the cookie, the shop does not know who asks. It must refuse."],
+    q_token: ["The length is no obstacle for a program.", null, "A browser sends as many texts as the form has fields.", "The address is known to everybody. The secret is what the stranger does not have."],
+    q_http: ["That is the work of Secure and of https.", "That is the work of SameSite and of a CSRF token.", "That is the work of a limit on the tries.", null],
+    q_cors: ["She is signed in, and the request may even arrive. But the browser keeps the answer from the script.", "Nothing is taken out of the answer. The script does not receive it at all.", null, "The shop never sends a password back. And the script cannot read the answer."],
+  },
   "py9.srv-trust@1": {
     q_hidden: ["The button is hidden in the page. A request can be written without any page.", null, "They are on the server, and this function writes there what the message says.", "user is received, but no line reads it: even None is accepted."],
     q_refund: ["The line that compares the customer stops this: Ada only reaches her own orders.", "refund sends no address back: only a status and one word.", null, "The owner of the order is checked. The amount is not."],

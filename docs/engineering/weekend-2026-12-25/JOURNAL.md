@@ -448,3 +448,7 @@
 - Finance : « Sell in another currency » (D-266).
 - Marketing : « What will people remember about you? », SWOT, positionnement, persona (D-267).
 - Questions rapides : mauvaises réponses réécrites dans 17 leçons, garde-fou par leçon (D-268).
+- PR 192 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `17bf37c`.
+- Questions Python : trois activités corrigées, contrôle par activité (D-269).
+- Python : durée des visites, cookies, CSRF et CORS (D-270).
+- ATLAS : « The review that was lost at the last word » (D-271).
