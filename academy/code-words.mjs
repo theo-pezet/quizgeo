@@ -36,6 +36,11 @@ export const CODE_WORDS = [
     ["Event", "événement", "Something that happens in the page, such as a click or a key. The code can wait for it.", "atlas.js-dom-events"],
     ["Accessibility", "accessibilité", "Making a page that everybody can use: without a mouse, without seeing the screen, with large letters.", "atlas.html-accessibility"],
     ["XSS", "injection de script", "Text typed by a stranger that becomes code in the page of someone else. Show texts as text, never as HTML.", "atlas.forms-quality-reviews", "Cross-site scripting"],
+    ["Hash", "empreinte, hachage", "A text turned into a result of fixed length that cannot be turned back. Passwords are kept this way, with a salt.", "py9.srv-password"],
+    ["Salt", "sel", "A random text added to a password before the hash, so that two equal passwords give two results.", "py9.srv-password"],
+    ["Rate limiting", "limitation du nombre d'essais", "Refusing for a while a person or a program that asks too often.", "py9.srv-limit"],
+    ["DNS", "système de noms de domaine", "The directory of the internet: it gives the number of the machine for a name such as shop.example.", "py9.srv-online"],
+    ["Deploying", "déploiement, mise en ligne", "Putting a new version of a site or a program where people use it. Always keep the last one, to go back.", "py9.srv-online"],
     ["localStorage", "stockage local du navigateur", "Small texts that the browser keeps for a site after the page is closed. Never a password.", "atlas.forms-quality-basket"],
   ]),
   g("Data from elsewhere", [
@@ -67,6 +72,8 @@ export const CODE_WORDS = [
   g("Models and AI", [
     ["Model", "modèle", "A calculation adjusted on examples, which then gives an answer for a new case.", "py9.model-learn"],
     ["Clustering", "regroupement, partitionnement", "Putting together the rows that look alike, when nobody has given the right answers. You choose how many groups.", "py9.model-groups"],
+    ["Few-shot", "avec quelques exemples", "A prompt that shows some solved cases before the new one.", "py9.llm-examples"],
+    ["Fine-tuning", "ajustement, réentraînement", "Training a model again on many examples of your own. Try examples in the prompt first.", "py9.llm-examples"],
     ["Training", "entraînement", "Changing the numbers inside a model, little by little, to make fewer mistakes on the examples.", "py9.model-one-step"],
     ["Overfitting", "surapprentissage", "A model that knows its examples by heart and fails on new cases. Always judge it on data it never saw.", "py9.model-unseen"],
     ["LLM", "grand modèle de langage", "A model that writes a text one piece after the other, choosing what is likely to come next. Likely does not mean true.", "py9.llm-next-word", "Large language model"],

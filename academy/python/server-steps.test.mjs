@@ -26,6 +26,12 @@ const OTHERS = {
   once: [
     `def payment_received(event, orders, seen):\n    if event["id"] not in seen:\n        if event["order"] not in orders:\n            return 404, "?"\n        order = orders[event["order"]]\n        if order["total"] != event["amount"]:\n            return 400, "amount"\n        order.update(paid=True, parcels=order["parcels"] + 1)\n        seen |= {event["id"]}\n    return 200, "ok"`,
   ],
+  password: [
+    `${before("password", "save_password")}import hmac, os\ndef save_password(users, email, password):\n    if len(password) > 14:\n        s = os.urandom(12).hex()\n        users[email] = dict(hash=slow_hash(password, s), salt=s)\n        return True\n    return False\ndef sign_in(users, sessions, email, password):\n    kept = users.get(email, {"salt": "", "hash": ""})\n    if hmac.compare_digest(slow_hash(password, kept["salt"]), kept["hash"]):\n        token = secrets.token_hex(32)\n        sessions[token] = email\n        return token`,
+  ],
+  limit: [
+    `def try_to_sign_in(failures, email, now, check):\n    times = failures.setdefault(email, [])\n    while times and times[0] <= now - 900:\n        times.pop(0)\n    if len(times) == 5:\n        return "wait"\n    if not check():\n        times.append(now)\n        return "wrong"\n    failures.pop(email)\n    return "in"`,
+  ],
   sign: [
     `import hashlib\nfrom hmac import compare_digest, new\ndef is_real(secret, body, received):\n    good = new(secret.encode(), body.encode(), hashlib.sha256).hexdigest()\n    return compare_digest(good.encode(), (received or "").encode())`,
     `import hashlib, hmac\ndef signature(secret, body):\n    return hmac.new(secret.encode(), body.encode(), hashlib.sha256).hexdigest()\ndef is_real(secret, body, received):\n    try:\n        return hmac.compare_digest(received, signature(secret, body))\n    except TypeError:\n        return False`,

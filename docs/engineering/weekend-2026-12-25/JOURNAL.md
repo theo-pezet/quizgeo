@@ -441,3 +441,6 @@
 - Python : projet « The shop moves to a new site » (D-261).
 - ATLAS : « The basket that forgets everything », garder des données dans le navigateur (D-262).
 - PR 190 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `8ba95d4`.
+- Python : exemples dans un prompt, mise en ligne d’un site ; alias de recherche (D-263).
+- Missions : le déménagement du site, sixième étape du parcours recherche (D-264).
+- Python : mots de passe et limite d’essais côté serveur (D-265).
