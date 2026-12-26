@@ -1070,3 +1070,9 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Constat.** Dans « HTML of the page », les données de la boutique tenaient sur une seule ligne, jusqu'à 5 700 px de large, avec `&quot;` à la place de chaque guillemet. L'apprenant doit pourtant y lire les noms des champs. C'était aussi faux : dans un `<script>`, le HTML ne remplace pas `&quot;`.
 
 **Décision.** Un article par ligne, avec de vrais guillemets. Les données sont les mêmes (test sur chaque activité concernée). Les activités et leurs corrections ne changent pas.
+
+## D-155 — Python sur téléphone : l'exercice suivant s'ouvre sur sa consigne
+
+**Constat.** Après un exercice réussi, « Next » ouvrait le suivant sur l'onglet Console, vide. Il fallait deviner qu'il fallait toucher « Task ». Et l'état disait « Python 314.0.8 ready » : c'est le numéro de Pyodide, pas celui de Python.
+
+**Décision.** Un nouvel exercice s'ouvre toujours sur « Task ». L'état dit « Python 3.14 ready ». Le numéro exact de Pyodide reste dans l'infobulle de version.

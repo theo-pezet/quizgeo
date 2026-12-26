@@ -270,3 +270,4 @@
 - Tableur sur téléphone : 18 feuilles sur 24 cachaient des cellules à remplir ; un bouton y mène (D-152).
 - Python sur téléphone : un tableau imprimé garde ses colonnes et glisse (D-153).
 - ATLAS : les données de la page s'affichent un article par ligne, sans `&quot;` (D-154).
+- Python sur téléphone : l'exercice suivant s'ouvre sur sa consigne ; version de Python juste (D-155).

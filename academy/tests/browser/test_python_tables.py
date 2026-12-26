@@ -25,3 +25,21 @@ def test_a_printed_table_slides_and_the_rest_folds(page):
     box = page.locator("#pyConsole").evaluate("e => [e.scrollWidth, e.clientWidth]")
     assert box[0] <= box[1] + 1
     assert not page.errors
+
+
+def test_the_next_exercise_opens_on_its_task(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    open_exercise(page)
+    assert page.inner_text("#pyStatus").startswith("Python 3.")
+    page.get_by_role("tab", name="Code").click()
+    run(page, "print(1)")
+    console = page.get_by_role("tab", name="Console")
+    assert console.get_attribute("aria-selected") == "true"
+    page.get_by_role("button", name="Next →").click()
+    task = page.get_by_role("tab", name="Task")
+    task.wait_for()
+    assert task.get_attribute("aria-selected") == "true" and not page.locator("#pyConsole").is_visible()
+    console.click()
+    page.get_by_role("button", name="← Previous").click()
+    assert page.get_by_role("tab", name="Task").get_attribute("aria-selected") == "true"
+    assert not page.errors
