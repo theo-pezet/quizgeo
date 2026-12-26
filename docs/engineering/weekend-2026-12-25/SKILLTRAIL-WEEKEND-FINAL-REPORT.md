@@ -139,7 +139,7 @@
 | Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 13 activités | Aucun vrai modèle ; prix inventés |
 | Conseils mesurés (D-140 à D-145) | Des milliers de fautes glissées dans du code juste : JavaScript, Python, HTML, CSS, SQL, Git et tableur disent mieux quoi corriger | On mesure qu'un conseil existe, pas qu'il aide un vrai débutant |
 | Nombres et signes du téléphone (D-138, D-139) | « 156,800 » n'est plus noté faux ; les guillemets courbes sont expliqués | Aucun vrai clavier de téléphone essayé |
-| Recherche (D-129) | Trouve par d'autres noms et dans le texte des leçons | Liste de synonymes issue de mon jugement |
+| Recherche (D-129, D-170) | Trouve par d'autres noms et dans le texte des leçons | Liste de synonymes issue de mon jugement |
 | Suite après une réussite (D-113, D-130, D-132) | Plus de cul-de-sac à la fin d'un module ou d'une leçon | — |
 | Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
 | Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
@@ -157,7 +157,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 169 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 170 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -195,6 +195,7 @@ Les 169 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).
+- **Passage rejoué le 26 décembre**, avec les règles d'aide D-162 et D-165 et les exercices ajoutés : aucune donnée changée à l'ouverture, brouillons gardés. Après un retour à QA9, un exercice refait seul s'y affiche de nouveau « with help » ; QA12 redonne le bon niveau.
 - **Paquet :** contrôles négatifs et simulation du site hébergé (6 tests).
 - **Robustesse (D-163) :** 607 démarrages avec des données volontairement faussées et 8 183 actions au hasard : aucun plantage, aucune donnée effacée. Chromium seulement.
 - **Accessibilité :** axe-core sur 21 écrans, clair et sombre, sans défaut détecté. Un audit automatique ne remplace pas un lecteur d'écran.

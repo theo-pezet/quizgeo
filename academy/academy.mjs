@@ -1401,15 +1401,15 @@ function buildSearchIndex() {
       const found = [
         ...ATLAS_JS_MODULE2_WORK_ITEMS.map((item) => [2, "atlas-js-open-activity:", item]),
         ...ATLAS_JS_DOM_WORK_ITEMS.map((item) => [3, "atlas-lesson-open-", item]),
-        ...FORMS_COURSES.flatMap(({ module, items }) => items.map((item) => [module, "atlas-forms-open-", item])),
+        ...FORMS_COURSES.flatMap(({ module, items, skills }) => items.map((item) => [module, "atlas-forms-open-", item, item.skills.map((id) => skills[id]).join(" ")])),
       ];
-      for (const [module, action, item] of found) {
+      for (const [module, action, item, skills] of found) {
         add({
           kind: "atlas-js",
-          category: isPageItem(item) ? "HTML and CSS" : isGitItem(item) ? "Git" : "Experimental JavaScript",
+          category: isPageItem(item) ? "HTML and CSS" : isGitItem(item) ? "Git" : skills ? "JavaScript" : "Experimental JavaScript",
           title: item.title,
           subtitle: item.summary,
-          keywords: [item.brief, item.kind === "project" ? "mini-project project" : "activity", (item.objectives ?? []).join(" "), `atlas ${isPageItem(item) ? "html css web page" : isGitItem(item) ? "git" : "javascript"} module ${module}`].join(" "),
+          keywords: [item.brief, skills ?? "", item.kind === "project" ? "mini-project project" : "activity", (item.objectives ?? []).join(" "), `atlas ${isPageItem(item) ? "html css web page" : isGitItem(item) ? "git" : "javascript"} module ${module}`].join(" "),
           lesson: (item.concept ?? []).join(" "),
           action: action + item.id,
         });

@@ -299,3 +299,5 @@
 - 4 665 actions au hasard de plus (téléphone et ordinateur), aucun défaut.
 - ATLAS modules 7, 8 et 10 : quatre activités ajoutées (D-169).
 - PR 158 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `0150561`.
+- Recherche : mots du web de tous les jours, en anglais et en français (D-170).
+- Passage QA9 → QA12 → QA9 → QA12 rejoué avec les nouvelles règles d'aide : aucune donnée perdue.
