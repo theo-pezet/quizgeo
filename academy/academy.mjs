@@ -65,6 +65,7 @@ import {
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
 import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
+import { alreadyHere } from "./already-here.mjs";
 import { DELIVERY_CASE, MONDAY_CASE, OPENDAY_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
@@ -1101,10 +1102,16 @@ function learnAtlasPanel() {
     <aside class="stack"><div class="callout warn"><div>${isAtlasHosted() ? "<b>In private testing.</b> ATLAS is still being built. Your work stays in this browser: export a backup regularly." : "<b>Not publicly available.</b> ATLAS only runs when Academy is started locally with the experiment switched on (<code>?atlas=1</code> on loopback)."}</div></div></aside>
   </div>`;
 }
+const already = (labId) => alreadyHere(labId, { atlas: Boolean(atlasUI) });
+function alreadyHtml(labId) {
+  const list = already(labId);
+  if (!list.length) return "";
+  return `<b class="small">You can already do</b><ul class="already">${list.map((x) => `<li><button type="button" class="linkish" data-action="${esc(x.action)}">${esc(x.title)}</button> <span class="tiny muted">${x.lab}</span></li>`).join("")}</ul>`;
+}
 function learnPlannedPanel() {
   const planned = registry.planned();
-  return `<div class="stack"><p class="muted">These labs are planned. They have no content yet — they appear here so you know where Academy is going.</p><div class="grid-3">${planned
-    .map((lab) => `<div class="card flat stack planned-card"><b>${esc(lab.name)}</b><span class="small muted">${esc(lab.description)}</span><span class="small muted">Planned</span></div>`)
+  return `<div class="stack"><p class="muted">These labs are planned: they show where Academy is going. Part of their work is already taught in the open labs.</p><div class="grid-3">${planned
+    .map((lab) => `<div class="card flat stack planned-card"><b>${esc(lab.name)}</b><span class="small muted">${esc(lab.description)}</span><span class="small muted">Planned</span>${alreadyHtml(lab.id)}</div>`)
     .join("")}</div></div>`;
 }
 function learnPage() {
@@ -1115,7 +1122,7 @@ function learnPage() {
     ${learnTabsHtml()}
     <section id="learn-labpanel" role="tabpanel" aria-labelledby="learn-tab-${learnTab}" tabindex="0" class="section">${panel}</section>
     ${pathSection()}
-    <section class="section" id="all-labs"><div class="sectionhead"><h2>Laboratories</h2><span class="muted tiny">Available now and planned</span></div><div class="rows">${labRows(registry.all(), true)}</div><p class="muted tiny section-note">${atlasUI ? (isAtlasHosted() ? "ATLAS is in private testing. Planned labs have no content yet." : "ATLAS runs on a local copy only. Planned labs have no content yet.") : "Planned labs have no content yet."}</p></section>
+    <section class="section" id="all-labs"><div class="sectionhead"><h2>Laboratories</h2><span class="muted tiny">Available now and planned</span></div><div class="rows">${labRows(registry.all(), true)}</div><p class="muted tiny section-note">${atlasUI ? (isAtlasHosted() ? "ATLAS is in private testing. Planned labs are not open yet. Choose one to see what you can already do." : "ATLAS runs on a local copy only. Planned labs are not open yet. Choose one to see what you can already do.") : "Planned labs are not open yet. Choose one to see what you can already do."}</p></section>
   </div>`;
 }
 function settingsPage() {
@@ -1628,7 +1635,7 @@ function pathRows(steps) {
   return steps.map((step) => {
     const head = step.stage === stage ? "" : `<h3>${esc((stage = step.stage))}</h3>`;
     const other = step.company ? ` <span>Case: ${esc(step.company)}, another fictional shop.</span>` : "";
-    return `${head}<button class="listrow" type="button" data-action="${esc(step.action)}" data-journey="${esc(step.key ?? step.id)}" data-state="${step.state}"><span class="grow"><strong>${esc(step.title)}${step === next ? ' <span class="tag">Next</span>' : ""}</strong><small>${esc(step.why)}</small><small>${esc(step.make)}.${other}</small></span><span class="status">${esc(step.labName)} · ${esc(step.text)}</span><span aria-hidden="true">›</span></button>`;
+    return `${head}<button class="listrow" type="button" data-action="${esc(step.action)}" data-journey="${esc(step.key ?? step.id)}" data-state="${step.state}"${step === next ? ' aria-current="step"' : ""}><span class="grow"><strong>${esc(step.title)}${step === next ? ' <span class="tag">Next</span>' : ""}</strong><small>${esc(step.why)}</small><small>${esc(step.make)}.${other}</small></span><span class="status">${esc(step.labName)}<span${step.state === "new" ? ' class="status-new"' : ""}> · ${esc(step.text)}</span></span><span aria-hidden="true">›</span></button>`;
   }).join("");
 }
 function journeySection() {
@@ -1655,17 +1662,18 @@ function opendayCase() {
 function missionsMap() {
   const done = (list, passed) => `${list.filter(passed).length} of ${list.length} done`;
   const path = (steps) => { const all = journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), ...(steps ? { steps } : {}) }); return all.some((s) => s.state === "loading") ? "" : done(all, (s) => s.state === "passed"); };
+  const uses = (steps) => { const labs = new Set(steps.map((s) => s.lab)); return [["finance", "Finance"], ["python", "Python"], ...(atlasUI ? [["atlas", "ATLAS"]] : [])].filter(([id]) => labs.has(id)).map(([, name]) => name).join(", "); };
   const cases = lessonsUI.missionSummaries();
   const parts = [
-    ["journey", "Run Harbor &amp; Pine", "Projects from each lab", path()],
-    ["deliveryCase", "One question, three labs", "Is free delivery from €50 right?", path(DELIVERY_CASE)],
-    ["searchCase", "From a search to a sale", "Which page should be improved first?", path(SEARCH_CASE)],
-    ["mondayCase", "The report of every Monday", "How do you make it once, for all the weeks?", path(MONDAY_CASE)],
-    ["opendayCase", "An open day at the workshop", "Should the shop do it every month?", path(OPENDAY_CASE)],
-    ["financeMissions", "Missions without code", "Calculate, then write your advice", done(cases, (m) => m.finished)],
+    ["journey", "Run Harbor &amp; Pine", "Projects from each lab.", path()],
+    ["deliveryCase", "One question, three labs", "Is free delivery from €50 right?", path(DELIVERY_CASE), uses(DELIVERY_CASE)],
+    ["searchCase", "From a search to a sale", "Which page should be improved first?", path(SEARCH_CASE), uses(SEARCH_CASE)],
+    ["mondayCase", "The report of every Monday", "How do you make it once, for all the weeks?", path(MONDAY_CASE), uses(MONDAY_CASE)],
+    ["opendayCase", "An open day at the workshop", "Should the shop do it every month?", path(OPENDAY_CASE), uses(OPENDAY_CASE)],
+    ["financeMissions", "Missions without code", "A calculator is enough, then you write your advice.", done(cases, (m) => m.finished)],
   ];
   return `<div class="section panel" id="missionsMap"><h2>On this page</h2><ul class="atlas-path">${parts
-    .map(([id, name, what, state]) => `<li><button type="button" data-action="missions-goto-${id}"><span>${name}<br><small class="muted">${what}</small></span><span class="tiny muted">${state}</span></button></li>`)
+    .map(([id, name, what, state, labs]) => `<li><button type="button" data-action="missions-goto-${id}"><span>${name}<br><small class="muted">${what}${labs ? ` ${labs}.` : ""}</small></span><span class="tiny muted">${state}</span></button></li>`)
     .join("")}</ul></div>`;
 }
 function missions() {
@@ -2989,14 +2997,13 @@ document.addEventListener("click", (e) => {
     const lab = registry.at(Number(a.slice(4)));
     if (!lab) return;
     if (lab.status === "available") return go(lab.navigation.homePage);
-    if (page !== "learn") {
-      page = "learn";
-      render();
-    }
+    page = "learn";
+    learnTab = "planned";
+    render();
     const note = $("labNote");
     if (note) {
       note.hidden = false;
-      note.textContent = lab.name + " is planned. It has no content yet.";
+      note.textContent = lab.name + " is planned." + (already(lab.id).length ? " What you can already do is listed below." : " It has no content yet.");
       note.focus?.();
     }
     return;

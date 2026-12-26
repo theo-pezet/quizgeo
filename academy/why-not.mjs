@@ -303,6 +303,26 @@ export const WHY_NOT = {
     ["Never again", "The day paid for itself, and one message could bring 14 more people. That is worth a second try."],
     ["Pay to share", "The group has the lowest rate, 5%. Bring the 49 people who already had a place first: it is free."],
   ],
+  "mission.answers.asked": [
+    ["An answer that names a competitor", "It is a normal answer to a buyer. What matters is that the shop is in it or not."],
+    ["Ten answers", "Ten is rather few, as each answer is drawn again. The fault is in two of the questions."],
+    ["The assistant knows", "Nothing shows that. The two groups differ by their questions, whoever asks them."],
+  ],
+  "mission.answers.chance": [
+    ["The shop is becoming", "43% is the growth from 14 to 20 answers. With so few, chance can do it: zero is inside the interval."],
+    ["Assistants do not know", "They name the shop in 7% to 10% of the answers, for questions that do not name it."],
+    ["The method is wrong", "Two draws from the same bag differ too. This is why you need an interval, and several months."],
+  ],
+  "mission.answers.brings": [
+    ["Assistants already", "One visit leaves more, but there are few: €66 in the month, and €1,320 for the search engines."],
+    ["Visits from assistants", "Each one leaves €0.55, more than a visit from search. They are only few."],
+    ["Search engines should", "They leave €1,320 a month, twenty times more. A lower value for one visit does not change that."],
+  ],
+  "mission.answers.price": [
+    ["Yes for one year", "A channel can grow without this subscription. Today, its visits must be multiplied by seven to pay for it."],
+    ["Yes, if it promises", "The agency does not decide what an assistant answers, and it can choose easy questions."],
+    ["No, and block", "These visits cost nothing and leave €66 a month. Blocking them loses that, and saves nothing."],
+  ],
   "mission.basket.order": [
     ["It leaves the November", "The November median counts all the 401 orders. The order of the restaurant is one of them."],
     ["It is always lower", "It is lower here. With a few very small orders, it would be higher than the average."],

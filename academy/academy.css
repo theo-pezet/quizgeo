@@ -2204,6 +2204,20 @@ button.tile {
   border-style: dashed;
   box-shadow: none;
 }
+.already {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.already .linkish {
+  padding-inline: 0;
+  text-align: start;
+}
+.already .muted {
+  display: block;
+}
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3992,6 +4006,14 @@ textarea,
   :is(.atlas-row, .listrow[data-action^="l-chapter-"]) .status {
     padding-left: 43px;
   }
+  .listrow[data-action^="l-lesson-mission."] small {
+    display: block;
+    line-height: 1.45;
+  }
+  /* Five cases on one page: the next step in full, the others by what they make. */
+  :is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase) .listrow:not([aria-current]) small:first-of-type {
+    display: none;
+  }
   /* 150 Python exercises on one page: one line for the goal, which the exercise
      repeats in full, and no "Not started" for the eye (screen readers keep it). */
   .listrow[data-action^="py-open-"] small {
@@ -4000,7 +4022,7 @@ textarea,
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .listrow[data-action^="py-open-"] .status-new {
+  .listrow:is([data-action^="py-open-"], [data-action^="l-lesson-mission."], [data-journey]) .status-new {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -4011,7 +4033,7 @@ textarea,
 .module-path h3 {
   scroll-margin-top: 70px;
 }
-.listrow[data-action^="py-open-"] {
+.listrow:is([data-action^="py-open-"], [data-action^="l-lesson-mission."], [data-journey]) {
   position: relative;
 }
 .modulerows {

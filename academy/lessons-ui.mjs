@@ -1386,7 +1386,7 @@ export function createLessonsUI(ctx) {
     return ids
       .map((mid) => {
         const m = lessonById[mid];
-        return `<button class="listrow" data-action="l-lesson-${m.id}"><span class="grow"><strong>${esc(m.title)}</strong><small>${esc(m.summary)} About ${m.minutes} min</small></span><span class="status">${missionStatus(m)}</span><span aria-hidden="true">›</span></button>`;
+        return `<button class="listrow" data-action="l-lesson-${m.id}"><span class="grow"><strong>${esc(m.title)}</strong><small>${esc(m.summary)} About ${m.minutes} min</small></span><span class="status${missionStatus(m) === "Not started" ? " status-new" : ""}">${missionStatus(m)}</span><span aria-hidden="true">›</span></button>`;
       })
       .join("");
   }
