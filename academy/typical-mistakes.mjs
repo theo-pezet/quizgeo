@@ -69,6 +69,22 @@ export const TYPICAL = {
       result: [[cost - orders * r.brings, "The size is right. Turn the subtraction round: what the extra orders bring, minus what was spent."], [orders * r.brings - (r.after - r.before) * r.high, "The old clicks also cost more now. Count everything that was spent."]],
     };
   },
+  "cust.cart-steps": (r, want) => {
+    const c = r.counts, w = want.choice;
+    return {
+      lost: [[(100 * c[3]) / c[0], "This is the part that pays. The question asks for the others."], [100 * (1 - c[3] / c[1]), "This starts from the people who opened the form. Start from all the carts."]],
+      more: [[Math.round(c[w] / 10), "Not all of them reach the payment: the next steps lose some people too."], [Math.round(c[3] / 10), "Take ten out of 100 of the people who reach the weak step, and not of the orders."], [Math.round(c[0] / 10), "Only a part of the carts reaches this step."]],
+    };
+  },
+  "cust.cart-reminder": (r, want) => ({
+    anyway: [[(100 * r.withIt) / r.group, "This is the group with the reminder. Look at the other one."], [(100 * r.without) / (2 * r.group), "Each group has half of the people."]],
+    added: [[r.claimed, "This is what the tool counts. Some of these people were coming back alone: compare the two groups."], [r.withIt, "These are all the orders of the group. Take away what happens without the reminder."]],
+    result: [[want.added * r.leaves, "The price of the tool is not taken away yet."], [r.claimed * r.leaves - r.tool, "This believes the tool. Use only the orders that the reminder adds."], [r.withIt * r.leaves - r.tool, "Use only the orders that the reminder adds."]],
+  }),
+  "cust.cart-discount": (r) => ({
+    without: [[r.plainOrders * r.order, "This is what customers pay. Use what one order leaves."]],
+    coupon: [[r.couponOrders * r.leaves, "The discount is not counted: it comes out of what each order leaves."], [r.couponOrders * r.leaves * (1 - r.off / 100), "The discount is a part of the price, and not of what the order leaves."], [r.couponOrders * r.order * (1 - r.off / 100), "This is what customers pay. Use what one order leaves."]],
+  }),
   "cust.email-rates": (r, want) => ({
     arrived: [[r.sent, "Take away those that were not delivered."], [r.sent + r.bounced, "Those that were not delivered are taken away, not added."]],
     click: [[(100 * r.clicked) / r.sent, "Divide by the e-mails that arrived, and not by those that were sent."], [r.clicked / want.arrived, "This is the rate as a fraction. Multiply by 100 for a percentage."]],

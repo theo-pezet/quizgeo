@@ -10,6 +10,8 @@ import pytest
     ("negative keywords", "Which words waste our money?"),
     ("core web vitals", "Eight seconds to see a lamp"),
     ("npv", "Is it worth buying?"),
+    ("abandoned cart", "Carts that nobody pays for"),
+    ("upsell", "The bigger basket"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

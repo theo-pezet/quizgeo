@@ -1973,3 +1973,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées autrement (mois par mois, année par année) ; 20 000 cas parcourus sans texte cassé ; erreurs types nommées, dont le total simple. Navigateur : ordinateur et téléphone.
 
 **Limites.** Impôts, amortissement comptable et inflation laissés de côté. Le taux de l'emprunt sert seul de référence. Réponses au centime : arrondir chaque année séparément peut être refusé, la consigne le dit. Relue par moi seul. Inconnue de QA9.
+
+## D-231 — Leçon « Carts that nobody pays for »
+
+**Pourquoi.** « abandoned cart » et « checkout » ne menaient à rien. C'est un sujet quotidien du commerce en ligne, et deux erreurs y coûtent cher : compter tous les paniers comme des ventes perdues, et croire les commandes que l'outil de relance s'attribue.
+
+**Contenu.** Chapitre clients. L'étape qui perd la plus grande part (environ une fois sur quatre, ce n'est pas celle qui perd le plus de monde) ; une relance envoyée à une moitié tirée au sort ; la même relance avec une remise, qui rapporte plus de commandes et souvent moins d'argent. Compétences `customer.carts.*`.
+
+**Contrôle.** Réponses recalculées autrement ; 20 000 cas parcourus ; erreurs types nommées. Navigateur : ordinateur et téléphone. « upsell » mène aussi à la mission du panier plus gros.
+
+**Limites.** Chiffres inventés. « Plus de la moitié des paniers ne sont jamais payés » est un ordre de grandeur courant, sans source citée. Le hasard sur la différence entre les deux moitiés est signalé, pas calculé (les leçons d'expériences le font). Relue par moi seul. Inconnue de QA9.

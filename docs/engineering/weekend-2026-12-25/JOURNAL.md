@@ -401,3 +401,4 @@
 - Projet Python « Which words waste our money? » : 77 recherches lues mot par mot, relié au cas de la publicité (D-228).
 - Python : peser une page lente et trouver les images trop grandes (D-229).
 - Leçon Finance sur les achats : retour sur investissement, valeur aujourd’hui, payer maintenant ou plus tard (D-230).
+- Leçon Finance sur les paniers abandonnés : l’étape à réparer, ce qu’une relance ajoute, le prix d’une remise (D-231).

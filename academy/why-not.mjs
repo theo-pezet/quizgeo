@@ -413,6 +413,15 @@ export const WHY_NOT = {
     ["The price of the", "It is the same with or without the check, so it does not change the decision."],
     ["The pages that nobody", "A page without visits makes few returns. This would make the problem smaller, not more serious."],
   ],
+  "cust.cart-steps": [
+    ["From the cart", "Compare the parts, and not the numbers of people: this step sees more people than the others."],
+    ["From the form", "Divide the people who go on by the people who reached this step. Another step has a lower result."],
+    ["From the delivery", "Divide the people who go on by the people who reached this step. Another step has a lower result."],
+  ],
+  "cust.cart-discount": [
+    ["With the discount", "It brings more orders, and each of them leaves less. Compare the two amounts."],
+    ["Without a discount", "Each order leaves more, but here the discount brings enough orders to pay for itself. Compare the two amounts."],
+  ],
   "cust.email-compare": [
     ["New lamps", "It brought more in all, because its list is much longer. For 1,000 e-mails, it brings less."],
     ["Light for your desk", "It went to the right people, and still brings less for 1,000 e-mails. Look at the message itself."],

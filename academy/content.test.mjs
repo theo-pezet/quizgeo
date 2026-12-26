@@ -142,6 +142,24 @@ const FORMULAS = {
     const cost = after * high - before * low, extra = ((after - before) / per) * brings;
     return { cost, extra, result: extra - cost };
   },
+  "cust.cart-steps": ({ counts }) => {
+    const lost = [0, 1, 2].map((i) => (counts[i] - counts[i + 1]) / counts[i]), weak = lost.indexOf(Math.max(...lost));
+    assert.ok([...lost].sort((a, b) => b - a)[1] < lost[weak] - 0.02, "one step is clearly the weakest");
+    const passed = [...counts];
+    passed[weak + 1] += counts[weak] / 10;
+    for (let i = weak + 2; i < 4; i++) passed[i] = (passed[i - 1] * counts[i]) / counts[i - 1];
+    const more = passed[3] - counts[3];
+    return { lost: (100 * (counts[0] - counts[3])) / counts[0], choice: weak, more: Math.round(more) };
+  },
+  "cust.cart-reminder": ({ group, without, withIt, claimed, leaves, tool }) => {
+    assert.ok(claimed > withIt - without && claimed <= withIt, "the tool counts too much, and not more than all the orders");
+    return { anyway: (100 * without) / group, added: withIt - without, result: withIt * leaves - without * leaves - tool };
+  },
+  "cust.cart-discount": ({ order, leaves, off, plainOrders, couponOrders }) => {
+    const usual = plainOrders * leaves, coupon = couponOrders * leaves - (couponOrders * order * off) / 100;
+    assert.ok(couponOrders > plainOrders && coupon > 0 && Math.abs(usual - coupon) > 0.02 * usual, "one way is clearly better");
+    return { without: usual, coupon, choice: coupon > usual ? 0 : 1 };
+  },
   "cust.email-rates": ({ sent, bounced, clicked, left }) => ({ arrived: sent - bounced, click: (100 * clicked) / (sent - bounced), left: (100 * left) / (sent - bounced) }),
   "cust.email-compare": ({ brings, large, small, a, b }) => ({ lamps: (a * brings) / (large / 1000), desk: (b * brings) / (small / 1000), choice: a / large > b / small ? 0 : 1 }),
   "cust.email-more": ({ brings, orders, value, tool, left }) => ({ gain: orders * brings - tool, lost: left * value, result: orders * brings - tool - left * value }),
@@ -987,6 +1005,7 @@ test("worked examples are arithmetically right", () => {
     "fin.sheet-report": [[(100 * 10 + 900 * 50) / 100, 460], [(460 / 1000) * 100, 46], [(10 + 50) / 2, 30]],
     "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
     "acq.click-value": [[(10 / 400) * 100, 2.5], [40 * 0.025, 1], [1 * 0.5, 0.5], [0.2 * 500, 100], [1 * 20, 20]],
+    "cust.carts": [[100 - (240 / 1000) * 100, 76], [(600 / 1000) * 100, 60], [(300 / 600) * 100, 50], [(240 / 300) * 100, 80]],
     "cust.email": [[10000 - 200, 9800], [(245 / 9800) * 100, 2.5], [49 * 20, 980], [(980 / 9800) * 1000, 100], [(900 / 20000) * 1000, 45], [(300 / 3000) * 1000, 100]],
     "fin.promotions": [[50 - 30, 20], [50 * 0.9 - 30, 15], [300 * 20, 6000], [6000 / 15, 400], [Math.round((400 / 300 - 1) * 100), 33], [Math.round((5 / 20) * 100), 25], [20 - 50 * 0.2, 10]],
     "fin.sheet-dates": [[(Date.UTC(2026, 2, 3) - Date.UTC(2026, 1, 27)) / 86400000, 4], [1 + 3, 4]],

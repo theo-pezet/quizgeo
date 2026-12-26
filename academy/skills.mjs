@@ -128,6 +128,9 @@ export const skills = {
   "customer.email.apply": { label: "Compute the rates of a newsletter and its euros for 1,000", facet: "apply" },
   "customer.email.recall": { label: "Know what each figure of an e-mail counts", facet: "recall" },
   "customer.email.interpret": { label: "Judge an e-mail and how often to write", facet: "interpret" },
+  "customer.carts.apply": { label: "Compute where carts are left and what a reminder adds", facet: "apply" },
+  "customer.carts.recall": { label: "Know how to read the steps of an order", facet: "recall" },
+  "customer.carts.interpret": { label: "Choose what to repair before a payment", facet: "interpret" },
   // Summit phase 3, slice 2 — Budgeting & Forecasting
   "budget.pnl.apply": { label: "Build an income statement", facet: "apply" },
   "budget.pnl.recall": { label: "Know the lines of the income statement", facet: "recall" },
