@@ -1455,3 +1455,15 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** 20 erreurs habituelles refusées avec leur explication, trois autres façons correctes acceptées, écrans regardés à 390 px et à 1280 px.
 
 **À savoir.** La coupe à 60 et 160 signes est approximative. Les contrôles comparent des chiffres, pas le sens des phrases. Textes relus par moi seul.
+
+## D-184 — Mission « Did the work pay? »
+
+**Pourquoi.** Le cas SEO s'arrêtait au plan. Le cours explique la comparaison avec un témoin, mais l'apprenant ne vérifiait jamais une décision qu'il avait lui-même prise.
+
+**Décision.** Une dernière étape, dix mois plus tard. L'agence écrit que les clics ont été multipliés par quatre, « grâce à nous ». Quatre calculs : la hausse ; la part due au travail, page par page, en comparant avec les pages non modifiées ; la valeur en euros ramenée à un mois ordinaire ; ce qu'il faut payer ensuite.
+
+**Ce que l'apprenant découvre.** La phrase de l'agence est vraie et ne prouve rien. Une page a réussi, l'autre a seulement suivi la saison. L'argent déjà payé n'est pas une raison de continuer.
+
+**Vérifié.** Réponses et chiffres de l'avis modèle recalculés par un test indépendant. Les contrôles existants ont refusé la première version (bonne réponse toujours la plus longue, boutique non annoncée comme fictive) ; corrigé avant tout commit.
+
+**À savoir.** Chiffres inventés, un seul mois comparé : l'avis modèle le dit. Les pages « non modifiées » supposent la même saison pour tous les produits.

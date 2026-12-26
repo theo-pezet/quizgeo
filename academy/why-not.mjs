@@ -268,6 +268,21 @@ export const WHY_NOT = {
     ["The lamp", "It is shown less often, but it can reach a better position, and each order brings money."],
     ["The shelves", "This is why the work is useful: they start low, and they bring the most euros once they rise."],
   ],
+  "mission.proof.rise": [
+    ["The position of each page", "It would explain how the page rose. It would not say what would have happened without the work."],
+    ["The clicks with the name", "They are left out on purpose: people who type this name already know the shop."],
+    ["The number of words", "This is what the agency did, not what the shop received."],
+  ],
+  "mission.proof.due": [
+    ["The work succeeded", "The pages nobody touched rose by 50% in the same months. Compare the lamp with them."],
+    ["It lost clicks", "It has 190 clicks, and about 180 were expected without the work. Nothing was lost."],
+    ["Nothing yet", "The work is ten months old, and the page of the shelves rose in the same time."],
+  ],
+  "mission.proof.next": [
+    ["The shop must continue", "This money is spent in both cases. Continuing does not bring it back, and it costs more each month."],
+    ["Add it to the price", "The new page costs €400, not more. What was paid before is the same if the shop says no."],
+    ["Divide it by the months", "A smaller figure each month is still money already spent. It does not change with the decision."],
+  ],
   "mission.exp.tests": [
     ["E2 only", "E2 has the smallest z of the three: with so few users, this difference can come from chance."],
     ["All three", "Compare each z with 1.96. The one of E2 is below."],
