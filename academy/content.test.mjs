@@ -119,6 +119,20 @@ const FORMULAS = {
     const unit = r2(price - cost - shipping - r2((price * feeRate) / 100));
     return { revenue: orders * price, gp: orders * (price - cost), contribution: orders * unit, result: orders * unit - fixed, breakEven: Math.ceil(fixed / unit) };
   },
+  "fin.promo-volume": ({ price, cost, off, orders }) => {
+    const before = price - cost, after = before - (price * off) / 100;
+    let need = 0;
+    while (need * after < orders * before - 1e-6) need++;
+    return { before, after, need };
+  },
+  "fin.promo-result": ({ normal, full, low, promo, later }) => {
+    const change = promo * low - normal * full, both = promo * low + later * full - 2 * normal * full;
+    return { change, both, choice: both > 0 ? 0 : change > 0 ? 1 : 2 };
+  },
+  "fin.promo-delivery": ({ added, margin, fee, already, more }) => {
+    const each = added * (margin / 100) - fee;
+    return { each, given: already * fee, result: more * each - already * fee };
+  },
   "fin.price-cut": ({ price, cost, shipping, feeRate, fixed, cut }) => {
     const unit = (p) => r2(p - cost - shipping - r2((p * feeRate) / 100));
     const after = unit(r2(price * (1 - cut / 100)));
@@ -895,6 +909,7 @@ test("worked examples are arithmetically right", () => {
     "fin.sheet-lookup": [[3 * 12, 36]],
     "fin.sheet-report": [[(100 * 10 + 900 * 50) / 100, 460], [(460 / 1000) * 100, 46], [(10 + 50) / 2, 30]],
     "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
+    "fin.promotions": [[50 - 30, 20], [50 * 0.9 - 30, 15], [300 * 20, 6000], [6000 / 15, 400], [Math.round((400 / 300 - 1) * 100), 33], [Math.round((5 / 20) * 100), 25], [20 - 50 * 0.2, 10]],
     "fin.sheet-dates": [[(Date.UTC(2026, 2, 3) - Date.UTC(2026, 1, 27)) / 86400000, 4], [1 + 3, 4]],
     "fin.sheet-text": [["DE_search_boxes".indexOf("_", 3) + 1, 10], [10 - 4, 6], ["DE_email_boxes".indexOf("_", 3) + 1, 9], [9 - 4, 5]],
     "cust.basics": [[150000 / 3000, 50], [3000 / 2000, 1.5], [150000 / 2000, 75], [50 * 1.5, 75]],

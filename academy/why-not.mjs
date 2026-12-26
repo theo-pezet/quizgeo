@@ -298,6 +298,11 @@ export const WHY_NOT = {
     ["The price of the", "It is the same with or without the check, so it does not change the decision."],
     ["The pages that nobody", "A page without visits makes few returns. This would make the problem smaller, not more serious."],
   ],
+  "fin.promo-result": [
+    ["It earned money, even", "Add the two changes. Together they are below 0: the shop would have more money without the promotion."],
+    ["It earned money, then", "Look at the sign of each change, the promotion week first, then the two weeks together."],
+    ["It lost money", "In the promotion week, the change is above 0: that week brought more than a normal one."],
+  ],
   "mission.monday.read": [
     ["Search is growing", "Its growth is one hotel. Without this order, search brought €90, against €350 the week before."],
     ["The other customers", "There were 5 other orders, against 6 the week before. One order less is not an alarm."],

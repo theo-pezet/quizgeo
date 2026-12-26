@@ -968,5 +968,16 @@
  "mission.monday.clean@1": "f7e4a98140e807de",
  "mission.monday.weeks@1": "79e3142d39b1eeb8",
  "mission.monday.channels@1": "142c09edea4b2ddc",
- "mission.monday.read@1": "166f99c505628c4f"
+ "mission.monday.read@1": "166f99c505628c4f",
+ "fin.promo-volume@1": "93129fc1b7965f58",
+ "fin.promo-result@1": "aa2cbb45f6c2673b",
+ "fin.promo-delivery@1": "62b1e83239674093",
+ "check.fin.promotions.whole@1": "0cc0f03974ff7d48",
+ "check.fin.promotions.half@1": "c4afa3d5d0e16cee",
+ "check.fin.promotions.groups@1": "20def06d8852b882",
+ "check.fin.promotions.best-week@1": "3f000715e6c3ea3f",
+ "check.fin.promotions.basket@1": "564eaea9b8e4ddf2",
+ "check.fin.promotions.always@1": "428e65a9c444c0bb",
+ "bank.fin.promotions@1": "6487dfaa445d0350",
+ "bank.fin.promotions@2": "6487dfaa445d0350"
 }

@@ -1741,3 +1741,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Test changé.** `why-not.test.mjs` (à moi, non publié) demandait que la place de la bonne réponse change dans une mission. Avec une seule question à choix, il refuse maintenant seulement la première place.
 
 **À auditer.** Chiffres inventés, textes relus par moi seul. Après un retour à QA9 avec un exercice de cette mission ouvert : même effet que D-196.
+
+## D-207 — Leçon : ce que coûte une promotion
+
+**Manque.** La finance expliquait la contribution et une baisse de prix, mais rien n'apprenait à répondre à « on fait −20 % cette semaine ? ». C'est une des premières questions posées à un marketeur.
+
+**Décision.** Leçon « What a promotion costs », trois exercices : commandes nécessaires pour gagner autant, promotion lue avec la semaine creuse qui suit, livraison offerte à partir d'un montant. Une compétence en trois facettes, six questions.
+
+**Règle citée.** Dans l'Union européenne, le prix « avant » est normalement le plus bas des 30 derniers jours (directive 98/6/CE, article 6 bis). La leçon renvoie au juriste pour les exceptions. Écrit de mémoire : la page officielle n'a pas été ouverte, à vérifier.
+
+**À auditer.** Chiffres inventés, textes relus par moi seul. Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.

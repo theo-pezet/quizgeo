@@ -41,6 +41,20 @@ export const TYPICAL = {
     rate: [[r.contribution, "This is the contribution in euros. Divide it by the price for a rate."], [((r.contribution + r.fee) / r.price) * 100, "The payment fee is missing from the costs."], [((r.contribution + r.shipping) / r.price) * 100, "Shipping is missing from the costs."]],
   }),
   "fin.break-even-ads": (r) => ({ units: [[Math.ceil(r.fixed / r.unit), "Advertising is missing: add it to the fixed costs before dividing."], [Math.floor((r.fixed + r.ads) / r.unit), "Round up: this number of orders leaves a small loss."], [Math.ceil(r.ads / r.unit), "This covers the advertising alone. Add the fixed costs."]] }),
+  "fin.promo-volume": (r, want) => ({
+    before: [[r.price, "This is the price. Take away the costs of the order."]],
+    after: [[(r.price * (100 - r.off)) / 100, "This is the new price. Take away the costs of the order."], [want.before * (1 - r.off / 100), "The discount is on the price, not on what the order brings."], [(r.price - r.cost) - r.off, "The discount is a percentage of the price, not an amount in euros."]],
+    need: [[Math.ceil((r.orders * (100 + r.off)) / 100), `${r.off}% more orders are not enough: each one brings much less than before.`], [Math.floor((r.orders * want.before) / want.after), "Round up: with one order less, the week brings a little less than a normal one."], [Math.ceil((r.orders * want.before) / want.after) - r.orders, "These are the extra orders. The question asks for all the orders of the week."]],
+  }),
+  "fin.promo-result": (r) => ({
+    change: [[(r.promo - r.normal) * r.full, "In the promotion week, an order brings less. Use the amount of that week."], [r.promo * r.low, "This is what the promotion week brought. Take away a normal week."], [r.normal * r.full - r.promo * r.low, "The size is right. Turn the subtraction round: the promotion week minus a normal week."], [(r.promo - r.normal) * r.low, "A normal week brings the full amount for each order, not the lower one."]],
+    both: [[r.promo * r.low + r.later * r.full, "This is what the two weeks brought. Take away two normal weeks."], [r.promo * r.low + r.later * r.full - r.normal * r.full, "Compare two weeks with two normal weeks, not with one."], [(r.later - r.normal) * r.full, "This is the week after alone. Add the change of the promotion week."], [(r.promo + r.later - 2 * r.normal) * r.full, "In the promotion week, an order brings less. Use the amount of that week."]],
+  }),
+  "fin.promo-delivery": (r, want) => ({
+    each: [[(r.added * r.margin) / 100, "Take away the delivery, which the shop now pays."], [r.added - r.fee, "Only the margin on these products is a gain, not their whole price."], [r.added, "Only the margin on these products is a gain. Then take away the delivery."], [((r.basket + r.added) * r.margin) / 100 - r.fee, "The first products of the basket were already sold. Count only those that were added."]],
+    given: [[(r.already + r.more) * r.fee, "The delivery of those who added products is already counted in the first answer."], [r.more * r.fee, "These customers added products. The question is about the others, who were already above."]],
+    result: [[r.more * want.each, "Take away what is given to those already above."], [r.already * r.fee - r.more * want.each, "The size is right. Turn the subtraction round: the gain minus what is given."], [r.more * want.each - (r.already + r.more) * r.fee, "The delivery of those who added products was already taken away in the first answer."]],
+  }),
   "fin.price-cut": (r) => ({
     before: [[Math.floor(r.fixed / r.unit), "Round up: this number of orders leaves a small loss."], [Math.ceil(r.fixed / r.price), "You divided by the price. Only the contribution of an order pays the fixed costs."]],
     after: [[Math.ceil(r.fixed / (r.unit * (1 - r.cut / 100))), "The cut was applied to the contribution. It applies to the price; the costs do not fall, so the contribution falls more."], [Math.ceil(r.fixed / (r.price * (1 - r.cut / 100))), "You divided by the new price. Use the new contribution of an order."]],
