@@ -2532,7 +2532,8 @@ ol.trail button.t:hover {
   background: var(--brand-soft);
 }
 
-/* 901–1100 px: icon rail (76 px), labels visually hidden but accessible via aria-label. */
+/* 768–1100 px: a rail of 76 px, with the name under each icon. A finger has no
+   tooltip: icons alone said nothing. */
 @media (max-width: 1100px) and (min-width: 768px) {
   :root {
     --sidebar-w: 76px;
@@ -2549,15 +2550,19 @@ ol.trail button.t:hover {
     width: 100%;
   }
   .sidebar .brand .brandtext,
-  .sidebar .nav > span,
+  .sidebar .nav small,
   .sidebar .navlabel,
   .sidebar .bottom {
     display: none;
   }
   .sidebar .nav,
   .sidebar .nav-sec .nav {
+    flex-direction: column;
     justify-content: center;
-    padding: 11px 10px;
+    gap: 3px;
+    padding: 8px 2px;
+    font-size: min(0.6875rem, 1.6vw); /* large text of the browser: the word still fits */
+    text-align: center;
   }
   .sidebar .nav svg {
     width: 20px;
@@ -4146,8 +4151,12 @@ p.tag {
 
 /* The bar at the top of a phone has room for the name of the page, not for its
    lab too. The line above the title already says which exercise it is. */
+@media (max-width: 900px) {
+  .crumb-lab {
+    display: none;
+  }
+}
 @media (max-width: 767px) {
-  .crumb-lab,
   .pybrief > .tag {
     display: none;
   }

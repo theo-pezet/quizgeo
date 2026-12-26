@@ -1402,3 +1402,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Aussi.** Le dossier des quatre expériences se lit en fiches sur téléphone : sa dernière colonne, les remarques de l'équipe, était hors de l'écran. La page Missions n'annonce plus comme « à venir » des cas qui existent déjà ; il ne reste que le plan SEO.
 
 **À savoir.** Le calcul demandé n'a pas changé. Les résultats déjà obtenus restent acquis.
+
+## D-180 — Sur tablette, le menu a des mots
+
+**Trouvé** en regardant pour la première fois les écrans à 768 et 1 024 pixels. Le menu n'y montrait que sept icônes. Un doigt ne fait pas apparaître d'infobulle : il fallait deviner.
+
+**Décision.** Le nom est écrit sous chaque icône, sans élargir la colonne (76 pixels). Il tient aussi quand le texte du navigateur est doublé. Rien d'autre n'était cassé sur les pages regardées : accueil, laboratoires, missions, passeport, bibliothèque, un exercice Finance, Python et ATLAS.
+
+**À savoir.** Écran simulé seulement, sans vraie tablette.

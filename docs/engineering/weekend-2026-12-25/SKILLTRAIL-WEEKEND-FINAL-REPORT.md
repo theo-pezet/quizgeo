@@ -164,7 +164,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 179 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 180 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -196,6 +196,7 @@ Les 179 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Passeport Finance : 36 compétences comptées plusieurs fois (D-178) | Une ligne par chapitre au lieu d'une par compétence | Une seule ligne ; un test le vérifie |
 | Une formule coupée sur téléphone se lisait comme une égalité fausse (D-178) | Le navigateur coupait n'importe où | Coupée d'abord avant « = » ; un test le vérifie |
 | Deux missions Finance : la bonne réponse toujours en premier (D-179) | Cas fixes, options jamais mélangées | Nouvelles versions ; un test contrôle place et longueur |
+| Menu sans aucun mot sur tablette (D-180) | Icônes seules entre 768 et 1 100 pixels | Nom sous chaque icône |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
