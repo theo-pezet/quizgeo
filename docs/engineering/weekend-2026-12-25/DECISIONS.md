@@ -1758,4 +1758,4 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 
 **Décision.** « What is a click worth? » : prix maximum d'un clic, recherches à arrêter, enchère plus haute jugée sur ce qu'elle ajoute. « E-mail: read a newsletter in euros » : taux sur les e-mails arrivés, euros pour 1 000 e-mails, coût des lecteurs qui partent. Six exercices, douze questions, deux compétences. Les ouvertures sont présentées comme peu fiables.
 
-**À auditer.** Chiffres inventés, textes relus par moi seul. La remarque sur les ouvertures est écrite de mémoire (source citée dans `PROGRAM.md`, page non ouverte). Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.
+**À auditer.** Chiffres inventés, textes relus par moi seul. La remarque sur les ouvertures est confirmée par des fournisseurs d'e-mail (recherche web du 26 décembre) ; la page d'Apple n'a pas été trouvée. Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.
