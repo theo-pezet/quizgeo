@@ -1,3 +1,7 @@
+import { PRACTICE_TEMPLATES } from "./python/content/harbor-pine.mjs";
+import { projectState } from "./python/project-brief.mjs";
+import { headOf } from "./python/projects.mjs";
+
 // "Run Harbor & Pine": the real projects of the labs, in the order of a company's
 // life. Optional. It holds no exercise, no storage and no score of its own: each
 // status is read from what the labs already saved.
@@ -31,6 +35,11 @@ export const SEARCH_CASE = Object.freeze([
   { stage: "5 · Check", key: "seo-proof", lab: "finance", id: "mission.proof", title: "Ten months later: did the work pay?", why: "The clicks are much higher, and the agency takes all the credit. The season helped too.", make: "The part that comes from the work, and your answer to the agency" },
 ].map(Object.freeze));
 
+function pythonFinished(data, name) {
+  const p = data.projects[name], t = PRACTICE_TEMPLATES[p.template];
+  return Boolean(t && p.files) && projectState(t, (path) => p.files[path] && headOf(p.files[path]), data.reviews?.[name]?.checked).finished;
+}
+
 const LABS = { atlas: "ATLAS", python: "Python", finance: "Finance" };
 const TEXT = { passed: "Passed", started: "Started", new: "Not started", loading: "Checking…", error: "Could not be read" };
 
@@ -50,8 +59,8 @@ export function journeySteps(data, missions, { atlas = true, steps = JOURNEY } =
     const unread = !data[step.lab + "Loaded"] ? "loading" : data[step.lab + "Error"] ? "error" : null;
     if (step.lab === "python") {
       const mine = Object.entries(data.python?.projects ?? {}).filter(([, p]) => p?.template === step.id).map(([name]) => name);
-      // The lab does not record whether a project is finished, so neither do we.
-      return at(unread ?? (mine.length ? "started" : "new"), mine.length ? "py-pjopen-" + mine[0] : "py-projects");
+      const finished = mine.find((name) => pythonFinished(data.python, name));
+      return at(unread ?? (finished ? "passed" : mine.length ? "started" : "new"), mine.length ? "py-pjopen-" + (finished ?? mine[0]) : "py-pjshow-" + step.id, !unread && finished ? "Finished" : undefined);
     }
     const { htmlAttempts = [], htmlDrafts = [], jsModules = [] } = data.atlas ?? {};
     const forms = step.id.startsWith("atlas.forms-");

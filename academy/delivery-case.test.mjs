@@ -112,7 +112,7 @@ test("the path says where each step is, from saved facts only", () => {
   const empty = { atlas: null, atlasLoaded: true, atlasError: null, python: null, pythonLoaded: true, pythonError: null };
   const go = (data, missions, options) => journeySteps({ ...empty, ...data }, missions, { steps: DELIVERY_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
   assert.deepEqual(go({}, []), [
-    ["case-hand", "new", "l-lesson-mission.delivery"], ["case-all", "new", "py-projects"],
+    ["case-hand", "new", "l-lesson-mission.delivery"], ["case-all", "new", "py-pjshow-harbor-pine-delivery"],
     ["case-page", "new", "atlas-forms-open-atlas.forms-case-delivery"], ["case-advice", "new", "l-item-mission.delivery|recommend"],
   ]);
   const python = { projects: { delivery: { template: "harbor-pine-delivery" }, old: { template: "harbor-pine-orders" } } };
