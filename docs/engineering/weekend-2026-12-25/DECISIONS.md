@@ -1004,3 +1004,11 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Décision.** Nouvelles versions : mêmes cas, mêmes questions, mêmes réponses attendues, étapes de calcul ajoutées (`exercises/shown.mjs`). Les versions publiées restent. Un test relit chaque calcul affiché, sur 150 cas par exercice, et refuse une égalité fausse.
 
 **Aussi.** Une mission où l'on a répondu faux affichait « Not started ». Elle affiche « 0/4 steps solved ».
+
+## D-148 — Finance : repartir de ses propres réponses arrondies n'est plus une erreur
+
+**Constat.** La page demande deux décimales. Quand une réponse se calcule à partir d'une autre, repartir de sa réponse arrondie donnait souvent un résultat compté faux. Mesuré sur 400 tirages : hausse relative d'un test A/B, 326 ; effet minimal détectable, 294 ; valeur z, 114. La droite de régression a le même défaut.
+
+**Décision.** Dans cinq exercices (`exp.lift`, `exp.mde`, `exp.ztest`, `stat.se`, `ana.regression`), ce résultat est accepté si les réponses de départ sont justes. La page le dit et donne la valeur sans arrondi intermédiaire. Une première réponse fausse n'entraîne jamais l'acceptation de la suivante.
+
+**Limite.** La liste des calculs suivis est écrite à la main. Les autres exercices ont été balayés par un script, dont j'ai lu les résultats : d'autres cas existent (part incrémentale recalculée depuis deux ROAS arrondis, marge × chiffre d'affaires), mais ce n'est pas le chemin demandé. À auditer.

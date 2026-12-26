@@ -3,6 +3,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { EXERCISES } from "./registry.mjs";
 import { SHOWN_STEPS } from "./shown.mjs";
+import * as P from "../progress.mjs";
+import { LESSONS } from "../content/index.mjs";
 import { STEPS as QBR } from "../content/mission-qbr.mjs";
 import { STEPS as EXP } from "../content/mission-exp.mjs";
 
@@ -27,7 +29,7 @@ test("the same cases and the same expected values, with more in the correction",
   for (const [id, { from }] of Object.entries(SHOWN_STEPS))
     for (const seed of seeds) {
       const now = EXERCISES[`${id}@${from + 1}`](seed), before = EXERCISES[`${id}@${from}`](seed);
-      const rest = ({ id: _id, steps: _steps, diagnose: _d, ...x }) => x;
+      const rest = ({ id: _id, steps: _steps, diagnose: _d, follow: _f, ...x }) => x;
       assert.deepEqual(rest(now), rest(before), id);
       assert.doesNotMatch(now.steps.join(" "), /undefined|NaN|Infinity|--|−-|-\d/, `${id} ${now.steps.join(" | ")}`);
     }
@@ -48,4 +50,42 @@ test("every calculation shown gives the result shown", () => {
 test("the reader of calculations sees a wrong one", () => {
   assert.equal(calculations("Growth: €375 ÷ €250 − 1 = 40%").filter(holds).length, 0);
   assert.equal(calculations("Growth: €375 ÷ €250 − 1 = 50%").filter(holds).length, 1);
+});
+
+const place = (id) => LESSONS.flatMap((l) => (l.exercises ?? []).map((e) => [l.id, e.id, e.generator.id])).find(([, , g]) => g === id);
+function grade(id, seed, answersFor) {
+  const s = P.initial(), [lesson, item] = place(id);
+  const p = P.beginItem(s, lesson, item, { seed });
+  const f = Object.fromEntries(p.snapshot.fields.map((x) => [x.key, x.expected]));
+  return P.submitItem(s, P.slotOf(lesson, item), Object.fromEntries(Object.entries(answersFor(f, EXERCISES[`${p.generator.id}@${p.generator.version}`](seed).raw)).map(([k, v]) => [k, String(v)])));
+}
+const two = (x) => (Math.round(x * 100) / 100).toFixed(2);
+
+test("starting from one's own rounded answers is accepted, and said", () => {
+  const ways = {
+    "exp.lift": (f) => ({ ...f, abs: two(f.b - f.a), rel: two(100 * (f.b / f.a - 1)) }),
+    "exp.mde": (f, x) => ({ ...f, rel: two(f.mde / x.p) }),
+    "exp.ztest": (f, x) => ({ ...f, z: two((100 * (x.k2 - x.k1)) / x.n / f.se) }),
+    "stat.se": (f) => ({ ...f, se4: two(f.se / 2) }),
+    "ana.regression": (f, x) => { const m = (a) => a.reduce((t, v) => t + v, 0) / a.length, a = two(m(x.ys) - f.b * m(x.xs)); return { ...f, a, pred: two(Number(a) + f.b * x.x0) }; },
+  };
+  for (const [id, way] of Object.entries(ways)) {
+    let said = 0;
+    for (const seed of seeds) {
+      const { items } = grade(id, seed, way);
+      assert.ok(items.every((i) => i.status === "correct"), `${id} ${seed} ${JSON.stringify(items.filter((i) => i.status !== "correct"))}`);
+      said += items.filter((i) => /^Accepted: you started from your rounded answers/.test(i.message ?? "")).length;
+    }
+    if (id !== "stat.se") assert.ok(said > 0, id);
+  }
+});
+
+test("a wrong first answer does not carry the next one, and a wrong method stays wrong", () => {
+  const status = (r) => Object.fromEntries(r.items.map((i) => [i.key, i.status]));
+  for (const seed of seeds.slice(0, 40)) {
+    const wrongRate = status(grade("exp.lift", seed, (f) => ({ ...f, b: two(f.b + 1), abs: two(f.b + 1 - f.a), rel: two(100 * ((f.b + 1) / f.a - 1)) })));
+    assert.deepEqual([wrongRate.b, wrongRate.abs, wrongRate.rel], ["incorrect", "incorrect", "incorrect"]);
+    const other = status(grade("exp.lift", seed, (f) => ({ ...f, rel: two(100 * (1 - f.a / f.b) + 0.5) })));
+    assert.equal(other.rel, "incorrect");
+  }
 });

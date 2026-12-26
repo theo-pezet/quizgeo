@@ -260,3 +260,4 @@
 - NumPy et pandas : 326 conseils plus précis sur 1 264 programmes fautifs, deux conseils faux corrigés (D-145).
 - Jeu du trimestre : comparaison avec le budget du joueur, page plus lisible sur téléphone (D-146).
 - Finance : 25 corrections montrent maintenant le calcul, vérifié par un test (D-147).
+- Finance : une réponse calculée depuis ses propres réponses arrondies est acceptée et signalée, dans cinq exercices (D-148).

@@ -899,7 +899,21 @@ export function submitItem(s, slot, answers) {
     const message = ok || f.type === "choice" ? null : (typical ?? typicalMistake(p.generator?.id, ex, p.snapshot.fields, f.key, x) ?? generalDiagnosis(f, x) ?? fromTheFigures(p.snapshot.data, otherCases(p.generator), f, x) ?? fromTheSteps(ex?.steps, f, x));
     return { key: f.key, label: f.label, unit: f.unit, type: f.type, options: f.options, status: ok ? "correct" : "incorrect", answer: x, expected: f.expected, message };
   });
-  return finish(s, slot, p, { items }, answers);
+  return finish(s, slot, p, { items: followedFrom(ex, items) }, answers);
+}
+
+// A field calculated from the learner's own right answers to other fields. The
+// page asks for two decimals: starting again from them is not a mistake.
+function followedFrom(ex, items) {
+  if (!ex?.follow) return items;
+  const read = Object.fromEntries(items.map((i) => [i.key, i.answer]));
+  const right = new Set(items.filter((i) => i.status === "correct").map((i) => i.key));
+  return items.map((i) => {
+    const rules = i.status === "correct" ? [] : (ex.follow[i.key] ?? []);
+    if (!rules.some(({ from, value }) => from.every((k) => right.has(k)) && Math.abs(value(read, ex.raw) - i.answer) <= 0.0101)) return i;
+    right.add(i.key); // the next field can start from this one
+    return { ...i, status: "correct", message: `Accepted: you started from your rounded answers. Without rounding on the way: ${i.expected}${i.unit === "%" ? "%" : ""}.` };
+  });
 }
 
 // Records a graded item: one result per skill (correct only if all of its
