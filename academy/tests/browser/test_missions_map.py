@@ -7,7 +7,7 @@ def test_the_map_leads_to_each_part_and_counts_what_is_done(page):
     page.locator('#nav [data-nav="missions"]').click()
     rows = page.locator("#missionsMap button")
     names = [text.split("\n")[0] for text in rows.all_inner_texts()]
-    assert len(names) == 4
+    assert len(names) == 5
     page.set_viewport_size({"width": 390, "height": 844})
     for i, name in enumerate(names):
         rows.nth(i).click()

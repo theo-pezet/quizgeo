@@ -15,6 +15,8 @@ Sept activités, un projet, puis une activité sur les résultats de recherche u
 | `forms-page-search` | `<title>`, description, plan de titres, texte des liens |
 | `forms-page-letter-repair` | un formulaire qui n'envoie rien : champ sans `name`, `type`, étiquette, contraste, image, liste |
 | `forms-page-guide` | un bon article que personne n'ouvre : titre copié d'une autre page, fausse promesse, titres en gras |
+| `forms-page-share` | le lien partagé : `og:title`, `og:description`, `og:image` et son `alt`, `og:url` |
+| `forms-page-data` | données d'un produit (JSON-LD, schema.org) : prix, stock, image, faux avis à retirer |
 
 ## Contrat `atlas-page@1`
 
@@ -44,3 +46,11 @@ La seule différence de CSP avec les Modules 0 et 1 est `img-src data:`. 31 atta
 - `:invalid`, `srcset`, `<picture>` et les polices ne sont pas enseignés.
 - Le bac à sable bloque l'envoi avant la validation du navigateur : le message « champ obligatoire » n'apparaît pas dans l'aperçu.
 - La limite d'exercices enregistrés passe de 50 à 100. Une version antérieure du site refuse, sans l'effacer, un travail qui touche plus de 50 de ces exercices.
+
+## Lien partagé et données de produit (D-212)
+
+- `item.share` : l'aperçu montre d'abord une imitation de la carte d'un lien partagé. Les textes passent par `escapeText` ou `escapeAttr`. L'image n'est jamais chargée : si l'adresse écrite est celle de l'exercice, Academy montre un de ses propres dessins ; sinon, « No picture ».
+- `item.offer` : une ligne de plus sous le résultat de recherche, avec le prix et le stock lus dans les données.
+- Un seul script est lu : `<script type="application/ld+json">`, sans autre attribut. Le moteur le retire du HTML avant toute lecture, le garde comme texte dans `page.data`, et le passe à `JSON.parse`. Il n'est ni exécuté ni recopié dans l'aperçu. Tout autre `<script>` reste une balise refusée.
+- La virgule en trop est dite une seule fois : les autres contrôles lisent les données comme si elle n'y était pas.
+- Limite : ce lecteur ne connaît que ce que l'exercice demande. Il ne remplace pas l'outil d'un moteur de recherche.

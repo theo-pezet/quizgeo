@@ -65,7 +65,7 @@ import {
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
 import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
-import { DELIVERY_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
+import { DELIVERY_CASE, MONDAY_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
@@ -1643,6 +1643,10 @@ function searchCase() {
   const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: SEARCH_CASE }));
   return `<div class="section" id="searchCase"><div class="sectionhead"><h2>From a search to a sale</h2><span class="tag">Case</span></div><p class="muted">People search, see the shop in a list of results, and few open it. Which page deserves the work, and what must change in it? Calculate by hand, read the whole report with Python, repair the page, write your plan, then check what it really changed. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
+function mondayCase() {
+  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: MONDAY_CASE }));
+  return `<div class="section" id="mondayCase"><div class="sectionhead"><h2>The report of every Monday</h2><span class="tag">Case</span></div><p class="muted">Someone makes the weekly report again and again, and it takes an hour each time. Do it once in a spreadsheet, write the message to the owner, then write the program that does the rest. The same orders are used from start to end, and you can stop after the second step.</p><div class="rows">${rows}</div></div>`;
+}
 // What the page holds, before its forty rows: where to go, how far you are.
 function missionsMap() {
   const done = (list, passed) => `${list.filter(passed).length} of ${list.length} done`;
@@ -1652,6 +1656,7 @@ function missionsMap() {
     ["journey", "Run Harbor &amp; Pine", "Projects from each lab", path()],
     ["deliveryCase", "One question, three labs", "Is free delivery from €50 right?", path(DELIVERY_CASE)],
     ["searchCase", "From a search to a sale", "Which page should be improved first?", path(SEARCH_CASE)],
+    ["mondayCase", "The report of every Monday", "How do you make it once, for all the weeks?", path(MONDAY_CASE)],
     ["financeMissions", "Missions without code", "Calculate, then write your advice", done(cases, (m) => m.finished)],
   ];
   return `<div class="section panel" id="missionsMap"><h2>On this page</h2><ul class="atlas-path">${parts
@@ -1669,6 +1674,7 @@ function missions() {
     journeySection() +
     deliveryCase() +
     searchCase() +
+    mondayCase() +
     (lessonsUI.missionRows() ? `<div class="section" id="financeMissions"><h2>Missions without code</h2><p class="muted">No code: a calculator is enough. Each one ends with a short text for the person who decides.</p><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
     `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">The Python lab${atlasUI ? " and ATLAS have projects of their own" : " has projects of its own"}: open ${atlasUI ? "a lab" : "the lab"} from Learn.</div>`
   );

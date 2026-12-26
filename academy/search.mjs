@@ -61,6 +61,8 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "kpi, kpis, indicator, indicators": "metric",
   "subtotal, sum": "total",
   "seo, google, search engine, search engines, search console, ranking, meta description, title tag, snippet, serp, référencement": "list of results",
+  "open graph, og tags, og image, social card, link preview, share image, twitter card, partage": "shared link",
+  "structured data, schema.org, json ld, jsonld, rich result, rich results, rich snippet, product schema, données structurées": "a search engine reads",
   "coupon, coupons, promo code, voucher": "discount",
   "cpa, cost per acquisition": "cac",
   // French, for learners who know the idea before its English name.

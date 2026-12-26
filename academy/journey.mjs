@@ -35,6 +35,13 @@ export const SEARCH_CASE = Object.freeze([
   { stage: "5 · Check", key: "seo-proof", lab: "finance", id: "mission.proof", title: "Ten months later: did the work pay?", why: "The clicks are much higher, and the agency takes all the credit. The season helped too.", make: "The part that comes from the work, and your answer to the agency" },
 ].map(Object.freeze));
 
+// "The report of every Monday": once by hand, the message, then the program.
+export const MONDAY_CASE = Object.freeze([
+  { stage: "1 · Do it by hand", key: "monday-hand", lab: "finance", id: "mission.monday", title: "Make the report in a spreadsheet", why: "The dashboard says that revenue has doubled. You have the raw export, and an hour.", make: "Three clean sheets, and the order that made the week" },
+  { stage: "2 · Say it", key: "monday-advice", lab: "finance", id: "mission.monday", part: "recommend", title: "Write to the owner", why: "The owner reads four lines. They decide with them.", make: "A short message, with what you propose" },
+  { stage: "3 · Do it once for all", key: "monday-all", lab: "python", id: "harbor-pine-monday", title: "Write the program that makes the report", why: "The same work comes back every Monday. Your program must first find your figures again.", make: "A Python program that writes the report of any week" },
+].map(Object.freeze));
+
 function pythonFinished(data, name) {
   const p = data.projects[name], t = PRACTICE_TEMPLATES[p.template];
   return Boolean(t && p.files) && projectState(t, (path) => p.files[path] && headOf(p.files[path]), data.reviews?.[name]?.checked).finished;
