@@ -16,6 +16,9 @@ const OTHERS = {
   sitemap: [
     `def compare(listed, pages):\n    good = []\n    for p in pages:\n        if p["status"] == 200 and p["noindex"] is False:\n            good.append(p["url"])\n    return [sorted(u for u in good if u not in listed), sorted({u for u in listed if u not in good})]`,
   ],
+  "slow-page": [
+    `def seconds(files, megabits):\n    kilobits = 0\n    for f in files:\n        kilobits += f["kb"] * 8\n    return round(kilobits / (megabits * 1000), 3)\n\ndef too_large(files, shown):\n    out = []\n    for f in files:\n        if f.get("width") and f["width"] > 2 * shown[f["name"]]:\n            share = 4 * shown[f["name"]] ** 2 / f["width"] ** 2\n            out.append([f["name"], round(f["kb"] * (1 - share), 2)])\n    out.sort(key=lambda p: -p[1])\n    return out`,
+  ],
   "why-hidden": [
     `def why_hidden(page, blocked):\n    if page["path"].startswith(tuple(blocked)):\n        return "blocked by robots.txt"\n    if page["status"] != 200:\n        return "status " + str(page["status"])\n    if "noindex" in page and page["noindex"]:\n        return "noindex"\n    if page.get("canonical", page["path"]) not in (page["path"], None, ""):\n        return "the page names " + page["canonical"] + " instead"`,
   ],
@@ -24,6 +27,11 @@ const OTHERS = {
 test("the closed site of the first activity really closes the lamps", () => {
   assert.match(exerciseById["py9.robots"].instructions[0], /wrote only \/la/);
   assert.match(exerciseById["py9.robots"].starter, /Disallow: \/la\n/);
+});
+
+test("the page of the title really takes about eight seconds", () => {
+  const kb = [...exerciseById["py9.slow-page"].starter.matchAll(/"kb": (\d+)/g)].reduce((n, m) => n + +m[1], 0);
+  assert.equal(Math.round((kb * 8) / 4000), 8);
 });
 
 test("other right ways of writing pass", { timeout: 60_000 }, async (t) => {

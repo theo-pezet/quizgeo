@@ -1953,3 +1953,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Chiffres du corrigé recalculés sans Python ; 15 erreurs types refusées, dont l'ordre à égalité (un premier test la laissait passer par chance, corrigé) ; une autre écriture donne la même page ; essai dans le navigateur et avec pytest.
 
 **Limites.** Données inventées. Pluriels non réunis, c'est dit. Les commandes attendues supposent que tous les clics se valent. Le corrigé rappelle qu'une partie de la perte est due au hasard. Inconnu de QA9 : même remarque que D-211.
+
+## D-229 — Python : pourquoi cette page est-elle lente ?
+
+**Pourquoi.** « page speed » et « core web vitals » ne menaient à rien. La cause la plus fréquente est une photo trop grande, et il suffit de peser la page pour la voir.
+
+**Contenu.** « Eight seconds to see a lamp », dans « Web data: first steps ». Le temps de réception (kilo-octets contre mégabits : le piège du facteur 8), puis les images trop grandes pour leur place et ce qu'elles coûtent pour rien (largeur divisée par deux, poids divisé par quatre).
+
+**Contrôle.** 300 tirages sans refus injuste ; 10 erreurs types refusées sur 60 tirages chacune ; 46 variantes automatiques, les 19 acceptées ne touchent que les données d'exemple et l'affichage. Une autre écriture passe, arrondie au centième.
+
+**Limites.** Le poids en fonction de la surface est une estimation, c'est dit. Le serveur, les programmes et les mesures « Core Web Vitals » elles-mêmes ne sont pas enseignés : seulement annoncés comme absents. Inconnue de QA9.

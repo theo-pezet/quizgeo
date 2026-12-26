@@ -67,6 +67,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "raise a price, raise the price, raise prices, price increase, price rise, increase prices, pricing strategy, elasticity, price elasticity, inflation, hausse de prix, augmenter un prix": "lamp cost more",
   "ai overview, ai overviews, ai search, ai visibility, visibility, geo, aeo, generative engine optimization, perplexity, brand mention, brand mentions, share of voice, visibilité": "ai assistants",
   "negative keyword, negative keywords, mots clés négatifs, search terms, search terms report, google ads": "words waste our money",
+  "page speed, site speed, loading time, load time, core web vitals, web vitals, slow page, slow website, image weight, image size, compress images, vitesse de page": "seconds to see a lamp",
   "tam, sam, som, tam sam som, addressable market, market sizing, market potential, taille de marché, étude de marché, market study": "market size",
   "satisfaction, customer satisfaction, satisfaction score, net promoter score, csat, questionnaire, feedback, poll": "nps",
   "robots txt, robots, robots.txt, crawl, crawler, googlebot, disallow, indexing, noindex, not indexed, technical seo": "disappeared from google",
