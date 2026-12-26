@@ -1657,3 +1657,5 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Le brief liste ces leçons, avec leur durée, un lien, et « ✓ practised » dès qu'un exercice de la leçon est réussi. C'est un conseil, jamais un verrou.
 
 **Limite.** « practised » veut dire un exercice réussi, pas la leçon maîtrisée.
+
+**Suite.** Sur Today, « Deep work » proposait toujours la première mission du programme. Il propose maintenant la mission commencée, sinon celle dont le plus de leçons ont été pratiquées, sinon la première.
