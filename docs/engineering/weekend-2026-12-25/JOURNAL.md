@@ -263,3 +263,4 @@
 - Finance : 25 corrections montrent maintenant le calcul, vérifié par un test (D-147).
 - Finance : une réponse calculée depuis ses propres réponses arrondies est acceptée et signalée, dans cinq exercices (D-148).
 - Finance : un mauvais choix reçoit maintenant sa raison (61 exercices, D-149).
+- PR 145 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `8f9bec3`.
