@@ -112,13 +112,13 @@
 | Module 8 : mesurer | Événements, consentement, entonnoir, test A/B | Règle simple, pas de test statistique |
 | Cas de la livraison | Finance, Python et ATLAS Module 9 sur la même question | Conseil final non noté automatiquement |
 | ATLAS Module 10 | Clavier, focus, annonces : 7 exercices, nouveau contrat de page | Aucun lecteur d’écran réel essayé |
-| ATLAS Module 11 | Débogage à partir d'une plainte : 6 exercices | Aucun apprenant réel |
+| ATLAS Module 11 | Débogage à partir d'une plainte : 9 exercices | Aucun apprenant réel |
 | ATLAS Module 12 | Git : enregistrer, comparer, annuler, branches, conflit, équipe : 10 exercices | Git simulé, comparé au vrai ; aucun apprenant réel |
 | ATLAS Module 1B | Images, tableaux, formulaires et états, en HTML et CSS : 8 exercices | Les contrôles lisent le code, pas l’écran ; aucun apprenant réel |
 | Bibliothèque « Python » et « Web » | Toutes les explications des leçons, avec recherche | — |
 | Historique du code (D-111, D-112) | Remettre une version ; un code non enregistré n’est jamais remplacé | Aucun essai sur un vrai appareil plein |
-| ATLAS Module 2B | Listes et objets pas à pas : 7 exercices | Aucun apprenant réel |
-| Python, texte et motifs | 9 activités avant le nettoyeur UTM | Aucun apprenant réel |
+| ATLAS Module 2B | Listes et objets pas à pas : 9 exercices | Aucun apprenant réel |
+| Python, texte et motifs | 11 activités avant le nettoyeur UTM | Aucun apprenant réel |
 | Python, premières statistiques | 9 activités, hasard simulé, sans bibliothèque | Aucun apprenant réel |
 | Python, erreurs et tests | 8 activités, tests joués sur des versions fausses | Aucun apprenant réel |
 | Python, NumPy | 9 activités, formes et axes vérifiés à la main | Aucun apprenant réel |
@@ -133,7 +133,7 @@
 | Python et SQL, premières lignes (D-122, D-124) | Commencer sans avoir jamais codé | Un résultat tapé à la main passe dans les premières activités |
 | Finance, leçons de tableur | Première formule, SUMIF, XLOOKUP, contrôles, rapport du lundi : 5 leçons | Comparé à LibreOffice, pas à Excel |
 | Bibliothèque « Compare » | La même question en tableur, SQL, Python et JavaScript | — |
-| Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 11 activités | Aucun vrai modèle ; prix inventés |
+| Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 13 activités | Aucun vrai modèle ; prix inventés |
 | Conseils mesurés (D-140 à D-145) | Des milliers de fautes glissées dans du code juste : JavaScript, Python, HTML, CSS, SQL, Git et tableur disent mieux quoi corriger | On mesure qu'un conseil existe, pas qu'il aide un vrai débutant |
 | Nombres et signes du téléphone (D-138, D-139) | « 156,800 » n'est plus noté faux ; les guillemets courbes sont expliqués | Aucun vrai clavier de téléphone essayé |
 | Recherche (D-129) | Trouve par d'autres noms et dans le texte des leçons | Liste de synonymes issue de mon jugement |
@@ -221,7 +221,7 @@ Les 168 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 3. Les trois formats de brouillon d'ATLAS se ressemblent et doivent être corrigés ensemble, comme pour D-035.
 4. Les captures de téléphone viennent d'un navigateur de bureau à 390 et 320 px.
 5. QA10 à QA12 préparées sans retour d'usage : un défaut visible seulement en ligne apparaîtrait tard.
-6. Premier chargement : 180 fichiers et 1,42 Mo compressés, contre environ 1 Mo lors de D-069 ; environ 10 s en 4G lente simulée. Le navigateur les garde ensuite. Charger un lab seulement quand on l'ouvre demanderait de revoir Today et le passeport : à décider avec une mesure sur Cloudflare.
+6. Premier chargement : 196 fichiers et 1,53 Mo compressés, contre environ 1 Mo lors de D-069 ; environ 10 s en 4G lente simulée. Le navigateur les garde ensuite. Charger un lab seulement quand on l'ouvre demanderait de revoir Today et le passeport : à décider avec une mesure sur Cloudflare.
 
 **Choix les moins certains :** refuser `fetch` et `await` aux apprenants ; la règle des 2 points du Module 8 ; le délai de 7 jours pour refaire un exercice.
 
