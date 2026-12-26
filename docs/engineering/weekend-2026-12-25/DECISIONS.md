@@ -1064,3 +1064,23 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Décision.** `python/console-tables.mjs` repère les tableaux imprimés (DataFrame, `describe()`, `info()`, tableaux NumPy à deux dimensions). Ils restent entiers et glissent sur le côté, au doigt ou au clavier. Les phrases et les dictionnaires se replient comme avant. Aucun caractère n'est changé.
 
 **Contrôle associé.** Les solutions de 198 exercices Python exécutées à 390 px, et toutes les pages Finance : rien d'autre ne dépasse. Les 23 activités de lecture n'ont pas été exécutées.
+
+## D-154 — ATLAS : les données de la page se lisent
+
+**Constat.** Dans « HTML of the page », les données de la boutique tenaient sur une seule ligne, jusqu'à 5 700 px de large, avec `&quot;` à la place de chaque guillemet. L'apprenant doit pourtant y lire les noms des champs. C'était aussi faux : dans un `<script>`, le HTML ne remplace pas `&quot;`.
+
+**Décision.** Un article par ligne, avec de vrais guillemets. Les données sont les mêmes (test sur chaque activité concernée). Les activités et leurs corrections ne changent pas.
+
+## D-155 — Python sur téléphone : l'exercice suivant s'ouvre sur sa consigne
+
+**Constat.** Après un exercice réussi, « Next » ouvrait le suivant sur l'onglet Console, vide. Il fallait deviner qu'il fallait toucher « Task ». Et l'état disait « Python 314.0.8 ready » : c'est le numéro de Pyodide, pas celui de Python.
+
+**Décision.** Un nouvel exercice s'ouvre toujours sur « Task ». L'état dit « Python 3.14 ready ». Le numéro exact de Pyodide reste dans l'infobulle de version.
+
+## D-156 — Passeport sur téléphone : une fiche par compétence
+
+**Constat.** À 390 px, les tableaux du passeport coupaient les mots : « Eviden-ce », « Pr-oo-fs », « Not practi-sed yet ». « Practice history » disait « No completed attempts yet » après un exercice Python réussi, sans préciser qu'il ne parle que de Finance.
+
+**Décision.** Sous 640 px, chaque ligne devient une fiche : la compétence, puis chaque valeur à côté de son titre. `card-tables.mjs` le fait pour Finance, Python et ATLAS. Les rôles ARIA gardent un vrai tableau pour un lecteur d'écran. L'historique précise qu'il ne concerne que Finance. Les dates Python s'écrivent « 2 Jan 2027 ».
+
+**Limite.** Avec toutes les compétences affichées, la page Finance est plus longue (environ 38 000 px contre 28 000). Par défaut, seules les compétences travaillées sont montrées.

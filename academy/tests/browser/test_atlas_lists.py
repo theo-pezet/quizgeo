@@ -139,3 +139,12 @@ def test_a_live_page_is_a_named_group_not_a_second_main(jspage):  # noqa: F811
     p.locator(PREVIEW + "#products li").nth(4).wait_for()
     assert p.locator("main").count() == 1  # Playwright also looks inside the preview
     assert p.get_by_role("group", name="Your page, live").count() == 1
+
+
+def test_the_data_of_the_page_can_be_read(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "list-cart")
+    p.locator("summary", has_text="HTML of the page").click()
+    shown = p.locator("pre", has_text="shop-data")
+    assert '\n  { "name": "Oak lamp", "price": 24, "quantity": 1 },\n' in shown.inner_text()
+    assert p.errors == []

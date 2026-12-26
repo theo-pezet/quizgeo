@@ -51,6 +51,9 @@ export function createPythonUI(ctx) {
   let opSeq = 0;
   let clientRunActive = false;
   let pyPane = "brief";
+  let paneOf = null; // the exercise that pyPane is about
+  // Pyodide 314.0.8 contains Python 3.14: say the version of the language.
+  const pythonName = (pyodide) => `Python${(/^3(\d\d)\./.exec(pyodide ?? "") ?? []).slice(1).map((n) => ` 3.${n}`).join("")}`;
   let pyRenderKey = null;
   // Storage: IndexedDB (format 2, python/idb.mjs), opened once per page
   // load; localStorage when IndexedDB cannot be opened. Until it is open
@@ -387,6 +390,8 @@ export function createPythonUI(ctx) {
     const saveState = saving ? "saving" : s.readOnly() ? "readonly" : failed ? "notsaved" : s.code(ex.id) !== undefined ? "saved" : "";
     const phase = currentRunPhase();
     const isQuestions = ex.kind === "questions";
+    // On a phone, another exercise opens on what to do, not on an empty console.
+    if (paneOf !== ex.id) { paneOf = ex.id; pyPane = "brief"; }
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>
 <div class="pyws ws" id="pyWorkspace" data-pane="${esc(pyPane)}" data-lab="python" data-run-state="${esc(phase)}">
  <header class="ws-head">
@@ -486,7 +491,7 @@ export function createPythonUI(ctx) {
   function runnerLine() {
     if (runnerState === "failed") return "Python did not start";
     if (runnerState === "unavailable") return "Python is not available here (see the note below the console).";
-    if (runnerState === "ready") return `Python ${client.info()?.pyodide ?? ""} ready`;
+    if (runnerState === "ready") return `${pythonName(client.info()?.pyodide)} ready`;
     return "Loading Python…";
   }
   function setStatus(t) {
@@ -533,7 +538,7 @@ export function createPythonUI(ctx) {
     }
     runnerState = "ready";
     runPhase = "ready";
-    if (!operationCancelled) setStatus(`Python ${info.pyodide} ready (${((performance.now() - t0) / 1000).toFixed(1)} s)`);
+    if (!operationCancelled) setStatus(`${pythonName(info.pyodide)} ready (${((performance.now() - t0) / 1000).toFixed(1)} s)`);
     syncRunUi();
     return true;
   }
@@ -2045,7 +2050,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       .map(([id, sk]) => {
         const e = ev[id];
         const next = nextActivity(id, ev, near.exercises);
-        const nextText = next ? (next.ready ? `Next: ${next.exercise.title}` : `From ${next.availableFrom.slice(0, 10)}: ${next.exercise.title}`) + (near.known(next.exercise.id) ? "" : " (in a module not started yet)") : "";
+        const nextText = next ? (next.ready ? `Next: ${next.exercise.title}` : `From ${new Date(next.availableFrom).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}: ${next.exercise.title}`) + (near.known(next.exercise.id) ? "" : " (in a module not started yet)") : "";
         return `<tr data-practised="${e.status !== "none"}"><td>${esc(sk.label)}<br><span class="tiny muted">${esc(FACETS[sk.facet])}</span></td><td>${esc(STATUS_LABELS[e.status])}</td><td>${e.proofs.length}${e.generalisations ? ` <span class="tiny muted">(+${e.generalisations} on new data)</span>` : ""}</td><td class="tiny">${esc(nextText)}</td></tr>`;
       })
       .join("");

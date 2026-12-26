@@ -860,6 +860,53 @@ select.field {
   border-radius: var(--radius-l);
   background: var(--surface);
 }
+/* On a phone, each row of a passport table is a card: the skill, then one line
+   for each column with its title (card-tables.mjs). */
+@media (max-width: 640px) {
+  .cardtable,
+  .cardtable tbody,
+  .cardtable tr {
+    display: block;
+  }
+  .cardtable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .cardtable tr {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cardtable tr:last-child {
+    border-bottom: 0;
+  }
+  .cardtable tbody th,
+  .cardtable td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 8px;
+    padding: 2px 0;
+    border: 0;
+  }
+  .cardtable tr > :first-child {
+    display: block;
+    padding-bottom: 4px;
+    font-size: var(--size-s);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .cardtable tr > :not(:first-child)::before {
+    content: attr(data-label);
+    color: var(--ink-2);
+    font-size: var(--size-xs);
+  }
+  .cardtable tr[data-group] {
+    background: var(--surface-2);
+  }
+}
 .tabs {
   display: inline-flex;
   padding: 3px;
