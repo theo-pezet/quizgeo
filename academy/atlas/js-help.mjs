@@ -172,7 +172,7 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Unterminated template/)) return "A text starts with a ` but no ` ends it.";
   if (has(/^Expected } to close the \$\{/)) return "Inside `…`, each ${ needs one value and its own }.";
   if (has(/^The arrow =>/)) return "Write => on the same line as the parentheses before it.";
-  if (has(/^Regular expression/)) return "Regular expressions do not work here. Use text.includes, text.indexOf, text.split or text.startsWith.";
+  if (has(/^Regular expression/)) return /\.replace(All)?\(\s*\//.test(code) ? 'Regular expressions do not work here. To change a sign everywhere, write text.replaceAll("a", "b").' : "Regular expressions do not work here. Use text.includes, text.indexOf, text.split or text.startsWith.";
   if (has(/^Destructuring/)) return "Take each value by its name: const price = product.price;";
   if (has(/^Default parameter/)) return "A parameter cannot have a default value here. Give the value in the call.";
   if (has(/^switch /)) return "Write if (…) { … } else if (…) { … } else { … } instead of switch.";

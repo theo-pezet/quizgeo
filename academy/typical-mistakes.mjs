@@ -69,6 +69,18 @@ export const TYPICAL = {
       result: [[cost - orders * r.brings, "The size is right. Turn the subtraction round: what the extra orders bring, minus what was spent."], [orders * r.brings - (r.after - r.before) * r.high, "The old clicks also cost more now. Count everything that was spent."]],
     };
   },
+  "acq.creator-views": (r) => Object.fromEntries([["large", r.large], ["small", r.small]].map(([key, c]) => [key, [
+    [(1000 * c.fee) / c.views, "The shop also gives a lamp. Add its cost to the fee."], [(1000 * (c.fee + r.lampCost)) / c.followers, "Many followers do not see the video. Divide by the views."], [(1000 * c.fee) / c.followers, "Divide by the views, and add the cost of the lamp."], [(c.fee + r.lampCost) / c.views, "This is the price of one view. Multiply it by 1,000."],
+  ]])),
+  "acq.creator-days": (r, want) => ({
+    usual: [[r.before, "This is two weeks. Compare the same number of days: seven."], [r.before / 14, "This is one usual day. Count seven of them."]],
+    added: [[r.code, "This is what the code counts. Compare the seven days with seven usual days."], [r.after - r.before, "Seven days are compared here with fourteen."], [r.after, "Some of these orders would have come without the video."]],
+    result: [[want.added * r.leaves - r.fee, "The codes are missing: each one takes some euros from an order."], [want.added * (r.leaves - r.off) - r.fee, "Only the orders with the code have the price off."], [r.code * (r.leaves - r.off) - r.fee, "This counts only the orders with the code. Use all the orders that the video adds."], [r.after * r.leaves - r.code * r.off - r.fee, "Use only the orders that the video adds."], [want.added * r.leaves - r.code * r.off, "The price of the video is not taken away yet."]],
+  }),
+  "acq.creator-deal": (r) => ({
+    equal: [[Math.round(r.fee / r.order), "The creator receives only a part of each order."], [Math.ceil(r.fee / r.part), "The part is a percentage of an order, and not an amount in euros."]],
+    part: [[r.expected * r.order, "This is all that customers pay. Take the part of the creator."], [(r.order * r.part) / 100, "This is for one order. Count all the orders expected."]],
+  }),
   "cust.cart-steps": (r, want) => {
     const c = r.counts, w = want.choice;
     return {

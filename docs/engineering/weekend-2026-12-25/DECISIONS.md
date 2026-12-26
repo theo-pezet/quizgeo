@@ -1983,3 +1983,37 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées autrement ; 20 000 cas parcourus ; erreurs types nommées. Navigateur : ordinateur et téléphone. « upsell » mène aussi à la mission du panier plus gros.
 
 **Limites.** Chiffres inventés. « Plus de la moitié des paniers ne sont jamais payés » est un ordre de grandeur courant, sans source citée. Le hasard sur la différence entre les deux moitiés est signalé, pas calculé (les leçons d'expériences le font). Relue par moi seul. Inconnue de QA9.
+
+## D-232 — Une ligne par question
+
+**Pourquoi.** 111 exercices de Finance posent deux ou trois questions de suite, dans un seul bloc gras. Sur téléphone, on perd la deuxième.
+
+**Choix.** Chaque question commence une nouvelle ligne ; aucun mot ne change, donc aucun exercice, brouillon ni résultat n'est touché. Une question à l'intérieur de guillemets reste avec sa phrase.
+
+**Contrôle.** Le texte de chaque exercice publié est identique une fois les lignes réunies (tous les générateurs, trois tirages, et toutes les questions rapides). 46 essais dans le navigateur.
+
+**Au passage.** Cette vue a montré une consigne ambiguë dans la leçon des paniers (« Round to a whole number » semblait viser trois réponses) : corrigée avant la fusion.
+
+## D-233 — ATLAS, module 6 : « A review that wants to be code » (XSS)
+
+**Pourquoi.** « xss » ne menait à rien, alors que c'est la faille la plus courante d'un site qui affiche les mots de ses clients. Le laboratoire interdit `innerHTML` : l'exercice travaille donc sur un texte HTML, comme celui d'un courriel ou d'une page faite par un serveur.
+
+**Contenu.** Écrire `reviewHtml(review)` : les quatre signes à échapper, dans le texte et dans un attribut, le `&` d'abord. Compétence `web.security-text.apply`. Rien ne s'exécute : la page montre le texte produit.
+
+**Contrôle.** Le corrigé est lu par un vrai navigateur : les mêmes mots, une seule balise, un seul attribut. Huit erreurs types refusées, deux autres écritures acceptées. Le laboratoire n'accepte pas les expressions régulières, réponse la plus courante ailleurs : le message conseille maintenant `replaceAll`.
+
+**Limites.** Ni adresses dans `href`, ni texte dans un script : autres contextes, non traités. Placé après le projet du module, pour ne pas toucher aux exercices figés. Aucun changement du moteur d'isolation. Inconnu de QA9.
+
+## D-234 — Finance : « Pay a creator for a video? »
+
+**Pourquoi.** « influencer », « social media », « tiktok » ne menaient à rien.
+
+**Contenu.** Leçon `acq.creators`, à la fin du chapitre Acquisition, trois exercices : prix de 1 000 vues, produit donné compris ; commandes ajoutées, par les jours d'avant et d'après, face à ce que dit le code ; forfait ou part de chaque vente. Formules indépendantes, erreurs types, explications des mauvais choix.
+
+**Limites.** Chiffres inventés. Avant/après suppose que rien d'autre n'a changé (dit). La mention « publicité » est rappelée sans citer de loi. Le hasard d'une semaine à l'autre n'est pas calculé. Inconnu de QA9.
+
+## D-235 — « 2,5 régions » : nouvelle version de « Design a geo test »
+
+**Défaut.** Dans `ana.geo-design`, publié et en ligne, un quart de dix régions donnait « 2,5 régions » : un tirage sur huit. La correction affichait 3.
+
+**Correction.** Version 3, sans ces tirages, par le mécanisme des versions révisées. Les versions 1 et 2 ne changent pas : les anciens résultats restent lisibles. Un test vérifie maintenant, sur 200 tirages de chaque exercice servi, que toute réponse en nombre entier l'est.
