@@ -93,7 +93,7 @@ def test_saved_work_help_place_and_passport(jspage):  # noqa: F811
     p.reload()
     p.wait_for_selector("#nav button")
     open_atlas(p)
-    assert "1 of 8 passed" in p.inner_text("#atlasModule1BEntry")
+    assert "1 of 9 passed" in p.inner_text("#atlasModule1BEntry")
     act(p, "atlas-goto-1B")
     assert p.locator("#atlasModule1BEntry h2").evaluate("(h) => h.getBoundingClientRect().top < innerHeight")
     act(p, "skill")

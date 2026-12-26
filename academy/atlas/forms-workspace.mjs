@@ -32,7 +32,7 @@ const SKILL_LABELS = { independent: "On your own", "with-help": "With guidance",
 // “Activity 3 of 7”: the project has its own name and is not counted.
 export function activityPlace(course, exercise) {
   const activities = course.items.filter((i) => i.kind !== "project");
-  return `Activity ${activities.findIndex((i) => i.id === exercise.id) + 1} of ${activities.length}`;
+  return [activities.findIndex((i) => i.id === exercise.id) + 1, activities.length];
 }
 // The button that opened a hint or the solution is gone: continue on the new text,
 // unless the learner is already somewhere else.
@@ -367,7 +367,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   }
   function courseHtml(course, here) {
     const evidence = evidenceNow(course);
-    const rows = course.items.map((exercise) => `<button class="listrow atlas-row" type="button" data-action="atlas-forms-open-${esc(exercise.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(exercise.title)}</strong><small>${esc(exercise.summary)}</small></span><span class="status">${exercise.kind === "project" ? "Project" : `Activity ${exercise.number}`} · ${esc(badge(evidence, exercise))}</span></button>`).join("");
+    const rows = course.items.map((exercise) => `<button class="listrow atlas-row" type="button" data-action="atlas-forms-open-${esc(exercise.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(exercise.title)}</strong><small>${esc(exercise.summary)}</small></span><span class="status">${exercise.kind === "project" ? "Project" : `Activity ${activityPlace(course, exercise)[0]}`} · ${esc(badge(evidence, exercise))}</span></button>`).join("");
     return `<div class="section" id="${{ 4: "atlasFormsEntry", 5: "atlasListsEntry", 6: "atlasQualityEntry", 7: "atlasServerEntry", 8: "atlasMeasureEntry" }[course.module] ?? `atlasModule${course.module}Entry`}" data-atlas-module="atlas.module-${course.module}"><div class="sectionhead"><h2>Module ${course.module}: ${esc(course.title)}</h2><span class="tag">${evidence.passedItemIds.length} of ${course.items.length} passed</span></div><p class="muted">${esc(course.summary)}</p>${moduleRows("atlas", course.module, course.items.length, rows, course.module === here)}</div>`;
   }
 
@@ -475,7 +475,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const html = isPageItem(exercise);
     const git = isGitItem(exercise);
     return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
-<header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : activityPlace(course, exercise)}</span></div><h1>${esc(exercise.title)}</h1></header>
+<header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${activityPlace(course, exercise).join(" of ")}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
 <div class="panel" id="formsBrief"><p>${codeText(exercise.brief)}</p><h2>${exercise.id === "atlas.forms-page-repair" ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : course === FIRST_COURSE ? "your code" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${codeText(task)}</li>`).join("")}</ol>
 ${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also ${git ? "work" : "build the page"} in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
