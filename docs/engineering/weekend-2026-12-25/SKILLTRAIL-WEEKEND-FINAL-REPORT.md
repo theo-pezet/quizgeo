@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`c18cf10`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`9001f2d`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -128,6 +128,7 @@
 | 182 | `f75ff60` | Page d'arrivée et publicité (D-222 à D-224) ; enquêtes (D-225) ; moteurs de recherche (D-226) ; taille d'un marché (D-227) |
 | 183 | `ade5130` | Mots qui gaspillent (D-228) ; page lente (D-229) ; investir (D-230) ; paniers abandonnés (D-231) |
 | 184 | `c18cf10` | Avis en texte (D-232, D-233) ; créateurs (D-234) ; régions entières (D-235) ; intentions de recherche (D-236) ; agent (D-237) ; EBITDA (D-238) ; contrôle allégé (D-239) |
+| 185 | `9001f2d` | Dit avant d'être utile : entretiens (D-240), WITH (D-241), fichiers (D-242), export français (D-243), while et isArray (D-244) |
 
 ## C. Développements
 

@@ -418,3 +418,4 @@
 - Python : trois premières marches avec les fichiers (D-242).
 - Python : l’export d’un tableur français, et un conseil d’erreur CSV qui ne se montrait jamais (D-243).
 - ATLAS : trois outils JavaScript dits là où il les faut (D-244).
+- PR 185 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `9001f2d`.
