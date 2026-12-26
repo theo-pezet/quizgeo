@@ -173,6 +173,8 @@ function tableRepair(tokens, { works, cells, numbers, key }) {
       for (const col of columns)
         for (const other of name === "COUNTIF" ? ["SUMIF", "AVERAGEIF"] : [name])
           if (works(make(tokens, call, other, [...args, inColumn(first, col)]))) return name === "COUNTIF" ? `COUNTIF counts the lines. To ${other === "SUMIF" ? "add" : "average"} their amounts, use ${ORDER[other]}.` : `Say what to ${name === "SUMIF" ? "add" : "average"}, as a third part: ${inColumn(first, col).join("")}.`;
+    const twin = { SUMIF: "AVERAGEIF", AVERAGEIF: "SUMIF", SUMIFS: "AVERAGEIFS", AVERAGEIFS: "SUMIFS" }[name];
+    if (twin && works(make(tokens, call, twin, args))) return twin[0] === "A" ? `This is the total. For the average, write ${twin}, with the same parts.` : `This is the average. For the total, write ${twin}, with the same parts.`;
     // A table with two entries: the title of the column was forgotten.
     const title = key[0] + "$1";
     if (name === "SUMIF" && args.length === 3 && isRange(args[0]) && isRange(args[2]) && cells.includes(plain(title)))
