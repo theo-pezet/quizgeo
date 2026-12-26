@@ -199,6 +199,27 @@ test("the pictures are plain drawings", () => {
   }
 });
 
+test("a rule for body gives its colours to the page, and not to the fields", () => {
+  const states = item("states"), add = (code, css) => code.replace("</style>", `  ${css}\n</style>`);
+  // The blue link becomes hard to read on a dark page.
+  const dark = add(states.solution, "body { background: #111111; color: #ffffff; }");
+  assert.match(wrong(states, dark, failed(grade(states, dark))[0]), /#0b5cad on #111111/);
+  // An outline is seen against the page.
+  assert.ok(failed(grade(states, add(states.solution, "body { background: #1a1a1a; } a { color: #ffffff; } a:hover { color: #dddddd; }\n  button:focus-visible, a:focus-visible { outline: 3px solid #111111; }"))).length);
+  assert.deepEqual(failed(grade(states, add(states.solution, "body { background: #1a1a1a; } a { color: #ffffff; } a:hover { color: #dddddd; }\n  button:focus-visible, a:focus-visible { outline: 3px solid #ffd27a; }"))), []);
+  const page = readPage("<style>body { color: teal; } h2 { color: inherit; } .own { color: inherit; }</style><title>Shop</title><h2>One</h2><input><input class=\"own\">");
+  const [plain, own] = page.all("input");
+  assert.deepEqual(page.problems, []);
+  assert.deepEqual([page.inherited(page.all("h2")[0], "color"), page.inherited(plain, "color"), page.inherited(own, "color")], ["teal", "#000000", "teal"]);
+  assert.equal(page.parent(page.all("h2")[0]), null);
+});
+
+test("every change that can be seen under the mouse counts", () => {
+  const states = item("states"), hover = (css) => states.solution.replace("button:hover { background: #124239; }", `button:hover { ${css} }`).replace("cursor: not-allowed; }", "cursor: not-allowed; font-weight: normal; border: 0; }");
+  assert.deepEqual(failed(grade(states, hover("font-weight: bold;"))), []);
+  assert.ok(failed(grade(states, hover("cursor: pointer;"))).length);
+});
+
 test("contrast is the WCAG formula", () => {
   assert.equal(contrast(solidColor("#fff"), solidColor("black")), 21);
   assert.ok(Math.abs(contrast(solidColor("#767676"), solidColor("white")) - 4.54) < 0.01);

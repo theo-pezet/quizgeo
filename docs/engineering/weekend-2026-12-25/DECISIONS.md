@@ -1340,3 +1340,21 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** Tri : 40 000 listes, aucun écart avec Chrome. Comparaison de textes : 60 000 paires, aucun écart, sur un alphabet de lettres accentuées, chiffres et signes courants. Les écarts restants des essais sont des refus expliqués, des éléments cachés, l'espace entre deux choix d'une liste, ou la touche Tab, volontairement non transmise.
 
 **À savoir.** Un apprenant qui a réussi avec ce tri garde son résultat ; s'il relance les tests, ils échouent. Au-delà de 64 éléments, l'ordre des ex æquo d'une fonction incohérente peut différer. Firefox et Safari n'ont pas été comparés sur ce point. Le défaut existe dans QA9.
+
+## D-175 — ATLAS : le correcteur des pages ignorait les règles de `body`
+
+**Méthode.** Les Modules 0, 0A, 1 et 1B lisent le CSS eux-mêmes, sans navigateur. Des pages avec des règles tirées au hasard ont été lues par le correcteur et dessinées par Chrome, élément par élément.
+
+**Modules 0 et 1 : aucun écart** sur 700 pages (sélecteurs, priorités, `@media`, bordures et marges).
+
+**Modules 0A et 1B, trouvé :**
+1. Une règle `body { … }` n'existait pas pour le correcteur. Un titre coloré par `body { color: teal; }` recevait « Nothing sets the colour ». Un lien bleu illisible sur `body { background: #111111; }` était accepté.
+2. Un champ de saisie prenait la couleur du texte autour de lui. Dans un navigateur, il garde la sienne.
+3. `color: inherit`, très courant, était refusé avec « check the spelling ».
+4. Un bouton qui devient gras ou prend une bordure en bas sous la souris « ne changeait pas ».
+
+**Décision.** Les quatre sont corrigés. `html` et `body` existent toujours pour les règles et les couleurs ; `parent()` ne les montre pas, donc les autres contrôles ne changent pas. Le contrôle devient permanent dans la CI, avec trois navigateurs.
+
+**Conséquence.** Une page acceptée avec un fond sombre sur `body` peut être refusée si elle est relancée. Les résultats enregistrés restent.
+
+**À savoir.** Le raccourci `border` et ses parties (`border-color`, `border-top`) ne sont pas recomposés dans les Modules 0A et 1B : aucun contrôle ne mesure une bordure. Les couleurs propres à `select` et aux cases à cocher changent selon le navigateur : non comparées.

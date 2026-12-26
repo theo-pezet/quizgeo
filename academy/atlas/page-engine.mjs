@@ -181,6 +181,7 @@ const outline = (v) => {
 const EXTRA = {
   background: color, outline, "outline-color": color, "outline-width": length, "outline-style": keyword("none", "solid", "dashed", "dotted", "double", "auto"), "outline-offset": (v) => isLengthToken(v, { allowNegative: true }),
   "object-fit": keyword("cover", "contain", "fill", "none", "scale-down"), "aspect-ratio": (v) => /^(?:auto|\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)$/i.test(v) && v.split("/").every((n) => /auto/i.test(n) || Number(n) > 0),
+  color: (v) => v.toLowerCase() === "inherit" || color(v),
   "border-collapse": keyword("collapse", "separate"), "caption-side": keyword("top", "bottom"), "vertical-align": keyword("top", "middle", "bottom", "baseline"),
   "overflow-x": keyword("auto", "scroll", "hidden", "visible"), "accent-color": color, opacity: (v) => /^(?:0|1|1\.0|0?\.\d+)$/.test(v),
   cursor: keyword("pointer", "not-allowed", "default", "auto", "text"), "list-style": keyword("none", "disc", "decimal"),
@@ -236,9 +237,14 @@ export function readPage(source) {
     const body = { type: "element", tag: "tbody", attrs: {}, children: table.children.filter((c) => c.tag === "tr") };
     if (body.children.length) table.children = table.children.flatMap((c) => (c === body.children[0] ? [body] : c.tag === "tr" ? [] : [c]));
   }
+  // <html> and <body> are there even when the learner did not write them: a
+  // rule for body gives its colour to the whole page.
+  const frame = (tag, children) => ({ type: "element", tag, attrs: elements(parsed.root, tag)[0]?.attrs ?? {}, children });
+  const body = frame("body", nodes), top = frame("html", [frame("head", []), body]);
   const parents = new Map();
-  walk(root, (node) => { for (const c of node.children ?? []) parents.set(c, node); });
-  const parent = (el) => { const p = parents.get(el); return p?.type === "element" ? p : null; };
+  walk(top, (node) => { for (const c of node.children ?? []) parents.set(c, node); });
+  const above = (el) => parents.get(el) ?? null;
+  const parent = (el) => { const p = above(el); return p === body || p === top ? null : p; };
 
   const loose = /<\/?style/i.test(html) ? "The <style> block is not closed. Write </style> after your last rule." : "";
   const curly = CURLY_ATTRIBUTE.exec(html);
@@ -259,7 +265,7 @@ export function readPage(source) {
       const name = t.slice(1);
       if (["disabled", "checked", "required"].includes(name)) return el.attrs[name] !== undefined;
       if (/child/.test(name)) {
-        const line = (parents.get(el)?.children ?? []).filter((c) => c.type === "element");
+        const line = (parents.get(el)?.children ?? []).filter((c) => c.type === "element" && !["title", "meta"].includes(c.tag));
         const place = line.indexOf(el) + 1;
         return name === "first-child" ? place === 1 : name === "last-child" ? place === line.length : place % 2 === (name.includes("odd") ? 1 : 0);
       }
@@ -267,7 +273,7 @@ export function readPage(source) {
     });
     if (!ok) return false;
     if (i === 0) return true;
-    for (let up = parent(el); up; up = parent(up)) {
+    for (let up = above(el); up; up = above(up)) {
       if (matches(up, { parts }, i - 1, states)) return true;
       if (parts[i].child) return false;
     }
@@ -298,15 +304,18 @@ export function readPage(source) {
     return Object.fromEntries(Object.entries(won).map(([prop, { value }]) => [prop, value.toLowerCase()]));
   }
   function inherited(el, prop, states, width) {
-    for (let node = el; node; node = parent(node)) {
+    for (let node = el; node; node = above(node)) {
       const value = style(node, node === el ? states : [], width)[prop];
-      if (value !== undefined) return value;
+      if (value !== undefined && value !== "inherit" && !(prop === "color" && value === "currentcolor")) return value;
+      // A field does not take the colour of the page around it, unless a rule says so.
+      if (value === undefined && prop === "color" && OWN[node.tag]) return OWN[node.tag][0];
+      if (node === body && prop === "color") return null; // the preview has its own colours for body
     }
     return null;
   }
 
   return {
-    problems, css, nodes, parent, style, inherited,
+    problems, css, nodes, parent, above, style, inherited,
     all: (tag, within = root) => elements(within, tag).filter((el) => el !== within),
     byId: (name) => elements(root).find((el) => el.attrs.id?.trim() === name) ?? null,
     text: (node) => (node ? cleanText(node) : ""),
@@ -335,14 +344,14 @@ export function contrast(a, b) {
   const [x, y] = [light(a), light(b)].sort((m, n) => n - m);
   return (x + 0.05) / (y + 0.05);
 }
-const OWN = { button: ["#000000", "#efefef"], a: ["#0000ee", null] }; // what browsers draw without CSS
+const FIELD_PAINT = ["#000000", "#ffffff"];
+const OWN = { button: ["#000000", "#efefef"], a: ["#0000ee", null], input: FIELD_PAINT, select: FIELD_PAINT, textarea: FIELD_PAINT }; // what browsers draw without CSS
 // The text and background of an element: { color, background } as written.
 export function paint(page, el, states = [], width = 900) {
-  const own = page.style(el, states, width);
-  const color = own.color ?? OWN[el.tag]?.[0] ?? page.inherited(el, "color", states, width) ?? "#20282b";
+  const color = page.inherited(el, "color", states, width) ?? "#20282b";
   let background = null;
-  for (let node = el; node && !background; node = page.parent(node)) {
-    const value = page.style(node, node === el ? states : [], width)["background-color"] ?? (node.tag === "button" ? OWN.button[1] : null);
+  for (let node = el; node && node.tag !== "html" && !background; node = page.above(node)) {
+    const value = page.style(node, node === el ? states : [], width)["background-color"] ?? OWN[node.tag]?.[1];
     if (value && !isFullyTransparentColor(value)) background = value;
   }
   return { color, background: background ?? "#ffffff" };
