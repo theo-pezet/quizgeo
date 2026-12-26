@@ -37,7 +37,7 @@ test("the reason is about the option that was ticked, and is not shown for the r
   assert.equal(whyNot("no.such", "Yes"), null);
 });
 
-// The four missions are fixed cases: nothing shuffles their options. In two of
+// The missions are fixed cases: nothing shuffles their options. In two of
 // them the right answer was the first one at every step, and the longest.
 test("in a mission, neither the place nor the length of an option gives the answer", () => {
   for (const mission of LESSONS.filter((l) => l.kind === "mission")) {

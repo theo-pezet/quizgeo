@@ -979,14 +979,16 @@ export function createLessonsUI(ctx) {
     const ref = slot === slotOf(l.id, itemId) ? `${l.id}|${itemId}` : `${l.id}|${itemId}|${slot}`;
     const ex = exercise(r.attempt);
     const score = r.items.filter((i) => i.status === "correct").length;
+    // “125.55 €” is not cut before its unit; “new customers” may be.
+    const whole = (value, unit) => (unit && unit.length < 3 ? `<span class="whole">${esc(String(value))} ${unitText(unit)}</span>` : esc(String(value)) + (unit ? " " + unitText(unit) : ""));
     const show = (it) =>
       it.type === "choice"
         ? esc(it.options[it.answer])
         : it.type === "formula"
           ? `<code>${esc(it.answer)}</code>${it.answer.startsWith("=") ? " → " + esc(it.value) : ""}`
-          : esc(String(it.answer)) + (it.unit ? " " + unitText(it.unit) : "");
+          : whole(it.answer, it.unit);
     const expected = (it) =>
-      it.type === "choice" ? esc(it.options[it.expected]) : esc(String(it.expected)) + (it.unit ? " " + unitText(it.unit) : "");
+      it.type === "choice" ? esc(it.options[it.expected]) : whole(it.expected, it.unit);
     const next = l.exercises.find((e) => e.level > (l.exercises.find((x) => x.id === itemId)?.level ?? 99));
     const inReview = currentPage.startsWith("review-item:");
     // After a mistake, the answer is on the screen: another case comes before the next level.

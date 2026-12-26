@@ -1410,3 +1410,17 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Le nom est écrit sous chaque icône, sans élargir la colonne (76 pixels). Il tient aussi quand le texte du navigateur est doublé. Rien d'autre n'était cassé sur les pages regardées : accueil, laboratoires, missions, passeport, bibliothèque, un exercice Finance, Python et ATLAS.
 
 **À savoir.** Écran simulé seulement, sans vraie tablette.
+
+## D-181 — Mission « The SEO plan »
+
+**Pourquoi.** La page Missions annonçait un plan SEO à venir. C'est aussi le métier visé par le parcours, et aucun exercice ne reliait encore une position dans un moteur de recherche à un résultat en euros.
+
+**Décision.** Une cinquième mission Finance, au chapitre Acquisition, en 50 minutes environ. Une agence propose d'améliorer trois pages de Harbor & Pine. Quatre calculs : lire le rapport sans le nom de la marque ; passer des clics aux euros ; retirer les clics que la publicité apporte déjà ; trouver le mois où le travail est remboursé. Puis un avis écrit.
+
+**Le piège voulu.** La requête la plus cherchée mène à la table, et chaque commande de table perd €5,40. Les résultats par commande sont ceux de la mission « The delivery question ».
+
+**Ce que la mission ne promet pas.** Une position est présentée comme un objectif, jamais comme une garantie. Les taux de clic par position sont inventés pour cette boutique et le disent.
+
+**Vérifié.** Toutes les réponses et tous les chiffres de l'avis modèle sont recalculés dans `seo-mission.test.mjs` à partir de ce que l'apprenant lit. Les erreurs habituelles et chaque mauvais choix ont leur explication.
+
+**À savoir.** Textes écrits et relus par moi seul. Après un retour à QA9, un exercice de cette mission resté ouvert empêche Finance d'enregistrer, sans perte (même limite que D-171).

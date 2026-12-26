@@ -214,6 +214,15 @@ export const TYPICAL = {
   "mission.delivery.limit": () => ({ shelves: [[18.6, "This is today's result. With the new limit, the customer also pays €5 of delivery."], [25, NO_FEE], [75 - 50 - 1.4, FEE_ON_ALL]], table: [[-5.4, "This is today's result. With the new limit, the customer also pays €5 of delivery."], [2, NO_FEE], [125 - 123 - 2.4, FEE_ON_ALL]] }),
   "mission.delivery.leave": () => ({ today: [[18.6, "This is one order. There are ten."]], stay: [[7, "With 7 customers, the shop earns €164.50: a little less than today. Round up."], [2, "This is how many customers may leave. The question asks how many must stay."]] }),
   "mission.delivery.compare": () => Object.fromEntries([["m130", 1134.84, 255.38], ["m200", 1149.54, 329]].map(([k, all, fresh]) => [k, [[all * 0.6, "Only the new orders can leave. Take 40% of what they bring, not of the whole result."], [all - fresh * 0.6, "You took away 60%. 40% leave."], [all - fresh, "This is the result if all of them leave. Only 40% do."]]])),
+  // ---------- The SEO plan ----------
+  "mission.seo.report": () => ({ all: [[10.88, "This is the average of the four rates. The lines do not have the same size: divide the total of the clicks by the total of the times shown."]], without: [[1.17, "This is the average of the three rates. Divide the total of the clicks by the total of the times shown."], [270 / 294, "Leave the name of the shop out of both totals: the clicks and the times shown."]] }),
+  "mission.seo.orders": () => Object.fromEntries([["lamp", 113.04], ["shelves", 150.66], ["table", -31.1]].map(([k, all]) => [k, [[all, "This counts all the clicks at the target. Some of them come already today: use the difference between the two rates."]]])),
+  "mission.seo.ads": () => ({ fresh: [[180, "These are the clicks that replace an ad. The others are new."]], orders: [[125.55, "This counts all the clicks. Those that replace an ad bring no new order."], [50.22, "This is for the clicks that replace an ad. They bring no new order."]], saved: [[54, "The shop saves the price of a click only when the click replaces an ad."], [90, "The shop saves the price of a click only when the click replaces an ad."]], total: [[75.33, "The shop also saves money on the ads. Add it."], [39.33, "The money saved on the ads is a gain: add it."]] }),
+  "mission.seo.payback": () => ({
+    year: [[641.12, "This counts the full gain from the first month. Months 1 to 3 bring nothing, and months 4 to 6 only half."], [213.2, "The €40 of each month is missing."]],
+    later: [[1611.68, "This counts the full gain from the first month. Months 1 to 3 bring nothing, and months 4 to 6 only half."], [1423.76, "The €40 of each month is missing."]],
+    month: [[13, "After 13 months, the plan is still at −€105.04."], [9, "This counts the full gain from the first month. The pages need time to rise."]],
+  }),
   // ---------- Analytics ----------
   "ana.attribution": (r) => {
     const all = sum(r.paths.filter((p) => p.path.includes(r.focus)).map((p) => p.n)), first = sum(r.paths.filter((p) => p.path[0] === r.focus).map((p) => p.n));

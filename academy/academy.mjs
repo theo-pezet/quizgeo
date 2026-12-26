@@ -1639,7 +1639,7 @@ function missions() {
     journeySection() +
     deliveryCase() +
     (lessonsUI.missionRows() ? `<div class="section"><h2>Finance &amp; Analytics missions</h2><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
-    `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">The Python lab${atlasUI ? " and ATLAS have projects of their own" : " has projects of its own"}: open ${atlasUI ? "a lab" : "the lab"} from Learn. Planned here: an SEO growth plan.</div>`
+    `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">The Python lab${atlasUI ? " and ATLAS have projects of their own" : " has projects of its own"}: open ${atlasUI ? "a lab" : "the lab"} from Learn.</div>`
   );
 }
 function labCatalogPage() {

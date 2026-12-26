@@ -259,6 +259,15 @@ export const WHY_NOT = {
     ["€50", "Compare your two results with €933.94, the result of today: one new limit at least does better."],
     ["€200", "It is the best limit if every customer stays. With 40% who leave, compare your two results again."],
   ],
+  "mission.seo.report": [
+    ["The shop is easy to find", "Look at the positions of the three products: a new customer rarely goes that far down the results."],
+    ["The clicks come from the best positions", "The only good position is for the name of the shop. The people who type it already know the shop."],
+    ["The table brings the most clicks", "It is shown the most, but at position 14: compare the clicks of the four lines."],
+  ],
+  "mission.seo.orders": [
+    ["The lamp", "It is shown less often, but it can reach a better position, and each order brings money."],
+    ["The shelves", "This is why the work is useful: they start low, and they bring the most euros once they rise."],
+  ],
   "mission.exp.tests": [
     ["E2 only", "E2 has the smallest z of the three: with so few users, this difference can come from chance."],
     ["All three", "Compare each z with 1.96. The one of E2 is below."],
