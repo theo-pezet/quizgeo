@@ -139,6 +139,14 @@ function isNumberToken(token) {
   return /^-?(?:\d+|\d*\.\d+)$/.test(String(token ?? "").trim());
 }
 
+// The parts of a colour function, in both ways to write it:
+// rgb(27, 98, 87) and rgb(27 98 87), with or without “/ 50%” at the end.
+export function colorParts(inside) {
+  if (inside.includes(",")) return inside.split(",").map((p) => p.trim());
+  const [colour, ...alpha] = inside.split("/").map((p) => p.trim());
+  return [...colour.split(/\s+/), ...alpha];
+}
+
 function isValidColor(value) {
   const v = collapse(value);
   if (!v) return false;
@@ -147,7 +155,7 @@ function isValidColor(value) {
   const fn = /^(rgba?|hsla?)\(([^()]*)\)$/i.exec(v);
   if (!fn) return false;
   const name = fn[1].toLowerCase();
-  const parts = fn[2].split(",").map((p) => p.trim());
+  const parts = colorParts(fn[2]);
   if (parts.some((p) => !p)) return false;
   if (name === "rgb" || name === "rgba") {
     if (parts.length !== 3 && parts.length !== 4) return false;
@@ -197,7 +205,7 @@ export function isFullyTransparentColor(value) {
   }
   const fn = /^(rgba?|hsla?)\(([^()]*)\)$/.exec(v);
   if (!fn) return false;
-  const parts = fn[2].split(",").map((p) => p.trim());
+  const parts = colorParts(fn[2]);
   if (parts.length !== 4) return false;
   const alpha = parts[3];
   if (!alpha) return false;

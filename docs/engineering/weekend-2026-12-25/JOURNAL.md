@@ -330,3 +330,4 @@
 - ATLAS : un second cas pour l'audit d'accessibilité et pour la recherche dans l'historique Git (D-187).
 - ATLAS : deux autres pages à réparer (stock, inscription à la lettre) ; les dessins de la boutique se déforment maintenant comme une photo, comme le disent les leçons (D-188). Node complet : 971 réussis, 0 échec.
 - ATLAS : un guide mal annoncé dans les résultats de recherche ; « One bottle » n'est plus refusé (D-189).
+- HTML et CSS : les solutions réécrites de 28 façons équivalentes ; deux refus injustes corrigés, `rgb(1 2 3)` et `&euro;` (D-190). Node complet : 975 réussis, 0 échec.

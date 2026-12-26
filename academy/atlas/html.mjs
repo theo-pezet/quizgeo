@@ -40,9 +40,16 @@ const NAMED_ENTITIES = {
   apos: "'",
   nbsp: "\u00a0",
 };
+// Names that are common in a shop's page. Their capitals matter: &Eacute; is É.
+const MORE_ENTITIES = {
+  euro: "€", pound: "£", yen: "¥", cent: "¢", copy: "©", reg: "®", trade: "™", deg: "°", times: "×", divide: "÷", plusmn: "±", minus: "−", frac12: "½", sup2: "²", sup3: "³",
+  hellip: "…", ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", laquo: "«", raquo: "»", bull: "•", middot: "·", larr: "←", rarr: "→", check: "✓",
+  agrave: "à", acirc: "â", auml: "ä", ccedil: "ç", eacute: "é", egrave: "è", ecirc: "ê", euml: "ë", icirc: "î", iuml: "ï", ntilde: "ñ", ocirc: "ô", ouml: "ö", oelig: "œ", ugrave: "ù", ucirc: "û", uuml: "ü", szlig: "ß",
+  Agrave: "À", Ccedil: "Ç", Eacute: "É", Egrave: "È", Ecirc: "Ê", Ocirc: "Ô", Ouml: "Ö", OElig: "Œ", Uuml: "Ü",
+};
 
 export function decodeEntities(text) {
-  return String(text).replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (whole, body) => {
+  return String(text).replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z][a-z0-9]*);/gi, (whole, body) => {
     if (body[0] === "#") {
       const code = body[1] === "x" || body[1] === "X" ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
       if (Number.isFinite(code) && code > 0 && code <= 0x10ffff) {
@@ -52,6 +59,7 @@ export function decodeEntities(text) {
       }
       return whole;
     }
+    if (Object.hasOwn(MORE_ENTITIES, body)) return MORE_ENTITIES[body];
     const key = body.toLowerCase();
     return Object.hasOwn(NAMED_ENTITIES, key) ? NAMED_ENTITIES[key] : whole;
   });

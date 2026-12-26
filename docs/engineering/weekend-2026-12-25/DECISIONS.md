@@ -1540,3 +1540,17 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Limites.** Les nombres de vues et de clics sont inventés. Les contrôles comparent des mots et des chiffres, pas la qualité de la phrase. Textes relus par moi seul.
 
 **Restent à un seul exercice :** `decision-tool` et `debug-repair` (des projets), `forms-debug` (son test publié fixe la liste du module).
+
+## D-190 — HTML et CSS : la même page, écrite autrement, est acceptée
+
+**Pourquoi.** « One bottle » refusé à tort (D-189) posait la question pour toutes les leçons. J'ai réécrit automatiquement les solutions de 28 façons qui donnent la même page dans un navigateur : guillemets simples, balises en capitales, `rem`, `rgb()`, commentaires, mots dans un `<strong>`, fins de ligne Windows, etc.
+
+**Trouvé, puis corrigé.** Deux refus injustes seulement :
+- `rgb(27 98 87)`, l'écriture moderne sans virgules, était refusé. Dans une bordure, le conseil était même faux : « add a unit to 98: 98px ».
+- `&euro;`, `&eacute;` et les autres noms courants restaient affichés tels quels, donc le prix ne correspondait plus.
+
+**Écarts voulus.** `!important`, `:root` et `var()` restent hors du cours, avec un message qui le dit.
+
+**Vérifié.** Les réécritures sont devenues un test permanent (`atlas/same-page.test.mjs`) sur les Modules 0A, 0, 1 et 1B. Aucun exercice n'a changé. Les caractères décodés passent toujours par `escapeText` avant d'être affichés.
+
+**Limites.** Après un retour à QA9, une page qui utilise ces deux écritures y serait de nouveau refusée ; le texte de l'apprenant n'est pas touché. Les Modules 2 à 12 (JavaScript) ne sont pas couverts par ce test : ils ont leur liste d'autres bonnes réponses.
