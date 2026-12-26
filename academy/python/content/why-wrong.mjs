@@ -12,6 +12,13 @@ export const WHY_WRONG = {
     q_point: ["findall has no extra result: each text it gives is one place that fits the pattern.", "The dash is special only between square brackets. Here the special sign is in the pattern, not in the text.", null, "Look at the text again: one name has a point, the other a dash."],
     q_need: ["Both give the same names here. The pattern only adds signs to read and one more place for a mistake.", null, "Counting the results tells that “lamp” is somewhere, not that the name ends with it.", "Cutting the name in pieces loses the very thing you want to check: how it ends."],
   },
+  "py9.text-kept@1": {
+    q_kept: ["One digit is not enough: the pattern also wants HP and a dash before it. “Total” has none.", "The third order is written hp, in small letters. For a pattern, h and H are two characters.", null, "search is called again for each line of the list. It is inside one line that it stops at the first place."],
+    q_missing: [null, "A person sees a price. The pattern only wants digits, a point and two digits.", "None is the answer of search and match. findall always gives a list.", "That would be \\d+ alone. The point and the two digits after it are required."],
+    q_pieces: ["That is group(), the whole piece found. groups() gives the content of each pair of parentheses.", "\\w+ must stand just before the space and the price: it is the word lamp.", "A pattern gives texts. To calculate, use float on the second one.", null],
+    q_hide: ["That would be \\d+, which takes the whole number at once.", null, "That would be sub with an empty text. Here each digit gives its place to a #.", "Letters are not digits: \\d leaves them alone."],
+    q_cut: ["group(1) calculates nothing: it gives the characters taken by the parentheses.", "search has no limit of this kind: \\d+ would take twenty digits in a row.", null, "The line is complete in the list: 35.50 is there."],
+  },
   "py9.fix-read@1": {
     q_type: ["A missing variable gives a NameError. Here Python knows total: it says that it is an int.", null, "A missing quotation mark gives a SyntaxError, before the first line runs.", "Python has no limit of this kind: a very large number would give the same error as a small one."],
     q_key: ["A dictionary can hold any value, and 24 is already in it.", "The price is the value, after the colon. The error is about the key, before it.", "If the dictionary did not exist yet, the error would be a NameError on prices.", null],
@@ -166,6 +173,14 @@ export const WHY_WRONG = {
     q_hardcoded: ["The sentence is written in the script: it would be printed with 10% as well.", "No model becomes causal by its name. That depends on how the data was collected.", null, "The opposite: training is over, so now it is time to test."],
     q_causal: ["Logistic regression describes who leaves. It does not test what makes them leave.", null, "A model can predict very well without any cause: a wet street announces umbrellas.", "More steps bring the weights closer to the best fit. They do not change what a weight means."],
     q_fix: ["The first two steps are the two faults of the script.", "A model trained on test has already seen the answers of its own exam.", null, "Without validation, every choice is made on test: nothing is left to judge the result."],
+  },
+  "py9.llm-two-prompts@1": {
+    q_wrong: ["The 3 points are real, but look at the next line: 24 wrong labels against 12.", null, "It is the opposite: 6 times for B, 27 for A.", "The slow answers of B take three times longer."],
+    q_apart: ["Both do the same on these: they cannot say which one is better.", "The two prompts answered the same 300 messages. Adding them up hides who does better on what.", "They show a weakness of B, but not what A did with the same messages.", null],
+    q_tuned: [null, "Nine looks at the same messages are not nine checks: each one was used to repair the prompt.", "Reading a message nine times does not make nine messages.", "The same messages make the comparison fair only if none of the two prompts was fitted to them."],
+    q_bill: ["That would be for 3,000 messages. There are 30,000 a month.", "This is the whole bill of B. The question is what it adds to the bill of A.", null, "Check the size of the price: €0.007 more for a message is less than one cent."],
+    q_slow: ["The average is not in the table. This line speaks of the slowest answers.", null, "It is the start of the slowest ones, not the end: some may take far longer.", "“1 in 20” is a share of all messages, not a number of messages."],
+    q_unsure: ["The time saved is one minute. A dangerous product in the wrong place can hurt someone.", "The other prompt can be wrong as well, and nobody would see it.", "The most frequent label is almost never “dangerous product”: this hides the message for good.", null],
   },
   "py9.llm-trust@1": {
     q_score: ["200 is enough to see 92%. It is the kind of mistake that does not show.", "They are not hidden: they already count as not right in the 92%.", null, "The price is written just below, and it is small. It is not what puts someone in danger."],

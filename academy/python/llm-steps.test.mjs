@@ -24,6 +24,23 @@ const OTHERS = {
   "llm-search": [`import re\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower())) - {"a", "an", "the", "is", "i", "to", "of", "my", "for", "can", "how"}\ndef best_pages(question, pages, k):\n    ranked = []\n    for title in sorted(pages):\n        n = len(words(question).intersection(words(pages[title])))\n        if n:\n            ranked.append((n, title))\n    ranked.sort(key=lambda p: p[0], reverse=True)\n    return [t for _, t in ranked[:k]]`],
   "llm-quotes": [`import re\ndef not_proved(claims, pages):\n    out = []\n    for c in claims:\n        parts = [re.escape(w) for w in c["quote"].split()]\n        if not parts or c["page"] not in pages or not re.search(r"\\s+".join(parts), pages[c["page"]], re.I):\n            out.append(c["text"])\n    return out`],
   "llm-exam": [`def compare(truth, old, new):\n    r = {"old": 0, "new": 0, "fixed": [], "broken": []}\n    for m, label in truth.items():\n        a, b = old.get(m) == label, new.get(m) == label\n        r["old"] += a\n        r["new"] += b\n        if b and not a: r["fixed"].append(m)\n        if a and not b: r["broken"].append(m)\n    return r`],
+  "llm-mixed": [
+    `def prepare(histories, customer, question):
+    if customer not in histories:
+        histories[customer] = []
+    histories[customer] += [{"role": "user", "text": question}]
+    return histories[customer][-5:]
+def remember(histories, customer, answer):
+    histories[customer].append({"role": "assistant", "text": answer})`,
+    `def add(histories, customer, role, text):
+    histories[customer] = histories.get(customer, []) + [dict(role=role, text=text)]
+def prepare(histories, customer, question):
+    add(histories, customer, "user", question)
+    n = len(histories[customer])
+    return [m for i, m in enumerate(histories[customer]) if i >= n - 5]
+def remember(histories, customer, answer):
+    add(histories, customer, "assistant", answer)`,
+  ],
   "llm-actions": [`def decide(call, customer, orders):\n    try:\n        order = orders[call["order"]]\n        assert order["customer"] == customer\n        if call["action"] == "show_order":\n            return "do"\n        assert call["action"] == "refund" and 0 < call["amount"] <= order["paid"]\n    except (KeyError, AssertionError):\n        return "refuse"\n    return "ask a person" if call["amount"] > 20 else "do"`],
 };
 

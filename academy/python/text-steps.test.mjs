@@ -83,6 +83,17 @@ def quoted_names(text):
     raw`def quoted_names(text):
     return text.split('"')[1::2]`,
   ],
+  "text-inside": [
+    raw`import re
+def order_numbers(text):
+    return [w for w in re.split(r"[^A-Za-z0-9-]+", text) if re.fullmatch(r"HP-\d{4}", w)]`,
+    raw`import re
+def order_numbers(text):
+    return re.findall(r"(?<!\w)HP-[0-9]{4}(?!\d)", text)`,
+    raw`import re
+def order_numbers(text):
+    return [m.group() for m in re.finditer(r"\bHP-\d\d\d\d\b", text)]`,
+  ],
 };
 
 test("other right ways of writing pass", { timeout: 120_000 }, async (t) => {
@@ -104,10 +115,25 @@ test("other right ways of writing pass", { timeout: 120_000 }, async (t) => {
   }
   // The questions say what Python really gives.
   const ns = py.globals.get("dict")();
-  py.runPython(TEXT_STEPS.exercises.at(-1).code, { globals: ns });
+  py.runPython(TEXT_STEPS.exercises.find((e) => e.id === "py9.text-choice").code, { globals: ns });
   assert.equal(py.runPython("repr((A, B, C is None, len(D), E))", { globals: ns }), "(['12', '3'], None, True, 2, True)");
 });
 
 test("the steps come before the UTM cleaner", () => {
   assert.equal(MODULES[MODULES.indexOf(TEXT_STEPS) + 1].id, "text-and-files");
+});
+
+test("What is left of these lines: the right answers are what Python gives", { timeout: 60_000 }, async (t) => {
+  if (!existsSync(new URL("pyodide.asm.wasm", PYODIDE))) return t.skip("Pyodide not found: run academy/python-runner/fetch-pyodide.sh (CI does).");
+  const { loadPyodide } = await import(new URL("pyodide.mjs", PYODIDE));
+  const py = await loadPyodide({ indexURL: fileURLToPath(PYODIDE), stdout: () => {} });
+  const x = TEXT_STEPS.exercises.find((e) => e.id === "py9.text-kept");
+  const says = (id) => { const q = x.questions.find((v) => v.id === id); return q.options[q.answer]; };
+  const got = JSON.parse(py.runPython(x.code + "\nimport json\njson.dumps([len(A), repr(B[1]), repr(C), repr(D), repr(E)])"));
+  assert.equal(got[0], 2);
+  assert.ok(says("q_kept").startsWith("Two"));
+  assert.ok(says("q_missing").startsWith(got[1]));
+  assert.equal(says("q_pieces"), got[2]);
+  assert.equal(says("q_hide"), got[3]);
+  assert.equal(got[4], "'35'");
 });

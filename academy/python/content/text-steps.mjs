@@ -100,8 +100,20 @@ def quoted_names(text):
 
 print(quoted_names('Please send "Oak lamp" and "Pine shelf" today.'))
 `,
+  numbers: raw`import re
+
+
+def order_numbers(text):
+    return re.findall(r"\bHP-\d{4}\b", text)
+
+
+print(order_numbers("Orders HP-1042 and HP-1043, please."))
+print(order_numbers("Parcel HP-10425 from SHP-1042 is here."))
+`,
 };
 const GREEDY = but(S.greedy, [raw`"([^"]+)"`, '"(.+)"']);
+
+const NUMBERS = but(S.numbers, [raw`\bHP-\d{4}\b`, raw`HP-\d{4}`]);
 
 export const TEXT_STEPS = {
   id: "text-first-steps",
@@ -590,6 +602,68 @@ def test_new_data():
       takeaway: "Try a pattern on a text where it can find two things. One example hides this mistake.",
       skill: "python.regular-expressions.debug",
     }),
+    step({
+      id: "py9.text-inside",
+      kind: "debug",
+      title: "Repair: the number found inside another one",
+      concepts: ["regular-expressions", "reviewing-generated-code"],
+      goal: "Find a code only when it stands alone, not when it is a piece of something longer.",
+      instructions: [
+        "An order number at Harbor & Pine is HP- and exactly four digits. order_numbers(text) must give those found in a message, in the order of the text.",
+        "Run it. The second message has no order number: HP-10425 is a parcel, and SHP-1042 is the code of a supplier. Yet two orders come out, and the team opened the file of a customer who had written nothing.",
+        "Repair the pattern. A number followed by a comma, a full stop or a closing parenthesis still counts, and a number written twice is given twice.",
+      ],
+      starter: NUMBERS,
+      solution: S.numbers,
+      tests: tests(raw`
+def test_simple():
+    """Numbers between spaces are found, in order."""
+    _first_difference(order_numbers("Orders HP-1042 and HP-1043 today"), ["HP-1042", "HP-1043"], "Number")
+
+def test_longer():
+    """Five digits: it is a parcel, not an order."""
+    _first_difference(order_numbers("Parcel HP-10425 is here"), [], "Number")
+
+def test_before():
+    """SHP-1042 is another code."""
+    _first_difference(order_numbers("From SHP-1042 to you"), [], "Number")
+
+def test_signs():
+    """A comma, a full stop or parentheses around a number change nothing."""
+    _first_difference(order_numbers("HP-1042, HP-1043 (and HP-1044). Not HP-1045?"), ["HP-1042", "HP-1043", "HP-1044", "HP-1045"], "Number")
+
+def test_twice():
+    """Written twice, given twice."""
+    _first_difference(order_numbers("HP-1042 or HP-1042"), ["HP-1042", "HP-1042"], "Number")
+
+def test_new_data():
+    """Other messages, different at every test run."""
+    r = _random.Random(SEED)
+    words, want = [], []
+    for _ in range(12):
+        n = r.randint(1000, 9999)
+        kind = r.choice(["order", "order", "parcel", "supplier", "short"])
+        words.append({"order": f"HP-{n}", "parcel": f"HP-{n}{r.randint(0, 9)}", "supplier": f"SHP-{n}", "short": f"HP-{n // 10}"}[kind] + r.choice(["", ",", "."]))
+        if kind == "order":
+            want.append(f"HP-{n}")
+    _first_difference(order_numbers(" ".join(words)), want, "Number")`),
+      wrong: [
+        NUMBERS,
+        but(S.numbers, [raw`\bHP-\d{4}\b`, raw`\bHP-\d{4}`]),
+        but(S.numbers, [raw`\bHP-\d{4}\b`, raw`HP-\d{4}\b`]),
+        but(S.numbers, [raw`\bHP-\d{4}\b`, raw`\bHP-\d+\b`]),
+        but(S.numbers, [raw`re.findall(r"\bHP-\d{4}\b", text)`, raw`[w for w in text.split() if re.fullmatch(r"HP-\d{4}", w)]`]),
+        but(S.numbers, [raw`re.findall(r"\bHP-\d{4}\b", text)`, raw`sorted(set(re.findall(r"\bHP-\d{4}\b", text)))`]),
+      ],
+      hints: [
+        "The pattern describes the number, but says nothing of what comes before and after it. A piece of a longer code fits as well.",
+        "\\b means the edge of a word: the place between a letter or a digit and anything else. It takes no character.",
+        "Put one \\b before HP and one after the four digits, and keep the r before the quotes.",
+      ],
+      docs: [["\\b", "The edge of a word. Without the r before the quotes, Python reads \\b as something else, and nothing is found."], ["{4}", "Exactly four times. But the text may go on after them: say what must follow."]],
+      takeaway: "To check a pattern, look for what it should refuse: a longer code, another prefix, one digit less.",
+      skill: "python.regular-expressions.debug",
+    }),
     {
       id: "py9.text-choice",
       version: 1,
@@ -616,6 +690,38 @@ E = "Oak lamp".endswith("lamp")`,
       hints: ["findall gives a list; search and fullmatch give an object or None.", "A point, + and ? have a special meaning in a pattern.", "Ask first: is there already a method that says this?"],
       docs: [["Which tool?", "Fixed beginning or end: startswith, endswith. A separator: split. A shape, such as “four digits”: a pattern."]],
       takeaway: "Read a pattern character by character, and prefer the simplest tool that says what you mean.",
+    },
+    {
+      id: "py9.text-kept",
+      version: 1,
+      kind: "questions",
+      mobile: ["py-regex-1", "py-6"],
+      title: "What is left of these lines?",
+      concepts: ["regular-expressions", "string-methods"],
+      goal: "Predict what a pattern keeps, cuts or forgets in a list of orders.",
+      instructions: ["Read the four lines of the list, then each line of code. Write your answer on paper before you look at the choices."],
+      code: raw`import re
+
+lines = ["HP-1042 lamp 24.00",
+         "HP-1043 box 12",
+         "hp-1044 shelf 35.50",
+         "Total 71.50"]
+
+A = [x for x in lines if re.search(r"HP-\d+", x)]
+B = [re.findall(r"\d+\.\d\d", x) for x in lines]
+C = re.search(r"(\w+) (\d+\.\d\d)", lines[0]).groups()
+D = re.sub(r"\d", "#", lines[1])
+E = re.search(r"shelf (\d+)", lines[2]).group(1)`,
+      questions: [
+        { id: "q_kept", prompt: "How many lines are in A?", options: ["Four: search only needs one digit", "Three: the ones with an order", "Two: the ones with HP in capitals", "One: search stops at the first line"], answer: 2, explain: "A pattern makes a difference between hp and HP. To accept both, write re.search(…, x, re.IGNORECASE), or x.upper().", skill: "python.regular-expressions.read" },
+        { id: "q_missing", prompt: "What is B[1], for the box at 12?", options: ["[], an empty list", "['12'], the price", "None, as nothing was found", "['1043', '12']"], answer: 0, explain: "The pattern wants a point and two digits. findall says “nothing” with an empty list: a price written another way is lost without a word.", skill: "python.regular-expressions.read" },
+        { id: "q_pieces", prompt: "What is C?", options: ["'lamp 24.00'", "('HP-1042', '24.00')", "('lamp', 24.0)", "('lamp', '24.00')"], answer: 3, explain: "Each pair of parentheses gives one text. The first one takes the word just before the space and the price.", skill: "python.regular-expressions.read" },
+        { id: "q_hide", prompt: "What is D?", options: ["'HP-# box #'", "'HP-#### box ##'", "'HP- box '", "'##-#### ### ##'"], answer: 1, explain: "\\d is one digit, so each digit is replaced by one #. With \\d+, the whole number would become a single #.", skill: "python.regular-expressions.read" },
+        { id: "q_cut", prompt: "The shelf costs €35.50, and E is '35'. What happened?", options: ["group(1) rounds the number down", "search reads two characters at most", "The digits stop at the point, and nothing says so", "The text of the line is damaged"], answer: 2, explain: "\\d+ takes digits, and a point is not one. A pattern that takes half of a price gives no error: compare the total with another source.", skill: "python.regular-expressions.read" },
+      ],
+      hints: ["A capital letter and a small one are two different characters.", "findall never gives None: it gives a list, sometimes empty.", "For each pattern, put your finger on the text and move it one character at a time."],
+      docs: [["re.IGNORECASE", "A third argument: re.search(pattern, text, re.IGNORECASE) accepts capital and small letters."], ["\\w", "A letter, a digit or _. A dash is not one: \\w+ stops at it."]],
+      takeaway: "A pattern never says what it left out. Count the lines before and after.",
     },
   ],
 };
