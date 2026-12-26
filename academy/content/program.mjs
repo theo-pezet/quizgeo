@@ -21,7 +21,7 @@ export const CHAPTERS = [
     id: "acquisition",
     title: "Acquisition Economics",
     summary: "What it costs to win a customer, and whether it pays back.",
-    lessons: ["acq.funnel", "acq.costs", "acq.cac", "acq.blended", "acq.roas-mer", "acq.first-order", "acq.incrementality"],
+    lessons: ["acq.funnel", "acq.costs", "acq.click-value", "acq.cac", "acq.blended", "acq.roas-mer", "acq.first-order", "acq.incrementality"],
     missions: ["mission.seo", "mission.proof"],
     planned: [],
   },
@@ -29,7 +29,7 @@ export const CHAPTERS = [
     id: "customer",
     title: "Customer Economics",
     summary: "Repeat purchase, retention, cohorts and customer lifetime value: what a customer is worth after the first order.",
-    lessons: ["cust.basics", "cust.retention", "cust.cohorts", "cust.ltv", "cust.ltv-cac", "cust.subscription"],
+    lessons: ["cust.basics", "cust.retention", "cust.cohorts", "cust.ltv", "cust.ltv-cac", "cust.subscription", "cust.email"],
     missions: ["mission.quiet"],
     planned: [],
   },
@@ -46,6 +46,7 @@ export const CHAPTERS = [
     title: "Applied Statistics",
     summary: "Centre, spread and shape; probability, the binomial and normal distributions; samples, standard errors, confidence intervals and correlation — all on marketing data.",
     lessons: ["stat.centre", "stat.quantiles", "stat.spread", "stat.sample", "stat.outliers", "stat.probability", "stat.binomial", "stat.normal", "stat.sampling", "stat.standard-error", "stat.confidence", "stat.correlation"],
+    missions: ["mission.basket"],
     planned: [],
   },
   {
@@ -61,6 +62,7 @@ export const CHAPTERS = [
     title: "Advanced Marketing Analytics",
     summary: "Attribution, simple regression, the ideas of marketing mix modelling, geo experiments, RFM segmentation and forecasting — read and questioned on small data; deeper modelling continues in Python.",
     lessons: ["ana.attribution", "ana.regression", "ana.mmm", "ana.geo", "ana.rfm", "ana.forecast"],
+    missions: ["mission.claims"],
     planned: [],
   },
   {

@@ -1748,6 +1748,30 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 
 **Décision.** Leçon « What a promotion costs », trois exercices : commandes nécessaires pour gagner autant, promotion lue avec la semaine creuse qui suit, livraison offerte à partir d'un montant. Une compétence en trois facettes, six questions.
 
-**Règle citée.** Dans l'Union européenne, le prix « avant » est normalement le plus bas des 30 derniers jours (directive 98/6/CE, article 6 bis). La leçon renvoie au juriste pour les exceptions. Écrit de mémoire : la page officielle n'a pas été ouverte, à vérifier.
+**Règle citée.** Dans l'Union européenne, le prix « avant » est normalement le plus bas des 30 derniers jours (directive 98/6/CE, article 6 bis). La leçon renvoie au juriste pour les exceptions. Vérifié le 26 décembre par une recherche web qui cite la directive consolidée ; les États peuvent prévoir d'autres règles (produits périssables, produits récents, baisses progressives).
 
 **À auditer.** Chiffres inventés, textes relus par moi seul. Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.
+
+## D-208 — Deux leçons de canal : la valeur d'un clic et l'e-mail
+
+**Manque.** On calculait un coût par clic, mais rien ne disait jusqu'où monter une enchère. L'e-mail, canal quotidien, n'avait aucune leçon.
+
+**Décision.** « What is a click worth? » : prix maximum d'un clic, recherches à arrêter, enchère plus haute jugée sur ce qu'elle ajoute. « E-mail: read a newsletter in euros » : taux sur les e-mails arrivés, euros pour 1 000 e-mails, coût des lecteurs qui partent. Six exercices, douze questions, deux compétences. Les ouvertures sont présentées comme peu fiables.
+
+**À auditer.** Chiffres inventés, textes relus par moi seul. La remarque sur les ouvertures est confirmée par des fournisseurs d'e-mail (recherche web du 26 décembre) ; la page d'Apple n'a pas été trouvée. Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.
+
+## D-209 — Mission de statistiques : « The bigger basket »
+
+**Manque.** Douze leçons de statistiques, aucune mission. Or l'erreur la plus courante d'un rapport est un panier moyen qui monte à cause d'une seule commande.
+
+**Décision.** Une histoire en quatre étapes : la grosse commande derrière la moyenne ; ce que le hasard explique ; panier moyen contre revenu par visiteur ; la taille de test qu'il faudrait. Conclusion honnête : cette boutique est trop petite pour prouver un gain de 2,5 centimes par visiteur (treize ans de test). On garde la version gratuite et on ne paie pas.
+
+**Limites.** La formule de taille d'échantillon donne un minimum : elle ne tient pas compte de la puissance, et l'énoncé dit « at least ». Chiffres inventés, textes relus par moi seul. Retour à QA9 : même effet que D-196.
+
+## D-210 — Mission d'analyse : « Who made the sale? »
+
+**Manque.** Le chapitre avancé n'avait pas de mission. Additionner les ventes de plusieurs outils publicitaires est pourtant une erreur de tous les jours.
+
+**Décision.** Trois outils réclament 3 600 commandes, l'entreprise en a 3 000. On additionne, on essaie deux règles de partage, puis on coupe chaque canal dans la moitié des régions. La décision se prend avec les deux bouts de l'intervalle : les publicités sociales gagnent même au plus bas, la recherche perd même au plus haut. On commence par les publicités sur le nom de l'entreprise, faciles à remettre.
+
+**Limites.** L'intervalle ne compte que le hasard des commandes ; de vraies régions varient davantage. L'énoncé dit que les deux moitiés vendaient autant avant le test. Chiffres inventés, textes relus par moi seul. Retour à QA9 : même effet que D-196.

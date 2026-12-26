@@ -102,6 +102,9 @@ export const skills = {
   "analytics.sheet-dates.recall": { label: "Know how a sheet stores and moves a date", facet: "recall" },
   "analytics.sheet-dates.interpret": { label: "Choose two periods that can be compared", facet: "interpret" },
   // Summit phase 3 — Customer Economics
+  "acquisition.click-value.apply": { label: "Compute what a click is worth", facet: "apply" },
+  "acquisition.click-value.recall": { label: "Know what makes the value of a click", facet: "recall" },
+  "acquisition.click-value.interpret": { label: "Choose the searches and the bids to keep", facet: "interpret" },
   "customer.metrics.recall": { label: "Tell AOV, frequency and revenue per customer apart", facet: "recall" },
   "customer.metrics.interpret": { label: "Explain revenue by customers, frequency and AOV", facet: "interpret" },
   "customer.revenue-per-customer.apply": { label: "Compute AOV, frequency and value per customer", facet: "apply" },
@@ -122,6 +125,9 @@ export const skills = {
   "customer.subscription.apply": { label: "Compute subscription lifetime and LTV", facet: "apply" },
   "customer.subscription.recall": { label: "Know the constant-churn lifetime rule", facet: "recall" },
   "customer.subscription.interpret": { label: "Tell when the churn formula fits", facet: "interpret" },
+  "customer.email.apply": { label: "Compute the rates of a newsletter and its euros for 1,000", facet: "apply" },
+  "customer.email.recall": { label: "Know what each figure of an e-mail counts", facet: "recall" },
+  "customer.email.interpret": { label: "Judge an e-mail and how often to write", facet: "interpret" },
   // Summit phase 3, slice 2 — Budgeting & Forecasting
   "budget.pnl.apply": { label: "Build an income statement", facet: "apply" },
   "budget.pnl.recall": { label: "Know the lines of the income statement", facet: "recall" },

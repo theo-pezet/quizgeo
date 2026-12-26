@@ -283,6 +283,46 @@ export const WHY_NOT = {
     ["Add it to the price", "The new page costs €400, not more. What was paid before is the same if the shop says no."],
     ["Divide it by the months", "A smaller figure each month is still money already spent. It does not change with the decision."],
   ],
+  "mission.basket.order": [
+    ["It leaves the November", "The November median counts all the 401 orders. The order of the restaurant is one of them."],
+    ["It is always lower", "It is lower here. With a few very small orders, it would be higher than the average."],
+    ["The restaurant paid", "The day of the payment does not matter: the order is in the table."],
+  ],
+  "mission.basket.chance": [
+    ["The average order rose", "€2 is what these two months show. The interval says that the real change may be larger, or even a fall."],
+    ["The average order did not", "Zero is one of the possible values, and so is €6. This interval proves neither."],
+    ["95% of the customers", "The interval speaks about the average, and not about each customer. Single orders vary much more: €30."],
+  ],
+  "mission.basket.visitor": [
+    ["The block works", "Those who order spend 20% more, and fewer people order. A visitor does not bring more."],
+    ["The block makes the shop lose", "The gap is 2 cents for a visitor, and 20 orders can be chance. Nothing is proved."],
+    ["The groups cannot", "The number of orders is a result of the block, and not a fault of the test. The visitors were chosen at random, and there are as many in each group."],
+  ],
+  "mission.basket.worth": [
+    ["Sign: such", "It may be there, or not: nothing that you measured shows it. €600 is a real cost."],
+    ["Run the test", "In 13 years, the shop, the products and the visitors will all be different. The answer would have no use."],
+    ["Look at the average", "One large order moves it by several euros. It cannot show a gain of 2.5 cents for a visitor."],
+  ],
+  "mission.claims.sum": [
+    ["Yes: the one", "It met the most customers. That is what its report says, and it is true."],
+    ["Yes: all three", "Every order they claim is in the list of the company. Some are only claimed twice."],
+    ["No: the company", "The 3,000 orders were sent. It is the sum of the reports that is too high."],
+  ],
+  "mission.claims.rules": [
+    ["Equal shares", "It is fair between teams. A customer who would have come anyway is still shared out."],
+    ["The last channel", "It is the closest in time. Someone who types the name of the company had often decided before."],
+    ["The average", "Two rules that share credit give a third rule that shares credit."],
+  ],
+  "mission.claims.off": [
+    ["Customers who came back", "The report counts orders. Two orders of one customer are two real orders."],
+    ["Orders invented", "They are in the list of the company: people clicked, then ordered."],
+    ["Customers of the other", "Many met another channel first, and 500 met only search. The test says that most of them come without this advert."],
+  ],
+  "mission.claims.decide": [
+    ["Stop both", "Social leaves money even at its lowest value. Stopping it costs the company something each month."],
+    ["Move the money", "This compares claims. In the test, search brings four times fewer extra orders than social."],
+    ["Keep both", "Search loses money even at its highest value. Growth elsewhere does not pay for it."],
+  ],
   "mission.drafts.read": [
     ["Keep it", "A figure is a statement of fact. If the shop cannot show it, it misleads the people who read it."],
     ["Ask the assistant", "It has only received the sheet. It would answer in the same confident way, without any new fact."],
@@ -297,6 +337,11 @@ export const WHY_NOT = {
     ["The minutes that", "The assistant writes in the background, and nobody waits for it. This changes almost nothing."],
     ["The price of the", "It is the same with or without the check, so it does not change the decision."],
     ["The pages that nobody", "A page without visits makes few returns. This would make the problem smaller, not more serious."],
+  ],
+  "cust.email-compare": [
+    ["New lamps", "It brought more in all, because its list is much longer. For 1,000 e-mails, it brings less."],
+    ["Light for your desk", "It went to the right people, and still brings less for 1,000 e-mails. Look at the message itself."],
+    ["Both the same", "Compare the two amounts for 1,000 e-mails: they are different."],
   ],
   "fin.promo-result": [
     ["It earned money, even", "Add the two changes. Together they are below 0: the shop would have more money without the promotion."],
