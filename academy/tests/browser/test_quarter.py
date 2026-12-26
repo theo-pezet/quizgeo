@@ -123,3 +123,34 @@ def test_quarter_on_a_phone(page, base_url):
     assert tops[0] == tops[1] < tops[2] == tops[3]
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
     assert page.evaluate(CONTRAST) == []
+
+
+def test_a_mission_with_a_wrong_answer_is_started(page, base_url):
+    act(page, "lab")
+    act(page, "lab-0")
+    act(page, "l-chapter-budgeting")
+    act(page, "l-lesson-mission.qbr")
+    assert "Not started" in page.inner_text("aside")
+    act(page, "l-item-mission.qbr|pnl")
+    for i in range(3):
+        page.locator("main form input[type=text], main form input:not([type])").nth(i).fill("1")
+    page.locator("main form button.primary").first.click()
+    page.wait_for_selector("text=€190,000 = −4.32%")
+    assert "0/4 steps solved" in page.inner_text("aside") and "Not started" not in page.inner_text("aside")
+
+
+def test_an_answer_built_on_rounded_answers_is_accepted_and_said(page, base_url):
+    act(page, "lab")
+    act(page, "lab-0")
+    act(page, "l-chapter-experimentation")
+    lesson = page.evaluate("async () => { const { LESSONS } = await import('/content/index.mjs'); for (const l of LESSONS) for (const e of l.exercises ?? []) if (e.generator.id === 'exp.lift') return [l.id, e.id]; }")
+    act(page, f"l-lesson-{lesson[0]}")
+    act(page, "l-tab-practice")
+    act(page, f"l-item-{lesson[0]}|{lesson[1]}")
+    values = page.evaluate("async () => { const { EXERCISES } = await import('/exercises/registry.mjs'); const e = EXERCISES['exp.lift@3'](1); const f = Object.fromEntries(e.fields.map((x) => [x.key, x.expected])); return [f.a, f.b, f.b - f.a, 100 * (f.b / f.a - 1), f.rel].map((x) => x.toFixed(2)); }")
+    assert values[3] != values[4]
+    for i, value in enumerate(values[:4]):
+        page.locator("main form input[type=text], main form input:not([type])").nth(i).fill(value)
+    page.locator("main form button.primary").first.click()
+    page.wait_for_selector("text=Accepted: you started from your rounded answers")
+    assert "incorrect" not in page.inner_text("main")

@@ -146,6 +146,21 @@ STEPS["mission.exp.value@2"] = () => {
   };
 };
 
+// Version 3: the correction shows the two calculations it only gave the result of.
+STEPS["mission.exp.value@3"] = () => {
+  const e = STEPS["mission.exp.value@2"](), low = SHOWN.e4.low / 100, users = fmt(D.E4.usersPerYear, 0);
+  return { ...e, id: "mission.exp.value@3", steps: [e.steps[0], e.steps[1], `E4 at the low end (${fmt(SHOWN.e4.low, 3)} points): ${users} × ${fmt(low, 5)} × €22 − ${users} × ${fmt(D.E4.k1 / D.E4.n1 + low, 5)} × €1.20 = ${eur(FIG2.e4low)}`, e.steps[3]] };
+};
+STEPS["mission.exp.effects@3"] = () => {
+  const e = STEPS["mission.exp.effects@2"]();
+  const line = (k) => { const x = D[k], a = (100 * x.k1) / x.n1, b = (100 * x.k2) / x.n2; return `${k}: ${fmt(b)}% − ${fmt(a)}% = ${fmt(b - a)} ${fmt(b - a) === "1" ? "point" : "points"}; relative: ${fmt(b - a)} ÷ ${fmt(a)} = ${fmt((100 * (b - a)) / a)}%`; };
+  return { ...e, id: "mission.exp.effects@3", steps: ["Each rate is conversions ÷ users: for E1, 9,600 ÷ 400,000 = 2.4% and 10,080 ÷ 400,000 = 2.52%", line("E1"), line("E2"), line("E4")] };
+};
+STEPS["mission.exp.quality@3"] = () => {
+  const e = STEPS["mission.exp.quality@2"]();
+  return { ...e, id: "mission.exp.quality@3", steps: [e.steps[0], "E2: p̄ = (0.032 + 0.037) ÷ 2 = 0.0345; n = (1.96 × √(2 × 0.0345 × 0.9655) + 0.8416 × √(0.032 × 0.968 + 0.037 × 0.963))² ÷ 0.005², rounded up", e.steps[1]] };
+};
+
 export const MISSIONS = [
   {
     id: "mission.exp",
@@ -171,10 +186,10 @@ export const MISSIONS = [
       ],
     },
     exercises: [
-      { id: "effects", level: 1, title: "Effects", generator: { id: "mission.exp.effects", version: 2 }, skillOf: Object.fromEntries(["E1", "E2", "E4"].flatMap((k) => [[k + "abs", "experiment.metrics.apply"], [k + "rel", "experiment.metrics.apply"]])) },
+      { id: "effects", level: 1, title: "Effects", generator: { id: "mission.exp.effects", version: 3 }, skillOf: Object.fromEntries(["E1", "E2", "E4"].flatMap((k) => [[k + "abs", "experiment.metrics.apply"], [k + "rel", "experiment.metrics.apply"]])) },
       { id: "tests", level: 2, title: "Significance", generator: { id: "mission.exp.tests", version: 2 }, skillOf: { E1z: "experiment.ztest.apply", E2z: "experiment.ztest.apply", E4z: "experiment.ztest.apply", choice: "experiment.ztest.interpret" } },
-      { id: "quality", level: 3, title: "Quality checks", generator: { id: "mission.exp.quality", version: 2 }, skillOf: { chi2: "experiment.pitfalls.apply", choice: "experiment.pitfalls.interpret", n: "experiment.power.apply" } },
-      { id: "value", level: 4, title: "Economic value", generator: { id: "mission.exp.value", version: 2 }, skillOf: { e1gain: "experiment.business.apply", e4net: "experiment.business.apply", e4low: "experiment.business.apply" } },
+      { id: "quality", level: 3, title: "Quality checks", generator: { id: "mission.exp.quality", version: 3 }, skillOf: { chi2: "experiment.pitfalls.apply", choice: "experiment.pitfalls.interpret", n: "experiment.power.apply" } },
+      { id: "value", level: 4, title: "Economic value", generator: { id: "mission.exp.value", version: 3 }, skillOf: { e1gain: "experiment.business.apply", e4net: "experiment.business.apply", e4low: "experiment.business.apply" } },
     ],
     recommendation: {
       prompt: [

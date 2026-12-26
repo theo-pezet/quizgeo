@@ -135,6 +135,32 @@ export const STEPS = {
   }),
 };
 
+// Version 2: the margin is shown with its division.
+STEPS["mission.qbr.pnl@2"] = () => {
+  const e = STEPS["mission.qbr.pnl@1"]();
+  return { ...e, id: "mission.qbr.pnl@2", steps: [e.steps[0], e.steps[1], `Operating margin: ${eur(op)} ÷ ${eur(C.revenue)} = −${Math.abs(r2((op / C.revenue) * 100))}%. The business loses money each month at the current spend.`] };
+};
+// Version 2: the figures of step 1 that the plans need are on the page, and the
+// correction shows every calculation. Expected values are the same.
+STEPS["mission.qbr.plans@2"] = () => {
+  const e = STEPS["mission.qbr.plans@1"]();
+  const show = (name, p, customers, lost) => {
+    const spend = p.customers === PLANS.B.customers ? 38000 : 44000, revenue = C.revenue - lost * C.aov;
+    return [
+      `${name}, customers: ${customers} = ${p.customers}, which is ${lost} fewer than in Q1`,
+      `${name}, revenue: ${eur(C.revenue)} − ${lost} × ${eur(C.aov)} = ${eur(revenue)}; contribution: × ${C.contributionRate}% = ${eur((revenue * C.contributionRate) / 100)}`,
+      `${name}, operating profit: ${eur((revenue * C.contributionRate) / 100)} − ${eur(spend + C.retentionSpend)} of marketing − ${eur(C.fixed)} = ${eur(p.op)}`,
+      `${name}, 12-month value: ${customers.split(" + ").map((n, i) => `${n} × ${eur(C.channels[i].ltv)}`).join(" + ")} − ${eur(spend)} = ${eur(p.value)}`,
+    ];
+  };
+  return {
+    ...e,
+    id: "mission.qbr.plans@2",
+    context: `${e.context} From the steps before: revenue ${eur(C.revenue)}, contribution rate ${C.contributionRate}%, fixed costs ${eur(C.fixed)}; 12-month LTV ${C.channels.map((c) => `${c.name} ${eur(c.ltv)}`).join(", ")}.`,
+    steps: [e.steps[0], ...show("B", PLANS.B, "600 + 340 + 150", 160), ...show("C", PLANS.C, "720 + 340 + 150", 40), e.steps.at(-1)],
+  };
+};
+
 export const MISSIONS = [
   {
     id: "mission.qbr",
@@ -150,10 +176,10 @@ export const MISSIONS = [
       "Work through the four analysis steps (they are graded like any exercise), then write your recommendation. The recommendation is not graded automatically: there is more than one defensible answer, depending on the weight you give to growth, profit, cash and the reliability of the data. Assess it with the grid, then compare with a model answer.",
     ],
     exercises: [
-      { id: "pnl", level: 1, title: "Where are we?", generator: { id: "mission.qbr.pnl", version: 1 }, skillOf: { contribution: "budget.pnl.apply", op: "budget.pnl.apply", margin: "budget.operating-margin.apply" } },
+      { id: "pnl", level: 1, title: "Where are we?", generator: { id: "mission.qbr.pnl", version: 2 }, skillOf: { contribution: "budget.pnl.apply", op: "budget.pnl.apply", margin: "budget.operating-margin.apply" } },
       { id: "channels", level: 2, title: "Channel economics", generator: { id: "mission.qbr.channels", version: 1 }, skillOf: { search: "customer.ltv-cac.apply", social: "customer.ltv-cac.apply", aff: "customer.ltv-cac.apply", choice: "customer.ltv-cac.interpret" } },
       { id: "margin", level: 3, title: "At the margin", generator: { id: "mission.qbr.margin", version: 1 }, skillOf: { searchM: "budget.marginal.apply", socialM: "budget.marginal.apply", choice: "budget.marginal.interpret" } },
-      { id: "plans", level: 4, title: "Three plans", generator: { id: "mission.qbr.plans", version: 1 }, skillOf: { bCustomers: "budget.scenario.apply", bOp: "budget.scenario.apply", bValue: "budget.scenario.apply", cCustomers: "budget.scenario.apply", cOp: "budget.scenario.apply", cValue: "budget.scenario.apply" } },
+      { id: "plans", level: 4, title: "Three plans", generator: { id: "mission.qbr.plans", version: 2 }, skillOf: { bCustomers: "budget.scenario.apply", bOp: "budget.scenario.apply", bValue: "budget.scenario.apply", cCustomers: "budget.scenario.apply", cOp: "budget.scenario.apply", cValue: "budget.scenario.apply" } },
     ],
     recommendation: {
       prompt: [
