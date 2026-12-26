@@ -4,7 +4,7 @@
 // Modules 2, 4 and 5 each repair a page whose bugs are visible. Here the learner
 // starts from what a customer says, and learns methods: cut the problem in two,
 // compare step by step, look for a common cause, repair without breaking the
-// rest. Same engine, page contract, storage and freezing rules as Module 5.
+// rest. Three more activities use the same skills on other problems (D-166). Same engine, page contract, storage and freezing rules as Module 5.
 import { FORMS_LIST_CONTRACT } from "./forms-protocol.mjs";
 import { click, el, field, line, pick, status, type } from "./forms-page.mjs";
 
@@ -371,7 +371,220 @@ const cases = {
   },
 };
 
-// ---- 6. Project --------------------------------------------------------------
+// ---- 6. The version that broke it -----------------------------------------
+
+const newest = 100;
+const versionCode = (version) => version * 7919;
+
+const version = {
+  id: "atlas.forms-debug-version",
+  kind: "activity",
+  title: "Which version broke it?",
+  summary: "The price was right in spring and is wrong today. A hundred versions lie between. Find the one that broke it.",
+  skills: ["web.debug-isolate.apply"],
+  document: page("One hundred versions", line("answer", "Nothing found yet.", { role: "status" }), line("tries", "…")),
+  given: { last: newest, broken: 63 },
+  harness: ({ last, broken }) => `var shopTries;
+function lastVersion() { return ${last}; }
+function priceIsRight(version) {
+  shopTries = (shopTries || 0) + 1;
+  if (version < 1 || version > ${last} || version % 1 !== 0) { throw Error("There is no version " + version); }
+  return version * 7919 < ${versionCode(broken ?? last + 1)};
+}
+document.querySelector("#tries").textContent = (shopTries || 0) > ${mostTries(last)} ? "Too many tries" : "Few enough tries";`,
+  concept: [
+    "“It worked before” is a precious sentence. It means that one change, somewhere between then and now, broke the program. Find that change and you know which lines to read.",
+    "Once broken, the price stays wrong in all the later versions. So one try in the middle says a lot. Right in version 50? Then all versions up to 50 are right. Wrong in version 50? Then the change came at 50 or before.",
+    "Keep two limits: the last version you know to be right, and the first one you know to be wrong. Each try moves one of them. When they are neighbours, you have found the change. Git does this for you with one command: git bisect.",
+  ],
+  example: 'let low = 0;     // too light\nlet high = 16;   // heavy enough\n\nwhile (high - low > 1) {\n  const middle = Math.floor((low + high) / 2);\n  if (middle * 3 >= 20) {\n    high = middle;\n  } else {\n    low = middle;\n  }\n}\nconsole.log(high); // 7: the first number with 3 × number ≥ 20',
+  brief: "A customer noticed it: the lamp page shows a wrong price. The shop has kept every version of its page, from 1 to 100. Opening a version and checking its price takes a few minutes. Find the first wrong one.",
+  tasks: [
+    "lastVersion() gives the number of the newest version. priceIsRight(version) opens one version and returns true if its price is right, false if not.",
+    "Once a version is wrong, all the versions after it are wrong too.",
+    "Write in #answer the first wrong version: Version 63 broke the price.",
+    "If the newest version is right, write: The price is right in all versions.",
+    "Use few tries: at most 16 for 100 versions. The page counts them in #tries.",
+  ],
+  starter: 'const answer = document.querySelector("#answer");\nconst last = lastVersion();\n\n// The last version known to be right, and the first one known to be wrong.\n// Before version 1 there was no page, so 0 counts as right.\nlet right = 0;\nlet wrong = last;\n\nconsole.log("Newest version:", last, priceIsRight(last));\n',
+  solution: 'const answer = document.querySelector("#answer");\nconst last = lastVersion();\n\nif (priceIsRight(last)) {\n  answer.textContent = "The price is right in all versions.";\n} else {\n  let right = 0;\n  let wrong = last;\n  while (wrong - right > 1) {\n    const middle = Math.floor((right + wrong) / 2);\n    if (priceIsRight(middle)) {\n      right = middle;\n    } else {\n      wrong = middle;\n    }\n  }\n  answer.textContent = "Version " + wrong + " broke the price.";\n}\n',
+  solutionNote: "right and wrong move towards each other and never cross. Version 0 does not exist: it is only a limit, and the program never opens it. The newest version is tried first, because if it is right there is nothing to look for.",
+  hints: [
+    "Try the newest version first. If it is right, write the sentence and stop there.",
+    "While wrong - right is more than 1, try Math.floor((right + wrong) / 2). If the price is right there, right moves to it. If not, wrong moves to it.",
+    "At the end, right and wrong are neighbours. The version that broke the price is wrong, not right.",
+  ],
+  checks: { "version-found": "The first wrong version is found", "few-versions": "It is found in few tries", "nothing-broken": "A page that was never broken is not accused" },
+  skillChecks: { "web.debug-isolate.apply": ["version-found", "few-versions", "nothing-broken"] },
+  model: {
+    load(w, { broken }) {
+      w.answer = broken === null ? "The price is right in all versions." : `Version ${broken} broke the price.`;
+      w.tries = "Few enough tries";
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const some = r.int(30, 90), many = r.int(200, 400);
+    const file = (check, label, last, broken, see = ["answer"], generated = false) => ({ check, label, given: { last, broken }, see, generated, actions: [] });
+    return [
+      file("version-found", "Version 63 of 100", newest, 63),
+      file("version-found", "Wrong since the first version", 12, 1),
+      file("version-found", "Only the newest is wrong", 9, 9),
+      file("version-found", "One version only", 1, 1),
+      file("version-found", "Another page", some, r.int(2, some - 1), ["answer"], true),
+      file("few-versions", "Version 99 of 100", newest, 99, ["answer", "tries"]),
+      file("few-versions", "A long history", many, r.int(120, many - 10), ["answer", "tries"], true),
+      file("nothing-broken", "Forty right versions", 40, null, ["answer", "tries"]),
+      file("nothing-broken", "One version, and it is right", 1, null),
+    ];
+  },
+};
+
+// ---- 7. A cause, or only something in common --------------------------------
+
+const PAYMENTS = [
+  { order: 2001, country: "France", delivery: "standard", price: 48, received: 48 },
+  { order: 2002, country: "Norway", delivery: "standard", price: 90, received: 90 },
+  { order: 2003, country: "France", delivery: "express", price: 62, received: 52 },
+  { order: 2004, country: "France", delivery: "standard", price: 24, received: 24 },
+  { order: 2005, country: "France", delivery: "express", price: 110, received: 100 },
+  { order: 2006, country: "Japan", delivery: "pickup", price: 35, received: 35 },
+];
+const badPayment = (p) => p.price !== p.received;
+const causesOf = (payments) => [...new Set(payments.filter(badPayment).flatMap((p) => [p.country, p.delivery]))]
+  .filter((value) => payments.every((p) => badPayment(p) === [p.country, p.delivery].includes(value)));
+
+const payments = {
+  id: "atlas.forms-debug-payments",
+  kind: "activity",
+  title: "The cause, or only a coincidence?",
+  summary: "Some payments are too small. Many things are common to them, but only one explains them.",
+  skills: ["web.debug-trace.apply"],
+  document: page("Payments of the week", line("first", "…", { role: "status" }), line("cause", "…")),
+  given: PAYMENTS,
+  harness: (list) => `function readPayments() { return ${js(list)}; }`,
+  concept: [
+    "To find what goes wrong, compare two lists that should say the same thing: here, what the shop expected and what the bank received. The first difference gives you an example to look at.",
+    "Then look for what the wrong lines have in common. Careful: if all the wrong payments come from France, France is not yet the cause. Perhaps almost all your customers live there.",
+    "So ask the second question: do the right lines have it too? A value explains the problem only if all the wrong lines have it and no right line has it.",
+    "Even then it is a very good suspect, not a proof. It tells you which part of the program to open first.",
+  ],
+  example: 'const late = ["bike", "bike"];\nconst onTime = ["van", "van", "bike"];\n\nfunction explains(value) {\n  for (const way of late) {\n    if (way !== value) { return false; }\n  }\n  for (const way of onTime) {\n    if (way === value) { return false; }\n  }\n  return true;\n}\nconsole.log(explains("bike")); // false: one bike was on time',
+  brief: "The bank received less than the shop expected this week. Someone says: “All the wrong payments come from France, so the French page is broken.” Check before you repair the wrong page.",
+  tasks: [
+    "readPayments() gives the payments, in order: { order: 2003, country: \"France\", delivery: \"express\", price: 62, received: 52 }. A payment is wrong when received is not the price.",
+    "In #first, describe the first wrong payment: Order 2003: €62 expected, €52 received.",
+    "In #cause, write the country or the delivery that all the wrong payments have and that no right payment has: Look at: express",
+    "If no country and no delivery does this, write No single cause.",
+    "Without a wrong payment, write All payments are right. in #first and Nothing to repair. in #cause.",
+  ],
+  starter: 'const first = document.querySelector("#first");\nconst cause = document.querySelector("#cause");\nconst payments = readPayments();\n\nfunction explains(value) {\n  // true if all the wrong payments have this value, and no right one.\n}\n\nfor (const payment of payments) {\n  console.log(payment.order, payment.country, payment.delivery, payment.price, payment.received);\n}\n',
+  solution: 'const first = document.querySelector("#first");\nconst cause = document.querySelector("#cause");\nconst payments = readPayments();\n\nfunction explains(value) {\n  for (const payment of payments) {\n    const isWrong = payment.received !== payment.price;\n    const hasValue = payment.country === value || payment.delivery === value;\n    if (isWrong !== hasValue) {\n      return false;\n    }\n  }\n  return true;\n}\n\nlet example = null;\nfor (const payment of payments) {\n  if (example === null && payment.received !== payment.price) {\n    example = payment;\n  }\n}\n\nif (example === null) {\n  first.textContent = "All payments are right.";\n  cause.textContent = "Nothing to repair.";\n} else {\n  first.textContent = "Order " + example.order + ": €" + example.price + " expected, €" + example.received + " received.";\n  if (explains(example.country)) {\n    cause.textContent = "Look at: " + example.country;\n  } else if (explains(example.delivery)) {\n    cause.textContent = "Look at: " + example.delivery;\n  } else {\n    cause.textContent = "No single cause.";\n  }\n}\n',
+  solutionNote: "One wrong payment is enough to know what to try: the cause must be its country or its delivery. isWrong !== hasValue catches both ways of being mistaken: a wrong payment without the value, and a right payment with it.",
+  hints: [
+    "In the example, the two wrong payments share two things: France and express. Which of the two also appears in a right payment?",
+    "In explains(value), go through all the payments. Return false as soon as a payment is wrong without the value, or right with it.",
+    "You only need to try two values: the country and the delivery of the first wrong payment.",
+  ],
+  checks: { "first-wrong": "The first wrong payment is described", "true-cause": "The value that explains them is found", "no-single-cause": "Something in common is not enough", "all-right": "A right week is not accused" },
+  skillChecks: { "web.debug-trace.apply": ["first-wrong", "true-cause", "no-single-cause", "all-right"] },
+  model: {
+    load(w, list) {
+      const wrong = list.filter(badPayment), [one] = wrong, causes = causesOf(list);
+      w.first = one ? `Order ${one.order}: €${one.price} expected, €${one.received} received.` : "All payments are right.";
+      w.cause = !one ? "Nothing to repair." : causes.length ? `Look at: ${causes[0]}` : "No single cause.";
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const both = ["first", "cause"];
+    const from = r.int(300, 900) * 10, [home, away, far] = [["France", "Norway", "Japan"], ["Spain", "Canada", "Kenya"], ["Italy", "Sweden", "Brazil"]][r.int(0, 2)];
+    const [usual, quick] = r.pick([["standard", "express"], ["pickup", "standard"]]);
+    // [country, delivery, wrong]
+    const week = (rows) => rows.map(([country, delivery, wrong], i) => { const price = r.int(20, 140); return { order: from + i, country, delivery, price, received: wrong ? price - r.int(2, 9) : price }; });
+    const file = (check, label, given, see = both, generated = false) => ({ check, label, given, see, generated, actions: [] });
+    return [
+      file("first-wrong", "The payments of the page", PAYMENTS, ["first"]),
+      file("first-wrong", "The very first one is too large", [{ order: 7, country: "Japan", delivery: "pickup", price: 30, received: 31 }, { order: 8, country: "France", delivery: "standard", price: 12, received: 12 }], ["first"]),
+      file("true-cause", "The delivery, not the country", PAYMENTS),
+      file("true-cause", "Another week: the delivery", week([[home, usual], [home, quick, true], [away, usual], [home, quick, true], [home, usual], [far, usual]]), both, true),
+      file("true-cause", "Another week: the country", week([[away, usual], [home, quick], [far, quick, true], [home, usual], [far, usual, true]]), both, true),
+      file("no-single-cause", "All from one country, like others that are right", week([[home, usual, true], [away, usual], [home, quick, true], [home, usual], [home, quick]]), both, true),
+      file("no-single-cause", "Two wrong payments with nothing in common", week([[away, usual], [home, quick, true], [far, usual, true], [home, usual]]), both, true),
+      file("all-right", "A good week", week([[home, usual], [away, quick], [far, usual]]), both, true),
+      file("all-right", "No payment at all", []),
+    ];
+  },
+};
+
+// ---- 8. Three complaints on one page -----------------------------------------
+
+const MEMBERS = [{ number: "204", name: "Ada", points: 120 }, { number: "117", name: "Emil", points: 0 }, { number: "305", name: "Noor", points: 45 }];
+const VISIT = 10, MEMBER_CUT = 5;
+
+const members = {
+  id: "atlas.forms-debug-members",
+  kind: "activity",
+  title: "Three complaints, one page",
+  summary: "Three customers, three problems, no error message. This time nobody tells you which method to use.",
+  skills: ["web.debug-shared.apply", "web.debug-events.apply", "web.debug-cases.apply"],
+  document: page("Members of Harbor & Pine", field("Member number", "number", { type: "text" }), plain("show", "Show my card"), line("card", "", { role: "status" }), plain("visit", "Add a visit"), plain("member", "Member prices"), plain("normal", "Normal prices"), list("prices", "Prices")),
+  given: { people: MEMBERS, products: PRICES },
+  harness: ({ people, products }) => `function readMembers() { return ${js(people)}; }
+function readProducts() { return ${js(products)}; }`,
+  concept: [
+    "In this module, each page so far had one kind of bug, and the lesson told you which. In real life you only get the complaint. Before you read the code, make the complaint happen, and note exactly what you clicked.",
+    "Then ask: who sees it? Some people only: look for what is different in their data. Everybody, but only after some clicks: look at what stays from the click before. Each time a little more: something is done twice, or a value is changed instead of calculated.",
+    "In a condition, 0, an empty text and null all count as false. So if (member.points) means “if there are points, and not zero”. When zero is a normal value, compare: member.points === null, or ask only whether the member exists.",
+    "products.slice() copies the array, not the objects inside. The two arrays hold the same products, so a price changed in one is changed in the other.",
+  ],
+  example: 'const stock = [{ name: "Oak lamp", left: 0 }, { name: "Oak box", left: 3 }];\nconst copy = stock.slice();\n\ncopy[1].left = 2;\nconsole.log(stock[1].left); // 2: the same object\n\nif (stock[0].left) {\n  console.log("Known product");\n} else {\n  console.log("Unknown?"); // wrong: 0 left is not “unknown”\n}',
+  brief: "Emil, a new member: “The page says I do not exist.” Noor: “Ada showed her card, then I showed mine. I added one visit and got 20 points instead of 10.” The owner: “After Member prices, the normal prices never come back.” Repair the page.",
+  tasks: [
+    "readMembers() gives the members. Show my card writes in #card: Ada: 120 points. For a new member: Emil: 0 points.",
+    "For a number that is not in the list, write: No member with this number.",
+    "Add a visit gives exactly 10 points to the member of the last card shown, and shows the new total. The points stay when the card is shown again. If the page shows no member, it changes nothing.",
+    "Member prices shows each price €5 lower, even after several clicks. Normal prices shows the real prices again. Each line is as now: Oak lamp: €24",
+  ],
+  starter: 'const number = document.querySelector("#number");\nconst card = document.querySelector("#card");\nconst list = document.querySelector("#prices");\nconst members = readMembers();\nlet products = readProducts();\nconst realPrices = products.slice();\nlet current = null;\n\nfunction addVisit() {\n  if (current) {\n    current.points = current.points + 10;\n    card.textContent = current.name + ": " + current.points + " points";\n  }\n}\n\nfunction showCard() {\n  current = null;\n  card.textContent = "No member with this number.";\n  for (const member of members) {\n    if (member.number === number.value && member.points) {\n      current = member;\n      card.textContent = member.name + ": " + member.points + " points";\n    }\n  }\n  document.querySelector("#visit").addEventListener("click", function () { addVisit(); });\n}\n\nfunction drawPrices() {\n  list.replaceChildren();\n  for (const product of products) {\n    const line = document.createElement("li");\n    line.textContent = product.name + ": €" + product.price;\n    list.append(line);\n  }\n}\n\ndocument.querySelector("#show").addEventListener("click", showCard);\ndocument.querySelector("#member").addEventListener("click", function () {\n  for (const product of products) {\n    product.price = product.price - 5;\n  }\n  drawPrices();\n});\ndocument.querySelector("#normal").addEventListener("click", function () {\n  products = realPrices;\n  drawPrices();\n});\n\ndrawPrices();\n',
+  solution: 'const number = document.querySelector("#number");\nconst card = document.querySelector("#card");\nconst list = document.querySelector("#prices");\nconst members = readMembers();\nconst products = readProducts();\nlet current = null;\nlet cut = 0;\n\nfunction addVisit() {\n  if (current !== null) {\n    current.points = current.points + 10;\n    card.textContent = current.name + ": " + current.points + " points";\n  }\n}\n\nfunction showCard() {\n  current = null;\n  card.textContent = "No member with this number.";\n  for (const member of members) {\n    if (member.number === number.value) {\n      current = member;\n      card.textContent = member.name + ": " + member.points + " points";\n    }\n  }\n}\n\nfunction drawPrices() {\n  list.replaceChildren();\n  for (const product of products) {\n    const line = document.createElement("li");\n    line.textContent = product.name + ": €" + (product.price - cut);\n    list.append(line);\n  }\n}\n\ndocument.querySelector("#show").addEventListener("click", showCard);\ndocument.querySelector("#visit").addEventListener("click", addVisit);\ndocument.querySelector("#member").addEventListener("click", function () {\n  cut = 5;\n  drawPrices();\n});\ndocument.querySelector("#normal").addEventListener("click", function () {\n  cut = 0;\n  drawPrices();\n});\n\ndrawPrices();\n',
+  solutionNote: "Three causes, three small repairs. The test on the points is gone, because zero is a normal number of points. The visit button is attached once, outside showCard. The prices are never changed: the page remembers how much to take off, and calculates. The points of a member do change, and that is right: a visit is a real event, a way of showing prices is not.",
+  hints: [
+    "Emil: log the member that is found, then the value of member.points. What does if do with 0?",
+    "Noor: show two cards, then click Add a visit once, with a console.log in addVisit. How many times does it run, and who attached it?",
+    "The owner: realPrices is another array, but it holds the same products. Keep a variable let cut = 0; and take it off when you write the line.",
+  ],
+  checks: { "new-members": "A member without points has a card", "one-visit": "One visit gives ten points", "real-prices": "The real prices come back" },
+  skillChecks: { "web.debug-shared.apply": ["real-prices"], "web.debug-events.apply": ["one-visit"], "web.debug-cases.apply": ["new-members"] },
+  model: {
+    load(w, { people, products }) { w.people = people.map((p) => ({ ...p })); w.products = products; w.now = null; w.cut = 0; this.refresh(w); },
+    refresh(w) { show(w, "prices", w.products.map((p) => `${p.name}: €${p.price - w.cut}`)); },
+    on({ target }, w) {
+      if (target === "show") w.now = w.people.find((p) => p.number === w["number.value"]) ?? null;
+      if (target === "visit" && w.now) w.now.points += VISIT;
+      if (target === "show" || (target === "visit" && w.now)) w.card = w.now ? `${w.now.name}: ${w.now.points} points` : "No member with this number.";
+      if (target === "member" || target === "normal") w.cut = target === "member" ? MEMBER_CUT : 0;
+      this.refresh(w);
+    },
+  },
+  scenarios(r) {
+    const people = r.people(3).map(({ name }, i) => ({ number: String(100 * (i + 1) + r.int(1, 99)), name: name.split(" ")[0], points: i === 1 ? 0 : 5 * r.int(2, 60) }));
+    const [a, b, c] = people, products = r.products(4).map(({ name, price }) => ({ name, price }));
+    const page = { people: MEMBERS, products: PRICES }, other = { people, products };
+    const cards = (...numbers) => numbers.flatMap((n) => [type("number", n), click("show")]);
+    const clicks = (...ids) => ids.map(click);
+    return [
+      { check: "new-members", label: "Emil, a new member", see: ["card"], given: page, actions: cards("117", "204", "999") },
+      { check: "new-members", label: "Another list", generated: true, see: ["card"], given: other, actions: cards(b.number, "000", b.number, c.number) },
+      { check: "one-visit", label: "Ada's card, then Noor's, then one visit", see: ["card"], given: page, actions: [...cards("204", "305"), ...clicks("visit", "visit"), ...cards("204", "305")] },
+      { check: "one-visit", label: "Other members", generated: true, see: ["card"], given: other, actions: [...cards(a.number), ...clicks("visit"), ...cards("000"), ...clicks("visit"), ...cards(c.number), ...clicks("visit"), ...cards(a.number)] },
+      { check: "real-prices", label: "Member prices twice, then normal prices", see: ["prices.items"], given: page, actions: clicks("member", "member", "normal", "member") },
+      { check: "real-prices", label: "Another shop", generated: true, see: ["prices.items"], given: other, actions: clicks("normal", "member", "normal") },
+    ];
+  },
+};
+
+// ---- 9. Project --------------------------------------------------------------
 
 const CODE = "WELCOME";
 const SHELF = [["Oak lamp", 24], ["Oak box", 12], ["Pine shelf", 35]];
@@ -461,4 +674,4 @@ const monday = {
   },
 };
 
-export const DEBUG_ITEMS = Object.freeze([guilty, trace, shared, twice, cases, monday].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 11 })));
+export const DEBUG_ITEMS = Object.freeze([guilty, trace, shared, twice, cases, version, payments, members, monday].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 11 })));

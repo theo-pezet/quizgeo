@@ -289,3 +289,4 @@
 - PR 153 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `2237772`.
 - Python : quatre activités ajoutées, plus aucune compétence ne tient à un seul exercice (D-164). Un indice sur des questions s'efface après 7 jours (D-162).
 - ATLAS : un indice ne compte plus après un nouveau départ et 7 jours (D-165).
+- ATLAS module 11 : trois activités de débogage ajoutées (D-166).

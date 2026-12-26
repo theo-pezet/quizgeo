@@ -1193,7 +1193,7 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 
 ## D-165 — ATLAS : un indice ne compte plus pour toujours
 
-**Constat.** Dans les modules de pages, de Git et de formulaires, un seul indice ouvert classait l'exercice « With guidance » pour toujours. Or 18 compétences n'ont qu'un exercice : elles ne pouvaient plus jamais être montrées seul.
+**Constat.** Dans les modules de pages, de Git et de formulaires, un seul indice ouvert classait l'exercice « With guidance » pour toujours. Or 20 compétences n'ont qu'un exercice : elles ne pouvaient plus jamais être montrées seul.
 
 **Décision.** Règle versionnée `atlas-forms-help@1`, celle de Python : un indice ne compte plus si l'apprenant est reparti du code d'origine **et** si 7 jours ont passé. Une solution vue compte toujours.
 
@@ -1204,3 +1204,20 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Écarté.** Les modules JavaScript 2 et 3 : leur format enregistre l'aide dans chaque tentative et le vérifie. Changer cela demande une migration.
 
 **À auditer.** Une compétence tenue par un seul exercice reste « avec aide » si la solution a été vue. Le remède est un deuxième exercice, comme en D-164.
+
+## D-166 — ATLAS module 11 : trois activités de débogage de plus
+
+**Constat.** Chaque méthode de débogage n'était pratiquée qu'une fois, avec un cours qui annonçait le bug. C'est aussi pourquoi un indice fermait la compétence (D-165).
+
+**Ajouté, avant le projet.**
+- « Which version broke it? » : trouver, en peu d'essais, la version qui a cassé le prix. C'est la méthode de `git bisect`.
+- « The cause, or only a coincidence? » : tous les paiements faux viennent de France, mais la cause est la livraison. Il faut aussi regarder les paiements justes.
+- « Three complaints, one page » : trois plaintes mêlées, sans dire quelle méthode employer.
+
+**Résultat.** Cinq compétences de plus ont deux activités. Il en reste 15 dans ATLAS avec une seule.
+
+**Vérifié.** 16 programmes faux refusés au contrôle prévu, 6 autres solutions acceptées, sur plusieurs graines. Dans « Three complaints », chaque réparation ne valide que son contrôle. 300 semaines de paiements tirées : une seule cause au plus.
+
+**Empreinte.** Celle du projet change car son rang passe de 6 à 9 ; avec l'ancien rang, elle est identique. Ce module n'est pas dans QA9.
+
+**Limites.** Le code de la boutique est visible : dans « Which version », un calcul donnerait la réponse sans méthode. Textes relus par moi seul.

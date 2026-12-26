@@ -28,10 +28,14 @@ const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 const FINGERPRINTS = {
   "atlas.forms-debug-cases@1": "78a88e3bd5503ae21e9e24a648c32887",
   "atlas.forms-debug-guilty@1": "2ba01acf7111259620371518631a2deb",
-  "atlas.forms-debug-monday@1": "61e584365a4884975c6f685974d49251",
+  "atlas.forms-debug-members@1": "a47ed2ecdae2d543d5eab5ecfb5d140a",
+  // Was 61e584365a4884975c6f685974d49251: only its rank changed, 6 to 9 (D-166).
+  "atlas.forms-debug-monday@1": "d13ae145f8fc3c3fc22cb80f70923236",
+  "atlas.forms-debug-payments@1": "ac07f5278ac120e409f2eee7927cac34",
   "atlas.forms-debug-shared@1": "38f6f870824117c49a02ecf73ed6a9ca",
   "atlas.forms-debug-trace@1": "efff7ba395b4d482e612d260b9b5c3e4",
   "atlas.forms-debug-twice@1": "10395e9d1746f4f5f82f2680fbcddc02",
+  "atlas.forms-debug-version@1": "b326483c12159c1fbc200b2ca8d059ef",
 };
 function fingerprint(exercise) {
   const { solution, solutionNote, hints, concept, example, ...frozen } = exercise;
@@ -109,6 +113,22 @@ const MUTANTS = [
   ["cases", "hides the customers without orders", "clean(customer.email) ===", "customer.orders !== null && clean(customer.email) ===", ["never-ordered"]],
   ["cases", "keeps the old answer", '  answer.textContent = "No customer with this address.";\n', "", ["nobody-else"]],
   ["cases", "one orders", 'count === 1 ? " order" : " orders"', 'count === 1 ? " orders" : " orders"', ["same-address"]],
+  ["version", "tries the versions one by one", "const middle = Math.floor((right + wrong) / 2);", "const middle = right + 1;", ["few-versions"]],
+  ["version", "gives the last right version", 'Version " + wrong', 'Version " + right', ["version-found", "few-versions"]],
+  ["version", "does not try the newest version", "if (priceIsRight(last)) {", "if (last === 0) {", ["nothing-broken"]],
+  ["version", "starts at version 1", "let right = 0;", "let right = 1;", ["version-found"]],
+  ["version", "moves the wrong limit", "      right = middle;\n    } else {\n      wrong = middle;", "      wrong = middle;\n    } else {\n      right = middle;", ["version-found", "few-versions"]],
+  ["payments", "is happy with what the wrong ones share", "if (isWrong !== hasValue) {", "if (isWrong && !hasValue) {", ["true-cause", "no-single-cause"]],
+  ["payments", "looks only at the right payments", "if (isWrong !== hasValue) {", "if (!isWrong && hasValue) {", ["no-single-cause"]],
+  ["payments", "describes the last wrong payment", "example === null && payment", "payment", ["first-wrong"]],
+  ["payments", "always accuses the delivery", "} else if (explains(example.delivery)) {", "} else if (true) {", ["no-single-cause"]],
+  ["payments", "forgets the country", "if (explains(example.country)) {", "if (false) {", ["true-cause"]],
+  ["payments", "only sees payments that are too small", "payment.received !== payment.price) {\n    example", "payment.received < payment.price) {\n    example", ["first-wrong"]],
+  ["members", "still tests the points", "if (member.number === number.value) {", "if (member.number === number.value && member.points) {", ["new-members"]],
+  ["members", "keeps the old card", '  card.textContent = "No member with this number.";\n', "", ["new-members"]],
+  ["members", "keeps the old member", "function showCard() {\n  current = null;", "function showCard() {", ["one-visit"]],
+  ["members", "attaches the button at each card", "function showCard() {", 'function showCard() {\n  document.querySelector("#visit").addEventListener("click", function () { addVisit(); });', ["one-visit"]],
+  ["members", "takes 5 more at each click", "  cut = 5;", "  cut = cut + 5;", ["real-prices"]],
   ["monday", "replaces the quantity", "known.quantity + wanted", "wanted", ["quantities-add-up"]],
   ["monday", "pays delivery at exactly 50", "sum >= 50", "sum > 50", ["delivery-limit"]],
   ["monday", "delivery after the code", "const cost = sum === 0 || sum >= 50", "const cost = sum === 0 || sum * share >= 50", ["delivery-limit"]],
@@ -152,6 +172,35 @@ test("one repair passes its own check, and leaves the others to find", async () 
     assert.ok(exercise.starter.includes(from), check);
     assert.deepEqual(failed(await grade(exercise, seed, exercise.starter.replace(from, to))), Object.keys(exercise.checks).filter((c) => c !== check), `${check} seed ${seed}`);
   }
+});
+
+test("three complaints: each repair passes its own check only", async () => {
+  const exercise = item("members");
+  const repairs = [
+    ["new-members", " && member.points) {", ") {"],
+    ["one-visit", '  document.querySelector("#visit").addEventListener("click", function () { addVisit(); });\n}', '}\ndocument.querySelector("#visit").addEventListener("click", addVisit);'],
+    ["real-prices", "    product.price = product.price - 5;\n  }", "  }\n  products = readProducts().map(function (p) { return { name: p.name, price: p.price - 5 }; });"],
+  ];
+  for (const [check, from, to] of repairs) for (const seed of SEEDS) {
+    assert.ok(exercise.starter.includes(from), check);
+    assert.deepEqual(failed(await grade(exercise, seed, exercise.starter.replace(from, to))), Object.keys(exercise.checks).filter((c) => c !== check), `${check} seed ${seed}`);
+  }
+});
+
+test("payments: one cause at most, and the weeks say what their name promises", () => {
+  for (let seed = 0; seed < 300; seed += 1) {
+    const plan = C.buildFormsPlan(item("payments"), seed);
+    for (const s of plan) {
+      const cause = s.expected[0][2] ?? s.expected[0][1];
+      if (s.check === "true-cause") assert.match(cause, /^Look at: /, `seed ${seed} ${s.label}`);
+      if (s.check === "no-single-cause") assert.equal(cause, "No single cause.", `seed ${seed} ${s.label}`);
+      if (s.check === "all-right") assert.equal(cause, "Nothing to repair.");
+    }
+  }
+});
+
+test("every skill of the module has at least two activities", () => {
+  for (const skill of Object.keys(DEBUG_SKILLS)) if (skill !== "web.debug-repair.apply") assert.ok(DEBUG_ITEMS.filter((i) => i.skills.includes(skill)).length > 1, skill);
 });
 
 test("the journals hold the mistakes they announce", () => {
