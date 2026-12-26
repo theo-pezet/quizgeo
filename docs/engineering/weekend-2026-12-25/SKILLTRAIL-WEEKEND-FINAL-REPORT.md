@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`68841f4`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`462732b`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -99,6 +99,7 @@
 | 153 | `2237772` | Python : recopier la correction d'une question compte « avec aide » (D-162) ; robustesse mesurée (D-163) |
 | 154 | `93c833b` | Python : quatre activités ajoutées (D-164) ; un indice sur des questions s'efface après 7 jours |
 | 155 | `68841f4` | ATLAS : un indice ne compte plus pour toujours (D-165) ; trois activités de débogage (D-166) |
+| 156 | `462732b` | ATLAS modules 2B et 6 : un deuxième exercice pour quatre compétences (D-167) |
 
 ## C. Développements
 
@@ -112,13 +113,13 @@
 | Module 8 : mesurer | Événements, consentement, entonnoir, test A/B | Règle simple, pas de test statistique |
 | Cas de la livraison | Finance, Python et ATLAS Module 9 sur la même question | Conseil final non noté automatiquement |
 | ATLAS Module 10 | Clavier, focus, annonces : 7 exercices, nouveau contrat de page | Aucun lecteur d’écran réel essayé |
-| ATLAS Module 11 | Débogage à partir d'une plainte : 6 exercices | Aucun apprenant réel |
+| ATLAS Module 11 | Débogage à partir d'une plainte : 9 exercices | Aucun apprenant réel |
 | ATLAS Module 12 | Git : enregistrer, comparer, annuler, branches, conflit, équipe : 10 exercices | Git simulé, comparé au vrai ; aucun apprenant réel |
 | ATLAS Module 1B | Images, tableaux, formulaires et états, en HTML et CSS : 8 exercices | Les contrôles lisent le code, pas l’écran ; aucun apprenant réel |
 | Bibliothèque « Python » et « Web » | Toutes les explications des leçons, avec recherche | — |
 | Historique du code (D-111, D-112) | Remettre une version ; un code non enregistré n’est jamais remplacé | Aucun essai sur un vrai appareil plein |
-| ATLAS Module 2B | Listes et objets pas à pas : 7 exercices | Aucun apprenant réel |
-| Python, texte et motifs | 9 activités avant le nettoyeur UTM | Aucun apprenant réel |
+| ATLAS Module 2B | Listes et objets pas à pas : 9 exercices | Aucun apprenant réel |
+| Python, texte et motifs | 11 activités avant le nettoyeur UTM | Aucun apprenant réel |
 | Python, premières statistiques | 9 activités, hasard simulé, sans bibliothèque | Aucun apprenant réel |
 | Python, erreurs et tests | 8 activités, tests joués sur des versions fausses | Aucun apprenant réel |
 | Python, NumPy | 9 activités, formes et axes vérifiés à la main | Aucun apprenant réel |
@@ -133,7 +134,7 @@
 | Python et SQL, premières lignes (D-122, D-124) | Commencer sans avoir jamais codé | Un résultat tapé à la main passe dans les premières activités |
 | Finance, leçons de tableur | Première formule, SUMIF, XLOOKUP, contrôles, rapport du lundi : 5 leçons | Comparé à LibreOffice, pas à Excel |
 | Bibliothèque « Compare » | La même question en tableur, SQL, Python et JavaScript | — |
-| Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 11 activités | Aucun vrai modèle ; prix inventés |
+| Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 13 activités | Aucun vrai modèle ; prix inventés |
 | Conseils mesurés (D-140 à D-145) | Des milliers de fautes glissées dans du code juste : JavaScript, Python, HTML, CSS, SQL, Git et tableur disent mieux quoi corriger | On mesure qu'un conseil existe, pas qu'il aide un vrai débutant |
 | Nombres et signes du téléphone (D-138, D-139) | « 156,800 » n'est plus noté faux ; les guillemets courbes sont expliqués | Aucun vrai clavier de téléphone essayé |
 | Recherche (D-129) | Trouve par d'autres noms et dans le texte des leçons | Liste de synonymes issue de mon jugement |
@@ -153,7 +154,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 167 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 168 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -187,7 +188,7 @@ Les 167 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 925 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
+- **Node :** 926 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).
@@ -221,7 +222,7 @@ Les 167 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 3. Les trois formats de brouillon d'ATLAS se ressemblent et doivent être corrigés ensemble, comme pour D-035.
 4. Les captures de téléphone viennent d'un navigateur de bureau à 390 et 320 px.
 5. QA10 à QA12 préparées sans retour d'usage : un défaut visible seulement en ligne apparaîtrait tard.
-6. Premier chargement : 180 fichiers et 1,42 Mo compressés, contre environ 1 Mo lors de D-069 ; environ 10 s en 4G lente simulée. Le navigateur les garde ensuite. Charger un lab seulement quand on l'ouvre demanderait de revoir Today et le passeport : à décider avec une mesure sur Cloudflare.
+6. Premier chargement : 196 fichiers et 1,53 Mo compressés, contre environ 1 Mo lors de D-069 ; environ 10 s en 4G lente simulée. Le navigateur les garde ensuite. Charger un lab seulement quand on l'ouvre demanderait de revoir Today et le passeport : à décider avec une mesure sur Cloudflare.
 
 **Choix les moins certains :** refuser `fetch` et `await` aux apprenants ; la règle des 2 points du Module 8 ; le délai de 7 jours pour refaire un exercice.
 

@@ -9,6 +9,7 @@ export function practiseAgain(modules, now = Date.now(), limit = 3) {
     .flatMap((module) => module.items.map((item) => ({ ...item, module: module.number, days: Math.floor((now - Date.parse(item.attemptAt)) / DAY) })))
     // A last attempt that failed, or a newer draft, means the work is already open.
     .filter((item) => item.passed && item.lastPassed && item.days >= AGAIN_DAYS && !(item.draftAt > item.attemptAt))
-    .sort((a, b) => b.days - a.days || parseInt(a.module, 10) - parseInt(b.module, 10))
+    // Passed with a hint: done again, it can count as “on your own” (atlas-forms-help@1).
+    .sort((a, b) => Boolean(b.guided) - Boolean(a.guided) || b.days - a.days || parseInt(a.module, 10) - parseInt(b.module, 10))
     .slice(0, limit);
 }

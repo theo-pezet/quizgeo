@@ -348,6 +348,11 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (mine.some((v) => v.passed)) return "Passed with guidance";
     return mine.length ? "Started" : data()?.drafts[exercise.id] ? "Draft" : "New";
   };
+  // Passed, never alone, and no solution seen: a new start can still show it.
+  const hintOnly = (forms, evidence, id) => {
+    const passes = evidence.verdicts.filter((v) => v.activityId === id && v.passed);
+    return passes.length > 0 && passes.every((v) => v.outcome === "with-help") && !forms.assistanceEvents.some((e) => e.activityId === id && e.kind === "solution");
+  };
   const evidenceNow = (course) => formsEvidence(getStore()?.confirmedView().forms, course);
 
   // Modules 0A, 1B, 1C and 2B have their place around Modules 0, 1 and 2: the page asks for them apart.
@@ -529,6 +534,12 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     setHtml("formsHistory", historyHtml());
   }
 
+  // A new start can close the hints, and an earlier version brings them back.
+  function refreshMoves() {
+    refreshHistory();
+    if (view.id && $("formsHelp")) setHtml("formsHelp", helpHtml());
+  }
+
   // ---- Events from the page shell ---------------------------------------
 
   async function assist(kind, index) {
@@ -556,11 +567,11 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     }
     else if (name === "hint") void assist("hint", help(view.id).filter((e) => e.kind === "hint").length + 1);
     else if (name === "solution") void assist("solution", null);
-    else if (name === "start") void replaceCode(item().starter, "start").then(refreshHistory);
+    else if (name === "start") void replaceCode(item().starter, "start").then(refreshMoves);
     else if (name.startsWith("line-")) selectLine($("formsCode"), Number(name.slice("line-".length)));
     else if (name.startsWith("restore-")) {
       const revision = data()?.revisions[view.id]?.find((r) => r.id === name.slice("restore-".length));
-      if (revision) void replaceCode(revision.code, "restore").then(refreshHistory);
+      if (revision) void replaceCode(revision.code, "restore").then(refreshMoves);
     }
   }
   function input(el) {
@@ -605,7 +616,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
           const last = evidence.verdicts.filter((v) => v.activityId === exercise.id).at(-1);
           return {
             id: exercise.id, title: exercise.title, draftAt: forms?.drafts[exercise.id]?.updatedAt ?? null, attemptAt: last?.at ?? null, lastPassed: Boolean(last?.passed),
-            passed: evidence.passedItemIds.includes(exercise.id), action: `atlas-forms-open-${exercise.id}`,
+            passed: evidence.passedItemIds.includes(exercise.id), guided: hintOnly(forms, evidence, exercise.id), action: `atlas-forms-open-${exercise.id}`,
           };
         }),
       }));
