@@ -50,6 +50,7 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 | `tests {id, results:[{name, doc, ok, message, file?}], own}` | At most 50 results, each text field capped; `own: true` for a project's own test files (`file` names the test file) |
 | `packages {id, names, ms}` | Scientific packages loaded for this run (tranche 4), and how long it took |
 | `figure {id, png}` | Base64 PNG of at most 1.5 MB, 3 per run. Displayed as `<img src="data:image/png;base64,…">`, never as HTML or SVG |
+| `written {id, files:[{path, size, text}], more}` | Added with the runner cache `…-v4`, once, after a successful run of a project's program (never its tests): the files created or changed under `/project`. At most 12 files, 200,000 characters each and 500,000 in total; `text` is `null` for a file that is too long or is not UTF-8 text; `more` counts the files left out. Same path rules as a project, any extension. Links, hidden files and `__pycache__` are left out |
 | `done` / `error` / `stopped {id, …}` | The run is over |
 | `rejected {reason}` | The message was invalid: bad envelope, bad id, bad code, code too long, bad timeout, too many files, bad file, bad tests, busy |
 | `restarted` | The worker was terminated and rebuilt |
@@ -61,6 +62,7 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 
 **Display rules in Academy:**
 - Text output is written with `textContent` only.
+- A file written by a project is shown as escaped text and downloaded as a file; it is never opened as a page, saved with the project, or counted as evidence.
 - Test results are escaped.
 - Images must pass a base64 check.
 

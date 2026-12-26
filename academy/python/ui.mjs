@@ -1323,7 +1323,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
    <div id="pyResult" class="ws-result neutral" role="status" aria-live="polite" data-result="none" hidden></div>
   </div>
   <div class="ws-outcols">
-   <div><div id="pyExplain" aria-live="polite"></div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyFigures"></div></div>
+   <div><div id="pyExplain" aria-live="polite"></div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyFigures"></div><div id="pyWritten"></div></div>
    <div><h2>Your tests</h2><ul id="pyTests" class="pytests"><li class="muted">Not run yet.</li></ul></div>
   </div>
   ${templateReview(p)}
@@ -1360,6 +1360,17 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
 <p class="tiny"><span id="pyGridScore">${checked.size}/${t.grid.length}</span> ticked</p>
 <p class="small" id="pyGridDone" role="status">${esc(finishText(p))}</p>
 <details class="pydocs" id="pyModel"><summary>Show a professional model answer</summary>${t.model.map((m) => `<p>${esc(m)}</p>`).join("")}${Object.entries(t.modelFiles ?? {}).map(([f, code]) => `<p class="tiny"><strong>Model ${esc(f)}</strong></p><pre class="pycode">${esc(code)}</pre>`).join("")}<p class="tiny muted">One good answer among others: yours can differ and be right if it rests on the figures and states its limits.</p></details>`;
+  }
+
+  // The files a program wrote exist only in the runner: shown under the console,
+  // as text. They are part of the result, not of the project.
+  let writtenFiles = [];
+  const fileSize = (n) => (n < 1000 ? `${n} bytes` : n < 1e6 ? `${(n / 1000).toFixed(1)} KB` : `${(n / 1e6).toFixed(1)} MB`);
+  function writtenHtml(written) {
+    writtenFiles = written?.files ?? [];
+    if (!writtenFiles.length) return "";
+    return `<h2>Files written by this run</h2><p class="tiny muted">They are part of this result, and not saved with the project. The next run writes them again.</p>
+${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(f.path)}</strong> <span class="tiny muted">${fileSize(f.size)}. Too long, or not a text: export the project and run it on your computer to open this file.</span></p>` : `<details class="pydocs"><summary>${esc(f.path)} <span class="tiny muted">${fileSize(f.size)}</span></summary><pre class="pycode" tabindex="0" role="region" aria-label="${esc(f.path)}">${esc(f.text)}</pre><button type="button" class="btn" data-action="py-pjwritten-${i}">Download ${esc(f.path.split("/").at(-1))}</button></details>`)).join("")}${written.more ? `<p class="tiny muted">${written.more} more not shown.</p>` : ""}`;
   }
 
   function saveProjectNow(kind = "autosave") {
@@ -1546,6 +1557,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     document.getElementById("pyFigures").textContent = "";
     setStatus(withTests ? "Running your tests…" : `Running ${p.entry}…`);
     pending = [];
+    document.getElementById("pyWritten").textContent = "";
     const files = runFiles(p);
     clientRunActive = true;
     const r = await client.run(files.find((x) => x.path === p.entry).text, { timeoutMs: 20000, project: { entry: p.entry, files, ...(withTests ? { runTests: true } : {}) }, onOutput: (kind, text) => { if (activeOp === token) out(kind, text); } });
@@ -1645,6 +1657,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       img.src = "data:image/png;base64," + png;
       document.getElementById("pyFigures").append(img);
     }
+    if (r.type === "done") document.getElementById("pyWritten").innerHTML = writtenHtml(r.written);
     if (withTests) {
       const el = document.getElementById("pyTests");
       const t = r.tests ?? [];
@@ -1704,6 +1717,10 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         let name = arg;
         for (let n = 2; s.project(name); n++) name = `${arg}-${n}`;
         return createProject(name, arg);
+      }
+      case "pjwritten": {
+        const f = writtenFiles[Number(arg)];
+        return f && f.text !== null && document.getElementById("pyWritten")?.childElementCount && download(f.path.split("/").at(-1), new Blob([f.text], { type: "application/octet-stream" }));
       }
       case "pjopen":
         pj.message = "";

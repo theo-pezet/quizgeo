@@ -3,7 +3,7 @@
 // the Finance Lab), checks the origin and the source of every message, and
 // matches replies to the current request id: anything stale is dropped.
 
-export const HOST_LIMITS = Object.freeze({ outputChars: 120_000, pngBase64Chars: 1_500_000, figures: 3, testResults: 50, startMs: 60_000 });
+export const HOST_LIMITS = Object.freeze({ outputChars: 120_000, pngBase64Chars: 1_500_000, figures: 3, testResults: 50, written: { files: 12, chars: 200_000 }, startMs: 60_000 });
 
 let configPromise = null;
 // The runner's address, null when this copy has none, or OFFLINE when the
@@ -75,6 +75,16 @@ export function createClient() {
       run.onOutput?.(m.type, text);
     } else if (m.type === "figure") {
       if (run.figures.length < HOST_LIMITS.figures && typeof m.png === "string" && m.png.length <= HOST_LIMITS.pngBase64Chars && /^[A-Za-z0-9+/]+=*$/.test(m.png)) run.figures.push(m.png);
+    } else if (m.type === "written") {
+      // Files a project wrote: names and texts only, never opened as a page.
+      if (run.project && !run.written)
+        run.written = {
+          files: (Array.isArray(m.files) ? m.files : [])
+            .slice(0, HOST_LIMITS.written.files)
+            .filter((f) => typeof f?.path === "string" && f.path.length <= 120 && /^[A-Za-z0-9_-][A-Za-z0-9_.-]*(\/[A-Za-z0-9_-][A-Za-z0-9_.-]*){0,2}$/.test(f.path))
+            .map((f) => ({ path: f.path, size: Number(f.size) || 0, text: typeof f.text === "string" && f.text.length <= HOST_LIMITS.written.chars ? f.text : null })),
+          more: Math.max(0, Math.min(999, Math.trunc(Number(m.more)) || 0)),
+        };
     } else if (m.type === "packages") {
       run.packages = { names: Array.isArray(m.names) ? m.names.slice(0, 10).map(String) : [], ms: Number(m.ms) || 0 };
       run.onOutput?.("status", `Loaded ${run.packages.names.join(", ")} in ${(run.packages.ms / 1000).toFixed(1)} s`);
@@ -86,7 +96,7 @@ export function createClient() {
     } else if (["done", "error", "stopped", "rejected"].includes(m.type)) {
       current = null;
       clearTimeout(run.watchdog);
-      run.resolve({ type: m.type, error: typeof m.error === "string" ? m.error.slice(0, 80) : null, message: typeof m.message === "string" ? m.message.slice(0, 200) : typeof m.reason === "string" ? m.reason.slice(0, 80) : null, out: run.out, tests: run.tests, figures: run.figures, packages: run.packages ?? null, ownTests: run.ownTests === true, ms: Number(m.ms) || 0, wallMs: performance.now() - run.t0 });
+      run.resolve({ type: m.type, error: typeof m.error === "string" ? m.error.slice(0, 80) : null, message: typeof m.message === "string" ? m.message.slice(0, 200) : typeof m.reason === "string" ? m.reason.slice(0, 80) : null, out: run.out, tests: run.tests, figures: run.figures, packages: run.packages ?? null, written: run.written ?? null, ownTests: run.ownTests === true, ms: Number(m.ms) || 0, wallMs: performance.now() - run.t0 });
     }
   }
   const emit = (ev) => listeners.forEach((f) => f(ev));
@@ -162,7 +172,7 @@ export function createClient() {
       if (current) return Promise.resolve({ type: "rejected", message: "busy", out: [], tests: null, figures: [] });
       const id = "r" + ++seq + "-" + Math.random().toString(36).slice(2, 10);
       return new Promise((resolve) => {
-        current = { id, resolve, out: [], tests: null, figures: [], chars: 0, onOutput, t0: performance.now() };
+        current = { id, resolve, project: Boolean(project), out: [], tests: null, figures: [], chars: 0, onOutput, t0: performance.now() };
         // If the runner itself stops answering (its process crashed), give
         // up on this run and rebuild the runner on the next start().
         current.watchdog = setTimeout(() => {

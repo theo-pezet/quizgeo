@@ -48,6 +48,7 @@ import pytest
     ("persona", "What will people remember about you?"),
     ("CSRF", "The page about cats that cancels orders"),
     ("log out", "Still signed in, on a phone that was lost"),
+    ("server project", "A day at the server of the shop"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

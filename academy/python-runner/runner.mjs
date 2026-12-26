@@ -14,6 +14,7 @@ export const LIMITS = Object.freeze({
   figures: 3,
   project: { files: 30, fileChars: 200_000, dataChars: 2_000_000, totalChars: 5_000_000 },
   figureBase64Chars: 1_500_000,
+  written: { files: 12, chars: 200_000, totalChars: 500_000 }, // files a project wrote, shown as text
   graceMs: 1500, // after an interrupt request, before terminate()
 });
 
@@ -108,6 +109,10 @@ function onWorker(m) {
     if (current.figures >= LIMITS.figures || typeof m.png !== "string" || m.png.length > LIMITS.figureBase64Chars || !/^[A-Za-z0-9+/]+=*$/.test(m.png)) return;
     current.figures++;
     send({ type: "figure", id: m.id, png: m.png });
+  } else if (m.type === "written") {
+    if (current.written || !current.project) return; // once, for a project
+    current.written = true;
+    send({ type: "written", id: m.id, ...checkWritten(m) });
   } else if (m.type === "packages") {
     send({ type: "packages", id: m.id, names: (Array.isArray(m.names) ? m.names : []).slice(0, 10).map((x) => String(x).slice(0, 40)), ms: Number(m.ms) || 0 });
   } else if (m.type === "tests") {
@@ -162,6 +167,20 @@ function checkProject(p) {
   if (p.runTests !== undefined && typeof p.runTests !== "boolean") return "bad project mode";
   return null;
 }
+// The files a project wrote come from learner code: names and sizes are checked,
+// and a content that is refused leaves the name alone.
+const WRITTEN_NAME = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,59}$/;
+export function checkWritten(m) {
+  const files = [];
+  let total = 0;
+  for (const f of Array.isArray(m.files) ? m.files.slice(0, LIMITS.written.files) : []) {
+    if (!f || typeof f.path !== "string" || f.path.length > 120 || f.path.split("/").length > 3 || !f.path.split("/").every((x) => WRITTEN_NAME.test(x))) continue;
+    const text = typeof f.text === "string" && f.text.length <= LIMITS.written.chars && total + f.text.length <= LIMITS.written.totalChars ? f.text : null;
+    total += text?.length ?? 0;
+    files.push({ path: f.path, size: Number.isSafeInteger(f.size) && f.size >= 0 ? f.size : 0, text });
+  }
+  return { files, more: Number.isSafeInteger(m.more) && m.more > 0 ? Math.min(m.more, 999) : 0 };
+}
 const isName = (s) => typeof s === "string" && /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}$/.test(s) && !s.includes("..");
 export function validate(m) {
   if (!m || typeof m !== "object" || Array.isArray(m) || m.v !== 1 || typeof m.type !== "string") return "bad envelope";
@@ -207,7 +226,7 @@ addEventListener("message", async (e) => {
   if (!host) return;
   if (m.type === "stop") return stop("Stopped.");
   if (current) return send({ type: "rejected", reason: "busy", id: m.id });
-  current = { id: m.id, chars: 0, figures: 0 };
+  current = { id: m.id, chars: 0, figures: 0, project: Boolean(m.project), written: false };
   if (m.tests || m.project?.runTests) await useFreshWorker();
   else await workerReady;
   workerUsed = true;
