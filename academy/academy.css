@@ -1387,6 +1387,11 @@ table.sheet th:first-child {
 .cardtable thead th {
   overflow-wrap: normal;
 }
+.datatable .phrase {
+  text-align: left;
+  white-space: normal;
+}
+.datatable tbody tr:last-child th,
 .datatable tr:last-child td {
   border-bottom: 0;
 }

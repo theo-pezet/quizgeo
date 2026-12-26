@@ -27,6 +27,7 @@ const CASES = [
   ["SELECT status FROM orders GROUP status", /GROUP is always followed by BY/],
   ["SELECT id FROM order", /order is a word of SQL, not a table. Is the table called orders\?/],
   ["SELECT ROUND(AVG(price) 2) FROM products", /comma is missing before 2/],
+  ['SELECT COUNT(*) AS paid FROM orders WHERE status = "paid"', /use single quotes: 'paid'/],
   ["SELECT name SUM(price) FROM products", /name and SUM follow each other/],
 ];
 for (const [query, expected] of CASES)
@@ -42,6 +43,7 @@ test("when it is not certain, nothing is invented", () => {
   assert.equal(sqlSlip('near "orders": syntax error', ""), null);
   const two = 'A = "SELECT name FRM products"\nB = "SELECT id FROM products"';
   assert.equal(sqlSlip('near "products": syntax error', two), null, "two queries hold this word");
+  assert.equal(sqlSlip("misuse of aggregate: SUM()", program("SELECT name FROM products WHERE SUM(price) > 3")), null);
   // The table orders is not a misspelled ORDER.
   assert.doesNotMatch(sqlSlip('near "orders": syntax error', program("SELECT orders.id orders.status FROM orders")) ?? "", /ORDER\?/);
 });

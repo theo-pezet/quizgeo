@@ -176,6 +176,23 @@ function tableRepair(tokens, { works, cells, numbers, key }) {
   return null;
 }
 
+// The same formula without its ROUND: =ROUND(B2*C2, 2) becomes =(B2*C2).
+export function withoutRound(text) {
+  const tokens = text.match(TOKEN) ?? [];
+  for (let at; (at = tokens.findIndex((t, i) => /^ROUND$/i.test(t) && tokens[i + 1] === "(")) >= 0; ) {
+    let depth = 0, comma = -1, end = at + 1;
+    for (; end < tokens.length; end++) {
+      if (tokens[end] === "(") depth++;
+      else if (tokens[end] === ")" && --depth === 0) break;
+      else if (/^[,;]$/.test(tokens[end]) && depth === 1) comma = end;
+    }
+    if (end === tokens.length) return text;
+    if (comma > 0) tokens.splice(comma, end - comma);
+    tokens.splice(at, 1);
+  }
+  return tokens.join("");
+}
+
 // `cells`: cells a reference may point to. `numbers`: cell -> figure shown.
 // `percents`: cells labelled as a percentage. `key`: the answer cell.
 // `others`: [cell, formula] of the other answers.

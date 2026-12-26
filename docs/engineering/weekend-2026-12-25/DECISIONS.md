@@ -1569,3 +1569,65 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 - `element.ariaInvalid = …` : la page donne la bonne écriture.
 
 **Limites.** Réécritures automatiques, pas de vrais débutants. Mesure faite une fois avec TypeScript et Prettier, qui ne sont pas dans le projet : elle n'est pas un test permanent, contrairement à D-190. Les Modules 2 et 3 d'ATLAS ont été mesurés à part, dans le navigateur : 153 réécritures, aucun refus injuste ; leur phrase sur un outil absent ne parle plus de « isolated prototype ».
+
+## D-192 — Tableur : dire quand un `ROUND` arrive trop tôt
+
+**Pourquoi.** Même mesure que D-190 et D-191, sur les 21 exercices de tableur : 288 réécritures des formules (minuscules, espaces, `$`, `=+`, `;`, liste de cellules à la place d'une plage, noms français…). Tout ce qui est juste est accepté, et `SOMME` ou `MOYENNE` reçoivent le nom anglais. Un cas était mal expliqué : arrondir au milieu d'un calcul.
+
+**Avant.** La cellule arrondie semblait juste, la suivante était refusée avec « a figure may be typed inside the formula » (faux), ou sans aucune phrase.
+
+**Décision.** Si la formule devient juste une fois ses `ROUND` retirés, la correction le dit. Le verdict ne change jamais : seule la phrase change.
+
+**Limite.** `IFERROR` et `COUNT` restent refusés dans les anciennes feuilles qui ne les enseignent pas, avec la liste des fonctions disponibles.
+
+## D-193 — Finance : « 1.290 » n'est plus compté faux sans un mot
+
+**Mesure.** 393 champs chiffrés, 2 cas chacun, 27 façons d'écrire la bonne réponse (unités, signe moins, espaces, virgules…).
+
+**Trouvé.**
+- « 1.290 », façon courante d'écrire 1290 dans plusieurs pays, était lu 1,29 et compté faux : 177 cas sur 195. « 1,290 » était déjà demandé à nouveau.
+- « 1 290 », « 1'290 », « 1290. », « (45) » ou « ~0.4 » n'étaient pas comptés, avec une phrase générale.
+
+**Décision.** « 1.290 » est demandé à nouveau quand la réponse attendue vaut au moins 1 000 ; rien n'est enregistré. Pour les autres écritures, la page donne la forme qu'elle sait lire : « Write 1290 ». Le refus des séparateurs reste : un test publié le fixe.
+
+**Limites.** La question posée pour « 1.290 » laisse deviner que l'ordre de grandeur attendu est en milliers. Un `$` n'est jamais retiré : ce n'est pas la bonne monnaie. Défaut présent dans QA9.
+
+## D-194 — Git simulé : trois écritures courantes acceptées
+
+**Mesure.** 172 réécritures des 11 exercices Git (`checkout -b` pour `switch -c`, `--cached`, `reset HEAD`, messages entre guillemets simples, lignes vides…).
+
+**Trouvé.** `git commit -m"Texte"`, `git merge --no-ff` et `--ff-only` répondaient « not part of this course », alors que ce sont de vraies commandes, courantes dans les tutoriels.
+
+**Décision.** Le Git simulé les exécute, y compris `-am"Texte"` et `git pull --ff-only`. Les scènes et le travail au hasard sont comparés au vrai Git : même dossier, mêmes branches, mêmes commits, même succès ou échec. `-ma` reçoit une phrase claire : le vrai Git prendrait « a » pour message.
+
+**Limites.** `&&` reste refusé avec « Write one command on each line ». `--rebase` reste hors du cours.
+
+## D-195 — Deux exercices récents laissaient passer une faute
+
+**Mesure.** La mesure de D-157 est refaite sur les 17 activités ATLAS ajoutées depuis : 373 fautes glissées dans 13 corrigés JavaScript, 17 passent. Je les ai lues, ainsi que celles des quatre pages HTML.
+
+**Trouvé.**
+- `atlas.forms-steps-days` : refuser le jour 1 passait, alors que la consigne dit « The first day is day 1 ».
+- `atlas.forms-access-menu` : un menu qui s'ouvre avec n'importe quelle touche passait.
+
+**Décision.** Une situation de plus pour chacun, et la faute rejoint les mauvaises réponses que la CI doit refuser. Les empreintes changent sans changer de version : ces deux exercices n'ont jamais été en ligne (absents de QA9).
+
+**Laissé.** Les autres fautes qui passent ne changent rien d'utile. Dans un menu ouvert, une fermeture sur une autre touche qu'Échap reste non testée : le banc n'envoie que les flèches, Home, End, Tab et Échap.
+
+## D-196 — Mission « Can the assistant write our product pages? »
+
+**Pourquoi.** Le parcours annonce des compétences en IA, mais tout ce qui en parlait demandait d'écrire du Python. Rien pour quelqu'un qui dirige sans coder.
+
+**Décision.** Une mission de quatre calculs et une recommandation, dans « Business Finance », avec des compétences déjà existantes :
+1. comparer un texte écrit par un assistant à la fiche du produit : confirmé, contredit, ou absent de la fiche ;
+2. compter les erreurs d'un essai de 40 textes, et ce que cela dit des 200 pages ;
+3. trouver le prix d'un texte fini, relecture comprise : 4,25 € et non 0,10 € ;
+4. chiffrer ce qui arrive si personne ne relit.
+
+**Ce que l'apprenant découvre.** L'assistant fait économiser de l'argent si quelqu'un relit. Le brouillon est presque gratuit ; répondre de ce qu'il dit ne l'est pas.
+
+**Vérifié.** Réponses et chiffres recalculés par un test indépendant ; 38 mauvaises réponses courantes et 9 options fausses expliquées ; parcours complet dans un navigateur.
+
+**À savoir.** Tous les chiffres sont inventés : le cours dit de mesurer soi-même, sur ses propres cas. Aucun produit réel n'est nommé. Les suites d'une fausse garantie sont évoquées avec prudence, sans conseil juridique. Après un retour à QA9, un exercice de cette mission laissé ouvert arrête l'enregistrement Finance, sans perte (comme D-181).
+
+**Au passage.** Dans les tableaux, une colonne de phrases se lit maintenant depuis la gauche, au lieu d'être alignée à droite comme des nombres.

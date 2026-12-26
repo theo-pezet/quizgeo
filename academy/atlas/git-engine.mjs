@@ -338,10 +338,13 @@ function guard(repo, plan, doing) {
   if (lost.length) fail([`error: Your local changes to the following files would be overwritten by ${doing}:`, ...lost.map((p) => "\t" + p), `Please commit your changes or stash them before you ${doing}.`, "Aborting"].join("\n"), doing === "merge" ? 2 : 1);
   if (covered.length) fail([`error: The following untracked working tree files would be overwritten by ${doing}:`, ...covered.map((p) => "\t" + p), `Please move or remove them before you ${doing}.`, "Aborting"].join("\n"), doing === "merge" ? 2 : 1);
 }
-function mergeInto(repo, id, label, message, out) {
+// `apart`: --no-ff, always a commit of merge. `only`: --ff-only, never one.
+function mergeInto(repo, id, label, message, out, { apart = false, only = false } = {}) {
   const mine = tip(repo);
   if (ancestors(repo, mine).has(id)) return out.push("Already up to date.");
-  if (ancestors(repo, id).has(mine)) {
+  const ahead = ancestors(repo, id).has(mine);
+  if (only && !ahead) fatal("Not possible to fast-forward, aborting.\nhint: Both sides have commits of their own: merge without --ff-only.");
+  if (ahead && !apart) {
     checkout(repo, id, "merge");
     repo.branches[repo.head] = id;
     return out.push(`Updating ${mine}..${id}`, "Fast-forward", ...differ(repo.commits[mine].tree, repo.commits[id].tree).map((d) => ` ${d.path}`));
@@ -369,6 +372,12 @@ const flags = (args, known) => {
     if (a === "--") { paths = true; seen["--"] = rest.length; continue; }
     const rule = known[a];
     if (rule === undefined && own(known, "-" + a)) fail(`Two dashes here: -${a}`, 129);
+    // -m"Text" is -m "Text": the shell takes the quotes away and glues the two.
+    if (rule === undefined && known[a.slice(0, 2)] === "value") {
+      if (a === "-ma") fail("The message comes right after the m: write -am, not -ma.", 129);
+      seen[a.slice(0, 2)] = a.slice(2);
+      continue;
+    }
     if (rule === undefined) return NOT_HERE(a);
     if (rule === "value") { if (args[++i] === undefined) fail(`error: switch \`${a.replace(/^-+/, "")}' requires a value`, 129); seen[a] = args[i]; } else seen[a] = true;
   }
@@ -426,7 +435,7 @@ const GIT = {
     if (refused.length) fail(["The following paths are ignored by one of your .gitignore files:", ...refused, "hint: Use -f if you really want to add them."].join("\n"));
   },
   commit(repo, args, out) {
-    const { seen, rest } = flags(args.flatMap((a) => (a === "-am" ? ["-a", "-m"] : a.startsWith("--message=") ? ["-m", a.slice(10)] : [a])), { "-m": "value", "--message": "value", "-a": 1, "--all": 1, "--no-edit": 1 });
+    const { seen, rest } = flags(args.flatMap((a) => (a === "-am" ? ["-a", "-m"] : /^-am./.test(a) && a !== "-amend" ? ["-a", "-m" + a.slice(3)] : a.startsWith("--message=") ? ["-m", a.slice(10)] : [a])), { "-m": "value", "--message": "value", "-a": 1, "--all": 1, "--no-edit": 1 });
     if (rest.length) fail(`error: pathspec '${rest[0]}' did not match any file(s) known to git\n${seen["-m"] === undefined && seen["--message"] === undefined ? 'The message comes after -m: git commit -m "What changed"' : "Write the message between quotes."}`);
     if (repo.conflicts.length && !(seen["-a"] || seen["--all"])) fail(["error: Committing is not possible because you have unmerged files.", "hint: Fix them up in the work tree, and then use 'git add/rm <file>'", ...repo.conflicts.map((p) => `U\t${p}`), "fatal: Exiting because of an unresolved conflict."].join("\n"), 128);
     const before = [repo.index, repo.conflicts];
@@ -602,7 +611,7 @@ const GIT = {
     return go(repo, rest[0], out);
   },
   merge(repo, args, out) {
-    const { seen, rest } = flags(args, { "--abort": 1, "--no-edit": 1, "--continue": 1, "-m": "value" });
+    const { seen, rest } = flags(args, { "--abort": 1, "--no-edit": 1, "--continue": 1, "-m": "value", "--no-ff": 1, "--ff": 1, "--ff-only": 1 });
     if (seen["--abort"]) { if (repo.merging?.kind !== "merge") fatal("There is no merge to abort (MERGE_HEAD missing)."); return abort(repo); }
     if (seen["--continue"]) { if (repo.merging?.kind !== "merge") fatal("There is no merge in progress (MERGE_HEAD missing)."); return GIT.commit(repo, [], out); }
     needPaths(rest, "No commit specified and merge.defaultToUpstream not set.");
@@ -610,7 +619,7 @@ const GIT = {
     const id = commitish(repo, rest[0]);
     if (!id) fail(`merge: ${rest[0]} - not something we can merge`);
     const kind = own(repo.branches, rest[0]) ? "branch" : rest[0].startsWith("origin/") ? "remote-tracking branch" : "commit";
-    mergeInto(repo, id, rest[0], seen["-m"] ?? `Merge ${kind} '${rest[0]}'${repo.head === "main" ? "" : ` into ${repo.head}`}`, out);
+    mergeInto(repo, id, rest[0], seen["-m"] ?? `Merge ${kind} '${rest[0]}'${repo.head === "main" ? "" : ` into ${repo.head}`}`, out, { apart: seen["--no-ff"], only: seen["--ff-only"] });
   },
   rm(repo, args, out) {
     const { seen, rest } = flags(args, { "--cached": 1 });
@@ -636,14 +645,14 @@ const GIT = {
     for (const [name, id] of Object.entries(repo.remote)) if (repo.tracking[name] !== id) { out.push(own(repo.tracking, name) ? `   ${repo.tracking[name]}..${id}  ${name} -> origin/${name}` : ` * [new branch]      ${name} -> origin/${name}`); repo.tracking[name] = id; }
   },
   pull(repo, args, out) {
-    const { rest } = flags(args, { "--no-rebase": 1, "--no-edit": 1, "--ff": 1 });
+    const { seen, rest } = flags(args, { "--no-rebase": 1, "--no-edit": 1, "--ff": 1, "--ff-only": 1 });
     if (rest.length && rest[0] !== "origin") fatal(`'${rest[0]}' does not appear to be a git repository`);
     if (repo.conflicts.length || repo.merging?.kind === "merge") fail(repo.conflicts.length ? "error: Pulling is not possible because you have unmerged files." : "fatal: You have not concluded your merge (MERGE_HEAD exists).", 128);
     const name = rest[1] ?? repo.upstream[repo.head];
     GIT.fetch(repo, [], out);
     if (!name) fail(`There is no tracking information for the current branch.\nUse: git push -u origin ${repo.head}`);
     if (!own(repo.tracking, name)) fatal(`couldn't find remote ref ${name}`);
-    mergeInto(repo, repo.tracking[name], repo.tracking[name], `Merge branch '${name}' of the shop's server${repo.head === "main" ? "" : ` into ${repo.head}`}`, out);
+    mergeInto(repo, repo.tracking[name], repo.tracking[name], `Merge branch '${name}' of the shop's server${repo.head === "main" ? "" : ` into ${repo.head}`}`, out, { only: seen["--ff-only"] });
   },
   push(repo, args, out) {
     const { seen, rest } = flags(args, { "-u": 1, "--set-upstream": 1 });
