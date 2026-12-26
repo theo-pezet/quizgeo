@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`554a17e`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`e0ea5eb`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -113,6 +113,7 @@
 | 167 | `0eec367` | Mots « NaN » et « undefined » expliqués ; deux seconds cas à refaire (D-186, D-187) |
 | 168 | `2f9f8d8` | Trois cas de plus à refaire ; aucune bonne réponse refusée (D-188 à D-191) |
 | 169 | `554a17e` | Mission sans code sur l'assistant IA ; nombres, ROUND et Git écrits autrement (D-192 à D-196) |
+| 170 | `e0ea5eb` | Sommaire de la page Missions (D-197) |
 
 ## C. Développements
 
@@ -170,7 +171,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 197 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 199 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -213,6 +214,7 @@ Les 197 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Finance : « 1.290 » pour 1290 compté faux sans un mot | Le point lu comme une décimale | La page demande de préciser, rien n'est enregistré (D-193) |
 | Git simulé : `git commit -m"Texte"` et `git merge --no-ff` refusés | Écritures non prévues | Exécutées, et comparées au vrai Git (D-194) |
 | Deux exercices ATLAS récents acceptaient une réponse fausse (jour 1 refusé, menu ouvert par toute touche) | Situation absente des tests | Une situation de plus pour chacun, avant leur mise en ligne (D-195) |
+| Une mission ouverte depuis la page Missions ne disait pas les leçons utiles | Information écrite seulement dans la page du chapitre | Liste dans le brief, avec durée et avancement (D-199) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -225,7 +227,7 @@ Les 197 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 975 tests réussis le 26 décembre (vers 11 h 20, Paris), 0 échec, `python/content.test.mjs` compris.
+- **Node :** 990 tests réussis le 26 décembre (vers 12 h 35, Paris, avant D-198), 0 échec, `python/content.test.mjs` compris.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

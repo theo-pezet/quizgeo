@@ -13,6 +13,7 @@ import { MISSIONS, STEPS as MISSION_STEPS } from "./mission-qbr.mjs";
 import { MISSIONS as DELIVERY_MISSIONS, STEPS as DELIVERY_STEPS } from "./mission-delivery.mjs";
 import { MISSIONS as SEO_MISSIONS, STEPS as SEO_STEPS } from "./mission-seo.mjs";
 import { MISSIONS as DRAFTS_MISSIONS, STEPS as DRAFTS_STEPS } from "./mission-drafts.mjs";
+import { MISSIONS as QUIET_MISSIONS, STEPS as QUIET_STEPS } from "./mission-quiet.mjs";
 import { MISSIONS as PROOF_MISSIONS, STEPS as PROOF_STEPS } from "./mission-proof.mjs";
 import { STATS_LESSONS } from "./stats.mjs";
 import { EXPERIMENT_LESSONS } from "./experiments.mjs";
@@ -30,7 +31,7 @@ export { CHAPTERS };
 // Lessons name version 1 of an exercise; the latest version is the one served.
 const latest = (id) => (SHOWN_STEPS[id] ? SHOWN_STEPS[id].from + 1 : REVISED[id] ? REVISED[id].from + 1 : OPTIONS_V2[id] ? 2 : null);
 const served = (e) => (latest(e.generator.id) ? { ...e, generator: { ...e.generator, version: latest(e.generator.id) } } : e);
-export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...TABLE_LESSONS, ...ACQUISITION_LESSONS, ...SEO_MISSIONS, ...PROOF_MISSIONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...DELIVERY_MISSIONS, ...DRAFTS_MISSIONS, ...ANALYTICS_LESSONS, ...EXECUTIVE_LESSONS, ...QUARTER_MISSIONS].map((l) =>
+export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...TABLE_LESSONS, ...ACQUISITION_LESSONS, ...SEO_MISSIONS, ...PROOF_MISSIONS, ...CUSTOMER_LESSONS, ...QUIET_MISSIONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...DELIVERY_MISSIONS, ...DRAFTS_MISSIONS, ...ANALYTICS_LESSONS, ...EXECUTIVE_LESSONS, ...QUARTER_MISSIONS].map((l) =>
   l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])], ...(l.exercises ? { exercises: l.exercises.map(served) } : {}) },
 );
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
@@ -98,7 +99,7 @@ for (const l of LESSONS) {
 
 // Mission steps: one fixed professional case each (not in EXERCISES, whose
 // generators must vary with the seed).
-export const GENERATORS = { ...EXERCISES, ...CHECKS, ...MISSION_STEPS, ...EXP_STEPS, ...DELIVERY_STEPS, ...SEO_STEPS, ...PROOF_STEPS, ...DRAFTS_STEPS, ...QUARTER_STEPS };
+export const GENERATORS = { ...EXERCISES, ...CHECKS, ...MISSION_STEPS, ...EXP_STEPS, ...DELIVERY_STEPS, ...SEO_STEPS, ...PROOF_STEPS, ...DRAFTS_STEPS, ...QUIET_STEPS, ...QUARTER_STEPS };
 
 export function exerciseFor(ref) {
   const make = GENERATORS[`${ref.id}@${ref.version}`];

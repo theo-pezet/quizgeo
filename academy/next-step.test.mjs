@@ -79,3 +79,13 @@ test("pace: the next lesson, the first unfinished practice, the first unfinished
   everything.push({ mode: "train", results: { cac: "partial" } }); // the CAC workspace
   assert.deepEqual(paceOffers(everything, all), [null, null, null]);
 });
+
+test("Deep work: the mission the learner is ready for, or has started", () => {
+  const all = { chapters: CHAPTERS, lessonById };
+  const deep = (...lessons) => paceOffers(lessons.map((id) => did(id, lessonById[id].exercises[0].id, "correct")), all)[2].action;
+  const missions = CHAPTERS.flatMap((c) => c.missions ?? []);
+  const used = new Set(missions.flatMap((id) => lessonById[id].prerequisites));
+  assert.equal(deep(CHAPTERS[0].lessons.find((id) => !used.has(id))), `l-lesson-${missions[0]}`, "nothing prepared: the order of the programme");
+  for (const id of missions) assert.equal(deep(...lessonById[id].prerequisites), `l-lesson-${id}`, id);
+  assert.equal(deep(...lessonById["mission.drafts"].prerequisites, "mission.quiet"), "l-lesson-mission.quiet", "a started mission first");
+});

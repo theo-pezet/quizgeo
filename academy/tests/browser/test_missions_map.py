@@ -13,7 +13,7 @@ def test_the_map_leads_to_each_part_and_counts_what_is_done(page):
         rows.nth(i).click()
         assert page.evaluate("document.activeElement.tagName + document.activeElement.textContent") == "H2" + name
         assert page.evaluate("Math.abs(document.activeElement.getBoundingClientRect().top)") < 300
-    assert "0 of 7 done" in page.inner_text("#missionsMap")
+    assert "0 of 8 done" in page.inner_text("#missionsMap")
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
     act(page, "l-lesson-mission.drafts")
     for item in ("read", "trial", "cost", "skip"):
@@ -24,4 +24,4 @@ def test_the_map_leads_to_each_part_and_counts_what_is_done(page):
     page.fill("#missionText", "Not tonight: someone reads every text first.")
     page.locator("form:has(#missionText) button.primary").click()
     act(page, "mission")
-    assert "1 of 7 done" in page.inner_text("#missionsMap")
+    assert "1 of 8 done" in page.inner_text("#missionsMap")

@@ -79,8 +79,9 @@ export function practisedLessons(attempts) {
 
 // "Choose your pace" once lessons have been practised: something real to do in
 // each. Light: the next lesson never practised. Training: the first practised
-// lesson with an exercise still to solve. Deep work: the first unfinished
-// mission, in the order of the programme. null: nothing of that kind (or a first visit), the page keeps its
+// lesson with an exercise still to solve. Deep work: the unfinished
+// mission already started, else the one whose lessons are the best known, else
+// the first of the programme. null: nothing of that kind (or a first visit), the page keeps its
 // first example.
 export function paceOffers(attempts, { chapters, lessonById }) {
   const programme = chapters.flatMap((c) => c.lessons).map((id) => lessonById[id]).filter(Boolean);
@@ -92,7 +93,9 @@ export function paceOffers(attempts, { chapters, lessonById }) {
   const reached = programme.indexOf(known.at(-1));
   const lesson = programme.slice(reached + 1).find((l) => !practised.has(l.id)) ?? programme.find((l) => !practised.has(l.id));
   const toFinish = known.find((l) => left(l).length);
-  const mission = chapters.flatMap((c) => c.missions ?? []).map((id) => lessonById[id]).find((l) => l && left(l).length);
+  const missions = chapters.flatMap((c) => c.missions ?? []).map((id) => lessonById[id]).filter((l) => l && left(l).length);
+  const ready = (m) => (practised.has(m.id) ? 2 : (m.prerequisites ?? []).filter((id) => practised.has(id)).length / ((m.prerequisites ?? []).length || 1));
+  const mission = missions.reduce((best, m) => (best && ready(best) >= ready(m) ? best : m), null);
   return [
     lesson ? { title: lesson.title, text: lesson.summary, action: `l-lesson-${lesson.id}` } : null,
     toFinish ? { title: toFinish.title, text: `${left(toFinish).length} of ${toFinish.exercises.length} exercises still to solve here. Hints are there whenever you need them.`, action: `l-item-${toFinish.id}|${left(toFinish)[0].id}` } : null,
