@@ -163,7 +163,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 175 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 176 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -190,6 +190,7 @@ Les 175 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Finance : « − » en fin de ligne, « €14 » à la suivante (D-172) | Le navigateur peut couper entre le signe et « € » | Le signe reste avec son montant |
 | ATLAS : `sort((a, b) => a.price > b.price)` réussissait les tests, alors que Chrome ne trie pas (D-174) | Le moteur des exercices et Chrome ne lisent pas `true` de la même façon | Le Runner suit Chrome et explique l'erreur ; 40 000 listes comparées |
 | ATLAS 0A et 1B : le correcteur ignorait les règles de `body` ; il refusait une couleur juste et acceptait un lien illisible sur fond sombre (D-175) | `body` était retiré de l'arbre lu | `body` compte ; correcteurs comparés à de vrais navigateurs dans la CI |
+| CI : les 42 tests d'isolation du Runner ATLAS n'étaient jamais lancés (D-176) | Le dossier du Runner est hors de `academy/` | Ils bloquent maintenant chaque PR |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

@@ -1358,3 +1358,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Conséquence.** Une page acceptée avec un fond sombre sur `body` peut être refusée si elle est relancée. Les résultats enregistrés restent.
 
 **À savoir.** Le raccourci `border` et ses parties (`border-color`, `border-top`) ne sont pas recomposés dans les Modules 0A et 1B : aucun contrôle ne mesure une bordure. Les couleurs propres à `select` et aux cases à cocher changent selon le navigateur : non comparées.
+
+## D-176 — Les tests d'isolation du Runner ATLAS entrent dans la CI
+
+**Trouvé.** Le Runner est livré depuis `prototypes/atlas-js-isolation-poc/`. Ses 42 tests d'isolation (32 dans un navigateur, 10 dans Node) n'étaient jamais lancés par la CI, et une modification de ce seul dossier ne la déclenchait même pas. D-174 a modifié ce Runner : les tests ont été lancés à la main, 42 réussis.
+
+**Décision.** La CI se déclenche aussi sur ce dossier. Une partie de plus, « atlas runner, isolation », avec Chromium, en une minute environ. Aucun contrôle existant n'est retiré ni allégé. Une PR complète compte donc 14 contrôles verts, 15 si le socle Python est touché.
+
+**À savoir.** Firefox et WebKit ne lancent pas ces 32 tests ; les tests ATLAS ordinaires y passent.
