@@ -23,7 +23,7 @@ def test_next_step_follows_the_learner(jspage):  # noqa: F811
     run_tests(p)
     act(p, "atlas-home")
     assert "Structure of an HTML document" in path.inner_text()
-    assert "1 of 6" in path.locator("li", has_text="Module 5").inner_text()
+    assert "1 of 7" in path.locator("li", has_text="Module 5").inner_text()
     assert p.errors == []
 
 

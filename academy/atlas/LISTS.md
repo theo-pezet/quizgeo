@@ -1,6 +1,6 @@
 # ATLAS Module 5 — Listes et données
 
-Cinq activités et un projet (boutique Harbor & Pine : catalogue, recherche, tri, panier, stock limité). Suite du Module 4, dont il partage l'espace de travail, le correcteur et le stockage (`FORMS.md`).
+Cinq activités, un projet, puis une seconde page à réparer (`list-restock` : aucune erreur, mais des résultats faux) (boutique Harbor & Pine : catalogue, recherche, tri, panier, stock limité). Suite du Module 4, dont il partage l'espace de travail, le correcteur et le stockage (`FORMS.md`).
 
 | Fichier | Rôle |
 |---|---|

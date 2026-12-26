@@ -428,4 +428,158 @@ const project = {
   },
 };
 
-export const LIST_ITEMS = Object.freeze([catalogue, search, sorting, cart, repair, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 5 })));
+// ---- 7. A second page to repair ------------------------------------------
+
+// The prices are texts, as in many files that come out of a spreadsheet.
+const RESTOCK = [{ name: "Oak lamp", price: "24" }, { name: "Harbor table", price: "120" }, { name: "Pine shelf", price: "35" }, { name: "Oak box", price: "9" }, { name: "Desk light", price: "18" }];
+const RESTOCK_ORDERS = [["received", "As received"], ["cheap", "Cheapest first"]];
+const RESTOCK_START = `${READ}const search = document.querySelector("#search");
+const order = document.querySelector("#order");
+const list = document.querySelector("#products");
+const total = document.querySelector("#total");
+`;
+const restock = {
+  id: "atlas.forms-list-restock",
+  kind: "activity",
+  title: "Repair the restock page",
+  summary: "No error message this time: the page runs, and its answers are wrong.",
+  skills: ["web.lists-debug.apply"],
+  document: shop("Products to buy again", RESTOCK, field("Search by name", "search", { type: "text" }), choice("Order", "order", RESTOCK_ORDERS), list("products", "Products"), line("total", "…", { role: "status" })),
+  concept: [
+    "The worst bugs say nothing. The program goes to the end, and a number or a line is wrong. Nobody sees it until somebody compares with what they know.",
+    "To find one, take a small case and work out the right answer yourself, before you look at the page. Then use console.log to see where the program leaves your answer. Look at the type too: in the console, a text and a number are not the same thing.",
+    "Data from a spreadsheet or a form often holds numbers written as texts. With texts, \"24\" + \"35\" gives \"2435\", and \"120\" comes before \"9\", as in a dictionary. Number(\"24\") gives the number.",
+    "The number of a line on the screen is its place in what is shown. After a search or a sort, it is not its place in the whole array.",
+    "sort() changes the array it works on, and gives the same one back. To keep the first order, sort a copy: items.slice().sort(…).",
+  ],
+  example: 'const sizes = [{ width: "80" }, { width: "120" }];\nconsole.log(sizes[0].width + sizes[1].width);\nconsole.log(Number(sizes[0].width) + Number(sizes[1].width));\nconsole.log(sizes.indexOf(sizes[1]));',
+  brief: "The workshop uses this page to decide what to buy again. Ana sent four remarks. There is no error in the console. Reproduce each one, then repair the code.",
+  tasks: [
+    "“The total says €02412035918. It should be €206.” #total shows Total: € and the sum of all the products that are left, whatever the search says.",
+    "“Cheapest first puts the table at €120 at the top.” The products go from the smallest price to the largest.",
+    "“When I choose As received again, nothing goes back.” The first order must come back.",
+    "“I searched for oak, I removed the box, and the table disappeared.” Each button Remove NAME removes its own product, also after a search or a sort.",
+    "Keep what works: the search, and the lines like Oak lamp: €24",
+  ],
+  starter: `${RESTOCK_START}
+function shown() {
+  const wanted = search.value.trim().toLowerCase();
+  if (order.value === "cheap") {
+    products.sort(function (a, b) {
+      return a.price < b.price ? -1 : 1;
+    });
+  }
+  return products.filter(function (product) {
+    return product.name.toLowerCase().indexOf(wanted) !== -1;
+  });
+}
+
+function show() {
+  list.replaceChildren();
+  shown().forEach(function (product, index) {
+    const line = document.createElement("li");
+    const button = document.createElement("button");
+    line.textContent = product.name + ": €" + product.price;
+    button.textContent = "Remove " + product.name;
+    button.addEventListener("click", function () {
+      products.splice(index, 1);
+      show();
+    });
+    line.append(button);
+    list.append(line);
+  });
+  let sum = 0;
+  for (const product of products) {
+    sum = sum + product.price;
+  }
+  total.textContent = "Total: €" + sum;
+}
+
+search.addEventListener("input", show);
+order.addEventListener("change", show);
+show();
+`,
+  solution: `${RESTOCK_START}
+function shown() {
+  const wanted = search.value.trim().toLowerCase();
+  const found = products.filter(function (product) {
+    return product.name.toLowerCase().indexOf(wanted) !== -1;
+  });
+  if (order.value === "cheap") {
+    found.sort(function (a, b) {
+      return Number(a.price) - Number(b.price);
+    });
+  }
+  return found;
+}
+
+function show() {
+  list.replaceChildren();
+  shown().forEach(function (product) {
+    const line = document.createElement("li");
+    const button = document.createElement("button");
+    line.textContent = product.name + ": €" + product.price;
+    button.textContent = "Remove " + product.name;
+    button.addEventListener("click", function () {
+      products.splice(products.indexOf(product), 1);
+      show();
+    });
+    line.append(button);
+    list.append(line);
+  });
+  let sum = 0;
+  for (const product of products) {
+    sum = sum + Number(product.price);
+  }
+  total.textContent = "Total: €" + sum;
+}
+
+search.addEventListener("input", show);
+order.addEventListener("change", show);
+show();
+`,
+  solutionNote: "Two causes, four remarks. The prices are texts: this explains the total and the order. The code also confuses what is shown with the whole array: this explains the lost order and the wrong product. filter() already gives a new array, so sorting found does not touch products. Another way is to turn all the prices into numbers once, just after JSON.parse.",
+  hints: [
+    "Write console.log(products[0]) and look at the price: is it 24, or \"24\"? Two remarks come from this.",
+    "sort() changes the array it receives. Which array does shown() sort? Filter first, then sort the result.",
+    "In the button, index is the place among the lines shown. products.indexOf(product) gives the place in the whole array.",
+  ],
+  checks: { "total-right": "The total is a sum of numbers", "cheap-first": "The cheapest product comes first", "order-back": "The first order comes back", "right-removed": "Each button removes its own product" },
+  skillChecks: { "web.lists-debug.apply": ["total-right", "cheap-first", "order-back", "right-removed"] },
+  model: {
+    load(w) { w.data = load(w); this.refresh(w); },
+    refresh(w) {
+      const wanted = (w["search.value"] ?? "").trim().toLowerCase();
+      const found = w.data.filter((p) => p.name.toLowerCase().includes(wanted));
+      if (w["order.value"] === "cheap") found.sort((a, b) => a.price - b.price);
+      w.found = found;
+      show(w, "products", found.map(priced));
+      w.total = `Total: €${w.data.reduce((n, p) => n + Number(p.price), 0)}`;
+    },
+    on(event, w) {
+      if (event.type === "press") w.data = w.data.filter((p) => p !== w.found[event.item - 1]);
+      this.refresh(w);
+    },
+  },
+  scenarios(r) {
+    const see = ["products.items"], cheap = pick("order", "cheap"), back = pick("order", "received");
+    const names = r.products(5).map((p) => p.name);
+    // Always one price of one digit, one of two and one of three: as texts, their order is wrong.
+    const prices = [r.int(20, 60), r.int(110, 190), r.int(5, 9), r.int(61, 99), r.int(200, 290)];
+    const data = names.map((name, i) => ({ name, price: String(prices[i]) }));
+    const last = data[3].name;
+    return [
+      { check: "total-right", label: "Open the page", see: ["total"], actions: [] },
+      { check: "total-right", label: "Other products, one removed", generated: true, see: ["total"], data, actions: [press("products", 1, `Remove ${names[0]}`)] },
+      { check: "cheap-first", label: "Cheapest first", see, actions: [cheap] },
+      { check: "cheap-first", label: "Other products", generated: true, see, data, actions: [cheap] },
+      { check: "order-back", label: "Cheapest first, then as received", see, actions: [cheap, back] },
+      { check: "order-back", label: "Other products", generated: true, see, data, actions: [cheap, back] },
+      { check: "right-removed", label: "Search for oak, remove the box, empty the search", see, actions: [type("search", "oak"), press("products", 2, "Remove Oak box"), type("search", "")] },
+      { check: "right-removed", label: "Other products", generated: true, see, data, actions: [type("search", last), press("products", 1, `Remove ${last}`), type("search", "")] },
+      { check: "right-removed", label: "Remove the cheapest one, twice", see, actions: [cheap, press("products", 1, "Remove Oak box"), press("products", 1, "Remove Desk light")] },
+    ];
+  },
+};
+
+export const LIST_ITEMS = Object.freeze([catalogue, search, sorting, cart, repair, project, restock].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 5 })));

@@ -98,6 +98,11 @@ function show() { cart.replaceChildren(); let t = 0; for (const item of items) {
 "atlas.forms-list-repair":[data+q("stock","message")+`
 function show() { stock.replaceChildren(); products.forEach((product) => { const li = document.createElement("li"); li.textContent = product.stock === 0 ? product.name + ": sold out" : product.name + ": " + product.stock + " left";
  if (product.stock > 0) { const b = document.createElement("button"); b.textContent = "Reserve " + product.name; b.addEventListener("click", () => { product.stock--; message.textContent = "Reserved: " + product.name; show(); }); li.append(b); } stock.append(li); }); } show();`],
+"atlas.forms-list-restock":[data+q("search","order","total")+`const list = document.querySelector("#products"); let left = products.map((p) => ({ name: p.name, price: +p.price }));
+function show() { const w = search.value.trim().toLowerCase(); let f = left.filter((p) => p.name.toLowerCase().includes(w)); if (order.value === "cheap") f = f.slice().sort((a, b) => a.price - b.price);
+ list.replaceChildren(...f.map((p) => { const l = document.createElement("li"); l.textContent = \`\${p.name}: €\${p.price}\`; const b = document.createElement("button"); b.textContent = \`Remove \${p.name}\`; b.addEventListener("click", () => { left = left.filter((o) => o !== p); show(); }); l.append(b); return l; }));
+ total.textContent = "Total: €" + left.reduce((n, p) => n + p.price, 0); }
+search.addEventListener("input", show); order.addEventListener("change", show); show();`],
 "atlas.forms-list-shop":[data+q("search","order","count","cart","total","empty")+`const list = document.querySelector("#products"); const qty = new Map();
 const li = (text, label, act, off) => { const l = document.createElement("li"); l.textContent = text; const b = document.createElement("button"); b.textContent = label; b.disabled = off; b.addEventListener("click", () => { act(); show(); }); l.append(b); return l; };
 function show() { const w = search.value.trim().toLowerCase(); const f = products.filter((p) => p.name.toLowerCase().includes(w));

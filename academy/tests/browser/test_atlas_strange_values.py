@@ -23,3 +23,24 @@ def test_a_function_that_gives_nothing_back_says_so_once(jspage):  # noqa: F811
     text = p.inner_text("#lessonResults")
     assert text.count("Your function gave nothing back.") == 1, text
     assert p.errors == []
+
+
+def test_code_from_a_tutorial_gets_the_right_advice(jspage):  # noqa: F811
+    """Tutorials wrap everything in a function: the page says what to take out."""
+    p = jspage
+    open_item(p, "steps-find")
+    write(p, "(function () {\n" + solution(p, "steps-find") + "\n})();")
+    p.click("#formsTest")
+    p.locator("text=The shop's code cannot see findProduct").first.wait_for()
+    p.goto(p.url)
+    open_item(p, "list-catalogue")
+    write(p, 'document.addEventListener("DOMContentLoaded", function () {\n' + solution(p, "list-catalogue") + "\n});")
+    p.click("#formsRun")
+    p.locator("text=No need to wait: the page is already there").first.wait_for()
+    assert p.errors == []
+    p.goto(p.url)
+    open_lesson(p, "dom-selecting")
+    p.fill("#atlasJsCode", 'const a = document.getElementById("add-item");\nconsole.log(a);')
+    p.click("#lessonTest")
+    p.locator("text=with a # before the id").first.wait_for()
+    assert p.errors == []

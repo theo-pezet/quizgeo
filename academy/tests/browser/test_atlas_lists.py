@@ -8,7 +8,7 @@ from conftest import act
 from test_atlas_forms import PREVIEW, forms, open_item, run, run_tests, solution, write
 from test_atlas_js import _make_page, js_browser, js_origins, jspage, open_atlas, wait_until  # noqa: F401
 
-ITEMS = ["catalogue", "search", "sorting", "cart", "repair", "shop"]
+ITEMS = ["catalogue", "search", "sorting", "cart", "repair", "shop", "restock"]
 
 
 def lines(p, list_id):
@@ -94,13 +94,13 @@ def test_saved_apart_from_module_4_and_shown_everywhere(jspage):  # noqa: F811
     p.reload()
     p.wait_for_selector("#nav button")
     open_atlas(p)
-    assert "1 of 6 passed" in p.inner_text("#atlasListsEntry") and "0 of 7 passed" in p.inner_text("#atlasFormsEntry")
+    assert "1 of 7 passed" in p.inner_text("#atlasListsEntry") and "0 of 7 passed" in p.inner_text("#atlasFormsEntry")
     act(p, "skill")
     assert p.locator("#listsPassport [data-forms-skill='web.lists-render.apply']").get_attribute("data-forms-evidence") == "independent"
     assert p.locator("#formsPassport").count() == 0
     act(p, "lab")
     act(p, "learn-tab-atlas")
-    p.locator(".trail li", has_text="Module 5").get_by_text("1/6 activities passed").wait_for()
+    p.locator(".trail li", has_text="Module 5").get_by_text("1/7 activities passed").wait_for()
     assert p.errors == []
 
 
@@ -147,4 +147,28 @@ def test_the_data_of_the_page_can_be_read(jspage):  # noqa: F811
     p.locator("summary", has_text="HTML of the page").click()
     shown = p.locator("pre", has_text="shop-data")
     assert '\n  { "name": "Oak lamp", "price": 24, "quantity": 1 },\n' in shown.inner_text()
+    assert p.errors == []
+
+
+def test_the_restock_page_shows_the_four_remarks(jspage):  # noqa: F811
+    """Each remark can be reproduced on the page as it is given."""
+    p = jspage
+    open_item(p, "list-restock")
+    run(p)
+    p.locator(PREVIEW + "#total", has_text="Total: €02412035918").wait_for()
+    p.locator(PREVIEW + "#order").select_option("cheap")
+    wait_until(p, "document.querySelector('#formsPreview').shadowRoot.querySelector('#products li').textContent.startsWith('Harbor table: €120')")
+    p.locator(PREVIEW + "#order").select_option("received")
+    p.wait_for_timeout(500)
+    assert lines(p, "products")[0].startswith("Harbor table")
+    run(p)
+    p.locator(PREVIEW + "#products li").nth(4).wait_for()
+    p.locator(PREVIEW + "#search").click()
+    p.keyboard.type("oak")
+    wait_until(p, "document.querySelector('#formsPreview').shadowRoot.querySelectorAll('#products li').length === 2")
+    press(p, "Remove Oak box")
+    p.locator(PREVIEW + "#search").fill("")
+    wait_until(p, "document.querySelector('#formsPreview').shadowRoot.querySelectorAll('#products li').length === 4")
+    names = " ".join(lines(p, "products"))
+    assert "Oak box" in names and "Harbor table" not in names
     assert p.errors == []

@@ -1511,3 +1511,61 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Restent à un seul exercice :** `decision-tool` et `debug-repair` (des projets), `forms-debug` (son test publié fixe la liste du module), `lists-debug`, `page-repair`, `page-search`.
 
 **À savoir.** Après un retour à QA9, ces modules n'existent pas : rien n'est perdu, rien n'est affiché. Textes relus par moi seul.
+
+## D-188 — ATLAS : deux autres pages à réparer, et des images qui se déforment vraiment
+
+**Pourquoi.** Suite de D-187 : `lists-debug` (Module 5) et `page-repair` (Module 1B) n'avaient encore qu'un exercice.
+
+**Décision.**
+- *Repair the restock page* (Module 5) : aucune erreur dans la console, mais des résultats faux. Quatre remarques, deux causes : des prix gardés en texte, et la confusion entre ce qui est affiché et la liste entière.
+- *Nobody receives the letter* (Module 1B) : une page d'inscription. Le défaut le plus coûteux ne se voit pas : le champ n'a pas de `name`, donc l'adresse n'est jamais envoyée.
+- Les cinq dessins de la boutique portent `preserveAspectRatio="none"`. Avant, une mauvaise hauteur laissait des bandes vides alors que les leçons parlent d'une image écrasée. Trouvé en regardant la capture de la nouvelle page.
+
+**Ce qui ne change pas.** Exercices existants (empreintes identiques), compétences, Runner, stockage. Le module ajouté à la fin garde les numéros figés.
+
+**Vérifié.** 17 erreurs habituelles refusées, une autre écriture correcte acceptée pour chacune, chaque remarque reproduite dans un vrai navigateur (dont le contenu réellement envoyé par le formulaire, avant et après). Les images des solutions comparées avant et après : identiques, à un lissage de bord près.
+
+**Limites.** Textes relus par moi seul. Dans un fichier .zip téléchargé avant cette version, les dessins gardent l'ancien comportement.
+
+## D-189 — Module 1B : un guide que personne n'ouvre
+
+**Pourquoi.** `page-search` était la dernière compétence d'ATLAS, hors projets et hors module figé par un test publié, avec un seul exercice. Elle ne montrait qu'une page produit. Or une recherche « comment faire » attend une réponse, pas un produit.
+
+**Décision.** *A good guide that nobody opens* : un article dont le titre a été copié d'une autre page, dont la description promet 10 minutes au lieu de 12 heures, avec deux `<h1>` et des titres en gras. Les cinq règles de lecture sont maintenant communes aux deux exercices ; seuls les mots du sujet changent.
+
+**Défaut corrigé au passage.** « One bottle » dans la description était lu comme le chiffre 1, donc refusé comme une promesse absente de la page. Cela touchait aussi le premier exercice. Le mot « one » n'est plus un chiffre à prouver ; « 1 » écrit en chiffre l'est toujours.
+
+**Vérifié.** 9 erreurs habituelles refusées avec une phrase utile, deux autres écritures correctes acceptées, messages du premier exercice identiques (ses tests n'ont pas changé), aperçu regardé avant et après.
+
+**Limites.** Les nombres de vues et de clics sont inventés. Les contrôles comparent des mots et des chiffres, pas la qualité de la phrase. Textes relus par moi seul.
+
+**Restent à un seul exercice :** `decision-tool` et `debug-repair` (des projets), `forms-debug` (son test publié fixe la liste du module).
+
+## D-190 — HTML et CSS : la même page, écrite autrement, est acceptée
+
+**Pourquoi.** « One bottle » refusé à tort (D-189) posait la question pour toutes les leçons. J'ai réécrit automatiquement les solutions de 28 façons qui donnent la même page dans un navigateur : guillemets simples, balises en capitales, `rem`, `rgb()`, commentaires, mots dans un `<strong>`, fins de ligne Windows, etc.
+
+**Trouvé, puis corrigé.** Deux refus injustes seulement :
+- `rgb(27 98 87)`, l'écriture moderne sans virgules, était refusé. Dans une bordure, le conseil était même faux : « add a unit to 98: 98px ».
+- `&euro;`, `&eacute;` et les autres noms courants restaient affichés tels quels, donc le prix ne correspondait plus.
+
+**Écarts voulus.** `!important`, `:root` et `var()` restent hors du cours, avec un message qui le dit.
+
+**Vérifié.** Les réécritures sont devenues un test permanent (`atlas/same-page.test.mjs`) sur les Modules 0A, 0, 1 et 1B. Aucun exercice n'a changé. Les caractères décodés passent toujours par `escapeText` avant d'être affichés.
+
+**Limites.** Après un retour à QA9, une page qui utilise ces deux écritures y serait de nouveau refusée ; le texte de l'apprenant n'est pas touché. Les Modules 2 à 12 (JavaScript) ne sont pas couverts par ce test : ils ont leur liste d'autres bonnes réponses.
+
+## D-191 — JavaScript et Python : le même code, écrit autrement
+
+**Pourquoi.** Même question que D-190, pour le code : un correcteur strict ne doit refuser que ce qui est faux.
+
+**Mesure.**
+- JavaScript : 71 exercices des Modules 2B et 4 à 11, 1 282 réécritures (sans point-virgule, `i++`, fonctions fléchées, textes entre accents graves, `forEach`, `==`, `+texte`…). Aucun refus injuste. 1 021 passent ; les autres utilisent un outil absent de l'espace de travail (`innerHTML`, `onclick`…), ou changent vraiment le comportement, et sont annoncées.
+- Python : 200 exercices, 2 104 réécritures (variables renommées, `format`, boucles à la place des compréhensions, `if __name__ == "__main__"`…). 16 refus, tous pour un paramètre renommé alors que les tests l'appellent par le nom de la consigne ; l'aide dit déjà de reprendre la ligne `def`.
+
+**Corrigé : trois conseils JavaScript qui orientaient mal.**
+- `DOMContentLoaded` et `window.onload`, présents dans la plupart des tutoriels : la page dit d'enlever l'enveloppe et de garder ce qu'elle contient.
+- Une fonction demandée, écrite à l'intérieur d'une autre : la page disait qu'elle n'existait pas.
+- `element.ariaInvalid = …` : la page donne la bonne écriture.
+
+**Limites.** Réécritures automatiques, pas de vrais débutants. Mesure faite une fois avec TypeScript et Prettier, qui ne sont pas dans le projet : elle n'est pas un test permanent, contrairement à D-190. Les Modules 2 et 3 d'ATLAS ont été mesurés à part, dans le navigateur : 153 réécritures, aucun refus injuste ; leur phrase sur un outil absent ne parle plus de « isolated prototype ».

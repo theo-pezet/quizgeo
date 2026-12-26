@@ -328,3 +328,9 @@
 - ATLAS : « NaN », « undefined », « null » et « [object Object] » sont expliqués quand la page les affiche par erreur ; 734 échecs relus sur 67 exercices (D-186).
 - PR 166 : CI verte (14 contrôles).
 - ATLAS : un second cas pour l'audit d'accessibilité et pour la recherche dans l'historique Git (D-187).
+- PR 167 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `0eec367`.
+- ATLAS : deux autres pages à réparer (stock, inscription à la lettre) ; les dessins de la boutique se déforment maintenant comme une photo, comme le disent les leçons (D-188). Node complet : 971 réussis, 0 échec.
+- ATLAS : un guide mal annoncé dans les résultats de recherche ; « One bottle » n'est plus refusé (D-189).
+- HTML et CSS : les solutions réécrites de 28 façons équivalentes ; deux refus injustes corrigés, `rgb(1 2 3)` et `&euro;` (D-190). Node complet : 975 réussis, 0 échec.
+- JavaScript et Python : 3 539 réécritures équivalentes des solutions, aucun refus injuste ; trois conseils JavaScript corrigés, dont `DOMContentLoaded` (D-191).
+- PR 167 : un test de navigateur cherchait un bouton par son nom et non par son texte ; test corrigé, nouvelle CI.

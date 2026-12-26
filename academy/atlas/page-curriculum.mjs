@@ -917,53 +917,67 @@ const pageText = (page) => page.nodes.filter((n) => n.tag !== "title").map(page.
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const figuresOf = (words) => words.toLowerCase().replace(new RegExp(`\\b(?:${WORDS.join("|")})\\b`, "g"), (w) => WORDS.indexOf(w)).replace(/(\d),(?=\d{3}\b)/g, "$1").match(/\d+(?:\.\d+)?/g)?.map(Number) ?? [];
 
-function resultTitleProblem(page) {
+// What one page is about, for the rules below. The words are the ones people search.
+const SHELF_PAGE = {
+  main: SHELVES, second: PINE, searched: "pine wall shelves", often: "“shelf” or “shelves”", subject: "the shelves",
+  offer: "what the page sells", offers: "what this page sells", help: "a size, a price, the delivery", facts: "a size, a price or the delivery", missing: "Say a size, a price or the time of delivery: that is what people compare.",
+  fact: /\bdeliver/i, parts: ["Which size?", "Delivery", "How to hang it"], links: ["#hang", "#delivery"],
+};
+const GUIDE_PAGE = {
+  main: /\boil(?:s|ed|ing)?\b/i, second: /\btables?\b/i, searched: "how to oil a wooden table", often: "“oil”", subject: "the oil",
+  offer: "what the guide teaches", offers: "what this guide teaches", help: "the time it takes, what to buy, how often", facts: "the time it takes, what to buy or how often", missing: "Say how long it takes, how much to buy or how often: that is what people want to know first.",
+  fact: /(?!)/, parts: ["What you need", "Step by step", "Look after the table"], links: ["#steps", "#care"],
+  also: [2], // every 6 months, so 2 times a year
+};
+const resultTitleProblem = (topic) => (page) => {
   const { titles } = page.head;
   if (!titles.length) return "The page has no <title>. Write one inside <head>.";
   if (titles.length > 1) return `The page has ${titles.length} <title>. A page has one.`;
   const [title] = titles, shop = title.search(SHOP_NAME), rest = title.replace(SHOP_NAME, "");
   if (!title) return "The <title> is empty.";
-  if (!SHELVES.test(rest) || !PINE.test(rest)) return `The title is ${say(title)}. Someone who searches “pine wall shelves” does not see these words in it.`;
-  if ((rest.match(/\bshel(?:f|ves)\b/gi) ?? []).length > 2) return `The title says “shelf” or “shelves” ${rest.match(/\bshel(?:f|ves)\b/gi).length} times. Repeating a word looks like spam: once is enough.`;
+  if (!topic.main.test(rest) || !topic.second.test(rest)) return `The title is ${say(title)}. Someone who searches “${topic.searched}” does not see these words in it.`;
+  const again = rest.match(new RegExp(topic.main.source, "gi")) ?? [];
+  if (again.length > 2) return `The title says ${topic.often} ${again.length} times. Repeating a word looks like spam: once is enough.`;
   if (shop < 0) return "The title does not name the shop. People choose a result they can recognise: add Harbor & Pine at the end.";
-  if (shop < title.search(SHELVES)) return "The title starts with the name of the shop. Start with what the page sells: the end is cut first.";
+  if (shop < title.search(topic.main)) return `The title starts with the name of the shop. Start with ${topic.offer}: the end is cut first.`;
   return title.length > RESULT_LENGTH.title ? `The title has ${title.length} characters. After about ${RESULT_LENGTH.title}, the end is cut.` : "";
-}
-function descriptionProblem(page) {
+};
+const descriptionProblem = (topic) => (page) => {
   const all = described(page), words = describedText(page);
   if (!all.length) return 'There is no <meta name="description" content="…"> in the page.';
   if (all.length > 1) return `The page has ${all.length} descriptions. Keep one.`;
   if (!words) return "The description has no content.";
-  if (!SHELVES.test(words)) return `The description is ${say(words.slice(0, 80))}. It does not say what this page sells.`;
-  if (same(words, page.head.titles[0] ?? "")) return "The description repeats the title. Add what helps to choose: a size, a price, the delivery.";
-  if (words.length < 70) return `The description has ${words.length} characters. There is room for about ${RESULT_LENGTH.description}: add what helps to choose, such as a size, a price or the delivery.`;
+  if (!topic.main.test(words)) return `The description is ${say(words.slice(0, 80))}. It does not say ${topic.offers}.`;
+  if (same(words, page.head.titles[0] ?? "")) return `The description repeats the title. Add what helps to choose: ${topic.help}.`;
+  if (words.length < 70) return `The description has ${words.length} characters. There is room for about ${RESULT_LENGTH.description}: add what helps to choose, such as ${topic.facts}.`;
   if (words.length > RESULT_LENGTH.description) return `The description has ${words.length} characters. After about ${RESULT_LENGTH.description}, the end is cut.`;
-  return figuresOf(words).length || /\bdeliver/i.test(words) ? "" : "The description gives no fact. Say a size, a price or the time of delivery: that is what people compare.";
-}
-function promiseProblem(page) {
+  return figuresOf(words).length || topic.fact.test(words) ? "" : `The description gives no fact. ${topic.missing}`;
+};
+const promiseProblem = (topic) => (page) => {
   const words = `${page.head.titles[0] ?? ""} ${describedText(page)}`;
-  if (!SHELVES.test(describedText(page))) return "The description does not speak of the shelves yet, so there is no promise to compare.";
+  if (!topic.main.test(describedText(page))) return `The description does not speak of ${topic.subject} yet, so there is no promise to compare.`;
   const boast = BOAST.exec(words);
   if (boast) return `${say(boast[0])} is not a fact that the page can prove. Say what is true and useful.`;
   const known = figuresOf(pageText(page));
-  const strange = figuresOf(words).find((n) => !known.includes(n));
+  // “One bottle” and “a bottle” say the same: only the figure 1 is a promise.
+  const strange = figuresOf(words.replace(/\bone\b/gi, "a")).find((n) => !known.includes(n) && !topic.also?.includes(n));
   return strange === undefined ? "" : `The result says ${strange}, and the page never gives this figure. People leave when a promise is not kept.`;
-}
+};
 const HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"];
-function outlineProblem(page) {
+const outlineProblem = (topic) => (page) => {
   const ones = page.all("h1");
   if (ones.length !== 1) return ones.length ? `The page has ${ones.length} <h1>. Keep one: the subject of the page.` : "The page has no <h1>.";
   const h1 = page.text(ones[0]);
-  if (!SHELVES.test(h1) || !PINE.test(h1.replace(SHOP_NAME, ""))) return `The <h1> says ${say(h1)}. Someone who arrives here does not read the subject of the page.`;
-  for (const part of ["Which size?", "Delivery", "How to hang it"]) {
+  if (!topic.main.test(h1) || !topic.second.test(h1.replace(SHOP_NAME, ""))) return `The <h1> says ${say(h1)}. Someone who arrives here does not read the subject of the page.`;
+  for (const part of topic.parts) {
     const node = HEADINGS.flatMap((tag) => page.all(tag)).find((h) => same(page.text(h), part));
     if (!node) return `“${part}” is not a heading any more. Keep the words of the three parts.`;
     if (node.tag !== "h2") return `“${part}” is in <${node.tag}>. It is a part of the page, just under the <h1>: use <h2>. The size of the letters is for the CSS.`;
   }
   return "";
-}
-const linkProblem = (page) => {
-  for (const target of ["#hang", "#delivery"]) if (!page.all("a").some((a) => a.attrs.href?.trim() === target)) return `No link goes to ${target} any more.`;
+};
+const linkProblem = (topic) => (page) => {
+  for (const target of topic.links) if (!page.all("a").some((a) => a.attrs.href?.trim() === target)) return `No link goes to ${target} any more.`;
   return first(page.all("a"), (a) => (!page.text(a) ? "A link has no words: nobody can see it or hear it." : VAGUE.test(page.text(a)) ? `A link says ${say(page.text(a))}. Read alone, it does not say where it goes: put the subject in the link.` : ""));
 };
 
@@ -1060,11 +1074,11 @@ const search = {
   },
   skillChecks: { "web.page-search.apply": ["title-says", "description-helps", "promise-kept", "outline", "links-speak"] },
   rules: [
-    { check: "title-says", label: "Reading the title in the list", wants: "pine shelves first, then Harbor & Pine, in 60 characters at most", read: resultTitleProblem },
-    { check: "description-helps", label: "Reading the lines under it", wants: "what the page sells and a fact, in 70 to 160 characters", read: descriptionProblem },
-    { check: "promise-kept", label: "Comparing the result with the page", wants: "the same figures, and nothing that cannot be proven", read: promiseProblem },
-    { check: "outline", label: "Reading only the headings", wants: "one <h1> with the subject, then three <h2>", read: outlineProblem },
-    { check: "links-speak", label: "Reading only the links", wants: "words that say where each link goes", read: linkProblem },
+    { check: "title-says", label: "Reading the title in the list", wants: "pine shelves first, then Harbor & Pine, in 60 characters at most", read: resultTitleProblem(SHELF_PAGE) },
+    { check: "description-helps", label: "Reading the lines under it", wants: "what the page sells and a fact, in 70 to 160 characters", read: descriptionProblem(SHELF_PAGE) },
+    { check: "promise-kept", label: "Comparing the result with the page", wants: "the same figures, and nothing that cannot be proven", read: promiseProblem(SHELF_PAGE) },
+    { check: "outline", label: "Reading only the headings", wants: "one <h1> with the subject, then three <h2>", read: outlineProblem(SHELF_PAGE) },
+    { check: "links-speak", label: "Reading only the links", wants: "words that say where each link goes", read: linkProblem(SHELF_PAGE) },
     { check: "nothing-lost", label: "Looking for the facts of the page", wants: "both sizes and prices, and both delivery times", read: (page) => {
       const known = figuresOf(pageText(page));
       const lost = [["60 cm", 60], ["€35", 35], ["100 cm", 100], ["€52", 52], ["Three days", 3], ["five days", 5], ["€50", 50], ["15 kg", 15]].find(([, n]) => !known.includes(n));
@@ -1233,5 +1247,234 @@ const project = {
   ],
 };
 
-export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
+// ---- A second page to repair ----------------------------------------------------
+
+const LETTER = ["News from the workshop", "new lamps and shelves", "a visit to the workshop", "small prices for our readers", "One letter a month. You can stop at any time.", "Sign up"];
+const letterField = (read) => (page) => { const field = page.byId("email"); return field?.tag === "input" ? read(page, field) : 'The input with id="email" is missing.'; };
+const letter = {
+  id: "atlas.forms-page-letter-repair", kind: "activity",
+  title: "Nobody receives the letter",
+  summary: "Six new messages about one small page, and one mistake that loses every address.",
+  skills: ["web.page-repair.apply"],
+  concept: [
+    "A small page can lose all its customers. A form that looks right, and that sends without an error, can still send nothing useful.",
+    "What a form sends is a list of names with their values. A field without a name is not in the list: the person sees “thank you”, and the shop receives an empty message. Before a page goes online, fill in the form yourself, and check what arrives.",
+    "The words of a placeholder disappear at the first letter. They can give an example, but they do not replace a label.",
+    "The type of a field changes the keyboard of a phone: email brings the @, tel brings the figures. It also checks the answer before it is sent.",
+    "Lines that start with a dash look like a list. A screen reader says “list, three items” only when the code says so, with <ul> and <li>.",
+  ],
+  example: 'Complaint: “I wrote my phone number, and nobody called.”\n\n<label for="phone">Phone</label>\n<input id="phone" type="tel">\n\nCause: the field has no name, so the number is never sent.\nRepair: name="phone". The rest of the page does not change.',
+  brief: "Harbor & Pine wants to write to its customers once a month. The page has been online for three weeks: 400 people pressed Sign up, and the shop has no address at all. Six messages arrived.",
+  tasks: [
+    "“I signed up three weeks ago, and I have received nothing.”",
+    "“On my phone, the keyboard has no @.”",
+    "“I started to write, and I forgot what the field was for.”",
+    "“I cannot read the grey words outside, in the sun.”",
+    "“On my phone, the workshop looks stretched, very tall and thin.”",
+    "“My screen reader says one long sentence with dashes. Is it a list?”",
+    "Do not lose anything: the title, the three lines, the small words and the button stay.",
+  ],
+  starter: `<style>
+  main { color: #1f2a30; background: #ffffff; }
+  .photo { width: 100%; height: 450px; }
+  .small { color: #a3adb5; }
+  form { display: grid; gap: 8px; max-width: 360px; }
+  input, button { min-height: 44px; }
+  button { border: 0; border-radius: 6px; color: #ffffff; background: #1b6257; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+</style>
+
+<main>
+  <h1>News from the workshop</h1>
+  <img class="photo" src="workshop.svg" alt="A long bench with tools on the wall" width="1200" height="600">
+  <p>In each letter:<br>
+  - new lamps and shelves<br>
+  - a visit to the workshop<br>
+  - small prices for our readers</p>
+
+  <form>
+    <input id="email" type="text" placeholder="Your email" autocomplete="email" required>
+    <p class="small">One letter a month. You can stop at any time.</p>
+    <button>Sign up</button>
+  </form>
+</main>
+`,
+  solution: `<style>
+  main { color: #1f2a30; background: #ffffff; }
+  .photo { width: 100%; height: auto; }
+  .small { color: #5b6770; }
+  form { display: grid; gap: 8px; max-width: 360px; }
+  input, button { min-height: 44px; }
+  button { border: 0; border-radius: 6px; color: #ffffff; background: #1b6257; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+</style>
+
+<main>
+  <h1>News from the workshop</h1>
+  <img class="photo" src="workshop.svg" alt="A long bench with tools on the wall" width="1200" height="600">
+  <p>In each letter:</p>
+  <ul>
+    <li>new lamps and shelves</li>
+    <li>a visit to the workshop</li>
+    <li>small prices for our readers</li>
+  </ul>
+
+  <form>
+    <label for="email">Your email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <p class="small">One letter a month. You can stop at any time.</p>
+    <button>Sign up</button>
+  </form>
+</main>
+`,
+  solutionNote: "The mistake that costs the most is the one that nobody sees on the screen: the missing name. The 400 addresses are lost, and the shop can only ask again. The other five are small, and each one makes some people leave.",
+  hints: [
+    "Three messages are about the same line: the <input>. Compare it with the fields you wrote in “Fields that people can fill in”.",
+    "The input needs a name, type=\"email\", and a <label> with its for. For the picture, look at its height in the CSS.",
+    "For the grey words, choose a darker colour until the contrast is 4.5. For the three lines, write a <ul> with three <li>, without the dashes.",
+  ],
+  checks: {
+    "address-sent": "The address is really sent",
+    "right-keyboard": "The phone shows the right keyboard",
+    "field-named": "The field keeps its name while people write",
+    "words-read": "The small words can be read",
+    "shape-kept": "The picture keeps its shape",
+    "list-heard": "The three lines are heard as a list",
+    "nothing-lost": "The rest of the page is still there",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-repair.apply": ["address-sent", "right-keyboard", "field-named", "words-read", "shape-kept", "list-heard", "nothing-lost"] },
+  rules: [
+    { check: "address-sent", label: "Filling in the form, then reading what arrives", wants: "a field with a name, and a button that sends", read: letterField((page, field) => (field.attrs.name?.trim() ? sendProblem(page) : "#email has no name. The form is sent without the address.")) },
+    { check: "right-keyboard", label: "Tapping in the field on a phone", wants: 'type="email"', read: letterField((page, field) => (same(field.attrs.type ?? "text", "email") ? "" : `#email has type="${field.attrs.type ?? "text"}". The phone shows a keyboard without @, and any words are accepted.`)) },
+    { check: "field-named", label: "Writing the first letters", wants: "a label connected to #email, which stays on the screen", read: letterField((page, field) => { const problem = labelProblem(page, field); return problem && field.attrs.placeholder ? `${problem} The placeholder disappears at the first letter.` : problem; }) },
+    { check: "words-read", label: "Reading the page in the sun", wants: "a contrast of 4.5 for all the words", read: (page) => first(["p", "li", "label", "h1"].flatMap((tag) => page.all(tag)).filter((el) => page.text(el)), (el) => contrastProblem(page, el, [], "")) },
+    { check: "shape-kept", label: "Making the window narrower", wants: "a picture that fits, and keeps its shape", read: (page) => { const img = picture(page, "workshop.svg"); return img ? widthProblem(page, img) || shapeProblem(page, img) : "workshop.svg is missing."; } },
+    { check: "list-heard", label: "Listening to the three lines", wants: "a list with three items", read: (page) => {
+      const lists = [...page.all("ul"), ...page.all("ol")];
+      if (!lists.length) return "The three lines are one paragraph. There is no <ul> in the page.";
+      const items = lists.flatMap((l) => page.all("li", l)).map(page.text), missing = LETTER.slice(1, 4).find((words) => !items.some((t) => t.includes(words)));
+      if (missing) return `${say(missing)} is not in an <li>.`;
+      const dash = items.find((t) => /^[-–—•*]/.test(t));
+      return dash ? `${say(dash)} starts with a sign. The list draws its own dots: remove it.` : items.length === 3 ? "" : `The list has ${items.length} items, not 3.`;
+    } },
+    { check: "nothing-lost", label: "Comparing with the page before", wants: "the same title, lines, small words and button", read: (page) => {
+      const all = page.nodes.map((n) => page.text(n)).join(" ").replace(/\s+/g, " "), missing = LETTER.find((words) => !all.includes(words));
+      return missing ? `${say(missing)} is no longer in the page.` : picture(page, "workshop.svg") ? "" : "workshop.svg is no longer in the page.";
+    } },
+    clean,
+  ],
+};
+
+// ---- A second result to repair -------------------------------------------------
+
+const guide = {
+  id: "atlas.forms-page-guide", kind: "activity",
+  title: "A good guide that nobody opens",
+  summary: "Repair the title, the description and the outline of an article, whose title was copied from another page.",
+  skills: ["web.page-search.apply"],
+  address: "harbor-and-pine.example › guides",
+  concept: [
+    "A person who searches “how to oil a wooden table” wants an answer, not a product. A page can be good and stay closed, because its result answers another question.",
+    "New pages are often made from a copy of an old one. The text changes, and the title in <head> stays. Two pages then have the same title, and one of them speaks of something else. Read the <head> of every new page.",
+    "For a guide, the facts that help to choose are not the same as for a product: how long it takes, what to buy, how often to do it again. Give a true part of the answer in the description. The rest is a reason to open the page.",
+    "Words in <strong> look like a title, and they are not one. A screen reader jumps from heading to heading with one key, and a search engine reads the outline: both need <h1> and <h2>.",
+    "An article has one subject, so one <h1>. The name of the shop is on every page: it does not say what this one is about.",
+  ],
+  example: '<head>\n  <title>How to clean a brass lamp at home | Harbor &amp; Pine</title>\n  <meta name="description" content="Clean a brass lamp with lemon and salt: what to prepare, 5 minutes of work, and what never to use.">\n</head>\n<body>\n  <h1>How to clean a brass lamp</h1>\n  <h2 id="prepare">Before you start</h2>\n  <p>You need 5 minutes, half a lemon and fine salt.</p>\n  <p>Read <a href="#prepare">what to prepare</a>.</p>\n</body>',
+  brief: "Ana wrote a guide on how to oil a wooden table. 4,000 people a month see it in their results, and 12 open it. She made the page from a copy of the shelves. Her text is right: repair what surrounds it.",
+  tasks: [
+    "Title: what the guide teaches first, with the words “oil” and “table”, then Harbor & Pine. 60 characters at most.",
+    "Description: 70 to 160 characters, with at least one fact from the guide.",
+    "Promise only what the guide says: every figure of the result is in the page, and no “best”.",
+    "One h1 with the subject of the guide, and an h2 for each of the three parts. Keep the ids: the links need them.",
+    "Two links say “here” and “this”: give them words that say where they go.",
+  ],
+  starter: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine</title>
+  <meta name="description" content="The best way to oil your table, in 10 minutes!">
+</head>
+<body>
+  <main>
+    <h1>Harbor &amp; Pine</h1>
+    <h1>Our guides, number 12</h1>
+    <p>Oil protects a wooden table from water and stains. In a hurry? Go <a href="#steps">here</a>. Already done? Read <a href="#care">this</a>.</p>
+
+    <p><strong>What you need</strong></p>
+    <p>A bottle of 100 ml of oil for wood (€9), fine sandpaper (number 180) and a cotton cloth.</p>
+
+    <p id="steps"><strong>Step by step</strong></p>
+    <p>Sand along the lines of the wood, then remove the dust. Spread a little oil with the cloth, wait 30 minutes, and wipe what is left. Let the table dry for 12 hours.</p>
+    <p>Then dry the cloth flat, outside. A cloth full of oil can catch fire on its own.</p>
+
+    <p id="care"><strong>Look after the table</strong></p>
+    <p>Do it again every 6 months, or when water no longer stays in drops.</p>
+  </main>
+</body>
+</html>
+`,
+  solution: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to oil a wooden table, step by step | Harbor &amp; Pine</title>
+  <meta name="description" content="Oil a wooden table yourself: what to buy, how to spread it, and the 12 hours to wait. One bottle of 100 ml is enough.">
+</head>
+<body>
+  <main>
+    <h1>How to oil a wooden table</h1>
+    <p>Oil protects a wooden table from water and stains. In a hurry? Go to <a href="#steps">the steps to oil the table</a>. Already done? Read <a href="#care">when to oil it again</a>.</p>
+
+    <h2>What you need</h2>
+    <p>A bottle of 100 ml of oil for wood (€9), fine sandpaper (number 180) and a cotton cloth.</p>
+
+    <h2 id="steps">Step by step</h2>
+    <p>Sand along the lines of the wood, then remove the dust. Spread a little oil with the cloth, wait 30 minutes, and wipe what is left. Let the table dry for 12 hours.</p>
+    <p>Then dry the cloth flat, outside. A cloth full of oil can catch fire on its own.</p>
+
+    <h2 id="care">Look after the table</h2>
+    <p>Do it again every 6 months, or when water no longer stays in drops.</p>
+  </main>
+</body>
+</html>
+`,
+  solutionNote: "The old description promised 10 minutes, and the table needs 12 hours to dry. A person who believed it closes the page, and remembers the shop. The name of the shop left the <h1>: it is in the title, in the address, and usually at the top of every page.",
+  hints: [
+    "Read the result at the top of the preview, and ask: is this the page that I am looking at? The title comes from <title>, in <head>.",
+    "The facts are in the text: 100 ml, €9, 30 minutes, 12 hours, 6 months. Choose one or two for the description, and remove 10 minutes.",
+    "Two <h1> become one, with the subject. <p id=\"steps\"><strong>Step by step</strong></p> becomes <h2 id=\"steps\">Step by step</h2>, and the two others in the same way.",
+  ],
+  checks: {
+    "title-says": "The title says what the guide teaches, then names the shop",
+    "description-helps": "The description gives a useful fact",
+    "promise-kept": "The result promises only what the guide says",
+    outline: "One subject, and three parts under it",
+    "links-speak": "Each link says where it goes",
+    "nothing-lost": "The advice is still complete",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-search.apply": ["title-says", "description-helps", "promise-kept", "outline", "links-speak"] },
+  rules: [
+    { check: "title-says", label: "Reading the title in the list", wants: "how to oil a table first, then Harbor & Pine, in 60 characters at most", read: resultTitleProblem(GUIDE_PAGE) },
+    { check: "description-helps", label: "Reading the lines under it", wants: "what the guide teaches and a fact, in 70 to 160 characters", read: descriptionProblem(GUIDE_PAGE) },
+    { check: "promise-kept", label: "Comparing the result with the guide", wants: "the same figures, and nothing that cannot be proven", read: promiseProblem(GUIDE_PAGE) },
+    { check: "outline", label: "Reading only the headings", wants: "one <h1> with the subject, then three <h2>", read: outlineProblem(GUIDE_PAGE) },
+    { check: "links-speak", label: "Reading only the links", wants: "words that say where each link goes", read: linkProblem(GUIDE_PAGE) },
+    { check: "nothing-lost", label: "Looking for the advice of the guide", wants: "the shopping list, the times and the danger of the cloth", read: (page) => {
+      const words = pageText(page), known = figuresOf(words);
+      const lost = [["100 ml", 100], ["€9", 9], ["number 180", 180], ["30 minutes", 30], ["12 hours", 12], ["6 months", 6]].find(([, n]) => !known.includes(n));
+      if (lost) return `${say(lost[0])} is not in the page any more.`;
+      if (!/\bfire\b/i.test(words)) return "The danger of the cloth full of oil is not in the page any more.";
+      return page.head.lang ? "" : 'The language of the page is lost. Write <html lang="en">.';
+    } },
+    clean,
+  ],
+};
+
+export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter, guide].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
 

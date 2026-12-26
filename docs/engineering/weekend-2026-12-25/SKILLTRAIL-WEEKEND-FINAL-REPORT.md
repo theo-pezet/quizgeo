@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`b2d3438`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`0eec367`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -110,6 +110,7 @@
 | 164 | `5fde743` | Pages ATLAS : le correcteur voit body ; isolation du Runner dans la CI ; code lisible (D-175 à D-177) |
 | 165 | `5a56fd9` | Finance sur tous les écrans ; cas complet sur la recherche (D-178 à D-183) |
 | 166 | `b2d3438` | Python : un contrôle dit ce qu'il a vu ; mission « Did the work pay? » (D-184, D-185) |
+| 167 | `0eec367` | Mots « NaN » et « undefined » expliqués ; deux seconds cas à refaire (D-186, D-187) |
 
 ## C. Développements
 
@@ -167,7 +168,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 187 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 191 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -202,6 +203,10 @@ Les 187 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Menu sans aucun mot sur tablette (D-180) | Icônes seules entre 768 et 1 100 pixels | Nom sous chaque icône |
 | Python : un contrôle échoué montrait la condition attendue, jamais le résultat obtenu (D-185) | 340 contrôles sans message | Condition, valeur de chaque côté et première différence ; verdicts comparés sur 2 390 programmes |
 | ATLAS : « NaN » ou « undefined » affiché sans explication (D-186) | Mots du langage, inconnus d’un débutant | Une phrase dit ce que le mot signifie et où regarder |
+| Une image à la mauvaise hauteur laissait des bandes vides, alors que la leçon la dit écrasée | Un dessin SVG garde ses proportions | Les dessins de la boutique se déforment comme une photo (D-188) |
+| Une description correcte avec « One bottle » était refusée | « One » lu comme le chiffre 1 | Seul le chiffre écrit est comparé (D-189) |
+| `rgb(27 98 87)` et `&euro;` refusés dans les leçons HTML et CSS | Écritures courantes non lues | Lues, et 28 réécritures équivalentes testées en permanence (D-190) |
+| Un code de tutoriel (`DOMContentLoaded`) recevait un conseil sans rapport | Le message du moteur était affiché seul | La page dit quoi enlever (D-191) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -214,7 +219,7 @@ Les 187 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 968 tests réussis le 26 décembre (10 h 30, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
+- **Node :** 975 tests réussis le 26 décembre (vers 11 h 20, Paris), 0 échec, `python/content.test.mjs` compris.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

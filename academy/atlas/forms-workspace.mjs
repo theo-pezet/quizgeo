@@ -23,7 +23,7 @@ import { pagePreview } from "./page-engine.mjs";
 import { playGit } from "./git-curriculum.mjs";
 import { gitCommandsHtml, gitViewHtml } from "./git-view.mjs";
 import { SHOP_PICTURES } from "./page-pictures.mjs";
-import { errorHtml, jsHelp, namesIn, shopHelp, strangeValue } from "./js-help.mjs";
+import { errorHtml, isHidden, jsHelp, namesIn, shopHelp, strangeValue } from "./js-help.mjs";
 import { slipHtml } from "./js-logic-slips.mjs";
 
 const PAGE = "atlas:forms:";
@@ -216,6 +216,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const scopeMessage = ({ message, line }) => {
     if (!line || ownLine(line)) return { name: "Not run", message, line };
     const missing = /^Global identifier "([^"]+)"/.exec(message)?.[1];
+    if (missing && isHidden(codeOf(view.id), missing)) return { name: "Not run", line: null, message: `The shop's code cannot see ${missing}: you created it inside another function, or between { and }. Move it out, to the first level of your code.` };
     return { name: "Not run", line: null, message: missing ? (new RegExp(`^(const|let) ${missing}\\b`, "m").test(getFormsItem(view.id)?.solution ?? "") ? `The shop's code reads ${missing}, but your code does not create it. Keep its line: ${missing} = …` : `The shop's code calls ${missing}, but your code does not define it. Write function ${missing}.`) : `${message} Check the end of your code: a } or a ) may be missing.` };
   };
   // A command that did not produce a usable result, in the learner's words.
@@ -487,7 +488,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${activityPlace(course, exercise).join(" of ")}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
-<div class="panel" id="formsBrief"><p>${codeText(exercise.brief)}</p><h2>${exercise.id === "atlas.forms-page-repair" ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : course === FIRST_COURSE ? "your code" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${codeText(task)}</li>`).join("")}</ol>
+<div class="panel" id="formsBrief"><p>${codeText(exercise.brief)}</p><h2>${/^atlas\.forms-page-.*repair$/.test(exercise.id) ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : course === FIRST_COURSE ? "your code" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${codeText(task)}</li>`).join("")}</ol>
 ${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also ${git ? "work" : "build the page"} in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
 <details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${codeText(p)}</p>`).join("")}<h3>Example from another ${git ? "shop" : "page"}</h3>${snippet(exercise.example)}</details>
 ${course === START_COURSE || exercise.address ? "" : html ? `<details id="pagePictures"><summary>Pictures of the shop</summary><p class="tiny muted">Write only the name of the file in src. Pictures from other sites are not loaded here.</p><ul class="page-pictures">${Object.entries(SHOP_PICTURES).map(([name, p]) => `<li><img src="${esc(p.uri)}" alt="${esc(p.shows)}" width="${p.width}" height="${p.height}"><span><strong>${esc(name)}</strong><br>${p.width} by ${p.height}</span></li>`).join("")}</ul></details>` : git ? `<details id="gitCommands"><summary>Commands of this course</summary>${gitCommandsHtml(esc)}</details>` : `<details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>`}
