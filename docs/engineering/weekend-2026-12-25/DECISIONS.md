@@ -1591,3 +1591,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** « 1.290 » est demandé à nouveau quand la réponse attendue vaut au moins 1 000 ; rien n'est enregistré. Pour les autres écritures, la page donne la forme qu'elle sait lire : « Write 1290 ». Le refus des séparateurs reste : un test publié le fixe.
 
 **Limites.** La question posée pour « 1.290 » laisse deviner que l'ordre de grandeur attendu est en milliers. Un `$` n'est jamais retiré : ce n'est pas la bonne monnaie. Défaut présent dans QA9.
+
+## D-194 — Git simulé : trois écritures courantes acceptées
+
+**Mesure.** 172 réécritures des 11 exercices Git (`checkout -b` pour `switch -c`, `--cached`, `reset HEAD`, messages entre guillemets simples, lignes vides…).
+
+**Trouvé.** `git commit -m"Texte"`, `git merge --no-ff` et `--ff-only` répondaient « not part of this course », alors que ce sont de vraies commandes, courantes dans les tutoriels.
+
+**Décision.** Le Git simulé les exécute, y compris `-am"Texte"` et `git pull --ff-only`. Les scènes et le travail au hasard sont comparés au vrai Git : même dossier, mêmes branches, mêmes commits, même succès ou échec. `-ma` reçoit une phrase claire : le vrai Git prendrait « a » pour message.
+
+**Limites.** `&&` reste refusé avec « Write one command on each line ». `--rebase` reste hors du cours.

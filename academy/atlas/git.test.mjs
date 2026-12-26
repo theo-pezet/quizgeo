@@ -147,6 +147,8 @@ const OTHERS = [
   ["back", "by its name", "git revert HEAD~2", () => `git revert ${history(playGit(item("back"), "").repo).find((c) => c.message === "Prepare the new list").id}`],
   ["back", "without revert", "git revert HEAD~2", 'git restore --source HEAD~3 prices.txt\ngit commit -am "Put the full prices back"'],
   ["back", "keeps the last commit in two steps", "git reset --soft HEAD~1\ngit add faq.txt", "git reset HEAD~1\ngit add returns.txt faq.txt"],
+  ...["branches", "conflict", "week"].map((name) => [name, "a merge with its own commit", /git merge (?!-)/g, "git merge --no-ff "]),
+  ...["first", "staging", "share"].map((name) => [name, "a message glued to -m", / -m "/g, ' -m"']),
   ["week", "a full revert", /git restore --source.*\n.*\n/, "git revert HEAD~2\n"],
   ["week", "pull before the branch", /git switch -c winter\n/, "git switch -c winter\ngit switch main\ngit pull\ngit switch winter\n", (code) => code.replace("HEAD~3", history(playGit(item("week"), "").repo).at(-1).id)],
 ];
