@@ -2445,3 +2445,11 @@ Suite de D-283 et D-284. Chaque activité web tient dans une page ; rien ne disa
 **Contrôles.** Treize erreurs plausibles refusées par le contrôle prévu, une autre bonne solution acceptée, moteur réel, 390 px.
 
 **Limites.** Aucun vrai hébergement essayé. Les adresses avec `?`, les espaces codés `%20` et le point seul ne sont pas traités. Le cas d'un site placé dans un sous-dossier (GitHub Pages) est seulement expliqué. L'espace web compte 138 activités pour 150 places dans le stockage : à surveiller avant tout nouveau module.
+
+## D-286 — Finance : vendre par une place de marché ou un revendeur
+
+Aucune leçon ne parlait de vendre ailleurs que sur son propre site, alors que c'est une décision courante d'un responsable marketing. Leçon `acq.resale`, chapitre 3 : ce que laisse une vente avec commission et abonnement ; du prix public TTC au prix de gros ; et les ventes qui ont seulement changé de place, avec la part au-delà de laquelle la place de marché n'ajoute rien. Trois mots dans la Library.
+
+**Contrôle de route.** La même recherche que le défaut de D-284 (texte coupé en colonnes sur téléphone) a été faite sur 358 écrans de Finance, réponses fausses comprises, et 110 activités web : aucun autre cas.
+
+**Limites.** Chiffres inventés ; « entre 30 et 50 % » pour un revendeur est un ordre de grandeur courant, sans source citée. La règle européenne sur le prix imposé est dite en une phrase, sans texte de loi. La part de clients déplacés vient d'une enquête, et la leçon le dit. Retours, publicité payée sur la place de marché et TVA d'autres pays laissés de côté.

@@ -555,6 +555,21 @@ export const TYPICAL = {
       likely: [[(setup + fee * (tried + 1) + stay) / 2, "This gives the same chance to both cases. Use the chances of the owner."], [((100 - chance) * (setup + fee * (tried + 1)) + chance * stay) / 100, "The two chances are the wrong way round."]],
     };
   },
+  "acq.resale-place": (r, want) => ({
+    fee: [[r.part, "This is the percentage. Apply it to the price of the lamp."], [((r.price - r.cost) * r.part) / 100, "The commission is a part of the price, and not of what is left after the lamp."], [(r.price * r.part) / 100 + r.month, "The subscription is paid once a month, and not on each lamp."]],
+    left: [[r.price - want.fee, "The lamp, its box and its delivery cost something too."], [r.price - r.cost, "The commission is missing."], [r.price - want.fee - r.cost - r.ads, "The adverts are for our own site. They are not paid on the marketplace here."], [r.price - want.fee - r.cost - r.month, "The subscription is paid once a month. Count it in the next question."]],
+    needed: [[want.needed - 1, "With this number of lamps, a part of the subscription is not paid yet. Take the next whole number."], [Math.ceil(r.month / want.fee), "This divides by the commission. The subscription is paid by what each sale leaves."], [Math.ceil(r.month / r.price), "This divides by the price. A sale leaves less than its price."]],
+  }),
+  "acq.resale-shop": (r, want) => ({
+    net: [[r.shown * 0.8, "This takes 20% away from the price with VAT. The VAT is 20% of the price without it: divide by 1.2."], [r.shown, "The VAT is still in this price."]],
+    paid: [[(want.net * r.part) / 100, "This is the part that the shop keeps. The rest is paid to us."], [(r.shown * (100 - r.part)) / 100, "Take the VAT away first: the part of the shop is counted on the price without VAT."], [want.net / (1 + r.part / 100), "The shop keeps a part of the price without VAT. It does not add this part to our price."]],
+    left: [[want.net - r.cost, "The part of the shop is missing."], [r.cost - want.paid, "The sign is the wrong way round: what we receive, minus what the lamp costs."]],
+  }),
+  "acq.resale-moved": (r, want) => ({
+    lost: [[(r.sales * r.moved) / 100, "This is a number of sales. Multiply it by what each one leaves on our site."], [(r.sales * r.moved * r.left) / 100, "This is what they leave on the marketplace. The question asks for our own site."], [r.sales * r.own, "This counts all the sales. Only a part of them changed place."]],
+    gain: [[r.sales * r.left - r.month, "This is what the marketplace leaves. Take away what our own site lost."], [r.sales * r.left - want.lost, "The subscription is missing."], [(r.sales * (100 - r.moved) * r.left) / 100 - r.month, "The sales that changed place still leave something on the marketplace. Count them there, then take away what they would have left on our site."]],
+    limit: [[r.moved, "This is the share of this month. Look for the share where the gain is zero."], [(100 * r.left) / r.own, "The subscription is missing."]],
+  }),
   "acq.reach-people": (r, want) => ({
     shown: [[r.budget / r.cpm, "This price is for 1,000 times shown: multiply by 1,000."], [r.budget * r.cpm, "Divide the money by the price, then multiply by 1,000."]],
     often: [[r.people / want.shown, "The other way round: times shown, divided by the people."], [r.heavy, "This is for one person in ten. Take everybody."]],

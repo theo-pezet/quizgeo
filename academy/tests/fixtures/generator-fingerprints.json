@@ -1232,5 +1232,16 @@
  "check.exec.agency.report@1": "61d4a3cdcd8b8c0d",
  "check.exec.agency.bad@1": "1682d175e93e479c",
  "bank.exec.agency@1": "86e8dd9cc5e63f74",
- "bank.exec.agency@2": "86e8dd9cc5e63f74"
+ "bank.exec.agency@2": "86e8dd9cc5e63f74",
+ "acq.resale-place@1": "d53bb6b90efac8f7",
+ "acq.resale-shop@1": "df8240d68b0364c7",
+ "acq.resale-moved@1": "988878cff0ca662f",
+ "check.acq.resale.market@1": "0c937de5635b7590",
+ "check.acq.resale.wholesale@1": "42b10dc510be137f",
+ "check.acq.resale.vat@1": "bb0496054d8d0012",
+ "check.acq.resale.moved@1": "990c4839ad0d085e",
+ "check.acq.resale.cheaper@1": "9f6ab01dbcea296c",
+ "check.acq.resale.first@1": "4c97c3fdb8cfd64f",
+ "bank.acq.resale@1": "06391676e79dc4fa",
+ "bank.acq.resale@2": "06391676e79dc4fa"
 }

@@ -112,6 +112,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "upsell, upselling, cross sell, cross selling, bundle": "bigger basket",
   "keyword research, keyword, keywords, search intent, intent, user intent, mots clés, mot clé, intention de recherche": "what they want",
   "bayes, bayes theorem, bayesian, false alarm, false alarms, false positives, false negative, false negatives, fraud detection, ai detector, precision and recall": "the alarm that is usually wrong",
+  "marketplace, marketplaces, sell on amazon, amazon seller, sell on etsy, etsy, reseller, resellers, wholesale, wholesaler, retailer, distributor, distribution, b2b shop, place de marché, revendeur, cannibalisation, cannibalization": "sell through somebody else",
   "brand awareness, awareness, brand campaign, brand advertising, branding campaign, reach, frequency, reach and frequency, media plan, media planning, radio, television, tv, poster, posters, billboard, billboards, outdoor advertising, notoriété": "be known by people",
   "brief, creative brief, agency brief, choose an agency, freelance, freelancer, contract, contracts, supplier contract, in-house, outsourcing, negotiation, prestataire": "work with an agency",
   "terminal, command line, command prompt, shell, pip, venv, virtual environment, requirements.txt, install python, vs code, vscode, module not found, modulenotfounderror": "the first evening on your own",

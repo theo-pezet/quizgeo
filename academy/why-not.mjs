@@ -501,6 +501,18 @@ export const WHY_NOT = {
     ["Agency A", "The amount at the start and the higher price of each month weigh more here than the right to leave."],
     ["Agency B", "Its month is cheaper, but the whole year is paid even if the shop stops. With these chances, that costs more."],
   ],
+  "acq.resale-place": [
+    ["On the marketplace", "Here the commission on one lamp is higher than the adverts for one sale on our own site."],
+    ["On our own site", "Here the adverts for one sale cost more than the commission on one lamp."],
+  ],
+  "acq.resale-shop": [
+    ["Each lamp leaves money", "The shop pays us less than the lamp costs."],
+    ["Each lamp loses money", "The shop pays us more than the lamp costs. It is less than on our own site, but it is not a loss."],
+  ],
+  "acq.resale-moved": [
+    ["Adds money", "What our own site lost is larger than what the marketplace leaves after its subscription."],
+    ["Costs money", "Even with the sales that changed place, the marketplace leaves more than our own site lost."],
+  ],
   "acq.reach-two": [
     ["The radio", "Count the adults that the radio adds: many of its listeners already see the posters. More posters add more people here."],
     ["More posters", "Compare the two numbers of new adults. Here, the radio adds more people who have seen nothing yet."],

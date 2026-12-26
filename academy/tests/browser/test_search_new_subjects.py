@@ -48,6 +48,7 @@ import pytest
     ("heatmap", "Write words that sell, and that are true"),
     ("Bayes", "The alarm that is usually wrong"),
     ("brand awareness", "Be known by people who do not buy today"),
+    ("sell on amazon", "Sell through somebody else: a marketplace, a reseller"),
     ("creative brief", "Work with an agency: the brief, the price, the way out"),
     ("install Python", "The first evening on your own computer"),
     ("venv", "The first evening on your own computer"),

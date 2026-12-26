@@ -763,6 +763,28 @@ const FORMULAS = {
     assert.ok(Math.abs(likely / fixed - 1) > 0.07, "a clear difference");
     return { stop, fixed, likely, choice: likely < fixed ? 0 : 1 };
   },
+  "acq.resale-place": ({ price, part, cost, ads, month }) => {
+    const left = price * (1 - part / 100) - cost;
+    let needed = 0, paid = 0;
+    while (paid < month) { needed += 1; paid += left; }
+    assert.ok(Math.abs((price * part) / 100 - ads) >= 3, "a clear difference");
+    return { fee: price - cost - left, left, needed, choice: price - cost - ads < left ? 0 : 1 };
+  },
+  "acq.resale-shop": ({ shown, part, cost }) => {
+    const net = (shown * 100) / 120, paid = net - net * (part / 100);
+    assert.ok(Math.abs(paid - cost) >= 3, "a clear difference");
+    return { net, paid, left: paid - cost, choice: paid > cost ? 0 : 1 };
+  },
+  "acq.resale-moved": ({ sales, left, own, month, moved }) => {
+    // Customer by customer: the first ones would have bought on our site.
+    const gone = (sales * moved) / 100;
+    assert.ok(Number.isInteger(gone));
+    let gain = -month;
+    for (let i = 0; i < sales; i += 1) gain += i < gone ? left - own : left;
+    const limit = (100 * (left - month / sales)) / own;
+    assert.ok(Math.abs(limit - moved) > 5 && own > left, "a clear difference");
+    return { lost: gone * own, gain, limit, choice: moved < limit ? 0 : 1 };
+  },
   "acq.reach-people": ({ budget, cpm, people, heavy }) => {
     const shown = (1000 * budget) / cpm;
     assert.ok(Number.isInteger(people) && (shown - (people / 10) * heavy) / (0.9 * people) >= 1, "everybody reached saw it at least once");
@@ -1226,6 +1248,7 @@ test("worked examples are arithmetically right", () => {
     "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.interviews": [[1 - 0.25, 0.75], [Math.round(1000 * 0.75 ** 5) / 1000, 0.237], [100 - 23.7, 76.3], [Math.round(100 - 100 * 0.75 ** 10), 94]],
     "exec.agency": [[5000 * 0.1, 500], [800 / 0.1, 8000], [600 + 5 * 800, 4600]],
+    "acq.resale": [[120 / 1.2, 100], [100 * 0.6, 60], [60 - 35, 25], [50 * 20, 1000], [10 * 45, 450], [1000 - 450, 550]],
     "acq.reach": [[90000 / 30000, 3], [Math.round(100 - 70 * 0.5), 65], [14 - 8, 6], [11 - 9, 2], [6 - 2, 4], [Math.round(50 * 0.7), 35]],
     "stat.alarm": [[50 * 0.8, 40], [950 * 0.02, 19], [Math.round((400 * 100) / 59) / 10, 67.8]],
     "stat.survey": [[(100 * 200) / 2000, 10], [50 - 20, 30], [Math.round(1960 * Math.sqrt((0.5 + 0.2 - 0.09) / 200)) / 10, 10.8]],
