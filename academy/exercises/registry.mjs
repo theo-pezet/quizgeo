@@ -14,6 +14,7 @@ import * as tables from "./tables-sheet.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
 import * as exe from "./executive.mjs";
+import * as ask from "./questions.mjs";
 import { OPTIONS_V2, withOptionsV2 } from "./options-v2.mjs";
 import { REVISED, revise } from "./revised.mjs";
 import { SHOWN_STEPS, showSteps } from "./shown.mjs";
@@ -196,6 +197,9 @@ export const EXERCISES = {
   "ana.rfm-value@1": ana.rfmValue,
   "ana.forecast@1": ana.forecastNaive,
   "ana.leakage@1": ana.leakage,
+  "exec.which@1": ask.whichMeasure,
+  "exec.asked@1": ask.askedOnce,
+  "exec.three@1": ask.threeQuestions,
   "exec.kpi@1": exe.kpi,
   "exec.missing@1": exe.missingInfo,
   "exec.strategies@1": exe.strategies,

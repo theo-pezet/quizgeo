@@ -1363,6 +1363,21 @@ table.sheet th:first-child {
 .datatable thead th:first-child {
   text-align: left;
 }
+/* A figure or a title cut in two reads as another one: “€45,00 0”. On a
+   narrow screen the space between columns shrinks first. */
+.datatable td,
+.datatable th {
+  overflow-wrap: normal;
+}
+@media (max-width: 480px) {
+  .datatable th,
+  .datatable td {
+    padding-inline: 6px;
+  }
+  .datatable th {
+    letter-spacing: 0;
+  }
+}
 .datatable tr:last-child td {
   border-bottom: 0;
 }

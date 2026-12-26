@@ -302,3 +302,4 @@
 - Recherche : mots du web de tous les jours, en anglais et en français (D-170).
 - Passage QA9 → QA12 → QA9 → QA12 rejoué avec les nouvelles règles d'aide : aucune donnée perdue.
 - PR 159 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `c291c76`.
+- Finance : leçon « From a question to a number » ; montants coupés sur téléphone corrigés (D-171).
