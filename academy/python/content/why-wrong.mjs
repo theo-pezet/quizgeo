@@ -5,6 +5,12 @@
 // "exercise@version" -> question id -> one reason per option (null = right one).
 
 export const WHY_WRONG = {
+  "py9.srv-trust@1": {
+    q_hidden: ["The button is hidden in the page. A request can be written without any page.", null, "They are on the server, and this function writes there what the message says.", "user is received, but no line reads it: even None is accepted."],
+    q_refund: ["The line that compares the customer stops this: Ada only reaches her own orders.", "refund sends no address back: only a status and one word.", null, "The owner of the order is checked. The amount is not."],
+    q_silent: [null, "When it works, 200 is right. The problem is to say it when nothing was deleted.", "200 means that the request was done, whatever the method.", "Nothing stops here: this is precisely why nobody sees the problem."],
+    q_first: ["Useful next week. A stranger does not need clear names to send a request.", "A comment stops nobody. The check itself is missing.", "Your account shows once more that the normal case works. You already know that.", null],
+  },
   "py9.obj-choice@1": {
     q_two: ["Two presses are written a.press(). A third one reaches the same object under its other name.", "count is created in __init__, with self.: each counter has its own. Only step is shared.", null, "self.count is a value of the object: any line can read it, with a.count."],
     q_step: [null, "That would be two steps of 1. The step of b changed before its last press.", "The first press came before the change: it added 1, not 10.", "The value is looked for in the object, then in its class. Writing it creates one in the object, without any error."],

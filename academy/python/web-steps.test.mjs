@@ -64,6 +64,8 @@ test("other right ways of writing pass", { timeout: 120_000 }, async (t) => {
 test("the steps come just before the module that needs them", () => {
   const at = MODULES.indexOf(WEB_STEPS);
   assert.equal(MODULES[at - 1].id, "sql-questions");
-  assert.equal(MODULES[at + 1].title, "Web & Data Engineering");
+  // The side of the server uses the same statuses, and stands between the two.
+  assert.equal(MODULES[at + 1].id, "server-first-steps");
+  assert.equal(MODULES[at + 2].title, "Web & Data Engineering");
   assert.equal(MODULES[MODULES.indexOf(MODEL_STEPS) + 1].title, "Towards AI Engineering");
 });

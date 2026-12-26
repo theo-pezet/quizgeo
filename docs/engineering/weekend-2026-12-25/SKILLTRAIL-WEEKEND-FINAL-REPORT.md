@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`b74df41`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`c6a53cf`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -130,6 +130,7 @@
 | 184 | `c18cf10` | Avis en texte (D-232, D-233) ; créateurs (D-234) ; régions entières (D-235) ; intentions de recherche (D-236) ; agent (D-237) ; EBITDA (D-238) ; contrôle allégé (D-239) |
 | 185 | `9001f2d` | Dit avant d'être utile : entretiens (D-240), WITH (D-241), fichiers (D-242), export français (D-243), while et isArray (D-244) |
 | 186 | `b74df41` | Lexique du métier (D-245), vente aux entreprises (D-246), recherche par le sens (D-247), groupes d'essais coupés (D-251) |
+| 187 | `c6a53cf` | Classes Python (D-252), mots du code (D-249), outils du projet JavaScript (D-250), exercices allégés (D-248) |
 
 ## C. Développements
 
@@ -187,7 +188,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 252 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 255 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
