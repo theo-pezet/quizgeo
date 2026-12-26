@@ -1631,3 +1631,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **À savoir.** Tous les chiffres sont inventés : le cours dit de mesurer soi-même, sur ses propres cas. Aucun produit réel n'est nommé. Les suites d'une fausse garantie sont évoquées avec prudence, sans conseil juridique. Après un retour à QA9, un exercice de cette mission laissé ouvert arrête l'enregistrement Finance, sans perte (comme D-181).
 
 **Au passage.** Dans les tableaux, une colonne de phrases se lit maintenant depuis la gauche, au lieu d'être alignée à droite comme des nombres.
+
+## D-197 — La page Missions commence par un sommaire
+
+**Pourquoi.** Relue sur téléphone : environ 4 400 px, sans rien dire au départ de ce qu'elle contient. La liste des missions sans code, la plus simple pour commencer, arrivait après 2 800 px.
+
+**Décision.** Quatre lignes en haut, avec l'avancement réel (« 1 of 7 done ») et un saut vers chaque partie, au clavier aussi. Même présentation que le Passeport. « Finance & Analytics missions » devient « Missions without code » : c'est ce que l'apprenant veut savoir.
+
+**Recherche.** « chatbot », « copywriter », « product description » et « fact check » trouvent maintenant les activités sur l'IA.

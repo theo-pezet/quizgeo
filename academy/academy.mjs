@@ -33,7 +33,7 @@ import { ORDERS, PRODUCTS, SAME_QUESTIONS, TOOLS } from "./content/same-question
 import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
 import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
-import { focusModule } from "./module-path.mjs";
+import { focusHeading, focusModule } from "./module-path.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
@@ -1316,7 +1316,7 @@ function buildSearchIndex() {
       category: isMission ? "Mission" : "Finance lesson",
       title: lesson.title,
       subtitle: lesson.summary || chapter,
-      keywords: [chapter, lesson.summary ?? "", formulaBits, isMission ? "professional mission case recommendation" : "finance lesson concept"].join(" "),
+      keywords: [chapter, lesson.summary ?? "", lesson.keywords ?? "", formulaBits, isMission ? "professional mission case recommendation" : "finance lesson concept"].join(" "),
       lesson: [...(lesson.explain ?? []), ...(lesson.mistakes ?? []).flatMap((m) => [m.title, m.text]), lesson.professional ?? ""].join(" "),
       action: `l-lesson-${lesson.id}`,
     });
@@ -1633,6 +1633,21 @@ function searchCase() {
   const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: SEARCH_CASE }), "Create it from “Harbor &amp; Pine — Which pages should we improve first?”.");
   return `<div class="section" id="searchCase"><div class="sectionhead"><h2>From a search to a sale</h2><span class="tag">Case</span></div><p class="muted">People search, see the shop in a list of results, and few open it. Which page deserves the work, and what must change in it? Calculate by hand, read the whole report with Python, repair the page, write your plan, then check what it really changed. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
+// What the page holds, before its forty rows: where to go, how far you are.
+function missionsMap() {
+  const done = (list, passed) => `${list.filter(passed).length} of ${list.length} done`;
+  const path = (steps) => { const all = journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), ...(steps ? { steps } : {}) }); return all.some((s) => s.state === "loading") ? "" : done(all, (s) => s.state === "passed"); };
+  const cases = lessonsUI.missionSummaries();
+  const parts = [
+    ["journey", "Run Harbor &amp; Pine", "Projects from each lab", path()],
+    ["deliveryCase", "One question, three labs", "Is free delivery from €50 right?", path(DELIVERY_CASE)],
+    ["searchCase", "From a search to a sale", "Which page should be improved first?", path(SEARCH_CASE)],
+    ["financeMissions", "Missions without code", "Calculate, then write your advice", done(cases, (m) => m.finished)],
+  ];
+  return `<div class="section panel" id="missionsMap"><h2>On this page</h2><ul class="atlas-path">${parts
+    .map(([id, name, what, state]) => `<li><button type="button" data-action="missions-goto-${id}"><span>${name}<br><small class="muted">${what}</small></span><span class="tiny muted">${state}</span></button></li>`)
+    .join("")}</ul></div>`;
+}
 function missions() {
   return (
     heading(
@@ -1640,10 +1655,11 @@ function missions() {
       "Missions",
       "Practice in realistic business contexts, with support before independent assessment.",
     ) +
+    missionsMap() +
     journeySection() +
     deliveryCase() +
     searchCase() +
-    (lessonsUI.missionRows() ? `<div class="section"><h2>Finance &amp; Analytics missions</h2><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
+    (lessonsUI.missionRows() ? `<div class="section" id="financeMissions"><h2>Missions without code</h2><p class="muted">No code: a calculator is enough. Each one ends with a short text for the person who decides.</p><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
     `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">The Python lab${atlasUI ? " and ATLAS have projects of their own" : " has projects of its own"}: open ${atlasUI ? "a lab" : "the lab"} from Learn.</div>`
   );
 }
@@ -2883,6 +2899,7 @@ document.addEventListener("click", (e) => {
     field.focus();
     return;
   }
+  if (a.startsWith("missions-goto-")) return focusHeading(document.querySelector(`#${CSS.escape(a.slice("missions-goto-".length))} h2`));
   if (a.startsWith("passport-goto-")) {
     const h = document.querySelector(`#passport-${a.slice("passport-goto-".length)} h2`);
     h?.setAttribute("tabindex", "-1");

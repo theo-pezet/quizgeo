@@ -24,7 +24,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "color, colors": "colour",
   "excel, google sheets, sheets, libreoffice": "spreadsheet",
   "graph, graphs, plot, visualisation, visualization": "chart",
-  "ai, artificial intelligence, chatgpt, gpt, llm, llms, claude, gemini": "language model",
+  "ai, artificial intelligence, chatgpt, gpt, llm, llms, claude, gemini, chatbot, chatbots, copilot, generative ai": "language model",
   "machine learning, ml, prediction": "predict",
   "password, passwords, secret, secrets, token": "api keys",
   "mean": "average",
