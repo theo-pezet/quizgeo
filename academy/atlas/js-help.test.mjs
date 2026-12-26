@@ -161,3 +161,10 @@ test("a name created inside a function is told apart from a missing one", () => 
   assert.equal(isHidden("if (true) {\n  const total = 1;\n}", "total"), true);
   assert.equal(isHidden('// function check\nconst a = "const check";\ncheck(1);', "check"), false);
 });
+
+test("Modules 2 and 3: a missing tool is named without the engine's jargon", () => {
+  const said = (api, hint) => jsHelp("x;", { message: `Unsupported API: ${api} is not available in this isolated prototype.${hint}`, line: 1 });
+  assert.equal(said("document.getElementById", " Use document.querySelector('#id') instead."), 'document.getElementById is not available in this lesson. Write document.querySelector("#id"), with a # before the id.');
+  assert.equal(said("Element.innerHTML", " Use textContent."), ".innerHTML is not available in this lesson. Use textContent.");
+  assert.equal(said("document.write", ""), "document.write is not available in this lesson.");
+});

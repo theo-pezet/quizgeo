@@ -38,3 +38,9 @@ def test_code_from_a_tutorial_gets_the_right_advice(jspage):  # noqa: F811
     p.click("#formsRun")
     p.locator("text=No need to wait: the page is already there").first.wait_for()
     assert p.errors == []
+    p.goto(p.url)
+    open_lesson(p, "dom-selecting")
+    p.fill("#atlasJsCode", 'const a = document.getElementById("add-item");\nconsole.log(a);')
+    p.click("#lessonTest")
+    p.locator("text=with a # before the id").first.wait_for()
+    assert p.errors == []

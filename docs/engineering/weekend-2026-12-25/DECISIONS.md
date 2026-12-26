@@ -1568,4 +1568,4 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 - Une fonction demandée, écrite à l'intérieur d'une autre : la page disait qu'elle n'existait pas.
 - `element.ariaInvalid = …` : la page donne la bonne écriture.
 
-**Limites.** Réécritures automatiques, pas de vrais débutants. Mesure faite une fois avec TypeScript et Prettier, qui ne sont pas dans le projet : elle n'est pas un test permanent, contrairement à D-190. Modules 2 et 3 d'ATLAS non mesurés ici.
+**Limites.** Réécritures automatiques, pas de vrais débutants. Mesure faite une fois avec TypeScript et Prettier, qui ne sont pas dans le projet : elle n'est pas un test permanent, contrairement à D-190. Les Modules 2 et 3 d'ATLAS ont été mesurés à part, dans le navigateur : 153 réécritures, aucun refus injuste ; leur phrase sur un outil absent ne parle plus de « isolated prototype ».
