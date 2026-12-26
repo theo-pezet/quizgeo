@@ -1,0 +1,51 @@
+"""The correctors of Modules 0, 0A, 1 and 1B read the CSS themselves. A real
+browser must see the same page: same elements, same rules that win, same colours."""
+import json
+import pathlib
+import subprocess
+
+from test_atlas_js import js_browser  # noqa: F401
+
+ACADEMY = pathlib.Path(__file__).resolve().parents[2]
+COMPARE = """([want, colours]) => {
+  const gaps = [], all = [...document.querySelectorAll(want.tags[0] === "body" ? "body, body *" : "body *")].filter((e) => e.localName !== "style");
+  const tags = all.map((e) => e.localName);
+  if (JSON.stringify(tags) !== JSON.stringify(want.tags)) return [["elements", tags.join(" "), want.tags.join(" ")]];
+  const seen = (e) => { const style = getComputedStyle(e); return Object.fromEntries([...style].map((name) => [name, style.getPropertyValue(name)])); };
+  const numbers = (value) => (value.match(/[\\d.]+/g) ?? []).map(Number);
+  const far = (a, b) => a.some((x, i) => Math.abs(x - b[i]) > 1.5);
+  // Rules of the page itself, without the two of the preview.
+  const ruled = (e) => [...document.styleSheets].flatMap((s) => [...s.cssRules]).flatMap((r) => (r.media ? (matchMedia(r.media.mediaText).matches ? [...r.cssRules] : []) : [r])).slice(want.base).some((r) => e.matches(r.selectorText));
+  all.forEach((e, i) => {
+    if (tags[i] === "body") return; // the preview gives it colours and margins of its own
+    const read = want.read[i], own = colours ? read.own : read, before = seen(e), written = e.getAttribute("style");
+    // Written again on the element, what the corrector read must change nothing.
+    for (const [name, value] of own) e.style.setProperty(name, value, "important");
+    const after = seen(e);
+    if (written === null) e.removeAttribute("style");
+    for (const name in before) if (before[name] !== after[name]) gaps.push([tags[i], name, before[name], after[name]]);
+    if (!colours) { if (ruled(e) !== own.length > 0) gaps.push([tags[i], "a rule is not seen", JSON.stringify(own)]); return; }
+    if (["select", "option", "optgroup"].includes(tags[i])) return; // each browser has its own
+    if (read.color && far(read.color, numbers(before.color))) gaps.push([tags[i], "color", before.color, read.color.join()]);
+    if (["input", "button", "textarea"].includes(tags[i])) return;
+    let node = e, shown = "rgb(255, 255, 255)";
+    for (; node; node = node.parentElement) { const value = getComputedStyle(node).backgroundColor; if (!/, 0\\)$/.test(value) && value !== "transparent") { shown = value; break; } }
+    if (read.background && far(read.background, numbers(shown))) gaps.push([tags[i], "background", shown, read.background.join()]);
+  });
+  return gaps;
+}"""
+
+
+def test_the_correctors_read_a_page_as_the_browser_does(js_browser):  # noqa: F811
+    cases = json.loads(subprocess.run(["node", "tests/page-style-cases.mjs"], cwd=ACADEMY, capture_output=True, text=True, check=True, timeout=60).stdout)
+    assert len(cases["modules01"]) >= 100 and len(cases["pages"]) >= 130
+    gaps = []
+    for index, width in enumerate(cases["widths"]):
+        page = js_browser.new_page(viewport={"width": width, "height": 800})
+        for part in ("modules01", "pages"):
+            for case in cases[part]:
+                page.set_content(case["html"])
+                found = page.evaluate(COMPARE, [{"tags": case["tags"], "read": case["read"][index], "base": 2}, part == "pages"])
+                gaps += [(case["id"], width, *gap) for gap in found]
+        page.close()
+    assert gaps == [], (len(gaps), gaps[:8])

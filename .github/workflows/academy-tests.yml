@@ -7,9 +7,9 @@ name: Academy tests
 on:
   push:
     branches: ['academy/**']
-    paths: ['academy/**', 'curriculum/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
+    paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
   pull_request:
-    paths: ['academy/**', 'curriculum/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
+    paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
   workflow_dispatch:
 
 permissions:
@@ -31,7 +31,7 @@ jobs:
       - name: Fetch the Python runtime (Pyodide, npm)
         run: academy/python-runner/fetch-pyodide.sh
       - name: Unit tests
-        run: node --test "academy/**/*.test.mjs"
+        run: node --test "academy/**/*.test.mjs" "prototypes/atlas-js-isolation-poc/tests/*.test.mjs"
       # Mobile and Academy evolve independently: drift is reported (warnings
       # and notices on the run page), never a failure of a mobile commit.
       - name: Curriculum drift (report only)
@@ -72,6 +72,10 @@ jobs:
           - part: atlas lessons
             browsers: chromium
             tests: academy/tests/browser/test_atlas_[!j]*.py
+          # The ATLAS Runner is shipped from this folder: its own isolation tests.
+          - part: atlas runner, isolation
+            browsers: chromium
+            tests: prototypes/atlas-js-isolation-poc/tests
           - part: python
             browsers: chromium
             tests: academy/tests/browser/test_python.py

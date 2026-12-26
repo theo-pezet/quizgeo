@@ -46,3 +46,21 @@ test("code inside a sentence is shown as code, and words stay words", () => {
   // Nothing is lost, in any text of the course.
   for (const e of EXERCISES) for (const t of [...e.instructions, ...e.hints, ...e.docs.map((d) => d[1]), e.takeaway]) assert.equal(codeParts(t).map(([, x]) => x).join(""), t, e.id);
 });
+
+test("a line of code in a sentence is one piece, not halves", () => {
+  const code = (text) => codeParts(text).filter(([c]) => c).map(([, t]) => t);
+  for (const [text, ...pieces] of [
+    ["Write const total = price * quantity; under it.", "const total = price * quantity;"],
+    ["For numbers: function (a, b) { return a.price - b.price; }. A negative answer puts a first.", "function (a, b) { return a.price - b.price; }"],
+    ["Then if (count > 0) { … } else { … } decides.", "if (count > 0) { … } else { … }"],
+    ["<p> is a paragraph: <p>Open every day.</p>. The closing tag is </p>.", "<p>", "<p>Open every day.</p>", "</p>"],
+    ["It is a mistake: <h2>Hello</h1>.", "<h2>", "</h1>"],
+    ["button:hover is for the mouse, :disabled for a button that sleeps.", "button:hover", ":disabled"],
+    ["Add padding: 12px; to h2 { color: teal; }.", "padding: 12px;", "h2 { color: teal; }"],
+    ["Then total = total + order, once per order.", "total = total + order"],
+    ['A line like { name: "Oak lamp", price: 24 } has two values.', '{ name: "Oak lamp", price: 24 }'],
+    ["day += timedelta(days=1) goes on, and roas >= 4 stops.", "day += timedelta(days=1)", "roas >= 4"],
+  ]) assert.deepEqual(code(text), pieces, text);
+  // A formula in words, a list of choices or a comparison of numbers stays a sentence.
+  for (const text of ["ROAS = revenue ÷ spend, and cost = total cents − the sum.", "tp = true positives", "Go from page 1 - 2 to 3 + 4.", "The colour is blue: a word, not code.", "= does not mean “is equal to”.", "return the lamp; thank you.", "2 < 3 and 4 > 1"]) assert.deepEqual(code(text), [], text);
+});

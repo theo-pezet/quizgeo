@@ -665,7 +665,12 @@ function contrastProblem(page, el, states, when) {
   const ratio = contrast(a, b);
   return ratio >= 4.5 ? "" : `${say(page.text(el))}${when}: ${p.color} on ${p.background} has a contrast of ${(Math.floor(ratio * 10) / 10).toFixed(1)}. It needs 4.5.`;
 }
-const look = (page, el, states) => JSON.stringify([paint(page, el, states), ...["text-decoration", "border", "border-color", "border-width", "opacity", "outline-style"].map((p) => page.style(el, states)[p] ?? null)]);
+// What the eye can see: the colours, and every other rule except the shape of the mouse.
+const look = (page, el, states) => {
+  const { color, background } = paint(page, el, states);
+  const others = Object.entries(page.style(el, states)).filter(([p]) => !["color", "background-color", "cursor", "outline-offset"].includes(p));
+  return JSON.stringify([color, background, others.sort()]);
+};
 function focusProblem(page, el) {
   const s = page.style(el, FOCUS);
   if (s["outline-style"] && s["outline-style"] !== "none" && (px(s["outline-width"] ?? "medium") ?? 0) >= 2) {
