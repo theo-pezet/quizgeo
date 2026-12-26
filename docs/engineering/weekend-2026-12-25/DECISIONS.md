@@ -1239,3 +1239,11 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Reste.** 11 compétences ATLAS avec un seul exercice. La plupart sont la réparation de fin de module ou un geste très précis : pas prioritaires.
 
 **Limites.** Textes relus par moi seul. Une vraie boutique vérifie aussi la page de retour sur son serveur : la solution le dit.
+
+## D-168 — « Practise again » commence par ce qui a été réussi avec un indice
+
+**Constat.** Depuis D-165, un exercice réussi avec un indice peut être montré seul après 7 jours. L'accueil ATLAS le proposait déjà parmi d'autres, sans le dire.
+
+**Décision.** Ces exercices passent en premier, avec « with a hint » et une phrase qui dit ce qu'on y gagne. Un exercice dont la solution a été vue garde son rang normal.
+
+**Défaut trouvé en le testant.** Après « Start again », l'indice restait affiché jusqu'à la page suivante alors qu'il ne comptait plus. L'aide est maintenant redessinée tout de suite, aussi après « Restore ».

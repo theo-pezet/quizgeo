@@ -20,3 +20,7 @@ test("the list stays short", () => {
 test("a clock that went back suggests nothing", () => {
   assert.deepEqual(ids([item("future", -3)]), []);
 });
+
+test("work passed with a hint comes first: done again, it can count alone", () => {
+  assert.deepEqual(ids([item("old", 40), item("hint", 8, { guided: true }), item("older hint", 12, { guided: true }), item("recent hint", 3, { guided: true })]), ["older hint", "hint", "old"]);
+});

@@ -1212,7 +1212,7 @@ export function createAtlasUI(ctx) {
       : "<p>You have passed every exercise. Try one again without help, or change its rules.</p>";
     const again = practiseAgain(pathModules());
     const againHtml = again.length
-      ? `<div id="atlasAgain"><h3>Practise again</h3><p class="tiny muted">You passed ${again.length === 1 ? "this" : "these"} at least a week ago. Can you still do it? Start again from the original code: your earlier version stays in the history.</p><ul class="atlas-path">${again.map((item) => `<li><button type="button" data-action="atlas-again-${esc(item.id)}"><span>${esc(item.title)}</span><span class="tiny muted">${item.days} days ago</span></button></li>`).join("")}</ul></div>`
+      ? `<div id="atlasAgain"><h3>Practise again</h3><p class="tiny muted">You passed ${again.length === 1 ? "this" : "these"} at least a week ago. Can you still do it? Start again from the original code: your earlier version stays in the history.${again.some((item) => item.guided) ? " Passed with a hint? Without a new one, it can now count as “on your own”." : ""}</p><ul class="atlas-path">${again.map((item) => `<li><button type="button" data-action="atlas-again-${esc(item.id)}"><span>${esc(item.title)}</span><span class="tiny muted">${item.guided ? "with a hint, " : ""}${item.days} days ago</span></button></li>`).join("")}</ul></div>`
       : "";
     return `<div class="section panel module-path" id="atlasPath"><h2>Your next step</h2>${step}${againHtml}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
   }
