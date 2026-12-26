@@ -942,5 +942,16 @@
  "mission.quiet.who@1": "36be7f6dfdc69dde",
  "mission.quiet.test@1": "25bfb22d3ce76dae",
  "mission.quiet.money@1": "928bf709def8c9fe",
- "mission.quiet.better@1": "106fd57d66462dce"
+ "mission.quiet.better@1": "106fd57d66462dce",
+ "sheet.clean-names@1": "bfccbc55478f12c4",
+ "sheet.campaign-names@1": "d4c2211e6eb71642",
+ "sheet.text-costs@1": "aabbed8e738023f8",
+ "check.fin.sheet-text.trim@1": "d0b2fa11b8d3bbc4",
+ "check.fin.sheet-text.find@1": "aba60241827eaf23",
+ "check.fin.sheet-text.mid@1": "e1b1a9ed02efa321",
+ "check.fin.sheet-text.digits@1": "69df6915aa4edfd2",
+ "check.fin.sheet-text.rule@1": "8e00baed10102646",
+ "check.fin.sheet-text.own-name@1": "5ded429142566797",
+ "bank.fin.sheet-text@1": "1660b793ed9ba857",
+ "bank.fin.sheet-text@2": "1660b793ed9ba857"
 }

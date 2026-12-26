@@ -85,6 +85,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "fidélisation": "retention",
   "tableur, feuille de calcul": "spreadsheet",
   "recherchev, recherchex": "vlookup",
+  "supprespace, stxt, gauche, nettoyer, nettoyage, utm": "clean the names",
   "somme.si": "sumif",
   "graphique, graphiques, courbe": "chart",
   "tableau, tableaux": "table",

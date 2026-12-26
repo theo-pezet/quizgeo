@@ -3,6 +3,7 @@
 // right on the figures shown and on the hidden variants (`isRight`).
 
 import { isError, parse, shiftFormula } from "./formula.mjs";
+import { textRepair } from "./text-repair.mjs";
 
 const TOKEN = /"[^"]*"|\$?[A-Z]\$?\d+(?![\d(])|[A-Z]+|\d+(?:\.\d+)?%?|<>|<=|>=|\S/gi;
 const isCell = (t) => /^\$?[A-Z]\$?\d+$/i.test(t ?? "");
@@ -197,7 +198,7 @@ export function withoutRound(text) {
 // `percents`: cells labelled as a percentage. `key`: the answer cell.
 // `others`: [cell, formula] of the other answers.
 export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, percents = new Set(), others = [], tables = false }) {
-  const source = tables ? (copyTo(text, key, key, true) ?? text.trim()).slice(1) : text.trim().slice(1).replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  const source = tables ? (copyTo(text, key, key, tables) ?? text.trim()).slice(1) : text.trim().slice(1).replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
   const tokens = source.match(TOKEN) ?? [];
   const has = (signs) => tokens.some((t) => signs.includes(t));
   let tries = 0;
@@ -217,12 +218,17 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
 
   const answersYesNo = tokens.some((t) => /^IF$/i.test(t));
 
+  if (tables === "texts") {
+    const own = textRepair(tokens, { works, cells, key });
+    if (own) return own;
+  }
+
   // Copied from another right answer, with a reference that should have stayed.
   for (const [from, formula] of others) {
     if (!same(copyTo(formula, from, key, tables))) continue;
     if (tables) {
       const own = heldCopy(formula, (held) => {
-        const repaired = copyTo(held, from, key, true);
+        const repaired = copyTo(held, from, key, tables);
         return repaired !== null && works(repaired);
       });
       if (own) return `A copied formula moves its references: a $ keeps what must stay. Write ${own.join(", ")} in ${from}, then fill again.`;
@@ -242,7 +248,7 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
   }
 
   if (tables) {
-    const own = tableRepair(tokens, { works, cells, numbers, key });
+    const own = tableRepair(tokens, { works, cells, numbers, key }) ;
     if (own) return own;
   }
 

@@ -149,7 +149,7 @@
 | Premiers graphiques | 8 activités, dont un graphique trompeur à réparer | Aucun apprenant réel |
 | ATLAS Module 0A et 1C (D-123, D-127) | Première balise, première ligne de JavaScript : 11 exercices sans rien savoir | Contrôles statiques ; aucun vrai débutant |
 | Python et SQL, premières lignes (D-122, D-124) | Commencer sans avoir jamais codé | Un résultat tapé à la main passe dans les premières activités |
-| Finance, leçons de tableur | Première formule, SUMIF, XLOOKUP, contrôles, rapport du lundi : 5 leçons | Comparé à LibreOffice, pas à Excel |
+| Finance, leçons de tableur | Première formule, SUMIF, XLOOKUP, contrôles, textes, rapport du lundi : 6 leçons | Comparé à LibreOffice, pas à Excel |
 | Bibliothèque « Compare » | La même question en tableur, SQL, Python et JavaScript | — |
 | Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 13 activités | Aucun vrai modèle ; prix inventés |
 | Conseils mesurés (D-140 à D-145) | Des milliers de fautes glissées dans du code juste : JavaScript, Python, HTML, CSS, SQL, Git et tableur disent mieux quoi corriger | On mesure qu'un conseil existe, pas qu'il aide un vrai débutant |
@@ -174,7 +174,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 202 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 203 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -232,7 +232,7 @@ Les 202 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 990 tests réussis le 26 décembre (vers 12 h 35, Paris, avant D-198), 0 échec, `python/content.test.mjs` compris.
+- **Node :** 1 008 tests réussis le 26 décembre (après D-203), 0 échec, `python/content.test.mjs` compris.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

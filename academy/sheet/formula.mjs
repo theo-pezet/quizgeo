@@ -38,6 +38,7 @@
 // Without it, nothing changes: the same formulas are read and refused.
 
 import { MAX_TEXT, TABLE_FUNCTIONS, band, criterion, position, sameText } from "./tables.mjs";
+import { TEXT_FUNCTIONS, TEXT_TESTS, numberIn, textCall } from "./texts.mjs";
 
 export const MAX_COLS = 13; // A–M: a label column and 12 months
 export const MAX_ROWS = 30;
@@ -57,6 +58,8 @@ export function sheetBounds(cells, extra = []) {
   };
 }
 const FUNCTIONS = ["SUM", "AVERAGE", "MIN", "MAX", "ROUND", "SQRT", "IF"];
+// `tables` everywhere below: false, true, or "texts" (levelOf in texts.mjs).
+const knownIn = (tables) => [...FUNCTIONS, ...(tables ? TABLE_FUNCTIONS : []), ...(tables === "texts" ? TEXT_FUNCTIONS : [])];
 const LIST_FUNCTIONS = ["SUM", "AVERAGE", "MIN", "MAX"];
 const COMPARISONS = ["=", "<>", "<", "<=", ">", ">="];
 
@@ -160,30 +163,32 @@ function sameLetters(a, b) {
   return sorted(a) === sorted(b) || without(a, b) || without(b, a);
 }
 const TABLE_NAMES = { SOMMESI: "SUMIF", "SOMMESIENS": "SUMIFS", NBSI: "COUNTIF", NBSIENS: "COUNTIFS", MOYENNESI: "AVERAGEIF", NB: "COUNT", NBVAL: "COUNTA", RECHERCHEV: "VLOOKUP", RECHERCHEX: "XLOOKUP", SIERREUR: "IFERROR", HLOOKUP: "XLOOKUP", LOOKUP: "XLOOKUP", INDEX: "XLOOKUP", MATCH: "XLOOKUP", FAUX: "FALSE", VRAI: "TRUE" };
+const TEXT_NAMES = { GAUCHE: "LEFT", DROITE: "RIGHT", STXT: "MID", NBCAR: "LEN", LENGTH: "LEN", SUPPRESPACE: "TRIM", TROUVE: "FIND", CHERCHE: "SEARCH", SUBSTITUE: "SUBSTITUTE", REPLACE: "SUBSTITUTE", MAJUSCULE: "UPPER", MINUSCULE: "LOWER", NOMPROPRE: "PROPER", CNUM: "VALUE", ESTNUM: "ISNUMBER", ESTERREUR: "ISERROR", TEXTEAVANT: "TEXTBEFORE", TEXTEAPRES: "TEXTAFTER" };
 // What only a sheet for tables can say. Null: the usual advice applies.
-function tableAdvice(body, message) {
-  const known = [...FUNCTIONS, ...TABLE_FUNCTIONS];
+function tableAdvice(body, message, level) {
+  const known = knownIn(level), names = level === "texts" ? { ...TABLE_NAMES, ...TEXT_NAMES } : TABLE_NAMES;
   // SOMME.SI, NB.SI.ENS…: the French names have dots.
-  const dotted = TABLE_NAMES[/\b([A-Z]+(?:\.[A-Z]+)+)\s*\(/i.exec(body)?.[1].toUpperCase().replaceAll(".", "")];
+  const dotted = names[/\b([A-Z]+(?:\.[A-Z]+)+)\s*\(/i.exec(body)?.[1].toUpperCase().replaceAll(".", "")];
   if (dotted) return `Here, use ${dotted}: write ${dotted}(…).`;
   const name = /^Unknown function “([A-Z]+)”/.exec(message)?.[1];
   if (["FAUX", "VRAI"].includes(name)) return `Here, write ${TABLE_NAMES[name]} at the end.`;
+  if (level === "texts" && /^(CONCAT|CONCATENATE|CONCATENER|TEXTJOIN)$/.test(name)) return `Here, join texts with &: A2&" "&B2.`;
   if (name && !new RegExp(`\\b${name}\\s*\\(`, "i").test(body)) return `“${name}” is not known. A text goes between quotes: "${name[0] + name.slice(1).toLowerCase()}". A cell is written like B2.`;
   if (name) {
-    const near = TABLE_NAMES[name] ?? OTHER_NAMES[name] ?? known.find((f) => f.length > 2 && sameLetters(name, f));
+    const near = names[name] ?? OTHER_NAMES[name] ?? known.find((f) => f.length > 2 && sameLetters(name, f));
     return near ? `Here, use ${near}: write ${near}(…).` : null;
   }
   const loose = /[,;(]\s*(<>|<=|>=|<|>)\s*(\$?[A-Z]\$?\d+|\d+(?:\.\d+)?)/i.exec(body.replace(/"[^"]*"/g, (t) => "_".repeat(t.length)));
   if (loose && /^Unexpected “[<>]/.test(message)) return /^\d/.test(loose[2]) ? `A comparison used as a criterion goes between quotes: "${loose[1]}${loose[2]}".` : `Put the sign between quotes and join the cell with &: "${loose[1]}"&${loose[2]}.`;
   if (/Unexpected character “[‘’']”/.test(message)) return 'A text goes between double quotes: "Search".';
-  const called = new RegExp(`\\b(${TABLE_FUNCTIONS.join("|")})\\b(?!\\s*\\()`, "i").exec(body);
+  const called = new RegExp(`\\b(${known.slice(FUNCTIONS.length).join("|")})\\b(?!\\s*\\()`, "i").exec(body);
   if (called) return `Open a parenthesis after ${called[1].toUpperCase()}: ${called[1].toUpperCase()}(…).`;
   return null;
 }
 function advice(text, { message }, tables = false) {
   const body = text.trim().slice(1);
   if (tables) {
-    const own = tableAdvice(plainSigns(body), message);
+    const own = tableAdvice(plainSigns(body), message, tables);
     if (own) return own;
   }
   if (!/^(Unexpected|Unknown|The formula ends)/.test(message)) return null; // already precise
@@ -277,9 +282,18 @@ function read(text, tables) {
       depth--;
       return { type: "all", name, args: all };
     }
+    if (tables === "texts" && peek()?.t === "name" && TEXT_TESTS.includes(peek().v)) {
+      const { v: name } = tokens[pos++];
+      take("(");
+      deeper();
+      const a = joined();
+      take(")");
+      depth--;
+      return { type: "is", name, a };
+    }
     const a = joined();
     const op = peek()?.t === "cmp" ? tokens[pos++].op : null;
-    if (!op) throw err("#SYNTAX!", "IF starts with a comparison, as in IF(B2>=100, …, …): =, <>, <, <=, > or >=.");
+    if (!op) throw err("#SYNTAX!", "IF starts with a comparison, as in IF(B2>=100, …, …): =, <>, <, <=, > or >=." + (tables === "texts" ? " To know if a text is there: IF(ISNUMBER(SEARCH(…)), …, …)." : ""));
     return { type: "cmp", op, a, b: joined() };
   }
   function primary() {
@@ -298,7 +312,8 @@ function read(text, tables) {
     }
     if (tok.t === "name") {
       pos++;
-      const known = tables ? [...FUNCTIONS, ...TABLE_FUNCTIONS] : FUNCTIONS;
+      const known = knownIn(tables);
+      if (tables === "texts" && TEXT_TESTS.includes(tok.v)) throw err("#SYNTAX!", `${tok.v} only works as the first part of IF: IF(${tok.v}(SEARCH("a", A2)), 1, 0).`);
       if (tables && ["AND", "OR"].includes(tok.v)) throw err("#SYNTAX!", `${tok.v} only works as the first part of IF: IF(${tok.v}(B2>0, C2>0), 1, 0).`);
       if (!known.includes(tok.v)) throw err("#NAME?", `Unknown function “${tok.v}”. Available: ${known.join(", ")}.`);
       take("(");
@@ -370,7 +385,7 @@ export function references(tree, bounds = { cols: MAX_COLS, rows: MAX_ROWS }) {
 // trees. Nothing changes a tree after it is read.
 const trees = new Map();
 function treeOf(text, tables) {
-  const key = (tables ? "t" : "n") + text;
+  const key = `${tables} ${text}`;
   let tree = trees.get(key);
   if (!tree) {
     tree = parse(text, tables); // a refused formula throws, and is not kept
@@ -409,6 +424,10 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
     if (typeof v === "string") return err("#VALUE!", `“${v}” is text, not a number.`);
     return v;
   }
+  // In a calculation, a sheet for texts reads "12" as 12, as spreadsheets do.
+  const figure = (v) => num(tables === "texts" && typeof v === "string" ? (numberIn(v) ?? v) : v);
+  // A cell as a text: an empty one is nothing, not 0.
+  const asText = (x) => (x.type === "ref" && inGrid(x.col, x.row) && [undefined, null, ""].includes(cells[cellName(x.col, x.row)]) ? "" : evalNode(x));
   function cellValue(col, row, text) {
     if (!inGrid(col, row)) return err("#REF!", `${text} is outside the sheet shown (columns A–${String.fromCharCode(64 + bounds.cols)}, rows 1–${bounds.rows}).`);
     return valueOf(cellName(col, row));
@@ -554,6 +573,10 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
       }
       return result;
     }
+    if (c.type === "is") {
+      const v = evalNode(c.a);
+      return isError(v) && v.code === "#CIRC!" ? v : c.name === "ISERROR" ? isError(v) : typeof v === "number";
+    }
     const [a, b] = [evalNode(c.a), evalNode(c.b)];
     if (isError(a)) return a;
     if (isError(b)) return b;
@@ -573,9 +596,7 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
         case "ref":
           return cellValue(n.col, n.row, n.text);
         case "join": {
-          // An empty cell joins as nothing, not as 0.
-          const part = (x) => (x.type === "ref" && inGrid(x.col, x.row) && [undefined, null, ""].includes(cells[cellName(x.col, x.row)]) ? "" : evalNode(x));
-          const [a, b] = [part(n.a), part(n.b)];
+          const [a, b] = [asText(n.a), asText(n.b)];
           return isError(a) ? a : isError(b) ? b : `${a}${b}`.slice(0, MAX_LENGTH);
         }
         case "if": {
@@ -584,6 +605,17 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
         }
         case "call":
           if (TABLE_FUNCTIONS.includes(n.name)) return tableCall(n.name, n.args);
+          if (TEXT_FUNCTIONS.includes(n.name)) {
+            const parts = [];
+            for (const a of n.args) {
+              if (a.type === "range") return err("#VALUE!", `${n.name} reads one text at a time: a cell, not the range ${a.text}.`);
+              const v = asText(a);
+              if (isError(v)) return v;
+              parts.push(v);
+            }
+            const out = textCall(n.name, parts);
+            return out?.code ? err(out.code, out.message) : typeof out === "string" ? out.slice(0, MAX_LENGTH) : out;
+          }
       }
     switch (n.type) {
       case "num":
@@ -591,13 +623,13 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
       case "ref":
         return num(cellValue(n.col, n.row, n.text));
       case "neg": {
-        const v = num(evalNode(n.a));
+        const v = figure(evalNode(n.a));
         return isError(v) ? v : -v;
       }
       case "bin": {
-        const a = num(evalNode(n.a));
+        const a = figure(evalNode(n.a));
         if (isError(a)) return a;
-        const b = num(evalNode(n.b));
+        const b = figure(evalNode(n.b));
         if (isError(b)) return b;
         if (n.op === "/" && b === 0) return err("#DIV/0!", "Division by zero.");
         return { "+": a + b, "-": a - b, "*": a * b, "/": a / b }[n.op];

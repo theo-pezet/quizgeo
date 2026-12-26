@@ -1687,3 +1687,17 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Passeport.** Sans aucun exercice réussi, il affichait les longues règles de chaque laboratoire. Finance et Python disent maintenant une phrase ; leurs règles reviennent avec la première compétence, ou avec « Also show the skills not practised yet ». ATLAS garde ses règles visibles, dans leur petit cadre : trois tests publiés l'exigent, et je ne les modifie pas.
 
 **Bibliothèque.** Plus de 70 formules en une seule liste : elles sont groupées par chapitre. La recherche cache les groupes vides.
+
+## D-203 — Tableur : les fonctions de texte
+
+**Manque.** Le tableur ne savait ni couper ni nettoyer un texte. Or un export publicitaire commence par là : noms tapés de trois façons, pays caché dans le nom de campagne, montants « 1,290.50 EUR ».
+
+**Décision.** Une extension versionnée, `sheet-texts@1` : quatorze fonctions, plus `ISNUMBER` et `ISERROR` dans `IF`. Seules les feuilles qui la demandent la lisent ; les autres gardent leur grammaire mot pour mot. Contrat et sécurité dans `sheet/TABLES.md`. Une leçon et trois exercices l'utilisent.
+
+**Réponse en texte.** Comparée lettre par lettre, car la casse et les espaces sont l'exercice ; le signe ␣ montre les espaces. Elle est enregistrée comme seule option du champ, avec `expected: 0` : une version plus ancienne refuse un `expected` qui n'est pas un nombre.
+
+**Vérifié.** 281 formules comparées à LibreOffice : 251 identiques. Les 30 autres sont expliquées dans `TABLES.md`, dont 27 avec `TEXTBEFORE` ou `TEXTAFTER`, absents de cette version. Excel n'a pas été testé.
+
+**Corrigé en route.** « pine » tapé dans la formule passait : le nom change maintenant dans les variantes.
+
+**À auditer.** Textes relus par moi seul. Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.

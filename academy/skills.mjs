@@ -92,6 +92,9 @@ export const skills = {
   "analytics.table-checks.apply": { label: "Check a sheet: texts, repeats, gaps", facet: "apply" },
   "analytics.table-checks.recall": { label: "Know what each check of a sheet counts", facet: "recall" },
   "analytics.table-checks.interpret": { label: "Decide what a failed check means", facet: "interpret" },
+  "analytics.text-cleaning.apply": { label: "Clean and cut texts in a sheet", facet: "apply" },
+  "analytics.text-cleaning.recall": { label: "Know what each text function brings back", facet: "recall" },
+  "analytics.text-cleaning.interpret": { label: "Decide what to do with an untidy name", facet: "interpret" },
   // Summit phase 3 — Customer Economics
   "customer.metrics.recall": { label: "Tell AOV, frequency and revenue per customer apart", facet: "recall" },
   "customer.metrics.interpret": { label: "Explain revenue by customers, frequency and AOV", facet: "interpret" },
