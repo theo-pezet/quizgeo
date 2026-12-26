@@ -138,7 +138,7 @@
 | Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 13 activités | Aucun vrai modèle ; prix inventés |
 | Conseils mesurés (D-140 à D-145) | Des milliers de fautes glissées dans du code juste : JavaScript, Python, HTML, CSS, SQL, Git et tableur disent mieux quoi corriger | On mesure qu'un conseil existe, pas qu'il aide un vrai débutant |
 | Nombres et signes du téléphone (D-138, D-139) | « 156,800 » n'est plus noté faux ; les guillemets courbes sont expliqués | Aucun vrai clavier de téléphone essayé |
-| Recherche (D-129) | Trouve par d'autres noms et dans le texte des leçons | Liste de synonymes issue de mon jugement |
+| Recherche (D-129, D-170) | Trouve par d'autres noms et dans le texte des leçons | Liste de synonymes issue de mon jugement |
 | Suite après une réussite (D-113, D-130, D-132) | Plus de cul-de-sac à la fin d'un module ou d'une leçon | — |
 | Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
 | Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
@@ -156,7 +156,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 169 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 170 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.

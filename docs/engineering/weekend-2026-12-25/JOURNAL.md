@@ -298,3 +298,4 @@
 - PR 157 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7822475`.
 - 4 665 actions au hasard de plus (téléphone et ordinateur), aucun défaut.
 - ATLAS modules 7, 8 et 10 : quatre activités ajoutées (D-169).
+- Recherche : mots du web de tous les jours, en anglais et en français (D-170).
