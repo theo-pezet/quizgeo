@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`0150561`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`c291c76`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -102,6 +102,7 @@
 | 156 | `462732b` | ATLAS modules 2B et 6 : un deuxième exercice pour quatre compétences (D-167) |
 | 157 | `7822475` | ATLAS : « Practise again » propose d'abord ce qui a été réussi avec un indice (D-168) |
 | 158 | `0150561` | ATLAS modules 7, 8 et 10 : quatre activités sur des gestes courants (D-169) |
+| 159 | `c291c76` | Recherche : les mots de tous les jours pour le web (D-170) |
 
 ## C. Développements
 
