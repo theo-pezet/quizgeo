@@ -171,6 +171,8 @@ const TEXT_NAMES = { GAUCHE: "LEFT", DROITE: "RIGHT", STXT: "MID", NBCAR: "LEN",
 // What only a sheet for tables can say. Null: the usual advice applies.
 function tableAdvice(body, message, level) {
   const known = knownIn(level), names = { ...TABLE_NAMES, ...(hasTexts(level) ? TEXT_NAMES : {}), ...(level === "dates" ? DATE_NAMES : {}) };
+  const whole = /(?:^|[^A-Z0-9$"])\$?([A-Z]):\$?([A-Z])(?![A-Z0-9$])/i.exec(body.replace(/"[^"]*"/g, ""));
+  if (whole) return `Here, a list needs its first and its last line, such as ${whole[1].toUpperCase()}2:${whole[2].toUpperCase()}9.`;
   // SOMME.SI, NB.SI.ENS…: the French names have dots.
   const dotted = names[/\b([A-Z]+(?:\.[A-Z]+)+)\s*\(/i.exec(body)?.[1].toUpperCase().replaceAll(".", "")];
   if (dotted) return `Here, use ${dotted}: write ${dotted}(…).`;

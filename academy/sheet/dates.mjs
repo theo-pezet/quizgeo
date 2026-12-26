@@ -85,6 +85,13 @@ export function dateRepair(tokens, { works, cells }) {
   for (const [i, t] of tokens.entries())
     if (/^COUNTIF$/i.test(t) && tokens[i + 5] === "," && tokens[i + 7] === ")") for (const sign of [">", ">=", "<", "<="]) if (works(put(i + 6, 1, `"${sign}"`, "&", tokens[i + 6]))) return `${tokens[i + 6]} alone counts the cells equal to it. With a comparison: "${sign}"&${tokens[i + 6]}.`;
   if (/^[A-Z]\d+$/.test(source)) for (const cell of cells) if (works(`=${source}-${cell}`)) return `${source} is only one of the two dates. Subtract ${cell} from it.`;
+  // Everything after a date, when the week or the month must also stop.
+  const open = /^SUMIF\((\$?[A-Z]\$?\d+:\$?[A-Z]\$?\d+),(">=?")&(\$?[A-Z]\$?)(\d+),([^,()]+)\)$/i.exec(tokens.join(""));
+  if (open) {
+    const [, list, sign, column, line, amounts] = open, next = column + (Number(line) + 1);
+    if (works(`=SUMIFS(${amounts},${list},${sign}&${column}${line},${list},"<"&${next})`)) return `This adds up everything after the first day. It must also stop: SUMIFS takes a second condition, "<"&${next}.`;
+  }
+  if (/^WEEKDAY\(/.test(source)) for (const cell of cells) if (works(`=${cell}-${source}+1`)) return `This is a number from 1 to 7, not a date. Take it away from the date to go back to Sunday, then add 1: ${cell}-${source}+1.`;
   if (works(`=${tokens.join("")}+1`)) return "This is one day too early.";
   if (works(`=${tokens.join("")}-1`)) return "This is one day too many. From Monday to Tuesday, there is one day.";
   return null;
