@@ -81,6 +81,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "embedding, embeddings, semantic search, vector, vectors, vector database, cosine similarity, similarity": "same meaning",
   "hreflang, international seo, multilingual, multilingual site, translation, translate, localisation, localization, seo international": "french people",
   "redirect, redirects, redirection, redirections, 301, 302, site migration, migration, redirect chain": "moved three times",
+  "okr, okrs, objective, objectives, key result, key results, roadmap, prioritization, prioritisation, priority, priorities, prioritize, ice, rice, quarterly plan, objectif, objectifs, priorités": "plan a quarter",
   "referral, referrals, refer a friend, word of mouth, viral, virality, viral coefficient, k-factor, parrainage, ambassador, ambassadors": "customers who bring customers",
   "b2b, lead, leads, lead generation, lead scoring, mql, sales pipeline, sales funnel, win rate, quotation, prospect, prospects, sales team, devis": "contact to a contract",
   "influencer, influencers, influencer marketing, social media, content creator, ugc, sponsored post, tiktok, instagram, youtube, followers, affiliate, affiliation, commission": "creator",

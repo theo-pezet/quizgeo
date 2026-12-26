@@ -35,6 +35,8 @@ import pytest
     ("word of mouth", "Customers who bring customers"),
     ("hreflang", "The English page shown to French people"),
     ("301", "The shop has moved three times"),
+    ("OKR", "Plan a quarter: goals, order, and what to leave out"),
+    ("prioritisation", "Plan a quarter: goals, order, and what to leave out"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

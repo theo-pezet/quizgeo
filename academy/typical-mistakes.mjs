@@ -77,6 +77,17 @@ export const TYPICAL = {
     added: [[r.code, "This is what the code counts. Compare the seven days with seven usual days."], [r.after - r.before, "Seven days are compared here with fourteen."], [r.after, "Some of these orders would have come without the video."]],
     result: [[want.added * r.leaves - r.fee, "The codes are missing: each one takes some euros from an order."], [want.added * (r.leaves - r.off) - r.fee, "Only the orders with the code have the price off."], [r.code * (r.leaves - r.off) - r.fee, "This counts only the orders with the code. Use all the orders that the video adds."], [r.after * r.leaves - r.code * r.off - r.fee, "Use only the orders that the video adds."], [want.added * r.leaves - r.code * r.off, "The price of the video is not taken away yet."]],
   }),
+  "exec.goal-progress": (r) => ({
+    done: [[(100 * r.now) / r.target, "This counts from zero. Take the start away from both numbers."], [(100 * (r.now - r.start)) / r.start, "This compares with the start. Compare with the whole way: wanted − start."]],
+    time: [[100 - (100 * r.week) / 12, "This is the time that is left."]],
+  }),
+  "exec.idea-rank": (r) => Object.fromEntries(r.ideas.map((x, i) => ["i" + i, [
+    [x.gain / x.weeks, "This forgets that the idea can fail. Multiply by the chance."], [(x.gain * x.chance) / 100, "This is the expected profit of the whole idea. Divide by its weeks of work."],
+  ]])),
+  "exec.quarter-weeks": (r) => {
+    const present = r.people * 12 - r.away;
+    return { free: [[present, "Take off the daily work too."], [(r.people * 12 * (100 - r.daily)) / 100, `Take off the ${r.away} weeks away before you count the daily work.`], [(present * r.daily) / 100, "This is the daily work. The other part is free."]] };
+  },
   "cust.referral-cost": (r) => {
     const inviting = (r.customers * r.share) / 100;
     return {

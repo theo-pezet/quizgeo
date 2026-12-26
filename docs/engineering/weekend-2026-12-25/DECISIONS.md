@@ -2215,3 +2215,13 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Contrôles.** 200 tirages par corrigé. Le banc a trouvé une mauvaise réponse acceptée 2 fois sur 200 (deux sauts au lieu de tous) : cas fixe ajouté, 0 sur 300 ensuite.
 
 **Limites.** Liste de codes volontairement courte. Les en-têtes HTTP, les versions dans le sitemap et l'adresse canonique ne sont que mentionnés ou absents.
+
+## D-259 — Direction : le plan d'un trimestre
+
+**Lacune.** Objectifs (OKR), priorités, feuille de route : quotidien d'une direction marketing, absent du cours et de la recherche.
+
+**Contenu.** Leçon `exec.goals`, trois exercices : où en est l'objectif par rapport au temps passé, quelle idée passe d'abord (gain × chance ÷ semaines), quelle idée abandonner quand les semaines manquent. Trois sigles définis (OKR, ICE, RICE).
+
+**Choix.** Un seul calcul de priorité, en euros par semaine ; ICE et RICE sont nommés, pas enseignés comme des vérités. La leçon rappelle que gains et chances sont des estimations.
+
+**Limites.** Chiffres inventés, dépendances entre idées et compétences de chacun laissées de côté.
