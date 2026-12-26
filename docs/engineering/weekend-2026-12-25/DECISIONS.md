@@ -1847,3 +1847,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Chaque chiffre est recalculé depuis l'énoncé ; 2 000 tirages montrent qu'un tel écart apparaît souvent sans aucun changement. Erreurs habituelles et mauvaises réponses expliquées. Essai complet dans le navigateur à 390 px.
 
 **Limites.** Chiffres inventés. L'intervalle suppose des réponses indépendantes, ce qui est optimiste : la correction le dit. Aucun assistant réel n'a été interrogé. Textes relus par moi seul. Inconnue de QA9 (même retour arrière que D-196).
+
+## D-218 — La page Missions, plus calme sur téléphone
+
+**Constat.** 8 430 px à 390 px de large : chaque étape de chaque parcours donnait sa raison, son résultat et « Not started ».
+
+**Décision.** Sur téléphone, seule l'étape suivante garde sa raison ; les autres gardent leur titre et ce qu'on y produit. « Not started » disparaît pour l'œil et reste lu par les lecteurs d'écran, comme dans la liste Python. L'étape suivante est aussi annoncée (`aria-current`). Rien ne change sur ordinateur.
+
+**Résultat.** 7 477 px, avec une mission de plus. Replier les parcours a été écarté : le sommaire du haut mène déjà à chacun, et un parcours fermé cacherait ce qu'il propose.

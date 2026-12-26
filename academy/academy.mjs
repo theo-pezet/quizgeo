@@ -1635,7 +1635,7 @@ function pathRows(steps) {
   return steps.map((step) => {
     const head = step.stage === stage ? "" : `<h3>${esc((stage = step.stage))}</h3>`;
     const other = step.company ? ` <span>Case: ${esc(step.company)}, another fictional shop.</span>` : "";
-    return `${head}<button class="listrow" type="button" data-action="${esc(step.action)}" data-journey="${esc(step.key ?? step.id)}" data-state="${step.state}"><span class="grow"><strong>${esc(step.title)}${step === next ? ' <span class="tag">Next</span>' : ""}</strong><small>${esc(step.why)}</small><small>${esc(step.make)}.${other}</small></span><span class="status">${esc(step.labName)} · ${esc(step.text)}</span><span aria-hidden="true">›</span></button>`;
+    return `${head}<button class="listrow" type="button" data-action="${esc(step.action)}" data-journey="${esc(step.key ?? step.id)}" data-state="${step.state}"${step === next ? ' aria-current="step"' : ""}><span class="grow"><strong>${esc(step.title)}${step === next ? ' <span class="tag">Next</span>' : ""}</strong><small>${esc(step.why)}</small><small>${esc(step.make)}.${other}</small></span><span class="status">${esc(step.labName)}<span${step.state === "new" ? ' class="status-new"' : ""}> · ${esc(step.text)}</span></span><span aria-hidden="true">›</span></button>`;
   }).join("");
 }
 function journeySection() {
