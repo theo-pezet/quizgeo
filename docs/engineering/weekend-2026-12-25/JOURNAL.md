@@ -348,3 +348,4 @@
 - Suite Node complète relancée : 990 réussis, 0 échec (avant D-198).
 - Nouvelle mission sans code : faut-il relancer les clients silencieux ? (D-198). 253 tests Node voisins et 11 tests navigateur des missions réussis.
 - Le brief des huit missions nomme les leçons utiles et marque celles déjà pratiquées (D-199).
+- PR 171 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `bb90595`.
