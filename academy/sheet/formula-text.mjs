@@ -41,5 +41,8 @@ export function formulaParts(text) {
   parts.push([false, text.slice(plain)]);
   return parts.filter(([, t]) => t);
 }
+// A line may end between a sign and “€”: “−” there and “€14” on the next line
+// reads as a gain. The amount stays in one piece.
+const signedAmounts = (html) => html.replace(/[−+±]€\d+(?:[.,]\d+)*[kM]?/g, '<span class="whole">$&</span>');
 export const formulaText = (text) =>
-  text.split(/ {3,}/).map((line) => formulaParts(line).map(([code, t]) => (code ? `<code>${escapeHtml(t)}</code>` : escapeHtml(t))).join("")).join("<br>");
+  text.split(/ {3,}/).map((line) => formulaParts(line).map(([code, t]) => (code ? `<code>${escapeHtml(t)}</code>` : signedAmounts(escapeHtml(t)))).join("")).join("<br>");

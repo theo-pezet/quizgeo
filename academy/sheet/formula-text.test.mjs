@@ -27,3 +27,8 @@ test("every text of the sheets keeps its words, and only sheets have formulas", 
   }
   for (const l of LESSONS) if (!l.id.includes("sheet")) visit(l, (t) => assert.deepEqual(code(t), [], l.id));
 });
+
+test("a sign stays with its amount", () => {
+  assert.equal(formulaText("€10 − €24 = −€14, then +€1,250.50."), '€10 − €24 = <span class="whole">−€14</span>, then <span class="whole">+€1,250.50</span>.');
+  assert.equal(formulaText("−€200k; =B2*2"), '<span class="whole">−€200k</span>; <code>=B2*2</code>');
+});
