@@ -34,6 +34,9 @@ import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.
 import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
 import { focusHeading, focusModule } from "./module-path.mjs";
+import { PRACTICE_TEMPLATES } from "./python/content/harbor-pine.mjs";
+import { PROJECT_TEMPLATES } from "./python/content/projects.mjs";
+import { PROJECT_AFTER, PROJECT_GOALS } from "./python/project-brief.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
@@ -1380,6 +1383,11 @@ function buildSearchIndex() {
       lesson: [].concat(exercise.instructions ?? []).filter((x) => typeof x === "string").join(" "),
       action: `py-open-${exercise.id}`,
     });
+  }
+
+  for (const id of Object.keys(PROJECT_AFTER)) { // in the order of the lab
+    const t = PRACTICE_TEMPLATES[id] ?? PROJECT_TEMPLATES[id];
+    add({ kind: "python", category: "Python project", title: t.label.replace(/^Project \d+ — /, ""), subtitle: PROJECT_GOALS[id], keywords: "guided project several files", lesson: t.files["README.md"], action: `py-pjshow-${id}` });
   }
 
   for (const e of (pythonNotes ??= pythonReference(PY_MODULES)))

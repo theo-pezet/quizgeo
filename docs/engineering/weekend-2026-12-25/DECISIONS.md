@@ -1671,3 +1671,5 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Sûreté.** Un projet personnel qui porte déjà le nom n'est jamais touché : le guidé prend « -2 ».
 
 **Limite.** L'ordre et les modules conseillés sont mon jugement. « Written » veut dire que le code manquant a été remplacé, pas que les tests passent.
+
+**Recherche.** Elle ne trouvait aucun projet Python. Les dix y sont, dans l'ordre du parcours.

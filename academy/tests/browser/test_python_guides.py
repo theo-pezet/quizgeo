@@ -51,3 +51,12 @@ def test_a_case_leads_to_its_project(page):  # noqa: F811
     assert page.evaluate("document.activeElement.dataset.action") == "py-pjguide-harbor-pine-search"
     page.keyboard.press("Shift+Tab")
     assert page.evaluate("document.activeElement.parentElement.id") == "guide-harbor-pine-search"
+
+
+def test_the_search_finds_a_guided_project(page):  # noqa: F811
+    for words, key in (("churn", "churn-model"), ("weekly report", "weekly-report"), ("guided project", "harbor-pine-orders")):
+        page.keyboard.press("Control+k")
+        page.fill("#globalSearchInput", words)
+        row = page.locator("#globalSearch .search-result", has_text="Python project").first
+        row.click()
+        wait_until(page, f"document.activeElement.parentElement.id === 'guide-{key}'")
