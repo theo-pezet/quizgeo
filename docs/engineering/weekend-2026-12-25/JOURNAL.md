@@ -292,3 +292,4 @@
 - ATLAS : un indice ne compte plus après un nouveau départ et 7 jours (D-165).
 - ATLAS module 11 : trois activités de débogage ajoutées (D-166).
 - PR 155 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `68841f4`.
+- ATLAS modules 2B et 6 : quatre activités ajoutées (D-167).

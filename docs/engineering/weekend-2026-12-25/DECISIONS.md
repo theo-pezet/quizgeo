@@ -1221,3 +1221,21 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Empreinte.** Celle du projet change car son rang passe de 6 à 9 ; avec l'ancien rang, elle est identique. Ce module n'est pas dans QA9.
 
 **Limites.** Le code de la boutique est visible : dans « Which version », un calcul donnerait la réponse sans méthode. Textes relus par moi seul.
+
+## D-167 — ATLAS modules 2B et 6 : un deuxième exercice pour quatre compétences
+
+**Pourquoi ces quatre.** Prendre une valeur par sa place et donner une fonction servent dans tous les modules suivants. Écrire des contrôles et juger un lien sont les deux idées de qualité et de sécurité que l'on oublie le plus vite.
+
+**Ajouté.**
+- « Better than yesterday? » (2B) : la veille, le jour n, et zéro visite qui n'est pas un jour manquant.
+- « Ask any question to a list » (2B) : écrire une fonction qui reçoit une fonction.
+- « The answer is right, the list is damaged » (6) : contrôler la réponse et l'état de la liste après l'appel.
+- « Where do you go after signing in? » (6) : la redirection piégée. Une adresse étrange mène à l'accueil, on ne la répare pas.
+
+**Vérifié.** 28 programmes faux refusés au contrôle prévu, 6 autres solutions acceptées, sur cinq graines.
+
+**Empreintes.** Les deux projets changent seulement de rang (7 → 9 et 6 → 8) ; avec l'ancien rang, elles sont identiques. Ces modules ne sont pas dans QA9.
+
+**Reste.** 11 compétences ATLAS avec un seul exercice. La plupart sont la réparation de fin de module ou un geste très précis : pas prioritaires.
+
+**Limites.** Textes relus par moi seul. Une vraie boutique vérifie aussi la page de retour sur son serveur : la solution le dit.

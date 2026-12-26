@@ -27,11 +27,14 @@ const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 // Frozen once published: any difference needs a new version, not a new value here.
 const FINGERPRINTS = {
   "atlas.forms-steps-build@1": "82ef49db3129d9175224fb57f6ad8d3e",
-  "atlas.forms-steps-evening@1": "eaa05ece8ebdc8a475f86d55f9244141",
+  "atlas.forms-steps-days@1": "72734d90d539394724a47f66bd93dadf",
+  // Was eaa05ece8ebdc8a475f86d55f9244141: only its rank changed, 7 to 9 (D-167).
+  "atlas.forms-steps-evening@1": "5698922b0ba1251892f62afa6e00a258",
   "atlas.forms-steps-find@1": "1cd68d37b33891b9e42ed2fff7fad42b",
   "atlas.forms-steps-functions@1": "82ad29707a89c4e8a66fccb54b8f67ce",
   "atlas.forms-steps-loop@1": "dcb06089546394201502445c02e32c93",
   "atlas.forms-steps-object@1": "40b936cabe9876071ed3553497801cec",
+  "atlas.forms-steps-parcels@1": "4309e4637cd13c7b8d29a64412aa7e2a",
   "atlas.forms-steps-place@1": "cdc6a276afb6a2383a637056f475932e",
 };
 function fingerprint(exercise) {
@@ -109,6 +112,21 @@ const MUTANTS = [
   ["functions", "forgets the text's return", 'return product.name + ", €"', 'product.name + ", €"', ["lines", "all-or-none"]],
   ["functions", "keeps what is gone", "> 0", "=== 0", ["kept", "lines"]],
   ["functions", "more than one piece", "> 0", "> 1", ["all-or-none"]],
+  ["days", "adds instead of comparing", "visits[last] - visits[last - 1]", "visits[last] + visits[last - 1]", ["since-yesterday"]],
+  ["days", "yesterday minus today", "visits[last] - visits[last - 1]", "visits[last - 1] - visits[last]", ["since-yesterday"]],
+  ["days", "compares with the first day", "visits[last - 1]", "visits[0]", ["since-yesterday"]],
+  ["days", "counts days from zero", "return visits[day - 1];", "return visits[day];", ["one-day"]],
+  ["days", "takes 0 for a missing day", "return visits[day - 1];", 'return visits[day - 1] || "Unknown day";', ["one-day"]],
+  ["days", "forgets days that do not exist", "day < 1 || day > visits.length", "false", ["missing-days"]],
+  ["days", "accepts day 0", "day < 1 || ", "", ["missing-days"]],
+  ["days", "one day is enough", "visits.length < 2", "visits.length < 1", ["missing-days"]],
+  ["days", "needs three days", "visits.length < 2", "visits.length < 3", ["missing-days"]],
+  ["parcels", "its own limit", "parcel.days > limit", "parcel.days > 5", ["the-limit"]],
+  ["parcels", "the limit is slow too", "parcel.days > limit", "parcel.days >= limit", ["the-limit"]],
+  ["parcels", "forgets the inner return", "return parcel.days > limit;", "parcel.days > limit;", ["slow-labels", "the-limit"]],
+  ["parcels", "counts every item", "if (test(item)) {", "if (test) {", ["any-question"]],
+  ["parcels", "always asks the same question", "if (test(item)) {", "if (item.sent) {", ["any-question"]],
+  ["parcels", "stops at the first", "      count = count + 1;", "      return 1;", ["any-question"]],
   ["evening", "forgets the quantity", "line.price * line.quantity", "line.price", ["earned", "biggest"]],
   ["evening", "adds every order", "if (order.paid)", "if (true)", ["earned"]],
   ["evening", "lists those who paid", "!order.paid", "order.paid", ["reminders"]],
@@ -155,6 +173,10 @@ const OTHERS = {
     "function presentsFor(products, budget) { let list = []; for (const p of products) { if (p.stock === 0) { continue; } if (p.price > budget) { continue; } list = [...list, p]; } return list; }"],
   functions: ["const available = (products) => products.filter((p) => p.stock);\nconst newsletterLines = (products) => products.map((p) => `${p.name}, €${p.price}`);",
     'function available(products) { const kept = []; for (const p of products) { if (p.stock > 0) { kept.push(p); } } return kept; }\nfunction newsletterLines(products) { const texts = []; for (const p of products) { texts.push(p.name + ", €" + p.price); } return texts; }'],
+  days: ['function change(v) { return v.length > 1 ? v.at(-1) - v.at(-2) : "Not enough days"; }\nfunction visitsOn(v, day) { const n = v[day - 1]; return n === undefined ? "Unknown day" : n; }',
+    'function change(visits) { const two = visits.slice(-2); if (two.length !== 2) { return "Not enough days"; } return two[1] - two[0]; }\nfunction visitsOn(visits, day) { let place = 1; for (const n of visits) { if (place === day) { return n; } place++; } return "Unknown day"; }'],
+  parcels: ["const slowLabels = (parcels, limit) => parcels.filter((p) => p.days > limit).map((p) => `${p.customer}, ${p.city} (${p.days} days)`);\nconst countIf = (list, test) => list.filter(test).length;",
+    'function slowLabels(parcels, limit) { const texts = []; for (const p of parcels) { if (p.days > limit) { texts.push(p.customer + ", " + p.city + " (" + p.days + " days)"); } } return texts; }\nfunction countIf(list, test) { let n = 0; list.forEach(function (item) { if (test(item)) { n++; } }); return n; }'],
   evening: ["const orderTotal = (o) => o.lines.reduce((sum, l) => sum + l.price * l.quantity, 0);\nconst earned = (orders) => orders.filter((o) => o.paid).reduce((sum, o) => sum + orderTotal(o), 0);\nconst notPaid = (orders) => orders.filter((o) => !o.paid).map((o) => o.customer);\nfunction biggestOrder(orders) { let best = null; let amount = -1; for (const o of orders) { const total = orderTotal(o); if (total > amount) { amount = total; best = o; } } return best; }"],
 };
 test("other right ways pass", async () => {
