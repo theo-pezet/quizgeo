@@ -3277,6 +3277,21 @@
    ]
   },
   {
+   "id": "python:py9.llm-agent",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write",
+    "python.exception-handling.write",
+    "python.loops.write"
+   ]
+  },
+  {
    "id": "python:py9.llm-actions",
    "version": 2,
    "module": "language-model-steps",
@@ -5960,6 +5975,21 @@
    "from": "python:py9.llm-doubt",
    "type": "practises",
    "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.llm-agent",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-agent",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.llm-agent",
+   "type": "practises",
+   "to": "concept:exception-handling"
   },
   {
    "from": "python:py9.llm-actions",

@@ -2027,3 +2027,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Recherche.** Quatorze familles de mots ajoutées (tests, appel à l'action, scraping, Monte-Carlo, GA4, Power BI, texte alternatif…) vers un contenu qui existait déjà.
 
 **Limites.** Listes de mots en anglais, courtes : une partie des recherches reste « pas claire », et l'exercice le dit. Le seuil de 20 % est un choix. Deux pages sur une recherche ne sont pas toujours un problème (dit). Inconnu de QA9.
+
+## D-237 — Python : « The assistant that looks by itself », la boucle d'un agent
+
+**Pourquoi.** « agent » et « tool use » ne menaient à rien. Le module savait limiter les actions d'un modèle, pas construire la boucle qui les lui permet.
+
+**Contenu.** `py9.llm-agent` : le modèle demande un outil, le programme l'exécute, ajoute la demande et le résultat à l'historique, recommence, et s'arrête après un nombre d'étapes. Outil inconnu ou en panne : le modèle reçoit l'erreur. Placé juste avant « the letter that gave orders ». Le modèle est une fonction préparée : aucun appel réseau, aucun coût.
+
+**Contrôle.** Neuf réponses fausses refusées, deux autres écritures acceptées, 400 tirages.
+
+**Limites.** Un seul outil par étape ; pas de vrai service, les noms des champs changent d'un service à l'autre (dit). Inconnu de QA9.

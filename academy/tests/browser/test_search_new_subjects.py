@@ -16,6 +16,7 @@ import pytest
     ("tiktok", "Pay a creator for a video?"),
     ("keyword research", "What do these people want?"),
     ("cannibalization", "Two pages, one search"),
+    ("AI agent", "The assistant that looks by itself"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),
