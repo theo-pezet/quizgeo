@@ -360,3 +360,9 @@
 - SQL : deux exercices sur les textes, conseils sur les réponses proches, et une neuvième question dans « Compare » (D-204).
 - Tableur : dates (`sheet-dates@1`) et leçon « Days, weeks and months in a sheet », trois exercices (D-205). 278 formules comparées à LibreOffice, toutes identiques. 40 tests navigateur Finance réussis.
 - Suite Node complète relancée après D-205 : 1 015 réussis, 0 échec.
+- PR 175 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `2690a60`.
+- Mission « The Monday report », dans le tableur, de l'export brut au message ; conseils sous IF corrigés ; correction des grandes feuilles raccourcie (D-206). 47 tests navigateur réussis.
+- PR 175 : un test WebKit (`test_evaluation_stale_results…`, page de diagnostic JavaScript) a échoué une fois, 91 autres réussis. Le code de cette page n'a pas changé dans la PR. Contrôle relancé une fois ; cause exacte non établie, à surveiller.
+- Suite Node complète relancée après D-206 : 1 021 réussis, 0 échec.
+- Leçon « What a promotion costs », trois exercices (D-207).
+- PR 175 : le contrôle WebKit relancé est vert.

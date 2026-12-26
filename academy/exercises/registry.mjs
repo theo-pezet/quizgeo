@@ -13,6 +13,7 @@ import * as statSheet from "./stats-sheet.mjs";
 import * as tables from "./tables-sheet.mjs";
 import * as texts from "./text-sheet.mjs";
 import * as dates from "./date-sheet.mjs";
+import * as promotion from "./promotion.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
 import * as exe from "./executive.mjs";
@@ -62,6 +63,9 @@ export const EXERCISES = {
   "fin.average-cost@1": business.averageCost,
   "fin.month@1": business.monthCase,
   "fin.price-cut@1": business.priceCut,
+  "fin.promo-volume@1": promotion.promoVolume,
+  "fin.promo-result@1": promotion.promoResult,
+  "fin.promo-delivery@1": promotion.promoDelivery,
   "acq.ctr@1": acq.ctr,
   "acq.cvr@1": acq.conversionRate,
   "acq.funnel@1": acq.funnel,

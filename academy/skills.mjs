@@ -45,6 +45,9 @@ export const skills = {
   "finance.contribution-margin.recall": { label: "Know which costs are variable", facet: "recall" },
   "finance.break-even.apply": { label: "Compute a break-even point", facet: "apply" },
   "finance.break-even.interpret": { label: "Explain what moves break-even", facet: "interpret" },
+  "finance.promotion.apply": { label: "Compute what a discount or a free delivery costs", facet: "apply" },
+  "finance.promotion.recall": { label: "Know who buys during a promotion, and what it costs", facet: "recall" },
+  "finance.promotion.interpret": { label: "Judge a promotion with the weeks that follow", facet: "interpret" },
   // Summit phase 2
   "finance.cost-behaviour.apply": { label: "Compute fixed, variable and average costs", facet: "apply" },
   "finance.cost-behaviour.recall": { label: "Tell fixed from variable costs", facet: "recall" },

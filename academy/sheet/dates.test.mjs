@@ -86,7 +86,7 @@ test("typical slips fail in every case, with the right advice", () => {
     ["delivery-days", "G4", 4, '=COUNTIF(D2:D8,">="&G1)', /Write > and not >=/], ["delivery-days", "G4", 4, "=COUNTIF(D2:D8,G1)", /">"&G1/], ["delivery-days", "G5", 5, "=G4/COUNT(D2:D8)", /multiply by 100/],
     ["month-totals", "D3", 5, "=D2+30", /28, 29, 30 or 31.*EDATE\(D2,1\)/], ["month-totals", "D3", 5, "=D2+31", /EDATE\(D2,1\)/], ["month-totals", "D3", 5, "=EOMONTH(D2,1)", /EOMONTH gives the last day/], ["month-totals", "D3", 5, "=MONTH(D2)+1", /not a date/],
     ["month-totals", "E2", 4, '=SUMIFS($B$2:$B$11,$A$2:$A$11,">="&D2,$A$2:$A$11,"<="&D3)', /Write < and not <=/], ["month-totals", "E2", 4, '=SUMIFS($B$2:$B$11,$A$2:$A$11,">"&D2,$A$2:$A$11,"<"&D3)', /Write >= and not >/],
-    ["weekdays", "C2", 15, "=WEEKDAY(A2)", /starts on Sunday/], ["weekdays", "C2", 15, "=WEEKDAY(A2,1)", /With 2, Monday is 1/], ["weekdays", "F6", 6, "=(B15/B7-1)*100", /Use B8/],
+    ["weekdays", "C2", 15, "=WEEKDAY(A2)", /starts on Sunday/], ["weekdays", "C2", 15, "=WEEKDAY(A2,1)", /With 2, Monday is 1/], ["weekdays", "F2", 2, '=SUMIF(C2:C15,"<6",B2:B15)', /This is the total.*AVERAGEIF/], ["weekdays", "F6", 6, "=(B15/B7-1)*100", /Use B8/],
   ])
     for (let seed = 1; seed <= 25; seed++) {
       const missed = graded(id, seed, [cell, last, formula]).filter((i) => i.status !== "correct");
