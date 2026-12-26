@@ -1,4 +1,5 @@
 """The Web tab of the Library: the lesson of each web exercise, to search."""
+from conftest import act
 from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
 
 
@@ -22,4 +23,16 @@ def test_find_a_lesson_and_open_its_exercise(jspage):  # noqa: F811
     p.locator("#webNotes > details > summary").first.click()
     p.locator("#webNotes > details[open] > details > summary").first.click()
     assert p.evaluate("document.documentElement.scrollWidth") <= 390
+    assert p.errors == []
+
+
+def test_search_finds_web_work_by_its_everyday_name(jspage):  # noqa: F811
+    p = jspage
+    act(p, "global-search-open")
+    for asked, title in [
+        ("RGPD", "Ask before you measure"), ("gdpr", "Yes to figures, no to adverts"), ("dropdown", "A menu under a button"), ("caching", "Ask once, remember the answer"),
+        ("form abandonment", "Which field stops people?"), ("open redirect", "Where do you go after signing in?"), ("regex", "What does this pattern find?"), ("mode sombre", "Settings"),
+    ]:
+        p.fill("#globalSearchInput", asked)
+        p.locator("#globalSearchResults .search-result strong").get_by_text(title, exact=True).first.wait_for()
     assert p.errors == []

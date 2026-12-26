@@ -1265,3 +1265,14 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Empreintes.** Sept exercices changent seulement de rang ; avec l'ancien rang, elles sont identiques. Ces modules ne sont pas dans QA9.
 
 **Limites.** Textes relus par moi seul. Le menu ne se ferme pas quand le focus en sort : la solution le dit. L'exercice sur l'accord enseigne un comportement, pas le droit.
+
+## D-170 — Recherche : les mots de tous les jours pour le web, et la compétence travaillée
+
+**Mesure.** Une centaine de mots essayés sur le vrai index. « RGPD », « dropdown », « regex », « mode sombre » ou « rupture de stock » ne trouvaient rien d'utile.
+
+**Décision.**
+- Une trentaine d'autres noms ajoutés, en anglais et en français.
+- Un exercice ATLAS se trouve aussi par la compétence qu'il fait travailler.
+- L'étiquette dit « JavaScript » au lieu de « Experimental JavaScript » pour les modules corrigés. Les modules 2 et 3 la gardent : un test publié la fixe.
+
+**Limite.** La liste vient de mon jugement. « recursion » ne trouve rien : le sujet n'est pas enseigné.
