@@ -538,6 +538,61 @@ export const TYPICAL = {
   "stat.interviews-repair": (r) => Object.fromEntries([["colour", r.small], ["form", r.large]].map(([key, x]) => [key, [
     [x.visitors * x.stuck, "Divide by the number of people in the trial."], [x.visitors - (x.visitors * x.stuck) / r.n, "These visitors go on. Count those who are stopped."], [x.visitors / r.n, "This is for one person stopped. Multiply by the number of people stopped."],
   ]])),
+  "exec.agency-fee": (r) => ({
+    now: [[r.spend, "This is the budget of the adverts. The agency takes only a part of it."], [r.spend + (r.spend * r.part) / 100, "This counts the adverts too. Both agencies leave them out: count the agency only."], [r.fixed, "This is agency B."]],
+    same: [[(r.fixed * r.part) / 100, "This is a part of the fixed price. Look for the budget whose part makes the fixed price: divide."], [r.fixed * r.part, "Divide by the percentage, and do not multiply."], [r.fixed / r.part, "A percentage is out of 100: multiply by 100."]],
+  }),
+  "exec.agency-inside": (r, want) => ({
+    agency: [[r.hour * r.useful, "This is for all the useful hours of a person. The shop needs fewer hours."], [r.hour, "This is for one hour."]],
+    inside: [[r.salary / r.need, "This divides by the hours that the shop needs. The question asks for the useful hours of the person."], [r.salary / 151.67, "Holidays, meetings and training take a part of these hours. Use the useful ones."]],
+    limit: [[want.limit - 1, "With this number of hours, the person does not yet cost less."]],
+  }),
+  "exec.agency-leave": (r) => {
+    const { setup, fee, other, tried, chance } = r, stay = setup + 12 * fee;
+    return {
+      stop: [[setup + fee * tried, "The month of notice is paid too."], [fee * (tried + 1), "Agency A also asks for an amount at the start."], [stay, "This is for the whole year."]],
+      fixed: [[other * tried, "The rest of the year is paid too, even if the shop stops."], [other * (tried + 1), "Agency B has no notice: it is paid for 12 months in any case."]],
+      likely: [[(setup + fee * (tried + 1) + stay) / 2, "This gives the same chance to both cases. Use the chances of the owner."], [((100 - chance) * (setup + fee * (tried + 1)) + chance * stay) / 100, "The two chances are the wrong way round."]],
+    };
+  },
+  "acq.reach-people": (r, want) => ({
+    shown: [[r.budget / r.cpm, "This price is for 1,000 times shown: multiply by 1,000."], [r.budget * r.cpm, "Divide the money by the price, then multiply by 1,000."]],
+    often: [[r.people / want.shown, "The other way round: times shown, divided by the people."], [r.heavy, "This is for one person in ten. Take everybody."]],
+    heavy: [[10, "They are 10% of the people, and they saw it more often than the others. Count the times."], [(100 * r.heavy * r.people) / want.shown, "Only one person in ten saw it 12 times."], [want.heavy / 100, "This is a share as a number. The field wants a percentage: multiply by 100."]],
+  }),
+  "acq.reach-two": (r) => ({
+    both: [[r.a + r.b, "Some adults are in both groups, and this counts them twice."], [(r.a * r.b) / 100, "These are the adults who are in both groups. Count those who are in at least one."], [(r.b * (100 - r.a)) / 100, "This is only what the radio adds. Put the posters with it."], [Math.max(r.a, r.b), "The radio also reaches adults who do not see the posters."]],
+    added: [[(r.town * r.b) / 100, "Some of these adults already see the posters. Count only the others."], [(r.town * r.a * r.b) / 10000, "These adults are in both groups: the radio does not add them."]],
+  }),
+  "acq.reach-known": (r, want) => ({
+    rise: [[(100 * (r.after - r.before)) / r.before, "This is the change in percent. The question asks for points: after minus before."], [r.after, "This is the share after the campaign. Take away the share before."]],
+    effect: [[want.rise, "The region without the campaign rose too. Take its rise away."], [r.after - r.otherAfter, "This compares the two regions after the campaign only. They were not equal before."], [r.otherAfter - r.other, "This is the rise without the campaign."]],
+    people: [[(r.adults * want.rise) / 100, "Count only the points that come from the campaign."], [(r.asked * want.effect) / 100, "These are the people of the survey. The question is about all the adults of the north."], [(r.adults * r.after) / 100, "These are all the adults who know the shop. Many knew it before."]],
+  }),
+  "stat.alarm-count": (r, want) => {
+    const bad = (r.all * r.rate) / 100;
+    return {
+      caught: [[bad, "These are all the frauds. Some of them raise no alarm."], [(r.all * r.finds) / 100, "This is a share of all the orders. Only a few of them are frauds: count these first."]],
+      falseOnes: [[(r.all * r.wrong) / 100, "Take away the frauds first: this share is for the honest orders."], [(bad * r.wrong) / 100, "This share is for the honest orders, and not for the frauds."]],
+      right: [[r.finds, "This is the share of the frauds that raise an alarm. The question starts from the alarms."], [(100 * want.caught) / want.falseOnes, "Divide by all the alarms, the right ones too."], [100 - want.right, "This is the share of the alarms that are wrong."], [want.right / 100, "This is a share as a number. The field wants a percentage: multiply by 100."], [(100 * want.caught) / r.all, "Divide by the alarms, and not by all the orders."]],
+    };
+  },
+  "stat.alarm-cost": (r) => Object.fromEntries(["a", "b"].map((key) => {
+    const s = r[key], caught = (r.bad * s.finds) / 100, wrong = ((r.all - r.bad) * s.wrong) / 100, missed = r.bad - caught;
+    return [key, [
+      [(caught + wrong) * r.check, "The missed frauds cost money too."], [missed * r.loss, "Each alarm must be checked, and this costs money too."],
+      [wrong * r.check + missed * r.loss, "The right alarms are checked too: nobody knows yet that they are right."], [caught * r.check + missed * r.loss, "The honest orders with an alarm must be checked too."],
+      [(caught + wrong) * r.check + caught * r.loss, "The shop loses the frauds that are missed, and not those that are found."],
+    ]];
+  })),
+  "stat.alarm-place": (r, want) => Object.fromEntries(["a", "b"].map((key) => {
+    const bad = 10 * r[key], caught = (bad * r.finds) / 100, wrong = ((1000 - bad) * r.wrong) / 100;
+    return [key, [
+      [r.finds, "This is the share of the false reviews that are found. The question starts from the alarms."], [100 - want[key], "This is the share of the alarms that are wrong."],
+      [(100 * r.finds) / (r.finds + r.wrong), "Two shares are not two numbers of reviews. Count the reviews of this list first."], [(100 * caught) / (caught + 10 * r.wrong), "Only the true reviews can be accused wrongly. Take away the false ones first."],
+      [(caught + wrong) / 10, "This is the share of the reviews that are accused, right or wrong."],
+    ]];
+  })),
   "stat.survey-score": (r, want) => {
     const n = r.high + r.middle + r.low;
     return {

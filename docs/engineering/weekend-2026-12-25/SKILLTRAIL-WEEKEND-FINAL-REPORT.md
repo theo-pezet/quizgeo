@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`11cce5c`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`8b8e794`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -139,6 +139,7 @@
 | 193 | `6873e31` | Sessions et CSRF, brouillon qui revient (D-269 à D-271) |
 | 194 | `965f68c` | Projet serveur, cache du Runner, fichiers écrits (D-272 à D-274) |
 | 195 | `11cce5c` | Adresse donnée par un client (D-275) |
+| 196 | `8b8e794` | Sources des ventes, copywriting, liens entrants (D-276 à D-278) |
 
 ## C. Développements
 
@@ -196,7 +197,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 278 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 282 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -250,6 +251,7 @@ Les 278 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Questions rapides des nouvelles leçons : la bonne réponse se devinait à sa longueur | Le garde-fou ne regardait que la moyenne de toutes les leçons | Mauvaises réponses réécrites dans 17 leçons, contrôle leçon par leçon (D-268) |
 | Deux projets demandaient d'ouvrir un fichier que le navigateur ne montre pas | consignes écrites pour un ordinateur | consignes corrigées, rapport lu dans la console (D-272) |
 | Un navigateur passé par QA9 aurait gardé l'ancien Runner Python | cache au même nom malgré un fichier modifié | nouveau nom et garde-fou (D-273) |
+| Trois corrections nommaient une réponse par sa place alors que l'ordre est mélangé | Texte écrit d'après l'ordre du fichier | Textes repris, version 4 pour les leçons fusionnées, test qui refuse la formulation (D-280) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -262,7 +264,7 @@ Les 278 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 1 102 tests réussis le 26 décembre (après D-275), 0 échec, 0 ignoré.
+- **Node :** 1 102 tests réussis le 26 décembre (après D-278), 0 échec, 0 ignoré.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).
