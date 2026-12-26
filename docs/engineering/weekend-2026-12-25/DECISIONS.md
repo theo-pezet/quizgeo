@@ -2083,3 +2083,9 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Défaut corrigé.** Le conseil « le séparateur est peut-être `;` » exigeait `DictReader` sur la ligne même de l'erreur : jamais vrai dans un programme normal. Il lit maintenant le programme, et ne parle de colonne que si le nom est écrit sur la ligne (`totals[row["channel"]]` garde l'ancien conseil). Deux conseils de plus : signe invisible, milliers coupés par une espace. Défaut présent dans QA9.
 
 **Limites.** Tableur non ouvert : fichier fabriqué selon le format connu. Encodage Windows ancien (cp1252) non traité. La lecture française des nombres est donnée, pas devinée.
+
+## D-244 — ATLAS : `while`, `Math.floor` et `Array.isArray` sont dits là où il les faut
+
+Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre outils employés par un corrigé sans être nommés auparavant. Deux étaient indispensables : `while` avec `Math.floor` (« find the guilty order ») et `Array.isArray` (« data you did not write »). Deux phrases ajoutées aux leçons ; énoncés, corrigés et contrôles inchangés. `every` et `Math.min` restent des raccourcis facultatifs.
+
+**Limites.** La comparaison lit des mots, pas la compréhension. Les modules 2 et 3 (JavaScript) n'ont pas été passés par elle.
