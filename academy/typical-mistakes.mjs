@@ -538,6 +538,20 @@ export const TYPICAL = {
   "stat.interviews-repair": (r) => Object.fromEntries([["colour", r.small], ["form", r.large]].map(([key, x]) => [key, [
     [x.visitors * x.stuck, "Divide by the number of people in the trial."], [x.visitors - (x.visitors * x.stuck) / r.n, "These visitors go on. Count those who are stopped."], [x.visitors / r.n, "This is for one person stopped. Multiply by the number of people stopped."],
   ]])),
+  "acq.reach-people": (r, want) => ({
+    shown: [[r.budget / r.cpm, "This price is for 1,000 times shown: multiply by 1,000."], [r.budget * r.cpm, "Divide the money by the price, then multiply by 1,000."]],
+    often: [[r.people / want.shown, "The other way round: times shown, divided by the people."], [r.heavy, "This is for one person in ten. Take everybody."]],
+    heavy: [[10, "They are 10% of the people, and they saw it more often than the others. Count the times."], [(100 * r.heavy * r.people) / want.shown, "Only one person in ten saw it 12 times."], [want.heavy / 100, "This is a share as a number. The field wants a percentage: multiply by 100."]],
+  }),
+  "acq.reach-two": (r) => ({
+    both: [[r.a + r.b, "Some adults are in both groups, and this counts them twice."], [(r.a * r.b) / 100, "These are the adults who are in both groups. Count those who are in at least one."], [(r.b * (100 - r.a)) / 100, "This is only what the radio adds. Put the posters with it."], [Math.max(r.a, r.b), "The radio also reaches adults who do not see the posters."]],
+    added: [[(r.town * r.b) / 100, "Some of these adults already see the posters. Count only the others."], [(r.town * r.a * r.b) / 10000, "These adults are in both groups: the radio does not add them."]],
+  }),
+  "acq.reach-known": (r, want) => ({
+    rise: [[(100 * (r.after - r.before)) / r.before, "This is the change in percent. The question asks for points: after minus before."], [r.after, "This is the share after the campaign. Take away the share before."]],
+    effect: [[want.rise, "The region without the campaign rose too. Take its rise away."], [r.after - r.otherAfter, "This compares the two regions after the campaign only. They were not equal before."], [r.otherAfter - r.other, "This is the rise without the campaign."]],
+    people: [[(r.adults * want.rise) / 100, "Count only the points that come from the campaign."], [(r.asked * want.effect) / 100, "These are the people of the survey. The question is about all the adults of the north."], [(r.adults * r.after) / 100, "These are all the adults who know the shop. Many knew it before."]],
+  }),
   "stat.alarm-count": (r, want) => {
     const bad = (r.all * r.rate) / 100;
     return {

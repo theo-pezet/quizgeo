@@ -741,6 +741,23 @@ const FORMULAS = {
     assert.ok(large.stuck > small.stuck && Math.abs(colour - form) > 0.1 * Math.max(colour, form), "a clear difference");
     return { colour, form, choice: colour > form ? 0 : 1 };
   },
+  "acq.reach-people": ({ budget, cpm, people, heavy }) => {
+    const shown = (1000 * budget) / cpm;
+    assert.ok(Number.isInteger(people) && (shown - (people / 10) * heavy) / (0.9 * people) >= 1, "everybody reached saw it at least once");
+    return { shown, often: shown / people, heavy: (100 * heavy * people) / 10 / shown };
+  },
+  "acq.reach-two": ({ town, a, b, again }) => {
+    // Those who are missed by both are the others.
+    const missed = town * (1 - a / 100) * (1 - b / 100), added = Math.round(town - missed - (town * a) / 100);
+    assert.ok(Math.abs(added - again) > 0.2 * added, "a clear difference");
+    return { both: 100 - (100 * missed) / town, added, choice: added > again ? 0 : 1 };
+  },
+  "acq.reach-known": ({ adults, before, after, other, otherAfter, asked, margin }) => {
+    const effect = after - before - (otherAfter - other), wave = (p) => ((p / 100) * (1 - p / 100)) / asked;
+    const error = Math.sqrt(wave(before) + wave(after) + wave(other) + wave(otherAfter));
+    assert.ok(Math.abs(margin - 196 * error) < 0.006 && (effect > 1.3 * margin || effect < 0.7 * margin), "clearly one case or the other");
+    return { rise: after - before, effect, people: (adults * effect) / 100, choice: effect > margin ? 0 : 1 };
+  },
   "stat.alarm-count": ({ all, rate, finds, wrong }) => {
     const caught = all * (rate / 100) * (finds / 100), falseOnes = all * (1 - rate / 100) * (wrong / 100);
     // Bayes' theorem, without counting anybody.
@@ -1186,6 +1203,7 @@ test("worked examples are arithmetically right", () => {
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
     "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.interviews": [[1 - 0.25, 0.75], [Math.round(1000 * 0.75 ** 5) / 1000, 0.237], [100 - 23.7, 76.3], [Math.round(100 - 100 * 0.75 ** 10), 94]],
+    "acq.reach": [[90000 / 30000, 3], [Math.round(100 - 70 * 0.5), 65], [14 - 8, 6], [11 - 9, 2], [6 - 2, 4], [Math.round(50 * 0.7), 35]],
     "stat.alarm": [[50 * 0.8, 40], [950 * 0.02, 19], [Math.round((400 * 100) / 59) / 10, 67.8]],
     "stat.survey": [[(100 * 200) / 2000, 10], [50 - 20, 30], [Math.round(1960 * Math.sqrt((0.5 + 0.2 - 0.09) / 200)) / 10, 10.8]],
     "bud.finance-words": [[200000 - 185000, 15000], [20000 / 5, 4000], [15000 - 4000, 11000], [30000 + 10000 - 8000, 32000], [32000 * 0.25, 8000]],

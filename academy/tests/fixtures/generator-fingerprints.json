@@ -1210,5 +1210,16 @@
  "bank.stat.alarm@1": "23452b1495a6c2ab",
  "bank.stat.alarm@2": "23452b1495a6c2ab",
  "bank.exec.question@4": "8996b8a734f54668",
- "bank.exec.goals@4": "28f8161392736fac"
+ "bank.exec.goals@4": "28f8161392736fac",
+ "acq.reach-people@1": "24facb278715ead0",
+ "acq.reach-two@1": "5af495289bd84041",
+ "acq.reach-known@1": "e3a2474dbcaf05c9",
+ "check.acq.reach.reach@1": "a278b48deb3fd1d8",
+ "check.acq.reach.frequency@1": "af872eeda1e15f7d",
+ "check.acq.reach.overlap@1": "62fa9f9d1eae4660",
+ "check.acq.reach.limit@1": "6ae284011af46af3",
+ "check.acq.reach.clicks@1": "0ce9774da106efb2",
+ "check.acq.reach.south@1": "f1393aed1bcc12ca",
+ "bank.acq.reach@1": "3540bd5aaed6c244",
+ "bank.acq.reach@2": "3540bd5aaed6c244"
 }

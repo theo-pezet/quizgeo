@@ -110,6 +110,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "upsell, upselling, cross sell, cross selling, bundle": "bigger basket",
   "keyword research, keyword, keywords, search intent, intent, user intent, mots clés, mot clé, intention de recherche": "what they want",
   "bayes, bayes theorem, bayesian, false alarm, false alarms, false positives, false negative, false negatives, fraud detection, ai detector, precision and recall": "the alarm that is usually wrong",
+  "brand awareness, awareness, brand campaign, brand advertising, branding campaign, reach, frequency, reach and frequency, media plan, media planning, radio, television, tv, poster, posters, billboard, billboards, outdoor advertising, notoriété": "be known by people",
   "backlink, backlinks, inbound link, inbound links, link building, linkbuilding, netlinking, referring domain, referring domains, domain authority, nofollow, off-page seo, broken links": "a page that is gone",
   "cannibalisation, cannibalization, keyword cannibalisation, keyword cannibalization": "two pages, one search",
   "agent, agents, ai agent, ai agents, agentic, tool use, function calling, mcp": "looks by itself",

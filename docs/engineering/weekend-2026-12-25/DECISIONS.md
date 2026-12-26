@@ -2401,4 +2401,10 @@ Relecture complète des leçons Finance et marketing ajoutées depuis QA9 et des
 - la leçon de copywriting affirmait qu'une lampe de 6 W « ne chauffe jamais » et que « vos enfants peuvent la toucher ». C'est faux et risqué, dans une leçon sur la vérité. Remplacé par une lampe à batterie, corrigé avant la fusion de la PR 196 ;
 - trois corrections désignaient une réponse par sa place (« la deuxième est… ») alors que l'écran mélange l'ordre. Textes repris ; pour les deux leçons déjà fusionnées, par une version 4 et sans toucher aux précédentes. `content/answer-places.test.mjs` refuse maintenant cette formulation dans toutes les questions rapides.
 
-**Limites.** Relecture faite par la même personne que l'écriture : ce n'est pas une revue indépendante. Les douze missions ajoutées ont été relues ensuite sur un seul cas chacune, avec les chiffres sensibles recalculés (dates, intervalles, seuils) : rien à corriger. Les exercices Python et web n'ont pas été relus dans cette passe.
+**Limites.** Relecture faite par la même personne que l'écriture : ce n'est pas une revue indépendante. Les douze missions ajoutées ont été relues ensuite sur un seul cas chacune, avec les chiffres sensibles recalculés (dates, intervalles, seuils) : rien à corriger. Les textes et réponses des 128 activités Python du module 9 ont été relus aussi : rien à corriger. Les exercices web n'ont pas été relus dans cette passe.
+
+## D-281 — Marketing : se faire connaître (couverture, répétition, notoriété)
+
+Tout le chapitre Acquisition parlait de publicité qui vend tout de suite. Rien sur la publicité de marque, alors qu'un directeur marketing doit la défendre ou la refuser devant une direction. La leçon compte des personnes et non des affichages, mesure ce qu'un second média ajoute, puis compare une région avec campagne à une région sans, avec la marge du sondage.
+
+**Limites.** Chiffres inventés. L'indépendance de deux médias est supposée et dite ; en réalité le recouvrement est souvent plus grand. Aucun « bon » nombre de répétitions n'est donné, faute de règle sûre. L'effet à long terme sur les ventes n'est pas calculé. La part de voix n'est pas enseignée.

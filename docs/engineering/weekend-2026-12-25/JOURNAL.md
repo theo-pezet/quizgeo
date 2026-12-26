@@ -463,3 +463,4 @@
 - SEO : exercice « They recommend a page that is gone » (D-278).
 - Statistiques : leçon « The alarm that is usually wrong » (D-279). Passe Node complète après D-278 : 1 102 réussis, 0 échec.
 - Relecture critique des leçons ajoutées : une affirmation fausse et trois corrections mal adressées reprises (D-280).
+- Marketing : leçon « Be known by people who do not buy today » (D-281). Les 128 activités Python du module 9 relues : rien à corriger.

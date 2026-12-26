@@ -489,6 +489,14 @@ export const WHY_NOT = {
     ["The choice of the colour", "Many visitors arrive there, but few are stopped. The form stops more people in a month."],
     ["The form", "It stops most of those who arrive there, but few visitors do. The choice of the colour stops more people in a month."],
   ],
+  "acq.reach-two": [
+    ["The radio", "Count the adults that the radio adds: many of its listeners already see the posters. More posters add more people here."],
+    ["More posters", "Compare the two numbers of new adults. Here, the radio adds more people who have seen nothing yet."],
+  ],
+  "acq.reach-known": [
+    ["The campaign made", "Take away the rise of the south, then compare with the margin. The difference is smaller than the margin: chance alone can do this."],
+    ["It may be only", "The difference between the two regions is larger than the margin. Chance alone would do that less than 5 times in 100."],
+  ],
   "stat.alarm-cost": [
     ["Quiet", "This setting misses more frauds. Here, a missed fraud costs much more than the checks that you save."],
     ["Nervous", "This setting finds more frauds, but it makes you check many honest orders. Here, these checks cost more than the frauds."],
