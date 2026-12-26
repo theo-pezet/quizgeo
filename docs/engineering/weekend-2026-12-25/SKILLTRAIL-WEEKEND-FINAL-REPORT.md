@@ -184,7 +184,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 238 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 239 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -233,6 +233,7 @@ Les 238 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Une bonne réponse refusée environ 2 fois sur 100 dans « 200 answers, or ten questions? » (jamais publié) | mon contrôle au hasard comptait sur un tirage probable, pas certain | contrôle refait ; puis 492 829 tirages sur les 152 exercices, sans aucun refus injuste ; chaque exercice a ses propres tirages |
 | Un chapitre affiché deux fois dans les formules (jamais publié) | leçon « Stock » rangée hors de son chapitre | leçon déplacée ; vu par la CI, pas par moi |
 | « 2,5 régions » attendues dans un exercice publié | un quart de dix régions, champ en nombre entier | version 3 sans ces tirages (D-235) |
+| CI rouge sur la PR 184 : solution modèle « trop lente » | contrôle répété sans besoin, sous un garde-temps qui trace chaque ligne | contrôle allégé (D-239) ; aucun effet pour un apprenant |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

@@ -2045,3 +2045,9 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contenu.** Leçon `bud.finance-words`, fin du chapitre Budget, trois exercices : une machine et trois chiffres ; deux boutiques que l'EBITDA compare mal (l'une loue, l'autre achète) ; l'argent qu'une croissance immobilise. Formules indépendantes, erreurs types, explications des mauvais choix.
 
 **Limites.** Amortissement linéaire, sans valeur finale (dit). Ni emprunts ni impôts. Le besoin de fonds de roulement est supposé grandir comme les ventes. Chiffres inventés. Inconnu de QA9.
+
+## D-239 — `py9.llm-doubt` : un contrôle dix-huit fois moins lourd
+
+**Fait.** La CI de la PR 184 a refusé la solution modèle de `py9.llm-doubt` : plus de 5 secondes. Le garde-temps de ce test Node trace chaque ligne de Python ; ici, 0,8 seconde avec la trace et 0,13 sans. L'apprenant n'est donc pas touché ; la machine de CI était probablement chargée, ce qui n'est pas prouvé.
+
+**Correction.** Le contrôle « même graine, même résultat » fait 40 séries d'un tirage au lieu de 12 séries de 60. Il est aussi sévère (les réponses fausses échouent sur 200 tirages) et ne pèse presque plus. L'exercice n'a jamais été publié : pas de nouvelle version. Le garde-temps ne change pas.

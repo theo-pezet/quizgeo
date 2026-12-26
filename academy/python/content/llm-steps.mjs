@@ -1077,7 +1077,7 @@ def test_other_sizes():
 def test_same_seed():
     """The same seed gives the same doubt."""
     for f in (by_answer, by_question):
-        a, b = ([f(_random.Random(n), _groups([9, 2, 0, 4]), 60) for n in range(12)] for _ in range(2))
+        a, b = ([f(_random.Random(n), _groups([9, 2, 0, 4]), 1) for n in range(40)] for _ in range(2))
         assert a == b, "Two runs with the same seed give different results. Draw with rng, not with random."`),
       wrong: [
         but(S.doubt, ["[x for _ in questions for x in results[rng.choice(questions)]]", "[x for q in questions for x in results[q]]"]),

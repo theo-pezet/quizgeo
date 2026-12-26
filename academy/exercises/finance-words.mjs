@@ -10,8 +10,9 @@ export function depreciation(seed) {
   const { name, use } = r.pick([{ name: "a saw for thick wood", use: "the saw" }, { name: "an oven to dry wood", use: "the oven" }, { name: "a delivery van", use: "the van" }]);
   const years = r.pick([4, 5, 8]), each = r.step(800, 4000, 200), price = years * each;
   const revenue = r.step(120, 300, 10) * 1000, brings = r.step(6, 24, 1) * 1000;
-  // Three figures to tell apart: never the same amount twice.
-  const costs = revenue - brings - (brings === price || brings === each || brings === 2 * each ? 500 : 0);
+  // Four figures to tell apart: never the same amount twice.
+  let costs = revenue - brings;
+  while (new Set([price, each, revenue - costs, revenue - costs - each]).size < 4) costs += 100;
   return {
     id: `bud.depreciation@1-${seed}`,
     raw: { price, years, revenue, costs },
