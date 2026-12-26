@@ -1316,7 +1316,7 @@ function buildSearchIndex() {
       category: isMission ? "Mission" : "Finance lesson",
       title: lesson.title,
       subtitle: lesson.summary || chapter,
-      keywords: [chapter, lesson.summary ?? "", formulaBits, isMission ? "professional mission case recommendation" : "finance lesson concept"].join(" "),
+      keywords: [chapter, lesson.summary ?? "", lesson.keywords ?? "", formulaBits, isMission ? "professional mission case recommendation" : "finance lesson concept"].join(" "),
       lesson: [...(lesson.explain ?? []), ...(lesson.mistakes ?? []).flatMap((m) => [m.title, m.text]), lesson.professional ?? ""].join(" "),
       action: `l-lesson-${lesson.id}`,
     });

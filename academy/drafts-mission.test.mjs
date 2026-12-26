@@ -76,3 +76,9 @@ test("it is a normal Finance mission", () => {
     for (const id of Object.values(e.skillOf)) assert.ok(skills[id] && itemsFor(id).every((i) => i.lessonId !== m.id), id);
   }
 });
+
+test("someone who looks for AI texts finds the mission", async () => {
+  const { searchAcademy, searchEntry } = await import("./search.mjs");
+  const m = MISSIONS[0], entry = searchEntry({ kind: "mission", title: m.title, subtitle: m.summary, keywords: m.keywords, category: "Mission" });
+  for (const typed of ["AI", "chatbot", "ChatGPT", "copywriter", "product description", "fact check", "hallucination"]) assert.equal(searchAcademy([entry], typed).results.length, 1, typed);
+});

@@ -125,6 +125,7 @@ export const MISSIONS = [
     title: "Mission: Can the assistant write our product pages?",
     summary: "An AI assistant writes 200 texts in an hour, for almost nothing. Check what it says, count its mistakes, find the real price, then decide what may go online.",
     minutes: 45,
+    keywords: "language model copywriter product description fact check automation quality control",
     prerequisites: ["math.ratios", "fin.break-even"],
     brief: [
       "Harbor & Pine is a fictional shop. It has 200 product pages with almost no text. An AI assistant, that is, a language model, can write them all this afternoon. The owner has read five drafts and loves them.",
