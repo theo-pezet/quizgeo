@@ -32,6 +32,9 @@ const OTHERS = {
   limit: [
     `def try_to_sign_in(failures, email, now, check):\n    times = failures.setdefault(email, [])\n    while times and times[0] <= now - 900:\n        times.pop(0)\n    if len(times) == 5:\n        return "wait"\n    if not check():\n        times.append(now)\n        return "wrong"\n    failures.pop(email)\n    return "in"`,
   ],
+  session: [
+    `def who(sessions, token, now):\n    if token not in sessions:\n        return\n    s = sessions[token]\n    if s["seen"] + 1800 > now and s["start"] + 28800 > now:\n        s["seen"] = now\n        return s["email"]\n    sessions.pop(token)\ndef close_all(sessions, email, keep=None):\n    before = len(sessions)\n    for t, s in list(sessions.items()):\n        if s["email"] == email and t != keep:\n            sessions.pop(t)\n    return before - len(sessions)`,
+  ],
   sign: [
     `import hashlib\nfrom hmac import compare_digest, new\ndef is_real(secret, body, received):\n    good = new(secret.encode(), body.encode(), hashlib.sha256).hexdigest()\n    return compare_digest(good.encode(), (received or "").encode())`,
     `import hashlib, hmac\ndef signature(secret, body):\n    return hmac.new(secret.encode(), body.encode(), hashlib.sha256).hexdigest()\ndef is_real(secret, body, received):\n    try:\n        return hmac.compare_digest(received, signature(secret, body))\n    except TypeError:\n        return False`,

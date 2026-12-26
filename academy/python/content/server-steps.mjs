@@ -192,6 +192,39 @@ def try_to_sign_in(failures, email, now, check):
     return "wrong"
 ${LIMIT_END}`;
 
+const SESSION_END = `
+
+day = {
+    "phone": {"email": "ada", "start": 0, "seen": 0},
+    "computer": {"email": "ada", "start": 500, "seen": 500},
+    "tablet": {"email": "emil", "start": 0, "seen": 0},
+}
+print(who(day, "phone", 1000), who(day, "phone", 2500))
+print("after a break:", who(day, "computer", 2500))
+print("closed for Ada:", close_all(day, "ada"), "- left:", list(day))
+`;
+S.session = `IDLE = 1800      # seconds without any request: 30 minutes
+LONGEST = 28800  # seconds since the sign-in: 8 hours
+
+
+def who(sessions, token, now):
+    session = sessions.get(token)
+    if session is None:
+        return None
+    if now - session["seen"] >= IDLE or now - session["start"] >= LONGEST:
+        del sessions[token]
+        return None
+    session["seen"] = now
+    return session["email"]
+
+
+def close_all(sessions, email, keep=None):
+    closed = [t for t in sessions if sessions[t]["email"] == email and t != keep]
+    for token in closed:
+        del sessions[token]
+    return len(closed)
+${SESSION_END}`;
+
 export const SERVER_STEPS = {
   id: "server-first-steps",
   title: "On the side of the server: first steps",
@@ -871,6 +904,165 @@ def test_new_data():
       takeaway: "Count what failed, for a short time, for each account. The same idea protects a form, a search, or an API that you pay for.",
       objectives: { test_time_passes: "python.lists.write" },
     }),
+    step({
+      id: "py9.srv-session",
+      title: "Still signed in, on a phone that was lost",
+      concepts: ["web-backends", "dictionaries"],
+      goal: "End a visit after a time, and close all the visits of a person.",
+      instructions: [
+        "After the sign-in, the browser shows its token with each request. Whoever holds the token is this person: if a phone is lost, the visit must not stay open for ever. The server decides when it ends, as a page can be changed by its visitor.",
+        "sessions holds, for each token, the email, the time of the sign-in (start) and the time of the last request (seen), in seconds.",
+        "Write who(sessions, token, now). An unknown token gives None. If the last request is IDLE seconds old or more, or the sign-in LONGEST seconds old or more, remove the session and return None. Otherwise write now in seen, and return the email.",
+        "Write close_all(sessions, email, keep=None), for a lost phone or a new password. Remove all the sessions of this person, except the token keep when it is given. Return how many you removed.",
+      ],
+      starter: `IDLE = 1800      # seconds without any request: 30 minutes
+LONGEST = 28800  # seconds since the sign-in: 8 hours
+
+
+def who(sessions, token, now):
+    ...
+
+
+def close_all(sessions, email, keep=None):
+    ...
+${SESSION_END}`,
+      solution: S.session,
+      tests: tests(`
+def _one(email="ada", start=0, seen=0):
+    return {"email": email, "start": start, "seen": seen}
+
+def _who(sessions, token, now, want, what):
+    got = who(sessions, token, now)
+    assert got == want, f"{what}: {want!r} is expected. Yours: {got!r}."
+
+def _close(sessions, want, *args):
+    try:
+        got = close_all(sessions, *args)
+    except RuntimeError as e:
+        raise AssertionError(f"{e}. Do not remove from a dictionary while you go through it: first make the list of the tokens to close.")
+    assert got == want, f"close_all must return how many sessions it removed: {want}. Yours: {got!r}."
+
+def test_known():
+    """A recent request gives the email, and its time is written."""
+    sessions = {"t1": _one(), "t2": _one("emil")}
+    _who(sessions, "t2", 100, "emil", "The token t2 at 100 s")
+    assert sessions == {"t1": _one(), "t2": _one("emil", 0, 100)}, f"Only seen changes, and only for this token. Yours: {sessions!r}."
+
+def test_unknown():
+    """A token that nobody has."""
+    sessions = {"t1": _one()}
+    _who(sessions, "t9", 10, None, "An unknown token")
+    assert sessions == {"t1": _one()}, "An unknown token must change nothing."
+
+def test_silence():
+    """30 minutes without a request end the visit, and 29:59 do not."""
+    sessions = {"t1": _one(), "t2": _one("emil")}
+    _who(sessions, "t1", 1799, "ada", "1,799 s after the last request")
+    _who(sessions, "t1", 3598, "ada", "1,799 s after the new last request")
+    _who(sessions, "t2", 1800, None, "1,800 s after the last request")
+    assert "t2" not in sessions, "A session that is over must be removed from sessions."
+    _who(sessions, "t2", 1801, None, "The same token, one second later")
+
+def test_longest():
+    """After 8 hours, even somebody who never stops must sign in again."""
+    sessions = {"t1": _one("ada", 0, 28700), "t2": _one("emil", 1, 28700)}
+    _who(sessions, "t1", 28800, None, "8 hours after the sign-in")
+    assert "t1" not in sessions, "A session that is over must be removed from sessions."
+    _who(sessions, "t2", 28800, "emil", "One second less than 8 hours after the sign-in")
+
+def test_close_all():
+    """All the sessions of one person, and nobody else's."""
+    sessions = {"a": _one(), "b": _one("emil"), "c": _one(), "d": _one()}
+    _close(sessions, 3, "ada")
+    assert list(sessions) == ["b"], f"Only the session of emil must be left. Yours: {list(sessions)!r}."
+    _close(sessions, 0, "ada")
+
+def test_keep():
+    """The session of the person who asks stays open."""
+    sessions = {"a": _one(), "b": _one("emil"), "c": _one()}
+    _close(sessions, 1, "ada", "c")
+    assert sorted(sessions) == ["b", "c"], f"c must stay for ada, and b for emil. Yours: {sorted(sessions)!r}."
+
+def test_new_data():
+    """Another day, different at every test run."""
+    r = _random.Random(SEED)
+    sessions = {f"t{k}": _one(r.choice(["ada", "emil", "noor"]), r.randint(0, 900), 900) for k in range(9)}
+    mine = {t: dict(s) for t, s in sessions.items()}
+    now = 900
+    for _ in range(40):
+        now += r.choice([5, 300, 900])
+        t = f"t{r.randrange(9)}"
+        s = mine.get(t)
+        want = s["email"] if s and s["seen"] > now - 1800 and s["start"] > now - 28800 else None
+        _who(sessions, t, now, want, f"{t} at {now} s")
+        if want:
+            s["seen"] = now
+        else:
+            mine.pop(t, None)
+        assert sessions == mine, f"After {t} at {now} s, these sessions are expected: {mine!r}. Yours: {sessions!r}."
+    kept = r.choice(["t0", "t1", None])
+    gone = [t for t, s in mine.items() if s["email"] == "ada" and t != kept]
+    _close(sessions, len(gone), "ada", kept)
+    assert sorted(sessions) == sorted(set(mine) - set(gone)), f"Wrong sessions left after close_all: {sorted(sessions)!r}."`),
+      wrong: [
+        but(S.session, ['now - session["seen"] >= IDLE', 'now - session["seen"] > IDLE']),
+        but(S.session, [' or now - session["start"] >= LONGEST', ""]),
+        but(S.session, ['now - session["start"] >= LONGEST', 'now - session["start"] > LONGEST']),
+        but(S.session, ['    session["seen"] = now\n', ""]),
+        but(S.session, ["        del sessions[token]\n        return None\n", "        return None\n"]),
+        but(S.session, ["    if session is None:\n        return None\n", ""]),
+        but(S.session, [" and t != keep", ""]),
+        but(S.session, ['sessions[t]["email"] == email and t != keep', "t != keep"]),
+        but(S.session, ["    closed = [t for t in sessions if sessions[t][\"email\"] == email and t != keep]\n    for token in closed:\n        del sessions[token]\n    return len(closed)", "    n = 0\n    for t in sessions:\n        if sessions[t][\"email\"] == email and t != keep:\n            del sessions[t]\n            n += 1\n    return n"]),
+        but(S.session, ["return len(closed)", "return closed"]),
+      ],
+      hints: [
+        "sessions.get(token) gives None for an unknown token. Then look at the two times: now − seen, and now − start.",
+        "Write the new time in seen only when the session is still good. A visit that is over is removed: del sessions[token].",
+        "In close_all, first make a list of the tokens to remove, then go through this list. Python refuses a dictionary that shrinks while you read it.",
+      ],
+      docs: [["How long?", "The more there is to steal, the shorter. OWASP names 2 to 5 minutes without a request for a bank, and 15 to 30 for a site with less risk."], ["Signing out", "The button must remove the session on the server too. If only the browser forgets its token, a copy of the token still works."], ["A new password", "Close the other sessions when the password changes: it often changes because somebody else was in."]],
+      takeaway: "A visit needs an end that the server decides: after a silence, after a day of work, and as soon as the person asks for it.",
+      objectives: { test_close_all: "python.dictionaries.write" },
+    }),
+    {
+      id: "py9.srv-cookie",
+      version: 1,
+      kind: "questions",
+      mobile: ["py-http-1"],
+      title: "The page about cats that cancels orders",
+      concepts: ["web-backends"],
+      goal: "See what another site can do with the browser of your customer, and close the doors one by one.",
+      instructions: [
+        "The shop gives the token to the browser in a cookie: a short text that the browser then sends by itself with each request to the shop. This is handy, and it is also the danger: the request may start from the page of somebody else.",
+        "Ada is signed in at the shop. In another tab, she opens a page about cats, made by a stranger. Suppose that her browser sends the cookie whenever it is allowed to. Read, then answer.",
+      ],
+      code: `The answer of the shop, after the sign-in
+  Set-Cookie: session=Zk3...; Path=/; Secure; SameSite=None
+
+What the shop can do
+  GET   /orders                the orders of the person signed in
+  GET   /orders/1042/cancel    cancels the order
+  POST  /address               changes the address of delivery
+
+The page about cats, on cats.example
+  <img src="https://shop.example/orders/1042/cancel">
+  <form action="https://shop.example/address" method="post">
+    <input name="address" value="9 Thief Road">
+  </form>
+  ... and a script that sends the form as soon as the page opens`,
+      questions: [
+        { id: "q_image", prompt: "Ada only looks at the cats. What happens to her order 1042?", options: ["Nothing: she did not click on anything in the shop", "Nothing: an image can only bring back a picture", "It is cancelled: the browser asks for the address, with her cookie", "It is shown on the page about cats, with her name"], answer: 2, explain: "To show an image, the browser asks for its address. The shop sees a good cookie, and cancels. This is called CSRF: a request made in the name of the visitor, from another site.", skill: SKILL + "read" },
+        { id: "q_get", prompt: "What is wrong with GET /orders/1042/cancel, even without the cats?", options: ["The number of the order can be read in the address", "GET must only read: a link or an image is enough to call it", "A cancellation should answer 404 when it has worked", "The address is too long to be typed on a phone"], answer: 1, explain: "Browsers, search engines and previews of messages open links without asking. What changes something goes through POST, PUT, PATCH or DELETE.", skill: SKILL + "read" },
+        { id: "q_same", prompt: "The cookie becomes SameSite=Lax. What changes for the form of the stranger?", options: ["It arrives at the shop without the cookie: nobody is signed in", "It no longer leaves the page about cats", "Ada must type her password before it is sent", "It is still accepted, but written in the journal"], answer: 0, explain: "With Lax, the cookie does not travel with a form sent by another site. It still travels when Ada follows a simple link to the shop: one more reason to change nothing with GET.", skill: SKILL + "read" },
+        { id: "q_token", prompt: "The shop also puts a secret text in its own forms, new for each visit, and checks it. Why does it stop the stranger?", options: ["The secret text makes the form too long to be copied", "The stranger's page can neither read this text nor guess it", "The browser refuses to send two secrets at the same time", "It hides the address of the shop from other sites"], answer: 1, explain: "It is a CSRF token. Most frameworks have one: check that it is on. Use it with SameSite, and not in its place.", skill: SKILL + "read" },
+        { id: "q_http", prompt: "You add HttpOnly to the cookie. What does it protect against?", options: ["A stranger who listens to the network between Ada and the shop", "Another site that sends a form in her name", "Somebody who guesses her password after many tries", "A bad script in a page of the shop that wants to copy the token"], answer: 3, explain: "HttpOnly hides the cookie from the scripts of the page. This is also why a token does not go in localStorage, which every script of the page can read. Secure is the one for the network.", skill: SKILL + "read" },
+        { id: "q_cors", prompt: "A script on cats.example asks for GET /orders with fetch. The answers of the shop say nothing about other sites. What does the script get?", options: ["The orders of Ada, as she is signed in", "The orders, but without her address", "An error: the browser does not let it read the answer", "The password of Ada, but in a form that cannot be read"], answer: 2, explain: "A page may not read the answers of another site, unless that site allows it with the header Access-Control-Allow-Origin. These rules are called CORS. They protect what is read: they do not stop every request from leaving.", skill: SKILL + "read" },
+      ],
+      hints: ["The browser adds the cookie by itself. Ask who started the request, and not who is signed in.", "Reading and changing are two different dangers.", "Each word of the cookie closes one door: Secure for the network, HttpOnly for scripts, SameSite for other sites."],
+      docs: [["A good start", "Set-Cookie: session=…; Path=/; Secure; HttpOnly; SameSite=Lax. Then a CSRF token in the forms, and no change with GET."], ["Do browsers not do it alone?", "Some already refuse such cookies by default, and not all in the same way. Write your choice in the cookie."]],
+      takeaway: "A good cookie says who is signed in. It does not say who wanted the request. Check both.",
+    },
     {
       id: "py9.srv-online",
       version: 1,

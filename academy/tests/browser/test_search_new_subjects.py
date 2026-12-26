@@ -46,6 +46,8 @@ import pytest
     ("SWOT", "What will people remember about you?"),
     ("positioning", "What will people remember about you?"),
     ("persona", "What will people remember about you?"),
+    ("CSRF", "The page about cats that cancels orders"),
+    ("log out", "Still signed in, on a phone that was lost"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

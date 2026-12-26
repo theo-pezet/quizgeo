@@ -2926,6 +2926,33 @@
    ]
   },
   {
+   "id": "python:py9.srv-session",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
+   "id": "python:py9.srv-cookie",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.read"
+   ]
+  },
+  {
    "id": "python:py9.srv-online",
    "version": 1,
    "module": "server-first-steps",
@@ -6102,6 +6129,21 @@
    "from": "python:py9.srv-limit",
    "type": "practises",
    "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.srv-session",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-session",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.srv-cookie",
+   "type": "practises",
+   "to": "concept:web-backends"
   },
   {
    "from": "python:py9.srv-online",
