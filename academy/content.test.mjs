@@ -152,6 +152,19 @@ const FORMULAS = {
     assert.ok(Number.isInteger(usual) && code !== added && code <= after, "the code never tells the truth alone");
     return { usual, added, result: added * leaves - code * off - fee };
   },
+  "fin.currency-receive": ({ price, per, fee, next }) => {
+    assert.ok(Math.abs(next - per) > 0.04 && next > 0.7 && next < 1);
+    return { euros: price / per, net: (price / per) * (1 - fee / 100), choice: price / next > price / per ? 0 : 1 };
+  },
+  "fin.currency-profit": ({ price, per, next, cost }) => {
+    assert.ok(price / next - cost > 5 && price / per - cost > 5, "no loss: the lesson is about a smaller profit");
+    return { before: price / per - cost, now: price / next - cost, price: (price * next) / per };
+  },
+  "fin.currency-growth": ({ last, now, per, next }) => {
+    const pounds = (100 * (now - last)) / last, euros = (100 * (now / next - last / per)) / (last / per);
+    assert.ok(Number.isInteger(now) && Math.abs(euros) >= 1.5 && Math.abs(euros - pounds) > 4, "the two changes are clearly different");
+    return { pounds, euros, choice: now > last ? 0 : 1 };
+  },
   "exec.goal-progress": ({ start, now, target, week }) => {
     const done = (100 * (now - start)) / (target - start), time = (100 * week) / 12;
     assert.ok(Number.isInteger(now) && now > start && now < target && Math.abs(done - time) > 9.9, "whole people, on the way, and a clear answer");
@@ -1099,6 +1112,7 @@ test("worked examples are arithmetically right", () => {
     "acq.click-value": [[(10 / 400) * 100, 2.5], [40 * 0.025, 1], [1 * 0.5, 0.5], [0.2 * 500, 100], [1 * 20, 20]],
     "acq.creators": [[140 / 2, 70], [100 - 70, 30], [30 * 12, 360], [360 - 18 * 2 - 250, 74]],
     "acq.leads": [[60000 / 6000, 10], [10 / 0.25, 40], [40 / 0.2, 200], [8000 * 0.5 + 10000 * 0.2, 6000]],
+    "fin.currency": [[36 / 0.8, 45], [45 - 30, 15], [36 / 0.9, 40], [40 - 30, 10], [45 * 0.9, 40.5]],
     "exec.goals": [[3000 - 2000, 1000], [2300 - 2000, 300], [(300 / 1000) * 100, 30], [(6 / 12) * 100, 50], [(6000 * 0.5) / 3, 1000]],
     "cust.referrals": [[1000 * 0.1, 100], [100 * 3, 300], [300 * 0.1, 30], [30 * 20, 600], [30 * 0.5, 15], [600 / 15, 40]],
     "cust.carts": [[100 - (240 / 1000) * 100, 76], [(600 / 1000) * 100, 60], [(300 / 600) * 100, 50], [(240 / 300) * 100, 80]],

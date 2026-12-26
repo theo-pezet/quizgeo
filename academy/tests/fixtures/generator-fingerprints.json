@@ -1147,5 +1147,16 @@
  "bank.cust.referrals@1": "3350055c64bcecf8",
  "bank.cust.referrals@2": "3350055c64bcecf8",
  "bank.exec.goals@1": "aca3a5180e609d72",
- "bank.exec.goals@2": "aca3a5180e609d72"
+ "bank.exec.goals@2": "aca3a5180e609d72",
+ "fin.currency-receive@1": "7926526bee7b7cf2",
+ "fin.currency-profit@1": "a55cf24e69e8cd8a",
+ "fin.currency-growth@1": "2ba79fabc912da6f",
+ "check.fin.currency.way@1": "c287451d40ede7e8",
+ "check.fin.currency.other@1": "34939ad151f994da",
+ "check.fin.currency.weak@1": "1d31467de3c8dbd4",
+ "check.fin.currency.report@1": "e9facccdfaff545c",
+ "check.fin.currency.price@1": "61b7e5f5a3d51c69",
+ "check.fin.currency.cost@1": "38bdd4c1266911e1",
+ "bank.fin.currency@1": "1c03159bb2fddfa3",
+ "bank.fin.currency@2": "1c03159bb2fddfa3"
 }

@@ -19,6 +19,7 @@ import * as survey from "./survey.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
 import * as referrals from "./referrals.mjs";
+import * as currency from "./currency.mjs";
 import * as goals from "./goals.mjs";
 import * as carts from "./carts.mjs";
 import * as talk from "./interviews.mjs";
@@ -93,6 +94,9 @@ export const EXERCISES = {
   "cust.referral-cost@1": referrals.referralCost,
   "cust.referral-extra@1": referrals.referralExtra,
   "cust.referral-waves@1": referrals.referralWaves,
+  "fin.currency-receive@1": currency.currencyReceive,
+  "fin.currency-profit@1": currency.currencyProfit,
+  "fin.currency-growth@1": currency.currencyGrowth,
   "exec.goal-progress@1": goals.goalProgress,
   "exec.idea-rank@1": goals.ideaRank,
   "exec.quarter-weeks@1": goals.quarterWeeks,

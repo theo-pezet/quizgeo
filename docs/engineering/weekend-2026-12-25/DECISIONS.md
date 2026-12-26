@@ -2283,3 +2283,15 @@ Sixième étape, « Protect » : le projet D-261 n'était visible que dans la li
 **Contrôles.** 150 tirages chacun, 18 réponses fausses refusées, 47 mutants dont 14 survivants, tous dans la démonstration, le code fourni ou des longueurs de jeton plus grandes.
 
 **Limites.** Le temps de réponse trahit encore une adresse inconnue (dit dans l'exercice). Durée de session, déconnexion et cookies absents. Absent de QA9.
+
+## D-266 — Finance : vendre dans une autre monnaie
+
+**Lacune.** La recherche ne trouvait rien pour « exchange rate ».
+
+**Contenu.** `fin.currency` : passer des livres aux euros dans le bon sens, voir ce que le taux fait au profit quand le prix ne bouge pas, distinguer la croissance des clients et l'effet du taux (« constant currency »). Trois exercices, six questions, une compétence en trois facettes.
+
+**Choix.** Le taux est toujours écrit en phrase (« 1 euro = 0.85 pounds »), et l'erreur du sens est nommée dans la correction. Aucun pourcentage de frais n'est donné comme un tarif réel : la leçon renvoie à la grille du service.
+
+**Contrôles.** Formule indépendante sur 300 cas, 20 000 cas sans erreur, trois exercices joués à 390 px.
+
+**Limites.** Chiffres inventés ; couverture de change, TVA à l'étranger et prix psychologiques absents. Absente de QA9.
