@@ -56,6 +56,27 @@ const ADS_TABLES = [
   ["Texts in SQL", "LOWER(x) writes in small letters, UPPER(x) in capitals. TRIM(x) takes away the spaces at both ends. REPLACE(x, 'a', 'b') changes a piece. LENGTH(x) counts."],
 ];
 
+// A third file: visits and sales, for the question of what came before a sale.
+const VISITS = `CREATE TABLE visits (visitor TEXT, at TEXT, source TEXT);
+CREATE TABLE sales (id INTEGER PRIMARY KEY, visitor TEXT, at TEXT, amount INTEGER);
+
+INSERT INTO visits VALUES
+  ('v1', '2026-05-02 09:10', 'social'), ('v1', '2026-05-06 20:15', 'email'),
+  ('v2', '2026-05-03 12:00', 'search'), ('v2', '2026-05-09 18:30', 'social'),
+  ('v3', '2026-05-04 08:45', 'search'), ('v4', '2026-05-05 21:05', 'social'),
+  ('v5', '2026-05-07 10:00', 'email'), ('v5', '2026-05-08 10:30', 'search'),
+  ('v5', '2026-05-12 19:40', 'email');
+
+INSERT INTO sales VALUES
+  (1, 'v1', '2026-05-06 20:31', 85), (2, 'v2', '2026-05-03 12:20', 40),
+  (3, 'v3', '2026-05-04 09:02', 120), (4, 'v5', '2026-05-08 10:55', 60),
+  (5, 'v5', '2026-05-12 19:58', 35), (6, 'v6', '2026-05-10 14:00', 95);
+`;
+const VISIT_TABLES = [
+  ["The tables", "visits (visitor, at, source): one row each time a visitor arrives, with the name of the link. sales (id, visitor, at, amount): one row per sale, in whole euros. A visitor can come several times, and buy several times."],
+  ["Dates", "at is a text such as 2026-05-06 20:15. Written from the year to the minute, two dates compare like two words: the later one is the larger one."],
+];
+
 const TABLES = [
   ["The tables", "customers (id, name, city) · products (id, name, category, price, stock) · orders (id, customer_id, placed, status, delivery) · lines (order_id, product_id, quantity, price). One order has one line per product."],
   ["What the columns hold", "Prices are whole euros. lines.price is the price paid that day; products.price is today's price. placed is a text such as 2026-03-31 18:40. status is paid or cancelled. city and stock can be NULL: not known, or made to order."],
@@ -236,8 +257,43 @@ def _other(seed):
 const adsTests = (expected, body) => tests(ADS_KIT.trim() + "\n\n" + expected.trim(), body);
 const adsOne = (sql) => one(sql).replace("/data/shop.sql", "/data/ads.sql").replaceAll("shop", "ads");
 
+// Visits and sales have their own tables too.
+const VISIT_KIT = `
+def _log(visits, sales):
+    db = _sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE visits (visitor TEXT, at TEXT, source TEXT)")
+    db.execute("CREATE TABLE sales (id INTEGER PRIMARY KEY, visitor TEXT, at TEXT, amount INTEGER)")
+    db.executemany("INSERT INTO visits VALUES (?, ?, ?)", visits)
+    db.executemany("INSERT INTO sales VALUES (?, ?, ?, ?)", sales)
+    return _Row(db=db, visits=list(visits), sales=list(sales))
+
+def _export():
+    db = _sqlite3.connect(":memory:")
+    db.executescript(_Path("/data/visits.sql").read_text())
+    return _log(db.execute("SELECT * FROM visits").fetchall(), db.execute("SELECT * FROM sales").fetchall())
+
+def _other(seed):
+    """Another month, different at every test run. Two rows of one visitor never share a minute."""
+    r = _random.Random(seed)
+    people, visits, sales = [f"v{i}" for i in range(1, 15)], [], []
+    for person in people:
+        minutes = sorted(r.sample(range(0, 40000), 6))
+        when = [f"2026-05-{1 + m // 1440:02d} {m % 1440 // 60:02d}:{m % 60:02d}" for m in minutes]
+        for at in when:
+            if r.random() < 0.65:
+                visits.append((person, at, r.choice(["search", "email", "social", "partners"])))
+            elif r.random() < 0.8:
+                sales.append((person, at, r.randint(10, 200)))
+    sales += [("nobody", "2026-05-10 10:00", 70), ("v1", "2026-05-31 10:00", 55)]
+    r.shuffle(visits)
+    r.shuffle(sales)
+    return _log(visits, [(i + 1, *row) for i, row in enumerate(sales)])
+`;
+const visitTests = (expected, body) => tests(VISIT_KIT.trim() + "\n\n" + expected.trim(), body);
+const visitOne = (sql) => one(sql).replace("/data/shop.sql", "/data/visits.sql").replaceAll("shop", "log");
+
 const DEFAULTS = { version: 1, mobile: [], files: FILES };
-const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...(e.files ? ADS_TABLES : TABLES)] : undefined });
+const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...(e.files?.["visits.sql"] ? VISIT_TABLES : e.files ? ADS_TABLES : TABLES)] : undefined });
 
 const Q = {
   columns: `
@@ -324,6 +380,36 @@ WHERE orders.status = 'paid'
   AND orders.placed < '2026-04-01'
 GROUP BY month
 ORDER BY month`,
+  cohorts: `
+WITH firsts AS (
+  SELECT customer_id, MIN(placed) AS placed, strftime('%Y-%m', MIN(placed)) AS month
+  FROM orders
+  WHERE status = 'paid'
+  GROUP BY customer_id
+)
+SELECT firsts.month,
+       COUNT(DISTINCT firsts.customer_id) AS customers,
+       CASE WHEN firsts.month <= '2026-04' THEN COUNT(DISTINCT later.customer_id) END AS came_back
+FROM firsts
+LEFT JOIN orders AS later
+  ON later.customer_id = firsts.customer_id
+  AND later.status = 'paid'
+  AND later.placed > firsts.placed
+  AND julianday(date(later.placed)) - julianday(date(firsts.placed)) <= 60
+GROUP BY firsts.month
+ORDER BY firsts.month`,
+  lastVisit: `
+WITH ranked AS (
+  SELECT sales.id, sales.amount, visits.source,
+         ROW_NUMBER() OVER (PARTITION BY sales.id ORDER BY visits.at DESC) AS place
+  FROM sales
+  LEFT JOIN visits ON visits.visitor = sales.visitor AND visits.at <= sales.at
+)
+SELECT COALESCE(source, 'unknown') AS channel, COUNT(*) AS sales, SUM(amount) AS revenue
+FROM ranked
+WHERE place = 1
+GROUP BY channel
+ORDER BY revenue DESC, channel`,
   spelled: `
 SELECT LOWER(TRIM(source)) AS channel, SUM(orders) AS total
 FROM orders_by_source
@@ -1186,6 +1272,152 @@ ${NEW("QUERY", "_expected", cols("month", "revenue", "change", "total so far"))}
       docs: [["LAG and LEAD", "The value of the row before, and of the row after, in the order given in OVER. NULL when there is none."], ["SUM(…) OVER (ORDER BY …)", "Adds up from the first row to this one. With OVER (), it gives the total of all rows on each one."], ["A month without a sale", "It has no row at all, so the change then compares with an older month. Say it in your report, or start from a list of months."]],
       takeaway: "LAG looks one row up. Check that this row really is last month.",
       skill: "python.sql-analysis.write",
+    }),
+    ex({
+      id: "py8.cohorts",
+      kind: "program",
+      title: "Do the customers of January come back?",
+      concepts: ["sql-analysis", "sql-joins"],
+      goal: "Follow the customers by the month of their first order, and leave empty what nobody can know yet.",
+      instructions: [
+        "Put each customer in the month of their first paid order. For each month: the month (like 2026-01), the number of customers, and how many of them placed another paid order at most 60 days after the first one. In the order of time.",
+        "Compare the days, without the hours: julianday(date(…)) turns a day into a number. A customer who came back three times counts once.",
+        "The data stop on 30 June 2026. The customers of May and June have not had 60 days yet: for months after 2026-04, the last value is NULL, and not 0.",
+      ],
+      starter: one("SELECT customer_id, MIN(placed) AS placed, strftime('%Y-%m', MIN(placed)) AS month\nFROM orders\nWHERE status = 'paid'\nGROUP BY customer_id"),
+      solution: one(Q.cohorts),
+      tests: tests(`
+from datetime import date as _date
+
+def _expected(s):
+    mine = {}
+    for o in _paid(s):
+        mine.setdefault(o.customer_id, []).append(o.placed)
+    months = {}
+    for dates in mine.values():
+        first = min(dates)
+        day = _date.fromisoformat(first[:10])
+        back = any(d > first and (_date.fromisoformat(d[:10]) - day).days <= 60 for d in dates)
+        n, again = months.get(first[:7], (0, 0))
+        months[first[:7]] = (n + 1, again + back)
+    return [(m, n, again if m <= "2026-04" else None) for m, (n, again) in sorted(months.items())]
+
+def _orders(*rows):
+    people = sorted({r[0] for r in rows})
+    return _open(customers=[(i, f"Customer {i}", None) for i in people], products=[], lines=[], orders=[(i, c, placed, status, 0) for i, (c, placed, status) in enumerate(rows, 1)])`, `
+def test_example():
+    """In the shop of the exercise: one row per month of a first order."""
+    s = _example()
+    _check(QUERY, s, _expected(s), ${cols("month", "customers", "came back")})
+
+def test_sixty_days():
+    """The 60th day counts, even in the evening. The 61st does not."""
+    s = _orders((1, "2026-01-10 09:00", "paid"), (1, "2026-03-11 21:00", "paid"), (2, "2026-01-10 18:00", "paid"), (2, "2026-03-12 08:00", "paid"))
+    _check(QUERY, s, [("2026-01", 2, 1)], ${cols("month", "customers", "came back")})
+
+def test_once_each():
+    """Three returns make one customer. A cancelled order brings nobody back, and starts nothing."""
+    s = _orders((1, "2026-02-01 10:00", "paid"), (1, "2026-02-03 10:00", "paid"), (1, "2026-02-20 10:00", "paid"), (1, "2026-03-20 10:00", "paid"), (2, "2026-02-05 10:00", "paid"), (2, "2026-02-09 10:00", "cancelled"), (3, "2026-01-02 10:00", "cancelled"), (3, "2026-03-04 10:00", "paid"))
+    _check(QUERY, s, [("2026-02", 2, 1), ("2026-03", 1, 0)], ${cols("month", "customers", "came back")})
+
+def test_too_early_to_know():
+    """April has had its 60 days: 0 is an answer. May has not: NULL (None in Python), even if someone came back."""
+    s = _orders((1, "2026-04-30 10:00", "paid"), (2, "2026-05-01 10:00", "paid"), (2, "2026-05-04 10:00", "paid"))
+    _check(QUERY, s, [("2026-04", 1, 0), ("2026-05", 1, None)], ${cols("month", "customers", "came back")})
+
+def test_new_data():
+    """Other shops, different at every test run."""
+${NEW("QUERY", "_expected", cols("month", "customers", "came back"))}`),
+      wrong: [
+        but(Q.cohorts, ["COUNT(DISTINCT later.customer_id)", "COUNT(later.id)"]),
+        but(Q.cohorts, ["COUNT(DISTINCT firsts.customer_id)", "COUNT(*)"]),
+        but(Q.cohorts, ["LEFT JOIN", "JOIN"]),
+        but(Q.cohorts, ["CASE WHEN firsts.month <= '2026-04' THEN COUNT(DISTINCT later.customer_id) END", "COUNT(DISTINCT later.customer_id)"]),
+        but(Q.cohorts, ["THEN COUNT(DISTINCT later.customer_id) END", "THEN COUNT(DISTINCT later.customer_id) ELSE 0 END"]),
+        but(Q.cohorts, ["<= 60", "< 60"]),
+        but(Q.cohorts, ["julianday(date(later.placed)) - julianday(date(firsts.placed))", "julianday(later.placed) - julianday(firsts.placed)"]),
+        but(Q.cohorts, ["  AND later.placed > firsts.placed\n", ""]),
+        but(Q.cohorts, ["  AND later.status = 'paid'\n", ""]),
+        but(Q.cohorts, ["  WHERE status = 'paid'\n", ""]),
+        but(Q.cohorts, ["strftime('%Y-%m', MIN(placed))", "strftime('%m', MIN(placed))"]),
+      ].map(one),
+      hints: [
+        "The start code finds the first order of each customer. Put it in WITH firsts AS ( … ): one row per customer.",
+        "LEFT JOIN orders AS later ON later.customer_id = firsts.customer_id AND …: the same table comes back under another name. Put all the conditions about the later order in ON, so that a customer who never came back stays in the result.",
+        "Count people, and not orders: COUNT(DISTINCT later.customer_id). For the months that are too recent: CASE WHEN firsts.month <= '2026-04' THEN COUNT(…) END. Without ELSE, the value is NULL.",
+      ],
+      docs: [["A cohort", "A group of customers who started at the same time. Following it says if the shop keeps people better than before. The total number of customers cannot say it."], ["The same table, twice", "FROM firsts LEFT JOIN orders AS later: a table can play two parts in a query, with two names."], ["Too early to know", "A recent group always looks worse, because it has had less time. Leave the value empty until everyone has had the same number of days."]],
+      takeaway: "Give every group the same time. An empty value is more honest than a small one.",
+      skill: "python.sql-analysis.write",
+      objectives: { test_once_each: "python.sql-joins.write" },
+    }),
+    ex({
+      id: "py8.last-visit",
+      kind: "program",
+      title: "Which link came just before the sale?",
+      concepts: ["sql-analysis", "sql-joins"],
+      files: { "visits.sql": VISITS },
+      goal: "Find one row among several for each sale: the last visit before it.",
+      instructions: [
+        "Each sale goes to the source of the last visit that this visitor made before it. A visit after the sale does not count. A visit in the same minute does.",
+        "Give one row per channel: its name, the number of sales and their amount. The highest amount first; for the same amount, in alphabetical order.",
+        "A sale without any visit before it goes to a channel named unknown. The total must stay the total of the sales.",
+      ],
+      starter: visitOne("SELECT visits.source AS channel, COUNT(*) AS sales, SUM(sales.amount) AS revenue\nFROM sales\nJOIN visits ON visits.visitor = sales.visitor\nGROUP BY channel\nORDER BY revenue DESC, channel"),
+      solution: visitOne(Q.lastVisit),
+      tests: visitTests(`
+def _expected(s):
+    totals = {}
+    for _, visitor, at, amount in s.sales:
+        before = [(v[1], v[2]) for v in s.visits if v[0] == visitor and v[1] <= at]
+        channel = max(before)[1] if before else "unknown"
+        n, money = totals.get(channel, (0, 0))
+        totals[channel] = (n + 1, money + amount)
+    return sorted(((c, n, m) for c, (n, m) in totals.items()), key=lambda row: (-row[2], row[0]))`, `
+def test_example():
+    """In the export of the exercise: one row per channel."""
+    s = _export()
+    _check(QUERY, s, _expected(s), ${cols("channel", "sales", "revenue")})
+
+def test_one_visit_per_sale():
+    """Three visits before one sale: only the last one counts, and the amount is counted once."""
+    s = _log([("v1", "2026-05-03 10:00", "email"), ("v1", "2026-05-01 10:00", "social"), ("v1", "2026-05-02 10:00", "search")], [(1, "v1", "2026-05-04 10:00", 50)])
+    _check(QUERY, s, [("email", 1, 50)], ${cols("channel", "sales", "revenue")})
+
+def test_after_the_sale():
+    """A visit after the sale brought nothing. One in the same minute counts. A second sale looks again."""
+    s = _log([("v1", "2026-05-01 10:00", "social"), ("v1", "2026-05-05 10:00", "email"), ("v2", "2026-05-01 10:00", "search")], [(1, "v1", "2026-05-02 10:00", 50), (2, "v1", "2026-05-06 10:00", 20), (3, "v2", "2026-05-01 10:00", 30)])
+    _check(QUERY, s, [("social", 1, 50), ("search", 1, 30), ("email", 1, 20)], ${cols("channel", "sales", "revenue")})
+
+def test_nothing_is_lost():
+    """Nobody saw a visit, or only a later one: these sales are unknown, and still counted."""
+    s = _log([("v1", "2026-05-05 10:00", "email")], [(1, "v1", "2026-05-02 10:00", 50), (2, "v9", "2026-05-06 10:00", 20)])
+    _check(QUERY, s, [("unknown", 2, 70)], ${cols("channel", "sales", "revenue")})
+
+def test_new_data():
+    """Other months, different at every test run."""
+    for i in range(4):
+        s = _other(SEED + i)
+        _check(QUERY, s, _expected(s), ${cols("channel", "sales", "revenue")})`),
+      wrong: [
+        but(Q.lastVisit, ["  LEFT JOIN visits", "  JOIN visits"]),
+        but(Q.lastVisit, [" AND visits.at <= sales.at", ""]),
+        but(Q.lastVisit, ["visits.at <= sales.at", "visits.at < sales.at"]),
+        but(Q.lastVisit, ["ORDER BY visits.at DESC", "ORDER BY visits.at"]),
+        but(Q.lastVisit, ["PARTITION BY sales.id", "PARTITION BY sales.visitor"]),
+        but(Q.lastVisit, ["WHERE place = 1\n", ""]),
+        but(Q.lastVisit, ["COALESCE(source, 'unknown')", "source"]),
+        but(Q.lastVisit, ["ORDER BY revenue DESC, channel", "ORDER BY sales DESC, channel"]),
+      ].map(visitOne),
+      hints: [
+        "Add up the revenue of the start code by hand: it is more than the sales. A sale appears once for each visit of its visitor.",
+        "Number the visits of each sale, the latest first: ROW_NUMBER() OVER (PARTITION BY sales.id ORDER BY visits.at DESC) AS place. Do it in WITH ranked AS ( … ), then keep place = 1.",
+        "LEFT JOIN visits ON visits.visitor = sales.visitor AND visits.at <= sales.at keeps the sales without a visit. COALESCE(source, 'unknown') gives them a name.",
+      ],
+      docs: [["The latest of each", "ROW_NUMBER() OVER (PARTITION BY … ORDER BY … DESC), then keep number 1. The same recipe finds the last price of a product or the last message of a customer."], ["A rule, not the truth", "“Last visit” gives everything to the end of the road. The visit that made someone discover the shop gets nothing. The Finance mission “Who made the sale?” compares several rules."]],
+      takeaway: "Before you add up amounts after a JOIN, check that each sale is still there once.",
+      skill: "python.sql-analysis.write",
+      objectives: { test_after_the_sale: "python.sql-joins.write", test_nothing_is_lost: "python.sql-joins.write" },
     }),
     ex({
       id: "py8.audit",

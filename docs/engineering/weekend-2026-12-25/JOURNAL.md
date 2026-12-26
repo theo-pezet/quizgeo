@@ -377,3 +377,4 @@
 - Suite Node complète relancée après D-212 : 1 037 réussis, 0 échec.
 - Module 8 : « One campaign, four names », les liens d'une campagne (D-213).
 - Mission « The open day », première du chapitre de mathématiques, et parcours « An open day at the workshop » (D-214). Tous les chapitres de Finance ont maintenant une mission.
+- SQL : « Do the customers of January come back? » et « Which link came just before the sale? », conseil sur les montants trop grands après un JOIN (D-215).

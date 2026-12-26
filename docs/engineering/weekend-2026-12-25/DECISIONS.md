@@ -1817,3 +1817,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Chaque chiffre est recalculé dans un test à part, à partir des seuls faits que voit l'apprenant. Les erreurs habituelles de chaque champ ont leur explication, et une raison existe pour chaque mauvais choix.
 
 **Limites.** Chiffres inventés, textes relus par moi seul. Un petit échantillon (50 visites du café) : le corrigé le dit. Retour à QA9 : même effet que D-196.
+
+## D-215 — SQL : suivre les clients et leurs visites
+
+**Manque.** Le module SQL ne demandait jamais de suivre un groupe de clients dans le temps, ni de retrouver la dernière visite avant un achat. Ce sont deux demandes courantes à un analyste marketing.
+
+**Décision.** Deux exercices. Les cohortes par mois du premier achat, avec 60 jours pour chacun : un mois trop récent reste vide, et non à 0. Puis la dernière visite avant chaque vente, avec une ligne « unknown » pour que le total reste juste. Un conseil nouveau : si une ligne est juste mais ses montants trop grands après un JOIN, la page dit de chercher des lignes comptées deux fois. Il vaut pour tous les exercices SQL et ne change pas la note.
+
+**Contrôle.** 19 erreurs prévues refusées, 29 mutations automatiques : les 2 acceptées donnent le même résultat. Quatre autres écritures justes acceptées.
+
+**Limites.** SQLite seulement. Données inventées, textes relus par moi seul. Les deux exercices sont inconnus de QA9.
