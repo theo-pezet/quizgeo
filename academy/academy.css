@@ -594,6 +594,10 @@ a.btn {
   padding: 10px 0;
   font-weight: 700;
 }
+/* A formula is cut before its “=” first: see formulaLines. */
+.formula-part {
+  display: inline-block;
+}
 .fraction {
   display: inline-flex;
   flex-direction: column;
@@ -1122,6 +1126,7 @@ textarea:focus-visible {
   padding: 0;
 }
 .steps.plain li {
+  display: block; /* the result under the name of the level, not beside it */
   margin: 8px 0;
 }
 .fielderror {
@@ -1343,7 +1348,8 @@ table.sheet th:first-child {
   font-variant-numeric: tabular-nums;
   font-size: var(--size-s);
 }
-.datatable caption {
+.datatable caption,
+.cardtable caption {
   text-align: left;
   padding: 8px 10px 4px;
 }
@@ -1377,6 +1383,9 @@ table.sheet th:first-child {
   .datatable th {
     letter-spacing: 0;
   }
+}
+.cardtable thead th {
+  overflow-wrap: normal;
 }
 .datatable tr:last-child td {
   border-bottom: 0;
@@ -2523,7 +2532,8 @@ ol.trail button.t:hover {
   background: var(--brand-soft);
 }
 
-/* 901–1100 px: icon rail (76 px), labels visually hidden but accessible via aria-label. */
+/* 768–1100 px: a rail of 76 px, with the name under each icon. A finger has no
+   tooltip: icons alone said nothing. */
 @media (max-width: 1100px) and (min-width: 768px) {
   :root {
     --sidebar-w: 76px;
@@ -2540,15 +2550,19 @@ ol.trail button.t:hover {
     width: 100%;
   }
   .sidebar .brand .brandtext,
-  .sidebar .nav > span,
+  .sidebar .nav small,
   .sidebar .navlabel,
   .sidebar .bottom {
     display: none;
   }
   .sidebar .nav,
   .sidebar .nav-sec .nav {
+    flex-direction: column;
     justify-content: center;
-    padding: 11px 10px;
+    gap: 3px;
+    padding: 8px 2px;
+    font-size: min(0.6875rem, 1.6vw); /* large text of the browser: the word still fits */
+    text-align: center;
   }
   .sidebar .nav svg {
     width: 20px;
@@ -3767,14 +3781,14 @@ textarea,
 }
 
 /* Missions: the Harbor & Pine path */
-:is(#journey, #deliveryCase) .rows h3 {
+:is(#journey, #deliveryCase, #searchCase) .rows h3 {
   margin: 0;
   padding: 20px 12px 4px;
 }
-:is(#journey, #deliveryCase) .listrow .tag {
+:is(#journey, #deliveryCase, #searchCase) .listrow .tag {
   margin: 0;
 }
-:is(#journey, #deliveryCase) .listrow small {
+:is(#journey, #deliveryCase, #searchCase) .listrow small {
   display: block;
 }
 
@@ -3921,10 +3935,10 @@ textarea,
 
 /* Exercise lists on a phone: the state goes under the text, not beside it. */
 @media (max-width: 600px) {
-  :is(.atlas-row, :is(#journey, #deliveryCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) {
+  :is(.atlas-row, :is(#journey, #deliveryCase, #searchCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) {
     flex-wrap: wrap;
   }
-  :is(.atlas-row, :is(#journey, #deliveryCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) .status {
+  :is(.atlas-row, :is(#journey, #deliveryCase, #searchCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) .status {
     order: 1;
     flex-basis: 100%;
     text-align: left;
@@ -4129,3 +4143,21 @@ p.tag {
 
 /* A side panel title: a second-level heading, at the size of the third. */
 .side-title { font-size: var(--size-m); }
+
+/* “How this sheet works” ends with a line; the main button does not touch it. */
+.sheethow {
+  margin-bottom: 14px;
+}
+
+/* The bar at the top of a phone has room for the name of the page, not for its
+   lab too. The line above the title already says which exercise it is. */
+@media (max-width: 900px) {
+  .crumb-lab {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .pybrief > .tag {
+    display: none;
+  }
+}

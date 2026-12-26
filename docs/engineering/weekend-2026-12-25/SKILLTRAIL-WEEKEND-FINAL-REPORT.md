@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`1ef6fd5`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`5fde743`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -107,6 +107,7 @@
 | 161 | `db7e951` | Téléphone : mots et montants entiers (D-172) |
 | 162 | `90e1c5e` | ATLAS : télécharger sa page en vrais fichiers (D-173) |
 | 163 | `1ef6fd5` | Runner : un tri qui échoue dans Chrome ne réussit plus les tests (D-174) |
+| 164 | `5fde743` | Pages ATLAS : le correcteur voit body ; isolation du Runner dans la CI ; code lisible (D-175 à D-177) |
 
 ## C. Développements
 
@@ -164,7 +165,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 177 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 183 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -193,6 +194,10 @@ Les 177 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | ATLAS 0A et 1B : le correcteur ignorait les règles de `body` ; il refusait une couleur juste et acceptait un lien illisible sur fond sombre (D-175) | `body` était retiré de l'arbre lu | `body` compte ; correcteurs comparés à de vrais navigateurs dans la CI |
 | CI : les 42 tests d'isolation du Runner ATLAS n'étaient jamais lancés (D-176) | Le dossier du Runner est hors de `academy/` | Ils bloquent maintenant chaque PR |
 | Leçons, consignes, indices : du code coupé en deux ou confondu avec la phrase, dès la première leçon (D-177) | La mise en forme ne reconnaissait qu'un nom ou un appel | Elle lit une expression entière ; 3 284 textes comparés avant et après |
+| Passeport Finance : 36 compétences comptées plusieurs fois (D-178) | Une ligne par chapitre au lieu d'une par compétence | Une seule ligne ; un test le vérifie |
+| Une formule coupée sur téléphone se lisait comme une égalité fausse (D-178) | Le navigateur coupait n'importe où | Coupée d'abord avant « = » ; un test le vérifie |
+| Deux missions Finance : la bonne réponse toujours en premier (D-179) | Cas fixes, options jamais mélangées | Nouvelles versions ; un test contrôle place et longueur |
+| Menu sans aucun mot sur tablette (D-180) | Icônes seules entre 768 et 1 100 pixels | Nom sous chaque icône |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -205,7 +210,7 @@ Les 177 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 943 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
+- **Node :** 959 tests réussis le 26 décembre (10 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

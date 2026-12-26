@@ -46,3 +46,9 @@ export function formulaParts(text) {
 const signedAmounts = (html) => html.replace(/[−+±]€\d+(?:[.,]\d+)*[kM]?/g, '<span class="whole">$&</span>');
 export const formulaText = (text) =>
   text.split(/ {3,}/).map((line) => formulaParts(line).map(([code, t]) => (code ? `<code>${escapeHtml(t)}</code>` : signedAmounts(escapeHtml(t)))).join("")).join("<br>");
+
+// “Gross profit = net revenue − COGS = units × (price − unit cost)”: when there
+// is no room, a line ends before an “=”. After “−”, a phone showed “COGS = units
+// × (price − unit cost)” on its own line, which is false.
+export const formulaLines = (text) =>
+  text.split(/\s{3,}|\n/).map((line) => line.split(/ (?== )/).map((part, i) => (i ? `<span class="formula-part">${escapeHtml(part)}</span>` : escapeHtml(part))).join(" ")).join("<br>");

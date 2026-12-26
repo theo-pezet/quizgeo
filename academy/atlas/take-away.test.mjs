@@ -46,3 +46,11 @@ test("a page without a style block, or without a head, is still a whole page", (
   assert.match(work["index.html"], /href="style\.css">\n<\/head>\n<body>\n<h1>Only this/);
   assert.match(work["style.css"], /Your CSS[\s\S]*h1 \{ color: green; \}\n$/);
 });
+
+test("a whole document written in a page exercise is not put inside another one", () => {
+  const item = getFormsItem("atlas.forms-page-pictures");
+  const files = open(item, `<!doctype html>\n<html lang="en">\n<head><title>My shop</title></head>\n<body><img src="lamp.svg" alt="A lamp"></body>\n</html>`), html = files["index.html"];
+  assert.deepEqual([html.match(/<!doctype/gi).length, html.match(/<body/g).length, html.match(/<title>/g).length], [1, 1, 1]);
+  assert.match(html, /<title>My shop<\/title>[\s\S]*href="style\.css"[\s\S]*<\/head>/);
+  assert.match(files["lamp.svg"], /^<svg /);
+});

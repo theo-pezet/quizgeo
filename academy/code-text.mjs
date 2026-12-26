@@ -30,8 +30,8 @@ const SMALL_WORDS = new Set("a an and are as at be by each every for from gives 
 const PSEUDO = /^:(?:hover|focus|focus-visible|focus-within|disabled|checked|required|first-child|last-child|nth-child\([a-z]+\))(?![\w-])/;
 
 // A name and what follows it: .property, (call), [index]. Is it code, or a word?
-function named(text, from, start) {
-  let end = from + start.length, isCode = /_|^[#<]|^(?!iPhone|iPad|eBay)[a-z]+[A-Z][a-z]/.test(start);
+function named(text, from, start, known) {
+  let end = from + start.length, isCode = known?.has(start) || /_|^[#<]|^(?!iPhone|iPad|eBay)[a-z]+[A-Z][a-z]/.test(start);
   for (;;) {
     const next = /^\.[A-Za-z_]\w*/.exec(text.slice(end));
     if (next && /^[^.]*[_([]/.test(text.slice(end + 1, end + next[0].length + 1))) end += next[0].length;
@@ -49,14 +49,14 @@ function named(text, from, start) {
 }
 
 // One value of an expression: a name, a number, a text, or what is in brackets.
-function value(text, from) {
+function value(text, from, known) {
   const rest = text.slice(from), c = rest[0];
   if (c === "…") return { end: from + 1, number: true };
   if (/^[!-]?[A-Za-z_#]/.test(rest)) {
     const sign = /^[!-]/.test(rest) ? 1 : 0, name = /^(?:#[a-z][\w-]*|f?"[^"\n]*"|[A-Za-z_]\w*)/.exec(rest.slice(sign));
     if (!name) return null;
     if (name[0].endsWith('"')) return { end: from + sign + name[0].length, isCode: true };
-    return named(text, from + sign, name[0]);
+    return named(text, from + sign, name[0], known);
   }
   const number = /^-?\d[\d_]*(?:\.\d+)?(?![\w%])/.exec(rest);
   if (number) return { end: from + number[0].length, number: true };
@@ -70,8 +70,8 @@ function value(text, from) {
 
 // const total = price * quantity: from its first value to its last. A sentence
 // may hold a sign too (“2 < 3”): there must be a name and a sign of code.
-function expression(text, from, sure = false) {
-  const first = value(text, from);
+function expression(text, from, known, sure = false) {
+  const first = value(text, from, known);
   if (!first) return null;
   let { end } = first, isCode = Boolean(first.isCode), names = first.number ? 0 : 1, strong = false;
   const plain = (v, at) => v.word && SMALL_WORDS.has(text.slice(at, v.end).toLowerCase());
@@ -80,7 +80,7 @@ function expression(text, from, sure = false) {
     const sign = JOIN.exec(text.slice(end));
     if (sign) sign[1] ??= sign[2];
     if (!sign || (/^[?:]$/.test(sign[1]) && !isCode && !strong)) break;
-    const at = end + sign[0].length, next = value(text, at);
+    const at = end + sign[0].length, next = value(text, at, known);
     if (!next || plain(next, at) || (sign[1] === ":" && !text.slice(from, end).includes(" ? "))) break;
     // “a word > another word”, “page - 2”: only a name of code, or a sign that no sentence has.
     if (!next.number) names++;
@@ -93,7 +93,7 @@ function expression(text, from, sure = false) {
   if (joined && (/^(?:\/| [-+*\/] [√×]| ?[×÷−∑±·√∈≈])/.test(text.slice(end)) || /[×÷−∑±·√∈≈] ?$/.test(text.slice(0, from)))) return null;
   // “tp = true positives”: the right part is a sentence.
   if (/^[a-z]\w* = [a-z]+$/i.test(text.slice(from, end)) && (/^ (?!and |or |in )[a-z0-9]/.test(text.slice(end)) || /\bthe $/.test(text.slice(0, from)))) return null;
-  return isCode || (joined && (sure || (strong && names))) ? end : null;
+  return (isCode && (joined || !known?.has(text.slice(from, end)))) || (joined && (sure || (strong && names))) ? end : null;
 }
 
 const block = (text, from) => (text.startsWith(" {", from) ? closing(text, from + 1) : -1);
@@ -106,7 +106,7 @@ function statement(text, from) {
     if (stop > 0 && stop < 160 && !/\s/.test(rest[stop - 1]) && !rest.slice(0, stop).includes("\n") && !new RegExp(`<${m[1]}[\\s>]`).test(rest.slice(1, stop))) return from + stop + m[1].length + 3;
   }
   if ((m = /^(?:const|let|var|return) (?=\S)/.exec(rest)) && !SMALL_WORDS.has(/^\w* (\w*)/.exec(rest)[1])) {
-    const end = expression(text, from + m[0].length, true) ?? value(text, from + m[0].length)?.end;
+    const end = expression(text, from + m[0].length, undefined, true) ?? value(text, from + m[0].length)?.end;
     if (end && (text[end] === ";" || (m[0] !== "return " && / = /.test(text.slice(from, end))))) return end + (text[end] === ";" ? 1 : 0);
   }
   if ((m = /^(?:(?:if|for|while) (?=\()|function(?: \w+)? ?(?=\())/.exec(rest))) {
@@ -131,12 +131,14 @@ function statement(text, from) {
 
 export function codeParts(text) {
   const parts = [];
+  // cpa(spend, conversions) in the text: then “spend < 0” is code too, and “spend” alone stays a word.
+  const known = new Set([...text.matchAll(/\w\(([a-z_]\w*(?:, [a-z_]\w*)*)\)/g)].flatMap((m) => m[1].split(", ")).filter((name) => !SMALL_WORDS.has(name)));
   let plain = 0;
   const start = /(?<![\p{L}\p{N}_/.:@’#-])(?:#[a-z][\w-]*|[A-Za-z_]\w*|[({"'@]|\.[A-Za-z])|(?<![^\s(“]):[a-z]|<\/?[a-z][^<>\n]*>/gu;
   for (let m; (m = start.exec(text)); ) {
     const from = m.index, name = /^[#<A-Za-z_]/.test(m[0]) ? named(text, from, m[0]) : null;
     // In a text between quotes or brackets, only what is code on its own.
-    const end = statement(text, from) ?? (m[0][0] === "<" ? null : expression(text, from)) ?? (name?.isCode ? name.end : null);
+    const end = statement(text, from) ?? (m[0][0] === "<" ? null : expression(text, from, known)) ?? (name?.isCode ? name.end : null);
     if (end === null || /^(@|-[a-z])/.test(text.slice(end))) { if (name) start.lastIndex = Math.max(start.lastIndex, from + m[0].length); continue; } // not an e-mail address, nor half of a name-like-this
     if (from < plain) continue;
     parts.push([false, text.slice(plain, from)], [true, text.slice(from, end)]);

@@ -72,6 +72,10 @@ function lessonFiles(code) {
 function pageFiles(item, code) {
   const [, css, body] = /^\s*<style[^>]*>([\s\S]*?)<\/style>([\s\S]*)$/i.exec(code) ?? [null, "", code];
   const pictures = Object.keys(SHOP_PICTURES).filter((name) => code.includes(name));
+  if (/<\/head\s*>/i.test(code)) { // a whole document: it already has its first lines
+    const all = documentFiles(item, { html: code, css: "" });
+    return { ...all, files: [...all.files, ...pictures.map((name) => [name, picture(name)])], yours: "the page in index.html." };
+  }
   return {
     files: [["index.html", page(item.title, body)], ["style.css", LOOK + PLAIN + YOURS + css.trim() + "\n"], ...pictures.map((name) => [name, picture(name)])],
     yours: "the page in index.html, and your part of style.css.",

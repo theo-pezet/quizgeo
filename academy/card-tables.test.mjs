@@ -16,3 +16,10 @@ test("each cell says its column, and the table stays a table", () => {
 test("a small table and other markup are left alone", () => {
   for (const html of ["", "<p>a</p>", '<table class="table"><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>', '<table class="sheet"><tr><td>1</td></tr></table>']) assert.equal(cardTables(html), html);
 });
+
+test("a table with a caption keeps it first, whole, and only its rows become cards", () => {
+  const made = cardTables('<table class="table"><caption class="tiny">Dossier</caption><thead><tr><th scope="col">Test</th><th scope="col">Change</th><th scope="col">Notes</th></tr></thead><tbody><tr><th scope="row">E1</th><td>New page</td><td>“It wins.”</td></tr></tbody></table>');
+  assert.match(made, /role="table"><caption class="tiny">Dossier<\/caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Test<\/th>/);
+  assert.equal(made.match(/<th\b/g).length, 4);
+  assert.match(made, /<td role="cell" data-label="Notes">“It wins.”<\/td><\/tr><\/tbody><\/table>$/);
+});

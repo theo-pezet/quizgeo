@@ -1,4 +1,5 @@
 import { codeText } from "./code-text.mjs";
+import { formulaLines } from "./sheet/formula-text.mjs";
 import { coach } from "./coaching.mjs";
 import {
   begin,
@@ -24,7 +25,7 @@ import { offerHtml, unsent } from "./unsent.mjs";
 import { createPythonUI } from "./python/ui.mjs";
 import { createAtlasUI } from "./atlas/ui.mjs";
 import { isAtlasHosted, isAtlasJsWorkspaceRequested, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
-import { lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
+import { itemOf, lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
 import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
 import { findReference, pythonReference } from "./python/reference.mjs";
 import { webReference } from "./atlas/reference.mjs";
@@ -61,7 +62,7 @@ import {
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
 import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
-import { DELIVERY_CASE, journeySteps } from "./journey.mjs";
+import { DELIVERY_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
@@ -907,7 +908,7 @@ function formulaOfTheDay() {
   const practised = practisedLessons(state?.attempts ?? []);
   const l = dailyPick(LESSONS.filter((x) => x.formula && practised.has(x.id)), new Date());
   if (!l) return `<span class="visual-label">A first formula</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>`;
-  return `<span class="visual-label">Today’s formula</span><p id="formulaOfTheDay">From memory: ${esc(l.title)}</p><p class="tiny muted">${esc(l.formula.name)}. Say it or write it down before you look.</p><details data-lesson="${esc(l.id)}"><summary>Show the formula</summary><div class="formula">${l.formula.text.split(/\s{3,}|\n/).map(esc).join("<br>")}</div>${l.formula.note ? `<p class="tiny muted">${esc(l.formula.note)}</p>` : ""}${btn("Open the lesson", "l-lesson-" + l.id)}</details>`;
+  return `<span class="visual-label">Today’s formula</span><p id="formulaOfTheDay">From memory: ${esc(l.title)}</p><p class="tiny muted">${esc(l.formula.name)}. Say it or write it down before you look.</p><details data-lesson="${esc(l.id)}"><summary>Show the formula</summary><div class="formula">${formulaLines(l.formula.text)}</div>${l.formula.note ? `<p class="tiny muted">${esc(l.formula.note)}</p>` : ""}${btn("Open the lesson", "l-lesson-" + l.id)}</details>`;
 }
 function sessionPacesHtml() {
   const offer = paceOffers(state?.attempts ?? [], { chapters: CHAPTERS, lessonById })[session];
@@ -1257,7 +1258,7 @@ function library() {
 // reference for that lesson's skills, like opening the lesson.
 function lessonFormulaItems(q) {
   return LESSONS.filter((l) => l.formula && [l.title, l.formula.text, l.formula.note ?? ""].join(" ").toLowerCase().includes(q.toLowerCase()))
-    .map((l) => `<details data-lesson="${l.id}"><summary>${esc(l.title)}</summary><div class="formula">${l.formula.text.split(/\s{3,}/).map(esc).join("<br>")}</div>${l.formula.note ? `<p class="muted">${l.formula.note.split(/\s{3,}/).map(esc).join("<br>")}</p>` : ""}<p>${btn("Open the lesson", "l-lesson-" + l.id)}</p></details>`)
+    .map((l) => `<details data-lesson="${l.id}"><summary>${esc(l.title)}</summary><div class="formula">${formulaLines(l.formula.text)}</div>${l.formula.note ? `<p class="muted">${l.formula.note.split(/\s{3,}/).map(esc).join("<br>")}</p>` : ""}<p>${btn("Open the lesson", "l-lesson-" + l.id)}</p></details>`)
     .join("");
 }
 function formulaItems(q) {
@@ -1269,7 +1270,7 @@ function formulaItems(q) {
     ? extra + a
         .map(
           (f) =>
-            `<details data-index="${formulas.indexOf(f)}"><summary>${f[0]}</summary><p>${definitions[formulas.indexOf(f)]}</p><div class="formula">${f[1]}</div><p class="muted">${f[3]}</p><details data-example="${formulas.indexOf(f)}"><summary>Worked example</summary><p>${f[2]}</p></details></details>`,
+            `<details data-index="${formulas.indexOf(f)}"><summary>${f[0]}</summary><p>${definitions[formulas.indexOf(f)]}</p><div class="formula">${formulaLines(f[1])}</div><p class="muted">${f[3]}</p><details data-example="${formulas.indexOf(f)}"><summary>Worked example</summary><p>${f[2]}</p></details></details>`,
         )
         .join("")
     : "<p>No matching formula.</p>";
@@ -1628,6 +1629,10 @@ function deliveryCase() {
   const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: DELIVERY_CASE }), "Create it from “Harbor &amp; Pine — From which amount should delivery be free?”.");
   return `<div class="section" id="deliveryCase"><div class="sectionhead"><h2>One question, three labs</h2><span class="tag">Case</span></div><p class="muted">Harbor &amp; Pine offers free delivery from €50. Is it the right limit? Follow one decision from the first calculation to the final advice: by hand, with Python, then with a page for the owner. The same orders are used from start to end. Each step also gives you the figures of the previous one, so you can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
+function searchCase() {
+  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: SEARCH_CASE }), "Create it from “Harbor &amp; Pine — Which pages should we improve first?”.");
+  return `<div class="section" id="searchCase"><div class="sectionhead"><h2>From a search to a sale</h2><span class="tag">Case</span></div><p class="muted">People search, see the shop in a list of results, and few open it. Which page deserves the work, and what must change in it? Calculate by hand, read the whole report with Python, repair the page, then write your plan. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
+}
 function missions() {
   return (
     heading(
@@ -1637,8 +1642,9 @@ function missions() {
     ) +
     journeySection() +
     deliveryCase() +
+    searchCase() +
     (lessonsUI.missionRows() ? `<div class="section"><h2>Finance &amp; Analytics missions</h2><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
-    `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">Future missions: profitability audit, A/B test interpretation, SEO growth plan and website project. Planned.</div>`
+    `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">The Python lab${atlasUI ? " and ATLAS have projects of their own" : " has projects of its own"}: open ${atlasUI ? "a lab" : "the lab"} from Learn.</div>`
   );
 }
 function labCatalogPage() {
@@ -1720,7 +1726,12 @@ function render() {
     tabbar.innerHTML = tabMarkup;
     tabbar._html = tabMarkup;
   }
-  $("crumb").textContent = crumb;
+  // “ATLAS · A title and a paragraph”: on a phone, only the end has room (academy.css).
+  const cut = crumb.startsWith("Mission: ") ? 9 : crumb.lastIndexOf(" · ") + 3;
+  const where = document.createElement("span");
+  where.className = "crumb-lab";
+  where.textContent = cut > 2 ? crumb.slice(0, cut) : "";
+  $("crumb").replaceChildren(where, cut > 2 ? crumb.slice(cut) : crumb);
   if (main._html !== html) {
     main.innerHTML = html;
     main._html = html;
@@ -1869,7 +1880,7 @@ function practiceHistory() {
     .reverse()
     .map(
       (a) =>
-         `<p>${esc(a.at.slice(0, 10))} · ${a.mode === "exercise" ? esc(lessonById[a.lessonId]?.title ?? a.lessonId) : a.legacy && a.legacy.mode === null ? "Finance v1" : a.mode === "train" ? "CAC · Training" : "CAC · Deep work"} · ${esc(a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
+         `<p>${esc(a.at.slice(0, 10))} · ${a.mode === "exercise" ? esc(lessonById[a.lessonId]?.title ?? a.lessonId) : a.legacy && a.legacy.mode === null ? "Finance v1" : a.mode === "train" ? "CAC · Training" : "CAC · Deep work"} · ${esc((a.mode === "exercise" && itemOf(a.lessonId, a.itemId)?.title) || a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
     );
   const older = rows.slice(HISTORY_SHOWN);
   return (rows.slice(0, HISTORY_SHOWN).join("") || "No completed attempts yet.") + (older.length ? `<details id="olderPractice"><summary>${countText(older.length, "older result")}</summary>${older.join("")}</details>` : "");
@@ -1897,7 +1908,7 @@ function passport() {
  ${Object.entries(recommendations(state))
    .map(
      ([id, n]) =>
-       `<details><summary>Recommendation · ${esc(id)}</summary><p>${esc(n)}</p></details>`,
+       `<details><summary>Recommendation · ${esc(lessonById[id.split("@")[0]]?.title ?? id)}</summary><p>${esc(n)}</p></details>`,
    )
    .join("")}</div>`
   );
