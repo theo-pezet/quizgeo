@@ -1424,3 +1424,15 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** Toutes les réponses et tous les chiffres de l'avis modèle sont recalculés dans `seo-mission.test.mjs` à partir de ce que l'apprenant lit. Les erreurs habituelles et chaque mauvais choix ont leur explication.
 
 **À savoir.** Textes écrits et relus par moi seul. Après un retour à QA9, un exercice de cette mission resté ouvert empêche Finance d'enregistrer, sans perte (même limite que D-171).
+
+## D-182 — Projet Python « Which pages should we improve first? »
+
+**Pourquoi.** La mission SEO fait calculer trois recherches à la main. Le vrai travail commence avec le rapport complet : deux mois, 64 lignes, le nom de la marque écrit de six façons.
+
+**Décision.** Un projet d'entraînement sur la page Projects, comme les trois autres de Harbor & Pine. Trois fonctions à écrire : reconnaître le nom de la boutique, faire les totaux par page, estimer le gain en euros. Puis un avis écrit.
+
+**Ce que l'apprenant découvre.** La page la plus affichée (la table), la page la plus cliquée (le guide) et la page qui peut rapporter le plus (les étagères) sont trois pages différentes.
+
+**Vérifié.** Chiffres recalculés sans Python. 17 erreurs habituelles refusées par les tests du projet (moyenne des positions non pondérée, taux arrondi trop tôt, deux mois comptés pour un…). Une autre écriture correcte donne la même sortie. Essai complet dans le vrai Runner, Chromium.
+
+**À savoir.** Données inventées, produites par `tools/make-search-dataset.py`. Le Runner n'est pas touché.

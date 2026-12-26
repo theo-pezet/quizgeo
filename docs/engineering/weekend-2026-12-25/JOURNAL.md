@@ -318,3 +318,4 @@
 - Missions Finance relues : bonne réponse toujours en premier dans deux missions, corrigé en nouvelles versions ; raisons ajoutées à chaque mauvais choix ; dossier lisible sur téléphone (D-179).
 - Tablette regardée pour la première fois : le menu n'avait que des icônes, il a maintenant des mots (D-180).
 - Nouvelle mission Finance « The SEO plan » : quatre étapes et un avis, chiffres recalculés par un test indépendant (D-181).
+- Nouveau projet Python : lire tout le rapport de recherche et choisir les pages à améliorer, en euros (D-182).
