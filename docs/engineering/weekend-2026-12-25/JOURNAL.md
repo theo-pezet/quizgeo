@@ -444,3 +444,7 @@
 - Python : exemples dans un prompt, mise en ligne d’un site ; alias de recherche (D-263).
 - Missions : le déménagement du site, sixième étape du parcours recherche (D-264).
 - Python : mots de passe et limite d’essais côté serveur (D-265).
+- PR 191 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `9bc314e`.
+- Finance : « Sell in another currency » (D-266).
+- Marketing : « What will people remember about you? », SWOT, positionnement, persona (D-267).
+- Questions rapides : mauvaises réponses réécrites dans 17 leçons, garde-fou par leçon (D-268).

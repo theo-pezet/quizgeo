@@ -417,6 +417,18 @@ export const WHY_NOT = {
     ["The large account", "It has more followers, but what counts is the price of 1,000 views, and here it is higher."],
     ["The small account", "A larger part of its followers watch, but what counts is the price of 1,000 views, and here it is higher."],
   ],
+  "fin.currency-receive": [
+    ["More euros", "One euro will buy more pounds. So the same pounds buy fewer euros."],
+    ["Fewer euros", "One euro will buy fewer pounds. So the same pounds buy more euros."],
+  ],
+  "fin.currency-growth": [
+    ["Spent more", "In pounds, which is what they pay, the sales went down. The rate only changes the euros."],
+    ["Spent less", "In pounds, which is what they pay, the sales went up. The rate only changes the euros."],
+  ],
+  "exec.position-message": [
+    ["Sentence A", "Fewer people could say both after sentence A. A better part among those who understood does not bring back the others."],
+    ["Sentence B", "Fewer people could say both after sentence B. A better part among those who understood does not bring back the others."],
+  ],
   "exec.goal-progress": [
     ["Ahead", "A smaller part of the way is done than of the time. Count the way from the start, and not from zero."],
     ["Late", "A larger part of the way is done than of the time that has passed."],
