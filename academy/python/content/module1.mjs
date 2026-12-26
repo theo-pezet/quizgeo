@@ -3,6 +3,7 @@
 // f-strings, splitting, urllib.parse, regular expressions, CSV files);
 // the project then grows one script, step by step, from guided to
 // autonomous. The final script runs as is with a local Python 3.10+.
+import { COMPUTER_STEPS } from "./computer-steps.mjs";
 import { FILE_EXPORTS, FILE_STEPS } from "./file-steps.mjs";
 
 const CSV_URLS = `url
@@ -991,6 +992,7 @@ def test_new_file():
       takeaway: "Reading, aggregating and writing a file is the skeleton of every reporting script.",
     },
     ...FILE_EXPORTS,
+    ...COMPUTER_STEPS,
     ...PROJECT_STEPS,
   ],
 };

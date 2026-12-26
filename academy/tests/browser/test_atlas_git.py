@@ -7,7 +7,7 @@ from phone import open_item_on_phone
 from test_atlas_forms import open_item, run_tests, solution, write
 from test_atlas_js import _make_page, js_browser, js_origins, jspage, open_atlas  # noqa: F401
 
-ITEMS = ["first", "staging", "read", "undo", "ignore", "branches", "conflict", "share", "back", "week", "lost"]
+ITEMS = ["first", "staging", "read", "undo", "ignore", "branches", "conflict", "share", "back", "week", "lost", "computer"]
 FITS = "document.documentElement.scrollWidth <= innerWidth"
 
 
@@ -65,7 +65,7 @@ def test_saved_work_help_place_and_passport(jspage):  # noqa: F811
     p.reload()
     open_atlas(p)
     entry = p.locator("[data-atlas-module='atlas.module-12']")
-    assert "1 of 11 passed" in entry.inner_text()
+    assert "1 of 12 passed" in entry.inner_text()
     order = p.locator("[data-atlas-module]").evaluate_all("(l) => l.map((e) => e.dataset.atlasModule)")
     assert order[-2:] == ["atlas.module-11", "atlas.module-12"]
     p.click("[data-action='atlas-forms-open-atlas.forms-git-undo']")
@@ -74,4 +74,15 @@ def test_saved_work_help_place_and_passport(jspage):  # noqa: F811
     act(p, "skill")
     row = p.locator("#module12Passport [data-forms-skill='web.git-undo.apply']")
     assert "With guidance" in row.inner_text()
+    assert p.errors == []
+
+
+def test_the_words_of_git_lead_to_the_new_computer(jspage):  # noqa: F811
+    p = jspage
+    p.set_viewport_size({"width": 1200, "height": 900})
+    for words in ("git config", "please tell me who you are", "divergent branches"):
+        p.click("#globalSearchBtn")
+        p.fill("#globalSearchInput", words)
+        p.locator("#globalSearchResults", has_text="A new computer").wait_for()
+        p.keyboard.press("Escape")
     assert p.errors == []

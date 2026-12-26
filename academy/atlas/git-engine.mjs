@@ -7,6 +7,8 @@
 //
 // A repository: { files, index, commits, branches, head, remote, tracking, upstream, merging, reverting }
 // files, index and trees are { path: text }. head is a branch name.
+// settings, { global, local }, is there only on a new computer (setup.newComputer)
+// or after a git config. Without it, the computer is ready: DEFAULTS.
 
 export const GIT_LIMITS = Object.freeze({ lines: 80, lineChars: 400, files: 30, fileChars: 4000, commits: 80, outputLines: 400 });
 
@@ -146,8 +148,9 @@ const NEW = () => ({ files: {}, index: null, commits: {}, branches: {}, head: "m
 // setup: { files, history: [{ message, files, author, branch, remoteOnly }] }.
 // Each step gives the files that change (null removes one). setup.play: commands
 // already played when the exercise opens.
-export function openRepository({ files = {}, commits = null, remote = false, head = "main" } = {}) {
+export function openRepository({ files = {}, commits = null, remote = false, head = "main", newComputer = false } = {}) {
   const repo = NEW();
+  if (newComputer) repo.settings = { global: {}, local: {} };
   if (commits) {
     repo.index = {};
     for (const step of commits) {
@@ -352,15 +355,28 @@ function mergeInto(repo, id, label, message, out, { apart = false, only = false 
   const theirs = ancestors(repo, id);
   const base = history(repo, mine).find((c) => theirs.has(c.id));
   if (!base) fatal("refusing to merge unrelated histories");
+  const author = signer(repo);
   const notes = [], plan = apply(repo, base.tree, repo.commits[id].tree, label, notes);
   guard(repo, plan, "merge");
   out.push(...notes);
   land(repo, plan);
   repo.merging = { kind: "merge", parents: [mine, id], message };
   if (plan.conflicts.length) fail("Automatic merge failed; fix conflicts and then commit the result.");
-  repo.branches[repo.head] = store(repo, { parents: [mine, id], message, tree: repo.index });
+  repo.branches[repo.head] = store(repo, { parents: [mine, id], message, tree: repo.index, author });
   endMerge(repo);
   out.push("Merge made by the 'ort' strategy.", summary(repo, tip(repo)));
+}
+
+// ---- Settings (git config) ----------------------------------------------------------
+
+const DEFAULTS = Object.freeze({ "user.name": "You", "user.email": "you@example.com", "init.defaultbranch": "main", "pull.rebase": "false" });
+const settingsOf = (repo) => repo.settings ?? { global: DEFAULTS, local: {} };
+export const setting = (repo, key) => { const { global, local } = settingsOf(repo), k = key.toLowerCase(); return own(local, k) ? local[k] : own(global, k) ? global[k] : undefined; };
+// The name that goes in a commit. Without one, Git refuses to write it.
+function signer(repo) {
+  const name = setting(repo, "user.name")?.trim(), email = setting(repo, "user.email")?.trim();
+  if (!name || !email) fatal(`Author identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email "you@example.com"\n  git config --global user.name "Your Name"\n\nto set your account's default identity.\n(${name ? "The email" : email ? "The name" : "The name and the email"} ${name || email ? "is" : "are"} missing.)`);
+  return repo.settings ? `${name} <${email}>` : "You";
 }
 
 const flags = (args, known) => {
@@ -387,8 +403,39 @@ const flags = (args, known) => {
 const GIT = {
   init(repo, args, out) {
     if (args.length) NOT_HERE(args[0]);
-    out.push(repo.index ? "Reinitialized existing Git repository" : "Initialized empty Git repository");
-    repo.index ??= {};
+    if (repo.index) return out.push("Reinitialized existing Git repository");
+    const wanted = setting(repo, "init.defaultBranch");
+    if (wanted !== undefined) validName(wanted);
+    else out.push("hint: Using 'master' as the name for the initial branch. This default branch name", "hint: is subject to change. To choose the name for all your new repositories:", "hint:   git config --global init.defaultBranch <name>");
+    repo.head = wanted ?? "master";
+    repo.index = {};
+    out.push("Initialized empty Git repository");
+  },
+  config(repo, args, out) {
+    const { seen, rest } = flags(args, { "--global": 1, "--local": 1, "--list": 1, "-l": 1, "--unset": 1 });
+    if (seen["--global"] && seen["--local"]) fail("error: only one config file at a time", 129);
+    if (seen["--local"] && !repo.index) fatal("--local can only be used inside a git repository");
+    const now = settingsOf(repo);
+    if (seen["--list"] || seen["-l"]) {
+      if (rest.length) fail("error: wrong number of arguments, should be 0", 129);
+      for (const place of seen["--global"] ? ["global"] : seen["--local"] ? ["local"] : ["global", "local"]) for (const k of sorted(now[place])) out.push(`${k}=${now[place][k]}`);
+      return;
+    }
+    if (!rest.length || rest.length > 3) fail(`Write a name and a value: git config --global user.name "Your Name"${rest.length > 3 ? "\nA value of several words goes between quotes." : ""}`, 129);
+    const [name, value] = rest, key = name.toLowerCase(), place = seen["--global"] ? "global" : "local";
+    if (!name.includes(".")) fail(`error: key does not contain a section: ${name}`);
+    if (/\..*\./.test(name)) NOT_HERE(`The setting ${name}`);
+    if (!/^[a-z0-9-]+\.[a-z][a-z0-9-]*$/.test(key)) fail(`error: invalid key: ${name}`);
+    if (value === undefined && !seen["--unset"]) {
+      const found = seen["--global"] || seen["--local"] ? (own(now[place], key) ? now[place][key] : undefined) : setting(repo, key);
+      if (found === undefined) fail(""); // Git says nothing here either
+      return out.push(found);
+    }
+    if (place === "local" && !repo.index) fatal("not in a git directory\nWith --global, the setting is for all the repositories of this computer.");
+    if (seen["--unset"]) { if (!own(now[place], key)) fail("", 5); } else if (value.length > 200 || (!own(now[place], key) && Object.keys(now[place]).length >= 20)) fail("There is no more room in this exercise.");
+    repo.settings = { global: copy(now.global), local: copy(now.local) };
+    if (seen["--unset"]) delete repo.settings[place][key];
+    else repo.settings[place][key] = value;
   },
   status(repo, args, out) {
     const { seen } = flags(args, { "-s": 1, "--short": 1 });
@@ -438,6 +485,7 @@ const GIT = {
     const { seen, rest } = flags(args.flatMap((a) => (a === "-am" ? ["-a", "-m"] : /^-am./.test(a) && a !== "-amend" ? ["-a", "-m" + a.slice(3)] : a.startsWith("--message=") ? ["-m", a.slice(10)] : [a])), { "-m": "value", "--message": "value", "-a": 1, "--all": 1, "--no-edit": 1 });
     if (rest.length) fail(`error: pathspec '${rest[0]}' did not match any file(s) known to git\n${seen["-m"] === undefined && seen["--message"] === undefined ? 'The message comes after -m: git commit -m "What changed"' : "Write the message between quotes."}`);
     if (repo.conflicts.length && !(seen["-a"] || seen["--all"])) fail(["error: Committing is not possible because you have unmerged files.", "hint: Fix them up in the work tree, and then use 'git add/rm <file>'", ...repo.conflicts.map((p) => `U\t${p}`), "fatal: Exiting because of an unresolved conflict."].join("\n"), 128);
+    const author = signer(repo);
     const before = [repo.index, repo.conflicts];
     const giveUp = (text) => { [repo.index, repo.conflicts] = before; fail(text); };
     if (seen["-a"] || seen["--all"]) {
@@ -455,7 +503,7 @@ const GIT = {
     if (!message) giveUp("Aborting commit due to empty commit message.");
     const first = !tip(repo);
     const parents = repo.merging?.kind === "merge" ? repo.merging.parents : first ? [] : [tip(repo)];
-    repo.branches[repo.head] = store(repo, { parents, message, tree: repo.index });
+    repo.branches[repo.head] = store(repo, { parents, message, tree: repo.index, author });
     endMerge(repo);
     out.push(`[${repo.head}${first ? " (root-commit)" : ""} ${tip(repo)}] ${message.split("\n")[0]}`, ...(parents.length > 1 ? [] : [summary(repo, tip(repo))]));
   },
@@ -571,7 +619,7 @@ const GIT = {
     land(repo, plan);
     if (plan.conflicts.length) { repo.merging = { kind: "revert", message }; fail(`error: could not revert ${id}... ${c.message.split("\n")[0]}\nhint: after resolving the conflicts, mark them with "git add <file>", then run "git revert --continue".`); }
     if (!differ(headTree(repo), repo.index).length) fail("nothing to commit, working tree clean");
-    repo.branches[repo.head] = store(repo, { parents: [tip(repo)], message, tree: repo.index });
+    repo.branches[repo.head] = store(repo, { parents: [tip(repo)], message, tree: repo.index, author: signer(repo) });
     out.push(`[${repo.head} ${tip(repo)}] ${message.split("\n")[0]}`, summary(repo, tip(repo)));
   },
   branch(repo, args, out) {
@@ -652,7 +700,14 @@ const GIT = {
     GIT.fetch(repo, [], out);
     if (!name) fail(`There is no tracking information for the current branch.\nUse: git push -u origin ${repo.head}`);
     if (!own(repo.tracking, name)) fatal(`couldn't find remote ref ${name}`);
-    mergeInto(repo, repo.tracking[name], repo.tracking[name], `Merge branch '${name}' of the shop's server${repo.head === "main" ? "" : ` into ${repo.head}`}`, out, { only: seen["--ff-only"] });
+    const way = setting(repo, "pull.rebase"), only = seen["--ff-only"] || (!seen["--ff"] && setting(repo, "pull.ff") === "only");
+    const mine = tip(repo), theirs = repo.tracking[name], apart = !ancestors(repo, mine).has(theirs) && !ancestors(repo, theirs).has(mine);
+    if (apart && !only && !seen["--no-rebase"]) {
+      if (way === undefined && !seen["--ff"]) fatal(["Need to specify how to reconcile divergent branches.", "hint: You have divergent branches and need to specify how to reconcile them.", "hint: You can do so by running one of the following commands before your next pull:", "hint:   git config pull.rebase false  # merge", "hint:   git config pull.rebase true   # rebase", "hint:   git config pull.ff only       # fast-forward only", 'hint: You can replace "git config" with "git config --global" to set a default', "hint: preference for all repositories."].join("\n"));
+      if (/^(true|yes|on|1)$/i.test(way ?? "")) NOT_HERE("A pull with rebase = true");
+      if (way !== undefined && !/^(false|no|off|0|)$/i.test(way)) fatal(`invalid value for 'pull.rebase': '${way}'`);
+    }
+    mergeInto(repo, repo.tracking[name], repo.tracking[name], `Merge branch '${name}' of the shop's server${repo.head === "main" ? "" : ` into ${repo.head}`}`, out, { only });
   },
   push(repo, args, out) {
     const { seen, rest } = flags(args, { "-u": 1, "--set-upstream": 1 });
@@ -790,9 +845,9 @@ function play(repo, line, out) {
     if (!verb) fail("Write a command after git, for example git status.");
     if (!own(GIT, verb)) {
       const near = Object.keys(GIT).find((k) => distance(k, verb) <= (k.length > 3 ? 2 : 1));
-      fail(["stash", "rebase", "tag", "clone", "cherry-pick", "config", "mv", "blame", "bisect", "worktree", "clean"].includes(verb) ? `git ${verb} exists, but it is not part of this course.` : `git: '${verb}' is not a git command.${near ? ` Did you mean git ${near}?` : ""}`);
+      fail(["stash", "rebase", "tag", "clone", "cherry-pick", "mv", "blame", "bisect", "worktree", "clean"].includes(verb) ? `git ${verb} exists, but it is not part of this course.` : `git: '${verb}' is not a git command.${near ? ` Did you mean git ${near}?` : ""}`);
     }
-    if (!repo.index && verb !== "init") fatal("not a git repository (or any of the parent directories): .git");
+    if (!repo.index && verb !== "init" && verb !== "config") fatal("not a git repository (or any of the parent directories): .git");
     return GIT[verb](repo, more, out);
   }
   if (own(SHELL, name)) return SHELL[name](repo, rest, out);
@@ -836,7 +891,7 @@ export function runCommands(setup, source) {
     } catch (e) {
       if (!(e instanceof GitError)) throw e;
       code = e.code;
-      out.push(...e.message.split("\n"));
+      if (e.message) out.push(...e.message.split("\n"));
       const near = nearName(repo, e.message);
       if (near) out.push(near);
     }

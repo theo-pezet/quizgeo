@@ -5,6 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { COMPUTER_STEPS } from "./content/computer-steps.mjs";
 import { FILE_EXPORTS, FILE_STEPS } from "./content/file-steps.mjs";
 import { EXERCISES } from "./content/index.mjs";
 
@@ -21,6 +22,10 @@ const OTHERS = {
   "file-write": [
     `import csv\ndef save_prices(path, prices):\n    with open(path, "w", newline="") as f:\n        w = csv.writer(f)\n        w.writerow(["product", "price"])\n        w.writerows((k, "%.2f" % v) for k, v in prices.items())\n    return path`,
     `import csv\ndef save_prices(path, prices):\n    f = open(path, mode="w", encoding="utf-8")\n    w = csv.DictWriter(f, ["product", "price"], quoting=csv.QUOTE_ALL, lineterminator="\\n")\n    w.writeheader()\n    w.writerows([{"price": format(prices[k], ".2f"), "product": k} for k in prices])\n    f.close()`,
+  ],
+  "file-walk": [
+    `import os.path\ndef go(here, path):\n    return os.path.normpath(os.path.join(here, path))\ndef opens(here, path, files):\n    if go(here, path) in files:\n        return go(here, path)`,
+    `def go(here, path):\n    if not path.startswith("/"):\n        path = here + "/" + path\n    out = []\n    for n in path.split("/"):\n        if n == "..":\n            if out:\n                out.pop()\n        elif n and n != ".":\n            out.append(n)\n    return "/" + "/".join(out)\ndef opens(here, path, files):\n    return next((f for f in files if f == go(here, path)), None)`,
   ],
   "file-french": [
     `import csv\ndef revenue_by_product(path):\n    out = {}\n    text = open(path, encoding="utf-8").read().lstrip("\\ufeff")\n    for r in csv.DictReader(text.splitlines(), delimiter=";"):\n        n = "".join(c for c in r["Montant"] if c in "0123456789,-").replace(",", ".")\n        out[r["Produit"]] = round(out.get(r["Produit"], 0) + float(n), 2)\n    return out`,
@@ -41,7 +46,7 @@ test("other right ways of writing pass", { timeout: 60_000 }, async (t) => {
   const harness = py.globals.get("dict")();
   py.runPython(readFileSync(new URL("../python-runner/harness.py", import.meta.url), "utf8"), { globals: harness });
   py.runPython("import os\nos.makedirs('/data', exist_ok=True)");
-  for (const ex of [...FILE_STEPS, ...FILE_EXPORTS]) for (const code of OTHERS[ex.id.slice(4)]) for (const seed of [1, 7, 99, 12345]) {
+  for (const ex of [...FILE_STEPS, ...FILE_EXPORTS, COMPUTER_STEPS[0]]) for (const code of OTHERS[ex.id.slice(4)]) for (const seed of [1, 7, 99, 12345]) {
     for (const [name, text] of Object.entries(ex.files ?? {})) py.FS.writeFile("/data/" + name, text);
     const ns = py.globals.get("dict")();
     await harness.get("run_main")(code, ns);

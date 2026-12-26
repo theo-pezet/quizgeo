@@ -106,6 +106,16 @@ const MUTANTS = [
   ["back", "the wrong commit was reversed", "git revert HEAD~2", "git revert HEAD~1", ["prices-right", "others-kept"], "€12"],
   ["back", "nothing was sent", "git push\n", "", ["sent"], "received nothing"],
   ["back", "--hard loses the work", "git reset --soft", "git reset --hard", ["redone"], "lost"],
+  ["computer", "for this folder only", /--global user/g, "user", ["who"], "for this folder only"],
+  ["computer", "no quotes around the name", '"Noor Haddad"', "Noor Haddad", ["who", "signed"], "only the first word"],
+  ["computer", "the name of the example", '"Noor Haddad"', '"Your Name"', ["who", "signed"], "Your Name"],
+  ["computer", "another name wins in the folder", "git config --global init", "git config user.name Ana\ngit config --global init", ["who", "signed"], "wins over"],
+  ["computer", "no choice for pull", "git config --global pull.rebase false\n", "", ["choices", "both-there"], "pull.rebase has no value"],
+  ["computer", "rebase", "pull.rebase false", "pull.rebase true", ["choices", "both-there"], "true"],
+  ["computer", "master", "defaultBranch main", "defaultBranch master", ["choices"], "master"],
+  ["computer", "never committed", /git commit.*\n/g, "", ["signed", "both-there"], "in no commit"],
+  ["computer", "a message that says nothing", /"Open one hour later"/g, '"update"', ["signed"], "does not say what changed"],
+  ["computer", "not sent", "git push\n", "", ["both-there"], "received nothing"],
   ["week", "the key was committed", /^echo.*\ngit add .gitignore\n/, "git add .\n", ["key-safe"], "holds the key"],
   ["week", "the rule was not saved", /^git add .gitignore\ngit commit.*\n/m, "", ["key-safe"], "not saved on main"],
   ["week", "no branch", /git switch .*\n|git merge winter\n/g, "", ["winter-branch"], "no branch called winter"],
@@ -149,6 +159,8 @@ const OTHERS = [
   ["back", "keeps the last commit in two steps", "git reset --soft HEAD~1\ngit add faq.txt", "git reset HEAD~1\ngit add returns.txt faq.txt"],
   ...["branches", "conflict", "week"].map((name) => [name, "a merge with its own commit", /git merge (?!-)/g, "git merge --no-ff "]),
   ...["first", "staging", "share"].map((name) => [name, "a message glued to -m", / -m "/g, ' -m"']),
+  ["computer", "the choices first, the email in capitals of the key", /^[\s\S]*$/, 'git config --global pull.rebase false\ngit config --global init.defaultbranch main\ngit config --global USER.NAME "Noor Haddad"\ngit config --global user.email noor@harborpine.example\ngit add .\ngit commit -m "Open one hour later"\ngit fetch\ngit merge origin/main\ngit push\n'],
+  ["computer", "a wrong name, corrected before the commit", 'user.name "Noor Haddad"', 'user.name Noor\ngit config --global user.name "Noor Haddad"'],
   ["week", "a full revert", /git restore --source.*\n.*\n/, "git revert HEAD~2\n"],
   ["week", "pull before the branch", /git switch -c winter\n/, "git switch -c winter\ngit switch main\ngit pull\ngit switch winter\n", (code) => code.replace("HEAD~3", history(playGit(item("week"), "").repo).at(-1).id)],
 ];
@@ -167,6 +179,10 @@ test("the messages of Git and the marks of a conflict are the usual ones", () =>
   assert.match(out(item("branches").setup, "git comit -m 'a'"), /'comit' is not a git command\. Did you mean git commit\?/);
   assert.match(out(item("branches").setup, "git stash"), /exists, but it is not part of this course/);
   assert.match(out(item("branches").setup, "git push --force"), /not part of this course/);
+  assert.match(out(item("computer").setup, item("computer").starter), /Please tell me who you are/);
+  assert.match(out(item("computer").setup, "git config --global user.name A\ngit config --global user.email a@b.c\ngit commit -am 'New hours here'\ngit pull"), /Need to specify how to reconcile divergent branches/);
+  assert.equal(out(item("branches").setup, "git config user.name"), "You");
+  assert.equal(out(item("branches").setup, "git config user.name Ada\ngit config --global user.name Noor\ngit config user.name"), "Ada", "the folder wins over the computer");
   assert.match(out(item("branches").setup, "commit -m 'a'"), /Did you mean git commit\?/);
   assert.match(out(item("branches").setup, "git commit -m Correct the phone"), /between quotes/);
   assert.match(out(item("branches").setup, "echo 'a' > contact.txt\ngit commit -a"), /git commit -m/);
@@ -221,6 +237,7 @@ test("an attempt stores what was wrong, and its verdict is always computed again
 const FINGERPRINTS = {
   "atlas.forms-git-back@1": "365139b23137fcbdd80e6894a68a5d50",
   "atlas.forms-git-branches@1": "19eccfa3b9a3df3957613267c7294df8",
+  "atlas.forms-git-computer@1": "8f5156594fc55fbe40da2766d9b49167",
   "atlas.forms-git-conflict@1": "1e32fb187c2e23d45d52baa37515bb8f",
   "atlas.forms-git-first@1": "a013285d2c42eb43b41f88d0fbc45c89",
   "atlas.forms-git-ignore@1": "74d5d0857a0cb06137a0258e007dfa10",

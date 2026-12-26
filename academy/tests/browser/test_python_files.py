@@ -10,6 +10,7 @@ pytestmark = pytest.mark.skipif(not HAS_PYODIDE, reason="Pyodide not fetched")
 @pytest.mark.parametrize("ex, shown, break_it, said", [
     ("py9.file-lines", "- The café near you is lovely", ("line.strip()", "line"), "Message 1"),
     ("py9.file-rows", "123.5", ('int(row["quantity"]) * ', ""), "is expected"),
+    ("py9.file-walk", "/home/noor/shop -> /home/noor/shop/exports/june.csv", ('if name == ".."', 'if name == "up"'), "arrives at"),
     ("py9.file-write", '"Shelf, white",39.50', ("        w.writeheader()\n", ""), "The first line must hold"),
 ])
 def test_a_wrong_answer_is_told_and_a_right_one_passes(page, ex, shown, break_it, said):  # noqa: F811
