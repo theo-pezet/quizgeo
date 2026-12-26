@@ -38,6 +38,7 @@ export const ALREADY_HERE = Object.freeze({
     python("py8.last-visit", "Which link came just before the sale?"),
   ]),
   "marketing-strategy": Object.freeze([
+    mission("exec.position", "What will people remember about you?"),
     item("Customer Economics", "Finance", "l-chapter-customer"),
     mission("stat.interviews", "Talk to ten customers"),
     mission("cust.referrals", "Customers who bring customers"),

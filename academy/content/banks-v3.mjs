@@ -365,6 +365,78 @@ export const WRONG_V3 = {
     luck: ["The process was right, since the result was good", "Analysis slows down launches that would work anyway"],
     review: ["The results of marketing and the results of finance", "The people who agreed and the people who did not"],
   },
+  // The lessons written in December 2026: their wrong answers were often too short.
+  "fin.promotions": {
+    "best-week": ["Which channel brought the most orders, and who runs it?", "Can we make the same offer again as early as next week?"],
+    basket: ["No: the average basket is still under the limit of €60", "Yes: each customer now spends €7 more than before"],
+  },
+  "fin.sheet-lookup": {
+    silent: ["A cell that shows #N/A in the table", "A cell that shows #REF! after a move"],
+  },
+  "fin.sheet-check": {
+    growing: ["The whole column A, down to the end", "Only the cell A5, on its own line"],
+  },
+  "fin.sheet-dates": {
+    "month-unfinished": ["May is 56% lower than April: find out why", "April was an exception, May is normal again"],
+    "which-date": ["Read it as 3 April, as in Europe", "Read it as 4 March, as in the US"],
+  },
+  "acq.click-value": {
+    negative: ["A search that costs less than the others for one click", "A word that unhappy customers write in their reviews"],
+    cheap: ["Can we buy twice as many clicks at this price?", "Which setting did we change to get this price?"],
+    ideas: ["Raise the bid, to be seen before the other shops", "Lower the price of the lamps for these visitors"],
+    few: ["The page is broken: nobody could finish an order", "The search does not work: stop it today"],
+  },
+  "acq.creators": {
+    holiday: ["The video doubled the orders: book the next one", "The video did nothing: it was only Christmas"],
+  },
+  "acq.leads": {
+    quarrel: ["Whether the sales team works enough hours for them", "How to bring twice as many contacts again next month"],
+    big: ["The worth only: the chances are already inside the average", "Nothing before this customer has given their answer"],
+  },
+  "cust.email": {
+    silent: ["Everything is fine: the orders are what counts, and they are stable", "The subject lines are too short, and people no longer see them"],
+    holdout: ["Count all the orders that come after a click in it", "Ask the customers if they liked it, and how much"],
+  },
+  "cust.carts": {
+    half: ["To send it to them the next day, when it is quiet", "To pay for fewer e-mails and spend less on tools"],
+    surprise: ["Send three reminders instead of one, a day apart", "Make the last button larger, and in another colour"],
+    code: ["They like the shop less than before: ask them why", "The form has become too long: take two fields away"],
+  },
+  "cust.referrals": {
+    cheat: ["This customer is very popular and knows many people", "The adverts have started to work in this family"],
+    when: ["On the first visit, before any order, as this is when most people see the page", "In the e-mail that says sorry for a late parcel, to give them something nice"],
+  },
+  "bud.stock": {
+    point: ["When the last piece has left the shelf", "On the first working day of each month"],
+    safety: ["The sales of an average period, until the order arrives", "The products that arrive broken from the supplier"],
+  },
+  "bud.invest": {
+    payback: ["How much money the purchase brings in all its life", "The rate that the bank will ask for the loan"],
+    later: ["Because the tax office keeps one half in the meantime", "Because the shop may lose count of it before then"],
+  },
+  "bud.finance-words": {
+    dep: ["The money that is kept each year to repair it", "The price of the machine that will replace it"],
+    cash: ["Yes: it is the money that is left at the end of the year", "No: only the net sales can be spent on advertising"],
+    growth: ["The prices are too high for the new customers", "The profit was calculated with the VAT inside"],
+  },
+  "stat.survey": {
+    seven: ["They count as a happy customer, a little", "They count as an unhappy customer, a little"],
+    more: ["Get twice as many answers in the same way", "Ask the same people twice, a week apart"],
+    small: ["The parcel brought 4 points: keep it for all the orders", "The parcel does not work: 4 points are far too few"],
+    why: ["Send them the same question again a week later", "Give a voucher to all those who gave a low mark"],
+  },
+  "exec.question": {
+    platform: ["It counts each advert twice, as all platforms do", "It shows the sales with a delay of one month"],
+  },
+  "exec.market": {
+    up: ["The smallest number that is found in a report", "The customers who have the least money to spend"],
+  },
+  "exec.goals": {
+    result: ["Send eight newsletters to all the former customers before June", "Be the shop that people love and talk about with their friends"],
+    boss: ["No, the plan is closed until the next quarter", "Yes, we will find the time in the evenings"],
+    game: ["A larger prize, so that the contest reaches people who like the shop", "A goal of 2,000, as 1,000 was clearly too easy for this kind of contest"],
+    missed: ["Look for the person who is responsible for it", "Write 70% as the next goal, to be sure to reach it"],
+  },
 };
 
 // A few right answers whose length alone gave them away, said more shortly.
