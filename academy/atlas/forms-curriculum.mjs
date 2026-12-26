@@ -845,12 +845,22 @@ export function gradeForms(item, seed, observations) {
 
 // HTML source shown to the learner.
 export function formsPageSource(document) {
-  const esc = (v) => v.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  const plain = (v) => v.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const esc = (v) => plain(v).replaceAll('"', "&quot;");
+  // Data of the page: one item per line, as a person would write it. Inside
+  // <script>, HTML reads &quot; as it stands: quotes are never replaced there.
+  const line = (v) => (Array.isArray(v) ? `[${v.map(line).join(", ")}]` : v && typeof v === "object" ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${line(x)}`).join(", ")} }` : JSON.stringify(v));
+  const data = (text) => {
+    let value;
+    try { value = JSON.parse(text); } catch { return text; }
+    return Array.isArray(value) && value.length ? `[\n${value.map((v) => "  " + line(v)).join(",\n")}\n]` : line(value);
+  };
   const show = (node, pad) => {
-    if (node.type === "text") return pad + esc(node.text);
+    if (node.type === "text") return pad + plain(node.text);
     const attrs = Object.entries(node.attrs).map(([k, v]) => (v === "" && k !== "value" ? ` ${k}` : ` ${k}="${esc(v)}"`)).join("");
     if (node.tag === "input") return `${pad}<input${attrs}>`;
-    if (node.children.every((c) => c.type === "text")) return `${pad}<${node.tag}${attrs}>${esc(textOf(node))}</${node.tag}>`;
+    if (node.tag === "script") return `${pad}<script${attrs}>${data(textOf(node)).replaceAll("\n", "\n" + pad)}</script>`;
+    if (node.children.every((c) => c.type === "text")) return `${pad}<${node.tag}${attrs}>${plain(textOf(node))}</${node.tag}>`;
     return `${pad}<${node.tag}${attrs}>\n${node.children.map((c) => show(c, pad + "  ")).join("\n")}\n${pad}</${node.tag}>`;
   };
   return document.nodes.map((node) => show(node, "")).join("\n");

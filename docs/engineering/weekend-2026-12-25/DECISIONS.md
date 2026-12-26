@@ -1064,3 +1064,9 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Décision.** `python/console-tables.mjs` repère les tableaux imprimés (DataFrame, `describe()`, `info()`, tableaux NumPy à deux dimensions). Ils restent entiers et glissent sur le côté, au doigt ou au clavier. Les phrases et les dictionnaires se replient comme avant. Aucun caractère n'est changé.
 
 **Contrôle associé.** Les solutions de 198 exercices Python exécutées à 390 px, et toutes les pages Finance : rien d'autre ne dépasse. Les 23 activités de lecture n'ont pas été exécutées.
+
+## D-154 — ATLAS : les données de la page se lisent
+
+**Constat.** Dans « HTML of the page », les données de la boutique tenaient sur une seule ligne, jusqu'à 5 700 px de large, avec `&quot;` à la place de chaque guillemet. L'apprenant doit pourtant y lire les noms des champs. C'était aussi faux : dans un `<script>`, le HTML ne remplace pas `&quot;`.
+
+**Décision.** Un article par ligne, avec de vrais guillemets. Les données sont les mêmes (test sur chaque activité concernée). Les activités et leurs corrections ne changent pas.
