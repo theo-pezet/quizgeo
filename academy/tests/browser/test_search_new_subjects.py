@@ -29,6 +29,8 @@ import pytest
     ("tokenizer", "Why does it cost more in French?"),
     ("temperature", "The same question, another answer"),
     ("transformers", "What does “it” mean?"),
+    ("refactoring", "Repair: three amounts for one order"),
+    ("decorator", "The line that starts with @"),
     ("semantic search", "Same meaning, other words"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),

@@ -1190,6 +1190,77 @@
    ]
   },
   {
+   "id": "python:py9.fn-key",
+   "version": 1,
+   "module": "functions-further",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.advanced-functions.write",
+    "python.lists.write"
+   ]
+  },
+  {
+   "id": "python:py9.fn-yield",
+   "version": 1,
+   "module": "functions-further",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.advanced-functions.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py9.fn-wrap",
+   "version": 1,
+   "module": "functions-further",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.advanced-functions.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
+   "id": "python:py9.fn-once",
+   "version": 1,
+   "module": "functions-further",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.code-quality.debug",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py9.fn-read",
+   "version": 1,
+   "module": "functions-further",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-pratiques-1",
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.code-quality.read",
+    "python.advanced-functions.read"
+   ]
+  },
+  {
    "id": "python:py9.chart-bars",
    "version": 1,
    "module": "first-charts",
@@ -4629,6 +4700,56 @@
    "from": "python:py9.obj-choice",
    "type": "practises",
    "to": "concept:classes-and-objects"
+  },
+  {
+   "from": "python:py9.fn-key",
+   "type": "practises",
+   "to": "concept:advanced-functions"
+  },
+  {
+   "from": "python:py9.fn-key",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.fn-yield",
+   "type": "practises",
+   "to": "concept:advanced-functions"
+  },
+  {
+   "from": "python:py9.fn-yield",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.fn-wrap",
+   "type": "practises",
+   "to": "concept:advanced-functions"
+  },
+  {
+   "from": "python:py9.fn-wrap",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.fn-once",
+   "type": "practises",
+   "to": "concept:code-quality"
+  },
+  {
+   "from": "python:py9.fn-once",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.fn-read",
+   "type": "practises",
+   "to": "concept:code-quality"
+  },
+  {
+   "from": "python:py9.fn-read",
+   "type": "practises",
+   "to": "concept:advanced-functions"
   },
   {
    "from": "python:py9.chart-bars",

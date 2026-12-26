@@ -2181,3 +2181,15 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Contrôles.** Formules recalculées séparément dans les essais, 300 tirages par corrigé, réponses fausses refusées sur 150 à 200 tirages après l'ajout d'un cas pour les espaces de fin.
 
 **Limites.** Vocabulaire et vecteurs écrits à la main ; découpe « le plus long d'abord », différente de celle des vrais modèles (dit) ; pas d'entraînement, ni de têtes multiples. Le « 7 morceaux contre 4 » vient de ce petit vocabulaire, pas d'une mesure.
+
+## D-256 — Python : aller plus loin avec les fonctions
+
+**Lacune.** Les deux dernières notions prévues sans pratique : « advanced-functions » et « code-quality ». Ce sont aussi les formes qu'un assistant écrit le plus.
+
+**Contenu.** Module `functions-further`, cinq activités après les classes : une fonction donnée à une autre, `yield`, un décorateur, une règle copiée trois fois et trois montants pour une commande (à réparer), puis lire et juger le code d'un assistant. Quatre compétences, trois mots au lexique, alias de recherche.
+
+**Contrôles.** 150 à 200 tirages par corrigé, réponses fausses refusées, autres écritures acceptées, questions exécutées. Le banc de mutations a montré qu'un arrondi oublié passait : un cas ajouté. 529 essais Node réussis.
+
+**Limites.** Pas de `*args`, de décorateur à paramètres ni d'annotations de types vérifiées. La règle unique est contrôlée en changeant les deux constantes, pas en lisant le code.
+
+**Programme.** Restent sans pratique dans l'atelier Python : deux notions « théorie seulement », `version-control` (pratiqué dans ATLAS) et `model-training-loop` (une étape d'entraînement existe, sous un autre nom).

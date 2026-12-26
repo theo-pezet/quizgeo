@@ -13,7 +13,7 @@ test("each word leads to an activity that speaks of it", () => {
   const names = [...TRADE_WORDS.flatMap((x) => x.words), ...words].map((w) => w.word.toLowerCase());
   assert.equal(new Set(names).size, names.length);
   // Words that the activity shows without naming them, or names in another way.
-  const shown = { String: "quote", Boolean: "if ", Parameter: "it receives a value", "Regular expression": "re.search", HTML: "tags", URL: "address", "HTTP status": "404", Encoding: "utf-8", Cache: "remember", Overfitting: "never saw", Hallucination: "invent" };
+  const shown = { String: "quote", Boolean: "if ", Parameter: "it receives a value", "Regular expression": "re.search", HTML: "tags", Refactoring: "in one place", URL: "address", "HTTP status": "404", Encoding: "utf-8", Cache: "remember", Overfitting: "never saw", Hallucination: "invent" };
   const silent = [];
   for (const w of words) {
     const note = exerciseById[w.activity] ?? web.get(w.activity);

@@ -38,7 +38,7 @@ const OTHERS = {
 };
 
 test("classes come before every exercise whose program has one", () => {
-  assert.equal(MODULES[MODULES.indexOf(OBJECT_STEPS) + 1].id, "first-charts");
+  assert.equal(MODULES[MODULES.indexOf(OBJECT_STEPS) + 1].id, "functions-further");
   const at = EXERCISES.findIndex((e) => e.id === "py9.obj-product");
   assert.deepEqual(EXERCISES.filter((e, i) => i < at && /^class \w/m.test(e.solution ?? "")).map((e) => e.id), []);
   assert.ok(EXERCISES.some((e, i) => i > at && e.module !== OBJECT_STEPS.id && /^class \w/m.test(e.solution ?? "")));
