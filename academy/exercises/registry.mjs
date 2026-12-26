@@ -19,6 +19,7 @@ import * as survey from "./survey.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
 import * as carts from "./carts.mjs";
+import * as talk from "./interviews.mjs";
 import * as words from "./finance-words.mjs";
 import * as creators from "./creators.mjs";
 import * as channels from "./channels.mjs";
@@ -172,6 +173,9 @@ export const EXERCISES = {
   "bud.invest-payback@1": invest.investPayback,
   "bud.invest-today@1": invest.investToday,
   "bud.invest-later@1": invest.investLater,
+  "stat.interviews-enough@1": talk.enoughPeople,
+  "stat.interviews-people@1": talk.peopleOrMentions,
+  "stat.interviews-repair@1": talk.repairFirst,
   "stat.survey-score@1": survey.surveyScore,
   "stat.survey-silent@1": survey.surveySilent,
   "stat.survey-change@1": survey.surveyChange,
