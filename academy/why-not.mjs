@@ -298,6 +298,26 @@ export const WHY_NOT = {
     ["The price of the", "It is the same with or without the check, so it does not change the decision."],
     ["The pages that nobody", "A page without visits makes few returns. This would make the problem smaller, not more serious."],
   ],
+  "mission.quiet.who": [
+    ["Someone who did not", "The shop does not know it. Many people are happy with a lamp and do not need a second one yet."],
+    ["Someone lost", "Some of them will come back alone: 18 in this group, if the habit holds."],
+    ["Someone who waits", "Nothing in the figures speaks about the price. It is a guess, and an expensive one if it leads to a voucher."],
+  ],
+  "mission.quiet.test": [
+    ["So that the letter goes", "Chance does the opposite: it gives both groups the same mix of good and less good customers."],
+    ["To send fewer", "It does send fewer letters, but any group would do that. Chance makes the comparison fair."],
+    ["To be sure that", "A test can also show that the letter does nothing. Chance makes it honest, not successful."],
+  ],
+  "mission.quiet.money": [
+    ["The 400 letters", "They cost €320. This is a lot, and the vouchers of the 28 others cost €336."],
+    ["The 20 extra", "Each one still leaves €12 after the voucher. Together they bring €240."],
+    ["The second group", "It costs nothing, and it brings €672."],
+  ],
+  "mission.quiet.better": [
+    ["The price of the e-mails", "It is counted: 400 × €0.02 = €8 for each e-mail."],
+    ["The people who came", "They are counted: €672 is what the group with nothing brought."],
+    ["The customers who", "They belong to step 1. They are not in these groups."],
+  ],
   "mission.exp.tests": [
     ["E2 only", "E2 has the smallest z of the three: with so few users, this difference can come from chance."],
     ["All three", "Compare each z with 1.96. The one of E2 is below."],

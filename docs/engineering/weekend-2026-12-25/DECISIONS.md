@@ -1639,3 +1639,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Quatre lignes en haut, avec l'avancement réel (« 1 of 7 done ») et un saut vers chaque partie, au clavier aussi. Même présentation que le Passeport. « Finance & Analytics missions » devient « Missions without code » : c'est ce que l'apprenant veut savoir.
 
 **Recherche.** « chatbot », « copywriter », « product description » et « fact check » trouvent maintenant les activités sur l'IA.
+
+## D-198 — Mission « Should we win back quiet customers? »
+
+**Pourquoi.** Relancer d'anciens clients avec un bon de réduction est une campagne courante, et facile à mal lire : on compte tous ceux qui reviennent. Aucune activité ne réunissait la rétention, le groupe témoin et le coût du bon.
+
+**Décision.** Mission sans code, dans « Customer Economics ». Quatre étapes : qui est vraiment silencieux ; lire le test ; passer en euros ; comparer deux e-mails. Puis le conseil au propriétaire. La lettre ramène 20 clients de plus et fait perdre 416 € : les bons des 28 clients qui revenaient seuls coûtent plus que les lettres.
+
+**Ce que la mission dit aussi.** L'écart de l'e-mail simple (40 contre 28 sur 400) peut tenir en partie au hasard : le corrigé le dit et garde un groupe sans message. L'e-mail ne part qu'aux personnes qui l'ont accepté.
+
+**Limites.** Chiffres inventés. Textes relus par moi seul. La mission enseigne une conduite, pas le droit. Retour à QA9 avec un exercice de cette mission ouvert : même effet que D-196.
