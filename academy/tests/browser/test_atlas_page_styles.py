@@ -26,6 +26,7 @@ COMPARE = """([want, colours]) => {
     for (const name in before) if (before[name] !== after[name]) gaps.push([tags[i], name, before[name], after[name]]);
     if (!colours) { if (ruled(e) !== own.length > 0) gaps.push([tags[i], "a rule is not seen", JSON.stringify(own)]); return; }
     if (["select", "option", "optgroup"].includes(tags[i])) return; // each browser has its own
+    if (["radio", "checkbox"].includes(e.type)) return; // no text to colour: Firefox gives them the colour of the page, Chrome black
     if (read.color && far(read.color, numbers(before.color))) gaps.push([tags[i], "color", before.color, read.color.join()]);
     if (["input", "button", "textarea"].includes(tags[i])) return;
     let node = e, shown = "rgb(255, 255, 255)";
