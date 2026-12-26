@@ -30,7 +30,7 @@ const inline = (t) => escapeHtml(t).replace(/`([^`]+)`/g, "<code>$1</code>").rep
 
 // The small part of Markdown our READMEs use. Everything is escaped first;
 // links and raw HTML stay plain text.
-export function instructionsHtml(markdown) {
+export function instructionsHtml(markdown, codeLabel = "Commands") {
   const out = [];
   let text = [], items = null, code = null;
   const flush = () => {
@@ -40,7 +40,7 @@ export function instructionsHtml(markdown) {
     items = null;
   };
   const endCode = () => {
-    if (code) out.push(`<pre class="pycode" tabindex="0" role="region" aria-label="Commands">${escapeHtml(code.lines.join("\n").trimEnd())}</pre>`);
+    if (code) out.push(`<pre class="pycode" tabindex="0" role="region" aria-label="${codeLabel}">${escapeHtml(code.lines.join("\n").trimEnd())}</pre>`);
     code = null;
   };
   for (const line of markdown.split("\n")) {

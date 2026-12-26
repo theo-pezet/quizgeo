@@ -1,3 +1,4 @@
+import { codeText } from "./code-text.mjs";
 import { coach } from "./coaching.mjs";
 import {
   begin,
@@ -1198,7 +1199,7 @@ const LIBRARY_TABS = Object.freeze(["formulas", "compare", "words", "python", "w
 // The free documentation of the Python activities: nothing is recorded here.
 const libraryTabs = () => (atlasUI ? LIBRARY_TABS : LIBRARY_TABS.filter((tab) => tab !== "web"));
 let pythonNotes = null;
-const pythonNoteHtml = (e) => `<div class="refnote"><p><strong>${esc(e.title)}</strong> — ${esc(e.text)}</p><p class="tiny muted">In the activity <button type="button" class="linkish" data-action="py-open-${esc(e.exercise)}">${esc(e.activity)}</button></p></div>`;
+const pythonNoteHtml = (e) => `<div class="refnote"><p><strong>${esc(e.title)}</strong> — ${codeText(e.text)}</p><p class="tiny muted">In the activity <button type="button" class="linkish" data-action="py-open-${esc(e.exercise)}">${esc(e.activity)}</button></p></div>`;
 function pythonNotesHtml(query) {
   pythonNotes ??= pythonReference(PY_MODULES);
   const found = findReference(pythonNotes, query);
@@ -1208,7 +1209,7 @@ function pythonNotesHtml(query) {
 }
 // The lesson of each web exercise, with its example: nothing is recorded either.
 let webModules = null;
-const webNoteHtml = (n, open) => `<details${open ? " open" : ""}><summary>${esc(n.title)}</summary>${n.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}${n.exampleTitle ? `<p><strong>${esc(n.exampleTitle)}</strong></p>` : ""}${n.code.map((code) => `<pre class="forms-snippet" tabindex="0">${esc(code)}</pre>`).join("")}${n.output ? `<p class="tiny">Console: <code>${esc(n.output)}</code></p>` : ""}${n.note ? `<p>${esc(n.note)}</p>` : ""}<p class="tiny muted">In the exercise <button type="button" class="linkish" data-action="${esc(n.action)}">${esc(n.title)}</button></p></details>`;
+const webNoteHtml = (n, open) => `<details${open ? " open" : ""}><summary>${esc(n.title)}</summary>${n.paragraphs.map((p) => `<p>${codeText(p)}</p>`).join("")}${n.exampleTitle ? `<p><strong>${esc(n.exampleTitle)}</strong></p>` : ""}${n.code.map((code) => `<pre class="forms-snippet" tabindex="0">${esc(code)}</pre>`).join("")}${n.output ? `<p class="tiny">Console: <code>${esc(n.output)}</code></p>` : ""}${n.note ? `<p>${codeText(n.note)}</p>` : ""}<p class="tiny muted">In the exercise <button type="button" class="linkish" data-action="${esc(n.action)}">${esc(n.title)}</button></p></details>`;
 function webNotesHtml(query) {
   webModules ??= webReference();
   const all = webModules.flatMap((m) => m.notes);

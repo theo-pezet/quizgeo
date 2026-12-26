@@ -3938,6 +3938,18 @@ textarea,
   color: var(--brand-ink);
   font-weight: 700;
 }
+.pyrules :is(ul, ol),
+#formsBrief ol,
+#lessonBrief ol {
+  padding-left: 22px;
+}
+.pyrules li + li {
+  margin-top: 4px;
+}
+.pyrules .pycode {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .to-modules {
   min-height: 44px;
   margin-top: 6px;
