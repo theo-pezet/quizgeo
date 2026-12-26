@@ -95,6 +95,9 @@ export const skills = {
   "analytics.text-cleaning.apply": { label: "Clean and cut texts in a sheet", facet: "apply" },
   "analytics.text-cleaning.recall": { label: "Know what each text function brings back", facet: "recall" },
   "analytics.text-cleaning.interpret": { label: "Decide what to do with an untidy name", facet: "interpret" },
+  "analytics.sheet-dates.apply": { label: "Count days, months and weekdays in a sheet", facet: "apply" },
+  "analytics.sheet-dates.recall": { label: "Know how a sheet stores and moves a date", facet: "recall" },
+  "analytics.sheet-dates.interpret": { label: "Choose two periods that can be compared", facet: "interpret" },
   // Summit phase 3 — Customer Economics
   "customer.metrics.recall": { label: "Tell AOV, frequency and revenue per customer apart", facet: "recall" },
   "customer.metrics.interpret": { label: "Explain revenue by customers, frequency and AOV", facet: "interpret" },

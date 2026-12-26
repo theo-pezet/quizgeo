@@ -2183,6 +2183,30 @@
    ]
   },
   {
+   "id": "python:py8.one-spelling",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py8.campaign-country",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
    "id": "python:py8.came-back",
    "version": 1,
    "module": "sql-questions",
@@ -4779,6 +4803,26 @@
    "from": "python:py8.months",
    "type": "practises",
    "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py8.one-spelling",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.one-spelling",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py8.campaign-country",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.campaign-country",
+   "type": "practises",
+   "to": "concept:data-validation"
   },
   {
    "from": "python:py8.came-back",

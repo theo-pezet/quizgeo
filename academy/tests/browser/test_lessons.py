@@ -61,6 +61,10 @@ BUDGET_SHEETS = {
     "clean-names": {**{f"C{r}": f"=LOWER(TRIM(A{r}))" for r in range(2, 8)}, **{f"F{r}": f"=SUMIF($C$2:$C$7,E{r},$B$2:$B$7)" for r in range(2, 5)}, "F6": "=SUM(B2:B7)-SUM(F2:F4)"},
     "campaign-names": {**{f"C{r}": f"=LEFT(A{r},2)" for r in range(2, 8)}, **{f"D{r}": f'=MID(A{r},4,FIND("_",A{r},4)-4)' for r in range(2, 8)}, **{f"G{r}": f"=SUMIF($C$2:$C$7,F{r},$B$2:$B$7)" for r in range(2, 5)}},
     "text-costs": {**{f"C{r}": f'=VALUE(SUBSTITUTE(B{r}," EUR",""))' for r in range(2, 8)}, **{f"D{r}": f'=IF(ISNUMBER(SEARCH($G$1,A{r})),"Shop","Other")' for r in range(2, 8)}, "G3": '=SUMIF(D2:D7,"Shop",C2:C7)', "G4": '=SUMIF(D2:D7,"Other",C2:C7)'},
+    # Sheets on dates (exercises/date-sheet.mjs DATE_SOLUTIONS)
+    "delivery-days": {**{f"D{r}": f"=C{r}-B{r}" for r in range(2, 9)}, "G3": "=AVERAGE(D2:D8)", "G4": '=COUNTIF(D2:D8,">"&G1)', "G5": "=G4/COUNT(D2:D8)*100"},
+    "month-totals": {**{f"D{r}": f"=EDATE(D{r - 1},1)" for r in range(3, 6)}, **{f"E{r}": f'=SUMIFS($B$2:$B$11,$A$2:$A$11,">="&D{r},$A$2:$A$11,"<"&D{r + 1})' for r in range(2, 5)}, "E7": "=SUM(B2:B11)-SUM(E2:E4)"},
+    "weekdays": {**{f"C{r}": f"=WEEKDAY(A{r},2)" for r in range(2, 16)}, "F2": '=AVERAGEIF(C2:C15,"<6",B2:B15)', "F3": '=AVERAGEIF(C2:C15,">5",B2:B15)', "F5": "=(B15/B14-1)*100", "F6": "=(B15/B8-1)*100"},
 }
 
 

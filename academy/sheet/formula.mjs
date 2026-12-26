@@ -39,6 +39,7 @@
 
 import { MAX_TEXT, TABLE_FUNCTIONS, band, criterion, position, sameText } from "./tables.mjs";
 import { TEXT_FUNCTIONS, TEXT_TESTS, numberIn, textCall } from "./texts.mjs";
+import { DATE_FUNCTIONS, dateCall, dateText, isDay } from "./dates.mjs";
 
 export const MAX_COLS = 13; // A–M: a label column and 12 months
 export const MAX_ROWS = 30;
@@ -58,8 +59,10 @@ export function sheetBounds(cells, extra = []) {
   };
 }
 const FUNCTIONS = ["SUM", "AVERAGE", "MIN", "MAX", "ROUND", "SQRT", "IF"];
-// `tables` everywhere below: false, true, or "texts" (levelOf in texts.mjs).
-const knownIn = (tables) => [...FUNCTIONS, ...(tables ? TABLE_FUNCTIONS : []), ...(tables === "texts" ? TEXT_FUNCTIONS : [])];
+// `tables` everywhere below: false, true, "texts", or "dates" which has them
+// all (levelOf in texts.mjs).
+const hasTexts = (level) => level === "texts" || level === "dates";
+const knownIn = (tables) => [...FUNCTIONS, ...(tables ? TABLE_FUNCTIONS : []), ...(hasTexts(tables) ? TEXT_FUNCTIONS : []), ...(tables === "dates" ? DATE_FUNCTIONS : [])];
 const LIST_FUNCTIONS = ["SUM", "AVERAGE", "MIN", "MAX"];
 const COMPARISONS = ["=", "<>", "<", "<=", ">", ">="];
 
@@ -163,16 +166,18 @@ function sameLetters(a, b) {
   return sorted(a) === sorted(b) || without(a, b) || without(b, a);
 }
 const TABLE_NAMES = { SOMMESI: "SUMIF", "SOMMESIENS": "SUMIFS", NBSI: "COUNTIF", NBSIENS: "COUNTIFS", MOYENNESI: "AVERAGEIF", NB: "COUNT", NBVAL: "COUNTA", RECHERCHEV: "VLOOKUP", RECHERCHEX: "XLOOKUP", SIERREUR: "IFERROR", HLOOKUP: "XLOOKUP", LOOKUP: "XLOOKUP", INDEX: "XLOOKUP", MATCH: "XLOOKUP", FAUX: "FALSE", VRAI: "TRUE" };
+const DATE_NAMES = { ANNEE: "YEAR", MOIS: "MONTH", JOUR: "DAY", JOURSEM: "WEEKDAY", WEEKNUM: "ISOWEEKNUM", NOSEMAINE: "ISOWEEKNUM", MOISDECALER: "EDATE", FINMOIS: "EOMONTH" };
 const TEXT_NAMES = { GAUCHE: "LEFT", DROITE: "RIGHT", STXT: "MID", NBCAR: "LEN", LENGTH: "LEN", SUPPRESPACE: "TRIM", TROUVE: "FIND", CHERCHE: "SEARCH", SUBSTITUE: "SUBSTITUTE", REPLACE: "SUBSTITUTE", MAJUSCULE: "UPPER", MINUSCULE: "LOWER", NOMPROPRE: "PROPER", CNUM: "VALUE", ESTNUM: "ISNUMBER", ESTERREUR: "ISERROR", TEXTEAVANT: "TEXTBEFORE", TEXTEAPRES: "TEXTAFTER" };
 // What only a sheet for tables can say. Null: the usual advice applies.
 function tableAdvice(body, message, level) {
-  const known = knownIn(level), names = level === "texts" ? { ...TABLE_NAMES, ...TEXT_NAMES } : TABLE_NAMES;
+  const known = knownIn(level), names = { ...TABLE_NAMES, ...(hasTexts(level) ? TEXT_NAMES : {}), ...(level === "dates" ? DATE_NAMES : {}) };
   // SOMME.SI, NB.SI.ENS…: the French names have dots.
   const dotted = names[/\b([A-Z]+(?:\.[A-Z]+)+)\s*\(/i.exec(body)?.[1].toUpperCase().replaceAll(".", "")];
   if (dotted) return `Here, use ${dotted}: write ${dotted}(…).`;
   const name = /^Unknown function “([A-Z]+)”/.exec(message)?.[1];
   if (["FAUX", "VRAI"].includes(name)) return `Here, write ${TABLE_NAMES[name]} at the end.`;
-  if (level === "texts" && /^(CONCAT|CONCATENATE|CONCATENER|TEXTJOIN)$/.test(name)) return `Here, join texts with &: A2&" "&B2.`;
+  if (level === "dates" && /^(TODAY|NOW|AUJOURDHUI|MAINTENANT)$/.test(name)) return "TODAY changes every morning, and the result with it. Here, use a date that is in the sheet.";
+  if (hasTexts(level) && /^(CONCAT|CONCATENATE|CONCATENER|TEXTJOIN)$/.test(name)) return `Here, join texts with &: A2&" "&B2.`;
   if (name && !new RegExp(`\\b${name}\\s*\\(`, "i").test(body)) return `“${name}” is not known. A text goes between quotes: "${name[0] + name.slice(1).toLowerCase()}". A cell is written like B2.`;
   if (name) {
     const near = names[name] ?? OTHER_NAMES[name] ?? known.find((f) => f.length > 2 && sameLetters(name, f));
@@ -282,7 +287,7 @@ function read(text, tables) {
       depth--;
       return { type: "all", name, args: all };
     }
-    if (tables === "texts" && peek()?.t === "name" && TEXT_TESTS.includes(peek().v)) {
+    if (hasTexts(tables) && peek()?.t === "name" && TEXT_TESTS.includes(peek().v)) {
       const { v: name } = tokens[pos++];
       take("(");
       deeper();
@@ -293,7 +298,7 @@ function read(text, tables) {
     }
     const a = joined();
     const op = peek()?.t === "cmp" ? tokens[pos++].op : null;
-    if (!op) throw err("#SYNTAX!", "IF starts with a comparison, as in IF(B2>=100, …, …): =, <>, <, <=, > or >=." + (tables === "texts" ? " To know if a text is there: IF(ISNUMBER(SEARCH(…)), …, …)." : ""));
+    if (!op) throw err("#SYNTAX!", "IF starts with a comparison, as in IF(B2>=100, …, …): =, <>, <, <=, > or >=." + (hasTexts(tables) ? " To know if a text is there: IF(ISNUMBER(SEARCH(…)), …, …)." : ""));
     return { type: "cmp", op, a, b: joined() };
   }
   function primary() {
@@ -313,7 +318,7 @@ function read(text, tables) {
     if (tok.t === "name") {
       pos++;
       const known = knownIn(tables);
-      if (tables === "texts" && TEXT_TESTS.includes(tok.v)) throw err("#SYNTAX!", `${tok.v} only works as the first part of IF: IF(${tok.v}(SEARCH("a", A2)), 1, 0).`);
+      if (hasTexts(tables) && TEXT_TESTS.includes(tok.v)) throw err("#SYNTAX!", `${tok.v} only works as the first part of IF: IF(${tok.v}(SEARCH("a", A2)), 1, 0).`);
       if (tables && ["AND", "OR"].includes(tok.v)) throw err("#SYNTAX!", `${tok.v} only works as the first part of IF: IF(${tok.v}(B2>0, C2>0), 1, 0).`);
       if (!known.includes(tok.v)) throw err("#NAME?", `Unknown function “${tok.v}”. Available: ${known.join(", ")}.`);
       take("(");
@@ -425,7 +430,7 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
     return v;
   }
   // In a calculation, a sheet for texts reads "12" as 12, as spreadsheets do.
-  const figure = (v) => num(tables === "texts" && typeof v === "string" ? (numberIn(v) ?? v) : v);
+  const figure = (v) => num(hasTexts(tables) && typeof v === "string" ? (numberIn(v) ?? v) : v);
   // A cell as a text: an empty one is nothing, not 0.
   const asText = (x) => (x.type === "ref" && inGrid(x.col, x.row) && [undefined, null, ""].includes(cells[cellName(x.col, x.row)]) ? "" : evalNode(x));
   function cellValue(col, row, text) {
@@ -605,15 +610,15 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
         }
         case "call":
           if (TABLE_FUNCTIONS.includes(n.name)) return tableCall(n.name, n.args);
-          if (TEXT_FUNCTIONS.includes(n.name)) {
+          if (TEXT_FUNCTIONS.includes(n.name) || DATE_FUNCTIONS.includes(n.name)) {
             const parts = [];
             for (const a of n.args) {
-              if (a.type === "range") return err("#VALUE!", `${n.name} reads one text at a time: a cell, not the range ${a.text}.`);
+              if (a.type === "range") return err("#VALUE!", `${n.name} reads one ${TEXT_FUNCTIONS.includes(n.name) ? "text" : "date"} at a time: a cell, not the range ${a.text}.`);
               const v = asText(a);
               if (isError(v)) return v;
               parts.push(v);
             }
-            const out = textCall(n.name, parts);
+            const out = TEXT_FUNCTIONS.includes(n.name) ? textCall(n.name, parts) : dateCall(n.name, parts);
             return out?.code ? err(out.code, out.message) : typeof out === "string" ? out.slice(0, MAX_LENGTH) : out;
           }
       }
@@ -701,7 +706,9 @@ export function csvField(v) {
   if (typeof v !== "number" && INJECTION.test(text)) text = "'" + text;
   return /[",\r\n;]/.test(text) || text !== text.trim() ? `"${text.replace(/"/g, '""')}"` : text;
 }
-export function toCSV(cells, bounds, mode = "values", tables = false) {
+export function toCSV(cells, bounds, mode = "values", tables = false, formats = {}) {
+  // A date is written as a date, never as a number of days.
+  const asWritten = (name, v) => (formats[name] === "date" && isDay(v) ? dateText(v) : v);
   if (mode !== "values" && mode !== "formulas") throw RangeError("mode is values or formulas");
   const values = evaluateSheet(cells, bounds, tables);
   const rows = [];
@@ -719,7 +726,7 @@ export function toCSV(cells, bounds, mode = "values", tables = false) {
         }
         // A safe formula is written as is (quoted if it contains a comma).
         row.push(ok ? (/[",;]/.test(raw) ? `"${raw.trim().replace(/"/g, '""')}"` : raw.trim()) : csvField(raw));
-      } else row.push(csvField(raw === undefined ? "" : mode === "values" ? (values[name] ?? raw) : raw));
+      } else row.push(csvField(raw === undefined ? "" : asWritten(name, mode === "values" ? (values[name] ?? raw) : raw)));
     }
     rows.push(row.join(","));
   }

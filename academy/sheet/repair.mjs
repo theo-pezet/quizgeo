@@ -4,6 +4,7 @@
 
 import { isError, parse, shiftFormula } from "./formula.mjs";
 import { textRepair } from "./text-repair.mjs";
+import { dateRepair } from "./dates.mjs";
 
 const TOKEN = /"[^"]*"|\$?[A-Z]\$?\d+(?![\d(])|[A-Z]+|\d+(?:\.\d+)?%?|<>|<=|>=|\S/gi;
 const isCell = (t) => /^\$?[A-Z]\$?\d+$/i.test(t ?? "");
@@ -218,8 +219,8 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
 
   const answersYesNo = tokens.some((t) => /^IF$/i.test(t));
 
-  if (tables === "texts") {
-    const own = textRepair(tokens, { works, cells, key });
+  if (tables === "texts" || tables === "dates") {
+    const own = tables === "texts" ? textRepair(tokens, { works, cells, key }) : dateRepair(tokens, { works, cells });
     if (own) return own;
   }
 
@@ -335,7 +336,7 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
   }
 
   for (const [i, t] of tokens.entries())
-    if (/^\d+$/.test(t) && tokens[i - 1] === "/" && works(put(i, 1, String(t - 1)))) return `Divide by ${t - 1}, not by ${t}: for a sample, the variance divides by n − 1.`;
+    if (!tables && /^\d+$/.test(t) && tokens[i - 1] === "/" && works(put(i, 1, String(t - 1)))) return `Divide by ${t - 1}, not by ${t}: for a sample, the variance divides by n − 1.`;
 
   // A figure typed where a cell holds it.
   for (const [i, t] of tokens.entries())

@@ -36,7 +36,7 @@ const swap = (list, i, k) => ([list[i], list[k]] = [list[k], list[i]]);
 // One exercise: draw → cells and expected values, for the sheet and for
 // its variants. A figure of the sheet that a variant does not have is
 // emptied, so a variant is a whole sheet and not a mixture.
-export function build(id, seed, { draw, cells, expected, labels, decimals = {}, texts = false, ...text }) {
+export function build(id, seed, { draw, cells, expected, labels, decimals = {}, texts = false, dates = null, ...text }) {
   const d = draw(rng(id, seed), 0);
   const shown = cells(d);
   const variants = [];
@@ -50,7 +50,7 @@ export function build(id, seed, { draw, cells, expected, labels, decimals = {}, 
   return {
     id: `${id}@1-${seed}`,
     raw: d,
-    sheet: { tables: true, ...(texts ? { texts } : {}), cells: shown, variants, inputs: Object.keys(shown).filter((c) => typeof shown[c] === "number") },
+    sheet: { tables: true, ...(texts ? { texts } : {}), ...(dates ? { dates: true, formats: Object.fromEntries(dates(d).map((c) => [c, "date"])) } : {}), cells: shown, variants, inputs: Object.keys(shown).filter((c) => typeof shown[c] === "number") },
     data: [],
     ...text,
     fields: Object.entries(e).map(([cell, v]) => field(cell, labels(cell, d), v, decimals[cell[0]] ?? 2)),
