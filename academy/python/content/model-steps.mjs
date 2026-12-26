@@ -14,6 +14,35 @@ const tests = (body) => kit(NEAR + "\n" + body.trim());
 const step = (e) => ({ version: 1, kind: "function", mobile: ["py-ia-1"], ...e });
 
 const S = {
+  groups: `def nearest(points, centres):
+    """For each customer, the number of the closest centre."""
+    chosen = []
+    for x, y in points:
+        distances = [(x - cx) ** 2 + (y - cy) ** 2 for cx, cy in centres]
+        chosen.append(distances.index(min(distances)))
+    return chosen
+
+
+def move(points, chosen, centres):
+    """Each centre goes to the middle of its customers."""
+    moved = []
+    for number, centre in enumerate(centres):
+        mine = [p for p, c in zip(points, chosen) if c == number]
+        if mine:
+            centre = (sum(x for x, y in mine) / len(mine), sum(y for x, y in mine) / len(mine))
+        moved.append(centre)
+    return moved
+
+
+# For each customer: how often they buy, and how much they spend, from 0 to 10.
+customers = [(1, 2), (2, 1), (1, 1), (8, 3), (9, 2), (2, 9), (1, 8)]
+centres = [customers[0], customers[3], customers[5]]
+for step in range(10):
+    chosen = nearest(customers, centres)
+    centres = move(customers, chosen, centres)
+for number, (often, spend) in enumerate(centres):
+    print(f"group {number}: {chosen.count(number)} customers, often {often:.1f}, spend {spend:.1f}")
+`,
   guess: `def average_guess(past):
     return sum(past) / len(past)
 
@@ -607,6 +636,78 @@ def test_new_data():
       takeaway: "Training is this step, repeated: look at the errors, and move each number a little against them.",
       skill: "python.logistic-regression-from-scratch.write",
       objectives: { test_many_steps: "python.loops.write" },
+    }),
+    step({
+      id: "py9.model-groups",
+      title: "Groups that nobody named",
+      concepts: ["loops", "lists", "functions"],
+      goal: "Put customers who look alike together, without any right answer to learn from.",
+      instructions: [
+        "Until now, the model learned from customers whose answer was known: left, or stayed. Here nobody knows the answer. You only want to see which customers are alike. This is called clustering.",
+        "Each customer has two clues from 0 to 10: how often they buy, and how much they spend. You choose how many groups you want, and one starting point for each: its centre.",
+        "Write nearest(points, centres): for each customer, the number of the closest centre (0, 1, 2…). If two are as close, take the first. To compare distances, (x - cx)² + (y - cy)² is enough.",
+        "Write move(points, chosen, centres): each centre goes to the average of its customers, as a pair (x, y). A centre without any customer stays where it is. The program then repeats both, until the groups no longer change.",
+      ],
+      starter: S.groups.replace(/    chosen = \[\][\s\S]*?return chosen\n/, "    ...\n").replace(/    moved = \[\][\s\S]*?return moved\n/, "    ...\n"),
+      solution: S.groups,
+      tests: tests(`
+def _pairs(got, want):
+    assert isinstance(got, list) and all(isinstance(c, (tuple, list)) and len(c) == 2 for c in got), f"A list of pairs (x, y) is expected. Yours: {got!r}."
+    assert len(got) == len(want), f"{len(want)} centres are expected. Yours: {len(got)}. A group without customers keeps its centre."
+    for number, (g, w) in enumerate(zip(got, want)):
+        _near(g[0], w[0], f"Centre {number}, first value")
+        _near(g[1], w[1], f"Centre {number}, second value")
+
+def _chosen(points, centres, want):
+    got = nearest(points, centres)
+    assert got == want, f"The numbers of the groups: {want} is expected. Yours: {got!r}."
+
+def test_nearest():
+    """Each customer goes to the closest centre."""
+    _chosen([(1, 1), (9, 9), (2, 1)], [(0, 0), (10, 10)], [0, 1, 0])
+
+def test_both_clues():
+    """Both clues count, in both directions."""
+    _chosen([(0, 9), (9, 0), (5, 1)], [(9, 1), (1, 9)], [1, 0, 0])
+    _chosen([(5, 5)], [(5, 0), (2, 3)], [1])
+
+def test_equal():
+    """As close to two centres: the first one."""
+    _chosen([(5, 0)], [(0, 0), (10, 0)], [0])
+
+def test_move():
+    """The centre goes to the average of its customers."""
+    _pairs(move([(1, 2), (3, 6), (9, 9)], [0, 0, 1], [(0, 0), (5, 5)]), [(2, 4), (9, 9)])
+
+def test_empty_group():
+    """A centre that nobody chose stays where it is."""
+    _pairs(move([(1, 1)], [1], [(7, 7), (0, 0)]), [(7, 7), (1, 1)])
+
+def test_new_data():
+    """Two real groups, different at every test run: they are found."""
+    r = _random.Random(SEED)
+    low = [(r.uniform(0, 3), r.uniform(0, 3)) for _ in range(r.randint(3, 6))]
+    high = [(r.uniform(7, 10), r.uniform(7, 10)) for _ in range(r.randint(3, 6))]
+    points, centres = low + high, [low[0], high[0]]
+    _chosen(points, centres, [0] * len(low) + [1] * len(high))
+    middle = lambda ps: (sum(p[0] for p in ps) / len(ps), sum(p[1] for p in ps) / len(ps))
+    _pairs(move(points, nearest(points, centres), centres), [middle(low), middle(high)])`),
+      wrong: [
+        but(S.groups, ["distances.index(min(distances))", "distances.index(max(distances))"]),
+        but(S.groups, ["(x - cx) ** 2 + (y - cy) ** 2", "(x - cx) ** 2"]),
+        but(S.groups, ["(x - cx) ** 2 + (y - cy) ** 2", "(x - cx) + (y - cy)"]),
+        but(S.groups, ["        if mine:\n            centre =", "        if not mine:\n            continue\n        centre ="], ["        moved.append(centre)", "        moved.append(centre)"]),
+        but(S.groups, ["/ len(mine), sum(y for x, y in mine) / len(mine)", "/ len(points), sum(y for x, y in mine) / len(points)"]),
+      ],
+      hints: [
+        "For one customer, make the list of its distances to every centre. distances.index(min(distances)) gives the number of the smallest, and the first one when two are equal.",
+        "In move, go through for number, centre in enumerate(centres), and collect the customers whose chosen number is this one.",
+        "If the collected list is empty, keep the centre. If not: (sum of the x ÷ how many, sum of the y ÷ how many).",
+      ],
+      docs: [["k-means", "The name of this method. In scikit-learn, KMeans does it. Other starting points can give other groups: try several."], ["Why from 0 to 10?", "With euros and numbers of orders side by side, the euros would decide alone, because they are larger. Bring the clues to the same scale first."]],
+      takeaway: "The program always finds as many groups as you ask for, even if there are none. A group is useful when you can name it, and would treat it differently.",
+      skill: "python.loops.write",
+      objectives: { test_empty_group: "python.data-validation.write" },
     }),
     {
       id: "py9.model-trust",

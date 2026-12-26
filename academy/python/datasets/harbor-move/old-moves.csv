@@ -1,0 +1,15 @@
+from,to
+/shop/lamp1.php,/products/pier-lamp.html
+/shop/lamp2.php,/products/quay-lamp.html
+/shop/desk1.php,/products/tide-desk.html
+/shop/desk2.php,/shop/desk1.php
+/shop/box.php,/products/boxes.html
+/shop/chair.php,/products/garden-chair.html
+/lamps,/products/lamps.html
+/desks,/products/desks.html
+/guide.php,/guides/choose-lamp.html
+/contact.php,/contact
+/xmas,/offers/christmas-2023.html
+/promo,/sale
+/sale,/promo
+/shop/old.php,/shop/gone.php

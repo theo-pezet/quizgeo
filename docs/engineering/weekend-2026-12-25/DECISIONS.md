@@ -2215,3 +2215,43 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Contrôles.** 200 tirages par corrigé. Le banc a trouvé une mauvaise réponse acceptée 2 fois sur 200 (deux sauts au lieu de tous) : cas fixe ajouté, 0 sur 300 ensuite.
 
 **Limites.** Liste de codes volontairement courte. Les en-têtes HTTP, les versions dans le sitemap et l'adresse canonique ne sont que mentionnés ou absents.
+
+## D-259 — Direction : le plan d'un trimestre
+
+**Lacune.** Objectifs (OKR), priorités, feuille de route : quotidien d'une direction marketing, absent du cours et de la recherche.
+
+**Contenu.** Leçon `exec.goals`, trois exercices : où en est l'objectif par rapport au temps passé, quelle idée passe d'abord (gain × chance ÷ semaines), quelle idée abandonner quand les semaines manquent. Trois sigles définis (OKR, ICE, RICE).
+
+**Choix.** Un seul calcul de priorité, en euros par semaine ; ICE et RICE sont nommés, pas enseignés comme des vérités. La leçon rappelle que gains et chances sont des estimations.
+
+**Limites.** Chiffres inventés, dépendances entre idées et compétences de chacun laissées de côté.
+
+## D-260 — Python : regrouper des clients sans réponse connue
+
+**Lacune.** Le cours n'enseignait que l'apprentissage avec réponses connues.
+
+**Contenu.** `py9.model-groups`, dans « Your first model, by hand » : k-means en deux fonctions. L'activité dit qu'on choisit le nombre de groupes, que le programme en trouve toujours, et qu'il faut mettre les indices à la même échelle.
+
+**Limites.** Choix du nombre de groupes, plusieurs départs et mesure de qualité seulement nommés. Rattachée aux compétences « boucles » et « listes », sans compétence propre.
+
+## D-261 — Projet Python : la boutique déménage vers un nouveau site
+
+**Pourquoi.** `py9.moved` et le sitemap donnent les gestes ; il manquait le travail entier, tel qu'on le confie vraiment : 46 anciennes pages, 40 nouvelles, 14 vieilles redirections.
+
+**Contenu.** `harbor-pine-move`, proposé après « Web data: first steps ». Quatre fonctions à écrire, puis des décisions à la main dans `config.py`. Pièges : deux pages du même nom, un même nom pour deux sujets, une vieille redirection partant d'une page redevenue vraie, un cercle, un chemin mort.
+
+**Choix.** Le programme ne décide pas tout : 15 pages attendent une personne. Envoyer vers l'accueil faute de mieux est déconseillé ; `None` assume la perte.
+
+**Contrôles.** Chiffres recalculés en JavaScript, 16 erreurs habituelles refusées, une autre écriture acceptée, parcours dans une vraie page. L'essai en navigateur a trouvé un nom de fichier refusé par le chargeur (trait bas) que les essais Node ne voyaient pas : corrigé, et l'existence des fichiers est maintenant contrôlée.
+
+**Limites.** Pas de vrai serveur ni de fichier de configuration (`_redirects`, `.htaccess`). Codes 301/404/410 traités dans l'activité, pas dans le projet. Projet absent de QA9.
+
+## D-262 — ATLAS : le panier qui ne s'oublie plus
+
+**Lacune.** Garder des données dans le navigateur (`localStorage`) : base du métier, absente.
+
+**Choix.** Le Runner n'ouvre toujours aucun stockage. Le code de la boutique donne `openStore()`, un objet en mémoire avec `getItem` et `setItem` ; l'exercice dit qu'on écrit `localStorage` sur une vraie page. Aucun changement du Runner, du contrat ni de la CSP.
+
+**Contenu.** Lire et réparer un panier abîmé, enregistrer chaque changement, continuer quand la mémoire refuse. Compétence `web.quality-storage.apply`. Onze programmes faux refusés, une autre écriture acceptée.
+
+**Limites.** Pas de vrai rechargement de page dans l'exercice. Deux onglets ouverts : expliqué, pas pratiqué. Une seule activité pour cette compétence.

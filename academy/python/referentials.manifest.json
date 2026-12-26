@@ -254,6 +254,7 @@
     "py9.llm-two-prompts@1": "40f637a4b7b0d32c5e8e4bc18824934bf32f835ef1df34e7dc3a7ac8ded9d456",
     "py9.missing-field@1": "df7167d85decaa4fd222a713bb8f6fc540d3b5197c55536b43ef9659f465ed25",
     "py9.model-boxes@1": "62fc9fa40daf8f06a45b1478bee5f55b293e66df2009007db02d287ea614c570",
+    "py9.model-groups@1": "9e36c6ca644ec98d45038123d026dee2300ff2c5a80d8b5a3cabb985b8ff76a9",
     "py9.model-guess@1": "343076934cf8d55e607a08280c5a4a63f259f16243cd410776ee278314e1dc39",
     "py9.model-learn@1": "00cf2cf68585b8f6871b83e96493f9309f24bd4907aeb87d03893dd2439eca7f",
     "py9.model-one-step@1": "677be27db84f0d3f9bfffaa841b0d01973eb3cfec626e2dacc7f416d6534c340",
