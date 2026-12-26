@@ -403,3 +403,12 @@
 - Python : peser une page lente et trouver les images trop grandes (D-229).
 - Leçon Finance sur les achats : retour sur investissement, valeur aujourd’hui, payer maintenant ou plus tard (D-230).
 - Leçon Finance sur les paniers abandonnés : l’étape à réparer, ce qu’une relance ajoute, le prix d’une remise (D-231).
+- PR 183 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `ade5130`.
+- Finance : une ligne par question, sans changer un mot (D-232).
+- ATLAS : un avis de client qui devient du code (XSS), et comment l’empêcher (D-233).
+- Finance : payer un créateur pour une vidéo, ce qu’elle ajoute vraiment, forfait ou commission (D-234).
+- Finance : plus de « 2,5 régions » dans le plan d’un test géographique ; contrôle étendu à tous les exercices (D-235).
+- Python : ce que veulent les gens qui cherchent, et deux pages pour une même recherche ; quatorze familles de mots de recherche (D-236).
+- Python : la boucle d’un agent, avec ses outils et sa limite (D-237).
+- Finance : EBITDA, amortissement et besoin en fonds de roulement (D-238).
+- Python : un contrôle trop lourd allégé, après un échec de CI sur la PR 184 (D-239).

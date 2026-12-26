@@ -263,6 +263,51 @@ old = {"m1": "refund", "m2": "question", "m3": "question", "m4": "refund"}
 new = {"m1": "refund", "m2": "delivery", "m3": "question", "m4": "question"}
 print(compare(truth, old, new))
 `,
+  agent: `def run(ask, tools, question, steps=5):
+    history = [{"role": "user", "text": question}]
+    for _ in range(steps):
+        reply = ask(history)
+        if "answer" in reply:
+            return reply["answer"]
+        name = reply["tool"]
+        if name in tools:
+            try:
+                result = str(tools[name](reply["input"]))
+            except Exception as error:
+                result = f"error: {error}"
+        else:
+            result = f"error: no tool called {name}"
+        history.append({"role": "assistant", "tool": name, "input": reply["input"]})
+        history.append({"role": "tool", "text": result})
+    return None
+
+
+ORDERS = {1042: "oak lamp, parcel P7", 1043: "pine shelf, not sent yet"}
+PARCELS = {"P7": "in Lyon since Tuesday"}
+
+
+def find_order(number):
+    return ORDERS[number]
+
+
+def find_parcel(code):
+    return PARCELS[code]
+
+
+def model(history):
+    """Stands for the model. It only knows what is in the history."""
+    last = history[-1]
+    print(f"  the model reads: {last['text']}")
+    if last["role"] == "user":
+        return {"tool": "find_order", "input": 1042}
+    if "parcel " in last["text"]:
+        return {"tool": "find_parcel", "input": last["text"].split("parcel ")[1]}
+    return {"answer": f"Your lamp is {last['text']}."}
+
+
+tools = {"find_order": find_order, "find_parcel": find_parcel}
+print(run(model, tools, "Where is my lamp? Order 1042."))
+`,
   actions: `def decide(call, customer, orders):
     order = orders.get(call.get("order"))
     if order is None or order["customer"] != customer:
@@ -1032,7 +1077,7 @@ def test_other_sizes():
 def test_same_seed():
     """The same seed gives the same doubt."""
     for f in (by_answer, by_question):
-        a, b = ([f(_random.Random(n), _groups([9, 2, 0, 4]), 60) for n in range(12)] for _ in range(2))
+        a, b = ([f(_random.Random(n), _groups([9, 2, 0, 4]), 1) for n in range(40)] for _ in range(2))
         assert a == b, "Two runs with the same seed give different results. Draw with rng, not with random."`),
       wrong: [
         but(S.doubt, ["[x for _ in questions for x in results[rng.choice(questions)]]", "[x for q in questions for x in results[q]]"]),
@@ -1053,6 +1098,111 @@ def test_same_seed():
       takeaway: "Many answers to the same question look alike. To know more, ask more different questions, and not the same ones again.",
       skill: "python.statistical-tests-in-python.write",
       objectives: { test_other_sizes: "python.dictionaries.write" },
+    }),
+    step({
+      id: "py9.llm-agent",
+      title: "The assistant that looks by itself",
+      concepts: ["language-models-in-code", "loops", "exception-handling"],
+      goal: "Let the model ask for the tools it needs, one after the other, until it can answer.",
+      instructions: [
+        "“Where is my lamp?” The model does not know. It needs the order, then the parcel, and nobody can say before how many steps it will take. A program that lets the model choose the next step, in a loop, is often called an agent.",
+        "ask(history) stands for the model. It reads the whole history and gives back a dictionary: {\"answer\": text} when it has finished, or {\"tool\": name, \"input\": value} when it wants to use a tool. The model never runs anything: your program does. tools is a dictionary: a name, and its function.",
+        "Write run(ask, tools, question, steps=5). The history starts with {\"role\": \"user\", \"text\": question}. For each tool that the model wants, call its function with the input, then add two messages to the history: {\"role\": \"assistant\", \"tool\": name, \"input\": value}, and {\"role\": \"tool\", \"text\": result}, with the result as a text.",
+        "The model makes mistakes: it wants a tool that does not exist, or a tool fails. Do not stop. Give it a text that starts with error: and says what happened (the name that does not exist, or the message of the error). It can then try another way.",
+        "Return the answer as soon as there is one. After steps calls of ask without an answer, return None.",
+      ],
+      starter: empty(S.agent, "run"),
+      solution: S.agent,
+      tests: tests(`
+def _talk(replies, tools=None, question="Where is my lamp?", **options):
+    """Runs the learner's loop. replies: dictionaries, or functions of the history."""
+    seen = []
+    def ask(history):
+        assert len(seen) < 30, "The model is called again and again. Stop after steps calls."
+        assert isinstance(history, list) and history, f"ask needs the history, a list of messages. Yours is: {history!r}."
+        seen.append([dict(m) for m in history])
+        reply = replies[min(len(seen), len(replies)) - 1]
+        return dict(reply(seen[-1]) if callable(reply) else reply)
+    return run(ask, tools or {}, question, **options), seen
+
+def _last(seen):
+    assert seen[-1][-1].get("role") == "tool", f"After a tool, the last message must have the role tool. Yours is: {seen[-1][-1]!r}."
+    text = seen[-1][-1].get("text")
+    assert isinstance(text, str), f"The result must be given as a text. Yours is: {text!r}."
+    return text
+
+def test_answer_at_once():
+    """No tool is needed: one call, and the answer."""
+    got, seen = _talk([{"answer": "Good morning!"}], question="Hello")
+    _expect(got, "Good morning!")
+    _expect(seen, [[{"role": "user", "text": "Hello"}]])
+
+def test_one_tool():
+    """The tool gets the input, and the model reads the result as a text."""
+    got, seen = _talk([{"tool": "count", "input": "lamp"}, {"answer": "Yes, 12."}], {"count": lambda name: {"lamp": 12}[name]})
+    _expect(got, "Yes, 12.")
+    _expect(_last(seen), "12")
+
+def test_history():
+    """The model forgets everything between two calls: give it the whole history, in order."""
+    _, seen = _talk([{"tool": "up", "input": 1}, {"tool": "up", "input": 5}, {"answer": "done"}], {"up": lambda n: n + 1}, question="Go")
+    _expect(seen[-1], [
+        {"role": "user", "text": "Go"},
+        {"role": "assistant", "tool": "up", "input": 1}, {"role": "tool", "text": "2"},
+        {"role": "assistant", "tool": "up", "input": 5}, {"role": "tool", "text": "6"}])
+
+def test_unknown_tool():
+    """A tool that does not exist: tell the model, and go on."""
+    got, seen = _talk([{"tool": "refund_all", "input": 1}, {"answer": "Sorry."}], {"count": len})
+    _expect(got, "Sorry.")
+    text = _last(seen)
+    assert text.startswith("error:") and "refund_all" in text, f"The text must start with error: and give the name refund_all. Yours is: {text!r}."
+
+def test_tool_that_fails():
+    """A tool that stops with an error: tell the model why, and go on."""
+    def find(number):
+        raise ValueError(f"order {number} is not in the file")
+    got, seen = _talk([{"tool": "find", "input": 99}, {"answer": "I cannot find it."}], {"find": find})
+    _expect(got, "I cannot find it.")
+    text = _last(seen)
+    assert text.startswith("error:") and "order 99 is not in the file" in text, f"The text must start with error: and hold the message of the error. Yours is: {text!r}."
+
+def test_stop():
+    """The model never answers: stop after steps calls."""
+    for options, calls in (({}, 5), ({"steps": 2}, 2)):
+        got, seen = _talk([{"tool": "up", "input": 1}], {"up": lambda n: n + 1}, **options)
+        _expect(got, None)
+        assert len(seen) == calls, f"{calls} calls of ask expected. Yours: {len(seen)}."
+
+def test_new_chain():
+    """Each result says where to look next. Another path at every test run."""
+    r = _random.Random(SEED)
+    path = r.sample(range(100, 999), r.randint(3, 7))
+    where = dict(zip(path, path[1:]))
+    def follow(history):
+        text = history[-1]["text"]
+        return {"tool": "open", "input": int(text)} if int(text) != path[-1] else {"answer": f"found {text}"}
+    got, _ = _talk([follow], {"open": lambda n: where[n]}, question=str(path[0]), steps=10)
+    _expect(got, f"found {path[-1]}")`),
+      wrong: [
+        but(S.agent, ["range(steps)", "range(5)"]),
+        but(S.agent, ["    for _ in range(steps):\n", "    while True:\n"]),
+        but(S.agent, ["        if name in tools:\n", "        if True:\n"], ["                result = str(tools[name](reply[\"input\"]))\n            except Exception as error:", "                result = str(tools[name](reply[\"input\"]))\n            except ValueError as error:"]),
+        but(S.agent, ["except Exception as error:\n                result = f\"error: {error}\"", "except Exception as error:\n                return None"]),
+        but(S.agent, ["except Exception as error:\n                result = f\"error: {error}\"", "except Exception as error:\n                result = \"error: the tool failed\""]),
+        but(S.agent, ["str(tools[name](reply[\"input\"]))", "tools[name](reply[\"input\"])"]),
+        but(S.agent, ["        history.append({\"role\": \"assistant\", \"tool\": name, \"input\": reply[\"input\"]})\n", ""]),
+        but(S.agent, ["        history.append({\"role\": \"assistant\"", "        history = history[:1]\n        history.append({\"role\": \"assistant\""]),
+        but(S.agent, ["        history.append({\"role\": \"tool\", \"text\": result})\n    return None", "        history.append({\"role\": \"tool\", \"text\": result})\n        return result\n    return None"]),
+      ],
+      hints: [
+        "Four moves in a loop: call ask(history), look if there is an answer, run the tool, add two messages. for _ in range(steps) stops by itself.",
+        "tools[name] is a function. Call it with tools[name](reply[\"input\"]). First check that the name is in tools.",
+        "try: result = str(tools[name](reply[\"input\"])) and except Exception as error: result = f\"error: {error}\". Then the two history.append are the same in all cases.",
+      ],
+      docs: [["What it costs", "Each step sends the whole history again. Ten steps can cost far more than ten questions, and a loop without a limit can cost a lot in one night."], ["In a real service", "You describe each tool to the model: its name, what it does, what it needs. This is called tool use, or function calling. The names of the fields change, and the loop stays the same."], ["Which tools?", "These two only read. A tool that pays, sends or deletes needs the rules of the next activity."]],
+      takeaway: "An agent is a loop: the model chooses, your program acts and reports, and a limit stops them. When the order of the steps is always the same, you do not need one: write the steps.",
+      objectives: { test_tool_that_fails: "python.exception-handling.write", test_stop: "python.loops.write" },
     }),
     step({
       id: "py9.llm-actions",

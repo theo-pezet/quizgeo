@@ -1983,3 +1983,71 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées autrement ; 20 000 cas parcourus ; erreurs types nommées. Navigateur : ordinateur et téléphone. « upsell » mène aussi à la mission du panier plus gros.
 
 **Limites.** Chiffres inventés. « Plus de la moitié des paniers ne sont jamais payés » est un ordre de grandeur courant, sans source citée. Le hasard sur la différence entre les deux moitiés est signalé, pas calculé (les leçons d'expériences le font). Relue par moi seul. Inconnue de QA9.
+
+## D-232 — Une ligne par question
+
+**Pourquoi.** 111 exercices de Finance posent deux ou trois questions de suite, dans un seul bloc gras. Sur téléphone, on perd la deuxième.
+
+**Choix.** Chaque question commence une nouvelle ligne ; aucun mot ne change, donc aucun exercice, brouillon ni résultat n'est touché. Une question à l'intérieur de guillemets reste avec sa phrase.
+
+**Contrôle.** Le texte de chaque exercice publié est identique une fois les lignes réunies (tous les générateurs, trois tirages, et toutes les questions rapides). 46 essais dans le navigateur.
+
+**Au passage.** Cette vue a montré une consigne ambiguë dans la leçon des paniers (« Round to a whole number » semblait viser trois réponses) : corrigée avant la fusion.
+
+## D-233 — ATLAS, module 6 : « A review that wants to be code » (XSS)
+
+**Pourquoi.** « xss » ne menait à rien, alors que c'est la faille la plus courante d'un site qui affiche les mots de ses clients. Le laboratoire interdit `innerHTML` : l'exercice travaille donc sur un texte HTML, comme celui d'un courriel ou d'une page faite par un serveur.
+
+**Contenu.** Écrire `reviewHtml(review)` : les quatre signes à échapper, dans le texte et dans un attribut, le `&` d'abord. Compétence `web.security-text.apply`. Rien ne s'exécute : la page montre le texte produit.
+
+**Contrôle.** Le corrigé est lu par un vrai navigateur : les mêmes mots, une seule balise, un seul attribut. Huit erreurs types refusées, deux autres écritures acceptées. Le laboratoire n'accepte pas les expressions régulières, réponse la plus courante ailleurs : le message conseille maintenant `replaceAll`.
+
+**Limites.** Ni adresses dans `href`, ni texte dans un script : autres contextes, non traités. Placé après le projet du module, pour ne pas toucher aux exercices figés. Aucun changement du moteur d'isolation. Inconnu de QA9.
+
+## D-234 — Finance : « Pay a creator for a video? »
+
+**Pourquoi.** « influencer », « social media », « tiktok » ne menaient à rien.
+
+**Contenu.** Leçon `acq.creators`, à la fin du chapitre Acquisition, trois exercices : prix de 1 000 vues, produit donné compris ; commandes ajoutées, par les jours d'avant et d'après, face à ce que dit le code ; forfait ou part de chaque vente. Formules indépendantes, erreurs types, explications des mauvais choix.
+
+**Limites.** Chiffres inventés. Avant/après suppose que rien d'autre n'a changé (dit). La mention « publicité » est rappelée sans citer de loi. Le hasard d'une semaine à l'autre n'est pas calculé. Inconnu de QA9.
+
+## D-235 — « 2,5 régions » : nouvelle version de « Design a geo test »
+
+**Défaut.** Dans `ana.geo-design`, publié et en ligne, un quart de dix régions donnait « 2,5 régions » : un tirage sur huit. La correction affichait 3.
+
+**Correction.** Version 3, sans ces tirages, par le mécanisme des versions révisées. Les versions 1 et 2 ne changent pas : les anciens résultats restent lisibles. Un test vérifie maintenant, sur 200 tirages de chaque exercice servi, que toute réponse en nombre entier l'est.
+
+## D-236 — Python : ce que cherchent les gens, et deux pages qui se gênent
+
+**Pourquoi.** « keyword research », « search intent » et « cannibalisation » ne menaient à rien. La mission SEO compte l'argent ; il manquait le travail qui vient avant.
+
+**Contenu.** `py9.intent` « What do these people want? » : ranger les recherches (la boutique, apprendre, acheter, pas clair), par mots entiers. `py9.rivals` « Two pages, one search » : trouver les recherches que deux pages se partagent, à partir de 20 %. Quinze réponses fausses refusées, deux autres écritures acceptées, 800 tirages sans échec.
+
+**Recherche.** Quatorze familles de mots ajoutées (tests, appel à l'action, scraping, Monte-Carlo, GA4, Power BI, texte alternatif…) vers un contenu qui existait déjà.
+
+**Limites.** Listes de mots en anglais, courtes : une partie des recherches reste « pas claire », et l'exercice le dit. Le seuil de 20 % est un choix. Deux pages sur une recherche ne sont pas toujours un problème (dit). Inconnu de QA9.
+
+## D-237 — Python : « The assistant that looks by itself », la boucle d'un agent
+
+**Pourquoi.** « agent » et « tool use » ne menaient à rien. Le module savait limiter les actions d'un modèle, pas construire la boucle qui les lui permet.
+
+**Contenu.** `py9.llm-agent` : le modèle demande un outil, le programme l'exécute, ajoute la demande et le résultat à l'historique, recommence, et s'arrête après un nombre d'étapes. Outil inconnu ou en panne : le modèle reçoit l'erreur. Placé juste avant « the letter that gave orders ». Le modèle est une fonction préparée : aucun appel réseau, aucun coût.
+
+**Contrôle.** Neuf réponses fausses refusées, deux autres écritures acceptées, 400 tirages.
+
+**Limites.** Un seul outil par étape ; pas de vrai service, les noms des champs changent d'un service à l'autre (dit). Inconnu de QA9.
+
+## D-238 — Finance : « The words of the finance team: EBITDA, depreciation, working capital »
+
+**Pourquoi.** Ces trois mots reviennent dans toute réunion avec la finance, et ne menaient à rien.
+
+**Contenu.** Leçon `bud.finance-words`, fin du chapitre Budget, trois exercices : une machine et trois chiffres ; deux boutiques que l'EBITDA compare mal (l'une loue, l'autre achète) ; l'argent qu'une croissance immobilise. Formules indépendantes, erreurs types, explications des mauvais choix.
+
+**Limites.** Amortissement linéaire, sans valeur finale (dit). Ni emprunts ni impôts. Le besoin de fonds de roulement est supposé grandir comme les ventes. Chiffres inventés. Inconnu de QA9.
+
+## D-239 — `py9.llm-doubt` : un contrôle dix-huit fois moins lourd
+
+**Fait.** La CI de la PR 184 a refusé la solution modèle de `py9.llm-doubt` : plus de 5 secondes. Le garde-temps de ce test Node trace chaque ligne de Python ; ici, 0,8 seconde avec la trace et 0,13 sans. L'apprenant n'est donc pas touché ; la machine de CI était probablement chargée, ce qui n'est pas prouvé.
+
+**Correction.** Le contrôle « même graine, même résultat » fait 40 séries d'un tirage au lieu de 12 séries de 60. Il est aussi sévère (les réponses fausses échouent sur 200 tirages) et ne pèse presque plus. L'exercice n'a jamais été publié : pas de nouvelle version. Le garde-temps ne change pas.

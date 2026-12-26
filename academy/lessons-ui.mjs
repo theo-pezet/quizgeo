@@ -31,6 +31,13 @@ import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, next
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
+// Several questions in a row: one line each. The words do not change, and a
+// question inside quotation marks stays with its sentence.
+export const questionLines = (text) => text.split(/(?<=\?) (?=[A-Z])/).reduce((lines, part) => {
+  const last = lines.at(-1);
+  const open = last !== undefined && last.split("“").length > last.split("”").length;
+  return open ? [...lines.slice(0, -1), `${last} ${part}`] : [...lines, part];
+}, []);
 const unitText = (u) => ({ "€": "€", "%": "%", "×": "×", pp: "points", "": "" })[u] ?? u;
 
 export function createLessonsUI(ctx) {
@@ -987,7 +994,7 @@ export function createLessonsUI(ctx) {
  ${shown.chart ? chart(shown.chart) : ""}
  ${shown.table ? table(shown.table) : ""}
  ${shown.data.length ? `<div class="data">${shown.data.map((d) => `<div class="datum"><small>${esc(d.label)}</small><strong>${esc(d.value)}</strong></div>`).join("")}</div>` : ""}
- <p><strong>${formulaText(shown.question)}</strong></p>
+ <p class="asked"><strong>${questionLines(shown.question).map((q) => `<span>${formulaText(q)}</span>`).join(" ")}</strong></p>
  ${isCheck || shown.sheet ? "" : '<p class="muted tiny">Round to two decimals unless asked otherwise. A unit is optional but must match (€, %, ×, points). No thousands separators.</p>'}
  <form id="item" data-slot="${esc(slot)}"${shown.sheet ? " data-sheet" : ""}>${shown.sheet ? grid(slot, shown.sheet, shown.fields) : shown.fields.map((f, i) => field(slot, f, i)).join("")}
  <p role="alert" class="fielderror" id="itemError"></p><button class="btn primary">${isCheck ? "Check" : "Check my answer"}</button></form>

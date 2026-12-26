@@ -14,6 +14,7 @@ export const QUALITY_SKILLS = Object.freeze({
   "web.quality-tests.apply": "Write checks that accept good code and catch mistakes",
   "web.security-input.apply": "Refuse data that is broken, incomplete or absurd",
   "web.security-links.apply": "Decide safely whether a link can be opened",
+  "web.security-text.apply": "Put the words of a customer in HTML without letting them become code",
   "web.security-privacy.apply": "Share only the personal data that is needed",
   "web.performance-work.apply": "Avoid repeating slow work",
 });
@@ -551,4 +552,63 @@ const project = {
   },
 };
 
-export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));
+// ---- 9. Text that becomes code --------------------------------------------
+
+const readAsText = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+const reviews = {
+  id: "atlas.forms-quality-reviews",
+  kind: "activity",
+  title: "A review that wants to be code",
+  summary: "Put the words of a customer in an email of the shop, and make sure that they stay words.",
+  skills: ["web.security-text.apply"],
+  document: page("HTML of the newsletter", list("lines", "Lines of HTML")),
+  given: [{ name: "Ada", text: "I <3 this lamp" }, { name: 'Tom "the oak" Reed', text: "Warm & solid" }, { name: "Max", text: "<script>stealOrders()</script>" }],
+  harness: (reviews) => `var shopReviews = ${js(reviews)};
+for (const shopReview of shopReviews) {
+  const shopLine = document.createElement("li");
+  shopLine.textContent = reviewHtml(shopReview);
+  document.querySelector("#lines").append(shopLine);
+}`,
+  concept: [
+    "In a page, textContent shows words as words, whatever they are. But an email, or a page made by a server, is often one long string of HTML, where you add the words of a customer yourself.",
+    "Then a review such as <script>…</script> is no longer a review. On a web page, the browser of each reader runs it, as if the shop had written it: it can read the page, or place an order. This attack is called cross-site scripting, or XSS. Most email programs block scripts, but a false link or a false form still gets through.",
+    "HTML has another way to write its special signs. &lt; shows < and never opens a tag. &gt; shows >, &quot; shows \", and &amp; shows &. This is called escaping.",
+    "Escape when you put the words in the HTML, and not when you save them. In the data, a customer called O'Neil & Co keeps their name.",
+  ],
+  example: 'function cell(text) {\n  return "<td>" + text.replaceAll("<", "&lt;") + "</td>";\n}\n\nconsole.log(cell("size < 40 cm")); // <td>size &lt; 40 cm</td>',
+  brief: "The newsletter shows the reviews of the month. The shop puts them in the HTML of the email, just as customers wrote them. One of them is not a review.",
+  tasks: [
+    'Write function reviewHtml(review). For { name: "Ada", text: "Good lamp" }, it returns <p title="Ada">Good lamp</p>',
+    "In the name and in the text, write & as &amp;, < as &lt;, > as &gt; and \" as &quot;. The rest does not change.",
+    "Each sign is changed once. A customer who writes &lt; must see &lt; in the email, and not <.",
+  ],
+  starter: 'function reviewHtml(review) {\n  // The words of the customer go straight into the HTML.\n  return "<p title=\\"" + review.name + "\\">" + review.text + "</p>";\n}\n',
+  solution: 'function escapeText(text) {\n  return text\n    .replaceAll("&", "&amp;")\n    .replaceAll("<", "&lt;")\n    .replaceAll(">", "&gt;")\n    .replaceAll("\\"", "&quot;");\n}\n\nfunction reviewHtml(review) {\n  return "<p title=\\"" + escapeText(review.name) + "\\">" + escapeText(review.text) + "</p>";\n}\n',
+  solutionNote: "The & comes first. If it comes last, the & of &lt; is changed again, and the reader sees &lt; in the email. The quote matters in the title: without it, a name can close the attribute and add its own. An apostrophe can stay, because the title is between double quotes. In a real project, the tools that build pages do this for you: look for the one place where someone turned it off.",
+  hints: [
+    "Write a small function that receives a text and gives back the same text with its four signs changed. Use it twice: for the name and for the text.",
+    'text.replaceAll("<", "&lt;") changes every <. replace, without All, changes only the first one when you give it a text.',
+    'Do you see &amp;lt; in a line? The & was changed after the others. Start with replaceAll("&", "&amp;").',
+  ],
+  checks: { "no-tag": "Words never open a tag", "name-closed": "A name cannot leave its title", "once": "Each sign is changed once" },
+  skillChecks: { "web.security-text.apply": ["no-tag", "name-closed", "once"] },
+  model: { load(w, all) { show(w, "lines", all.map((o) => `<p title="${readAsText(o.name)}">${readAsText(o.text)}</p>`)); }, on() {} },
+  scenarios(r) {
+    const see = ["lines.items"];
+    const name = r.pick(["Noor", "Iris", "Paul", "Lena"]), word = r.pick(["lamp", "shelf", "table", "box"]), tag = r.pick(["b", "h1", "marquee", "style"]), n = r.int(2, 9);
+    return [
+      { check: "no-tag", label: "A normal review, and one with a script", see, given: [{ name: "Ada", text: "Good lamp" }, { name: "Max", text: "<script>stealOrders()</script>" }] },
+      { check: "no-tag", label: "A picture that runs code", see, given: [{ name: "Max", text: "Nice <img src=x onerror=run()> lamp" }, { name: "Ada", text: "Under 40 cm? It says < 40, not > 40" }] },
+      { check: "no-tag", label: "Another tag", generated: true, see, given: [{ name, text: `<${tag}>${n} stars</${tag}> for this ${word}` }, { name: "Tom", text: `My ${word} arrived` }] },
+      { check: "name-closed", label: "Quotes in a name", see, given: [{ name: 'Tom "the oak" Reed', text: 'He says "solid"' }, { name: '" onclick="run()', text: "Hello" }] },
+      { check: "name-closed", label: "A tag in a name", see, given: [{ name: '"><script>run()</script>', text: "Hello" }, { name: "Zoë O'Neil", text: "It's warm" }] },
+      { check: "name-closed", label: "Another name", generated: true, see, given: [{ name: `${name} "${word}" <${tag}>`, text: `${n} stars` }] },
+      { check: "once", label: "The sign &", see, given: [{ name: "Reed & Sons", text: "Warm & solid & cheap" }] },
+      { check: "once", label: "A customer who knows HTML", see, given: [{ name: "Ada", text: "Write &lt; to show <" }, { name: "&quot;", text: "&amp; is &" }] },
+      { check: "once", label: "Another customer", generated: true, see, given: [{ name: `${name} & ${n}`, text: `<${n} cm & >${n - 1} cm: &${tag};` }] },
+    ].map((s) => ({ ...s, actions: [] }));
+  },
+};
+
+export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project, reviews].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));

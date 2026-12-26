@@ -4,7 +4,7 @@ import { EXERCISES } from "./registry.mjs";
 import { REVISED, wording } from "./revised.mjs";
 import { SHOWN_STEPS } from "./shown.mjs";
 import * as P from "../progress.mjs";
-import { LESSONS } from "../content/index.mjs";
+import { GENERATORS, LESSONS } from "../content/index.mjs";
 
 const latest = (id) => EXERCISES[`${id}@${REVISED[id].from + 1}`];
 const seeds = Array.from({ length: 200 }, (_, i) => i + 1);
@@ -68,4 +68,12 @@ test("one cent of rounding is accepted, two are not, and whole numbers stay stri
   assert.ok(grade("fin.break-even", "break-even", 3, (f) => f.expected - 1).every((i) => i.status === "incorrect"));
   // A share between 0 and 1: one hundredth is a different answer.
   assert.ok(grade("math.ratios", "share", 3, cent(1)).every((i) => i.status === "incorrect"));
+});
+
+test("an answer in whole things is whole: no half regions", () => {
+  for (const e of LESSONS.flatMap((l) => l.exercises ?? []))
+    for (const seed of seeds) {
+      const make = GENERATORS[`${e.generator.id}@${e.generator.version}`];
+      for (const f of make(seed).fields ?? []) if (f.type !== "choice" && f.decimals === 0) assert.ok(Math.abs(f.expected - Math.round(f.expected)) < 1e-9, `${e.generator.id} ${seed}: ${f.label} ${f.expected}`);
+    }
 });

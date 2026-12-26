@@ -79,6 +79,37 @@ def prepare(histories, customer, question):
 def remember(histories, customer, answer):
     add(histories, customer, "assistant", answer)`,
   ],
+  "llm-agent": [
+    `def use(tools, name, value):
+    if name not in tools:
+        raise LookupError("there is no " + name)
+    return tools[name](value)
+def run(ask, tools, question, steps=5):
+    history = [dict(role="user", text=question)]
+    while steps > 0:
+        steps -= 1
+        match ask(history):
+            case {"answer": text}:
+                return text
+            case {"tool": name, "input": value}:
+                try:
+                    text = f"{use(tools, name, value)}"
+                except Exception as e:
+                    text = "error: " + type(e).__name__ + " " + str(e)
+                history += [dict(role="assistant", tool=name, input=value), dict(role="tool", text=text)]`,
+    `def run(ask, tools, question, steps=5, history=None):
+    history = history or [{"role": "user", "text": question}]
+    if steps == 0:
+        return None
+    reply = ask(history)
+    if reply.get("answer") is not None:
+        return reply["answer"]
+    try:
+        text = str(tools[reply["tool"]](reply["input"]))
+    except Exception as e:
+        text = f"error: {e}"
+    return run(ask, tools, question, steps - 1, history + [{"role": "assistant", **reply}, {"role": "tool", "text": text}])`,
+  ],
   "llm-actions": [`def decide(call, customer, orders):\n    try:\n        order = orders[call["order"]]\n        assert order["customer"] == customer\n        if call["action"] == "show_order":\n            return "do"\n        assert call["action"] == "refund" and 0 < call["amount"] <= order["paid"]\n    except (KeyError, AssertionError):\n        return "refuse"\n    return "ask a person" if call["amount"] > 20 else "do"`],
 };
 

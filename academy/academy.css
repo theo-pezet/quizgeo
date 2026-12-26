@@ -4241,3 +4241,7 @@ p.tag {
   border: 0;
   overflow-wrap: anywhere;
 }
+
+/* Several questions in a row: one line each */
+.asked span { display: block; }
+.asked span + span { margin-top: 0.35rem; }

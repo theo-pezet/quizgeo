@@ -48,6 +48,8 @@ export const REVISED = {
   "exp.newcombe": { from: 2 },
   "exp.ztest": { from: 1 },
   "exp.srm": { from: 2 },
+  // A quarter of ten regions was "2.5 regions".
+  "ana.geo-design": { from: 2, exact: (x) => whole(x.regions * x.share) },
   "ana.rfm": { from: 1 },
   "exec.quality": { from: 2 },
 };

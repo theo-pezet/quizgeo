@@ -19,7 +19,7 @@ async function grade(exercise, seed, code) {
     const answer = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
     assert.equal(answer.type, "result", answer.reason);
     if (answer.result.status === "out_of_scope") {
-      assert.match(answer.result.validation.message, /^Global identifier "(check|canOpen|forSupport|pageAfter)"/);
+      assert.match(answer.result.validation.message, /^Global identifier "(check|canOpen|forSupport|pageAfter|reviewHtml)"/);
       return null;
     }
     observations.push(C.observeFormsResult(scenario, answer.result));
@@ -38,6 +38,7 @@ const FINGERPRINTS = {
   "atlas.forms-quality-links@1": "1925f4d88d906ba98f9763584b2f4e33",
   "atlas.forms-quality-lists@1": "c123f02b3464741525242601340f0f9b",
   "atlas.forms-quality-privacy@1": "9be5aab8bccd983da960008d5cdd60e0",
+  "atlas.forms-quality-reviews@1": "dc59f734f48de0fd45f674cb41f2777c",
   "atlas.forms-quality-speed@1": "b579263239a68059e600a362ccaef283",
 };
 function fingerprint(exercise) {
@@ -129,6 +130,14 @@ const MUTANTS = [
   ["back", "gives small letters", "  return next;\n}", "  return next.toLowerCase();\n}", ["own-pages"]],
   ["back", "forgets capital letters", "of next.toLowerCase()", "of next", ["own-pages"]],
   ["back", "repairs instead of refusing", "  if (next.slice(0, 1)", '  next = next.trim();\n  if (next.slice(0, 1)', ["strange-text"]],
+  ["reviews", "forgets the name", "escapeText(review.name)", "review.name", ["name-closed", "once"]],
+  ["reviews", "forgets the text", "escapeText(review.text)", "review.text", ["no-tag", "once"]],
+  ["reviews", "& at the end", '    .replaceAll("&", "&amp;")\n    .replaceAll("<", "&lt;")\n    .replaceAll(">", "&gt;")\n    .replaceAll("\\"", "&quot;");', '    .replaceAll("<", "&lt;")\n    .replaceAll(">", "&gt;")\n    .replaceAll("\\"", "&quot;")\n    .replaceAll("&", "&amp;");', ["no-tag", "name-closed", "once"]],
+  ["reviews", "forgets &", '    .replaceAll("&", "&amp;")\n', "", ["once"]],
+  ["reviews", "forgets the quote", '\n    .replaceAll("\\"", "&quot;")', "", ["name-closed"]],
+  ["reviews", "only the first <", 'replaceAll("<"', 'replace("<"', ["no-tag"]],
+  ["reviews", "forgets >", '\n    .replaceAll(">", "&gt;")', "", ["no-tag", "name-closed"]],
+  ["reviews", "removes script only", 'text\n    .replaceAll("&", "&amp;")', 'text.replaceAll("script", "")\n    .replaceAll("&", "&amp;")', ["no-tag"]],
   ["import", "asks again for unknown ids", "known[id] === undefined", "!known[id]", ["fast"]],
   ["import", "loads before the format", "    const line = lines[i];", "    const line = lines[i];\n    if (line && line.id) {\n      productOf(line.id);\n    }", ["fast"]],
   ["import", "lines counted from 0", 'addLine(refused, "Line " + (i + 1) + ": wrong format")', 'addLine(refused, "Line " + i + ": wrong format")', ["refused"]],
@@ -176,6 +185,17 @@ const pageAfter = (next) => next !== null && next[0] === "/" && next[1] !== "/" 
   if (host.indexOf("@") !== -1 || host.indexOf("\\\\") !== -1) { return false; }
   return names.slice(-2).join(".") === "harborpine.example";
 }`],
+    ["reviews", `const signs = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+function safe(text) {
+  let out = "";
+  for (const letter of text) { out += signs[letter] || letter; }
+  return out;
+}
+const reviewHtml = (r) => '<p title="' + safe(r.name) + '">' + safe(r.text) + "</p>";`],
+    ["reviews", `const safe = (text) => text.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
+function reviewHtml(review) {
+  return \`<p title="\${safe(review.name)}">\${safe(review.text)}</p>\`;
+}`],
     ["speed", `const orders = ordersOfTheDay();
 const products = {};
 orders.forEach(function (order) { products[order.id] = products[order.id] || loadProduct(order.id); });
@@ -199,4 +219,11 @@ test("the shop's code gives no expected value and keeps the learner's line numbe
   assert.doesNotMatch(joined, /good|expected|solution/);
   const broken = (await runner.evaluateForm({ code: C.withHarness("function check() {\n  return document.querySelector(\"#nothing\").value;\n}", item("checks").harness(["plain"])), document: item("checks").document, actions: [], observeIds: [] })).result;
   assert.equal(broken.error.line, 2);
+});
+
+test("a review escaped with regular expressions: refused, with the method that works", async () => {
+  const { jsHelp } = await import("./js-help.mjs");
+  const code = 'function reviewHtml(r) {\n  return r.text.replace(/</g, "&lt;");\n}', exercise = item("reviews"), [scenario] = C.buildFormsPlan(exercise, 1);
+  const { result } = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: exercise.document, actions: [], observeIds: scenario.observeIds });
+  assert.match(jsHelp(code, result.validation), /text\.replaceAll\("a", "b"\)/);
 });

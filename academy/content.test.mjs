@@ -142,6 +142,23 @@ const FORMULAS = {
     const cost = after * high - before * low, extra = ((after - before) / per) * brings;
     return { cost, extra, result: extra - cost };
   },
+  "acq.creator-views": ({ large, small, lampCost }) => {
+    const paid = (c) => (1000 * (c.fee + lampCost)) / ((c.followers * c.share) / 100), a = paid(large), b = paid(small);
+    assert.ok(Number.isInteger(large.views) && Number.isInteger(small.views) && Math.abs(a - b) > 0.1 * Math.min(a, b), "clearly different prices");
+    return { large: a, small: b, choice: b < a ? 1 : 0 };
+  },
+  "acq.creator-days": ({ before, after, code, leaves, off, fee }) => {
+    const usual = (before * 7) / 14, added = after - usual;
+    assert.ok(Number.isInteger(usual) && code !== added && code <= after, "the code never tells the truth alone");
+    return { usual, added, result: added * leaves - code * off - fee };
+  },
+  "acq.creator-deal": ({ order, part, fee, expected }) => {
+    const cost = (n) => (n * order * part) / 100;
+    let equal = 0;
+    while (cost(equal) < fee) equal++;
+    assert.ok(cost(equal) === fee && expected !== equal);
+    return { equal, part: cost(expected), choice: cost(expected) > fee ? 0 : 1 };
+  },
   "cust.cart-steps": ({ counts }) => {
     const lost = [0, 1, 2].map((i) => (counts[i] - counts[i + 1]) / counts[i]), weak = lost.indexOf(Math.max(...lost));
     assert.ok([...lost].sort((a, b) => b - a)[1] < lost[weak] - 0.02, "one step is clearly the weakest");
@@ -353,6 +370,20 @@ const FORMULAS = {
   "bud.stock-empty": ({ day, brings, days, ads }) => {
     const normal = (day * brings - ads) * days;
     return { missing: normal + ads * days, stopped: normal, lamps: day * days };
+  },
+  "bud.depreciation": ({ price, years, revenue, costs }) => {
+    assert.ok(price % years === 0);
+    return { dep: price / years, ebitda: revenue - costs, profit: (years * (revenue - costs) - price) / years };
+  },
+  "bud.two-shops": ({ years, price, rent, revenue, costs }) => {
+    const rented = years * (revenue - costs - rent), bought = years * (revenue - costs) - price;
+    assert.ok(Math.abs(rented - bought) >= 0.1 * price, "a clear difference");
+    return { a: rented / years, b: (bought + price) / years, choice: rented > bought ? 0 : 1 };
+  },
+  "bud.working-capital": ({ stock, owed, owes, growth, bank }) => {
+    const size = (g) => (stock * (100 + g) + owed * (100 + g) - owes * (100 + g)) / 100, more = size(growth) - size(0);
+    assert.ok(size(0) > 0 && Math.abs(bank - more) >= 0.1 * more);
+    return { tied: size(0), more, choice: bank >= more ? 0 : 1 };
   },
   "bud.invest-payback": ({ lamps, more, wear, care, price, years }) => {
     const month = lamps * more - lamps * wear - care;
@@ -1005,6 +1036,7 @@ test("worked examples are arithmetically right", () => {
     "fin.sheet-report": [[(100 * 10 + 900 * 50) / 100, 460], [(460 / 1000) * 100, 46], [(10 + 50) / 2, 30]],
     "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
     "acq.click-value": [[(10 / 400) * 100, 2.5], [40 * 0.025, 1], [1 * 0.5, 0.5], [0.2 * 500, 100], [1 * 20, 20]],
+    "acq.creators": [[140 / 2, 70], [100 - 70, 30], [30 * 12, 360], [360 - 18 * 2 - 250, 74]],
     "cust.carts": [[100 - (240 / 1000) * 100, 76], [(600 / 1000) * 100, 60], [(300 / 600) * 100, 50], [(240 / 300) * 100, 80]],
     "cust.email": [[10000 - 200, 9800], [(245 / 9800) * 100, 2.5], [49 * 20, 980], [(980 / 9800) * 1000, 100], [(900 / 20000) * 1000, 45], [(300 / 3000) * 1000, 100]],
     "fin.promotions": [[50 - 30, 20], [50 * 0.9 - 30, 15], [300 * 20, 6000], [6000 / 15, 400], [Math.round((400 / 300 - 1) * 100), 33], [Math.round((5 / 20) * 100), 25], [20 - 50 * 0.2, 10]],
@@ -1028,6 +1060,7 @@ test("worked examples are arithmetically right", () => {
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
     "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.survey": [[(100 * 200) / 2000, 10], [50 - 20, 30], [Math.round(1960 * Math.sqrt((0.5 + 0.2 - 0.09) / 200)) / 10, 10.8]],
+    "bud.finance-words": [[200000 - 185000, 15000], [20000 / 5, 4000], [15000 - 4000, 11000], [30000 + 10000 - 8000, 32000], [32000 * 0.25, 8000]],
     "bud.invest": [[1100 + 1210 - 2000, 310], [1100 / 1.1, 1000], [1210 / 1.1 ** 2, 1000], [1000 + 1000 - 2000, 0]],
     "bud.stock": [[6 * 10, 60], [84 - 60, 24], [60 + 24, 84], [(120 - 84) / 6, 6]],
     "bud.cash": [[80000 * 0.8 + 6000, 70000], [40000 + 25000, 65000], [30000 + 70000 - 65000, 35000]],

@@ -69,6 +69,18 @@ export const TYPICAL = {
       result: [[cost - orders * r.brings, "The size is right. Turn the subtraction round: what the extra orders bring, minus what was spent."], [orders * r.brings - (r.after - r.before) * r.high, "The old clicks also cost more now. Count everything that was spent."]],
     };
   },
+  "acq.creator-views": (r) => Object.fromEntries([["large", r.large], ["small", r.small]].map(([key, c]) => [key, [
+    [(1000 * c.fee) / c.views, "The shop also gives a lamp. Add its cost to the fee."], [(1000 * (c.fee + r.lampCost)) / c.followers, "Many followers do not see the video. Divide by the views."], [(1000 * c.fee) / c.followers, "Divide by the views, and add the cost of the lamp."], [(c.fee + r.lampCost) / c.views, "This is the price of one view. Multiply it by 1,000."],
+  ]])),
+  "acq.creator-days": (r, want) => ({
+    usual: [[r.before, "This is two weeks. Compare the same number of days: seven."], [r.before / 14, "This is one usual day. Count seven of them."]],
+    added: [[r.code, "This is what the code counts. Compare the seven days with seven usual days."], [r.after - r.before, "Seven days are compared here with fourteen."], [r.after, "Some of these orders would have come without the video."]],
+    result: [[want.added * r.leaves - r.fee, "The codes are missing: each one takes some euros from an order."], [want.added * (r.leaves - r.off) - r.fee, "Only the orders with the code have the price off."], [r.code * (r.leaves - r.off) - r.fee, "This counts only the orders with the code. Use all the orders that the video adds."], [r.after * r.leaves - r.code * r.off - r.fee, "Use only the orders that the video adds."], [want.added * r.leaves - r.code * r.off, "The price of the video is not taken away yet."]],
+  }),
+  "acq.creator-deal": (r) => ({
+    equal: [[Math.round(r.fee / r.order), "The creator receives only a part of each order."], [Math.ceil(r.fee / r.part), "The part is a percentage of an order, and not an amount in euros."]],
+    part: [[r.expected * r.order, "This is all that customers pay. Take the part of the creator."], [(r.order * r.part) / 100, "This is for one order. Count all the orders expected."]],
+  }),
   "cust.cart-steps": (r, want) => {
     const c = r.counts, w = want.choice;
     return {
@@ -442,6 +454,19 @@ export const TYPICAL = {
   "stat.survey-change": (r, want) => ({
     margin: [[want.margin / 100, "This is the margin as a decimal. In points, multiply by 100."], [want.margin / 1.96, "This is the standard error. For 95%, multiply by 1.96."], [196 * Math.sqrt((r.p + r.d) / 100 / r.n), "Take (P − D)² away under the square root."], [(196 * Math.sqrt((r.p + r.d) / 100 - ((r.p - r.d) / 100) ** 2)) / r.n, "Divide by the number of answers before the square root, not after."]],
     both: [[want.margin + r.before, "Two margins are not added. Take the square root of the sum of their squares."], [Math.max(want.margin, r.before), "The change has the doubt of both quarters: its margin is larger than each one."], [want.margin ** 2 + r.before ** 2, "Now take the square root."], [Math.abs(want.margin - r.before), "The doubts do not cancel each other. Add the squares, then take the square root."]],
+  }),
+  "bud.depreciation": (r, want) => ({
+    dep: [[r.price, "This is the whole price. Share it between the years of use."]],
+    ebitda: [[want.ebitda - r.price / r.years, "This is the operating profit. The EBITDA comes before the depreciation."], [want.ebitda - r.price, "The price of the machine is not in the EBITDA."]],
+    profit: [[want.ebitda - r.price, "This counts the whole price in one year. Count the depreciation of one year."], [want.ebitda, "This is the EBITDA. Take away the depreciation of one year."], [want.ebitda + r.price / r.years, "The depreciation is a cost: take it away."]],
+  }),
+  "bud.two-shops": (r, want) => ({
+    a: [[want.b, "The rent of the van is a cost of the year. Take it away."]],
+    b: [[want.b - r.price / r.years, "This is the operating profit. The EBITDA comes before the depreciation."], [want.b - r.price, "The price of the van is not in the EBITDA."], [want.a, "Shop B pays no rent for its van."]],
+  }),
+  "bud.working-capital": (r, want) => ({
+    tied: [[r.stock + r.owed + r.owes, "What the shop has not paid yet is lent by its suppliers. Take it away."], [r.stock + r.owes - r.owed, "Customers who have not paid hold money of the shop. Add it, and take away what the shop must still pay."], [r.stock - r.owed - r.owes, "Customers who have not paid hold money of the shop. Add it."], [r.stock + r.owed, "The suppliers lend a part of this: take away what the shop has not paid yet."]],
+    more: [[want.tied + want.more, "This is the working capital after the growth. The question asks for the difference."], [(r.stock * r.growth) / 100, "This counts the stock alone. The unpaid amounts grow too."]],
   }),
   "bud.invest-payback": (r, want) => ({
     month: [[r.lamps * r.more, "This is what customers pay. Take away the power, the time and the care of the machine."], [r.lamps * (r.more - r.wear), "The care of the machine is missing: it is paid each month."], [r.lamps * (r.more - r.wear - r.care), "The care is paid once a month, and not for each lamp."]],

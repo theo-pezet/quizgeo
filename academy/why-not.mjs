@@ -413,6 +413,14 @@ export const WHY_NOT = {
     ["The price of the", "It is the same with or without the check, so it does not change the decision."],
     ["The pages that nobody", "A page without visits makes few returns. This would make the problem smaller, not more serious."],
   ],
+  "acq.creator-views": [
+    ["The large account", "It has more followers, but what counts is the price of 1,000 views, and here it is higher."],
+    ["The small account", "A larger part of its followers watch, but what counts is the price of 1,000 views, and here it is higher."],
+  ],
+  "acq.creator-deal": [
+    ["The fee", "With so few orders, a part of each sale costs less than the fee. Compare the two amounts."],
+    ["A part of", "With so many orders, a part of each sale costs more than the fee. Compare the two amounts."],
+  ],
   "cust.cart-steps": [
     ["From the cart", "Compare the parts, and not the numbers of people: this step sees more people than the others."],
     ["From the form", "Divide the people who go on by the people who reached this step. Another step has a lower result."],
@@ -440,6 +448,14 @@ export const WHY_NOT = {
     ["Customers changed", "The change is smaller than its margin. An explanation now would be a story, and not a fact."],
     ["It may be only", "The change is larger than its margin. Chance alone would do that less than 5 times in 100."],
     ["Nothing changed", "No survey can prove that nothing changed. A small change can always hide inside the margin."],
+  ],
+  "bud.two-shops": [
+    ["Shop A", "The depreciation of the van of shop B is smaller than the rent that shop A pays. Take away each cost once."],
+    ["Shop B", "Its EBITDA is higher, but it leaves out the van. Take away the depreciation of one year."],
+  ],
+  "bud.working-capital": [
+    ["Yes", "The new sales need more cash than there is in the bank, even before the campaign is paid."],
+    ["No,", "There is more in the bank than the growth needs. The campaign must still be paid, but the question is about the working capital."],
   ],
   "bud.invest-later": [
     ["Pay in 12", "Here, the bank asks for less than the supplier: compare what is given back in a year with the full price."],

@@ -2518,6 +2518,36 @@
    ]
   },
   {
+   "id": "python:py9.intent",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.seo-technical-audit.write",
+    "python.conditionals.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
+   "id": "python:py9.rivals",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.seo-technical-audit.write",
+    "python.lists.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
    "id": "python:py9.catalogue",
    "version": 1,
    "module": "web-first-steps",
@@ -3244,6 +3274,21 @@
    "skills": [
     "python.statistical-tests-in-python.write",
     "python.dictionaries.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-agent",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write",
+    "python.exception-handling.write",
+    "python.loops.write"
    ]
   },
   {
@@ -5267,6 +5312,36 @@
    "to": "concept:dictionaries"
   },
   {
+   "from": "python:py9.intent",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py9.intent",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.intent",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.rivals",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py9.rivals",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.rivals",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
    "from": "python:py9.catalogue",
    "type": "practises",
    "to": "concept:http-requests"
@@ -5900,6 +5975,21 @@
    "from": "python:py9.llm-doubt",
    "type": "practises",
    "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.llm-agent",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-agent",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.llm-agent",
+   "type": "practises",
+   "to": "concept:exception-handling"
   },
   {
    "from": "python:py9.llm-actions",
