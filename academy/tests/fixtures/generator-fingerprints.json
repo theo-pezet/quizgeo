@@ -1013,5 +1013,9 @@
  "mission.openday.channels@1": "7523401593f27606",
  "mission.openday.came@1": "38650905ed1527a1",
  "mission.openday.spent@1": "8da0598900681765",
- "mission.openday.again@1": "c80d2f55bc62d20e"
+ "mission.openday.again@1": "c80d2f55bc62d20e",
+ "mission.answers.asked@1": "d14f641da480f92f",
+ "mission.answers.chance@1": "75e6a2a1041f9ba2",
+ "mission.answers.brings@1": "b0da2481ada33f60",
+ "mission.answers.price@1": "caf85a4102dd1ac7"
 }

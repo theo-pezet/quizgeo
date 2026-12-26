@@ -1837,3 +1837,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Un test compare chaque titre à son contenu réel ; un autre ouvre les 22 liens dans un navigateur. Sans ATLAS, ses liens ne sont pas proposés.
 
 **Limites.** Le choix des liens est mon jugement. « Web Development » n'a pas de liste, car ATLAS le remplace.
+
+## D-217 — Mission « Do AI assistants recommend us? »
+
+**Pourquoi.** Les agences vendent maintenant de la « visibilité dans les réponses des IA ». Un futur responsable marketing recevra ces rapports ; aucun contenu n'apprenait à les lire.
+
+**Contenu.** Quatre étapes et un avis au propriétaire : la moitié des questions de l'agence contient déjà le nom de la boutique (52,5 % devient 5 %) ; un écart de 7 % à 10 % peut venir du hasard ; trois commandes laissent 66 € par mois ; l'abonnement demande sept fois plus de visites.
+
+**Contrôle.** Chaque chiffre est recalculé depuis l'énoncé ; 2 000 tirages montrent qu'un tel écart apparaît souvent sans aucun changement. Erreurs habituelles et mauvaises réponses expliquées. Essai complet dans le navigateur à 390 px.
+
+**Limites.** Chiffres inventés. L'intervalle suppose des réponses indépendantes, ce qui est optimiste : la correction le dit. Aucun assistant réel n'a été interrogé. Textes relus par moi seul. Inconnue de QA9 (même retour arrière que D-196).

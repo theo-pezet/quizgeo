@@ -381,3 +381,4 @@
 - SQL : « Do the customers of January come back? » et « Which link came just before the sale? », conseil sur les montants trop grands après un JOIN (D-215).
 - Suite Node complète relancée après D-215 : 1 043 réussis, 0 échec.
 - Page Learn : les laboratoires prévus montrent le travail déjà disponible ; sommaire des Missions avec les laboratoires utilisés (D-216).
+- Mission « Do AI assistants recommend us? » : questions choisies, hasard, valeur des visites, prix (D-217).
