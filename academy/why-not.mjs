@@ -489,6 +489,18 @@ export const WHY_NOT = {
     ["The choice of the colour", "Many visitors arrive there, but few are stopped. The form stops more people in a month."],
     ["The form", "It stops most of those who arrive there, but few visitors do. The choice of the colour stops more people in a month."],
   ],
+  "exec.benchmark-share": [
+    ["We won ground", "The market grew faster than our sales, so our part of it is smaller than last year."],
+    ["We lost ground", "Our sales grew faster than the market, so our part of it is larger than last year."],
+  ],
+  "exec.benchmark-mix": [
+    ["We sell better", "Give our visitors to the shops of the study: they would make more orders than we do."],
+    ["The others sell better", "The totals say so, but the visitors are not the same. With ours, the shops of the study would make fewer orders."],
+  ],
+  "exec.benchmark-gap": [
+    ["The conversion", "In euros, half of the gap in conversion is worth less than half of the gap in returns."],
+    ["The returns", "In euros, half of the gap in returns is worth less than half of the gap in conversion."],
+  ],
   "exec.agency-fee": [
     ["Agency A", "With the budget of today, the part that agency A takes is larger than the fixed price of agency B."],
     ["Agency B", "With the budget of today, the part that agency A takes is smaller than this fixed price."],
@@ -500,6 +512,18 @@ export const WHY_NOT = {
   "exec.agency-leave": [
     ["Agency A", "The amount at the start and the higher price of each month weigh more here than the right to leave."],
     ["Agency B", "Its month is cheaper, but the whole year is paid even if the shop stops. With these chances, that costs more."],
+  ],
+  "acq.resale-place": [
+    ["On the marketplace", "Here the commission on one lamp is higher than the adverts for one sale on our own site."],
+    ["On our own site", "Here the adverts for one sale cost more than the commission on one lamp."],
+  ],
+  "acq.resale-shop": [
+    ["Each lamp leaves money", "The shop pays us less than the lamp costs."],
+    ["Each lamp loses money", "The shop pays us more than the lamp costs. It is less than on our own site, but it is not a loss."],
+  ],
+  "acq.resale-moved": [
+    ["Adds money", "What our own site lost is larger than what the marketplace leaves after its subscription."],
+    ["Costs money", "Even with the sales that changed place, the marketplace leaves more than our own site lost."],
   ],
   "acq.reach-two": [
     ["The radio", "Count the adults that the radio adds: many of its listeners already see the posters. More posters add more people here."],

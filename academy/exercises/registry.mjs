@@ -17,7 +17,9 @@ import * as promotion from "./promotion.mjs";
 import * as stock from "./stock.mjs";
 import * as survey from "./survey.mjs";
 import * as alarm from "./alarm.mjs";
+import * as resale from "./resale.mjs";
 import * as reach from "./reach.mjs";
+import * as benchmark from "./benchmark.mjs";
 import * as agency from "./agency.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
@@ -206,9 +208,15 @@ export const EXERCISES = {
   "exec.agency-fee@1": agency.agencyFee,
   "exec.agency-inside@1": agency.agencyInside,
   "exec.agency-leave@1": agency.agencyLeave,
+  "exec.benchmark-share@1": benchmark.benchmarkShare,
+  "exec.benchmark-mix@1": benchmark.benchmarkMix,
+  "exec.benchmark-gap@1": benchmark.benchmarkGap,
   "acq.reach-people@1": reach.reachPeople,
   "acq.reach-two@1": reach.reachTwo,
   "acq.reach-known@1": reach.reachKnown,
+  "acq.resale-place@1": resale.resalePlace,
+  "acq.resale-shop@1": resale.resaleShop,
+  "acq.resale-moved@1": resale.resaleMoved,
   "stat.alarm-count@1": alarm.alarmCount,
   "stat.alarm-cost@1": alarm.alarmCost,
   "stat.alarm-place@1": alarm.alarmPlace,

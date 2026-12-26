@@ -538,6 +538,22 @@ export const TYPICAL = {
   "stat.interviews-repair": (r) => Object.fromEntries([["colour", r.small], ["form", r.large]].map(([key, x]) => [key, [
     [x.visitors * x.stuck, "Divide by the number of people in the trial."], [x.visitors - (x.visitors * x.stuck) / r.n, "These visitors go on. Count those who are stopped."], [x.visitors / r.n, "This is for one person stopped. Multiply by the number of people stopped."],
   ]])),
+  "exec.benchmark-share": (r, want) => ({
+    up: [[(100 * (r.own2 - r.own)) / r.own2, "Divide by the sales of last year, where the rise starts."], [want.after - want.before, "This is the change of the market share, in points. The question asks for our sales."]],
+    all: [[(100 * (r.market2 - r.market)) / r.market2, "Divide by the sales of last year, where the rise starts."]],
+    before: [[(100 * r.own) / (r.market - r.own), "All the shops include ours. Divide by the whole market."], [(100 * r.own) / r.market2, "Both figures must be of last year."], [r.own / r.market, "This is a share as a number. The field wants a percentage: multiply by 100."]],
+    after: [[(100 * r.own2) / r.market, "Both figures must be of this year: the market moved too."], [r.own2 / r.market2, "This is a share as a number. The field wants a percentage: multiply by 100."]],
+  }),
+  "exec.benchmark-mix": (r) => ({
+    ours: [[(r.p + r.d) / 2, "This gives the same weight to both. Most of our visits come from a phone."], [r.p + r.d, "Each rate counts only for its share of the visits."]],
+    sector: [[(r.sp + r.sd) / 2, "Each rate counts for its share of the visits in the study."], [(r.phone * r.sp + (100 - r.phone) * r.sd) / 100, "These are our shares of visits. Keep them for the next question."]],
+    same: [[(r.theirs * r.p + (100 - r.theirs) * r.d) / 100, "The other way round: this is our conversion with the visitors of the study. Take their rates and our visits."], [(r.theirs * r.sp + (100 - r.theirs) * r.sd) / 100, "These are the visits of the study. Use the shares of our own visits."]],
+  }),
+  "exec.benchmark-gap": (r, want) => ({
+    orders: [[r.visits * r.conv, "A percentage is out of 100: divide by 100."], [(r.visits * r.theirs) / 100, "This is with the conversion of the others."]],
+    a: [[want.a * 2, "This closes the whole gap. The team thinks that it can close half of it."], [want.a / r.left, "This is a number of orders. Multiply it by what one order leaves."], [((r.visits * (r.conv + r.theirs)) / 200) * r.left, "This counts all the orders. Count only those that are added."]],
+    b: [[want.b * 2, "This closes the whole gap. The team thinks that it can close half of it."], [want.b / r.cost, "This is a number of orders. Multiply it by what one order sent back costs."], [((r.visits * (r.back - r.others)) / 200) * r.cost, "The returns are a part of the orders, and not of the visits."]],
+  }),
   "exec.agency-fee": (r) => ({
     now: [[r.spend, "This is the budget of the adverts. The agency takes only a part of it."], [r.spend + (r.spend * r.part) / 100, "This counts the adverts too. Both agencies leave them out: count the agency only."], [r.fixed, "This is agency B."]],
     same: [[(r.fixed * r.part) / 100, "This is a part of the fixed price. Look for the budget whose part makes the fixed price: divide."], [r.fixed * r.part, "Divide by the percentage, and do not multiply."], [r.fixed / r.part, "A percentage is out of 100: multiply by 100."]],
@@ -555,6 +571,21 @@ export const TYPICAL = {
       likely: [[(setup + fee * (tried + 1) + stay) / 2, "This gives the same chance to both cases. Use the chances of the owner."], [((100 - chance) * (setup + fee * (tried + 1)) + chance * stay) / 100, "The two chances are the wrong way round."]],
     };
   },
+  "acq.resale-place": (r, want) => ({
+    fee: [[r.part, "This is the percentage. Apply it to the price of the lamp."], [((r.price - r.cost) * r.part) / 100, "The commission is a part of the price, and not of what is left after the lamp."], [(r.price * r.part) / 100 + r.month, "The subscription is paid once a month, and not on each lamp."]],
+    left: [[r.price - want.fee, "The lamp, its box and its delivery cost something too."], [r.price - r.cost, "The commission is missing."], [r.price - want.fee - r.cost - r.ads, "The adverts are for our own site. They are not paid on the marketplace here."], [r.price - want.fee - r.cost - r.month, "The subscription is paid once a month. Count it in the next question."]],
+    needed: [[want.needed - 1, "With this number of lamps, a part of the subscription is not paid yet. Take the next whole number."], [Math.ceil(r.month / want.fee), "This divides by the commission. The subscription is paid by what each sale leaves."], [Math.ceil(r.month / r.price), "This divides by the price. A sale leaves less than its price."]],
+  }),
+  "acq.resale-shop": (r, want) => ({
+    net: [[r.shown * 0.8, "This takes 20% away from the price with VAT. The VAT is 20% of the price without it: divide by 1.2."], [r.shown, "The VAT is still in this price."]],
+    paid: [[(want.net * r.part) / 100, "This is the part that the shop keeps. The rest is paid to us."], [(r.shown * (100 - r.part)) / 100, "Take the VAT away first: the part of the shop is counted on the price without VAT."], [want.net / (1 + r.part / 100), "The shop keeps a part of the price without VAT. It does not add this part to our price."]],
+    left: [[want.net - r.cost, "The part of the shop is missing."], [r.cost - want.paid, "The sign is the wrong way round: what we receive, minus what the lamp costs."]],
+  }),
+  "acq.resale-moved": (r, want) => ({
+    lost: [[(r.sales * r.moved) / 100, "This is a number of sales. Multiply it by what each one leaves on our site."], [(r.sales * r.moved * r.left) / 100, "This is what they leave on the marketplace. The question asks for our own site."], [r.sales * r.own, "This counts all the sales. Only a part of them changed place."]],
+    gain: [[r.sales * r.left - r.month, "This is what the marketplace leaves. Take away what our own site lost."], [r.sales * r.left - want.lost, "The subscription is missing."], [(r.sales * (100 - r.moved) * r.left) / 100 - r.month, "The sales that changed place still leave something on the marketplace. Count them there, then take away what they would have left on our site."]],
+    limit: [[r.moved, "This is the share of this month. Look for the share where the gain is zero."], [(100 * r.left) / r.own, "The subscription is missing."]],
+  }),
   "acq.reach-people": (r, want) => ({
     shown: [[r.budget / r.cpm, "This price is for 1,000 times shown: multiply by 1,000."], [r.budget * r.cpm, "Divide the money by the price, then multiply by 1,000."]],
     often: [[r.people / want.shown, "The other way round: times shown, divided by the people."], [r.heavy, "This is for one person in ten. Take everybody."]],

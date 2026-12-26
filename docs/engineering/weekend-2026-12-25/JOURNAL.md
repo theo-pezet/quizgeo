@@ -470,3 +470,6 @@
 - Relecture des 101 activités web : une lacune (premier commit et premier `pull` sur un vrai ordinateur), comblée par « A new computer » (D-283). Passe Node complète sur une copie après D-282 : 1 103 réussis, 0 échec, 0 ignoré.
 - Python : « Where am I? » et « The first evening on your own computer » (D-284) ; réponses coupées en colonnes sur téléphone réparées.
 - PR 198 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `40be472`.
+- Web : « It worked on my computer », contrôler les liens d'un site avant la mise en ligne (D-285).
+- Finance : vendre par une place de marché ou un revendeur (D-286) ; passe Node complète sur une copie après D-285 : 1 108 réussis, 0 échec.
+- Finance : se comparer aux autres, part de marché et point de comparaison (D-287).
