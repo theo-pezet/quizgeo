@@ -46,7 +46,9 @@ def gesture(page, action):
     elif kind == "submit":
         target.locator("input:not([type=checkbox])").first.press("Enter")
     elif kind == "press":
-        button = target.locator("> *").nth(value["item"] - 1).get_by_role("button", name=value["button"])
+        # By its words on the screen, or by its name: a “×” may be called “Remove Oak lamp”.
+        buttons = target.locator("> *").nth(value["item"] - 1).get_by_role("button")
+        button = buttons.get_by_text(value["button"], exact=True).or_(buttons.and_(page.get_by_role("button", name=value["button"])))
         if button.count():  # sold out: there is nothing left to press
             button.first.click(force=True)
     elif kind == "focus":

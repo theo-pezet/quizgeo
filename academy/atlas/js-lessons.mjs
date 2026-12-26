@@ -8,7 +8,7 @@ import { codeText } from "../code-text.mjs";
 import { moduleRows } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { friendlyJsError } from "./js-diagnostics.mjs";
-import { errorFrom, errorHtml, jsHelp } from "./js-help.mjs";
+import { errorFrom, errorHtml, jsHelp, strangeValue } from "./js-help.mjs";
 import { slipHtml } from "./js-logic-slips.mjs";
 import { buildAtlasJsDocument } from "./js-document.mjs";
 import {
@@ -268,7 +268,13 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
       // One cause can fail several checks: explain it once.
       const same = told.get(why);
       if (why && same) why = `<p>Same problem as “${esc(same)}”. Fix that one first.</p>`;
-      else told.set(why, check.label);
+      else {
+        told.set(why, check.label);
+        // “NaN” or “undefined” says nothing to a beginner: explain it, once.
+        const text = bad ? strangeValue(bad.expectedDisplay, bad.observedDisplay) : "";
+        if (text && !told.has(text)) why += `<p class="lesson-cent">${esc(text)}</p>`;
+        told.set(text, "");
+      }
       return `<li data-check="${esc(check.id)}" data-passed="${ok}"><strong><span aria-hidden="true">${ok ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${ok ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
     const done = summary.status === "passed";

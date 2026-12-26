@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`5a56fd9`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`b2d3438`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -109,6 +109,7 @@
 | 163 | `1ef6fd5` | Runner : un tri qui échoue dans Chrome ne réussit plus les tests (D-174) |
 | 164 | `5fde743` | Pages ATLAS : le correcteur voit body ; isolation du Runner dans la CI ; code lisible (D-175 à D-177) |
 | 165 | `5a56fd9` | Finance sur tous les écrans ; cas complet sur la recherche (D-178 à D-183) |
+| 166 | `b2d3438` | Python : un contrôle dit ce qu'il a vu ; mission « Did the work pay? » (D-184, D-185) |
 
 ## C. Développements
 
@@ -166,7 +167,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 185 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 187 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -200,6 +201,7 @@ Les 185 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Deux missions Finance : la bonne réponse toujours en premier (D-179) | Cas fixes, options jamais mélangées | Nouvelles versions ; un test contrôle place et longueur |
 | Menu sans aucun mot sur tablette (D-180) | Icônes seules entre 768 et 1 100 pixels | Nom sous chaque icône |
 | Python : un contrôle échoué montrait la condition attendue, jamais le résultat obtenu (D-185) | 340 contrôles sans message | Condition, valeur de chaque côté et première différence ; verdicts comparés sur 2 390 programmes |
+| ATLAS : « NaN » ou « undefined » affiché sans explication (D-186) | Mots du langage, inconnus d’un débutant | Une phrase dit ce que le mot signifie et où regarder |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

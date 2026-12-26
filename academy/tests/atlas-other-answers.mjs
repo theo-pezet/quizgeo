@@ -237,6 +237,29 @@ const guide = (open) => { $("guide").hidden = !open; $("guideButton").setAttribu
 $("guideButton").addEventListener("click", () => guide($("guide").hidden));
 $("close").addEventListener("click", () => guide(false));
 $("guide").addEventListener("keydown", (e) => { if (e.key === "Escape") guide(false); });`],
+"atlas.forms-access-saved": [data + `const $ = (id) => document.getElementById(id);
+let on = false;
+const rows = products.map((p) => {
+  const li = document.createElement("li"), button = document.createElement("button");
+  button.textContent = "×";
+  button.setAttribute("aria-label", \`Remove \${p.name}\`);
+  li.append(\`\${p.name}: €\${p.price} \`, button);
+  return { p, li, button };
+});
+const visible = () => rows.filter((row) => !on || row.p.stock > 0);
+function refresh() {
+  const now = visible();
+  $("saved").replaceChildren(...now.map((row) => row.li));
+  return $("count").textContent = now.length ? \`\${now.length} product\${now.length > 1 ? "s" : ""} shown.\` : "No product shown.";
+}
+for (const row of rows) row.button.addEventListener("click", () => {
+  const before = visible(), at = before.indexOf(row), next = before[at + 1] || before[at - 1];
+  rows.splice(rows.indexOf(row), 1);
+  $("news").textContent = \`\${row.p.name} removed. \${refresh()}\`;
+  (next ? next.button : $("title")).focus();
+});
+$("filter").addEventListener("click", () => { on = !on; $("filter").setAttribute("aria-pressed", on); $("news").textContent = refresh(); });
+refresh();`],
 "atlas.forms-access-basket": [data + `const $ = (id) => document.getElementById(id);
 let rows = [];
 const say = (t) => { $("news").textContent = t; };

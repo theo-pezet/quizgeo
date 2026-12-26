@@ -97,6 +97,11 @@ test("on the page: one line for each side, always as text", () => {
   assert.equal(html, `<span class="tiny">This must be true:<br><code>f(x) == 2</code><br>Here:</span><ul class="tiny checksides"><li><code>f(x)</code> is <code>'&lt;b> is: 3'</code></li><li><code>x</code> is <code>[1]</code></li></ul>`);
   assert.equal(failureHtml(esc, "This must be true: any(xs)", "", ""), `<span class="tiny">This must be true:<br><code>any(xs)</code></span>`);
   assert.match(failureHtml(esc, "This must be true: a == b\na is: [1]\nb is: [2]\nFirst difference: [0] is 1 on the left, 2 on the right", "", ""), /<li>First difference: <code>\[0\] is 1 on the left, 2 on the right<\/code><\/li><\/ul>$/);
+  const told = new Set();
+  const nan = failureHtml(esc, "This must be true: abs(m - 2) < 0.1\nm is: np.float64(nan)", "", "", { told });
+  assert.match(nan, /<code>m<\/code> is <code>nan<\/code>.*→ nan is a number that is missing/);
+  assert.doesNotMatch(failureHtml(esc, "This must be true: abs(m - 2) < 0.1\nm is: nan", "", "", { told }), /missing/, "said once");
+  assert.match(failureHtml(esc, "expected 2, got [np.float64(-1.5e-07), np.int64(3), np.True_]", "", ""), /got \[-1\.5e-07, 3, True\]/);
   assert.ok(returnedNothing("This must be true: f(x) == 2\nf(x) is: None\nx is: [1]"));
   assert.ok(!returnedNothing("This must be true: f(x) == wanted\nf(x) is: 2\nwanted is: None"));
 });

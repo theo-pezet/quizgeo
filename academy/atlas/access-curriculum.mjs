@@ -652,4 +652,175 @@ const project = {
   },
 };
 
-export const ACCESS_ITEMS = Object.freeze([questions, results, removal, tabs, menu, dialog, repair, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 10 })));
+// ---- 9. A second page to repair -----------------------------------------
+
+const shownText = (n) => (n === 0 ? "No product shown." : `${n} product${n === 1 ? "" : "s"} shown.`);
+const SAVED_START = `${READ}const title = document.querySelector("#title");
+const filter = document.querySelector("#filter");
+const list = document.querySelector("#saved");
+const count = document.querySelector("#count");
+const news = document.querySelector("#news");
+let onlyStock = false;
+
+function shown() {
+  return products.filter((product) => !onlyStock || product.stock > 0);
+}
+
+function countText() {
+  const n = shown().length;
+  if (n === 0) {
+    return "No product shown.";
+  }
+  return n === 1 ? "1 product shown." : n + " products shown.";
+}
+`;
+const saved = {
+  id: "atlas.forms-access-saved",
+  kind: "activity",
+  title: "Repair the saved products",
+  summary: "A second page to check without a mouse: small signs, a filter, and lines that leave.",
+  skills: ["web.access-audit.apply"],
+  document: page("Harbor & Pine", PRODUCTS,
+    el("h2", { id: "title", tabindex: "-1" }, "Your saved products"), plain("filter", "In stock only", { "aria-pressed": "false" }),
+    line("count", "…"), el("ul", { id: "saved", "aria-label": "Saved products" }), status("news", "")),
+  concept: [
+    "To check a page, use it once without the mouse, from the first Tab to the last. For each button, ask four questions. What is its name? What is its state? Where am I after the click? What do I hear?",
+    "A sign is a drawing. “×” means “remove” for people who see it at the end of a line. A screen reader says something like “times, button”, and says it once for each line. aria-label gives the button a real name, and the sign stays on the screen.",
+    "A button that is on or off keeps one name. If the words change from “In stock only” to “Show all”, nobody knows whether they describe what is true now or what a click will do.",
+    "Some tools read a page and list its problems. They find a button without a name. They do not find a focus that is lost after a click, or a change that nobody hears: only a person who uses the page finds these.",
+  ],
+  example: '// The same button, for the eyes only, then for everyone.\nstar.textContent = "☆";\n\nstar.textContent = "☆";\nstar.setAttribute("aria-label", "Save Oak lamp");\nstar.setAttribute("aria-pressed", "false");',
+  brief: "Customers keep products in a list on the site of Harbor & Pine. The page works with a mouse, and four customers wrote to the shop. Reproduce each problem with the keyboard, then repair the code.",
+  tasks: [
+    "“I hear “times, button” four times. Which product is it?” Keep the × on the screen, and name each button “Remove Oak lamp”, with its own product.",
+    "“When I remove a product, I start again from the top of the page.” The focus goes to the × that takes its place, or to the new last one. When the list is empty, it goes to #title.",
+    "“In stock only becomes Show all. Is it on or off?” Keep the text “In stock only”, and keep aria-pressed right.",
+    "“I click, and I hear nothing.” After a click on the filter, write “3 products shown.” in #news. After ×, write “Oak lamp removed. 2 products shown.” When the page opens, #news stays empty.",
+    "Keep what works: #count, the lines like “Oak lamp: €24”, and the filter that hides the products sold out.",
+  ],
+  starter: `${SAVED_START}
+function draw() {
+  list.replaceChildren();
+  shown().forEach((product) => {
+    const line = document.createElement("li");
+    const button = document.createElement("button");
+    button.textContent = "×";
+    button.addEventListener("click", () => {
+      remove(product);
+    });
+    line.append(product.name + ": €" + product.price + " ", button);
+    list.append(line);
+  });
+  count.textContent = countText();
+}
+
+function remove(product) {
+  products.splice(products.indexOf(product), 1);
+  draw();
+}
+
+filter.addEventListener("click", () => {
+  onlyStock = !onlyStock;
+  filter.textContent = onlyStock ? "Show all" : "In stock only";
+  draw();
+});
+
+draw();
+`,
+  solution: `${SAVED_START}let buttons = [];
+
+function draw() {
+  list.replaceChildren();
+  buttons = [];
+  shown().forEach((product, index) => {
+    const line = document.createElement("li");
+    const button = document.createElement("button");
+    button.textContent = "×";
+    button.setAttribute("aria-label", "Remove " + product.name);
+    button.addEventListener("click", () => {
+      remove(product, index);
+    });
+    line.append(product.name + ": €" + product.price + " ", button);
+    list.append(line);
+    buttons.push(button);
+  });
+  count.textContent = countText();
+}
+
+function remove(product, index) {
+  products.splice(products.indexOf(product), 1);
+  draw();
+  news.textContent = product.name + " removed. " + countText();
+  if (buttons.length === 0) {
+    title.focus();
+  } else {
+    buttons[Math.min(index, buttons.length - 1)].focus();
+  }
+}
+
+filter.addEventListener("click", () => {
+  onlyStock = !onlyStock;
+  filter.setAttribute("aria-pressed", String(onlyStock));
+  draw();
+  news.textContent = countText();
+});
+
+draw();
+`,
+  solutionNote: "The page looks exactly the same as before: all the repairs are for people who use it another way. The array buttons follows the lines on the screen, not the products: with the filter on, the two are different. In your own work, note each problem as what the customer cannot do, then look for the line of code.",
+  hints: [
+    "Problem 1 is one line in draw(): button.setAttribute(\"aria-label\", …). The text of the button does not change.",
+    "Problem 2: draw() makes new buttons, so the clicked one no longer exists. Keep the new ones in an array, and give remove() the number of the line. buttons[Math.min(index, buttons.length - 1)] is the right one, unless the array is empty.",
+    "Problems 3 and 4: in the filter, replace the line that changes the text by setAttribute(\"aria-pressed\", String(onlyStock)). Then write countText() in #news, after draw(). Do not write #news inside draw(): it also runs when the page opens.",
+  ],
+  checks: { "names-clear": "Each × says which product it removes", "focus-next": "After ×, the focus goes to the line that takes its place", "focus-empty": "In an empty list, the focus goes to the title", "filter-said": "The filter keeps its name and says whether it is on", "change-said": "Each change is announced, and only then" },
+  skillChecks: { "web.access-audit.apply": ["names-clear", "focus-next", "focus-empty", "filter-said", "change-said"] },
+  model: {
+    load(w) { w._all = load(w); w._on = false; this.show(w); },
+    show(w) {
+      w._shown = w._all.filter((p) => !w._on || p.stock > 0);
+      w["saved.items"] = w._shown.map(priced).join(" | ");
+      w.count = shownText(w._shown.length);
+    },
+    on(event, w) {
+      if (event.type === "key") { // Tab, from the top of the page: the filter, then the lines
+        w._stop = (w._stop ?? -1) + 1;
+        const product = w._stop ? w._shown[w._stop - 1] : null;
+        w["saved.within"] = product ? `Remove ${product.name}` : null;
+      } else if (event.target === "filter") {
+        w._on = !w._on;
+        w["filter.pressed"] = w._on;
+        this.show(w);
+        w.news = w.count;
+        w["filter.focused"] = true;
+        w["saved.within"] = null;
+      } else {
+        const product = w._shown[event.item - 1];
+        w._all = w._all.filter((p) => p !== product);
+        this.show(w);
+        w.news = `${product.name} removed. ${w.count}`;
+        w["saved.within"] = w._shown.length ? `Remove ${w._shown[Math.min(event.item, w._shown.length) - 1].name}` : null;
+        w["filter.focused"] = false;
+        if (!w._shown.length) focusOn(w, "title");
+      }
+    },
+  },
+  scenarios(r) {
+    const remove = (n) => press("saved", n, "×"), filter = click("filter"), tab = key("Tab");
+    const shop = (n, inStock) => r.products(n).map(({ name, price }, i) => ({ name, price, stock: inStock.includes(i) ? r.int(1, 9) : 0 }));
+    const five = shop(5, [0, 2, 3, 4]), at = r.int(2, 3);
+    return [
+      { check: "names-clear", label: "Tab through the list", see: ["saved.within", "saved.items"], actions: [tab, tab, tab, tab] },
+      { check: "names-clear", label: "Another list, with the filter on", generated: true, see: ["saved.within"], data: five, actions: [filter, remove(2), remove(1)] },
+      { check: "focus-next", label: "Remove the first line, then the last one", see: ["saved.within", "saved.items"], actions: [remove(1), remove(3)] },
+      { check: "focus-next", label: "Remove a line in the middle, with the filter on", generated: true, see: ["saved.within", "saved.items"], data: five, actions: [filter, remove(at), remove(at)] },
+      { check: "focus-empty", label: "Remove the only product", generated: true, see: ["title.focused", "saved.items"], data: shop(1, [0]), actions: [remove(1)] },
+      { check: "focus-empty", label: "Remove the only product in stock", generated: true, see: ["title.focused", "saved.items", "count"], data: shop(3, [1]), actions: [filter, remove(1)] },
+      { check: "filter-said", label: "On, off, on", see: ["filter.pressed", "filter", "saved.items"], actions: [filter, filter, filter] },
+      { check: "change-said", label: "The filter, then ×", see: ["news", "count"], actions: [filter, remove(2), filter] },
+      { check: "change-said", label: "Another list", generated: true, see: ["news", "count"], data: shop(4, [1]), actions: [remove(1), filter, remove(1), filter] },
+    ];
+  },
+};
+
+export const ACCESS_ITEMS = Object.freeze([questions, results, removal, tabs, menu, dialog, repair, project, saved].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 10 })));
