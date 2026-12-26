@@ -1495,3 +1495,19 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Regardé et laissé.** Le grand atelier JavaScript (16 300 pixels de haut sur téléphone) reste la page de diagnostic voulue par D-011. Aucun exercice n'y mène : on n'y va que par son bouton, en bas de la page ATLAS.
 
 **À savoir.** Seule la première raison probable est donnée ; la cause peut être ailleurs. Phrases relues par moi seul.
+
+## D-187 — ATLAS : un second cas pour deux compétences qui n'en avaient qu'un
+
+**Pourquoi.** Huit compétences d'ATLAS n'avaient qu'un exercice. On ne pouvait pas les retravailler sur un cas neuf : refaire le même prouve surtout la mémoire.
+
+**Décision.** Deux exercices de plus, chacun après le projet de son module pour garder les numéros figés.
+- *Repair the saved products* (Module 10) : quatre messages de clients. Des « × » sans nom, une place perdue après un retrait, un bouton qui change de nom au lieu de dire son état, un changement que personne n'entend. Aucun de ces défauts n'est celui du premier audit.
+- *The phone number that disappeared* (Module 12) : une ligne partie sans que personne le dise. Le message qui paraît coupable ne l'est pas.
+
+**Ce qui ne change pas.** Aucune compétence nouvelle, aucun exercice existant (empreintes identiques), rien dans le Runner ni dans le stockage.
+
+**Vérifié.** 13 erreurs habituelles refusées pour la page, 7 pour la recherche ; une autre écriture correcte acceptée pour chacune ; les commandes Git comparées au vrai Git. Le point de départ ne donne aucun point.
+
+**Restent à un seul exercice :** `decision-tool` et `debug-repair` (des projets), `forms-debug` (son test publié fixe la liste du module), `lists-debug`, `page-repair`, `page-search`.
+
+**À savoir.** Après un retour à QA9, ces modules n'existent pas : rien n'est perdu, rien n'est affiché. Textes relus par moi seul.

@@ -1,6 +1,6 @@
 # ATLAS Module 12 — Git
 
-Neuf activités et un projet. ATLAS enseignait à écrire des pages, jamais à en garder les versions ni à travailler à plusieurs.
+Dix activités et un projet. ATLAS enseignait à écrire des pages, jamais à en garder les versions ni à travailler à plusieurs.
 
 | Exercice | Idée |
 |---|---|
@@ -14,6 +14,7 @@ Neuf activités et un projet. ATLAS enseignait à écrire des pages, jamais à e
 | `forms-git-share` | `push` refusé, `pull`, branche partagée |
 | `forms-git-back` | `reset` avant l'envoi, `revert` après |
 | `forms-git-week` | projet : une semaine complète |
+| `forms-git-lost` | seconde recherche dans l'historique, après le projet pour garder les numéros figés (D-187) |
 
 ## Contrat `atlas-git@1`
 
