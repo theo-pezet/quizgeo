@@ -25,14 +25,30 @@ export const PY_POLICY_V1 = Object.freeze({ id: "python", version: 1, helpWindow
 export const PY_POLICY = Object.freeze({ id: "python", version: 2, helpWindowDays: 7, retentionDays: 7, solutionExpires: false });
 const DAY = 86_400_000;
 
+// Questions, policy python-questions@1 (D-162). After an answer, the page
+// shows the correction. Answering again just after reading it shows the
+// reading, not the skill: for `correctionDays`, a success on what was missed
+// counts "with help". After that, the same questions can be a proof again.
+// Only `questions` attempts are concerned; the records are never rewritten.
+export const QUESTION_POLICY = Object.freeze({ id: "python-questions", version: 1, correctionDays: 7 });
+// The last correction still fresh at `attempt`, for these questions (all when null).
+export function freshCorrection(attempts, attempt, questions = null, policy = QUESTION_POLICY) {
+  if (!policy || attempt.mode !== "questions") return null;
+  const fresh = attempts.filter(
+    (x) => x.id !== attempt.id && x.mode === "questions" && x.exerciseId === attempt.exerciseId && x.at <= attempt.at && Date.parse(attempt.at) - Date.parse(x.at) < policy.correctionDays * DAY && (x.failed ?? []).some((q) => !questions || questions.includes(q)),
+  );
+  return fresh.map((x) => x.at).sort().at(-1) ?? null;
+}
+
 // data: the store's data. `_exercises` stays in the signature for existing
 // callers; attribution uses only frozen referentials (or the explicit map
 // supplied by tests), never the current exercise definitions.
-export function pythonEvidence(data, _exercises, policy = PY_POLICY, referentials = REFERENTIALS) {
+export function pythonEvidence(data, _exercises, policy = PY_POLICY, referentials = REFERENTIALS, questionPolicy = QUESTION_POLICY) {
   const bySkill = Object.fromEntries(Object.keys(PYTHON_SKILLS).map((k) => [k, []]));
   const unresolved = [];
   const resets = (ex) => Object.values(data.exercises?.[ex]?.revisions ?? []).filter((r) => r.kind === "reset").map((r) => r.at);
   const lineageStart = (ex, at) => resets(ex).filter((t) => t <= at).sort().at(-1) ?? "";
+  const answered = data.attempts.filter((a) => a.mode === "questions");
   const passedBefore = new Map(); // `${ex}|${skill}` → [{ at, lineage }]
   for (const a of [...data.attempts].sort((x, y) => (x.at < y.at ? -1 : 1))) {
     if (!Array.isArray(a.passedTests)) continue; // record from before policy 1: kept, not read
@@ -59,10 +75,12 @@ export function pythonEvidence(data, _exercises, policy = PY_POLICY, referential
       if (!tests.length || !tests.every((t) => a.passedTests.includes(t))) continue;
       const key = `${exId}|${skill}`;
       const earlier = passedBefore.get(key) ?? [];
-      const rerun = earlier.some((e) => e.lineage === lineage);
-      earlier.push({ at: a.at, lineage });
+      const corrected = freshCorrection(answered, a, tests, questionPolicy) !== null;
+      // A success read in the correction does not close the door to a real one later.
+      const rerun = earlier.some((e) => e.lineage === lineage && (corrected || !e.corrected));
+      earlier.push({ at: a.at, lineage, corrected });
       passedBefore.set(key, earlier);
-      bySkill[skill].push({ exerciseId: exId, version: a.version, reference: ref.key, at: a.at, level, rerun, seed: a.seed, attemptId: a.id, review: a.context?.review === skill });
+      bySkill[skill].push({ exerciseId: exId, version: a.version, reference: ref.key, at: a.at, level: corrected && level === "independent" ? "correction" : level, rerun, seed: a.seed, attemptId: a.id, review: a.context?.review === skill, asked: a.mode === "questions" });
     }
   }
   const out = {};
@@ -74,7 +92,7 @@ export function pythonEvidence(data, _exercises, policy = PY_POLICY, referential
       for (const y of independent)
         if (x.exerciseId !== y.exerciseId && Date.parse(y.at) - Date.parse(x.at) >= policy.retentionDays * DAY) retained ??= { first: x, later: y };
     const status = retained ? "retained" : independent.length ? "independent" : proofs.length ? "with-help" : "none";
-    out[skill] = { status, proofs, independent: independent.length, generalisations: entries.filter((e) => e.rerun).length, retained, firstSuccess: proofs[0] ?? null, reviews: proofs.filter((e) => e.review).length, last: entries.at(-1)?.at ?? null };
+    out[skill] = { status, proofs, independent: independent.length, generalisations: entries.filter((e) => e.rerun && !e.asked).length, retained, firstSuccess: proofs[0] ?? null, reviews: proofs.filter((e) => e.review).length, last: entries.at(-1)?.at ?? null };
   }
   // Unresolved attempts are signalled without changing the skill-keyed shape
   // or hiding the raw records.

@@ -30,7 +30,7 @@ import { explain } from "./errors.mjs";
 import { logicSlip } from "./logic-slips.mjs";
 import { PYTHON_PLANS, stepAtEnd, stepShown, withStep } from "./plans.mjs";
 import { zip } from "./zip.mjs";
-import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY, practisedFirst } from "./evidence.mjs";
+import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY, QUESTION_POLICY, freshCorrection, practisedFirst } from "./evidence.mjs";
 import { referenceKey } from "./referentials.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 import { layOutTables } from "./console-tables.mjs";
@@ -822,6 +822,8 @@ export function createPythonUI(ctx) {
   function attemptOutcome(s, exerciseId, attempt) {
     const help = applicableHelpForAttempt(s, exerciseId, attempt.at);
     if (help.some((h) => h.type === "solution")) return { level: "solution", outcome: "solution", label: "Passed after seeing the solution" };
+    const corrected = freshCorrection(s.attemptsOf(exerciseId), attempt);
+    if (corrected) return { level: "correction", outcome: "with-help", label: `Passed after reading the correction. From ${new Date(Date.parse(corrected) + QUESTION_POLICY.correctionDays * 86_400_000).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}, the same answers count as “on your own”` };
     if (help.length) return { level: "hints", outcome: "with-help", label: `Passed with ${help.length} hint${help.length > 1 ? "s" : ""}` };
     return { level: "independent", outcome: "independent", label: "Passed on your own" };
   }
@@ -2061,7 +2063,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     const review = s.review("utm-url-cleaner");
     return `<div class="section panel" id="pyPassport"><h2>Python</h2>${unresolvedNotice(ev)}<p class="muted tiny">Each row is a skill and what was shown: reading, writing, debugging, building tests. A passing test shows only the skill it was written for, on the cases it checks — not every notion the program uses. Running a program is not evidence. “Retained” needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart: passing the same program again on new data checks that it generalises, not that you remember. Local tests can be bypassed: this is a practice record, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Evidence</th><th>Proofs</th><th>To go further</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="tiny">Project · UTM and URL cleaner: ${review ? `review grid ${review.checked.length}/7 (self-assessed, not scored)` : "not reviewed yet"}.</p>
-<p class="muted tiny">Python evidence policy v${PY_POLICY.version}. ${btn("Open the Python workspace", "py-home")}</p></div>`;
+<p class="muted tiny">Python evidence policy v${PY_POLICY.version}, questions v${QUESTION_POLICY.version}: right answers given less than ${QUESTION_POLICY.correctionDays} days after reading their correction count “with help”. ${btn("Open the Python workspace", "py-home")}</p></div>`;
   }
 
   function render(page) {
