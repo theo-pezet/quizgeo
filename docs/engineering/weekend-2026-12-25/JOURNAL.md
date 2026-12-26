@@ -276,3 +276,5 @@
 - PR 148 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `465970b`.
 - Python : 4 534 programmes fautifs passés aux tests du cours ; douze exercices reçoivent un test de plus (D-157).
 - PR 149 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `e7848e2`.
+- HTML, CSS et tableur : mesure par fautes glissées, rien à changer (D-157).
+- Téléphone : les listes de modules Python et ATLAS sont repliées, deux fois plus courtes (D-158).

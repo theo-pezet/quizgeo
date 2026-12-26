@@ -1,12 +1,13 @@
 """Reading questions, version 2 (D-048): answered on the page."""
 
+from phone import unfold_and_click
 from test_python import act, origins, page, pybrowser, saved  # noqa: F401
 
 
 def _open(page, ex_id):
     act(page, "lab")
     page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
-    act(page, "py-open-" + ex_id)
+    unfold_and_click(page, "py-open-" + ex_id)
 
 
 def test_right_answers_are_accepted_wherever_they_are(page):

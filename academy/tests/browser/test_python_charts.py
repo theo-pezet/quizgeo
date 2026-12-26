@@ -1,13 +1,17 @@
 """First charts: the chart is seen on a phone, and three checks pass."""
 import pytest
 
-from test_python import ACADEMY, act, open_exercise, origins, page, pybrowser, wait_until  # noqa: F401
+from phone import unfold_and_click
+from test_python import ACADEMY, act, origins, page, pybrowser, wait_until  # noqa: F401
 
 
 @pytest.mark.skipif(not any((ACADEMY / "python-runner" / "pyodide").glob("matplotlib-*.whl")), reason="matplotlib not fetched in this copy; the scientific workflow runs this test")
 def test_a_chart_is_drawn_and_checked_on_a_phone(page):  # noqa: F811
     page.set_viewport_size({"width": 390, "height": 844})
-    open_exercise(page, "py9.chart-bars")
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    unfold_and_click(page, "py-open-py9.chart-bars")
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
     act(page, "py-pane-main")
     page.locator("#pyCode").fill(
         "import matplotlib.pyplot as plt\n\n"

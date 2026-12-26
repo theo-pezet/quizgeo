@@ -3,6 +3,7 @@ no JavaScript engine is needed, and nothing is asked from the network."""
 import pytest
 
 from conftest import act
+from phone import open_item_on_phone
 from test_atlas_forms import open_item, run_tests, solution, write
 from test_atlas_js import _make_page, js_browser, js_origins, jspage, open_atlas  # noqa: F401
 
@@ -14,7 +15,7 @@ FITS = "document.documentElement.scrollWidth <= innerWidth"
 def test_every_solution_passes_and_fits_a_phone(jspage, name):  # noqa: F811
     p = jspage
     p.set_viewport_size({"width": 320, "height": 800})
-    open_item(p, "git-" + name)
+    open_item_on_phone(p, "git-" + name)
     run_tests(p)
     assert p.locator("#formsVerdict", has_text="All checks passed.").count() == 0
     assert p.evaluate(FITS)

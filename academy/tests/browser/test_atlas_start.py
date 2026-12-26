@@ -3,6 +3,7 @@ result, tags repaired one by one, and what comes next for whom."""
 import pytest
 
 from conftest import act
+from phone import open_item_on_phone
 from test_atlas_forms import forms, open_item, solution, write
 from test_atlas_js import js_browser, js_origins, jspage, open_atlas  # noqa: F401
 
@@ -18,7 +19,7 @@ def check(p):
 def test_every_solution_passes_on_a_phone(jspage, name):  # noqa: F811
     p = jspage
     p.set_viewport_size({"width": 390, "height": 844})
-    open_item(p, "start-" + name)
+    open_item_on_phone(p, "start-" + name)
     assert p.locator("#pagePictures").count() == 0
     write(p, solution(p, "start-" + name))
     check(p)
