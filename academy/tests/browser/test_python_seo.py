@@ -21,7 +21,7 @@ def test_from_the_wrong_reason_to_the_first_one(page):  # noqa: F811
     saved(p, lambda s: any(a["exerciseId"] == ex and a["ok"] for a in s["attempts"]))
 
 
-@pytest.mark.parametrize("ex", ["py9.robots", "py9.sitemap", "py9.slow-page", "py9.intent", "py9.rivals"])
+@pytest.mark.parametrize("ex", ["py9.robots", "py9.sitemap", "py9.languages", "py9.moved", "py9.slow-page", "py9.intent", "py9.rivals"])
 def test_the_model_answers_pass(page, ex):  # noqa: F811
     open_exercise(page, ex)
     check(page, ex, solution(page, ex))

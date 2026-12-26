@@ -33,6 +33,8 @@ import pytest
     ("decorator", "The line that starts with @"),
     ("semantic search", "Same meaning, other words"),
     ("word of mouth", "Customers who bring customers"),
+    ("hreflang", "The English page shown to French people"),
+    ("301", "The shop has moved three times"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

@@ -2203,3 +2203,15 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Choix.** Le coût réel ne compte que les amis amenés par le programme. La leçon conseille de dire que l'invitation est récompensée, sans citer de loi.
 
 **Limites.** Chiffres inventés. Les taux restent constants d'une vague à l'autre, ce que la leçon dit. « Presque toutes les boutiques sont sous 1 » : jugement du métier, sans source.
+
+## D-258 — SEO : plusieurs langues, et les redirections d'un déménagement
+
+**Lacune.** `hreflang` et redirections : deux causes courantes de pertes de visites, absentes du cours.
+
+**Contenu.** Deux activités après le sitemap. `py9.languages` : les versions d'une page doivent se nommer elles-mêmes et l'une l'autre. `py9.moved` : suivre une chaîne, repérer un cercle, raccourcir.
+
+**Sources.** Google Search Central : lien vers soi-même et liens retour (« Localized versions »), dix sauts au plus (« Redirects », « Site moves »).
+
+**Contrôles.** 200 tirages par corrigé. Le banc a trouvé une mauvaise réponse acceptée 2 fois sur 200 (deux sauts au lieu de tous) : cas fixe ajouté, 0 sur 300 ensuite.
+
+**Limites.** Liste de codes volontairement courte. Les en-têtes HTTP, les versions dans le sitemap et l'adresse canonique ne sont que mentionnés ou absents.

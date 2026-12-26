@@ -2724,6 +2724,34 @@
    ]
   },
   {
+   "id": "python:py9.languages",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.seo-technical-audit.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py9.moved",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.seo-technical-audit.write",
+    "python.loops.write"
+   ]
+  },
+  {
    "id": "python:py9.slow-page",
    "version": 1,
    "module": "web-first-steps",
@@ -5825,6 +5853,36 @@
    "from": "python:py9.sitemap",
    "type": "practises",
    "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py9.languages",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py9.languages",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.languages",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.moved",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py9.moved",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.moved",
+   "type": "practises",
+   "to": "concept:dictionaries"
   },
   {
    "from": "python:py9.slow-page",
