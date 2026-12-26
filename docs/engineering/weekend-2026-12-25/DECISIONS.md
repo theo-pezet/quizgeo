@@ -1366,3 +1366,15 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** La CI se déclenche aussi sur ce dossier. Une partie de plus, « atlas runner, isolation », avec Chromium, en une minute environ. Aucun contrôle existant n'est retiré ni allégé. Une PR complète compte donc 14 contrôles verts, 15 si le socle Python est touché.
 
 **À savoir.** Firefox et WebKit ne lancent pas ces 32 tests ; les tests ATLAS ordinaires y passent.
+
+## D-177 — Une ligne de code dans une phrase est mise en forme en entier
+
+**Trouvé** en relisant les écrans sur un téléphone simulé. Dès la première leçon, `<p>Open every day.</p>` n'avait que son début dans le cadre du code. `const total = price * quantity;`, `function (a, b) { … }`, `button:hover` se confondaient avec la phrase. 935 passages étaient touchés, sur 3 284 textes : consignes, leçons, indices, en ATLAS et en Python.
+
+**Décision.** `code-text.mjs` lit maintenant une expression entière : valeurs et signes, déclaration, `if`/`for`/`function` avec son bloc, balise avec son contenu, règle CSS, objet, attribut. Les textes ne changent pas, seule leur présentation change. Une formule en mots (« ROAS = revenue ÷ spend ») reste une phrase.
+
+**Écarté.** Écrire des marques dans chaque texte : 3 284 textes à relire, dont une partie est figée.
+
+**Vérifié.** 627 morceaux nouveaux, dont environ la moitié relus un par un, aucun ancien morceau perdu, aucun caractère perdu. Cinq leçons regardées à 390 pixels.
+
+**À savoir.** C'est une lecture par règles : quelques cas restent dans la phrase, par exemple un `;` juste après un appel, ou un nom simple comme `sort` ou `push`.
