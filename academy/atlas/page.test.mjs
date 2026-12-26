@@ -38,7 +38,7 @@ test("each solution passes; each starter fails what it asks, and is clean code",
     const solved = grade(i, i.solution);
     assert.deepEqual(failed(solved), [], i.id);
     assert.ok(Object.values(solved.skills).every(Boolean));
-    const kept = /repair|search|guide/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
+    const kept = /repair|search|guide|share|data/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
     assert.deepEqual(failed(grade(i, i.starter)), Object.keys(i.checks).filter((c) => !kept.includes(c)), i.id);
     assert.notDeepEqual(failed(grade(i, "")), [], i.id);
   }
@@ -121,6 +121,32 @@ const MUTANTS = [
   ["letter-repair", "dashes in the list", "<li>new lamps", "<li>- new lamps", ["list-heard"], "draws its own dots"],
   ["letter-repair", "a line outside the list", "    <li>small prices for our readers</li>\n  </ul>", "  </ul>\n  <p>small prices for our readers</p>", ["list-heard"], "is not in an <li>"],
   ["letter-repair", "the small words are gone", '    <p class="small">One letter a month. You can stop at any time.</p>\n', "", ["nothing-lost"], "no longer in the page"],
+  ["share", "name instead of property", '<meta property="og:title"', '<meta name="og:title"', ["card-title"], "property="],
+  ["share", "two titles", '  <meta property="og:url"', '  <meta property="og:title" content="Open day">\n  <meta property="og:url"', ["card-title"], "Keep one"],
+  ["share", "a title too long", "Come and see how a lamp is made: open day, 13 June", "Come and see how a lamp is made in our workshop: open day on Saturday 13 June", ["card-title"], "cut it"],
+  ["share", "a sentence without a fact", / content="Our workshop.*?"/, ' content="Our workshop opens its doors to everyone who loves lamps and wood."', ["card-text"], "gives no fact"],
+  ["share", "a relative picture", "https://harbor-and-pine.example/share/open-day.jpg", "/share/open-day.jpg", ["card-picture"], "whole address"],
+  ["share", "http", "https://harbor-and-pine.example/share", "http://harbor-and-pine.example/share", ["card-picture"], "http://"],
+  ["share", "an svg", "share/open-day.jpg", "workshop.svg", ["card-picture"], "do not show .svg"],
+  ["share", "no words for the picture", / *<meta property="og:image:alt".*\n/, "", ["card-picture"], "do not see the picture"],
+  ["share", "the campaign in the address", 'example/open-day"', 'example/open-day?utm_source=group"', ["card-address"], "address alone"],
+  ["share", "another date", "Saturday 13 June, from 10 am to 4 pm. The visit", "Saturday 20 June, from 10 am to 4 pm. The visit", ["card-true"], "20"],
+  ["share", "the best workshop", "Our workshop opens", "The best workshop opens", ["card-true"], "can prove"],
+  ["share", "the page changes", "at 8 Harbor Street", "in the harbor", ["nothing-lost"], "8 Harbor Street"],
+  ["share", "the search title changes", "<title>Open day at the workshop, 13 June |", "<title>Come and see |", ["nothing-lost"], "search result"],
+  ["data", "a comma lost", '"name": "Pier lamp",', '"name": "Pier lamp"', ["data-read", "price-true", "stock-true", "picture-found", "nothing-invented"], "missing at the end of line 4"],
+  ["data", "single quotes", '"name": "Pier lamp"', "'name': 'Pier lamp'", ["data-read", "price-true", "stock-true", "picture-found", "nothing-invented"], "single quotes"],
+  ["data", "curly quotes", '"name": "Pier lamp"', "“name”: “Pier lamp”", ["data-read", "price-true", "stock-true", "picture-found", "nothing-invented"], "curly"],
+  ["data", "one comma too many", 'schema.org/InStock"', 'schema.org/InStock",', ["data-read"], "just before }"],
+  ["data", "an ordinary script", ' type="application/ld+json"', "", ["data-read", "price-true", "stock-true", "picture-found", "nothing-invented", "clean"], "There is no"],
+  ["data", "the old price", "24.00", "32.00", ["price-true"], "the page says €24"],
+  ["data", "a French comma", "24.00", "24,00", ["price-true"], "a point"],
+  ["data", "the sign", '"EUR"', '"€"', ["price-true"], "EUR"],
+  ["data", "small letters", "InStock", "instock", ["stock-true"], "two capitals"],
+  ["data", "a false picture", "share/pier-lamp.jpg", "share/lamp.jpg", ["picture-found"], "no picture at"],
+  ["data", "one kind review", '"offers": {', '"review": { "@type": "Review", "reviewBody": "Great" },\n    "offers": {', ["nothing-invented"], "contain a review"],
+  ["data", "another product", '"name": "Pier lamp"', '"name": "Blue bowl"', ["data-read"], "Blue bowl"],
+  ["data", "the page follows the data", "<strong>€24</strong>", "<strong>€32</strong>", ["nothing-lost"], "€24"],
   ["guide", "the title of the shelves stays", "How to oil a wooden table, step by step |", "Pine wall shelves, 60 and 100 cm |", ["title-says", "promise-kept"], "how to oil a wooden table"],
   ["guide", "oil again and again", "How to oil a wooden table, step by step", "Oil table, table oil, wood oil", ["title-says"], "looks like spam"],
   ["guide", "the shop first", "How to oil a wooden table, step by step | Harbor &amp; Pine", "Harbor &amp; Pine | How to oil a wooden table", ["title-says"], "Start with what the guide teaches"],
@@ -180,6 +206,9 @@ const OTHERS = [
   ["repair", change("repair", ["  :focus-visible { outline: 3px solid #b45309; }\n", "  :focus-visible { outline: 3px solid #b45309; }\n  form input:focus, form button:focus { outline: 2px dashed navy; }\n"])],
   ["letter-repair", change("letter-repair", ['<label for="email">Your email</label>\n    <input id="email" name="email"', '<label>Your email <input id="email" name="address" placeholder="ada@example.com"'], ["autocomplete=\"email\" required>", "autocomplete=\"email\" required></label>"], ["#5b6770", "#555555"], ["width: 100%; height: auto;", "max-width: 100%; height: auto;"], ["<ul>", "<ol>"], ["</ul>", "</ol>"])],
   ["search", change("search", ["Two screws are enough to hang them.", "One person can hang them."])],
+  ["share", change("share", ["Come and see how a lamp is made: open day, 13 June", "Open Saturday at Harbor &amp; Pine: visit the workshop"], [/ content="Our workshop.*?"/, ' content="Free visit of 45 minutes, between 10:00 and 4 pm, at 8 Harbor Street."'], ['example/open-day"', 'example/open-day/"'])],
+  ["data", change("data", ['"24.00"', "24"], ["https://schema.org/InStock", "http://schema.org/InStock"], [/"image": (".*?")/, '"image": [$1]'])],
+  ["data", change("data", [/  \{\n    "@context": "https:\/\/schema.org",\n    "@type": "Product"/, '  {\n    "@context": "https://schema.org",\n    "brand": { "@type": "Brand", "name": "Harbor & Pine" },\n    "@type": ["Product"]'])],
   ["guide", change("guide", ["One bottle of 100 ml is enough.", "Then 2 times a year."])],
   ["guide", change("guide", ["How to oil a wooden table, step by step |", "Oiling a table at home: the guide –"], [/ content="Oil.*?"/, ' content="Your table is dry and grey? Oil it every six months. You need one bottle at €9, a cloth, and a night to let it dry."'], ["<h1>How to oil a wooden table</h1>", "<h1>Oiling your wooden table</h1>"], ["when to oil it again", "how to keep it beautiful"])],
   ["search", change("search", ["Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine", "Wall Shelves in Solid Pine – Harbor and Pine"], [/ content="Solid.*?"/, ' content="Wall shelves in solid pine wood: 60 cm (€35) or 100 cm (€52). Free delivery from €50, 3 days in France."'], ["<h1>Pine wall shelves</h1>", "<h1>Wall shelves in solid pine</h1>"])],
@@ -215,10 +244,12 @@ test("nothing a learner writes reaches the preview as code, an address or a file
     '<iframe src="https://example.com"></iframe>', '<object data="https://example.com"></object>', '<svg><use href="https://example.com#a"/></svg>', '<link rel="stylesheet" href="https://example.com/a.css">', '<meta http-equiv="refresh" content="0;url=https://example.com">', '<base href="https://example.com/">',
     "<style>@import url(https://example.com/a.css); p { background: url(https://example.com/a.png); }</style>", '<style>p[title="</style><script>alert(1)</script>"] { color: red; }</style>', "<style>p { color: red; } </style ><script>alert(1)</script>", '<style>input[value="a"] { background-image: url(https://example.com/a) }</style>',
     '<video src="https://example.com/a.mp4" poster="https://example.com/a"></video>', '<p style="background:url(https://example.com)">x</p>', '<div id="x" onclick=alert(1)>x</div>', '"><script>alert(1)</script>', '<p title="&quot;><script>alert(1)</script>">x</p>', "<title></title><script>alert(1)</script>", "<textarea></textarea><script>alert(1)</script>",
+    '<script type="application/ld+json">{"@type":"Product","offers":{"price":"<img src=x onerror=alert(1)>","availability":"</script><script>alert(1)</script>"}}</script>', '<script type="application/ld+json" src="https://example.com/a.js">{}</script>', "<sty<script type='application/ld+json'></script>le>p{}</style><script>alert(1)</script>",
+    '<meta property="og:image" content="https://example.com/a.png"><meta property="og:title" content="<script>alert(1)</script>"><meta property="og:url" content="javascript:alert(1)">',
     "<td background=https://example.com/a>x</td>", "<html onload=alert(1)><body onload=alert(1) background=https://example.com>x</body></html>", "<template><script>alert(1)</script></template>", "<math><mtext><script>alert(1)</script></mtext></math>",
   ];
   for (const attack of attacks) {
-    const html = pagePreview(attack), own = html.slice(html.indexOf("<title>Your page</title>"));
+    const html = pagePreview(attack, { address: "shop › lamps", share: { picture: "none", shows: "lamp.svg" }, offer: true }), own = html.slice(html.indexOf("<title>Your page</title>"));
     assert.doesNotMatch(own, /<script|<iframe|<svg|<link|<base|<object|<video|<meta/i, attack);
     assert.doesNotMatch(own, /\son[a-z]+=|https?:|javascript:|url\(|@import|srcset|formaction|action=/i, attack);
     for (const [, uri] of own.matchAll(/ src="([^"]*)"/g)) assert.ok(Object.values(SHOP_PICTURES).some((p) => p.uri === uri), attack);
@@ -301,6 +332,7 @@ test("strange code never throws, and is read quickly", () => {
 // Frozen once published: any difference needs a new version, not a new value here.
 const FINGERPRINTS = {
   "atlas.forms-page-choices@1": "b7f735c65e2d10b9f7cfa26d55db6f2b",
+  "atlas.forms-page-data@1": "69c93cf5e83848ae124079dcfc32de09",
   "atlas.forms-page-fields@1": "f6d80a6aeecf6ee4b46fe774a204a31b",
   "atlas.forms-page-fit@1": "3796fcf1abe3559f23efc6281033c081",
   "atlas.forms-page-guide@1": "3b07d62ffb66514f0c98ebdde51f9977",
@@ -309,12 +341,28 @@ const FINGERPRINTS = {
   "atlas.forms-page-product@1": "9171bb4917f8f52fdd363a7a038968c9",
   "atlas.forms-page-repair@1": "1f09ec7f5cb9565c3a96c5648612fea7",
   "atlas.forms-page-search@1": "7194dc426e0750dafbd246dc4fcb71d5",
+  "atlas.forms-page-share@1": "0145db6daa7c7e98ae15fd7a027a9e73",
   "atlas.forms-page-states@1": "304834fb7810d48fb1d81e339af4509f",
   "atlas.forms-page-table@1": "e50dff7945439c3ea8765327907be988",
 };
 test("published exercises are frozen: v1 fingerprints", () => {
   const facts = (i) => { const { solution, solutionNote, hints, concept, example, rules, ...frozen } = i; return { ...frozen, plan: C.buildFormsPlan(i, 0) }; };
   assert.deepEqual(Object.fromEntries(PAGE_ITEMS.map((i) => [`${i.id}@${i.version}`, createHash("sha256").update(JSON.stringify(facts(i))).digest("hex").slice(0, 32)])), FINGERPRINTS);
+});
+
+test("a shared link and a product: what the imitation shows", () => {
+  const card = (code) => pagePreview(code, { share: item("share").share }).split("<body>")[1].split("<main>")[0];
+  assert.match(card(item("share").starter), /No picture[\s\S]*harbor-and-pine\.example[\s\S]*<strong>Harbor &amp; Pine<\/strong>[\s\S]*14 June/);
+  const good = card(item("share").solution);
+  assert.ok(good.includes(SHOP_PICTURES["workshop.svg"].uri) && good.includes('alt="A carpenter') && !good.includes("No picture"));
+  const result = (code) => pagePreview(code, { address: "x", offer: true }).split("<main>")[0];
+  assert.match(result(item("data").starter), /nothing can be read/);
+  assert.match(result(item("data").starter.replace('OutOfStock",', 'OutOfStock"')), /★ 4\.9 \(312 reviews\) · € €32 · Out Of Stock/);
+  assert.match(result(item("data").solution), /<strong>EUR 24\.00 · In Stock/);
+  // The data never reach the page itself, and other exercises show neither.
+  assert.doesNotMatch(pagePreview(item("data").solution).split("<body>")[1], /schema|24\.00|imitation/);
+  assert.match(readPage("<script>[1]</script>").problems[0], /application\/ld\+json/);
+  assert.match(readPage("<script>alert(1)</script>").problems[0], /<script> is not part/);
 });
 
 test("the address of another site is read, and never given to the preview", () => {

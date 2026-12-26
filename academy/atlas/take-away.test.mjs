@@ -54,3 +54,10 @@ test("a whole document written in a page exercise is not put inside another one"
   assert.match(html, /<title>My shop<\/title>[\s\S]*href="style\.css"[\s\S]*<\/head>/);
   assert.match(files["lamp.svg"], /^<svg /);
 });
+
+test("the data and the sharing tags of a page leave with it, unchanged", () => {
+  for (const [id, part] of [["data", /<script type="application\/ld\+json">[\s\S]*?<\/script>/], ["share", /<meta property="og:image" [^>]*>/]]) {
+    const item = getFormsItem(`atlas.forms-page-${id}`), files = open(item, item.solution);
+    assert.ok(files["index.html"].includes(part.exec(item.solution)[0]), id);
+  }
+});

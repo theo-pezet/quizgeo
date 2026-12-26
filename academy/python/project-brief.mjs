@@ -10,6 +10,7 @@ export const PROJECT_GOALS = Object.freeze({
   "harbor-pine-orders": "Find out which orders of the shop make money, then advise the shop.",
   "harbor-pine-delivery": "Compare five delivery rules on every order of the shop, then say when the best one changes.",
   "harbor-pine-search": "Read two months of search results, and say which pages to improve first, in euros.",
+  "harbor-pine-monday": "Write the program that makes the weekly report of the shop, for any Monday.",
   "harbor-pine-assistant": "Judge two prompts on 40 sorted messages, then say whether the shop can use the assistant.",
 });
 
@@ -18,6 +19,7 @@ export const PROJECT_AFTER = Object.freeze({
   "harbor-pine-orders": "text-and-files",
   "harbor-pine-delivery": "text-and-files",
   "harbor-pine-search": "text-and-files",
+  "harbor-pine-monday": "text-and-files",
   "campaign-report": "data-pandas",
   "ab-reanalysis": "statistics",
   "weekly-report": "time-series",

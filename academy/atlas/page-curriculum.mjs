@@ -5,7 +5,7 @@
 // JavaScript: page-engine.mjs reads the page, and each check says what is wrong
 // in one sentence, or nothing. That sentence is the fact an attempt stores.
 // Same workspace, storage, help and freezing rules as the other modules.
-import { RESULT_LENGTH, contrast, paint, solidColor } from "./page-engine.mjs";
+import { RESULT_LENGTH, contrast, offerOf, paint, productData, shared, sharedText, solidColor } from "./page-engine.mjs";
 import { splitCssValueTokens } from "./css.mjs";
 
 export const PAGE_POLICY = "atlas-page-durable@1";
@@ -17,6 +17,7 @@ export const PAGE_SKILLS = Object.freeze({
   "web.page-groups.apply": "Offer choices: radio buttons, lists and help text",
   "web.page-states.apply": "Show what can be clicked, and where the keyboard is",
   "web.page-search.apply": "Write the title, the description and the headings that a search result shows",
+  "web.page-share.apply": "Write what other sites show of a page: a shared link, the price and the stock",
   "web.page-repair.apply": "Find the cause of a customer's complaint in HTML and CSS",
 });
 
@@ -1476,5 +1477,332 @@ const guide = {
   ],
 };
 
-export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter, guide].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
+// ---- What a shared link shows ------------------------------------------------
+
+const SITE = "https://harbor-and-pine.example";
+const OPEN_DAY = { address: SITE + "/open-day", picture: SITE + "/share/open-day.jpg", also: [4, 0] }; // 4 pm, 10:00
+const DAY = /\bopen(?:ing)? (?:day|saturday)|\bworkshop\b/i;
+const tagOf = (page, name, wants) => {
+  const all = shared(page, name);
+  if (!all.length) return `There is no <meta property="og:${name}" content="…">. ${wants}`;
+  if (all.length > 1) return `The page has ${all.length} og:${name}. Keep one.`;
+  if (all[0].property?.trim().toLowerCase() !== "og:" + name) return `og:${name} is written with name="…". These tags use another word: property="og:${name}". Some sites read both, and others see nothing.`;
+  return sharedText(page, name) ? "" : `og:${name} has no content.`;
+};
+const share = {
+  id: "atlas.forms-page-share", kind: "activity",
+  title: "The link that shows no picture",
+  summary: "Write what people see when the page is shared in a message or on a social network: a title, a picture, a sentence.",
+  skills: ["web.page-share.apply"],
+  share: { picture: OPEN_DAY.picture, shows: "workshop.svg" },
+  concept: [
+    "When someone sends a link in a message or on a social network, the other people see a small card: a picture, a title, a sentence. The network does not invent this card. It reads tags in <head> whose names start with og: (for Open Graph).",
+    'Each tag is a <meta> with property, and not name: <meta property="og:title" content="…">. The four useful ones are og:title, og:description, og:image and og:url. Without them, the network takes what it finds, or shows only the address.',
+    "og:image needs a whole address, with https://. The network opens the picture from its own computers: “lamp.jpg” alone means nothing there. Use a .jpg or a .png file: many networks do not show .svg drawings. A usual size is 1200 by 630.",
+    "og:image:alt gives the words of this picture, for people who do not see it. og:url gives the one address of the page, without the ?… that a campaign adds at the end: all the shares then count for the same page.",
+    "The title of the card can be warmer than the <title> of the search result: people see it among the messages of their friends. It still says what the page is about, and it promises only what the page says.",
+    "A network keeps the card for some time. After a change, the old one may stay for days: each large network has a page where you can ask it to read yours again.",
+  ],
+  example: `<head>
+  <title>Soup recipes for the winter | Blue Kitchen</title>
+  <meta property="og:title" content="Five soups for a cold evening">
+  <meta property="og:description" content="Ready in 30 minutes, with vegetables you already have.">
+  <meta property="og:image" content="https://blue-kitchen.example/share/soups.jpg">
+  <meta property="og:image:alt" content="Five bowls of soup on a wooden table">
+  <meta property="og:url" content="https://blue-kitchen.example/soups">
+</head>
+<body>
+  <h1>Winter soups</h1>
+  <p>Five recipes, ready in 30 minutes.</p>
+</body>`,
+  brief: "The shop opens its workshop on 13 June. A customer shares the page with a group of 12,000 people, and the card shows the name of the shop, no picture, and the date of last year. The top of the preview imitates this card: repair it.",
+  tasks: [
+    "og:title: what happens, in 60 characters at most. The name of the shop alone says nothing.",
+    "og:description: 40 to 200 characters, with a fact that makes people come. This tag has the wrong attribute.",
+    `og:image: the photo that the shop made for this is at ${OPEN_DAY.picture}. Add og:image:alt with its words: the workbench, with the tools on the wall.`,
+    `og:url: this page is at ${OPEN_DAY.address}, and the tag gives the home page.`,
+    "Every figure of the card is in the page. Do not change the page itself.",
+  ],
+  starter: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open day at the workshop, 13 June | Harbor &amp; Pine</title>
+  <meta name="description" content="See how we make our lamps and shelves on Saturday 13 June, from 10 am to 4 pm. Free, 40 places in each group.">
+  <meta property="og:title" content="Harbor &amp; Pine">
+  <meta name="og:description" content="Come to our workshop on 14 June. There are 25 places!">
+  <meta property="og:image" content="workshop.svg">
+  <meta property="og:url" content="${SITE}/">
+</head>
+<body>
+  <main>
+    <h1>Open day at the workshop</h1>
+    <p>On Saturday 13 June, come and see how a lamp is made.</p>
+    <h2>When and where</h2>
+    <p>From 10 am to 4 pm, at 8 Harbor Street. It is free.</p>
+    <h2>Book a place</h2>
+    <p>A visit takes 45 minutes, with 40 people at most in each group.</p>
+  </main>
+</body>
+</html>
+`,
+  solution: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open day at the workshop, 13 June | Harbor &amp; Pine</title>
+  <meta name="description" content="See how we make our lamps and shelves on Saturday 13 June, from 10 am to 4 pm. Free, 40 places in each group.">
+  <meta property="og:title" content="Come and see how a lamp is made: open day, 13 June">
+  <meta property="og:description" content="Our workshop opens its doors on Saturday 13 June, from 10 am to 4 pm. The visit is free and takes 45 minutes.">
+  <meta property="og:image" content="${OPEN_DAY.picture}">
+  <meta property="og:image:alt" content="A carpenter's workbench, with tools on the wall">
+  <meta property="og:url" content="${OPEN_DAY.address}">
+</head>
+<body>
+  <main>
+    <h1>Open day at the workshop</h1>
+    <p>On Saturday 13 June, come and see how a lamp is made.</p>
+    <h2>When and where</h2>
+    <p>From 10 am to 4 pm, at 8 Harbor Street. It is free.</p>
+    <h2>Book a place</h2>
+    <p>A visit takes 45 minutes, with 40 people at most in each group.</p>
+  </main>
+</body>
+</html>
+`,
+  solutionNote: "Other words are right too. Before you publish a page, send its link to yourself in the message app that your customers use: it takes one minute, and you see the real card. Some networks also read tags of their own, such as twitter:card. They usually use the og: tags for the rest.",
+  hints: [
+    "Only the five og: tags in <head> make the card. The page below is right: leave it.",
+    "Compare each tag with the page: the date, the number of places, the address. Then look at the first word of each tag: one of them has name and not property.",
+    `<meta property="og:image" content="${OPEN_DAY.picture}">, then a new line <meta property="og:image:alt" content="…"> with what the photo shows.`,
+  ],
+  checks: {
+    "card-title": "The title of the card says what happens",
+    "card-text": "The sentence gives a reason to open the link",
+    "card-picture": "The picture has a whole address, and its words",
+    "card-address": "The card leads to this page",
+    "card-true": "The card promises only what the page says",
+    "nothing-lost": "The page and its search result have not changed",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-share.apply": ["card-title", "card-text", "card-picture", "card-address", "card-true"] },
+  rules: [
+    { check: "card-title", label: "Reading the title of the card", wants: "the open day, in 60 characters at most", read: (page) => {
+      const problem = tagOf(page, "title", "The card then has no title of its own."), title = sharedText(page, "title");
+      if (problem) return problem;
+      if (!DAY.test(title.replace(SHOP_NAME, ""))) return `The card says ${say(title)}. A person who does not know the shop cannot guess that there is an open day at the workshop.`;
+      return title.length > 60 ? `The title of the card has ${title.length} characters. After about 60, many networks cut it.` : "";
+    } },
+    { check: "card-text", label: "Reading the sentence under it", wants: "a fact, in 40 to 200 characters", read: (page) => {
+      const problem = tagOf(page, "description", "Add a sentence with a date, a time or a price."), words = sharedText(page, "description");
+      if (problem) return problem;
+      if (same(words, sharedText(page, "title"))) return "The sentence repeats the title of the card. Add the date, the time, or that the visit is free.";
+      if (words.length < 40) return `The sentence has ${words.length} characters. There is room for a date, a time, or that the visit is free.`;
+      if (words.length > 200) return `The sentence has ${words.length} characters. After about 200, it is cut.`;
+      return figuresOf(words).length || /\bfree\b/i.test(words) ? "" : "The sentence gives no fact. Say the date, the time, or that the visit is free.";
+    } },
+    { check: "card-picture", label: "Opening the picture from another computer", wants: "the photo for sharing, with its words", read: (page) => {
+      const problem = tagOf(page, "image", "The card shows no picture."), at = sharedText(page, "image");
+      if (problem) return problem;
+      if (/^http:/i.test(at)) return "The address of the picture starts with http://. Write https://: many networks refuse the other one.";
+      if (!/^https:\/\//i.test(at)) return `og:image is ${say(at)}. The network does not know on which site this file is: write the whole address, with https://.`;
+      if (at !== OPEN_DAY.picture) return /\.svg$/i.test(at) ? "Many networks do not show .svg drawings. Use the .jpg photo that the shop made." : `There is no picture at ${say(at)}. Copy the address from the list of things to do.`;
+      const wordsProblem = tagOf(page, "image:alt", "People who do not see the picture get no words."), words = sharedText(page, "image:alt");
+      if (wordsProblem) return wordsProblem;
+      if (/\.(svg|png|jpe?g|webp)\b/i.test(words)) return "og:image:alt gives the name of the file. Say what the photo shows.";
+      return words.split(/\s+/).length < 3 ? `og:image:alt is ${say(words)}. That is too short to replace the photo.` : "";
+    } },
+    { check: "card-address", label: "Opening the link of the card", wants: OPEN_DAY.address, read: (page) => {
+      const problem = tagOf(page, "url", "The shares of this page are then counted apart."), at = sharedText(page, "url");
+      if (problem) return problem;
+      if (at.replace(/\/$/, "") === OPEN_DAY.address) return "";
+      if (at.replace(/\/$/, "") === SITE) return "og:url gives the home page. Some networks then open it, and people look for the open day.";
+      return at.startsWith(OPEN_DAY.address + "?") || at.startsWith(OPEN_DAY.address + "#") ? "Give the address alone, without what follows ? or #. Each campaign would make another page of it." : `og:url is ${say(at)}. This page is at ${OPEN_DAY.address}.`;
+    } },
+    { check: "card-true", label: "Comparing the card with the page", wants: "the same date and the same figures", read: (page) => {
+      const words = `${sharedText(page, "title")} ${sharedText(page, "description")}`;
+      if (!sharedText(page, "description")) return "The card has no sentence yet, so there is nothing to compare.";
+      const boast = BOAST.exec(words);
+      if (boast) return `${say(boast[0])} is not a fact that the page can prove. Say what is true and useful.`;
+      const known = figuresOf(pageText(page)), strange = figuresOf(words.replace(/\bone\b/gi, "a")).find((n) => !known.includes(n) && !OPEN_DAY.also.includes(n));
+      return strange === undefined ? "" : `The card says ${strange}, and the page never gives this figure. Is it the card of last year?`;
+    } },
+    { check: "nothing-lost", label: "Looking for the rest", wants: "the page, its title and its description as before", read: (page) => {
+      const words = pageText(page), lost = ["Saturday 13 June", "From 10 am to 4 pm", "8 Harbor Street", "It is free", "45 minutes", "40 people"].find((part) => !words.includes(part));
+      if (lost) return `${say(lost)} is not in the page any more.`;
+      if (!/open day at the workshop/i.test(page.head.titles[0] ?? "")) return "The <title> has changed. It is for the search result: leave it.";
+      return /13 June/.test(describedText(page)) ? "" : 'The <meta name="description"> has changed. It is for the search result: leave it.';
+    } },
+    clean,
+  ],
+};
+
+// ---- What a search engine reads about a product ---------------------------------
+
+const LAMP_PICTURE = SITE + "/share/pier-lamp.jpg";
+const lampData = (page) => {
+  const { problem, product } = productData(page);
+  if (product) return { product, problem: "" };
+  return { product: null, problem: problem || 'No product in the data. Keep "@type": "Product".' };
+};
+const lampPage = (data) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pier lamp in oak with a green shade | Harbor &amp; Pine</title>
+  <meta name="description" content="A small oak lamp with a green shade, for reading. €24, in stock, delivered in three days in France.">
+  <script type="application/ld+json">
+${data}
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Pier lamp</h1>
+    <p>A small oak lamp with a green shade, for reading.</p>
+    <p><strong>€24</strong>, in stock. Delivered in three days in France.</p>
+    <h2>What customers say</h2>
+    <p>No review yet. You can write the first one.</p>
+  </main>
+</body>
+</html>
+`;
+const product = {
+  id: "atlas.forms-page-data", kind: "activity",
+  title: "The price that nobody changed",
+  summary: "Repair the data that a search engine reads about a product: the price, the stock, and reviews that do not exist.",
+  skills: ["web.page-share.apply"],
+  address: "harbor-and-pine.example › lamps › pier-lamp",
+  offer: true,
+  concept: [
+    "Some results show a price and “In stock” under the title. The search engine does not guess them. It reads a small block of data in the page, written for machines: visitors never see it.",
+    'The block is <script type="application/ld+json"> … </script>. It holds no program: with this type, the browser runs nothing. The words come from schema.org, a list shared by the search engines.',
+    'It is written in JSON: "name": "value", with double quotes, a comma between two lines, and no comma after the last one. One comma too many, and nothing is read at all.',
+    'For a product: "@type": "Product", its "name", its "image" with a whole address, and "offers". In the offer, "price" is a number without its sign, with a point: 24.00. The money goes in "priceCurrency": EUR for the euro. "availability" is an address: https://schema.org/InStock or https://schema.org/OutOfStock.',
+    "The data must say the same as the page. This is the usual fault: someone changes the price in the page, and forgets the data. The engine shows the old price, then may stop showing anything, as it does not trust the page any more.",
+    "Never write a rating that the page does not show. Invented reviews are against the rules of the search engines, and in many countries against the law. No data can promise that the price will be shown: the engine decides.",
+  ],
+  example: `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Blue bowl",
+  "image": "https://blue-kitchen.example/photos/blue-bowl.jpg",
+  "offers": {
+    "@type": "Offer",
+    "price": "12.50",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/OutOfStock"
+  }
+}
+</script>
+<h1>Blue bowl</h1>
+<p>€12.50. Sold out until May.</p>`,
+  brief: "The Pier lamp costs €24 and it is in stock. For months, people have read €32 and “Out of stock” in the results, next to 312 reviews that nobody wrote. The page is right: the data in <head> are old, and were copied from another shop. Since yesterday, a machine cannot even read them. The top of the preview imitates the result: repair the data.",
+  tasks: [
+    "Make the block readable: JSON refuses one of its commas.",
+    "Price: the one of the page, as a number, with its money in three letters.",
+    "Stock: what the page says today.",
+    `Picture: the photo of the lamp is at ${LAMP_PICTURE}.`,
+    "Remove what the page cannot show. Do not change the page itself.",
+  ],
+  starter: lampPage(`  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Pier lamp",
+    "image": "lamp.svg",
+    "offers": {
+      "@type": "Offer",
+      "price": "€32",
+      "priceCurrency": "€",
+      "availability": "https://schema.org/OutOfStock",
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "312"
+    }
+  }`),
+  solution: lampPage(`  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Pier lamp",
+    "image": "${LAMP_PICTURE}",
+    "offers": {
+      "@type": "Offer",
+      "price": "24.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock"
+    }
+  }`),
+  solutionNote: "In a real shop, nobody writes this block by hand for each product: the program of the shop writes the page and the data from the same price. When you find an old price in the results, look for the place where it is written twice. The large search engines have a free page that tests such a block: use it before you publish.",
+  hints: [
+    "Read the data line by line, next to the page. Everything between <script …> and </script> is for machines, and the page below is right.",
+    'Look at the comma after "OutOfStock": the brace comes just after it. "price" wants only a number, and "priceCurrency" wants EUR.',
+    'Remove the whole "aggregateRating" part, with its braces. Then the brace that closes "offers" is the last thing before the end: it keeps no comma.',
+  ],
+  checks: {
+    "data-read": "A machine can read the block",
+    "price-true": "The price is the one of the page",
+    "stock-true": "The stock is the one of the page",
+    "picture-found": "The picture can be opened from another site",
+    "nothing-invented": "Nothing is invented",
+    "nothing-lost": "The page has not changed",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-share.apply": ["data-read", "price-true", "stock-true", "picture-found", "nothing-invented"] },
+  rules: [
+    { check: "data-read", label: "Reading the block as a machine", wants: "correct JSON that describes a product", read: (page) => {
+      const { problem, product: found } = productData(page);
+      if (problem) return problem;
+      if (page.data.length > 1) return `The page has ${page.data.length} blocks of data. Keep one here: two prices for one lamp cannot both be right.`;
+      if (!found) return 'No product in the data. Keep "@type": "Product".';
+      if (!/^https?:\/\/schema\.org\/?$/.test(String(found["@context"] ?? ""))) return '"@context" must be "https://schema.org": it says in which list the words are.';
+      return /\bpier lamp\b/i.test(String(found.name ?? "")) ? "" : `The product is called ${say(String(found.name ?? ""))}. The page sells the Pier lamp.`;
+    } },
+    { check: "price-true", label: "Comparing the two prices", wants: "24 and EUR", read: (page) => {
+      const { problem, product: found } = lampData(page), offer = offerOf(found);
+      if (problem) return problem;
+      if (!offer) return 'The product has no "offers": the price goes there.';
+      const price = offer.price, money = offer.priceCurrency;
+      if (price === undefined) return '"price" is not in the offer.';
+      if (typeof price !== "number" && !/^\d+(?:\.\d+)?$/.test(String(price).trim())) return /,/.test(String(price)) ? `The price is ${say(String(price))}. Write a point and not a comma: 24.00.` : `The price is ${say(String(price))}. Write the number alone: the money goes in "priceCurrency".`;
+      if (Number(price) !== 24) return `The data say ${price}, and the page says €24.`;
+      return money === "EUR" ? "" : `"priceCurrency" is ${say(String(money ?? ""))}. Write the three letters of the euro: EUR.`;
+    } },
+    { check: "stock-true", label: "Comparing the stock", wants: "in stock, as in the page", read: (page) => {
+      const { problem, product: found } = lampData(page), offer = offerOf(found);
+      if (problem) return problem;
+      const stock = String(offer?.availability ?? "").trim();
+      if (!stock) return 'The offer has no "availability".';
+      if (/^(?:https?:\/\/schema\.org\/)?InStock$/.test(stock)) return "";
+      return /OutOfStock|SoldOut/i.test(stock) ? "The data say “out of stock”, and the page says “in stock”. People do not open the result." : `${say(stock)} is not a word of the list. For a product in stock, write https://schema.org/InStock, with its two capitals.`;
+    } },
+    { check: "picture-found", label: "Opening the picture from another site", wants: LAMP_PICTURE, read: (page) => {
+      const { problem, product: found } = lampData(page);
+      if (problem) return problem;
+      const [at] = [found.image].flat().map((x) => String(x?.url ?? x ?? "").trim());
+      if (!at) return 'The product has no "image".';
+      if (!/^https:\/\//i.test(at)) return `The picture is ${say(at)}. Another site does not know where this file is: write its whole address, with https://.`;
+      return at === LAMP_PICTURE ? "" : `There is no picture at ${say(at)}. Copy the address from the list of things to do.`;
+    } },
+    { check: "nothing-invented", label: "Looking for these reviews in the page", wants: "no rating, as the page has no review", read: (page) => {
+      const { problem, product: found } = lampData(page);
+      if (problem) return problem;
+      const rating = found.aggregateRating;
+      if (rating) return `The data announce ${String(rating.reviewCount ?? rating.ratingCount ?? "some").slice(0, 20)} reviews, and the page says “No review yet”. Remove "aggregateRating".`;
+      return found.review ? 'The data contain a review, and the page shows none. Remove "review".' : "";
+    } },
+    { check: "nothing-lost", label: "Looking at the page", wants: "the page as before", read: (page) => {
+      const words = pageText(page), lost = ["Pier lamp", "€24", "in stock", "three days in France", "No review yet"].find((part) => !words.includes(part));
+      if (lost) return `${say(lost)} is not in the page any more. The page was right: change only the data.`;
+      return /\bPier lamp\b/.test(page.head.titles[0] ?? "") && /€24/.test(describedText(page)) ? "" : "The title or the description has changed. They were right: change only the data.";
+    } },
+    clean,
+  ],
+};
+
+export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter, guide, share, product].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
 

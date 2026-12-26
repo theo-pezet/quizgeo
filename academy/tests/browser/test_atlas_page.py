@@ -6,7 +6,7 @@ from conftest import act
 from test_atlas_forms import forms, open_item, run_tests, solution, write
 from test_atlas_js import _make_page, js_browser, js_origins, jspage, open_atlas  # noqa: F401
 
-ITEMS = ["pictures", "fit", "table", "fields", "choices", "states", "repair", "product", "search", "letter-repair", "guide"]
+ITEMS = ["pictures", "fit", "table", "fields", "choices", "states", "repair", "product", "search", "letter-repair", "guide", "share", "data"]
 
 
 def frame(p):
@@ -81,7 +81,7 @@ def test_nothing_runs_and_nothing_leaves_the_page(jspage):  # noqa: F811
 def test_saved_work_help_place_and_passport(jspage):  # noqa: F811
     p = jspage
     open_item(p, "page-pictures")
-    assert "module 1b · activity 1 of 10" in p.inner_text(".ws-head").lower()
+    assert "module 1b · activity 1 of 12" in p.inner_text(".ws-head").lower()
     p.locator("#pagePictures summary").click()
     assert p.locator("#pagePictures img").count() == 5
     p.locator("[data-action='atlas-forms-hint']").click()
@@ -93,7 +93,7 @@ def test_saved_work_help_place_and_passport(jspage):  # noqa: F811
     p.reload()
     p.wait_for_selector("#nav button")
     open_atlas(p)
-    assert "1 of 11 passed" in p.inner_text("#atlasModule1BEntry")
+    assert "1 of 13 passed" in p.inner_text("#atlasModule1BEntry")
     act(p, "atlas-goto-1B")
     assert p.locator("#atlasModule1BEntry h2").evaluate("(h) => h.getBoundingClientRect().top < innerHeight")
     act(p, "skill")
@@ -112,7 +112,7 @@ def test_the_result_above_the_page_follows_the_code(jspage):  # noqa: F811
     act(p, "mission")
     p.locator("#searchCase [data-journey='seo-page']").click()
     p.wait_for_selector("#formsCode")
-    assert "Activity 8 of 10" in p.inner_text(".ws-head") or "ACTIVITY 8 OF 10" in p.inner_text(".ws-head")
+    assert "Activity 8 of 12" in p.inner_text(".ws-head") or "ACTIVITY 8 OF 12" in p.inner_text(".ws-head")
     result = frame(p).get_by_role("note", name="In a list of results")
     result.get_by_text("Welcome to our website!").wait_for()
     p.fill("#formsCode", p.input_value("#formsCode").replace("<title>Harbor &amp; Pine", "<title><b>Pine</b> shelves " + "and more " * 9))
@@ -138,4 +138,31 @@ def test_the_letter_reaches_the_shop_with_its_address(jspage):  # noqa: F811
     frame(p).locator("li").nth(2).wait_for()
     assert frame(p).locator("form").evaluate(sent) == "email=ana@example.com"
     assert abs(frame(p).locator("img").evaluate(shape) - 2) < 0.05
+    assert p.errors == []
+
+
+def test_the_card_of_a_shared_link_follows_the_code(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "page-share")
+    card = frame(p).get_by_role("note", name="When someone shares the link")
+    card.get_by_text("No picture").wait_for()
+    assert "14 June" in card.inner_text() and p.locator("#pagePictures").count() == 0
+    write(p, solution(p, "page-share"))
+    card.get_by_role("img", name="A carpenter's workbench").wait_for()
+    assert card.locator("img").evaluate("(i) => i.naturalWidth") == 1200
+    p.click("[data-action='atlas-forms-width-phone']")
+    assert frame(p).locator("html").evaluate("(h) => h.scrollWidth <= h.clientWidth")
+    assert p.errors == []
+
+
+def test_the_price_of_the_result_follows_the_data(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "page-data")
+    result = frame(p).get_by_role("note", name="In a list of results")
+    result.get_by_text("nothing can be read").wait_for()
+    write(p, p.input_value("#formsCode").replace('OutOfStock",', 'OutOfStock"'))
+    result.get_by_text("312 reviews").wait_for()
+    write(p, solution(p, "page-data"))
+    result.get_by_text("EUR 24.00 · In Stock").wait_for()
+    assert frame(p).locator("script").count() == 0
     assert p.errors == []
