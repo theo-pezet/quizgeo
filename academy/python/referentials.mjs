@@ -303,6 +303,7 @@ export const REFERENTIALS = Object.freeze({
   "py9.file-rows@1": freezeTests({"test_example":"python.variables-and-types.write","test_order_of_the_columns":"python.csv-and-json-stdlib.write","test_comma_in_a_name":"python.csv-and-json-stdlib.write","test_no_sale":"python.csv-and-json-stdlib.write","test_new_file":"python.csv-and-json-stdlib.write"}),
   "py9.file-write@1": freezeTests({"test_example":"python.csv-and-json-stdlib.write","test_comma_in_a_name":"python.csv-and-json-stdlib.write","test_twice":"python.csv-and-json-stdlib.write","test_nothing_to_sell":"python.data-validation.write","test_new_prices":"python.string-formatting.write"}),
   "py9.file-french@1": freezeTests({"test_example":"python.csv-and-json-stdlib.write","test_three_spaces":"python.string-methods.write","test_refund":"python.data-validation.write","test_without_the_sign":"python.csv-and-json-stdlib.write","test_new_file":"python.csv-and-json-stdlib.write"}),
+  "py9.llm-meaning@1": freezeTests({"test_same_direction":"python.functions.write","test_nothing_in_common":"python.language-models-in-code.write","test_between":"python.language-models-in-code.write","test_closest":"python.language-models-in-code.write","test_two_good_pages":"python.language-models-in-code.write","test_nothing_close":"python.language-models-in-code.write","test_new_data":"python.language-models-in-code.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

@@ -2109,3 +2109,11 @@ Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre ou
 **Limites.** Chiffres inventés ; quatre devis ne font pas une moyenne (dit). La règle des 90 jours est un choix de l'énoncé. Marge du contrat, coût du commercial et notation des prospects laissés de côté. Relu par moi seul, inconnu de QA9.
 
 **Surveillance.** `python/content.test.mjs` exécute tous les exercices Python en un seul essai, limité à 300 s. En CI : 145 à 165 s. Ici, machine chargée, il a dépassé la limite une fois, puis réussi seul. À découper avant environ 350 exercices.
+
+## D-247 — Python et IA : « Same meaning, other words »
+
+**Lacune.** `py9.llm-search` compte des mots communs ; la recherche par le sens, base des assistants d'entreprise, tenait en une phrase de documentation.
+
+**Contenu.** `py9.llm-meaning`, juste après : similarité cosinus écrite à la main, page la plus proche, et `None` sous une limite, car il y a toujours une page « la plus proche ». Banc : une réponse fausse (rendre la première page assez proche) passait 1 fois sur 3 ; deux essais fixes la refusent désormais toujours.
+
+**Limites.** Trois nombres écrits à la main, dit dans l'énoncé ; aucun vrai modèle appelé. Choix de la limite et découpage des longs textes non pratiqués. Inconnu de QA9.

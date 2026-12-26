@@ -420,3 +420,4 @@
 - ATLAS : trois outils JavaScript dits là où il les faut (D-244).
 - Lexique de 62 mots du métier, avec leur nom français, et leur sens dans chaque leçon qui les emploie (D-245).
 - Finance : vendre à des entreprises, du contact au contrat (D-246). Passe Node complète après D-244.
+- IA : comparer des sens avec des listes de nombres (D-247).

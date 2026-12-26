@@ -20,6 +20,36 @@ const empty = (code, name) => {
 };
 
 const S = {
+  meaning: `import math
+
+# three numbers for each text: about money, about waiting, about light
+PAGES = {
+    "Returns and refunds": [0.9, 0.4, 0.0],
+    "Delivery times": [0.1, 0.9, 0.0],
+    "Bulbs for our lamps": [0.0, 0.1, 0.8],
+}
+
+
+def similarity(a, b):
+    product = sum(x * y for x, y in zip(a, b))
+    size = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))
+    if size == 0:
+        return 0
+    return product / size
+
+
+def closest(question, pages, limit):
+    best, best_score = None, limit
+    for title, numbers in pages.items():
+        score = similarity(question, numbers)
+        if score >= best_score:
+            best, best_score = title, score
+    return best
+
+
+print("I want my money back:", closest([0.8, 0.3, 0.1], PAGES, 0.8))
+print("Do you sell chairs?  ", closest([0.2, 0.2, 0.3], PAGES, 0.8))
+`,
   cost: `def cost(tokens_in, tokens_out, price_in, price_out):
     return (tokens_in * price_in + tokens_out * price_out) / 1_000_000
 
@@ -829,6 +859,86 @@ def test_new_data():
       docs: [["Retrieval", "This is what people call RAG: find the right texts, then let the model write from them."], ["Where words are not enough", "“money back” and “refund” share no word. Real systems also compare meanings, with lists of numbers called embeddings."]],
       takeaway: "If the right page is not found, the best model cannot answer. When an answer is wrong, look at the pages first.",
       objectives: { test_equal: "python.lists.write" },
+    }),
+    step({
+      id: "py9.llm-meaning",
+      title: "Same meaning, other words",
+      concepts: ["language-models-in-code", "lists"],
+      goal: "Compare two texts by their meaning, with lists of numbers, and know when nothing is close enough.",
+      instructions: [
+        "“I want my money back” and “Refunds” share no word. So a special model turns each text into a list of numbers, called an embedding: texts with a similar meaning get lists that point in a similar direction. Here the lists hold three numbers and were written by hand. Real ones hold hundreds, and nobody can read them.",
+        "Write similarity(a, b). Multiply the numbers two by two and add up the results. Divide by the size of a and by the size of b. The size of a list is the square root of the sum of its squares. If a size is 0, return 0.",
+        "The result is 1 for the same direction, and 0 when the two texts have nothing in common.",
+        "Write closest(question, pages, limit): the title of the page with the highest similarity, or None if it is below the limit.",
+      ],
+      starter: empty(empty(S.meaning, "similarity"), "closest"),
+      solution: S.meaning,
+      tests: tests(`
+def test_same_direction():
+    """The same direction gives 1, whatever the size of the numbers."""
+    _near(similarity([1, 2, 2], [1, 2, 2]), 1, "similarity([1, 2, 2], [1, 2, 2])")
+    _near(similarity([1, 2, 2], [10, 20, 20]), 1, "similarity([1, 2, 2], [10, 20, 20])")
+
+def test_nothing_in_common():
+    """Nothing in common gives 0. A list of zeros gives 0 too, without a crash."""
+    _near(similarity([1, 0], [0, 3]), 0, "similarity([1, 0], [0, 3])")
+    _near(similarity([0, 0], [1, 2]), 0, "similarity([0, 0], [1, 2])")
+
+def test_between():
+    """[3, 4] and [4, 3]: 24 ÷ (5 × 5) = 0.96."""
+    _near(similarity([3, 4], [4, 3]), 0.96, "similarity([3, 4], [4, 3])")
+
+def test_closest():
+    """The page that points in the same direction, and not the one with the largest numbers."""
+    pages = {"Long page about light": [2, 1, 9], "Refunds": [0.5, 0.1, 0]}
+    _expect(closest([0.9, 0.2, 0.1], pages, 0.8), "Refunds")
+
+def test_two_good_pages():
+    """Two pages reach the limit: the closer one wins, wherever it is in the list."""
+    near, nearer = [1, 0.4, 0], [1, 0.1, 0]
+    _expect(closest([1, 0, 0], {"Paying": near, "Refunds": nearer}, 0.8), "Refunds")
+    _expect(closest([1, 0, 0], {"Refunds": nearer, "Paying": near}, 0.8), "Refunds")
+    _expect(closest([2, 0], {"Refunds": [5, 0]}, 1), "Refunds")
+
+def test_nothing_close():
+    """There is always a closest page. Below the limit, the answer is None."""
+    pages = {"Refunds": [1, 0.1, 0], "Delivery": [0.1, 1, 0]}
+    _expect(closest([0.1, 0, 1], pages, 0.8), None)
+    _expect(closest([1, 0, 0], {}, 0.8), None)
+
+def test_new_data():
+    """Other pages, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(5):
+        pages = {f"Page {n}": [r.randint(0, 9) for _ in range(5)] for n in range(6)}
+        asked = [r.randint(1, 9) for _ in range(5)]
+        def score(b):
+            size = (sum(x * x for x in asked) * sum(y * y for y in b)) ** 0.5
+            return sum(x * y for x, y in zip(asked, b)) / size if size else 0
+        ranked = sorted((score(b), title) for title, b in pages.items())
+        top = ranked[-1][0]
+        if top - ranked[-2][0] < 1e-6:
+            continue
+        for title, b in pages.items():
+            _near(similarity(asked, b), score(b), f"similarity({asked}, {b})")
+        _expect(closest(asked, pages, top - 0.01), ranked[-1][1])
+        _expect(closest(asked, pages, top + 0.001), None)`),
+      wrong: [
+        but(S.meaning, ["    return product / size", "    return product"]),
+        but(S.meaning, ["    if size == 0:\n        return 0\n", ""]),
+        but(S.meaning, ["best, best_score = None, limit", "best, best_score = None, -1"]),
+        but(S.meaning, ["math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))", "sum(x * x for x in a) * sum(y * y for y in b)"]),
+        but(S.meaning, ["best, best_score = title, score", "return title"]),
+        but(S.meaning, ["math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))", "sum(a) * sum(b)"]),
+      ],
+      hints: [
+        "for x, y in zip(a, b) gives the numbers two by two. Try your function alone first: similarity([3, 4], [4, 3]) must print 0.96.",
+        "math.sqrt(sum(x * x for x in a)) is the size of a. Divide the sum of the products by the two sizes.",
+        "In closest, keep the best title and the best score. Start with None, and with the limit as the score to reach.",
+      ],
+      docs: [["Why divide by the sizes?", "Large numbers do not mean that two texts are close. The division keeps only the direction. This measure is called the cosine similarity."], ["In a real project", "You ask a service for the embedding of each page once, and you keep it. Then each question needs only one more. Always use the same model for the pages and for the questions."], ["Words or meaning?", "Meaning finds “refund” for “money back”, and can miss an exact reference such as HP-204. Many systems use both searches."]],
+      takeaway: "The closest page is not always a good page. Choose the limit with real questions, some of which have no answer in your pages, and let the assistant say that it does not know.",
+      objectives: { test_same_direction: "python.functions.write", test_nothing_close: "python.language-models-in-code.write" },
     }),
     step({
       id: "py9.llm-quotes",
