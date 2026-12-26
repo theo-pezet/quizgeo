@@ -1260,8 +1260,10 @@ function library() {
 // Lesson formulas, after the acquisition formulas. Opening one records a
 // reference for that lesson's skills, like opening the lesson.
 function lessonFormulaItems(q) {
+  let chapter = "";
+  const group = (l) => (l.chapter === chapter ? "" : `<h2 class="formula-group">${esc(CHAPTERS.find((c) => c.id === (chapter = l.chapter))?.title ?? "")}</h2>`);
   return LESSONS.filter((l) => l.formula && [l.title, l.formula.text, l.formula.note ?? ""].join(" ").toLowerCase().includes(q.toLowerCase()))
-    .map((l) => `<details data-lesson="${l.id}"><summary>${esc(l.title)}</summary><div class="formula">${formulaLines(l.formula.text)}</div>${l.formula.note ? `<p class="muted">${l.formula.note.split(/\s{3,}/).map(esc).join("<br>")}</p>` : ""}<p>${btn("Open the lesson", "l-lesson-" + l.id)}</p></details>`)
+    .map((l) => `${group(l)}<details data-lesson="${l.id}"><summary>${esc(l.title)}</summary><div class="formula">${formulaLines(l.formula.text)}</div>${l.formula.note ? `<p class="muted">${l.formula.note.split(/\s{3,}/).map(esc).join("<br>")}</p>` : ""}<p>${btn("Open the lesson", "l-lesson-" + l.id)}</p></details>`)
     .join("");
 }
 function formulaItems(q) {
@@ -1270,7 +1272,7 @@ function formulaItems(q) {
   );
   const extra = lessonFormulaItems(q);
   return a.length || extra
-    ? extra + a
+    ? extra + (a.length ? '<h2 class="formula-group">More on acquisition</h2>' : "") + a
         .map(
           (f) =>
             `<details data-index="${formulas.indexOf(f)}"><summary>${f[0]}</summary><p>${definitions[formulas.indexOf(f)]}</p><div class="formula">${formulaLines(f[1])}</div><p class="muted">${f[3]}</p><details data-example="${formulas.indexOf(f)}"><summary>Worked example</summary><p>${f[2]}</p></details></details>`,
@@ -1915,7 +1917,7 @@ function passport() {
     return { lab, html: cardTables(html), total: rows.length, practised: rows.filter((r) => r.includes("true")).length };
   });
   const summary = sections.map((s) => `<li><button type="button" data-action="passport-goto-${esc(s.lab.id)}"><span>${esc(s.lab.name)}</span><span class="tiny muted">${s.practised} skill${s.practised === 1 ? "" : "s"} practised</span></button></li>`).join("");
-  const labs = sections.map((s) => `<div id="passport-${esc(s.lab.id)}">${s.practised || !s.total ? "" : `<p class="notice passport-empty">${esc(s.lab.name)}: no skill practised yet. Pass an exercise and it appears here.</p>`}${s.html}</div>`).join("");
+  const labs = sections.map((s) => `<div id="passport-${esc(s.lab.id)}">${s.practised || !s.total ? s.html : s.html.replace("</h2>", '</h2><p class="passport-empty">No skill practised yet. Pass an exercise and it appears here.</p>')}</div>`).join("");
   return (
     heading(
       "COMPETENCY RECORD",

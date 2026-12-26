@@ -1681,3 +1681,9 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Un projet guidé est terminé quand trois choses déjà enregistrées sont vraies : plus de code manquant, une conclusion écrite, toute l'auto-évaluation cochée. L'écran dit ce qui reste. Aucun changement du format de sauvegarde, aucune migration.
 
 **À auditer.** C'est le jugement de l'apprenant, et l'écran le dit (« by your own assessment ») : les tests du projet ne sont pas exigés, car leur résultat n'est pas enregistré. Rien n'entre dans le passeport.
+
+## D-202 — Passeport vide et formules : moins à lire d'un coup
+
+**Passeport.** Sans aucun exercice réussi, il affichait les longues règles de chaque laboratoire. Finance et Python disent maintenant une phrase ; leurs règles reviennent avec la première compétence, ou avec « Also show the skills not practised yet ». ATLAS garde ses règles visibles, dans leur petit cadre : trois tests publiés l'exigent, et je ne les modifie pas.
+
+**Bibliothèque.** Plus de 70 formules en une seule liste : elles sont groupées par chapitre. La recherche cache les groupes vides.

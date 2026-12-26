@@ -351,3 +351,5 @@
 - PR 171 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `bb90595`.
 - Projets Python guidés : but, niveau, consignes visibles avant de commencer ; liens depuis les modules et les cas (D-200).
 - Un projet Python guidé peut enfin être terminé, sans nouveau format de sauvegarde (D-201).
+- PR 172 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `0a9fbe6`.
+- Passeport vide plus court ; formules groupées par chapitre (D-202). Une première version cassait trois tests publiés : j'ai changé le code, pas les tests.

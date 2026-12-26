@@ -10,6 +10,9 @@ def test_the_passport_shows_what_was_practised_first(jspage):  # noqa: F811
     p.wait_for_selector("#atlasPassport [data-atlas-skill]", state="attached")
     summary = p.locator("#passportSummary")
     assert summary.inner_text().count("0 skills practised") == 3
+    # An empty lab says so in one line: its rules wait until there is something to read.
+    for lab in ("finance", "python"):
+        assert "No skill practised yet." in p.inner_text(f"#passport-{lab}") and "vidence policy" not in p.inner_text(f"#passport-{lab}")
     assert p.locator("#passportLabs tr:visible").count() == 0
     # Work in a later module counts, although the first modules are untouched.
     open_item(p, "list-catalogue")
