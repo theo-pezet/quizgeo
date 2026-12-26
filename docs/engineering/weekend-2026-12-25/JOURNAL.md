@@ -358,3 +358,4 @@
 - Suite Node complète relancée après D-203 : 1 008 réussis, 0 échec.
 - SQL : deux exercices sur les textes, conseils sur les réponses proches, et une neuvième question dans « Compare » (D-204).
 - Tableur : dates (`sheet-dates@1`) et leçon « Days, weeks and months in a sheet », trois exercices (D-205). 278 formules comparées à LibreOffice, toutes identiques. 40 tests navigateur Finance réussis.
+- Suite Node complète relancée après D-205 : 1 015 réussis, 0 échec.
