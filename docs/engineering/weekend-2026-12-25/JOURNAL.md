@@ -324,3 +324,4 @@
 - PR 165 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `5a56fd9`.
 - Mission Finance « Did the work pay? » : vérifier dix mois plus tard ce que le travail a vraiment changé (D-184).
 - PR 165 : CI verte (14 contrôles). Python : un contrôle qui échoue montre maintenant ce que le code a donné, et où est la première différence. Verdicts comparés sur 2 390 programmes : aucun changé (D-185).
+- PR 166 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `b2d3438`.
