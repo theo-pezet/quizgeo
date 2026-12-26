@@ -360,3 +360,4 @@
 - SQL : deux exercices sur les textes, conseils sur les réponses proches, et une neuvième question dans « Compare » (D-204).
 - Tableur : dates (`sheet-dates@1`) et leçon « Days, weeks and months in a sheet », trois exercices (D-205). 278 formules comparées à LibreOffice, toutes identiques. 40 tests navigateur Finance réussis.
 - Suite Node complète relancée après D-205 : 1 015 réussis, 0 échec.
+- Mission « The Monday report », dans le tableur, de l'export brut au message ; conseils sous IF corrigés ; correction des grandes feuilles raccourcie (D-206). 47 tests navigateur réussis.

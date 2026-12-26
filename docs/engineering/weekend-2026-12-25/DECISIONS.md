@@ -1727,3 +1727,17 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Corrigé en route.** Une division fautive recevait un conseil sur la variance, hors sujet : il ne sort plus que dans les feuilles d'origine.
 
 **À auditer.** Textes relus par moi seul. Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.
+
+## D-206 — Mission : le rapport du lundi, de l'export brut au message
+
+**Manque.** Chaque technique de tableur avait sa leçon, mais aucun travail ne les réunissait. C'est pourtant la tâche la plus courante d'un junior.
+
+**Décision.** Neuvième mission, « The Monday report ». Le tableau de bord annonce +107 %. L'apprenant nettoie l'export (noms, remboursements, commande en double), compare deux vraies semaines, répartit par canal, puis lit le résultat : +31 %, dont la moitié de la semaine vient d'un seul hôtel. Il écrit ensuite au patron. C'est la première mission faite dans le tableur ; aucun nouveau format de sauvegarde.
+
+**Correcteur.** Les essais de fautes ont montré de mauvais conseils sous `IF` (« Use D2 » pour un mot répété, « A$4 » par hasard). Ils ne sortent plus. Nouveaux conseils : ligne comptée deux fois, colonne oubliée, titre de colonne non utilisé, division à l'envers, date sans fin, `G:G`. Ils valent pour toutes les feuilles de tableaux. La note ne change pas.
+
+**Correction des grandes feuilles.** Au-delà de douze cellules, les cellules à réparer viennent d'abord, les justes sont repliées.
+
+**Test changé.** `why-not.test.mjs` (à moi, non publié) demandait que la place de la bonne réponse change dans une mission. Avec une seule question à choix, il refuse maintenant seulement la première place.
+
+**À auditer.** Chiffres inventés, textes relus par moi seul. Après un retour à QA9 avec un exercice de cette mission ouvert : même effet que D-196.

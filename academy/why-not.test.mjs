@@ -43,7 +43,8 @@ test("in a mission, neither the place nor the length of an option gives the answ
   for (const mission of LESSONS.filter((l) => l.kind === "mission")) {
     const choices = mission.exercises.map((e) => make(e.generator.id)(1).fields.find((f) => f.type === "choice")).filter(Boolean);
     const places = new Set(choices.map((f) => f.expected));
-    assert.ok(places.size > 1, `${mission.id}: always the option ${[...places]}`);
+    // With a single question in a mission, only the first place is refused.
+    assert.ok(choices.length === 1 ? choices[0].expected > 0 : places.size > 1, `${mission.id}: always the option ${[...places]}`);
     const longest = choices.filter((f) => f.options.every((o, i) => i === f.expected || o.length < f.options[f.expected].length));
     assert.ok(longest.length <= 1, `${mission.id}: ${longest.map((f) => f.options[f.expected])}`);
     for (const e of mission.exercises.filter((e) => make(e.generator.id)(1).fields.some((f) => f.type === "choice"))) assert.ok(WHY_NOT[e.generator.id], e.generator.id);

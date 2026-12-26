@@ -811,6 +811,17 @@ export function createLessonsUI(ctx) {
     return `<div class="numfield"><label><strong>${esc(f.label)}</strong><input class="field" name="${f.key}" inputmode="decimal" autocomplete="off" maxlength="24" value="${esc(value)}"${err ? ` aria-invalid="true" aria-describedby="err-${f.key}"` : ""}${i === 0 ? " data-first" : ""}>${err ? `<span class="fielderror" id="err-${f.key}">${esc(err)}</span>` : ""}</label>${signKey(esc, f.key, f.label)}</div>`;
   }
 
+  // The correction of a large sheet: first what to repair, two cells for each
+  // column. The rest is one click away.
+  function reviewLines(items, line) {
+    if (items.length <= 12 || items.some((it) => it.type !== "formula")) return items.map(line).join("");
+    const folded = (list, title) => (list.length ? `<details><summary>${title}</summary>${list.map(line).join("")}</details>` : "");
+    const columns = new Map();
+    for (const it of items) if (it.status !== "correct") columns.set(it.key[0], [...(columns.get(it.key[0]) ?? []), it]);
+    const right = items.filter((it) => it.status === "correct");
+    return [...columns].map(([column, wrong]) => (wrong.length < 4 ? wrong.map(line).join("") : wrong.slice(0, 2).map(line).join("") + folded(wrong.slice(2), `${wrong.length - 2} more cells of column ${column} to repair`))).join("") + folded(right, right.length === items.length ? `Your ${right.length} formulas` : `${right.length} right ${right.length === 1 ? "cell" : "cells"}`);
+  }
+
   // ---------- Spreadsheet grid ----------
 
   // `fmt` "percent" shows 0.256 as 25.6% (the value itself stays 0.256, as
@@ -1016,12 +1027,7 @@ export function createLessonsUI(ctx) {
         ? ""
         : `<div class="notice stack" id="stuck"><p><strong>${misses} misses in a row on this exercise.</strong> One missing piece is usually enough to explain it.${l.kind === "mission" ? "" : " Read the worked example again, then take a new case with the first hint."}${basis ? ` This part builds on “${esc(basis.title)}”, not solved yet: starting there may be quicker.` : ""}</p><div class="actions">${l.kind === "mission" ? "" : btn("Back to the lesson", "l-tab-learn")}${basis ? btn(`Open: ${basis.title}`, "l-lesson-" + basis.id) : ""}</div></div>`;
     return `<div class="explain" id="review" tabindex="-1"><h2>${score}/${r.items.length} correct · ${attemptLabel(st(), r.attempt)}</h2>
- ${r.items
-   .map(
-     (it) =>
-       `<p><strong>${esc(it.label)} · ${it.status}</strong><br>Your answer: ${show(it)}${it.status === "correct" ? "" : `. Expected: ${expected(it)}`}${it.message ? `<br>${formulaText(it.message)}` : ""}</p>`,
-   )
-   .join("")}
+ ${reviewLines(r.items, (it) => `<p><strong>${esc(it.label)} · ${it.status}</strong><br>Your answer: ${show(it)}${it.status === "correct" ? "" : `. Expected: ${expected(it)}`}${it.message ? `<br>${formulaText(it.message)}` : ""}</p>`)}
  <ol class="workedsteps">${(ex?.steps ?? r.attempt.snapshot.steps ?? []).map((s) => `<li>${formulaText(s)}</li>`).join("")}</ol>
  ${ex?.takeaway ? `<p><strong>In practice:</strong> ${formulaText(ex.takeaway)}</p>` : ""}</div>${stuck}
  <div class="actions">${

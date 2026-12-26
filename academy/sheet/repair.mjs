@@ -95,9 +95,34 @@ function heldCopy(formula, works) {
   }
   return null;
 }
+const make = (tokens, { at, end }, name, args) => "=" + [...tokens.slice(0, at), name, "(", args.map((a) => a.join("")).join(","), ")", ...tokens.slice(end + 1)].join("");
+// A count that must stop at this line.
+function countHere(tokens, { works, key }) {
+  for (const call of callsOf(tokens)) {
+    const { name, args } = call;
+    if (name !== "COUNTIF" || args.length !== 2 || args[0].length !== 3 || args[0][1] !== ":" || !isCell(args[0][0])) continue;
+    const top = plain(args[0][0]), here = top[0] + key.slice(1);
+    if (works(make(tokens, call, name, [[hold(top), ":", here], args[1]]))) return `This counts in the whole list. Stop at this line: ${hold(top)}:${here}.`;
+  }
+  return null;
+}
+// IF keeps a line that another condition should leave out: a repeated line, or
+// a word in another column.
+function secondCondition(tokens, { works, cells, numbers, key }) {
+  const line = key.slice(1), source = tokens.join(""), letters = [...new Set(cells.map((c) => c[0]))].sort().filter((c) => c !== key[0]);
+  if (!tokens.some((t) => /^IF$/i.test(t))) return null;
+  if (!tokens.some((t) => /^COUNTIF$/i.test(t)))
+    for (const c of letters) if (works(`=IF(COUNTIF($${c}$2:${c}${line},${c}${line})=1,${source},0)`)) return `A line that is there twice counts twice. COUNTIF($${c}$2:${c}${line},${c}${line}) is 1 only the first time: put it in a second IF.`;
+  for (const c of letters) {
+    if (tokens.some((t) => plain(t) === c + line)) continue;
+    const words = [...new Set(cells.filter((x) => x[0] === c && Number(x.slice(1)) > 1 && typeof numbers[x] === "string").map((x) => numbers[x]))];
+    if (words.length < 2 || words.length > 4) continue;
+    for (const word of words) if (!word.includes('"') && works(`=IF(${c}${line}="${word}",${source},0)`)) return `Column ${c} is not used: every line counts, whatever it says there. Add a second IF: ${c}${line}="${word}".`;
+  }
+  return null;
+}
 function tableRepair(tokens, { works, cells, numbers, key }) {
   const calls = callsOf(tokens);
-  const make = ({ at, end }, name, args) => "=" + [...tokens.slice(0, at), name, "(", args.map((a) => a.join("")).join(","), ")", ...tokens.slice(end + 1)].join("");
   // The column that says which lines to keep was forgotten. Tried first: on the
   // lines to leave out, a wrong range gives 0 too.
   if (calls.length)
@@ -106,38 +131,35 @@ function tableRepair(tokens, { works, cells, numbers, key }) {
   for (const call of calls) {
     const { name, args } = call;
     const other = { SUMIF: "SUMIFS", SUMIFS: "SUMIF", AVERAGEIF: "AVERAGEIFS", AVERAGEIFS: "AVERAGEIF" }[name];
-    if (other && works(make(call, other, args))) return `The parts are in the order of ${other}. In this order, write ${other}(…).`;
-    // A count that must stop at this line.
-    if (name === "COUNTIF" && args.length === 2 && args[0].length === 3 && args[0][1] === ":" && isCell(args[0][0])) {
-      const top = plain(args[0][0]), here = top[0] + key.slice(1);
-      if (works(make(call, name, [[hold(top), ":", here], args[1]]))) return `This counts in the whole list. Stop at this line: ${hold(top)}:${here}.`;
-    }
+    if (other && works(make(tokens, call, other, args))) return `The parts are in the order of ${other}. In this order, write ${other}(…).`;
     for (let i = 0; i < args.length; i++)
       for (let k = i + 1; k < args.length; k++) {
         const swapped = [...args];
         [swapped[i], swapped[k]] = [args[k], args[i]];
-        if (works(make(call, name, swapped))) return `Two parts are in the wrong order: ${ORDER[name]}.`;
+        if (works(make(tokens, call, name, swapped))) return `Two parts are in the wrong order: ${ORDER[name]}.`;
       }
     if (name === "VLOOKUP") {
       const last = args[3]?.join("").toUpperCase();
       for (const wanted of ["FALSE", "TRUE"])
-        if (last !== wanted && works(make(call, name, [...args.slice(0, 3), [wanted]])))
+        if (last !== wanted && works(make(tokens, call, name, [...args.slice(0, 3), [wanted]])))
           return wanted === "FALSE" ? "Add FALSE at the end: VLOOKUP then looks for exactly the same value, not for the nearest one." : "FALSE looks for exactly this value. To find the band it falls in, end with TRUE.";
-      for (let n = 1; n <= 6; n++) if (args[2]?.join("") !== String(n) && works(make(call, name, [...args.slice(0, 2), [String(n)], ...args.slice(3)]))) return `Column ${args[2].join("")} is not the right one. Count from the first column of the table: here, ${n}.`;
+      for (let n = 1; n <= 6; n++) if (args[2]?.join("") !== String(n) && works(make(tokens, call, name, [...args.slice(0, 2), [String(n)], ...args.slice(3)]))) return `Column ${args[2].join("")} is not the right one. Count from the first column of the table: here, ${n}.`;
     }
-    if (name === "XLOOKUP" && args.length === 3 && works(make(call, name, [...args, ["0"]]))) return "A value that is not in the list gives #N/A. Say what to show instead, as a fourth part: 0.";
+    if (name === "XLOOKUP" && args.length === 3 && works(make(tokens, call, name, [...args, ["0"]]))) return "A value that is not in the list gives #N/A. Say what to show instead, as a fourth part: 0.";
     for (const [i, a] of args.entries()) {
       // A range typed too short or too long, together with the other ones.
-      if (a.length === 3 && a[1] === ":" && isCell(a[0]) && isCell(a[2]) && i === args.findIndex((x) => x[1] === ":"))
+      if (!(name === "COUNTIF" && tokens.some((t) => /^IF$/i.test(t))) && a.length === 3 && a[1] === ":" && isCell(a[0]) && isCell(a[2]) && i === args.findIndex((x) => x[1] === ":"))
         for (const by of [1, -1, 2, -2])
           for (const start of [0, 1]) {
             const move = (cell) => cell.replace(/\d+$/, (n) => Number(n) + by);
             const moved = args.map((x) => (x[1] === ":" && x.length === 3 ? (start ? [move(x[0]), ":", x[2]] : [x[0], ":", move(x[2])]) : x));
-            if (works(make(call, name, moved))) return `The lists do not cover the right lines. Use ${moved[i].join("")}, and the same lines everywhere.`;
+            if (works(make(tokens, call, name, moved))) return `The lists do not cover the right lines. Use ${moved[i].join("")}, and the same lines everywhere.`;
           }
     }
   }
   const columns = [...new Set(cells.map((c) => c[0]))].sort();
+  const second = secondCondition(tokens, { works, cells, numbers, key });
+  if (second) return second;
   const isRange = (a) => a.length === 3 && a[1] === ":" && isCell(a[0]) && isCell(a[2]) && plain(a[0])[0] === plain(a[2])[0];
   const inColumn = (a, col) => a.map((t) => t.replace(/[A-Z]/i, col));
   for (const call of calls) {
@@ -145,16 +167,20 @@ function tableRepair(tokens, { works, cells, numbers, key }) {
     const first = args.find(isRange);
     if (first && name === "COUNTIF" && args.length === 2)
       for (const col of columns)
-        if (works(make(call, "COUNTIFS", [...args, inColumn(first, col), ["1"]]))) return `This also counts lines to leave out. COUNTIFS takes a second condition: ${inColumn(first, col).join("")}, then 1.`;
+        if (works(make(tokens, call, "COUNTIFS", [...args, inColumn(first, col), ["1"]]))) return `This also counts lines to leave out. COUNTIFS takes a second condition: ${inColumn(first, col).join("")}, then 1.`;
     // What to add was not said, or COUNTIF was asked for a sum.
     if (first && args.length === 2 && ["SUMIF", "COUNTIF", "AVERAGEIF"].includes(name))
       for (const col of columns)
         for (const other of name === "COUNTIF" ? ["SUMIF", "AVERAGEIF"] : [name])
-          if (works(make(call, other, [...args, inColumn(first, col)]))) return name === "COUNTIF" ? `COUNTIF counts the lines. To ${other === "SUMIF" ? "add" : "average"} their amounts, use ${ORDER[other]}.` : `Say what to ${name === "SUMIF" ? "add" : "average"}, as a third part: ${inColumn(first, col).join("")}.`;
-    if (name === "SUMIF" && works(make(call, "COUNTIF", args.slice(0, 2)))) return "SUMIF adds amounts. To count the lines, use COUNTIF(where to look, what to look for).";
+          if (works(make(tokens, call, other, [...args, inColumn(first, col)]))) return name === "COUNTIF" ? `COUNTIF counts the lines. To ${other === "SUMIF" ? "add" : "average"} their amounts, use ${ORDER[other]}.` : `Say what to ${name === "SUMIF" ? "add" : "average"}, as a third part: ${inColumn(first, col).join("")}.`;
+    // A table with two entries: the title of the column was forgotten.
+    const title = key[0] + "$1";
+    if (name === "SUMIF" && args.length === 3 && isRange(args[0]) && isRange(args[2]) && cells.includes(plain(title)))
+      for (const col of columns) if (works(make(tokens, call, "SUMIFS", [args[2], args[0], args[1], inColumn(args[0], col), [title]]))) return `${plain(title)} is not used. SUMIFS takes a second condition: ${inColumn(args[0], col).join("")}, then ${title}.`;
+    if (name === "SUMIF" && works(make(tokens, call, "COUNTIF", args.slice(0, 2)))) return "SUMIF adds amounts. To count the lines, use COUNTIF(where to look, what to look for).";
     for (const [i, a] of args.entries())
       if (isRange(a))
-        for (const col of columns) if (col !== plain(a[0])[0] && works(make(call, name, args.map((x, k) => (k === i ? inColumn(a, col) : x))))) return `${a.join("")} is not the right column. Use ${inColumn(a, col).join("")}.`;
+        for (const col of columns) if (col !== plain(a[0])[0] && works(make(tokens, call, name, args.map((x, k) => (k === i ? inColumn(a, col) : x))))) return `${a.join("")} is not the right column. Use ${inColumn(a, col).join("")}.`;
   }
   for (const [i, t] of tokens.entries()) {
     const list = tokens.slice(i + 2, i + 5);
@@ -173,8 +199,16 @@ function tableRepair(tokens, { works, cells, numbers, key }) {
       for (const cell of cells) if (typeof numbers[cell] === "number" && String(numbers[cell]) === sign[2].trim() && works(set(`"${sign[1]}"`, "&", cell))) return `${sign[2].trim()} is typed inside the formula. Join the sign and the cell: "${sign[1]}"&${cell}.`;
       continue;
     }
+    // Inside IF, a word that several lines hold is a condition, not a slip.
+    if (tokens.some((x) => /^IF$/i.test(x)) && cells.filter((c) => String(numbers[c]).toLowerCase() === t.slice(1, -1).toLowerCase()).length > 1) continue;
     for (const cell of cells) if (typeof numbers[cell] === "string" && numbers[cell].toLowerCase() === t.slice(1, -1).toLowerCase() && works(set(cell))) return `${t} is typed inside the formula. Use ${cell}, the cell that holds it.`;
   }
+  return null;
+}
+
+function upsideDown(tokens, works) {
+  for (const [i, t] of tokens.entries())
+    if (t === "/" && isCell(tokens[i - 1]) && isCell(tokens[i + 1]) && works("=" + [...tokens.slice(0, i - 1), tokens[i + 1], "/", tokens[i - 1], ...tokens.slice(i + 2)].join(""))) return `Upside down: divide ${plain(tokens[i + 1])} by ${plain(tokens[i - 1])}, not the other way round.`;
   return null;
 }
 
@@ -220,7 +254,7 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
   const answersYesNo = tokens.some((t) => /^IF$/i.test(t));
 
   if (tables === "texts" || tables === "dates") {
-    const own = tables === "texts" ? textRepair(tokens, { works, cells, key }) : dateRepair(tokens, { works, cells });
+    const own = (tables === "dates" ? dateRepair(tokens, { works, cells }) : null) ?? textRepair(tokens, { works, cells, key }) ?? countHere(tokens, { works, key });
     if (own) return own;
   }
 
@@ -232,7 +266,8 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
         const repaired = copyTo(held, from, key, tables);
         return repaired !== null && works(repaired);
       });
-      if (own) return `A copied formula moves its references: a $ keeps what must stay. Write ${own.join(", ")} in ${from}, then fill again.`;
+      // Under IF, a single cell held by chance is not the reason.
+      if (own && !(answersYesNo && own.some((x) => !x.includes(":")))) return `A copied formula moves its references: a $ keeps what must stay. Write ${own.join(", ")} in ${from}, then fill again.`;
       continue;
     }
     const parts = formula.trim().slice(1).match(TOKEN) ?? [];
@@ -249,7 +284,7 @@ export function repairAdvice(text, isRight, { key, cells = [], numbers = {}, per
   }
 
   if (tables) {
-    const own = tableRepair(tokens, { works, cells, numbers, key }) ;
+    const own = countHere(tokens, { works, key }) ?? tableRepair(tokens, { works, cells, numbers, key }) ?? (answersYesNo ? null : upsideDown(tokens, works));
     if (own) return own;
   }
 
