@@ -118,3 +118,16 @@ def test_a_wide_sheet_on_a_phone_leads_to_the_cells_to_fill(page):
     open_item(page, "fin.sheet-totals", "by-channel")
     page.wait_for_timeout(100)
     assert not page.locator("#sheetWide").is_visible()
+
+
+def test_a_hint_with_several_formulas_shows_one_on_each_line(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    open_item(page, "fin.sheet-report", "months")
+    for _ in range(3):
+        page.locator("[data-action^='l-hint-']").first.click()
+    last = page.locator("#hint p").last
+    formulas = last.locator("code").all_inner_texts()
+    assert len(formulas) == 7 and all(f.startswith("=") for f in formulas)
+    lines = last.inner_text().strip().split("\n")
+    assert len(lines) == 7 and all(line.count("=") >= 1 for line in lines)
+    assert page.evaluate("document.documentElement.scrollWidth") <= 390

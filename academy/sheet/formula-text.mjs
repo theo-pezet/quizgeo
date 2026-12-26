@@ -1,0 +1,45 @@
+// The sheet formulas inside a sentence, shown as formulas: “In F2, write
+// =SUM(B2:B5).” Several formulas given in a row take one line each.
+const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const RANGE = /^(?:\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+|\$[A-Z]{1,2}\$?\d+|[A-Z]{1,2}\$\d+)(?![\w$])/;
+const PIECE = /^(?:[<>]=?|<>|[-+*/^&=%]|\$?[A-Za-z]+\$?\d*(?:\.[A-Z]+)?|\$?\d+(?:\.\d+)?|:|"[^"\n]*")/;
+
+function formulaEnd(text, from) {
+  let i = from + 1;
+  for (;;) {
+    if (text[i] === "(") {
+      let depth = 0, end = i;
+      for (; end < text.length; end++) {
+        if (text[end] === '"') {
+          end = text.indexOf('"', end + 1);
+          if (end < 0) return -1;
+        } else if (text[end] === "(") depth++;
+        else if (text[end] === ")" && !--depth) break;
+      }
+      if (end >= text.length) return -1;
+      i = end + 1;
+      continue;
+    }
+    const piece = PIECE.exec(text.slice(i));
+    if (!piece) return i;
+    i += piece[0].length;
+  }
+}
+
+export function formulaParts(text) {
+  const parts = [];
+  let plain = 0;
+  for (let i = 0; i < text.length; ) {
+    if (/[\w$:.]/.test(text[i - 1] ?? " ")) { i++; continue; }
+    let end = -1;
+    if (text[i] === "=" && /[A-Z($]/.test(text[i + 1] ?? "")) end = formulaEnd(text, i);
+    else end = i + (RANGE.exec(text.slice(i))?.[0].length ?? -1 - i);
+    if (end <= i + 1) { i++; continue; }
+    parts.push([false, text.slice(plain, i)], [true, text.slice(i, end)]);
+    plain = i = end;
+  }
+  parts.push([false, text.slice(plain)]);
+  return parts.filter(([, t]) => t);
+}
+export const formulaText = (text) =>
+  text.split(/ {3,}/).map((line) => formulaParts(line).map(([code, t]) => (code ? `<code>${escapeHtml(t)}</code>` : escapeHtml(t))).join("")).join("<br>");
