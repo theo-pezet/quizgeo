@@ -380,3 +380,4 @@
 - Mission « The open day », première du chapitre de mathématiques, et parcours « An open day at the workshop » (D-214). Tous les chapitres de Finance ont maintenant une mission.
 - SQL : « Do the customers of January come back? » et « Which link came just before the sale? », conseil sur les montants trop grands après un JOIN (D-215).
 - Suite Node complète relancée après D-215 : 1 043 réussis, 0 échec.
+- PR 179 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `0678197`.
