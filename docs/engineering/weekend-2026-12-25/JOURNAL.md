@@ -437,3 +437,4 @@
 - SEO : versions en plusieurs langues et redirections, deux activités Python (D-258).
 - Direction : leçon « Plan a quarter », trois exercices (D-259).
 - Python : regroupement de clients (k-means) à la main (D-260).
+- Python : projet « The shop moves to a new site » (D-261).

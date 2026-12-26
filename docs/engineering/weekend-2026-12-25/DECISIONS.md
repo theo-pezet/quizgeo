@@ -2233,3 +2233,15 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Contenu.** `py9.model-groups`, dans « Your first model, by hand » : k-means en deux fonctions. L'activité dit qu'on choisit le nombre de groupes, que le programme en trouve toujours, et qu'il faut mettre les indices à la même échelle.
 
 **Limites.** Choix du nombre de groupes, plusieurs départs et mesure de qualité seulement nommés. Rattachée aux compétences « boucles » et « listes », sans compétence propre.
+
+## D-261 — Projet Python : la boutique déménage vers un nouveau site
+
+**Pourquoi.** `py9.moved` et le sitemap donnent les gestes ; il manquait le travail entier, tel qu'on le confie vraiment : 46 anciennes pages, 40 nouvelles, 14 vieilles redirections.
+
+**Contenu.** `harbor-pine-move`, proposé après « Web data: first steps ». Quatre fonctions à écrire, puis des décisions à la main dans `config.py`. Pièges : deux pages du même nom, un même nom pour deux sujets, une vieille redirection partant d'une page redevenue vraie, un cercle, un chemin mort.
+
+**Choix.** Le programme ne décide pas tout : 15 pages attendent une personne. Envoyer vers l'accueil faute de mieux est déconseillé ; `None` assume la perte.
+
+**Contrôles.** Chiffres recalculés en JavaScript, 16 erreurs habituelles refusées, une autre écriture acceptée, parcours dans une vraie page. L'essai en navigateur a trouvé un nom de fichier refusé par le chargeur (trait bas) que les essais Node ne voyaient pas : corrigé, et l'existence des fichiers est maintenant contrôlée.
+
+**Limites.** Pas de vrai serveur ni de fichier de configuration (`_redirects`, `.htaccess`). Codes 301/404/410 traités dans l'activité, pas dans le projet. Projet absent de QA9.
