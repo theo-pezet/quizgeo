@@ -572,7 +572,7 @@ for (const shopReview of shopReviews) {
 }`,
   concept: [
     "In a page, textContent shows words as words, whatever they are. But an email, or a page made by a server, is often one long string of HTML, where you add the words of a customer yourself.",
-    "Then a review such as <script>…</script> is no longer a review. The browser of each reader runs it, as if the shop had written it: it can read the page, or place an order. This attack is called cross-site scripting, or XSS.",
+    "Then a review such as <script>…</script> is no longer a review. On a web page, the browser of each reader runs it, as if the shop had written it: it can read the page, or place an order. This attack is called cross-site scripting, or XSS. Most email programs block scripts, but a false link or a false form still gets through.",
     "HTML has another way to write its special signs. &lt; shows < and never opens a tag. &gt; shows >, &quot; shows \", and &amp; shows &. This is called escaping.",
     "Escape when you put the words in the HTML, and not when you save them. In the data, a customer called O'Neil & Co keeps their name.",
   ],
