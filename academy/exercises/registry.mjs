@@ -16,6 +16,7 @@ import * as dates from "./date-sheet.mjs";
 import * as promotion from "./promotion.mjs";
 import * as stock from "./stock.mjs";
 import * as survey from "./survey.mjs";
+import * as alarm from "./alarm.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
 import * as referrals from "./referrals.mjs";
@@ -200,6 +201,9 @@ export const EXERCISES = {
   "stat.interviews-enough@1": talk.enoughPeople,
   "stat.interviews-people@1": talk.peopleOrMentions,
   "stat.interviews-repair@1": talk.repairFirst,
+  "stat.alarm-count@1": alarm.alarmCount,
+  "stat.alarm-cost@1": alarm.alarmCost,
+  "stat.alarm-place@1": alarm.alarmPlace,
   "stat.survey-score@1": survey.surveyScore,
   "stat.survey-silent@1": survey.surveySilent,
   "stat.survey-change@1": survey.surveyChange,

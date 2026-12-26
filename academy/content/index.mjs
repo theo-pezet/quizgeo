@@ -39,6 +39,7 @@ import { MISSIONS as PROOF_MISSIONS, STEPS as PROOF_STEPS } from "./mission-proo
 import { MARKET_LESSONS } from "./market-lessons.mjs";
 import { INTERVIEW_LESSONS } from "./interview-lessons.mjs";
 import { SURVEY_LESSONS } from "./survey-lessons.mjs";
+import { ALARM_LESSONS } from "./alarm-lessons.mjs";
 import { STATS_LESSONS } from "./stats.mjs";
 import { EXPERIMENT_LESSONS } from "./experiments.mjs";
 import { MISSIONS as EXP_MISSIONS, STEPS as EXP_STEPS } from "./mission-exp.mjs";
@@ -55,7 +56,7 @@ export { CHAPTERS };
 // Lessons name version 1 of an exercise; the latest version is the one served.
 const latest = (id) => (SHOWN_STEPS[id] ? SHOWN_STEPS[id].from + 1 : REVISED[id] ? REVISED[id].from + 1 : OPTIONS_V2[id] ? 2 : null);
 const served = (e) => (latest(e.generator.id) ? { ...e, generator: { ...e.generator, version: latest(e.generator.id) } } : e);
-export const LESSONS = [...MATH_LESSONS, ...OPENDAY_MISSIONS, ...BUSINESS_LESSONS, ...PROMOTION_LESSONS, ...CURRENCY_LESSONS, ...TABLE_LESSONS, ...TEXT_LESSONS, ...ACQUISITION_LESSONS, ...CLICK_LESSONS, ...CREATOR_LESSONS, ...LEAD_LESSONS, ...COPY_LESSONS, ...ADVERT_MISSIONS, ...SEO_MISSIONS, ...PROOF_MISSIONS, ...CUSTOMER_LESSONS, ...EMAIL_LESSONS, ...CART_LESSONS, ...REFERRAL_LESSONS, ...QUIET_MISSIONS, ...BUDGET_LESSONS, ...STOCK_LESSONS, ...INVEST_LESSONS, ...FINANCE_WORDS_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...SURVEY_LESSONS, ...INTERVIEW_LESSONS, ...BASKET_MISSIONS, ...PRICE_MISSIONS, ...ANSWERS_MISSIONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...MONDAY_MISSIONS, ...DELIVERY_MISSIONS, ...DRAFTS_MISSIONS, ...ANALYTICS_LESSONS, ...CLAIMS_MISSIONS, ...EXECUTIVE_LESSONS, ...MARKET_LESSONS, ...POSITION_LESSONS, ...GOAL_LESSONS, ...QUARTER_MISSIONS].map((l) =>
+export const LESSONS = [...MATH_LESSONS, ...OPENDAY_MISSIONS, ...BUSINESS_LESSONS, ...PROMOTION_LESSONS, ...CURRENCY_LESSONS, ...TABLE_LESSONS, ...TEXT_LESSONS, ...ACQUISITION_LESSONS, ...CLICK_LESSONS, ...CREATOR_LESSONS, ...LEAD_LESSONS, ...COPY_LESSONS, ...ADVERT_MISSIONS, ...SEO_MISSIONS, ...PROOF_MISSIONS, ...CUSTOMER_LESSONS, ...EMAIL_LESSONS, ...CART_LESSONS, ...REFERRAL_LESSONS, ...QUIET_MISSIONS, ...BUDGET_LESSONS, ...STOCK_LESSONS, ...INVEST_LESSONS, ...FINANCE_WORDS_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...SURVEY_LESSONS, ...ALARM_LESSONS, ...INTERVIEW_LESSONS, ...BASKET_MISSIONS, ...PRICE_MISSIONS, ...ANSWERS_MISSIONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...MONDAY_MISSIONS, ...DELIVERY_MISSIONS, ...DRAFTS_MISSIONS, ...ANALYTICS_LESSONS, ...CLAIMS_MISSIONS, ...EXECUTIVE_LESSONS, ...MARKET_LESSONS, ...POSITION_LESSONS, ...GOAL_LESSONS, ...QUARTER_MISSIONS].map((l) =>
   l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])], ...(l.exercises ? { exercises: l.exercises.map(served) } : {}) },
 );
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));

@@ -46,6 +46,7 @@ import pytest
     ("copywriting", "Write words that sell, and that are true"),
     ("storytelling", "Write words that sell, and that are true"),
     ("heatmap", "Write words that sell, and that are true"),
+    ("Bayes", "The alarm that is usually wrong"),
     ("backlinks", "They recommend a page that is gone"),
     ("SWOT", "What will people remember about you?"),
     ("positioning", "What will people remember about you?"),

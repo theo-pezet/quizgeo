@@ -2387,3 +2387,9 @@ Copywriting, storytelling, appel à l'action et carte de chaleur ne donnaient au
 « backlink » ne donnait aucun résultat. Le nouvel exercice Python `py9.links-in` prend le cas le plus rentable : les pages perdues que d'autres sites recommandent encore. L'apprenant compte les sites et non les liens, laisse de côté `nofollow`, `ugc` et `sponsored`, puis classe les redirections à faire. Onze réponses fausses refusées ; 150 tirages sans échec ; les seules mutations qui passent touchent la ligne d'affichage.
 
 **Limites.** Liens inventés. Les moteurs peuvent tenir compte d'un lien `nofollow` ; ici il est laissé de côté par la consigne. La qualité d'un site n'est pas jugée. L'achat de liens est refusé dans le texte.
+
+## D-279 — Statistiques : une alarme qui sonne n'est pas une preuve
+
+« Bayes » ne menait qu'à la leçon sur les intervalles de confiance, et rien n'enseignait l'effet d'un taux de base faible. Or un responsable marketing achète des outils de ce type : fraude, départ d'un client, faux avis, texte écrit par une IA. La leçon fait compter des commandes avant tout pourcentage, choisit un réglage par son coût, puis montre le même outil utile sur une liste et trompeur sur une autre. Le test recalcule les réponses par la formule de Bayes, sans compter personne.
+
+**Limites.** Taux inventés, supposés constants d'une liste à l'autre : en réalité un outil change aussi quand les gens changent. La vérification humaine est supposée parfaite dans le deuxième exercice, et c'est dit. La formule n'est pas demandée. La gêne d'un client accusé à tort n'est pas chiffrée, et c'est dit.

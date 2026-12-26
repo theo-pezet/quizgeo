@@ -538,6 +538,30 @@ export const TYPICAL = {
   "stat.interviews-repair": (r) => Object.fromEntries([["colour", r.small], ["form", r.large]].map(([key, x]) => [key, [
     [x.visitors * x.stuck, "Divide by the number of people in the trial."], [x.visitors - (x.visitors * x.stuck) / r.n, "These visitors go on. Count those who are stopped."], [x.visitors / r.n, "This is for one person stopped. Multiply by the number of people stopped."],
   ]])),
+  "stat.alarm-count": (r, want) => {
+    const bad = (r.all * r.rate) / 100;
+    return {
+      caught: [[bad, "These are all the frauds. Some of them raise no alarm."], [(r.all * r.finds) / 100, "This is a share of all the orders. Only a few of them are frauds: count these first."]],
+      falseOnes: [[(r.all * r.wrong) / 100, "Take away the frauds first: this share is for the honest orders."], [(bad * r.wrong) / 100, "This share is for the honest orders, and not for the frauds."]],
+      right: [[r.finds, "This is the share of the frauds that raise an alarm. The question starts from the alarms."], [(100 * want.caught) / want.falseOnes, "Divide by all the alarms, the right ones too."], [100 - want.right, "This is the share of the alarms that are wrong."], [want.right / 100, "This is a share as a number. The field wants a percentage: multiply by 100."], [(100 * want.caught) / r.all, "Divide by the alarms, and not by all the orders."]],
+    };
+  },
+  "stat.alarm-cost": (r) => Object.fromEntries(["a", "b"].map((key) => {
+    const s = r[key], caught = (r.bad * s.finds) / 100, wrong = ((r.all - r.bad) * s.wrong) / 100, missed = r.bad - caught;
+    return [key, [
+      [(caught + wrong) * r.check, "The missed frauds cost money too."], [missed * r.loss, "Each alarm must be checked, and this costs money too."],
+      [wrong * r.check + missed * r.loss, "The right alarms are checked too: nobody knows yet that they are right."], [caught * r.check + missed * r.loss, "The honest orders with an alarm must be checked too."],
+      [(caught + wrong) * r.check + caught * r.loss, "The shop loses the frauds that are missed, and not those that are found."],
+    ]];
+  })),
+  "stat.alarm-place": (r, want) => Object.fromEntries(["a", "b"].map((key) => {
+    const bad = 10 * r[key], caught = (bad * r.finds) / 100, wrong = ((1000 - bad) * r.wrong) / 100;
+    return [key, [
+      [r.finds, "This is the share of the false reviews that are found. The question starts from the alarms."], [100 - want[key], "This is the share of the alarms that are wrong."],
+      [(100 * r.finds) / (r.finds + r.wrong), "Two shares are not two numbers of reviews. Count the reviews of this list first."], [(100 * caught) / (caught + 10 * r.wrong), "Only the true reviews can be accused wrongly. Take away the false ones first."],
+      [(caught + wrong) / 10, "This is the share of the reviews that are accused, right or wrong."],
+    ]];
+  })),
   "stat.survey-score": (r, want) => {
     const n = r.high + r.middle + r.low;
     return {

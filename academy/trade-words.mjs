@@ -71,6 +71,8 @@ export const TRADE_WORDS = [
     ["NPS", "Net promoter score", "taux de recommandation net", "From a question marked 0 to 10: the share of 9 and 10, minus the share of 0 to 6. It goes from −100 to +100.", "stat.survey"],
   ]),
   g("Reading figures", [
+    ["False positive", "", "faux positif, fausse alerte", "An alarm for somebody who did nothing. When the thing is rare, most alarms can be like this.", "stat.alarm"],
+    ["Base rate", "", "taux de base", "How common something is before any test. It decides how far you can trust an alarm.", "stat.alarm"],
     ["Median", "", "médiane", "The value in the middle of the sorted list. One huge order does not move it.", "stat.centre"],
     ["Percentage point", "", "point de pourcentage", "The difference between two percentages: from 4% to 5% is 1 point, and an increase of 25%.", "math.points"],
     ["Standard deviation", "", "écart-type", "How far the values usually are from their average, in the same unit.", "stat.spread"],

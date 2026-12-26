@@ -53,6 +53,7 @@ export const ALREADY_HERE = Object.freeze({
   "ai-engineering": Object.freeze([
     python("py9.llm-examples", "Show it, do not only explain it"),
     python("py9.srv-online", "The site goes online"),
+    mission("stat.alarm", "The alarm that is usually wrong"),
     mission("mission.drafts", "Mission: Can the assistant write our product pages?"),
     pythonModule("language-model-steps"),
     pythonModule("towards-ai-engineering"),

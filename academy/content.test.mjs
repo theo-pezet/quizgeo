@@ -741,6 +741,23 @@ const FORMULAS = {
     assert.ok(large.stuck > small.stuck && Math.abs(colour - form) > 0.1 * Math.max(colour, form), "a clear difference");
     return { colour, form, choice: colour > form ? 0 : 1 };
   },
+  "stat.alarm-count": ({ all, rate, finds, wrong }) => {
+    const caught = all * (rate / 100) * (finds / 100), falseOnes = all * (1 - rate / 100) * (wrong / 100);
+    // Bayes' theorem, without counting anybody.
+    const p = rate / 100, right = (p * finds) / (p * finds + (1 - p) * wrong);
+    assert.ok(right < 0.5 && Math.abs(caught - Math.round(caught)) < 1e-6 && Math.abs(falseOnes - Math.round(falseOnes)) < 1e-6);
+    return { caught: Math.round(caught), falseOnes: Math.round(falseOnes), right: 100 * right };
+  },
+  "stat.alarm-cost": ({ all, bad, check, loss, a, b }) => {
+    const cost = ({ finds, wrong }) => (bad * finds * check + (all - bad) * wrong * check + bad * (100 - finds) * loss) / 100;
+    assert.ok(Math.abs(cost(a) - cost(b)) > 0.03 * cost(a), "a clear difference");
+    return { a: cost(a), b: cost(b), choice: cost(a) < cost(b) ? 0 : 1 };
+  },
+  "stat.alarm-place": ({ finds, wrong, a, b }) => {
+    const right = (rate) => (100 * rate * finds) / (rate * finds + (100 - rate) * wrong), ok = [a, b].map((x) => right(x) >= 80);
+    assert.ok(!(ok[0] && ok[1]));
+    return { a: right(a), b: right(b), choice: ok[0] ? 0 : ok[1] ? 1 : 2 };
+  },
   "stat.survey-score": ({ sent, high, middle, low }) => {
     const answers = high + middle + low;
     assert.ok(answers < sent && middle > 0);
@@ -1169,6 +1186,7 @@ test("worked examples are arithmetically right", () => {
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
     "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.interviews": [[1 - 0.25, 0.75], [Math.round(1000 * 0.75 ** 5) / 1000, 0.237], [100 - 23.7, 76.3], [Math.round(100 - 100 * 0.75 ** 10), 94]],
+    "stat.alarm": [[50 * 0.8, 40], [950 * 0.02, 19], [Math.round((400 * 100) / 59) / 10, 67.8]],
     "stat.survey": [[(100 * 200) / 2000, 10], [50 - 20, 30], [Math.round(1960 * Math.sqrt((0.5 + 0.2 - 0.09) / 200)) / 10, 10.8]],
     "bud.finance-words": [[200000 - 185000, 15000], [20000 / 5, 4000], [15000 - 4000, 11000], [30000 + 10000 - 8000, 32000], [32000 * 0.25, 8000]],
     "bud.invest": [[1100 + 1210 - 2000, 310], [1100 / 1.1, 1000], [1210 / 1.1 ** 2, 1000], [1000 + 1000 - 2000, 0]],

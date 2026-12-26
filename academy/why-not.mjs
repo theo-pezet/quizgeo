@@ -489,6 +489,15 @@ export const WHY_NOT = {
     ["The choice of the colour", "Many visitors arrive there, but few are stopped. The form stops more people in a month."],
     ["The form", "It stops most of those who arrive there, but few visitors do. The choice of the colour stops more people in a month."],
   ],
+  "stat.alarm-cost": [
+    ["Quiet", "This setting misses more frauds. Here, a missed fraud costs much more than the checks that you save."],
+    ["Nervous", "This setting finds more frauds, but it makes you check many honest orders. Here, these checks cost more than the frauds."],
+  ],
+  "stat.alarm-place": [
+    ["List A only", "Compare the share of right alarms of list A with 80%."],
+    ["List B only", "Compare the share of right alarms of list B with 80%."],
+    ["Neither", "In one of the lists, false reviews are so common that at least 80% of the alarms are right."],
+  ],
   "stat.survey-silent": [
     ["Right: enough", "The number of answers makes the margin smaller. It does not change who answers: here, the regular customers answer much more."],
     ["Too bad", "It happens in some surveys. Here, look at the table: the group with the better score is the one that answers more."],
