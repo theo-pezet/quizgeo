@@ -412,3 +412,4 @@
 - Python : la boucle d’un agent, avec ses outils et sa limite (D-237).
 - Finance : EBITDA, amortissement et besoin en fonds de roulement (D-238).
 - Python : un contrôle trop lourd allégé, après un échec de CI sur la PR 184 (D-239).
+- PR 184 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `c18cf10`.
