@@ -283,3 +283,4 @@
 - PR 151 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `f389727`.
 - Tableur : une formule par ligne dans les indices, affichée comme du code (D-160).
 - Python : chaque mauvaise option des 124 questions dit pourquoi elle est fausse (D-161).
+- PR 152 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `69082ff`.
