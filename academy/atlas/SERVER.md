@@ -1,6 +1,6 @@
 # ATLAS Module 7: talk to a server
 
-Five exercises: waiting and failures, trying again, sending an order once, ignoring late answers, then a product page that joins them.
+Six exercises: waiting and failures, trying again, sending an order once, ignoring late answers, keeping answers (`remember`, D-169), then a product page that joins them.
 
 ## How it works
 

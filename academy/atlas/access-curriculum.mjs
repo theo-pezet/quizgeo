@@ -325,7 +325,87 @@ const tabs = {
   },
 };
 
-// ---- 5. Ask before you delete -------------------------------------------
+// ---- 5. A menu ----------------------------------------------------------
+
+const ORDERS = [["cheap", "Cheapest first"], ["dear", "Dearest first"], ["name", "Name, A to Z"], ["recent", "Newest first"]];
+const menu = {
+  id: "atlas.forms-access-menu",
+  kind: "activity",
+  title: "A menu under a button",
+  summary: "Open a menu, move in it with the arrows, and choose only when asked.",
+  skills: ["web.access-keys.apply"],
+  document: page("All our products", null,
+    plain("sort", "Sort: default", { "aria-expanded": "false", "aria-controls": "choices" }),
+    el("div", { id: "choices", hidden: "" }, ...ORDERS.map(([id, name]) => plain(id, name, { tabindex: "-1" }))),
+    plain("add", "Add the oak lamp")),
+  concept: [
+    "With tabs, moving is choosing: the arrow shows the next panel at once. In a menu, moving is only looking. The person goes through the lines, and chooses with Enter or Space.",
+    "The keyboard follows a simple path. The focus enters the menu when it opens, the arrows move it inside, and it comes back to the button when the menu closes. At each moment, the person knows where they are.",
+    "Two elements listen here. The button hears the arrow that opens the menu. The box around the lines hears the keys pressed inside it.",
+    "Escape means “I change nothing”. Closing with Escape must never apply a choice.",
+  ],
+  example: 'const lines = [first, second, third];\nlet at = 0;\n\nfunction move(index) {\n  at = index;\n  lines[at].focus();\n}\n\n// Moving and choosing are two different functions.\nfunction choose(index) {\n  message.textContent = "You chose " + lines[index].textContent;\n}',
+  brief: "The shop's new “Sort” menu opens for nobody. Make it work with the mouse and with the keyboard. The list of products comes later.",
+  tasks: [
+    "A click on #sort opens the menu: show #choices, set aria-expanded to “true” on #sort, and put the focus on the first line.",
+    "ArrowDown on #sort opens it in the same way.",
+    "In the menu, ArrowDown goes to the next line and ArrowUp to the previous one. After the last line comes the first, and the other way round. Home goes to the first line, End to the last.",
+    "Moving changes nothing else: #sort keeps its text.",
+    "A click on a line writes its text in #sort, for example “Sort: Cheapest first”, and closes the menu.",
+    "Escape in the menu closes it without choosing.",
+    "Closing always does three things: hide #choices, set aria-expanded to “false”, and put the focus back on #sort. A click on #sort while the menu is open closes it too.",
+  ],
+  starter: 'const sort = document.querySelector("#sort");\nconst choices = document.querySelector("#choices");\nconst lines = [\n  document.querySelector("#cheap"),\n  document.querySelector("#dear"),\n  document.querySelector("#name"),\n  document.querySelector("#recent")\n];\nlet at = 0;\n\n// Write openMenu(), closeMenu() and move(index) first.\n',
+  solution: 'const sort = document.querySelector("#sort");\nconst choices = document.querySelector("#choices");\nconst lines = [\n  document.querySelector("#cheap"),\n  document.querySelector("#dear"),\n  document.querySelector("#name"),\n  document.querySelector("#recent")\n];\nlet at = 0;\n\nfunction move(index) {\n  at = index;\n  lines[at].focus();\n}\n\nfunction openMenu() {\n  choices.hidden = false;\n  sort.setAttribute("aria-expanded", "true");\n  move(0);\n}\n\nfunction closeMenu() {\n  choices.hidden = true;\n  sort.setAttribute("aria-expanded", "false");\n  sort.focus();\n}\n\nsort.addEventListener("click", function () {\n  if (choices.hidden) {\n    openMenu();\n  } else {\n    closeMenu();\n  }\n});\n\nsort.addEventListener("keydown", function (event) {\n  if (event.key === "ArrowDown") {\n    openMenu();\n  }\n});\n\nchoices.addEventListener("keydown", function (event) {\n  if (event.key === "ArrowDown") {\n    move((at + 1) % lines.length);\n  } else if (event.key === "ArrowUp") {\n    move((at - 1 + lines.length) % lines.length);\n  } else if (event.key === "Home") {\n    move(0);\n  } else if (event.key === "End") {\n    move(lines.length - 1);\n  } else if (event.key === "Escape") {\n    closeMenu();\n  }\n});\n\nfor (const line of lines) {\n  line.addEventListener("click", function () {\n    sort.textContent = "Sort: " + line.textContent;\n    closeMenu();\n  });\n}\n',
+  solutionNote: "There is no code for Enter or Space: on a button, they already click. The lines have tabindex=\"-1\" in the page, so Tab leaves the menu instead of going through every line. In a real page, you would also close the menu when the focus leaves it.",
+  hints: [
+    "In openMenu, show #choices before you give the focus: a hidden line cannot take it.",
+    "Keep the number of the current line in at. move(index) changes it and gives the focus, and does nothing else.",
+    "Use closeMenu() in three places: the click on #sort when the menu is open, Escape, and the click on a line.",
+  ],
+  checks: { opens: "The menu opens with the focus on its first line", arrows: "The arrows move without choosing", ends: "The arrows turn around, Home and End work", "escape-closes": "Escape closes the menu and changes nothing", chooses: "A line is chosen, and the menu closes" },
+  skillChecks: { "web.access-keys.apply": ["opens", "arrows", "ends", "escape-closes", "chooses"] },
+  model: {
+    load() {},
+    open(w, on) {
+      w["choices.hidden"] = !on;
+      w["sort.expanded"] = on;
+      w._at = 0;
+      focusOn(w, on ? ORDERS[0][0] : "sort");
+    },
+    on({ target, key: pressed }, w) {
+      const ids = ORDERS.map(([id]) => id), last = ids.length - 1;
+      if (target === "sort") return this.open(w, w["choices.hidden"]);
+      if (target) { w.sort = `Sort: ${ORDERS[ids.indexOf(target)][1]}`; return this.open(w, false); }
+      if (pressed === "Tab") return focusOn(w, "sort");
+      if (w._focus === "sort") { if (pressed === "ArrowDown") this.open(w, true); return; }
+      if (pressed === "Escape") return this.open(w, false);
+      const next = { ArrowDown: (w._at + 1) % ids.length, ArrowUp: (w._at + last) % ids.length, Home: 0, End: last }[pressed];
+      w._at = next;
+      focusOn(w, ids[next]);
+    },
+  },
+  scenarios(r) {
+    const ids = ORDERS.map(([id]) => id), keys = (...names) => names.map(key);
+    const see = ["choices.hidden", "sort.expanded", "sort", "sort.focused", ...ids.map((id) => `${id}.focused`)];
+    const down = (count) => Array(count).fill("ArrowDown");
+    const walk = Array.from({ length: 5 }, () => r.pick(["ArrowDown", "ArrowDown", "ArrowUp", "Home", "End"]));
+    const line = r.pick(ids), other = r.pick(ids);
+    return [
+      { check: "opens", label: "With a click", actions: [click("sort")] },
+      { check: "opens", label: "With the keyboard", actions: keys("Tab", "ArrowDown") },
+      { check: "arrows", label: "Down, down, up", actions: [click("sort"), ...keys("ArrowDown", "ArrowDown", "ArrowUp")] },
+      { check: "ends", label: "Up from the first line, down from the last", actions: [click("sort"), ...keys("ArrowUp", "ArrowDown")] },
+      { check: "ends", label: "End, Home, and a walk", generated: true, actions: [click("sort"), ...keys("End", "Home", ...walk)] },
+      { check: "escape-closes", label: "Look, then leave", actions: [click("sort"), ...keys("ArrowDown", "Escape")] },
+      { check: "escape-closes", label: "Open again after Escape", generated: true, actions: [...keys("Tab", "ArrowDown", ...down(r.int(1, 3)), "Escape", "ArrowDown", "ArrowDown")] },
+      { check: "chooses", label: "The second line", actions: [click("sort"), click("dear")] },
+      { check: "chooses", label: "Two choices, then a second click on the button", generated: true, actions: [click("sort"), click(line), click("sort"), click(other), click("sort"), click("sort")] },
+    ].map((s) => ({ see, ...s }));
+  },
+};
+
+// ---- 6. Ask before you delete -------------------------------------------
 
 const dialogNodes = (ask) => el("div", { id: "confirm", role: "dialog", "aria-labelledby": "question", hidden: "" }, el("p", { id: "question" }, ask), plain("keep", "Keep my basket"), plain("yes", "Empty it"));
 const dialog = {
@@ -392,7 +472,7 @@ const dialog = {
   },
 };
 
-// ---- 6. Repair ----------------------------------------------------------
+// ---- 7. Repair ----------------------------------------------------------
 
 const COLOURS = [["natural", "Natural", 49], ["black", "Black", 55], ["blue", "Blue", 59]];
 const repair = {
@@ -572,4 +652,4 @@ const project = {
   },
 };
 
-export const ACCESS_ITEMS = Object.freeze([questions, results, removal, tabs, dialog, repair, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 10 })));
+export const ACCESS_ITEMS = Object.freeze([questions, results, removal, tabs, menu, dialog, repair, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 10 })));

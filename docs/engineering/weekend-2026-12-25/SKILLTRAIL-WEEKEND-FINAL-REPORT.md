@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`462732b`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`7822475`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -100,6 +100,7 @@
 | 154 | `93c833b` | Python : quatre activités ajoutées (D-164) ; un indice sur des questions s'efface après 7 jours |
 | 155 | `68841f4` | ATLAS : un indice ne compte plus pour toujours (D-165) ; trois activités de débogage (D-166) |
 | 156 | `462732b` | ATLAS modules 2B et 6 : un deuxième exercice pour quatre compétences (D-167) |
+| 157 | `7822475` | ATLAS : « Practise again » propose d'abord ce qui a été réussi avec un indice (D-168) |
 
 ## C. Développements
 
@@ -112,7 +113,7 @@
 | Module 7 : serveur | Attente, échecs, commande unique, réponses en retard | Ni `fetch` ni `await` écrits par l'apprenant |
 | Module 8 : mesurer | Événements, consentement, entonnoir, test A/B | Règle simple, pas de test statistique |
 | Cas de la livraison | Finance, Python et ATLAS Module 9 sur la même question | Conseil final non noté automatiquement |
-| ATLAS Module 10 | Clavier, focus, annonces : 7 exercices, nouveau contrat de page | Aucun lecteur d’écran réel essayé |
+| ATLAS Module 10 | Clavier, focus, annonces : 8 exercices, nouveau contrat de page | Aucun lecteur d’écran réel essayé |
 | ATLAS Module 11 | Débogage à partir d'une plainte : 9 exercices | Aucun apprenant réel |
 | ATLAS Module 12 | Git : enregistrer, comparer, annuler, branches, conflit, équipe : 10 exercices | Git simulé, comparé au vrai ; aucun apprenant réel |
 | ATLAS Module 1B | Images, tableaux, formulaires et états, en HTML et CSS : 8 exercices | Les contrôles lisent le code, pas l’écran ; aucun apprenant réel |
@@ -142,6 +143,7 @@
 | Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
 | Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
 | Questions rapides et choix (D-047 à D-049) | On ne peut plus deviner à la longueur ou à la place | Environ 320 formulations sans relecture humaine ; 4 étapes de mission inchangées |
+| Quatre activités ATLAS, modules 7, 8 et 10 (D-169) | Garder une réponse, mesurer sans données personnelles, deux accords séparés, menu au clavier | Textes relus par moi seul |
 | Quatre activités ATLAS, modules 2B et 6 (D-167) | Places, fonctions, contrôles et liens pratiqués deux fois | Textes relus par moi seul |
 | Trois activités de débogage dans ATLAS (D-166) | Choisir soi-même la méthode devant une plainte | Textes relus par moi seul |
 | Quatre activités Python (D-164) | Une révision peut toujours se faire sur un autre exercice | Textes relus par moi seul, chiffres du comparatif inventés |
@@ -154,7 +156,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 168 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 169 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -188,7 +190,7 @@ Les 168 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 926 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
+- **Node :** 927 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

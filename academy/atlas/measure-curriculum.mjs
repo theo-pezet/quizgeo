@@ -5,7 +5,7 @@
 // made up by shop code added after the learner's code. That code holds raw
 // facts, never the figures or the decision the page should show.
 import { FORMS_LIST_CONTRACT } from "./forms-protocol.mjs";
-import { button, click, el, field, line, type } from "./forms-page.mjs";
+import { button, checkbox, click, el, field, line, pick, type } from "./forms-page.mjs";
 
 export const MEASURE_POLICY = "atlas-measure-durable@1";
 export const MEASURE_SKILLS = Object.freeze({
@@ -165,7 +165,139 @@ const consent = {
   },
 };
 
-// ---- 3. Funnel ----------------------------------------------------------
+// ---- 3. A form that loses people ----------------------------------------
+
+const JOIN = 'const person = document.querySelector("#person");\nconst email = document.querySelector("#email");\nconst join = document.querySelector("#join");\nconst message = document.querySelector("#status");\n';
+const form = {
+  id: "atlas.forms-measure-form",
+  kind: "activity",
+  title: "Which field stops people?",
+  summary: "Measure a form without keeping what people type.",
+  skills: ["web.measure-events.apply"],
+  document: page("Join the club", field("First name", "person", { type: "text" }), field("Email", "email", { type: "text" }), plain("join", "Join"), status("status"), measured),
+  harness: () => RECORD,
+  concept: [
+    "Forty people open a form and ten send it. Where did the others stop? Three facts are enough: the form was started, a field was refused, the form was sent.",
+    "“Started” means that the person typed something, not that the page opened. It happens once per visit, even if they type a hundred letters. Keep a variable that says whether it is already recorded.",
+    "Record the name of the field, never its content. “The email was refused” helps the shop. The email itself is personal, and it would stay in the measuring tool for years.",
+  ],
+  example: 'let opened = false;\n\nmenu.addEventListener("click", function () {\n  if (!opened) {\n    opened = true;\n    record("menu_opened", {});\n  }\n});',
+  brief: "This form works, but half of the people never finish it. Add the three measurements. Do not change what the page does.",
+  tasks: [
+    'The first time someone types in #person or #email, call record("form_started", {}). Only once per visit.',
+    'Each time the form is refused, call record("form_refused", { field: "person" }) or record("form_refused", { field: "email" }), for the field named in the message.',
+    'When the form is accepted, call record("form_sent", {}).',
+    "Never record what the person typed.",
+  ],
+  starter: `${JOIN}\njoin.addEventListener("click", function () {\n  if (person.value.trim() === "") {\n    message.textContent = "Enter your first name.";\n    return;\n  }\n  if (!email.value.includes("@")) {\n    message.textContent = "This email has no @.";\n    return;\n  }\n  message.textContent = "Welcome!";\n  join.disabled = true;\n});\n`,
+  solution: `${JOIN}let started = false;\n\nfunction start() {\n  if (!started) {\n    started = true;\n    record("form_started", {});\n  }\n}\n\nperson.addEventListener("input", start);\nemail.addEventListener("input", start);\n\njoin.addEventListener("click", function () {\n  if (person.value.trim() === "") {\n    message.textContent = "Enter your first name.";\n    record("form_refused", { field: "person" });\n    return;\n  }\n  if (!email.value.includes("@")) {\n    message.textContent = "This email has no @.";\n    record("form_refused", { field: "email" });\n    return;\n  }\n  message.textContent = "Welcome!";\n  record("form_sent", {});\n  join.disabled = true;\n});\n`,
+  solutionNote: "Both fields share one function, because people do not always start with the first field. With these events, the shop can say “12 started, 7 refusals on the email, 5 sent”, and it knows which field to improve. It still cannot say who they were.",
+  hints: [
+    "The event “input” fires at each letter. let started = false; stays outside the function that listens to it.",
+    "A refusal is recorded just before its return.",
+    'In the details, write the name of the field yourself: { field: "email" }. If you see email.value inside a record, a personal detail is leaving the page.',
+  ],
+  checks: { "started-once": "The start is recorded once", "refusals-named": "Each refusal names its field, and nothing else", "sent-counted": "A form that is sent is recorded" },
+  skillChecks: { "web.measure-events.apply": ["started-once", "refusals-named", "sent-counted"] },
+  model: {
+    load(w) { w.started = false; w.sent = false; },
+    on({ type: kind }, w) {
+      if (kind !== "click") {
+        if (!w.started) { w.started = true; note(w, "form_started"); }
+        return;
+      }
+      if (w.sent) return;
+      const missing = !w["person.value"].trim() ? ["person", "Enter your first name."] : !w["email.value"].includes("@") ? ["email", "This email has no @."] : null;
+      if (missing) { w.status = missing[1]; note(w, "form_refused", { field: missing[0] }); return; }
+      w.status = "Welcome!";
+      w.sent = true;
+      note(w, "form_sent");
+    },
+  },
+  scenarios(r) {
+    const join = click("join"), person = (text) => type("person", text), email = (text) => type("email", text);
+    const who = r.pick(["Ines", "Omar", "Lena", "Hugo"]);
+    const address = `${who.toLowerCase()}@example.com`;
+    return [
+      { check: "started-once", label: "Two fields, not sent", actions: [person("Ada"), email("ada@"), person("Ada L.")] },
+      { check: "started-once", label: "The email first", generated: true, actions: [email(address), person(who)] },
+      { check: "refusals-named", label: "A click on an empty form", actions: [join] },
+      { check: "refusals-named", label: "A name, then a wrong email twice", actions: [person("Ada"), join, email("ada"), join] },
+      { check: "refusals-named", label: "Someone else", generated: true, actions: [email(who), join, person(who), join] },
+      { check: "sent-counted", label: "Right the first time", actions: [person("Ada"), email("ada@example.com"), join, join] },
+      { check: "sent-counted", label: "Refused, corrected, sent", generated: true, actions: [join, person(who), join, email(address), join] },
+    ].map((s) => ({ given: null, see: ["recorded.items", "status"], ...s }));
+  },
+};
+
+// ---- 4. Two purposes ----------------------------------------------------
+
+const ASK_TWO = "Choose what we may do.";
+const PURPOSES = 'const statistics = document.querySelector("#statistics");\nconst adverts = document.querySelector("#adverts");\nconst message = document.querySelector("#status");\n';
+const purposes = {
+  id: "atlas.forms-measure-purposes",
+  kind: "activity",
+  title: "Yes to figures, no to adverts",
+  summary: "Two uses, two answers, and nothing ticked in advance.",
+  skills: ["web.measure-consent.apply"],
+  document: page("Oak lamp, €24", checkbox("Count my visit in the shop's figures", "statistics"), checkbox("Show me adverts for what I looked at", "adverts"), plain("save", "Save my choices"), plain("none", "Refuse everything"), status("status"), plain("look", "See the lamp from above"), measured),
+  harness: () => RECORD,
+  concept: [
+    "“We measure your visit” often hides several uses: counting visits, but also showing adverts on other sites. Someone may agree to the first and not to the second. Ask one question per use.",
+    "A box ticked in advance is not an agreement: the person did nothing. The boxes start empty, and an empty box means no.",
+    "Ticking a box is not an answer yet either: the person is still choosing. Their answer is what they save. So keep the saved choices in variables, and never read the boxes when you measure.",
+    "This lesson teaches a behaviour. It is not legal advice.",
+  ],
+  example: '// What the person saved, not what the boxes show now\nlet newsletter = false;\n\nsave.addEventListener("click", function () {\n  newsletter = box.checked;\n});',
+  brief: "The shop uses one “yes” for everything. Separate the two uses.",
+  tasks: [
+    `When the page opens, write in #status: “${ASK_TWO}”. Until something is saved, everything is refused.`,
+    'A click on #look calls record("looked", { purpose: "statistics" }) if statistics are accepted, then record("looked", { purpose: "adverts" }) if adverts are accepted.',
+    "#save: the two boxes become the visitor's choices. Write “Saved: statistics”, “Saved: adverts”, “Saved: statistics and adverts” or “Everything is refused.”",
+    "#none: untick both boxes, refuse both uses and write “Everything is refused.”",
+    "A box that is ticked or unticked but not saved changes nothing.",
+  ],
+  starter: `${PURPOSES}\ndocument.querySelector("#save").addEventListener("click", function () {\n  message.textContent = "Saved.";\n});\n\ndocument.querySelector("#look").addEventListener("click", function () {\n  record("looked", { purpose: "everything" });\n});\n`,
+  solution: `${PURPOSES}let mayCount = false;\nlet mayAdvertise = false;\n\nmessage.textContent = "${ASK_TWO}";\n\nfunction say() {\n  if (mayCount && mayAdvertise) {\n    message.textContent = "Saved: statistics and adverts";\n  } else if (mayCount) {\n    message.textContent = "Saved: statistics";\n  } else if (mayAdvertise) {\n    message.textContent = "Saved: adverts";\n  } else {\n    message.textContent = "Everything is refused.";\n  }\n}\n\ndocument.querySelector("#save").addEventListener("click", function () {\n  mayCount = statistics.checked;\n  mayAdvertise = adverts.checked;\n  say();\n});\n\ndocument.querySelector("#none").addEventListener("click", function () {\n  statistics.checked = false;\n  adverts.checked = false;\n  mayCount = false;\n  mayAdvertise = false;\n  say();\n});\n\ndocument.querySelector("#look").addEventListener("click", function () {\n  if (mayCount) {\n    record("looked", { purpose: "statistics" });\n  }\n  if (mayAdvertise) {\n    record("looked", { purpose: "adverts" });\n  }\n});\n`,
+  solutionNote: "Two variables hold the answer and two boxes hold the draft. Keeping them apart is what makes “not saved yet” possible. Refusing takes one click, accepting takes two or three: refusing must never be the harder path.",
+  hints: [
+    "You need two variables, both false at the start: one per use.",
+    "Read statistics.checked and adverts.checked in one place only: the function of #save.",
+    "In #look, write two separate if. With else if, the second use would be lost when both are accepted.",
+  ],
+  checks: { "nothing-by-default": "Nothing is accepted until it is saved", "each-use": "Each use follows its own answer", "refuse-all": "Everything can be refused in one click" },
+  skillChecks: { "web.measure-consent.apply": ["nothing-by-default", "each-use", "refuse-all"] },
+  model: {
+    load(w) { w.may = []; w.status = ASK_TWO; },
+    on({ type: kind, target }, w) {
+      if (kind !== "click") return;
+      if (target === "look") { for (const purpose of w.may) note(w, "looked", { purpose }); return; }
+      if (target === "none") { w["statistics.checked"] = false; w["adverts.checked"] = false; }
+      w.may = ["statistics", "adverts"].filter((name) => w[name + ".checked"]);
+      w.status = w.may.length ? `Saved: ${w.may.join(" and ")}` : "Everything is refused.";
+    },
+  },
+  scenarios(r) {
+    const look = click("look"), save = click("save"), none = click("none");
+    const tick = (name, on = true) => pick(name, on);
+    const one = r.pick(["statistics", "adverts"]);
+    const other = one === "adverts" ? "statistics" : "adverts";
+    const see = ["status", "recorded.items"];
+    const boxes = [...see, "statistics.checked", "adverts.checked"];
+    return [
+      { check: "nothing-by-default", label: "No answer", see, actions: [look] },
+      { check: "nothing-by-default", label: "Ticked, not saved", see, actions: [tick("statistics"), look, save, look] },
+      { check: "nothing-by-default", label: "Unticked, not saved", see, actions: [tick("adverts"), save, tick("adverts", false), look] },
+      { check: "each-use", label: "Statistics only", see, actions: [tick("statistics"), save, look] },
+      { check: "each-use", label: "Both", see, actions: [tick("statistics"), tick("adverts"), save, look] },
+      { check: "each-use", label: "One, then the other", generated: true, see, actions: [tick(one), save, look, tick(one, false), tick(other), save, look] },
+      { check: "refuse-all", label: "Yes, then no", see: boxes, actions: [tick("statistics"), tick("adverts"), save, look, none, look] },
+      { check: "refuse-all", label: "Saved again after a refusal", generated: true, see: boxes, actions: [tick(one), none, save, look] },
+    ].map((s) => ({ given: null, ...s }));
+  },
+};
+
+// ---- 5. Funnel ----------------------------------------------------------
 
 const STEPS = [["seen", "Seen"], ["added", "Added"], ["ordered", "Ordered"]];
 // Facts are written inside the function: the learner may call it from the first line.
@@ -412,4 +544,4 @@ const report = {
     ];
   },
 };
-export const MEASURE_ITEMS = Object.freeze([events, consent, funnel, split, report].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 8 })));
+export const MEASURE_ITEMS = Object.freeze([events, consent, form, purposes, funnel, split, report].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 8 })));
