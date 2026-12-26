@@ -1084,3 +1084,17 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Décision.** Sous 640 px, chaque ligne devient une fiche : la compétence, puis chaque valeur à côté de son titre. `card-tables.mjs` le fait pour Finance, Python et ATLAS. Les rôles ARIA gardent un vrai tableau pour un lecteur d'écran. L'historique précise qu'il ne concerne que Finance. Les dates Python s'écrivent « 2 Jan 2027 ».
 
 **Limite.** Avec toutes les compétences affichées, la page Finance est plus longue (environ 38 000 px contre 28 000). Par défaut, seules les compétences travaillées sont montrées.
+
+## D-157 — Douze exercices Python laissaient passer une erreur que leur consigne interdit
+
+**Mesure.** De petites fautes ont été introduites une par une dans 182 corrigés Python (`>` pour `>=`, `+` pour `-`, ligne retirée…) : 4 534 programmes fautifs, chacun corrigé par les tests de l'exercice. 1 291 passaient. La plupart ne changent rien d'utile : données d'exemple, conversions sans effet, protections que la consigne ne demande pas. J'ai trié à la main et gardé les cas où la consigne dit clairement le contraire.
+
+**Constat.** Exemples : une campagne qui dépense exactement le minimum était écartée sans erreur ; un intervalle à 90 % passait pour 95 % (`py4.bootstrap`) ; une dépense de 0 était traitée comme négative ; une action inconnue avec un montant était exécutée (`py9.llm-actions`) ; des poids calculés avec une mauvaise formule passaient (`py7.debug-leakage`).
+
+**Décision.** Un test de plus pour douze exercices, avec un message qui dit ce qui est attendu (`content/stricter.mjs`). Consigne, corrigé et anciens tests identiques. La version monte d'un cran ; l'ancien référentiel reste, donc les preuves passées gardent leur sens. Les 19 fautes visées rejoignent les mauvaises réponses que la CI doit refuser.
+
+**Contrôle.** Chaque corrigé passe sur 150 tirages. Toutes les mauvaises réponses sont refusées sur trois tirages.
+
+**JavaScript et SQL : rien à changer.** Même mesure sur 58 activités JavaScript d'ATLAS (1 469 programmes fautifs, 58 passent) et 19 exercices SQL (134 requêtes fautives, 27 passent). Je les ai lus : presque tous sont équivalents. Trois activités du clavier acceptent un dialogue ou un menu qui se ferme avec n'importe quelle touche, pas seulement Échap. Ces activités sont figées et la faute est rare : noté, pas modifié.
+
+**Limites.** Tri fait par moi seul. Seize exercices (matplotlib, SciPy) n'ont pas été mesurés. Les tests ajoutés rendent ces exercices un peu plus stricts : un apprenant qui avait réussi l'ancienne version peut échouer s'il relance son code. À auditer.
