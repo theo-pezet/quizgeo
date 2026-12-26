@@ -1017,5 +1017,9 @@
  "mission.answers.asked@1": "d14f641da480f92f",
  "mission.answers.chance@1": "75e6a2a1041f9ba2",
  "mission.answers.brings@1": "b0da2481ada33f60",
- "mission.answers.price@1": "caf85a4102dd1ac7"
+ "mission.answers.price@1": "caf85a4102dd1ac7",
+ "mission.price.wood@1": "ea44753544d01d0d",
+ "mission.price.lose@1": "8aeacd3d01ecff3d",
+ "mission.price.trial@1": "c7c944e5b42c220b",
+ "mission.price.month@1": "ea464d8589823847"
 }

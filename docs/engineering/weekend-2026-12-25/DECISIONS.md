@@ -1863,3 +1863,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Autres bonnes écritures acceptées, 15 erreurs types refusées. Banc d'erreurs automatiques : 55 variantes, 18 acceptées, toutes sur les données d'exemple ou trop petites pour changer le résultat (1 %). Navigateur : une erreur expliquée puis la bonne réponse, pour chacune.
 
 **Limites.** Réponses inventées, aucun service appelé. Les bornes attendues ont une marge, car le tirage est au hasard. Inconnues de QA9.
+
+## D-220 — Mission « Should the lamp cost more? »
+
+**Pourquoi.** Le programme disait ce que coûte une remise, jamais comment décider d'une hausse de prix. C'est pourtant une décision courante, et la peur de perdre des clients y remplace souvent le calcul.
+
+**Contenu.** Le bois ajoute 3 € par lampe. Étapes : ce que la hausse du coût enlève ; combien de ventes on peut perdre (23,4 %) ; un essai par région où la saison explique 8 points de la baisse de 17 % ; le mois en euros (le chiffre d'affaires baisse de 200 €, il reste 1 150 € de plus). L'avis demande un nombre et une date pour revenir en arrière.
+
+**Contrôle.** Réponses recalculées depuis l'énoncé ; seuils retrouvés en comptant lampe par lampe ; doute de l'essai (environ −30 % à +15 %) retrouvé par 4 000 tirages. Erreurs habituelles, mauvaises réponses et page à 390 px essayées.
+
+**Limites.** Chiffres inventés, textes relus par moi seul. La page dit de vérifier les règles du pays avant de montrer des prix différents, sans donner de droit. Inconnue de QA9 (même retour arrière que D-196).

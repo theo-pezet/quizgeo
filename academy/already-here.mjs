@@ -25,6 +25,7 @@ export const ALREADY_HERE = Object.freeze({
   "marketing-strategy": Object.freeze([
     item("Customer Economics", "Finance", "l-chapter-customer"),
     mission("mission.quiet", "Mission: Should we win back quiet customers?"),
+    mission("mission.price", "Mission: Should the lamp cost more?"),
     mission("mission.delivery", "Mission: The delivery question"),
     mission("ana.rfm", "RFM segmentation"),
     python("py8.cohorts", "Do the customers of January come back?"),
