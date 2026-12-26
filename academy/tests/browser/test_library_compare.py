@@ -45,3 +45,13 @@ def test_found_from_the_search_and_readable_on_a_phone(page):
     page.locator('[role="option"]', has_text="Which product codes were ordered more than once?").first.click()
     assert page.locator('[data-question="repeated"]').get_attribute("open") is not None
     assert page.errors == []
+
+
+def test_the_formulas_are_grouped_by_chapter(page):
+    act(page, "book")
+    groups = page.locator("#formulaList .formula-group")
+    assert groups.first.inner_text() == "Mathematical Foundations" and groups.count() == 10
+    page.fill("#search", "break-even")
+    # A group without a result is not shown.
+    assert 0 < groups.count() < 10
+    assert page.evaluate("[...document.querySelectorAll('#formulaList .formula-group')].every((h) => h.nextElementSibling?.tagName === 'DETAILS')")
