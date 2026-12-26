@@ -23,6 +23,7 @@ import { uuid } from "./ids.mjs";
 import * as Q from "./sim/quarter.mjs";
 import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
 import { cardTables } from "./card-tables.mjs";
+import { levelOf, showSpaces } from "./sheet/texts.mjs";
 import { formulaLines, formulaText } from "./sheet/formula-text.mjs";
 import { signKey } from "./answer-sign.mjs";
 import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, practisedLessons, solved as isSolved } from "./next-step.mjs";
@@ -822,7 +823,7 @@ export function createLessonsUI(ctx) {
           ? fmt === "percent"
             ? (Math.round(v * 10000) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }) + "%"
             : (Math.round(v * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 })
-          : String(v);
+          : showSpaces(String(v));
   // The formula of one answer cell, in full, above the grid.
   const shownCell = (fields) => (fields.some((f) => f.key === lastCell) ? lastCell : fields[0].key);
   const lineOf = (cell, draft) => `<strong>${cell}</strong> <code>${draft?.[cell]?.trim() ? esc(draft[cell]) : "no formula yet"}</code>`;
@@ -860,7 +861,7 @@ export function createLessonsUI(ctx) {
       html += "</tr>";
     }
     html += `</tbody></table></div>`;
-    html += `<p class="sheetrule"><strong>Formulas only.</strong> A typed number — even the right one — does not pass. Use cell references; click a data cell to insert its reference at the cursor. Checks also run on hidden variants of the figures.</p>`;
+    html += `<p class="sheetrule"><strong>Formulas only.</strong> A typed number — even the right one — does not pass. Use cell references; click a data cell to insert its reference at the cursor. Checks also run on hidden variants of the figures.${sheet.texts ? " The sign ␣ shows a space that a real spreadsheet hides." : ""}</p>`;
     const many = fields.length > 8;
     if (many) html += `<details class="tiny sheetcells"${Object.keys(errors[slot] ?? {}).length ? " open" : ""}><summary>What each of the ${fields.length} cells holds</summary>`;
     html += `<ul class="tiny muted sheethelp">${fields.map((f) => `<li><strong>${f.key}</strong>: ${esc(f.label.replace(/^[A-Z]\d+ · /, ""))}${errors[slot]?.[f.key] ? ` <span class="fielderror" id="err-${f.key}">${esc(errors[slot][f.key])}</span>` : ""}</li>`).join("")}</ul>${many ? "</details>" : ""}`;
@@ -883,7 +884,7 @@ export function createLessonsUI(ctx) {
       const name = across ? String.fromCharCode(col + k) + row : String.fromCharCode(col) + (row + k);
       const cell = form.querySelector(`.sheetcell[data-cell="${name}"]`);
       if (!cell) break;
-      cell.value = across ? shiftFormula(formula, 0, k, p.snapshot.sheet.tables === true) : shiftFormula(formula, k, 0, p.snapshot.sheet.tables === true);
+      cell.value = across ? shiftFormula(formula, 0, k, levelOf(p.snapshot.sheet)) : shiftFormula(formula, k, 0, levelOf(p.snapshot.sheet));
       input(cell);
       filled.push(name);
     }
@@ -937,7 +938,7 @@ export function createLessonsUI(ctx) {
     }
     const fields = p.snapshot.fields.map((f) => f.key);
     const formulas = Object.fromEntries(fields.map((k) => [k, drafts[form.dataset.slot]?.[k] ?? ""]).filter(([, v]) => v));
-    const csv = toCSV({ ...p.snapshot.sheet.cells, ...formulas }, sheetBounds(p.snapshot.sheet.cells, fields), kind, p.snapshot.sheet.tables === true);
+    const csv = toCSV({ ...p.snapshot.sheet.cells, ...formulas }, sheetBounds(p.snapshot.sheet.cells, fields), kind, levelOf(p.snapshot.sheet));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
     a.download = `skilltrail-sheet-${kind}.csv`;
@@ -950,7 +951,7 @@ export function createLessonsUI(ctx) {
 
   function livePreview(slot, sheet, fields) {
     const formulas = Object.fromEntries(fields.map((f) => [f.key, drafts[slot]?.[f.key] ?? ""]).filter(([, v]) => v));
-    return evaluateSheet({ ...sheet.cells, ...formulas }, sheetBounds(sheet.cells, fields.map((f) => f.key)), sheet.tables === true);
+    return evaluateSheet({ ...sheet.cells, ...formulas }, sheetBounds(sheet.cells, fields.map((f) => f.key)), levelOf(sheet));
   }
 
   function item(l, itemId, slot = slotOf(l.id, itemId)) {
@@ -1313,7 +1314,7 @@ export function createLessonsUI(ctx) {
       const note = document.getElementById("sheetToolNote");
       if (!source?.value.trim().startsWith("=")) return void (note.textContent = right ? "Ctrl+R copies the formula of the answer cell just on the left." : "Ctrl+D copies the formula of the answer cell just above.");
       try {
-        const tables = st().pending[el.form.dataset.slot]?.snapshot.sheet?.tables === true;
+        const tables = levelOf(st().pending[el.form.dataset.slot]?.snapshot.sheet);
         el.value = right ? shiftFormula(source.value.trim(), 0, 1, tables) : shiftFormula(source.value.trim(), 1, 0, tables);
         input(el);
         note.textContent = `Filled ${el.dataset.cell} from ${source.dataset.cell}.`;

@@ -398,6 +398,22 @@ const FORMULAS = {
     });
     return out;
   },
+  // Texts wanted (columns C and D) are checked in sheet/texts.test.mjs.
+  "sheet.clean-names": ({ rows }) => {
+    const out = { F2: 0, F3: 0, F4: 0, F6: 0 };
+    for (const x of rows) out["F" + ({ search: 2, email: 3, social: 4 }[x.typed.trim().toLowerCase()] ?? 6)] += x.orders;
+    return out;
+  },
+  "sheet.campaign-names": ({ rows }) => {
+    const out = { G2: 0, G3: 0, G4: 0 };
+    for (const x of rows) out[{ FR: "G2", DE: "G3", ES: "G4" }[x.country]] += x.spend;
+    return out;
+  },
+  "sheet.text-costs": ({ shop, rows }) => {
+    const out = { G3: 0, G4: 0 };
+    rows.forEach((x, i) => ((out["C" + (i + 2)] = x.cost), (out[x.words.toLowerCase().includes(shop) ? "G3" : "G4"] += x.cost)));
+    return out;
+  },
   "sheet.forecast": ({ g, start }) => {
     const out = {};
     let v = start;
@@ -856,6 +872,7 @@ test("worked examples are arithmetically right", () => {
     "fin.sheet-lookup": [[3 * 12, 36]],
     "fin.sheet-report": [[(100 * 10 + 900 * 50) / 100, 460], [(460 / 1000) * 100, 46], [(10 + 50) / 2, 30]],
     "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
+    "fin.sheet-text": [["DE_search_boxes".indexOf("_", 3) + 1, 10], [10 - 4, 6], ["DE_email_boxes".indexOf("_", 3) + 1, 9], [9 - 4, 5]],
     "cust.basics": [[150000 / 3000, 50], [3000 / 2000, 1.5], [150000 / 2000, 75], [50 * 1.5, 75]],
     "cust.retention": [[5100 - 600, 4500], [(4500 / 5000) * 100, 90], [100 - 90, 10], [(5100 / 5000) * 100, 102], [Math.round(0.95 ** 12 * 100), 54], [5 * 12, 60]],
     "cust.cohorts": [[0.15 * 60, 9], [0.1 * 60, 6], [0.08 * 60, 4.8], [60 + 9 + 6 + 4.8, 79.8]],

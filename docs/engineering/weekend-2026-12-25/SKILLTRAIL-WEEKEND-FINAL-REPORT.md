@@ -148,7 +148,7 @@
 | Premiers graphiques | 8 activités, dont un graphique trompeur à réparer | Aucun apprenant réel |
 | ATLAS Module 0A et 1C (D-123, D-127) | Première balise, première ligne de JavaScript : 11 exercices sans rien savoir | Contrôles statiques ; aucun vrai débutant |
 | Python et SQL, premières lignes (D-122, D-124) | Commencer sans avoir jamais codé | Un résultat tapé à la main passe dans les premières activités |
-| Finance, leçons de tableur | Première formule, SUMIF, XLOOKUP, contrôles, rapport du lundi : 5 leçons | Comparé à LibreOffice, pas à Excel |
+| Finance, leçons de tableur | Première formule, SUMIF, XLOOKUP, contrôles, textes, rapport du lundi : 6 leçons | Comparé à LibreOffice, pas à Excel |
 | Bibliothèque « Compare » | La même question en tableur, SQL, Python et JavaScript | — |
 | Python, modèle de langage | Coût, contexte, JSON, instructions cachées, évaluation : 13 activités | Aucun vrai modèle ; prix inventés |
 | Conseils mesurés (D-140 à D-145) | Des milliers de fautes glissées dans du code juste : JavaScript, Python, HTML, CSS, SQL, Git et tableur disent mieux quoi corriger | On mesure qu'un conseil existe, pas qu'il aide un vrai débutant |
@@ -173,7 +173,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 202 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 203 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.

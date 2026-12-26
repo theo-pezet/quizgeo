@@ -11,6 +11,7 @@ import * as budSheet from "./budget-sheet.mjs";
 import * as stat from "./stats.mjs";
 import * as statSheet from "./stats-sheet.mjs";
 import * as tables from "./tables-sheet.mjs";
+import * as texts from "./text-sheet.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
 import * as exe from "./executive.mjs";
@@ -95,6 +96,9 @@ export const EXERCISES = {
   "sheet.months@1": tables.sheetMonths,
   "sheet.margin-report@1": tables.sheetMargins2,
   "sheet.report-checks@1": tables.sheetReport,
+  "sheet.clean-names@1": texts.sheetCleanNames,
+  "sheet.campaign-names@1": texts.sheetCampaignNames,
+  "sheet.text-costs@1": texts.sheetTextCosts,
   "cust.aov-freq@1": cust.aovFrequency,
   "cust.driver@1": cust.growthDriver,
   "cust.contrib-customer@1": cust.contributionPerCustomer,
