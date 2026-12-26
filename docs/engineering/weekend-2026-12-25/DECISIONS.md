@@ -1159,6 +1159,10 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 
 **Données.** Rien n'est ajouté ni réécrit : la règle est calculée depuis les tentatives. Un ancien résultat peut donc passer de « seul » à « avec aide » à la lecture. QA9 relit les mêmes données comme avant.
 
+**Défaut inverse, corrigé ensuite.** Un indice ouvert sur des questions ne s'effaçait jamais : il fallait réinitialiser un code qui n'existe pas. Il s'efface maintenant après 7 jours aussi. Une solution vue ne s'efface toujours pas.
+
+**Audit des autres labs.** Finance compte déjà la reprise et la correction comme une aide. ATLAS n'affiche pas de correction.
+
 **Aussi.** Refaire les mêmes questions ne s'affiche plus comme une réussite « on new data ».
 
 **À auditer.** Le délai de 7 jours reprend celui des indices ; c'est un choix, pas une mesure.

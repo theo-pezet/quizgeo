@@ -117,7 +117,7 @@ Every expected test or question of every activity names **one** skill. A program
 
 **Generalisation versus new proof.** The same code passing again on new data (a new seed, with no reset since an earlier success) checks generalisation. It is shown separately and is not a new proof. Running a saved program again is not writing a new one.
 
-**Questions, policy `python-questions@1`.** After an answer, the page shows the correction. For 7 days, right answers to what was missed count "with help": they show the reading, not the skill. After that, the same questions can be a proof on one's own again. What was right the first time stays a proof. Computed from the attempts: nothing is added to the records, and an earlier version of Academy reads them as before.
+**Questions, policy `python-questions@1`.** After an answer, the page shows the correction. For 7 days, right answers to what was missed count "with help": they show the reading, not the skill. After that, the same questions can be a proof on one's own again. A hint fades after the same 7 days, without a reset, as there is no code to reset; a seen solution never does. What was right the first time stays a proof. Computed from the attempts: nothing is added to the records, and an earlier version of Academy reads them as before.
 
 **Retention.** It requires independent success on **two different activities** that show the same skill, **at least 7 days apart**. The passport suggests the next activity, dated from when it would count.
 
