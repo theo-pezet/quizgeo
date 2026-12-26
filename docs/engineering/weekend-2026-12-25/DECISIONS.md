@@ -1034,3 +1034,13 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Prudence.** Aucune solution du cours n'est soupçonnée (test). Une faute déjà présente dans le code de départ n'est pas signalée : la trouver peut être l'exercice. Cette aide ne note rien et ne compte pas comme une aide, comme les autres conseils d'erreur. À auditer.
 
 **Limite.** Sur 624 réponses fausses écrites pour les tests du cours, 2 seulement sont reconnues : ce sont surtout des erreurs de raisonnement, pas de structure. Je n'ai pas de mesure sur de vrais débutants.
+
+## D-151 — JavaScript : un mauvais résultat indique aussi la ligne
+
+**Constat.** Même manque qu'en Python (D-150), en pire : `items.lenght` donne `undefined` sans aucune erreur. C'était une limite connue.
+
+**Décision.** `atlas/js-logic-slips.mjs` reconnaît 20 fautes : propriété mal écrite, `return` dans la boucle, `.map()` sans `return`, `if (a = b)`, `show()` donné à un événement au lieu de `show`, « 2 » + 3 = « 23 », etc. Même règle : après un test raté, sans autre conseil, jamais sur les pages HTML ni sur Git.
+
+**Prudence.** Aucune des 96 solutions n'est soupçonnée. Les bugs placés exprès dans le code de départ ne sont pas révélés.
+
+**Défaut trouvé par le test navigateur.** Une fonction laissée vide à compléter était prise pour un bug voulu, donc l'apprenant ne recevait rien. Corrigé ici et en Python.

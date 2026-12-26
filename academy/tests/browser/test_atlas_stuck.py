@@ -55,3 +55,31 @@ def test_reviews_name_the_other_labs_only_after_work_there(jspage):
     p.click("#otherReviews button")
     p.wait_for_selector("#atlasPath")
     assert not p.errors
+
+
+def test_a_wrong_result_points_to_the_line(jspage):
+    p = jspage
+    open_lesson(p, "arrays-objects")
+    right = item_of(p, "arrays-objects")["solution"]
+    p.fill("#atlasJsCode", right.replace("quantity;\n  }\n  return total;", "quantity;\n    return total;\n  }"))
+    run_lesson_tests(p)
+    assert p.inner_text("#logicSlip").startswith("Look at line 5. This return is inside the loop")
+    p.click("#logicSlip button")
+    assert p.evaluate("document.activeElement.id") == "atlasJsCode"
+    p.fill("#atlasJsCode", right)
+    run_lesson_tests(p)
+    assert not p.locator("#logicSlip").count()
+
+    open_item(p, "steps-functions")
+    right = solution(p, "steps-functions")
+    write(p, right.replace("return product.name", "product.name"))
+    run_form_tests(p)
+    assert "Look at line 8. The function given to .map() has no return" in p.inner_text("#logicSlip")
+    write(p, right)
+    run_form_tests(p)
+    assert not p.locator("#logicSlip").count()
+    # The start code of the debugging activity has a bug that can be read: it stays to be found.
+    open_lesson(p, "debugging")
+    run_lesson_tests(p)
+    assert not p.locator("#logicSlip").count()
+    assert not p.errors

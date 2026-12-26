@@ -47,6 +47,13 @@ test("a slip that the start code already has is left to the learner", () => {
   for (const e of EXERCISES) for (const code of files(e.starter)) assert.equal(logicSlip(code, code), null, e.id);
 });
 
+test("a place left empty for the learner is not a bug of the start code", () => {
+  const { starter } = EXERCISES.find((e) => e.id === "py0.first-total");
+  assert.match(starter, /total = \.\.\./);
+  assert.equal(logicSlip(starter), null);
+  assert.equal(logicSlip(starter.replace("total = ...", "total = order"), starter)?.kind, "replaced-not-added");
+});
+
 test("a return pushed into its loop is seen in the solutions too", () => {
   let tried = 0, seen = 0;
   for (const { code } of solutions) {

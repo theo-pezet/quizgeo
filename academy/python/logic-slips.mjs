@@ -102,7 +102,7 @@ const SLIPS = {
       const name = /^(\w+)\s*=\s*(?:0|0\.0)$/.exec(x.text)?.[1];
       if (!name || has(s.text, name)) continue;
       const uses = body.filter((y) => has(y.text, name));
-      if (uses.length === 1 && new RegExp(`^${name}\\s*=[^=]`).test(uses[0].text) && !has(uses[0].text.replace(/^\w+/, ""), name) && after(i).some((y) => has(y.text, name)))
+      if (uses.length === 1 && !uses[0].text.endsWith("...") && new RegExp(`^${name}\\s*=[^=]`).test(uses[0].text) && !has(uses[0].text.replace(/^\w+/, ""), name) && after(i).some((y) => has(y.text, name)))
         return [uses[0].line, `${name} takes a new value at each turn, so only the last one is left. To add them up, write ${name} += …`];
     }
     return null;

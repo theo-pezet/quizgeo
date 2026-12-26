@@ -21,6 +21,7 @@ import { playGit } from "./git-curriculum.mjs";
 import { gitCommandsHtml, gitViewHtml } from "./git-view.mjs";
 import { SHOP_PICTURES } from "./page-pictures.mjs";
 import { errorHtml, jsHelp, namesIn } from "./js-help.mjs";
+import { slipHtml } from "./js-logic-slips.mjs";
 
 const PAGE = "atlas:forms:";
 const DRAFT_KEY = "skilltrail.atlas.forms.drafts";
@@ -380,13 +381,15 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       else if (why) told.set(why, check.label);
       return `<li data-check="${esc(check.id)}" data-passed="${check.passed}"><strong><span aria-hidden="true">${check.passed ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${check.passed ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
+    // An error already has its advice. A wrong result has none: look for its cause in the code.
+    const slip = grade.passed || isPageItem(item()) || isGitItem(item()) || grade.results.some((r) => r.failure) ? "" : slipHtml(esc, view.resultCode, item().starter, lineButton);
     const next = courseOf(item()).items[item().number];
     const forms = getStore()?.confirmedView().forms;
     const mine = (forms?.attempts ?? []).filter((a) => a.activityId === item().id).slice(-20);
     const stuck = grade.passed ? "" : codeStuckText(missesInARow(mine, (a) => formsVerdict(forms, a).passed), item().hints.length - help(item().id).filter((e) => e.kind === "hint").length);
     const todo = grade.passed ? null : planSteps().find((step) => !step.done);
     const state = { saving: "Saving this result…", saved: "Result saved on this device.", failed: "This result could not be saved and does not count in your passport." }[saved];
-    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p><ul class="forms-checks">${rows}</ul>${todo ? `<p id="formsNextStep"><strong>Next step:</strong> ${esc(todo.text)}</p>` : ""}${stuck ? `<p class="notice" id="formsStuck">${esc(stuck)}</p>` : ""}${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : grade.passed && saved === "saved" ? moduleEndHtml(item().id) : ""}`;
+    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="formsVerdict"><strong>${grade.passed ? "All checks passed." : `${passed} of ${grade.checks.length} checks passed.`}</strong> <span class="tiny muted" id="formsResultSaved" data-saved="${saved}">${state}</span></p>${slip}<ul class="forms-checks">${rows}</ul>${todo ? `<p id="formsNextStep"><strong>Next step:</strong> ${esc(todo.text)}</p>` : ""}${stuck ? `<p class="notice" id="formsStuck">${esc(stuck)}</p>` : ""}${grade.passed && next ? `<div class="actions">${btn(`Next: ${next.title}`, `atlas-forms-open-${next.id}`, true)}</div>` : grade.passed && saved === "saved" ? moduleEndHtml(item().id) : ""}`;
   }
 
   // A step without its own check is done when the next one is.
