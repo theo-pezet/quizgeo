@@ -375,3 +375,4 @@
 - Projet « Write the Monday report once » et parcours « The report of every Monday » (D-211).
 - Module 1B : le lien partagé et les données d'un produit, deux activités (D-212). Limite d'exercices gardés portée de 100 à 150.
 - Suite Node complète relancée après D-212 : 1 037 réussis, 0 échec.
+- PR 178 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `2e08fb6`.
