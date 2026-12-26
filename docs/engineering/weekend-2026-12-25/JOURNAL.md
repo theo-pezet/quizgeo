@@ -453,3 +453,4 @@
 - Python : durée des visites, cookies, CSRF et CORS (D-270).
 - ATLAS : « The review that was lost at the last word » (D-271).
 - Python : projet « A day at the server of the shop » ; consignes de deux projets corrigées (D-272).
+- Runner Python : nom de cache corrigé et garde-fou (D-273) ; fichiers écrits par un projet affichés (D-274).

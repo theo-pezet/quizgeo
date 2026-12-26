@@ -13,6 +13,43 @@ let harness = null;
 let flushAll = () => {};
 const OUTPUT_CAP = 110_000; // the runner page caps at 100,000 and says so
 const post = (m) => self.postMessage(m);
+// What a project may show of the files it wrote. The runner page checks again.
+const WRITTEN = { files: 12, chars: 200_000, total: 500_000, visited: 500 };
+
+// The files that this run created or changed under /project. A file that is not
+// text, or too long, is named without its content. Links are not followed.
+function writtenFiles(sent) {
+  const before = new Map(sent.map((f) => [f.path, f.text]));
+  const files = [];
+  let visited = 0, more = 0, total = 0;
+  const walk = (dir, depth) => {
+    for (const name of py.FS.readdir("/project" + dir).sort()) {
+      if (name.startsWith(".") || name === "__pycache__" || ++visited > WRITTEN.visited) continue;
+      const path = `${dir}/${name}`, { mode, size } = py.FS.lstat("/project" + path);
+      if (py.FS.isDir(mode)) {
+        if (depth < 3) walk(path, depth + 1);
+        continue;
+      }
+      if (!py.FS.isFile(mode)) continue;
+      let text = null;
+      if (size <= WRITTEN.chars * 4) {
+        try {
+          text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(py.FS.readFile("/project" + path));
+        } catch {}
+      }
+      if (text !== null && text === before.get(path.slice(1))) continue;
+      if (files.length >= WRITTEN.files) {
+        more++;
+        continue;
+      }
+      if (text !== null && (text.length > WRITTEN.chars || total + text.length > WRITTEN.total || text.includes("\0"))) text = null;
+      total += text?.length ?? 0;
+      files.push({ path: path.slice(1), size, text });
+    }
+  };
+  walk("", 1);
+  return { files, more };
+}
 
 async function init(m) {
   const t0 = performance.now();
@@ -145,6 +182,13 @@ for _n in _plt.get_fignums()[:3]:
     _b = io.BytesIO(); _plt.figure(_n).savefig(_b, format="png", dpi=96); _out.append(base64.b64encode(_b.getvalue()).decode())
 _out`).toJs();
       for (const png of figs) post({ type: "figure", id, png });
+    }
+    if (m.project) {
+      // Never a reason to lose the run: what cannot be read is left out.
+      try {
+        const written = writtenFiles(m.project.files);
+        if (written.files.length) post({ type: "written", id, ...written });
+      } catch {}
     }
     if (m.tests) {
       const results = harness.get("run_tests")(ns, m.tests.code, m.tests.seed, output.join(""));

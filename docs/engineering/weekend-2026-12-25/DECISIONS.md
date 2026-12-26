@@ -2340,6 +2340,26 @@ Second exercice pour `web.quality-storage.apply`, qui n'en avait qu'un. Enregist
 
 Le module serveur avait onze exercices et aucun projet pour les réunir. L'apprenant écrit cinq règles (adresses, lecture d'une commande, enregistrement, propriétaire, annulation), puis le programme rejoue 142 requêtes inventées. Le rapport montre trois visiteurs très refusés à ne pas confondre : un hôtel dont le programme écrit mal ses quantités (879 € perdus), un curieux qui lit les commandes des autres, un robot. Les 23 erreurs habituelles essayées font échouer les tests ; une solution écrite autrement passe et donne le même rapport. Chiffres recalculés en JavaScript.
 
-**Découverte.** Dans le navigateur, un fichier écrit par un programme n'est pas montré à l'apprenant. Mes consignes de deux projets (livraison gratuite, rapport du lundi, jamais publiés) demandaient d'ouvrir un tel fichier : corrigées. Ici, `LOOK_AT` affiche les requêtes d'un visiteur dans la console.
+**Découverte.** Dans le navigateur, un fichier écrit par un programme n'était pas montré à l'apprenant (voir D-274). Mes consignes de deux projets (livraison gratuite, rapport du lundi, jamais publiés) demandaient d'ouvrir un tel fichier : corrigées. Ici, `LOOK_AT` affiche les requêtes d'un visiteur dans la console.
 
 **Limites.** Pas de vrai serveur, ni deux requêtes en même temps. Le `price` envoyé est ignoré sans alerte. La limite « dix refus » du modèle est un choix. Inconnu de QA9.
+
+## D-273 — Runner Python : le nom du cache suit les fichiers
+
+**Défaut.** Le Runner Python répond depuis un cache qui porte un nom de version. D-185 a changé `harness.py` le 25 décembre sans changer ce nom. Un navigateur déjà passé par QA9 aurait gardé l'ancien fichier sans limite : pas de messages d'erreur détaillés, et aucun signe du problème.
+
+**Preuve.** Passage QA9 → nouvelle version rejoué dans Chromium : avec l'ancien nom, trois chargements de suite gardent l'ancien fichier ; avec `…-v4`, le nouveau arrive.
+
+**Décision.** Nom `…-v4`. `python/runner-cache.test.mjs` refuse désormais un fichier du cache modifié sans nouveau nom une fois la version publiée.
+
+**À savoir.** La toute première ouverture après la mise à jour peut encore utiliser l'ancien Runner, comme pour QA5. Essai sur un serveur local, pas derrière Cloudflare. Le Runner ATLAS n'a pas de service worker.
+
+## D-274 — Python : les fichiers écrits par un projet se voient
+
+**Pourquoi.** Douze projets écrivent un rapport dans `outputs/`. Dans le navigateur, ce travail était invisible.
+
+**Décision.** Après une exécution réussie, « Files written by this run » montre sous la console les fichiers créés ou changés, avec un bouton de téléchargement. Ils ne sont ni enregistrés dans le projet, ni comptés comme preuve. Message `written` ajouté au protocole 1 ; une ancienne Academy l'ignore, un ancien Runner ne l'envoie pas.
+
+**Menaces regardées.** Le contenu vient du code de l'apprenant. Il est affiché comme du texte échappé et jamais ouvert comme une page. Au plus 12 fichiers, 200 000 signes chacun, 500 000 en tout ; chemins contrôlés dans le Runner puis dans Academy ; liens, fichiers cachés et binaires laissés de côté. Un message falsifié depuis Python (chemin `../../`, nom avec balise, second envoi) est nettoyé : c'est testé. Aucune permission, aucune origine et aucune règle CSP ne change.
+
+**Limites.** Une image enregistrée est nommée, pas montrée. Relu par moi seul. Chromium en local, Firefox et WebKit en CI.
