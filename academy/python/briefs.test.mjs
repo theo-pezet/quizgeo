@@ -59,6 +59,7 @@ test("a line of code in a sentence is one piece, not halves", () => {
     ["Add padding: 12px; to h2 { color: teal; }.", "padding: 12px;", "h2 { color: teal; }"],
     ["Then total = total + order, once per order.", "total = total + order"],
     ['A line like { name: "Oak lamp", price: 24 } has two values.', '{ name: "Oak lamp", price: 24 }'],
+    ["cpa(spend, conversions) raises when spend < 0; add up spend, then divide: spend / conversions.", "cpa(spend, conversions)", "spend < 0", "spend / conversions"],
     ["day += timedelta(days=1) goes on, and roas >= 4 stops.", "day += timedelta(days=1)", "roas >= 4"],
   ]) assert.deepEqual(code(text), pieces, text);
   // A formula in words, a list of choices or a comparison of numbers stays a sentence.

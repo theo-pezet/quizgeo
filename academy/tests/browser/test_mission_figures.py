@@ -23,3 +23,20 @@ def test_the_figures_of_the_corrections_follow_to_the_recommendation(page):
     assert shown.locator("dd").all_inner_texts() == [str(f["expected"]) if f["type"] != "choice" else f["options"][f["expected"]] for f in fields]
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
     assert page.errors == []
+
+
+def test_the_dossier_of_the_experiments_is_read_whole_on_a_phone(page):
+    """Its last column, what the team says, was outside the screen, and its
+    sentences were aligned on the right."""
+    page.locator('#nav [data-nav="missions"]').click()
+    act(page, "l-lesson-mission.exp")
+    table = page.locator(".cardtable")
+    note = table.locator("tbody tr").first.locator("td").last
+    assert note.evaluate("(e) => getComputedStyle(e).textAlign") == "left"
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert "Experiment dossier" in table.locator("caption").inner_text()
+    assert "Clear winner" in note.inner_text() and note.get_attribute("data-label") == "Notes from the team"
+    box = note.bounding_box()
+    assert box["x"] >= 0 and box["x"] + box["width"] <= 390
+    assert table.evaluate("(t) => t.scrollWidth <= t.parentElement.clientWidth")
+    assert page.locator("#crumb").inner_text() == "Experimentation Review"

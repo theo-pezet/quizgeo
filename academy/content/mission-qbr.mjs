@@ -105,6 +105,12 @@ export const STEPS = {
     steps: ["Search: €6,000 ÷ 120 = €50, above its €46 LTV: the extra block would not pay back in 12 months.", "Social: €8,000 ÷ 160 = €50, far above its €38 LTV: its last €8,000 destroys value.", "Average CACs (€30, €44) hide both."],
     takeaway: "The tests are small: treat these marginal CACs as estimates with a wide margin of error.",
   }),
+  // Version 2: the right answer is neither the first nor the longest.
+  "mission.qbr.margin@2": () => {
+    const e = STEPS["mission.qbr.margin@1"]();
+    const choice = { ...e.fields[2], options: ["Both: each one brings new customers", "Only Search's extra block: it is the best channel", "Neither: both cost more than the channel's LTV", "Only Social's last block: it is already paid for"], expected: 2 };
+    return { ...e, id: "mission.qbr.margin@2", fields: [...e.fields.slice(0, 2), choice] };
+  },
   "mission.qbr.plans@1": () => ({
     ...base,
     id: "mission.qbr.plans@1",
@@ -178,7 +184,7 @@ export const MISSIONS = [
     exercises: [
       { id: "pnl", level: 1, title: "Where are we?", generator: { id: "mission.qbr.pnl", version: 2 }, skillOf: { contribution: "budget.pnl.apply", op: "budget.pnl.apply", margin: "budget.operating-margin.apply" } },
       { id: "channels", level: 2, title: "Channel economics", generator: { id: "mission.qbr.channels", version: 1 }, skillOf: { search: "customer.ltv-cac.apply", social: "customer.ltv-cac.apply", aff: "customer.ltv-cac.apply", choice: "customer.ltv-cac.interpret" } },
-      { id: "margin", level: 3, title: "At the margin", generator: { id: "mission.qbr.margin", version: 1 }, skillOf: { searchM: "budget.marginal.apply", socialM: "budget.marginal.apply", choice: "budget.marginal.interpret" } },
+      { id: "margin", level: 3, title: "At the margin", generator: { id: "mission.qbr.margin", version: 2 }, skillOf: { searchM: "budget.marginal.apply", socialM: "budget.marginal.apply", choice: "budget.marginal.interpret" } },
       { id: "plans", level: 4, title: "Three plans", generator: { id: "mission.qbr.plans", version: 2 }, skillOf: { bCustomers: "budget.scenario.apply", bOp: "budget.scenario.apply", bValue: "budget.scenario.apply", cCustomers: "budget.scenario.apply", cOp: "budget.scenario.apply", cValue: "budget.scenario.apply" } },
     ],
     recommendation: {

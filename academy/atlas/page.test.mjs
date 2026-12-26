@@ -38,7 +38,7 @@ test("each solution passes; each starter fails what it asks, and is clean code",
     const solved = grade(i, i.solution);
     assert.deepEqual(failed(solved), [], i.id);
     assert.ok(Object.values(solved.skills).every(Boolean));
-    const kept = i.id.endsWith("repair") ? ["clean", "nothing-lost"] : ["clean"];
+    const kept = /repair|search/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
     assert.deepEqual(failed(grade(i, i.starter)), Object.keys(i.checks).filter((c) => !kept.includes(c)), i.id);
     assert.notDeepEqual(failed(grade(i, "")), [], i.id);
   }
@@ -111,6 +111,26 @@ const MUTANTS = [
   ["states", "small buttons", "min-height: 44px; ", "", ["big-enough"], "44px"],
   ["repair", "a new page loses the price", "€38, made", "Made", ["nothing-lost"], "€38"],
   ["repair", "the outline only on the button", ":focus-visible {", "button:focus-visible {", ["keyboard-seen"], "#email"],
+  ["search", "the shop first", "Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine", "Harbor &amp; Pine | Pine wall shelves", ["title-says"], "the end is cut first"],
+  ["search", "no shop", " | Harbor &amp; Pine", "", ["title-says"], "does not name the shop"],
+  ["search", "only the name", "Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine", "Shelves | Harbor &amp; Pine", ["title-says"], "does not see these words"],
+  ["search", "a long title", "60 and 100 cm |", "60 and 100 cm wide, delivered everywhere in Europe |", ["title-says"], "characters"],
+  ["search", "the word again and again", "Pine wall shelves, 60 and 100 cm", "Pine shelf, pine shelves, wall shelf", ["title-says"], "looks like spam"],
+  ["search", "two titles", "<title>", "<title>Pine shelves</title>\n  <title>", ["title-says"], "2 <title>"],
+  ["search", "no description", /  <meta name="description".*\n/, "", ["description-helps", "promise-kept"], "There is no <meta"],
+  ["search", "a short description", / content="Solid.*?"/, ' content="Pine wall shelves from €35."', ["description-helps"], "room for about 160"],
+  ["search", "a long description", "Delivered in three days in France.", "Delivered in three days in France, and in five days in the rest of Europe, free from €50 of products.", ["description-helps"], "the end is cut"],
+  ["search", "words without a fact", / content="Solid.*?"/, ' content="Wall shelves in solid pine, made with care by people who love wood and old harbors."', ["description-helps"], "gives no fact"],
+  ["search", "another price", 'from €35. Two', 'from €29. Two', ["promise-kept"], "never gives this figure"],
+  ["search", "the best", "Solid pine wall shelves", "The best pine wall shelves", ["promise-kept"], "can prove"],
+  ["search", "Welcome stays", "<h1>Pine wall shelves</h1>", "<h1>Welcome to Harbor &amp; Pine shelves</h1>", ["outline"], "does not read the subject"],
+  ["search", "two h1", '<h2>Which size?</h2>', '<h1>Which size?</h1>', ["outline"], "2 <h1>"],
+  ["search", "a level is skipped", '<h2 id="delivery">Delivery</h2>', '<h3 id="delivery">Delivery</h3>', ["outline"], "use <h2>"],
+  ["search", "a heading in bold", "<h2>Which size?</h2>", "<p><strong>Which size?</strong></p>", ["outline"], "is not a heading"],
+  ["search", "click here", "how to hang a shelf", "Click here", ["links-speak"], "does not say where it goes"],
+  ["search", "read more", "delivery times and prices", "Read more…", ["links-speak"], "put the subject in the link"],
+  ["search", "a link removed", '<a href="#delivery">delivery times and prices</a>', "see below", ["links-speak"], "No link goes to #delivery"],
+  ["search", "a price lost", "100 cm wide: €52. ", "", ["promise-kept", "nothing-lost"], "is not in the page"],
   ["product", "one column everywhere", "    #product { grid-template-columns: 1fr 1fr; }\n", "", ["two-layouts"], "has 1 column"],
   ["product", "two columns on a phone", "#product { display: grid; gap: 24px; }", "#product { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }", ["two-layouts"], "On a phone"],
   ["product", "the table outside #sizes", '<div id="sizes">', '<div id="other">', ["sizes-right"], "#sizes"],
@@ -139,6 +159,9 @@ const OTHERS = [
   ["states", change("states", ["button { min-height", "#add, #sold { min-height"], ["button:hover {", "#add:hover {"], ["#1b6257", "teal"], ["#124239", "rgb(0, 60, 60)"], ["button:disabled {", "#sold:disabled {"], ["button:focus-visible, a:focus-visible", ":focus"])],
   ["states", change("states", ["button:hover", "button:hover, button:focus"], ["2px; }", "2px; background: #ffffff; color: #000000; }"])],
   ["repair", change("repair", ["  :focus-visible { outline: 3px solid #b45309; }\n", "  :focus-visible { outline: 3px solid #b45309; }\n  form input:focus, form button:focus { outline: 2px dashed navy; }\n"])],
+  ["search", change("search", ["Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine", "Wall Shelves in Solid Pine – Harbor and Pine"], [/ content="Solid.*?"/, ' content="Wall shelves in solid pine wood: 60 cm (€35) or 100 cm (€52). Free delivery from €50, 3 days in France."'], ["<h1>Pine wall shelves</h1>", "<h1>Wall shelves in solid pine</h1>"])],
+  ["search", change("search", [/<!doctype html>\n<html lang="en">\n<head>\n/, '<html lang="en">'], ["</head>\n<body>\n", ""], ["</body>\n", ""], ["  <main>", "<main>"])],
+  ["search", change("search", [/<title>(.*)<\/title>\n(.*)\n/, "$2\n<title>$1</title>\n"], ["See <a", "<strong>New?</strong> <a"], ["how to hang a shelf", "Learn more about hanging a shelf"])],
   ["product", change("product", ["#product { display: grid; gap: 24px; }", "#product { display: flex; flex-direction: column; gap: 24px; }"], ["#product { grid-template-columns: 1fr 1fr; }", "#product { flex-direction: row; }"])],
 ];
 test("other right ways pass", () => {
@@ -258,6 +281,7 @@ const FINGERPRINTS = {
   "atlas.forms-page-pictures@1": "4a1fce074c09cb0d3b81ae6519d8165f",
   "atlas.forms-page-product@1": "9171bb4917f8f52fdd363a7a038968c9",
   "atlas.forms-page-repair@1": "1f09ec7f5cb9565c3a96c5648612fea7",
+  "atlas.forms-page-search@1": "7194dc426e0750dafbd246dc4fcb71d5",
   "atlas.forms-page-states@1": "304834fb7810d48fb1d81e339af4509f",
   "atlas.forms-page-table@1": "e50dff7945439c3ea8765327907be988",
 };
@@ -275,4 +299,17 @@ test("the address of another site is read, and never given to the preview", () =
   }
   for (const href of ["javascript:alert(1)", "JaVaScRiPt:alert(1)", "data:text/html,x", "//example.org", "file:///etc", "https://", "https://example", "https:example.org", "blob:https://example.org/1", "https://example.org/a b", " javascript:1"]) assert.equal(readPage(`<p><a href="${href}">x</a></p>`).problems.length, 1, href);
   assert.match(readPage('<p><a href="http://example.org">x</a></p>').problems[0], /https:\/\//);
+});
+
+test("the result above the page: an imitation, always as text", () => {
+  const address = item("search").address, own = (code) => pagePreview(code, { address }).split("<body>")[1];
+  assert.ok(address);
+  const start = own(item("search").starter);
+  assert.match(start, /an imitation.*harbor-and-pine\.example › shelves.*>Harbor &amp; Pine<.*Welcome to our website!/s);
+  assert.match(own("<title>" + "word ".repeat(30) + "</title><h1>One</h1>"), />(word ){12}…<.*No description/);
+  assert.match(own("<h1>One</h1>"), />harbor-and-pine\.example › shelves<\/span>/);
+  for (const attack of ['<title><script>alert(1)</script><img src=x onerror=alert(1)></title>', '<meta name="description" content="</span><script>alert(1)</script>">', '<title>&lt;/span&gt;&lt;img src=x&gt;</title>']) {
+    assert.doesNotMatch(own(attack), /<script|<img/i, attack);
+  }
+  assert.doesNotMatch(pagePreview(item("pictures").solution), /an imitation/, "only the exercise about search shows it");
 });

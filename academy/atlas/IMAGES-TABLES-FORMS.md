@@ -1,6 +1,6 @@
 # ATLAS Module 1B — Images, tableaux et formulaires
 
-Sept activités et un projet, entre les Modules 1 et 2. Aucune leçon d'ATLAS ne parlait d'images, de tableaux, d'étiquettes de formulaire ni des états `:hover` et `:focus`, alors que toute boutique en a besoin.
+Sept activités, un projet, puis une activité sur les résultats de recherche, entre les Modules 1 et 2. Aucune leçon d'ATLAS ne parlait d'images, de tableaux, d'étiquettes de formulaire ni des états `:hover` et `:focus`, alors que toute boutique en a besoin.
 
 | Exercice | Idée |
 |---|---|
@@ -12,12 +12,15 @@ Sept activités et un projet, entre les Modules 1 et 2. Aucune leçon d'ATLAS ne
 | `forms-page-states` | `:hover`, `:focus-visible`, `:disabled`, contraste |
 | `forms-page-repair` | six plaintes de clients, six causes |
 | `forms-page-product` | projet : une page produit complète |
+| `forms-page-search` | `<title>`, description, plan de titres, texte des liens |
 
 ## Contrat `atlas-page@1`
 
 - L'apprenant écrit un seul texte : un bloc `<style>`, puis le HTML. `page-engine.mjs` le lit avec l'analyseur des Modules 0 et 1, puis ses propres listes d'éléments, d'attributs et de propriétés. Les Modules 0 et 1, et leur aperçu, ne changent pas (test dédié).
 - Chaque contrôle rend une phrase qui décrit le problème, ou un texte vide. Cette phrase est le fait enregistré dans la tentative ; le verdict est toujours recalculé.
 - Même espace de travail, stockage (`skilltrail.atlas.forms` v1), aides et passeport que les Modules 2B et 4 à 11. Politique `atlas-page-durable@1`. Aucun moteur JavaScript n'est nécessaire.
+
+- `item.address` : l'aperçu montre d'abord une imitation d'un résultat de recherche. Le titre et la description y passent toujours par `escapeText`, dans un bloc écrit par Academy. Aucune adresse n'est un lien.
 
 ## Menaces et protections
 
@@ -35,6 +38,7 @@ La seule différence de CSP avec les Modules 0 et 1 est `img-src data:`. 31 atta
 
 - Les contrôles lisent le code, pas l'écran. Ils ne savent pas si un `alt` dit vrai ; l'exercice le dit.
 - Une balise fermante facultative (`</td>`, `</li>`) est exigée : le message donne la ligne.
+- Résultat de recherche : la coupe à 60 et 160 signes est approximative (les vrais résultats coupent à la largeur). Les contrôles comparent les chiffres du résultat avec ceux de la page, pas le sens des phrases.
 - `:invalid`, `srcset`, `<picture>` et les polices ne sont pas enseignés.
 - Le bac à sable bloque l'envoi avant la validation du navigateur : le message « champ obligatoire » n'apparaît pas dans l'aperçu.
 - La limite d'exercices enregistrés passe de 50 à 100. Une version antérieure du site refuse, sans l'effacer, un travail qui touche plus de 50 de ces exercices.

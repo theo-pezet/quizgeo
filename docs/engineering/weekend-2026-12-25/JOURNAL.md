@@ -314,3 +314,10 @@
 - Tests d'isolation du Runner ATLAS (42) ajoutés à la CI, qui les ignorait (D-176).
 - 627 morceaux de code, coupés ou confondus avec la phrase, sont mis en forme en entier (D-177).
 - PR 164 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `5fde743`.
+- Finance relue au téléphone : compétences comptées deux fois au passeport, formules coupées au mauvais endroit, titres coupés, codes dans l'historique ; corrigé (D-178).
+- CI de la PR 164 : 31 tests d'isolation sur 32 réussis au premier passage. Le dernier appelle `git`, qui refusait de lire le dossier dans le conteneur ; dossier déclaré sûr dans le workflow, test inchangé.
+- Missions Finance relues : bonne réponse toujours en premier dans deux missions, corrigé en nouvelles versions ; raisons ajoutées à chaque mauvais choix ; dossier lisible sur téléphone (D-179).
+- Tablette regardée pour la première fois : le menu n'avait que des icônes, il a maintenant des mots (D-180).
+- Nouvelle mission Finance « The SEO plan » : quatre étapes et un avis, chiffres recalculés par un test indépendant (D-181).
+- Nouveau projet Python : lire tout le rapport de recherche et choisir les pages à améliorer, en euros (D-182).
+- ATLAS : écrire le titre et la description d'une page, avec un aperçu du résultat de recherche. Nouveau cas en quatre étapes sur la page Missions (D-183).

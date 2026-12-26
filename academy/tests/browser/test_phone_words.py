@@ -28,3 +28,25 @@ def test_the_workbench_has_one_column_on_a_phone(jspage):
         if width < 900:
             assert jspage.locator("#atlasJsCode").bounding_box()["width"] > 0.8 * whole
         assert jspage.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_a_formula_is_cut_before_its_equals_sign(page):
+    """“COGS = units × (price − unit cost)” used to stand alone on a line of the
+    gross profit formula, and it is false."""
+    page.locator('#nav [data-nav="library"]').click()
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.evaluate("document.querySelectorAll('#main details').forEach((d) => { d.open = true; })")
+    parts = page.evaluate("""() => [...document.querySelectorAll('.formula-part')].map((part) => {
+      const box = part.getBoundingClientRect(), all = part.parentElement.getBoundingClientRect();
+      return [part.textContent, box.height > 1.5 * parseFloat(getComputedStyle(part).lineHeight), Math.round(box.left - all.left)];
+    })""")
+    assert len(parts) > 60 and any(text == "= units × (price − unit cost)" for text, _, _ in parts)
+    # A part on several lines has the whole width: it starts on a line of its own.
+    assert [text for text, long, left in parts if long and left > 1] == []
+
+
+def test_the_bar_of_a_phone_names_the_page_and_not_its_lab(jspage):  # noqa: F811
+    open_js_workspace(jspage)
+    assert jspage.locator("#crumb").inner_text() == "ATLAS · Experimental JavaScript"
+    jspage.set_viewport_size({"width": 390, "height": 844})
+    assert jspage.locator("#crumb").inner_text() == "Experimental JavaScript"

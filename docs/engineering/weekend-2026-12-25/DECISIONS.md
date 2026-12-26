@@ -1378,3 +1378,80 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** 627 morceaux nouveaux, dont environ la moitié relus un par un, aucun ancien morceau perdu, aucun caractère perdu. Cinq leçons regardées à 390 pixels.
 
 **À savoir.** C'est une lecture par règles : quelques cas restent dans la phrase, par exemple un `;` juste après un appel, ou un nom simple comme `sort` ou `push`.
+
+## D-178 — Finance et la barre du téléphone relues à l'œil
+
+**Trouvé** en refaisant sur un téléphone simulé le trajet leçon, exercice faux, tableur, passeport.
+
+- **Passeport : 36 compétences sur 230 avaient plusieurs lignes** quand plusieurs chapitres les travaillent. Un seul exercice de marge brute donnait « 2 skills practised » et deux lignes identiques.
+- **Une formule coupée au mauvais endroit devenait fausse.** « Gross profit = net revenue − COGS = units × (price − unit cost) » s'affichait avec « COGS = units × (price − unit cost) » seul sur sa ligne.
+- La barre du haut montrait « ATLAS · Exper… » : le nom du laboratoire prenait la place du titre.
+- L'historique affichait un code (`fin.gp@1-1`) au lieu du nom de l'exercice.
+- Dans une phrase, `spend < 0` n'était pas mis en forme alors que `cpa(spend, conversions)` l'était.
+
+**Décision.** Une compétence a une seule ligne, dans le premier chapitre qui l'enseigne ; ses preuves comptent toujours, d'où qu'elles viennent. Une formule est coupée d'abord avant un signe « = ». Sur téléphone, la barre ne garde que le titre. L'historique nomme l'exercice.
+
+**Conséquence.** Le nombre de compétences pratiquées en Finance peut baisser à l'écran : il était trop haut. Aucune donnée enregistrée ne change.
+
+## D-179 — Les quatre missions Finance : la place de la réponse ne la donne plus
+
+**Trouvé.** Les options d'une mission ne sont pas mélangées : c'est un cas fixe. Dans « Experimentation Review » et « Run a quarter », la bonne réponse était **la première à chaque étape**, et presque toujours la plus longue. On pouvait réussir sans lire.
+
+**Décision.** Cinq étapes passent en nouvelle version, avec un autre ordre et des longueurs proches : `mission.exp.tests@3`, `mission.exp.quality@4`, `mission.quarter.cash@3`, `mission.quarter.luck@2`, `mission.qbr.margin@2`. Les anciennes restent. Chaque mauvais choix des quatre missions reçoit sa raison. Un test refuse une mission dont la place ou la longueur donne la réponse.
+
+**Aussi.** Le dossier des quatre expériences se lit en fiches sur téléphone : sa dernière colonne, les remarques de l'équipe, était hors de l'écran. La page Missions n'annonce plus comme « à venir » des cas qui existent déjà ; il ne reste que le plan SEO.
+
+**À savoir.** Le calcul demandé n'a pas changé. Les résultats déjà obtenus restent acquis.
+
+## D-180 — Sur tablette, le menu a des mots
+
+**Trouvé** en regardant pour la première fois les écrans à 768 et 1 024 pixels. Le menu n'y montrait que sept icônes. Un doigt ne fait pas apparaître d'infobulle : il fallait deviner.
+
+**Décision.** Le nom est écrit sous chaque icône, sans élargir la colonne (76 pixels). Il tient aussi quand le texte du navigateur est doublé. Rien d'autre n'était cassé sur les pages regardées : accueil, laboratoires, missions, passeport, bibliothèque, un exercice Finance, Python et ATLAS.
+
+**À savoir.** Écran simulé seulement, sans vraie tablette.
+
+## D-181 — Mission « The SEO plan »
+
+**Pourquoi.** La page Missions annonçait un plan SEO à venir. C'est aussi le métier visé par le parcours, et aucun exercice ne reliait encore une position dans un moteur de recherche à un résultat en euros.
+
+**Décision.** Une cinquième mission Finance, au chapitre Acquisition, en 50 minutes environ. Une agence propose d'améliorer trois pages de Harbor & Pine. Quatre calculs : lire le rapport sans le nom de la marque ; passer des clics aux euros ; retirer les clics que la publicité apporte déjà ; trouver le mois où le travail est remboursé. Puis un avis écrit.
+
+**Le piège voulu.** La requête la plus cherchée mène à la table, et chaque commande de table perd €5,40. Les résultats par commande sont ceux de la mission « The delivery question ».
+
+**Ce que la mission ne promet pas.** Une position est présentée comme un objectif, jamais comme une garantie. Les taux de clic par position sont inventés pour cette boutique et le disent.
+
+**Vérifié.** Toutes les réponses et tous les chiffres de l'avis modèle sont recalculés dans `seo-mission.test.mjs` à partir de ce que l'apprenant lit. Les erreurs habituelles et chaque mauvais choix ont leur explication.
+
+**À savoir.** Textes écrits et relus par moi seul. Après un retour à QA9, un exercice de cette mission resté ouvert empêche Finance d'enregistrer, sans perte (même limite que D-171).
+
+## D-182 — Projet Python « Which pages should we improve first? »
+
+**Pourquoi.** La mission SEO fait calculer trois recherches à la main. Le vrai travail commence avec le rapport complet : deux mois, 64 lignes, le nom de la marque écrit de six façons.
+
+**Décision.** Un projet d'entraînement sur la page Projects, comme les trois autres de Harbor & Pine. Trois fonctions à écrire : reconnaître le nom de la boutique, faire les totaux par page, estimer le gain en euros. Puis un avis écrit.
+
+**Ce que l'apprenant découvre.** La page la plus affichée (la table), la page la plus cliquée (le guide) et la page qui peut rapporter le plus (les étagères) sont trois pages différentes.
+
+**Vérifié.** Chiffres recalculés sans Python. 17 erreurs habituelles refusées par les tests du projet (moyenne des positions non pondérée, taux arrondi trop tôt, deux mois comptés pour un…). Une autre écriture correcte donne la même sortie. Essai complet dans le vrai Runner, Chromium.
+
+**À savoir.** Données inventées, produites par `tools/make-search-dataset.py`. Le Runner n'est pas touché.
+
+## D-183 — ATLAS : la page dans une liste de résultats, et le cas « From a search to a sale »
+
+**Pourquoi.** Aucun exercice d'ATLAS n'apprenait à écrire le titre et la description qu'on voit avant d'ouvrir une page. La mission SEO (D-181) et le projet Python (D-182) finissaient donc sans la page elle-même.
+
+**Décision.**
+- Une neuvième étape au Module 1B, après le projet pour ne pas changer les numéros déjà figés. L'apprenant répare la page des étagères : titre, description, un sujet et trois parties, texte des liens.
+- L'aperçu montre d'abord une imitation du résultat de recherche. Elle suit le code.
+- Une promesse se vérifie : chaque chiffre du résultat doit être dans la page. « Three days » et « 3 days » sont la même promesse. « best » est refusé, car rien ne le prouve.
+- La page Missions a un second cas en quatre étapes : calculer à la main, lire le rapport, réparer la page, décider.
+- La recherche comprend « seo », « google », « meta description ».
+
+**Sécurité.** `page-engine.mjs` lit maintenant `<title>` et les `<meta>`. Leur texte passe par `escapeText`, dans un bloc écrit par Academy ; aucune adresse n'est un lien. CSP et bac à sable inchangés. Trois attaques ajoutées aux tests.
+
+**Corrigé au passage.** Dans tout le Module 1B, un document complet (`<html>`, `<head>`) téléchargé en .zip se retrouvait à l'intérieur d'un autre. Le compteur aurait affiché « Activity 9 of 8 ».
+
+**Vérifié.** 20 erreurs habituelles refusées avec leur explication, trois autres façons correctes acceptées, écrans regardés à 390 px et à 1280 px.
+
+**À savoir.** La coupe à 60 et 160 signes est approximative. Les contrôles comparent des chiffres, pas le sens des phrases. Textes relus par moi seul.

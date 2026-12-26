@@ -5,6 +5,7 @@
 // independent JavaScript calculation in harbor-pine.test.mjs.
 import { HARBOR_DELIVERY_TEMPLATE } from "./harbor-delivery.mjs";
 import { HARBOR_ASSISTANT_TEMPLATE } from "./harbor-assistant.mjs";
+import { HARBOR_SEARCH_TEMPLATE } from "./harbor-search.mjs";
 
 export const HARBOR_FIGURES = Object.freeze({
   accepted: 140, refused: 9, reasons: { "wrong quantity": 4, "unknown product": 2, "repeated line": 3 },
@@ -262,4 +263,4 @@ export const HARBOR_ORDERS_TEMPLATE = {
   ],
 };
 
-export const PRACTICE_TEMPLATES = Object.freeze({ [HARBOR_ORDERS_TEMPLATE.id]: HARBOR_ORDERS_TEMPLATE, [HARBOR_DELIVERY_TEMPLATE.id]: HARBOR_DELIVERY_TEMPLATE, [HARBOR_ASSISTANT_TEMPLATE.id]: HARBOR_ASSISTANT_TEMPLATE });
+export const PRACTICE_TEMPLATES = Object.freeze({ [HARBOR_ORDERS_TEMPLATE.id]: HARBOR_ORDERS_TEMPLATE, [HARBOR_DELIVERY_TEMPLATE.id]: HARBOR_DELIVERY_TEMPLATE, [HARBOR_SEARCH_TEMPLATE.id]: HARBOR_SEARCH_TEMPLATE, [HARBOR_ASSISTANT_TEMPLATE.id]: HARBOR_ASSISTANT_TEMPLATE });
