@@ -13,6 +13,8 @@ pytestmark = pytest.mark.skipif(not HAS_PYODIDE, reason="Pyodide not fetched")
     ("py9.srv-own", "(404, {'error': 'No such order'})", (' or order["customer"] != user', ""), "Ada opens 1043"),
     ("py9.srv-once", "'parcels': 1", ('if event["id"] in seen:', "if False:"), "parcels is"),
     ("py9.srv-sign", "amount changed: False", ("hmac.compare_digest(signature(secret, body), received)", "signature(secret, body) == received"), "that time can be measured"),
+    ("py9.srv-password", "wrong: None", ("salt = secrets.token_hex(16)", 'salt = "harbor"'), "Both people have the same salt"),
+    ("py9.srv-limit", "50 wait", ('    failures[email] = recent + [now]', '    failures[email] = [now]'), "'wait' is expected"),
 ])
 def test_a_wrong_answer_is_told_and_a_right_one_passes(page, ex, shown, break_it, said):  # noqa: F811
     p = page

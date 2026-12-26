@@ -12,6 +12,14 @@ export const WHY_WRONG = {
     q_ask: ["One long line hides the steps, and the names would still say nothing.", "“add x to r” above r.append(x) teaches nothing, and nobody will update it.", null, "A class would still have d, f and r in it. The problem is the names."],
     q_before: ["Shorter code can be wrong too. The number of lines measures nothing useful here.", null, "It can only repeat what it believes. You need to see results.", "Tidying often adds a function, or removes one: this proves nothing."],
   },
+  "py9.srv-online@1": {
+    q_www: ["A refusal would be written in the journal. These visitors never arrive.", null, "The browser would show a warning about the certificate, and not “cannot find”.", "The code only runs once the visitor has found the machine."],
+    q_old: [null, "The journal shows version 41 and pages that answer 200.", "It may help on their phone, but most of these visitors only need to wait.", "A slow machine shows the new site late, and not the old one."],
+    q_first: ["Each minute costs orders. The cause will still be there once version 40 is back.", "Useful if it lasts. It does not bring the orders back.", "The journal says that a setting is missing. Restarting does not add it.", null],
+    q_key: ["Another version could cause trouble, but the message names what is missing: MAIL_KEY.", "Perhaps, but this does not explain why it works there.", null, "The same version number means the same code."],
+    q_day: ["Search engines are not the first problem: people themselves are stopped.", null, "A certificate does not change the speed.", "The DNS gives the number of the machine. It does not replace the certificate."],
+    q_lock: ["Anybody can get a certificate, also a false shop.", "https says nothing about the code behind it.", "What the shop does with the number after it arrives is another question.", null],
+  },
   "py9.srv-trust@1": {
     q_hidden: ["The button is hidden in the page. A request can be written without any page.", null, "They are on the server, and this function writes there what the message says.", "user is received, but no line reads it: even None is accepted."],
     q_refund: ["The line that compares the customer stops this: Ada only reaches her own orders.", "refund sends no address back: only a status and one word.", null, "The owner of the order is checked. The amount is not."],

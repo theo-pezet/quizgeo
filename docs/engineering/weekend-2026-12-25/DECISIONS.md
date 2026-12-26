@@ -2255,3 +2255,31 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Contenu.** Lire et réparer un panier abîmé, enregistrer chaque changement, continuer quand la mémoire refuse. Compétence `web.quality-storage.apply`. Onze programmes faux refusés, une autre écriture acceptée.
 
 **Limites.** Pas de vrai rechargement de page dans l'exercice. Deux onglets ouverts : expliqué, pas pratiqué. Une seule activité pour cette compétence.
+
+## D-263 — Python : montrer des exemples à un modèle, et mettre un site en ligne
+
+**Méthode.** 60 mots du métier tapés dans la recherche : 27 ne donnaient rien. Alias ajoutés seulement quand le contenu existe (Flexbox, contraste, texte de remplacement, relecture en équipe…). Les autres restent sans résultat plutôt que de mener à côté.
+
+**Contenu.** `py9.llm-examples` : choisir des exemples par étiquette sans prendre ceux de l'examen, et empêcher un client d'ajouter des lignes au prompt. `py9.srv-online` : six questions sur un journal de mise en ligne (DNS, certificat, retour en arrière, réglage manquant).
+
+**Contrôles.** 200 tirages, sept réponses fausses refusées. Le contrôle « la bonne réponse est trop souvent la plus longue » a échoué puis été corrigé en étoffant les mauvaises réponses.
+
+**Limites.** Aucun modèle réel ; l'effet des exemples est affirmé, pas mesuré. DNS réduit à une ligne nom → nombre. Toujours absents : SWOT, liens entrants, taux de change, TypeScript, React, Docker, CSRF, CORS.
+
+## D-264 — Le déménagement du site entre dans le parcours « From a search to a sale »
+
+Sixième étape, « Protect » : le projet D-261 n'était visible que dans la liste des modèles de projets. Les laboratoires prévus « SEO » et « AI engineering » citent aussi trois activités récentes. `SEARCH_CASE` n'existe pas dans QA9 : son test, non publié, passe de cinq à six étapes.
+
+## D-265 — Python : garder les mots de passe, et limiter les essais
+
+**Lacune.** Annoncée dans les limites de D-253.
+
+**Contenu.** `py9.srv-password` : sel par personne, calcul lent, jeton imprévisible, même réponse pour tout refus. `py9.srv-limit` : cinq échecs en quinze minutes, par compte ; les essais refusés n'allongent pas l'attente.
+
+**Sources.** Fiche « Authentication » d'OWASP, lue dans son dépôt : moins de 15 caractères est faible sans second facteur (8 avec), réponse générique, compteur lié au compte. Argon2id comme premier choix : fiche « Password Storage » vue par un résultat de recherche, non ouverte.
+
+**Choix.** `slow_hash` est fourni et volontairement simple ; l'exercice dit de ne pas l'employer et de prendre une bibliothèque connue. Le module `random` est refusé par un test qui rejoue la même graine.
+
+**Contrôles.** 150 tirages chacun, 18 réponses fausses refusées, 47 mutants dont 14 survivants, tous dans la démonstration, le code fourni ou des longueurs de jeton plus grandes.
+
+**Limites.** Le temps de réponse trahit encore une adresse inconnue (dit dans l'exercice). Durée de session, déconnexion et cookies absents. Absent de QA9.

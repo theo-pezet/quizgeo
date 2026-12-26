@@ -130,6 +130,68 @@ print("no signature:", is_real(secret, body, None))
 `,
 };
 
+const SLOW = `import hashlib
+import secrets
+
+
+def slow_hash(password, salt):
+    result = (salt + password).encode()
+    for _ in range(2000):
+        result = hashlib.sha256(result).digest()
+    return result.hex()
+`;
+const PASSWORD_END = `
+
+users, sessions = {}, {}
+save_password(users, "ada@shop.example", "three lamps on a boat")
+save_password(users, "emil@shop.example", "three lamps on a boat")
+for email, kept in users.items():
+    print(email, kept)
+print("right:", sign_in(users, sessions, "ada@shop.example", "three lamps on a boat"))
+print("wrong:", sign_in(users, sessions, "ada@shop.example", "three lamps"))
+`;
+const LIMIT_END = `
+
+failures = {}
+for now in [0, 10, 20, 30, 40, 50, 899, 900]:
+    print(now, try_to_sign_in(failures, "ada", now, lambda: False))
+print("Emil:", try_to_sign_in(failures, "emil", 901, lambda: True))
+`;
+S.password = `${SLOW}
+
+def save_password(users, email, password):
+    if len(password) < 15:
+        return False
+    salt = secrets.token_hex(16)
+    users[email] = {"salt": salt, "hash": slow_hash(password, salt)}
+    return True
+
+
+def sign_in(users, sessions, email, password):
+    kept = users.get(email)
+    if kept is None:
+        return None
+    if not secrets.compare_digest(slow_hash(password, kept["salt"]), kept["hash"]):
+        return None
+    token = secrets.token_urlsafe(32)
+    sessions[token] = email
+    return token
+${PASSWORD_END}`;
+S.limit = `LIMIT = 5
+WINDOW = 900  # seconds: 15 minutes
+
+
+def try_to_sign_in(failures, email, now, check):
+    recent = [t for t in failures.get(email, []) if now - t < WINDOW]
+    if len(recent) >= LIMIT:
+        return "wait"
+    if check():
+        failures[email] = []
+        return "in"
+    failures[email] = recent + [now]
+    return "wrong"
+${LIMIT_END}`;
+
 export const SERVER_STEPS = {
   id: "server-first-steps",
   title: "On the side of the server: first steps",
@@ -589,6 +651,263 @@ def test_new_data():
       takeaway: "Before you read a message, make sure of who sent it. A signature proves two things: the sender knows the secret, and nobody changed the text.",
       objectives: { test_missing: "python.exception-handling.write" },
     }),
+    step({
+      id: "py9.srv-password",
+      title: "Somebody copied the list of customers",
+      concepts: ["web-backends", "dictionaries"],
+      goal: "Keep passwords in such a way that a copied list does not give them away.",
+      instructions: [
+        "One day, a stranger may copy your list of customers. If the passwords are written in it, all the accounts are open, and also other sites, as many people use the same password twice. So never keep a password: keep a result that cannot be turned back.",
+        "slow_hash(password, salt) is given. The salt is a random text, different for each person: two people with the same password then get two different results. It is slow on purpose: nobody notices it for one password, but a stranger wants to try millions.",
+        "Write save_password(users, email, password). Under 15 characters, change nothing and return False. Otherwise, make a new salt with secrets.token_hex(16), put {\"salt\": …, \"hash\": …} in users[email], and return True. Ask for no capital letter and no figure: length counts more.",
+        "Write sign_in(users, sessions, email, password). If the password is right, make a token with secrets.token_urlsafe(32), write sessions[token] = email, and return the token. The browser will show it with each request.",
+        "If the password is wrong, or if nobody has this email, return None in both cases. A stranger must not learn who is a customer.",
+      ],
+      starter: `${SLOW}
+
+def save_password(users, email, password):
+    ...
+
+
+def sign_in(users, sessions, email, password):
+    ...
+${PASSWORD_END}`,
+      solution: S.password,
+      tests: tests(`
+import random as _dice
+
+LONG = "a long walk by the sea"
+
+def _saved(people):
+    users = {}
+    for email, password in people:
+        assert save_password(users, email, password) is True, "save_password must return True when the password is kept."
+        assert isinstance(users.get(email), dict) and {"salt", "hash"} <= set(users[email]), f"users[email] must hold a salt and a hash. Yours: {users.get(email)!r}."
+    return users
+
+def test_not_kept():
+    """The password itself is nowhere in the list."""
+    users = _saved([("ada", LONG)])
+    assert LONG not in repr(users), f"The password can be read in the list: {users!r}."
+    assert users["ada"]["hash"] == slow_hash(LONG, users["ada"]["salt"]), "The hash must be slow_hash(password, salt), with the salt that you keep."
+
+def test_same_password():
+    """Two people chose the same password: nobody can see it."""
+    _dice.seed(1)
+    users = _saved([("ada", LONG)])
+    _dice.seed(1)
+    users |= _saved([("emil", LONG)])
+    assert users["ada"]["salt"] != users["emil"]["salt"], "Both people have the same salt. Make a new one each time, with secrets.token_hex(16). The module random can be predicted."
+    assert users["ada"]["hash"] != users["emil"]["hash"], "Both people have the same hash: use the salt of each one."
+
+def test_too_short():
+    """14 characters are refused, 15 are enough, even without figures."""
+    users = {"ada": {"salt": "s", "hash": "h"}}
+    assert save_password(users, "ada", "a" * 14) is False, "14 characters: False is expected."
+    assert users == {"ada": {"salt": "s", "hash": "h"}}, "A refused password must change nothing."
+    assert save_password(users, "ada", "green sea house") is True, "15 small letters and spaces are enough: True is expected."
+
+def test_right_password():
+    """The right password opens a session."""
+    users, sessions = _saved([("ada", LONG), ("emil", "another long walk")]), {}
+    token = sign_in(users, sessions, "emil", "another long walk")
+    assert isinstance(token, str) and len(token) >= 40, f"A long token is expected, from secrets.token_urlsafe(32). Yours: {token!r}."
+    assert sessions == {token: "emil"}, f"sessions must say that this token belongs to emil. Yours: {sessions!r}."
+
+def test_new_token():
+    """Each visit has its own token, and nobody can guess it."""
+    users, sessions = _saved([("ada", LONG)]), {}
+    _dice.seed(1)
+    a = sign_in(users, sessions, "ada", LONG)
+    _dice.seed(1)
+    b = sign_in(users, sessions, "ada", LONG)
+    assert a != b, "The same token came twice: it can be predicted. Use secrets.token_urlsafe(32)."
+    assert len(sessions) == 2, "Two visits, two sessions: the phone stays signed in when the computer signs in."
+
+def test_refused():
+    """A wrong password and an unknown person get the same answer."""
+    users, sessions = _saved([("ada", LONG), ("emil", "another long walk")]), {}
+    for email, password in [("ada", LONG + " "), ("ada", "another long walk"), ("ada", ""), ("nobody", LONG), ("ada", users["ada"]["hash"])]:
+        got = sign_in(users, sessions, email, password)
+        assert got is None, f"{email!r} with a wrong password, or unknown: None is expected. Yours: {got!r}."
+    assert sessions == {}, "Nobody signed in, but sessions is not empty."
+
+def test_new_data():
+    """Other people and passwords, different at every test run."""
+    r = _random.Random(SEED)
+    people = [(f"p{k}@shop.example", " ".join(r.choice(["oak", "sea", "lamp", "boat", "mill"]) for _ in range(6)) + str(k)) for k in range(4)]
+    users, sessions = _saved(people), {}
+    r.shuffle(people)
+    for i, (email, password) in enumerate(people):
+        assert sign_in(users, sessions, email, people[i - 1][1]) is None, "The password of someone else must be refused."
+        assert sessions.get(sign_in(users, sessions, email, password)) == email, "The right password must open a session for this person."`),
+      wrong: [
+        but(S.password, ['"hash": slow_hash(password, salt)}', '"hash": slow_hash(password, salt), "password": password}']),
+        but(S.password, ["salt = secrets.token_hex(16)", 'salt = "harbor"']),
+        but(S.password, ["salt = secrets.token_hex(16)", "salt = email"], ["secrets.token_urlsafe(32)", "email + slow_hash(password, email)"]),
+        but(S.password, ["len(password) < 15", "len(password) <= 15"]),
+        but(S.password, ["len(password) < 15", "len(password) < 8"]),
+        but(S.password, ["secrets.token_urlsafe(32)", "slow_hash(email, email)"]),
+        but(S.password, ["    if kept is None:\n        return None\n", ""]),
+        but(S.password, ["    if kept is None:\n        return None\n", '    if kept is None:\n        return "unknown email"\n']),
+        but(S.password, ["    sessions[token] = email\n", ""]),
+        but(S.password, ["import secrets\n", "import secrets\nimport random\n"], ["secrets.token_urlsafe(32)", 'str(random.random()) + "-" * 40']),
+      ],
+      hints: [
+        "In save_password: the length first, then salt = secrets.token_hex(16), then the dictionary with the salt and slow_hash(password, salt).",
+        "To check a password, do not turn the hash back: nobody can. Calculate slow_hash again, with the salt of this person, and compare the two results.",
+        "users.get(email) gives None for an unknown person: return None before you read the salt. Compare with secrets.compare_digest(a, b), as with a signature.",
+      ],
+      docs: [["In real life, do not write this yourself", "Use a known library with Argon2id, or the sign-in of your framework. slow_hash shows the idea, and is far too fast for a real shop."], ["What still tells who is a customer", "An unknown email answers faster here, because nothing is calculated. Good libraries calculate a false hash to take the same time."], ["15 characters", "It is the advice of NIST when the password is the only proof. With a second one, such as a code on the phone, 8 are accepted."]],
+      takeaway: "Keep the proof, never the password. A new salt for each person, a slow calculation, a token that nobody can guess, and one answer for every refusal.",
+      objectives: { test_refused: "python.conditionals.write" },
+    }),
+    step({
+      id: "py9.srv-limit",
+      title: "Ten thousand tries in one night",
+      concepts: ["web-backends", "lists"],
+      goal: "Stop somebody who tries one password after another, without closing the door for ever.",
+      instructions: [
+        "A program can try thousands of passwords in a night. So the server counts the failures of each account, and makes people wait. This is called rate limiting.",
+        "Write try_to_sign_in(failures, email, now, check). failures holds, for each email, the times of its failures, in seconds. now is the present time. check() looks at the password, and gives True or False.",
+        "If the account has LIMIT failures or more that are less than WINDOW seconds old, return \"wait\" and do not call check. Otherwise call it once: return \"in\" or \"wrong\".",
+        "After a wrong password, add now to the failures of this account. After a right one, forget its failures. An answer \"wait\" is not a failure: it adds nothing. An account that is not in failures has none.",
+      ],
+      starter: `LIMIT = 5
+WINDOW = 900  # seconds: 15 minutes
+
+
+def try_to_sign_in(failures, email, now, check):
+    ...
+${LIMIT_END}`,
+      solution: S.limit,
+      tests: tests(`
+def _go(failures, email, now, good, want, what):
+    calls = []
+    def check():
+        calls.append(1)
+        return good
+    got = try_to_sign_in(failures, email, now, check)
+    assert got == want, f"{what}: {want!r} is expected. Yours: {got!r}."
+    assert len(calls) == (0 if want == "wait" else 1), f"{what}: check was called {len(calls)} time(s). Call it once, and never when the answer is 'wait'."
+
+def test_first_time():
+    """Nobody failed yet."""
+    _go({}, "ada", 100, True, "in", "A right password, the first time")
+    _go({}, "ada", 100, False, "wrong", "A wrong password, the first time")
+
+def test_five_then_wait():
+    """Five failures in a row, then even the right password waits."""
+    failures = {}
+    for now in range(5):
+        _go(failures, "ada", now, False, "wrong", f"Failure number {now + 1}")
+    _go(failures, "ada", 5, False, "wait", "A sixth try")
+    _go(failures, "ada", 6, True, "wait", "The right password, one second later")
+
+def test_time_passes():
+    """A failure counts for less than 900 seconds."""
+    failures = {}
+    for now in [0, 100, 200, 300, 400]:
+        _go(failures, "ada", now, False, "wrong", f"A failure at {now} s")
+    _go(failures, "ada", 899, False, "wait", "At 899 s, the five failures still count")
+    _go(failures, "ada", 900, False, "wrong", "At 900 s, the first failure is forgotten")
+    _go(failures, "ada", 901, False, "wait", "At 901 s, five failures count again")
+    _go(failures, "ada", 1000, True, "in", "At 1000 s, one more is forgotten")
+
+def test_waiting_adds_nothing():
+    """A stranger who insists does not close the door for longer."""
+    failures = {}
+    for now in range(5):
+        _go(failures, "ada", now, False, "wrong", f"Failure number {now + 1}")
+    for now in range(10, 890, 40):
+        _go(failures, "ada", now, False, "wait", f"A try at {now} s")
+    _go(failures, "ada", 905, True, "in", "At 905 s, the tries that waited must not count")
+
+def test_right_password_forgets():
+    """After a right password, the count starts again."""
+    failures = {}
+    for now in range(4):
+        _go(failures, "ada", now, False, "wrong", f"Failure number {now + 1}")
+    _go(failures, "ada", 5, True, "in", "The right password")
+    for now in range(6, 11):
+        _go(failures, "ada", now, False, "wrong", f"A failure at {now} s, after a right password")
+
+def test_each_account():
+    """The failures of Ada do not stop Emil."""
+    failures = {"ada": [1, 2, 3, 4, 5]}
+    _go(failures, "emil", 6, True, "in", "Emil, while Ada waits")
+    _go(failures, "ada", 7, True, "wait", "Ada, after Emil signed in")
+
+def test_new_data():
+    """Another night, different at every test run."""
+    r = _random.Random(SEED)
+    failures, past, now = {}, {}, 0
+    for _ in range(80):
+        now += r.choice([1, 20, 90, 250])
+        email, good = r.choice(["ada", "emil"]), r.random() < 0.08
+        past[email] = [t for t in past.get(email, []) if t > now - 900]
+        want = "wait" if len(past[email]) > 4 else "in" if good else "wrong"
+        _go(failures, email, now, good, want, f"{email} at {now} s")
+        if want == "in":
+            past[email] = []
+        if want == "wrong":
+            past[email].append(now)`),
+      wrong: [
+        but(S.limit, ["now - t < WINDOW", "now - t <= WINDOW"]),
+        but(S.limit, ["len(recent) >= LIMIT", "len(recent) > LIMIT"]),
+        but(S.limit, [" if now - t < WINDOW", ""]),
+        but(S.limit, ['        return "wait"', '        failures[email] = recent + [now]\n        return "wait"']),
+        but(S.limit, ["        failures[email] = []\n", ""]),
+        but(S.limit, ["failures[email] = []", "failures.clear()"]),
+        but(S.limit, ["def try_to_sign_in(failures, email, now, check):\n", 'def try_to_sign_in(failures, email, now, check):\n    email = "all"\n']),
+        but(S.limit, ["    recent = [", "    good = check()\n    recent = ["], ["if check():", "if good:"]),
+      ],
+      hints: [
+        "Start with the failures that still count: a list of the times t of this account for which now - t < WINDOW.",
+        "failures.get(email, []) gives an empty list for an account that never failed.",
+        "The order: too many recent failures → \"wait\". Then check() once. Right → empty the list of this account. Wrong → the recent ones, and now.",
+      ],
+      docs: [["By account, and not only by address", "A stranger can come from a thousand machines. Counting by account sees all their tries. Many shops count both."], ["The other side", "Anybody can make Ada wait, by failing in her place. This is why the wait is short, and why the link “I forgot my password” must still work."], ["429", "On a network, the status “429 Too Many Requests” says: wait before you ask again."]],
+      takeaway: "Count what failed, for a short time, for each account. The same idea protects a form, a search, or an API that you pay for.",
+      objectives: { test_time_passes: "python.lists.write" },
+    }),
+    {
+      id: "py9.srv-online",
+      version: 1,
+      kind: "questions",
+      mobile: ["py-http-1"],
+      title: "The site goes online",
+      concepts: ["web-backends"],
+      goal: "Follow a page from the address that people type to the server, and say which step fails.",
+      instructions: [
+        "People type a name. The DNS, a directory of the whole internet, gives the number of the machine for this name. The browser goes there, checks its certificate, then asks for the page. Putting a new version of the site on this machine is called deploying.",
+        "The shop has just moved to a new machine and deployed version 41. Read what the team sees, then answer.",
+      ],
+      code: `10:00  DNS of the shop
+       shop.example        ->  203.0.113.7   may be kept for 3600 s
+       www.shop.example    ->  (nothing)
+       before today, shop.example was 198.51.100.20
+
+10:01  certificate of shop.example: valid until 3 January
+
+10:02  version 41 online (version 40 is kept)
+10:03  GET  /lamps/pier     200
+10:03  GET  /lamps/quay     200
+10:04  POST /orders         500   KeyError: 'MAIL_KEY'
+10:05  POST /orders         500   KeyError: 'MAIL_KEY'
+10:06  GET  /desks/tide     200`,
+      questions: [
+        { id: "q_www", prompt: "Some people type www.shop.example, and the browser says that it cannot find the site. Which step fails?", options: ["The server refuses them", "The DNS has no line for this name", "The certificate is too old", "Version 41 has a mistake"], answer: 1, explain: "Without a number, the browser does not know where to go: nothing arrives in the journal of the server. Add a line for www, and a redirect to the main name.", skill: SKILL + "read" },
+        { id: "q_old", prompt: "At 10:20, a customer still sees the old site. What is the most likely reason?", options: ["Their DNS still gives the old number, for up to one hour", "Version 41 was not deployed", "The phone keeps the old pictures until the customer clears its memory", "The new machine is too slow"], answer: 0, explain: "Answers of the DNS are kept for the time written next to them: here 3600 seconds. So keep the old machine on for a while after a move.", skill: SKILL + "read" },
+        { id: "q_first", prompt: "Nobody can order since 10:04. What do you do first?", options: ["Look for the mistake, however long it takes", "Write to all the customers", "Restart the machine until it works", "Put version 40 back online"], answer: 3, explain: "Customers come first. This is why the last version is kept. Then look for the cause calmly, and check that orders work again.", skill: SKILL + "read" },
+        { id: "q_key", prompt: "The same version works on the computer of the developer. What is different?", options: ["The computer has a newer Python", "On a computer, the orders are never really sent to the shop, so nothing fails", "The setting MAIL_KEY exists there, and not on the new machine", "The code changed on the way"], answer: 2, explain: "Secrets are not in the code: each machine receives them on its own. Keep a list of their names, and let the program stop at the start when one is missing.", skill: SKILL + "read" },
+        { id: "q_day", prompt: "What happens on 4 January if nobody does anything?", options: ["The site stays online, but it can no longer be found in the results of search engines", "Browsers show a warning before the site, and most people leave", "The site becomes slower", "Nothing, if the DNS is right"], answer: 1, explain: "The certificate is over. Most hosts renew it on their own: check that it is on, and ask for a message two weeks before the end.", skill: SKILL + "read" },
+        { id: "q_lock", prompt: "The address starts with https. What does it tell the customer?", options: ["The shop is honest", "The server has no security problem", "The shop never keeps the card number after the payment", "Nobody on the way can read or change what is sent"], answer: 3, explain: "It protects the road, and says that the machine belongs to this name. A false shop can have it too, and the server can still be badly written.", skill: SKILL + "read" },
+      ],
+      hints: ["Follow the order: name, number, certificate, request, code. Ask how far the visitor went.", "A line in the journal means that the visitor reached the server.", "When something breaks just after a change, go back to before the change first."],
+      docs: [["After each deployment", "Do the most important thing yourself: here, one real order. A page that answers 200 does not say that people can buy."]],
+      takeaway: "Name, certificate, server, code, settings: find the step that fails before you repair. And always keep a way back.",
+    },
     {
       id: "py9.srv-trust",
       version: 1,
