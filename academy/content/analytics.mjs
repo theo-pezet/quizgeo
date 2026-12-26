@@ -223,6 +223,48 @@ export const ANALYTICS_LESSONS = [
 
 export const EXECUTIVE_LESSONS = [
   {
+    id: "exec.question",
+    chapter: "executive",
+    title: "From a question to a number",
+    minutes: 14,
+    summary: "People ask in their own words. Find the measure, the lines of the report, and the figure.",
+    prerequisites: ["bud.cash", "cust.ltv-cac"],
+    explain: [
+      "In a lesson, the formula is given. At work, nobody gives it. Someone says “do we keep any money on an order?”, and you have a report with twenty lines.",
+      "Say the question again as “what, divided by what?”. Three words help. “For one…” or “each…” tells you what goes below the line. “All” or “alone” tells you what to count. “Since” or “compared with” tells you the starting point.",
+      "Then choose the lines of the report. Most of them are not for you. A figure that is close to the subject is the usual trap: the sales claimed by an ad platform are not the sales of the shop.",
+      "Answer with three things: the figure, its unit, and what it counts. “€27 per new customer, all marketing included” cannot be misunderstood. “CAC is 27” can.",
+      "Some questions have no single measure. “Is it going well?” needs a question back: well for the cash, for the profit, or for the number of customers?",
+    ],
+    formula: { name: "Read the question", text: "what we want to know ÷ for one of what     (+ the period, and what is counted)" },
+    example: {
+      context: "The owner asks: “Do we pay too much to win a customer?” The report says: ads €9,000, other marketing €3,000, 400 new customers, of whom 250 from the ads, 1,100 orders.",
+      steps: ["What? The money spent to win customers: €9,000 + €3,000 = €12,000", "For one of what? One new customer, from anywhere: 400, not 250 and not 1,100", "€12,000 ÷ 400 = €30", "“Too much” compares two figures: ask what a customer brings"],
+      answer: "€30 per new customer, all marketing included. To say if it is too much, compare it with what a customer leaves.",
+    },
+    mistakes: [
+      { title: "Taking the first figure that looks right", text: "Orders and new customers are both “buyers”. Read what each line counts before you divide." },
+      { title: "Answering with a name", text: "“The MER is 4” means nothing to most people. Say “each euro of marketing goes with €4 of sales”." },
+      { title: "Answering a vague question at once", text: "“Is the campaign good?” has several honest answers. Ask which decision depends on it." },
+    ],
+    checks: [
+      q("below", "executive.question.recall", "“What does each new customer cost us?” What goes below the line?", ["The new customers", "The money spent", "All the orders"], "“Each new customer” means for one new customer, so you divide by their number. The orders also include people who had bought before."),
+      q("start", "executive.question.recall", "“Our sales since last year?” What goes below the line?", ["Last year's sales", "This year's sales", "The sales of both years"], "A change is measured from its starting point, and “since last year” names it."),
+      q("share", "executive.question.recall", "“Out of a hundred visitors, how many buy?” What kind of answer is it?", ["A share, in percent", "An amount, in euros", "A length, in months"], "“Out of a hundred” is what the word percent means."),
+      q("runway", "executive.question.recall", "“How long can we go on like this?” Which two figures do you need?", ["Cash, and what it loses a month", "Sales, and sales last year", "Cash, and the sales of a month"], "The cash is what you have. Divide it by what goes away each month. The sales alone do not say if the cash goes down."),
+      q("both", "executive.question.interpret", "One report says that a new customer costs €22. Another one says €41. Can both be right?", ["Yes: they may not count the same customers", "No: one of them has a mistake", "Yes, but only in two different months"], "All marketing for all new customers gives one figure. The ads alone, for the customers they brought, give another. Ask each report what it counts."),
+      q("vague", "executive.question.interpret", "“Is the new channel worth it?” What do you do first?", ["Ask what must improve: profit, customers or cash", "Send every measure that the channel has, just in case", "Answer with the ROAS, as in every other report"], "“Worth it” depends on the goal. A channel can bring many customers and still use too much cash."),
+      q("platform", "executive.question.interpret", "“How much do we sell for one euro of marketing?” The ad platform shows 5. Why not use it?", ["It counts only the sales that it claims for itself", "It shows sales with a delay of one month", "It counts the ads twice, on purpose"], "The question is about the whole shop. Take all the sales and all the marketing: a platform sees only its own part."),
+      q("answer", "executive.question.interpret", "Which answer can nobody misunderstand?", ["“€30 per new customer, all marketing included”", "“Our CAC is 30 this month, which is better than usual”", "“Around 30, depending on how you look at it”"], "It gives the figure, the unit and what is counted. The second one hides the unit and the costs."),
+    ],
+    exercises: [
+      ex("which", 1, "Which measure, and how much?", "exec.which", { choice: "executive.question.interpret", value: "executive.question.apply" }),
+      ex("asked", 2, "One question, the whole report", "exec.asked", { value: "executive.question.apply" }),
+      ex("three", 3, "Three questions on Monday", "exec.three", all(["a", "b", "c"], "executive.question.apply")),
+    ],
+    professional: "Keep a list of the questions people really ask you. After a few months, it tells you what the dashboard should show.",
+  },
+  {
     id: "exec.dashboard",
     chapter: "executive",
     title: "Executive dashboards",

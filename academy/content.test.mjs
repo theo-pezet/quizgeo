@@ -52,6 +52,21 @@ const iChoose = (n, k) => {
   for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i;
   return c;
 };
+const orderLeaves = (r) => r.revenue / r.orders - r.goods / r.orders - r.parcels / r.orders;
+const ASKED = {
+  contribution: orderLeaves,
+  margin: (r) => 100 - (r.goods / r.revenue) * 100,
+  breakEven: (r) => { let n = Math.max(0, Math.floor(r.fixed / orderLeaves(r)) - 2); while (n * orderLeaves(r) < r.fixed - 1e-6) n++; return n; },
+  runway: (r) => r.cash / r.burn,
+  blended: (r) => r.ads / r.newcomers + r.other / r.newcomers,
+  paid: (r) => r.ads / r.fromAds,
+  payback: (r) => (r.ads + r.other) / (r.newcomers * r.monthly),
+  conversion: (r) => (r.orders / r.visits) * 100,
+  roas: (r) => r.claimed / r.ads,
+  mer: (r) => r.revenue / (r.ads + r.other),
+  growth: (r) => (r.revenue / r.lastYear) * 100 - 100,
+  repeat: (r) => (r.returned / r.past) * 100,
+};
 const FORMULAS = {
   "math.share": ({ part, total }) => ({ share: part / total }),
   "math.per-unit": ({ spend, clicks }) => ({ perUnit: spend / clicks }),
@@ -623,6 +638,10 @@ const FORMULAS = {
     return { naive, seasonal, choice: seasonal <= naive ? 0 : 1 };
   },
   "ana.leakage": ({ actual, fc }) => ({ mae: actual.reduce((t, a, i) => t + Math.abs(a - fc[i]), 0) / actual.length, mape: (100 * actual.reduce((t, a, i) => t + Math.abs(a - fc[i]) / a, 0)) / actual.length }),
+  // Which figures answer each question, written again from the report alone.
+  "exec.which": (r) => ({ value: ASKED[r.ask](r) }),
+  "exec.asked": (r) => ({ value: ASKED[r.ask](r) }),
+  "exec.three": (r) => ({ a: ASKED[r.asks[0]](r), b: ASKED[r.asks[1]](r), c: ASKED[r.asks[2]](r) }),
   "exec.kpi": ({ cash, burn, cac, monthlyContrib }) => ({ runway: cash / burn, payback: cac / monthlyContrib }),
   "exec.missing": ({ rev0, rev1, ads0, ads1 }) => ({ rev: 100 * (rev1 / rev0 - 1), ads: 100 * (ads1 / ads0 - 1), ratio: (rev1 - rev0) / (ads1 - ads0) }),
   "exec.strategies": ({ cash0, fixed, base, firstContrib, floor, plans }) => {
@@ -883,6 +902,7 @@ test("worked examples are arithmetically right", () => {
     "ana.geo": [[(1200 / 1000 - 1) * 100, 20], [2200 / 2000, 1.1], [1000 * 1.1, 1100], [(1200 / 1100 - 1) * 100, 9.09]],
     "ana.rfm": [[6 >= 5 ? 3 : 2, 3], [60 <= 90 ? 2 : 1, 2]],
     "ana.forecast": [[(10 + 10 + 15) / 3, 11.67], [((10 / 100 + 10 / 120 + 15 / 150) / 3) * 100, 9.44]],
+    "exec.question": [[9000 + 3000, 12000], [12000 / 400, 30]],
     "exec.dashboard": [[480000 / 60000, 8], [45 / 9, 5]],
     "exec.allocation": [[3000 - 1000, 2000], [80 < 100 ? 100 : 0, 100]],
     "exec.risk": [[0.5 * 300 + 0.5 * -200, 50], [0.5 * 300, 150], [150 - 50, 100]],

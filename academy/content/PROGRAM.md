@@ -363,7 +363,9 @@ All values are checked in `stats/num.test.mjs` against SciPy 1.18.1 and NumPy 2.
   - carry-over and saturation;
   - expected value against downside, simulated over 1,000 companies.
 
-### Chapter 9 — Executive Decision-Making (5 lessons, 9 generators, 20 questions)
+### Chapter 9 — Executive Decision-Making (6 lessons, 12 generators, 28 questions)
+
+`exec.question` (“From a question to a number”) opens the chapter since December 2026: the learner chooses the measure (`exercises/questions.mjs`).
 - **Lessons:**
   - dashboards built from the objective (indicator → decision), with the information that is missing;
   - allocation between growth, profit and cash under a cash floor;

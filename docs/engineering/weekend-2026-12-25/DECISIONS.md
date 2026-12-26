@@ -1276,3 +1276,22 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 - L'étiquette dit « JavaScript » au lieu de « Experimental JavaScript » pour les modules corrigés. Les modules 2 et 3 la gardent : un test publié la fixe.
 
 **Limite.** La liste vient de mon jugement. « recursion » ne trouve rien : le sujet n'est pas enseigné.
+
+## D-171 — Finance : « From a question to a number », choisir soi-même la mesure
+
+**Constat.** Tous les exercices de Finance nomment ce qu'il faut calculer. Au travail, on reçoit une question ordinaire et un rapport plein de chiffres : choisir la mesure est la moitié du travail, et rien ne l'exerçait.
+
+**Décision.** Une leçon ouvre le chapitre « Executive Decision-Making ». Douze questions du quotidien (« Pour un euro de marketing, combien vend toute la boutique ? »), un rapport de dix-sept lignes, trois niveaux :
+1. choisir la mesure parmi quatre, puis calculer avec cinq lignes ;
+2. une question, le rapport entier, sans liste de mesures ;
+3. trois personnes, trois questions, trois domaines.
+
+Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreur de calcul courante est expliquée.
+
+**Écarté.** Une séance « mélangée » de cas existants : les énoncés nomment déjà la formule, elle n'aurait rien ajouté aux révisions.
+
+**Vérifié.** Réponses recalculées par une autre formule sur 300 tirages. Un test vérifie que la mesure n'est jamais nommée avant la correction.
+
+**Défaut trouvé en regardant la page sur téléphone.** Dans les tableaux de Finance, un montant pouvait se couper : « €45,00 » puis « 0 ». Onze exercices touchés, dont neuf anciens. Corrigé : aucun mot ni chiffre coupé à 390 px ; à 320 px, deux tableaux défilent dans leur cadre.
+
+**À auditer.** La formulation des douze questions, et le nom « Retention rate » pour la part des clients du trimestre passé qui rachètent. Après un retour à QA9, un exercice de cette leçon laissé ouvert arrête l'enregistrement de Finance, comme pour toute leçon créée après QA9.

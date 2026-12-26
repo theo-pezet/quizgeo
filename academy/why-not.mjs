@@ -247,6 +247,25 @@ export const WHY_NOT = {
     ["The decision was bad", "The reference knew things that you could not know. It shows what was possible, not what you should have seen."],
     ["Nothing", "One month does not prove much, but it separates what was expected from what came by luck."],
   ],
+  // Each measure answers another question: say which one.
+  "exec.which": [
+    ["Contribution per order", "This says how many euros an order leaves, once the costs that come with it are paid. It answers “what do we keep on an order?”."],
+    ["Average order value", "This is the sales divided by the orders. It answers “how much does a customer spend at once?”, before any cost."],
+    ["Gross margin rate", "This is a share of the sales, left once the goods are paid. It answers “out of €100 of sales, what is left?”."],
+    ["Blended CAC", "This is all the marketing divided by all the new customers. It answers “what did one new customer cost us?”."],
+    ["Markup", "This compares the profit with the cost of the goods. It answers “how much do we add to what we paid?”."],
+    ["Conversion rate", "This is the orders divided by the visits. It answers “out of 100 visits, how many buy?”."],
+    ["Break-even orders", "This is a number of orders. It answers “how many must we sell to pay the fixed costs?”."],
+    ["Orders per visit", "This is the conversion rate without the percent. It speaks about visits, not about costs."],
+    ["Retention rate", "This follows a group of customers. It answers “how many of them came back?”."],
+    ["Months of cash left", "This is the cash divided by what goes away each month. It answers “how long can we go on?”."],
+    ["CAC payback", "This is a number of months for one customer. It answers “when has this customer paid back what they cost?”."],
+    ["Sales growth", "This compares the sales of two periods. It answers “are we selling more than before?”."],
+    ["Paid-media CAC", "This is the ads alone, divided by the customers they brought. It answers “what do the ads pay for one customer?”."],
+    ["Cost per order", "This divides by all the orders, also those of people who had already bought. The question is about something else."],
+    ["ROAS", "This uses the sales that the ad platform claims. It answers “what do the ads bring, by their own count?”."],
+    ["MER", "This is all the sales divided by all the marketing. It answers “what does the whole shop sell for one euro of marketing?”."],
+  ],
 };
 
 export function whyNot(id, option) {
