@@ -384,3 +384,4 @@
 - Page Learn : les laboratoires prévus montrent le travail déjà disponible ; sommaire des Missions avec les laboratoires utilisés (D-216).
 - Mission « Do AI assistants recommend us? » : questions choisies, hasard, valeur des visites, prix (D-217).
 - Page Missions sur téléphone : étape suivante en entier, les autres en court (D-218).
+- Module 18 de Python : compter qui est nommé, et le doute quand les réponses se ressemblent (D-219).

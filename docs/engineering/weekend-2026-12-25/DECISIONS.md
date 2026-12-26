@@ -1855,3 +1855,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Sur téléphone, seule l'étape suivante garde sa raison ; les autres gardent leur titre et ce qu'on y produit. « Not started » disparaît pour l'œil et reste lu par les lecteurs d'écran, comme dans la liste Python. L'étape suivante est aussi annoncée (`aria-current`). Rien ne change sur ordinateur.
 
 **Résultat.** 7 477 px, avec une mission de plus. Replier les parcours a été écarté : le sommaire du haut mène déjà à chacun, et un parcours fermé cacherait ce qu'il propose.
+
+## D-219 — Compter les réponses d'un assistant, puis en douter
+
+**Pourquoi.** La mission de D-217 lit un rapport ; il manquait de savoir le produire. Deux activités au module 18 : « Who is in the answers? » (nom entier, une réponse compte une fois, questions qui contiennent déjà le nom écartées) et « 200 answers, or ten questions? » (tirer des questions, pas des réponses : l'intervalle passe de 6–14 % à 0–28 %).
+
+**Contrôle.** Autres bonnes écritures acceptées, 15 erreurs types refusées. Banc d'erreurs automatiques : 55 variantes, 18 acceptées, toutes sur les données d'exemple ou trop petites pour changer le résultat (1 %). Navigateur : une erreur expliquée puis la bonne réponse, pour chacune.
+
+**Limites.** Réponses inventées, aucun service appelé. Les bornes attendues ont une marge, car le tirage est au hasard. Inconnues de QA9.
