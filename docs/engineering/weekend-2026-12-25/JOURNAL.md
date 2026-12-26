@@ -269,3 +269,4 @@
 - PR 146 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `81fccac`.
 - Tableur sur téléphone : 18 feuilles sur 24 cachaient des cellules à remplir ; un bouton y mène (D-152).
 - Python sur téléphone : un tableau imprimé garde ses colonnes et glisse (D-153).
+- PR 147 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `c7ecd70`.
