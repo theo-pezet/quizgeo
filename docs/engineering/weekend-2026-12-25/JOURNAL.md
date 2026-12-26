@@ -431,3 +431,4 @@
 - PR 187 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `c6a53cf`.
 - Python : module « On the side of the server », six activités (D-253). Liens vers les modules rendus indépendants de leur rang (D-254).
 - IA : jetons, température, attention (D-255).
+- PR 188 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `7b5591d`.
