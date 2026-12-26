@@ -1993,3 +1993,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Le texte de chaque exercice publié est identique une fois les lignes réunies (tous les générateurs, trois tirages, et toutes les questions rapides). 46 essais dans le navigateur.
 
 **Au passage.** Cette vue a montré une consigne ambiguë dans la leçon des paniers (« Round to a whole number » semblait viser trois réponses) : corrigée avant la fusion.
+
+## D-233 — ATLAS, module 6 : « A review that wants to be code » (XSS)
+
+**Pourquoi.** « xss » ne menait à rien, alors que c'est la faille la plus courante d'un site qui affiche les mots de ses clients. Le laboratoire interdit `innerHTML` : l'exercice travaille donc sur un texte HTML, comme celui d'un courriel ou d'une page faite par un serveur.
+
+**Contenu.** Écrire `reviewHtml(review)` : les quatre signes à échapper, dans le texte et dans un attribut, le `&` d'abord. Compétence `web.security-text.apply`. Rien ne s'exécute : la page montre le texte produit.
+
+**Contrôle.** Le corrigé est lu par un vrai navigateur : les mêmes mots, une seule balise, un seul attribut. Huit erreurs types refusées, deux autres écritures acceptées. Le laboratoire n'accepte pas les expressions régulières, réponse la plus courante ailleurs : le message conseille maintenant `replaceAll`.
+
+**Limites.** Ni adresses dans `href`, ni texte dans un script : autres contextes, non traités. Placé après le projet du module, pour ne pas toucher aux exercices figés. Aucun changement du moteur d'isolation. Inconnu de QA9.

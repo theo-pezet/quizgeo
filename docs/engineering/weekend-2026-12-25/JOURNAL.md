@@ -404,3 +404,4 @@
 - Leçon Finance sur les achats : retour sur investissement, valeur aujourd’hui, payer maintenant ou plus tard (D-230).
 - Leçon Finance sur les paniers abandonnés : l’étape à réparer, ce qu’une relance ajoute, le prix d’une remise (D-231).
 - Finance : une ligne par question, sans changer un mot (D-232).
+- ATLAS : un avis de client qui devient du code (XSS), et comment l’empêcher (D-233).

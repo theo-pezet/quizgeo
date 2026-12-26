@@ -71,6 +71,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "npv, net present value, present value, discounting, investment, roi of a project, capex, loan, interest rate, sunk cost, valeur actuelle nette, van, investissement, emprunt": "worth buying",
   "abandoned cart, abandoned carts, cart abandonment, checkout, checkout rate, basket abandonment, cart recovery, panier abandonné, paniers abandonnés": "nobody pays",
   "upsell, upselling, cross sell, cross selling, bundle": "bigger basket",
+  "xss, cross site scripting, cross-site scripting, html injection, code injection, escaping, escape html, sanitize": "wants to be code",
   "tam, sam, som, tam sam som, addressable market, market sizing, market potential, taille de marché, étude de marché, market study": "market size",
   "satisfaction, customer satisfaction, satisfaction score, net promoter score, csat, questionnaire, feedback, poll": "nps",
   "robots txt, robots, robots.txt, crawl, crawler, googlebot, disallow, indexing, noindex, not indexed, technical seo": "disappeared from google",
