@@ -66,6 +66,7 @@ export const CODE_WORDS = [
   g("Models and AI", [
     ["Model", "modèle", "A calculation adjusted on examples, which then gives an answer for a new case.", "py9.model-learn"],
     ["Clustering", "regroupement, partitionnement", "Putting together the rows that look alike, when nobody has given the right answers. You choose how many groups.", "py9.model-groups"],
+    ["localStorage", "stockage local du navigateur", "Small texts that the browser keeps for a site after the page is closed. Never a password.", "atlas.forms-quality-basket"],
     ["Training", "entraînement", "Changing the numbers inside a model, little by little, to make fewer mistakes on the examples.", "py9.model-one-step"],
     ["Overfitting", "surapprentissage", "A model that knows its examples by heart and fails on new cases. Always judge it on data it never saw.", "py9.model-unseen"],
     ["LLM", "grand modèle de langage", "A model that writes a text one piece after the other, choosing what is likely to come next. Likely does not mean true.", "py9.llm-next-word", "Large language model"],

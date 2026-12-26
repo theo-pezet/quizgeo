@@ -438,3 +438,4 @@
 - Direction : leçon « Plan a quarter », trois exercices (D-259).
 - Python : regroupement de clients (k-means) à la main (D-260).
 - Python : projet « The shop moves to a new site » (D-261).
+- ATLAS : « The basket that forgets everything », garder des données dans le navigateur (D-262).

@@ -31,6 +31,7 @@ const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 // Frozen once published: any difference needs a new version, not a new value here.
 const FINGERPRINTS = {
   "atlas.forms-quality-back@1": "bea6ae360dabdf413d7a98a05b31ea36",
+  "atlas.forms-quality-basket@1": "098e291b10525ab75208604f09cb1105",
   "atlas.forms-quality-checks@1": "27ff31608a8f50324a38aa93ef53ceb9",
   // Was 5581639523bf7207a6d1b73bccd0abdc: only its rank changed, 6 to 8 (D-167).
   "atlas.forms-quality-import@1": "6f1add7d4bb99e9a2537d46dff9fc302",
@@ -138,6 +139,17 @@ const MUTANTS = [
   ["reviews", "only the first <", 'replaceAll("<"', 'replace("<"', ["no-tag"]],
   ["reviews", "forgets >", '\n    .replaceAll(">", "&gt;")', "", ["no-tag", "name-closed"]],
   ["reviews", "removes script only", 'text\n    .replaceAll("&", "&amp;")', 'text.replaceAll("script", "")\n    .replaceAll("&", "&amp;")', ["no-tag"]],
+  ["basket", "never saves", '    store.setItem("basket", JSON.stringify(basket));\n', "", ["each-change", "refused"]],
+  ["basket", "saves the object itself", "JSON.stringify(basket)", "basket", ["each-change"]],
+  ["basket", "saves one quantity", "JSON.stringify(basket)", "JSON.stringify({ lamp: basket.lamp })", ["each-change"]],
+  ["basket", "another name", 'store.setItem("basket"', 'store.setItem("Basket"', ["each-change"]],
+  ["basket", "null breaks the page", ' || data === null', "", ["comes-back", "each-change", "damaged"]],
+  ["basket", "takes a text for a number", 'typeof value === "number" && ', "", ["damaged"]],
+  ["basket", "half a box", "value % 1 === 0 && ", "", ["damaged"]],
+  ["basket", "less than zero", " && value >= 0", "", ["damaged"]],
+  ["basket", "one bad quantity empties all", "return { lamp: quantity(data.lamp), box: quantity(data.box) };", "return quantity(data.lamp) === data.lamp && quantity(data.box) === data.box ? data : { lamp: 0, box: 0 };", ["damaged"]],
+  ["basket", "a full memory cancels the click", 'show(" (not saved)");', 'basket[name] = basket[name] - 1;\n    show(" (not saved)");', ["refused"]],
+  ["basket", "says nothing", 'show(" (not saved)");', 'show("");', ["refused"]],
   ["import", "asks again for unknown ids", "known[id] === undefined", "!known[id]", ["fast"]],
   ["import", "loads before the format", "    const line = lines[i];", "    const line = lines[i];\n    if (line && line.id) {\n      productOf(line.id);\n    }", ["fast"]],
   ["import", "lines counted from 0", 'addLine(refused, "Line " + (i + 1) + ": wrong format")', 'addLine(refused, "Line " + i + ": wrong format")', ["refused"]],
@@ -196,6 +208,18 @@ const reviewHtml = (r) => '<p title="' + safe(r.name) + '">' + safe(r.text) + "<
 function reviewHtml(review) {
   return \`<p title="\${safe(review.name)}">\${safe(review.text)}</p>\`;
 }`],
+    ["basket", `const store = openStore();
+let basket = { lamp: 0, box: 0 };
+try { basket = Object.assign(basket, JSON.parse(store.getItem("basket"))); } catch (e) { basket = { lamp: 0, box: 0 }; }
+for (const name of ["lamp", "box"]) { if (!Number.isInteger(basket[name]) || basket[name] < 0) { basket[name] = 0; } }
+function save(mustSay) {
+  let end = "";
+  try { store.setItem("basket", JSON.stringify({ box: basket.box, lamp: basket.lamp })); } catch (e) { end = mustSay ? " (not saved)" : ""; }
+  document.getElementById("status").textContent = \`Lamps: \${basket.lamp}, boxes: \${basket.box}\` + end;
+}
+document.getElementById("addLamp").addEventListener("click", () => { basket.lamp++; save(true); });
+document.getElementById("addBox").addEventListener("click", () => { basket.box++; save(true); });
+save(false);`],
     ["speed", `const orders = ordersOfTheDay();
 const products = {};
 orders.forEach(function (order) { products[order.id] = products[order.id] || loadProduct(order.id); });

@@ -2245,3 +2245,13 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Contrôles.** Chiffres recalculés en JavaScript, 16 erreurs habituelles refusées, une autre écriture acceptée, parcours dans une vraie page. L'essai en navigateur a trouvé un nom de fichier refusé par le chargeur (trait bas) que les essais Node ne voyaient pas : corrigé, et l'existence des fichiers est maintenant contrôlée.
 
 **Limites.** Pas de vrai serveur ni de fichier de configuration (`_redirects`, `.htaccess`). Codes 301/404/410 traités dans l'activité, pas dans le projet. Projet absent de QA9.
+
+## D-262 — ATLAS : le panier qui ne s'oublie plus
+
+**Lacune.** Garder des données dans le navigateur (`localStorage`) : base du métier, absente.
+
+**Choix.** Le Runner n'ouvre toujours aucun stockage. Le code de la boutique donne `openStore()`, un objet en mémoire avec `getItem` et `setItem` ; l'exercice dit qu'on écrit `localStorage` sur une vraie page. Aucun changement du Runner, du contrat ni de la CSP.
+
+**Contenu.** Lire et réparer un panier abîmé, enregistrer chaque changement, continuer quand la mémoire refuse. Compétence `web.quality-storage.apply`. Onze programmes faux refusés, une autre écriture acceptée.
+
+**Limites.** Pas de vrai rechargement de page dans l'exercice. Deux onglets ouverts : expliqué, pas pratiqué. Une seule activité pour cette compétence.
