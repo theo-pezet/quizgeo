@@ -121,6 +121,12 @@ jobs:
                   print(name, browser.version)
                   browser.close()
           PY
+      # In the container the checkout belongs to another user, and git refuses to
+      # read it. One isolation test compares the served commit with git's.
+      - name: Let git read this checkout
+        env:
+          HOME: /root
+        run: git config --global --add safe.directory "$PWD"
       - name: Browser tests
         timeout-minutes: 15
         env:
