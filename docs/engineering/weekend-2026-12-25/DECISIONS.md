@@ -1136,3 +1136,15 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Écarté.** Remettre en page les textes de Finance : mesurés, ils sont courts (16 à 21 mots en général, 60 au plus).
 
 **Limites.** Un nom de cellule seul (`B2`) reste du texte. Une formule longue passe à la ligne sur téléphone.
+
+## D-161 — Python : dire pourquoi l'option choisie est fausse
+
+**Problème.** Les 23 exercices de lecture posent 124 questions à choix. Après une erreur, tout le monde lisait la même explication, qui ne parlait pas toujours de l'option cochée. Finance le fait depuis D-149.
+
+**Décision.** Les 372 mauvaises options ont chacune leur raison (`python/content/why-wrong.mjs`), affichée avant l'explication générale. Questions, réponses et notation ne changent pas. Les raisons sont liées à la version de l'exercice.
+
+**Contrôle.** Un test exige une raison pour chaque mauvaise option, aucune pour la bonne, 30 mots au plus et aucun doublon.
+
+**Écarté.** Allonger l'explication commune : elle deviendrait un bloc que personne ne lit.
+
+**Limites.** Le test vérifie la présence, pas la justesse : 372 textes écrits et relus par moi seul, à auditer.
