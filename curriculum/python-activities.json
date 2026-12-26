@@ -2218,6 +2218,17 @@
    ]
   },
   {
+   "id": "python:py8.two-steps",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-queries.write"
+   ]
+  },
+  {
    "id": "python:py8.counted-twice",
    "version": 1,
    "module": "sql-questions",
@@ -5050,6 +5061,16 @@
    "from": "python:py8.left-join",
    "type": "practises",
    "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py8.two-steps",
+   "type": "practises",
+   "to": "concept:sql-queries"
+  },
+  {
+   "from": "python:py8.two-steps",
+   "type": "practises",
+   "to": "concept:sql-joins"
   },
   {
    "from": "python:py8.counted-twice",

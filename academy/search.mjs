@@ -78,6 +78,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "ebit, amortization, amortissement, depreciation, operating income, excédent brut d'exploitation, ebe": "ebitda",
   "working capital requirement, bfr, besoin en fonds de roulement, cash conversion cycle, accounts receivable, payment terms": "working capital",
   "interview, interviews, customer interview, customer interviews, user research, ux research, usability, usability test, usability testing, user test, user testing, ux, qualitative research, focus group, entretien client, test utilisateur": "talk to ten customers",
+  "cte, ctes, common table expression, subquery, subqueries, nested query, with clause, sous requête": "average order",
   "unit test, unit tests, test suite, tdd, pytest, tester son code": "tests that catch bugs",
   "cta, call to action, call to actions, appel à l'action": "advert arrives",
   "web scraping, scraping, scrape, scraper": "saved html",

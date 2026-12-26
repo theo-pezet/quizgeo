@@ -298,6 +298,7 @@ export const REFERENTIALS = Object.freeze({
   "py9.intent@1": freezeTests({"test_each_group":"python.seo-technical-audit.write","test_whole_words":"python.seo-technical-audit.write","test_capital_letters":"python.seo-technical-audit.write","test_order":"python.conditionals.write","test_totals":"python.dictionaries.write","test_new_searches":"python.seo-technical-audit.write"}),
   "py9.rivals@1": freezeTests({"test_two_pages":"python.seo-technical-audit.write","test_small_share":"python.seo-technical-audit.write","test_most_clicks_first":"python.lists.write","test_several_months":"python.dictionaries.write","test_other_share":"python.seo-technical-audit.write","test_new_report":"python.seo-technical-audit.write"}),
   "py9.llm-agent@1": freezeTests({"test_answer_at_once":"python.language-models-in-code.write","test_one_tool":"python.language-models-in-code.write","test_history":"python.language-models-in-code.write","test_unknown_tool":"python.language-models-in-code.write","test_tool_that_fails":"python.exception-handling.write","test_stop":"python.loops.write","test_new_chain":"python.language-models-in-code.write"}),
+  "py8.two-steps@1": freezeTests({"test_two_orders":"python.sql-queries.write","test_cancelled":"python.sql-queries.write","test_example":"python.sql-queries.write","test_new_data":"python.sql-queries.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

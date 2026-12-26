@@ -413,3 +413,4 @@
 - Finance : EBITDA, amortissement et besoin en fonds de roulement (D-238).
 - Python : un contrôle trop lourd allégé, après un échec de CI sur la PR 184 (D-239).
 - Statistiques : parler à dix clients, et ce que dix personnes permettent de dire (D-240).
+- SQL : une question en deux étapes, avec `WITH`, avant d’en avoir besoin (D-241).

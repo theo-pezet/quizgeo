@@ -2059,3 +2059,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contenu.** Leçon `stat.interviews`, après les enquêtes : poser des questions qui ne contiennent pas la réponse, regarder sans aider. Trois exercices : la chance de rencontrer un problème avec quelques personnes ; compter les gens et non les phrases ; quoi réparer d'abord. La leçon répète qu'un petit groupe ne donne pas une part de tous les clients.
 
 **Limites.** Suppose des personnes tirées au hasard (dit). L'ordre de réparation ignore la valeur des commandes et le coût du travail. Chiffres inventés. L'entretien lui-même ne se pratique pas dans l'application. Inconnu de QA9.
+
+## D-241 — SQL : « How much is an average order? », la marche qui manquait
+
+**Défaut de progression.** `WITH` était exigé dans six corrigés et expliqué pour la première fois dans le dernier indice d'une réparation.
+
+**Contenu.** `py8.two-steps`, juste avant cette réparation : le code de départ fait la première étape ; l'apprenant la nomme, puis calcule la moyenne et le maximum. Six réponses fausses refusées (dont la moyenne par ligne), deux autres écritures acceptées (sous-requête, deux `WITH`), 300 tirages.
+
+**Limites.** Un `WITH` à la fois ; pas de requête récursive. Les exercices suivants ne changent pas. Inconnu de QA9.
