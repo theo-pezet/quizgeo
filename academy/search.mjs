@@ -67,6 +67,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "seo, google, search engine, search engines, search console, ranking, meta description, title tag, snippet, serp, référencement": "list of results",
   "open graph, og tags, og image, social card, link preview, share image, twitter card, partage": "shared link",
   "structured data, schema.org, json ld, jsonld, rich result, rich results, rich snippet, product schema, données structurées": "a search engine reads",
+  "attribution, last click, traffic source, traffic sources, source report": "the buyers come from",
   "utm, utms, utm tag, utm tags, utm source, tracking link, tracking links, campaign url, campaign tagging": "links of a newsletter",
   "raise a price, raise the price, raise prices, price increase, price rise, increase prices, pricing strategy, elasticity, price elasticity, inflation, hausse de prix, augmenter un prix": "lamp cost more",
   "ai overview, ai overviews, ai search, ai visibility, visibility, geo, aeo, generative engine optimization, perplexity, brand mention, brand mentions, share of voice, visibilité": "ai assistants",

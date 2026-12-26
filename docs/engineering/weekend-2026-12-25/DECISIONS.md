@@ -2369,3 +2369,9 @@ Le module serveur avait onze exercices et aucun projet pour les réunir. L'appre
 Second exercice pour `web.security-text.apply`. Il comble une limite notée en D-233 : `javascript:` passe dans un `href` même quand le texte est échappé. L'apprenant écrit la liste de ce qui est accepté (`https://`, `http://`) et non celle de ce qui est interdit, puis échappe l'adresse. Onze programmes faux refusés, une autre écriture acceptée. Runner inchangé.
 
 **Limites.** Le code produit une ligne de HTML, il n'est pas cliqué. Les adresses de courriel et les adresses internes sont refusées par la consigne. Une adresse acceptée peut mener à un faux site : c'est dit dans la note.
+
+## D-276 — ATLAS : lire les liens d'une campagne
+
+Second exercice pour `web.measure-links.apply`. Le premier fabrique les liens ; celui-ci les lit : retrouver `utm_source`, nettoyer le nom, compter visites, commandes et ventes par source, et montrer « unknown » au lieu de cacher ce qu'on ignore. Treize programmes faux refusés, une autre écriture acceptée. Runner inchangé.
+
+**Limites.** Chaque commande est donnée à la visite où elle est payée : la note le dit et en montre le défaut. Le coût des actions n'est pas dans l'exercice. Seuls `+` et `%20` sont traités dans les adresses.

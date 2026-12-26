@@ -633,4 +633,88 @@ const links = {
   },
 };
 
-export const MEASURE_ITEMS = Object.freeze([events, consent, form, purposes, funnel, split, report, links].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 8 })));
+// ---- 9. The visits that come back ------------------------------------------
+
+const orderWord = (n) => `${n} ${n === 1 ? "order" : "orders"}`;
+const visitWord = (n) => `${n} ${n === 1 ? "visit" : "visits"}`;
+const SOURCES = (visits) => `for (const shopRow of sourceReport(${js(visits)})) {
+  const shopLine = document.createElement("li");
+  shopLine.textContent = shopRow.source + ": " + shopRow.visits + (shopRow.visits === 1 ? " visit, " : " visits, ") + shopRow.orders + (shopRow.orders === 1 ? " order, " : " orders, ") + shopRow.sales + " €";
+  document.querySelector("#sources").append(shopLine);
+}`;
+// Written another way than the solution: the model must not copy its mistakes.
+const sourceOf = (address) => {
+  const found = /^[^?#]*\?(?:[^#]*&)?utm_source=([^&#]*)/.exec(address);
+  return found?.[1] ? found[1].toLowerCase().replace(/%20|[+_]/g, "-") : "unknown";
+};
+const visitsFrom = {
+  id: "atlas.forms-measure-sources",
+  kind: "activity",
+  title: "Where did the buyers come from?",
+  summary: "Read the links of the visits, and count the sales of each source.",
+  skills: ["web.measure-links.apply"],
+  document: page("Sales of the week", list("sources", "Sales by source")),
+  given: [
+    { address: "/lamps?utm_source=Newsletter&utm_medium=email", paid: 48 },
+    { address: "/lamps?q=oak&utm_source=newsletter#reviews", paid: 0 },
+    { address: "/lamps?utm_source=Partner_Shop", paid: 64 },
+    { address: "/lamps", paid: 24 },
+  ],
+  harness: SOURCES,
+  concept: [
+    "The links of a campaign carry a name: utm_source=newsletter. When the visits arrive, a program reads this name and adds up the sales. That is all a report by source does.",
+    "The values of an address are between ? and #, with & between them. Each one is a name, then =, then a value. Look for the exact name: old_utm_source is another one.",
+    "Old links were written by hand. Clean the names when you read them, or Newsletter and newsletter become two lines. In an address, a space is written + or %20.",
+    "A visit without a name is not a “direct” visit of somebody who loves the shop. It can come from an app, a private message or an old link. Write unknown: a report must show what it does not know.",
+  ],
+  example: 'function valueOf(text, name) {\n  // text: "size=40&wood=oak"\n  for (const part of text.split("&")) {\n    if (part.startsWith(name + "=")) {\n      return part.slice(name.length + 1);\n    }\n  }\n  return "";\n}\n\nconsole.log(valueOf("size=40&wood=oak", "wood")); // oak',
+  brief: "The shop paid for a newsletter, two creators and a partner. Before it pays again, it wants to know which of them brought orders. You have the address of each visit, and what the person paid: 0 if they bought nothing.",
+  tasks: [
+    "Write function sourceReport(visits). Each visit is { address, paid }. It returns a list with one object for each source: { source, visits, orders, sales }.",
+    "The source is the value of utm_source, in small letters, with - in the place of _, + and %20. If the value is missing or empty, the source is unknown.",
+    "visits counts all the visits, orders counts those where paid is more than 0, and sales is the sum of paid.",
+    "The largest sales come first. If two sources have the same sales, the one with the fewest visits comes first: it needed fewer people.",
+  ],
+  starter: 'function sourceReport(visits) {\n  // One line for all the visits. Where did they come from?\n  return [{ source: "unknown", visits: visits.length, orders: 0, sales: 0 }];\n}\n',
+  solution: 'function sourceOf(address) {\n  const beforeHash = address.split("#")[0];\n  const start = beforeHash.indexOf("?");\n  if (start === -1) {\n    return "unknown";\n  }\n  for (const part of beforeHash.slice(start + 1).split("&")) {\n    if (part.startsWith("utm_source=")) {\n      const name = part.slice("utm_source=".length).toLowerCase();\n      return name.replaceAll("%20", "-").replaceAll("+", "-").replaceAll("_", "-") || "unknown";\n    }\n  }\n  return "unknown";\n}\n\nfunction sourceReport(visits) {\n  const rows = [];\n  for (const visit of visits) {\n    const source = sourceOf(visit.address);\n    let row = rows.find((r) => r.source === source);\n    if (row === undefined) {\n      row = { source: source, visits: 0, orders: 0, sales: 0 };\n      rows.push(row);\n    }\n    row.visits = row.visits + 1;\n    if (visit.paid > 0) {\n      row.orders = row.orders + 1;\n      row.sales = row.sales + visit.paid;\n    }\n  }\n  return rows.sort((a, b) => b.sales - a.sales || a.visits - b.visits);\n}\n',
+  solutionNote: "sourceOf answers one question and always gives a name, so the report has no special case. This report gives each order to the visit where it was paid. Somebody can read the newsletter on Monday and come back alone on Friday: the newsletter then receives nothing. Compare the sales with the price of each action before you decide, and look at more than one week.",
+  hints: [
+    "Write sourceOf(address) alone first. Cut at the #, then take what follows the ?, then split at each &.",
+    'startsWith("utm_source=") finds the exact name. includes would also accept old_utm_source=, or a value that holds these letters.',
+    "For each visit, look for the row of its source. If there is none, create it with three zeros. Then add this visit. Sort at the end.",
+  ],
+  checks: { "one-line": "A source has one line, however its name was written", "right-value": "The source is read at the right place", "unknown-shown": "Visits without a name are shown", "figures": "Visits, orders, sales and order of the lines are right" },
+  skillChecks: { "web.measure-links.apply": ["one-line", "right-value", "unknown-shown", "figures"] },
+  model: {
+    load(w, given) {
+      const sources = [...new Set(given.map((v) => sourceOf(v.address)))];
+      const rows = sources.map((source) => {
+        const mine = given.filter((v) => sourceOf(v.address) === source);
+        return { source, visits: mine.length, orders: mine.filter((v) => v.paid).length, sales: mine.reduce((n, v) => n + v.paid, 0) };
+      });
+      rows.sort((a, b) => b.sales - a.sales || a.visits - b.visits);
+      w["sources.items"] = rows.map((x) => `${x.source}: ${visitWord(x.visits)}, ${orderWord(x.orders)}, ${x.sales} €`).join(" | ");
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const see = ["sources.items"], where = r.pick(["/lamps", "/desks", "/boxes"]), who = r.pick(["Paper Shop", "Oak Club", "Wood Week"]), a = r.int(20, 90), b = r.int(100, 180);
+    const visit = (query, paid = 0) => ({ address: `/lamps${query}`, paid });
+    const make = (check, label, given, generated = false) => ({ check, label, see, given, actions: [], generated });
+    return [
+      make("one-line", "Capitals and _", [visit("?utm_source=Newsletter", 48), visit("?utm_source=newsletter", 24), visit("?utm_source=Partner_Shop", 12), visit("?utm_source=partner-shop")]),
+      make("one-line", "Spaces in an address", [visit("?utm_source=oak+club+paris", 12), visit("?utm_source=Oak%20Club%20Paris", 24), visit("?utm_source=oak_club_paris")]),
+      make("one-line", "Another source", [{ address: `${where}?utm_source=${who.replace(" ", "+")}`, paid: a }, { address: `${where}?utm_source=${who.replace(" ", "%20").toUpperCase()}`, paid: b }, { address: where, paid: 5 }], true),
+      make("right-value", "Other values around it", [visit("?q=oak&utm_source=newsletter&utm_medium=email", 48), visit("?utm_medium=social&utm_source=instagram", 24)]),
+      make("right-value", "The # and what follows", [visit("?utm_source=newsletter#reviews", 48), visit("#top?utm_source=lost", 24)]),
+      make("right-value", "Names that look like it", [visit("?old_utm_source=paper&utm_source=newsletter", 48), visit("?utm_source_old=paper", 24), visit("?q=utm_source", 12)]),
+      make("unknown-shown", "No name, or an empty one", [visit("", 48), visit("?utm_source=", 24), visit("?utm_source=&utm_medium=email"), visit("?utm_source=newsletter", 12)]),
+      make("unknown-shown", "Another week", [{ address: `${where}?page=${a}`, paid: b }, { address: `${where}?utm_medium=email`, paid: a }, { address: `${where}?utm_source=news${a}`, paid: 1 }], true),
+      make("figures", "Many visits, few orders", [visit("?utm_source=creator"), visit("?utm_source=creator"), visit("?utm_source=creator", 24), visit("?utm_source=partner", 64)]),
+      make("figures", "The same sales", [visit("?utm_source=creator", 24), visit("?utm_source=creator"), visit("?utm_source=partner", 24), visit("?utm_source=paper"), visit("?utm_source=paper"), visit("?utm_source=radio")]),
+      make("figures", "Other sales", [{ address: `${where}?utm_source=first`, paid: a }, { address: `${where}?utm_source=second`, paid: b }, { address: `${where}?utm_source=first`, paid: 0 }, { address: `${where}?utm_source=second`, paid: 9 }], true),
+    ];
+  },
+};
+
+export const MEASURE_ITEMS = Object.freeze([events, consent, form, purposes, funnel, split, report, links, visitsFrom].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 8 })));
