@@ -1,5 +1,6 @@
 // Shows the code inside a sentence as code: “Write roas(revenue, spend)”.
-// Only what cannot be a word of English: a call, an index, a name_like_this.
+// Only what cannot be a word of English: a call, an index, a name_like_this,
+// a nameLikeThis, an object.property the #id of an element or a <tag>.
 const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const PAIRS = { "(": ")", "[": "]", "{": "}" };
 
@@ -26,12 +27,13 @@ function closing(text, from) {
 export function codeParts(text) {
   const parts = [];
   let plain = 0;
-  const name = /(?<![\p{L}\p{N}_/.:@’-])[A-Za-z_]\w*/gu;
+  const name = /(?<![\p{L}\p{N}_/.:@’#-])(?:#[a-z][\w-]*|<\/?[a-z][^<>\n]*>|[A-Za-z_]\w*)/gu;
   for (let m; (m = name.exec(text)); ) {
-    let end = name.lastIndex, isCode = m[0].includes("_");
+    let end = name.lastIndex, isCode = /_|^[#<]|^(?!iPhone|iPad|eBay)[a-z]+[A-Z][a-z]/.test(m[0]);
     for (;;) {
       const next = /^\.[A-Za-z_]\w*/.exec(text.slice(end));
       if (next && /^[^.]*[_([]/.test(text.slice(end + 1, end + next[0].length + 1))) end += next[0].length;
+      else if (next && (isCode || /^[a-z]\w+$/.test(m[0]) && /^\.[a-z]\w+$/.test(next[0]))) { end += next[0].length; isCode = true; }
       else if (next && isCode) end += next[0].length;
       else if ((text[end] === "(" && !/^\((s|es)\)/.test(text.slice(end))) || text[end] === "[") {
         const stop = closing(text, end);
@@ -41,7 +43,7 @@ export function codeParts(text) {
       } else if (next && /^(\.[A-Za-z_]\w*)+[([]/.test(text.slice(end))) end += next[0].length;
       else break;
     }
-    if (!isCode || text[end] === "@") continue; // an e-mail address is not code
+    if (!isCode || /^(@|-[a-z])/.test(text.slice(end))) continue; // not an e-mail address, nor half of a name-like-this
     parts.push([false, text.slice(plain, m.index)], [true, text.slice(m.index, end)]);
     plain = name.lastIndex = end;
   }

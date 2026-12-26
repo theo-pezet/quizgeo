@@ -7,6 +7,7 @@
 // Module 1B has no JavaScript: its page is read and drawn here (page-engine.mjs),
 // in an iframe without scripts, and the Runner is not needed. Module 12 has Git
 // commands: git-engine.mjs plays them in memory, and git-view.mjs shows the result.
+import { codeText } from "../code-text.mjs";
 import { moduleRows } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
@@ -401,7 +402,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   }
   function planHtml() {
     const { checks } = item();
-    return planSteps().map((step) => `<li data-done="${step.done}">${step.done ? '<strong class="forms-plan-done"><span aria-hidden="true">✓</span> Works.</strong> ' : ""}${esc(step.text)}<br><span class="tiny muted">${step.checks.length ? `Check${step.checks.length > 1 ? "s" : ""}: ${step.checks.map((c) => esc(checks[c])).join(" · ")}` : "No check for this step alone: press Run page and look."}</span></li>`).join("");
+    return planSteps().map((step) => `<li data-done="${step.done}">${step.done ? '<strong class="forms-plan-done"><span aria-hidden="true">✓</span> Works.</strong> ' : ""}${codeText(step.text)}<br><span class="tiny muted">${step.checks.length ? `Check${step.checks.length > 1 ? "s" : ""}: ${step.checks.map((c) => esc(checks[c])).join(" · ")}` : "No check for this step alone: press Run page and look."}</span></li>`).join("");
   }
 
   function helpHtml() {
@@ -409,7 +410,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const events = help(exercise.id);
     const shown = exercise.hints.filter((_, i) => events.some((e) => e.kind === "hint" && e.index === i + 1));
     const solution = events.some((e) => e.kind === "solution");
-    return `<p class="tiny muted">After any help, a pass on this exercise counts as “with guidance”.</p>${shown.length ? `<ol class="forms-hints">${shown.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>` : ""}<div class="actions">${shown.length < exercise.hints.length ? btn(`Show hint ${shown.length + 1} of ${exercise.hints.length}`, "atlas-forms-hint") : ""}${solution ? "" : btn("Show a solution", "atlas-forms-solution")}</div>${solution ? `<div id="formsSolution"><h3>One solution</h3>${snippet(exercise.solution)}<p>${esc(exercise.solutionNote)}</p></div>` : ""}`;
+    return `<p class="tiny muted">After any help, a pass on this exercise counts as “with guidance”.</p>${shown.length ? `<ol class="forms-hints">${shown.map((h) => `<li>${codeText(h)}</li>`).join("")}</ol>` : ""}<div class="actions">${shown.length < exercise.hints.length ? btn(`Show hint ${shown.length + 1} of ${exercise.hints.length}`, "atlas-forms-hint") : ""}${solution ? "" : btn("Show a solution", "atlas-forms-solution")}</div>${solution ? `<div id="formsSolution"><h3>One solution</h3>${snippet(exercise.solution)}<p>${esc(exercise.solutionNote)}</p></div>` : ""}`;
   }
 
   function historyHtml() {
@@ -450,9 +451,9 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${exercise.number} of ${course.items.length - 1}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
-<div class="panel" id="formsBrief"><p>${esc(exercise.brief)}</p><h2>${exercise.id === "atlas.forms-page-repair" ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : course === FIRST_COURSE ? "your code" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
+<div class="panel" id="formsBrief"><p>${codeText(exercise.brief)}</p><h2>${exercise.id === "atlas.forms-page-repair" ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : course === FIRST_COURSE ? "your code" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${codeText(task)}</li>`).join("")}</ol>
 ${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also ${git ? "work" : "build the page"} in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
-<details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Example from another ${git ? "shop" : "page"}</h3>${snippet(exercise.example)}</details>
+<details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${codeText(p)}</p>`).join("")}<h3>Example from another ${git ? "shop" : "page"}</h3>${snippet(exercise.example)}</details>
 ${course === START_COURSE ? "" : html ? `<details id="pagePictures"><summary>Pictures of the shop</summary><p class="tiny muted">Write only the name of the file in src. Pictures from other sites are not loaded here.</p><ul class="page-pictures">${Object.entries(SHOP_PICTURES).map(([name, p]) => `<li><img src="${esc(p.uri)}" alt="${esc(p.shows)}" width="${p.width}" height="${p.height}"><span><strong>${esc(name)}</strong><br>${p.width} by ${p.height}</span></li>`).join("")}</ul></details>` : git ? `<details id="gitCommands"><summary>Commands of this course</summary>${gitCommandsHtml(esc)}</details>` : `<details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>`}
 ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny muted">It runs after your code. You cannot change it. Its names start with “shop”.</p>${snippet(exercise.harness(exercise.given))}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">

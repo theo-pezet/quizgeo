@@ -9,6 +9,7 @@
 // explicit local ?atlas=1 development opt-in.
 
 import { codeStuckText, missesInARow } from "../next-step.mjs";
+import { codeText } from "../code-text.mjs";
 import { focusModule, moduleRows } from "../module-path.mjs";
 import { practiseAgain } from "./practise-again.mjs";
 import { FOUNDATION_LESSONS } from "./foundations-lessons.mjs";
@@ -1282,9 +1283,9 @@ export function createAtlasUI(ctx) {
     const hints = item.hints ?? [];
     const hintItems = hints
       .slice(0, shown)
-      .map((hint, index) => `<p class="tiny" id="atlasHint${index + 1}"><strong>Hint ${index + 1}</strong> — ${esc(hint)}</p>`)
+      .map((hint, index) => `<p class="tiny" id="atlasHint${index + 1}"><strong>Hint ${index + 1}</strong> — ${codeText(hint)}</p>`)
       .join("");
-    const tasks = item.tasks.map((task) => `<li>${esc(task)}</li>`).join("");
+    const tasks = item.tasks.map((task) => `<li>${codeText(task)}</li>`).join("");
     const skillIds = item.skills ?? [item.skill];
     const next = ATLAS_WORK_ITEMS[ATLAS_WORK_ITEMS.findIndex((w) => w.id === id) + 1] ?? null;
     const nextButton = next ? btn(`Next: ${next.title} →`, `atlas-open-${next.id}`) : "";
@@ -1306,7 +1307,7 @@ export function createAtlasUI(ctx) {
        <section class="ws-brief atlas-brief" aria-label="Brief, help and solution">
         ${saveStatusHtml()}
         ${storageNoticeHtml()}
-        <div class="panel"><p>${esc(item.brief ?? item.summary)}</p><h2>Your tasks</h2><ol>${tasks}</ol><p class="tiny muted">You practise: ${esc(skillIds.map((s) => ATLAS_SKILLS[s] ?? s).join("; "))}.</p></div>
+        <div class="panel"><p>${codeText(item.brief ?? item.summary)}</p><h2>Your tasks</h2><ol>${tasks}</ol><p class="tiny muted">You practise: ${esc(skillIds.map((s) => ATLAS_SKILLS[s] ?? s).join("; "))}.</p></div>
         ${conceptHtml}
         <div class="panel" id="atlasHints" tabindex="-1"><h2>Hints</h2>${hintItems || '<p class="tiny muted">No hint opened yet. After a hint, a successful check counts as “with guidance”.</p>'}${hintButton ? `<div class="actions">${hintButton}</div>` : ""}</div>
        </section>

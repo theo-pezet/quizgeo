@@ -4,6 +4,7 @@
 // workspace (js-workspace.mjs, kept as the diagnostic page). This file only
 // presents one exercise at a time, in the learner's words.
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
+import { codeText } from "../code-text.mjs";
 import { moduleRows } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { friendlyJsError } from "./js-diagnostics.mjs";
@@ -284,7 +285,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     const events = help(item.id);
     const shown = item.hints.filter((_, i) => events.some((e) => e.kind === HELP.hint && e.hintIndex === i + 1));
     const solution = events.some((e) => e.kind === HELP.solution);
-    return `<p class="tiny muted">After any help, a pass on this exercise counts as “with guidance”.</p>${shown.length ? `<ol class="forms-hints">${shown.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>` : ""}<div class="actions">${shown.length < item.hints.length ? btn(`Show hint ${shown.length + 1} of ${item.hints.length}`, "atlas-lesson-hint") : ""}${solution ? "" : btn("Show a solution", "atlas-lesson-solution")}</div>${solution ? `<div id="lessonSolution"><h3>One solution</h3>${snippet(item.solutionCode)}<p>${esc(item.solutionExplanation)}</p></div>` : ""}`;
+    return `<p class="tiny muted">After any help, a pass on this exercise counts as “with guidance”.</p>${shown.length ? `<ol class="forms-hints">${shown.map((h) => `<li>${codeText(h)}</li>`).join("")}</ol>` : ""}<div class="actions">${shown.length < item.hints.length ? btn(`Show hint ${shown.length + 1} of ${item.hints.length}`, "atlas-lesson-hint") : ""}${solution ? "" : btn("Show a solution", "atlas-lesson-solution")}</div>${solution ? `<div id="lessonSolution"><h3>One solution</h3>${snippet(item.solutionCode)}<p>${esc(item.solutionExplanation)}</p></div>` : ""}`;
   }
 
   function historyHtml() {
@@ -322,8 +323,8 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     return `<div class="js-workspace forms-workspace" id="lessonWorkspace" data-lesson="${esc(id)}">
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${module.number} · ${item.kind === "project" ? "Project" : `Activity ${item.number} of ${module.items.length - 1}`}</span></div><h1>${esc(titleOf(item))}</h1></header>
 ${statusHtml()}
-<div class="panel" id="lessonBrief"><p>${esc(item.brief)}</p><h2>What your code must do</h2><ol>${item.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ol>
-<details id="lessonConcept"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${example ? `<h3>${esc(example.title)}</h3>${snippet(example.code)}${example.expectedOutput ? `<p class="tiny">Console: <code>${esc(example.expectedOutput)}</code></p>` : ""}<p>${esc(example.note ?? "")}</p><h3>In detail</h3>` : ""}${lessonParagraphs(item.explanation).map((text) => `<p>${esc(text)}</p>`).join("")}</details>
+<div class="panel" id="lessonBrief"><p>${codeText(item.brief)}</p><h2>What your code must do</h2><ol>${item.tasks.map((task) => `<li>${codeText(task)}</li>`).join("")}</ol>
+<details id="lessonConcept"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${example ? `<h3>${esc(example.title)}</h3>${snippet(example.code)}${example.expectedOutput ? `<p class="tiny">Console: <code>${esc(example.expectedOutput)}</code></p>` : ""}<p>${esc(example.note ?? "")}</p><h3>In detail</h3>` : ""}${lessonParagraphs(item.explanation).map((text) => `<p>${codeText(text)}</p>`).join("")}</details>
 ${usesPage() ? `<details><summary>HTML of the page</summary>${snippet(body)}</details>` : ""}</div>
 <div class="atlas-work"><div class="atlas-main">
 <div class="panel"><label for="atlasJsCode"><strong>Your JavaScript</strong></label><textarea id="atlasJsCode" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${MAX_CODE}">${esc(codeOf(id))}</textarea><div class="actions" id="lessonActions">${actionsHtml()}</div><p class="tiny muted">Use function, const, let, if, for and objects. Arrow functions and template literals are not supported here yet. Ctrl+Enter runs your code.</p></div>

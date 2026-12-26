@@ -17,7 +17,7 @@ import { openIdbStorage } from "./idb.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
 import { loadDataFiles } from "./datafiles.mjs";
-import { codeText } from "./code-text.mjs";
+import { codeText } from "../code-text.mjs";
 import { BRIEFS } from "./content/briefs.mjs";
 import { PROJECT_GOALS, filesToWrite, instructionsHtml, writtenAnswer } from "./project-brief.mjs";
 import { PRACTICE_TEMPLATES } from "./content/harbor-pine.mjs";
