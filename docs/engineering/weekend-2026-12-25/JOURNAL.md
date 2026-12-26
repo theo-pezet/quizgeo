@@ -273,3 +273,4 @@
 - ATLAS : les données de la page s'affichent un article par ligne, sans `&quot;` (D-154).
 - Python sur téléphone : l'exercice suivant s'ouvre sur sa consigne ; version de Python juste (D-155).
 - Passeport sur téléphone : une fiche par compétence au lieu d'un tableau aux mots coupés (D-156).
+- PR 148 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `465970b`.
