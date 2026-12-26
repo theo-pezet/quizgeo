@@ -309,3 +309,4 @@
 - ATLAS : « Download this page » ; 477 scénarios rejoués dans un vrai navigateur sans Runner (D-173).
 - PR 162 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `90e1c5e`.
 - 7 818 essais comparés entre le moteur des exercices et Chrome : un tri faux réussissait les tests ; corrigé dans le Runner (D-174).
+- PR 163 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `1ef6fd5`.
