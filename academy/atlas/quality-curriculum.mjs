@@ -349,6 +349,134 @@ const speed = {
   },
 };
 
+// ---- 6. Checks for a function that reads a list ---------------------------
+
+const CHEAPEST = {
+  plain: { good: true, code: "if (prices.length === 0) { return null; } let low = prices[0]; for (const price of prices) { if (price < low) { low = price; } } return low;" },
+  copy: { good: true, code: "const copy = prices.slice(); copy.sort(function (a, b) { return a - b; }); return copy.length === 0 ? null : copy[0];" },
+  first: { good: false, code: "return prices.length === 0 ? null : prices[0];" },
+  highest: { good: false, code: "if (prices.length === 0) { return null; } let best = prices[0]; for (const price of prices) { if (price > best) { best = price; } } return best;" },
+  zero: { good: false, code: "if (prices.length === 0) { return null; } let low = 0; for (const price of prices) { if (price < low) { low = price; } } return low;" },
+  hundred: { good: false, code: "if (prices.length === 0) { return null; } let low = 100; for (const price of prices) { if (price < low) { low = price; } } return low;" },
+  text: { good: false, code: "const texts = prices.map(function (price) { return String(price); }); let low = null; for (const one of texts) { if (low === null || one < low) { low = one; } } return low === null ? null : Number(low);" },
+  short: { good: false, code: "if (prices.length === 0) { return null; } let low = prices[0]; for (let i = 0; i < prices.length - 1; i = i + 1) { if (prices[i] < low) { low = prices[i]; } } return low;" },
+  nothing: { good: false, code: "let low = prices.length === 0 ? 0 : prices[0]; for (const price of prices) { if (price < low) { low = price; } } return low;" },
+  sorts: { good: false, code: "prices.sort(function (a, b) { return a - b; }); return prices.length === 0 ? null : prices[0];" },
+};
+
+const lists = {
+  id: "atlas.forms-quality-lists",
+  kind: "activity",
+  title: "The answer is right, the list is damaged",
+  summary: "Check a function that reads a list: its answer, and what it does to your data.",
+  skills: ["web.quality-tests.apply"],
+  document: page("Who finds the lowest price?", list("report", "Versions")),
+  given: ["plain", "first", "sorts"],
+  harness: (names) => `var shopVersions = [${names.map((n) => `function (prices) { ${CHEAPEST[n].code} }`).join(", ")}];
+for (let shopI = 0; shopI < shopVersions.length; shopI = shopI + 1) {
+  const shopLine = document.createElement("li");
+  shopLine.textContent = "Version " + (shopI + 1) + ": " + (check(shopVersions[shopI]) === true ? "accepted" : "refused");
+  document.querySelector("#report").append(shopLine);
+}`,
+  concept: [
+    "For a function that reads a list, the special cases are other ones: an empty list, a list with one value, the answer at the first place, at the last place, and in the middle.",
+    "Choose values that show mistakes. With 5, 7 and 9, comparing numbers or comparing texts gives the same order. With 9 and 10 it does not: as a text, 10 comes before 9.",
+    "A function can give the right answer and still do damage. sort, push and splice change the list they work on, and the rest of the program uses that list too.",
+    "So look at two things: the answer, and the list after the call. JSON.stringify(list) gives a text that is easy to compare before and after.",
+  ],
+  example: 'function check(countOf) {\n  const list = ["a", "b"];\n  const before = JSON.stringify(list);\n  if (countOf(list) !== 2 || countOf([]) !== 0) {\n    return false;\n  }\n  return JSON.stringify(list) === before;\n}',
+  brief: "The shop shows “From €9” above each family of products. Several colleagues wrote the function that finds the lowest price. One version mixed up the prices of the whole page. Write the check that lets only good versions pass.",
+  tasks: [
+    "The rule: the function receives a list of prices, all whole numbers above 0, in any order and of any size. It gives back the lowest one. For an empty list it gives back null.",
+    "It must leave the list as it was: same prices, same order.",
+    "Write function check(cheapest). It returns true when the version follows the whole rule, and false otherwise.",
+    "The tests use other versions. Some are wrong only for certain lists.",
+  ],
+  starter: "function check(cheapest) {\n  // One list is not enough.\n  return cheapest([9, 12, 30]) === 9;\n}\n",
+  solution: 'function check(cheapest) {\n  const cases = [[[12, 9, 30], 9], [[5, 8], 5], [[40, 31, 22], 22], [[10, 9], 9], [[250, 180, 900], 180], [[7], 7], [[], null]];\n  for (const one of cases) {\n    const prices = one[0];\n    const before = JSON.stringify(prices);\n    if (cheapest(prices) !== one[1]) {\n      return false;\n    }\n    if (JSON.stringify(prices) !== before) {\n      return false;\n    }\n  }\n  return true;\n}\n',
+  solutionNote: "Each line of the table has a reason: the lowest price in the middle, first, last, then 9 and 10 for a comparison of texts, prices above 100, a single price, and no price at all. The list is compared before and after each call.",
+  hints: [
+    "Make a table of cases: a list, then the right answer. Put the lowest price in the middle, then first, then last.",
+    "Which list shows a version that starts from 100, and never finds anything lower? Which one shows a version that compares texts?",
+    "Before each call, keep JSON.stringify(prices). After it, compare. With [5, 8], already in order, sorting changes nothing: use a list that is not in order.",
+  ],
+  checks: { "plain-mistakes": "Right versions are accepted, plain mistakes refused", "special-lists": "Mistakes on certain lists are caught", "list-kept": "A version that changes the list is refused" },
+  skillChecks: { "web.quality-tests.apply": ["plain-mistakes", "special-lists", "list-kept"] },
+  model: { load(w, names) { show(w, "report", names.map((n, i) => `Version ${i + 1}: ${CHEAPEST[n].good ? "accepted" : "refused"}`)); }, on() {} },
+  scenarios(r) {
+    const see = ["report.items"];
+    return [
+      { check: "plain-mistakes", label: "Two right versions, two wrong ones", see, given: ["plain", "copy", "first", "highest"] },
+      { check: "plain-mistakes", label: "Other versions", generated: true, see, given: shuffle(r, ["plain", "copy", "first", "highest", "zero"]) },
+      { check: "special-lists", label: "Wrong for an empty list", see, given: ["nothing", "plain"] },
+      { check: "special-lists", label: "Wrong when all the prices are high", see, given: ["copy", "hundred"] },
+      { check: "special-lists", label: "Wrong for some orders of the prices", see, given: ["short", "text", "copy"] },
+      { check: "list-kept", label: "Right answer, damaged list", see, given: ["plain", "sorts", "copy"] },
+      { check: "list-kept", label: "All kinds of versions", generated: true, see, given: shuffle(r, Object.keys(CHEAPEST)) },
+    ].map((s) => ({ ...s, actions: [] }));
+  },
+};
+
+// ---- 7. Back to the page before signing in ---------------------------------
+
+const PLACE = /^\/(?!\/)[a-z0-9\-_/?=&.#]*$/i;
+const backTo = (next) => (typeof next === "string" && PLACE.test(next) ? next : "/");
+
+const back = {
+  id: "atlas.forms-quality-back",
+  kind: "activity",
+  title: "Where do you go after signing in?",
+  summary: "Send the customer back to the page they came from, and never to another site.",
+  skills: ["web.security-links.apply"],
+  document: page("After signing in", list("jumps", "Next pages")),
+  given: ["/basket", "https://evil.example/login", null],
+  harness: (asked) => `var shopAsked = ${js(asked)};
+for (const shopNext of shopAsked) {
+  const shopLine = document.createElement("li");
+  shopLine.textContent = "Go to " + pageAfter(shopNext);
+  document.querySelector("#jumps").append(shopLine);
+}`,
+  concept: [
+    "A customer opens their basket, must sign in, then comes back to the basket. The page to come back to often travels in the address: /sign-in?next=/basket.",
+    "Anyone can write this address. In a false message, next=https://evil.example sends the customer from your real page to a copy that asks for the password again. They trust it, because they started on your site.",
+    "An address that starts with one / stays on your site. Beware: // followed by a name leaves it, and browsers read a backslash as a /. They also remove tabs and line breaks inside an address.",
+    "So say what is allowed, and send everything else to the home page. Do not try to repair a strange address: a repaired trap can still be a trap.",
+  ],
+  example: 'const allowed = "abcdefghijklmnopqrstuvwxyz-";\n\nfunction isPlainName(text) {\n  if (typeof text !== "string" || text === "") {\n    return false;\n  }\n  for (const letter of text.toLowerCase()) {\n    if (allowed.indexOf(letter) === -1) {\n      return false;\n    }\n  }\n  return true;\n}\n\nconsole.log(isPlainName("oak-lamp"), isPlainName("oak lamp")); // true false',
+  brief: "After signing in, the shop sends customers to the page written in their link. Someone used it to send them to a false site. Write the function that chooses the page.",
+  tasks: [
+    "Write function pageAfter(next). It returns next when it is a page of the shop, and \"/\" (the home page) in all other cases.",
+    "A page of the shop is a text that starts with one /, not two. After it, only letters, digits and these signs are allowed: / - _ ? = & . #",
+    "next can be missing: it is then null. It can also be empty.",
+    "Give next back as it is, with its capital letters.",
+  ],
+  starter: 'function pageAfter(next) {\n  // This refuses one trap. How many are left?\n  if (next === "https://evil.example/login") {\n    return "";\n  }\n  return next;\n}\n',
+  solution: 'const allowed = "abcdefghijklmnopqrstuvwxyz0123456789/-_?=&.#";\n\nfunction pageAfter(next) {\n  if (typeof next !== "string") {\n    return "/";\n  }\n  if (next.slice(0, 1) !== "/" || next.slice(0, 2) === "//") {\n    return "/";\n  }\n  for (const letter of next.toLowerCase()) {\n    if (allowed.indexOf(letter) === -1) {\n      return "/";\n    }\n  }\n  return next;\n}\n',
+  solutionNote: "Three questions, from the simplest to the finest: is it a text, does it stay on the site, is every sign allowed? The list of signs stops the backslash, the tab and all the ones nobody thought of. A real shop does the same check on its server.",
+  hints: [
+    'Start with what is not a text: if (typeof next !== "string") { return "/"; }',
+    'next.slice(0, 1) gives the first letter and next.slice(0, 2) the first two. "/basket" is right, "//evil.example" is not.',
+    "Then go through the letters of next.toLowerCase(), and return \"/\" at the first one that is not in your list of allowed signs.",
+  ],
+  checks: { "own-pages": "The shop's pages are given back", "other-sites": "Other sites are refused", "strange-text": "Strange or missing pages lead home" },
+  skillChecks: { "web.security-links.apply": ["own-pages", "other-sites", "strange-text"] },
+  model: { load(w, asked) { show(w, "jumps", asked.map((next) => `Go to ${backTo(next)}`)); }, on() {} },
+  scenarios(r) {
+    const see = ["jumps.items"];
+    const word = r.pick(["basket", "orders", "wishes", "news"]), Name = r.pick(["Oak-Lamp", "Pine_Shelf", "Harbor-Table"]);
+    const evil = r.pick(["evil", "free-gifts", "login-now"]);
+    return [
+      { check: "own-pages", label: "Pages of the shop, and one other site", see, given: ["/basket", "/orders?id=12&view=all", "/Lamps/Oak-Lamp.html#price", "/", "https://evil.example/"] },
+      { check: "own-pages", label: "Other pages", generated: true, see, given: [`/${word}`, `/${word}/${Name}`, `/${word}?page=${r.int(2, 9)}#top`, `https://${evil}.example/${word}`] },
+      { check: "other-sites", label: "Complete addresses", see, given: ["https://evil.example/basket", "http://evil.example", "javascript:alert(1)", "/basket"] },
+      { check: "other-sites", label: "Two signs instead of one", see, given: ["//evil.example/basket", "/\\evil.example", "\\\\evil.example", "/orders"] },
+      { check: "other-sites", label: "Other traps", generated: true, see, given: [`//${evil}.example/${word}`, `/\\${evil}.example`, `/${word}`] },
+      { check: "strange-text", label: "Missing, empty, or without the first /", see, given: [null, "", "basket", " /basket", "/basket"] },
+      { check: "strange-text", label: "A tab or a space inside", see, given: ["/\t/evil.example", "/basket now", "/<b>", "/news"] },
+    ].map((s) => ({ ...s, actions: [] }));
+  },
+};
+
 // ---- Project ------------------------------------------------------------
 
 const validImport = (o) => Boolean(o) && typeof o === "object" && typeof o.id === "string" && Object.hasOwn(SHOP_PRODUCTS, o.id) && whole(o.quantity, 20);
@@ -423,4 +551,4 @@ const project = {
   },
 };
 
-export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));
+export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));

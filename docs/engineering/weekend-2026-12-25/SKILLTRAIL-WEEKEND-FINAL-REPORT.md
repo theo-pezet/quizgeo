@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`93c833b`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`68841f4`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -98,6 +98,7 @@
 | 152 | `69082ff` | Formules visibles, raisons des mauvaises réponses Python (D-160, D-161) |
 | 153 | `2237772` | Python : recopier la correction d'une question compte « avec aide » (D-162) ; robustesse mesurée (D-163) |
 | 154 | `93c833b` | Python : quatre activités ajoutées (D-164) ; un indice sur des questions s'efface après 7 jours |
+| 155 | `68841f4` | ATLAS : un indice ne compte plus pour toujours (D-165) ; trois activités de débogage (D-166) |
 
 ## C. Développements
 
@@ -140,6 +141,7 @@
 | Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
 | Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
 | Questions rapides et choix (D-047 à D-049) | On ne peut plus deviner à la longueur ou à la place | Environ 320 formulations sans relecture humaine ; 4 étapes de mission inchangées |
+| Quatre activités ATLAS, modules 2B et 6 (D-167) | Places, fonctions, contrôles et liens pratiqués deux fois | Textes relus par moi seul |
 | Trois activités de débogage dans ATLAS (D-166) | Choisir soi-même la méthode devant une plainte | Textes relus par moi seul |
 | Quatre activités Python (D-164) | Une révision peut toujours se faire sur un autre exercice | Textes relus par moi seul, chiffres du comparatif inventés |
 | Mauvaises options Python expliquées (D-161) | 405 raisons : l'apprenant sait pourquoi son choix est faux | Écrites et relues par moi seul |
@@ -151,7 +153,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 166 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 167 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
