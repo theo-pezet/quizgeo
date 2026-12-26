@@ -40,6 +40,8 @@ import pytest
     ("clustering", "Groups that nobody named"),
     ("few-shot", "Show it, do not only explain it"),
     ("DNS", "The site goes online"),
+    ("password", "Somebody copied the list of customers"),
+    ("rate limiting", "Ten thousand tries in one night"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

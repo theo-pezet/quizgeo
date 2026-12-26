@@ -2898,6 +2898,34 @@
    ]
   },
   {
+   "id": "python:py9.srv-password",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py9.srv-limit",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.write",
+    "python.lists.write"
+   ]
+  },
+  {
    "id": "python:py9.srv-online",
    "version": 1,
    "module": "server-first-steps",
@@ -6054,6 +6082,26 @@
    "from": "python:py9.srv-sign",
    "type": "practises",
    "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py9.srv-password",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-password",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.srv-limit",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-limit",
+   "type": "practises",
+   "to": "concept:lists"
   },
   {
    "from": "python:py9.srv-online",
