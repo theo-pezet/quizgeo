@@ -19,6 +19,12 @@ const OTHERS = {
   "slow-page": [
     `def seconds(files, megabits):\n    kilobits = 0\n    for f in files:\n        kilobits += f["kb"] * 8\n    return round(kilobits / (megabits * 1000), 3)\n\ndef too_large(files, shown):\n    out = []\n    for f in files:\n        if f.get("width") and f["width"] > 2 * shown[f["name"]]:\n            share = 4 * shown[f["name"]] ** 2 / f["width"] ** 2\n            out.append([f["name"], round(f["kb"] * (1 - share), 2)])\n    out.sort(key=lambda p: -p[1])\n    return out`,
   ],
+  intent: [
+    `LEARN = {"how", "what", "why", "which", "clean", "repair", "ideas"}\nBUY = {"buy", "price", "cheap", "delivery", "sale"}\n\ndef intent(search):\n    words = [w.casefold() for w in search.split()]\n    if "harbor" in words:\n        return "the shop"\n    for w in words:\n        if w in LEARN:\n            return "learn"\n    for w in words:\n        if w in BUY:\n            return "buy"\n    return "not clear"\n\ndef by_intent(rows):\n    return {name: sum(n for s, n in rows if intent(s) == name) for name in ["buy", "learn", "not clear", "the shop"]}`,
+  ],
+  rivals: [
+    `from collections import defaultdict\ndef rivals(rows, share=20):\n    seen = defaultdict(lambda: defaultdict(lambda: [0, 0]))\n    for r in rows:\n        cell = seen[r["search"]][r["page"]]\n        cell[0] += r["shown"]\n        cell[1] += r["clicks"]\n    out = {}\n    for search in sorted(seen):\n        total = sum(c[0] for c in seen[search].values())\n        keep = sorted(p for p, c in seen[search].items() if c[0] / total >= share / 100)\n        keep.sort(key=lambda p: seen[search][p][1], reverse=True)\n        if len(keep) >= 2:\n            out[search] = keep\n    return out`,
+  ],
   "why-hidden": [
     `def why_hidden(page, blocked):\n    if page["path"].startswith(tuple(blocked)):\n        return "blocked by robots.txt"\n    if page["status"] != 200:\n        return "status " + str(page["status"])\n    if "noindex" in page and page["noindex"]:\n        return "noindex"\n    if page.get("canonical", page["path"]) not in (page["path"], None, ""):\n        return "the page names " + page["canonical"] + " instead"`,
   ],

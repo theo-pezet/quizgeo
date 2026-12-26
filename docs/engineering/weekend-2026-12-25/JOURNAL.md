@@ -408,3 +408,4 @@
 - ATLAS : un avis de client qui devient du code (XSS), et comment l’empêcher (D-233).
 - Finance : payer un créateur pour une vidéo, ce qu’elle ajoute vraiment, forfait ou commission (D-234).
 - Finance : plus de « 2,5 régions » dans le plan d’un test géographique ; contrôle étendu à tous les exercices (D-235).
+- Python : ce que veulent les gens qui cherchent, et deux pages pour une même recherche ; quatorze familles de mots de recherche (D-236).

@@ -14,6 +14,8 @@ import pytest
     ("upsell", "The bigger basket"),
     ("influencer", "Pay a creator for a video?"),
     ("tiktok", "Pay a creator for a video?"),
+    ("keyword research", "What do these people want?"),
+    ("cannibalization", "Two pages, one search"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

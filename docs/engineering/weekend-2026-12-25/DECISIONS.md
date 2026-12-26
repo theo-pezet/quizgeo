@@ -2017,3 +2017,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Défaut.** Dans `ana.geo-design`, publié et en ligne, un quart de dix régions donnait « 2,5 régions » : un tirage sur huit. La correction affichait 3.
 
 **Correction.** Version 3, sans ces tirages, par le mécanisme des versions révisées. Les versions 1 et 2 ne changent pas : les anciens résultats restent lisibles. Un test vérifie maintenant, sur 200 tirages de chaque exercice servi, que toute réponse en nombre entier l'est.
+
+## D-236 — Python : ce que cherchent les gens, et deux pages qui se gênent
+
+**Pourquoi.** « keyword research », « search intent » et « cannibalisation » ne menaient à rien. La mission SEO compte l'argent ; il manquait le travail qui vient avant.
+
+**Contenu.** `py9.intent` « What do these people want? » : ranger les recherches (la boutique, apprendre, acheter, pas clair), par mots entiers. `py9.rivals` « Two pages, one search » : trouver les recherches que deux pages se partagent, à partir de 20 %. Quinze réponses fausses refusées, deux autres écritures acceptées, 800 tirages sans échec.
+
+**Recherche.** Quatorze familles de mots ajoutées (tests, appel à l'action, scraping, Monte-Carlo, GA4, Power BI, texte alternatif…) vers un contenu qui existait déjà.
+
+**Limites.** Listes de mots en anglais, courtes : une partie des recherches reste « pas claire », et l'exercice le dit. Le seuil de 20 % est un choix. Deux pages sur une recherche ne sont pas toujours un problème (dit). Inconnu de QA9.

@@ -31,7 +31,7 @@ def test_search_finds_web_work_by_its_everyday_name(jspage):  # noqa: F811
     act(p, "global-search-open")
     for asked, title in [
         ("RGPD", "Ask before you measure"), ("gdpr", "Yes to figures, no to adverts"), ("dropdown", "A menu under a button"), ("caching", "Ask once, remember the answer"),
-        ("form abandonment", "Which field stops people?"), ("xss", "A review that wants to be code"), ("open redirect", "Where do you go after signing in?"), ("regex", "What does this pattern find?"), ("mode sombre", "Settings"),
+        ("form abandonment", "Which field stops people?"), ("google analytics", "Record what really happened"), ("cta", "The page where the advert arrives"), ("xss", "A review that wants to be code"), ("open redirect", "Where do you go after signing in?"), ("regex", "What does this pattern find?"), ("mode sombre", "Settings"),
     ]:
         p.fill("#globalSearchInput", asked)
         p.locator("#globalSearchResults .search-result strong").get_by_text(title, exact=True).first.wait_for()

@@ -147,6 +147,69 @@ print(f"The page: {seconds(FILES, 4):.1f} seconds")
 for name, saved in too_large(FILES, SHOWN):
     print(f"  {name}: about {saved:.0f} KB for nothing, {saved * 8 / 1000 / 4:.1f} seconds")
 `,
+  intent: `LEARN = {"how", "what", "why", "which", "clean", "repair", "ideas"}
+BUY = {"buy", "price", "cheap", "delivery", "sale"}
+
+
+def intent(search):
+    words = set(search.lower().split())
+    if "harbor" in words:
+        return "the shop"
+    if words & LEARN:
+        return "learn"
+    if words & BUY:
+        return "buy"
+    return "not clear"
+
+
+def by_intent(rows):
+    result = {"the shop": 0, "learn": 0, "buy": 0, "not clear": 0}
+    for search, shown in rows:
+        result[intent(search)] += shown
+    return result
+
+
+ROWS = [
+    ("harbor and pine", 2400),
+    ("oak desk lamp", 6000),
+    ("how to clean an oak table", 4800),
+    ("cheap shower lamp", 700),
+    ("pine shelf delivery", 900),
+    ("which lamp for a desk", 3100),
+    ("Harbor Pine delivery", 300),
+]
+for search, shown in ROWS:
+    print(f"{intent(search):10} {search}")
+print(by_intent(ROWS))
+`,
+  rivals: `def rivals(rows, share=20):
+    shown, clicks = {}, {}
+    for row in rows:
+        pages = shown.setdefault(row["search"], {})
+        pages[row["page"]] = pages.get(row["page"], 0) + row["shown"]
+        key = (row["search"], row["page"])
+        clicks[key] = clicks.get(key, 0) + row["clicks"]
+    result = {}
+    for search, pages in shown.items():
+        total = sum(pages.values())
+        strong = [page for page, times in pages.items() if 100 * times >= share * total]
+        if len(strong) > 1:
+            result[search] = sorted(strong, key=lambda page: (-clicks[(search, page)], page))
+    return result
+
+
+ROWS = [
+    {"search": "oak desk lamp", "page": "/lamps", "shown": 2600, "clicks": 31},
+    {"search": "oak desk lamp", "page": "/blog/desk-lamps", "shown": 1900, "clicks": 44},
+    {"search": "oak desk lamp", "page": "/sale", "shown": 90, "clicks": 2},
+    {"search": "clean an oak table", "page": "/guide/oak", "shown": 4100, "clicks": 280},
+    {"search": "clean an oak table", "page": "/tables", "shown": 300, "clicks": 1},
+    {"search": "pine shelf", "page": "/shelves", "shown": 700, "clicks": 12},
+    {"search": "pine shelf", "page": "/shelves?color=white", "shown": 650, "clicks": 12},
+]
+for search, pages in rivals(ROWS).items():
+    print(f"{search}: {' and '.join(pages)}")
+`,
 };
 
 const LOOP = `    best, answer = -1, True
@@ -453,5 +516,149 @@ def test_new_pages():
     takeaway: "A page that is not found has a first cause and maybe others behind. Repair them in the order in which a search engine meets them.",
     skill: "python.seo-technical-audit.write",
     objectives: { test_nothing_hides_it: "python.dictionaries.write" },
+  }),
+  step({
+    id: "py9.intent",
+    title: "What do these people want?",
+    concepts: ["seo-technical-audit", "conditionals", "dictionaries"],
+    goal: "Sort the words that people search by what they want, before you write any page.",
+    instructions: [
+      "“How to clean an oak table” and “cheap oak table” hold the same product. The first person wants an explanation, and the second one wants to buy. The same page cannot please both. What a person wants is called the search intent.",
+      "Write intent(search). It gives back one of four texts: \"the shop\" if the search holds the word harbor; or else \"learn\" if it holds a word of LEARN; or else \"buy\" if it holds a word of BUY; or else \"not clear\". Look at whole words, and do not mind capital letters.",
+      "Write by_intent(rows). Each row is a search and the number of times that the shop was shown for it. It gives a dictionary with the total for each of the four texts, also when it is 0.",
+    ],
+    starter: S.intent.replace(/def intent[\s\S]*?return result\n/, "def intent(search):\n    ...\n\n\ndef by_intent(rows):\n    ...\n").replace("{intent(search):10} {search}", "{search}: {intent(search)}"),
+    solution: S.intent,
+    tests: tests(`
+def test_each_group():
+    """One search for each of the four answers."""
+    for search, expected in [("harbor lamps", "the shop"), ("why does oak turn dark", "learn"), ("oak lamp price", "buy"), ("oak lamp", "not clear")]:
+        _said(intent(search), expected, search)
+
+def test_whole_words():
+    """how is not in shower, and sale is not in wholesaler."""
+    _said(intent("shower lamp"), "not clear", "shower lamp")
+    _said(intent("lamp wholesaler"), "not clear", "lamp wholesaler")
+
+def test_capital_letters():
+    """People type as they like."""
+    _said(intent("HOW to hang a shelf"), "learn", "HOW to hang a shelf")
+    _said(intent("Harbor lamps"), "the shop", "Harbor lamps")
+
+def test_order():
+    """Two groups are possible: the name of the shop first, then the question."""
+    _said(intent("cheap harbor lamp"), "the shop", "cheap harbor lamp")
+    _said(intent("how to repair a harbor chair"), "the shop", "how to repair a harbor chair")
+    _said(intent("which cheap lamp"), "learn", "which cheap lamp")
+
+def test_totals():
+    """The times shown, and not the number of searches. The four groups are always there."""
+    _said(by_intent([("oak lamp", 10), ("buy a lamp", 5), ("lamp sale", 7)]), {"the shop": 0, "learn": 0, "buy": 12, "not clear": 10}, "Three searches")
+    _said(by_intent([]), {"the shop": 0, "learn": 0, "buy": 0, "not clear": 0}, "No search")
+
+def test_new_searches():
+    """Other searches, different at every test run."""
+    r = _random.Random(SEED)
+    groups = [("harbor", "the shop"), ("clean", "learn"), ("ideas", "learn"), ("delivery", "buy"), ("cheap", "buy"), ("shower", "not clear"), ("oak", "not clear")]
+    rows, total = [], {"the shop": 0, "learn": 0, "buy": 0, "not clear": 0}
+    for _ in range(25):
+        (word, group), shown = r.choice(groups), r.randint(1, 900)
+        words = ["lamp", "table", word]
+        r.shuffle(words)
+        rows.append((" ".join(words), shown))
+        total[group] += shown
+    _said(by_intent(rows), total, "25 searches")`),
+    wrong: [
+      but(S.intent, ["words = set(search.lower().split())", "words = set(search.split())"]),
+      but(S.intent, ["if words & LEARN:", "if any(w in search.lower() for w in LEARN):"]),
+      but(S.intent, ["if words & BUY:", "if any(w in search.lower() for w in BUY):"]),
+      but(S.intent, ['    if words & LEARN:\n        return "learn"\n', ""], ['    return "not clear"', '    if words & LEARN:\n        return "learn"\n    return "not clear"']),
+      but(S.intent, ['    if "harbor" in words:\n        return "the shop"\n', ""], ['    return "not clear"', '    if "harbor" in words:\n        return "the shop"\n    return "not clear"']),
+      but(S.intent, ["+= shown", "+= 1"]),
+      but(S.intent, ['result = {"the shop": 0, "learn": 0, "buy": 0, "not clear": 0}', "result = {}"], ["result[intent(search)] += shown", "result[intent(search)] = result.get(intent(search), 0) + shown"]),
+    ],
+    hints: [
+      "search.lower().split() gives the list of the words, in small letters. Looking for \"how\" in the whole text would also find it in shower.",
+      "With two sets, words & LEARN gives the words that are in both. An empty set counts as false. The order of your if lines decides when two groups are possible.",
+      "by_intent: start with the four texts at 0, then result[intent(search)] += shown for each row.",
+    ],
+    docs: [["When it is not clear", "Type the words in a search engine and look at the first results. If they are all shops, people want to buy. If they are all guides, a product page will hardly rise there."], ["What to do with each group", "Learn: a guide that answers, with a link to the product. Buy: a product or a category page, with the price and the delivery. The shop: these people already know you."]],
+    takeaway: "Before you write a page, ask what the person wants to do next. A list of words will always leave some searches unclear: count them, and go and look.",
+    skill: "python.seo-technical-audit.write",
+    objectives: { test_order: "python.conditionals.write", test_totals: "python.dictionaries.write" },
+  }),
+  step({
+    id: "py9.rivals",
+    title: "Two pages, one search",
+    concepts: ["seo-technical-audit", "dictionaries", "lists"],
+    goal: "Find the searches where two pages of the same shop stand in each other's way.",
+    instructions: [
+      "Last year the shop wrote a guide about desk lamps. Since then, a search engine shows sometimes the guide and sometimes the product page for the same words, and neither rises. This is called cannibalisation.",
+      "Each row says how many times one page was shown for one search, and its clicks. The same page can have several rows for the same search, one for each month: add them.",
+      "Write rivals(rows, share=20). For each search, keep the pages that have at least share percent of all the times shown for this search. If two pages or more are left, the search goes in the result, with the list of these pages: most clicks first, and alphabetical order when they are equal.",
+    ],
+    starter: S.rivals.replace(/def rivals[\s\S]*?return result\n/, "def rivals(rows, share=20):\n    ...\n").replace(/for search, pages in rivals[\s\S]*$/, "print(rivals(ROWS))\n"),
+    solution: S.rivals,
+    tests: tests(`
+def _row(search, page, shown, clicks=0):
+    return {"search": search, "page": page, "shown": shown, "clicks": clicks}
+
+def test_two_pages():
+    """Two pages share a search. Another search has only one."""
+    _said(rivals([_row("lamp", "/a", 60, 5), _row("lamp", "/b", 40, 1), _row("table", "/a", 90, 9)]), {"lamp": ["/a", "/b"]}, "Two pages for lamp")
+
+def test_small_share():
+    """A page that is shown now and then is not a rival. 20 out of 100 is enough."""
+    _said(rivals([_row("lamp", "/a", 81), _row("lamp", "/b", 19)]), {}, "81 and 19")
+    _said(rivals([_row("lamp", "/a", 80), _row("lamp", "/b", 20)]), {"lamp": ["/a", "/b"]}, "80 and 20")
+
+def test_most_clicks_first():
+    """The page with the most clicks, and not the one shown most often."""
+    _said(rivals([_row("lamp", "/a", 60, 1), _row("lamp", "/c", 50, 4), _row("lamp", "/b", 50, 4)]), {"lamp": ["/b", "/c", "/a"]}, "Three pages")
+
+def test_several_months():
+    """One page with two rows is one page. Its rows are added."""
+    _said(rivals([_row("lamp", "/a", 50, 3), _row("lamp", "/a", 50, 3)]), {}, "One page, two months")
+    _said(rivals([_row("lamp", "/a", 70, 5), _row("lamp", "/b", 15, 3), _row("lamp", "/b", 15, 3)]), {"lamp": ["/b", "/a"]}, "/b in two months")
+
+def test_other_share():
+    """The share can change."""
+    rows = [_row("lamp", "/a", 70, 2), _row("lamp", "/b", 30, 1)]
+    _said(rivals(rows, share=40), {}, "share=40")
+    _said(rivals(rows, share=30), {"lamp": ["/a", "/b"]}, "share=30")
+
+def test_new_report():
+    """Another report, different at every test run."""
+    r = _random.Random(SEED)
+    rows = [_row(r.choice(["lamp", "table", "shelf"]), r.choice(["/a", "/b", "/c", "/d"]), r.choice([5, 20, 200]), r.randint(0, 3)) for _ in range(24)]
+    expected = {}
+    for search in {x["search"] for x in rows}:
+        mine = [x for x in rows if x["search"] == search]
+        total = sum(x["shown"] for x in mine)
+        keep = [(-sum(x["clicks"] for x in mine if x["page"] == page), page) for page in {x["page"] for x in mine} if sum(x["shown"] for x in mine if x["page"] == page) * 5 >= total]
+        if len(keep) > 1:
+            expected[search] = [page for _, page in sorted(keep)]
+    _said(rivals(rows), expected, "24 rows")`),
+    wrong: [
+      but(S.rivals, [">= share * total", "> share * total"]),
+      but(S.rivals, ["100 * times >= share * total", "times >= share"]),
+      but(S.rivals, ["100 * times >= share * total", "times >= 0"]),
+      but(S.rivals, ["(-clicks[(search, page)], page)", "-pages[page]"]),
+      but(S.rivals, ["(-clicks[(search, page)], page)", "(clicks[(search, page)], page)"]),
+      but(S.rivals, ["(-clicks[(search, page)], page)", "-clicks[(search, page)]"]),
+      but(S.rivals, ['pages.get(row["page"], 0) + row["shown"]', 'row["shown"]']),
+      but(S.rivals, ['clicks.get(key, 0) + row["clicks"]', 'row["clicks"]']),
+      but(S.rivals, ["len(strong) > 1", "strong"]),
+      but(S.rivals, ["share * total", "20 * total"]),
+    ],
+    hints: [
+      "First add the rows. A dictionary in a dictionary is right here: shown[search][page] is a number. shown.setdefault(search, {}) gives the inner one, and makes it when it is not there.",
+      "Then take each search. total is the sum of its pages. Keep a page when 100 * times >= share * total, and look at how many are left.",
+      "Two orders in one: sorted(strong, key=lambda page: (-clicks_of_page, page)). The minus puts the most clicks first, and the name decides when they are equal.",
+    ],
+    docs: [["Is it always a problem?", "No. A guide and a product page can both be useful for the same words, and the name of the shop shows many pages. Look at the two pages: do they answer the same need?"], ["What to do", "Keep the page that serves people best, move what is good in the other one into it, and redirect the old address. If you need both, give each its own subject, and link them. Then wait some weeks before you judge."]],
+    takeaway: "More pages do not mean more visits. Two pages that answer the same need share the links and the clicks. One good page is often better.",
+    skill: "python.seo-technical-audit.write",
+    objectives: { test_several_months: "python.dictionaries.write", test_most_clicks_first: "python.lists.write" },
   }),
 ];
