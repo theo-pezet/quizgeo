@@ -24,7 +24,7 @@ export function cartSteps(seed) {
     context: "Last month, many people put a lamp in their cart and never paid. The shop counts how many of them reach each step.",
     table: { caption: "The month, step by step", columns: ["Step", "People"], rows: names.map((n, i) => [n, plain(counts[i])]) },
     data: [],
-    question: "Out of 100 people with a product in the cart, how many do not pay? Which step loses the largest part of the people who reach it? If ten more people out of 100 passed this step, and the next steps kept the same rates, how many more orders would the month have? Round to a whole number.",
+    question: "Out of 100 people with a product in the cart, how many do not pay? Which step loses the largest part of the people who reach it? If ten more people out of 100 passed this step, and the next steps kept the same rates, how many more orders would the month have, to the nearest whole number?",
     fields: [
       percent("lost", "Carts without an order", (1 - paid / carts) * 100),
       { key: "choice", type: "choice", label: "The step that loses the largest part", options: STEPS, expected: weak },
