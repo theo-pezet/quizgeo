@@ -389,3 +389,4 @@
 - Mission « Should the lamp cost more? » : hausse d'un prix, essai par région, décision réversible (D-220).
 - Recherche : « raise the price », « inflation », « AI overviews », « visibility », « emailing » mènent au bon contenu.
 - Leçon Finance « Stock: when to order, and how many » : point de commande, grosse commande, rupture pendant une campagne (D-221).
+- Module 6 de Python : quatre activités sur les chiffres d'une boutique, avant l'export en désordre (D-222).

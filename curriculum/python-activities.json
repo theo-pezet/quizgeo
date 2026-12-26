@@ -1145,6 +1145,64 @@
    ]
   },
   {
+   "id": "python:py3.money-makers",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4"
+   ],
+   "skills": [
+    "python.lists.write",
+    "python.loops.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
+   "id": "python:py3.busiest",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4"
+   ],
+   "skills": [
+    "python.lists.write",
+    "python.loops.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py3.order-day",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py3.sold-out-days",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-4"
+   ],
+   "skills": [
+    "python.lists.debug",
+    "python.data-validation.write"
+   ]
+  },
+  {
    "id": "python:py3.profile",
    "version": 1,
    "module": "data-first-look",
@@ -4110,6 +4168,61 @@
    "from": "python:py9.chart-choice",
    "type": "practises",
    "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py3.money-makers",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py3.money-makers",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py3.money-makers",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py3.busiest",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py3.busiest",
+   "type": "practises",
+   "to": "concept:slicing-and-comprehensions"
+  },
+  {
+   "from": "python:py3.busiest",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py3.order-day",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py3.order-day",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py3.order-day",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py3.sold-out-days",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py3.sold-out-days",
+   "type": "practises",
+   "to": "concept:data-validation"
   },
   {
    "from": "python:py3.profile",

@@ -1883,3 +1883,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées par une autre méthode (le jour de commande est trouvé jour par jour). Aucune égalité entre les deux commandes sur 3 000 cas. Erreurs habituelles expliquées, page à 390 px essayée.
 
 **Limites.** Méthode simple : la période la plus chargée de l'an dernier, sans loi statistique. Frais de stockage et de commande laissés de côté. Textes relus par moi seul. Inconnue de QA9.
+
+## D-222 — Python, module 6 : les chiffres d'une boutique
+
+**Pourquoi.** « Data analysis: a first look » n'avait que deux activités, dont une à cinq règles. Une marche manquait, et le stock (D-221) méritait sa version en Python.
+
+**Contenu.** Les produits qui font l'argent (80 %), la semaine la plus chargée où qu'elle commence, le jour de la prochaine commande, et une réparation : une moyenne qui prend un jour de rupture pour un jour calme.
+
+**Contrôle.** Sept autres bonnes écritures acceptées, 23 erreurs types refusées, 107 variantes automatiques : les 57 acceptées ne touchent que les données d'exemple, sont équivalentes, ou changent un calcul de 1 %. Essai dans le navigateur.
+
+**Limites.** Écarter les jours de rupture sous-estime encore la demande : l'activité le dit. Un groupe de jours égaux garde le premier, règle écrite dans l'énoncé. Inconnues de QA9.
