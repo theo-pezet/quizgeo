@@ -44,6 +44,7 @@ export const ALREADY_HERE = Object.freeze({
   "cmo-leadership": Object.freeze([
     mission("exec.market", "How large is this market?"),
     item("Budgeting & Forecasting", "Finance", "l-chapter-budgeting"),
+    mission("bud.finance-words", "The words of the finance team: EBITDA, depreciation, working capital"),
     mission("mission.qbr", "Mission: Quarterly Marketing Budget Review"),
     mission("mission.quarter", "Mission: Run a quarter"),
     mission("mission.openday", "Mission: The open day"),

@@ -455,6 +455,19 @@ export const TYPICAL = {
     margin: [[want.margin / 100, "This is the margin as a decimal. In points, multiply by 100."], [want.margin / 1.96, "This is the standard error. For 95%, multiply by 1.96."], [196 * Math.sqrt((r.p + r.d) / 100 / r.n), "Take (P − D)² away under the square root."], [(196 * Math.sqrt((r.p + r.d) / 100 - ((r.p - r.d) / 100) ** 2)) / r.n, "Divide by the number of answers before the square root, not after."]],
     both: [[want.margin + r.before, "Two margins are not added. Take the square root of the sum of their squares."], [Math.max(want.margin, r.before), "The change has the doubt of both quarters: its margin is larger than each one."], [want.margin ** 2 + r.before ** 2, "Now take the square root."], [Math.abs(want.margin - r.before), "The doubts do not cancel each other. Add the squares, then take the square root."]],
   }),
+  "bud.depreciation": (r, want) => ({
+    dep: [[r.price, "This is the whole price. Share it between the years of use."]],
+    ebitda: [[want.ebitda - r.price / r.years, "This is the operating profit. The EBITDA comes before the depreciation."], [want.ebitda - r.price, "The price of the machine is not in the EBITDA."]],
+    profit: [[want.ebitda - r.price, "This counts the whole price in one year. Count the depreciation of one year."], [want.ebitda, "This is the EBITDA. Take away the depreciation of one year."], [want.ebitda + r.price / r.years, "The depreciation is a cost: take it away."]],
+  }),
+  "bud.two-shops": (r, want) => ({
+    a: [[want.b, "The rent of the van is a cost of the year. Take it away."]],
+    b: [[want.b - r.price / r.years, "This is the operating profit. The EBITDA comes before the depreciation."], [want.b - r.price, "The price of the van is not in the EBITDA."], [want.a, "Shop B pays no rent for its van."]],
+  }),
+  "bud.working-capital": (r, want) => ({
+    tied: [[r.stock + r.owed + r.owes, "What the shop has not paid yet is lent by its suppliers. Take it away."], [r.stock + r.owes - r.owed, "Customers who have not paid hold money of the shop. Add it, and take away what the shop must still pay."], [r.stock - r.owed - r.owes, "Customers who have not paid hold money of the shop. Add it."], [r.stock + r.owed, "The suppliers lend a part of this: take away what the shop has not paid yet."]],
+    more: [[want.tied + want.more, "This is the working capital after the growth. The question asks for the difference."], [(r.stock * r.growth) / 100, "This counts the stock alone. The unpaid amounts grow too."]],
+  }),
   "bud.invest-payback": (r, want) => ({
     month: [[r.lamps * r.more, "This is what customers pay. Take away the power, the time and the care of the machine."], [r.lamps * (r.more - r.wear), "The care of the machine is missing: it is paid each month."], [r.lamps * (r.more - r.wear - r.care), "The care is paid once a month, and not for each lamp."]],
     months: [[Math.floor(r.price / want.month), "After this month, a small part is still to pay. Count the month that ends it."], [Math.ceil(r.price / (r.lamps * r.more)), "Divide by what is left each month, and not by what customers pay."]],

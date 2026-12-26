@@ -410,3 +410,4 @@
 - Finance : plus de « 2,5 régions » dans le plan d’un test géographique ; contrôle étendu à tous les exercices (D-235).
 - Python : ce que veulent les gens qui cherchent, et deux pages pour une même recherche ; quatorze familles de mots de recherche (D-236).
 - Python : la boucle d’un agent, avec ses outils et sa limite (D-237).
+- Finance : EBITDA, amortissement et besoin en fonds de roulement (D-238).

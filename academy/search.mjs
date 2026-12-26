@@ -75,6 +75,8 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "keyword research, keyword, keywords, search intent, intent, user intent, mots clés, mot clé, intention de recherche": "what they want",
   "cannibalisation, cannibalization, keyword cannibalisation, keyword cannibalization": "two pages, one search",
   "agent, agents, ai agent, ai agents, agentic, tool use, function calling, mcp": "looks by itself",
+  "ebit, amortization, amortissement, depreciation, operating income, excédent brut d'exploitation, ebe": "ebitda",
+  "working capital requirement, bfr, besoin en fonds de roulement, cash conversion cycle, accounts receivable, payment terms": "working capital",
   "unit test, unit tests, test suite, tdd, pytest, tester son code": "tests that catch bugs",
   "cta, call to action, call to actions, appel à l'action": "advert arrives",
   "web scraping, scraping, scrape, scraper": "saved html",

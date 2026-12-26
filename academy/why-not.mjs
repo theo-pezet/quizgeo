@@ -449,6 +449,14 @@ export const WHY_NOT = {
     ["It may be only", "The change is larger than its margin. Chance alone would do that less than 5 times in 100."],
     ["Nothing changed", "No survey can prove that nothing changed. A small change can always hide inside the margin."],
   ],
+  "bud.two-shops": [
+    ["Shop A", "The depreciation of the van of shop B is smaller than the rent that shop A pays. Take away each cost once."],
+    ["Shop B", "Its EBITDA is higher, but it leaves out the van. Take away the depreciation of one year."],
+  ],
+  "bud.working-capital": [
+    ["Yes", "The new sales need more cash than there is in the bank, even before the campaign is paid."],
+    ["No,", "There is more in the bank than the growth needs. The campaign must still be paid, but the question is about the working capital."],
+  ],
   "bud.invest-later": [
     ["Pay in 12", "Here, the bank asks for less than the supplier: compare what is given back in a year with the full price."],
     ["Borrow, and", "Here, the bank asks for more than the supplier: compare what is given back in a year with the full price."],

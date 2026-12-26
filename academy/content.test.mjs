@@ -371,6 +371,20 @@ const FORMULAS = {
     const normal = (day * brings - ads) * days;
     return { missing: normal + ads * days, stopped: normal, lamps: day * days };
   },
+  "bud.depreciation": ({ price, years, revenue, costs }) => {
+    assert.ok(price % years === 0);
+    return { dep: price / years, ebitda: revenue - costs, profit: (years * (revenue - costs) - price) / years };
+  },
+  "bud.two-shops": ({ years, price, rent, revenue, costs }) => {
+    const rented = years * (revenue - costs - rent), bought = years * (revenue - costs) - price;
+    assert.ok(Math.abs(rented - bought) >= 0.1 * price, "a clear difference");
+    return { a: rented / years, b: (bought + price) / years, choice: rented > bought ? 0 : 1 };
+  },
+  "bud.working-capital": ({ stock, owed, owes, growth, bank }) => {
+    const size = (g) => (stock * (100 + g) + owed * (100 + g) - owes * (100 + g)) / 100, more = size(growth) - size(0);
+    assert.ok(size(0) > 0 && Math.abs(bank - more) >= 0.1 * more);
+    return { tied: size(0), more, choice: bank >= more ? 0 : 1 };
+  },
   "bud.invest-payback": ({ lamps, more, wear, care, price, years }) => {
     const month = lamps * more - lamps * wear - care;
     let months = 0, paid = 0;
@@ -1046,6 +1060,7 @@ test("worked examples are arithmetically right", () => {
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
     "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.survey": [[(100 * 200) / 2000, 10], [50 - 20, 30], [Math.round(1960 * Math.sqrt((0.5 + 0.2 - 0.09) / 200)) / 10, 10.8]],
+    "bud.finance-words": [[200000 - 185000, 15000], [20000 / 5, 4000], [15000 - 4000, 11000], [30000 + 10000 - 8000, 32000], [32000 * 0.25, 8000]],
     "bud.invest": [[1100 + 1210 - 2000, 310], [1100 / 1.1, 1000], [1210 / 1.1 ** 2, 1000], [1000 + 1000 - 2000, 0]],
     "bud.stock": [[6 * 10, 60], [84 - 60, 24], [60 + 24, 84], [(120 - 84) / 6, 6]],
     "bud.cash": [[80000 * 0.8 + 6000, 70000], [40000 + 25000, 65000], [30000 + 70000 - 65000, 35000]],

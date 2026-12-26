@@ -1092,5 +1092,16 @@
  "check.acq.creators.risk@1": "f5a5f45db7cf1824",
  "bank.acq.creators@1": "916234ede27077ce",
  "bank.acq.creators@2": "916234ede27077ce",
- "ana.geo-design@3": "67f6ec7d1ca6099f"
+ "ana.geo-design@3": "67f6ec7d1ca6099f",
+ "bud.depreciation@1": "dc631ad355ec1630",
+ "bud.two-shops@1": "23c5c93e365ee121",
+ "bud.working-capital@1": "efcc7883bb3d2af0",
+ "check.bud.finance-words.dep@1": "45ce5ec54c7cfd93",
+ "check.bud.finance-words.ebitda@1": "7e31fce1d40770db",
+ "check.bud.finance-words.capital@1": "94c0164dc0039620",
+ "check.bud.finance-words.cash@1": "2dc7383d84f0d33d",
+ "check.bud.finance-words.growth@1": "ebc88d1dc6a7b0b4",
+ "check.bud.finance-words.rent@1": "880888ddf42b3391",
+ "bank.bud.finance-words@1": "2d06ed8306cd1707",
+ "bank.bud.finance-words@2": "2d06ed8306cd1707"
 }

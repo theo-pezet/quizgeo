@@ -2037,3 +2037,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Neuf réponses fausses refusées, deux autres écritures acceptées, 400 tirages.
 
 **Limites.** Un seul outil par étape ; pas de vrai service, les noms des champs changent d'un service à l'autre (dit). Inconnu de QA9.
+
+## D-238 — Finance : « The words of the finance team: EBITDA, depreciation, working capital »
+
+**Pourquoi.** Ces trois mots reviennent dans toute réunion avec la finance, et ne menaient à rien.
+
+**Contenu.** Leçon `bud.finance-words`, fin du chapitre Budget, trois exercices : une machine et trois chiffres ; deux boutiques que l'EBITDA compare mal (l'une loue, l'autre achète) ; l'argent qu'une croissance immobilise. Formules indépendantes, erreurs types, explications des mauvais choix.
+
+**Limites.** Amortissement linéaire, sans valeur finale (dit). Ni emprunts ni impôts. Le besoin de fonds de roulement est supposé grandir comme les ventes. Chiffres inventés. Inconnu de QA9.
