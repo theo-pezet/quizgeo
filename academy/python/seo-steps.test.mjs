@@ -31,6 +31,9 @@ const OTHERS = {
   rivals: [
     `from collections import defaultdict\ndef rivals(rows, share=20):\n    seen = defaultdict(lambda: defaultdict(lambda: [0, 0]))\n    for r in rows:\n        cell = seen[r["search"]][r["page"]]\n        cell[0] += r["shown"]\n        cell[1] += r["clicks"]\n    out = {}\n    for search in sorted(seen):\n        total = sum(c[0] for c in seen[search].values())\n        keep = sorted(p for p, c in seen[search].items() if c[0] / total >= share / 100)\n        keep.sort(key=lambda p: seen[search][p][1], reverse=True)\n        if len(keep) >= 2:\n            out[search] = keep\n    return out`,
   ],
+  "links-in": [
+    `from urllib.parse import urlsplit\n\ndef site_of(address):\n    name = urlsplit(address).hostname\n    return name[4:] if name.startswith("www.") else name\n\ndef worth_repairing(links, alive):\n    pairs = {(l["to"], site_of(l["from"])) for l in links if l["to"] not in alive and not {"nofollow", "ugc", "sponsored"} & set(l["rel"].split())}\n    pages = [page for page, _ in pairs]\n    return sorted({(p, pages.count(p)) for p in pages}, key=lambda x: (len(links) - x[1], x[0]))`,
+  ],
   "why-hidden": [
     `def why_hidden(page, blocked):\n    if page["path"].startswith(tuple(blocked)):\n        return "blocked by robots.txt"\n    if page["status"] != 200:\n        return "status " + str(page["status"])\n    if "noindex" in page and page["noindex"]:\n        return "noindex"\n    if page.get("canonical", page["path"]) not in (page["path"], None, ""):\n        return "the page names " + page["canonical"] + " instead"`,
   ],

@@ -2381,3 +2381,9 @@ Second exercice pour `web.measure-links.apply`. Le premier fabrique les liens ; 
 Copywriting, storytelling, appel à l'action et carte de chaleur ne donnaient aucun résultat dans l'outil. La leçon part d'un fait, cherche le bénéfice, le place là où il est lu, puis juge un texte sur les commandes qui restent et non sur les clics. Elle refuse les faux témoignages et la fausse urgence. Trois exercices, six questions, quatre mots de la Bibliothèque.
 
 **Limites.** Chiffres et phrases inventés. L'apprenant classe et calcule : ses propres textes ne sont pas notés. Le tri entre fait, bénéfice et phrase vide est relu par moi seul. « Interdit dans beaucoup de pays » est dit sans citer de loi. L'effet du déplacement d'un bloc suppose que les gens s'arrêtent au même endroit : c'est dit.
+
+## D-278 — SEO : les liens venus d'autres sites
+
+« backlink » ne donnait aucun résultat. Le nouvel exercice Python `py9.links-in` prend le cas le plus rentable : les pages perdues que d'autres sites recommandent encore. L'apprenant compte les sites et non les liens, laisse de côté `nofollow`, `ugc` et `sponsored`, puis classe les redirections à faire. Onze réponses fausses refusées ; 150 tirages sans échec ; les seules mutations qui passent touchent la ligne d'affichage.
+
+**Limites.** Liens inventés. Les moteurs peuvent tenir compte d'un lien `nofollow` ; ici il est laissé de côté par la consigne. La qualité d'un site n'est pas jugée. L'achat de liens est refusé dans le texte.

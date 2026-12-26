@@ -334,6 +334,7 @@ export const REFERENTIALS = Object.freeze({
   "py9.srv-limit@1": freezeTests({"test_first_time":"python.web-backends.write","test_five_then_wait":"python.web-backends.write","test_time_passes":"python.lists.write","test_waiting_adds_nothing":"python.web-backends.write","test_right_password_forgets":"python.web-backends.write","test_each_account":"python.web-backends.write","test_new_data":"python.web-backends.write"}),
   "py9.srv-session@1": freezeTests({"test_known":"python.web-backends.write","test_unknown":"python.web-backends.write","test_silence":"python.web-backends.write","test_longest":"python.web-backends.write","test_close_all":"python.dictionaries.write","test_keep":"python.web-backends.write","test_new_data":"python.web-backends.write"}),
   "py9.srv-cookie@1": freezeTests({"q_image":"python.web-backends.read","q_get":"python.web-backends.read","q_same":"python.web-backends.read","q_token":"python.web-backends.read","q_http":"python.web-backends.read","q_cors":"python.web-backends.read"}),
+  "py9.links-in@1": freezeTests({"test_name_of_the_site":"python.seo-technical-audit.write","test_sites_and_not_links":"python.dictionaries.write","test_only_lost_pages":"python.seo-technical-audit.write","test_links_without_a_recommendation":"python.seo-technical-audit.write","test_order":"python.seo-technical-audit.write","test_new_links":"python.seo-technical-audit.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

@@ -20,6 +20,7 @@ export const ALREADY_HERE = Object.freeze({
     python("py9.llm-named", "Who is in the answers?"),
     python("py9.intent", "What do these people want?"),
     python("py9.rivals", "Two pages, one search"),
+    python("py9.links-in", "They recommend a page that is gone"),
     python("py9.robots", "The lamps have disappeared from Google"),
     python("py9.moved", "The shop has moved three times"),
     web("page-search", "The page in a list of results"),
