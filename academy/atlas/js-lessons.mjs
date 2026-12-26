@@ -7,6 +7,7 @@ import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { friendlyJsError } from "./js-diagnostics.mjs";
 import { errorFrom, errorHtml, jsHelp } from "./js-help.mjs";
+import { slipHtml } from "./js-logic-slips.mjs";
 import { buildAtlasJsDocument } from "./js-document.mjs";
 import {
   ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS as HELP, ATLAS_JS_MODULE2_WORK_ITEMS, createAtlasJsCurriculumSkippedResult, evaluateAtlasJsCurriculumScenario,
@@ -268,11 +269,13 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
       return `<li data-check="${esc(check.id)}" data-passed="${ok}"><strong><span aria-hidden="true">${ok ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${ok ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
     const done = summary.status === "passed";
+    // An error already has its advice. A wrong result has none: look for its cause in the code.
+    const slip = done || summary.results.some((r) => r.reasonCode === "runtime-error") ? "" : slipHtml(esc, view.resultCode, item.starterCode, lineButton);
     const hintsLeft = item.hints.length - help(item.id).filter((e) => e.kind === HELP.hint).length;
     const stuck = done ? "" : codeStuckText(missesInARow((saved(module).attempts ?? []).filter((a) => a.activityId === item.id), (a) => a.status === "passed"), hintsLeft);
     const next = module.items[module.items.indexOf(item) + 1];
     const text = { saving: "Saving this result…", saved: "Result saved on this device.", failed: "This result could not be saved and does not count in your passport." }[state];
-    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="lessonVerdict"><strong>${done ? "All checks passed." : `${passed} of ${checks.length} checks passed.`}</strong> <span class="tiny muted" id="lessonResultSaved" data-saved="${state}">${text}</span></p><ul class="forms-checks">${rows}</ul>${stuck ? `<p class="notice" id="lessonStuck">${esc(stuck)}</p>` : ""}${done && next ? `<div class="actions">${btn(`Next: ${titleOf(next)}`, `atlas-lesson-open-${next.id}`, true)}</div>` : done && state === "saved" ? moduleEndHtml(item.id) : ""}`;
+    return `${view.resultCode !== codeOf(view.id) ? '<p class="notice">You changed the code since these tests.</p>' : ""}<p id="lessonVerdict"><strong>${done ? "All checks passed." : `${passed} of ${checks.length} checks passed.`}</strong> <span class="tiny muted" id="lessonResultSaved" data-saved="${state}">${text}</span></p>${slip}<ul class="forms-checks">${rows}</ul>${stuck ? `<p class="notice" id="lessonStuck">${esc(stuck)}</p>` : ""}${done && next ? `<div class="actions">${btn(`Next: ${titleOf(next)}`, `atlas-lesson-open-${next.id}`, true)}</div>` : done && state === "saved" ? moduleEndHtml(item.id) : ""}`;
   }
 
   function helpHtml() {

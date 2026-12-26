@@ -35,3 +35,20 @@ def test_a_slip_in_a_query_is_named_too(page):  # noqa: F811
         run(page, code[:start] + '"""\n' + query + "\n" + code[end:], ex="py8.first-columns")
         assert advice in page.inner_text(".pyexplain"), page.inner_text("#pyConsole")
     assert page.errors == []
+
+
+def test_a_wrong_result_points_to_the_line(page):
+    open_exercise(page, "py0.daily-spend")
+    code = "def summarise(daily_spend):\n    total = 0\n    best_day = 2\n    for amount in daily_spend:\n        total += amount\n        return total, best_day\n"
+    run(page, code, tests=True, ex="py0.daily-spend")
+    slip = page.locator("#pySlip")
+    slip.wait_for(timeout=30000)
+    assert slip.inner_text().startswith("→ Look at line 6. This return is inside the loop")
+    # The same loop with an error of Python: its own advice is enough.
+    run(page, code.replace("total += amount", "total += amont"), tests=True, ex="py0.daily-spend")
+    page.locator("#pyTests .fail", has_text="amont").first.wait_for(timeout=30000)
+    assert page.locator("#pySlip").count() == 0
+    # Right code: nothing to look at.
+    run(page, "def summarise(daily_spend):\n    best = max(daily_spend)\n    return sum(daily_spend), daily_spend.index(best) + 1\n", tests=True, ex="py0.daily-spend")
+    page.locator("#pyTests .pass").first.wait_for(timeout=30000)
+    assert page.locator("#pySlip").count() == 0

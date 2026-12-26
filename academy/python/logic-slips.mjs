@@ -1,0 +1,185 @@
+// Code that runs and gives a wrong result says nothing about the cause. A few
+// slips of beginners can be read in the shape of the code: a return inside the
+// loop, a total that starts again at each turn. This looks for them, and only
+// after a check has failed. It proposes, it does not grade.
+//
+// The code is read line by line, without running it. A doubt means silence:
+// no solution of the course may be suspected (logic-slips.test.mjs).
+
+const IN_PLACE = "sort|append|extend|reverse|insert";
+const NEW_TEXT = "strip|lstrip|rstrip|lower|upper|title|capitalize|replace|split|removeprefix|removesuffix|zfill";
+const NEW_TABLE = "sort_values|dropna|fillna|rename|drop_duplicates|reset_index|set_index|astype";
+const escaped = (name) => name.replace(/[.$]/g, "\\$&");
+const has = (text, name) => new RegExp(`(?<![\\w.])${escaped(name)}(?!\\w)`).test(text);
+
+// One entry per statement: texts are emptied, comments removed, and a statement
+// that goes on over several lines is put back on one.
+export function statements(code) {
+  const out = [];
+  let bare = "", raw = "", depth = 0, line = 1, start = 1, quote = "";
+  const push = () => {
+    if (bare.trim()) out.push({ line: start, indent: bare.match(/^ */)[0].length, text: bare.trim(), raw: raw.trim() });
+    bare = raw = "";
+  };
+  for (let i = 0; i < code.length; i++) {
+    const c = code[i];
+    if (c === "\n") line++;
+    if (quote) {
+      raw += c;
+      if (c === "\\") { raw += code[++i] ?? ""; if (code[i] === "\n") line++; }
+      else if (code.startsWith(quote, i)) { raw += quote.slice(1); i += quote.length - 1; bare += '"'; quote = ""; }
+      else if (c === "\n" && quote.length === 1) return []; // not closed: Python has already said so
+      continue;
+    }
+    if (c === '"' || c === "'") { quote = code.startsWith(c.repeat(3), i) ? c.repeat(3) : c; raw += quote; i += quote.length - 1; bare += '"'; continue; }
+    if (c === "#") { while (i + 1 < code.length && code[i + 1] !== "\n") i++; continue; }
+    if (c === "\n") {
+      if (depth > 0) { bare += " "; raw += " "; } else { push(); start = line; }
+      continue;
+    }
+    if ("([{".includes(c)) depth++;
+    if (")]}".includes(c)) depth--;
+    if (!bare.trim() && c !== " ") start = line;
+    bare += c === "\t" ? "    " : c;
+    raw += c;
+  }
+  push();
+  return out;
+}
+
+function read(code) {
+  const all = statements(code);
+  const inside = (i) => { let j = i + 1; while (j < all.length && all[j].indent > all[i].indent) j++; return all.slice(i + 1, j); };
+  const direct = (block) => block.filter((s) => s.indent === block[0].indent);
+  // What follows a block at the same level, inside the same function.
+  const after = (i) => { let j = i + 1 + inside(i).length; const from = j; while (j < all.length && all[j].indent >= all[i].indent) j++; return all.slice(from, j); };
+  const before = (i) => { let j = i; while (j > 0 && all[j - 1].indent >= all[i].indent) j--; return all.slice(j, i).filter((s) => s.indent === all[i].indent); };
+  return { all, inside, direct, after, before };
+}
+
+const LOOP = /^(?:async )?for\b/;
+const SCOPE = /^(?:async )?(?:def|class)\b/;
+
+// name of the slip -> (statement, its index, the code read) => advice or null
+const SLIPS = {
+  "return-in-loop": (s, i, { inside, direct }) => {
+    if (!LOOP.test(s.text)) return null;
+    const body = inside(i);
+    if (!body.length) return null;
+    const found = direct(body).find((x) => /^return\b/.test(x.text));
+    // “Try the next one if this one does not fit” ends on the first that fits.
+    if (found && body.some((x) => x.line < found.line && /^(?:continue|try:)/.test(x.text))) return null;
+    return found && [found.line, "This return is inside the loop, so the function stops at the first item. If the loop must read everything, move this line 4 spaces to the left."];
+  },
+  "both-return": (s, i, { all, inside, direct }) => {
+    if (!LOOP.test(s.text)) return null;
+    const body = inside(i), ends = (x) => { const b = x && inside(all.indexOf(x)); return b?.length > 0 && /^return\b/.test(direct(b).at(-1).text); };
+    if (!body.length) return null;
+    const own = direct(body), last = own.at(-1);
+    if (last.text !== "else:" || !/^(?:if|elif)\b/.test(own.at(-2)?.text ?? "") || !ends(last)) return null;
+    let k = own.length - 2;
+    while (k > 0 && /^elif\b/.test(own[k].text)) { if (!ends(own[k])) return null; k--; }
+    return ends(own[k]) ? [last.line, "Every side of this if returns, so the function always stops at the first item. Keep in the loop only the return that can decide early. Put the other one after the loop."] : null;
+  },
+  "reset-in-loop": (s, i, { all, inside, direct, after }) => {
+    if (!LOOP.test(s.text)) return null;
+    const body = inside(i);
+    if (!body.length) return null;
+    const nested = new Set(body.filter((x) => /^(?:(?:async )?for|while)\b/.test(x.text)).flatMap((x) => inside(all.indexOf(x))));
+    for (const x of direct(body)) {
+      const name = /^(\w+)\s*=\s*(?:0|0\.0|\[\]|\{\}|""|set\(\)|dict\(\)|list\(\))$/.exec(x.text)?.[1];
+      if (!name) continue;
+      const adds = body.some((y) => y.line > x.line && !nested.has(y) && new RegExp(`^${name}(?:\\s*\\+=|\\.(?:append|add|extend)\\(|\\[.*\\]\\s*\\+?=)`).test(y.text));
+      if (adds && after(i).some((y) => has(y.text, name)) && !body.some((y) => y.line > x.line && !new RegExp(`^${name}\\b`).test(y.text) && has(y.text, name)))
+        return [x.line, `${name} starts again at each turn of the loop, so only the last item counts. Move this line above the for.`];
+    }
+    return null;
+  },
+  "replaced-not-added": (s, i, { inside, after, before }) => {
+    if (!LOOP.test(s.text)) return null;
+    const body = inside(i);
+    for (const x of before(i)) {
+      const name = /^(\w+)\s*=\s*(?:0|0\.0)$/.exec(x.text)?.[1];
+      if (!name || has(s.text, name)) continue;
+      const uses = body.filter((y) => has(y.text, name));
+      if (uses.length === 1 && !uses[0].text.endsWith("...") && new RegExp(`^${name}\\s*=[^=]`).test(uses[0].text) && !has(uses[0].text.replace(/^\w+/, ""), name) && after(i).some((y) => has(y.text, name)))
+        return [uses[0].line, `${name} takes a new value at each turn, so only the last one is left. To add them up, write ${name} += …`];
+    }
+    return null;
+  },
+  "after-loop": (s, i, { all, inside, after, before }) => {
+    if (!LOOP.test(s.text)) return null;
+    const body = inside(i), next = after(i)[0];
+    const m = next && next.indent === s.indent && /^(\w+)(?:\.(?:append|add)\((.*)\)|\s*\+=\s*(.*))$/.exec(next.text);
+    if (!m || body.some((y) => has(y.text, m[1]))) return null;
+    const known = before(i).map((x) => x.text).join("\n");
+    const born = [...(/^(?:async )?for\s+(.+?)\s+in\b/.exec(s.text)?.[1] ?? "").matchAll(/\w+/g), ...body.map((y) => /^(\w+)\s*=[^=]/.exec(y.text)?.[1]).filter(Boolean).map((n) => [n])].map(([n]) => n);
+    return born.some((n) => has(m[2] ?? m[3], n) && !has(known, n)) && all.includes(next) ? [next.line, "This line is after the loop: it runs once, with the last item only. To do it for every item, move it 4 spaces to the right."] : null;
+  },
+  "shrinking-list": (s, i, { inside }) => {
+    const name = /^for\s+\w+\s+in\s+(\w+)\s*:/.exec(s.text)?.[1];
+    const found = name && inside(i).find((y) => new RegExp(`^(?:${name}\\.(?:remove|pop)\\(|del ${name}\\[)`).test(y.text));
+    return found ? [found.line, `${name} gets shorter while the loop reads it, so some items are skipped. Build a new list with the items to keep.`] : null;
+  },
+  "last-one-missing": (s, i, { inside }) => {
+    const m = /^for\s+(\w+)\s+in\s+range\((?:0,\s*)?len\((\w+)\)\s*-\s*1\)\s*:/.exec(s.text);
+    return m && !inside(i).some((y) => new RegExp(`\\b${m[1]}\\s*\\+`).test(y.text)) ? [s.line, `range already stops before its end. With “- 1”, the last item of ${m[2]} is never read. Write range(len(${m[2]})).`] : null;
+  },
+  "always-true": (s) => {
+    const m = /^(?:if|elif|while)\b.*(?:==|!=)\s*(?:"+|[\w.]+)\s+or\s+("+|\d+)\s*(?:or\b|:$)/.exec(s.text);
+    return m ? [s.line, `Each side of “or” is a full question for Python, and ${m[1][0] === '"' ? "a text" : "a number"} alone counts as true. Write “x in (a, b)”, or repeat the comparison: x == a or x == b.`] : null;
+  },
+  "result-lost": (s) => {
+    let m = new RegExp(`^([\\w.]+)\\.(${NEW_TEXT}|${NEW_TABLE})\\(.*\\)$`).exec(s.text);
+    if (m && !/\binplace\b/.test(s.text) && !/^(?:plt|ax|axes|fig)\b/.test(m[1])) return [s.line, `.${m[2]}() gives a new ${new RegExp(`^(?:${NEW_TABLE})$`).test(m[2]) ? "table" : "text"} and leaves ${m[1]} as it was. Keep the result: ${m[1]} = ${m[1]}.${m[2]}(…).`];
+    m = /^(sorted|round|sum|len|max|min|abs|str)\(.*\)$/.exec(s.text);
+    return m ? [s.line, `${m[1]}() gives a result, and this line does not keep it. Give it a name, or return it.`] : null;
+  },
+  "gives-none": (s) => {
+    const m = new RegExp(`^(?:(\\w+)\\s*=\\s*|return\\s+)(?!np\\.)([\\w.]+)\\.(${IN_PLACE})\\(.*\\)$`).exec(s.text);
+    return m ? [s.line, `.${m[3]}() changes ${m[2]} and gives back None. Write ${m[2]}.${m[3]}(…) alone on its line, then use ${m[2]}.`] : null;
+  },
+  "not-called": (s) => {
+    const m = new RegExp(`^(?:.*(?:=|\\breturn)\\s*)?[\\w.\\])"]*[\\w\\])"]\\.(${NEW_TEXT}|${IN_PLACE}|items|keys)(?:\\s+(?:if|else)\\b.*)?$|^for\\b.*\\.(items|keys|split)\\s*:`).exec(s.text);
+    const name = m?.[1] ?? m?.[2];
+    return name && !/\bkey=/.test(s.text) && !/^(?:from|import)\b/.test(s.text) ? [s.line, `Without ( ), .${name} is only named, it does not run. Write .${name}().`] : null;
+  },
+  "two-equals": (s) => {
+    const m = /^([A-Za-z_]\w*)\s*==[^=]/.exec(s.text);
+    return m ? [s.line, `== asks a question, and the answer is lost here. To give a value to ${m[1]}, write one = sign.`] : null;
+  },
+  "equals-plus": (s) => {
+    const m = /^([A-Za-z_]\w*)\s*=\+/.exec(s.text);
+    return m ? [s.line, `=+ replaces ${m[1]} by the value on the right. To add, write +=.`] : null;
+  },
+  "never-runs": (s, i, { all }) => {
+    const next = all[i + 1];
+    return /^(?:return|break|continue|raise)\b/.test(s.text) && next && next.indent === s.indent && !/^yield\b/.test(next.text) ? [next.line, `This line never runs: the ${s.text.match(/^\w+/)[0]} just above ends this part of the code.`] : null;
+  },
+  "name-in-quotes": (s, i, { all }) => {
+    const name = /^return\s+(["'])([A-Za-z_]\w*)\1$/.exec(s.raw)?.[2];
+    if (!name) return null;
+    let from = i;
+    while (from > 0 && !SCOPE.test(all[from].text)) from--;
+    return all.slice(from, i).some((x) => new RegExp(`^${name}\\s*[+]?=[^=]`).test(x.text)) ? [s.line, `Between quotes, "${name}" is the word itself. To return the value of ${name}, remove the quotes.`] : null;
+  },
+};
+export const LOGIC_SLIPS = Object.keys(SLIPS);
+
+function findAll(code) {
+  const seen = read(code), out = [];
+  seen.all.forEach((s, i) => {
+    for (const [kind, look] of Object.entries(SLIPS)) {
+      const found = look(s, i, seen);
+      if (found) out.push({ kind, line: found[0], text: found[1] });
+    }
+  });
+  return out;
+}
+
+// The first slip in the code, or null. A slip that the start code already has is
+// not told: finding it may be the exercise.
+export function logicSlip(code, starter = "") {
+  const given = new Set(starter ? findAll(starter).map((x) => x.kind) : []);
+  return findAll(code).find((x) => !given.has(x.kind)) ?? null;
+}
