@@ -1381,6 +1381,14 @@ table.sheet th:first-child {
 .datatable tr:last-child td {
   border-bottom: 0;
 }
+/* “€45” next to its slider and “−€14” in a sentence stay in one piece. */
+.demo output,
+.whole {
+  white-space: nowrap;
+}
+[data-academy-word] b {
+  overflow-wrap: normal;
+}
 .demo {
   display: grid;
   gap: 10px;
@@ -3192,8 +3200,14 @@ button.sheetref:focus-visible {
 .ws.atlas-ws .atlas-maincol .actions { margin-top: 8px; }
 .js-workspace {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   min-width: 0;
+}
+/* The head and the banner carry the area names of .ws: here, those names made a
+   second column, and the page was cut in two on a phone. */
+.js-workspace > * {
+  grid-area: auto;
 }
 .js-workspace .ws-head {
   border: 1px solid var(--line);
