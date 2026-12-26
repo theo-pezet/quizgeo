@@ -356,3 +356,4 @@
 - PR 173 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `7ecc949`.
 - Tableur : fonctions de texte (`sheet-texts@1`) et leçon « Clean the names in an export », trois exercices (D-203). 281 formules comparées à LibreOffice.
 - Suite Node complète relancée après D-203 : 1 008 réussis, 0 échec.
+- PR 174 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `0e12a78`.
