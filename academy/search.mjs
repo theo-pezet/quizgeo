@@ -63,6 +63,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "seo, google, search engine, search engines, search console, ranking, meta description, title tag, snippet, serp, référencement": "list of results",
   "open graph, og tags, og image, social card, link preview, share image, twitter card, partage": "shared link",
   "structured data, schema.org, json ld, jsonld, rich result, rich results, rich snippet, product schema, données structurées": "a search engine reads",
+  "utm, utms, utm tag, utm tags, utm source, tracking link, tracking links, campaign url, campaign tagging": "links of a newsletter",
   "coupon, coupons, promo code, voucher": "discount",
   "cpa, cost per acquisition": "cac",
   // French, for learners who know the idea before its English name.

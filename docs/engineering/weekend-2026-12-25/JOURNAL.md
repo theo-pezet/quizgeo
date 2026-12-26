@@ -376,3 +376,7 @@
 - Module 1B : le lien partagé et les données d'un produit, deux activités (D-212). Limite d'exercices gardés portée de 100 à 150.
 - Suite Node complète relancée après D-212 : 1 037 réussis, 0 échec.
 - PR 178 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `2e08fb6`.
+- Module 8 : « One campaign, four names », les liens d'une campagne (D-213).
+- Mission « The open day », première du chapitre de mathématiques, et parcours « An open day at the workshop » (D-214). Tous les chapitres de Finance ont maintenant une mission.
+- SQL : « Do the customers of January come back? » et « Which link came just before the sale? », conseil sur les montants trop grands après un JOIN (D-215).
+- Suite Node complète relancée après D-215 : 1 043 réussis, 0 échec.

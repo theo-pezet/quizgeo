@@ -54,6 +54,7 @@ function rowSlip(wanted, got, expected, given, code) {
   const plain = (t) => t.trim().replace(/ +/g, " ").toLowerCase();
   const word = other.find((i) => wanted[i].text !== undefined && got[i].text !== undefined);
   if (word !== undefined && plain(wanted[word].text) === plain(got[word].text)) return `'${got[word].text}' and '${wanted[word].text}' differ only by a capital letter or a space. For the database, these are two words. LOWER(…), UPPER(…) and TRIM(…) change that.`;
+  if (word === undefined && other.length && wanted[0].text !== undefined && /\bJOIN\b/i.test(code) && other.every((i) => Number(got[i].value) > Number(wanted[i].value))) return `The figures of '${wanted[0].text}' are too large. After a JOIN, one row can come back several times and be added again. Look at the rows before the GROUP BY: is each one there once? If so, a condition may be missing.`;
   if (other.length !== 1 || word !== undefined) return null;
   const [a, b] = [Number(wanted[other[0]].value), Number(got[other[0]].value)];
   if (/\//.test(code) && !Number.isInteger(a) && b === Math.trunc(a)) return "The decimals are lost. Two whole numbers divided give a whole number: start with 1.0 * …, and give ROUND its number of decimals.";
