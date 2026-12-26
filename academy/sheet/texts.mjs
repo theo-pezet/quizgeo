@@ -8,8 +8,9 @@
 export const TEXT_FUNCTIONS = ["TRIM", "LEFT", "RIGHT", "MID", "LEN", "FIND", "SEARCH", "SUBSTITUTE", "UPPER", "LOWER", "PROPER", "VALUE", "TEXTBEFORE", "TEXTAFTER"];
 export const TEXT_TESTS = ["ISNUMBER", "ISERROR"]; // first part of IF
 
-// The grammar of a sheet: false (published), true (tables), "texts".
-export const levelOf = (sheet) => (sheet?.tables === true ? (sheet.texts === true ? "texts" : true) : false);
+// The grammar of a sheet: false (published), true (tables), "texts",
+// or "dates" (dates.mjs), which also has the text functions.
+export const levelOf = (sheet) => (sheet?.tables === true ? (sheet.dates === true ? "dates" : sheet.texts === true ? "texts" : true) : false);
 
 // Fewest and most parts, which ones are numbers, and how it is written.
 const SHAPE = {

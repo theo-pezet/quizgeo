@@ -52,3 +52,19 @@ Asked with `tables: true` and `texts: true`. A sheet with `tables` alone keeps i
 ## Compared with a real spreadsheet
 
 On 26 December 2026, 281 formulas were compared with LibreOffice 24.2: 251 give the same result. The others: 27 use `TEXTBEFORE` or `TEXTAFTER`, which this version does not have (checked by hand only); `FIND("", …)` and `SEARCH("", …)` give 1 here, as Excel documents, and an error there; `SUM(A8,1)` with a text in A8 is refused here, as in the published sheets. Not part of the CI. Excel was not available.
+
+# Sheets for dates (sheet-dates@1)
+
+Asked with `tables: true` and `dates: true`. Such a sheet also has the text functions. The other sheets keep their grammar.
+
+## Contract
+
+- A date is a number of days, as in spreadsheets: 4 May 2026 is 46146. The cells listed in `formats` with `"date"` show it as 2026-05-04. An answer keeps a number in `expected`, so nothing changes in what is saved.
+- Added: `DATE`, `YEAR`, `MONTH`, `DAY`, `WEEKDAY` (second part 1, 2 or 3), `ISOWEEKNUM`, `EDATE`, `EOMONTH`. `TODAY` and `NOW` are refused with the reason: the answer would change every morning.
+- From 1 March 1900 to 31 December 2199, in UTC. Before that, spreadsheets do not agree with each other. An empty cell is refused, where a real spreadsheet reads 30 or 31 December 1899.
+- `DATE` asks for the year with four digits. A date typed as text is not turned into a date.
+- The CSV writes dates as 2026-05-04.
+
+## Compared with a real spreadsheet
+
+On 26 December 2026, 278 formulas were compared with LibreOffice 24.2 (leap years, ends of months, first and last weeks of 14 years): all give the same result. Not part of the CI. Excel was not available.

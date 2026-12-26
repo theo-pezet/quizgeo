@@ -12,6 +12,7 @@ import * as stat from "./stats.mjs";
 import * as statSheet from "./stats-sheet.mjs";
 import * as tables from "./tables-sheet.mjs";
 import * as texts from "./text-sheet.mjs";
+import * as dates from "./date-sheet.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
 import * as exe from "./executive.mjs";
@@ -99,6 +100,9 @@ export const EXERCISES = {
   "sheet.clean-names@1": texts.sheetCleanNames,
   "sheet.campaign-names@1": texts.sheetCampaignNames,
   "sheet.text-costs@1": texts.sheetTextCosts,
+  "sheet.delivery-days@1": dates.sheetDeliveryDays,
+  "sheet.month-totals@1": dates.sheetMonths,
+  "sheet.weekdays@1": dates.sheetWeekdays,
   "cust.aov-freq@1": cust.aovFrequency,
   "cust.driver@1": cust.growthDriver,
   "cust.contrib-customer@1": cust.contributionPerCustomer,

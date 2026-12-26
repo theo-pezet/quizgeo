@@ -281,6 +281,8 @@ export const REFERENTIALS = Object.freeze({
   "py9.text-kept@1": freezeTests({"q_kept":"python.regular-expressions.read","q_missing":"python.regular-expressions.read","q_pieces":"python.regular-expressions.read","q_hide":"python.regular-expressions.read","q_cut":"python.regular-expressions.read"}),
   "py9.llm-mixed@1": freezeTests({"test_apart":"python.language-models-in-code.debug","test_conversation":"python.language-models-in-code.debug","test_five":"python.language-models-in-code.debug","test_all_kept":"python.language-models-in-code.debug","test_new_data":"python.language-models-in-code.debug"}),
   "py9.llm-two-prompts@1": freezeTests({"q_wrong":"python.language-models-in-code.interpret","q_apart":"python.language-models-in-code.interpret","q_tuned":"python.honest-model-evaluation.interpret","q_bill":"python.language-models-in-code.interpret","q_slow":"python.language-models-in-code.interpret","q_unsure":"python.language-models-in-code.interpret"}),
+  "py8.one-spelling@1": freezeTests({"test_example":"python.sql-queries.write","test_capitals_and_spaces":"python.data-validation.write","test_new_data":"python.sql-queries.write"}),
+  "py8.campaign-country@1": freezeTests({"test_example":"python.sql-analysis.write","test_length_of_the_country":"python.sql-analysis.write","test_names_without_the_sign":"python.data-validation.write","test_new_data":"python.sql-analysis.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

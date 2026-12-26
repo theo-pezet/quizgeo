@@ -6,6 +6,7 @@
 import { parse, evaluateSheet, references, isError, sheetBounds } from "./formula.mjs";
 import { repairAdvice, withoutRound } from "./repair.mjs";
 import { levelOf, showSpaces } from "./texts.mjs";
+import { dateText, isDay } from "./dates.mjs";
 
 // A text must be the same, letter for letter: capitals and spaces are the exercise.
 const close = (x, expected, decimals) => typeof expected === "string" ? x === expected : typeof x === "number" && Math.abs(x - expected) <= 0.5 * 10 ** -decimals + 1e-9;
@@ -19,6 +20,7 @@ export function gradeSheet(sheet, fields, answers) {
   // sheet-tables@1: this sheet reads texts, criteria and lookups.
   // sheet-texts@1: it also cuts and cleans texts.
   const tables = levelOf(sheet);
+  const dated = (key, v) => (sheet.formats?.[key] === "date" && isDay(v) ? dateText(v) : null);
   const errors = {},
     formulas = {};
   for (const f of fields) {
@@ -66,7 +68,7 @@ export function gradeSheet(sheet, fields, answers) {
   const builtOn = (names) => (names.length ? `This formula uses ${names.join(", ")}, which ${names.length === 1 ? "is" : "are"} not right yet. Fix ${names.length === 1 ? "it" : "them"} first.` : null);
   const items = fields.map((f) => {
     const raw = formulas[f.key];
-    const base = { key: f.key, label: f.label, unit: "", type: "formula", answer: raw, expected: wanted(f), value: show(shown[f.key]) };
+    const base = { key: f.key, label: f.label, unit: "", type: "formula", answer: raw, expected: dated(f.key, wanted(f)) ?? wanted(f), value: dated(f.key, shown[f.key]) ?? show(shown[f.key]) };
     if (!raw.startsWith("="))
       return {
         ...base,

@@ -44,12 +44,30 @@ export function silentConditions(tests, name) {
 // What usually explains a wrong SQL answer, from the rows the check compared.
 const ROWS = /^(\d+) rows? expected, your query gives (\d+) rows?\.(?: Missing: (\(.*?\))\.)?(?: Not expected: (\(.*\))\.)?$/s;
 const values = (row) => row.slice(1, -1).split(/,\s*/).filter(Boolean).sort().join("|");
+// The values of a row as Python prints it: ('a b', 12, None).
+const cellsOf = (row) => [...row.slice(1, -1).matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|[^,\s]+/g)].map((m) => (m[1] ?? m[2]) !== undefined ? { text: m[1] ?? m[2] } : { value: m[0] });
+// One row expected and one row given that look alike: what makes the difference.
+function rowSlip(wanted, got, expected, given, code) {
+  if (wanted.length !== got.length) return null;
+  const same = (i) => wanted[i].text === got[i].text && (wanted[i].text !== undefined || Number(wanted[i].value) === Number(got[i].value) || wanted[i].value === got[i].value);
+  const other = wanted.map((_, i) => i).filter((i) => !same(i));
+  const plain = (t) => t.trim().replace(/ +/g, " ").toLowerCase();
+  const word = other.find((i) => wanted[i].text !== undefined && got[i].text !== undefined);
+  if (word !== undefined && plain(wanted[word].text) === plain(got[word].text)) return `'${got[word].text}' and '${wanted[word].text}' differ only by a capital letter or a space. For the database, these are two words. LOWER(…), UPPER(…) and TRIM(…) change that.`;
+  if (other.length !== 1 || word !== undefined) return null;
+  const [a, b] = [Number(wanted[other[0]].value), Number(got[other[0]].value)];
+  if (/\//.test(code) && !Number.isInteger(a) && b === Math.trunc(a)) return "The decimals are lost. Two whole numbers divided give a whole number: start with 1.0 * …, and give ROUND its number of decimals.";
+  if (given > expected && /GROUP\s+BY/i.test(code) && wanted[0].text !== undefined) return `'${wanted[0].text}' is spread over several rows. GROUP BY makes one row per different value: it must use the clean value, the one you show.`;
+  return null;
+}
 export function sqlAdvice(message, code = "") {
   if (/^The rows are right, but not their order\./.test(message)) return "ORDER BY decides the order. For equal rows, add a second column after a comma.";
   const m = String(message).match(ROWS);
   if (!m) return null;
   const [, , given, missing, extra] = m;
   if (missing && extra && missing !== extra && values(missing) === values(extra)) return "The values are right, but not in the right columns: compare the order after SELECT with the task.";
+  const near = missing && extra ? rowSlip(cellsOf(missing), cellsOf(extra), Number(m[1]), Number(given), code) : null;
+  if (near) return near;
   if (/(?:=|<>|!=)\s*NULL\b/i.test(code)) return "Nothing is equal to NULL, not even NULL. Write IS NULL, or IS NOT NULL.";
   if (given === "0") return "No row passes your conditions. SQL compares texts letter by letter, capitals and spaces included. Two conditions joined by AND must both be true for the same row.";
   if (missing && !extra) return "Your query loses rows. A condition or LIMIT may be too strict (< or <=?), or a JOIN may drop the rows that have nothing in the other table.";

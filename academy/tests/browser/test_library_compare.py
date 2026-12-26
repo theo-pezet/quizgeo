@@ -12,7 +12,7 @@ def compare(p):
 def test_the_question_leads_to_an_activity_of_each_lab(jspage):  # noqa: F811
     p = jspage
     compare(p)
-    assert p.locator("#compareList > details").count() == 8
+    assert p.locator("#compareList > details").count() == 9
     before = saved(p)["helpEvents"] if saved(p) else []
     for n, there in enumerate((".explain", "#pyCode", "#pyCode", "#formsCode")):
         group = p.locator('[data-question="group"]')

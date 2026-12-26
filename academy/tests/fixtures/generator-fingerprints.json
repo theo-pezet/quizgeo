@@ -953,5 +953,16 @@
  "check.fin.sheet-text.rule@1": "8e00baed10102646",
  "check.fin.sheet-text.own-name@1": "5ded429142566797",
  "bank.fin.sheet-text@1": "1660b793ed9ba857",
- "bank.fin.sheet-text@2": "1660b793ed9ba857"
+ "bank.fin.sheet-text@2": "1660b793ed9ba857",
+ "sheet.delivery-days@1": "fc6487074900f014",
+ "sheet.month-totals@1": "897bdd3f427583ab",
+ "sheet.weekdays@1": "5d92ec90939dc172",
+ "check.fin.sheet-dates.subtract@1": "597a67ede49456f3",
+ "check.fin.sheet-dates.format@1": "3e725bed7b4b97ca",
+ "check.fin.sheet-dates.next-month@1": "dd9e1b3db120512d",
+ "check.fin.sheet-dates.monday-sunday@1": "0b2ce4295fa7bffa",
+ "check.fin.sheet-dates.month-unfinished@1": "63abe3a5efbcb807",
+ "check.fin.sheet-dates.which-date@1": "487d0efd9821a88c",
+ "bank.fin.sheet-dates@1": "fb9f097492c66565",
+ "bank.fin.sheet-dates@2": "fb9f097492c66565"
 }
