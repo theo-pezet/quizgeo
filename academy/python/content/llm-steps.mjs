@@ -234,7 +234,25 @@ calls = [
 for call in calls:
     print(call["action"], call.get("amount", ""), "->", decide(call, "ada", orders))
 `,
+  mixed: `def prepare(histories, customer, question):
+    messages = histories.setdefault(customer, [])
+    messages.append({"role": "user", "text": question})
+    return messages[-5:]
+
+
+def remember(histories, customer, answer):
+    histories.setdefault(customer, []).append({"role": "assistant", "text": answer})
+
+
+histories = {}
+prepare(histories, "ada", "Where is my lamp? I live at 3 Harbor Street.")
+remember(histories, "ada", "It leaves tomorrow.")
+
+for message in prepare(histories, "emil", "Do you sell shelves?"):
+    print(message["role"], "-", message["text"])
+`,
 };
+const MIXED = but(S.mixed, ["histories.setdefault(customer, [])\n    messages", 'histories.setdefault("all", [])\n    messages'], ["messages[-5:]", "messages"], ["histories.setdefault(customer, []).append", 'histories.setdefault("all", []).append']);
 
 export const LLM_STEPS = {
   id: "language-model-steps",
@@ -910,6 +928,130 @@ def test_new_data():
       skill: "python.language-models-in-code.debug",
       objectives: { test_impossible_amount: "python.conditionals.write", test_large: "python.conditionals.write" },
     }),
+    step({
+      id: "py9.llm-mixed",
+      kind: "debug",
+      title: "Repair: the assistant that mixes two customers",
+      concepts: ["language-models-in-code", "dictionaries"],
+      goal: "Send the model the conversation of one customer only, and not more than it needs.",
+      instructions: [
+        "A model remembers nothing: the program sends the conversation again with each question. Here, Emil asks about shelves. Run the program: the address of Ada goes to the model with his question, and may come back in his answer.",
+        "Repair the two functions. The dictionary called histories must hold one list of messages for each customer, made at the first message.",
+        "prepare(histories, customer, question) adds the question, then gives the messages to send: the last five of this customer at most. remember(histories, customer, answer) adds the answer.",
+        "Everything stays in histories, even what is no longer sent: the team may need to read it again.",
+      ],
+      starter: MIXED,
+      solution: S.mixed,
+      tests: tests(`
+def _texts(messages):
+    assert messages is not None and messages is not ..., "prepare gives nothing back. Is the return missing?"
+    return [m["text"] for m in messages]
+
+def _talk(histories, customer, n, start=1):
+    sent = None
+    for i in range(start, start + n):
+        sent = prepare(histories, customer, f"{customer} question {i}")
+        sent = _texts(sent)
+        remember(histories, customer, f"{customer} answer {i}")
+    return sent
+
+def test_apart():
+    """Nothing written by a customer is sent with the question of another one."""
+    h = {}
+    _talk(h, "ada", 1)
+    got = _texts(prepare(h, "emil", "Do you sell shelves?"))
+    assert got == ["Do you sell shelves?"], f"Emil has just arrived: only his question is expected. Sent: {got}."
+
+def test_conversation():
+    """The earlier questions and answers of the same customer are sent, in order."""
+    h = {}
+    _talk(h, "ada", 2)
+    got = prepare(h, "ada", "Thank you")
+    assert _texts(got) == ["ada question 1", "ada answer 1", "ada question 2", "ada answer 2", "Thank you"], f"Sent: {_texts(got)}."
+    assert [m["role"] for m in got] == ["user", "assistant", "user", "assistant", "user"], f"The roles are: {[m['role'] for m in got]}."
+
+def test_five():
+    """Never more than five messages, the last ones."""
+    got = _talk({}, "ada", 6)
+    assert got == ["ada question 4", "ada answer 4", "ada question 5", "ada answer 5", "ada question 6"], f"At question 6, sent: {got}."
+
+def test_all_kept():
+    """What is no longer sent stays in histories."""
+    h = {}
+    _talk(h, "ada", 6)
+    n = len(h.get("ada", []))
+    assert n == 12, f"6 questions and 6 answers: 12 messages are expected in histories for Ada. There are {n}."
+
+def test_new_data():
+    """Customers who write in turn, different at every test run."""
+    r = _random.Random(SEED)
+    h, seen = {}, {}
+    for i in range(20):
+        c = r.choice(["ada", "emil", "mina"])
+        mine = seen.setdefault(c, [])
+        mine.append(f"question {i} of {c}")
+        got = _texts(prepare(h, c, mine[-1]))
+        assert got == mine[-5:], f"{c}: {mine[-5:]} is expected. Sent: {got}."
+        mine.append(f"answer {i} to {c}")
+        remember(h, c, mine[-1])`),
+      wrong: [
+        MIXED,
+        but(S.mixed, ["messages[-5:]", "messages"]),
+        but(S.mixed, ["messages[-5:]", "messages[:5]"]),
+        but(S.mixed, ["messages[-5:]", "messages[-6:]"]),
+        but(S.mixed, ["    return messages[-5:]", "    del messages[:-5]\n    return list(messages)"]),
+        but(S.mixed, ["histories.setdefault(customer, []).append", 'histories.setdefault("all", []).append']),
+        but(S.mixed, ['"assistant", "text"', '"user", "text"']),
+      ],
+      hints: [
+        "Look at the key: every customer writes in the same list, called \"all\". Which key would keep them apart?",
+        "histories.setdefault(customer, []) gives the list of this customer, and makes an empty one the first time. Both functions need it.",
+        "To send the last five without removing anything from the list: messages[-5:].",
+      ],
+      docs: [["setdefault", "d.setdefault(key, []) gives the value of the key. If the key is missing, it first puts an empty list there."], ["messages[-5:]", "A new list with the last five elements, or all of them when there are fewer. The first list does not change."]],
+      takeaway: "The model cannot repeat what it never received. Who sees what is decided by your program, before the question leaves.",
+      skill: "python.language-models-in-code.debug",
+    }),
+    {
+      id: "py9.llm-two-prompts",
+      version: 1,
+      kind: "questions",
+      title: "Two prompts, one choice",
+      mobile: ["py-ia-1"],
+      concepts: ["language-models-in-code", "honest-model-evaluation"],
+      goal: "Compare two versions of an assistant, and see what the first line of the table does not say.",
+      instructions: ["Read the comparison, then answer. Nothing runs here."],
+      code: `Assistant for customer messages: two prompts
+the same 300 messages, sorted by a person before
+
+                          prompt A   prompt B
+right label                    261        270
+wrong label                     12         24
+"I do not know"                 27          6
+
+average cost of one         €0.004     €0.011
+1 answer in 20 takes
+at least                     2.1 s      6.8 s
+
+right with both prompts                   252
+right with A only                           9
+right with B only                          18
+
+Prompt B was rewritten nine times
+on these 300 messages.
+messages per month                     30,000`,
+      questions: [
+        { id: "q_wrong", prompt: "B has more right labels. What else changes for the customers?", options: ["Nothing else: B is 3 points better", "Wrong labels are twice as many", "B says more often that it does not know", "Messages are sorted faster"], answer: 1, explain: "A wrong label goes to the wrong team, and nobody knows. An “I do not know” goes to a person. B guesses where A stops.", skill: "python.language-models-in-code.interpret" },
+        { id: "q_apart", prompt: "Which messages tell the two prompts apart?", options: ["The 252 that both get right", "All 600 answers, taken together", "The 24 wrong labels of B", "The 27 that only one gets right"], answer: 3, explain: "On the others, the two prompts do the same. 18 against 9: B is ahead, but on 27 messages, not on 300.", skill: "python.language-models-in-code.interpret" },
+        { id: "q_tuned", prompt: "Prompt B was rewritten nine times on these messages. What about its 90%?", options: ["It is probably too good: measure both on new messages", "It is safer, as it was checked nine times", "It counts for 2,700 messages, not for 300", "It is exact: the messages were the same"], answer: 0, explain: "Each rewriting repaired some of these 300 messages. Only messages that nobody looked at show what B is worth.", skill: "python.honest-model-evaluation.interpret" },
+        { id: "q_bill", prompt: "What does B add to the bill of one month?", options: ["€21", "€330", "€210", "€2,100"], answer: 2, explain: "€0.011 − €0.004 = €0.007 more for each message, and 30,000 × €0.007 = €210. Then ask what the 9 extra right labels in 300 are worth.", skill: "python.language-models-in-code.interpret" },
+        { id: "q_slow", prompt: "What does “6.8 s” tell you about B?", options: ["An answer takes 6.8 seconds on average", "One answer in 20 takes 6.8 seconds or more", "No answer takes more than 6.8 seconds", "B is slower on 20 messages only"], answer: 1, explain: "It is about the slowest answers. In a month, 1,500 messages of 30,000 wait at least that long. The average would hide them.", skill: "python.language-models-in-code.interpret" },
+        { id: "q_unsure", prompt: "A message may be about a dangerous product, and the model is not sure. What do you want?", options: ["Its best guess, to save time", "The answer of the other prompt", "Three more tries, then the most frequent label", "“I do not know”, and a person reads it"], answer: 3, explain: "Here an error costs far more than the minute of a person. A good assistant is also one that stops in time.", skill: "python.language-models-in-code.interpret" },
+      ],
+      hints: ["Read the three lines of labels together: each column adds up to 300.", "For the bill, start with the difference for one message.", "Ask which mistake nobody will see."],
+      docs: [["The same messages", "Two versions are compared on the same messages, then on new ones before you decide."]],
+      takeaway: "Do not choose on the first line of a table. Look at the wrong answers, the price, the slowest cases, and how the numbers were made.",
+    },
     {
       id: "py9.llm-trust",
       version: 1,
