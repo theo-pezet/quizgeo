@@ -13,6 +13,7 @@ export const MEASURE_SKILLS = Object.freeze({
   "web.measure-consent.apply": "Measure only with the visitor's agreement",
   "web.measure-funnel.apply": "Count people and find where they leave",
   "web.measure-split.apply": "Compare two versions fairly",
+  "web.measure-links.apply": "Name the links of a campaign so that its visits are counted together",
 });
 
 const page = (title, ...content) => ({ contract: FORMS_LIST_CONTRACT, nodes: [el("main", {}, el("h1", {}, title), ...content)] });
@@ -544,4 +545,92 @@ const report = {
     ];
   },
 };
-export const MEASURE_ITEMS = Object.freeze([events, consent, form, purposes, funnel, split, report].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 8 })));
+
+// ---- 8. The links of a campaign -------------------------------------------
+
+const OWN = "https://harborpine.example";
+const LINKS = (links) => `var shopLinks = ${js(links)};
+var shopNames = [];
+for (const shopLink of shopLinks) {
+  const shopMade = campaignLink(shopLink.address, shopLink.source, shopLink.medium, shopLink.campaign);
+  const shopLine = document.createElement("li");
+  shopLine.textContent = shopMade === "" ? "Refused" : String(shopMade);
+  document.querySelector("#links").append(shopLine);
+  const shopParts = String(shopMade).split("#")[0].split("utm_campaign=");
+  if (shopParts.length === 2 && shopNames.indexOf(shopParts[1].split("&")[0]) === -1) {
+    shopNames.push(shopParts[1].split("&")[0]);
+  }
+}
+document.querySelector("#report").textContent = "Campaigns in the report: " + shopNames.length;`;
+// Written another way than the solution: the model must not copy its mistakes.
+const cleanName = (text) => text.trim().toLowerCase().replace(/[ _]+/g, "-");
+const linkOf = ({ address, source, medium, campaign }) => {
+  const names = [source, medium, campaign].map(cleanName);
+  if (!names.every((name) => /^[a-z0-9-]+$/.test(name))) return "Refused";
+  const [, before, hash] = /^([^#]*)(#.*)?$/.exec(address);
+  return `${before}${before.includes("?") ? "&" : "?"}utm_source=${names[0]}&utm_medium=${names[1]}&utm_campaign=${names[2]}${hash ?? ""}`;
+};
+const links = {
+  id: "atlas.forms-measure-links",
+  kind: "activity",
+  title: "One campaign, four names",
+  summary: "Build the links of a newsletter, so that all its visits are counted under one name.",
+  skills: ["web.measure-links.apply"],
+  document: page("Links of the campaign", list("links", "Links to copy"), line("report", "…")),
+  given: [
+    { address: `${OWN}/lamps`, source: "Newsletter", medium: "email", campaign: "Spring Sale" },
+    { address: `${OWN}/lamps`, source: "newsletter", medium: "Email", campaign: " spring_sale" },
+    { address: `${OWN}/search?q=lamp#results`, source: "instagram", medium: "social", campaign: "SPRING  SALE" },
+  ],
+  harness: LINKS,
+  concept: [
+    "A measuring tool sees a visit arrive, and not where the person was before. You tell it with three values at the end of the address: utm_source says where the link was (newsletter), utm_medium says the kind of channel (email), and utm_campaign is the name of your action (spring-sale).",
+    "The tool compares these names letter by letter. “Spring Sale”, “spring_sale” and “spring-sale” become three campaigns in the report, and none of them looks good. So a program writes the names, and not four people by hand.",
+    "In an address, ? opens the list of values and & separates them. If there is already a ?, the next value starts with &. What follows # stays at the end: after it, the server and most tools read nothing.",
+    "An address is copied, kept in histories and sent to other sites. Never put an email, a name or a customer number in it. Put these values only on the links that come from outside: on a link inside your own site, they would hide where the visit really came from.",
+  ],
+  example: 'function fileName(title) {\n  let name = "";\n  for (const letter of title.trim().toLowerCase()) {\n    const next = letter === " " ? "." : letter;\n    // Two dots in a row? Keep one.\n    if (next === "." && name.slice(-1) === ".") {\n      continue;\n    }\n    name = name + next;\n  }\n  return name;\n}\nconsole.log(fileName(" Winter  Price List")); // winter.price.list',
+  brief: "Four people send the same campaign. In the report, it has four names and four small results. From today, one function writes all the links.",
+  tasks: [
+    "Write function campaignLink(address, source, medium, campaign). It returns the address, followed by utm_source, utm_medium and utm_campaign, in this order.",
+    "Clean the three names in the same way: no space at the two ends, small letters, and one hyphen for any group of spaces and _. “Spring  Sale” and “spring_sale” become spring-sale.",
+    "The address may already have values: https://harborpine.example/search?q=lamp then goes on with &. If it has a #, your values come before it.",
+    'After cleaning, a name may hold only the letters a to z, digits and hyphens. If one of the three is empty or has another character, such as the @ of an email, return "".',
+  ],
+  starter: `function campaignLink(address, source, medium, campaign) {\n  // The names as each person writes them. What does the report make of them?\n  return address + "?source=" + source + "&campaign=" + campaign;\n}\n`,
+  solution: `const allowed = "abcdefghijklmnopqrstuvwxyz0123456789-";\n\nfunction clean(text) {\n  let name = "";\n  for (const letter of text.trim().toLowerCase()) {\n    const next = letter === " " || letter === "_" ? "-" : letter;\n    if (next === "-" && letter !== "-" && name.slice(-1) === "-") {\n      continue;\n    }\n    name = name + next;\n  }\n  return name;\n}\n\nfunction isAllowed(name) {\n  for (const letter of name) {\n    if (allowed.indexOf(letter) === -1) {\n      return false;\n    }\n  }\n  return name !== "";\n}\n\nfunction campaignLink(address, source, medium, campaign) {\n  const names = [clean(source), clean(medium), clean(campaign)];\n  if (!names.every(isAllowed)) {\n    return "";\n  }\n  const hash = address.indexOf("#");\n  const before = hash === -1 ? address : address.slice(0, hash);\n  const after = hash === -1 ? "" : address.slice(hash);\n  const sign = before.indexOf("?") === -1 ? "?" : "&";\n  return before + sign + "utm_source=" + names[0] + "&utm_medium=" + names[1] + "&utm_campaign=" + names[2] + after;\n}\n`,
+  solutionNote: "clean() is written once and used three times: that is what makes the names equal. Refusing a strange name is better than repairing it in silence, as the person can then choose another one. Outside this course, new URL(address) and its searchParams cut the address and add the values for you. Keep a shared list of the sources and media too: no program can guess that “insta” and “instagram” are the same place.",
+  hints: [
+    "Write clean(text) alone first. Print clean(\" Spring  Sale\") and clean(\"spring_sale\") with console.log: they must be equal.",
+    'Cut the address before you add anything: const hash = address.indexOf("#"). The first part gets your values, and the second part comes back at the end.',
+    'Look for ? only in the part before the #. If it is there, start with "&utm_source=", and with "?utm_source=" if not.',
+  ],
+  checks: { "one-name": "One campaign has one name", "address-kept": "The address still works", "no-person": "A name that is empty or unsafe is refused" },
+  skillChecks: { "web.measure-links.apply": ["one-name", "address-kept", "no-person"] },
+  model: {
+    load(w, given) {
+      const made = given.map(linkOf);
+      w["links.items"] = made.join(" | ");
+      w.report = `Campaigns in the report: ${new Set(made.filter((m) => m !== "Refused").map((m) => /utm_campaign=([^#]*)/.exec(m)[1])).size}`;
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const see = ["links.items", "report"], page = r.pick(["lamps", "shelves", "stools", "tables"]), season = r.pick(["summer", "autumn", "winter"]), n = r.int(11, 99);
+    const link = (path, campaign, source = "newsletter", medium = "email") => ({ address: OWN + path, source, medium, campaign });
+    const make = (check, label, given, generated = false) => ({ check, label, see, given, actions: [], generated });
+    return [
+      make("one-name", "Capitals and spaces", [link("/lamps", "Spring Sale", "Newsletter", "Email"), link("/lamps", "spring_sale"), link("/lamps", "  SPRING SALE ")]),
+      make("one-name", "Several spaces, or a space and _", [link("/", "black  friday"), link("/", "Black _ Friday"), link("/", "black-friday")]),
+      make("one-name", "Another season", [link(`/${page}`, `${season} ${n}`, "Partner Shop", "referral"), link(`/${page}`, `${season.toUpperCase()}_${n}`, "partner_shop", "Referral"), link(`/${page}`, `${season} ${n + 1}`, "partner-shop", "referral")], true),
+      make("address-kept", "An address with values", [link("/search?q=lamp", "sale"), link("/search?q=lamp&page=2", "sale")]),
+      make("address-kept", "An address with a #", [link("/lamps#reviews", "sale"), link("/search?q=lamp#top", "sale"), link("/help#where?", "sale")]),
+      make("address-kept", "Other addresses", [link(`/${page}?page=${n}#list`, season), link(`/${page}#n${n}`, season), link(`/${page}`, season)], true),
+      make("no-person", "An email in the name", [link("/lamps", "ada@example.com"), link("/lamps", "sale", "ada@example.com"), link("/lamps", "sale")]),
+      make("no-person", "Signs that cut the address", [link("/lamps", "lamps & shelves"), link("/lamps", "50%"), link("/lamps", "sale#2"), link("/lamps", "sale 2")]),
+      make("no-person", "Nothing, or only spaces", [link("/lamps", ""), link("/lamps", "sale", "   "), link("/lamps", "sale", "newsletter", ""), link("/lamps", "sale")]),
+    ];
+  },
+};
+
+export const MEASURE_ITEMS = Object.freeze([events, consent, form, purposes, funnel, split, report, links].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 8 })));

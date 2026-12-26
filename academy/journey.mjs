@@ -42,6 +42,14 @@ export const MONDAY_CASE = Object.freeze([
   { stage: "3 · Do it once for all", key: "monday-all", lab: "python", id: "harbor-pine-monday", title: "Write the program that makes the report", why: "The same work comes back every Monday. Your program must first find your figures again.", make: "A Python program that writes the report of any week" },
 ].map(Object.freeze));
 
+// "An open day at the workshop": announce it, name the links, count, then answer.
+export const OPENDAY_CASE = Object.freeze([
+  { stage: "1 · Announce", key: "openday-page", lab: "atlas", id: "atlas.forms-page-share", title: "Repair the card of the shared link", why: "A customer sends the page to 12,000 people, and the card shows no picture and the wrong date.", make: "The title, the sentence and the picture that people see before they click" },
+  { stage: "2 · Follow", key: "openday-links", lab: "atlas", id: "atlas.forms-measure-links", title: "Give each link its name", why: "Without names, all the visits look the same. With names written by hand, one campaign becomes four.", make: "A JavaScript function that writes the links of any campaign" },
+  { stage: "3 · Count", key: "openday-count", lab: "finance", id: "mission.openday", title: "Count who came, and what is left", why: "The number of visitors grew by half. A step in the middle got worse.", make: "Four short calculations: channels, people who came, sales, cost" },
+  { stage: "4 · Decide", key: "openday-advice", lab: "finance", id: "mission.openday", part: "recommend", title: "Answer the owner", why: "“Let's open every month. Do you agree?”", make: "Your answer, in about 180 words" },
+].map(Object.freeze));
+
 function pythonFinished(data, name) {
   const p = data.projects[name], t = PRACTICE_TEMPLATES[p.template];
   return Boolean(t && p.files) && projectState(t, (path) => p.files[path] && headOf(p.files[path]), data.reviews?.[name]?.checked).finished;

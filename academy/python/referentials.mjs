@@ -283,6 +283,8 @@ export const REFERENTIALS = Object.freeze({
   "py9.llm-two-prompts@1": freezeTests({"q_wrong":"python.language-models-in-code.interpret","q_apart":"python.language-models-in-code.interpret","q_tuned":"python.honest-model-evaluation.interpret","q_bill":"python.language-models-in-code.interpret","q_slow":"python.language-models-in-code.interpret","q_unsure":"python.language-models-in-code.interpret"}),
   "py8.one-spelling@1": freezeTests({"test_example":"python.sql-queries.write","test_capitals_and_spaces":"python.data-validation.write","test_new_data":"python.sql-queries.write"}),
   "py8.campaign-country@1": freezeTests({"test_example":"python.sql-analysis.write","test_length_of_the_country":"python.sql-analysis.write","test_names_without_the_sign":"python.data-validation.write","test_new_data":"python.sql-analysis.write"}),
+  "py8.cohorts@1": freezeTests({"test_example":"python.sql-analysis.write","test_sixty_days":"python.sql-analysis.write","test_once_each":"python.sql-joins.write","test_too_early_to_know":"python.sql-analysis.write","test_new_data":"python.sql-analysis.write"}),
+  "py8.last-visit@1": freezeTests({"test_example":"python.sql-analysis.write","test_one_visit_per_sale":"python.sql-analysis.write","test_after_the_sale":"python.sql-joins.write","test_nothing_is_lost":"python.sql-joins.write","test_new_data":"python.sql-analysis.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

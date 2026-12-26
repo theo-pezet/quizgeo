@@ -283,6 +283,26 @@ export const WHY_NOT = {
     ["Add it to the price", "The new page costs €400, not more. What was paid before is the same if the shop says no."],
     ["Divide it by the months", "A smaller figure each month is still money already spent. It does not change with the decision."],
   ],
+  "mission.openday.channels": [
+    ["The café is the best", "It has the best rate. It brought 26 people, and the newsletter 90."],
+    ["The group is useless", "Its rate is low, and it still brought 24 people for one shared link."],
+    ["The three places", "The page is the same, and the people are not: 5% of the visits in one place, 52% in another."],
+  ],
+  "mission.openday.came": [
+    ["Fewer people came", "91 people came, and 60 last year. The share fell, not the number."],
+    ["The share fell by 10%", "It fell by 10 points, from 75% to 65%. And the number of visitors grew, as there were many more bookings."],
+    ["Nothing changed", "More people booked, but 75% of them came last year and 65% this year."],
+  ],
+  "mission.openday.spent": [
+    ["People who bought", "The question is about each visitor, buyer or not. Leaving some out would make the average even higher."],
+    ["The morning is", "One day cannot show that. And both halves count in the sales."],
+    ["An average must", "Rounding changes some cents. Here the gap is €1.50."],
+  ],
+  "mission.openday.again": [
+    ["Every month", "€27.60 is left, and the same people will not come twelve times. With fewer than 84 visitors, each day loses money."],
+    ["Never again", "The day paid for itself, and one message could bring 14 more people. That is worth a second try."],
+    ["Pay to share", "The group has the lowest rate, 5%. Bring the 49 people who already had a place first: it is free."],
+  ],
   "mission.basket.order": [
     ["It leaves the November", "The November median counts all the 401 orders. The order of the restaurant is one of them."],
     ["It is always lower", "It is lower here. With a few very small orders, it would be higher than the average."],

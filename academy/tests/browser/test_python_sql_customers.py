@@ -1,0 +1,34 @@
+"""SQL that follows people, in a real page: cohorts, and the last visit before a sale."""
+import pytest
+
+from test_python import HAS_PYODIDE, open_exercise, origins, page, pybrowser, saved  # noqa: F401
+from test_python_sql import check, solution
+
+pytestmark = pytest.mark.skipif(not HAS_PYODIDE, reason="Pyodide not fetched")
+
+
+def test_a_month_that_is_too_recent_stays_empty(page):  # noqa: F811
+    p, ex = page, "py8.cohorts"
+    open_exercise(p, ex)
+    right = solution(p, ex)
+    check(p, ex, right.replace("CASE WHEN firsts.month <= '2026-04' THEN COUNT(DISTINCT later.customer_id) END", "COUNT(DISTINCT later.customer_id)"))
+    assert "All tests passed" not in p.inner_text("#pyTests")
+    check(p, ex, right)
+    assert "('2026-01', 1," in p.inner_text("#pyConsole")
+    saved(p, lambda s: any(a["exerciseId"] == ex and a["ok"] for a in s["attempts"]))
+
+
+def test_each_sale_has_one_last_visit(page):  # noqa: F811
+    p, ex = page, "py8.last-visit"
+    open_exercise(p, ex)
+    p.locator("summary", has_text="Read /data/visits.sql").click()
+    assert "CREATE TABLE visits" in p.locator(".ws-brief details[open] pre", has_text="CREATE TABLE").inner_text()
+    p.set_viewport_size({"width": 390, "height": 844})
+    assert p.evaluate("document.documentElement.scrollWidth") <= 390
+    p.set_viewport_size({"width": 1280, "height": 900})
+    right = solution(p, ex)
+    check(p, ex, right.replace("WHERE place = 1\n", ""))
+    assert "All tests passed" not in p.inner_text("#pyTests")
+    check(p, ex, right)
+    assert "('unknown', 1, 95)" in p.inner_text("#pyConsole")
+    assert p.get_by_text("All tests passed on these cases").first.is_visible()

@@ -4,7 +4,7 @@ import test from "node:test";
 import { atlasWorkItem } from "./atlas/content.mjs";
 import { getFormsItem } from "./atlas/forms-curriculum.mjs";
 import { lessonById } from "./content/index.mjs";
-import { JOURNEY, MONDAY_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
+import { JOURNEY, MONDAY_CASE, OPENDAY_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { PRACTICE_TEMPLATES } from "./python/content/harbor-pine.mjs";
 
 const empty = { atlas: null, atlasLoaded: true, atlasError: null, python: null, pythonLoaded: true, pythonError: null };
@@ -71,6 +71,12 @@ test("the Monday case: by hand, the message, then the program", () => {
   assert.deepEqual(go({}, []), [["monday-hand", "new", "l-lesson-mission.monday"], ["monday-advice", "new", "l-item-mission.monday|recommend"], ["monday-all", "new", "py-pjshow-harbor-pine-monday"]]);
   const solved = [{ id: "mission.monday", status: "4/4 steps solved", solved: true, finished: false, written: false }];
   assert.deepEqual(go({ python: { projects: { mine: { template: "harbor-pine-monday" } } } }, solved).map(([, state]) => state), ["passed", "new", "started"]);
+});
+
+test("the open day: the card, the links, the figures, then the answer", () => {
+  const go = (data, missions, options) => journeySteps({ ...empty, ...data }, missions, { steps: OPENDAY_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
+  assert.deepEqual(go({}, []), [["openday-page", "new", "atlas-forms-open-atlas.forms-page-share"], ["openday-links", "new", "atlas-forms-open-atlas.forms-measure-links"], ["openday-count", "new", "l-lesson-mission.openday"], ["openday-advice", "new", "l-item-mission.openday|recommend"]]);
+  assert.equal(go({}, [], { atlas: false }).length, 2);
 });
 
 test("a Python project counts once the learner has finished it", () => {

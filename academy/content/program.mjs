@@ -6,6 +6,7 @@ export const CHAPTERS = [
     title: "Mathematical Foundations",
     summary: "Ratios, percentages, changes, points, averages and charts: the arithmetic behind every KPI.",
     lessons: ["math.ratios", "math.percentages", "math.change", "math.points", "math.averages", "math.data"],
+    missions: ["mission.openday"],
     planned: [],
   },
   {
