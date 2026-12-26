@@ -46,6 +46,7 @@ export const CHAPTERS = [
     title: "Applied Statistics",
     summary: "Centre, spread and shape; probability, the binomial and normal distributions; samples, standard errors, confidence intervals and correlation — all on marketing data.",
     lessons: ["stat.centre", "stat.quantiles", "stat.spread", "stat.sample", "stat.outliers", "stat.probability", "stat.binomial", "stat.normal", "stat.sampling", "stat.standard-error", "stat.confidence", "stat.correlation"],
+    missions: ["mission.basket"],
     planned: [],
   },
   {

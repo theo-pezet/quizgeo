@@ -1759,3 +1759,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** « What is a click worth? » : prix maximum d'un clic, recherches à arrêter, enchère plus haute jugée sur ce qu'elle ajoute. « E-mail: read a newsletter in euros » : taux sur les e-mails arrivés, euros pour 1 000 e-mails, coût des lecteurs qui partent. Six exercices, douze questions, deux compétences. Les ouvertures sont présentées comme peu fiables.
 
 **À auditer.** Chiffres inventés, textes relus par moi seul. La remarque sur les ouvertures est confirmée par des fournisseurs d'e-mail (recherche web du 26 décembre) ; la page d'Apple n'a pas été trouvée. Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.
+
+## D-209 — Mission de statistiques : « The bigger basket »
+
+**Manque.** Douze leçons de statistiques, aucune mission. Or l'erreur la plus courante d'un rapport est un panier moyen qui monte à cause d'une seule commande.
+
+**Décision.** Une histoire en quatre étapes : la grosse commande derrière la moyenne ; ce que le hasard explique ; panier moyen contre revenu par visiteur ; la taille de test qu'il faudrait. Conclusion honnête : cette boutique est trop petite pour prouver un gain de 2,5 centimes par visiteur (treize ans de test). On garde la version gratuite et on ne paie pas.
+
+**Limites.** La formule de taille d'échantillon donne un minimum : elle ne tient pas compte de la puissance, et l'énoncé dit « at least ». Chiffres inventés, textes relus par moi seul. Retour à QA9 : même effet que D-196.
