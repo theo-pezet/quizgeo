@@ -2089,3 +2089,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre outils employés par un corrigé sans être nommés auparavant. Deux étaient indispensables : `while` avec `Math.floor` (« find the guilty order ») et `Array.isArray` (« data you did not write »). Deux phrases ajoutées aux leçons ; énoncés, corrigés et contrôles inchangés. `every` et `Math.min` restent des raccourcis facultatifs.
 
 **Limites.** La comparaison lit des mots, pas la compréhension. Les modules 2 et 3 (JavaScript) n'ont pas été passés par elle.
+
+## D-245 — Les mots du métier : un lexique, et leur sens dans la leçon qui les emploie
+
+**Constat.** Même comparaison que D-242, côté Finance : les leçons définissent leurs mots, mais « blended CAC » ou « MER » apparaissent avant leur leçon, et l'onglet « Academy words » n'expliquait que l'Academy elle-même.
+
+**Contenu.** Bibliothèque > Words : 62 mots (sigle, nom complet, nom français, définition, leçon), avec un filtre et la recherche générale. Dans une leçon ou l'énoncé d'une mission, « Words used here: LTV, CAC… » s'ouvre sur place, pour les mots qu'une autre leçon enseigne. Un essai refuse tout nouveau sigle de leçon sans définition.
+
+**Choix.** Le nom français est donné parce que c'est celui du bureau ; l'interface reste en anglais. Piège signalé : dans le commerce, « taux de marge » se calcule souvent sur le coût, « taux de marque » sur le prix. Mots courants (power, scenario, variance…) jamais annoncés à côté d'une leçon : autre sens possible. Les mots du corrigé type d'une mission ne sont pas annoncés non plus.
+
+**Limites.** Définitions et traductions relues par moi seul. NPS et MER n'ont pas de nom français établi : traduction descriptive. ROI et A/B test mènent à la leçon la plus proche. Le lexique ne couvre ni Python ni le web.

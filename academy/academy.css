@@ -4245,3 +4245,30 @@ p.tag {
 /* Several questions in a row: one line each */
 .asked span { display: block; }
 .asked span + span { margin-top: 0.35rem; }
+.wordtable caption {
+  padding: 0.75rem 10px 0.25rem;
+  text-align: start;
+  font-weight: 700;
+}
+.wordtable small {
+  display: block;
+  margin-block-start: 0.25rem;
+}
+.wordtable td:first-child {
+  width: 30%;
+}
+.wordshere {
+  margin-block: 1rem;
+}
+.wordshere dl {
+  margin: 0.75rem 0 0;
+}
+.wordshere dt {
+  font-weight: 700;
+}
+.wordshere dt span {
+  font-weight: 400;
+}
+.wordshere dd {
+  margin: 0.15rem 0 0.9rem;
+}

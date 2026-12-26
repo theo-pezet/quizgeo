@@ -1,3 +1,4 @@
+import { TRADE_WORDS, findTradeWords } from "./trade-words.mjs";
 import { codeText } from "./code-text.mjs";
 import { formulaLines } from "./sheet/formula-text.mjs";
 import { coach } from "./coaching.mjs";
@@ -1244,15 +1245,23 @@ function compareHtml() {
     .map((t) => `<h3>${t.name}</h3><pre class="forms-snippet" tabindex="0" aria-label="${t.name}">${esc(q[t.key])}</pre>${t.key === "sheet" ? `<p class="tiny">Gives ${esc(q.sheetGives[1])}</p>` : ""}<p class="tiny muted">Practise: <button type="button" class="linkish" data-action="${esc(action[t.key](q.practise[t.key]))}">${esc(title[t.key](q.practise[t.key]))}</button></p>`)
     .join("")}<p class="comparetrap"><strong>Watch out.</strong> ${esc(q.trap)}</p></details>`).join("")}</div>`;
 }
+// The words of the job, then those of the Academy. Reading them is never recorded.
+const tradeWordRow = (w) => `<tr data-academy-word="${esc(w.word)}"><td><b>${esc(w.word)}</b>${w.long ? `<small>${esc(w.long)}</small>` : ""}</td><td>${esc(w.text)}<small>In French: <span lang="fr">${esc(w.fr)}</span></small><small>Lesson: <button type="button" class="linkish" data-action="l-lesson-${w.lesson}">${esc(lessonById[w.lesson].title)}</button></small></td></tr>`;
+const wordTable = (caption, rows) => `<div class="tablewrap"><table class="table wordtable"><caption>${esc(caption)}</caption><thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+function tradeWordsHtml(query) {
+  const found = findTradeWords(query);
+  const n = found.reduce((sum, x) => sum + x.words.length, 0);
+  return `<p class="tiny muted" role="status">${n ? `${n} word${n > 1 ? "s" : ""}` : "Nothing found. Try the abbreviation, or the French name."}</p>` + found.map((x) => wordTable(x.title, x.words.map(tradeWordRow).join(""))).join("");
+}
 function library() {
   const tab = libraryTabs().includes(libraryTab) ? libraryTab : "formulas";
   return (
     heading(
       "LIBRARY",
       "Formulas, words and code",
-      `Every formula used in the labs, every Academy word and the explanations of the Python${atlasUI ? " and web" : ""} exercises, in one place.`,
+      `Every formula used in the labs, the words of the job and the explanations of the Python${atlasUI ? " and web" : ""} exercises, in one place.`,
     ) +
-    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-compare" aria-selected="${tab === "compare"}" aria-controls="libpanel" tabindex="${tab === "compare" ? 0 : -1}" data-action="library-tab-compare">Compare</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Academy words</button><button type="button" role="tab" id="lib-tab-python" aria-selected="${tab === "python"}" aria-controls="libpanel" tabindex="${tab === "python" ? 0 : -1}" data-action="library-tab-python">Python</button>${atlasUI ? `<button type="button" role="tab" id="lib-tab-web" aria-selected="${tab === "web"}" aria-controls="libpanel" tabindex="${tab === "web" ? 0 : -1}" data-action="library-tab-web">Web</button>` : ""}</div>` +
+    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-compare" aria-selected="${tab === "compare"}" aria-controls="libpanel" tabindex="${tab === "compare" ? 0 : -1}" data-action="library-tab-compare">Compare</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Words</button><button type="button" role="tab" id="lib-tab-python" aria-selected="${tab === "python"}" aria-controls="libpanel" tabindex="${tab === "python" ? 0 : -1}" data-action="library-tab-python">Python</button>${atlasUI ? `<button type="button" role="tab" id="lib-tab-web" aria-selected="${tab === "web"}" aria-controls="libpanel" tabindex="${tab === "web" ? 0 : -1}" data-action="library-tab-web">Web</button>` : ""}</div>` +
     (tab === "python"
       ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-python" class="section"><input class="field filter" id="pythonSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the Python explanations" placeholder="Search sorted, groupby, %, LEFT JOIN…"><div class="panel" id="pythonNotes">${pythonNotesHtml("")}</div></div>`
       : tab === "compare"
@@ -1260,7 +1269,7 @@ function library() {
       : tab === "web"
       ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-web" class="section"><input class="field filter" id="webSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the web lessons" placeholder="Search flex, label, addEventListener…"><div class="panel" id="webNotes">${webNotesHtml("")}</div></div>`
       : tab === "words"
-      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><div class="tablewrap"><table class="table"><caption class="sr">Academy words</caption><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>${ACADEMY_WORDS.map(([w, d], wi) => `<tr data-academy-word="${esc(w)}" data-word-index="${wi}"><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div></div>`
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><h2>Words of the job</h2><input class="field filter" id="wordSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the words" placeholder="Search CAC, churn, marge…"><div id="tradeWords">${tradeWordsHtml("")}</div><h2>Words of the Academy</h2>${wordTable("How the Academy works", ACADEMY_WORDS.map(([w, d], wi) => `<tr data-academy-word="${esc(w)}" data-word-index="${wi}"><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join(""))}</div>`
       : `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-formulas" class="section"><input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div></div>`)
   );
 }
@@ -1294,7 +1303,7 @@ const SEARCH_PAGES = Object.freeze([
   { title: "Learn", route: "learn", subtitle: "Labs, chapters, lessons and your path", keywords: "learn labs finance python atlas path chapters lessons coming later" },
   { title: "Missions", route: "missions", subtitle: "Run Harbor & Pine, finance missions and recommendations", keywords: "harbor pine company journey missions professional cases deep work recommendations" },
   { title: "Passport", route: "passport", subtitle: "Skills, evidence and practice history", keywords: "passport skills evidence practice history levels" },
-  { title: "Library", route: "library", subtitle: "Formulas, Academy glossary, Python and web explanations", keywords: "compare tools library formulas glossary words definitions python web html css javascript reference documentation cheat sheet" },
+  { title: "Library", route: "library", subtitle: "Formulas, words of the job, Python and web explanations", keywords: "compare tools library formulas glossary words definitions python web html css javascript reference documentation cheat sheet" },
   { title: "Backup", route: "backup", subtitle: "Export or merge a backup file", keywords: "backup export import restore merge save download file" },
   { title: "Settings", route: "settings", subtitle: "Theme, animations, code size, line wrap and shortcuts", keywords: "settings preferences theme dark light system motion code size wrap shortcuts" },
   { title: "Reviews", route: "review", subtitle: "Optional reviews of earlier skills", keywords: "reviews review practice retention" },
@@ -1369,6 +1378,8 @@ function buildSearchIndex() {
       question: q.id,
     });
   }
+  for (const w of TRADE_WORDS.flatMap((x) => x.words))
+    add({ kind: "word", category: "Word", title: w.word, subtitle: w.text, keywords: [w.long, w.fr, "glossary word definition"].join(" "), word: w.word });
   for (const [word, definition] of ACADEMY_WORDS) {
     add({
       kind: "word",
@@ -2841,6 +2852,7 @@ document.addEventListener("input", (e) => {
   if (t.id === "settings-code-size") applyCodeSizeControl(t.value);
   if (t.id === "globalSearchInput") renderSearchResults(t.value);
   if (t.id === "pythonSearch" && $("pythonNotes")) $("pythonNotes").innerHTML = pythonNotesHtml(t.value);
+  if (t.id === "wordSearch" && $("tradeWords")) $("tradeWords").innerHTML = tradeWordsHtml(t.value);
   if (t.id === "webSearch" && $("webNotes")) $("webNotes").innerHTML = webNotesHtml(t.value);
   if (t.id === "search" && $("formulaList")) $("formulaList").innerHTML = formulaItems(t.value);
   if (t.form?.id === "answers") drafts[mode][t.name] = t.value;

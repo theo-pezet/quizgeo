@@ -418,3 +418,4 @@
 - Python : trois premières marches avec les fichiers (D-242).
 - Python : l’export d’un tableur français, et un conseil d’erreur CSV qui ne se montrait jamais (D-243).
 - ATLAS : trois outils JavaScript dits là où il les faut (D-244).
+- Lexique de 62 mots du métier, avec leur nom français, et leur sens dans chaque leçon qui les emploie (D-245).
