@@ -423,3 +423,4 @@
 - Finance : vendre à des entreprises, du contact au contrat (D-246). Passe Node complète après D-244.
 - IA : comparer des sens avec des listes de nombres (D-247).
 - CI : groupe « pages » arrêté par sa limite de temps, sans échec ; groupes coupés, contrôle de couverture ajouté (D-251).
+- PR 186 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `b74df41`.
