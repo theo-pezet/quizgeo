@@ -2898,6 +2898,19 @@
    ]
   },
   {
+   "id": "python:py9.srv-online",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.read"
+   ]
+  },
+  {
    "id": "python:py9.srv-trust",
    "version": 1,
    "module": "server-first-steps",
@@ -3579,6 +3592,20 @@
    "skills": [
     "python.language-models-in-code.write",
     "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-examples",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write",
+    "python.honest-model-evaluation.write"
    ]
   },
   {
@@ -6029,6 +6056,11 @@
    "to": "concept:web-apis-and-secrets"
   },
   {
+   "from": "python:py9.srv-online",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
    "from": "python:py9.srv-trust",
    "type": "practises",
    "to": "concept:web-backends"
@@ -6622,6 +6654,16 @@
    "from": "python:py9.llm-label",
    "type": "practises",
    "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.llm-examples",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-examples",
+   "type": "practises",
+   "to": "concept:lists"
   },
   {
    "from": "python:py9.llm-json",

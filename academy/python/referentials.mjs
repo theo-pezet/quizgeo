@@ -328,6 +328,8 @@ export const REFERENTIALS = Object.freeze({
   "py9.fn-once@1": freezeTests({"test_rule":"python.code-quality.debug","test_edge":"python.conditionals.write","test_same_amount":"python.code-quality.debug","test_one_place":"python.code-quality.debug","test_new_data":"python.code-quality.debug"}),
   "py9.fn-read@1": freezeTests({"q_twice":"python.code-quality.read","q_all":"python.advanced-functions.read","q_second":"python.advanced-functions.read","q_ask":"python.code-quality.read","q_before":"python.code-quality.read"}),
   "py9.model-groups@1": freezeTests({"test_nearest":"python.loops.write","test_both_clues":"python.loops.write","test_equal":"python.loops.write","test_move":"python.loops.write","test_empty_group":"python.data-validation.write","test_new_data":"python.loops.write"}),
+  "py9.llm-examples@1": freezeTests({"test_each_label":"python.language-models-in-code.write","test_not_enough":"python.language-models-in-code.write","test_not_the_exam":"python.honest-model-evaluation.write","test_prompt":"python.language-models-in-code.write","test_without_example":"python.language-models-in-code.write","test_no_extra_line":"python.language-models-in-code.write","test_new_data":"python.language-models-in-code.write"}),
+  "py9.srv-online@1": freezeTests({"q_www":"python.web-backends.read","q_old":"python.web-backends.read","q_first":"python.web-backends.read","q_key":"python.web-backends.read","q_day":"python.web-backends.read","q_lock":"python.web-backends.read"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

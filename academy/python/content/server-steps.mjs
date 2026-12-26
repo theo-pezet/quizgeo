@@ -590,6 +590,43 @@ def test_new_data():
       objectives: { test_missing: "python.exception-handling.write" },
     }),
     {
+      id: "py9.srv-online",
+      version: 1,
+      kind: "questions",
+      mobile: ["py-http-1"],
+      title: "The site goes online",
+      concepts: ["web-backends"],
+      goal: "Follow a page from the address that people type to the server, and say which step fails.",
+      instructions: [
+        "People type a name. The DNS, a directory of the whole internet, gives the number of the machine for this name. The browser goes there, checks its certificate, then asks for the page. Putting a new version of the site on this machine is called deploying.",
+        "The shop has just moved to a new machine and deployed version 41. Read what the team sees, then answer.",
+      ],
+      code: `10:00  DNS of the shop
+       shop.example        ->  203.0.113.7   may be kept for 3600 s
+       www.shop.example    ->  (nothing)
+       before today, shop.example was 198.51.100.20
+
+10:01  certificate of shop.example: valid until 3 January
+
+10:02  version 41 online (version 40 is kept)
+10:03  GET  /lamps/pier     200
+10:03  GET  /lamps/quay     200
+10:04  POST /orders         500   KeyError: 'MAIL_KEY'
+10:05  POST /orders         500   KeyError: 'MAIL_KEY'
+10:06  GET  /desks/tide     200`,
+      questions: [
+        { id: "q_www", prompt: "Some people type www.shop.example, and the browser says that it cannot find the site. Which step fails?", options: ["The server refuses them", "The DNS has no line for this name", "The certificate is too old", "Version 41 has a mistake"], answer: 1, explain: "Without a number, the browser does not know where to go: nothing arrives in the journal of the server. Add a line for www, and a redirect to the main name.", skill: SKILL + "read" },
+        { id: "q_old", prompt: "At 10:20, a customer still sees the old site. What is the most likely reason?", options: ["Their DNS still gives the old number, for up to one hour", "Version 41 was not deployed", "The phone keeps the old pictures until the customer clears its memory", "The new machine is too slow"], answer: 0, explain: "Answers of the DNS are kept for the time written next to them: here 3600 seconds. So keep the old machine on for a while after a move.", skill: SKILL + "read" },
+        { id: "q_first", prompt: "Nobody can order since 10:04. What do you do first?", options: ["Look for the mistake, however long it takes", "Write to all the customers", "Restart the machine until it works", "Put version 40 back online"], answer: 3, explain: "Customers come first. This is why the last version is kept. Then look for the cause calmly, and check that orders work again.", skill: SKILL + "read" },
+        { id: "q_key", prompt: "The same version works on the computer of the developer. What is different?", options: ["The computer has a newer Python", "On a computer, the orders are never really sent to the shop, so nothing fails", "The setting MAIL_KEY exists there, and not on the new machine", "The code changed on the way"], answer: 2, explain: "Secrets are not in the code: each machine receives them on its own. Keep a list of their names, and let the program stop at the start when one is missing.", skill: SKILL + "read" },
+        { id: "q_day", prompt: "What happens on 4 January if nobody does anything?", options: ["The site stays online, but it can no longer be found in the results of search engines", "Browsers show a warning before the site, and most people leave", "The site becomes slower", "Nothing, if the DNS is right"], answer: 1, explain: "The certificate is over. Most hosts renew it on their own: check that it is on, and ask for a message two weeks before the end.", skill: SKILL + "read" },
+        { id: "q_lock", prompt: "The address starts with https. What does it tell the customer?", options: ["The shop is honest", "The server has no security problem", "The shop never keeps the card number after the payment", "Nobody on the way can read or change what is sent"], answer: 3, explain: "It protects the road, and says that the machine belongs to this name. A false shop can have it too, and the server can still be badly written.", skill: SKILL + "read" },
+      ],
+      hints: ["Follow the order: name, number, certificate, request, code. Ask how far the visitor went.", "A line in the journal means that the visitor reached the server.", "When something breaks just after a change, go back to before the change first."],
+      docs: [["After each deployment", "Do the most important thing yourself: here, one real order. A page that answers 200 does not say that people can buy."]],
+      takeaway: "Name, certificate, server, code, settings: find the step that fails before you repair. And always keep a way back.",
+    },
+    {
       id: "py9.srv-trust",
       version: 1,
       kind: "questions",
