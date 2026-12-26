@@ -1,7 +1,7 @@
 """Python home and Passport: what matters first, in pages that used to be endless on a phone."""
 from conftest import act
 from test_atlas_forms import open_item, run_tests, solution, write
-from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
+from test_atlas_js import js_browser, js_origins, jspage, open_atlas  # noqa: F401
 
 
 def test_the_passport_shows_what_was_practised_first(jspage):  # noqa: F811
@@ -116,11 +116,11 @@ def test_python_list_is_short_on_a_phone_and_leads_back_to_the_modules(jspage): 
     act(p, "lab-1")
     p.wait_for_selector("#pyPath")
     rows = p.locator(".listrow[data-action^='py-open-']")
-    assert p.evaluate("document.documentElement.scrollHeight") / rows.count() < 130, "one long screen per exercise again"
+    assert p.evaluate("document.documentElement.scrollHeight") / rows.count() < 60, "one long screen per exercise again"
     first = rows.first
     assert "Not started" in first.text_content(), "a screen reader still hears the state"
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-    p.locator("[data-action='py-goto-top']").nth(5).click()
+    p.locator("[data-action='py-goto-top']:visible").last.click()
     assert p.evaluate("document.activeElement.textContent") == "All modules"
     header = p.evaluate("document.querySelector('.topbar, header').getBoundingClientRect().bottom")
     assert p.evaluate("document.activeElement.getBoundingClientRect().top") >= header - 1, "the heading is under the top bar"
@@ -139,4 +139,39 @@ def test_python_modules_are_grouped_in_parts(jspage):  # noqa: F811
     assert [t.split("\n")[0].replace(": ", " · ", 1) for t in links] == modules, "each module once, in order"
     p.locator("#pyPath ol button").last.click()
     assert p.evaluate("document.activeElement.textContent") == modules[-1]
+    assert p.errors == []
+
+
+def test_a_phone_opens_only_the_module_in_progress(jspage):  # noqa: F811
+    p = jspage
+    p.set_viewport_size({"width": 390, "height": 844})
+    act(p, "lab")
+    act(p, "learn-tab-python")
+    act(p, "lab-1")
+    opened = "() => [...document.querySelectorAll('.modulerows[open]')].map((d) => d.id)"
+    assert p.evaluate(opened) == ["pyRows0"]
+    # Going to a module opens it, and it is still open after an exercise.
+    act(p, "py-goto-9")
+    assert p.evaluate("document.activeElement.textContent").startswith("Module 9")
+    p.locator("#pyRows9 .listrow").nth(1).click()
+    p.wait_for_selector("#pyCode, #pyTitle")
+    act(p, "py-home")
+    p.wait_for_selector("#pyPath")
+    assert p.evaluate(opened) == ["pyRows0", "pyRows9"]
+    # The keyboard opens a module too.
+    p.locator("#pyRows3 > summary").focus()
+    p.keyboard.press("Enter")
+    assert p.locator("#pyRows3 .listrow").first.is_visible()
+    act(p, "lab")
+    p.locator("[data-action^='lab-']", has_text="ATLAS").first.click()
+    p.wait_for_selector("#atlasPath")
+    assert len(p.evaluate(opened)) == 1
+    assert p.evaluate("document.documentElement.scrollHeight") < 10000
+    act(p, "atlas-goto-5")
+    assert p.locator("#atlasRows5 .listrow").first.is_visible()
+    # A computer screen keeps the whole list.
+    p.set_viewport_size({"width": 1280, "height": 900})
+    act(p, "home")
+    open_atlas(p)
+    assert p.locator(".modulerows").count() == 0
     assert p.errors == []

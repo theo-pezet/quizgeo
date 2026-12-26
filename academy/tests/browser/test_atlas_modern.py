@@ -1,4 +1,5 @@
 """ATLAS Modules 4 to 8 accept modern JavaScript, in the real isolated Runner."""
+from phone import open_item_on_phone
 from test_atlas_forms import PREVIEW, forms, open_item, run, run_tests, write
 from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
 
@@ -32,7 +33,7 @@ def test_arrow_functions_and_templates_pass_and_a_refusal_says_what_to_do(jspage
 def test_the_reference_opens_without_counting_as_help_and_fits_a_phone(jspage):
     p = jspage
     p.set_viewport_size({"width": 320, "height": 700})
-    open_item(p, "reading")
+    open_item_on_phone(p, "reading")
     p.click("#formsShorter summary")
     p.locator("#formsShorter", has_text="(a) => a.price").wait_for()
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")

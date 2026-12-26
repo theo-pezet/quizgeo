@@ -1097,4 +1097,18 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 
 **JavaScript et SQL : rien à changer.** Même mesure sur 58 activités JavaScript d'ATLAS (1 469 programmes fautifs, 58 passent) et 19 exercices SQL (134 requêtes fautives, 27 passent). Je les ai lus : presque tous sont équivalents. Trois activités du clavier acceptent un dialogue ou un menu qui se ferme avec n'importe quelle touche, pas seulement Échap. Ces activités sont figées et la faute est rare : noté, pas modifié.
 
+**HTML, CSS et tableur : rien à changer non plus.** 26 activités HTML/CSS : ce qui passe concerne le contenu déjà fourni ou l'apparence, que la consigne ne note pas. Feuilles de calcul : 2 678 formules fautives, 198 passent, surtout une plage qui déborde sur un titre ou une cellule vide. Dans une seule cellule, une plage qui commence une ligne trop bas peut passer, car le doublon ne tombe pas sur cette ligne. Recopiée dans toute la colonne, elle est refusée. Sur 470 fautes recopiées ainsi (20 tirages), 89 passent, et toutes donnent le bon résultat. Exercices Git : 288 variantes, 130 passent, aucune n'enfreint une consigne.
+
 **Limites.** Tri fait par moi seul. Seize exercices (matplotlib, SciPy) n'ont pas été mesurés. Les tests ajoutés rendent ces exercices un peu plus stricts : un apprenant qui avait réussi l'ancienne version peut échouer s'il relance son code. À auditer.
+
+## D-158 — Sur téléphone, les listes de modules sont repliées
+
+**Problème.** L'accueil Python mesurait environ 23 800 px sur un téléphone, celui d'ATLAS 20 644 px : plus de vingt écrans à faire défiler.
+
+**Décision.** Jusqu'à 640 px de large, les exercices d'un module sont repliés sous une ligne « 9 exercises ». Seul le module de la prochaine étape est ouvert. Toucher un module dans « All modules » l'ouvre, et ce que l'apprenant ouvre ou ferme reste ainsi jusqu'au rechargement de la page. Sur ordinateur, rien ne change.
+
+**Mesure.** Python : 9 733 px. ATLAS : 8 419 px.
+
+**Écarté.** Tout replier : la suite du travail serait cachée. Retenir l'état après rechargement : une donnée de plus à enregistrer pour peu de gain.
+
+**Limites.** Vérifié sur un écran simulé, pas sur un vrai téléphone. La recherche du navigateur dans la page peut ne pas trouver un exercice replié ; la recherche d'Academy le trouve. Si l'écran change de taille, la liste s'adapte à la prochaine ouverture de la page. Huit fichiers de tests récents, jamais publiés, ouvrent maintenant l'exercice comme sur un téléphone (`tests/browser/phone.py`) ; aucun test publié n'est modifié.

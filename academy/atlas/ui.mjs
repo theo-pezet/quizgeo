@@ -9,7 +9,7 @@
 // explicit local ?atlas=1 development opt-in.
 
 import { codeStuckText, missesInARow } from "../next-step.mjs";
-import { focusModule } from "../module-path.mjs";
+import { focusModule, moduleRows } from "../module-path.mjs";
 import { practiseAgain } from "./practise-again.mjs";
 import { FOUNDATION_LESSONS } from "./foundations-lessons.mjs";
 import { ATLAS_MODULES, ATLAS_PROJECTS, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, atlasWorkItem } from "./content.mjs";
@@ -1139,9 +1139,10 @@ export function createAtlasUI(ctx) {
           return `<button class="listrow atlas-row" type="button" data-action="atlas-open-${esc(item.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(item.title)}</strong><small>${esc(item.summary)}</small></span><span class="status">${badge} · ${esc(status)}</span></button>`;
         })
         .join("");
+    const here = nextStep()?.module.number;
     const modulesHtml = ATLAS_MODULES.map(
-      (module) =>
-        `<div class="section" data-atlas-module="${esc(module.id)}"><div class="sectionhead"><h2>${esc(module.title)}</h2><span class="tag">${module.activityIds.length} activities, 1 project</span></div><p class="muted">${esc(module.summary)}</p><div class="rows">${rowsFor(module)}</div></div>`,
+      (module, number) =>
+        `<div class="section" data-atlas-module="${esc(module.id)}"><div class="sectionhead"><h2>${esc(module.title)}</h2><span class="tag">${module.activityIds.length} activities, 1 project</span></div><p class="muted">${esc(module.summary)}</p>${moduleRows("atlas", number, module.activityIds.length + 1, rowsFor(module), number === here)}</div>`,
     ).join("");
     const roadmap = ATLAS_ROADMAP.map((area) => `<li>${esc(area.title)}</li>`).join("");
     const sessionCount = new Set(store.doc.attempts.filter((a) => a.passed).map((a) => a.activityId)).size;
@@ -1160,11 +1161,11 @@ export function createAtlasUI(ctx) {
       saveStatusHtml() +
       storageNoticeHtml() +
       pathHtml() +
-      formsWorkspace.homeEntryHtml(["0A"]) +
+      formsWorkspace.homeEntryHtml(["0A"], here) +
       modulesHtml +
-      formsWorkspace.homeEntryHtml(["1B", "1C"]) +
-      lessons.homeHtml({ 2: formsWorkspace.homeEntryHtml(["2B"]) }) +
-      formsWorkspace.homeEntryHtml() +
+      formsWorkspace.homeEntryHtml(["1B", "1C"], here) +
+      lessons.homeHtml({ 2: formsWorkspace.homeEntryHtml(["2B"], here) }, here) +
+      formsWorkspace.homeEntryHtml(null, here) +
       jsPersistedSummaryHtml() +
       jsWorkspace.homeEntryHtml() +
       `<p class="tiny muted" id="atlasSessionSummary">Progress saved on this device: ${sessionCount} of ${ATLAS_WORK_ITEMS.length} work items checked successfully in this browser.</p>` +

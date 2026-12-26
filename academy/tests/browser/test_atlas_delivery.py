@@ -1,5 +1,6 @@
 """One question, three labs: the delivery case from the first calculation to the advice."""
 from conftest import act
+from phone import open_item_on_phone
 from test_atlas_forms import open_item, run_tests, solution, write
 from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
 from test_lessons import fill_expected
@@ -64,7 +65,7 @@ def test_the_case_fits_a_phone(jspage):  # noqa: F811
         step(p, "case-hand").click()
         act(p, "l-item-mission.delivery|compare")
         assert p.evaluate("document.documentElement.scrollWidth") <= width
-    open_item(p, "case-delivery")
+    open_item_on_phone(p, "case-delivery")
     assert p.evaluate("document.documentElement.scrollWidth") <= 320
     assert p.errors == []
 
