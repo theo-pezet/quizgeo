@@ -1,6 +1,6 @@
 # SKILLTRAIL — RAPPORT FINAL DU WEEK-END
 
-> **Brouillon, arrêté au 25 décembre 2026.** Il sera complété jusqu'au lundi 28. Le détail est dans `JOURNAL.md`, les choix dans `DECISIONS.md`, les versions dans `RELEASES.md`.
+> **Brouillon, arrêté au 26 décembre 2026.** Il sera complété jusqu'au lundi 28. Pour une première lecture : `RECAP.md`. Le détail est dans `JOURNAL.md`, les choix dans `DECISIONS.md`, les versions dans `RELEASES.md`.
 >
 > Tout a été écrit et relu par la même personne, Claude. Aucune validation humaine indépendante n'a eu lieu.
 
