@@ -2303,3 +2303,13 @@ Sixième étape, « Protect » : le projet D-261 n'était visible que dans la li
 **Contenu.** `exec.position` : ranger six faits en quatre boîtes ; croiser ce qui compte pour les clients et l'avance sur l'autre boutique ; lire un test de cinq secondes. Dans les cas tirés, ni la qualité la plus demandée ni la plus grande avance seule n'est la bonne réponse.
 
 **Limites.** Faits et notes inventés. Le classement compte les faits par boîte : l'erreur précise n'est visible que dans la correction. Écrire sa propre phrase de positionnement n'est pas corrigé. Relu par moi seul.
+
+## D-268 — Questions rapides : la longueur ne trahit plus la bonne réponse, leçon par leçon
+
+**Défaut, de ma part.** Le garde-fou limitait à 35 % la part des questions où la bonne réponse est la plus longue, mais en moyenne sur toutes les leçons. Les anciennes, déjà réécrites, cachaient les nouvelles : jusqu'à 5 questions sur 6 dans « Stock » et « Surveys ».
+
+**Correction.** Version 3 de 17 leçons, 37 questions : mauvaises réponses plus développées et plausibles. Questions, bonnes réponses et versions 1 et 2 inchangées. `fin.currency` et `exec.position`, jamais fusionnées, sont corrigées sur place.
+
+**Garde-fou.** Un nouveau test regarde chaque leçon : la bonne réponse ne peut être nettement la plus longue (plus de 15 %) que dans un tiers des questions.
+
+**Limite.** Réponses relues par moi seul. Le contrôle mesure la longueur, pas la plausibilité.

@@ -446,3 +446,4 @@
 - Python : mots de passe et limite d’essais côté serveur (D-265).
 - Finance : « Sell in another currency » (D-266).
 - Marketing : « What will people remember about you? », SWOT, positionnement, persona (D-267).
+- Questions rapides : mauvaises réponses réécrites dans 17 leçons, garde-fou par leçon (D-268).

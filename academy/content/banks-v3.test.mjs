@@ -39,3 +39,14 @@ test("the longest answer is not a good guess", () => {
   assert.ok(longest / all < 0.35, `longest: ${longest} of ${all}`);
   assert.ok(shortest / all < 0.35, `shortest: ${shortest} of ${all}`);
 });
+
+// The average of all the lessons hid some where the longest answer was almost always right.
+test("in no lesson is the right answer often much longer than the others", () => {
+  for (const l of LESSONS) {
+    const much = (l.checks ?? []).filter((_, i) => {
+      const [f] = exerciseFor({ ...itemOf(l.id, "check").ref, seed: i + 1 }).fields;
+      return f.options.every((o, k) => k === f.expected || o.length * 1.15 + 1 < f.options[f.expected].length);
+    });
+    assert.ok(much.length <= Math.max(1, (l.checks?.length ?? 0) / 3), `${l.id}: ${much.map((c) => c.id)}`);
+  }
+});
