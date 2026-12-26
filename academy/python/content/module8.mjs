@@ -37,6 +37,25 @@ INSERT INTO lines VALUES
 `;
 const FILES = { "shop.sql": SHOP };
 
+// A second file for the lessons on texts: what an advertising tool exports.
+const ADS = `CREATE TABLE orders_by_source (day TEXT, source TEXT, orders INTEGER);
+CREATE TABLE campaigns (name TEXT, clicks INTEGER, spend INTEGER);
+
+INSERT INTO orders_by_source VALUES
+  ('2026-05-04', 'email', 12), ('2026-05-04', 'Search', 30), ('2026-05-05', ' Email', 9),
+  ('2026-05-05', 'search', 26), ('2026-05-06', 'EMAIL ', 14), ('2026-05-06', 'Social', 7),
+  ('2026-05-07', 'search ', 22), ('2026-05-07', ' social', 11);
+
+INSERT INTO campaigns VALUES
+  ('FR_search_lamps', 400, 300), ('FR_social_shelves', 500, 200), ('UK_search_lamps', 250, 260),
+  ('DACH_search_desks', 320, 410), ('DACH_email_lamps', 180, 45), ('summer test', 90, 120),
+  ('UK_social_lamps', 150, 90), ('FR_email_desks', 210, 40);
+`;
+const ADS_TABLES = [
+  ["The tables", "orders_by_source (day, source, orders): one row per day and per word typed by hand. campaigns (name, clicks, spend): one row per campaign. A name is written country_channel_product; spend is in whole euros."],
+  ["Texts in SQL", "LOWER(x) writes in small letters, UPPER(x) in capitals. TRIM(x) takes away the spaces at both ends. REPLACE(x, 'a', 'b') changes a piece. LENGTH(x) counts."],
+];
+
 const TABLES = [
   ["The tables", "customers (id, name, city) · products (id, name, category, price, stock) · orders (id, customer_id, placed, status, delivery) · lines (order_id, product_id, quantity, price). One order has one line per product."],
   ["What the columns hold", "Prices are whole euros. lines.price is the price paid that day; products.price is today's price. placed is a text such as 2026-03-31 18:40. status is paid or cancelled. city and stock can be NULL: not known, or made to order."],
@@ -187,8 +206,38 @@ def _any(query, s, expected, *columns):
         if not str(e).startswith("The rows are right"):
             raise`;
 
+// The lessons on texts have their own tables; the checks are the same.
+const ADS_KIT = `
+def _ads(sources=(), campaigns=()):
+    db = _sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE orders_by_source (day TEXT, source TEXT, orders INTEGER)")
+    db.execute("CREATE TABLE campaigns (name TEXT, clicks INTEGER, spend INTEGER)")
+    db.executemany("INSERT INTO orders_by_source VALUES (?, ?, ?)", sources)
+    db.executemany("INSERT INTO campaigns VALUES (?, ?, ?)", campaigns)
+    return _Row(db=db, sources=list(sources), campaigns=list(campaigns))
+
+def _export():
+    db = _sqlite3.connect(":memory:")
+    db.executescript(_Path("/data/ads.sql").read_text())
+    return _ads(db.execute("SELECT * FROM orders_by_source").fetchall(), db.execute("SELECT * FROM campaigns").fetchall())
+
+def _other(seed):
+    """Another export, different at every test run."""
+    r = _random.Random(seed)
+    hands = [lambda w: w, lambda w: " " + w, lambda w: w + " ", str.upper, str.capitalize, lambda w: f" {w.upper()} "]
+    words = ["search", "email", "social", "partners"]
+    sources = [(f"2026-05-{i + 1:02d}", hands[(i + seed) % 6](r.choice(words)), r.randint(5, 60)) for i in range(16)]
+    lands = ["FR", "UK", "DACH", "BENELUX", "ES"]
+    campaigns = [(f"{land}_{r.choice(words)}_{r.choice(['lamps', 'desks', 'shelves'])}", r.randint(80, 600), r.randint(40, 700)) for land in lands for _ in range(r.randint(1, 3))]
+    campaigns += [(name, r.randint(80, 600), r.randint(40, 700)) for name in r.sample(["summer test", "Black Friday", "lamps", "brand"], r.randint(1, 2))]
+    r.shuffle(campaigns)
+    return _ads(sources, campaigns)
+`;
+const adsTests = (expected, body) => tests(ADS_KIT.trim() + "\n\n" + expected.trim(), body);
+const adsOne = (sql) => one(sql).replace("/data/shop.sql", "/data/ads.sql").replaceAll("shop", "ads");
+
 const DEFAULTS = { version: 1, mobile: [], files: FILES };
-const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...TABLES] : undefined });
+const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...(e.files ? ADS_TABLES : TABLES)] : undefined });
 
 const Q = {
   columns: `
@@ -275,6 +324,20 @@ WHERE orders.status = 'paid'
   AND orders.placed < '2026-04-01'
 GROUP BY month
 ORDER BY month`,
+  spelled: `
+SELECT LOWER(TRIM(source)) AS channel, SUM(orders) AS total
+FROM orders_by_source
+GROUP BY channel
+ORDER BY total DESC, channel`,
+  countries: `
+SELECT CASE WHEN INSTR(name, '_') > 0
+            THEN SUBSTR(name, 1, INSTR(name, '_') - 1)
+            ELSE 'unknown' END AS country,
+       SUM(spend) AS spend,
+       ROUND(1.0 * SUM(spend) / SUM(clicks), 2) AS cost_per_click
+FROM campaigns
+GROUP BY country
+ORDER BY spend DESC, country`,
   back: `
 WITH buyers AS (
   SELECT customer_id, COUNT(*) AS orders
@@ -884,6 +947,106 @@ ${NEW("QUERY", "_expected", cols("month", "number of orders", "revenue"))}`),
       takeaway: "From the first day included to the next one excluded: no evening is lost.",
       skill: "python.sql-analysis.write",
       objectives: { test_edges: "python.dates-and-times.write" },
+    }),
+    ex({
+      id: "py8.one-spelling",
+      kind: "program",
+      title: "One channel, three spellings",
+      concepts: ["sql-queries", "data-validation"],
+      files: { "ads.sql": ADS },
+      goal: "Group words that were typed by hand, without losing half of them.",
+      instructions: [
+        "Three people note the orders of each day, and each one writes the channel in their own way: email, “ Email”, “EMAIL ”.",
+        "Give one row per channel: its name in small letters without spaces around it, and its orders in total.",
+        "The channel with the most orders first; for the same total, in alphabetical order.",
+      ],
+      starter: adsOne("SELECT source, SUM(orders) AS total\nFROM orders_by_source\nGROUP BY source\nORDER BY total DESC, source"),
+      solution: adsOne(Q.spelled),
+      tests: adsTests(`
+def _expected(s):
+    totals = {}
+    for _, source, orders in s.sources:
+        name = source.strip().lower()
+        totals[name] = totals.get(name, 0) + orders
+    return sorted(totals.items(), key=lambda row: (-row[1], row[0]))`, `
+def test_example():
+    """In the export of the exercise: one row per channel."""
+    s = _export()
+    _check(QUERY, s, _expected(s), ${cols("channel", "orders")})
+
+def test_capitals_and_spaces():
+    """Capitals, and a space before or after, do not make another channel."""
+    s = _ads(sources=[("2026-05-04", "email", 1), ("2026-05-05", "EMAIL", 2), ("2026-05-06", " email", 4), ("2026-05-07", "email ", 8), ("2026-05-08", "Search", 3)])
+    _check(QUERY, s, [("email", 15), ("search", 3)], ${cols("channel", "orders")})
+
+def test_new_data():
+    """Other exports, different at every test run."""
+    for i in range(4):
+        s = _other(SEED + i)
+        _check(QUERY, s, _expected(s), ${cols("channel", "orders")})`),
+      wrong: [but(Q.spelled, ["LOWER(TRIM(source))", "LOWER(source)"]), but(Q.spelled, ["LOWER(TRIM(source))", "TRIM(source)"]), but(Q.spelled, ["GROUP BY channel", "GROUP BY source"]), but(Q.spelled, ["LOWER(TRIM(source))", "UPPER(TRIM(source))"]), but(Q.spelled, ["SUM(orders)", "COUNT(*)"])].map(adsOne),
+      hints: [
+        "Run the start code: how many rows speak about email? For the database, a capital letter or a space makes another word.",
+        "LOWER(source) writes in small letters, TRIM(source) takes away the spaces around. One can go inside the other: LOWER(TRIM(source)).",
+        "Give the clean text a name, AS channel, and group by it: GROUP BY channel. Grouping by source keeps the old spellings apart.",
+      ],
+      docs: [["GROUP BY a clean value", "SQLite, PostgreSQL and MySQL accept the name given with AS in GROUP BY. In SQL Server, write the calculation again: GROUP BY LOWER(TRIM(source))."], ["Accents", "In SQLite, LOWER only changes the letters A to Z: É stays É. Other databases change it."]],
+      takeaway: "Clean the word, then group by the clean word. The rows themselves stay as they came.",
+      skill: "python.sql-queries.write",
+      objectives: { test_capitals_and_spaces: "python.data-validation.write" },
+    }),
+    ex({
+      id: "py8.campaign-country",
+      kind: "program",
+      title: "The country inside the campaign name",
+      concepts: ["sql-analysis", "data-validation"],
+      files: { "ads.sql": ADS },
+      goal: "Cut a text at a sign, whatever its length — and show the names that break the rule.",
+      instructions: [
+        "A campaign name starts with its country, then the sign _: FR_search_lamps, DACH_email_lamps.",
+        "Give one row per country: the country, the spend, and the cost per click (spend divided by clicks) with 2 decimals. The highest spend first; for the same spend, in alphabetical order.",
+        "Some names were written without the sign _. Put their spend on a row named unknown: the total must stay right.",
+      ],
+      starter: adsOne("SELECT SUBSTR(name, 1, 2) AS country, SUM(spend) AS spend\nFROM campaigns\nGROUP BY country\nORDER BY spend DESC, country"),
+      solution: adsOne(Q.countries),
+      tests: adsTests(`
+def _expected(s):
+    groups = {}
+    for name, clicks, spend in s.campaigns:
+        country = name.split("_")[0] if "_" in name else "unknown"
+        old = groups.get(country, (0, 0))
+        groups[country] = (old[0] + spend, old[1] + clicks)
+    return sorted(((c, spend, _round(spend / clicks, 2)) for c, (spend, clicks) in groups.items()), key=lambda row: (-row[1], row[0]))`, `
+def test_example():
+    """In the export of the exercise: one row per country, and the unknown ones."""
+    s = _export()
+    _check(QUERY, s, _expected(s), ${cols("country", "spend", "cost per click")})
+
+def test_length_of_the_country():
+    """A country can have 2 letters or 7."""
+    s = _ads(campaigns=[("FR_search_lamps", 100, 50), ("BENELUX_search_lamps", 100, 90), ("BENELUX_email_desks", 100, 30)])
+    _check(QUERY, s, [("BENELUX", 120, 0.6), ("FR", 50, 0.5)], ${cols("country", "spend", "cost per click")})
+
+def test_names_without_the_sign():
+    """Names without the sign _ are together on the row unknown."""
+    s = _ads(campaigns=[("FR_search_lamps", 100, 50), ("summer test", 100, 70), ("brand", 300, 130)])
+    _check(QUERY, s, [("unknown", 200, 0.5), ("FR", 50, 0.5)], ${cols("country", "spend", "cost per click")})
+
+def test_new_data():
+    """Other exports, different at every test run."""
+    for i in range(4):
+        s = _other(SEED + i)
+        _check(QUERY, s, _expected(s), ${cols("country", "spend", "cost per click")})`),
+      wrong: [but(Q.countries, ["INSTR(name, '_') - 1", "2"]), but(Q.countries, ["INSTR(name, '_') - 1", "INSTR(name, '_')"]), but(Q.countries, ["1.0 * SUM(spend)", "SUM(spend)"]), but(Q.countries, ["ROUND(1.0 * SUM(spend) / SUM(clicks), 2)", "ROUND(AVG(1.0 * spend / clicks), 2)"]), but(Q.countries, ["FROM campaigns\n", "FROM campaigns\nWHERE INSTR(name, '_') > 0\n"]), but(Q.countries, ["'unknown'", "name"])].map(adsOne),
+      hints: [
+        "SUBSTR(name, 1, 2) keeps two letters: DACH becomes DA. INSTR(name, '_') gives the place of the sign: 3 in FR_search_lamps, 5 in DACH_email_lamps.",
+        "Keep one letter less than this place: SUBSTR(name, 1, INSTR(name, '_') - 1). When the sign is not there, INSTR gives 0.",
+        "So: CASE WHEN INSTR(name, '_') > 0 THEN SUBSTR(…) ELSE 'unknown' END AS country. For the cost per click, 1.0 * SUM(spend) / SUM(clicks) keeps the decimals.",
+      ],
+      docs: [["SUBSTR(text, start, length)", "Keeps a piece of the text. The first character is 1, and not 0 as in Python. Without a length, it goes to the end."], ["INSTR(text, piece)", "The place of the piece, or 0 when it is not there. PostgreSQL writes STRPOS, and also has SPLIT_PART(name, '_', 1), which does it all."], ["A rate per group", "Add up the spend, add up the clicks, then divide. The average of the rates gives a small campaign as much weight as a large one."]],
+      takeaway: "Cut at the sign, not at a number of letters. And give a row to what does not follow the rule.",
+      skill: "python.sql-analysis.write",
+      objectives: { test_names_without_the_sign: "python.data-validation.write" },
     }),
     ex({
       id: "py8.came-back",

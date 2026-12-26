@@ -1701,3 +1701,15 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Corrigé en route.** « pine » tapé dans la formule passait : le nom change maintenant dans les variantes.
 
 **À auditer.** Textes relus par moi seul. Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.
+
+## D-204 — SQL : nettoyer et couper un texte
+
+**Manque.** Même trou que dans le tableur (D-203) : aucune activité SQL ne lisait un texte.
+
+**Décision.** Deux exercices entre « The first quarter » et « How many customers came back? » : « One channel, three spellings » (`LOWER`, `TRIM`, regrouper sur la valeur propre) et « The country inside the campaign name » (`INSTR`, `SUBSTR`, `CASE`). Le second demande une ligne `unknown` pour les noms sans signe, afin que le total reste juste. Ils ont leurs propres tables, `ads.sql` ; les exercices existants ne changent pas.
+
+**Conseils.** Quand la ligne attendue et la ligne reçue se ressemblent, la page dit pourquoi : casse ou espace, décimales perdues, groupe coupé en plusieurs lignes. Cela vaut pour toutes les leçons SQL.
+
+**Compare.** Une neuvième question : lire la première lettre d'un code avec les quatre outils.
+
+**À auditer.** Textes relus par moi seul. Les deux exercices sont inconnus de QA9.

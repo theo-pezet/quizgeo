@@ -137,4 +137,17 @@ export const SAME_QUESTIONS = [
     trap: "What happens to an order without an amount? In SQL it goes to ELSE and becomes “small”. Decide it, and write it, before someone else finds out.",
     practise: { sheet: "fin.sheet-lookup", sql: "py8.null", python: "py0.roas-action", js: "atlas.forms-steps-functions" },
   },
+  {
+    id: "piece",
+    question: "How much did each product family bring in? The first letter of the code is the family.",
+    idea: "Read a piece of a text, then group",
+    answer: { M: 80, B: 25, C: 60, Z: 15 },
+    sheet: '=SUMIF(C2:C6,"M*",D2:D6)',
+    sheetGives: [80, "80 for M. The star means “anything after”. With =LEFT(C2,1) in a new column, one SUMIF per family does it."],
+    sql: "SELECT SUBSTR(code, 1, 1) AS family, SUM(amount) AS revenue\nFROM orders\nGROUP BY family",
+    python: 'orders.groupby(orders["code"].str[0])["amount"].sum()',
+    js: "const totals = {};\nfor (const order of orders) {\n  const family = order.code[0];\n  totals[family] = (totals[family] ?? 0) + order.amount;\n}\ntotals",
+    trap: "The first letter is number 1 in a spreadsheet and in SQL, and number 0 in Python and JavaScript. When the piece has no fixed length, look for the sign that ends it.",
+    practise: { sheet: "fin.sheet-text", sql: "py8.campaign-country", python: "py9.text-pieces", js: "atlas.forms-steps-build" },
+  },
 ];

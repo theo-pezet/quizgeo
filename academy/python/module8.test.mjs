@@ -26,7 +26,7 @@ async function python() {
   return (env = { py, harness });
 }
 async function grade({ py, harness }, exercise, code, seed) {
-  py.FS.writeFile("/data/shop.sql", exercise.files["shop.sql"]);
+  for (const [name, text] of Object.entries(exercise.files)) py.FS.writeFile("/data/" + name, text);
   const ns = py.globals.get("dict")();
   await harness.get("run_main")(code, ns);
   return harness.get("run_tests")(ns, exercise.tests, seed, "").toJs({ dict_converter: Object.fromEntries });
@@ -60,6 +60,10 @@ const OTHERS = [
   ["counted-twice", "SELECT COUNT(*), SUM(amount), SUM(delivery) FROM (SELECT o.id, o.delivery, SUM(l.quantity * l.price) AS amount FROM orders o JOIN lines l ON l.order_id = o.id WHERE o.status = 'paid' GROUP BY o.id)"],
   ["months", "SELECT substr(placed, 1, 7) AS m, COUNT(DISTINCT order_id), SUM(quantity * price) FROM orders JOIN lines ON order_id = id WHERE status = 'paid' AND m IN ('2026-01', '2026-02', '2026-03') GROUP BY m ORDER BY m"],
   ["months", "SELECT strftime('%Y-%m', placed) AS m, COUNT(DISTINCT order_id), SUM(quantity * price) FROM orders JOIN lines ON order_id = id WHERE status = 'paid' AND date(placed) BETWEEN '2026-01-01' AND '2026-03-31' GROUP BY m ORDER BY m"],
+  ["one-spelling", "SELECT TRIM(LOWER(source)), SUM(orders) FROM orders_by_source GROUP BY 1 ORDER BY 2 DESC, 1"],
+  ["one-spelling", "WITH clean AS (SELECT REPLACE(LOWER(source), ' ', '') AS c, orders FROM orders_by_source) SELECT c, SUM(orders) AS n FROM clean GROUP BY c ORDER BY n DESC, c"],
+  ["campaign-country", "WITH c AS (SELECT *, INSTR(name, '_') AS at FROM campaigns) SELECT IIF(at = 0, 'unknown', SUBSTR(name, 1, at - 1)) AS country, SUM(spend) AS s, ROUND(SUM(spend) * 1.0 / SUM(clicks), 2) FROM c GROUP BY country ORDER BY s DESC, country"],
+  ["campaign-country", "SELECT CASE WHEN name NOT LIKE '%#_%' ESCAPE '#' THEN 'unknown' ELSE SUBSTRING(name, 1, INSTR(name, '_') - 1) END, SUM(spend), ROUND(CAST(SUM(spend) AS REAL) / SUM(clicks), 2) FROM campaigns GROUP BY 1 ORDER BY 2 DESC, 1"],
   ["came-back", "SELECT COUNT(*), COUNT(CASE WHEN n > 1 THEN 1 END), ROUND(AVG(CASE WHEN n > 1 THEN 100.0 ELSE 0 END), 1) FROM (SELECT COUNT(*) AS n FROM orders WHERE status = 'paid' GROUP BY customer_id)"],
   ["best-of-each", `WITH s AS (SELECT category, name, SUM(quantity) AS sold ${PAID} GROUP BY products.id) SELECT * FROM s WHERE sold = (SELECT MAX(sold) FROM s AS other WHERE other.category = s.category) ORDER BY 1, 2`],
   ["best-of-each", `WITH s AS (SELECT category, name, SUM(quantity) AS sold, DENSE_RANK() OVER (PARTITION BY category ORDER BY SUM(quantity) DESC) AS r ${PAID} GROUP BY products.id) SELECT category, name, sold FROM s WHERE r = 1 ORDER BY 1, 2`],
@@ -120,6 +124,9 @@ const SLIPS = [
   ["first-rows", { LAMPS: "SELECT name, price FROM products", CHEAP: "SELECT name, price FROM products WHERE price < 30" }, /should not be there/],
   ["first-order", "SELECT name, price FROM products ORDER BY price DESC LIMIT 2", /loses rows/],
   ["null", { UNKNOWN: "SELECT id, name FROM customers WHERE city = NULL ORDER BY id", ELSEWHERE: "SELECT * FROM customers WHERE city IS NOT 'Lyon' ORDER BY id" }, /IS NULL/],
+  ["one-spelling", "SELECT source, SUM(orders) FROM orders_by_source GROUP BY source ORDER BY 2 DESC, 1", /capital letter or a space/],
+  ["one-spelling", "SELECT LOWER(TRIM(source)) AS c, SUM(orders) FROM orders_by_source GROUP BY source ORDER BY 2 DESC, c", /'(search|email)' is spread over several rows/],
+  ["campaign-country", "SELECT CASE WHEN INSTR(name, '_') > 0 THEN SUBSTR(name, 1, INSTR(name, '_') - 1) ELSE 'unknown' END AS c, SUM(spend) AS s, SUM(spend) / SUM(clicks) FROM campaigns GROUP BY c ORDER BY s DESC, c", /decimals are lost/],
   ["left-join", "SELECT c.id, c.name, COUNT(o.id) AS n FROM customers c JOIN orders o ON o.customer_id = c.id AND o.status = 'paid' GROUP BY c.id ORDER BY n DESC, c.id", /loses rows/],
 ];
 
