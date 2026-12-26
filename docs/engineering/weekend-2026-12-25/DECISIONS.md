@@ -2335,3 +2335,11 @@ Même défaut que D-268. « Which number would you send? » laissait deviner 5 r
 Second exercice pour `web.quality-storage.apply`, qui n'en avait qu'un. Enregistrer un avis à chaque changement, le rendre à l'ouverture, refuser un brouillon de plus de 7 jours ou abîmé, tout effacer après l'envoi. Dix programmes faux refusés, une autre écriture acceptée. Runner inchangé.
 
 **Limites.** Les 7 jours sont un choix. L'envoi au serveur n'est pas simulé : la note dit d'attendre sa réponse sur une vraie page.
+
+## D-272 — Projet guidé : une journée au serveur de la boutique
+
+Le module serveur avait onze exercices et aucun projet pour les réunir. L'apprenant écrit cinq règles (adresses, lecture d'une commande, enregistrement, propriétaire, annulation), puis le programme rejoue 142 requêtes inventées. Le rapport montre trois visiteurs très refusés à ne pas confondre : un hôtel dont le programme écrit mal ses quantités (879 € perdus), un curieux qui lit les commandes des autres, un robot. Les 23 erreurs habituelles essayées font échouer les tests ; une solution écrite autrement passe et donne le même rapport. Chiffres recalculés en JavaScript.
+
+**Découverte.** Dans le navigateur, un fichier écrit par un programme n'est pas montré à l'apprenant. Mes consignes de deux projets (livraison gratuite, rapport du lundi, jamais publiés) demandaient d'ouvrir un tel fichier : corrigées. Ici, `LOOK_AT` affiche les requêtes d'un visiteur dans la console.
+
+**Limites.** Pas de vrai serveur, ni deux requêtes en même temps. Le `price` envoyé est ignoré sans alerte. La limite « dix refus » du modèle est un choix. Inconnu de QA9.
