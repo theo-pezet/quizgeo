@@ -40,7 +40,7 @@
 
 ## QA12 — prête, non publiée (à publier à la place de QA11)
 
-- **Commit à taguer :** `782247513394063f323f15055a4f70d155e1b365` (branche figée `academy/qa12-ready`), produit P12 `3244eba6e4dd37ab34a9d6e3783c1bf05e20bd7a`.
+- **Commit à taguer :** `0150561ac59e3536ff94db8dd90a17e638d34254` (branche figée `academy/qa12-ready`), produit P12 `2c6f6432363b1d5ae0686fd8c50a8e59f1cedec0`.
 - **Contenu :** QA11 + ATLAS Modules 1B, 2B et 7 à 12 (dont Git), module SQL, premiers pas avec le texte, les tests, pandas, NumPy, les graphiques, les statistiques, les dates, les plans de construction, l’historique du code, la Bibliothèque « Python », « Web » et « Compare », le web, un premier modèle et l’usage d’un modèle de langage, quatre leçons de tableur sur les tableaux (SUMIF, XLOOKUP, contrôles, rapport), touches de code sur téléphone, première leçon courte HTML/CSS, erreurs JavaScript et Python expliquées, page Learn cliquable, passeport et listes plus courts, exercices à refaire après une semaine, historique HTML/CSS, page Backup simplifiée, correction D-035, leçon visible avant de coder (ATLAS et Python), listes Finance et page Settings pour téléphone. Partir de zéro en Python, JavaScript, SQL, tableur et HTML, recherche par autres noms, suite proposée à la fin de chaque module. Finance : l’erreur de calcul est nommée, la correction mène à la suite. [PR 158](https://github.com/theo-pezet/quizgeo/pull/158), qui inclut les PR 73 à 157.
 - **Vérifié :** CI verte sur Chromium, Firefox et WebKit ; contrôles négatifs du paquet ; simulation du site hébergé (6 tests).
 - **Non testé :** Cloudflare réel, téléphone physique, lecteur d'écran, apprenant.
