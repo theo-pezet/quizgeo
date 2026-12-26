@@ -94,6 +94,19 @@ export const TYPICAL = {
     pounds: [[(100 * (r.now - r.last)) / r.now, "Divide by the sales of last year, not of this year."], [want.euros, "This is the change in euros."], [-want.pounds, "The size is right, but the sign is wrong: this year − last year."]],
     euros: [[want.pounds, "This is the change in pounds. With one rate for both years, the effect of the rate disappears: use the rate of each year."], [(100 * (r.now * r.next - r.last * r.per)) / (r.last * r.per), "The pounds were multiplied by the rates. Divide them."], [-want.euros, "The size is right, but the sign is wrong: this year − last year."]],
   }),
+  "acq.copy-lines": (r) => ({
+    facts: [[r.F + r.B, "This counts all that is not empty. A sentence about the day of the reader is a benefit."]],
+    benefits: [[r.F + r.B, "This counts all that is not empty. A sentence that only describes the lamp is a fact."], [r.B + r.E, "This may count some empty sentences. “You will love it” does not say what changes."]],
+    empty: [[r.E + r.B, "This may count all that is not a fact about the lamp. Some of these sentences say what changes for the reader."]],
+  }),
+  "acq.copy-depth": (r) => ({
+    now: [[(r.people * r.s4) / 100, "This applies the last percentage to all the visitors. It applies only to those who reached block 3."], [(r.people * r.s2 * r.s3) / 1e4, "These people reach block 3. One more step."]],
+    missed: [[(r.s2 * r.s3 * r.s4) / 1e4, "This share reaches the guarantee. The question asks for the others."], [100 - r.s4, "This is the loss between block 3 and block 4. Count from all the visitors."]],
+    moved: [[(r.people * r.s2 * r.s3) / 1e4, "These people reach block 3."]],
+  }),
+  "acq.copy-promise": (r) => Object.fromEntries(["a", "b"].map((k) => [k, [
+    [(1000 * r[k].orders) / r.shown, "This counts the orders that were cancelled too. Take them away first."], [(100 * (r[k].orders - r[k].back)) / r.shown, "This is for 100 times shown. The question asks for 1,000."], [(1000 * r[k].clicks) / r.shown, "These are the clicks. Count the orders that stay."],
+  ]])),
   "exec.position-swot": (r) => ({
     s: [[r.S + r.O, "This may count all that helps. What comes from outside is an opportunity."]], w: [[r.W + r.T, "This may count all that harms. What comes from outside is a threat."]],
     o: [[r.S + r.O, "This may count all that helps. What is inside the shop is a strength."]], t: [[r.W + r.T, "This may count all that harms. What is inside the shop is a weakness."]],

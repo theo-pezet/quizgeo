@@ -2811,6 +2811,20 @@
    ]
   },
   {
+   "id": "python:py9.links-in",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.seo-technical-audit.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
    "id": "python:py9.catalogue",
    "version": 1,
    "module": "web-first-steps",
@@ -6039,6 +6053,21 @@
    "from": "python:py9.rivals",
    "type": "practises",
    "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.links-in",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py9.links-in",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.links-in",
+   "type": "practises",
+   "to": "concept:string-methods"
   },
   {
    "from": "python:py9.catalogue",

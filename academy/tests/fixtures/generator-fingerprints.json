@@ -1186,5 +1186,16 @@
  "bank.exec.market@3": "1bf7633796378930",
  "bank.exec.position@1": "fa47033ebf370d18",
  "bank.exec.position@2": "fa47033ebf370d18",
- "bank.exec.goals@3": "4a0f842ade3389cb"
+ "bank.exec.goals@3": "4a0f842ade3389cb",
+ "acq.copy-lines@1": "3a64af8b58fb37f9",
+ "acq.copy-depth@1": "15b7e8fcacad1bd8",
+ "acq.copy-promise@1": "c733f8b0e7d025bf",
+ "check.acq.copy.benefit@1": "4cadf42d78f0889f",
+ "check.acq.copy.cta@1": "dbea45ed1ee39032",
+ "check.acq.copy.proof@1": "366478495b3f22fc",
+ "check.acq.copy.button@1": "aa78eaa1643dd4cd",
+ "check.acq.copy.story@1": "c612d7157f9f197d",
+ "check.acq.copy.clicks@1": "dc2366d5a7cab3d8",
+ "bank.acq.copy@1": "567e85e119bf89cc",
+ "bank.acq.copy@2": "567e85e119bf89cc"
 }
