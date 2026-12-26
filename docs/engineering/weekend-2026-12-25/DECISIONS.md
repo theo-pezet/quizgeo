@@ -1056,3 +1056,11 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 - Le mode d'emploi de huit lignes est replié sous « How this sheet works ».
 
 **Limite.** Testé sur un écran simulé, pas avec un vrai clavier de téléphone.
+
+## D-153 — Python sur téléphone : un tableau imprimé garde ses colonnes
+
+**Constat.** `print(df)` avec cinq ou six colonnes se repliait à 40 caractères : les colonnes n'étaient plus alignées. C'est pourtant le geste de base en pandas.
+
+**Décision.** `python/console-tables.mjs` repère les tableaux imprimés (DataFrame, `describe()`, `info()`, tableaux NumPy à deux dimensions). Ils restent entiers et glissent sur le côté, au doigt ou au clavier. Les phrases et les dictionnaires se replient comme avant. Aucun caractère n'est changé.
+
+**Contrôle associé.** Les solutions de 198 exercices Python exécutées à 390 px, et toutes les pages Finance : rien d'autre ne dépasse. Les 23 activités de lecture n'ont pas été exécutées.

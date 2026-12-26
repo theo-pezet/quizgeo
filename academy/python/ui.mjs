@@ -30,6 +30,7 @@ import { zip } from "./zip.mjs";
 import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY, practisedFirst } from "./evidence.mjs";
 import { referenceKey } from "./referentials.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
+import { layOutTables } from "./console-tables.mjs";
 
 
 
@@ -493,6 +494,8 @@ export function createPythonUI(ctx) {
     if (el) el.textContent = t;
   }
   function finishRuns() {
+    if (pending.length) flushOut();
+    layOutTables(document.getElementById("pyConsole"));
     const el = document.getElementById("pyStatus");
     if (el) el.dataset.runs = String(++runsFinished);
   }

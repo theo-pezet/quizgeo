@@ -1633,6 +1633,14 @@ table.sheet th:first-child {
   white-space: pre-wrap;
   word-break: break-word;
 }
+/* A printed table keeps its columns: it slides sideways when it is too wide. */
+.pyconsole .outtable {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  vertical-align: top;
+}
 .pyconsole .err {
   color: var(--danger);
 }
