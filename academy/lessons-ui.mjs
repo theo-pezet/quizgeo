@@ -25,7 +25,7 @@ import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, 
 import { cardTables } from "./card-tables.mjs";
 import { formulaLines, formulaText } from "./sheet/formula-text.mjs";
 import { signKey } from "./answer-sign.mjs";
-import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, solved as isSolved } from "./next-step.mjs";
+import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, practisedLessons, solved as isSolved } from "./next-step.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -180,13 +180,20 @@ export function createLessonsUI(ctx) {
     const text = m.game ? "review" : "recommendation";
     return done || wrote || g || attemptsOf(m.id).length ? `${done}/${m.exercises.length} steps solved${played}${wrote ? ` · ${text} written` : done === m.exercises.length ? ` · ${text} to write` : ""}` : "Not started";
   }
+  // What the mission relies on. Advice, never a lock: a mission can be tried first.
+  function missionBasis(m) {
+    const lessons = m.prerequisites.map((id) => lessonById[id]).filter(Boolean);
+    const done = practisedLessons(st().attempts.filter(isSolved));
+    const missing = lessons.some((l) => !done.has(l.id));
+    return `<div class="notice stack" id="missionBasis"><h2 class="side-title">Lessons this mission uses</h2><ul class="atlas-path">${lessons.map((l) => `<li><button type="button" data-action="l-lesson-${l.id}"><span>${esc(l.title)}</span><span class="tiny muted">${done.has(l.id) ? "✓ practised" : `${l.minutes} min`}</span></button></li>`).join("")}</ul>${missing ? '<p class="small">Something new here? Open the lesson first. You can also try the mission now: each step has hints.</p>' : ""}</div>`;
+  }
   function mission(m) {
     const c = CHAPTERS.find((x) => x.id === m.chapter);
     const current = currentItem[m.id] ?? "brief";
     const tabs = [["brief", "Brief"], ...m.exercises.map((e) => [e.id, `${e.level} · ${e.title}`]), ...(m.game ? [["quarter", "The quarter"]] : []), ["recommend", m.game ? "Quarter review" : "Recommendation"]];
     const body =
       current === "brief"
-        ? `<div class="lesson">${m.brief.map((p) => `<p>${esc(p)}</p>`).join("")}${m.dossier ? table(m.dossier) : ""}<p class="tag">Fictional company · invented figures</p><div class="actions">${btn("Start step 1 →", `l-item-${m.id}|${m.exercises[0].id}`, true)}</div></div>`
+        ? `<div class="lesson">${m.brief.map((p) => `<p>${esc(p)}</p>`).join("")}${m.dossier ? table(m.dossier) : ""}<p class="tag">Fictional company · invented figures</p>${missionBasis(m)}<div class="actions">${btn("Start step 1 →", `l-item-${m.id}|${m.exercises[0].id}`, true)}</div></div>`
         : current === "recommend"
           ? recommend(m)
           : current === "quarter" && m.game
