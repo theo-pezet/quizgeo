@@ -813,4 +813,68 @@ shopShow();`,
   },
 };
 
-export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project, reviews, basket, draft].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));
+// ---- 12. An address given by a customer -------------------------------------
+
+const siteLink = ({ name, address }) => {
+  const clean = address.trim(), start = clean.toLowerCase();
+  return start.startsWith("https://") || start.startsWith("http://") ? `<a href="${readAsText(clean)}" rel="ugc">${readAsText(name)}</a>` : `<span>${readAsText(name)}</span>`;
+};
+
+const site = {
+  id: "atlas.forms-quality-site",
+  kind: "activity",
+  title: "A link that is not an address",
+  summary: "Let customers give the address of their site, and refuse the ones that run code.",
+  skills: ["web.security-text.apply"],
+  document: page("HTML of the page “They work with us”", list("lines", "Lines of HTML")),
+  given: [{ name: "Reed & Sons", address: "https://reed.example/oak?wood=oak&size=2" }, { name: "Max", address: "javascript:stealOrders()" }, { name: "Ada", address: "" }],
+  harness: (customers) => `var shopCustomers = ${js(customers)};
+for (const shopCustomer of shopCustomers) {
+  const shopLine = document.createElement("li");
+  shopLine.textContent = linkHtml(shopCustomer);
+  document.querySelector("#lines").append(shopLine);
+}`,
+  concept: [
+    "You know how to escape the words of a customer: &lt; in the place of <. In a link, this is not enough. The address javascript:stealOrders() has no sign to escape, and it still runs code when somebody clicks.",
+    "Do not write a list of the bad starts: there is javascript:, there is data:, and the browser also reads JavaScript: with a capital. A list of the forbidden is never finished. Write the list of what you accept: https:// and http://.",
+    "Then escape the address as well. It sits between two quotes, and a quote inside it would close the attribute. An & in an address is normal, and becomes &amp;. The browser reads it as &.",
+    "rel=\"ugc\" tells search engines that a visitor wrote this link (user-generated content), and that the shop does not recommend the site.",
+  ],
+  example: 'function isMail(address) {\n  return address.trim().toLowerCase().startsWith("mailto:");\n}\n\nconsole.log(isMail(" MailTo:ada@example.com")); // true\nconsole.log(isMail("javascript:run()//mailto:")); // false',
+  brief: "The shop shows the professionals who work with its lamps. Each of them gives a name and the address of a site. The page is made of HTML text, and everybody can sign up.",
+  tasks: [
+    'Write function linkHtml(customer). For { name: "Ada", address: "https://ada.example" }, it returns <a href="https://ada.example" rel="ugc">Ada</a>',
+    "Take away the spaces around the address. Accept only the addresses that start with https:// or http://, in small letters or capitals. Do not change the letters of the address: /Oak and /oak can be two pages.",
+    "For any other address, or an empty one, return only the name: <span>Ada</span>",
+    'In the name and in the address, write & as &amp;, < as &lt;, > as &gt; and " as &quot;.',
+  ],
+  starter: 'function linkHtml(customer) {\n  // Any address becomes a link, and nothing is escaped.\n  return "<a href=\\"" + customer.address + "\\">" + customer.name + "</a>";\n}\n',
+  solution: 'function escapeText(text) {\n  return text\n    .replaceAll("&", "&amp;")\n    .replaceAll("<", "&lt;")\n    .replaceAll(">", "&gt;")\n    .replaceAll("\\"", "&quot;");\n}\n\nfunction linkHtml(customer) {\n  const name = escapeText(customer.name);\n  const address = customer.address.trim();\n  const start = address.toLowerCase();\n  if (start.startsWith("https://") || start.startsWith("http://")) {\n    return "<a href=\\"" + escapeText(address) + "\\" rel=\\"ugc\\">" + name + "</a>";\n  }\n  return "<span>" + name + "</span>";\n}\n',
+  solutionNote: "The start is read in small letters, but the address that goes into the page keeps its own letters. This rule stops code, and not lies: an https:// address can still lead to a false shop. The same rule is needed when you write link.href = address in JavaScript: textContent does not protect a link.",
+  hints: [
+    "Two questions for each customer: is this address accepted? Then, how do I write it? Answer the first with startsWith, on the address without spaces and in small letters.",
+    "includes is not enough: javascript:run(\"https://\") also holds https://. The address must start with it.",
+    "Keep two values: one in small letters, to check the start, and one that did not change, to write in href. Escape the name in both answers.",
+  ],
+  checks: { "links": "Good addresses become links", "no-code": "Any other address stays without a link", "closed": "Nothing leaves its place" },
+  skillChecks: { "web.security-text.apply": ["links", "no-code", "closed"] },
+  model: { load(w, all) { show(w, "lines", all.map(siteLink)); }, on() {} },
+  scenarios(r) {
+    const see = ["lines.items"], n = r.int(2, 9);
+    const name = r.pick(["Noor", "Iris", "Paul", "Lena"]), start = r.pick(["data:text/html,", "JavaScript:", "vbscript:", "file:///"]), wood = r.pick(["Oak", "Pine", "Ash"]);
+    return [
+      { check: "links", label: "Two good addresses", see, given: [{ name: "Ada", address: "https://ada.example" }, { name: "Tom", address: "http://tom.example/work" }] },
+      { check: "links", label: "Spaces, capitals, and a long address", see, given: [{ name: "Zoë", address: "  HTTPS://Zoe.example/Oak  " }, { name: "Reed", address: "https://reed.example/oak?wood=oak&size=2" }] },
+      { check: "links", label: "Another address", generated: true, see, given: [{ name, address: ` Http://${name.toLowerCase()}.example/${wood}?page=${n}&all=1` }] },
+      { check: "no-code", label: "Code in the place of an address", see, given: [{ name: "Max", address: "javascript:stealOrders()" }, { name: "Max", address: " JavaScript:run()" }] },
+      { check: "no-code", label: "https:// in the middle", see, given: [{ name: "Max", address: "javascript:run('https://ada.example')" }, { name: "Max", address: "data:text/html,http://ada.example" }] },
+      { check: "no-code", label: "Nothing, or not a whole address", see, given: [{ name: "Ada", address: "" }, { name: "Tom", address: "tom.example" }, { name: "Lin", address: "https:lin.example" }] },
+      { check: "no-code", label: "Another start", generated: true, see, given: [{ name, address: `${start}${n}` }] },
+      { check: "closed", label: "Quotes in an address", see, given: [{ name: "Max", address: 'https://max.example" onclick="run()' }, { name: "Max", address: 'https://max.example/"><script>run()</script>' }] },
+      { check: "closed", label: "A tag in a name, with and without a link", see, given: [{ name: "<b>Max</b>", address: "https://max.example" }, { name: "<script>run()</script>", address: "" }] },
+      { check: "closed", label: "Another name", generated: true, see, given: [{ name: `${name} & "${wood}" <${n}>`, address: "" }, { name: `${wood} & ${name}`, address: `https://a.example/?a=${n}&lt;=1` }] },
+    ].map((s) => ({ ...s, actions: [] }));
+  },
+};
+
+export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project, reviews, basket, draft, site].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));

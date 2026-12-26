@@ -2363,3 +2363,9 @@ Le module serveur avait onze exercices et aucun projet pour les réunir. L'appre
 **Menaces regardées.** Le contenu vient du code de l'apprenant. Il est affiché comme du texte échappé et jamais ouvert comme une page. Au plus 12 fichiers, 200 000 signes chacun, 500 000 en tout ; chemins contrôlés dans le Runner puis dans Academy ; liens, fichiers cachés et binaires laissés de côté. Un message falsifié depuis Python (chemin `../../`, nom avec balise, second envoi) est nettoyé : c'est testé. Aucune permission, aucune origine et aucune règle CSP ne change.
 
 **Limites.** Une image enregistrée est nommée, pas montrée. Relu par moi seul. Chromium en local, Firefox et WebKit en CI.
+
+## D-275 — ATLAS : une adresse donnée par un client
+
+Second exercice pour `web.security-text.apply`. Il comble une limite notée en D-233 : `javascript:` passe dans un `href` même quand le texte est échappé. L'apprenant écrit la liste de ce qui est accepté (`https://`, `http://`) et non celle de ce qui est interdit, puis échappe l'adresse. Onze programmes faux refusés, une autre écriture acceptée. Runner inchangé.
+
+**Limites.** Le code produit une ligne de HTML, il n'est pas cliqué. Les adresses de courriel et les adresses internes sont refusées par la consigne. Une adresse acceptée peut mener à un faux site : c'est dit dans la note.
