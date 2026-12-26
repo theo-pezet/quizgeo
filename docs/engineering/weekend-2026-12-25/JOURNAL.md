@@ -267,3 +267,4 @@
 - Python : après un mauvais résultat, la page indique la ligne à regarder pour 15 fautes de structure (D-150).
 - JavaScript : même aide pour 20 fautes, dont `items.lenght` (D-151).
 - PR 146 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `81fccac`.
+- Tableur sur téléphone : 18 feuilles sur 24 cachaient des cellules à remplir ; un bouton y mène (D-152).
