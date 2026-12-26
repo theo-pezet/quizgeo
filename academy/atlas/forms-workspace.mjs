@@ -15,7 +15,7 @@ import {
   FIRST_COURSE, FORMS_COURSES, PAGE_COURSE, START_COURSE, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, isGitItem, isPageItem, isRuleItem, newFormsSeed, observeFormsResult, observeRules, withHarness,
 } from "./forms-curriculum.mjs";
 import { PROJECT_PLANS } from "./project-plans.mjs";
-import { formsEvidence, formsVerdict, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
+import { activeAssistance, formsEvidence, formsVerdict, hintEndsAt, startedAgain, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
 import { pagePreview } from "./page-engine.mjs";
@@ -83,7 +83,13 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const data = () => getStore()?.formsData() ?? null;
   const codeOf = (id) => drafts.get(id) ?? data()?.drafts[id]?.code ?? getFormsItem(id).starter;
   // Confirmed records only: help that was not saved stays closed.
-  const help = (id) => (getStore()?.confirmedView().forms?.assistanceEvents ?? []).filter((e) => e.activityId === id && e.version === getFormsItem(id).version);
+  // A hint that no longer counts is closed again, and counts if it is reopened.
+  const help = (id) => {
+    const forms = getStore()?.confirmedView().forms;
+    if (!forms) return [];
+    const latest = forms.assistanceEvents.reduce((max, e) => (e.activityId === id && e.at > max ? e.at : max), new Date().toISOString());
+    return activeAssistance(forms, id, getFormsItem(id).version, latest);
+  };
   const write = (change) => track(getStore().updateForms(change));
 
   if (requested) void loadAtlasJsRunnerConfig().then((config) => { availability = config; paint(); });
@@ -405,12 +411,21 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     return planSteps().map((step) => `<li data-done="${step.done}">${step.done ? '<strong class="forms-plan-done"><span aria-hidden="true">✓</span> Works.</strong> ' : ""}${codeText(step.text)}<br><span class="tiny muted">${step.checks.length ? `Check${step.checks.length > 1 ? "s" : ""}: ${step.checks.map((c) => esc(checks[c])).join(" · ")}` : "No check for this step alone: press Run page and look."}</span></li>`).join("");
   }
 
+  function againText(hints) {
+    if (!hints.length) return "";
+    const last = hints.reduce((a, b) => (b.at > a.at ? b : a));
+    const day = new Date(hintEndsAt(last)).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+    return startedAgain(getStore().confirmedView().forms, last, new Date().toISOString())
+      ? ` You started again from the original code: from ${day}, the hints close and a pass counts as “on your own”.`
+      : ` To show it on your own later: open History, choose “Start again from the original code”, then pass the tests from ${day}.`;
+  }
+
   function helpHtml() {
     const exercise = item();
     const events = help(exercise.id);
     const shown = exercise.hints.filter((_, i) => events.some((e) => e.kind === "hint" && e.index === i + 1));
     const solution = events.some((e) => e.kind === "solution");
-    return `<p class="tiny muted">After any help, a pass on this exercise counts as “with guidance”.</p>${shown.length ? `<ol class="forms-hints">${shown.map((h) => `<li>${codeText(h)}</li>`).join("")}</ol>` : ""}<div class="actions">${shown.length < exercise.hints.length ? btn(`Show hint ${shown.length + 1} of ${exercise.hints.length}`, "atlas-forms-hint") : ""}${solution ? "" : btn("Show a solution", "atlas-forms-solution")}</div>${solution ? `<div id="formsSolution"><h3>One solution</h3>${snippet(exercise.solution)}<p>${esc(exercise.solutionNote)}</p></div>` : ""}`;
+    return `<p class="tiny muted">After any help, a pass on this exercise counts as “with guidance”.${solution ? "" : againText(events)}</p>${shown.length ? `<ol class="forms-hints">${shown.map((h) => `<li>${codeText(h)}</li>`).join("")}</ol>` : ""}<div class="actions">${shown.length < exercise.hints.length ? btn(`Show hint ${shown.length + 1} of ${exercise.hints.length}`, "atlas-forms-hint") : ""}${solution ? "" : btn("Show a solution", "atlas-forms-solution")}</div>${solution ? `<div id="formsSolution"><h3>One solution</h3>${snippet(exercise.solution)}<p>${esc(exercise.solutionNote)}</p></div>` : ""}`;
   }
 
   function historyHtml() {
@@ -573,7 +588,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     const evidence = evidenceNow(course);
     if (!evidence.verdicts.length) return "";
     const rows = Object.values(evidence.skills).map((s) => `<tr data-practised="${s.attempts > 0}" data-forms-skill="${esc(s.id)}" data-forms-evidence="${s.status}"><td><strong>${esc(s.label)}</strong></td><td><span class="tag">${SKILL_LABELS[s.status]}</span></td><td>${s.attempts}</td><td>${s.lastEvidenceAt ? esc(s.lastEvidenceAt.slice(0, 10)) : "–"}</td></tr>`).join("");
-    return `<div class="section panel" id="${{ 4: "formsPassport", 5: "listsPassport", 6: "qualityPassport", 7: "serverPassport", 8: "measurePassport" }[course.module] ?? `module${course.module}Passport`}"><h2>ATLAS · ${esc(course.title)}</h2><p class="muted tiny">A skill counts when one saved test run passes every check linked to it. It is “on your own” if no help had been opened on that exercise. These are practice records kept on this device, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">Test runs</th><th scope="col">Last shown</th></tr></thead><tbody>${rows}</tbody></table></div>${evidence.unrecognised ? `<p class="notice">${evidence.unrecognised} saved result${evidence.unrecognised === 1 ? "" : "s"} from another version of these exercises: kept, not counted.</p>` : ""}</div>`;
+    return `<div class="section panel" id="${{ 4: "formsPassport", 5: "listsPassport", 6: "qualityPassport", 7: "serverPassport", 8: "measurePassport" }[course.module] ?? `module${course.module}Passport`}"><h2>ATLAS · ${esc(course.title)}</h2><p class="muted tiny">A skill counts when one saved test run passes every check linked to it. It is “on your own” if no help had been opened on that exercise. A hint stops counting after 7 days, once you start again from the original code; a solution you have seen always counts. These are practice records kept on this device, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">Test runs</th><th scope="col">Last shown</th></tr></thead><tbody>${rows}</tbody></table></div>${evidence.unrecognised ? `<p class="notice">${evidence.unrecognised} saved result${evidence.unrecognised === 1 ? "" : "s"} from another version of these exercises: kept, not counted.</p>` : ""}</div>`;
   }
 
   return {

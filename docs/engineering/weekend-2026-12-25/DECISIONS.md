@@ -1190,3 +1190,17 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Vérifié.** 13 mauvaises réponses typiques refusées, 5 autres écritures justes acceptées, réponses des questions sur les motifs recalculées par Python.
 
 **À relire.** Textes, questions et 33 raisons écrits et relus par moi seul. Les chiffres du comparatif sont inventés.
+
+## D-165 — ATLAS : un indice ne compte plus pour toujours
+
+**Constat.** Dans les modules de pages, de Git et de formulaires, un seul indice ouvert classait l'exercice « With guidance » pour toujours. Or 18 compétences n'ont qu'un exercice : elles ne pouvaient plus jamais être montrées seul.
+
+**Décision.** Règle versionnée `atlas-forms-help@1`, celle de Python : un indice ne compte plus si l'apprenant est reparti du code d'origine **et** si 7 jours ont passé. Une solution vue compte toujours.
+
+**Ce que voit l'apprenant.** La page dit quoi faire et à partir de quel jour. Un indice effacé se referme ; rouvert, il compte de nouveau. Restaurer un ancien code ramène l'aide avec laquelle il a été écrit.
+
+**Données.** Aucun format changé : la règle lit les départs et restaurations déjà enregistrés. Quand l'historique est raccourci, ces repères sont gardés plus longtemps. S'ils manquent, l'aide compte : jamais l'inverse. QA9 relit les mêmes données avec son ancienne règle.
+
+**Écarté.** Les modules JavaScript 2 et 3 : leur format enregistre l'aide dans chaque tentative et le vérifie. Changer cela demande une migration.
+
+**À auditer.** Une compétence tenue par un seul exercice reste « avec aide » si la solution a été vue. Le remède est un deuxième exercice, comme en D-164.

@@ -89,7 +89,20 @@ export const formsRecordIds = (data) => (data ? [...Object.values(data.revisions
 
 // ---- Facts to verdicts --------------------------------------------------
 
-const assistanceBefore = (data, attempt) => data.assistanceEvents.filter((e) => e.activityId === attempt.activityId && e.version === attempt.version && e.at <= attempt.at);
+// Help policy atlas-forms-help@1 (D-165), the rule of python@2: a hint stops
+// counting once the learner went back to the start code after it AND
+// `hintDays` have passed. A seen solution always counts. Going back to earlier
+// code brings the hint back. Without the saved proof of a new start, help counts.
+export const FORMS_HELP_POLICY = Object.freeze({ id: "atlas-forms-help", version: 1, hintDays: 7 });
+const MOVES = ["start", "restore"];
+export const hintEndsAt = (e) => new Date(Date.parse(e.at) + FORMS_HELP_POLICY.hintDays * 86_400_000).toISOString();
+export const startedAgain = (data, e, at) => {
+  const move = (data.revisions[e.activityId] ?? []).filter((r) => MOVES.includes(r.kind) && r.at <= at).at(-1);
+  return move?.kind === "start" && move.at > e.at;
+};
+const faded = (data, e, at) => e.kind === "hint" && hintEndsAt(e) <= at && startedAgain(data, e, at);
+export const activeAssistance = (data, activityId, version, at) => data.assistanceEvents.filter((e) => e.activityId === activityId && e.version === version && e.at <= at && !faded(data, e, at));
+const assistanceBefore = (data, attempt) => activeAssistance(data, attempt.activityId, attempt.version, attempt.at);
 
 // The grade of saved facts never changes, and every page asks for all of them.
 // The key holds the facts themselves, so other facts are always graded again.
@@ -127,7 +140,7 @@ export function formsVerdict(data, attempt) {
 // atlas-forms-durable@1 (Module 4) and atlas-lists-durable@1 (Module 5) follow
 // the same rule: a skill counts when one attempt passed every check
 // mapped to it. It is independent when no hint and no solution of that exercise
-// had been opened before. A later failure never removes it, and the project can
+// still counted (FORMS_HELP_POLICY). A later failure never removes it, and the project can
 // earn again, without help, four of the skills first practised with help.
 export function formsEvidence(data, course = FORMS_COURSE) {
   const ids = course.items.map((item) => item.id);
@@ -153,7 +166,16 @@ function addRevision(data, activityId, revision) {
   if (last && revision.at < last.at) revision.at = last.at; // the clock went back
   if (revision.kind === "autosave" && last?.kind === "autosave" && Date.parse(revision.at) - Date.parse(last.at) < FORMS_STORAGE_LIMITS.autosaveMergeMs) Object.assign(last, { code: revision.code, at: revision.at });
   else list.push(revision);
-  list.splice(0, Math.max(0, list.length - FORMS_STORAGE_LIMITS.revisionsPerWork));
+  data.revisions[activityId] = trimRevisions(list, FORMS_STORAGE_LIMITS.revisionsPerWork);
+}
+
+// Oldest first, but the latest new starts and restores stay longer: they say
+// whether a hint still counts (up to half of the list).
+function trimRevisions(list, keep) {
+  let excess = list.length - keep;
+  if (excess <= 0) return list;
+  const moves = new Set(list.filter((r) => MOVES.includes(r.kind)).slice(-Math.floor(keep / 2) || list.length));
+  return list.filter((r) => moves.has(r) || excess-- <= 0);
 }
 
 export function saveFormsDraft(data, { activityId, code, kind = "autosave", at }) {
@@ -188,7 +210,7 @@ function trimAttempts(data, activityId, keep = FORMS_STORAGE_LIMITS.attemptsPerW
 
 // A shorter history when the whole ATLAS document gets large (storage.mjs).
 export function thinFormsHistory(data, keep) {
-  for (const work of Object.keys(data.revisions)) data.revisions[work] = data.revisions[work].slice(-keep);
+  for (const work of Object.keys(data.revisions)) data.revisions[work] = trimRevisions(data.revisions[work], keep);
   for (const work of new Set(data.attempts.map((a) => a.activityId))) trimAttempts(data, work, keep);
 }
 
@@ -208,10 +230,11 @@ export function saveFormsAttempt(data, { activityId, code, seed, observations, a
   return attempt.id;
 }
 
-// Only the first opening of each hint or solution is a new fact.
+// Only the first opening of each hint or solution is a new fact, until a hint
+// stops counting: opened again, it counts again.
 export function saveFormsAssistance(data, { activityId, kind, index = null, at }) {
   const item = known(activityId);
-  if (data.assistanceEvents.some((e) => e.activityId === activityId && e.version === item.version && e.kind === kind && e.index === index)) return;
+  if (data.assistanceEvents.some((e) => e.activityId === activityId && e.version === item.version && e.kind === kind && e.index === index && !faded(data, e, at))) return;
   data.assistanceEvents.push({ id: newFormsId("help"), activityId, version: item.version, at, kind, index });
 }
 
@@ -241,9 +264,8 @@ export function mergeFormsData(current, incoming, usedIds = new Set()) {
     for (const r of list) add("revisions", r, target);
     if (!target.length) continue;
     target.sort(byDate);
-    const excess = Math.max(0, target.length - FORMS_STORAGE_LIMITS.revisionsPerWork);
-    report.dropped += excess;
-    data.revisions[work] = target.slice(excess);
+    data.revisions[work] = trimRevisions(target, FORMS_STORAGE_LIMITS.revisionsPerWork);
+    report.dropped += target.length - data.revisions[work].length;
   }
   for (const a of incoming.attempts) add("attempts", a, data.attempts);
   for (const e of incoming.assistanceEvents) add("assistanceEvents", e, data.assistanceEvents);
