@@ -394,6 +394,7 @@ const menu = {
     return [
       { check: "opens", label: "With a click", actions: [click("sort")] },
       { check: "opens", label: "With the keyboard", actions: keys("Tab", "ArrowDown") },
+      { check: "opens", label: "Another key leaves it closed", actions: keys("Tab", "Home") },
       { check: "arrows", label: "Down, down, up", actions: [click("sort"), ...keys("ArrowDown", "ArrowDown", "ArrowUp")] },
       { check: "ends", label: "Up from the first line, down from the last", actions: [click("sort"), ...keys("ArrowUp", "ArrowDown")] },
       { check: "ends", label: "End, Home, and a walk", generated: true, actions: [click("sort"), ...keys("End", "Home", ...walk)] },

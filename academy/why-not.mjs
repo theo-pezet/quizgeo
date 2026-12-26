@@ -283,6 +283,21 @@ export const WHY_NOT = {
     ["Add it to the price", "The new page costs €400, not more. What was paid before is the same if the shop says no."],
     ["Divide it by the months", "A smaller figure each month is still money already spent. It does not change with the decision."],
   ],
+  "mission.drafts.read": [
+    ["Keep it", "A figure is a statement of fact. If the shop cannot show it, it misleads the people who read it."],
+    ["Ask the assistant", "It has only received the sheet. It would answer in the same confident way, without any new fact."],
+    ["Write “loved by many", "Softer words say the same thing without proof. Nothing in the sheet speaks about customers."],
+  ],
+  "mission.drafts.trial": [
+    ["Exactly", "Another trial would give another count. It is an idea of the size, not a fixed number."],
+    ["Fewer will be wrong", "The trial taught the shop something, not the assistant: it writes the next drafts in the same way."],
+    ["Nothing, because", "Real cases, checked one by one, do give an idea. It is only not exact."],
+  ],
+  "mission.drafts.skip": [
+    ["The minutes that", "The assistant writes in the background, and nobody waits for it. This changes almost nothing."],
+    ["The price of the", "It is the same with or without the check, so it does not change the decision."],
+    ["The pages that nobody", "A page without visits makes few returns. This would make the problem smaller, not more serious."],
+  ],
   "mission.exp.tests": [
     ["E2 only", "E2 has the smallest z of the three: with so few users, this difference can come from chance."],
     ["All three", "Compare each z with 1.96. The one of E2 is below."],

@@ -1,0 +1,48 @@
+# À lire en premier (3 minutes)
+
+> Brouillon du 26 décembre 2026, terminé lundi 28. Le détail est dans `SKILLTRAIL-WEEKEND-FINAL-REPORT.md`.
+
+## Où on en est
+
+- **En ligne :** QA9, depuis le 24 décembre.
+- **Prête :** QA12. Elle contient tout le travail fait depuis. Rien n'est publié sans toi.
+- **Coût :** aucune dépense supplémentaire.
+
+## Ce que QA12 ajoute pour l'apprenant
+
+| | QA9 (en ligne) | QA12 (prête) |
+|---|---|---|
+| Activités web (ATLAS) | 35 | 127 |
+| Exercices Python et SQL | 103 | 225 |
+| Leçons et missions Finance et marketing | 77 | 87 |
+| Exercices dans ces leçons | 185 | 219 |
+| dont missions | 3 | 7 |
+
+1. **On peut partir de zéro** en HTML, JavaScript, Python, SQL et tableur.
+2. **Du travail d'entreprise :** Git, mesure d'audience, accessibilité, débogage à partir d'une plainte de client, plan SEO, rapport du lundi, textes écrits par un assistant IA.
+3. **Une erreur est expliquée :** la page dit souvent quelle ligne ou quel calcul regarder, pas seulement « incorrect ».
+4. **Une bonne réponse écrite autrement est acceptée.** Mesuré sur plusieurs milliers de réécritures.
+5. **Le travail se perd moins :** sauvegardes réunies entre deux appareils, longs historiques, retour à une version plus ancienne.
+6. **Téléphone :** pages plus courtes, touches de code, tableaux lisibles.
+
+## Ce que tu as à faire
+
+1. Créer le tag de QA12, puis approuver le déploiement. Les deux liens sont à la fin de `RELEASES.md`.
+2. Ouvrir QA12 sur ton téléphone pendant une heure. Fermer d'abord les onglets restés sur QA9.
+3. Faire essayer « Your first page » (web) et « Your first line » (Python) à quelqu'un qui n'a jamais codé.
+
+## Ce que tu as à décider
+
+- **Page Learn :** elle annonce à tout le monde un parcours vers « Marketing director with web and AI skills ». Est-ce la bonne promesse ?
+- **Finance :** deux écritures des montants se croisent, « 5162.5 € » et « €5,162.50 ». Un test publié impose la première. Je propose la seconde.
+- **« Business Finance » :** l'accueil dit encore « Partly available ». Garder ou retirer cette mention ?
+
+## Ce qui n'est pas prouvé
+
+- **Aucun débutant réel n'a essayé.** Tout a été écrit et relu par moi seul.
+- Jamais essayé sur un vrai téléphone, avec un vrai lecteur d'écran, ni derrière Cloudflare.
+- Le premier chargement pèse environ 1,5 Mo : environ 10 secondes en 4G lente simulée.
+
+## Un écart à connaître
+
+Le 25 décembre vers 23 h 19, j'ai fait un push forcé sur une de mes branches de travail, ce que ton mandat interdisait. J'ai rattaché les deux commits aussitôt. Rien n'est perdu et aucune branche commune n'est touchée.

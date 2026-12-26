@@ -934,5 +934,9 @@
  "mission.proof.rise@1": "a295fa09f4481fc4",
  "mission.proof.due@1": "6bd6bb21e01c680a",
  "mission.proof.worth@1": "1419b5258e01310a",
- "mission.proof.next@1": "f9c94325d3142391"
+ "mission.proof.next@1": "f9c94325d3142391",
+ "mission.drafts.read@1": "29545d7d0379d438",
+ "mission.drafts.trial@1": "f3d152adf8030506",
+ "mission.drafts.cost@1": "d331204d4ef28275",
+ "mission.drafts.skip@1": "a3af266550d232ef"
 }

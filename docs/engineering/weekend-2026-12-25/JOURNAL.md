@@ -335,3 +335,9 @@
 - JavaScript et Python : 3 539 réécritures équivalentes des solutions, aucun refus injuste ; trois conseils JavaScript corrigés, dont `DOMContentLoaded` (D-191).
 - PR 167 : un test de navigateur cherchait un bouton par son nom et non par son texte ; test corrigé, nouvelle CI.
 - PR 168 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `2f9f8d8`.
+- Tableur : 288 réécritures des formules ; un `ROUND` placé trop tôt est maintenant expliqué (D-192).
+- Finance : 27 façons d'écrire les réponses chiffrées ; « 1.290 » pour 1290 était compté faux, la page demande maintenant de préciser (D-193).
+- SQL : 176 réécritures des 16 leçons, aucun refus injuste ; un texte entre guillemets doubles qui porte le nom d'un résultat reçoit maintenant la bonne explication.
+- Git : 172 réécritures ; `-m"Texte"`, `--no-ff` et `--ff-only` sont maintenant exécutés, comme le vrai Git (D-194).
+- ATLAS : fautes glissées dans les 17 activités récentes ; deux exercices en laissaient passer une, corrigés avant leur première mise en ligne (D-195).
+- Nouvelle mission sans code sur l'IA : « Can the assistant write our product pages? » (D-196).

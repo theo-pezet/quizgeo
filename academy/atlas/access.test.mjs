@@ -31,7 +31,7 @@ const FINGERPRINTS = {
   // Basket, dialog and repair moved one rank (D-169); with their old rank they are still e40e2a04…, 08d171b1… and 874d6e12….
   "atlas.forms-access-basket@1": "9cc9f7043671db6371215d2b416d6870",
   "atlas.forms-access-dialog@1": "7ba8699542c44015d609d001aeb932a8",
-  "atlas.forms-access-menu@1": "a994bdc936435facf993bf583c4717ee",
+  "atlas.forms-access-menu@1": "306f2bdbc781f7c072317765d86ac2be",
   "atlas.forms-access-repair@1": "00d20afafea5bbd1f6fbee9bd35c8acd",
   "atlas.forms-access-questions@1": "bdfccc0d23145bfca6dcbb058ad62bd8",
   "atlas.forms-access-removal@1": "7b0a02a0198a347d4e44a157b2308579",
@@ -125,6 +125,7 @@ const MUTANTS = [
   ["menu", "gives the focus before showing", "  choices.hidden = false;\n  sort.setAttribute(\"aria-expanded\", \"true\");\n  move(0);", "  move(0);\n  choices.hidden = false;\n  sort.setAttribute(\"aria-expanded\", \"true\");", ["opens"]],
   ["menu", "does not say that it is open", '  sort.setAttribute("aria-expanded", "true");\n', "", ["opens", "arrows"]],
   ["menu", "opens with a click only", 'sort.addEventListener("keydown"', 'sort.addEventListener("input"', ["opens", "escape-closes"]],
+  ["menu", "opens with any key", 'function (event) {\n  if (event.key === "ArrowDown") {\n    openMenu', "function (event) {\n  if (true) {\n    openMenu", ["opens"]],
   ["menu", "chooses while moving", "  lines[at].focus();\n", '  lines[at].focus();\n  sort.textContent = "Sort: " + lines[at].textContent;\n', ["opens", "arrows", "ends"]],
   ["menu", "stops at the last line", "(at + 1) % lines.length", "Math.min(at + 1, 3)", ["ends"]],
   ["menu", "breaks above the first line", "(at - 1 + lines.length) % lines.length", "Math.max(at - 1, 0)", ["ends"]],

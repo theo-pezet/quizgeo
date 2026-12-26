@@ -38,3 +38,22 @@ test("typed answers: a number with commas is a number, a word is a text", () => 
 test("a percent sign after a cell gets the way to write it here", () => {
   assert.match(told("bands", "D2", () => "=B2*(1-C2%)"), /After a cell, divide by 100: C2\/100/);
 });
+
+test("a ROUND in the middle of the work is named", async () => {
+  const { withoutRound } = await import("./repair.mjs");
+  assert.equal(withoutRound("=ROUND(B2*(C2+1), 2)+round(SUM(B2:B4))"), "=(B2*(C2+1))+(SUM(B2:B4))");
+  assert.equal(withoutRound("=ROUND(ROUND(B2,1);2)"), "=((B2))");
+  const { EXERCISES } = await import("../exercises/registry.mjs");
+  const { gradeSheet } = await import("./grade.mjs");
+  const { SHEET_SOLUTIONS: BUDGET } = await import("../exercises/budget-sheet.mjs");
+  const { SHEET_SOLUTIONS: STATS } = await import("../exercises/stats-sheet.mjs");
+  for (const [id, solution] of [["sheet.forecast", BUDGET["sheet.forecast"]], ["sheet.stats-spread", STATS["sheet.stats-spread"]], ["sheet.stats-compare", STATS["sheet.stats-compare"]]]) {
+    const key = Object.keys(EXERCISES).find((k) => k === id || k.startsWith(id + "@"));
+    const ex = (EXERCISES[key].generate ?? EXERCISES[key])(7);
+    const typed = Object.fromEntries(Object.entries(solution).map(([k, f]) => [k, `=ROUND(${f.slice(1)},1)`]));
+    const { items } = gradeSheet(ex.sheet, ex.fields, typed), wrong = items.filter((i) => i.status !== "correct");
+    assert.ok(wrong.length, id);
+    for (const i of wrong) assert.match(i.message, /ROUND removes decimals|Fix (?:it|them) first/, `${id} ${i.key}: ${i.message}`);
+    assert.ok(wrong.some((i) => /ROUND removes decimals/.test(i.message)), id);
+  }
+});

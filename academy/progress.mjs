@@ -845,6 +845,23 @@ function twoReadings(text) {
   return m ? `“${text}” can be read in two ways. Write ${m[1]}${m[2]}${m[3]}, or ${m[1]}${m[2]}.${m[3]} with a dot for a decimal.` : null;
 }
 
+// “1.290” is how several countries write 1290. Only asked for an amount of 1000
+// or more, where nobody means one point something.
+const dotThousands = (text, f) => {
+  const m = /^([+-]?)([1-9]\d{0,2})\.(\d{3})$/.exec(String(text).trim().replaceAll("−", "-"));
+  return m && Math.abs(f.expected) >= 1000 ? `“${text}” can be read in two ways. Write ${m[1]}${m[2]}${m[3]} for thousands, or ${Number(`${m[1]}${m[2]}.${m[3]}0`).toFixed(2)} for a decimal.` : null;
+};
+// A number written in another way: the same figure, as this page reads it.
+const NOT_READ = "Enter a number, using a dot or a comma for decimals and no thousands separators.";
+export function notRead(text) {
+  let t = String(text).trim().replace(/[−–]/g, "-").replace(/^(?:[~≈=]|about)\s*/i, "").replace(/\s*(?:percent|times|per cent)$/i, "").replace(/^[×x]\s*/i, "").replace(/\.$/, "");
+  t = t.replace(/^\((\d.*)\)$/, "-$1").replace(/^(\d.*\d|\d)-$/, "-$1");
+  if (/^[+-]?\d{1,3}(?:[\s'’]\d{3})+(?:[.,]\d+)?$/.test(t)) t = t.replace(/[\s'’]/g, "").replace(",", ".");
+  else if (/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(t)) t = t.replaceAll(",", "");
+  else if (/^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(t)) t = t.replaceAll(".", "").replace(",", ".");
+  return t !== String(text).trim() && parseNumber(t) !== null ? `“${String(text).trim()}” is not read here. Write ${t}` : NOT_READ;
+}
+
 // Generic checks that apply to any numeric answer, after the exercise's own.
 function generalDiagnosis(f, x) {
   if (f.unit === "%" && Math.abs(x * 100 - f.expected) < 0.01 && f.expected !== 0)
@@ -883,8 +900,9 @@ export function submitItem(s, slot, answers) {
     const r = readAnswer(raw, f.unit);
     const x = r.error ? null : parseNumber(r.text);
     if (r.error) errors[f.key] = r.error;
-    else if (x === null) errors[f.key] = "Enter a number, using a dot or a comma for decimals and no thousands separators.";
+    else if (x === null) errors[f.key] = notRead(raw);
     else if (twoReadings(r.text) && !near(f, x)) errors[f.key] = twoReadings(r.text);
+    else if (dotThousands(r.text, f) && !near(f, x)) errors[f.key] = dotThousands(r.text, f);
     else read[f.key] = x;
   }
   if (Object.keys(errors).length) return { errors };
