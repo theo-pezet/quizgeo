@@ -77,6 +77,24 @@ export const TYPICAL = {
     added: [[r.code, "This is what the code counts. Compare the seven days with seven usual days."], [r.after - r.before, "Seven days are compared here with fourteen."], [r.after, "Some of these orders would have come without the video."]],
     result: [[want.added * r.leaves - r.fee, "The codes are missing: each one takes some euros from an order."], [want.added * (r.leaves - r.off) - r.fee, "Only the orders with the code have the price off."], [r.code * (r.leaves - r.off) - r.fee, "This counts only the orders with the code. Use all the orders that the video adds."], [r.after * r.leaves - r.code * r.off - r.fee, "Use only the orders that the video adds."], [want.added * r.leaves - r.code * r.off, "The price of the video is not taken away yet."]],
   }),
+  "acq.lead-source": (r) => Object.fromEntries([["fair", r.fair], ["ads", r.ads]].map(([key, s]) => [key, [
+    [s.cost / s.contacts, "This is the price of one contact. Divide by the contracts signed."], [s.cost / s.quotes, "This is the price of one quote. Divide by the contracts signed."],
+  ]])),
+  "acq.open-quotes": (r, want) => {
+    const silent = r.quotes.find((x) => x.days > 90), all = want.expected + (silent.amount * r.chances[silent.stage]) / 100;
+    return {
+      paper: [[want.paper - silent.amount, "On paper, the silent quote is still in the list. Add the four amounts."]],
+      expected: [[all, `${silent.name} has been silent for ${silent.days} days: the team counts 0.`], [want.paper - silent.amount, "Multiply each amount by its chance."]],
+      missing: [[r.goal - r.signed - want.paper, "This counts the quotes on paper. Use their worth, with the chances."], [r.goal - want.expected, "Take away what is already signed too."], [r.goal - r.signed, "Take away the worth of the open quotes too."], [r.goal - r.signed - all, `The silent quote of ${silent.name} is counted here. The team counts 0.`]],
+    };
+  },
+  "acq.lead-goal": (r) => {
+    const contracts = r.goal / r.size;
+    return {
+      quotes: [[contracts, "This is the number of contracts. Not every quote is signed: more quotes are needed."], [Math.round((contracts * r.win) / 100), "There must be more quotes than contracts. Divide by the share, do not multiply."]],
+      contacts: [[(contracts * 100) / r.quoted, "This starts from the contracts. Start from the quotes: the contacts must first become quotes."], [(contracts * 100) / r.win, "This is the number of quotes. Go one more step back."]],
+    };
+  },
   "acq.creator-deal": (r) => ({
     equal: [[Math.round(r.fee / r.order), "The creator receives only a part of each order."], [Math.ceil(r.fee / r.part), "The part is a percentage of an order, and not an amount in euros."]],
     part: [[r.expected * r.order, "This is all that customers pay. Take the part of the creator."], [(r.order * r.part) / 100, "This is for one order. Count all the orders expected."]],

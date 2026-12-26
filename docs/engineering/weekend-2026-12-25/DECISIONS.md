@@ -2099,3 +2099,13 @@ Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre ou
 **Choix.** Le nom français est donné parce que c'est celui du bureau ; l'interface reste en anglais. Piège signalé : dans le commerce, « taux de marge » se calcule souvent sur le coût, « taux de marque » sur le prix. Mots courants (power, scenario, variance…) jamais annoncés à côté d'une leçon : autre sens possible. Les mots du corrigé type d'une mission ne sont pas annoncés non plus.
 
 **Limites.** Définitions et traductions relues par moi seul. NPS et MER n'ont pas de nom français établi : traduction descriptive. ROI et A/B test mènent à la leçon la plus proche. Le lexique ne couvre ni Python ni le web.
+
+## D-246 — Finance : vendre à des entreprises, du contact au contrat
+
+**Lacune.** Tout le parcours marketing était du commerce en ligne : ni prospect, ni devis, ni pipeline, ni taux de signature.
+
+**Contenu.** `acq.leads`, à la fin du chapitre Acquisition : le prix d'un contrat selon la source (le prix d'un contact dit souvent l'inverse) ; ce que valent quatre devis ouverts, avec leurs chances et un devis muet compté 0 ; du but aux contacts nécessaires, puis le calendrier. Cinq mots ajoutés au lexique (B2B, lead, MQL, pipeline, win rate).
+
+**Limites.** Chiffres inventés ; quatre devis ne font pas une moyenne (dit). La règle des 90 jours est un choix de l'énoncé. Marge du contrat, coût du commercial et notation des prospects laissés de côté. Relu par moi seul, inconnu de QA9.
+
+**Surveillance.** `python/content.test.mjs` exécute tous les exercices Python en un seul essai, limité à 300 s. En CI : 145 à 165 s. Ici, machine chargée, il a dépassé la limite une fois, puis réussi seul. À découper avant environ 350 exercices.

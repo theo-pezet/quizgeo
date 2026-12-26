@@ -22,6 +22,7 @@ import * as carts from "./carts.mjs";
 import * as talk from "./interviews.mjs";
 import * as words from "./finance-words.mjs";
 import * as creators from "./creators.mjs";
+import * as leads from "./leads.mjs";
 import * as channels from "./channels.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
@@ -81,6 +82,9 @@ export const EXERCISES = {
   "acq.creator-views@1": creators.creatorViews,
   "acq.creator-days@1": creators.creatorDays,
   "acq.creator-deal@1": creators.creatorDeal,
+  "acq.lead-source@1": leads.leadSource,
+  "acq.open-quotes@1": leads.openQuotes,
+  "acq.lead-goal@1": leads.leadGoal,
   "cust.email-rates@1": channels.emailRates,
   "cust.email-compare@1": channels.emailCompare,
   "cust.email-more@1": channels.emailMore,
