@@ -2313,3 +2313,7 @@ Sixième étape, « Protect » : le projet D-261 n'était visible que dans la li
 **Garde-fou.** Un nouveau test regarde chaque leçon : la bonne réponse ne peut être nettement la plus longue (plus de 15 %) que dans un tiers des questions.
 
 **Limite.** Réponses relues par moi seul. Le contrôle mesure la longueur, pas la plausibilité.
+
+## D-269 — Questions Python : même contrôle, activité par activité
+
+Même défaut que D-268. « Which number would you send? » laissait deviner 5 réponses sur 6. Mauvaises réponses étoffées dans trois activités absentes de QA9 ; questions, bonnes réponses, places et explications inchangées. Un test regarde désormais chaque activité.

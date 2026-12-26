@@ -22,6 +22,14 @@ test("every rewritten question exists, and keeps its skill", () => {
   }
 });
 
+// An average can hide one activity where the longest answer is always right.
+test("in no activity is the right answer often much longer than the others", () => {
+  for (const e of EXERCISES.filter((x) => x.questions)) {
+    const much = e.questions.filter((q) => q.options.every((o, i) => i === q.answer || o.length * 1.15 + 1 < q.options[q.answer].length));
+    assert.ok(much.length <= Math.max(1, e.questions.length / 3), `${e.id}: ${much.map((q) => q.id)}`);
+  }
+});
+
 test("the longest answer, or the second one, is not a good guess", () => {
   const longest = questions.filter((q) => q.options.every((o, i) => i === q.answer || o.length < q.options[q.answer].length));
   assert.ok(questions.length >= 60);
