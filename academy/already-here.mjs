@@ -21,6 +21,7 @@ export const ALREADY_HERE = Object.freeze({
     python("py9.intent", "What do these people want?"),
     python("py9.rivals", "Two pages, one search"),
     python("py9.robots", "The lamps have disappeared from Google"),
+    python("py9.moved", "The shop has moved three times"),
     web("page-search", "The page in a list of results"),
     web("page-guide", "A good guide that nobody opens"),
     web("page-data", "The price that nobody changed"),
@@ -47,6 +48,8 @@ export const ALREADY_HERE = Object.freeze({
     python("py8.cohorts", "Do the customers of January come back?"),
   ]),
   "ai-engineering": Object.freeze([
+    python("py9.llm-examples", "Show it, do not only explain it"),
+    python("py9.srv-online", "The site goes online"),
     mission("mission.drafts", "Mission: Can the assistant write our product pages?"),
     pythonModule("language-model-steps"),
     pythonModule("towards-ai-engineering"),

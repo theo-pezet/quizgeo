@@ -441,3 +441,4 @@
 - Python : projet « The shop moves to a new site » (D-261).
 - ATLAS : « The basket that forgets everything », garder des données dans le navigateur (D-262).
 - Python : exemples dans un prompt, mise en ligne d’un site ; alias de recherche (D-263).
+- Missions : le déménagement du site, sixième étape du parcours recherche (D-264).

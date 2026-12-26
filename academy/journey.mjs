@@ -33,6 +33,7 @@ export const SEARCH_CASE = Object.freeze([
   { stage: "3 · Repair", key: "seo-page", lab: "atlas", id: "atlas.forms-page-search", title: "Repair the page of the shelves", why: "The page is seen 9,000 times a month, and its title says nothing about shelves.", make: "A title, a description and an outline that keep their promise" },
   { stage: "4 · Decide", key: "seo-advice", lab: "finance", id: "mission.seo", part: "recommend", title: "Write your plan", why: "Nobody can promise a place in the results. Say what to do first, and how you will know that it works.", make: "Your recommendation to the owner, in about 200 words" },
   { stage: "5 · Check", key: "seo-proof", lab: "finance", id: "mission.proof", title: "Ten months later: did the work pay?", why: "The clicks are much higher, and the agency takes all the credit. The season helped too.", make: "The part that comes from the work, and your answer to the agency" },
+  { stage: "6 · Protect", key: "seo-move", lab: "python", id: "harbor-pine-move", title: "Move the site without losing its visitors", why: "The shop changes its site. Each old address that leads nowhere loses the visits that you worked for.", make: "The list of the redirects, and the pages that a person must decide" },
 ].map(Object.freeze));
 
 // "The report of every Monday": once by hand, the message, then the program.

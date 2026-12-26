@@ -2265,3 +2265,7 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Contrôles.** 200 tirages, sept réponses fausses refusées. Le contrôle « la bonne réponse est trop souvent la plus longue » a échoué puis été corrigé en étoffant les mauvaises réponses.
 
 **Limites.** Aucun modèle réel ; l'effet des exemples est affirmé, pas mesuré. DNS réduit à une ligne nom → nombre. Toujours absents : SWOT, liens entrants, taux de change, TypeScript, React, Docker, CSRF, CORS.
+
+## D-264 — Le déménagement du site entre dans le parcours « From a search to a sale »
+
+Sixième étape, « Protect » : le projet D-261 n'était visible que dans la liste des modèles de projets. Les laboratoires prévus « SEO » et « AI engineering » citent aussi trois activités récentes. `SEARCH_CASE` n'existe pas dans QA9 : son test, non publié, passe de cinq à six étapes.
