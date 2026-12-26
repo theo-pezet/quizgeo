@@ -1112,3 +1112,15 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Écarté.** Tout replier : la suite du travail serait cachée. Retenir l'état après rechargement : une donnée de plus à enregistrer pour peu de gain.
 
 **Limites.** Vérifié sur un écran simulé, pas sur un vrai téléphone. La recherche du navigateur dans la page peut ne pas trouver un exercice replié ; la recherche d'Academy le trouve. Si l'écran change de taille, la liste s'adapte à la prochaine ouverture de la page. Huit fichiers de tests récents, jamais publiés, ouvrent maintenant l'exercice comme sur un téléphone (`tests/browser/phone.py`) ; aucun test publié n'est modifié.
+
+## D-159 — Consignes longues en listes, code mis en évidence (Python et ATLAS)
+
+**Problème.** Les exercices avancés donnaient leurs règles en blocs de 50 à 101 mots, sans liste. Un message d'erreur entier tenait sur une seule ligne. Nulle part le code n'était distingué du texte.
+
+**Décision.** 37 consignes sont remises en page, une règle par ligne (`content/briefs.mjs`). Le texte d'origine (`instructions`) reste la référence et ne change pas : aucune règle, aucun test, aucune version ne bouge. Dans toutes les autres consignes, les indices et la documentation, le code apparaît comme du code (`code-text.mjs`) : environ 1 000 passages. Même affichage dans ATLAS : consignes, leçons, indices et étapes de construction.
+
+**Contrôle.** Un test compare chaque nouvelle mise en page à l'original : aucun nombre, nom de code ou message perdu ni ajouté. Un autre refuse un bloc trop long. Affichage vérifié à 320 et 390 px.
+
+**Écarté.** Réécrire `instructions` directement : la référence de contrôle aurait disparu.
+
+**Limites.** Le test compare les noms et les nombres, pas le sens des phrases : la relecture du sens est la mienne seule. Deux textes à tenir ensemble si une règle change ; le test signale l'oubli d'un nom ou d'un nombre.
