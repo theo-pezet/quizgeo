@@ -1767,3 +1767,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Une histoire en quatre étapes : la grosse commande derrière la moyenne ; ce que le hasard explique ; panier moyen contre revenu par visiteur ; la taille de test qu'il faudrait. Conclusion honnête : cette boutique est trop petite pour prouver un gain de 2,5 centimes par visiteur (treize ans de test). On garde la version gratuite et on ne paie pas.
 
 **Limites.** La formule de taille d'échantillon donne un minimum : elle ne tient pas compte de la puissance, et l'énoncé dit « at least ». Chiffres inventés, textes relus par moi seul. Retour à QA9 : même effet que D-196.
+
+## D-210 — Mission d'analyse : « Who made the sale? »
+
+**Manque.** Le chapitre avancé n'avait pas de mission. Additionner les ventes de plusieurs outils publicitaires est pourtant une erreur de tous les jours.
+
+**Décision.** Trois outils réclament 3 600 commandes, l'entreprise en a 3 000. On additionne, on essaie deux règles de partage, puis on coupe chaque canal dans la moitié des régions. La décision se prend avec les deux bouts de l'intervalle : les publicités sociales gagnent même au plus bas, la recherche perd même au plus haut. On commence par les publicités sur le nom de l'entreprise, faciles à remettre.
+
+**Limites.** L'intervalle ne compte que le hasard des commandes ; de vraies régions varient davantage. L'énoncé dit que les deux moitiés vendaient autant avant le test. Chiffres inventés, textes relus par moi seul. Retour à QA9 : même effet que D-196.

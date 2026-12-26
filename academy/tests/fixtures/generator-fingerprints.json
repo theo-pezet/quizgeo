@@ -1005,5 +1005,9 @@
  "mission.basket.order@1": "26dde8a9fef2649b",
  "mission.basket.chance@1": "e0764a2d233add83",
  "mission.basket.visitor@1": "c9c56f4d35b38b3b",
- "mission.basket.worth@1": "e7fabc6d84048030"
+ "mission.basket.worth@1": "e7fabc6d84048030",
+ "mission.claims.sum@1": "bd9c981df3eaa63e",
+ "mission.claims.rules@1": "0ac5e13d219ed1be",
+ "mission.claims.off@1": "ae021c3d81e5b184",
+ "mission.claims.decide@1": "0e2d273d4d518e9f"
 }

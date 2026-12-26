@@ -303,6 +303,26 @@ export const WHY_NOT = {
     ["Run the test", "In 13 years, the shop, the products and the visitors will all be different. The answer would have no use."],
     ["Look at the average", "One large order moves it by several euros. It cannot show a gain of 2.5 cents for a visitor."],
   ],
+  "mission.claims.sum": [
+    ["Yes: the one", "It met the most customers. That is what its report says, and it is true."],
+    ["Yes: all three", "Every order they claim is in the list of the company. Some are only claimed twice."],
+    ["No: the company", "The 3,000 orders were sent. It is the sum of the reports that is too high."],
+  ],
+  "mission.claims.rules": [
+    ["Equal shares", "It is fair between teams. A customer who would have come anyway is still shared out."],
+    ["The last channel", "It is the closest in time. Someone who types the name of the company had often decided before."],
+    ["The average", "Two rules that share credit give a third rule that shares credit."],
+  ],
+  "mission.claims.off": [
+    ["Customers who came back", "The report counts orders. Two orders of one customer are two real orders."],
+    ["Orders invented", "They are in the list of the company: people clicked, then ordered."],
+    ["Customers of the other", "Many met another channel first, and 500 met only search. The test says that most of them come without this advert."],
+  ],
+  "mission.claims.decide": [
+    ["Stop both", "Social leaves money even at its lowest value. Stopping it costs the company something each month."],
+    ["Move the money", "This compares claims. In the test, search brings four times fewer extra orders than social."],
+    ["Keep both", "Search loses money even at its highest value. Growth elsewhere does not pay for it."],
+  ],
   "mission.drafts.read": [
     ["Keep it", "A figure is a statement of fact. If the shop cannot show it, it misleads the people who read it."],
     ["Ask the assistant", "It has only received the sheet. It would answer in the same confident way, without any new fact."],

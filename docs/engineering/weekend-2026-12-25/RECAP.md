@@ -14,9 +14,9 @@
 |---|---|---|
 | Activités web (ATLAS) | 35 | 127 |
 | Exercices Python et SQL | 103 | 227 |
-| Leçons et missions Finance et marketing | 77 | 95 |
-| Exercices dans ces leçons | 185 | 242 |
-| dont missions | 3 | 10 |
+| Leçons et missions Finance et marketing | 77 | 96 |
+| Exercices dans ces leçons | 185 | 250 |
+| dont missions | 3 | 11 |
 
 1. **On peut partir de zéro** en HTML, JavaScript, Python, SQL et tableur.
 2. **Du travail d'entreprise :** Git, mesure d'audience, accessibilité, débogage à partir d'une plainte de client, plan SEO, rapport du lundi, textes écrits par un assistant IA.

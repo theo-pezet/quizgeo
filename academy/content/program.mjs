@@ -62,6 +62,7 @@ export const CHAPTERS = [
     title: "Advanced Marketing Analytics",
     summary: "Attribution, simple regression, the ideas of marketing mix modelling, geo experiments, RFM segmentation and forecasting — read and questioned on small data; deeper modelling continues in Python.",
     lessons: ["ana.attribution", "ana.regression", "ana.mmm", "ana.geo", "ana.rfm", "ana.forecast"],
+    missions: ["mission.claims"],
     planned: [],
   },
   {
