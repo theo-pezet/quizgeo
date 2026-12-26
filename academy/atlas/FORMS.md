@@ -59,3 +59,9 @@ L'aperçu Shadow DOM isole les styles et les identifiants ; ce n'est pas une fro
 - Dans un onglet en lecture seule ou après une panne de stockage, l'aide ne s'ouvre pas et la page dit pourquoi.
 - Pas de radio, `textarea`, `reset()` ni validation native : hors du contrat v1.
 - Aucun essai sur un appareil physique ni par un apprenant.
+
+## Taking a page away (December 2026)
+
+`take-away.mjs` turns the page on screen into a `.zip`: `index.html`, `style.css`, `script.js` when there is JavaScript, the pictures used, and `README.txt`, which says what the learner wrote and what the exercise gave. Nothing is run or stored to make it, and it never counts as evidence. The shop's code stays at the end of `script.js`, because the learner's code may call it from its first line.
+
+`tests/browser/test_atlas_take_away.py` plays every test of every exercise on these pages, with the solutions, in a real browser without the Runner. It is also the check that the simulated page behaves like a real one.

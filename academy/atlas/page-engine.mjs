@@ -350,7 +350,7 @@ export function paint(page, el, states = [], width = 900) {
 
 // ---- The preview -----------------------------------------------------------
 
-const BASE = `html, body { margin: 0; }
+export const BASE = `html, body { margin: 0; }
 body { padding: 16px; color: #20282b; background: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
 input, select, textarea, button { font: inherit; }
 :where(a[data-outside]) { color: #0000ee; text-decoration: underline; }`;

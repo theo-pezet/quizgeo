@@ -18,6 +18,7 @@ import { PROJECT_PLANS } from "./project-plans.mjs";
 import { activeAssistance, formsEvidence, formsVerdict, hintEndsAt, startedAgain, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
+import { canTakeAway, takeAwayHtml } from "./take-away.mjs";
 import { pagePreview } from "./page-engine.mjs";
 import { playGit } from "./git-curriculum.mjs";
 import { gitCommandsHtml, gitViewHtml } from "./git-view.mjs";
@@ -481,7 +482,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
 <div class="panel atlas-panel-result" id="formsResultsPanel"><h2>Tests</h2><div id="formsResults" role="status">${resultsHtml()}</div></div>
 <div class="panel"><h2>Help</h2><div id="formsHelp">${helpHtml()}</div></div>
 <details class="panel" id="formsHistoryPanel"><summary>History</summary><div id="formsHistory">${historyHtml()}</div><div class="actions">${btn("Start again from the original code", "atlas-forms-start")}</div></details>
-</div><div class="atlas-side"><div class="panel"><h2>${git ? "Terminal" : "Page"}</h2><p class="tiny" id="formsMessage" role="status">${esc(view.message || defaultMessage())}</p>${html ? `<div class="actions"><button type="button" class="btn small" data-action="atlas-forms-width-phone" aria-pressed="${phone}">Phone width</button><button type="button" class="btn small" data-action="atlas-forms-width-full" aria-pressed="${!phone}">Full width</button></div>` : ""}<div id="formsPreview" class="${git ? "git-view" : `forms-preview${html ? " page-preview" : ""}`}"${html ? ` data-phone="${phone}"` : ""}></div><div id="formsOutput">${outputHtml()}</div></div></div></div></div>`;
+</div><div class="atlas-side"><div class="panel"><h2>${git ? "Terminal" : "Page"}</h2><p class="tiny" id="formsMessage" role="status">${esc(view.message || defaultMessage())}</p>${html ? `<div class="actions"><button type="button" class="btn small" data-action="atlas-forms-width-phone" aria-pressed="${phone}">Phone width</button><button type="button" class="btn small" data-action="atlas-forms-width-full" aria-pressed="${!phone}">Full width</button></div>` : ""}<div id="formsPreview" class="${git ? "git-view" : `forms-preview${html ? " page-preview" : ""}`}"${html ? ` data-phone="${phone}"` : ""}></div><div id="formsOutput">${outputHtml()}</div>${canTakeAway(exercise) ? takeAwayHtml : ""}</div></div></div></div>`;
   }
 
   function mount() {
