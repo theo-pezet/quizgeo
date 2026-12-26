@@ -280,3 +280,4 @@
 - Téléphone : les listes de modules Python et ATLAS sont repliées, deux fois plus courtes (D-158).
 - PR 150 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `ba6d8ab`.
 - Python : 37 longues consignes en listes ; code mis en évidence dans Python et ATLAS (D-159).
+- PR 151 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `f389727`.

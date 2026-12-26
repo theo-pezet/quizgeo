@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`ba6d8ab`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`f389727`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -94,6 +94,7 @@
 | 148 | `465970b` | Téléphone : passeport en fiches, données de page lisibles, consigne ouverte en premier (D-154 à D-156) |
 | 149 | `e7848e2` | Douze exercices Python refusent une erreur que leur consigne interdit (D-157) |
 | 150 | `ba6d8ab` | Listes de modules repliées sur téléphone (D-158) |
+| 151 | `f389727` | Consignes longues en listes, code mis en évidence (D-159) |
 
 ## C. Développements
 
