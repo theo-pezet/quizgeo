@@ -14,6 +14,7 @@ import * as tables from "./tables-sheet.mjs";
 import * as texts from "./text-sheet.mjs";
 import * as dates from "./date-sheet.mjs";
 import * as promotion from "./promotion.mjs";
+import * as channels from "./channels.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
 import * as exe from "./executive.mjs";
@@ -66,6 +67,12 @@ export const EXERCISES = {
   "fin.promo-volume@1": promotion.promoVolume,
   "fin.promo-result@1": promotion.promoResult,
   "fin.promo-delivery@1": promotion.promoDelivery,
+  "acq.click-value@1": channels.clickValue,
+  "acq.search-words@1": channels.searchWords,
+  "acq.higher-bid@1": channels.higherBid,
+  "cust.email-rates@1": channels.emailRates,
+  "cust.email-compare@1": channels.emailCompare,
+  "cust.email-more@1": channels.emailMore,
   "acq.ctr@1": acq.ctr,
   "acq.cvr@1": acq.conversionRate,
   "acq.funnel@1": acq.funnel,

@@ -298,6 +298,11 @@ export const WHY_NOT = {
     ["The price of the", "It is the same with or without the check, so it does not change the decision."],
     ["The pages that nobody", "A page without visits makes few returns. This would make the problem smaller, not more serious."],
   ],
+  "cust.email-compare": [
+    ["New lamps", "It brought more in all, because its list is much longer. For 1,000 e-mails, it brings less."],
+    ["Light for your desk", "It went to the right people, and still brings less for 1,000 e-mails. Look at the message itself."],
+    ["Both the same", "Compare the two amounts for 1,000 e-mails: they are different."],
+  ],
   "fin.promo-result": [
     ["It earned money, even", "Add the two changes. Together they are below 0: the shop would have more money without the promotion."],
     ["It earned money, then", "Look at the sign of each change, the promotion week first, then the two weeks together."],

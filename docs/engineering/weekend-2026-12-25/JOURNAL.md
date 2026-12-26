@@ -366,3 +366,5 @@
 - Suite Node complète relancée après D-206 : 1 021 réussis, 0 échec.
 - Leçon « What a promotion costs », trois exercices (D-207).
 - PR 175 : le contrôle WebKit relancé est vert.
+- Suite Node complète relancée après D-207 : 1 021 réussis, 0 échec.
+- Deux leçons de canal, valeur d'un clic et e-mail, six exercices (D-208).

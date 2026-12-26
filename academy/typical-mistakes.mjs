@@ -55,6 +55,31 @@ export const TYPICAL = {
     given: [[(r.already + r.more) * r.fee, "The delivery of those who added products is already counted in the first answer."], [r.more * r.fee, "These customers added products. The question is about the others, who were already above."]],
     result: [[r.more * want.each, "Take away what is given to those already above."], [r.already * r.fee - r.more * want.each, "The size is right. Turn the subtraction round: the gain minus what is given."], [r.more * want.each - (r.already + r.more) * r.fee, "The delivery of those who added products was already taken away in the first answer."]],
   }),
+  "acq.click-value": (r) => ({
+    rate: [[r.per, "This is the number of clicks for one order. The rate is 1 ÷ this number, in percent."], [1 / r.per, "This is the rate as a fraction. Multiply by 100 for a percentage."]],
+    value: [[r.brings, "This is what a whole order brings. It pays for all the clicks that were needed."], [r.per / r.brings, upsideDown("what an order brings", "the clicks for one order")], [r.brings * r.per, "Divide by the number of clicks. One click is a small part of the order."]],
+    max: [[((r.brings / r.per) * r.keep) / 100, "This is the part the shop keeps. The rest can go to the adverts."], [r.brings / r.per, "At this price, the shop keeps nothing. Take its share away."], [(r.brings / r.per) * (1 + r.keep / 100), "The share of the shop makes the price lower, not higher."]],
+  }),
+  "acq.search-words": (r) => Object.fromEntries(r.rows.map((x, i) => ["r" + (i + 1), [[x.orders * r.brings, "Take away the cost of the clicks."], [x.cost - x.orders * r.brings, "The size is right. Turn the subtraction round: what the orders bring, minus the cost."], [r.brings - x.cost / x.orders, "This is the result for one order. The question asks for all the orders of this search."], [x.cost / x.orders, "This is the cost of one order. The question asks for what the search brings, once its clicks are paid."]]])),
+  "acq.higher-bid": (r) => {
+    const orders = (r.after - r.before) / r.per, cost = r.after * r.high - r.before * r.low;
+    return {
+      cost: [[(r.after - r.before) * r.high, "The clicks you already had now cost more too. Compare everything spent, after and before."], [r.after * r.high, "This is all the spending after the change. Take away what was spent before."], [r.after * (r.high - r.low), "The new clicks did not exist before: they cost their whole price."]],
+      extra: [[(r.after / r.per) * r.brings, "This counts all the orders. Count only the extra ones."], [(r.after - r.before) * r.brings, "This multiplies the extra clicks. Only one click out of " + r.per + " becomes an order."], [orders, "This is the number of extra orders. Multiply it by what an order brings."]],
+      result: [[cost - orders * r.brings, "The size is right. Turn the subtraction round: what the extra orders bring, minus what was spent."], [orders * r.brings - (r.after - r.before) * r.high, "The old clicks also cost more now. Count everything that was spent."]],
+    };
+  },
+  "cust.email-rates": (r, want) => ({
+    arrived: [[r.sent, "Take away those that were not delivered."], [r.sent + r.bounced, "Those that were not delivered are taken away, not added."]],
+    click: [[(100 * r.clicked) / r.sent, "Divide by the e-mails that arrived, and not by those that were sent."], [r.clicked / want.arrived, "This is the rate as a fraction. Multiply by 100 for a percentage."]],
+    left: [[(100 * r.left) / r.sent, "Divide by the e-mails that arrived, and not by those that were sent."], [(100 * r.left) / r.clicked, "Divide by the e-mails that arrived, and not by the people who clicked."], [r.left / want.arrived, "This is the rate as a fraction. Multiply by 100 for a percentage."]],
+  }),
+  "cust.email-compare": (r) => Object.fromEntries([["lamps", r.a, r.large], ["desk", r.b, r.small]].map(([key, orders, list]) => [key, [[orders * r.brings, "This is the total. Divide it by the e-mails that arrived, then multiply by 1,000."], [(orders * 1000) / list, "This is a number of orders for 1,000 e-mails. Multiply it by what an order brings."], [(orders * r.brings) / list, "This is the amount for one e-mail. Multiply it by 1,000."]]])),
+  "cust.email-more": (r) => ({
+    gain: [[r.orders * r.brings, "Take away the price of the extra e-mails."], [r.orders * r.brings - r.tool - r.left * r.value, "This is already the final result. Here, count only this month."]],
+    lost: [[r.left, "This is a number of people. Multiply it by what one of them brings in a year."], [r.left * r.brings, "Use what a person on the list brings in a year, not what an order brings."]],
+    result: [[r.orders * r.brings - r.left * r.value, "The price of the extra e-mails is missing."], [r.left * r.value - (r.orders * r.brings - r.tool), "The size is right. Turn the subtraction round: what was earned, minus what is lost."], [r.orders * r.brings - r.tool + r.left * r.value, "The people who left are a loss: take it away."]],
+  }),
   "fin.price-cut": (r) => ({
     before: [[Math.floor(r.fixed / r.unit), "Round up: this number of orders leaves a small loss."], [Math.ceil(r.fixed / r.price), "You divided by the price. Only the contribution of an order pays the fixed costs."]],
     after: [[Math.ceil(r.fixed / (r.unit * (1 - r.cut / 100))), "The cut was applied to the contribution. It applies to the price; the costs do not fall, so the contribution falls more."], [Math.ceil(r.fixed / (r.price * (1 - r.cut / 100))), "You divided by the new price. Use the new contribution of an order."]],
