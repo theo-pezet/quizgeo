@@ -56,7 +56,7 @@ test("the search case: each step exists, and its status follows the labs", () =>
   for (const s of SEARCH_CASE) assert.ok({ atlas: getFormsItem, python: (id) => PRACTICE_TEMPLATES[id], finance: (id) => lessonById[id] }[s.lab](s.id), s.id);
   const go = (data, missions, options) => journeySteps({ ...empty, ...data }, missions, { steps: SEARCH_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
   assert.deepEqual(go({}, []), [
-    ["seo-hand", "new", "l-lesson-mission.seo"], ["seo-all", "new", "py-projects"],
+    ["seo-hand", "new", "l-lesson-mission.seo"], ["seo-all", "new", "py-pjshow-harbor-pine-search"],
     ["seo-page", "new", "atlas-forms-open-atlas.forms-page-search"], ["seo-advice", "new", "l-item-mission.seo|recommend"], ["seo-proof", "new", "l-lesson-mission.proof"],
   ]);
   const atlas = { jsModules: [{ items: [{ id: "atlas.forms-page-search", passed: true }] }] };
@@ -64,4 +64,14 @@ test("the search case: each step exists, and its status follows the labs", () =>
   const mission = [{ id: "mission.seo", status: "4/4 steps solved", solved: true, finished: true, written: true }];
   assert.deepEqual(go({ atlas, python }, mission).map(([, state]) => state), ["passed", "started", "passed", "passed", "new"]);
   assert.equal(go({}, [], { atlas: false }).length, 4);
+});
+
+test("a Python project counts once the learner has finished it", () => {
+  const t = PRACTICE_TEMPLATES["harbor-pine-orders"];
+  const project = (change) => ({ template: t.id, files: Object.fromEntries(Object.entries(t.files).map(([p, content]) => [p, { head: "h", revisions: [{ id: "h", content: change(p) ?? content }] }])) });
+  const python = { projects: { first: project(() => null), mine: project((p) => t.modelFiles[p] ?? (p === "RECOMMENDATION.md" ? "Raise the limit." : null)) }, reviews: {} };
+  const step = () => journeySteps({ ...empty, python }, []).find((s) => s.id === t.id);
+  assert.equal(step().state, "started", "nothing ticked yet");
+  python.reviews.mine = { checked: t.grid.map((_, i) => i) };
+  assert.deepEqual([step().state, step().action], ["passed", "py-pjopen-mine"]);
 });

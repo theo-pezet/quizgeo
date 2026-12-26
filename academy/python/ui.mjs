@@ -20,7 +20,7 @@ import { loadDataFiles } from "./datafiles.mjs";
 import { codeText } from "../code-text.mjs";
 import { whyWrong } from "./content/why-wrong.mjs";
 import { BRIEFS } from "./content/briefs.mjs";
-import { PROJECT_GOALS, filesToWrite, instructionsHtml, writtenAnswer } from "./project-brief.mjs";
+import { PROJECT_AFTER, PROJECT_GOALS, filesToWrite, instructionsHtml, projectState, writtenAnswer } from "./project-brief.mjs";
 import { PRACTICE_TEMPLATES } from "./content/harbor-pine.mjs";
 import { PROJECT_TEMPLATES } from "./content/projects.mjs";
 import { lessonById } from "../content/index.mjs";
@@ -189,7 +189,7 @@ export function createPythonUI(ctx) {
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
       (storageNotice ? `<p class="notice" role="status">${esc(storageNotice)}</p>` : "") +
       pathHtml(s) +
-      MODULES.map((m, i) => `<div class="section"><div class="sectionhead"><h2>Module ${i} · ${esc(m.title)}</h2></div><p class="muted">${esc(m.summary)}</p><p class="tiny muted">${esc(m.recap)}</p>${moduleRows("py", i, m.exercises.length, rows(m), i === here)}<button type="button" class="link to-modules" data-action="py-goto-top">All modules <span aria-hidden="true">↑</span></button></div>`).join("") +
+      MODULES.map((m, i) => `<div class="section"><div class="sectionhead"><h2>Module ${i} · ${esc(m.title)}</h2></div><p class="muted">${esc(m.summary)}</p><p class="tiny muted">${esc(m.recap)}</p>${moduleRows("py", i, m.exercises.length, rows(m), i === here)}${guideLinks(m.id)}<button type="button" class="link to-modules" data-action="py-goto-top">All modules <span aria-hidden="true">↑</span></button></div>`).join("") +
       `<div class="section"><h2>Reviews</h2><p class="muted">Consolidate a skill with another activity, when you like.</p><div class="actions">${btn("Python reviews", "py-reviews")}</div></div>` +
       `<div class="section"><h2>Projects</h2><p class="muted">Several files, an entry point and your own tests, like on a computer.</p><div class="actions">${btn("Your projects", "py-projects")}</div></div>` +
       `<div class="section"><h2>Your Python work</h2><p class="muted tiny">Saved on this device, separately from your Finance Lab progress. A test run is evidence of correct behaviour on the tested cases, not a certificate; local tests can be bypassed.</p><div class="actions">${btn("Export my Python work", "py-backup")}<label class="btn">Import Python work <input type="file" id="pyImport" accept=".json,application/json" hidden></label></div><p class="tiny" id="pyImportResult" role="status"></p></div>`
@@ -1241,17 +1241,42 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   };
   const slug = (t) => t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 
+  // The projects already prepared: read what it is before anything is created.
+  const guideTitle = (key) => TEMPLATES[key].label.replace(/^Project \d+ — /, "");
+  const mineFrom = (key) => st().projects().filter((p) => p.template === key); // latest first
+  const stateOf = (p) => projectState(TEMPLATES[p.template], (path) => p.files[path] && headOf(p.files[path]), st().review(p.id)?.checked);
+  // What is left before the project counts as finished, under the self-assessment.
+  function finishText(p) {
+    const { left } = stateOf(p);
+    return left.length ? `This project counts as finished once this is done: ${left.join(", ")}.` : "✓ Finished, by your own assessment. Take it home with “Export (.zip)”.";
+  }
+  function guideHtml(key) {
+    const t = TEMPLATES[key], n = MODULES.findIndex((m) => m.id === PROJECT_AFTER[key]);
+    const mine = mineFrom(key)[0];
+    const { files, written, finished } = mine ? stateOf(mine) : projectState(t, (path) => t.files[path]);
+    const count = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`;
+    return `<details class="pydocs guide" id="guide-${key}"${pj.guide === key ? " open" : ""}><summary><strong>${esc(guideTitle(key))}</strong><span class="tiny muted">${finished ? "✓ Finished, by your own assessment" : mine ? `Started · ${written} of ${count(files.length, "file")} written` : `After Module ${n}: ${esc(MODULES[n].title)}`}</span><span class="small">${esc(PROJECT_GOALS[key])}</span></summary>
+<p>${count(files.length, "file")} to write${writtenAnswer(t) ? ", then your conclusions in a few lines" : ""}. The rest is ready: data, tests and a model answer to compare with.${mine ? "" : " Nothing is created before you start."}</p>
+<div class="actions">${btn(mine ? "Continue" : "Start this project", "py-pjguide-" + key, !mine)}</div>
+<h3>Instructions</h3>${instructionsHtml(t.files["README.md"])}</details>`;
+  }
+  function guideLinks(module) {
+    const keys = Object.keys(PROJECT_AFTER).filter((key) => PROJECT_AFTER[key] === module);
+    if (!keys.length) return "";
+    return `<div class="guide-links"><p class="small muted">Then, ${keys.length === 1 ? "a guided project" : "guided projects"}:</p><ul class="atlas-path">${keys.map((key) => `<li><button type="button" data-action="py-pjshow-${key}"><span>${esc(guideTitle(key))}</span><span class="tiny muted">${mineFrom(key).some((p) => stateOf(p).finished) ? "✓ Finished" : mineFrom(key).length ? "Started" : "›"}</span></button></li>`).join("")}</ul></div>`;
+  }
+
   function projectsPage() {
     const s = st();
     const list = s.projects();
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>` +
       heading("PYTHON PROJECTS", "Your projects", "Several files, one entry point, your own tests. Saved on this device with their history.") +
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
-      `<div class="section"><div class="rows">${list.length ? list.map((p) => `<button class="listrow" data-action="py-pjopen-${esc(p.id)}"><span class="grow"><strong>${esc(p.id)}</strong><small>${Object.keys(p.files).length} files · runs ${esc(p.entry)}</small></span><span aria-hidden="true">›</span></button>`).join("") : `<p class="muted">No project yet.</p>`}</div></div>` +
-      `<div class="section"><h2>Editor</h2><label class="check"><input type="checkbox" id="pyEditorPref"${editorPref() ? " checked" : ""}> Use CodeMirror in projects (beta): syntax colours, line numbers, search. About 135 kB more, loaded only when this is on.</label><p class="tiny muted" id="pyEditorNote">The simple editor stays available: untick to go back.</p></div>` +
-      `<div class="section"><h2>New project</h2><div class="actions"><label>Name <input id="pyNewName" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="campaign-report"></label><label>Start from <select id="pyNewTemplate">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join("")}</select></label>${btn("Create", "py-pjnew", true)}</div></div>` +
-      `<div class="section"><h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .html, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label>` +
-      `<p class="tiny" id="pyProjectResult" role="status">${esc(pj.message)}</p></div>`;
+      `<div class="section"><div class="rows">${list.length ? list.map((p) => `<button class="listrow" data-action="py-pjopen-${esc(p.id)}"><span class="grow"><strong>${esc(p.id)}</strong><small>${Object.keys(p.files).length} files · runs ${esc(p.entry)}${TEMPLATES[p.template]?.grid && stateOf(p).finished ? " · finished" : ""}</small></span><span aria-hidden="true">›</span></button>`).join("") : `<p class="muted">No project yet.</p>`}</div></div>` +
+      `<div class="section" id="pyGuides"><h2>Guided projects</h2><p class="muted">A question to answer, several files, tests that tell you where you are. Open one to read what it asks.</p>${Object.keys(PROJECT_AFTER).map(guideHtml).join("")}</div>` +
+      `<div class="section"><h2>New project</h2><p class="muted">For your own idea, or a second copy of a guided project.</p><div class="actions"><label>Name <input id="pyNewName" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="campaign-report"></label><label>Start from <select id="pyNewTemplate">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join("")}</select></label>${btn("Create", "py-pjnew", true)}</div><p class="tiny" id="pyProjectResult" role="status">${esc(pj.message)}</p></div>` +
+      `<div class="section"><h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .html, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label></div>` +
+      `<div class="section"><h2>Editor</h2><label class="check"><input type="checkbox" id="pyEditorPref"${editorPref() ? " checked" : ""}> Use CodeMirror in projects (beta): syntax colours, line numbers, search. About 135 kB more, loaded only when this is on.</label><p class="tiny muted" id="pyEditorNote">The simple editor stays available: untick to go back.</p></div>`;
   }
 
   function projectPage(id) {
@@ -1333,6 +1358,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     return `<h2>Self-assessment</h2><p class="tiny muted">Tick what your project really does. Recommendations are not scored automatically: this grid and the model answer help you judge them.</p>
 <form id="pyGrid" data-project="${esc(p.id)}">${t.grid.map((g, i) => `<label class="check"><input type="checkbox" value="${i}"${checked.has(i) ? " checked" : ""}> ${esc(g)}</label>`).join("")}</form>
 <p class="tiny"><span id="pyGridScore">${checked.size}/${t.grid.length}</span> ticked</p>
+<p class="small" id="pyGridDone" role="status">${esc(finishText(p))}</p>
 <details class="pydocs" id="pyModel"><summary>Show a professional model answer</summary>${t.model.map((m) => `<p>${esc(m)}</p>`).join("")}${Object.entries(t.modelFiles ?? {}).map(([f, code]) => `<p class="tiny"><strong>Model ${esc(f)}</strong></p><pre class="pycode">${esc(code)}</pre>`).join("")}<p class="tiny muted">One good answer among others: yours can differ and be right if it rests on the figures and states its limits.</p></details>`;
   }
 
@@ -1639,13 +1665,46 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     ctx.go("python:project:" + pj.id, focus);
   }
 
+  async function createProject(name, key) {
+    const t = { ...(TEMPLATES[key] ?? TEMPLATES.empty), id: TEMPLATES[key]?.grid ? key : null };
+    try {
+      const data = await loadDataFiles(t.dataFiles);
+      st().startProject(name, t.entry, { ...t.files, ...data }, t.id ?? null);
+    } catch (e) {
+      return (pj.message = "Not created: " + e.message), ctx.go("python:projects");
+    }
+    pj.message = "";
+    pyPane = "brief";
+    return ctx.go("python:project:" + name, "#pyCode");
+  }
+
+  // A summary takes the focus by itself: no tabindex, it must stay on the way of the Tab key.
+  function showGuide(summary) {
+    summary?.focus({ preventScroll: true });
+    summary?.scrollIntoView({ block: "start" });
+  }
+
   async function projectClick(verb, arg) {
     const s = st();
     const show = (r, okMessage) => ((pj.message = r.ok ? okMessage : "Not done: " + r.why), projectRerender());
     switch (verb) {
       case "projects":
         pj.message = "";
+        pj.guide = null;
         return ctx.go("python:projects", "#pyTitle");
+      case "pjshow": // from a module or a case: this project, unfolded
+        pj.message = "";
+        pj.guide = PROJECT_AFTER[arg] ? arg : null;
+        await ctx.go("python:projects", "#pyTitle");
+        return void showGuide(document.querySelector(`#guide-${CSS.escape(arg)} summary`));
+      case "pjguide": {
+        if (!PROJECT_AFTER[arg]) return;
+        const mine = mineFrom(arg)[0];
+        if (mine) return projectClick("pjopen", mine.id);
+        let name = arg;
+        for (let n = 2; s.project(name); n++) name = `${arg}-${n}`;
+        return createProject(name, arg);
+      }
       case "pjopen":
         pj.message = "";
         pyPane = "brief"; // a project opens on what to do
@@ -1653,18 +1712,9 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       case "pjnew": {
         const name = slug(document.getElementById("pyNewName")?.value ?? "");
         const key = document.getElementById("pyNewTemplate")?.value;
-        const t = { ...(TEMPLATES[key] ?? TEMPLATES.empty), id: TEMPLATES[key]?.grid ? key : null };
         if (!name) return (pj.message = "Give the project a name (letters and digits)."), ctx.go("python:projects", "#pyNewName");
         if (s.project(name)) return (pj.message = `A project named ${name} already exists.`), ctx.go("python:projects", "#pyNewName");
-        try {
-          const data = await loadDataFiles(t.dataFiles);
-          s.startProject(name, t.entry, { ...t.files, ...data }, t.id ?? null);
-        } catch (e) {
-          return (pj.message = "Not created: " + e.message), ctx.go("python:projects");
-        }
-        pj.message = "";
-        pyPane = "brief";
-        return ctx.go("python:project:" + name, "#pyCode");
+        return createProject(name, key);
       }
       case "pjfile":
       case "pjtodo":
@@ -1937,6 +1987,8 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       const ticked = [...el.form.querySelectorAll("input:checked")].map((x) => Number(x.value));
       st().saveReview(el.form.dataset.project, ticked);
       document.getElementById("pyGridScore").textContent = `${ticked.length}/${el.form.querySelectorAll("input").length}`;
+      const p = st().project(el.form.dataset.project), done = document.getElementById("pyGridDone");
+      if (p && done) done.textContent = finishText(p);
       return;
     }
     if (el.id !== "pyCode") return;

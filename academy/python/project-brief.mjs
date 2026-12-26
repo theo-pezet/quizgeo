@@ -13,6 +13,20 @@ export const PROJECT_GOALS = Object.freeze({
   "harbor-pine-assistant": "Judge two prompts on 40 sorted messages, then say whether the shop can use the assistant.",
 });
 
+// The module that teaches what each project needs, in the order of the lab.
+export const PROJECT_AFTER = Object.freeze({
+  "harbor-pine-orders": "text-and-files",
+  "harbor-pine-delivery": "text-and-files",
+  "harbor-pine-search": "text-and-files",
+  "campaign-report": "data-pandas",
+  "ab-reanalysis": "statistics",
+  "weekly-report": "time-series",
+  "seo-crawl-audit": "web-data",
+  "api-data-pipeline": "web-data",
+  "churn-model": "towards-ai-engineering",
+  "harbor-pine-assistant": "language-model-steps",
+});
+
 const TO_WRITE = /\bNotImplementedError\b/;
 // Files the template leaves to the learner, with their state in this project.
 export function filesToWrite(template, contentOf) {
@@ -25,6 +39,17 @@ export function filesToWrite(template, contentOf) {
     });
 }
 export const writtenAnswer = (template) => Object.keys(template.files).find((p) => p.endsWith(".md") && p !== "README.md") ?? null;
+
+// Is a guided project finished? Nothing records it, so read what is saved: no
+// code left to write, a conclusion that is not the empty one, and every line of
+// the self-assessment ticked. The learner's own judgement, never a score.
+export function projectState(template, contentOf, ticked = []) {
+  const files = filesToWrite(template, contentOf), answer = writtenAnswer(template);
+  const written = files.filter((f) => f.state === "written").length;
+  const concluded = !answer || ![undefined, null, template.files[answer]].includes(contentOf(answer));
+  const left = [...(written < files.length ? ["the code"] : []), ...(concluded ? [] : [answer]), ...(template.grid.every((_, i) => ticked.includes(i)) ? [] : ["the self-assessment"])];
+  return { files, written, left, finished: !left.length };
+}
 
 const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const inline = (t) => escapeHtml(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");

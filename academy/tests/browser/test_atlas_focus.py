@@ -51,7 +51,7 @@ def test_help_never_takes_the_focus_from_the_code(jspage):  # noqa: F811
     assert p.evaluate(FOCUS) == "formsCode"
 
 
-@pytest.mark.parametrize("action, title", [("py-projects", "Your projects"), ("l-item-mission.delivery|recommend", "The delivery question")])
+@pytest.mark.parametrize("action, title", [("l-item-mission.delivery|recommend", "The delivery question")])
 def test_a_new_page_always_gives_the_focus_to_something(jspage, action, title):  # noqa: F811
     p = jspage
     act(p, "mission")
