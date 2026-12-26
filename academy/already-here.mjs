@@ -1,8 +1,15 @@
 // The planned labs have no lab of their own, but part of their work is already
 // taught in the open ones. Titles are checked in already-here.test.mjs.
+import { MODULES } from "./python/content/index.mjs";
+
 const item = (title, lab, action) => Object.freeze({ title, lab, action });
 const mission = (id, title) => item(title, "Finance", "l-lesson-" + id);
 const web = (id, title) => item(title, "ATLAS", "atlas-forms-open-atlas.forms-" + id);
+// By its name, not its place: a new module must not move the link.
+const pythonModule = (id) => {
+  const i = MODULES.findIndex((m) => m.id === id);
+  return item(MODULES[i].title, "Python", "learn-module-python-" + i);
+};
 const python = (id, title) => item(title, "Python", "py-open-" + id);
 
 export const ALREADY_HERE = Object.freeze({
@@ -40,8 +47,8 @@ export const ALREADY_HERE = Object.freeze({
   ]),
   "ai-engineering": Object.freeze([
     mission("mission.drafts", "Mission: Can the assistant write our product pages?"),
-    item("A language model in your program", "Python", "learn-module-python-18"),
-    item("Towards AI Engineering", "Python", "learn-module-python-17"),
+    pythonModule("language-model-steps"),
+    pythonModule("towards-ai-engineering"),
   ]),
   "cmo-leadership": Object.freeze([
     mission("exec.market", "How large is this market?"),
