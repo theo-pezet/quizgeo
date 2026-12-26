@@ -23,6 +23,7 @@ import { TEXT_STEPS } from "./text-steps.mjs";
 import { WEB_STEPS } from "./web-steps.mjs";
 import { PANDAS_STEPS } from "./pandas-steps.mjs";
 import { withQuestionsV2 } from "./questions-v2.mjs";
+import { withStricterTests } from "./stricter.mjs";
 
 // Second activities for single-activity skills (tranche 5, lot C), placed
 // at the end of their modules so earlier numbering stays as it was.
@@ -37,7 +38,7 @@ MODULE5.exercises.push(...M5_EXTRA);
 
 // SQL (module8.mjs) comes before Web & Data Engineering, which builds on it.
 export const MODULES = [START, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, ARRAY_STEPS, STAT_STEPS, MODULE4, DATE_STEPS, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7, LLM_STEPS];
-for (const m of MODULES) m.exercises = m.exercises.map(withQuestionsV2);
+for (const m of MODULES) m.exercises = m.exercises.map(withQuestionsV2).map(withStricterTests);
 // Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
 // The list of modules, in four parts: where the course is going. Each part
 // starts at a module; the last one ends the list.
