@@ -1044,3 +1044,23 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Prudence.** Aucune des 96 solutions n'est soupçonnée. Les bugs placés exprès dans le code de départ ne sont pas révélés.
 
 **Défaut trouvé par le test navigateur.** Une fonction laissée vide à compléter était prise pour un bug voulu, donc l'apprenant ne recevait rien. Corrigé ici et en Python.
+
+## D-152 — Tableur sur téléphone : trouver les cellules à remplir
+
+**Constat, mesuré à 390 px.** Sur 24 feuilles, 18 cachaient au moins une cellule à remplir, et 7 les cachaient toutes. Rien ne disait de faire glisser la feuille. En plus, toucher une donnée ramenait la feuille à la cellule réponse : il fallait la refaire glisser pour chaque référence.
+
+**Décision.**
+- Si la feuille dépasse l'écran, une ligne le dit et un bouton mène à la cellule (« go to F2 »).
+- Les numéros de ligne restent visibles pendant le glissement.
+- Quand la formule est affichée au-dessus, toucher une donnée ne déplace plus la feuille.
+- Le mode d'emploi de huit lignes est replié sous « How this sheet works ».
+
+**Limite.** Testé sur un écran simulé, pas avec un vrai clavier de téléphone.
+
+## D-153 — Python sur téléphone : un tableau imprimé garde ses colonnes
+
+**Constat.** `print(df)` avec cinq ou six colonnes se repliait à 40 caractères : les colonnes n'étaient plus alignées. C'est pourtant le geste de base en pandas.
+
+**Décision.** `python/console-tables.mjs` repère les tableaux imprimés (DataFrame, `describe()`, `info()`, tableaux NumPy à deux dimensions). Ils restent entiers et glissent sur le côté, au doigt ou au clavier. Les phrases et les dictionnaires se replient comme avant. Aucun caractère n'est changé.
+
+**Contrôle associé.** Les solutions de 198 exercices Python exécutées à 390 px, et toutes les pages Finance : rien d'autre ne dépasse. Les 23 activités de lecture n'ont pas été exécutées.

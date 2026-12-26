@@ -1243,6 +1243,16 @@ td.answer .live {
 table.sheet tbody th {
   white-space: nowrap;
 }
+/* The line numbers stay in view when a wide sheet is slid sideways. */
+table.sheet th:first-child {
+  position: sticky;
+  left: -1px;
+  z-index: 1;
+  box-shadow: 1px 0 0 var(--line);
+}
+.sheetwide {
+  margin: 8px 0 -4px;
+}
 
 /* Summit phase 3: line charts, data tables, interactive demo */
 .chart.line polyline {
@@ -1622,6 +1632,14 @@ table.sheet tbody th {
   font: 400 .8125rem/1.5 var(--font-mono);
   white-space: pre-wrap;
   word-break: break-word;
+}
+/* A printed table keeps its columns: it slides sideways when it is too wide. */
+.pyconsole .outtable {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  vertical-align: top;
 }
 .pyconsole .err {
   color: var(--danger);

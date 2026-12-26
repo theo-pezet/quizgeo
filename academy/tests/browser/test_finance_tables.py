@@ -92,3 +92,29 @@ def test_the_three_lessons_are_readable(page):
         page.set_viewport_size({"width": 320, "height": 700})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.set_viewport_size({"width": 1280, "height": 800})
+
+
+def test_a_wide_sheet_on_a_phone_leads_to_the_cells_to_fill(page):
+    page.set_viewport_size({"width": 390, "height": 780})
+    open_item(page, "fin.sheet-totals", "by-channel")
+    wide = page.locator("#sheetWide")
+    wide.wait_for()
+    assert "Wider than your screen" in wide.inner_text()
+    seen = "(n) => { const a = document.querySelector(`.sheetcell[name=${n}]`).getBoundingClientRect(), b = document.querySelector('.sheetwrap').getBoundingClientRect(); return a.left >= b.left && a.right <= b.right + 1; }"
+    assert not page.evaluate(seen, "F2")
+    wide.locator("button").click()
+    assert page.evaluate("document.activeElement.name") == "F2" and page.evaluate(seen, "F2")
+    # Two references from the left side: the sheet stays there between the two.
+    write(page, "F2", "=SUMIF(")
+    page.evaluate("document.querySelector('.sheetwrap').scrollLeft = 0")
+    page.click('[data-action="l-ref-B2"]')
+    assert page.evaluate("document.querySelector('.sheetwrap').scrollLeft") == 0
+    assert "=SUMIF(B2" in page.locator("#sheetLine").inner_text()
+    # A sheet that fits says nothing, and neither does a large screen.
+    open_item(page, "fin.sheet-first", "amounts")
+    page.wait_for_timeout(100)
+    assert not page.locator("#sheetWide").is_visible()
+    page.set_viewport_size({"width": 1280, "height": 900})
+    open_item(page, "fin.sheet-totals", "by-channel")
+    page.wait_for_timeout(100)
+    assert not page.locator("#sheetWide").is_visible()
