@@ -23,7 +23,7 @@ export const CHAPTERS = [
     title: "Acquisition Economics",
     summary: "What it costs to win a customer, and whether it pays back.",
     lessons: ["acq.funnel", "acq.costs", "acq.click-value", "acq.cac", "acq.blended", "acq.roas-mer", "acq.first-order", "acq.incrementality"],
-    missions: ["mission.seo", "mission.proof"],
+    missions: ["mission.advert", "mission.seo", "mission.proof"],
     planned: [],
   },
   {

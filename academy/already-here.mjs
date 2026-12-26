@@ -19,6 +19,7 @@ export const ALREADY_HERE = Object.freeze({
     item("Marketing Experimentation", "Finance", "l-chapter-experimentation"),
     mission("mission.exp", "Mission: Experimentation Review"),
     mission("mission.claims", "Mission: Who made the sale?"),
+    mission("mission.advert", "Mission: Should we pay for these clicks?"),
     web("page-landing", "The page where the advert arrives"),
     web("measure-links", "One campaign, four names"),
     python("py8.last-visit", "Which link came just before the sale?"),

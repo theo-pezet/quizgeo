@@ -4,7 +4,7 @@ import test from "node:test";
 import { atlasWorkItem } from "./atlas/content.mjs";
 import { getFormsItem } from "./atlas/forms-curriculum.mjs";
 import { lessonById } from "./content/index.mjs";
-import { JOURNEY, MONDAY_CASE, OPENDAY_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
+import { JOURNEY, MONDAY_CASE, OPENDAY_CASE, ADVERT_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { PRACTICE_TEMPLATES } from "./python/content/harbor-pine.mjs";
 
 const empty = { atlas: null, atlasLoaded: true, atlasError: null, python: null, pythonLoaded: true, pythonError: null };
@@ -74,9 +74,16 @@ test("the Monday case: by hand, the message, then the program", () => {
 });
 
 test("the open day: the card, the links, the figures, then the answer", () => {
-  const go = (data, missions, options) => journeySteps({ ...empty, ...data }, missions, { steps: OPENDAY_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
+  const go = (data, missions, options) => journeySteps({ ...empty, ...data }, missions, { steps: OPENDAY_CASE, ADVERT_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
   assert.deepEqual(go({}, []), [["openday-page", "new", "atlas-forms-open-atlas.forms-page-share"], ["openday-links", "new", "atlas-forms-open-atlas.forms-measure-links"], ["openday-count", "new", "l-lesson-mission.openday"], ["openday-advice", "new", "l-item-mission.openday|recommend"]]);
   assert.equal(go({}, [], { atlas: false }).length, 2);
+});
+
+test("the advert: the page, a fair trial, the searches, then the answer", () => {
+  for (const s of ADVERT_CASE) assert.ok({ atlas: getFormsItem, finance: (id) => lessonById[id] }[s.lab](s.id), s.id);
+  const go = (options) => journeySteps(empty, [], { steps: ADVERT_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
+  assert.deepEqual(go(), [["advert-page", "new", "atlas-forms-open-atlas.forms-page-landing"], ["advert-trial", "new", "atlas-forms-open-atlas.forms-measure-split"], ["advert-count", "new", "l-lesson-mission.advert"], ["advert-answer", "new", "l-item-mission.advert|recommend"]]);
+  assert.equal(go({ atlas: false }).length, 2);
 });
 
 test("a Python project counts once the learner has finished it", () => {

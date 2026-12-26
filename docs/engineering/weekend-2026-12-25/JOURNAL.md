@@ -392,3 +392,4 @@
 - Module 6 de Python : quatre activités sur les chiffres d'une boutique, avant l'export en désordre (D-222).
 - CI de la PR 181 rouge, à raison : le contrôle au hasard de « 200 answers, or ten questions? » refusait une bonne réponse environ 2 fois sur 100, et la leçon « Stock » coupait un chapitre en deux dans la bibliothèque. Les deux sont corrigés. Le contrôle des tirages donne maintenant à chaque exercice ses propres tirages, et accepte une durée plus longue.
 - ATLAS 1B : « The page where the advert arrives », la page qui tient la promesse d’une publicité (D-223).
+- Mission « Should we pay for these clicks? » et parcours « An advert that loses money » : page, comparaison, recherches, réponse au propriétaire (D-224).

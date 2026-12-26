@@ -1903,3 +1903,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Deux autres bonnes écritures acceptées, 20 erreurs types refusées par le contrôle prévu, essai dans le navigateur : le prix passe de plus de 900 px à moins de 250 px du haut sur un téléphone, et le formulaire envoie seulement l'adresse.
 
 **Limites.** Les règles lisent des mots, pas la qualité d'un texte. La fausse urgence est cherchée par une liste de tournures anglaises : une autre formule passerait. Chiffres inventés. Aucune promesse de résultat : la correction renvoie à la comparaison de deux versions. Relue par moi seul. Inconnue de QA9.
+
+## D-224 — Mission « Should we pay for these clicks? » et le parcours « An advert that loses money »
+
+**Pourquoi.** La page d'arrivée (D-223) ne dit pas si la publicité vaut son prix. Le propriétaire écrit : « Les publicités ne marchent pas pour les petites boutiques. On arrête ? » Rien ne reliait la page, la comparaison honnête et le compte en euros.
+
+**Contenu.** Quatre calculs : ce que coûte une lampe vendue, ce que vaut un clic après la réparation (elle vend sept fois plus et perd encore un peu), les recherches une par une (« cheap lamp » prend presque tout le gain), puis une pause sur le nom de la boutique : l'outil compte 18 lampes, la publicité en ajoute 3. Enfin, la réponse au propriétaire. Un sixième parcours sur la page Missions relie la page (ATLAS), le partage des visiteurs (ATLAS), la mission et la réponse.
+
+**Contrôle.** Chaque réponse et chaque chiffre des textes recalculés par un fichier séparé, y compris « 20 lampes auraient pu être 12 ou 30 ». Erreurs types nommées, chaque mauvaise option expliquée. Essai dans le navigateur, sur ordinateur et téléphone.
+
+**Limites.** Chiffres inventés. Une seule semaine de pause : le texte dit que trois lampes d'écart peuvent venir du hasard. Les achats suivants du client ne sont pas comptés, c'est dit. Textes relus par moi seul. Inconnue de QA9 ; retour à QA9 : comme D-196.

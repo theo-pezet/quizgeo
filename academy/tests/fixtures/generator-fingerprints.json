@@ -1032,5 +1032,9 @@
  "mission.price.wood@1": "e101ce5d152bfcdd",
  "mission.price.lose@1": "8aeacd3d01ecff3d",
  "mission.price.trial@1": "c7c944e5b42c220b",
- "mission.price.month@1": "ea464d8589823847"
+ "mission.price.month@1": "ea464d8589823847",
+ "mission.advert.first@1": "64627f3d51a99cc9",
+ "mission.advert.page@1": "75e396458233b667",
+ "mission.advert.words@1": "fcb4950dec668903",
+ "mission.advert.name@1": "dc287ee5fac723e6"
 }

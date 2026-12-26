@@ -66,7 +66,7 @@ import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
 import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
 import { alreadyHere } from "./already-here.mjs";
-import { DELIVERY_CASE, MONDAY_CASE, OPENDAY_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
+import { DELIVERY_CASE, MONDAY_CASE, OPENDAY_CASE, ADVERT_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
@@ -1658,6 +1658,10 @@ function opendayCase() {
   const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: OPENDAY_CASE }));
   return `<div class="section" id="opendayCase"><div class="sectionhead"><h2>An open day at the workshop</h2><span class="tag">Case</span></div><p class="muted">Harbor &amp; Pine opens its workshop for a day. Repair what people see when the page is shared, name the links so that you know where visitors come from, then count and advise the owner. The calculations use only the first chapter of Finance. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
+function advertCase() {
+  const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: ADVERT_CASE }));
+  return `<div class="section" id="advertCase"><div class="sectionhead"><h2>An advert that loses money</h2><span class="tag">Case</span></div><p class="muted">The shop pays for 2,000 clicks a week, and almost nobody buys. Repair the page, compare it fairly with the old one, find the searches that waste the money, then answer the owner. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
+}
 // What the page holds, before its forty rows: where to go, how far you are.
 function missionsMap() {
   const done = (list, passed) => `${list.filter(passed).length} of ${list.length} done`;
@@ -1670,6 +1674,7 @@ function missionsMap() {
     ["searchCase", "From a search to a sale", "Which page should be improved first?", path(SEARCH_CASE), uses(SEARCH_CASE)],
     ["mondayCase", "The report of every Monday", "How do you make it once, for all the weeks?", path(MONDAY_CASE), uses(MONDAY_CASE)],
     ["opendayCase", "An open day at the workshop", "Should the shop do it every month?", path(OPENDAY_CASE), uses(OPENDAY_CASE)],
+    ["advertCase", "An advert that loses money", "Shall the shop stop its adverts?", path(ADVERT_CASE), uses(ADVERT_CASE)],
     ["financeMissions", "Missions without code", "A calculator is enough, then you write your advice.", done(cases, (m) => m.finished)],
   ];
   return `<div class="section panel" id="missionsMap"><h2>On this page</h2><ul class="atlas-path">${parts
@@ -1689,6 +1694,7 @@ function missions() {
     searchCase() +
     mondayCase() +
     opendayCase() +
+    advertCase() +
     (lessonsUI.missionRows() ? `<div class="section" id="financeMissions"><h2>Missions without code</h2><p class="muted">No code: a calculator is enough. Each one ends with a short text for the person who decides.</p><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
     `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">The Python lab${atlasUI ? " and ATLAS have projects of their own" : " has projects of its own"}: open ${atlasUI ? "a lab" : "the lab"} from Learn.</div>`
   );
