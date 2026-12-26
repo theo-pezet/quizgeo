@@ -1124,3 +1124,15 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Écarté.** Réécrire `instructions` directement : la référence de contrôle aurait disparu.
 
 **Limites.** Le test compare les noms et les nombres, pas le sens des phrases : la relecture du sens est la mienne seule. Deux textes à tenir ensemble si une règle change ; le test signale l'oubli d'un nom ou d'un nombre.
+
+## D-160 — Tableur : les formules se voient dans les textes
+
+**Problème.** Dans Finance, un dernier indice donnait jusqu'à sept formules à la suite, dans la même écriture que la phrase. Sur téléphone, on ne voyait plus où finit une formule et où commence la suivante.
+
+**Décision.** `sheet/formula-text.mjs` reconnaît les formules et les plages (`$A$2:A2`) et les montre comme du code, une formule par ligne quand il y en a plusieurs. Utilisé dans les leçons, les questions, les indices et les corrections. Affichage seul : aucun texte, exercice ou corrigé ne change.
+
+**Contrôle.** Un test lit tous les textes des exercices : aucun mot perdu, toutes les formules des feuilles trouvées, aucune fausse formule ailleurs dans Finance.
+
+**Écarté.** Remettre en page les textes de Finance : mesurés, ils sont courts (16 à 21 mots en général, 60 au plus).
+
+**Limites.** Un nom de cellule seul (`B2`) reste du texte. Une formule longue passe à la ligne sur téléphone.
