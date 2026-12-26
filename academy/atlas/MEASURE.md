@@ -1,6 +1,6 @@
 # ATLAS Module 8: measure and improve
 
-Seven exercises: recording events, asking for consent, measuring a form without keeping what people type (`form`), two uses with two answers (`purposes`), a funnel, an A/B split, then the report of an A/B test. `form` and `purposes` came later (D-169).
+Eight exercises: recording events, asking for consent, measuring a form without keeping what people type (`form`), two uses with two answers (`purposes`), a funnel, an A/B split, the report of an A/B test, then the links of a campaign (`links`). `form` and `purposes` came later (D-169), and `links` after them (D-213).
 
 ## How it works
 
@@ -13,6 +13,7 @@ Seven exercises: recording events, asking for consent, measuring a form without 
 ## Limits
 
 - The report uses a simple rule: enough visitors, then a difference of 2 points. It is not a statistical test. The lesson says so and names the Finance chapter that teaches one.
+- `links`: a name is refused rather than repaired, and accents are refused too. The addresses are texts: nothing opens them, and the page shows them as text.
 - The consent exercise teaches a behaviour, not the law. The lesson says so.
 
 ## Adding a version

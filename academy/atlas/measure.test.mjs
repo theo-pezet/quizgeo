@@ -12,12 +12,16 @@ const runner = await createNodeFormsRunner();
 const item = (name) => C.getFormsItem("atlas.forms-measure-" + name);
 const SEEDS = [0, 1, 7919, 123456789, 0xffffffff];
 
+// null when the program could not run at all: the function to write is missing.
 async function grade(exercise, seed, code) {
   const observations = [];
   for (const scenario of C.buildFormsPlan(exercise, seed)) {
     const answer = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
     assert.equal(answer.type, "result", answer.reason);
-    assert.notEqual(answer.result.status, "out_of_scope", answer.result.validation?.message);
+    if (answer.result.status === "out_of_scope") {
+      assert.match(answer.result.validation.message, /^Global identifier "campaignLink"/);
+      return null;
+    }
     observations.push(C.observeFormsResult(scenario, answer.result));
   }
   return C.gradeForms(exercise, seed, observations);
@@ -31,6 +35,7 @@ const FINGERPRINTS = {
   // Funnel, split and report moved two ranks (D-169); with their old rank they are still efdddbaa…, e193cf5c… and 83ad02b3….
   "atlas.forms-measure-form@1": "a7b33741fe0bc13a6f754b614e5c3f9c",
   "atlas.forms-measure-funnel@1": "d52a0c507553ddd478b8b7292cf9d570",
+  "atlas.forms-measure-links@1": "8a39390f57424a55419dcd949d93e181",
   "atlas.forms-measure-purposes@1": "838cf999368d99f24dc5344af47ce5f7",
   "atlas.forms-measure-report@1": "c49056e02317493ba8f586eb131aef0f",
   "atlas.forms-measure-split@1": "4aa3b06604a20eb46181a1908b2953bb",
@@ -124,6 +129,21 @@ const MUTANTS = [
   ["split", "counts clicks", "ordered.indexOf(current) !== -1", "false", ["ordered-once"]],
   ["split", "forgets who ordered", "  current = visitor;\n", "  current = visitor;\n  ordered.pop();\n", ["ordered-once"]],
   ["split", "a click without a visitor", "current === null || ", "", ["ordered-once"]],
+  ["links", "capitals stay", ".trim().toLowerCase()", ".trim()", ["one-name"]],
+  ["links", "spaces at the ends stay", "text.trim()", "text", ["one-name"]],
+  ["links", "_ stays", ' || letter === "_"', "", ["one-name"]],
+  ["links", "two hyphens for two spaces", 'name.slice(-1) === "-"', "false", ["one-name"]],
+  ["links", "always ?", 'before.indexOf("?") === -1 ? "?" : "&"', '"?"', ["address-kept"]],
+  ["links", "always &", 'before.indexOf("?") === -1 ? "?" : "&"', '"&"', ["one-name", "address-kept", "no-person"]],
+  ["links", "after the #", 'const hash = address.indexOf("#");', "const hash = -1;", ["address-kept"]],
+  ["links", "loses what follows the #", " + after;", ";", ["address-kept"]],
+  ["links", "a ? after the # counts", 'before.indexOf("?")', 'address.indexOf("?")', ["address-kept"]],
+  ["links", "accepts any name", "!names.every(isAllowed)", "false", ["no-person"]],
+  ["links", "looks at one name only", "!names.every(isAllowed)", "!isAllowed(names[2])", ["no-person"]],
+  ["links", "accepts an empty name", 'return name !== "";', "return true;", ["no-person"]],
+  ["links", "refuses only the @", "allowed.indexOf(letter) === -1", 'letter === "@"', ["no-person"]],
+  ["links", "removes the strange signs", "  const names = [clean(source), clean(medium), clean(campaign)];", '  const names = [source, medium, campaign].map((n) => clean(n).split("").filter((l) => allowed.indexOf(l) !== -1).join(""));', ["no-person"]],
+  ["links", "another order", '"utm_source=" + names[0] + "&utm_medium=" + names[1]', '"utm_medium=" + names[1] + "&utm_source=" + names[0]', ["one-name"]],
   ["report", "counts the staff", "visit.staff || ", "", ["clean-count"]],
   ["report", "counts rows", "people.indexOf(visit.visitor) === -1", "true", ["clean-count"]],
   ["report", "counts orders, not buyers", " && buyers.indexOf(visit.visitor) === -1", "", ["clean-count"]],
@@ -171,6 +191,16 @@ say("Choose what we may do.");
 document.getElementById("save").addEventListener("click", save);
 document.getElementById("none").addEventListener("click", () => { names.forEach((n) => { box(n).checked = false; }); save(); });
 document.getElementById("look").addEventListener("click", () => { for (const purpose of accepted) { record("looked", { purpose }); } });`],
+    // Cut into words instead of reading letters.
+    ["links", `const words = (t) => t.toLowerCase().split("_").join(" ").split(" ").filter((w) => w !== "").join("-");
+const bad = (t) => t === "" || t.split("").some((c) => !((c >= "a" && c <= "z") || (c >= "0" && c <= "9") || c === "-"));
+const campaignLink = (address, source, medium, campaign) => {
+  const names = [source, medium, campaign].map(words);
+  if (names.some(bad)) { return ""; }
+  const parts = address.split("#"), start = parts[0];
+  const query = ["source", "medium", "campaign"].map((k, i) => \`utm_\${k}=\${names[i]}\`).join("&");
+  return start + (start.includes("?") ? "&" : "?") + query + (parts.length > 1 ? "#" + parts.slice(1).join("#") : "");
+};`],
     // Details in another variable, record before the message.
     ["consent", `const say = function (text) { document.getElementById("status").textContent = text; };
 let allowed = null, kept = [];

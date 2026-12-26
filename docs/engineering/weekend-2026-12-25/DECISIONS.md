@@ -1797,3 +1797,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Stockage.** 101 exercices de ce type existent : la limite par personne passe de 100 à 150. Elle ne change pas le format.
 
 **Limites.** Ces contrôles ne remplacent pas l'outil d'un moteur ou d'un réseau. Données inventées, textes relus par moi seul. Retour à QA9 avec plus de 50 exercices ouverts : la section est refusée sans être touchée (limite déjà connue).
+
+## D-213 — ATLAS : les liens d'une campagne
+
+**Manque.** Le Module 8 apprenait à mesurer sur la page, pas à savoir d'où viennent les visites. Quatre personnes qui écrivent « Spring Sale » à leur façon créent quatre campagnes dans le rapport.
+
+**Décision.** Une activité, « One campaign, four names » : une fonction nettoie les trois noms, respecte une adresse qui a déjà des valeurs ou un `#`, et refuse un nom vide ou dangereux, dont une adresse e-mail. La page compte aussitôt les campagnes du rapport.
+
+**Contrôle.** 15 erreurs habituelles refusées sur cinq tirages, deux autres écritures justes acceptées. Le test « le départ ne gagne rien » accepte maintenant aussi « fonction absente », comme celui du Module 6 (test non publié).
+
+**Limites.** Les accents sont refusés, pas convertis. Données inventées, textes relus par moi seul.
