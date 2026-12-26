@@ -908,5 +908,18 @@
  "mission.exp.value@3": "f7540095bdecc0d9",
  "mission.exp.effects@3": "fa561a4d291d1a50",
  "mission.exp.quality@3": "e5ae90bd8a621d86",
- "mission.quarter.cash@2": "ee7fa5a587bcb0e1"
+ "mission.quarter.cash@2": "ee7fa5a587bcb0e1",
+ "exec.which@1": "c438894b935eee52",
+ "exec.asked@1": "5a4ae625f2d52af5",
+ "exec.three@1": "77d9fd79ea3dfa8f",
+ "check.exec.question.below@1": "e4442fb5d7cc790c",
+ "check.exec.question.start@1": "9c18c845b011e246",
+ "check.exec.question.share@1": "1d2b33ed82838dba",
+ "check.exec.question.runway@1": "c337e38d59587617",
+ "check.exec.question.both@1": "7400d8c573e55565",
+ "check.exec.question.vague@1": "4a40eaed21c3737f",
+ "check.exec.question.platform@1": "244b862d164595d3",
+ "check.exec.question.answer@1": "046703cddb255cdc",
+ "bank.exec.question@1": "21d9f74888d3a4e1",
+ "bank.exec.question@2": "21d9f74888d3a4e1"
 }
