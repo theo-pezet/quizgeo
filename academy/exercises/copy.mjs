@@ -6,7 +6,7 @@ const count = (key, label, expected) => ({ key, label, unit: "", expected, decim
 
 const LINES = {
   F: ["The shade is linen, 30 cm wide", "The lamp uses 6 watts", "Each lamp is made in our workshop", "The parcel leaves within two days"],
-  B: ["You can read at night without waking anybody", "Your desk stays free: the lamp hangs on the wall", "You change the bulb yourself, without a tool", "Your children can touch it: it never gets hot"],
+  B: ["You can read at night without waking anybody", "Your desk stays free: the lamp hangs on the wall", "You change the bulb yourself, without a tool", "You can read in the garden, far from any plug"],
   E: ["You will love it", "Quality without compromise", "The lamp of a new generation", "An experience you will never forget"],
 };
 const WHAT = { F: "Facts about the lamp", B: "What it changes for the reader", E: "Empty sentences" };
