@@ -538,6 +538,23 @@ export const TYPICAL = {
   "stat.interviews-repair": (r) => Object.fromEntries([["colour", r.small], ["form", r.large]].map(([key, x]) => [key, [
     [x.visitors * x.stuck, "Divide by the number of people in the trial."], [x.visitors - (x.visitors * x.stuck) / r.n, "These visitors go on. Count those who are stopped."], [x.visitors / r.n, "This is for one person stopped. Multiply by the number of people stopped."],
   ]])),
+  "exec.agency-fee": (r) => ({
+    now: [[r.spend, "This is the budget of the adverts. The agency takes only a part of it."], [r.spend + (r.spend * r.part) / 100, "This counts the adverts too. Both agencies leave them out: count the agency only."], [r.fixed, "This is agency B."]],
+    same: [[(r.fixed * r.part) / 100, "This is a part of the fixed price. Look for the budget whose part makes the fixed price: divide."], [r.fixed * r.part, "Divide by the percentage, and do not multiply."], [r.fixed / r.part, "A percentage is out of 100: multiply by 100."]],
+  }),
+  "exec.agency-inside": (r, want) => ({
+    agency: [[r.hour * r.useful, "This is for all the useful hours of a person. The shop needs fewer hours."], [r.hour, "This is for one hour."]],
+    inside: [[r.salary / r.need, "This divides by the hours that the shop needs. The question asks for the useful hours of the person."], [r.salary / 151.67, "Holidays, meetings and training take a part of these hours. Use the useful ones."]],
+    limit: [[want.limit - 1, "With this number of hours, the person does not yet cost less."]],
+  }),
+  "exec.agency-leave": (r) => {
+    const { setup, fee, other, tried, chance } = r, stay = setup + 12 * fee;
+    return {
+      stop: [[setup + fee * tried, "The month of notice is paid too."], [fee * (tried + 1), "Agency A also asks for an amount at the start."], [stay, "This is for the whole year."]],
+      fixed: [[other * tried, "The rest of the year is paid too, even if the shop stops."], [other * (tried + 1), "Agency B has no notice: it is paid for 12 months in any case."]],
+      likely: [[(setup + fee * (tried + 1) + stay) / 2, "This gives the same chance to both cases. Use the chances of the owner."], [((100 - chance) * (setup + fee * (tried + 1)) + chance * stay) / 100, "The two chances are the wrong way round."]],
+    };
+  },
   "acq.reach-people": (r, want) => ({
     shown: [[r.budget / r.cpm, "This price is for 1,000 times shown: multiply by 1,000."], [r.budget * r.cpm, "Divide the money by the price, then multiply by 1,000."]],
     often: [[r.people / want.shown, "The other way round: times shown, divided by the people."], [r.heavy, "This is for one person in ten. Take everybody."]],

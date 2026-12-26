@@ -1221,5 +1221,16 @@
  "check.acq.reach.clicks@1": "0ce9774da106efb2",
  "check.acq.reach.south@1": "f1393aed1bcc12ca",
  "bank.acq.reach@1": "3540bd5aaed6c244",
- "bank.acq.reach@2": "3540bd5aaed6c244"
+ "bank.acq.reach@2": "3540bd5aaed6c244",
+ "exec.agency-fee@1": "f174ed9d03055abd",
+ "exec.agency-inside@1": "daf357e0e5ab6c80",
+ "exec.agency-leave@1": "b2704070606147c0",
+ "check.exec.agency.brief@1": "387bda75c9b3c143",
+ "check.exec.agency.part@1": "18e694e5d610d370",
+ "check.exec.agency.owner@1": "b60c7b1d020a4608",
+ "check.exec.agency.budget@1": "acf8b7bd29cac493",
+ "check.exec.agency.report@1": "61d4a3cdcd8b8c0d",
+ "check.exec.agency.bad@1": "1682d175e93e479c",
+ "bank.exec.agency@1": "86e8dd9cc5e63f74",
+ "bank.exec.agency@2": "86e8dd9cc5e63f74"
 }

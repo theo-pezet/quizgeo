@@ -2408,3 +2408,9 @@ Relecture complète des leçons Finance et marketing ajoutées depuis QA9 et des
 Tout le chapitre Acquisition parlait de publicité qui vend tout de suite. Rien sur la publicité de marque, alors qu'un directeur marketing doit la défendre ou la refuser devant une direction. La leçon compte des personnes et non des affichages, mesure ce qu'un second média ajoute, puis compare une région avec campagne à une région sans, avec la marge du sondage.
 
 **Limites.** Chiffres inventés. L'indépendance de deux médias est supposée et dite ; en réalité le recouvrement est souvent plus grand. Aucun « bon » nombre de répétitions n'est donné, faute de règle sûre. L'effet à long terme sur les ventes n'est pas calculé. La part de voix n'est pas enseignée.
+
+## D-282 — Direction marketing : travailler avec une agence
+
+Des missions montraient une agence qui vend, mais rien n'apprenait à en choisir une. La leçon couvre la demande écrite (le problème et non la solution), les façons de payer et ce que chacune récompense, l'embauche comparée à l'agence, le prix de la sortie et la propriété des comptes. Trois exercices, six questions, un mot de la Bibliothèque.
+
+**Limites.** Tarifs, salaires et chances d'arrêt inventés, sans référence de marché. Aucun conseil juridique : le droit du travail et le droit des contrats ne sont pas traités. « Trois agences, pas plus » est un choix d'usage. L'embauche ne compte ni le recrutement ni le départ.

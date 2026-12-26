@@ -489,6 +489,18 @@ export const WHY_NOT = {
     ["The choice of the colour", "Many visitors arrive there, but few are stopped. The form stops more people in a month."],
     ["The form", "It stops most of those who arrive there, but few visitors do. The choice of the colour stops more people in a month."],
   ],
+  "exec.agency-fee": [
+    ["Agency A", "With the budget of today, the part that agency A takes is larger than the fixed price of agency B."],
+    ["Agency B", "With the budget of today, the part that agency A takes is smaller than this fixed price."],
+  ],
+  "exec.agency-inside": [
+    ["The agency", "For so many hours, the agency costs more than the month of the person."],
+    ["The person", "The month of the person is paid in full, and there is not enough work here to be worth it."],
+  ],
+  "exec.agency-leave": [
+    ["Agency A", "The amount at the start and the higher price of each month weigh more here than the right to leave."],
+    ["Agency B", "Its month is cheaper, but the whole year is paid even if the shop stops. With these chances, that costs more."],
+  ],
   "acq.reach-two": [
     ["The radio", "Count the adults that the radio adds: many of its listeners already see the posters. More posters add more people here."],
     ["More posters", "Compare the two numbers of new adults. Here, the radio adds more people who have seen nothing yet."],
