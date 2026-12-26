@@ -332,7 +332,7 @@
   },
   {
    "id": "python:py0.top-campaigns",
-   "version": 1,
+   "version": 2,
    "module": "reading-to-writing",
    "kind": "function",
    "project": null,
@@ -1133,7 +1133,7 @@
   },
   {
    "id": "python:py3.channel-kpis",
-   "version": 1,
+   "version": 2,
    "module": "data-first-look",
    "kind": "function",
    "project": null,
@@ -1301,7 +1301,7 @@
   },
   {
    "id": "python:py3.pd-clean",
-   "version": 1,
+   "version": 2,
    "module": "data-pandas",
    "kind": "function",
    "project": null,
@@ -1658,7 +1658,7 @@
   },
   {
    "id": "python:py4.bootstrap",
-   "version": 1,
+   "version": 2,
    "module": "statistics",
    "kind": "function",
    "project": null,
@@ -1965,7 +1965,7 @@
   },
   {
    "id": "python:py5.log-validation",
-   "version": 1,
+   "version": 2,
    "module": "time-series",
    "kind": "function",
    "project": null,
@@ -2360,7 +2360,7 @@
   },
   {
    "id": "python:py6.link-map",
-   "version": 1,
+   "version": 2,
    "module": "web-data",
    "kind": "function",
    "project": null,
@@ -2388,7 +2388,7 @@
   },
   {
    "id": "python:py6.seo-duplicates",
-   "version": 1,
+   "version": 2,
    "module": "web-data",
    "kind": "function",
    "project": "seo-crawl-audit",
@@ -2403,7 +2403,7 @@
   },
   {
    "id": "python:py6.http-status",
-   "version": 1,
+   "version": 2,
    "module": "web-data",
    "kind": "function",
    "project": null,
@@ -2435,7 +2435,7 @@
   },
   {
    "id": "python:py6.retry",
-   "version": 1,
+   "version": 2,
    "module": "web-data",
    "kind": "function",
    "project": null,
@@ -2496,7 +2496,7 @@
   },
   {
    "id": "python:py6.transform",
-   "version": 1,
+   "version": 2,
    "module": "web-data",
    "kind": "function",
    "project": "api-data-pipeline",
@@ -2858,7 +2858,7 @@
   },
   {
    "id": "python:py7.debug-leakage",
-   "version": 1,
+   "version": 2,
    "module": "towards-ai-engineering",
    "kind": "debug",
    "project": null,
@@ -3030,7 +3030,7 @@
   },
   {
    "id": "python:py9.llm-actions",
-   "version": 1,
+   "version": 2,
    "module": "language-model-steps",
    "kind": "debug",
    "project": null,

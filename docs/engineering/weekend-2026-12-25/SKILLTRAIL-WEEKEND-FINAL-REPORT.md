@@ -141,7 +141,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 156 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 157 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -160,6 +160,7 @@ Les 156 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Correcteur du Module 4 trop indulgent selon le tirage | Cas trop peu nombreux | Cas ajoutés avant publication |
 | Exercice réussi qui redevenait « en cours » (D-035) | Le même code enregistré deux fois changeait de date | Corrigé, test ajouté |
 | `py6.export` refusait une bonne réponse, environ 9 % du temps (D-044) | Cas aléatoire contraire à l’énoncé, en ligne depuis la publication | Version 2, contrôle multi-tirages permanent |
+| Douze exercices Python acceptaient une erreur que leur consigne interdit (D-157) | Limites exactes jamais testées (`>` pour `>=`) ; mesuré avec 4 534 programmes fautifs | Un test de plus et une nouvelle version pour chacun |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | Bonne réponse reconnaissable sans savoir (D-047 à D-049) | Longueur dans 78 % des questions Finance, deuxième place dans 61 des 66 questions Python | Nouvelles versions, tests qui limitent le biais |
@@ -170,7 +171,7 @@ Les 156 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 904 tests réussis le 26 décembre vers 1 h (Paris), 0 échec, et `python/content.test.mjs` lancé à part.
+- **Node :** 906 tests réussis le 26 décembre vers 3 h (Paris), 0 échec, et `python/content.test.mjs` lancé à part.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

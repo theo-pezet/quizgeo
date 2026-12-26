@@ -274,3 +274,4 @@
 - Python sur téléphone : l'exercice suivant s'ouvre sur sa consigne ; version de Python juste (D-155).
 - Passeport sur téléphone : une fiche par compétence au lieu d'un tableau aux mots coupés (D-156).
 - PR 148 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `465970b`.
+- Python : 4 534 programmes fautifs passés aux tests du cours ; douze exercices reçoivent un test de plus (D-157).
