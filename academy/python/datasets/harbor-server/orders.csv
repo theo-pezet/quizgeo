@@ -1,0 +1,25 @@
+number,email,lines,total,state
+1001,nils@mail.example,12x1,48,sent
+1002,orders@hotel.example,15x1 12x1,60,sent
+1003,jana@mail.example,52x3 60x1,63,sent
+1004,tom@mail.example,15x3,36,sent
+1005,yara@mail.example,60x3,27,sent
+1006,noor@mail.example,15x3,36,sent
+1007,rosa@mail.example,52x3,54,sent
+1008,orders@hotel.example,60x2 40x1,53,sent
+1009,mina@mail.example,60x1 40x1,44,sent
+1010,hugo@mail.example,60x1 40x1,44,sent
+1011,ines@mail.example,40x3,105,sent
+1012,ivo@mail.example,40x1,35,sent
+1013,lea@mail.example,52x3,54,sent
+1014,orders@hotel.example,15x2 12x1,72,paid
+1015,emil@mail.example,40x1,35,paid
+1016,paul@mail.example,60x3,27,paid
+1017,nils@mail.example,52x1,18,cancelled
+1018,karl@mail.example,12x3 15x1,156,paid
+1019,jana@mail.example,40x1 60x1,44,paid
+1020,orders@hotel.example,52x1,18,paid
+1021,yara@mail.example,15x3 40x1,71,paid
+1022,noor@mail.example,52x3,54,paid
+1023,rosa@mail.example,12x3,144,paid
+1024,ada@mail.example,60x2 40x1,53,paid

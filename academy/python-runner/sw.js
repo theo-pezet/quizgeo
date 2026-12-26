@@ -9,7 +9,10 @@
 // v3 (QA5): runner.mjs now accepts inert .html project files; bumping the
 // cache name makes existing QA4 profiles fetch the updated runner instead of
 // keeping the cached QA4 copy (reproduced in the QA4->QA5 upgrade check).
-const CACHE = "skilltrail-python-runner-314.0.8-v3";
+// v4: failed checks say what the code gave (harness.py), and the files that a
+// project writes are sent back. python/runner-cache.test.mjs asks for a new name
+// when a cached file changes.
+const CACHE = "skilltrail-python-runner-314.0.8-v4";
 const CORE = ["./", "runner.mjs", "worker.mjs", "harness.py", "pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"];
 const CORE_PATHS = CORE.map((p) => new URL(p, self.registration.scope).pathname);
 

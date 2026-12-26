@@ -12,6 +12,7 @@ export const PROJECT_GOALS = Object.freeze({
   "harbor-pine-search": "Read two months of search results, and say which pages to improve first, in euros.",
   "harbor-pine-adverts": "Read 77 searches word by word, and say which words the shop must stop paying for.",
   "harbor-pine-move": "Give each page of the old site its new address, and say which ones the shop gives up.",
+  "harbor-pine-server": "Write the rules of the shop's server, play one day of requests again, then say who needs help and who needs watching.",
   "harbor-pine-monday": "Write the program that makes the weekly report of the shop, for any Monday.",
   "harbor-pine-assistant": "Judge two prompts on 40 sorted messages, then say whether the shop can use the assistant.",
 });
@@ -27,6 +28,7 @@ export const PROJECT_AFTER = Object.freeze({
   "ab-reanalysis": "statistics",
   "weekly-report": "time-series",
   "harbor-pine-move": "web-first-steps",
+  "harbor-pine-server": "server-first-steps",
   "seo-crawl-audit": "web-data",
   "api-data-pipeline": "web-data",
   "churn-model": "towards-ai-engineering",
