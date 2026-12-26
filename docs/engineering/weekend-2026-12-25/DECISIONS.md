@@ -2137,3 +2137,11 @@ Mesure par exercice du contrôle limité à 300 s : `py9.llm-doubt` et `py9.stat
 **Décision.** Un encart fermé « New here: look at a value before you trust it », sur la page de l'exercice : six outils et un exemple sur un autre objet (un colis). Le texte publié, les essais et la correction ne changent pas ; ouvrir l'encart n'est pas une aide. L'essai exécute l'exemple dans le vrai bac à sable.
 
 **Limites.** Absent de l'ancienne page de diagnostic. Le projet reste long (cinq fonctions).
+
+## D-251 — Essais navigateur : deux groupes coupés, et un contrôle que rien n'est oublié
+
+**Fait.** Le groupe « pages » de la PR 186 a été arrêté à la limite de 15 minutes, à 90 % : aucun essai n'avait échoué. Il grandissait d'un fichier par exercice ajouté. « Atlas lessons, webkit » était à 13 min 23.
+
+**Décision.** Couper, sans relever la limite ni retirer un essai : `pages` et `python lessons` ; `atlas lessons a-l` et `m-z` dans chacun des trois navigateurs. 10 groupes deviennent 14. Le nouveau `ci-parts.test.mjs` refuse un fichier d'essai absent de tous les groupes, ou présent dans deux.
+
+**Conséquence.** Une CI complète a maintenant 18 vérifications (19 quand Python change), au lieu de 14 et 15.

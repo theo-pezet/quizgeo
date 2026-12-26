@@ -62,16 +62,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Each file in exactly one part per browser: academy/ci-parts.test.mjs.
         include:
           - part: pages
             browsers: chromium
-            tests: academy/tests/browser --ignore-glob=*/test_atlas*.py --ignore-glob=*/test_python.py
+            tests: academy/tests/browser --ignore-glob=*/test_atlas*.py --ignore-glob=*/test_python*.py
+          - part: python lessons
+            browsers: chromium
+            tests: academy/tests/browser/test_python_*.py
           - part: atlas
             browsers: chromium
             tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
-          - part: atlas lessons
+          - part: atlas lessons a-l
             browsers: chromium
-            tests: academy/tests/browser/test_atlas_[!j]*.py
+            tests: academy/tests/browser/test_atlas_[a-ikl]*.py
+          - part: atlas lessons m-z
+            browsers: chromium
+            tests: academy/tests/browser/test_atlas_[m-z]*.py
           # The ATLAS Runner is shipped from this folder: its own isolation tests.
           - part: atlas runner, isolation
             browsers: chromium
@@ -87,15 +94,21 @@ jobs:
           - part: atlas, firefox
             browsers: firefox
             tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
-          - part: atlas lessons, firefox
+          - part: atlas lessons a-l, firefox
             browsers: firefox
-            tests: academy/tests/browser/test_atlas_[!j]*.py
+            tests: academy/tests/browser/test_atlas_[a-ikl]*.py
+          - part: atlas lessons m-z, firefox
+            browsers: firefox
+            tests: academy/tests/browser/test_atlas_[m-z]*.py
           - part: atlas, webkit
             browsers: webkit
             tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
-          - part: atlas lessons, webkit
+          - part: atlas lessons a-l, webkit
             browsers: webkit
-            tests: academy/tests/browser/test_atlas_[!j]*.py
+            tests: academy/tests/browser/test_atlas_[a-ikl]*.py
+          - part: atlas lessons m-z, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_atlas_[m-z]*.py
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
