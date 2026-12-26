@@ -1807,3 +1807,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** 15 erreurs habituelles refusées sur cinq tirages, deux autres écritures justes acceptées. Le test « le départ ne gagne rien » accepte maintenant aussi « fonction absente », comme celui du Module 6 (test non publié).
 
 **Limites.** Les accents sont refusés, pas convertis. Données inventées, textes relus par moi seul.
+
+## D-214 — Mission « The open day » et son parcours
+
+**Manque.** Le premier chapitre, celui des débutants, était le seul sans mission. Les deux activités D-212 et D-213 n'étaient reliées à rien.
+
+**Décision.** Une mission qui n'utilise que ce chapitre : taux par canal, points et pourcentages, moyenne pondérée, ce que la journée laisse. Le total a grandi de moitié alors que la part des inscrits qui viennent a baissé de 10 points. Un parcours sur la page Missions relie la carte du lien, le nom des liens, les calculs et la réponse. La date et le lieu sont les mêmes partout.
+
+**Contrôle.** Chaque chiffre est recalculé dans un test à part, à partir des seuls faits que voit l'apprenant. Les erreurs habituelles de chaque champ ont leur explication, et une raison existe pour chaque mauvais choix.
+
+**Limites.** Chiffres inventés, textes relus par moi seul. Un petit échantillon (50 visites du café) : le corrigé le dit. Retour à QA9 : même effet que D-196.
