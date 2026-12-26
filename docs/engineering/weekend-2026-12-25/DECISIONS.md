@@ -1713,3 +1713,17 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Compare.** Une neuvième question : lire la première lettre d'un code avec les quatre outils.
 
 **À auditer.** Textes relus par moi seul. Les deux exercices sont inconnus de QA9.
+
+## D-205 — Tableur : compter avec des dates
+
+**Manque.** Le tableur ne savait pas lire une date. Délais de livraison, revenus par mois et comparaison d'un jour avec le même jour de la semaine passée étaient donc impossibles.
+
+**Décision.** Une extension versionnée, `sheet-dates@1` : huit fonctions, dont `EDATE`, `EOMONTH` et `WEEKDAY`. Comme dans un vrai tableur, une date est un nombre de jours ; seul l'affichage change. La réponse enregistrée reste un nombre, donc le format de sauvegarde ne bouge pas. `TODAY` est refusé : le résultat changerait chaque matin. Contrat dans `sheet/TABLES.md`.
+
+**Leçon.** « Days, weeks and months in a sheet », trois exercices : livraisons en retard, trois mois à cheval sur la nouvelle année, semaine contre week-end. Les conseils nomment l'erreur : « +30 » pour un mois, `DAY(C2)-DAY(B2)`, semaine qui commence le dimanche.
+
+**Vérifié.** 278 formules comparées à LibreOffice, toutes identiques. Excel n'a pas été testé.
+
+**Corrigé en route.** Une division fautive recevait un conseil sur la variance, hors sujet : il ne sort plus que dans les feuilles d'origine.
+
+**À auditer.** Textes relus par moi seul. Après un retour à QA9 avec un de ces exercices ouvert : même effet que D-196.

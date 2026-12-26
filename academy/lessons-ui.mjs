@@ -24,6 +24,7 @@ import * as Q from "./sim/quarter.mjs";
 import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
 import { cardTables } from "./card-tables.mjs";
 import { levelOf, showSpaces } from "./sheet/texts.mjs";
+import { dateText, isDay } from "./sheet/dates.mjs";
 import { formulaLines, formulaText } from "./sheet/formula-text.mjs";
 import { signKey } from "./answer-sign.mjs";
 import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, practisedLessons, solved as isSolved } from "./next-step.mjs";
@@ -820,9 +821,11 @@ export function createLessonsUI(ctx) {
       : isError(v)
         ? v.code
         : typeof v === "number"
-          ? fmt === "percent"
-            ? (Math.round(v * 10000) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }) + "%"
-            : (Math.round(v * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 })
+          ? fmt === "date" && isDay(v)
+            ? dateText(v)
+            : fmt === "percent"
+              ? (Math.round(v * 10000) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }) + "%"
+              : (Math.round(v * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 })
           : showSpaces(String(v));
   // The formula of one answer cell, in full, above the grid.
   const shownCell = (fields) => (fields.some((f) => f.key === lastCell) ? lastCell : fields[0].key);
@@ -938,7 +941,7 @@ export function createLessonsUI(ctx) {
     }
     const fields = p.snapshot.fields.map((f) => f.key);
     const formulas = Object.fromEntries(fields.map((k) => [k, drafts[form.dataset.slot]?.[k] ?? ""]).filter(([, v]) => v));
-    const csv = toCSV({ ...p.snapshot.sheet.cells, ...formulas }, sheetBounds(p.snapshot.sheet.cells, fields), kind, levelOf(p.snapshot.sheet));
+    const csv = toCSV({ ...p.snapshot.sheet.cells, ...formulas }, sheetBounds(p.snapshot.sheet.cells, fields), kind, levelOf(p.snapshot.sheet), p.snapshot.sheet.formats);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
     a.download = `skilltrail-sheet-${kind}.csv`;
