@@ -2050,7 +2050,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       .map(([id, sk]) => {
         const e = ev[id];
         const next = nextActivity(id, ev, near.exercises);
-        const nextText = next ? (next.ready ? `Next: ${next.exercise.title}` : `From ${next.availableFrom.slice(0, 10)}: ${next.exercise.title}`) + (near.known(next.exercise.id) ? "" : " (in a module not started yet)") : "";
+        const nextText = next ? (next.ready ? `Next: ${next.exercise.title}` : `From ${new Date(next.availableFrom).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}: ${next.exercise.title}`) + (near.known(next.exercise.id) ? "" : " (in a module not started yet)") : "";
         return `<tr data-practised="${e.status !== "none"}"><td>${esc(sk.label)}<br><span class="tiny muted">${esc(FACETS[sk.facet])}</span></td><td>${esc(STATUS_LABELS[e.status])}</td><td>${e.proofs.length}${e.generalisations ? ` <span class="tiny muted">(+${e.generalisations} on new data)</span>` : ""}</td><td class="tiny">${esc(nextText)}</td></tr>`;
       })
       .join("");

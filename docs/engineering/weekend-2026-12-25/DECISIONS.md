@@ -1076,3 +1076,11 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Constat.** Après un exercice réussi, « Next » ouvrait le suivant sur l'onglet Console, vide. Il fallait deviner qu'il fallait toucher « Task ». Et l'état disait « Python 314.0.8 ready » : c'est le numéro de Pyodide, pas celui de Python.
 
 **Décision.** Un nouvel exercice s'ouvre toujours sur « Task ». L'état dit « Python 3.14 ready ». Le numéro exact de Pyodide reste dans l'infobulle de version.
+
+## D-156 — Passeport sur téléphone : une fiche par compétence
+
+**Constat.** À 390 px, les tableaux du passeport coupaient les mots : « Eviden-ce », « Pr-oo-fs », « Not practi-sed yet ». « Practice history » disait « No completed attempts yet » après un exercice Python réussi, sans préciser qu'il ne parle que de Finance.
+
+**Décision.** Sous 640 px, chaque ligne devient une fiche : la compétence, puis chaque valeur à côté de son titre. `card-tables.mjs` le fait pour Finance, Python et ATLAS. Les rôles ARIA gardent un vrai tableau pour un lecteur d'écran. L'historique précise qu'il ne concerne que Finance. Les dates Python s'écrivent « 2 Jan 2027 ».
+
+**Limite.** Avec toutes les compétences affichées, la page Finance est plus longue (environ 38 000 px contre 28 000). Par défaut, seules les compétences travaillées sont montrées.
