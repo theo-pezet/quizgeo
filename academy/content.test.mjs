@@ -142,6 +142,24 @@ const FORMULAS = {
     const cost = after * high - before * low, extra = ((after - before) / per) * brings;
     return { cost, extra, result: extra - cost };
   },
+  "cust.cart-steps": ({ counts }) => {
+    const lost = [0, 1, 2].map((i) => (counts[i] - counts[i + 1]) / counts[i]), weak = lost.indexOf(Math.max(...lost));
+    assert.ok([...lost].sort((a, b) => b - a)[1] < lost[weak] - 0.02, "one step is clearly the weakest");
+    const passed = [...counts];
+    passed[weak + 1] += counts[weak] / 10;
+    for (let i = weak + 2; i < 4; i++) passed[i] = (passed[i - 1] * counts[i]) / counts[i - 1];
+    const more = passed[3] - counts[3];
+    return { lost: (100 * (counts[0] - counts[3])) / counts[0], choice: weak, more: Math.round(more) };
+  },
+  "cust.cart-reminder": ({ group, without, withIt, claimed, leaves, tool }) => {
+    assert.ok(claimed > withIt - without && claimed <= withIt, "the tool counts too much, and not more than all the orders");
+    return { anyway: (100 * without) / group, added: withIt - without, result: withIt * leaves - without * leaves - tool };
+  },
+  "cust.cart-discount": ({ order, leaves, off, plainOrders, couponOrders }) => {
+    const usual = plainOrders * leaves, coupon = couponOrders * leaves - (couponOrders * order * off) / 100;
+    assert.ok(couponOrders > plainOrders && coupon > 0 && Math.abs(usual - coupon) > 0.02 * usual, "one way is clearly better");
+    return { without: usual, coupon, choice: coupon > usual ? 0 : 1 };
+  },
   "cust.email-rates": ({ sent, bounced, clicked, left }) => ({ arrived: sent - bounced, click: (100 * clicked) / (sent - bounced), left: (100 * left) / (sent - bounced) }),
   "cust.email-compare": ({ brings, large, small, a, b }) => ({ lamps: (a * brings) / (large / 1000), desk: (b * brings) / (small / 1000), choice: a / large > b / small ? 0 : 1 }),
   "cust.email-more": ({ brings, orders, value, tool, left }) => ({ gain: orders * brings - tool, lost: left * value, result: orders * brings - tool - left * value }),
@@ -335,6 +353,24 @@ const FORMULAS = {
   "bud.stock-empty": ({ day, brings, days, ads }) => {
     const normal = (day * brings - ads) * days;
     return { missing: normal + ads * days, stopped: normal, lamps: day * days };
+  },
+  "bud.invest-payback": ({ lamps, more, wear, care, price, years }) => {
+    const month = lamps * more - lamps * wear - care;
+    let months = 0, paid = 0;
+    while (paid < price) { paid += month; months++; }
+    assert.ok(month > 0 && months < 12 * years, "the machine is paid before it is worth nothing");
+    return { month, months, total: 12 * years * month - price };
+  },
+  "bud.invest-today": ({ rate, amounts, price }) => {
+    // From the last year back to today, one year at a time.
+    const back = (x) => (100 * x) / (100 + rate), today = back(amounts[0] + back(amounts[1] + back(amounts[2])));
+    assert.ok(amounts.reduce((a, b) => a + b, 0) > price && Math.abs(today - price) > 20, "the simple sum always says yes");
+    return { third: back(back(back(amounts[2]))), today, result: today - price };
+  },
+  "bud.invest-later": ({ price, off, rate }) => {
+    const now = price - (price * off) / 100, owed = now + (now * rate) / 100;
+    assert.ok(Math.abs(owed - price) > 0.004 * price, "one way is clearly cheaper");
+    return { now, owed, worth: (100 * (price - now)) / now, choice: owed < price ? 1 : 0 };
   },
   "bud.cash-profit": ({ customers, cac, monthly, months }) => ({ out: customers * cac, in: customers * monthly * months }),
   // Tables: the same figures, reached line by line and not by group.
@@ -969,6 +1005,7 @@ test("worked examples are arithmetically right", () => {
     "fin.sheet-report": [[(100 * 10 + 900 * 50) / 100, 460], [(460 / 1000) * 100, 46], [(10 + 50) / 2, 30]],
     "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
     "acq.click-value": [[(10 / 400) * 100, 2.5], [40 * 0.025, 1], [1 * 0.5, 0.5], [0.2 * 500, 100], [1 * 20, 20]],
+    "cust.carts": [[100 - (240 / 1000) * 100, 76], [(600 / 1000) * 100, 60], [(300 / 600) * 100, 50], [(240 / 300) * 100, 80]],
     "cust.email": [[10000 - 200, 9800], [(245 / 9800) * 100, 2.5], [49 * 20, 980], [(980 / 9800) * 1000, 100], [(900 / 20000) * 1000, 45], [(300 / 3000) * 1000, 100]],
     "fin.promotions": [[50 - 30, 20], [50 * 0.9 - 30, 15], [300 * 20, 6000], [6000 / 15, 400], [Math.round((400 / 300 - 1) * 100), 33], [Math.round((5 / 20) * 100), 25], [20 - 50 * 0.2, 10]],
     "fin.sheet-dates": [[(Date.UTC(2026, 2, 3) - Date.UTC(2026, 1, 27)) / 86400000, 4], [1 + 3, 4]],
@@ -991,6 +1028,7 @@ test("worked examples are arithmetically right", () => {
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
     "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.survey": [[(100 * 200) / 2000, 10], [50 - 20, 30], [Math.round(1960 * Math.sqrt((0.5 + 0.2 - 0.09) / 200)) / 10, 10.8]],
+    "bud.invest": [[1100 + 1210 - 2000, 310], [1100 / 1.1, 1000], [1210 / 1.1 ** 2, 1000], [1000 + 1000 - 2000, 0]],
     "bud.stock": [[6 * 10, 60], [84 - 60, 24], [60 + 24, 84], [(120 - 84) / 6, 6]],
     "bud.cash": [[80000 * 0.8 + 6000, 70000], [40000 + 25000, 65000], [30000 + 70000 - 65000, 35000]],
     "stat.centre": [[50 + 52 + 55 + 58 + 60 + 61 + 64 + 66 + 400, 866], [866 / 9, 96.22], [466 / 8, 58.25]],
