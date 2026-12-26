@@ -366,3 +366,4 @@
 - Suite Node complète relancée après D-206 : 1 021 réussis, 0 échec.
 - Leçon « What a promotion costs », trois exercices (D-207).
 - PR 175 : le contrôle WebKit relancé est vert.
+- PR 176 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `5c5700b`.
