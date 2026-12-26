@@ -296,3 +296,5 @@
 - PR 156 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `462732b`.
 - ATLAS : « Practise again » propose d'abord ce qui a été réussi avec un indice (D-168).
 - PR 157 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `7822475`.
+- 4 665 actions au hasard de plus (téléphone et ordinateur), aucun défaut.
+- ATLAS modules 7, 8 et 10 : quatre activités ajoutées (D-169).

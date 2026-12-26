@@ -8,7 +8,7 @@ import pytest
 from test_atlas_forms import PREVIEW, open_item, run, run_tests, solution, write
 from test_atlas_js import _make_page, js_browser, js_origins, jspage, wait_until  # noqa: F401
 
-ITEMS = ["questions", "results", "removal", "tabs", "dialog", "repair", "basket"]
+ITEMS = ["questions", "results", "removal", "tabs", "menu", "dialog", "repair", "basket"]
 FOCUS = "(() => { const e = document.querySelector('#formsPreview').shadowRoot.activeElement; return e ? e.getAttribute('aria-label') || e.id : null; })()"
 
 
@@ -121,3 +121,27 @@ def test_it_fits_a_phone(jspage):  # noqa: F811
         p.set_viewport_size({"width": width, "height": 844})
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         assert p.evaluate("(() => { const h = document.querySelector('#formsPreview'); return h.scrollWidth <= h.clientWidth; })()"), width
+
+
+def test_a_menu_opens_moves_and_closes_with_real_keys(jspage):  # noqa: F811
+    p = jspage
+    start(p, "menu")
+    p.locator(PREVIEW + "#sort").focus()
+    p.keyboard.press("ArrowDown")
+    p.locator(PREVIEW + "#choices").wait_for(state="visible")
+    focus_is(p, "cheap")
+    p.keyboard.press("ArrowUp")
+    focus_is(p, "recent")
+    p.keyboard.press("Escape")
+    p.locator(PREVIEW + "#choices").wait_for(state="hidden")
+    focus_is(p, "sort")
+    assert p.inner_text(PREVIEW + "#sort") == "Sort: default"
+    p.keyboard.press("Enter")
+    focus_is(p, "cheap")
+    p.keyboard.press("ArrowDown")
+    focus_is(p, "dear")
+    p.keyboard.press("Enter")
+    p.locator(PREVIEW + "#sort", has_text="Sort: Dearest first").wait_for()
+    focus_is(p, "sort")
+    assert not p.locator(PREVIEW + "#choices").is_visible()
+    assert p.errors == []

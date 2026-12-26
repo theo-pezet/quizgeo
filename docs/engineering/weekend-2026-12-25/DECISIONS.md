@@ -1247,3 +1247,21 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Décision.** Ces exercices passent en premier, avec « with a hint » et une phrase qui dit ce qu'on y gagne. Un exercice dont la solution a été vue garde son rang normal.
 
 **Défaut trouvé en le testant.** Après « Start again », l'indice restait affiché jusqu'à la page suivante alors qu'il ne comptait plus. L'aide est maintenant redessinée tout de suite, aussi après « Restore ».
+
+## D-169 — ATLAS modules 7, 8 et 10 : quatre exercices sur des gestes courants
+
+**Pourquoi.** Quatre compétences n'avaient qu'un exercice : réponses en retard, événements, accord du visiteur, touches du clavier. Ce sont des gestes de tous les jours, et chacun avait une deuxième idée à montrer.
+
+**Ajouté.**
+- « Ask once, remember the answer » (7) : garder une réponse vraie pour plus tard, et afficher toujours celle du choix actuel.
+- « Which field stops people? » (8) : mesurer un formulaire en gardant le nom du champ, jamais ce qui est tapé.
+- « Yes to figures, no to adverts » (8) : deux usages, deux réponses ; une case cochée n'est pas une réponse tant qu'elle n'est pas enregistrée.
+- « A menu under a button » (10) : dans un menu, se déplacer n'est pas choisir.
+
+**Écarté.** Les rôles `menu` et `menuitem` : le contrat de page les refuse, et l'élargir demanderait un nouveau contrat pour un seul exercice.
+
+**Vérifié.** 35 programmes faux refusés au contrôle prévu, 4 autres solutions acceptées. Le menu est essayé avec de vraies touches dans Chromium.
+
+**Empreintes.** Sept exercices changent seulement de rang ; avec l'ancien rang, elles sont identiques. Ces modules ne sont pas dans QA9.
+
+**Limites.** Textes relus par moi seul. Le menu ne se ferme pas quand le focus en sort : la solution le dit. L'exercice sur l'accord enseigne un comportement, pas le droit.
