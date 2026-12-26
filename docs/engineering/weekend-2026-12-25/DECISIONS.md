@@ -2051,3 +2051,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Fait.** La CI de la PR 184 a refusé la solution modèle de `py9.llm-doubt` : plus de 5 secondes. Le garde-temps de ce test Node trace chaque ligne de Python ; ici, 0,8 seconde avec la trace et 0,13 sans. L'apprenant n'est donc pas touché ; la machine de CI était probablement chargée, ce qui n'est pas prouvé.
 
 **Correction.** Le contrôle « même graine, même résultat » fait 40 séries d'un tirage au lieu de 12 séries de 60. Il est aussi sévère (les réponses fausses échouent sur 200 tirages) et ne pèse presque plus. L'exercice n'a jamais été publié : pas de nouvelle version. Le garde-temps ne change pas.
+
+## D-240 — Finance, statistiques : « Talk to ten customers »
+
+**Pourquoi.** « customer interview », « usability test », « user research » ne menaient à rien. Les chiffres disent où les gens partent, jamais pourquoi.
+
+**Contenu.** Leçon `stat.interviews`, après les enquêtes : poser des questions qui ne contiennent pas la réponse, regarder sans aider. Trois exercices : la chance de rencontrer un problème avec quelques personnes ; compter les gens et non les phrases ; quoi réparer d'abord. La leçon répète qu'un petit groupe ne donne pas une part de tous les clients.
+
+**Limites.** Suppose des personnes tirées au hasard (dit). L'ordre de réparation ignore la valeur des commandes et le coût du travail. Chiffres inventés. L'entretien lui-même ne se pratique pas dans l'application. Inconnu de QA9.

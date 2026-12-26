@@ -439,6 +439,18 @@ export const TYPICAL = {
     middle: [[want.low, "These are the lowest ideas. Take the middle column."], [r.middle[0] * r.middle[2], "Each shop orders several times in a year."], [r.high[0] * r.high[1] * r.high[2], "These are the highest ideas. Take the middle column."]],
     low: [[want.middle, "These are the best ideas. Take the first column of figures."], [r.low[0] * r.low[2], "Each shop orders several times in a year."], [want.middle * Math.min(...r.low.map((l, i) => l / r.middle[i])), "Here, only one guess is at its lowest. Take the three lowest together."]],
   }),
+  "stat.interviews-enough": (r, want) => ({
+    none: [[want.seen, "This is the chance to see it at least once. Here, nobody has it."], [Math.max(0, 100 - r.share * r.n), "The chances do not add up. Multiply the share without the problem by itself."], [100 - r.share, "This is for one customer. All of them must be without the problem."]],
+    seen: [[want.none, "This is the chance that none has it. Take it away from 100%."], [Math.min(100, r.share * r.n), "The chances do not add up: some of these cases have two customers with the problem. Start from the chance that none has it."], [r.share, "This is the chance with one customer."]],
+    more: [[100 - want.more, "This is the chance that none has it. Take it away from 100%."], [Math.min(100, r.share * r.more), "The chances do not add up. Start from the chance that none has it."]],
+  }),
+  "stat.interviews-people": (r) => {
+    const all = r.first.times + r.second.times + r.third.times;
+    return Object.fromEntries(["first", "second"].map((key) => [key, [[(100 * r[key].times) / all, "This is a share of the mentions. Count the people."], [(100 * r[key].times) / r.n, "This divides the mentions by the people. One person can say it ten times."]]]));
+  },
+  "stat.interviews-repair": (r) => Object.fromEntries([["colour", r.small], ["form", r.large]].map(([key, x]) => [key, [
+    [x.visitors * x.stuck, "Divide by the number of people in the trial."], [x.visitors - (x.visitors * x.stuck) / r.n, "These visitors go on. Count those who are stopped."], [x.visitors / r.n, "This is for one person stopped. Multiply by the number of people stopped."],
+  ]])),
   "stat.survey-score": (r, want) => {
     const n = r.high + r.middle + r.low;
     return {

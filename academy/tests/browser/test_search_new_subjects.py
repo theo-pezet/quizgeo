@@ -18,6 +18,7 @@ import pytest
     ("cannibalization", "Two pages, one search"),
     ("AI agent", "The assistant that looks by itself"),
     ("BFR", "The words of the finance team: EBITDA, depreciation, working capital"),
+    ("usability test", "Talk to ten customers"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),
