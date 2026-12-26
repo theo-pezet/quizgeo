@@ -407,6 +407,15 @@ export const WHY_V4 = {
     luck: "The same launch could have lost everything. If you repeat the method because it worked once, you will pay for it one day.",
     review: "If you mix them, you blame good decisions and copy lucky ones. Ask “was it a good choice?”, then “what did chance do?”.",
   },
+  // The answers are mixed on the screen: never name one by its place.
+  "exec.question": {
+    share: "“Out of a hundred” is what the word percent means. So divide the buyers by the visitors, and the answer is a share.",
+    answer: "It gives the figure, the unit and what is counted. “Our CAC is 30” hides the unit and the costs, and “around 30” invites a discussion.",
+  },
+  "exec.goals": {
+    value: "Only a part of the €10,000 is likely: 10,000 × 0.20 = €2,000. It takes 4 weeks, so 2,000 ÷ 4 = €500 for one week of work.",
+    result: "It has a start, an end, and anybody can check it. Sending newsletters is an action, and “the shop that people love” is an objective without a measure.",
+  },
 };
 
 // The right answer of version 3 repeated the mistake that the lesson on

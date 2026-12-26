@@ -40,6 +40,7 @@ export const ALREADY_HERE = Object.freeze({
     python("py8.last-visit", "Which link came just before the sale?"),
   ]),
   "marketing-strategy": Object.freeze([
+    mission("acq.reach", "Be known by people who do not buy today"),
     mission("exec.position", "What will people remember about you?"),
     item("Customer Economics", "Finance", "l-chapter-customer"),
     mission("stat.interviews", "Talk to ten customers"),
@@ -53,6 +54,7 @@ export const ALREADY_HERE = Object.freeze({
   "ai-engineering": Object.freeze([
     python("py9.llm-examples", "Show it, do not only explain it"),
     python("py9.srv-online", "The site goes online"),
+    mission("stat.alarm", "The alarm that is usually wrong"),
     mission("mission.drafts", "Mission: Can the assistant write our product pages?"),
     pythonModule("language-model-steps"),
     pythonModule("towards-ai-engineering"),
@@ -61,6 +63,7 @@ export const ALREADY_HERE = Object.freeze({
     mission("exec.market", "How large is this market?"),
     item("Budgeting & Forecasting", "Finance", "l-chapter-budgeting"),
     mission("bud.finance-words", "The words of the finance team: EBITDA, depreciation, working capital"),
+    mission("exec.agency", "Work with an agency: the brief, the price, the way out"),
     mission("mission.qbr", "Mission: Quarterly Marketing Budget Review"),
     mission("mission.quarter", "Mission: Run a quarter"),
     mission("mission.openday", "Mission: The open day"),

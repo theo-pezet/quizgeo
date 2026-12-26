@@ -489,6 +489,35 @@ export const WHY_NOT = {
     ["The choice of the colour", "Many visitors arrive there, but few are stopped. The form stops more people in a month."],
     ["The form", "It stops most of those who arrive there, but few visitors do. The choice of the colour stops more people in a month."],
   ],
+  "exec.agency-fee": [
+    ["Agency A", "With the budget of today, the part that agency A takes is larger than the fixed price of agency B."],
+    ["Agency B", "With the budget of today, the part that agency A takes is smaller than this fixed price."],
+  ],
+  "exec.agency-inside": [
+    ["The agency", "For so many hours, the agency costs more than the month of the person."],
+    ["The person", "The month of the person is paid in full, and there is not enough work here to be worth it."],
+  ],
+  "exec.agency-leave": [
+    ["Agency A", "The amount at the start and the higher price of each month weigh more here than the right to leave."],
+    ["Agency B", "Its month is cheaper, but the whole year is paid even if the shop stops. With these chances, that costs more."],
+  ],
+  "acq.reach-two": [
+    ["The radio", "Count the adults that the radio adds: many of its listeners already see the posters. More posters add more people here."],
+    ["More posters", "Compare the two numbers of new adults. Here, the radio adds more people who have seen nothing yet."],
+  ],
+  "acq.reach-known": [
+    ["The campaign made", "Take away the rise of the south, then compare with the margin. The difference is smaller than the margin: chance alone can do this."],
+    ["It may be only", "The difference between the two regions is larger than the margin. Chance alone would do that less than 5 times in 100."],
+  ],
+  "stat.alarm-cost": [
+    ["Quiet", "This setting misses more frauds. Here, a missed fraud costs much more than the checks that you save."],
+    ["Nervous", "This setting finds more frauds, but it makes you check many honest orders. Here, these checks cost more than the frauds."],
+  ],
+  "stat.alarm-place": [
+    ["List A only", "Compare the share of right alarms of list A with 80%."],
+    ["List B only", "Compare the share of right alarms of list B with 80%."],
+    ["Neither", "In one of the lists, false reviews are so common that at least 80% of the alarms are right."],
+  ],
   "stat.survey-silent": [
     ["Right: enough", "The number of answers makes the margin smaller. It does not change who answers: here, the regular customers answer much more."],
     ["Too bad", "It happens in some surveys. Here, look at the table: the group with the better score is the one that answers more."],

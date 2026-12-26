@@ -2387,3 +2387,30 @@ Copywriting, storytelling, appel à l'action et carte de chaleur ne donnaient au
 « backlink » ne donnait aucun résultat. Le nouvel exercice Python `py9.links-in` prend le cas le plus rentable : les pages perdues que d'autres sites recommandent encore. L'apprenant compte les sites et non les liens, laisse de côté `nofollow`, `ugc` et `sponsored`, puis classe les redirections à faire. Onze réponses fausses refusées ; 150 tirages sans échec ; les seules mutations qui passent touchent la ligne d'affichage.
 
 **Limites.** Liens inventés. Les moteurs peuvent tenir compte d'un lien `nofollow` ; ici il est laissé de côté par la consigne. La qualité d'un site n'est pas jugée. L'achat de liens est refusé dans le texte.
+
+## D-279 — Statistiques : une alarme qui sonne n'est pas une preuve
+
+« Bayes » ne menait qu'à la leçon sur les intervalles de confiance, et rien n'enseignait l'effet d'un taux de base faible. Or un responsable marketing achète des outils de ce type : fraude, départ d'un client, faux avis, texte écrit par une IA. La leçon fait compter des commandes avant tout pourcentage, choisit un réglage par son coût, puis montre le même outil utile sur une liste et trompeur sur une autre. Le test recalcule les réponses par la formule de Bayes, sans compter personne.
+
+**Limites.** Taux inventés, supposés constants d'une liste à l'autre : en réalité un outil change aussi quand les gens changent. La vérification humaine est supposée parfaite dans le deuxième exercice, et c'est dit. La formule n'est pas demandée. La gêne d'un client accusé à tort n'est pas chiffrée, et c'est dit.
+
+## D-280 — Relecture critique des leçons ajoutées : une affirmation fausse, trois corrections mal adressées
+
+Relecture complète des leçons Finance et marketing ajoutées depuis QA9 et des quelque 190 questions dont les réponses ont été réécrites. Deux défauts trouvés, aucun en ligne :
+
+- la leçon de copywriting affirmait qu'une lampe de 6 W « ne chauffe jamais » et que « vos enfants peuvent la toucher ». C'est faux et risqué, dans une leçon sur la vérité. Remplacé par une lampe à batterie, corrigé avant la fusion de la PR 196 ;
+- trois corrections désignaient une réponse par sa place (« la deuxième est… ») alors que l'écran mélange l'ordre. Textes repris ; pour les deux leçons déjà fusionnées, par une version 4 et sans toucher aux précédentes. `content/answer-places.test.mjs` refuse maintenant cette formulation dans toutes les questions rapides.
+
+**Limites.** Relecture faite par la même personne que l'écriture : ce n'est pas une revue indépendante. Les douze missions ajoutées ont été relues ensuite sur un seul cas chacune, avec les chiffres sensibles recalculés (dates, intervalles, seuils) : rien à corriger. Les textes et réponses des 128 activités Python du module 9 ont été relus aussi : rien à corriger. Les exercices web n'ont pas été relus dans cette passe.
+
+## D-281 — Marketing : se faire connaître (couverture, répétition, notoriété)
+
+Tout le chapitre Acquisition parlait de publicité qui vend tout de suite. Rien sur la publicité de marque, alors qu'un directeur marketing doit la défendre ou la refuser devant une direction. La leçon compte des personnes et non des affichages, mesure ce qu'un second média ajoute, puis compare une région avec campagne à une région sans, avec la marge du sondage.
+
+**Limites.** Chiffres inventés. L'indépendance de deux médias est supposée et dite ; en réalité le recouvrement est souvent plus grand. Aucun « bon » nombre de répétitions n'est donné, faute de règle sûre. L'effet à long terme sur les ventes n'est pas calculé. La part de voix n'est pas enseignée.
+
+## D-282 — Direction marketing : travailler avec une agence
+
+Des missions montraient une agence qui vend, mais rien n'apprenait à en choisir une. La leçon couvre la demande écrite (le problème et non la solution), les façons de payer et ce que chacune récompense, l'embauche comparée à l'agence, le prix de la sortie et la propriété des comptes. Trois exercices, six questions, un mot de la Bibliothèque.
+
+**Limites.** Tarifs, salaires et chances d'arrêt inventés, sans référence de marché. Aucun conseil juridique : le droit du travail et le droit des contrats ne sont pas traités. « Trois agences, pas plus » est un choix d'usage. L'embauche ne compte ni le recrutement ni le départ.
