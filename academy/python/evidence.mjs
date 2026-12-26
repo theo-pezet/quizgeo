@@ -29,8 +29,11 @@ const DAY = 86_400_000;
 // shows the correction. Answering again just after reading it shows the
 // reading, not the skill: for `correctionDays`, a success on what was missed
 // counts "with help". After that, the same questions can be a proof again.
+// A hint fades after the same delay, without a reset: there is no code to
+// reset here. A seen solution never does (python@2).
 // Only `questions` attempts are concerned; the records are never rewritten.
 export const QUESTION_POLICY = Object.freeze({ id: "python-questions", version: 1, correctionDays: 7 });
+export const fadedHint = (h, attempt, policy = QUESTION_POLICY) => Boolean(policy) && attempt.mode === "questions" && h.type !== "solution" && Date.parse(attempt.at) - Date.parse(h.at) >= policy.correctionDays * DAY;
 // The last correction still fresh at `attempt`, for these questions (all when null).
 export function freshCorrection(attempts, attempt, questions = null, policy = QUESTION_POLICY) {
   if (!policy || attempt.mode !== "questions") return null;
@@ -67,7 +70,7 @@ export function pythonEvidence(data, _exercises, policy = PY_POLICY, referential
     const lineage = lineageStart(exId, a.at);
     // Help on this exercise that still counts for this attempt.
     const expired = (h) => (h.type !== "solution" || policy.solutionExpires) && lineage > h.at && Date.parse(a.at) - Date.parse(h.at) >= policy.helpWindowDays * DAY;
-    const help = (data.help ?? []).filter((h) => h.exerciseId === exId && h.at <= a.at && !expired(h));
+    const help = (data.help ?? []).filter((h) => h.exerciseId === exId && h.at <= a.at && !expired(h) && !fadedHint(h, a, questionPolicy));
     const level = help.some((h) => h.type === "solution") ? "solution" : help.length ? "hints" : "independent";
     const skills = [...new Set(Object.values(obj))];
     for (const skill of skills) {
@@ -76,9 +79,10 @@ export function pythonEvidence(data, _exercises, policy = PY_POLICY, referential
       const key = `${exId}|${skill}`;
       const earlier = passedBefore.get(key) ?? [];
       const corrected = freshCorrection(answered, a, tests, questionPolicy) !== null;
-      // A success read in the correction does not close the door to a real one later.
-      const rerun = earlier.some((e) => e.lineage === lineage && (corrected || !e.corrected));
-      earlier.push({ at: a.at, lineage, corrected });
+      const helped = corrected || level !== "independent";
+      // Questions: a success with help does not close the door to a real one later.
+      const rerun = earlier.some((e) => e.lineage === lineage && (helped || !e.helped || a.mode !== "questions" || !questionPolicy));
+      earlier.push({ at: a.at, lineage, helped });
       passedBefore.set(key, earlier);
       bySkill[skill].push({ exerciseId: exId, version: a.version, reference: ref.key, at: a.at, level: corrected && level === "independent" ? "correction" : level, rerun, seed: a.seed, attemptId: a.id, review: a.context?.review === skill, asked: a.mode === "questions" });
     }

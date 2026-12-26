@@ -470,6 +470,19 @@
    ]
   },
   {
+   "id": "python:py9.text-inside",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.regular-expressions.debug"
+   ]
+  },
+  {
    "id": "python:py9.text-choice",
    "version": 1,
    "module": "text-first-steps",
@@ -482,6 +495,20 @@
    "skills": [
     "python.regular-expressions.read",
     "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py9.text-kept",
+   "version": 1,
+   "module": "text-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-regex-1",
+    "py-6"
+   ],
+   "skills": [
+    "python.regular-expressions.read"
    ]
   },
   {
@@ -3043,6 +3070,33 @@
    ]
   },
   {
+   "id": "python:py9.llm-mixed",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.debug"
+   ]
+  },
+  {
+   "id": "python:py9.llm-two-prompts",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.interpret",
+    "python.honest-model-evaluation.interpret"
+   ]
+  },
+  {
    "id": "python:py9.llm-trust",
    "version": 1,
    "module": "language-model-steps",
@@ -3487,12 +3541,32 @@
    "to": "concept:reviewing-generated-code"
   },
   {
+   "from": "python:py9.text-inside",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.text-inside",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
    "from": "python:py9.text-choice",
    "type": "practises",
    "to": "concept:regular-expressions"
   },
   {
    "from": "python:py9.text-choice",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.text-kept",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.text-kept",
    "type": "practises",
    "to": "concept:string-methods"
   },
@@ -5465,6 +5539,26 @@
    "from": "python:py9.llm-actions",
    "type": "practises",
    "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.llm-mixed",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-mixed",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.llm-two-prompts",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-two-prompts",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
   },
   {
    "from": "python:py9.llm-trust",

@@ -1159,6 +1159,10 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 
 **Données.** Rien n'est ajouté ni réécrit : la règle est calculée depuis les tentatives. Un ancien résultat peut donc passer de « seul » à « avec aide » à la lecture. QA9 relit les mêmes données comme avant.
 
+**Défaut inverse, corrigé ensuite.** Un indice ouvert sur des questions ne s'effaçait jamais : il fallait réinitialiser un code qui n'existe pas. Il s'efface maintenant après 7 jours aussi. Une solution vue ne s'efface toujours pas.
+
+**Audit des autres labs.** Finance compte déjà la reprise et la correction comme une aide. ATLAS n'affiche pas de correction.
+
 **Aussi.** Refaire les mêmes questions ne s'affiche plus comme une réussite « on new data ».
 
 **À auditer.** Le délai de 7 jours reprend celui des indices ; c'est un choix, pas une mesure.
@@ -1170,3 +1174,19 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Résultat.** Aucun plantage ni page vide. Sur 45 essais comparés avant et après, les données enregistrées sont restées identiques. Une partie refusée est annoncée et l'écriture est bloquée.
 
 **Limites.** Chromium seulement. Une valeur fausse mais plausible n'est pas signalée.
+
+## D-164 — Quatre activités Python là où une compétence tenait à une seule
+
+**Constat.** Quatre compétences n'avaient qu'un exercice : lire et réparer un motif, réparer et juger un programme avec un modèle de langage. Une révision ne pouvait donc jamais se faire sur autre chose que l'exercice déjà vu.
+
+**Ajouté.**
+- `py9.text-inside` (à réparer) : un numéro de commande trouvé à l'intérieur d'un autre code.
+- `py9.text-kept` (5 questions) : ce qu'un motif garde, coupe ou oublie.
+- `py9.llm-mixed` (à réparer) : l'adresse d'une cliente envoyée au modèle avec la question d'un autre client.
+- `py9.llm-two-prompts` (6 questions) : deux versions comparées, dont la meilleure en apparence se trompe deux fois plus.
+
+**Résultat.** Chaque compétence Python a au moins deux activités.
+
+**Vérifié.** 13 mauvaises réponses typiques refusées, 5 autres écritures justes acceptées, réponses des questions sur les motifs recalculées par Python.
+
+**À relire.** Textes, questions et 33 raisons écrits et relus par moi seul. Les chiffres du comparatif sont inventés.

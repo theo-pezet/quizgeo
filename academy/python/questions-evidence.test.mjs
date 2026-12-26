@@ -28,6 +28,18 @@ test("answering again just after the correction is not a proof on your own", () 
   assert.equal(ev[DEBUG].status, "independent");
 });
 
+test("a hint on questions fades after a week, a seen solution never does", () => {
+  const hint = (type, when) => ({ id: "h" + type, exerciseId: "py2.traceback", type, at: when });
+  const read = (help, ...attempts) => pythonEvidence({ ...data(...attempts), help }, exerciseById)[DEBUG];
+  const first = answers("a", at(0, 5), ALL);
+  assert.equal(read([hint("hint-1", at(0))], first).status, "with-help");
+  assert.equal(read([hint("hint-1", at(0))], first, answers("b", at(6), ALL)).status, "with-help");
+  const later = read([hint("hint-1", at(0))], first, answers("b", at(7, 1), ALL));
+  assert.equal(later.status, "independent");
+  assert.equal(later.proofs.length, 2);
+  assert.equal(read([hint("solution", at(0))], first, answers("b", at(40), ALL)).status, "with-help");
+});
+
 test("code exercises, other exercises and the old reading are not concerned", () => {
   const miss = answers("a", at(0), []), again = answers("b", at(0, 1), ALL);
   assert.equal(freshCorrection([miss], { ...again, mode: "tests" }), null);

@@ -24,5 +24,5 @@ test("each wrong option says why it is wrong, the right one says nothing", () =>
 test("no reason is used twice", () => {
   const all = Object.values(WHY_WRONG).flatMap((x) => Object.values(x).flat()).filter(Boolean);
   assert.equal(new Set(all).size, all.length);
-  assert.equal(all.length, 372);
+  assert.equal(all.length, 405);
 });

@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`69082ff`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`2237772`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -96,6 +96,7 @@
 | 150 | `ba6d8ab` | Listes de modules repliées sur téléphone (D-158) |
 | 151 | `f389727` | Consignes longues en listes, code mis en évidence (D-159) |
 | 152 | `69082ff` | Formules visibles, raisons des mauvaises réponses Python (D-160, D-161) |
+| 153 | `2237772` | Python : recopier la correction d'une question compte « avec aide » (D-162) ; robustesse mesurée (D-163) |
 
 ## C. Développements
 
@@ -138,7 +139,8 @@
 | Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
 | Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
 | Questions rapides et choix (D-047 à D-049) | On ne peut plus deviner à la longueur ou à la place | Environ 320 formulations sans relecture humaine ; 4 étapes de mission inchangées |
-| Mauvaises options Python expliquées (D-161) | 372 raisons : l'apprenant sait pourquoi son choix est faux | Écrites et relues par moi seul |
+| Quatre activités Python (D-164) | Une révision peut toujours se faire sur un autre exercice | Textes relus par moi seul, chiffres du comparatif inventés |
+| Mauvaises options Python expliquées (D-161) | 405 raisons : l'apprenant sait pourquoi son choix est faux | Écrites et relues par moi seul |
 | Code et formules visibles dans les textes (D-159, D-160) | Une règle par ligne, une formule par ligne | — |
 | Exercices de lecture Python (D-050) | Solution lisible, questions visibles sur téléphone, réponses conservées | Aucun apprenant réel |
 | Téléphone (D-018, D-020, D-023, D-029) | Pages plus courtes, touches de code | Aucun téléphone réel essayé |
@@ -147,7 +149,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 163 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 164 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -180,7 +182,7 @@ Les 163 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 916 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
+- **Node :** 918 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

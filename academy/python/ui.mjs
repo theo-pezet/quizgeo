@@ -30,7 +30,7 @@ import { explain } from "./errors.mjs";
 import { logicSlip } from "./logic-slips.mjs";
 import { PYTHON_PLANS, stepAtEnd, stepShown, withStep } from "./plans.mjs";
 import { zip } from "./zip.mjs";
-import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY, QUESTION_POLICY, freshCorrection, practisedFirst } from "./evidence.mjs";
+import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY, QUESTION_POLICY, fadedHint, freshCorrection, practisedFirst } from "./evidence.mjs";
 import { referenceKey } from "./referentials.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 import { layOutTables } from "./console-tables.mjs";
@@ -809,7 +809,8 @@ export function createPythonUI(ctx) {
   // SNT-WS-001: assistance of a SPECIFIC attempt, using the same policy
   // python@2 rule as evidence.mjs (a hint expires only after a later reset
   // AND helpWindowDays; a seen solution never expires).
-  function applicableHelpForAttempt(s, exerciseId, at) {
+  function applicableHelpForAttempt(s, exerciseId, attempt) {
+    const at = attempt.at;
     const resets = s
       .revisions(exerciseId)
       .filter((r) => r.kind === "reset")
@@ -817,10 +818,10 @@ export function createPythonUI(ctx) {
     const lineage = resets.filter((t) => t <= at).sort().at(-1) ?? "";
     const windowMs = PY_POLICY.helpWindowDays * 86_400_000;
     const expired = (h) => (h.type !== "solution" || PY_POLICY.solutionExpires) && lineage > h.at && Date.parse(at) - Date.parse(h.at) >= windowMs;
-    return s.helpOf(exerciseId).filter((h) => h.at <= at && !expired(h));
+    return s.helpOf(exerciseId).filter((h) => h.at <= at && !expired(h) && !fadedHint(h, attempt));
   }
   function attemptOutcome(s, exerciseId, attempt) {
-    const help = applicableHelpForAttempt(s, exerciseId, attempt.at);
+    const help = applicableHelpForAttempt(s, exerciseId, attempt);
     if (help.some((h) => h.type === "solution")) return { level: "solution", outcome: "solution", label: "Passed after seeing the solution" };
     const corrected = freshCorrection(s.attemptsOf(exerciseId), attempt);
     if (corrected) return { level: "correction", outcome: "with-help", label: `Passed after reading the correction. From ${new Date(Date.parse(corrected) + QUESTION_POLICY.correctionDays * 86_400_000).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}, the same answers count as “on your own”` };

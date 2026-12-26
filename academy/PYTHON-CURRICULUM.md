@@ -270,7 +270,7 @@ L'audit de clôture confirme le périmètre livré : **9 entrées de modules, 10
 
 - Une table de 12 commandes, vérifiable à la main ; un outil par activité ; le même piège qu'en SQL (lignes perdues ou répétées par une jointure).
 - Lignes attendues calculées sans pandas, sur le fichier, sur de petits cas exacts et sur des tables tirées à chaque essai.
-- 15 autres écritures justes passent (`pandas-steps.test.mjs`, aussi joué par le travail CI « Python scientific stack »).
+- 18 autres écritures justes passent (`pandas-steps.test.mjs`, aussi joué par le travail CI « Python scientific stack »).
 - **Compétences ajoutées (2) :** `pandas-selecting.write`, `pandas-joining.write`.
 
 ## 12. Premiers pas avec les données du web (25 décembre 2026)
@@ -295,11 +295,11 @@ Python simple, listes courtes, aucune bibliothèque à télécharger. Le module 
 
 ## 15. Premiers pas avec le texte et les motifs (25 décembre 2026)
 
-**`python/content/text-steps.mjs`**, module `text-first-steps`, neuf activités `py9.text-*` entre le Module 0 et « Text and files » : `pieces`, `ends`, `search`, `shape` (`fullmatch`), `findall`, `groups`, `replace` (`re.sub`), `greedy` (un motif à réparer), `choice` (questions). Avant, les expressions régulières avaient une seule activité, suivie d'un outil de 153 lignes qui en utilise partout.
+**`python/content/text-steps.mjs`**, module `text-first-steps`, onze activités `py9.text-*` entre le Module 0 et « Text and files » : `pieces`, `ends`, `search`, `shape` (`fullmatch`), `findall`, `groups`, `replace` (`re.sub`), `greedy` et `inside` (motifs à réparer), `choice` et `kept` (questions). Avant, les expressions régulières avaient une seule activité, suivie d'un outil de 153 lignes qui en utilise partout.
 
 - Un ou deux signes nouveaux par activité ; la dernière question demande quand un motif est inutile.
 - **Compétences ajoutées (2) :** `regular-expressions.read`, `regular-expressions.debug`.
-- 15 autres écritures justes passent, dont plusieurs sans aucun motif (`text-steps.test.mjs`) ; le code des questions est exécuté.
+- 18 autres écritures justes passent, dont plusieurs sans aucun motif (`text-steps.test.mjs`) ; le code des questions est exécuté.
 
 ## 16. Premières statistiques (25 décembre 2026)
 
@@ -350,7 +350,7 @@ exercise of that size fails the test until it has a plan.
 
 ## 21. Un modèle de langage dans un programme (25 décembre 2026)
 
-**`python/content/llm-steps.mjs`**, module `language-model-steps`, onze activités `py9.llm-*` à la fin du parcours : `cost` (tokens et prix, la conversation relue à chaque tour), `next-word` (un modèle minuscule), `memory` (tenir dans une limite), `label` et `json` (vérifier la réponse), `again` (nombre d'essais), `search` (trouver la page avant de demander), `quotes` (vérifier les citations), `exam` (comparer deux prompts), `actions` (à réparer : une lettre qui donne des ordres), `trust` (questions).
+**`python/content/llm-steps.mjs`**, module `language-model-steps`, treize activités `py9.llm-*` à la fin du parcours : `cost` (tokens et prix, la conversation relue à chaque tour), `next-word` (un modèle minuscule), `memory` (tenir dans une limite), `label` et `json` (vérifier la réponse), `again` (nombre d'essais), `search` (trouver la page avant de demander), `quotes` (vérifier les citations), `exam` (comparer deux prompts), `actions` (à réparer : une lettre qui donne des ordres), `mixed` (à réparer : la conversation d'une cliente envoyée avec celle d'un autre), `two-prompts` et `trust` (questions).
 
 Aucun modèle réel n'est appelé : `ask` est une fonction donnée à l'apprenant, avec des réponses préparées. Pas de réseau, pas de clé, pas de coût. Une notion ajoutée à la carte (`language-models-in-code`, extension Academy) et trois compétences (`write`, `debug`, `interpret`). `llm-steps.test.mjs` vérifie que d'autres écritures justes passent.
 
