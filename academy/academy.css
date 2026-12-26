@@ -1805,6 +1805,14 @@ table.sheet th:first-child {
 .guide[open] > summary {
   margin-bottom: 12px;
 }
+.formula-group {
+  margin: 28px 0 4px;
+  color: var(--brand-ink);
+  font-size: var(--size-s);
+}
+.formula-group:first-child {
+  margin-top: 8px;
+}
 .guide h3 {
   margin-top: 20px;
 }
@@ -3836,7 +3844,11 @@ textarea,
 #passportSummary .check {
   margin-top: 12px;
 }
-.only-practised .passport-empty + .panel .tablewrap:has(tr[data-practised]) {
+/* Nothing practised in this lab: its rules can wait. ATLAS keeps its own in a small box. */
+.only-practised #atlasPassport:has(> .passport-empty) .tablewrap:has(tr[data-practised]) {
+  display: none;
+}
+.only-practised .panel:not(#atlasPassport):has(> .passport-empty) > :not(h2, .passport-empty) {
   display: none;
 }
 /* Self-assessment of a Python project: comfortable to tick, text beside the box. */
