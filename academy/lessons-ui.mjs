@@ -530,9 +530,12 @@ export function createLessonsUI(ctx) {
   // Whole sentences beside each other: read from the left, and one card for each
   // row on a phone. Figures stay on the right, in columns.
   const wordy = (t) => t.columns.length > 2 && t.rows.some((r) => r.slice(1).some((v) => String(v).length > 30 && /\p{L}{3}/u.test(v)));
+  // A column where most cells are phrases: also read from the left.
+  const phrases = (t, i) => i > 0 && t.rows.filter((r) => (String(r[i]).match(/\p{L}{2,}/gu) ?? []).length > 2).length * 2 > t.rows.length;
   function table(t) {
     const cards = wordy(t);
-    const made = `<table class="${cards ? "table" : "datatable"}"><caption class="tiny muted">${esc(t.caption)}</caption><thead><tr>${t.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((v, i) => (i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`)).join("")}</tr>`).join("")}</tbody></table>`;
+    const side = t.columns.map((_, i) => (!cards && phrases(t, i) ? ' class="phrase"' : ""));
+    const made = `<table class="${cards ? "table" : "datatable"}"><caption class="tiny muted">${esc(t.caption)}</caption><thead><tr>${t.columns.map((c, i) => `<th scope="col"${side[i]}>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((v, i) => (i ? `<td${side[i]}>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`)).join("")}</tr>`).join("")}</tbody></table>`;
     return `<div class="tablewrap">${cards ? cardTables(made) : made}</div>`;
   }
 

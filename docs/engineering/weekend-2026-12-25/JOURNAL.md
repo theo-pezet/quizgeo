@@ -339,3 +339,4 @@
 - SQL : 176 réécritures des 16 leçons, aucun refus injuste ; un texte entre guillemets doubles qui porte le nom d'un résultat reçoit maintenant la bonne explication.
 - Git : 172 réécritures ; `-m"Texte"`, `--no-ff` et `--ff-only` sont maintenant exécutés, comme le vrai Git (D-194).
 - ATLAS : fautes glissées dans les 17 activités récentes ; deux exercices en laissaient passer une, corrigés avant leur première mise en ligne (D-195).
+- Nouvelle mission sans code sur l'IA : « Can the assistant write our product pages? » (D-196).

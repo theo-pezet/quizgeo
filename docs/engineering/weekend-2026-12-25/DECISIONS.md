@@ -1613,3 +1613,21 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Une situation de plus pour chacun, et la faute rejoint les mauvaises réponses que la CI doit refuser. Les empreintes changent sans changer de version : ces deux exercices n'ont jamais été en ligne (absents de QA9).
 
 **Laissé.** Les autres fautes qui passent ne changent rien d'utile. Dans un menu ouvert, une fermeture sur une autre touche qu'Échap reste non testée : le banc n'envoie que les flèches, Home, End, Tab et Échap.
+
+## D-196 — Mission « Can the assistant write our product pages? »
+
+**Pourquoi.** Le parcours annonce des compétences en IA, mais tout ce qui en parlait demandait d'écrire du Python. Rien pour quelqu'un qui dirige sans coder.
+
+**Décision.** Une mission de quatre calculs et une recommandation, dans « Business Finance », avec des compétences déjà existantes :
+1. comparer un texte écrit par un assistant à la fiche du produit : confirmé, contredit, ou absent de la fiche ;
+2. compter les erreurs d'un essai de 40 textes, et ce que cela dit des 200 pages ;
+3. trouver le prix d'un texte fini, relecture comprise : 4,25 € et non 0,10 € ;
+4. chiffrer ce qui arrive si personne ne relit.
+
+**Ce que l'apprenant découvre.** L'assistant fait économiser de l'argent si quelqu'un relit. Le brouillon est presque gratuit ; répondre de ce qu'il dit ne l'est pas.
+
+**Vérifié.** Réponses et chiffres recalculés par un test indépendant ; 38 mauvaises réponses courantes et 9 options fausses expliquées ; parcours complet dans un navigateur.
+
+**À savoir.** Tous les chiffres sont inventés : le cours dit de mesurer soi-même, sur ses propres cas. Aucun produit réel n'est nommé. Les suites d'une fausse garantie sont évoquées avec prudence, sans conseil juridique. Après un retour à QA9, un exercice de cette mission laissé ouvert arrête l'enregistrement Finance, sans perte (comme D-181).
+
+**Au passage.** Dans les tableaux, une colonne de phrases se lit maintenant depuis la gauche, au lieu d'être alignée à droite comme des nombres.
