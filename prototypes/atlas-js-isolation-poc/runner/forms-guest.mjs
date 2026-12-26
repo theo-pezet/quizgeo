@@ -195,3 +195,109 @@ export const FORMS_GUEST_CODE = String.raw`
   return freeze({ dispatch: dispatch, describe: describe, forget: forget });
 })()
 `;
+
+// Where QuickJS and the browsers answer differently, without a word: guest code
+// evaluated in the isolated context, before the bootstrap and learner code. It
+// only replaces built-ins of that context. It adds no global, no bridge
+// and no access: the host is never called from here.
+//
+// - sort, toSorted: same steps as Chrome below 64 items, so that a function which never
+//   answers 0 gives the same order there. A function that answers true or false
+//   “works” in QuickJS and does nothing in Chrome: it stops with an explanation.
+// - localeCompare: letters first, then accents, then capitals. QuickJS compares
+//   the numbers of the characters, and puts “Zebra” before “apple”.
+// - Number toLocaleString: QuickJS returns the number unchanged. Refused.
+export const BROWSER_RULES_CODE = String.raw`
+(function () {
+  "use strict";
+  var apply = Reflect.apply, define = Object.defineProperty, TypeErr = TypeError, Err = Error, StringOf = String, NumberOf = Number;
+  var list = Array.prototype, words = String.prototype;
+  var nativeSort = list.sort, nativeToSorted = list.toSorted, normalize = words.normalize, lower = words.toLowerCase, upper = words.toUpperCase, codeAt = words.charCodeAt, indexOf = words.indexOf;
+  function replace(owner, name, value) { define(owner, name, { value: value, writable: true, configurable: true, enumerable: false }); }
+
+  function checked(order) {
+    return function (a, b) {
+      var answer = order(a, b);
+      if (answer === true || answer === false)
+        throw new TypeErr("The function given to sort must return a number, not true or false. For numbers: a.price - b.price. With > or <, Chrome leaves the list as it was.");
+      return answer;
+    };
+  }
+  // Chrome: find the run at the start, then insert each item in its place.
+  function chromeSort(items, order) {
+    var n = items.length, i, k, x;
+    if (n < 2) return;
+    function before(a, b) { return NumberOf(order(a, b)) < 0; }
+    var down = before(items[1], items[0]), run = 2;
+    while (run < n && before(items[run], items[run - 1]) === down) run++;
+    if (down) for (i = 0, k = run - 1; i < k; i++, k--) { x = items[i]; items[i] = items[k]; items[k] = x; }
+    for (i = run; i < n; i++) {
+      var left = 0, right = i, item = items[i];
+      while (left < right) {
+        var middle = left + ((right - left) >> 1);
+        if (before(item, items[middle])) right = middle; else left = middle + 1;
+      }
+      for (k = i; k > left; k--) items[k] = items[k - 1];
+      items[left] = item;
+    }
+  }
+  function sort(order) {
+    if (typeof order !== "function") return apply(nativeSort, this, [order]);
+    var rule = checked(order), n = Array.isArray(this) ? this.length : 64, i;
+    if (n >= 64) return apply(nativeSort, this, [rule]);
+    var items = [], empty = 0;
+    for (i = 0; i < n; i++) if (!(i in this)) return apply(nativeSort, this, [rule]);
+    // define, not assign: learner code may have changed Array.prototype.
+    for (i = 0; i < n; i++) if (this[i] === undefined) empty++; else define(items, items.length, { value: this[i], writable: true, enumerable: true, configurable: true });
+    chromeSort(items, rule);
+    for (i = 0; i < n; i++) this[i] = i < items.length ? items[i] : undefined;
+    return this;
+  }
+  replace(list, "sort", sort);
+  if (nativeToSorted) replace(list, "toSorted", function toSorted(order) {
+    var copy = apply(nativeToSorted, this, [function () { return 0; }]); // a copy, in the same order
+    return apply(sort, copy, [order]);
+  });
+
+  var SIGNS = "_-,;:!?.'\"()[]{}@*/\\&#%\u0060^+<=>|~$";
+  var DOUBLE = Object.assign(Object.create(null), { "\u00df": "ss", "\u00e6": "ae", "\u0153": "oe", "\u00f8": "o" });
+  // [letters, accents, capitals] of a text, each as a list of numbers.
+  function parts(text, numeric) {
+    var plain = apply(normalize, text, ["NFD"]), base = [], accents = [], capitals = [], i, k;
+    function add(a, value) { define(a, a.length, { value: value, writable: true, enumerable: true, configurable: true }); }
+    for (i = 0; i < plain.length; i++) {
+      var code = apply(codeAt, plain, [i]);
+      if (code >= 0x300 && code <= 0x36f) { if (accents.length) accents[accents.length - 1] = accents[accents.length - 1] * 128 + (code === 0x300 ? 2 : code === 0x301 ? 1 : code - 0x2ff); continue; }
+      var small = apply(lower, plain[i], []), letters = DOUBLE[small] || small;
+      if (code >= 48 && code <= 57) {
+        var value = code - 48;
+        if (numeric) while (i + 1 < plain.length && plain[i + 1] >= "0" && plain[i + 1] <= "9") value = value * 10 + apply(codeAt, plain, [++i]) - 48;
+        add(base, 1000 + (numeric ? value / (value + 1) : value)); add(accents, 0); add(capitals, 0);
+        continue;
+      }
+      for (k = 0; k < letters.length; k++) {
+        var c = apply(codeAt, letters, [k]), sign = apply(indexOf, SIGNS, [letters[k]]);
+        add(base, c <= 32 || c === 160 ? 1 : sign >= 0 ? 10 + sign : apply(lower, letters[k], []) !== apply(upper, letters[k], []) ? 2000 + c : 100 + c / 1e3);
+        add(accents, letters === small ? 0 : 1); add(capitals, small === plain[i] ? 0 : 1);
+      }
+    }
+    return [base, accents, capitals];
+  }
+  function compare(a, b) {
+    for (var i = 0; i < a.length && i < b.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1;
+    return a.length === b.length ? 0 : a.length < b.length ? -1 : 1;
+  }
+  replace(words, "localeCompare", function localeCompare(other, locales, options) {
+    if (this === undefined || this === null) throw new TypeErr("localeCompare needs a text.");
+    var how = options ? options.sensitivity : undefined, numeric = options ? options.numeric === true : false;
+    var mine = parts(StringOf(this), numeric), theirs = parts(StringOf(other), numeric);
+    return compare(mine[0], theirs[0]) || (how === "base" || how === "case" ? 0 : compare(mine[1], theirs[1])) || (how === "base" || how === "accent" ? 0 : compare(mine[2], theirs[2]));
+  });
+
+  replace(NumberOf.prototype, "toLocaleString", function toLocaleString() {
+    var error = new Err("toLocaleString is not available in this workspace. It follows the country of each visitor. Use toFixed(2) for a price.");
+    error.name = "UnsupportedApiError";
+    throw error;
+  });
+})();
+`;

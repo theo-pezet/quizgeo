@@ -168,7 +168,7 @@ const sorting = {
   document: shop("Choose an order", CATALOGUE, choice("Order", "order", ORDERS), checkbox("Only products in stock", "available"), line("cheapest", "…"), list("products", "Products")),
   concept: [
     "array.sort changes the array itself. After products.sort(...), the shop's order is lost for good. Work on a copy: products.slice() gives a new array with the same items.",
-    "sort needs to know which of two items comes first. For numbers: function (a, b) { return a.price - b.price; }. A negative answer puts a first. Without this function, sort compares texts, and 120 comes before 18.",
+    "sort needs to know which of two items comes first. For numbers: function (a, b) { return a.price - b.price; }. A negative answer puts a first. Without this function, sort compares texts, and 120 comes before 18. The answer is a number: a.price > b.price gives true or false, and Chrome then leaves the list as it was.",
     'Texts cannot be subtracted. Compare them: if (a.name < b.name) { return -1; } and return 1 in the other case.',
   ],
   example: 'const byAge = people.slice().sort(function (a, b) {\n  return a.age - b.age;\n});\n\nconsole.log(byAge[0].name + " is the youngest");\nconsole.log(people[0].name + " is still first in the original list");',
