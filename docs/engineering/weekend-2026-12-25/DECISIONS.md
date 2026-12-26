@@ -1490,6 +1490,8 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 
 **Ce qui ne change pas.** Aucun correcteur, aucun exercice, aucune donnée enregistrée, rien dans le Runner.
 
+**Python, même règle.** `np.float64(0.5)` s'affiche `0.5` dans les résultats des contrôles, et `nan` est expliqué une fois. Seul l'affichage change.
+
 **Regardé et laissé.** Le grand atelier JavaScript (16 300 pixels de haut sur téléphone) reste la page de diagnostic voulue par D-011. Aucun exercice n'y mène : on n'y va que par son bouton, en bas de la page ATLAS.
 
 **À savoir.** Seule la première raison probable est donnée ; la cause peut être ailleurs. Phrases relues par moi seul.
