@@ -1,0 +1,74 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { LOGIC_SLIPS, logicSlip, statements } from "./logic-slips.mjs";
+import { EXERCISES } from "./content/index.mjs";
+
+// One wrong program for each slip of logic-slips.mjs, and the same one corrected.
+const EXAMPLES = [
+  { kind: "return-in-loop", line: 5, wrong: "def add(values):\n    total = 0\n    for v in values:\n        total += v\n        return total\n", right: "def add(values):\n    total = 0\n    for v in values:\n        total += v\n    return total\n" },
+  { kind: "both-return", line: 5, wrong: "def all_paid(orders):\n    for o in orders:\n        if not o['paid']:\n            return False\n        else:\n            return True\n", right: "def all_paid(orders):\n    for o in orders:\n        if not o['paid']:\n            return False\n    return True\n" },
+  { kind: "reset-in-loop", line: 3, wrong: "def add(values):\n    for v in values:\n        total = 0\n        total += v\n    return total\n", right: "def add(values):\n    total = 0\n    for v in values:\n        total += v\n    return total\n" },
+  { kind: "reset-in-loop", line: 2, wrong: "for v in values:\n    kept = []\n    if v > 3:\n        kept.append(v)\nprint(kept)\n", right: "for v in values:\n    kept = []\n    for x in v:\n        kept.append(x)\n    print(kept)\n" },
+  { kind: "replaced-not-added", line: 3, wrong: "total = 0\nfor v in values:\n    total = v\nprint(total)\n", right: "best = 0\nfor v in values:\n    if v > best:\n        best = v\nprint(best)\n" },
+  { kind: "after-loop", line: 4, wrong: "prices = []\nfor row in rows:\n    price = float(row['price'])\nprices.append(price)\nprint(prices)\n", right: "prices = []\nfor row in rows:\n    price = float(row['price'])\n    prices.append(price)\nprint(prices)\n" },
+  { kind: "shrinking-list", line: 3, wrong: "for v in values:\n    if v < 0:\n        values.remove(v)\n", right: "kept = []\nfor v in values:\n    if v >= 0:\n        kept.append(v)\n" },
+  { kind: "last-one-missing", line: 1, wrong: "for i in range(len(values) - 1):\n    print(values[i])\n", right: "for i in range(len(values) - 1):\n    print(values[i + 1] - values[i])\n" },
+  { kind: "always-true", line: 1, wrong: "if channel == 'Email' or 'Search':\n    print(channel)\n", right: "if channel == 'Email' or channel == 'Search':\n    print(channel)\n" },
+  { kind: "result-lost", line: 2, wrong: "name = ' Lamp '\nname.strip()\nprint(name)\n", right: "name = ' Lamp '\nname = name.strip()\nprint(name)\n" },
+  { kind: "result-lost", line: 1, wrong: "sorted(values)\nprint(values)\n", right: "values = sorted(values)\nprint(values)\n" },
+  { kind: "gives-none", line: 1, wrong: "ranked = values.sort()\nprint(ranked)\n", right: "values.sort()\nprint(values)\n" },
+  { kind: "not-called", line: 1, wrong: "name = text.strip\nprint(name)\n", right: "name = text.strip()\nprint(name)\n" },
+  { kind: "two-equals", line: 1, wrong: "total == 5\nprint(total)\n", right: "total = 5\nprint(total == 5)\n" },
+  { kind: "equals-plus", line: 3, wrong: "count = 1\nif found:\n    count =+ 1\n", right: "count = 1\nif found:\n    count += 1\n" },
+  { kind: "never-runs", line: 3, wrong: "def add(a, b):\n    return a + b\n    print(a)\n", right: "def add(a, b):\n    print(a)\n    return a + b\n" },
+  { kind: "name-in-quotes", line: 3, wrong: "def add(a, b):\n    total = a + b\n    return 'total'\n", right: "def add(a, b):\n    total = a + b\n    return total\n" },
+];
+
+const files = (v) => (typeof v === "string" ? [v] : Object.values(v ?? {}).filter((x) => typeof x === "string"));
+const solutions = EXERCISES.flatMap((e) => files(e.solution).filter((c) => /\n/.test(c)).map((code) => ({ id: e.id, code })));
+
+test("no solution of the course is suspected", () => {
+  assert.ok(solutions.length > 150, String(solutions.length));
+  for (const { id, code } of solutions) assert.equal(logicSlip(code), null, `${id}: ${JSON.stringify(logicSlip(code))}`);
+});
+
+test("each slip is seen, on its line, and its corrected form is not", () => {
+  assert.deepEqual([...new Set(EXAMPLES.map((x) => x.kind))].sort(), [...LOGIC_SLIPS].sort());
+  for (const { kind, line, wrong, right } of EXAMPLES) {
+    const found = logicSlip(wrong);
+    assert.deepEqual([found?.kind, found?.line], [kind, line], wrong);
+    assert.match(found.text, /[.!…]$/);
+    assert.equal(logicSlip(right), null, right);
+  }
+});
+
+test("a slip that the start code already has is left to the learner", () => {
+  for (const { wrong } of EXAMPLES) assert.equal(logicSlip(wrong, wrong), null);
+  for (const e of EXERCISES) for (const code of files(e.starter)) assert.equal(logicSlip(code, code), null, e.id);
+});
+
+test("a return pushed into its loop is seen in the solutions too", () => {
+  let tried = 0, seen = 0;
+  for (const { code } of solutions) {
+    const all = statements(code), lines = code.split("\n");
+    all.forEach((s, i) => {
+      if (!/^return\b/.test(s.text) || !all[i - 1] || all[i - 1].indent <= s.indent) return;
+      let j = i - 1;
+      while (all[j].indent > s.indent) j--;
+      if (!/^for\b/.test(all[j].text) || all[j + 1].indent !== s.indent + 4) return;
+      if (all.slice(j, i).some((x) => /^(?:continue|try:|return)/.test(x.text)) || (all[i + 1]?.line ?? s.line + 1) > s.line + 4) return;
+      tried++;
+      const moved = lines.with(s.line - 1, "    " + lines[s.line - 1]).join("\n");
+      if (logicSlip(moved)?.line === s.line) seen++;
+    });
+  }
+  assert.ok(tried >= 20, String(tried));
+  assert.ok(seen / tried > 0.9, `${seen} of ${tried}`);
+});
+
+test("texts, comments and long lines are not read as code", () => {
+  assert.equal(logicSlip('print("x == 3")\n# total =+ 1\nnote = """\nreturn 1\nx == 2\n"""\n'), null);
+  assert.deepEqual(statements('a = f(1,\n      2)\nb = "x # y"  # no\n').map((s) => [s.line, s.text]), [[1, "a = f(1,       2)"], [3, 'b = ""']]);
+  assert.deepEqual(statements('a = "not closed\nb = 1\n'), []);
+  for (const code of ["", "\n\n", ")))", "for", "if x:\n", "for x in y:\n", "def f():\n    for a in b:\n"]) assert.equal(logicSlip(code), null, code);
+});

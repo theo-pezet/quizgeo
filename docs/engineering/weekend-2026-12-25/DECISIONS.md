@@ -1024,3 +1024,13 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **À auditer.** Ces phrases viennent de mon jugement. Elles n'ont pas été relues par une autre personne.
 
 **Aussi.** La mission du trimestre écrivait « €−16,000 ». Nouvelle version : « −€16,000 ».
+
+## D-150 — Python : un mauvais résultat indique la ligne à regarder
+
+**Constat.** Un code qui plante recevait un conseil. Un code qui tourne mais se trompe recevait seulement « got 3, expected 12 », même quand la cause se voit : un `return` dans la boucle, un total remis à zéro à chaque tour.
+
+**Décision.** `python/logic-slips.mjs` lit la forme du code, sans l'exécuter, et reconnaît 15 fautes. La page écrit « Look at line 6 » et la raison, seulement après un test raté et si aucun autre conseil n'est affiché.
+
+**Prudence.** Aucune solution du cours n'est soupçonnée (test). Une faute déjà présente dans le code de départ n'est pas signalée : la trouver peut être l'exercice. Cette aide ne note rien et ne compte pas comme une aide, comme les autres conseils d'erreur. À auditer.
+
+**Limite.** Sur 624 réponses fausses écrites pour les tests du cours, 2 seulement sont reconnues : ce sont surtout des erreurs de raisonnement, pas de structure. Je n'ai pas de mesure sur de vrais débutants.

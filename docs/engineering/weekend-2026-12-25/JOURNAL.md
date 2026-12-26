@@ -263,3 +263,4 @@
 - Finance : 25 corrections montrent maintenant le calcul, vérifié par un test (D-147).
 - Finance : une réponse calculée depuis ses propres réponses arrondies est acceptée et signalée, dans cinq exercices (D-148).
 - Finance : un mauvais choix reçoit maintenant sa raison (61 exercices, D-149).
+- Python : après un mauvais résultat, la page indique la ligne à regarder pour 15 fautes de structure (D-150).
