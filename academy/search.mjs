@@ -49,7 +49,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "regex, regexp, regular expression, regular expressions, pattern matching": "patterns",
   "dropdown, drop down, menu button": "menu",
   "dark mode, night mode, dark theme": "theme",
-  "stock out, out of stock, stockout": "stock",
+  "stock out, out of stock, stockout, inventory, reorder point, safety stock": "stock",
   "callback, callbacks": "function",
   "redirect, redirection, open redirect, phishing": "signing in",
   "hallucination, hallucinations": "language model",
@@ -64,6 +64,9 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "open graph, og tags, og image, social card, link preview, share image, twitter card, partage": "shared link",
   "structured data, schema.org, json ld, jsonld, rich result, rich results, rich snippet, product schema, données structurées": "a search engine reads",
   "utm, utms, utm tag, utm tags, utm source, tracking link, tracking links, campaign url, campaign tagging": "links of a newsletter",
+  "raise a price, raise the price, raise prices, price increase, price rise, increase prices, pricing strategy, elasticity, price elasticity, inflation, hausse de prix, augmenter un prix": "lamp cost more",
+  "ai overview, ai overviews, ai search, ai visibility, visibility, geo, aeo, generative engine optimization, perplexity, brand mention, brand mentions, share of voice, visibilité": "ai assistants",
+  "emailing, mailing, email marketing, e mail marketing": "newsletter",
   "coupon, coupons, promo code, voucher": "discount",
   "cpa, cost per acquisition": "cac",
   // French, for learners who know the idea before its English name.

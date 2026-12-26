@@ -385,3 +385,7 @@
 - Mission « Do AI assistants recommend us? » : questions choisies, hasard, valeur des visites, prix (D-217).
 - Page Missions sur téléphone : étape suivante en entier, les autres en court (D-218).
 - PR 180 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `cd53467`.
+- Module 18 de Python : compter qui est nommé, et le doute quand les réponses se ressemblent (D-219).
+- Mission « Should the lamp cost more? » : hausse d'un prix, essai par région, décision réversible (D-220).
+- Recherche : « raise the price », « inflation », « AI overviews », « visibility », « emailing » mènent au bon contenu.
+- Leçon Finance « Stock: when to order, and how many » : point de commande, grosse commande, rupture pendant une campagne (D-221).

@@ -14,6 +14,7 @@ import * as tables from "./tables-sheet.mjs";
 import * as texts from "./text-sheet.mjs";
 import * as dates from "./date-sheet.mjs";
 import * as promotion from "./promotion.mjs";
+import * as stock from "./stock.mjs";
 import * as channels from "./channels.mjs";
 import * as exp from "./experiments.mjs";
 import * as ana from "./analytics.mjs";
@@ -150,6 +151,9 @@ export const EXERCISES = {
   "bud.sensitivity@1": bud.sensitivity,
   "bud.cash@1": bud.cashMonth,
   "bud.cash-profit@1": bud.cashVsProfit,
+  "bud.stock-point@1": stock.stockPoint,
+  "bud.stock-order@1": stock.stockOrder,
+  "bud.stock-empty@1": stock.stockEmpty,
   "sheet.forecast@1": budSheet.sheetForecast,
   "sheet.cohorts@1": budSheet.sheetCohorts,
   "sheet.scenarios@1": budSheet.sheetScenarios,

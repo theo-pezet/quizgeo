@@ -24,6 +24,44 @@ const OTHERS = {
   "llm-search": [`import re\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower())) - {"a", "an", "the", "is", "i", "to", "of", "my", "for", "can", "how"}\ndef best_pages(question, pages, k):\n    ranked = []\n    for title in sorted(pages):\n        n = len(words(question).intersection(words(pages[title])))\n        if n:\n            ranked.append((n, title))\n    ranked.sort(key=lambda p: p[0], reverse=True)\n    return [t for _, t in ranked[:k]]`],
   "llm-quotes": [`import re\ndef not_proved(claims, pages):\n    out = []\n    for c in claims:\n        parts = [re.escape(w) for w in c["quote"].split()]\n        if not parts or c["page"] not in pages or not re.search(r"\\s+".join(parts), pages[c["page"]], re.I):\n            out.append(c["text"])\n    return out`],
   "llm-exam": [`def compare(truth, old, new):\n    r = {"old": 0, "new": 0, "fixed": [], "broken": []}\n    for m, label in truth.items():\n        a, b = old.get(m) == label, new.get(m) == label\n        r["old"] += a\n        r["new"] += b\n        if b and not a: r["fixed"].append(m)\n        if a and not b: r["broken"].append(m)\n    return r`],
+  "llm-named": [
+    `import re
+def named(answer, shops):
+    text = " " + " ".join(re.sub(r"[^a-z0-9&]", " ", answer.lower()).split()) + " "
+    out = []
+    for s in shops:
+        if " " + s.lower() + " " in text:
+            out.append(s)
+    return out
+def shares(rows, shops):
+    out = {}
+    for s in shops:
+        total = hits = 0
+        for q, a in rows:
+            if s in named(q, shops):
+                continue
+            total += 1
+            hits += s in named(a, shops)
+        out[s] = 100 * hits / total if total else None
+    return out`,
+  ],
+  "llm-doubt": [
+    `def between(shares):
+    shares = sorted(shares)
+    return shares[int(len(shares) * 0.025)], shares[int(len(shares) * 0.975)]
+def by_answer(rng, results, times):
+    every = sum(results.values(), [])
+    return between([100 * sum(rng.choices(every, k=len(every))) / len(every) for _ in range(times)])
+def by_question(rng, results, times):
+    out = []
+    for _ in range(times):
+        yes = n = 0
+        for g in rng.choices(list(results.values()), k=len(results)):
+            yes += sum(g)
+            n += len(g)
+        out.append(100 * yes / n)
+    return between(out)`,
+  ],
   "llm-mixed": [
     `def prepare(histories, customer, question):
     if customer not in histories:

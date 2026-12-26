@@ -1855,3 +1855,31 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Sur téléphone, seule l'étape suivante garde sa raison ; les autres gardent leur titre et ce qu'on y produit. « Not started » disparaît pour l'œil et reste lu par les lecteurs d'écran, comme dans la liste Python. L'étape suivante est aussi annoncée (`aria-current`). Rien ne change sur ordinateur.
 
 **Résultat.** 7 477 px, avec une mission de plus. Replier les parcours a été écarté : le sommaire du haut mène déjà à chacun, et un parcours fermé cacherait ce qu'il propose.
+
+## D-219 — Compter les réponses d'un assistant, puis en douter
+
+**Pourquoi.** La mission de D-217 lit un rapport ; il manquait de savoir le produire. Deux activités au module 18 : « Who is in the answers? » (nom entier, une réponse compte une fois, questions qui contiennent déjà le nom écartées) et « 200 answers, or ten questions? » (tirer des questions, pas des réponses : l'intervalle passe de 6–14 % à 0–28 %).
+
+**Contrôle.** Autres bonnes écritures acceptées, 15 erreurs types refusées. Banc d'erreurs automatiques : 55 variantes, 18 acceptées, toutes sur les données d'exemple ou trop petites pour changer le résultat (1 %). Navigateur : une erreur expliquée puis la bonne réponse, pour chacune.
+
+**Limites.** Réponses inventées, aucun service appelé. Les bornes attendues ont une marge, car le tirage est au hasard. Inconnues de QA9.
+
+## D-220 — Mission « Should the lamp cost more? »
+
+**Pourquoi.** Le programme disait ce que coûte une remise, jamais comment décider d'une hausse de prix. C'est pourtant une décision courante, et la peur de perdre des clients y remplace souvent le calcul.
+
+**Contenu.** Le bois ajoute 3 € par lampe. Étapes : ce que la hausse du coût enlève ; combien de ventes on peut perdre (23,4 %) ; un essai par région où la saison explique 8 points de la baisse de 17 % ; le mois en euros (le chiffre d'affaires baisse de 200 €, il reste 1 150 € de plus). L'avis demande un nombre et une date pour revenir en arrière.
+
+**Contrôle.** Réponses recalculées depuis l'énoncé ; seuils retrouvés en comptant lampe par lampe ; doute de l'essai (environ −30 % à +15 %) retrouvé par 4 000 tirages. Erreurs habituelles, mauvaises réponses et page à 390 px essayées.
+
+**Limites.** Chiffres inventés, textes relus par moi seul. La page dit de vérifier les règles du pays avant de montrer des prix différents, sans donner de droit. Inconnue de QA9 (même retour arrière que D-196).
+
+## D-221 — Leçon « Stock: when to order, and how many »
+
+**Pourquoi.** Une campagne peut vendre la dernière lampe un mardi et payer des clics toute la semaine. Le programme parlait de trésorerie, jamais du stock.
+
+**Contenu.** Point de commande et stock de sécurité ; grosse commande à prix réduit contre lampes qui restent ; rupture pendant que la publicité continue. Ce troisième exercice porte sur une erreur fréquente : ajouter la publicité à la perte, alors qu'elle est payée aussi un jour normal.
+
+**Contrôle.** Réponses recalculées par une autre méthode (le jour de commande est trouvé jour par jour). Aucune égalité entre les deux commandes sur 3 000 cas. Erreurs habituelles expliquées, page à 390 px essayée.
+
+**Limites.** Méthode simple : la période la plus chargée de l'an dernier, sans loi statistique. Frais de stockage et de commande laissés de côté. Textes relus par moi seul. Inconnue de QA9.

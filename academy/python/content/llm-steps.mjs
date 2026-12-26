@@ -190,6 +190,63 @@ claims = [
 ]
 print(not_proved(claims, pages))
 `,
+  named: `import re
+
+
+def named(answer, shops):
+    return [shop for shop in shops if re.search(r"\\b" + re.escape(shop) + r"\\b", answer, re.IGNORECASE)]
+
+
+def shares(rows, shops):
+    result = {}
+    for shop in shops:
+        kept = [answer for question, answer in rows if not named(question, [shop])]
+        found = [answer for answer in kept if named(answer, [shop])]
+        result[shop] = len(found) / len(kept) * 100 if kept else None
+    return result
+
+
+rows = [
+    ("Is Harbor & Pine a serious shop?", "Yes, Harbor & Pine has good reviews."),
+    ("Where can I buy a pine shelf?", "Nordhus and Lys sell some. Nordhus delivers fast."),
+    ("Where can I buy a small lamp?", "Try HARBOR & PINE, or a flea market."),
+    ("Which wood for a kitchen?", "Oak is strong. Ask a shop near you."),
+]
+print(named("Nordhus and Lys sell some.", ["Harbor & Pine", "Nord", "Nordhus"]))
+print(shares(rows, ["Harbor & Pine", "Nord", "Nordhus"]))
+`,
+  doubt: `import random
+
+
+def between(shares):
+    shares = sorted(shares)
+    return shares[int(len(shares) * 0.025)], shares[int(len(shares) * 0.975)]
+
+
+def by_answer(rng, results, times):
+    answers = [x for group in results.values() for x in group]
+    shares = []
+    for _ in range(times):
+        drawn = [rng.choice(answers) for _ in answers]
+        shares.append(sum(drawn) / len(drawn) * 100)
+    return between(shares)
+
+
+def by_question(rng, results, times):
+    questions = list(results)
+    shares = []
+    for _ in range(times):
+        drawn = [x for _ in questions for x in results[rng.choice(questions)]]
+        shares.append(sum(drawn) / len(drawn) * 100)
+    return between(shares)
+
+
+# ten questions, asked 20 times each: how many answers name the shop?
+found = [18, 1, 0, 0, 0, 0, 1, 0, 0, 0]
+results = {f"question {n + 1}": [1] * k + [0] * (20 - k) for n, k in enumerate(found)}
+print("by answer:  ", by_answer(random.Random(7), results, 1000))
+print("by question:", by_question(random.Random(7), results, 1000))
+`,
   exam: `def compare(truth, old, new):
     fixed = [i for i in truth if old.get(i) != truth[i] and new.get(i) == truth[i]]
     broken = [i for i in truth if old.get(i) == truth[i] and new.get(i) != truth[i]]
@@ -851,6 +908,147 @@ def test_new_data():
       takeaway: "One better answer proves nothing. The same score can hide a message that no longer works.",
       skill: "python.honest-model-evaluation.write",
       objectives: { test_no_answer: "python.dictionaries.write" },
+    }),
+    step({
+      id: "py9.llm-named",
+      title: "Who is in the answers?",
+      concepts: ["language-models-in-code", "regular-expressions"],
+      goal: "Count how often an assistant names each shop, without the traps that make such a figure too good.",
+      instructions: [
+        "People ask assistants what to buy. You kept the questions and the answers, and you want the share of each shop.",
+        "Write named(answer, shops): the shops that the answer names, in the order of shops. A name counts in capitals or not, and only as a whole name: “Nordhus” does not name the shop Nord.",
+        "Write shares(rows, shops). rows holds pairs (question, answer). For each shop, give the percentage of the answers that name it. Leave out the questions that already contain the name of this shop: the answer only repeats it. If no question is left, give None.",
+        "An answer that names a shop three times is still one answer.",
+      ],
+      starter: empty(empty(S.named, "named"), "shares"),
+      solution: S.named,
+      tests: tests(`
+def test_whole_name():
+    """Nordhus is not Nord, and the case does not matter."""
+    _expect(named("NORDHUS is near you.", ["Nord", "Nordhus"]), ["Nordhus"])
+    _expect(named("Ask Nord, or harbor & pine.", ["Harbor & Pine", "Nordhus", "Nord"]), ["Harbor & Pine", "Nord"])
+
+def test_nobody():
+    """An answer can name no shop at all."""
+    _expect(named("Oak is strong.", ["Nord", "Harbor & Pine"]), [])
+
+def test_once_for_an_answer():
+    """Three times in one answer is one answer of two: 50%."""
+    got = shares([("Which shelf?", "Nord. Nord again. Nord!"), ("Which lamp?", "A small one.")], ["Nord"])
+    assert isinstance(got, dict) and "Nord" in got, f"A dictionary with each shop is expected. Yours is: {got!r}."
+    _near(got["Nord"], 50, "Nord")
+
+def test_question_with_the_name():
+    """A question that names Nord counts for Lys, and not for Nord."""
+    rows = [("Is nord a good shop?", "Nord is good. Lys too."), ("Which lamp?", "Lys."), ("Which bed?", "Nord has some."), ("Which rug?", "No idea.")]
+    got = shares(rows, ["Nord", "Lys"])
+    assert isinstance(got, dict) and set(got) == {"Nord", "Lys"}, f"Both shops are expected. Yours is: {got!r}."
+    _near(got["Lys"], 50, "Lys, in 2 answers of 4")
+    _near(got["Nord"], 100 / 3, "Nord, in 1 answer of the 3 that remain")
+
+def test_nothing_left():
+    """Every question names the shop: there is no share to give."""
+    _expect(shares([("Is Nord good?", "Yes, Nord is.")], ["Nord"]), {"Nord": None})
+
+def test_new_answers():
+    """Other answers, different at every test run."""
+    r = _random.Random(SEED)
+    rows, hits, kept = [], 0, 0
+    for n in range(r.randint(20, 40)):
+        asked, said = r.random() < 0.3, r.random() < 0.4
+        rows.append(("Is Lys cheap?" if asked else "Which chair?", r.choice(["Try Lys.", "lys, I think: Lys"]) if said else r.choice(["Try Lyse.", "Analysis is hard."])))
+        kept += not asked
+        hits += said and not asked
+    got = shares(rows, ["Lys"])
+    assert isinstance(got, dict) and "Lys" in got, f"A dictionary with each shop is expected. Yours is: {got!r}."
+    _near(got["Lys"], hits / kept * 100, "Lys")`),
+      wrong: [
+        but(S.named, ['re.search(r"\\b" + re.escape(shop) + r"\\b", answer, re.IGNORECASE)', "shop.lower() in answer.lower()"]),
+        but(S.named, [", re.IGNORECASE", ""]),
+        but(S.named, [" if not named(question, [shop])", ""]),
+        but(S.named, ["len(found) / len(kept) * 100", "sum(answer.lower().count(shop.lower()) for answer in kept) / len(kept) * 100"]),
+        but(S.named, ["len(found) / len(kept) * 100", "len(found) / len(rows) * 100"]),
+        but(S.named, ["not named(question, [shop])", "not named(question, shops)"]),
+        but(S.named, [" * 100 if kept", " if kept"]),
+        but(S.named, [" if kept else None", " if kept else 0"]),
+      ],
+      hints: [
+        "For a whole name: re.search(r\"\\b\" + re.escape(shop) + r\"\\b\", answer, re.IGNORECASE). \\b is the edge of a word, and re.escape protects signs such as the dot.",
+        "In shares, start with one shop: keep the answers whose question does not name it. Then count, among those, the answers that name it.",
+        "named(question, [shop]) already tells you if a question contains the name. An empty list is false.",
+      ],
+      docs: [["Whose question?", "The list changes from one shop to the other. “Is Nord a good shop?” says nothing about how well Nord is known, but it can bring the name of Lys."]],
+      takeaway: "Two lines of code decide if the share is 10% or 50%: which questions count, and what counts as a name. Write them down next to the figure.",
+      objectives: { test_whole_name: "python.regular-expressions.write", test_nobody: "python.regular-expressions.write" },
+    }),
+    step({
+      id: "py9.llm-doubt",
+      title: "200 answers, or ten questions?",
+      concepts: ["language-models-in-code", "statistical-tests-in-python", "dictionaries"],
+      goal: "See why 200 answers to ten questions do not count as 200 different facts.",
+      instructions: [
+        "You asked ten questions 20 times each. 20 answers of 200 name the shop: 10%. Almost all come from one question. With ten other questions, what would you have found?",
+        "results is a dictionary: question → list of 1 (named) and 0 (not named). between is written: it gives the two values that hold 95% of a list.",
+        "Write by_answer(rng, results, times). Put all the answers together. Then, times times: draw as many answers as there are, with rng.choice, and keep the percentage of 1. Give back between(...) of these percentages.",
+        "Write by_question(rng, results, times). This time, draw as many questions as there are, with rng.choice, and take all the answers of each question drawn. The same question can come twice.",
+      ],
+      starter: empty(empty(S.doubt, "by_answer"), "by_question"),
+      solution: S.doubt,
+      tests: tests(`
+def _pair(got, name):
+    assert got is not None and got is not ..., f"{name} gives nothing back. Is the return missing?"
+    assert isinstance(got, (tuple, list)) and len(got) == 2, f"{name}: a pair is expected. Yours is: {got!r}."
+    return got
+
+def _groups(found, size=20):
+    return {f"q{n}": [1] * k + [0] * (size - k) for n, k in enumerate(found)}
+
+def test_by_answer():
+    """Answer by answer: between about 6% and 14%."""
+    low, high = _pair(by_answer(_random.Random(SEED), _groups([18, 1, 0, 0, 0, 0, 1, 0, 0, 0]), 1000), "by_answer")
+    assert high > 1, f"Percentages are expected: 10, and not 0.1. Yours: {low} and {high}."
+    assert 4.5 <= low <= 7.5 and 12.5 <= high <= 16, f"Between about 6 and 14 is expected. Yours: {low:.1f} and {high:.1f}."
+
+def test_by_question():
+    """Question by question: from almost nothing to more than a quarter."""
+    low, high = _pair(by_question(_random.Random(SEED), _groups([18, 1, 0, 0, 0, 0, 1, 0, 0, 0]), 1000), "by_question")
+    assert high > 1, f"Percentages are expected: 10, and not 0.1. Yours: {low} and {high}."
+    assert low <= 1.5 and 24 <= high <= 32, f"Between about 0 and 28 is expected. Yours: {low:.1f} and {high:.1f}. Draw whole questions, with all their answers."
+
+def test_same_everywhere():
+    """When each question gives the same share, it does not matter which ones are drawn."""
+    got = _pair(by_question(_random.Random(SEED), _groups([5] * 8), 200), "by_question")
+    assert all(abs(x - 25) < 1e-9 for x in got), f"Each question gives 25%: expected 25 and 25. Yours: {got!r}. Take all the answers of each question drawn."
+
+def test_other_sizes():
+    """Three questions, asked 4, 4 and 40 times: the share is counted on all the answers drawn."""
+    results = {"a": [1] * 4, "b": [0] * 4, "c": [0] * 40}
+    low, high = _pair(by_question(_random.Random(SEED), results, 1000), "by_question")
+    assert low == 0 and high == 100, f"Expected 0 and 100. Yours: {low:.1f} and {high:.1f}."
+
+def test_same_seed():
+    """The same seed gives the same doubt."""
+    for f in (by_answer, by_question):
+        a, b = (f(_random.Random(5), _groups([9, 2, 0, 4]), 200) for _ in range(2))
+        assert a == b, "Two runs with the same seed give different results. Draw with rng, not with random."`),
+      wrong: [
+        but(S.doubt, ["[x for _ in questions for x in results[rng.choice(questions)]]", "[x for q in questions for x in results[q]]"]),
+        but(S.doubt, ["[x for _ in questions for x in results[rng.choice(questions)]]", "[x for q in rng.sample(questions, len(questions)) for x in results[q]]"]),
+        but(S.doubt, ["[x for _ in questions for x in results[rng.choice(questions)]]", "[rng.choice(results[rng.choice(questions)]) for _ in questions]"]),
+        but(S.doubt, ["[rng.choice(answers) for _ in answers]", "rng.sample(answers, len(answers))"]),
+        but(S.doubt, ["[rng.choice(answers) for _ in answers]", "[rng.choice(answers) for _ in results]"]),
+        but(S.doubt, ["rng.choice(answers)", "random.choice(answers)"]),
+        but(S.doubt, ["sum(drawn) / len(drawn) * 100)\n    return between(shares)\n\n\ndef by_question", "sum(drawn) / len(drawn))\n    return between(shares)\n\n\ndef by_question"]),
+      ],
+      hints: [
+        "All the answers in one list: [x for group in results.values() for x in group]. Then it is “If other customers had come” again, with a percentage.",
+        "For questions: questions = list(results). Draw one with rng.choice(questions), and add all of results[question] to the list. Do that len(questions) times.",
+        "With 1 and 0, sum(drawn) counts the answers that name the shop. The percentage is sum(drawn) / len(drawn) * 100.",
+      ],
+      docs: [["What was drawn?", "Draw what you chose. You chose ten questions, and the assistant repeated itself. The same is true for 200 clicks of ten customers, or 30 days of one shop."]],
+      takeaway: "Many answers to the same question look alike. To know more, ask more different questions, and not the same ones again.",
+      skill: "python.statistical-tests-in-python.write",
+      objectives: { test_other_sizes: "python.dictionaries.write" },
     }),
     step({
       id: "py9.llm-actions",

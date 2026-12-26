@@ -3104,6 +3104,34 @@
    ]
   },
   {
+   "id": "python:py9.llm-named",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.regular-expressions.write",
+    "python.language-models-in-code.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-doubt",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.statistical-tests-in-python.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
    "id": "python:py9.llm-actions",
    "version": 2,
    "module": "language-model-steps",
@@ -5617,6 +5645,31 @@
    "from": "python:py9.llm-exam",
    "type": "practises",
    "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.llm-named",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-named",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py9.llm-doubt",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-doubt",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py9.llm-doubt",
+   "type": "practises",
+   "to": "concept:dictionaries"
   },
   {
    "from": "python:py9.llm-actions",
