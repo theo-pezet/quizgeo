@@ -12,6 +12,67 @@ def _said(got, expected, what):
 ${body.trim()}`);
 
 const S = {
+  languages: `CODES = {"en", "fr", "de", "en-GB", "en-IE", "fr-FR", "fr-BE", "de-DE", "de-AT", "x-default"}
+
+
+def language_problems(pages):
+    problems = []
+    for address, versions in pages.items():
+        if address not in versions.values():
+            problems.append(f"{address}: does not list itself")
+        for code, other in versions.items():
+            if code not in CODES:
+                problems.append(f"{address}: unknown code {code}")
+            if other == address:
+                continue
+            if other not in pages:
+                problems.append(f"{address}: {other} was not found")
+            elif address not in pages[other].values():
+                problems.append(f"{address}: {other} does not link back")
+    return sorted(problems)
+
+
+pages = {
+    "/en/lamp": {"en-UK": "/en/lamp", "fr": "/fr/lampe"},
+    "/fr/lampe": {"fr": "/fr/lampe"},
+    "/en/desk": {"en-GB": "/en/desk", "fr": "/fr/bureau"},
+    "/fr/bureau": {"en-GB": "/en/desk", "fr": "/fr/bureau"},
+}
+for problem in language_problems(pages):
+    print(problem)
+`,
+  moved: `def arrive(moves, address):
+    """The last address, and the number of steps. None in a circle."""
+    seen = [address]
+    while address in moves:
+        address = moves[address]
+        if address in seen:
+            return None, len(seen)
+        seen.append(address)
+    return address, len(seen) - 1
+
+
+def shorten(moves):
+    """Each old address goes straight to its last one. Circles are left out."""
+    short = {}
+    for old in moves:
+        last, steps = arrive(moves, old)
+        if last is not None:
+            short[old] = last
+    return short
+
+
+moves = {
+    "/lamp.html": "/lamps/oak",
+    "/lamps/oak": "/en/lamps/oak",
+    "/en/lamps/oak": "/en/oak-lamp",
+    "/sale": "/offers",
+    "/offers": "/sale",
+}
+print(arrive(moves, "/lamp.html"))
+print(arrive(moves, "/sale"))
+print(shorten(moves))
+`,
   robots: `ROBOTS = """# the shop
 User-agent: *
 Disallow: /cart
@@ -361,6 +422,170 @@ def test_new_sites():
     takeaway: "Two lists that should be the same never stay so. Compare them with a program, each week, in both directions.",
     skill: "python.seo-technical-audit.write",
     objectives: { test_unknown: "python.data-validation.write", test_twice: "python.data-validation.write" },
+  }),
+  step({
+    id: "py9.languages",
+    title: "The English page shown to French people",
+    concepts: ["seo-technical-audit", "dictionaries", "conditionals"],
+    goal: "Check that the versions of a page in several languages point to each other.",
+    instructions: [
+      "Harbor Pine has each page in English and in French. In the head of each page, lines called hreflang say where the other versions are. When these lines are wrong, a search engine may ignore them, and show the English page to people in Lyon.",
+      "pages gives, for each address, its lines: a code, then an address. The code is a language, such as fr, or a language and a country, such as en-GB. x-default is for everybody else. CODES holds the codes that the shop may use.",
+      "Write language_problems(pages), a sorted list of texts. \"/a: does not list itself\" when a page does not name its own address. \"/a: unknown code en-UK\" for a code that is not in CODES.",
+      "For each other address: \"/a: /b was not found\" if it is not in pages, or \"/a: /b does not link back\" if the page /b does not name /a.",
+    ],
+    starter: S.languages.replace(/def language_problems[\s\S]*?return sorted\(problems\)\n/, "def language_problems(pages):\n    problems = []\n    for address, versions in pages.items():\n        ...\n    return sorted(problems)\n"),
+    solution: S.languages,
+    tests: tests(`
+def _list(pages, want, what="The problems are"):
+    got = language_problems(pages)
+    assert isinstance(got, list), f"A list of texts is expected. Yours is: {got!r}."
+    _said(got, want, what)
+
+def test_good():
+    """Two pages that name themselves and each other: nothing to say."""
+    lines = {"en": "/en", "fr": "/fr", "x-default": "/en"}
+    _list({"/en": lines, "/fr": dict(lines)}, [])
+
+def test_itself():
+    """A page must be in its own list."""
+    _list({"/en": {"fr": "/fr"}, "/fr": {"en": "/en", "fr": "/fr"}}, ["/en: does not list itself"])
+
+def test_code():
+    """The United Kingdom is GB in these codes: en-UK is not one of them."""
+    _list({"/en": {"en-UK": "/en"}}, ["/en: unknown code en-UK"])
+
+def test_link_back():
+    """The English page names the French one, which does not answer."""
+    _list({"/en": {"en": "/en", "fr": "/fr"}, "/fr": {"fr": "/fr"}}, ["/en: /fr does not link back"])
+
+def test_not_found():
+    """A version that does not exist is said once, as not found."""
+    _list({"/en": {"en": "/en", "de": "/de"}}, ["/en: /de was not found"])
+
+def test_several():
+    """One page can have several problems. The list is sorted."""
+    _list({"/b": {"xx": "/z"}, "/a": {"en": "/a", "fr": "/b"}}, ["/a: /b does not link back", "/b: /z was not found", "/b: does not list itself", "/b: unknown code xx"])
+
+def test_new_data():
+    """Other pages, different at every test run."""
+    r = _random.Random(SEED)
+    pages, want = {}, []
+    for n in range(8):
+        e, f = f"/en/{n}", f"/fr/{n}"
+        pages[e], pages[f] = {"en": e, "fr": f}, {"en": e, "fr": f}
+        kind = r.randint(0, 4)
+        if kind == 1:
+            del pages[f]["en"]
+            want.append(f"{e}: {f} does not link back")
+        elif kind == 2:
+            del pages[f]
+            want.append(f"{e}: {f} was not found")
+        elif kind == 3:
+            del pages[e]["en"]
+            want.append(f"{e}: does not list itself")
+        elif kind == 4:
+            pages[f]["fr-XX"] = pages[f].pop("fr")
+            want.append(f"{f}: unknown code fr-XX")
+    _list(pages, sorted(want))`),
+    wrong: [
+      but(S.languages, ["address not in versions.values()", "address not in versions"]),
+      but(S.languages, ["            if other == address:\n                continue\n", ""], ["            if other not in pages:", "            if other == address:\n                pass\n            elif other in pages and len(pages[other]) < 2:\n                problems.append(f\"{address}: {other} does not link back\")\n            elif other not in pages:"]),
+      but(S.languages, ["            elif address not in pages[other].values():\n                problems.append(f\"{address}: {other} does not link back\")\n", ""]),
+      but(S.languages, ["return sorted(problems)", "return problems"]),
+      but(S.languages, ["    return sorted(problems)", "        if problems:\n            return problems\n    return problems"]),
+      but(S.languages, ["if code not in CODES:", "if len(code) not in (2, 5, 9):"]),
+    ],
+    hints: [
+      "versions is a dictionary: code → address. versions.values() gives its addresses, so address not in versions.values() finds a page that forgets itself.",
+      "Go through for code, other in versions.items(). Check the code first. Then, if other is the page itself, continue.",
+      "pages[other] gives the lines of the other page. If address is not in pages[other].values(), it does not link back. Check that other is in pages before.",
+    ],
+    docs: [["Translate, or not?", "hreflang is for versions of the same page. It does not translate anything, and it does not move a page up."], ["The canonical address", "Each version keeps its own. If the French page says that the English one is the main version, the French one may disappear."]],
+    takeaway: "A link between two versions counts only when both pages say it. So check all the pages together, and not one at a time.",
+    skill: "python.seo-technical-audit.write",
+    objectives: { test_not_found: "python.data-validation.write" },
+  }),
+  step({
+    id: "py9.moved",
+    title: "The shop has moved three times",
+    concepts: ["seo-technical-audit", "loops", "dictionaries"],
+    goal: "Follow the old addresses to the last one, and find those that turn in circles.",
+    instructions: [
+      "At each new version of the site, the addresses changed. The server sends people from the old address to the new one: this is a redirect. After three moves, /lamp.html sends to a page, which sends to another, which sends to a third. Each step takes time, and Google gives up after ten.",
+      "moves holds the redirects: old address → new address. Write arrive(moves, address), which gives two values: the last address and the number of steps. An address that did not move: itself and 0.",
+      "Two redirects can send to each other for ever. In this case, the last address is None. The number of steps is then the number of different addresses that you met.",
+      "Then write shorten(moves): a new dictionary where each old address goes straight to its last one. Leave out those that never arrive.",
+    ],
+    starter: S.moved.replace(/    seen = \[address\][\s\S]*?len\(seen\) - 1\n/, "    ...\n").replace(/    short = \{\}[\s\S]*?return short\n/, "    ...\n"),
+    solution: S.moved,
+    tests: tests(`
+def _arrive(moves, address, want):
+    got = arrive(moves, address)
+    assert isinstance(got, (tuple, list)) and len(got) == 2, f"Two values are expected: return address, steps. Yours is: {got!r}."
+    _said(tuple(got), want, f"arrive from {address}")
+
+def test_no_move():
+    """An address without a redirect: itself, in 0 steps."""
+    _arrive({"/a": "/b"}, "/new", ("/new", 0))
+
+def test_three_steps():
+    """Three redirects in a row."""
+    _arrive({"/a": "/b", "/b": "/c", "/c": "/d"}, "/a", ("/d", 3))
+
+def test_circle():
+    """/a sends to /b, which sends back to /a: two addresses, and nobody arrives."""
+    _arrive({"/a": "/b", "/b": "/a"}, "/a", (None, 2))
+    _arrive({"/a": "/a"}, "/a", (None, 1))
+
+def test_road_to_a_circle():
+    """The circle can start further, and not at the first address."""
+    _arrive({"/start": "/a", "/a": "/b", "/b": "/a"}, "/start", (None, 3))
+
+def test_shorten():
+    """Each old address goes to its last one, in one step."""
+    _said(shorten({"/a": "/b", "/b": "/c", "/x": "/c"}), {"/a": "/c", "/b": "/c", "/x": "/c"}, "The short redirects")
+    _said(shorten({"/a": "/b", "/b": "/c", "/c": "/d", "/d": "/e"}), {"/a": "/e", "/b": "/e", "/c": "/e", "/d": "/e"}, "The short redirects")
+
+def test_shorten_circle():
+    """An address that never arrives is left out."""
+    _said(shorten({"/a": "/b", "/b": "/a", "/x": "/y", "/z": "/a"}), {"/x": "/y"}, "The short redirects")
+
+def test_unchanged():
+    """The redirects received stay as they were."""
+    moves = {"/a": "/b", "/b": "/c"}
+    shorten(moves)
+    _said(moves, {"/a": "/b", "/b": "/c"}, "The redirects received")
+
+def test_new_data():
+    """Other moves, different at every test run."""
+    r = _random.Random(SEED)
+    moves, want = {}, {}
+    for n in range(5):
+        road = [f"/v{k}/{n}" for k in range(r.randint(2, 7))]
+        moves.update(zip(road, road[1:]))
+        want.update({old: road[-1] for old in road[:-1]})
+        _arrive(dict(zip(road, road[1:])), road[0], (road[-1], len(road) - 1))
+    items = list(moves.items())
+    r.shuffle(items)
+    _said(shorten(dict(items)), want, "The short redirects")`),
+    wrong: [
+      but(S.moved, ["return address, len(seen) - 1", "return address, len(seen)"]),
+      but(S.moved, ["    while address in moves:", "    if address in moves:"]),
+      but(S.moved, ["        if address in seen:", "        if address == seen[0] or len(seen) > 50:"]),
+      but(S.moved, ["        if last is not None:\n            short[old] = last", "        short[old] = last"]),
+      but(S.moved, ["    short = {}", "    short = dict(moves)"]),
+      but(S.moved, ["        last, steps = arrive(moves, old)\n        if last is not None:", "        last = moves.get(moves[old], moves[old])\n        if last not in moves:"]),
+    ],
+    hints: [
+      "while address in moves: address = moves[address]. The loop stops at an address that sends nowhere.",
+      "Keep a list of the addresses met. If the new one is already in it, you are in a circle: return None, len(seen).",
+      "shorten calls arrive for each old address, and keeps the first of the two values when it is not None.",
+    ],
+    docs: [["Moved for good", "The server answers 301 (or 308) when the move is final, and 302 when the old address will come back."], ["Not to the home page", "Send each old page to the page that replaces it. If nothing does, answer 404 or 410: a person who wanted a lamp does not want the home page."]],
+    takeaway: "Before each new version of a site, list the old addresses, say where each one goes, and check that it arrives in one step.",
+    skill: "python.seo-technical-audit.write",
+    objectives: { test_circle: "python.loops.write", test_road_to_a_circle: "python.loops.write" },
   }),
   step({
     id: "py9.slow-page",

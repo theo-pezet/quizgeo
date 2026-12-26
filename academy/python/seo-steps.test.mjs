@@ -16,6 +16,12 @@ const OTHERS = {
   sitemap: [
     `def compare(listed, pages):\n    good = []\n    for p in pages:\n        if p["status"] == 200 and p["noindex"] is False:\n            good.append(p["url"])\n    return [sorted(u for u in good if u not in listed), sorted({u for u in listed if u not in good})]`,
   ],
+  languages: [
+    `CODES = {"en", "fr", "de", "en-GB", "x-default"}\ndef language_problems(pages):\n    found = set()\n    for a in pages:\n        others = set(pages[a].values())\n        if a not in others:\n            found.add(a + ": does not list itself")\n        for code in set(pages[a]) - CODES:\n            found.add(a + ": unknown code " + code)\n        for b in others - {a}:\n            if b not in pages:\n                found.add(f"{a}: {b} was not found")\n            elif a not in pages[b].values():\n                found.add(f"{a}: {b} does not link back")\n    return sorted(found)`,
+  ],
+  moved: [
+    `def arrive(moves, address, seen=()):\n    if address in seen:\n        return None, len(seen)\n    if address not in moves:\n        return address, len(seen)\n    return arrive(moves, moves[address], seen + (address,))\n\ndef shorten(moves):\n    return {old: arrive(moves, old)[0] for old in moves if arrive(moves, old)[0]}`,
+  ],
   "slow-page": [
     `def seconds(files, megabits):\n    kilobits = 0\n    for f in files:\n        kilobits += f["kb"] * 8\n    return round(kilobits / (megabits * 1000), 3)\n\ndef too_large(files, shown):\n    out = []\n    for f in files:\n        if f.get("width") and f["width"] > 2 * shown[f["name"]]:\n            share = 4 * shown[f["name"]] ** 2 / f["width"] ** 2\n            out.append([f["name"], round(f["kb"] * (1 - share), 2)])\n    out.sort(key=lambda p: -p[1])\n    return out`,
   ],

@@ -379,3 +379,9 @@ Quatre activités `py8.first-*` au début du module SQL : `columns` (`SELECT`), 
 
 - Une requête est un dictionnaire ou un texte donné à une fonction ; rien n'écoute le réseau.
 - **Compétences ajoutées (3) :** `web-backends.write`, `.debug`, `.read`.
+
+## Aller plus loin avec les fonctions (26 décembre 2026)
+
+**`python/content/function-steps.mjs`**, module `functions-further`, cinq activités `py9.fn-*` après les classes : `key`, `yield`, `wrap` (décorateur), `once` (à réparer), `read` (questions).
+
+- **Compétences ajoutées (4) :** `advanced-functions.write`, `.read`, `code-quality.debug`, `.read`.
