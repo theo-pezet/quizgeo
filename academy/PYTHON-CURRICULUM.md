@@ -365,3 +365,10 @@ Programmes de dix lignes au plus, aucune ligne plus large qu'un téléphone. Tou
 ## 23. Les premières requêtes SQL (25 décembre 2026)
 
 Quatre activités `py8.first-*` au début du module SQL : `columns` (`SELECT`), `rows` (`WHERE`), `order` (`ORDER BY`, `LIMIT`), `count` (`COUNT`, `SUM`, `AS`). Avant, la première requête demandait des colonnes, deux conditions et un double tri. Elles ont leur propre compétence, « Read one table in SQL », pour ne pas prouver à elles seules « Write SQL that filters, sorts and groups ». Tant que `ORDER BY` n'a pas été vu, l'ordre des lignes ne compte pas.
+
+## 24. Premiers pas avec les classes (26 décembre 2026)
+
+**`python/content/object-steps.mjs`**, module `objects-first-steps`, sept activités `py9.obj-*` après « Errors, debugging and tests » : `product`, `basket`, `shared` (à réparer), `stock`, `data` (`@dataclass`), `parent`, `choice` (questions).
+
+- **Compétences ajoutées (3) :** `classes-and-objects.write`, `.debug`, `.read`.
+- D'autres écritures justes passent, et les questions sont exécutées (`object-steps.test.mjs`).

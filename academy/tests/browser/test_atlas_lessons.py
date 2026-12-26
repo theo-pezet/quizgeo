@@ -322,3 +322,27 @@ def test_a_test_stopped_by_an_error_says_what_to_do_and_where(jspage):
     assert "Go to line 3" in why[0]
     assert all("Same problem" in text for text in why[1:])
     assert p.errors == []
+
+
+@pytest.mark.parametrize("width", [320, 1280])
+def test_the_project_shows_the_tools_of_a_data_check(jspage, width):
+    p = jspage
+    open_lesson(p, "order-engine")
+    p.set_viewport_size({"width": width, "height": 800})
+    tools = p.locator("#lessonTools")
+    assert not tools.locator("dl").is_visible()
+    tools.locator("summary").click()
+    assert "typeof null is also" in tools.inner_text()
+    assert too_wide(p, width) == []
+    # Reading it is not a help: nothing is recorded.
+    assert "with guidance" not in p.inner_text("#lessonWorkspace header + *")
+    # The example runs in the real sandbox and prints what the page says.
+    p.fill("#atlasJsCode", tools.locator("pre").inner_text() + "\n" + item_of(p, "order-engine")["solution"])
+    p.click("#lessonRun")
+    p.wait_for_function("() => document.querySelector('#lessonOutputs').innerText.includes('true false false')")
+    p.set_viewport_size({"width": 1280, "height": 800})
+    p.reload()
+    p.wait_for_selector("#nav button")
+    open_lesson(p, "functions")
+    assert p.locator("#lessonTools").count() == 0
+    assert p.errors == []

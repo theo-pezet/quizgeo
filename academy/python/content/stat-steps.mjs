@@ -87,7 +87,7 @@ def lucky_share(rng, a, b, times):
 a = [1] * 6 + [0] * 94
 b = [1] * 13 + [0] * 87
 print(difference(a, b))
-print(lucky_share(random.Random(7), a, b, 2000))
+print(lucky_share(random.Random(7), a, b, 500))
 `,
   interval: `def rate_interval(orders, visitors):
     if orders < 5 or visitors - orders < 5:
@@ -444,7 +444,7 @@ def lucky_share(rng, a, b, times):
 a = [1] * 6 + [0] * 94
 b = [1] * 13 + [0] * 87
 print(difference(a, b))
-print(lucky_share(random.Random(7), a, b, 2000))
+print(lucky_share(random.Random(7), a, b, 500))
 `,
       solution: S.shuffle,
       tests: tests(EXACT + `

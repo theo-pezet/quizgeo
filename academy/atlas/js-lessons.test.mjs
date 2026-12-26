@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getLesson, isLessonPage, centAdvice, lessonDifferences, lessonParagraphs, lessonStatus } from "./js-lessons.mjs";
+import { checkTools, getLesson, isLessonPage, centAdvice, lessonDifferences, lessonParagraphs, lessonStatus } from "./js-lessons.mjs";
 import { ATLAS_JS_MODULE2_WORK_ITEMS, evaluateAtlasJsCurriculumScenario, getAtlasJsCurriculumPlan } from "./js-curriculum.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./js-dom-curriculum.mjs";
 import { describeAtlasSessionSlot } from "../labs-atlas.mjs";
@@ -55,4 +55,23 @@ test("an amount one cent away, or not rounded, says where the cent comes from", 
   assert.match(centAdvice("147.82 (number)", "147.83 (number)"), /One cent away/);
   assert.match(centAdvice("22.28", "22.275"), /not rounded/);
   for (const [want, got] of [["86.4", "86.4"], ["86.4", "96"], ["9.9", "0"], ["\"a\"", "\"b\""], ["true", "false"], ["100", "undefined"], ["12", "error (TypeError)"]]) assert.equal(centAdvice(want, got), "", `${want} ${got}`);
+});
+
+test("the project shows the tools its data check needs, on another object", () => {
+  const { item } = getLesson("atlas.js-order-engine");
+  const tools = checkTools(item.id);
+  // Every tool used by the solution, and shown by no earlier exercise, is there.
+  const earlier = ATLAS_JS_MODULE2_WORK_ITEMS.filter((x) => x.kind !== "project").map((x) => x.explanation + x.guidedExample.code).join("");
+  for (const word of ["typeof", "isFinite", "Array.isArray", "=== null"]) {
+    assert.ok(item.solutionCode.includes(word) && !earlier.includes(word), word);
+    assert.ok(tools.rows.some(([code]) => code.includes(word)) && tools.code.includes(word), word);
+  }
+  // The example really prints what the page says.
+  const printed = [];
+  new Function("console", tools.code)({ log: (...values) => printed.push(values.join(" ")) });
+  assert.deepEqual(printed, [tools.output]);
+  // It does not give the answer.
+  assert.ok(!/order|items|customer|quantity|price/.test(tools.code));
+  assert.equal(checkTools("atlas.js-functions"), null);
+  assert.equal(checkTools("constructor"), null);
 });

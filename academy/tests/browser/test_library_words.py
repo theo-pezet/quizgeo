@@ -1,5 +1,6 @@
 """Library > Words: the words of the job, their French name and their lesson."""
 from conftest import saved
+from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
 from test_lessons import CONTRAST, open_lesson
 
 
@@ -57,3 +58,22 @@ def test_a_lesson_and_a_mission_explain_the_words_they_use(page):
     open_lesson(page, "executive", "mission.quarter")
     assert page.locator(".wordshere").count() == 1
     assert page.errors == []
+
+
+def test_a_word_of_code_leads_to_its_activity(jspage):  # noqa: F811
+    words(jspage)
+    jspage.fill("#wordSearch", "balise")
+    row = jspage.locator('tr[data-academy-word="Tag"]')
+    assert row.count() == 1
+    row.locator(".linkish").click()
+    jspage.locator("#formsCode, .forms-editor").first.wait_for()
+    words(jspage)
+    jspage.fill("#wordSearch", "embedding")
+    assert jspage.locator("#tradeWords .linkish").inner_text() == "Same meaning, other words"
+    assert jspage.errors == []
+
+
+def test_without_the_web_lab_the_word_stays(page):
+    words(page)
+    row = page.locator('tr[data-academy-word="Selector"]')
+    assert "sélecteur" in row.inner_text() and row.locator(".linkish").count() == 0
