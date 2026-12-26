@@ -2067,3 +2067,19 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contenu.** `py8.two-steps`, juste avant cette réparation : le code de départ fait la première étape ; l'apprenant la nomme, puis calcule la moyenne et le maximum. Six réponses fausses refusées (dont la moyenne par ligne), deux autres écritures acceptées (sous-requête, deux `WITH`), 300 tirages.
 
 **Limites.** Un `WITH` à la fois ; pas de requête récursive. Les exercices suivants ne changent pas. Inconnu de QA9.
+
+## D-242 — Python : lire, relire et écrire un fichier, une idée à la fois
+
+**Défaut de progression.** Méthode : pour chaque notion, comparer le premier exercice qui l'emploie dans son corrigé et le premier qui l'explique. `with open`, `DictReader`, `DictWriter`, `int`/`float` sur du texte et le regroupement arrivaient ensemble dans `py1.csv-totals` ; aucun exercice ne lisait un fichier avant.
+
+**Contenu.** `py9.file-lines`, `py9.file-rows`, `py9.file-write`, juste avant lui. Pièges tenus par les essais : dernière ligne sans fin, virgule dans un nom, colonnes dans un autre ordre, ancien fichier remplacé. 18 réponses fausses refusées, six autres écritures acceptées, 900 tirages.
+
+**Limites.** Oublier `encoding` ou `newline` n'est pas refusé : sans effet dans l'Academy, dit dans la documentation de l'exercice. Séparateur virgule seulement (le point-virgule des tableurs français n'est pas traité ici). Inconnus de QA9.
+
+## D-243 — Python : l'export d'un tableur français
+
+**Contenu.** `py9.file-french`, après `py1.csv-totals` : point-virgule, « 1 234,50 » avec ses trois espaces possibles, signe invisible (BOM) collé au nom de la première colonne. Ce fichier n'était traité qu'en pandas, bien plus loin.
+
+**Défaut corrigé.** Le conseil « le séparateur est peut-être `;` » exigeait `DictReader` sur la ligne même de l'erreur : jamais vrai dans un programme normal. Il lit maintenant le programme, et ne parle de colonne que si le nom est écrit sur la ligne (`totals[row["channel"]]` garde l'ancien conseil). Deux conseils de plus : signe invisible, milliers coupés par une espace. Défaut présent dans QA9.
+
+**Limites.** Tableur non ouvert : fichier fabriqué selon le format connu. Encodage Windows ancien (cp1252) non traité. La lecture française des nombres est donnée, pas devinée.
