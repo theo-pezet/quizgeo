@@ -18,6 +18,7 @@ export const PAGE_SKILLS = Object.freeze({
   "web.page-states.apply": "Show what can be clicked, and where the keyboard is",
   "web.page-search.apply": "Write the title, the description and the headings that a search result shows",
   "web.page-share.apply": "Write what other sites show of a page: a shared link, the price and the stock",
+  "web.page-landing.apply": "Make a page that keeps the promise of an advert",
   "web.page-repair.apply": "Find the cause of a customer's complaint in HTML and CSS",
 });
 
@@ -1804,5 +1805,203 @@ const product = {
   ],
 };
 
-export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter, guide, share, product].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
+// ---- The page where an advert arrives -------------------------------------------
+
+const BLOCKS = new Set(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "figcaption", "td", "th", "button", "label"]);
+// The words of the page in order, without its menu, until the form.
+function wordsBefore(page, stop) {
+  const out = [];
+  let done = false;
+  const visit = (node) => {
+    if (done || node === stop) { done = true; return; }
+    if (node.type !== "element" || node.tag === "nav") return;
+    if (BLOCKS.has(node.tag)) { const words = page.text(node); if (words) out.push({ tag: node.tag, words }); return; }
+    node.children.forEach(visit);
+  };
+  page.nodes.forEach(visit);
+  return out;
+}
+const formOf = (page) => page.all("form")[0] ?? null;
+const readFirst = (page) => wordsBefore(page, formOf(page)).map((b) => b.words).join(" ");
+const PRESSURE = /\bhurry\b|\blast (?:chance|lamps?|pieces?|one)\b|\b(?:almost|nearly) (?:sold out|gone)\b|\bselling fast\b|\bonly \w+ (?:left|lamps?|pieces?)\b|\b\w+ people (?:are looking|bought)\b/i;
+const EMPTY_BUTTON = /^(?:please )?(?:submit|send|ok|okay|go|yes|next|continue|validate|confirm|click|press|start|done)?(?: (?:here|now|form|the form|me|it|this))?[\s.!→>]*$/i;
+const landing = {
+  id: "atlas.forms-page-landing", kind: "activity",
+  title: "The page where the advert arrives",
+  summary: "Repair the page that people see after a click on an advert: the promise first, one thing to do, one field.",
+  skills: ["web.page-landing.apply"],
+  concept: [
+    "A person clicks on an advert because of a promise. The next page is called a landing page. In a few seconds, they look for the same words: the same product, the same price, the same date. When they read “Welcome”, they think that they are in the wrong place, and the shop has paid for the click.",
+    "So the first heading says what the advert says. Then come the facts that help to decide: the real price, the delivery, what happens if it is not the right one. All that before the button, as many people do not scroll.",
+    "Such a page has one thing to do. Each link of a menu is a way out. The menu is useful on the other pages of the shop, and not here.",
+    "Ask only what you need now. Each field makes some people leave. A birthday is not needed to keep a lamp, and it is personal: in many countries, the law also says to ask only for what is useful.",
+    "The button says what happens: “Keep a lamp for me”, and not “Submit”. And say only what is true. “Only 2 left!”, when 140 are on the shelf, brings one order and loses a customer.",
+  ],
+  example: '<main>\n  <h1>Blue bowl: two for €20 this week</h1>\n  <p>Usually €12.50 each. Made by hand, delivered in four days.</p>\n  <form action="/bowls" method="post">\n    <label for="mail">Your email</label>\n    <input id="mail" name="email" type="email" autocomplete="email" required>\n    <button>Keep two bowls for me</button>\n  </form>\n</main>',
+  brief: "The advert says: “Pier lamp, 15% off until 30 June. Delivered in three days.” In a week, 2,000 people click, and 6 keep a lamp. Everything they look for is on the page, under the form. The usual price is €24, so the lamp costs €20.40 until then. There are 140 of them in the workshop.",
+  tasks: [
+    "First heading: the Pier lamp. The 15% and the date come in it, or just after it.",
+    "Before the form: the new price next to the old one, the time of delivery, and the 30 days to send the lamp back.",
+    "Remove the menu. One link can stay, for the conditions.",
+    "The form asks for the email, and nothing else.",
+    "The button says what happens, and nothing on the page is false.",
+  ],
+  starter: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pier lamp | Harbor &amp; Pine</title>
+  <style>
+    img { max-width: 100%; height: auto; }
+    label, input { display: block; }
+    input, button { min-height: 44px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#lamps">All our lamps</a>
+    <a href="#shelves">Shelves</a>
+    <a href="#story">Our story</a>
+    <a href="#jobs">Work with us</a>
+  </nav>
+  <main>
+    <h1>Welcome to Harbor &amp; Pine!</h1>
+    <p id="story">We have worked with wood since 1987, in a small street by the old harbor. We love lamps, and we hope that you will love them too.</p>
+    <img src="lamp.svg" alt="A green lamp on a wooden table" width="600" height="450">
+    <p>The Pier lamp costs €24. Hurry, only 2 left!</p>
+
+    <form action="/keep" method="post">
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <label for="birthday">Birthday</label>
+      <input id="birthday" name="birthday" type="date" required>
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button>Submit</button>
+    </form>
+
+    <h2>Good to know</h2>
+    <p>15% off the Pier lamp until 30 June: €20.40. Delivered in three days in France.</p>
+    <p id="conditions">You have 30 days to send it back, and we pay the post. We write to you to ask for your address, and you pay when the lamp leaves the workshop.</p>
+    <p>Read <a href="#conditions">how to send a lamp back</a>.</p>
+  </main>
+</body>
+</html>
+`,
+  solution: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pier lamp | Harbor &amp; Pine</title>
+  <style>
+    img { max-width: 100%; height: auto; }
+    label, input { display: block; }
+    input, button { min-height: 44px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pier lamp: 15% off until 30 June</h1>
+    <p><strong>€20.40</strong> instead of €24. Delivered in three days in France.</p>
+    <p>Not the right one? You have 30 days to send it back: <a href="#conditions">read the conditions</a>.</p>
+    <img src="lamp.svg" alt="A green lamp on a wooden table" width="600" height="450">
+
+    <form action="/keep" method="post">
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button>Keep a lamp for me at €20.40</button>
+    </form>
+
+    <h2>Good to know</h2>
+    <p id="conditions">We pay the post when a lamp comes back. We write to you to ask for your address, and you pay when the lamp leaves the workshop.</p>
+    <p>Harbor &amp; Pine has worked with wood since 1987, in a small street by the old harbor.</p>
+  </main>
+</body>
+</html>
+`,
+  solutionNote: "Nothing new was written, apart from the button: the facts moved up, and the rest moved down or left. To know if it works, compare the two pages with the same advert, during the same days: “Two versions, fairly” in Module 8 shows how. Look at the lamps kept for 100 clicks, and not at the time spent on the page.",
+  hints: [
+    "Read the advert, then the first lines of the page. Which words are missing? They are all under the form.",
+    "Move the two sentences of “Good to know” above the <form>, with €20.40 next to €24. Then remove the whole <nav>.",
+    "In the form, keep the label, the field #email and the button. The words of the button can start with “Keep a lamp for me”.",
+  ],
+  checks: {
+    "promise-first": "The first words are the ones of the advert",
+    "price-clear": "The price is clear before the form",
+    "doubts-answered": "The delivery and the return come before the form",
+    "one-way": "There is one thing to do on this page",
+    "asks-little": "The form asks only for the email",
+    "button-speaks": "The button says what happens",
+    "only-true": "Nothing pushes people with false words",
+    "nothing-lost": "The lamp and the conditions are still there",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-landing.apply": ["promise-first", "price-clear", "doubts-answered", "one-way", "asks-little", "button-speaks", "only-true"] },
+  rules: [
+    { check: "promise-first", label: "Arriving from the advert", wants: "the Pier lamp, 15% and 30 June, in the heading or just after it", read: (page) => {
+      const ones = page.all("h1");
+      if (ones.length !== 1) return ones.length ? `The page has ${ones.length} <h1>. Keep one: the promise of the advert.` : "The page has no <h1>.";
+      const h1 = page.text(ones[0]);
+      if (!/\bpier lamp\b/i.test(h1)) return `The first heading says ${say(h1)}. The advert spoke of the Pier lamp.`;
+      const all = wordsBefore(page, formOf(page)), at = all.findIndex((b) => b.tag === "h1");
+      if (at < 0) return "The heading comes after the form. Put it at the top.";
+      const near = all.slice(at, at + 3).map((b) => b.words).join(" ");
+      if (!/\b15\s?%/.test(near)) return "The advert promised 15% off. The first lines do not say it.";
+      return /\b30(?:th)?(?: of)? june\b|\bjune 30(?:th)?\b/i.test(near) ? "" : "The advert said “until 30 June”. The first lines do not give the date.";
+    } },
+    { check: "price-clear", label: "Looking for the price before the form", wants: "€20.40, and the usual €24", read: (page) => {
+      const words = readFirst(page), known = figuresOf(words);
+      if (!known.includes(20.4)) return known.includes(24) ? "Before the form, people read €24 only. With 15% off, the lamp costs €20.40." : "There is no price before the form.";
+      return known.includes(24) ? "" : "€20.40 is there. Without the usual price next to it, €24, nobody sees what they win.";
+    } },
+    { check: "doubts-answered", label: "Reading what comes before the form", wants: "three days for the delivery, and 30 days to send it back", read: (page) => {
+      const words = readFirst(page);
+      if (!/\b(?:three|3) (?:working )?days\b/i.test(words)) return "The time of delivery is not given before the form: three days.";
+      return /\b(?:30|thirty)[ -]days?\b/i.test(words) ? "" : "Before the form, nothing says that the lamp can be sent back during 30 days.";
+    } },
+    { check: "one-way", label: "Counting the ways out", wants: "no menu, and one link at most", read: (page) => {
+      const links = page.all("a").length;
+      if (page.all("nav").length) return `The menu is still there. Each of its links is a way out, after a click that the shop has paid.`;
+      return links > 1 ? `The page has ${links} links. Keep one at most, for the conditions.` : "";
+    } },
+    { check: "asks-little", label: "Filling in the form", wants: "one field: #email, with its label", read: (page) => {
+      const form = formOf(page);
+      if (!form) return "There is no <form>.";
+      const all = ["input", "select", "textarea"].flatMap((tag) => page.all(tag, form)), extra = all.find((f) => f.attrs.id?.trim() !== "email");
+      if (extra) return `The form asks for ${labelOf(page, extra) ? say(labelOf(page, extra)) : nameField(extra)}. Is it needed to keep a lamp? Remove the field and its label.`;
+      if (!all.length) return "The form has no field: how can the shop answer?";
+      const [email] = all;
+      if (!same(email.attrs.type ?? "text", "email")) return 'The field has lost type="email".';
+      if (!email.attrs.name?.trim()) return "#email has no name. The form is sent without the address.";
+      if (email.attrs.required === undefined) return "#email is no longer required: the form can be sent empty.";
+      const loose = page.all("label").find((l) => l.attrs.for && !page.byId(l.attrs.for.trim()));
+      return labelProblem(page, email) || (loose ? `The label ${say(page.text(loose))} has lost its field. Remove it too.` : "");
+    } },
+    { check: "button-speaks", label: "Reading only the button", wants: "one button that sends, with what happens after", read: (page) => {
+      const problem = sendProblem(page), all = page.all("button");
+      if (problem) return problem;
+      if (all.length > 1) return `The page has ${all.length} buttons. Keep one: one page, one thing to do.`;
+      const words = page.text(all[0]);
+      return EMPTY_BUTTON.test(words) || words.split(/\s+/).length < 2 ? `The button says ${say(words)}. What happens after the click? Say it with the words of the customer.` : "";
+    } },
+    { check: "only-true", label: "Checking the words that push", wants: "only what the shop can prove", read: (page) => {
+      const words = pageText(page), push = PRESSURE.exec(words) ?? BOAST.exec(words);
+      return push ? `The page says ${say(push[0])}. There are 140 lamps, and the only true limit is 30 June.` : "";
+    } },
+    { check: "nothing-lost", label: "Comparing with the page before", wants: "the picture, the name of the shop and the conditions", read: (page) => {
+      const img = picture(page, "lamp.svg"), words = `${page.head.titles.join(" ")} ${pageText(page)}`;
+      if (!img) return "lamp.svg is no longer in the page.";
+      if (!img.attrs.alt?.trim()) return "The picture has lost its alt.";
+      if (!SHOP_NAME.test(words)) return "Nothing says which shop this is any more.";
+      return /\b(?:you|customers?|people) (?:only )?pay\b|\bpay(?:ment)? (?:only )?(?:when|after|once)\b/i.test(words) ? "" : "The page no longer says when people pay.";
+    } },
+    clean,
+  ],
+};
+
+export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter, guide, share, product, landing].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
 

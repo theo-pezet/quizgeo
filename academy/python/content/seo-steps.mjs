@@ -1,0 +1,344 @@
+// Can a search engine find this page? The file robots.txt, the list of pages
+// given to search engines, then the first cause that hides a page. Before the
+// audit of a whole site, in the next module. Nothing goes on the network.
+import { tests as kit, but } from "./web-steps.mjs";
+
+const step = (e) => ({ version: 1, kind: "function", mobile: ["py-web-1"], ...e });
+const tests = (body) => kit(`
+def _said(got, expected, what):
+    assert got is not None or expected is None, f"{what}: the function gives nothing back. Is a return missing?"
+    assert got == expected, f"{what}: {expected!r} is expected. Yours is: {got!r}."
+
+${body.trim()}`);
+
+const S = {
+  robots: `ROBOTS = """# the shop
+User-agent: *
+Disallow: /cart
+Disallow: /search
+Allow: /search/help
+Disallow: /la
+
+User-agent: PriceBot
+Disallow: /
+"""
+
+
+def read_rules(text):
+    """The rules for everybody (*): a list of (word, start of the address)."""
+    rules, names, reading = [], [], False
+    for line in text.splitlines():
+        word, colon, value = line.split("#")[0].partition(":")
+        word, value = word.strip().lower(), value.strip()
+        if word == "user-agent":
+            if reading:
+                names, reading = [], False
+            names.append(value)
+        elif word in ("allow", "disallow"):
+            reading = True
+            if "*" in names and value:
+                rules.append((word, value))
+    return rules
+
+
+def allowed(rules, path):
+    best, answer = -1, True
+    for word, start in rules:
+        if path.startswith(start):
+            longer = len(start) > best
+            if longer or (len(start) == best and word == "allow"):
+                best, answer = len(start), word == "allow"
+    return answer
+
+
+rules = read_rules(ROBOTS)
+for path in ["/", "/tables/oak", "/cart/pay", "/search/help/delivery", "/lamps/pier"]:
+    print(path, "yes" if allowed(rules, path) else "NO")
+`,
+  sitemap: `import xml.etree.ElementTree as ET
+
+
+SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://harbor-and-pine.example/</loc></url>
+  <url><loc>https://harbor-and-pine.example/lamps</loc></url>
+  <url><loc>https://harbor-and-pine.example/winter-sale</loc></url>
+  <url><loc>https://harbor-and-pine.example/thank-you</loc></url>
+</urlset>"""
+
+
+def addresses(xml):
+    root = ET.fromstring(xml.encode())
+    return [loc.text.strip() for loc in root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+
+
+def compare(listed, pages):
+    good = {p["url"] for p in pages if p["status"] == 200 and not p["noindex"]}
+    missing = sorted(good - set(listed))
+    wrong = sorted(set(listed) - good)
+    return missing, wrong
+
+
+shop = "https://harbor-and-pine.example"
+pages = [
+    {"url": shop + "/", "status": 200, "noindex": False},
+    {"url": shop + "/lamps", "status": 200, "noindex": False},
+    {"url": shop + "/tables", "status": 200, "noindex": False},
+    {"url": shop + "/winter-sale", "status": 404, "noindex": False},
+    {"url": shop + "/thank-you", "status": 200, "noindex": True},
+]
+missing, wrong = compare(addresses(SITEMAP), pages)
+print("to add:   ", missing)
+print("to remove:", wrong)
+`,
+  hidden: `def why_hidden(page, blocked):
+    if any(page["path"].startswith(start) for start in blocked):
+        return "blocked by robots.txt"
+    if page["status"] != 200:
+        return f"status {page['status']}"
+    if page.get("noindex"):
+        return "noindex"
+    other = page.get("canonical")
+    if other and other != page["path"]:
+        return f"the page names {other} instead"
+    return None
+
+
+blocked = ["/cart", "/la"]
+pages = [
+    {"path": "/tables", "status": 200, "noindex": False, "canonical": "/tables"},
+    {"path": "/lamps", "status": 200, "noindex": True, "canonical": "/lamps"},
+    {"path": "/shelves", "status": 200, "noindex": False, "canonical": "/"},
+    {"path": "/stools", "status": 200},
+    {"path": "/old-chair", "status": 404, "noindex": True},
+]
+for page in pages:
+    print(page["path"], "->", why_hidden(page, blocked))
+`,
+};
+
+const LOOP = `    best, answer = -1, True
+    for word, start in rules:
+        if path.startswith(start):
+            longer = len(start) > best
+            if longer or (len(start) == best and word == "allow"):
+                best, answer = len(start), word == "allow"
+    return answer
+`;
+
+export const SEO_STEPS = [
+  step({
+    id: "py9.robots",
+    title: "The lamps have disappeared from Google",
+    concepts: ["seo-technical-audit", "string-methods", "loops"],
+    goal: "Say which pages the file robots.txt closes to search engines.",
+    instructions: [
+      "Each site can have a small text file, robots.txt, which tells programs where they may go. “Disallow: /cart” closes every address that starts with /cart. Last month, somebody wanted to close /last-year, and wrote only /la. Since then, no lamp is in the results.",
+      "read_rules is written: it gives the rules that are for everybody, such as (\"disallow\", \"/cart\").",
+      "Write allowed(rules, path), which answers True or False. A rule speaks of a path that starts with its text. When several rules speak of the same path, the longest one decides, wherever it is in the file. With the same length, allow wins. With no rule, the path is open.",
+    ],
+    starter: S.robots.replace(LOOP, "    ...\n"),
+    solution: S.robots,
+    tests: tests(`
+SHOP = [("disallow", "/cart"), ("disallow", "/search"), ("allow", "/search/help"), ("disallow", "/la")]
+
+def test_open_and_closed():
+    """An address without a rule is open; /cart and all that follows are closed."""
+    for path, expected in [("/", True), ("/tables/oak", True), ("/cart", False), ("/cart/pay", False), ("/old/cart", True)]:
+        _said(allowed(SHOP, path), expected, path)
+
+def test_the_lamps():
+    """/la closes /lamps too."""
+    _said(allowed(SHOP, "/lamps/pier"), False, "/lamps/pier")
+    _said(allowed([("disallow", "/last-year")], "/lamps/pier"), True, "/lamps/pier, after the repair")
+
+def test_longest():
+    """The longest rule decides, wherever it is in the file."""
+    for rules in (SHOP, SHOP[::-1]):
+        _said(allowed(rules, "/search/help/delivery"), True, "/search/help/delivery")
+        _said(allowed(rules, "/search?q=lamp"), False, "/search?q=lamp")
+    _said(allowed([("allow", "/"), ("disallow", "/admin")], "/admin/x"), False, "/admin/x")
+
+def test_same_length():
+    """The same address in both: allow wins, in any order."""
+    both = [("disallow", "/shop"), ("allow", "/shop")]
+    for rules in (both, both[::-1]):
+        _said(allowed(rules, "/shop/1"), True, "/shop/1")
+
+def test_no_rule():
+    """No rule at all: everything is open. “Disallow: /” closes the whole site."""
+    _said(allowed([], "/lamps"), True, "/lamps")
+    _said(allowed([("disallow", "/")], "/lamps"), False, "/lamps with “Disallow: /”")
+
+def test_new_sites():
+    """Other sites, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(60):
+        rules = [(r.choice(["allow", "disallow"]), "/" + "/".join(r.choices("abc", k=r.randint(1, 3)))) for _ in range(r.randint(1, 6))]
+        path = "/" + "/".join(r.choices("abc", k=r.randint(1, 4)))
+        speak = [(len(s), w == "allow") for w, s in rules if path.startswith(s)]
+        _said(allowed(rules, path), max(speak)[1] if speak else True, f"{path} with {rules}")`),
+    wrong: [
+      but(S.robots, ["path.startswith(start)", "start in path"]),
+      but(S.robots, ["path.startswith(start)", "path == start"]),
+      but(S.robots, [' or (len(start) == best and word == "allow")', ""]),
+      but(S.robots, ["longer = len(start) > best", "longer = True"]),
+      but(S.robots, ["longer = len(start) > best", "longer = best < 0"]),
+      but(S.robots, ["best, answer = -1, True", "best, answer = -1, False"]),
+      but(S.robots, [LOOP, '    return not any(path.startswith(start) for word, start in rules if word == "disallow")\n']),
+    ],
+    hints: [
+      "path.startswith(start) says if a rule speaks of this path. Look at the rules one by one, and remember the best one until now: its length, and what it says.",
+      "Before the loop: best = -1 and answer = True. A longer rule replaces both. Is the length the same? Only an allow replaces the answer.",
+      "In one line: speak = [(len(start), word == \"allow\") for word, start in rules if path.startswith(start)]. The largest pair decides: max(speak)[1], as True is larger than False.",
+    ],
+    docs: [["What robots.txt does not do", "It asks programs not to read. It does not hide anything: everybody can open the file, and see the addresses in it. A closed page can even appear in the results, without its text, when other sites link to it."], ["Real files", "They can also hold * and $ inside an address: Disallow: /*.pdf$. This activity leaves them out."]],
+    takeaway: "One line of robots.txt can close half of a shop. Before you change it, try the new rules on the list of your best pages.",
+    skill: "python.seo-technical-audit.write",
+    objectives: { test_open_and_closed: "python.string-methods.write", test_no_rule: "python.string-methods.write" },
+  }),
+  step({
+    id: "py9.sitemap",
+    title: "The list that you give to search engines",
+    concepts: ["seo-technical-audit", "dictionaries", "data-validation"],
+    goal: "Compare the list of pages of a site with its real pages.",
+    instructions: [
+      "A sitemap is a file where the shop lists the pages that search engines should know. It is often written once, and then forgotten: new pages are missing, and old ones stay.",
+      "addresses is written: it reads the file and gives the list of its addresses. pages holds what a visit of the site found: the address, the status, and noindex (the page asks not to be in the results).",
+      "A good page answers 200 and does not say noindex. Write compare(listed, pages), which gives back two sorted lists: the good pages that are missing in the sitemap, then the addresses of the sitemap that are not good pages. An address that the visit did not find goes in the second list too.",
+    ],
+    starter: S.sitemap.replace(/def compare[\s\S]*?return missing, wrong\n/, "def compare(listed, pages):\n    ...\n").replace(/missing, wrong = compare[\s\S]*$/, "print(addresses(SITEMAP))\nprint(compare(addresses(SITEMAP), pages))\n"),
+    solution: S.sitemap,
+    tests: tests(`
+def _page(url, status=200, noindex=False):
+    return {"url": url, "status": status, "noindex": noindex}
+
+def _both(listed, pages, missing, wrong):
+    got = compare(listed, pages)
+    assert got is not None and got is not ..., "Your function gives nothing back. Is the return missing?"
+    assert isinstance(got, (tuple, list)) and len(got) == 2, f"Two lists are expected: return missing, wrong. Yours is: {got!r}."
+    _said(list(got[0]), missing, "Missing in the sitemap")
+    _said(list(got[1]), wrong, "To remove from the sitemap")
+
+def test_missing():
+    """Good pages that are not in the list, in alphabetical order."""
+    _both(["/a"], [_page("/c"), _page("/a"), _page("/b")], ["/b", "/c"], [])
+
+def test_not_good():
+    """A page that is gone, one that moved and one with noindex are not good pages."""
+    _both(["/a", "/old", "/thanks", "/moved"], [_page("/a"), _page("/thanks", noindex=True), _page("/old", 404), _page("/moved", 301)], [], ["/moved", "/old", "/thanks"])
+
+def test_bad_pages_are_not_missing():
+    """Nobody should add a page with an error, or one that says noindex."""
+    _both([], [_page("/old", 404), _page("/thanks", noindex=True), _page("/a")], ["/a"], [])
+
+def test_unknown():
+    """An address of the sitemap that the visit did not find."""
+    _both(["/a", "/ghost"], [_page("/a")], [], ["/ghost"])
+
+def test_twice():
+    """An address written twice in the sitemap comes out once."""
+    _both(["/a", "/x", "/x"], [_page("/a"), _page("/x", 410)], [], ["/x"])
+
+def test_new_sites():
+    """Another site, different at every test run."""
+    r = _random.Random(SEED)
+    pages = [_page(f"/p{n:02d}", r.choice([200, 200, 200, 404, 301]), r.random() < 0.2) for n in range(30)]
+    r.shuffle(pages)
+    listed = [p["url"] for p in pages if r.random() < 0.6] + ["/ghost"]
+    good = [p["url"] for p in pages if p["status"] == 200 and not p["noindex"]]
+    _both(listed, pages, sorted(u for u in good if u not in listed), sorted(u for u in listed if u not in good))`),
+    wrong: [
+      but(S.sitemap, [' and not p["noindex"]', ""]),
+      but(S.sitemap, ['p["status"] == 200 and ', ""]),
+      but(S.sitemap, ['p["status"] == 200', 'p["status"] < 400']),
+      but(S.sitemap, ["sorted(good - set(listed))", "[u for u in good if u not in listed][::-1]"], ['good = {p["url"] for p in pages if p["status"] == 200 and not p["noindex"]}', 'good = [p["url"] for p in pages if p["status"] == 200 and not p["noindex"]]'], ["sorted(set(listed) - good)", "sorted(set(listed) - set(good))"]),
+      but(S.sitemap, ["sorted(set(listed) - good)", "sorted(u for u in listed if u not in good)"]),
+      but(S.sitemap, ["sorted(set(listed) - good)", 'sorted(p["url"] for p in pages if p["url"] in listed and p["url"] not in good)']),
+      but(S.sitemap, ["return missing, wrong", "return wrong, missing"]),
+    ],
+    hints: [
+      "Start with the good pages: the address of each page whose status is 200 and whose noindex is False. A set is the right container, as you only ask who is in and who is not.",
+      "With two sets a and b, a - b keeps what is in a and not in b. You need this twice, once in each direction.",
+      "missing = sorted(good - set(listed)) and wrong = sorted(set(listed) - good). sorted gives a list back.",
+    ],
+    docs: [["What a sitemap does", "It helps a search engine to find the pages, above all on a large or a new site. It does not make a page appear, and it does not move it up."], ["A name with braces", "In this file, all the tags belong to a namespace. ElementTree writes it before the name of the tag: {address}loc."]],
+    takeaway: "Two lists that should be the same never stay so. Compare them with a program, each week, in both directions.",
+    skill: "python.seo-technical-audit.write",
+    objectives: { test_unknown: "python.data-validation.write", test_twice: "python.data-validation.write" },
+  }),
+  step({
+    id: "py9.why-hidden",
+    kind: "debug",
+    title: "Repair: the first reason that hides a page",
+    concepts: ["seo-technical-audit", "conditionals", "dictionaries"],
+    goal: "Give the cause that must be repaired first when a page is not in the results.",
+    instructions: [
+      "The page of the lamps says noindex. Somebody removed noindex, waited for a month, and nothing changed: robots.txt was closing the page, so no search engine could read it again. The causes have an order.",
+      "why_hidden(page, blocked) gives one cause only, the first in this order: the path starts with a text of blocked; the status is not 200; the page says noindex; its canonical address, the one it gives as the real one, is another page. If nothing hides it: None.",
+      "The program gives the wrong cause for /lamps and /old-chair, and stops on /stools, whose noindex and canonical are not known. A field that is not there hides nothing. Repair it.",
+    ],
+    starter: S.hidden.replace(/def why_hidden[\s\S]*?return None\n/, `def why_hidden(page, blocked):
+    if page["noindex"]:
+        return "noindex"
+    if page["canonical"] != page["path"]:
+        return f"the page names {page['canonical']} instead"
+    if page["status"] != 200:
+        return f"status {page['status']}"
+    if page["path"] in blocked:
+        return "blocked by robots.txt"
+    return None
+`),
+    solution: S.hidden,
+    tests: tests(`
+def _page(path="/lamps", status=200, **more):
+    return {"path": path, "status": status, **more}
+
+def test_one_cause():
+    """Each cause alone."""
+    _said(why_hidden(_page("/cart/pay"), ["/cart"]), "blocked by robots.txt", "/cart/pay")
+    _said(why_hidden(_page(status=404), []), "status 404", "A page with 404")
+    _said(why_hidden(_page(noindex=True), []), "noindex", "A page with noindex")
+    _said(why_hidden(_page(canonical="/"), []), "the page names / instead", "A page whose canonical is /")
+
+def test_nothing_hides_it():
+    """A page with nothing wrong, in full or with missing fields: None."""
+    for page in (_page(noindex=False, canonical="/lamps"), _page(), _page(noindex=None, canonical=None), _page(canonical="")):
+        _said(why_hidden(page, ["/cart", "/lamps-old"]), None, str(page))
+
+def test_closed_first():
+    """A closed page: nobody can read its status, its noindex or its canonical."""
+    _said(why_hidden(_page(status=404, noindex=True, canonical="/"), ["/x", "/la"]), "blocked by robots.txt", "A closed page with three other problems")
+
+def test_status_before_the_page():
+    """Without a 200, what the page says does not count."""
+    _said(why_hidden(_page(status=301, noindex=True, canonical="/"), []), "status 301", "A page that moved")
+    _said(why_hidden(_page(noindex=True, canonical="/"), []), "noindex", "A page with noindex and another canonical")
+
+def test_new_pages():
+    """Other pages, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(80):
+        page = _page(r.choice(["/lamps", "/tables", "/last"]), r.choice([200, 200, 200, 404, 503]), noindex=r.random() < 0.3, canonical=r.choice(["/lamps", "/tables", None]))
+        blocked = r.sample(["/la", "/t", "/cart"], r.randint(0, 2))
+        closed = any(page["path"][:len(b)] == b for b in blocked)
+        causes = [(closed, "blocked by robots.txt"), (page["status"] != 200, f"status {page['status']}"), (page["noindex"], "noindex"), (page["canonical"] not in (None, page["path"]), f"the page names {page['canonical']} instead")]
+        _said(why_hidden(page, blocked), next((text for true, text in causes if true), None), f"{page}, blocked: {blocked}")`),
+    wrong: [
+      but(S.hidden, ['any(page["path"].startswith(start) for start in blocked)', 'page["path"] in blocked']),
+      but(S.hidden, ['page.get("noindex")', 'page["noindex"]']),
+      but(S.hidden, ["if other and other", "if other"]),
+      but(S.hidden, ['    if page["status"] != 200:\n        return f"status {page[\'status\']}"\n', ""], ['        return f"the page names {other} instead"\n', '        return f"the page names {other} instead"\n    if page["status"] != 200:\n        return f"status {page[\'status\']}"\n']),
+      but(S.hidden, ['if page.get("noindex"):', 'if "noindex" in page:']),
+    ],
+    hints: [
+      "First the order: the program must ask its four questions in the order of the instructions. The first true answer wins.",
+      "in blocked looks for the same text exactly. The rule speaks of all the paths that start with it: any(path.startswith(start) for start in blocked).",
+      "page.get(\"noindex\") gives None when the field is not there, and None counts as false. For the canonical: other = page.get(\"canonical\"), then if other and other != page[\"path\"].",
+    ],
+    docs: [["Why the order matters", "A search engine first reads robots.txt, then asks for the page, then reads what the page says. A cause can only be seen when the ones before it are gone."], ["To take a page out of the results", "Leave it open in robots.txt and write noindex in it. If you close it, nobody can read the noindex."]],
+    takeaway: "A page that is not found has a first cause and maybe others behind. Repair them in the order in which a search engine meets them.",
+    skill: "python.seo-technical-audit.write",
+    objectives: { test_nothing_hides_it: "python.dictionaries.write" },
+  }),
+];

@@ -182,7 +182,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 221 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 227 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -228,6 +228,8 @@ Les 221 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Une mission ouverte depuis la page Missions ne disait pas les leçons utiles | Information écrite seulement dans la page du chapitre | Liste dans le brief, avec durée et avancement (D-199) |
 | Dix projets Python guidés presque introuvables | Cachés dans une liste déroulante réglée sur « Empty project » | Liste avec but, niveau et consignes ; liens depuis les modules (D-200) |
 | Un projet Python n'était jamais terminé, ni les parcours qui le contiennent | Aucun critère de fin | Code écrit, conclusion écrite et auto-évaluation complète (D-201) |
+| Une bonne réponse refusée environ 2 fois sur 100 dans « 200 answers, or ten questions? » (jamais publié) | mon contrôle au hasard comptait sur un tirage probable, pas certain | contrôle refait ; puis 492 829 tirages sur les 152 exercices, sans aucun refus injuste ; chaque exercice a ses propres tirages |
+| Un chapitre affiché deux fois dans les formules (jamais publié) | leçon « Stock » rangée hors de son chapitre | leçon déplacée ; vu par la CI, pas par moi |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -240,7 +242,7 @@ Les 221 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 1 055 tests réussis le 26 décembre (après D-221), 0 échec, `python/content.test.mjs` compris.
+- **Node :** 1 064 tests réussis le 26 décembre (après D-226), `python/content.test.mjs` compris. 1 061 en un seul passage dans une copie ; les trois autres y manquaient de fichiers ou de temps (plusieurs balayages en même temps) et ont été rejoués seuls, avec succès.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).
