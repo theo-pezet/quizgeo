@@ -18,6 +18,7 @@ import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
 import { loadDataFiles } from "./datafiles.mjs";
 import { codeText } from "../code-text.mjs";
+import { whyWrong } from "./content/why-wrong.mjs";
 import { BRIEFS } from "./content/briefs.mjs";
 import { PROJECT_GOALS, filesToWrite, instructionsHtml, writtenAnswer } from "./project-brief.mjs";
 import { PRACTICE_TEMPLATES } from "./content/harbor-pine.mjs";
@@ -419,7 +420,7 @@ export function createPythonUI(ctx) {
   <ol class="pyhints">${ex.hints.slice(0, v.hints).map((h) => `<li>${codeText(h)}</li>`).join("")}</ol>
   ${v.hints < 3 ? btn(["I need a hint", "Another hint", "Last hint"][v.hints], "py-hint-" + ex.id) : ""}
   ${isQuestions ? "" : `<details class="pydocs"><summary>See the tests</summary><p class="tiny muted">Tests marked “new data” draw different values at every test run.</p><pre class="pycode">${esc(ex.tests)}</pre></details>`}
-  <div class="pysolution">${v.solution ? `<h2>Solution</h2>${isQuestions ? `<ol>${ex.questions.map((q) => `<li><strong>${esc(q.options[q.answer])}</strong> ${esc(q.explain)}</li>`).join("")}</ol>` : `<pre class="pycode">${esc(ex.solution)}</pre>`}<p class="tiny muted">${codeText(ex.takeaway)}</p>` : btn("Show the solution", "py-solution-" + ex.id)}</div>
+  <div class="pysolution">${v.solution ? `<h2>Solution</h2>${isQuestions ? `<ol>${ex.questions.map((q) => `<li><strong>${esc(q.options[q.answer])}</strong> ${codeText(q.explain)}</li>`).join("")}</ol>` : `<pre class="pycode">${esc(ex.solution)}</pre>`}<p class="tiny muted">${codeText(ex.takeaway)}</p>` : btn("Show the solution", "py-solution-" + ex.id)}</div>
  </section>
  ${isQuestions ? questionsSection(ex) : ` <section class="ws-main pyeditor" aria-label="Code">
   <div class="between"><span class="pyfile">main.py · Python</span><span class="tiny muted" id="pySaved" role="status" data-state="${esc(saveState)}">${esc(saveText)}</span></div>
@@ -453,7 +454,7 @@ export function createPythonUI(ctx) {
     return `<section class="ws-main pyeditor" aria-label="Questions">
   ${ex.code ? `<pre class="pycode" tabindex="0" role="region" aria-label="Code and output to read">${esc(ex.code)}</pre>` : ""}
   <form id="pyQuestions" data-exercise="${esc(ex.id)}">
-  ${ex.questions.map((q, qi) => `<fieldset class="choice"><legend><strong>${qi + 1}. ${esc(q.prompt)}</strong></legend>${q.options.map((o, oi) => `<label><input type="radio" name="${esc(q.id)}" value="${oi}"${res?.chosen[q.id] === oi ? " checked" : ""}> ${esc(o)}</label>`).join("")}${res ? `<p class="tiny ${res.chosen[q.id] === q.answer ? "" : "pyfail"}">${res.chosen[q.id] === q.answer ? "✓ Right." : "✗ Not quite."} ${esc(q.explain)}</p>` : ""}</fieldset>`).join("")}
+  ${ex.questions.map((q, qi) => `<fieldset class="choice"><legend><strong>${qi + 1}. ${codeText(q.prompt)}</strong></legend>${q.options.map((o, oi) => `<label><input type="radio" name="${esc(q.id)}" value="${oi}"${res?.chosen[q.id] === oi ? " checked" : ""}> ${codeText(o)}</label>`).join("")}${res ? `<p class="tiny ${res.chosen[q.id] === q.answer ? "" : "pyfail"}">${res.chosen[q.id] === q.answer ? "✓ Right." : `✗ Not quite. ${codeText(whyWrong(ex, q, res.chosen[q.id]) ?? "")}</p><p class="tiny">`} ${codeText(q.explain)}</p>` : ""}</fieldset>`).join("")}
   <p id="pyAnswerMsg" class="pyanswermsg" role="status"></p>
   <div class="actions">${btn("Check my answers", "py-answer-" + ex.id, true)}</div>
   </form>

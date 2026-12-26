@@ -22,6 +22,7 @@ import { stream } from "./sim/prng.mjs";
 import { uuid } from "./ids.mjs";
 import * as Q from "./sim/quarter.mjs";
 import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
+import { formulaText } from "./sheet/formula-text.mjs";
 import { signKey } from "./answer-sign.mjs";
 import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, solved as isSolved } from "./next-step.mjs";
 
@@ -148,14 +149,14 @@ export function createLessonsUI(ctx) {
     const exampleOpen = shownExample.has(l.id);
     return `<div class="workspace"><div class="lesson">
  <span class="eyebrow">EXPLANATION · ${l.minutes} MIN</span>
- ${l.explain.map((p) => `<p>${esc(p)}</p>`).join("")}
+ ${l.explain.map((p) => `<p>${formulaText(p)}</p>`).join("")}
  <div class="explain"><div class="formula">${lines(l.formula.text)}</div>${l.formula.note ? `<p class="tiny muted">${lines(l.formula.note)}</p>` : ""}</div>
  <h2>Worked example</h2>
- <p>${esc(l.example.context)}</p>
- ${exampleOpen ? `<ol class="workedsteps">${l.example.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p><strong>Answer:</strong> ${esc(l.example.answer)}</p>` : btn("Show the worked example", "l-example-" + l.id)}
+ <p>${formulaText(l.example.context)}</p>
+ ${exampleOpen ? `<ol class="workedsteps">${l.example.steps.map((s) => `<li>${formulaText(s)}</li>`).join("")}</ol><p><strong>Answer:</strong> ${formulaText(l.example.answer)}</p>` : btn("Show the worked example", "l-example-" + l.id)}
  ${demo(l)}
  <h2>Frequent mistakes</h2>
- ${l.mistakes.map((m) => `<p><strong>${esc(m.title)}.</strong> ${esc(m.text)}</p>`).join("")}
+ ${l.mistakes.map((m) => `<p><strong>${esc(m.title)}.</strong> ${formulaText(m.text)}</p>`).join("")}
  <h2>In practice</h2>
  <p>${esc(l.professional)}</p>
  <div class="actions">${btn("Practise this →", "l-tab-practice", true)}</div>
@@ -950,12 +951,12 @@ export function createLessonsUI(ctx) {
     const hints = isCheck ? [] : (exercise(p)?.hints ?? []);
     return `<div class="item${shown.sheet ? " item-sheet" : ""}" id="item-${esc(itemId)}">
  ${isCheck ? "" : `<p class="tag">Counts as: ${pendingLabel(st(), p, p.skills)}${support.length ? " · " + esc(support.join(", ")) : ""}</p>`}
- ${shown.context ? `<p>${esc(shown.context)}</p>` : ""}
+ ${shown.context ? `<p>${formulaText(shown.context)}</p>` : ""}
  ${shown.simulated ? '<p class="tag">Simulated data</p>' : ""}
  ${shown.chart ? chart(shown.chart) : ""}
  ${shown.table ? table(shown.table) : ""}
  ${shown.data.length ? `<div class="data">${shown.data.map((d) => `<div class="datum"><small>${esc(d.label)}</small><strong>${esc(d.value)}</strong></div>`).join("")}</div>` : ""}
- <p><strong>${esc(shown.question)}</strong></p>
+ <p><strong>${formulaText(shown.question)}</strong></p>
  ${isCheck || shown.sheet ? "" : '<p class="muted tiny">Round to two decimals unless asked otherwise. A unit is optional but must match (€, %, ×, points). No thousands separators.</p>'}
  <form id="item" data-slot="${esc(slot)}"${shown.sheet ? " data-sheet" : ""}>${shown.sheet ? grid(slot, shown.sheet, shown.fields) : shown.fields.map((f, i) => field(slot, f, i)).join("")}
  <p role="alert" class="fielderror" id="itemError"></p><button class="btn primary">${isCheck ? "Check" : "Check my answer"}</button></form>
@@ -963,7 +964,7 @@ export function createLessonsUI(ctx) {
    isCheck
      ? ""
      : `<div class="actions">${p.hint < 3 ? btn(HINT_BUTTONS[p.hint], "l-hint-" + ref) : ""}${slot.startsWith("rv:") || l.kind === "mission" ? "" : btn("Skip to a new case", "l-next-" + ref)}</div>
- ${p.hint ? `<div class="explain" tabindex="-1" id="hint">${hints.slice(0, p.hint).map((h, i) => `<p><strong>Hint ${i + 1}</strong> · ${esc(h)}</p>`).join("")}${btn("Back to answer", "l-focus")}</div>` : ""}`
+ ${p.hint ? `<div class="explain" tabindex="-1" id="hint">${hints.slice(0, p.hint).map((h, i) => `<p><strong>Hint ${i + 1}</strong> · ${formulaText(h)}</p>`).join("")}${btn("Back to answer", "l-focus")}</div>` : ""}`
  }</div>`;
   }
 
@@ -996,11 +997,11 @@ export function createLessonsUI(ctx) {
  ${r.items
    .map(
      (it) =>
-       `<p><strong>${esc(it.label)} · ${it.status}</strong><br>Your answer: ${show(it)}${it.status === "correct" ? "" : `. Expected: ${expected(it)}`}${it.message ? `<br>${esc(it.message)}` : ""}</p>`,
+       `<p><strong>${esc(it.label)} · ${it.status}</strong><br>Your answer: ${show(it)}${it.status === "correct" ? "" : `. Expected: ${expected(it)}`}${it.message ? `<br>${formulaText(it.message)}` : ""}</p>`,
    )
    .join("")}
- <ol class="workedsteps">${(ex?.steps ?? r.attempt.snapshot.steps ?? []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
- ${ex?.takeaway ? `<p><strong>In practice:</strong> ${esc(ex.takeaway)}</p>` : ""}</div>${stuck}
+ <ol class="workedsteps">${(ex?.steps ?? r.attempt.snapshot.steps ?? []).map((s) => `<li>${formulaText(s)}</li>`).join("")}</ol>
+ ${ex?.takeaway ? `<p><strong>In practice:</strong> ${formulaText(ex.takeaway)}</p>` : ""}</div>${stuck}
  <div class="actions">${
    inReview
      ? btn(dueReviews(st()).length ? "Next review →" : "Back to reviews", "l-reviews", true) + btn("Open the lesson", "l-lesson-" + l.id)

@@ -79,3 +79,17 @@ def test_every_exercise_page_is_complete_with_its_hints_and_solution(page):
             click("py-pane-" + pane)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{ex_id} {pane}"
     assert page.errors == []
+
+
+def test_a_wrong_choice_says_why_it_is_wrong(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    _open(page, "py3.pd-predict")
+    act(page, "py-pane-main")
+    fields = page.locator("#pyQuestions fieldset")
+    for i in range(fields.count()):
+        fields.nth(i).locator("input").nth(0).check()
+    act(page, "py-answer-py3.pd-predict")
+    first = fields.nth(0).locator("p").all_inner_texts()
+    assert first[0].startswith("✗ Not quite. That would count the missing amount as 0.") and first[1].startswith("mean() skips NaN")
+    assert fields.nth(1).locator("p").all_inner_texts()[0].startswith("✓ Right.") and fields.nth(1).locator("p").count() == 1
+    assert page.evaluate("document.documentElement.scrollWidth") <= 390
