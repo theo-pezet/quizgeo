@@ -323,6 +323,19 @@ const FORMULAS = {
     const receipts = sales - (sales * late) / 100 + lastMonthLate;
     return { receipts, closing: opening + receipts - stock - ops };
   },
+  "bud.stock-point": ({ day, wait, busy, stock }) => {
+    let days = 0;
+    while (stock - day * (days + 1) >= busy) days++;
+    return { usual: day * wait, safety: busy - day * wait, days };
+  },
+  "bud.stock-order": ({ price, lower, clear, month, months, lot }) => {
+    const sold = month * months, small = sold * price, big = sold * lower + (lot - sold) * (lower - clear);
+    return { small, big, choice: big < small ? 0 : big > small ? 1 : 2 };
+  },
+  "bud.stock-empty": ({ day, brings, days, ads }) => {
+    const normal = (day * brings - ads) * days;
+    return { missing: normal + ads * days, stopped: normal, lamps: day * days };
+  },
   "bud.cash-profit": ({ customers, cac, monthly, months }) => ({ out: customers * cac, in: customers * monthly * months }),
   // Tables: the same figures, reached line by line and not by group.
   "sheet.first-amounts": ({ rows }) => Object.fromEntries(rows.map((x, i) => ["D" + (i + 2), Array(x.quantity).fill(x.price).reduce((a, b) => a + b, 0)])),
@@ -942,6 +955,7 @@ test("worked examples are arithmetically right", () => {
     "bud.marginal": [[15000 / 520, 28.85], [5000 / 120, 41.67]],
     "bud.scenarios": [[3000 * 50 * 0.4 - 45000, 15000], [3000 * 0.85, 2550], [2550 * 50 * 0.4 - 45000, 6000], [3000 * 1.15, 3450], [3450 * 50 * 0.4 - 45000, 24000]],
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
+    "bud.stock": [[6 * 10, 60], [84 - 60, 24], [60 + 24, 84], [(120 - 84) / 6, 6]],
     "bud.cash": [[80000 * 0.8 + 6000, 70000], [40000 + 25000, 65000], [30000 + 70000 - 65000, 35000]],
     "stat.centre": [[50 + 52 + 55 + 58 + 60 + 61 + 64 + 66 + 400, 866], [866 / 9, 96.22], [466 / 8, 58.25]],
     "stat.quantiles": [[1 + 8 * 0.25, 3], [63 - 35, 28]],

@@ -387,3 +387,4 @@
 - Module 18 de Python : compter qui est nommé, et le doute quand les réponses se ressemblent (D-219).
 - Mission « Should the lamp cost more? » : hausse d'un prix, essai par région, décision réversible (D-220).
 - Recherche : « raise the price », « inflation », « AI overviews », « visibility », « emailing » mènent au bon contenu.
+- Leçon Finance « Stock: when to order, and how many » : point de commande, grosse commande, rupture pendant une campagne (D-221).

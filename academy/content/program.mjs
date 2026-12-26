@@ -38,7 +38,7 @@ export const CHAPTERS = [
     id: "budgeting",
     title: "Budgeting & Forecasting",
     summary: "Income statement, marketing budgets, forecasts built from cohorts, variances, allocation at the margin, scenarios and cash.",
-    lessons: ["bud.pnl", "bud.operating", "bud.marketing-budget", "bud.revenue-forecast", "bud.cost-forecast", "bud.variance", "bud.allocation", "bud.marginal", "bud.scenarios", "bud.sensitivity", "bud.cash"],
+    lessons: ["bud.pnl", "bud.operating", "bud.marketing-budget", "bud.revenue-forecast", "bud.cost-forecast", "bud.variance", "bud.allocation", "bud.marginal", "bud.scenarios", "bud.sensitivity", "bud.cash", "bud.stock"],
     missions: ["mission.qbr"],
     planned: [],
   },

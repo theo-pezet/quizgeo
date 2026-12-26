@@ -7,6 +7,7 @@ import pytest
     ("inflation", "Should the lamp cost more?"),
     ("AI overviews", "Do AI assistants recommend us?"),
     ("visibility", "Do AI assistants recommend us?"),
+    ("inventory", "Stock: when to order, and how many"),
     ("emailing", "E-mail: read a newsletter in euros"),
 ])
 def test_a_word_of_the_trade_leads_to_the_subject(page, typed, found):

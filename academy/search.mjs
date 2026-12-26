@@ -49,7 +49,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "regex, regexp, regular expression, regular expressions, pattern matching": "patterns",
   "dropdown, drop down, menu button": "menu",
   "dark mode, night mode, dark theme": "theme",
-  "stock out, out of stock, stockout": "stock",
+  "stock out, out of stock, stockout, inventory, reorder point, safety stock": "stock",
   "callback, callbacks": "function",
   "redirect, redirection, open redirect, phishing": "signing in",
   "hallucination, hallucinations": "language model",

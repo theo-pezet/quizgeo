@@ -398,6 +398,11 @@ export const WHY_NOT = {
     ["Light for your desk", "It went to the right people, and still brings less for 1,000 e-mails. Look at the message itself."],
     ["Both the same", "Compare the two amounts for 1,000 e-mails: they are different."],
   ],
+  "bud.stock-order": [
+    ["The big order", "Its price for one lamp is lower, but the lamps left in autumn lose more than that. Compare the two totals."],
+    ["The small batches", "Nothing is left in autumn, but each lamp costs more. Here, the price off is worth more than the lamps left."],
+    ["Both the same", "Compare the two totals: they are different."],
+  ],
   "fin.promo-result": [
     ["It earned money, even", "Add the two changes. Together they are below 0: the shop would have more money without the promotion."],
     ["It earned money, then", "Look at the sign of each change, the promotion week first, then the two weeks together."],

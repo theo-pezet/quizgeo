@@ -1873,3 +1873,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées depuis l'énoncé ; seuils retrouvés en comptant lampe par lampe ; doute de l'essai (environ −30 % à +15 %) retrouvé par 4 000 tirages. Erreurs habituelles, mauvaises réponses et page à 390 px essayées.
 
 **Limites.** Chiffres inventés, textes relus par moi seul. La page dit de vérifier les règles du pays avant de montrer des prix différents, sans donner de droit. Inconnue de QA9 (même retour arrière que D-196).
+
+## D-221 — Leçon « Stock: when to order, and how many »
+
+**Pourquoi.** Une campagne peut vendre la dernière lampe un mardi et payer des clics toute la semaine. Le programme parlait de trésorerie, jamais du stock.
+
+**Contenu.** Point de commande et stock de sécurité ; grosse commande à prix réduit contre lampes qui restent ; rupture pendant que la publicité continue. Ce troisième exercice porte sur une erreur fréquente : ajouter la publicité à la perte, alors qu'elle est payée aussi un jour normal.
+
+**Contrôle.** Réponses recalculées par une autre méthode (le jour de commande est trouvé jour par jour). Aucune égalité entre les deux commandes sur 3 000 cas. Erreurs habituelles expliquées, page à 390 px essayée.
+
+**Limites.** Méthode simple : la période la plus chargée de l'an dernier, sans loi statistique. Frais de stockage et de commande laissés de côté. Textes relus par moi seul. Inconnue de QA9.
