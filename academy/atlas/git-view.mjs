@@ -20,6 +20,7 @@ export const GIT_COMMANDS = Object.freeze([
   ["git reset --soft HEAD~1", "take back the last commit, and keep its changes"],
   ["git revert 3f2a1bc", "write a commit that does the opposite of another"],
   ["git fetch / git pull / git push", "look at the server / receive / send"],
+  ["git config --global user.name \"Ana Silva\"", "keep a setting for this computer (without a value: show it)"],
   ["echo \"text\" > file.txt", "write a file again (>> adds a line)"],
   ["ls, cat file.txt, rm file.txt", "list the files, read one, delete one"],
 ]);

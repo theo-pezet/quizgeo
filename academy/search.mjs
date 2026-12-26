@@ -44,6 +44,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "sales, turnover": "revenue",
   "clv, lifetime value": "ltv",
   "github, gitlab, version control": "git",
+  "git config, please tell me who you are, author identity unknown, divergent branches, reconcile divergent branches, install git, git install": "a new computer",
   "accessibility, a11y, blind": "screen reader",
   "beginner, beginners, start, getting started": "your first",
   "split test, experiment": "a/b test",

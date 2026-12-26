@@ -69,6 +69,7 @@ export const CODE_WORDS = [
   g("Git and teamwork", [
     ["Repository", "dépôt", "The folder of a project, with all its past versions.", "atlas.forms-git-first"],
     ["Commit", "commit, enregistrement", "One saved step of a project, with a sentence that says why.", "atlas.forms-git-first"],
+    ["git config", "réglages de Git", "The command that tells Git who you are, and how it works on this computer. You need it once, before your first commit.", "atlas.forms-git-computer"],
     ["Branch", "branche", "A separate line of work. You can try something without touching the main version.", "atlas.forms-git-branches"],
     ["Merge", "fusion", "Bringing the work of a branch into another one.", "atlas.forms-git-branches"],
     ["Conflict", "conflit", "Two branches changed the same lines. Git cannot choose: a person does.", "atlas.forms-git-conflict"],

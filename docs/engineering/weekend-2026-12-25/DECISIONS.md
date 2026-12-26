@@ -2401,7 +2401,7 @@ Relecture complète des leçons Finance et marketing ajoutées depuis QA9 et des
 - la leçon de copywriting affirmait qu'une lampe de 6 W « ne chauffe jamais » et que « vos enfants peuvent la toucher ». C'est faux et risqué, dans une leçon sur la vérité. Remplacé par une lampe à batterie, corrigé avant la fusion de la PR 196 ;
 - trois corrections désignaient une réponse par sa place (« la deuxième est… ») alors que l'écran mélange l'ordre. Textes repris ; pour les deux leçons déjà fusionnées, par une version 4 et sans toucher aux précédentes. `content/answer-places.test.mjs` refuse maintenant cette formulation dans toutes les questions rapides.
 
-**Limites.** Relecture faite par la même personne que l'écriture : ce n'est pas une revue indépendante. Les douze missions ajoutées ont été relues ensuite sur un seul cas chacune, avec les chiffres sensibles recalculés (dates, intervalles, seuils) : rien à corriger. Les textes et réponses des 128 activités Python du module 9 ont été relus aussi : rien à corriger. Les exercices web n'ont pas été relus dans cette passe.
+**Limites.** Relecture faite par la même personne que l'écriture : ce n'est pas une revue indépendante. Les douze missions ajoutées ont été relues ensuite sur un seul cas chacune, avec les chiffres sensibles recalculés (dates, intervalles, seuils) : rien à corriger. Les textes et réponses des 128 activités Python du module 9 ont été relus aussi : rien à corriger. Les 101 activités web ajoutées ont été relues ensuite (textes, consignes, indices et notes) : une seule lacune, traitée en D-283.
 
 ## D-281 — Marketing : se faire connaître (couverture, répétition, notoriété)
 
@@ -2414,3 +2414,13 @@ Tout le chapitre Acquisition parlait de publicité qui vend tout de suite. Rien 
 Des missions montraient une agence qui vend, mais rien n'apprenait à en choisir une. La leçon couvre la demande écrite (le problème et non la solution), les façons de payer et ce que chacune récompense, l'embauche comparée à l'agence, le prix de la sortie et la propriété des comptes. Trois exercices, six questions, un mot de la Bibliothèque.
 
 **Limites.** Tarifs, salaires et chances d'arrêt inventés, sans référence de marché. Aucun conseil juridique : le droit du travail et le droit des contrats ne sont pas traités. « Trois agences, pas plus » est un choix d'usage. L'embauche ne compte ni le recrutement ni le départ.
+
+## D-283 — Git : un ordinateur que Git ne connaît pas
+
+Trouvé pendant la relecture, puis vérifié avec le vrai Git : un élève qui l'installe est arrêté à son premier commit (« Please tell me who you are »), puis à son premier `git pull` après le travail d'un collègue (« Need to specify how to reconcile divergent branches »). Le module 12 ne le disait nulle part, car son ordinateur simulé était déjà réglé. Une activité, `forms-git-computer`, fait vivre les deux refus et apprend `git config` : nom, adresse, `--global`, `init.defaultBranch`, `pull.rebase`. Deux notes, dans la première activité et dans celle du travail à plusieurs, y conduisent.
+
+**Contrat.** `atlas-git@1` est étendu avant sa première publication (absent de QA9). Les réglages n'existent que pour un exercice qui les demande, et les empreintes des onze autres n'ont pas changé. Menaces : rien n'est exécuté ni écrit hors de la mémoire ; noms de réglage limités à `section.nom`, 20 réglages, 200 caractères ; affichage par `esc`.
+
+**Contrôles.** Quatre scénarios nouveaux comparés au vrai Git, 160 suites aléatoires à l'écriture sans écart, quatre défauts volontaires tous refusés (le dernier après un contrôle ajouté), dix erreurs d'élève expliquées, 320 px.
+
+**Limites.** L'installation de Git, l'éditeur de texte qu'il ouvre parfois et la connexion à GitHub (mot de passe, clé) ne sont pas simulés. Certains ordinateurs inventent un nom au lieu de refuser. `pull.rebase true` est expliqué, pas joué. Revu seulement par son auteur.
