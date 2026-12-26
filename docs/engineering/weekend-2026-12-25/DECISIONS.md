@@ -2145,3 +2145,13 @@ Mesure par exercice du contrôle limité à 300 s : `py9.llm-doubt` et `py9.stat
 **Décision.** Couper, sans relever la limite ni retirer un essai : `pages` et `python lessons` ; `atlas lessons a-l` et `m-z` dans chacun des trois navigateurs. 10 groupes deviennent 14. Le nouveau `ci-parts.test.mjs` refuse un fichier d'essai absent de tous les groupes, ou présent dans deux.
 
 **Conséquence.** Une CI complète a maintenant 18 vérifications (19 quand Python change), au lieu de 14 et 15.
+
+## D-252 — Python : premiers pas avec les classes
+
+**Lacune.** L'application mobile a une unité « Classes and objects » ; la carte du programme la notait « à pratiquer » depuis le début, et rien ne la pratiquait. Deux exercices web demandent pourtant de compléter une classe tirée de `HTMLParser`.
+
+**Contenu.** Module `objects-first-steps`, sept activités avant les graphiques : un produit, un panier par client, une liste partagée par erreur (à réparer), un stock qui refuse de passer sous zéro, `@dataclass`, une classe tirée d'une autre, puis « classe, fonction ou dictionnaire ? ». Trois compétences. Trois mots au lexique. Deux conseils pour « takes no arguments » (oubli de `__init__` ou de `@dataclass`).
+
+**Contrôles.** 150 tirages par corrigé, réponses fausses refusées sur 100 tirages, 12 autres bonnes écritures acceptées, réponses des questions calculées par Python. Mutations survivantes : seulement dans les lignes d'exemple.
+
+**Limites.** Pas de `@property`, de méthode de classe ni de `Protocol`. Les types écrits ne sont pas vérifiés par Python (dit). Inconnu de QA9 : retour en arrière comme les autres modules nouveaux.

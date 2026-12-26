@@ -23,6 +23,7 @@ import pytest
     ("lire un fichier", "A file, line by line"),
     ("utf-8-sig", "The export of a French spreadsheet"),
     ("lead scoring", "Sell to companies: from a contact to a contract"),
+    ("object oriented", "A product that knows its price"),
     ("semantic search", "Same meaning, other words"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),

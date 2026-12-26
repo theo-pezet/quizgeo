@@ -426,3 +426,4 @@
 - Bibliothèque : 51 mots du code, du web, des bases, de Git et de l’IA (D-249).
 - JavaScript : les outils pour vérifier une donnée, montrés dans le projet qui les demande (D-250).
 - CI : groupe « pages » arrêté par sa limite de temps, sans échec ; groupes coupés, contrôle de couverture ajouté (D-251).
+- Python : module « Classes and objects: first steps », sept activités (D-252).
