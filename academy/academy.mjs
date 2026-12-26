@@ -1385,7 +1385,7 @@ function buildSearchIndex() {
     });
   }
 
-  for (const id of Object.keys(PROJECT_AFTER)) { // in the order of the lab
+  for (const id of Object.keys(PROJECT_AFTER)) {
     const t = PRACTICE_TEMPLATES[id] ?? PROJECT_TEMPLATES[id];
     add({ kind: "python", category: "Python project", title: t.label.replace(/^Project \d+ — /, ""), subtitle: PROJECT_GOALS[id], keywords: "guided project several files", lesson: t.files["README.md"], action: `py-pjshow-${id}` });
   }

@@ -54,7 +54,7 @@ def test_a_case_leads_to_its_project(page):  # noqa: F811
 
 
 def test_the_search_finds_a_guided_project(page):  # noqa: F811
-    for words, key in (("churn", "churn-model"), ("weekly report", "weekly-report"), ("guided project", "harbor-pine-orders")):
+    for words, key in (("churn", "churn-model"), ("weekly report", "weekly-report"), ("orders make money", "harbor-pine-orders")):
         page.keyboard.press("Control+k")
         page.fill("#globalSearchInput", words)
         row = page.locator("#globalSearch .search-result", has_text="Python project").first
