@@ -452,3 +452,4 @@
 - Questions Python : trois activités corrigées, contrôle par activité (D-269).
 - Python : durée des visites, cookies, CSRF et CORS (D-270).
 - ATLAS : « The review that was lost at the last word » (D-271).
+- PR 193 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `6873e31`.
