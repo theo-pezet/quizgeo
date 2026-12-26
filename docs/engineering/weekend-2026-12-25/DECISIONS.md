@@ -1785,3 +1785,15 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** 22 erreurs habituelles essayées, toutes refusées ; une autre écriture juste passe. Ce banc a trouvé une faiblesse dans un de mes tests (modifier l'export d'origine n'était pas vu) : corrigé avant publication.
 
 **Limites.** Chiffres inventés, textes relus par moi seul. Retour à QA9 avec ce projet commencé : son code accepte un modèle inconnu, donc le travail reste, sans sa consigne ni son corrigé (lu dans le code, non essayé).
+
+## D-212 — ATLAS : le lien partagé, et le prix lu par les moteurs
+
+**Manque.** Le Module 1B enseignait le titre et la description d'un résultat de recherche. Rien sur la carte d'un lien partagé (Open Graph), ni sur les données de produit (JSON-LD), deux tâches courantes d'un responsable de boutique en ligne.
+
+**Décision.** Deux activités à réparer, « The link that shows no picture » et « The price that nobody changed », et une compétence. L'aperçu imite la carte et la ligne de prix. Les vieux avis inventés doivent être retirés.
+
+**Sécurité.** Le moteur lit maintenant un seul type de script, celui des données : retiré du HTML, lu comme texte, jamais exécuté ni recopié dans l'aperçu. Quatre attaques ajoutées au test de l'aperçu, et toutes les anciennes rejouées avec la carte et la ligne de prix affichées. Le Runner n'est pas touché.
+
+**Stockage.** 101 exercices de ce type existent : la limite par personne passe de 100 à 150. Elle ne change pas le format.
+
+**Limites.** Ces contrôles ne remplacent pas l'outil d'un moteur ou d'un réseau. Données inventées, textes relus par moi seul. Retour à QA9 avec plus de 50 exercices ouverts : la section est refusée sans être touchée (limite déjà connue).

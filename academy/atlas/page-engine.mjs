@@ -77,6 +77,9 @@ function attributeProblem(tag, name, value) {
 // ---- Tags that are not closed --------------------------------------------
 
 const blank = (source, re) => source.replace(re, (m) => m.replace(/[^\n]/g, " "));
+// Data for other sites. It is text: read below, never run and never drawn. Every
+// other script stays an unknown tag.
+const DATA = /<script\s+type\s*=\s*(["'])application\/ld\+json\1\s*>([\s\S]*?)<\/script\s*>/gi;
 const STYLE = /<style(?:\s[^>]*)?>([\s\S]*?)<\/style\s*>/gi;
 
 // <aticle>: named before the tags that no longer match because of it.
@@ -226,7 +229,8 @@ export function readPage(source) {
   const code = typeof source === "string" ? source : "";
   const plain = blank(code, /<!--[\s\S]*?(?:-->|$)/g);
   const styles = [...plain.matchAll(STYLE)].map((m) => m[1]);
-  const html = blank(plain, STYLE);
+  const data = [...plain.matchAll(DATA)].map((m) => m[2]);
+  const html = blank(blank(plain, DATA), STYLE);
   const parsed = parseHtml(html);
   const nodes = bodyChildren(parsed);
   const css = parseCss(styles.join("\n"), dialect);
@@ -248,8 +252,9 @@ export function readPage(source) {
 
   const loose = /<\/?style/i.test(html) ? "The <style> block is not closed. Write </style> after your last rule." : "";
   const curly = CURLY_ATTRIBUTE.exec(html);
+  const script = /<script\b[^>]*>\s*[{[]/i.test(html) ? 'These data need <script type="application/ld+json">, and </script> after them. With another type, a browser would run them as JavaScript.' : "";
   const problems = [
-    misspelledTag(html) || loose || (curly ? `The quotes around the value of ${curly[1].toLowerCase()} are curly. HTML needs straight ones: ${curly[1].toLowerCase()}="…". Phones and documents often change them.` : balanceProblem(html)),
+    script || misspelledTag(html) || loose || (curly ? `The quotes around the value of ${curly[1].toLowerCase()} are curly. HTML needs straight ones: ${curly[1].toLowerCase()}="…". Phones and documents often change them.` : balanceProblem(html)),
     ...(curly ? [] : inTree),
     ...css.errors.map((e) => `CSS: ${e.message}`),
     parsed.limitsExceeded.length || css.limitsExceeded.length ? "The page is too long for this exercise." : "",
@@ -322,7 +327,7 @@ export function readPage(source) {
   };
 
   return {
-    problems, css, nodes, parent, above, style, inherited, head,
+    problems, css, nodes, parent, above, style, inherited, head, data,
     all: (tag, within = root) => elements(within, tag).filter((el) => el !== within),
     byId: (name) => elements(root).find((el) => el.attrs.id?.trim() === name) ?? null,
     text: (node) => (node ? cleanText(node) : ""),
@@ -400,11 +405,47 @@ export function searchResult(page, address) {
     description: cut(description, RESULT_LENGTH.description),
   };
 }
-function drawResult({ address, title, description }) {
-  return `<div role="note" aria-label="In a list of results" style="margin:0 0 24px;padding:12px 16px;border:1px solid #5f6b70;border-radius:8px;background:#ffffff;color:#20282b;font-size:1rem;text-align:left"><small style="color:#4d5156">In a list of results (an imitation)<br>${escapeText(address)}</small><br><span style="color:#1a0dab;font-size:1.15rem">${escapeText(title)}</span><br><span style="color:#4d5156">${escapeText(description || "No description: the search engine takes some words of your page.")}</span></div>`;
+// The data of a product (schema.org), written in JSON by the learner. A comma too
+// many is told once, and does not hide the rest.
+export function productData(page) {
+  if (!page.data.length) return { problem: 'There is no <script type="application/ld+json"> with its </script> in the page.', product: null };
+  let text = page.data[0].trim(), problem = "";
+  const parse = (code) => { try { return JSON.parse(code); } catch { return undefined; } };
+  let value = parse(text);
+  if (value === undefined) {
+    const lines = (at) => text.slice(0, at).split("\n").length, comma = /,\s*[}\]]/.exec(text), gap = /["\d}\]]\s*\n\s*"/.exec(text);
+    problem = /[“”„]/.test(text) ? "The data have curly quotes. JSON needs straight ones: \"name\"."
+      : comma ? `A comma comes just before } or ], on line ${lines(comma.index)} of the data. JSON refuses it: remove it.`
+      : /'\s*:|:\s*'/.test(text) ? "The data have single quotes. JSON needs double ones: \"name\"."
+      : gap ? `A comma is missing at the end of line ${lines(gap.index)} of the data.`
+      : "The data cannot be read. Check each quote, each comma and each brace.";
+    value = parse(text.replace(/,(\s*[}\]])/g, "$1"));
+  }
+  const list = (v) => (Array.isArray(v) ? v : [v]);
+  const all = list(value).flatMap((v) => (v && typeof v === "object" && Array.isArray(v["@graph"]) ? v["@graph"].map((x) => ({ "@context": v["@context"], ...x })) : [v])).filter((v) => v && typeof v === "object");
+  return { problem, product: all.find((v) => list(v["@type"]).includes("Product")) ?? null };
+}
+export const offerOf = (product) => { const o = Array.isArray(product?.offers) ? product.offers[0] : product?.offers; return o && typeof o === "object" ? o : null; };
+function drawOffer(page) {
+  const { problem, product } = productData(page), offer = offerOf(product), rating = product?.aggregateRating;
+  if (problem || !offer) return "Price and stock: nothing can be read.";
+  const said = (v) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, 40) : "?");
+  return `${rating && typeof rating === "object" ? `★ ${said(rating.ratingValue)} (${said(rating.reviewCount ?? rating.ratingCount)} reviews) · ` : ""}${said(offer.priceCurrency)} ${said(offer.price)} · ${said(offer.availability).replace(/^https?:\/\/schema\.org\//, "").replace(/([a-z])([A-Z])/g, "$1 $2")}`;
 }
 
-export function pagePreview(source, { address = "" } = {}) {
+// What a social network or a chat shows of a shared link: og: tags, read in <head>.
+export const shared = (page, name) => page.head.metas.filter((m) => [m.property, m.name].some((v) => v?.trim().toLowerCase() === "og:" + name));
+export const sharedText = (page, name) => shared(page, name)[0]?.content?.replace(/\s+/g, " ").trim() ?? "";
+function drawShared(page, { picture, shows }) {
+  const known = sharedText(page, "image") === picture ? shopPicture(shows) : null, address = /^https:\/\/([a-z0-9.-]+)/i.exec(sharedText(page, "url"));
+  const image = known ? `<img src="${escapeAttr(known.uri)}" alt="${escapeAttr(sharedText(page, "image:alt"))}" style="display:block;width:100%;height:auto">` : `<span style="display:block;padding:32px 16px;background:#e4e7e8;text-align:center">No picture</span>`;
+  return `<div role="note" aria-label="When someone shares the link" style="max-width:360px;margin:0 0 24px;border:1px solid #5f6b70;border-radius:8px;background:#ffffff;color:#20282b;font-size:1rem;text-align:left;overflow:hidden"><small style="display:block;padding:8px 16px;color:#4d5156">When someone shares the link (an imitation)</small>${image}<span style="display:block;padding:12px 16px"><small style="color:#4d5156">${escapeText(address ? address[1] : "no address")}</small><br><strong>${escapeText(sharedText(page, "title") || page.head.titles[0] || "No title")}</strong><br>${escapeText(sharedText(page, "description"))}</span></div>`;
+}
+function drawResult({ address, title, description, offer }) {
+  return `<div role="note" aria-label="In a list of results" style="margin:0 0 24px;padding:12px 16px;border:1px solid #5f6b70;border-radius:8px;background:#ffffff;color:#20282b;font-size:1rem;text-align:left"><small style="color:#4d5156">In a list of results (an imitation)<br>${escapeText(address)}</small><br><span style="color:#1a0dab;font-size:1.15rem">${escapeText(title)}</span><br><span style="color:#4d5156">${escapeText(description || "No description: the search engine takes some words of your page.")}</span>${offer ? `<br><strong>${escapeText(offer)}</strong>` : ""}</div>`;
+}
+
+export function pagePreview(source, { address = "", share = null, offer = false } = {}) {
   const page = readPage(source);
   return `<!doctype html>
 <html lang="en">
@@ -416,6 +457,6 @@ export function pagePreview(source, { address = "" } = {}) {
 <style>${BASE}
 ${sanitizeCss(page.css)}</style>
 </head>
-<body>${address ? drawResult(searchResult(page, address)) : ""}${page.nodes.map(draw).join("")}</body>
+<body>${address ? drawResult({ ...searchResult(page, address), offer: offer ? drawOffer(page) : "" }) : ""}${share ? drawShared(page, share) : ""}${page.nodes.map(draw).join("")}</body>
 </html>`;
 }
