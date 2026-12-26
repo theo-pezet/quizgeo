@@ -259,3 +259,7 @@
 - PR 143 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `e4cc7d9`.
 - NumPy et pandas : 326 conseils plus précis sur 1 264 programmes fautifs, deux conseils faux corrigés (D-145).
 - Jeu du trimestre : comparaison avec le budget du joueur, page plus lisible sur téléphone (D-146).
+- PR 144 fusionnée, CI verte (14 contrôles). `academy/qa12-ready` avancée à `7447df7`.
+- Finance : 25 corrections montrent maintenant le calcul, vérifié par un test (D-147).
+- Finance : une réponse calculée depuis ses propres réponses arrondies est acceptée et signalée, dans cinq exercices (D-148).
+- Finance : un mauvais choix reçoit maintenant sa raison (61 exercices, D-149).

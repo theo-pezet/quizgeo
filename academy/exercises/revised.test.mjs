@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { EXERCISES } from "./registry.mjs";
 import { REVISED, wording } from "./revised.mjs";
+import { SHOWN_STEPS } from "./shown.mjs";
 import * as P from "../progress.mjs";
 import { LESSONS } from "../content/index.mjs";
 
@@ -51,7 +52,7 @@ test("only the wording of the other exercises changes", () => {
 
 test("lessons serve the latest version", () => {
   const served = new Map(LESSONS.flatMap((l) => l.exercises ?? []).map((e) => [e.generator.id, e.generator.version]));
-  for (const [id, { from }] of Object.entries(REVISED)) assert.equal(served.get(id), from + 1, id);
+  for (const [id, { from }] of Object.entries({ ...REVISED, ...SHOWN_STEPS })) assert.equal(served.get(id), from + 1, id);
 });
 
 const grade = (lesson, item, seed, change) => {

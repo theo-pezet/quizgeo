@@ -86,6 +86,11 @@ export const STEPS = {
     steps: [`Variable costs: ${eur(P.cash.revenue)} × ${100 * P.cash.variableRate}% = ${eur(F.variable)}; paid now ${eur(F.paidNow)}`, `Cash: ${eur(P.cash.start)} + ${eur(P.cash.revenue)} − ${eur(F.paidNow)} − ${eur(P.cash.payableIn)} − ${eur(P.cash.fixed)} − ${eur(P.cash.ads)} = €${fmt(F.endCash)}`, `Profit: ${eur(P.cash.revenue)} − ${eur(F.variable)} − ${eur(P.cash.ads)} − ${eur(P.cash.fixed)} = €${fmt(F.profit)}`, `Suppliers owed rose from ${eur(P.cash.payableIn)} to ${eur(F.payableOut)}: cash fell less than the loss.`],
     takeaway: "A loss with a smaller cash drop is not a good month: the suppliers will be paid next month.",
   }),
+  // Version 2: the loss is written “−€16,000”.
+  "mission.quarter.cash@2": () => {
+    const e = STEPS["mission.quarter.cash@1"]();
+    return { ...e, id: "mission.quarter.cash@2", steps: e.steps.with(2, `Profit: ${eur(P.cash.revenue)} − ${eur(F.variable)} − ${eur(P.cash.ads)} − ${eur(P.cash.fixed)} = ${eur(F.profit)}`) };
+  },
   "mission.quarter.luck@1": () => ({
     ...base,
     id: "mission.quarter.luck@1",
@@ -133,7 +138,7 @@ export const MISSIONS = [
     exercises: [
       { id: "unit", level: 1, title: "Unit economics", generator: { id: "mission.quarter.unit", version: 1 }, skillOf: { Search: "acquisition.blended-cac.apply", Social: "acquisition.blended-cac.apply", Affiliates: "acquisition.blended-cac.apply", contrib1: "finance.contribution-margin.apply" } },
       { id: "marginal", level: 2, title: "The next euro", generator: { id: "mission.quarter.marginal", version: 1 }, skillOf: { marginal: "budget.marginal.apply", average: "acquisition.blended-cac.apply", gap: "budget.marginal.interpret" } },
-      { id: "cash", level: 3, title: "Cash vs profit", generator: { id: "mission.quarter.cash", version: 1 }, skillOf: { cash: "budget.cash.apply", profit: "budget.operating-margin.apply", choice: "budget.cash.interpret" } },
+      { id: "cash", level: 3, title: "Cash vs profit", generator: { id: "mission.quarter.cash", version: 2 }, skillOf: { cash: "budget.cash.apply", profit: "budget.operating-margin.apply", choice: "budget.cash.interpret" } },
       { id: "luck", level: 4, title: "Decision vs luck", generator: { id: "mission.quarter.luck", version: 1 }, skillOf: { luck: "executive.decision.apply", luckPct: "executive.decision.apply", gap: "executive.decision.apply", choice: "executive.decision.interpret" } },
     ],
     recommendation: {
