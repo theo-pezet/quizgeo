@@ -24,6 +24,7 @@ import { lessonById } from "../content/index.mjs";
 import { createClient } from "./client.mjs";
 import { failureHtml, returnedNothing } from "./check-help.mjs";
 import { explain } from "./errors.mjs";
+import { logicSlip } from "./logic-slips.mjs";
 import { PYTHON_PLANS, stepAtEnd, stepShown, withStep } from "./plans.mjs";
 import { zip } from "./zip.mjs";
 import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY, practisedFirst } from "./evidence.mjs";
@@ -859,8 +860,12 @@ export function createPythonUI(ctx) {
       : `${a.passed} / ${a.total} test details shown. Not saved — not confirmed as evidence: ${esc(why)}`;
     const stuck = persisted && !a.ok ? codeStuckText(missesInARow(s.attemptsOf(ex.id), (x) => x.ok), 3 - (view[ex.id]?.hints ?? 0)) : "";
     const help = { code: opCtx.launch?.code, told: new Set() };
+    const lines = r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br>${failureHtml(esc, t.message, ex.tests, t.name, help)}`}</li>`).join("");
+    // A Python error already has its advice. A wrong result has none: look for its cause in the code.
+    const slip = r.tests.every((t) => t.ok) || [...help.told].some(Boolean) || typeof help.code !== "string" ? null : logicSlip(help.code, ex.starter);
     el.innerHTML =
-      r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br>${failureHtml(esc, t.message, ex.tests, t.name, help)}`}</li>`).join("") +
+      lines +
+      (slip ? `<li class="tiny" id="pySlip"><span class="checkadvice">→ <strong>Look at line ${slip.line}.</strong> ${esc(slip.text)}</span></li>` : "") +
       (r.tests.some((t) => !t.ok && returnedNothing(t.message)) ? '<li class="tiny" id="pyNothing"><strong>None</strong> means that your function gave nothing back. Check that it ends with <code>return</code> and the value, and does not only print it.</li>' : "") +
       (stuck ? `<li id="pyStuck">${esc(stuck)}</li>` : "") +
       `<li class="muted tiny">${persisted ? summary : summary}</li>`;
