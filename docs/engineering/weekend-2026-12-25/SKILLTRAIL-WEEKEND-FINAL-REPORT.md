@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`462732b`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`7822475`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -100,6 +100,7 @@
 | 154 | `93c833b` | Python : quatre activités ajoutées (D-164) ; un indice sur des questions s'efface après 7 jours |
 | 155 | `68841f4` | ATLAS : un indice ne compte plus pour toujours (D-165) ; trois activités de débogage (D-166) |
 | 156 | `462732b` | ATLAS modules 2B et 6 : un deuxième exercice pour quatre compétences (D-167) |
+| 157 | `7822475` | ATLAS : « Practise again » propose d'abord ce qui a été réussi avec un indice (D-168) |
 
 ## C. Développements
 
