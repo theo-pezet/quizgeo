@@ -461,3 +461,4 @@
 - ATLAS : « Where did the buyers come from? » (D-276).
 - Marketing : leçon « Write words that sell, and that are true » (D-277).
 - SEO : exercice « They recommend a page that is gone » (D-278).
+- PR 196 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `8b8e794`.
