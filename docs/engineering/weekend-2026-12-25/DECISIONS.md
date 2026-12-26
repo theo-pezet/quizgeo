@@ -1827,3 +1827,31 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** 19 erreurs prévues refusées, 29 mutations automatiques : les 2 acceptées donnent le même résultat. Quatre autres écritures justes acceptées.
 
 **Limites.** SQLite seulement. Données inventées, textes relus par moi seul. Les deux exercices sont inconnus de QA9.
+
+## D-216 — Un laboratoire prévu n'est plus une impasse
+
+**Constat.** En ouvrant l'Academy comme un débutant sur téléphone : la page Learn annonçait « SEO & GEO », « Paid Acquisition » ou « AI Engineering » avec « no content yet », alors que des leçons, missions et activités sur ces sujets existent dans les laboratoires ouverts.
+
+**Décision.** Chaque laboratoire prévu liste ce qu'on peut déjà y faire (22 liens). Un appui sur sa ligne ouvre cette liste. Il reste « Planned » : rien n'est présenté comme fini. Le sommaire des Missions dit quels laboratoires chaque parcours utilise.
+
+**Contrôle.** Un test compare chaque titre à son contenu réel ; un autre ouvre les 22 liens dans un navigateur. Sans ATLAS, ses liens ne sont pas proposés.
+
+**Limites.** Le choix des liens est mon jugement. « Web Development » n'a pas de liste, car ATLAS le remplace.
+
+## D-217 — Mission « Do AI assistants recommend us? »
+
+**Pourquoi.** Les agences vendent maintenant de la « visibilité dans les réponses des IA ». Un futur responsable marketing recevra ces rapports ; aucun contenu n'apprenait à les lire.
+
+**Contenu.** Quatre étapes et un avis au propriétaire : la moitié des questions de l'agence contient déjà le nom de la boutique (52,5 % devient 5 %) ; un écart de 7 % à 10 % peut venir du hasard ; trois commandes laissent 66 € par mois ; l'abonnement demande sept fois plus de visites.
+
+**Contrôle.** Chaque chiffre est recalculé depuis l'énoncé ; 2 000 tirages montrent qu'un tel écart apparaît souvent sans aucun changement. Erreurs habituelles et mauvaises réponses expliquées. Essai complet dans le navigateur à 390 px.
+
+**Limites.** Chiffres inventés. L'intervalle suppose des réponses indépendantes, ce qui est optimiste : la correction le dit. Aucun assistant réel n'a été interrogé. Textes relus par moi seul. Inconnue de QA9 (même retour arrière que D-196).
+
+## D-218 — La page Missions, plus calme sur téléphone
+
+**Constat.** 8 430 px à 390 px de large : chaque étape de chaque parcours donnait sa raison, son résultat et « Not started ».
+
+**Décision.** Sur téléphone, seule l'étape suivante garde sa raison ; les autres gardent leur titre et ce qu'on y produit. « Not started » disparaît pour l'œil et reste lu par les lecteurs d'écran, comme dans la liste Python. L'étape suivante est aussi annoncée (`aria-current`). Rien ne change sur ordinateur.
+
+**Résultat.** 7 477 px, avec une mission de plus. Replier les parcours a été écarté : le sommaire du haut mène déjà à chacun, et un parcours fermé cacherait ce qu'il propose.

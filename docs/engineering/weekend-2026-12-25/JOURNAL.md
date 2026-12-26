@@ -381,3 +381,6 @@
 - SQL : « Do the customers of January come back? » et « Which link came just before the sale? », conseil sur les montants trop grands après un JOIN (D-215).
 - Suite Node complète relancée après D-215 : 1 043 réussis, 0 échec.
 - PR 179 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `0678197`.
+- Page Learn : les laboratoires prévus montrent le travail déjà disponible ; sommaire des Missions avec les laboratoires utilisés (D-216).
+- Mission « Do AI assistants recommend us? » : questions choisies, hasard, valeur des visites, prix (D-217).
+- Page Missions sur téléphone : étape suivante en entier, les autres en court (D-218).
