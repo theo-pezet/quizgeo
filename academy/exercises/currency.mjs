@@ -83,7 +83,9 @@ export function currencyGrowth(seed) {
   const r = rng("fin.currency-growth", seed);
   const g = r.pick([-8, -6, -5, 5, 6, 8]), apart = r.chance(0.6);
   const euro = (per, next) => ((1 + g / 100) * per) / next * 100 - 100;
-  const pairs = [[0.8, 0.9], [0.84, 0.92], [0.85, 0.9], [0.9, 0.85], [0.9, 0.8], [0.92, 0.84]].filter(([a, b]) => Math.abs(euro(a, b)) >= 1.5 && (euro(a, b) * g < 0) === apart);
+  // A change such as 6.875% has two fair roundings: leave it out.
+  const clear = (n) => Math.abs(n) >= 1.5 && Math.abs(((Math.abs(n) * 100) % 1) - 0.5) > 0.02;
+  const pairs = [[0.8, 0.9], [0.84, 0.92], [0.85, 0.9], [0.9, 0.85], [0.9, 0.8], [0.92, 0.84]].filter(([a, b]) => clear(euro(a, b)) && (euro(a, b) * g < 0) === apart);
   const [per, next] = r.pick(pairs), last = r.step(40000, 90000, 5000), now = Math.round((last * (100 + g)) / 100);
   return {
     id: `fin.currency-growth@1-${seed}`,
