@@ -20,6 +20,14 @@ export const WHY_WRONG = {
     q_day: ["Search engines are not the first problem: people themselves are stopped.", null, "A certificate does not change the speed.", "The DNS gives the number of the machine. It does not replace the certificate."],
     q_lock: ["Anybody can get a certificate, also a false shop.", "https says nothing about the code behind it.", "What the shop does with the number after it arrives is another question.", null],
   },
+  "py9.file-computer@1": {
+    q_name: ["The terminal did not even find Python: nothing says that it is broken.", "report.py was not opened yet. The command itself is missing.", null, "The terminal looks for a command on this computer, and not on the internet."],
+    q_folder: [null, "An empty program starts, and writes nothing. Here the file was not found.", "The message would say “Permission denied”.", "Any name is fine. The address in the message is what is wrong."],
+    q_module: ["pandas is not a file of the project. It is read by the first line, and comes from elsewhere.", "The word is right: pip finds it a few lines below with the same name.", "The message names a module. The program stopped before it looked for any sales.", null],
+    q_venv: ["The program does not run yet: these signs only say what is ready.", null, "pip will need the internet, but the sign says nothing about it.", "The speed is the same. Only the packages that Python can find have changed."],
+    q_morning: ["Python answers, so it is there. It does not find pandas.", null, "A copied package often lacks a part, and must be copied again at each new version.", "The next lines use pandas: the program would stop a little later."],
+    q_send: ["pip has read it on this computer. Ana needs it for hers.", "This is the project itself.", null, "Some folders are made for one computer, and are made again in a minute."],
+  },
   "py9.srv-cookie@1": {
     q_image: ["No click is needed: the browser loads the images of a page by itself.", "The browser hopes for a picture, but the shop runs its code before it answers.", null, "The stranger's page sees no text of the shop: only an image that does not load."],
     q_get: ["True, and it is not serious here: Ada may know the number of her own order.", null, "404 means that there is nothing at this address. A success is 200 or 204.", "Nobody types it. The length changes nothing."],

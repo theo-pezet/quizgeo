@@ -1,6 +1,6 @@
 # ATLAS Module 12 — Git
 
-Dix activités et un projet. ATLAS enseignait à écrire des pages, jamais à en garder les versions ni à travailler à plusieurs.
+Onze activités et un projet. ATLAS enseignait à écrire des pages, jamais à en garder les versions ni à travailler à plusieurs.
 
 | Exercice | Idée |
 |---|---|
@@ -15,6 +15,7 @@ Dix activités et un projet. ATLAS enseignait à écrire des pages, jamais à en
 | `forms-git-back` | `reset` avant l'envoi, `revert` après |
 | `forms-git-week` | projet : une semaine complète |
 | `forms-git-lost` | seconde recherche dans l'historique, après le projet pour garder les numéros figés (D-187) |
+| `forms-git-computer` | un ordinateur neuf : `config`, le premier commit et le premier `pull` refusés (D-283) |
 
 ## Contrat `atlas-git@1`
 
@@ -28,7 +29,9 @@ Dix activités et un projet. ATLAS enseignait à écrire des pages, jamais à en
 
 **Écarts connus :** un `merge` refusé alors que la zone d'attente contient un fichier absent du dossier ; `git add` d'un dossier devenu vide ; `restore --staged` d'un fichier en conflit absent de `HEAD`. Les noms des commits sont calculés autrement (ils restent les mêmes à chaque lecture). Le texte des réponses est proche de l'original, parfois raccourci.
 
-**Hors du cours, annoncé comme tel :** `stash`, `rebase`, `tag`, `clone`, `cherry-pick`, `config`, `--force`, `--amend`.
+**Hors du cours, annoncé comme tel :** `stash`, `rebase`, `tag`, `clone`, `cherry-pick`, `pull.rebase true`, `--force`, `--amend`.
+
+**Ordinateur neuf (D-283).** `setup.newComputer` ouvre un dossier sans aucun réglage : `commit`, une fusion et un `pull` divergent sont refusés comme dans le vrai Git tant que le nom, l'adresse ou `pull.rebase` manquent. Les autres exercices gardent leur ordinateur déjà réglé, et leur départ n'a pas changé d'un octet. `git config` accepte `section.nom` avec `--global`, `--local`, `--list`, `--unset` ; 20 réglages, 200 caractères. Rien n'est écrit hors de la mémoire. Quatre scénarios sont comparés au vrai Git, et 160 suites aléatoires l'ont été à l'écriture, sans écart. Le vrai Git de la comparaison n'a pas le droit de deviner un nom d'après le système ; sur certains ordinateurs, il en invente un et laisse passer le commit.
 
 ## Menaces et protections
 

@@ -454,7 +454,7 @@ export function createPythonUI(ctx) {
     return `<section class="ws-main pyeditor" aria-label="Questions">
   ${ex.code ? `<pre class="pycode" tabindex="0" role="region" aria-label="Code and output to read">${esc(ex.code)}</pre>` : ""}
   <form id="pyQuestions" data-exercise="${esc(ex.id)}">
-  ${ex.questions.map((q, qi) => `<fieldset class="choice"><legend><strong>${qi + 1}. ${codeText(q.prompt)}</strong></legend>${q.options.map((o, oi) => `<label><input type="radio" name="${esc(q.id)}" value="${oi}"${res?.chosen[q.id] === oi ? " checked" : ""}> ${codeText(o)}</label>`).join("")}${res ? `<p class="tiny ${res.chosen[q.id] === q.answer ? "" : "pyfail"}">${res.chosen[q.id] === q.answer ? "✓ Right." : `✗ Not quite. ${codeText(whyWrong(ex, q, res.chosen[q.id]) ?? "")}</p><p class="tiny">`} ${codeText(q.explain)}</p>` : ""}</fieldset>`).join("")}
+  ${ex.questions.map((q, qi) => `<fieldset class="choice"><legend><strong>${qi + 1}. ${codeText(q.prompt)}</strong></legend>${q.options.map((o, oi) => `<label><input type="radio" name="${esc(q.id)}" value="${oi}"${res?.chosen[q.id] === oi ? " checked" : ""}> <span>${codeText(o)}</span></label>`).join("")}${res ? `<p class="tiny ${res.chosen[q.id] === q.answer ? "" : "pyfail"}">${res.chosen[q.id] === q.answer ? "✓ Right." : `✗ Not quite. ${codeText(whyWrong(ex, q, res.chosen[q.id]) ?? "")}</p><p class="tiny">`} ${codeText(q.explain)}</p>` : ""}</fieldset>`).join("")}
   <p id="pyAnswerMsg" class="pyanswermsg" role="status"></p>
   <div class="actions">${btn("Check my answers", "py-answer-" + ex.id, true)}</div>
   </form>

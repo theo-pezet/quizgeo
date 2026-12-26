@@ -49,6 +49,8 @@ import pytest
     ("Bayes", "The alarm that is usually wrong"),
     ("brand awareness", "Be known by people who do not buy today"),
     ("creative brief", "Work with an agency: the brief, the price, the way out"),
+    ("install Python", "The first evening on your own computer"),
+    ("venv", "The first evening on your own computer"),
     ("backlinks", "They recommend a page that is gone"),
     ("SWOT", "What will people remember about you?"),
     ("positioning", "What will people remember about you?"),

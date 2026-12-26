@@ -654,6 +654,32 @@
    ]
   },
   {
+   "id": "python:py9.file-walk",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-13"
+   ],
+   "skills": [
+    "python.files-and-paths.write"
+   ]
+  },
+  {
+   "id": "python:py9.file-computer",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-13"
+   ],
+   "skills": [
+    "python.modules-and-packages.read"
+   ]
+  },
+  {
    "id": "python:py1.utm-1",
    "version": 1,
    "module": "text-and-files",
@@ -4433,6 +4459,16 @@
    "from": "python:py9.file-french",
    "type": "practises",
    "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.file-walk",
+   "type": "practises",
+   "to": "concept:files-and-paths"
+  },
+  {
+   "from": "python:py9.file-computer",
+   "type": "practises",
+   "to": "concept:modules-and-packages"
   },
   {
    "from": "python:py1.utm-1",

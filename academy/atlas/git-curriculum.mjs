@@ -91,7 +91,7 @@ const first = {
   setup: { files: { "index.html": "<h1>Harbor & Pine</h1>\n<p>Oak lamp: €24</p>\n", "hours.txt": "Open from 9 to 18\n" } },
   starter: "git status\n",
   solution: "git init\ngit add .\ngit status\ngit commit -m \"Add the home page and the opening hours\"\necho \"Open from 10 to 19\" > hours.txt\ngit diff\ngit add hours.txt\ngit commit -m \"Open one hour later\"\ngit log --oneline\n",
-  solutionNote: "git diff shows the change before you choose it. git log --oneline shows the two commits, the newest first. Both only read.",
+  solutionNote: "git diff shows the change before you choose it. git log --oneline shows the two commits, the newest first. Both only read. On your own computer, Git first asks for your name and your email: “A new computer”, the last activity of this module, shows how to answer.",
   hints: [
     "The answer of git status says that this is not a repository. Which command starts one?",
     "A commit takes only what was added. After echo, the new text of hours.txt is in the folder, but not yet chosen.",
@@ -498,7 +498,7 @@ const share = {
   },
   starter: "git status\ngit push\n",
   solution: "git push\ngit pull\ngit log --oneline\ngit push\ngit switch -c gift-cards\necho \"Gift cards from €10\" > gift.txt\ngit add gift.txt\ngit commit -m \"Start the gift cards\"\ngit push -u origin gift-cards\n",
-  solutionNote: "The first push was refused and nothing was lost. git pull wrote a commit that joins the work of Ana and yours, and the server accepted the second push.",
+  solutionNote: "The first push was refused and nothing was lost. git pull wrote a commit that joins the work of Ana and yours, and the server accepted the second push. On a new computer, the first git pull may ask how to join the two works: see “A new computer”, at the end of this module.",
   hints: [
     "The answer of the server says what to do: it has work that you do not have.",
     "git pull, then git push. Look at git log --oneline between the two.",
@@ -753,7 +753,84 @@ const lost = {
   ],
 };
 
-export const GIT_ITEMS = Object.freeze([first, stage, read, undo, ignore, branches, conflict, share, back, project, lost].map((item, index) => Object.freeze({ ...item, language: "git", version: 1, number: index + 1 })));
+// ---- 12. A computer that Git does not know ---------------------------------------------------------------------------------------
+
+const settings = (repo) => ({ all: repo.settings?.global ?? {}, here: repo.settings?.local ?? {} });
+const computer = {
+  id: "atlas.forms-git-computer", kind: "activity",
+  title: "A new computer",
+  summary: "The first day with Git on a real computer: say who you are, and make three choices once.",
+  skills: ["web.git-share.apply"],
+  concept: [
+    "Until now, the computer of this module was ready. On yours, Git knows nobody. At the first commit, it stops: “Please tell me who you are.” Nothing is broken, and you answer once.",
+    "git config keeps a setting: a name, then its value. git config user.name shows it. git config user.name \"Ana Silva\" writes it. Put quotes around a value of several words: without them, Git keeps only the first one, and says nothing.",
+    "--global means: for all the repositories of this computer. Without it, the setting is for this folder only, and the next project asks the same question again.",
+    "Your name and your email go in each commit, and everybody who can read the repository can read them. For a public project, use an address that you accept to show. GitHub can give you one that hides yours.",
+    "git pull may stop too, the first time that you and somebody else have both worked: “Need to specify how to reconcile divergent branches.” Git asks how to join the two. pull.rebase false means: with a commit that joins them, as in this module. The other way, rebase, writes your commits again. Follow the habit of your team.",
+    "Last, a new repository starts on a branch called master, or main, depending on the settings. init.defaultBranch main gives the name that GitHub uses.",
+  ],
+  example: "git config --global user.name \"Ana Silva\"\ngit config --global user.email ana@example.com\ngit config user.name\ngit config --global --list",
+  brief: "Noor starts today at Harbor & Pine, with a new computer. The folder of the shop is on it, and Noor has already changed the hours. Ana has sent her work in the meantime. Set up the computer, then send the new hours.",
+  tasks: [
+    "Tell Git the name Noor Haddad and the email noor@harborpine.example, for all the repositories of this computer.",
+    "Save the change of hours.txt in a commit, with a message that says what it brings.",
+    "For all the repositories too, choose main as the name of the first branch, and false for pull.rebase.",
+    "Bring the work of Ana, then send yours. Ana's commit and yours are both on the server.",
+  ],
+  setup: {
+    remote: true, newComputer: true,
+    commits: [
+      { message: "Add the shop page", author: "Ana", files: { "index.html": "<h1>Harbor & Pine</h1>\n", "hours.txt": "Open from 9 to 18\n" } },
+      { message: "Show the bar stool", colleague: true, author: "Ana", files: { "index.html": "<h1>Harbor & Pine</h1>\n<p>Bar stool: €35</p>\n" } },
+    ],
+    files: { "hours.txt": "Open from 10 to 19\n" },
+  },
+  starter: "git status\ngit commit -am \"Open one hour later\"\n",
+  solution: "git commit -am \"Open one hour later\"\ngit config --global user.name \"Noor Haddad\"\ngit config --global user.email noor@harborpine.example\ngit config --global init.defaultBranch main\ngit commit -am \"Open one hour later\"\ngit pull\ngit config --global pull.rebase false\ngit pull\ngit push\ngit log\n",
+  solutionNote: "Two refusals, and nothing was lost: Git asked a question each time, and gave the commands of the answer. On a real computer, you do this once. A shared computer is different: leave out --global there, or your name goes in the commits of the next person.",
+  hints: [
+    "Run the starter and read the answer from the top. Git writes the two commands that it needs: change the name and the email in them.",
+    "git config --global user.name \"Noor Haddad\", with the quotes. Then the commit again. The two choices are init.defaultBranch and pull.rebase.",
+    "After the commit: git config --global init.defaultBranch main, git config --global pull.rebase false, git pull, git push.",
+  ],
+  checks: { "who": "Git knows the name and the email, for every repository", "signed": "The new hours are in a commit signed by Noor", "choices": "The two choices are made for every repository", "both-there": "The server has the work of Ana and of Noor" },
+  skillChecks: { "web.git-share.apply": ["who", "signed", "choices", "both-there"] },
+  rules: [
+    { check: "who", label: "Reading the settings of the computer", wants: "Noor Haddad and noor@harborpine.example, with --global", read: ({ repo }) => {
+      const { all, here } = settings(repo);
+      for (const [key, want] of [["user.name", "Noor Haddad"], ["user.email", "noor@harborpine.example"]]) {
+        if (all[key] === undefined) return here[key] === undefined ? `${key} has no value yet.` : `${key} is set for this folder only: the next repository will ask again.`;
+        if (all[key].trim() !== want) return `${key} is ${say(all[key])}.${want.startsWith(all[key].trim() + " ") ? " Without quotes, Git keeps only the first word." : ""}`;
+        if (here[key] !== undefined && here[key].trim() !== want) return `In this folder, ${key} is ${say(here[key])}, and this one wins over the --global one.`;
+      }
+      return "";
+    } },
+    { check: "signed", label: "Opening the commit of the new hours", wants: "the new hours, and Noor Haddad <noor@harborpine.example>", read: ({ repo, start }) => {
+      const list = own(written(repo, start)), c = list.find((x) => touched(repo, x).includes("hours.txt"));
+      if (!c) return "The new hours are in no commit yet.";
+      if (!has(text(repo, "hours.txt"), "Open from 10 to 19")) return `In the last commit, hours.txt is ${oneLine(text(repo, "hours.txt"))}.`;
+      const other = list.find((x) => x.author !== "Noor Haddad <noor@harborpine.example>");
+      return other ? `The commit ${say(title(other))} is signed ${say(other.author)}. A setting does not change the commits already made.` : messageProblem(list);
+    } },
+    { check: "choices", label: "Reading the two choices", wants: "init.defaultBranch main and pull.rebase false, with --global", read: ({ repo }) => {
+      const { all, here } = settings(repo);
+      for (const [key, want] of [["init.defaultBranch", ["main"]], ["pull.rebase", ["false", "no", "off", "0"]]]) {
+        const k = key.toLowerCase();
+        if (all[k] === undefined) return here[k] === undefined ? `${key} has no value yet.` : `${key} is set for this folder only.`;
+        if (!want.includes(all[k].trim())) return `${key} is ${say(all[k])}.`;
+      }
+      return "";
+    } },
+    { check: "both-there", label: "Opening main on the server", wants: "the bar stool of Ana and the new hours", read: ({ repo, start }) => {
+      const tree = treeOf(repo, repo.remote.main);
+      if (repo.remote.main === start.remote.main) return "The server has received nothing from this computer yet.";
+      if (!within(repo, start.remote.main, repo.remote.main)) return "The commit of Ana is no longer on the server.";
+      return has(tree["hours.txt"], "Open from 10 to 19") ? "" : `On the server, hours.txt is ${oneLine(tree["hours.txt"])}.`;
+    } },
+  ],
+};
+
+export const GIT_ITEMS = Object.freeze([first, stage, read, undo, ignore, branches, conflict, share, back, project, lost, computer].map((item, index) => Object.freeze({ ...item, language: "git", version: 1, number: index + 1 })));
 
 // Everything a rule needs: the end of the work, and the folder as it was.
 export function playGit(item, code) {

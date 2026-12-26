@@ -29,6 +29,8 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("regular-expressions", "write", "Write regular expressions to find and validate"),
   S("regular-expressions", "read", "Say what a pattern finds before running it"),
   S("regular-expressions", "debug", "Repair a pattern that takes too much or too little"),
+  S("files-and-paths", "write", "Follow a path, and say which file a program opens"),
+  S("modules-and-packages", "read", "Say why a program does not start on another computer"),
   S("csv-and-json-stdlib", "write", "Read and write CSV files"),
   S("data-validation", "write", "Validate input data and report problems"),
   S("exception-handling", "write", "Raise and handle exceptions"),

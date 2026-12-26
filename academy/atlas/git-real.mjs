@@ -52,6 +52,13 @@ export function realRepository(setup = {}) {
     }
     git("me", "checkout", "-q", head);
   }
+  // A new computer: no settings at all, and Git may not guess a name from the system.
+  if (setup.newComputer) {
+    writeFileSync(join(root, "config"), "");
+    writeFileSync(join(root, "system"), "[user]\n\tuseConfigOnly = true\n[gc]\n\tauto = 0\n");
+    delete env.GIT_CONFIG_NOSYSTEM;
+    env.GIT_CONFIG_SYSTEM = join(root, "system");
+  }
   write("me", files);
   for (const line of setup.play ?? []) git("me", ...line.split(" ").slice(1));
   const at = join(root, "me");

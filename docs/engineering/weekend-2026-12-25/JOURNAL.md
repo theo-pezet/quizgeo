@@ -466,3 +466,6 @@
 - Relecture critique des leçons ajoutées : une affirmation fausse et trois corrections mal adressées reprises (D-280).
 - Marketing : leçon « Be known by people who do not buy today » (D-281). Les 128 activités Python du module 9 relues : rien à corriger.
 - Direction marketing : leçon « Work with an agency » (D-282).
+- PR 197 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `cba46be`.
+- Relecture des 101 activités web : une lacune (premier commit et premier `pull` sur un vrai ordinateur), comblée par « A new computer » (D-283). Passe Node complète sur une copie après D-282 : 1 103 réussis, 0 échec, 0 ignoré.
+- Python : « Where am I? » et « The first evening on your own computer » (D-284) ; réponses coupées en colonnes sur téléphone réparées.
