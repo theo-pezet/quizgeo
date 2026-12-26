@@ -555,6 +555,24 @@ const FORMULAS = {
     return { p: (100 * k) / n, se: 100 * Math.sqrt((p * (1 - p)) / n), se4: 100 * Math.sqrt((p * (1 - p)) / (4 * n)) };
   },
   "stat.se-mean": ({ n, s }) => ({ se: s / Math.sqrt(n) }),
+  "stat.survey-score": ({ sent, high, middle, low }) => {
+    const answers = high + middle + low;
+    assert.ok(answers < sent && middle > 0);
+    return { rate: (100 * answers) / sent, low: (100 * low) / answers, score: (100 * (high - low)) / answers };
+  },
+  "stat.survey-silent": ({ loyal, once, a, b, high, low }) => {
+    const average = (m, n) => high + ((low - high) * n) / (m + n);
+    assert.ok(a / loyal > 3 * (b / once) && average(a, b) - average(loyal, once) > 5, "clearly too good");
+    return { heard: average(a, b), all: average(loyal, once) };
+  },
+  "stat.survey-change": ({ n, p, d, last, before }) => {
+    // Each answer is worth +100, 0 or −100: the usual margin of an average.
+    const mean = p - d, variance = (p * (100 - mean) ** 2 + d * (100 + mean) ** 2 + (100 - p - d) * mean ** 2) / 100;
+    const margin = 1.96 * Math.sqrt(variance / n), both = Math.sqrt(margin ** 2 + before ** 2), size = Math.abs(mean - last);
+    assert.ok(size > 1.3 * both || size < 0.8 * both, "clearly one case or the other");
+    assert.ok(last > -100 && last < 100);
+    return { margin, both };
+  },
   "stat.ci": ({ n, k }) => {
     const p = k / n, m = 1.96 * Math.sqrt((p * (1 - p)) / n);
     assert.ok(k >= 10 && n - k >= 10, "conditions of the normal approximation hold");
@@ -955,6 +973,7 @@ test("worked examples are arithmetically right", () => {
     "bud.marginal": [[15000 / 520, 28.85], [5000 / 120, 41.67]],
     "bud.scenarios": [[3000 * 50 * 0.4 - 45000, 15000], [3000 * 0.85, 2550], [2550 * 50 * 0.4 - 45000, 6000], [3000 * 1.15, 3450], [3450 * 50 * 0.4 - 45000, 24000]],
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
+    "stat.survey": [[(100 * 200) / 2000, 10], [50 - 20, 30], [Math.round(1960 * Math.sqrt((0.5 + 0.2 - 0.09) / 200)) / 10, 10.8]],
     "bud.stock": [[6 * 10, 60], [84 - 60, 24], [60 + 24, 84], [(120 - 84) / 6, 6]],
     "bud.cash": [[80000 * 0.8 + 6000, 70000], [40000 + 25000, 65000], [30000 + 70000 - 65000, 35000]],
     "stat.centre": [[50 + 52 + 55 + 58 + 60 + 61 + 64 + 66 + 400, 866], [866 / 9, 96.22], [466 / 8, 58.25]],

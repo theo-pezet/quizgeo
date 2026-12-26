@@ -1036,5 +1036,16 @@
  "mission.advert.first@1": "64627f3d51a99cc9",
  "mission.advert.page@1": "75e396458233b667",
  "mission.advert.words@1": "fcb4950dec668903",
- "mission.advert.name@1": "dc287ee5fac723e6"
+ "mission.advert.name@1": "dc287ee5fac723e6",
+ "stat.survey-score@1": "9167622d76f8c6ba",
+ "stat.survey-silent@1": "7c832348c8c2656d",
+ "stat.survey-change@1": "fdce736b65f52a50",
+ "check.stat.survey.seven@1": "983b09fd82a922f3",
+ "check.stat.survey.range@1": "fefc7841ca38da12",
+ "check.stat.survey.more@1": "70a2f7f5cbaeb7c5",
+ "check.stat.survey.silent@1": "dbf0fdbd462abe47",
+ "check.stat.survey.small@1": "abaf70154027a631",
+ "check.stat.survey.why@1": "76a5eaa959673682",
+ "bank.stat.survey@1": "7cf9221c31085bbd",
+ "bank.stat.survey@2": "7cf9221c31085bbd"
 }

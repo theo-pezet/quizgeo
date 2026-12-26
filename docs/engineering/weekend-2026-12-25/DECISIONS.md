@@ -1913,3 +1913,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Chaque réponse et chaque chiffre des textes recalculés par un fichier séparé, y compris « 20 lampes auraient pu être 12 ou 30 ». Erreurs types nommées, chaque mauvaise option expliquée. Essai dans le navigateur, sur ordinateur et téléphone.
 
 **Limites.** Chiffres inventés. Une seule semaine de pause : le texte dit que trois lampes d'écart peuvent venir du hasard. Les achats suivants du client ne sont pas comptés, c'est dit. Textes relus par moi seul. Inconnue de QA9 ; retour à QA9 : comme D-196.
+
+## D-225 — Leçon « What customers say: surveys and the NPS »
+
+**Pourquoi.** « satisfaction », « NPS » et « survey » ne menaient à rien d'utile, alors que ce chiffre est dans presque tous les comités. Il est aussi souvent mal lu : peu de réponses, surtout des habitués, et chaque petit mouvement expliqué.
+
+**Contenu.** Dans le chapitre de statistiques, après les intervalles. Trois exercices : le score et la part de réponses, les clients silencieux (le score des réponses contre celui de tous les clients), la marge d'un changement. Compétences `stats.survey.*`.
+
+**Contrôle.** Réponses recalculées par une autre formule (moyenne et variance de +100, 0 et −100), cas limites exclus par construction, erreurs types nommées. Navigateur : ordinateur et téléphone.
+
+**Limites.** La marge suppose des réponses indépendantes et au moins une centaine. La pondération suppose que les silencieux d'un groupe pensent comme ceux qui parlent : la leçon le dit. Le texte dit que payer un bon avis public est « souvent » interdit, sans citer de loi. Relue par moi seul. Inconnue de QA9.

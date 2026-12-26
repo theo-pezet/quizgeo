@@ -397,6 +397,22 @@ export const TYPICAL = {
     avg: [[(r.levels[r.k] - r.levels[r.k - 1]) / (r.customers[r.k] - r.customers[r.k - 1]), "This is the marginal CAC. The average divides all the spend by all the customers."], [r.customers[r.k] / r.levels[r.k], upsideDown("the spend", "the customers")]],
     marginal: [[(r.levels[r.k] - r.levels[r.k - 1]) / r.customers[r.k], "Divide the extra spend by the extra customers only."]],
   }),
+  "stat.survey-score": (r, want) => {
+    const n = r.high + r.middle + r.low;
+    return {
+      rate: [[(100 * r.high) / r.sent, "All the answers count here, good or bad. Add the three lines."], [want.rate / 100, "This is a share as a number. The field wants a percentage: multiply by 100."]],
+      low: [[(100 * r.low) / r.sent, "Divide by the number of answers, and not by all the customers."], [(100 * r.low) / (r.high + r.low), "The answers 7 and 8 are in the total too."], [(100 * (r.low + r.middle)) / n, "7 and 8 are not in this group: only 0 to 6."]],
+      score: [[(100 * r.high) / n, "This is the share of 9 and 10. Take away the share of 0 to 6."], [(100 * (r.high - r.low)) / (r.high + r.low), "The answers 7 and 8 are in the total too."], [r.high - r.low, "This is a number of people. The score is a difference between two shares."], [(100 * (r.high + r.middle - r.low)) / n, "7 and 8 do not count as happy customers. They are only in the total."], [-want.score, "The other way round: 9 and 10 first, minus 0 to 6."]],
+    };
+  },
+  "stat.survey-silent": (r, want) => ({
+    heard: [[(r.high + r.low) / 2, "The two groups do not have the same number of answers. Weigh each score with its answers."], [want.all, "This is for all the customers. Here, weigh with the answers."]],
+    all: [[(r.high + r.low) / 2, "The two groups do not have the same size. Weigh each score with its customers."], [want.heard, "This is for the answers. Here, weigh with the customers of each group."]],
+  }),
+  "stat.survey-change": (r, want) => ({
+    margin: [[want.margin / 100, "This is the margin as a decimal. In points, multiply by 100."], [want.margin / 1.96, "This is the standard error. For 95%, multiply by 1.96."], [196 * Math.sqrt((r.p + r.d) / 100 / r.n), "Take (P − D)² away under the square root."], [(196 * Math.sqrt((r.p + r.d) / 100 - ((r.p - r.d) / 100) ** 2)) / r.n, "Divide by the number of answers before the square root, not after."]],
+    both: [[want.margin + r.before, "Two margins are not added. Take the square root of the sum of their squares."], [Math.max(want.margin, r.before), "The change has the doubt of both quarters: its margin is larger than each one."], [want.margin ** 2 + r.before ** 2, "Now take the square root."], [Math.abs(want.margin - r.before), "The doubts do not cancel each other. Add the squares, then take the square root."]],
+  }),
   "bud.stock-point": (r, want) => ({
     usual: [[r.busy, "This is the busiest period. Start with an average one."], [r.day, "This is one day. The shop waits longer than that."]],
     safety: [[r.busy, "This is all that a busy period sells. The safety stock is only what goes beyond an average period."], [r.stock - want.usual, "The safety stock does not depend on what is on the shelf today. Compare the two periods."]],

@@ -66,6 +66,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "utm, utms, utm tag, utm tags, utm source, tracking link, tracking links, campaign url, campaign tagging": "links of a newsletter",
   "raise a price, raise the price, raise prices, price increase, price rise, increase prices, pricing strategy, elasticity, price elasticity, inflation, hausse de prix, augmenter un prix": "lamp cost more",
   "ai overview, ai overviews, ai search, ai visibility, visibility, geo, aeo, generative engine optimization, perplexity, brand mention, brand mentions, share of voice, visibilité": "ai assistants",
+  "satisfaction, customer satisfaction, satisfaction score, net promoter score, csat, questionnaire, feedback, poll": "nps",
   "landing page, landing pages, landing, advert page, conversion page, conversion rate optimization, cro, lp": "advert arrives",
   "emailing, mailing, email marketing, e mail marketing": "newsletter",
   "coupon, coupons, promo code, voucher": "discount",

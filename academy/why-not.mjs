@@ -418,6 +418,15 @@ export const WHY_NOT = {
     ["Light for your desk", "It went to the right people, and still brings less for 1,000 e-mails. Look at the message itself."],
     ["Both the same", "Compare the two amounts for 1,000 e-mails: they are different."],
   ],
+  "stat.survey-silent": [
+    ["Right: enough", "The number of answers makes the margin smaller. It does not change who answers: here, the regular customers answer much more."],
+    ["Too bad", "It happens in some surveys. Here, look at the table: the group with the better score is the one that answers more."],
+  ],
+  "stat.survey-change": [
+    ["Customers changed", "The change is smaller than its margin. An explanation now would be a story, and not a fact."],
+    ["It may be only", "The change is larger than its margin. Chance alone would do that less than 5 times in 100."],
+    ["Nothing changed", "No survey can prove that nothing changed. A small change can always hide inside the margin."],
+  ],
   "bud.stock-order": [
     ["The big order", "Its price for one lamp is lower, but the lamps left in autumn lose more than that. Compare the two totals."],
     ["The small batches", "Nothing is left in autumn, but each lamp costs more. Here, the price off is worth more than the lamps left."],

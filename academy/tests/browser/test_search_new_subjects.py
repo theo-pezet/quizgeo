@@ -7,6 +7,7 @@ import pytest
     ("inflation", "Should the lamp cost more?"),
     ("AI overviews", "Do AI assistants recommend us?"),
     ("visibility", "Do AI assistants recommend us?"),
+    ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("inventory", "Stock: when to order, and how many"),
     ("emailing", "E-mail: read a newsletter in euros"),
 ])
