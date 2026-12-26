@@ -77,6 +77,24 @@ export const TYPICAL = {
     added: [[r.code, "This is what the code counts. Compare the seven days with seven usual days."], [r.after - r.before, "Seven days are compared here with fourteen."], [r.after, "Some of these orders would have come without the video."]],
     result: [[want.added * r.leaves - r.fee, "The codes are missing: each one takes some euros from an order."], [want.added * (r.leaves - r.off) - r.fee, "Only the orders with the code have the price off."], [r.code * (r.leaves - r.off) - r.fee, "This counts only the orders with the code. Use all the orders that the video adds."], [r.after * r.leaves - r.code * r.off - r.fee, "Use only the orders that the video adds."], [want.added * r.leaves - r.code * r.off, "The price of the video is not taken away yet."]],
   }),
+  "cust.referral-cost": (r) => {
+    const inviting = (r.customers * r.share) / 100;
+    return {
+      friends: [[(inviting * r.join) / 100, `Each of them invites ${r.each} friends: multiply by ${r.each} too.`], [inviting * r.each, "These are the friends invited. Only some of them order."], [(r.customers * r.each * r.join) / 100, "This counts all the customers. Only some of them invite."]],
+      one: [[r.off + r.voucher, "Some vouchers are never used, and cost nothing. Count only the share that is used."], [r.off, "The customer who invites also gets a reward."], [(r.voucher * r.used) / 100, "The friend gets a reward too: add it."]],
+    };
+  },
+  "cust.referral-extra": (r, want) => ({
+    extra: [[r.friends - want.extra, "These friends would have come anyway. The others came because of the programme."]],
+    real: [[r.one, "The rewards were paid for all the friends, but only some came because of the programme. Divide by these."], [(r.one * 100) / r.alone, "Divide by the friends who came because of the programme, and not by those who would have come anyway."]],
+  }),
+  "cust.referral-waves": (r, want) => {
+    const first = Math.round(want.k * r.start);
+    return {
+      k: [[want.k * 100, `${r.join}% is ${r.join / 100}, and not ${r.join}.`], [r.each, "This is the number of friends invited. Only some of them order."]],
+      waves: [[first, "This is the first wave only. Add the second one."], [2 * first, "The second wave starts from the first one, and not from the customers of the start."], [Math.round(first * want.k), "This is the second wave only. Add the first one."], [Math.round(r.start + first + first * want.k), "Do not count the customers of the start: only the two waves."]],
+    };
+  },
   "acq.lead-source": (r) => Object.fromEntries([["fair", r.fair], ["ads", r.ads]].map(([key, s]) => [key, [
     [s.cost / s.contacts, "This is the price of one contact. Divide by the contracts signed."], [s.cost / s.quotes, "This is the price of one quote. Divide by the contracts signed."],
   ]])),

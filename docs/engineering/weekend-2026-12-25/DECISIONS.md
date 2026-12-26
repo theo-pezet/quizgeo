@@ -2181,3 +2181,37 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Contrôles.** Formules recalculées séparément dans les essais, 300 tirages par corrigé, réponses fausses refusées sur 150 à 200 tirages après l'ajout d'un cas pour les espaces de fin.
 
 **Limites.** Vocabulaire et vecteurs écrits à la main ; découpe « le plus long d'abord », différente de celle des vrais modèles (dit) ; pas d'entraînement, ni de têtes multiples. Le « 7 morceaux contre 4 » vient de ce petit vocabulaire, pas d'une mesure.
+
+## D-256 — Python : aller plus loin avec les fonctions
+
+**Lacune.** Les deux dernières notions prévues sans pratique : « advanced-functions » et « code-quality ». Ce sont aussi les formes qu'un assistant écrit le plus.
+
+**Contenu.** Module `functions-further`, cinq activités après les classes : une fonction donnée à une autre, `yield`, un décorateur, une règle copiée trois fois et trois montants pour une commande (à réparer), puis lire et juger le code d'un assistant. Quatre compétences, trois mots au lexique, alias de recherche.
+
+**Contrôles.** 150 à 200 tirages par corrigé, réponses fausses refusées, autres écritures acceptées, questions exécutées. Le banc de mutations a montré qu'un arrondi oublié passait : un cas ajouté. 529 essais Node réussis.
+
+**Limites.** Pas de `*args`, de décorateur à paramètres ni d'annotations de types vérifiées. La règle unique est contrôlée en changeant les deux constantes, pas en lisant le code.
+
+**Programme.** Restent sans pratique dans l'atelier Python : deux notions « théorie seulement », `version-control` (pratiqué dans ATLAS) et `model-training-loop` (une étape d'entraînement existe, sous un autre nom).
+
+## D-257 — Finance et marketing : les clients qui amènent des clients
+
+**Lacune.** Parrainage, bouche-à-oreille, coefficient de viralité : rien dans le cours, et la recherche ne trouvait rien.
+
+**Contenu.** Leçon `cust.referrals`, trois exercices : ce que coûte un ami invité avec les deux récompenses, combien seraient venus sans le programme, et si les vagues grandissent. Six questions, deux mots au lexique, lien depuis « Marketing strategy ».
+
+**Choix.** Le coût réel ne compte que les amis amenés par le programme. La leçon conseille de dire que l'invitation est récompensée, sans citer de loi.
+
+**Limites.** Chiffres inventés. Les taux restent constants d'une vague à l'autre, ce que la leçon dit. « Presque toutes les boutiques sont sous 1 » : jugement du métier, sans source.
+
+## D-258 — SEO : plusieurs langues, et les redirections d'un déménagement
+
+**Lacune.** `hreflang` et redirections : deux causes courantes de pertes de visites, absentes du cours.
+
+**Contenu.** Deux activités après le sitemap. `py9.languages` : les versions d'une page doivent se nommer elles-mêmes et l'une l'autre. `py9.moved` : suivre une chaîne, repérer un cercle, raccourcir.
+
+**Sources.** Google Search Central : lien vers soi-même et liens retour (« Localized versions »), dix sauts au plus (« Redirects », « Site moves »).
+
+**Contrôles.** 200 tirages par corrigé. Le banc a trouvé une mauvaise réponse acceptée 2 fois sur 200 (deux sauts au lieu de tous) : cas fixe ajouté, 0 sur 300 ensuite.
+
+**Limites.** Liste de codes volontairement courte. Les en-têtes HTTP, les versions dans le sitemap et l'adresse canonique ne sont que mentionnés ou absents.

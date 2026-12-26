@@ -5,6 +5,13 @@
 // "exercise@version" -> question id -> one reason per option (null = right one).
 
 export const WHY_WRONG = {
+  "py9.fn-read@1": {
+    q_twice: ["The call is the same, but one of its values is not: r still holds the amounts of the first call.", null, "orders is a list: it can be read as many times as you like.", "A list has no fixed size. It accepts the amounts a second time without a word."],
+    q_all: [null, "Nothing stops the loop after the first order: each one is tested.", "f is used in an if. No line of process sorts anything.", "The answer of f is only used to decide. What is added is x[\"t\"]."],
+    q_second: ["A list made with square brackets could be read twice. D was made with round ones.", "D multiplies by 2 when a value is asked for. It never starts from its own results.", "The end of a generator is not an error for list(): it simply stops there.", null],
+    q_ask: ["One long line hides the steps, and the names would still say nothing.", "“add x to r” above r.append(x) teaches nothing, and nobody will update it.", null, "A class would still have d, f and r in it. The problem is the names."],
+    q_before: ["Shorter code can be wrong too. The number of lines measures nothing useful here.", null, "It can only repeat what it believes. You need to see results.", "Tidying often adds a function, or removes one: this proves nothing."],
+  },
   "py9.srv-trust@1": {
     q_hidden: ["The button is hidden in the page. A request can be written without any page.", null, "They are on the server, and this function writes there what the message says.", "user is received, but no line reads it: even None is accepted."],
     q_refund: ["The line that compares the customer stops this: Ada only reaches her own orders.", "refund sends no address back: only a status and one word.", null, "The owner of the order is checked. The amount is not."],

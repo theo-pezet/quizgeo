@@ -30,7 +30,7 @@ export const CHAPTERS = [
     id: "customer",
     title: "Customer Economics",
     summary: "Repeat purchase, retention, cohorts and customer lifetime value: what a customer is worth after the first order.",
-    lessons: ["cust.basics", "cust.retention", "cust.cohorts", "cust.ltv", "cust.ltv-cac", "cust.subscription", "cust.email", "cust.carts"],
+    lessons: ["cust.basics", "cust.retention", "cust.cohorts", "cust.ltv", "cust.ltv-cac", "cust.subscription", "cust.email", "cust.carts", "cust.referrals"],
     missions: ["mission.quiet"],
     planned: [],
   },

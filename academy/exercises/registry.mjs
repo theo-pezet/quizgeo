@@ -18,6 +18,7 @@ import * as stock from "./stock.mjs";
 import * as survey from "./survey.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
+import * as referrals from "./referrals.mjs";
 import * as carts from "./carts.mjs";
 import * as talk from "./interviews.mjs";
 import * as words from "./finance-words.mjs";
@@ -88,6 +89,9 @@ export const EXERCISES = {
   "cust.email-rates@1": channels.emailRates,
   "cust.email-compare@1": channels.emailCompare,
   "cust.email-more@1": channels.emailMore,
+  "cust.referral-cost@1": referrals.referralCost,
+  "cust.referral-extra@1": referrals.referralExtra,
+  "cust.referral-waves@1": referrals.referralWaves,
   "cust.cart-steps@1": carts.cartSteps,
   "cust.cart-reminder@1": carts.cartReminder,
   "cust.cart-discount@1": carts.cartDiscount,

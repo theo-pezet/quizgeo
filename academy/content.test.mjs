@@ -152,6 +152,21 @@ const FORMULAS = {
     assert.ok(Number.isInteger(usual) && code !== added && code <= after, "the code never tells the truth alone");
     return { usual, added, result: added * leaves - code * off - fee };
   },
+  "cust.referral-cost": ({ customers, share, each, join, off, voucher, used, advert }) => {
+    const friends = customers * (share / 100) * each * (join / 100), one = off + voucher * (used / 100);
+    assert.ok(Math.abs(friends - Math.round(friends)) < 1e-6 && Math.abs(one - advert) > 0.15 * one, "whole friends and a clear answer");
+    return { friends, one, choice: advert > one ? 0 : 1 };
+  },
+  "cust.referral-extra": ({ friends, one, alone, advert }) => {
+    const extra = friends - friends * (alone / 100), real = (friends * one) / extra;
+    assert.ok(Math.abs(extra - Math.round(extra)) < 1e-6 && advert > one && Math.abs(real - advert) > 0.05 * real, "the first cost always looks better than the adverts");
+    return { extra, real, choice: real < advert ? 0 : 1 };
+  },
+  "cust.referral-waves": ({ start, each, join }) => {
+    const first = (start * each * join) / 100, second = (first * each * join) / 100;
+    assert.ok([first, second].every(Number.isInteger) && first !== start);
+    return { k: first / start, waves: first + second, choice: first > start ? 1 : 0 };
+  },
   "acq.lead-source": ({ fair, ads }) => {
     const a = fair.cost / fair.contracts, b = ads.cost / ads.contracts;
     assert.ok(Math.abs(a - b) > 0.2 * Math.min(a, b) && [fair, ads].every((s) => s.contacts > s.quotes && s.quotes > s.contracts && s.cost / s.contacts > 1), "a clear answer, and fewer people at each step");
@@ -1069,6 +1084,7 @@ test("worked examples are arithmetically right", () => {
     "acq.click-value": [[(10 / 400) * 100, 2.5], [40 * 0.025, 1], [1 * 0.5, 0.5], [0.2 * 500, 100], [1 * 20, 20]],
     "acq.creators": [[140 / 2, 70], [100 - 70, 30], [30 * 12, 360], [360 - 18 * 2 - 250, 74]],
     "acq.leads": [[60000 / 6000, 10], [10 / 0.25, 40], [40 / 0.2, 200], [8000 * 0.5 + 10000 * 0.2, 6000]],
+    "cust.referrals": [[1000 * 0.1, 100], [100 * 3, 300], [300 * 0.1, 30], [30 * 20, 600], [30 * 0.5, 15], [600 / 15, 40]],
     "cust.carts": [[100 - (240 / 1000) * 100, 76], [(600 / 1000) * 100, 60], [(300 / 600) * 100, 50], [(240 / 300) * 100, 80]],
     "cust.email": [[10000 - 200, 9800], [(245 / 9800) * 100, 2.5], [49 * 20, 980], [(980 / 9800) * 1000, 100], [(900 / 20000) * 1000, 45], [(300 / 3000) * 1000, 100]],
     "fin.promotions": [[50 - 30, 20], [50 * 0.9 - 30, 15], [300 * 20, 6000], [6000 / 15, 400], [Math.round((400 / 300 - 1) * 100), 33], [Math.round((5 / 20) * 100), 25], [20 - 50 * 0.2, 10]],

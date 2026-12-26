@@ -417,6 +417,18 @@ export const WHY_NOT = {
     ["The large account", "It has more followers, but what counts is the price of 1,000 views, and here it is higher."],
     ["The small account", "A larger part of its followers watch, but what counts is the price of 1,000 views, and here it is higher."],
   ],
+  "cust.referral-cost": [
+    ["The invitations", "With the two rewards, one friend costs more than a customer from the adverts. Add both, then compare."],
+    ["The adverts", "Even with the two rewards, one friend costs less than a customer from the adverts."],
+  ],
+  "cust.referral-extra": [
+    ["The invitations", "The rewards were also paid for the friends who would have come alone. With this real cost, the adverts are cheaper."],
+    ["The adverts", "Even when only the friends brought by the programme are counted, one of them costs less than with the adverts."],
+  ],
+  "cust.referral-waves": [
+    ["Smaller and", "Each customer brings more than one other here, so the next wave is larger."],
+    ["Larger and", "Each customer brings less than one other here, so the next wave is smaller."],
+  ],
   "acq.lead-source": [
     ["The trade fair", "Its contacts are often serious, but here one contract costs more. Compare the last step."],
     ["The adverts", "They bring more contacts, but few of them sign: here one contract costs more."],
