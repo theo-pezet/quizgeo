@@ -440,3 +440,4 @@
 - Python : regroupement de clients (k-means) à la main (D-260).
 - Python : projet « The shop moves to a new site » (D-261).
 - ATLAS : « The basket that forgets everything », garder des données dans le navigateur (D-262).
+- PR 190 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `8ba95d4`.
