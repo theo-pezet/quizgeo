@@ -87,6 +87,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "hreflang, international seo, multilingual, multilingual site, translation, translate, localisation, localization, seo international": "french people",
   "redirect, redirects, redirection, redirections, 301, 302, site migration, migration, redirect chain": "moved three times",
   "exchange rate, exchange rates, fx, forex, foreign exchange, dollar, dollars, pound, pounds, devise, devises, taux de change": "another currency",
+  "copywriting, copywriter, copy, storytelling, aida, cta, call to action, call-to-action, headline, headlines, product description, sales page, heatmap, heat map, scroll map, rédaction, accroche": "words that sell",
   "swot, positioning, position, persona, personas, usp, unique selling proposition, value proposition, tagline, slogan, brand positioning, positionnement, promesse": "remember about you",
   "okr, okrs, objective, objectives, key result, key results, roadmap, prioritization, prioritisation, priority, priorities, prioritize, ice, rice, quarterly plan, objectif, objectifs, priorités": "plan a quarter",
   "clustering, cluster, clusters, k-means, kmeans, k means, unsupervised, unsupervised learning, customer segments": "look alike together",

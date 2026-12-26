@@ -20,6 +20,7 @@ import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
 import * as referrals from "./referrals.mjs";
 import * as currency from "./currency.mjs";
+import * as copy from "./copy.mjs";
 import * as position from "./position.mjs";
 import * as goals from "./goals.mjs";
 import * as carts from "./carts.mjs";
@@ -98,6 +99,9 @@ export const EXERCISES = {
   "fin.currency-receive@1": currency.currencyReceive,
   "fin.currency-profit@1": currency.currencyProfit,
   "fin.currency-growth@1": currency.currencyGrowth,
+  "acq.copy-lines@1": copy.copyLines,
+  "acq.copy-depth@1": copy.copyDepth,
+  "acq.copy-promise@1": copy.copyPromise,
   "exec.position-swot@1": position.positionSwot,
   "exec.position-lead@1": position.positionLead,
   "exec.position-message@1": position.positionMessage,

@@ -458,3 +458,4 @@
 - PR 194 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `965f68c`.
 - ATLAS : « A link that is not an address » (D-275).
 - ATLAS : « Where did the buyers come from? » (D-276).
+- Marketing : leçon « Write words that sell, and that are true » (D-277).

@@ -2375,3 +2375,9 @@ Second exercice pour `web.security-text.apply`. Il comble une limite notée en D
 Second exercice pour `web.measure-links.apply`. Le premier fabrique les liens ; celui-ci les lit : retrouver `utm_source`, nettoyer le nom, compter visites, commandes et ventes par source, et montrer « unknown » au lieu de cacher ce qu'on ignore. Treize programmes faux refusés, une autre écriture acceptée. Runner inchangé.
 
 **Limites.** Chaque commande est donnée à la visite où elle est payée : la note le dit et en montre le défaut. Le coût des actions n'est pas dans l'exercice. Seuls `+` et `%20` sont traités dans les adresses.
+
+## D-277 — Marketing : écrire des mots qui vendent, et qui sont vrais
+
+Copywriting, storytelling, appel à l'action et carte de chaleur ne donnaient aucun résultat dans l'outil. La leçon part d'un fait, cherche le bénéfice, le place là où il est lu, puis juge un texte sur les commandes qui restent et non sur les clics. Elle refuse les faux témoignages et la fausse urgence. Trois exercices, six questions, quatre mots de la Bibliothèque.
+
+**Limites.** Chiffres et phrases inventés. L'apprenant classe et calcule : ses propres textes ne sont pas notés. Le tri entre fait, bénéfice et phrase vide est relu par moi seul. « Interdit dans beaucoup de pays » est dit sans citer de loi. L'effet du déplacement d'un bloc suppose que les gens s'arrêtent au même endroit : c'est dit.
