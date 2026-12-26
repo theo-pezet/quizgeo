@@ -2117,3 +2117,7 @@ Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre ou
 **Contenu.** `py9.llm-meaning`, juste après : similarité cosinus écrite à la main, page la plus proche, et `None` sous une limite, car il y a toujours une page « la plus proche ». Banc : une réponse fausse (rendre la première page assez proche) passait 1 fois sur 3 ; deux essais fixes la refusent désormais toujours.
 
 **Limites.** Trois nombres écrits à la main, dit dans l'énoncé ; aucun vrai modèle appelé. Choix de la limite et découpage des longs textes non pratiqués. Inconnu de QA9.
+
+## D-248 — Deux exercices de hasard allégés, pour la marge du grand contrôle Python
+
+Mesure par exercice du contrôle limité à 300 s : `py9.llm-doubt` et `py9.stat-shuffle` prenaient 68 s sur 260, et une exécution de `stat-shuffle` approchait la garde de 5 s qui avait rendu la PR 184 rouge (D-239). Répétitions du programme de départ : 1 000 → 300 et 2 000 → 500 ; essais de `llm-doubt` : 1 000 → 400, bornes inchangées. Vérifié : 1 500 tirages simulés loin des bornes, 800 exécutions de chaque corrigé sans échec, réponses fausses refusées sur 200 tirages. Le grand contrôle, qui dépassait 300 s ici, prend 250 s. Exercices jamais publiés.
