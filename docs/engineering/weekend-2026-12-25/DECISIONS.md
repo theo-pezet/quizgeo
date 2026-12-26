@@ -1601,3 +1601,15 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Le Git simulé les exécute, y compris `-am"Texte"` et `git pull --ff-only`. Les scènes et le travail au hasard sont comparés au vrai Git : même dossier, mêmes branches, mêmes commits, même succès ou échec. `-ma` reçoit une phrase claire : le vrai Git prendrait « a » pour message.
 
 **Limites.** `&&` reste refusé avec « Write one command on each line ». `--rebase` reste hors du cours.
+
+## D-195 — Deux exercices récents laissaient passer une faute
+
+**Mesure.** La mesure de D-157 est refaite sur les 17 activités ATLAS ajoutées depuis : 373 fautes glissées dans 13 corrigés JavaScript, 17 passent. Je les ai lues, ainsi que celles des quatre pages HTML.
+
+**Trouvé.**
+- `atlas.forms-steps-days` : refuser le jour 1 passait, alors que la consigne dit « The first day is day 1 ».
+- `atlas.forms-access-menu` : un menu qui s'ouvre avec n'importe quelle touche passait.
+
+**Décision.** Une situation de plus pour chacun, et la faute rejoint les mauvaises réponses que la CI doit refuser. Les empreintes changent sans changer de version : ces deux exercices n'ont jamais été en ligne (absents de QA9).
+
+**Laissé.** Les autres fautes qui passent ne changent rien d'utile. Dans un menu ouvert, une fermeture sur une autre touche qu'Échap reste non testée : le banc n'envoie que les flèches, Home, End, Tab et Échap.

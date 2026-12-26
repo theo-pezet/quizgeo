@@ -27,7 +27,7 @@ const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 // Frozen once published: any difference needs a new version, not a new value here.
 const FINGERPRINTS = {
   "atlas.forms-steps-build@1": "82ef49db3129d9175224fb57f6ad8d3e",
-  "atlas.forms-steps-days@1": "72734d90d539394724a47f66bd93dadf",
+  "atlas.forms-steps-days@1": "c013cdc52503eaf623436d0049ab84cf",
   // Was eaa05ece8ebdc8a475f86d55f9244141: only its rank changed, 7 to 9 (D-167).
   "atlas.forms-steps-evening@1": "5698922b0ba1251892f62afa6e00a258",
   "atlas.forms-steps-find@1": "1cd68d37b33891b9e42ed2fff7fad42b",
@@ -118,6 +118,7 @@ const MUTANTS = [
   ["days", "counts days from zero", "return visits[day - 1];", "return visits[day];", ["one-day"]],
   ["days", "takes 0 for a missing day", "return visits[day - 1];", 'return visits[day - 1] || "Unknown day";', ["one-day"]],
   ["days", "forgets days that do not exist", "day < 1 || day > visits.length", "false", ["missing-days"]],
+  ["days", "forgets the first day", "day < 1 ||", "day <= 1 ||", ["one-day"]],
   ["days", "accepts day 0", "day < 1 || ", "", ["missing-days"]],
   ["days", "one day is enough", "visits.length < 2", "visits.length < 1", ["missing-days"]],
   ["days", "needs three days", "visits.length < 2", "visits.length < 3", ["missing-days"]],
