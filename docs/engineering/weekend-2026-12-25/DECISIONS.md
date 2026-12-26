@@ -1526,3 +1526,17 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** 17 erreurs habituelles refusées, une autre écriture correcte acceptée pour chacune, chaque remarque reproduite dans un vrai navigateur (dont le contenu réellement envoyé par le formulaire, avant et après). Les images des solutions comparées avant et après : identiques, à un lissage de bord près.
 
 **Limites.** Textes relus par moi seul. Dans un fichier .zip téléchargé avant cette version, les dessins gardent l'ancien comportement.
+
+## D-189 — Module 1B : un guide que personne n'ouvre
+
+**Pourquoi.** `page-search` était la dernière compétence d'ATLAS, hors projets et hors module figé par un test publié, avec un seul exercice. Elle ne montrait qu'une page produit. Or une recherche « comment faire » attend une réponse, pas un produit.
+
+**Décision.** *A good guide that nobody opens* : un article dont le titre a été copié d'une autre page, dont la description promet 10 minutes au lieu de 12 heures, avec deux `<h1>` et des titres en gras. Les cinq règles de lecture sont maintenant communes aux deux exercices ; seuls les mots du sujet changent.
+
+**Défaut corrigé au passage.** « One bottle » dans la description était lu comme le chiffre 1, donc refusé comme une promesse absente de la page. Cela touchait aussi le premier exercice. Le mot « one » n'est plus un chiffre à prouver ; « 1 » écrit en chiffre l'est toujours.
+
+**Vérifié.** 9 erreurs habituelles refusées avec une phrase utile, deux autres écritures correctes acceptées, messages du premier exercice identiques (ses tests n'ont pas changé), aperçu regardé avant et après.
+
+**Limites.** Les nombres de vues et de clics sont inventés. Les contrôles comparent des mots et des chiffres, pas la qualité de la phrase. Textes relus par moi seul.
+
+**Restent à un seul exercice :** `decision-tool` et `debug-repair` (des projets), `forms-debug` (son test publié fixe la liste du module).

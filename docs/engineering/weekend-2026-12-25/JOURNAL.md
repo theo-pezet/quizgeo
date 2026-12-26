@@ -329,3 +329,4 @@
 - PR 166 : CI verte (14 contrôles).
 - ATLAS : un second cas pour l'audit d'accessibilité et pour la recherche dans l'historique Git (D-187).
 - ATLAS : deux autres pages à réparer (stock, inscription à la lettre) ; les dessins de la boutique se déforment maintenant comme une photo, comme le disent les leçons (D-188). Node complet : 971 réussis, 0 échec.
+- ATLAS : un guide mal annoncé dans les résultats de recherche ; « One bottle » n'est plus refusé (D-189).

@@ -167,7 +167,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 188 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 189 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -203,6 +203,7 @@ Les 188 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Python : un contrôle échoué montrait la condition attendue, jamais le résultat obtenu (D-185) | 340 contrôles sans message | Condition, valeur de chaque côté et première différence ; verdicts comparés sur 2 390 programmes |
 | ATLAS : « NaN » ou « undefined » affiché sans explication (D-186) | Mots du langage, inconnus d’un débutant | Une phrase dit ce que le mot signifie et où regarder |
 | Une image à la mauvaise hauteur laissait des bandes vides, alors que la leçon la dit écrasée | Un dessin SVG garde ses proportions | Les dessins de la boutique se déforment comme une photo (D-188) |
+| Une description correcte avec « One bottle » était refusée | « One » lu comme le chiffre 1 | Seul le chiffre écrit est comparé (D-189) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
