@@ -1047,5 +1047,16 @@
  "check.stat.survey.small@1": "abaf70154027a631",
  "check.stat.survey.why@1": "76a5eaa959673682",
  "bank.stat.survey@1": "7cf9221c31085bbd",
- "bank.stat.survey@2": "7cf9221c31085bbd"
+ "bank.stat.survey@2": "7cf9221c31085bbd",
+ "exec.market-size@1": "09023f6385363b43",
+ "exec.market-one@1": "5192e4337152aebb",
+ "exec.market-range@1": "eb0a66dd9afed0be",
+ "check.exec.market.serve@1": "8fecc38df7dff6da",
+ "check.exec.market.up@1": "178421adcaf5d634",
+ "check.exec.market.both@1": "835aab8dd2e9da28",
+ "check.exec.market.wide@1": "6526cee54bd83a6a",
+ "check.exec.market.report@1": "554dd865c8db8a66",
+ "check.exec.market.first@1": "b26fb4356c08aa10",
+ "bank.exec.market@1": "2a9a70a7d02695ac",
+ "bank.exec.market@2": "2a9a70a7d02695ac"
 }

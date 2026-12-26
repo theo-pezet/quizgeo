@@ -418,6 +418,11 @@ export const WHY_NOT = {
     ["Light for your desk", "It went to the right people, and still brings less for 1,000 e-mails. Look at the message itself."],
     ["Both the same", "Compare the two amounts for 1,000 e-mails: they are different."],
   ],
+  "exec.market-range": [
+    ["Shops that", "Its lowest and its highest are close to each other. Another line moves the total more: compare highest ÷ lowest."],
+    ["Orders of", "Its lowest and its highest are close to each other. Another line moves the total more: compare highest ÷ lowest."],
+    ["Amount of", "Its lowest and its highest are close to each other. Another line moves the total more: compare highest ÷ lowest."],
+  ],
   "stat.survey-silent": [
     ["Right: enough", "The number of answers makes the margin smaller. It does not change who answers: here, the regular customers answer much more."],
     ["Too bad", "It happens in some surveys. Here, look at the table: the group with the better score is the one that answers more."],

@@ -555,6 +555,22 @@ const FORMULAS = {
     return { p: (100 * k) / n, se: 100 * Math.sqrt((p * (1 - p)) / n), se4: 100 * Math.sqrt((p * (1 - p)) / (4 * n)) };
   },
   "stat.se-mean": ({ n, s }) => ({ se: s / Math.sqrt(n) }),
+  "exec.market-size": ({ homes, buy, spend, online, wood, revenue }) => {
+    const market = homes * (buy / 100) * spend, reach = market * (online / 100) * (wood / 100);
+    assert.ok(revenue > 0 && revenue < reach / 4);
+    return { market, reach, share: 100 / (reach / revenue) };
+  },
+  "exec.market-one": ({ reach, basket, conversion, now }) => {
+    const orders = reach / 100 / basket, visits = orders / (conversion / 100);
+    assert.ok(Math.abs(orders - Math.round(orders)) < 1e-6 && Math.abs(visits - Math.round(visits)) < 1e-6, "whole orders and visits");
+    assert.ok(visits / 12 / now > 2, "far above today");
+    return { orders, visits, times: visits / 12 / now };
+  },
+  "exec.market-range": ({ low, middle, high }) => {
+    const ratio = high.map((h, i) => h / low[i]), order = [...ratio].sort((a, b) => b - a);
+    assert.ok(order[0] > 1.5 * order[1], "one guess is clearly the least sure");
+    return { middle: middle[0] * middle[1] * middle[2], low: low[0] * low[1] * low[2], choice: ratio.indexOf(order[0]) };
+  },
   "stat.survey-score": ({ sent, high, middle, low }) => {
     const answers = high + middle + low;
     assert.ok(answers < sent && middle > 0);
@@ -973,6 +989,7 @@ test("worked examples are arithmetically right", () => {
     "bud.marginal": [[15000 / 520, 28.85], [5000 / 120, 41.67]],
     "bud.scenarios": [[3000 * 50 * 0.4 - 45000, 15000], [3000 * 0.85, 2550], [2550 * 50 * 0.4 - 45000, 6000], [3000 * 1.15, 3450], [3450 * 50 * 0.4 - 45000, 24000]],
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
+    "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.survey": [[(100 * 200) / 2000, 10], [50 - 20, 30], [Math.round(1960 * Math.sqrt((0.5 + 0.2 - 0.09) / 200)) / 10, 10.8]],
     "bud.stock": [[6 * 10, 60], [84 - 60, 24], [60 + 24, 84], [(120 - 84) / 6, 6]],
     "bud.cash": [[80000 * 0.8 + 6000, 70000], [40000 + 25000, 65000], [30000 + 70000 - 65000, 35000]],

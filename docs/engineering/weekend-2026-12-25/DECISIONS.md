@@ -1933,3 +1933,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Quatre autres bonnes écritures acceptées, 19 erreurs types refusées, 88 variantes automatiques : les 32 acceptées ne touchent que le code donné ou les exemples. 900 tirages sans refus injuste. Essai dans le navigateur.
 
 **Limites.** Les signes `*` et `$` de robots.txt sont laissés de côté, c'est dit. « La plus longue règle décide, à égalité allow gagne » est la règle de Google et de la norme RFC 9309 ; d'autres robots peuvent faire autrement. Rien ne va sur le réseau. Le test des activités du web, non publié, renvoie ces trois-là à leur propre fichier. Inconnues de QA9.
+
+## D-227 — Leçon « How large is this market? »
+
+**Pourquoi.** « market size » ne menait à rien. La phrase « il nous suffit de 1 % du marché » est l'erreur la plus fréquente d'un plan, et personne ne la compte.
+
+**Contenu.** Chapitre exécutif. Descendre d'un pays à la part que la boutique peut servir, traduire « 1 % » en commandes et en visites, puis trois hypothèses avec leur minimum et leur maximum : laquelle vérifier d'abord ? Compétences `executive.market.*`.
+
+**Contrôle.** Réponses recalculées par ailleurs ; commandes et visites entières ; l'hypothèse la moins sûre l'est toujours nettement. Erreurs types nommées, dont l'année comparée à un mois. Navigateur : ordinateur et téléphone.
+
+**Limites.** Chiffres inventés, dits comme tels par le cadre fictif. « Le plus grand rapport » ne regarde pas ce que coûte la vérification. Relue par moi seul. Inconnue de QA9.

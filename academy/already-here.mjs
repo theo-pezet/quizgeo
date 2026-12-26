@@ -39,6 +39,7 @@ export const ALREADY_HERE = Object.freeze({
     item("Towards AI Engineering", "Python", "learn-module-python-17"),
   ]),
   "cmo-leadership": Object.freeze([
+    mission("exec.market", "How large is this market?"),
     item("Budgeting & Forecasting", "Finance", "l-chapter-budgeting"),
     mission("mission.qbr", "Mission: Quarterly Marketing Budget Review"),
     mission("mission.quarter", "Mission: Run a quarter"),

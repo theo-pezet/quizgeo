@@ -397,6 +397,20 @@ export const TYPICAL = {
     avg: [[(r.levels[r.k] - r.levels[r.k - 1]) / (r.customers[r.k] - r.customers[r.k - 1]), "This is the marginal CAC. The average divides all the spend by all the customers."], [r.customers[r.k] / r.levels[r.k], upsideDown("the spend", "the customers")]],
     marginal: [[(r.levels[r.k] - r.levels[r.k - 1]) / r.customers[r.k], "Divide the extra spend by the extra customers only."]],
   }),
+  "exec.market-size": (r, want) => ({
+    market: [[r.homes * r.spend, "Not all the homes buy a lamp in a year. Take the part that does."], [(r.homes * r.buy) / 100, "This is a number of homes. Multiply it by what each one spends."], [want.market * 100, "A percentage is a number out of 100: divide by 100."]],
+    reach: [[(want.market * r.online) / 100, "This is all that is sold online. Keep the part for wooden lamps."], [(want.market * r.wood) / 100, "This is wooden lamps everywhere. Keep the part sold online."], [(want.market * (r.online + r.wood)) / 100, "The two parts are not added. Take the second one of what is left after the first."]],
+    share: [[(100 * r.revenue) / want.market, "Compare with the part that the shop can serve, and not with all the lamps."], [r.revenue / want.reach, "This is a share as a number. The field wants a percentage: multiply by 100."]],
+  }),
+  "exec.market-one": (r, want) => ({
+    orders: [[r.reach / 100, "This is an amount in euros. Divide it by the average order."], [r.reach / r.basket, "This is the whole market. Take 1% of it."]],
+    visits: [[(want.orders * r.conversion) / 100, "More visits than orders are needed. Divide by the conversion rate."], [want.orders / r.conversion, "A percentage is a number out of 100: divide the orders by it, then multiply by 100."], [want.visits / 12, "This is for one month. The question asks for a year."]],
+    times: [[want.visits / r.now, "The visits needed are for a year, and those of today for a month. Compare the same period."], [(r.now * 12) / want.visits, "The other way round: visits needed ÷ visits of today."]],
+  }),
+  "exec.market-range": (r, want) => ({
+    middle: [[want.low, "These are the lowest ideas. Take the middle column."], [r.middle[0] * r.middle[2], "Each shop orders several times in a year."], [r.high[0] * r.high[1] * r.high[2], "These are the highest ideas. Take the middle column."]],
+    low: [[want.middle, "These are the best ideas. Take the first column of figures."], [r.low[0] * r.low[2], "Each shop orders several times in a year."], [want.middle * Math.min(...r.low.map((l, i) => l / r.middle[i])), "Here, only one guess is at its lowest. Take the three lowest together."]],
+  }),
   "stat.survey-score": (r, want) => {
     const n = r.high + r.middle + r.low;
     return {
