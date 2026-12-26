@@ -3288,6 +3288,20 @@
    ]
   },
   {
+   "id": "python:py9.llm-meaning",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.language-models-in-code.write"
+   ]
+  },
+  {
    "id": "python:py9.llm-quotes",
    "version": 1,
    "module": "language-model-steps",
@@ -6053,6 +6067,16 @@
    "from": "python:py9.llm-search",
    "type": "practises",
    "to": "concept:tuples-and-sets"
+  },
+  {
+   "from": "python:py9.llm-meaning",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-meaning",
+   "type": "practises",
+   "to": "concept:lists"
   },
   {
    "from": "python:py9.llm-quotes",

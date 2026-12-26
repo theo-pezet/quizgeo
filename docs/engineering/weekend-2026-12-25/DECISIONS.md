@@ -2089,3 +2089,31 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre outils employés par un corrigé sans être nommés auparavant. Deux étaient indispensables : `while` avec `Math.floor` (« find the guilty order ») et `Array.isArray` (« data you did not write »). Deux phrases ajoutées aux leçons ; énoncés, corrigés et contrôles inchangés. `every` et `Math.min` restent des raccourcis facultatifs.
 
 **Limites.** La comparaison lit des mots, pas la compréhension. Les modules 2 et 3 (JavaScript) n'ont pas été passés par elle.
+
+## D-245 — Les mots du métier : un lexique, et leur sens dans la leçon qui les emploie
+
+**Constat.** Même comparaison que D-242, côté Finance : les leçons définissent leurs mots, mais « blended CAC » ou « MER » apparaissent avant leur leçon, et l'onglet « Academy words » n'expliquait que l'Academy elle-même.
+
+**Contenu.** Bibliothèque > Words : 62 mots (sigle, nom complet, nom français, définition, leçon), avec un filtre et la recherche générale. Dans une leçon ou l'énoncé d'une mission, « Words used here: LTV, CAC… » s'ouvre sur place, pour les mots qu'une autre leçon enseigne. Un essai refuse tout nouveau sigle de leçon sans définition.
+
+**Choix.** Le nom français est donné parce que c'est celui du bureau ; l'interface reste en anglais. Piège signalé : dans le commerce, « taux de marge » se calcule souvent sur le coût, « taux de marque » sur le prix. Mots courants (power, scenario, variance…) jamais annoncés à côté d'une leçon : autre sens possible. Les mots du corrigé type d'une mission ne sont pas annoncés non plus.
+
+**Limites.** Définitions et traductions relues par moi seul. NPS et MER n'ont pas de nom français établi : traduction descriptive. ROI et A/B test mènent à la leçon la plus proche. Le lexique ne couvre ni Python ni le web.
+
+## D-246 — Finance : vendre à des entreprises, du contact au contrat
+
+**Lacune.** Tout le parcours marketing était du commerce en ligne : ni prospect, ni devis, ni pipeline, ni taux de signature.
+
+**Contenu.** `acq.leads`, à la fin du chapitre Acquisition : le prix d'un contrat selon la source (le prix d'un contact dit souvent l'inverse) ; ce que valent quatre devis ouverts, avec leurs chances et un devis muet compté 0 ; du but aux contacts nécessaires, puis le calendrier. Cinq mots ajoutés au lexique (B2B, lead, MQL, pipeline, win rate).
+
+**Limites.** Chiffres inventés ; quatre devis ne font pas une moyenne (dit). La règle des 90 jours est un choix de l'énoncé. Marge du contrat, coût du commercial et notation des prospects laissés de côté. Relu par moi seul, inconnu de QA9.
+
+**Surveillance.** `python/content.test.mjs` exécute tous les exercices Python en un seul essai, limité à 300 s. En CI : 145 à 165 s. Ici, machine chargée, il a dépassé la limite une fois, puis réussi seul. À découper avant environ 350 exercices.
+
+## D-247 — Python et IA : « Same meaning, other words »
+
+**Lacune.** `py9.llm-search` compte des mots communs ; la recherche par le sens, base des assistants d'entreprise, tenait en une phrase de documentation.
+
+**Contenu.** `py9.llm-meaning`, juste après : similarité cosinus écrite à la main, page la plus proche, et `None` sous une limite, car il y a toujours une page « la plus proche ». Banc : une réponse fausse (rendre la première page assez proche) passait 1 fois sur 3 ; deux essais fixes la refusent désormais toujours.
+
+**Limites.** Trois nombres écrits à la main, dit dans l'énoncé ; aucun vrai modèle appelé. Choix de la limite et découpage des longs textes non pratiqués. Inconnu de QA9.

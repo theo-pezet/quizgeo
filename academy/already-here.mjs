@@ -24,6 +24,7 @@ export const ALREADY_HERE = Object.freeze({
     mission("mission.claims", "Mission: Who made the sale?"),
     mission("mission.advert", "Mission: Should we pay for these clicks?"),
     mission("acq.creators", "Pay a creator for a video?"),
+    mission("acq.leads", "Sell to companies: from a contact to a contract"),
     web("page-landing", "The page where the advert arrives"),
     web("measure-links", "One campaign, four names"),
     python("py8.last-visit", "Which link came just before the sale?"),
