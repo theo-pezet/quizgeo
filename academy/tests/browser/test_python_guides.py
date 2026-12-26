@@ -60,3 +60,25 @@ def test_the_search_finds_a_guided_project(page):  # noqa: F811
         row = page.locator("#globalSearch .search-result", has_text="Python project").first
         row.click()
         wait_until(page, f"document.activeElement.parentElement.id === 'guide-{key}'")
+
+
+def test_a_project_can_be_finished(page):  # noqa: F811
+    act(page, "mission")
+    assert "0 of" in page.inner_text("#missionsMap [data-action='missions-goto-journey']")
+    act(page, "py-pjshow-harbor-pine-orders")
+    act(page, "py-pjguide-harbor-pine-orders")
+    page.wait_for_selector("#pyTodo")
+    model = page.evaluate("import('/python/content/harbor-pine.mjs').then((m) => m.HARBOR_ORDERS_TEMPLATE.modelFiles['shop/figures.py'])")
+    for path, text in (("shop/figures.py", model), ("RECOMMENDATION.md", "Raise the limit to 60 euros, then look again in a month.")):
+        act(page, f"py-pjfile-{path}")
+        page.fill("#pyCode", text)
+        wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'")
+    act(page, "py-pjfile-main.py")
+    assert page.inner_text("#pyGridDone").endswith("once this is done: the self-assessment.")
+    for box in page.locator("#pyGrid input").all():
+        box.check()
+    assert "✓ Finished" in page.inner_text("#pyGridDone")
+    act(page, "py-projects")
+    assert "✓ Finished" in page.inner_text("#guide-harbor-pine-orders")
+    act(page, "mission")
+    wait_until(page, "document.querySelector(\"#missionsMap [data-action='missions-goto-journey']\").textContent.includes('1 of')")

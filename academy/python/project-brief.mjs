@@ -40,6 +40,17 @@ export function filesToWrite(template, contentOf) {
 }
 export const writtenAnswer = (template) => Object.keys(template.files).find((p) => p.endsWith(".md") && p !== "README.md") ?? null;
 
+// Is a guided project finished? Nothing records it, so read what is saved: no
+// code left to write, a conclusion that is not the empty one, and every line of
+// the self-assessment ticked. The learner's own judgement, never a score.
+export function projectState(template, contentOf, ticked = []) {
+  const files = filesToWrite(template, contentOf), answer = writtenAnswer(template);
+  const written = files.filter((f) => f.state === "written").length;
+  const concluded = !answer || ![undefined, null, template.files[answer]].includes(contentOf(answer));
+  const left = [...(written < files.length ? ["the code"] : []), ...(concluded ? [] : [answer]), ...(template.grid.every((_, i) => ticked.includes(i)) ? [] : ["the self-assessment"])];
+  return { files, written, left, finished: !left.length };
+}
+
 const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const inline = (t) => escapeHtml(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 

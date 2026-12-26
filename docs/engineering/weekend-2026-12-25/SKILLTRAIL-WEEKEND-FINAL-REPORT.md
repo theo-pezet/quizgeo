@@ -171,7 +171,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 200 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 201 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -216,6 +216,7 @@ Les 200 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Deux exercices ATLAS récents acceptaient une réponse fausse (jour 1 refusé, menu ouvert par toute touche) | Situation absente des tests | Une situation de plus pour chacun, avant leur mise en ligne (D-195) |
 | Une mission ouverte depuis la page Missions ne disait pas les leçons utiles | Information écrite seulement dans la page du chapitre | Liste dans le brief, avec durée et avancement (D-199) |
 | Dix projets Python guidés presque introuvables | Cachés dans une liste déroulante réglée sur « Empty project » | Liste avec but, niveau et consignes ; liens depuis les modules (D-200) |
+| Un projet Python n'était jamais terminé, ni les parcours qui le contiennent | Aucun critère de fin | Code écrit, conclusion écrite et auto-évaluation complète (D-201) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

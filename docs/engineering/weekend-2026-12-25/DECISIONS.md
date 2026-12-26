@@ -1673,3 +1673,11 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Limite.** L'ordre et les modules conseillés sont mon jugement. « Written » veut dire que le code manquant a été remplacé, pas que les tests passent.
 
 **Recherche.** Elle ne trouvait aucun projet Python. Les dix y sont.
+
+## D-201 — Un projet Python peut être terminé
+
+**Défaut.** Le laboratoire ne savait pas dire qu'un projet est fini : « Run Harbor & Pine » et les cas restaient « Started » pour toujours, et le nouveau sommaire (D-197) n'aurait jamais affiché tout fait.
+
+**Décision.** Un projet guidé est terminé quand trois choses déjà enregistrées sont vraies : plus de code manquant, une conclusion écrite, toute l'auto-évaluation cochée. L'écran dit ce qui reste. Aucun changement du format de sauvegarde, aucune migration.
+
+**À auditer.** C'est le jugement de l'apprenant, et l'écran le dit (« by your own assessment ») : les tests du projet ne sont pas exigés, car leur résultat n'est pas enregistré. Rien n'entre dans le passeport.

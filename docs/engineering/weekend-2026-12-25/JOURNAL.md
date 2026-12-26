@@ -349,3 +349,4 @@
 - Nouvelle mission sans code : faut-il relancer les clients silencieux ? (D-198). 253 tests Node voisins et 11 tests navigateur des missions réussis.
 - Le brief des huit missions nomme les leçons utiles et marque celles déjà pratiquées (D-199).
 - Projets Python guidés : but, niveau, consignes visibles avant de commencer ; liens depuis les modules et les cas (D-200).
+- Un projet Python guidé peut enfin être terminé, sans nouveau format de sauvegarde (D-201).

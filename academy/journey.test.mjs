@@ -65,3 +65,13 @@ test("the search case: each step exists, and its status follows the labs", () =>
   assert.deepEqual(go({ atlas, python }, mission).map(([, state]) => state), ["passed", "started", "passed", "passed", "new"]);
   assert.equal(go({}, [], { atlas: false }).length, 4);
 });
+
+test("a Python project counts once the learner has finished it", () => {
+  const t = PRACTICE_TEMPLATES["harbor-pine-orders"];
+  const project = (change) => ({ template: t.id, files: Object.fromEntries(Object.entries(t.files).map(([p, content]) => [p, { head: "h", revisions: [{ id: "h", content: change(p) ?? content }] }])) });
+  const python = { projects: { first: project(() => null), mine: project((p) => t.modelFiles[p] ?? (p === "RECOMMENDATION.md" ? "Raise the limit." : null)) }, reviews: {} };
+  const step = () => journeySteps({ ...empty, python }, []).find((s) => s.id === t.id);
+  assert.equal(step().state, "started", "nothing ticked yet");
+  python.reviews.mine = { checked: t.grid.map((_, i) => i) };
+  assert.deepEqual([step().state, step().action], ["passed", "py-pjopen-mine"]);
+});
