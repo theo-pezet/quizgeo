@@ -23,7 +23,7 @@ import { pagePreview } from "./page-engine.mjs";
 import { playGit } from "./git-curriculum.mjs";
 import { gitCommandsHtml, gitViewHtml } from "./git-view.mjs";
 import { SHOP_PICTURES } from "./page-pictures.mjs";
-import { errorHtml, jsHelp, namesIn, shopHelp, strangeValue } from "./js-help.mjs";
+import { errorHtml, isHidden, jsHelp, namesIn, shopHelp, strangeValue } from "./js-help.mjs";
 import { slipHtml } from "./js-logic-slips.mjs";
 
 const PAGE = "atlas:forms:";
@@ -216,6 +216,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const scopeMessage = ({ message, line }) => {
     if (!line || ownLine(line)) return { name: "Not run", message, line };
     const missing = /^Global identifier "([^"]+)"/.exec(message)?.[1];
+    if (missing && isHidden(codeOf(view.id), missing)) return { name: "Not run", line: null, message: `The shop's code cannot see ${missing}: you created it inside another function, or between { and }. Move it out, to the first level of your code.` };
     return { name: "Not run", line: null, message: missing ? (new RegExp(`^(const|let) ${missing}\\b`, "m").test(getFormsItem(view.id)?.solution ?? "") ? `The shop's code reads ${missing}, but your code does not create it. Keep its line: ${missing} = …` : `The shop's code calls ${missing}, but your code does not define it. Write function ${missing}.`) : `${message} Check the end of your code: a } or a ) may be missing.` };
   };
   // A command that did not produce a usable result, in the learner's words.

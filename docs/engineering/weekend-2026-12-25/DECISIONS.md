@@ -1554,3 +1554,18 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** Les réécritures sont devenues un test permanent (`atlas/same-page.test.mjs`) sur les Modules 0A, 0, 1 et 1B. Aucun exercice n'a changé. Les caractères décodés passent toujours par `escapeText` avant d'être affichés.
 
 **Limites.** Après un retour à QA9, une page qui utilise ces deux écritures y serait de nouveau refusée ; le texte de l'apprenant n'est pas touché. Les Modules 2 à 12 (JavaScript) ne sont pas couverts par ce test : ils ont leur liste d'autres bonnes réponses.
+
+## D-191 — JavaScript et Python : le même code, écrit autrement
+
+**Pourquoi.** Même question que D-190, pour le code : un correcteur strict ne doit refuser que ce qui est faux.
+
+**Mesure.**
+- JavaScript : 71 exercices des Modules 2B et 4 à 11, 1 282 réécritures (sans point-virgule, `i++`, fonctions fléchées, textes entre accents graves, `forEach`, `==`, `+texte`…). Aucun refus injuste. 1 021 passent ; les autres utilisent un outil absent de l'espace de travail (`innerHTML`, `onclick`…), ou changent vraiment le comportement, et sont annoncées.
+- Python : 200 exercices, 2 104 réécritures (variables renommées, `format`, boucles à la place des compréhensions, `if __name__ == "__main__"`…). 16 refus, tous pour un paramètre renommé alors que les tests l'appellent par le nom de la consigne ; l'aide dit déjà de reprendre la ligne `def`.
+
+**Corrigé : trois conseils JavaScript qui orientaient mal.**
+- `DOMContentLoaded` et `window.onload`, présents dans la plupart des tutoriels : la page dit d'enlever l'enveloppe et de garder ce qu'elle contient.
+- Une fonction demandée, écrite à l'intérieur d'une autre : la page disait qu'elle n'existait pas.
+- `element.ariaInvalid = …` : la page donne la bonne écriture.
+
+**Limites.** Réécritures automatiques, pas de vrais débutants. Mesure faite une fois avec TypeScript et Prettier, qui ne sont pas dans le projet : elle n'est pas un test permanent, contrairement à D-190. Modules 2 et 3 d'ATLAS non mesurés ici.

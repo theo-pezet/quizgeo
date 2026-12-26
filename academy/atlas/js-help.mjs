@@ -156,6 +156,8 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Object shorthand/) && /[{,]\s*(?:[\w$]+|"")\s*=/.test(bare)) return "Inside an object, write a colon between the name and the value: { price: 24 }.";
   if (has(/^Object shorthand/)) return "Inside an object, each pair is name: value, with commas between pairs: { price: 24, name: \"Lamp\" }.";
   if (has(/^(?:await|async) /)) return "async and await do not work here. Give a function instead: it runs when the answer arrives.";
+  // Most tutorials wait for the page first. Here, and with a script at the end of a page, it is there already.
+  if (/DOMContentLoaded|\bonload\b|["']load["']/.test(source) && has(/^Identifier "window"|^document\.addEventListener|is not available in this workspace/)) return "No need to wait: the page is already there when your code starts. Remove this line and the }); at the end, and keep what is between them.";
   if ((m = has(/^Identifier "([^"]+)" is outside/)) && BROWSER[m[1]]) return BROWSER[m[1]];
   if ((m = has(/^Identifier "([^"]+)" is outside/))) return `${m[1]} is not available here. Use only what the brief gives you.`;
   if ((m = has(/^Identifier "([^"]+)" has already been declared/))) return `${m[1]} exists already. To give it a new value, write ${m[1]} = … without const or let.`;
@@ -194,6 +196,7 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
     }
   if (has(/^cannot (?:set|read) propert(?:y|ies).* of undefined/)) return "The value before the dot does not exist. Check its spelling, or the position in the array: the first one is [0].";
   if (has(/^not a function$/) || has(/^object is not extensible$/)) {
+    if ((m = /\.\s*aria([A-Z][a-z]+)\s*=[^=]/.exec(bare))) return `For this attribute, write element.setAttribute("aria-${m[1].toLowerCase()}", "true"). The value is a text.`;
     const math = /\bMath\s*\.\s*([A-Za-z]+)/.exec(bare)?.[1];
     if (math && !MATH.includes(math)) return closest(math, MATH) ? didYouMean(`Math.${closest(math, MATH)}`) : `Math.${math} is not available here. There are, for example, ${MATH.map((name) => "Math." + name).join(", ")}.`;
     for (const [, member] of bare.matchAll(/\.\s*([A-Za-z_$][\w$]*)/g)) {
@@ -210,6 +213,9 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   }
   return "";
 }
+
+// The learner wrote this name, but inside another function or another { }.
+export const isHidden = (code, name) => new RegExp(`\\b(?:const|let|var|function)\\s+${name.replaceAll("$", "\\$")}\\b`).test(code.split("\n").map(withoutTexts).join("\n"));
 
 // The error is on a line of the shop: it could not use what a function gave back.
 export function shopHelp(message = "") {

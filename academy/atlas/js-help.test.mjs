@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createNodeFormsRunner } from "../tests/forms-node-runtime.mjs";
 import * as C from "./forms-curriculum.mjs";
-import { closest, errorFrom, jsHelp, namesIn } from "./js-help.mjs";
+import { closest, errorFrom, isHidden, jsHelp, namesIn } from "./js-help.mjs";
 import { validateSynchronousSource } from "../../prototypes/atlas-js-isolation-poc/shared/js-subset.mjs";
 
 const runner = await createNodeFormsRunner();
@@ -51,6 +51,11 @@ const CASES = [
   ['document.querySelector("#stauts").textContent = "a";', /no such element/],
   ["const a = [];\na[0].price;", /does not exist/],
   ["const a = 1;\na();", /not a function/],
+  ['document.addEventListener("DOMContentLoaded", function () {\n  console.log(1);\n});', /already there/],
+  ["window.onload = function () {\n  console.log(1);\n};", /already there/],
+  ['window.addEventListener("load", () => {\n  console.log(1);\n});', /already there/],
+  ['document.querySelector("#status").ariaInvalid = "true";', /setAttribute\("aria-invalid"/],
+  ['window.scrollTo(0, 0);', /not available here/],
   ['document.querySelector("#status").addEventlistener("click", function () {});', /mean addEventListener\?/],
   ['const m = document.querySelector("#status");\nm.textcontent = "x";', /mean textContent\?/],
 ];
@@ -149,4 +154,10 @@ test("mistakes of the pages with a server, a memory and lists get their own advi
   ]) assert.match(await help(code), expected, code);
   const data = "function askServer(path, answer) { answer(200, []); }\naskServer(\"/products\", function (data) {\n  for (const p of data) { }\n});";
   assert.match(await help(data), /status, then data/);
+});
+
+test("a name created inside a function is told apart from a missing one", () => {
+  assert.equal(isHidden("(function () {\n  function check(a) { return a; }\n})();", "check"), true);
+  assert.equal(isHidden("if (true) {\n  const total = 1;\n}", "total"), true);
+  assert.equal(isHidden('// function check\nconst a = "const check";\ncheck(1);', "check"), false);
 });
