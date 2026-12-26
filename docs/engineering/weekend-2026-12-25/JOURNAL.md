@@ -435,3 +435,4 @@
 - Python : module « Going further with functions », cinq activités (D-256).
 - Finance : leçon « Customers who bring customers », trois exercices (D-257).
 - SEO : versions en plusieurs langues et redirections, deux activités Python (D-258).
+- PR 189 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `d26ba14`.
