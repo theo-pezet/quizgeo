@@ -26,7 +26,7 @@ export const STEPS = {
   "mission.price.wood@1": () => ({
     ...base,
     id: "mission.price.wood@1",
-    context: `The Pier lamp sells at ${eur(F.price)}. Each lamp costs ${eur(F.cost)}: the lamp, the parcel, the payment. From January, the wood adds ${eur(F.wood)} to that. The shop sells ${F.lamps} lamps in an ordinary month.`,
+    context: `The Mast lamp sells at ${eur(F.price)}. Each lamp costs ${eur(F.cost)}: the lamp, the parcel, the payment. From January, the wood adds ${eur(F.wood)} to that. The shop sells ${F.lamps} lamps in an ordinary month.`,
     question: "What does one lamp leave today, then in January at the same price? What does the shop lose in a month? How many lamps would bring back the money of today?",
     fields: [
       money("now", "One lamp leaves today", now),
@@ -120,7 +120,7 @@ export const MISSIONS = [
     minutes: 45,
     prerequisites: ["fin.contribution", "ana.geo"],
     brief: [
-      "Harbor & Pine is a fictional shop. Its Pier lamp sells well, and the workshop has just written: from January, the wood of each lamp costs €3 more.",
+      "Harbor & Pine is a fictional shop. Its Mast lamp sells well, and the workshop has just written: from January, the wood of each lamp costs €3 more.",
       `The owner hesitates between two ideas: keep the price at ${eur(F.price)} and hope to sell more, or ask ${eur(F.raised)} and lose some customers. “Which one is less dangerous?”`,
       "Step 1 counts what the wood takes. Step 2 finds how many customers the shop can lose. Step 3 reads a trial of four weeks. Step 4 puts it in euros. Then you advise the owner.",
       "All the prices are without tax. The costs of the shop itself, such as the rent, do not change with the price of a lamp: leave them out.",
