@@ -1893,3 +1893,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Sept autres bonnes écritures acceptées, 23 erreurs types refusées, 107 variantes automatiques : les 57 acceptées ne touchent que les données d'exemple, sont équivalentes, ou changent un calcul de 1 %. Essai dans le navigateur.
 
 **Limites.** Écarter les jours de rupture sous-estime encore la demande : l'activité le dit. Un groupe de jours égaux garde le premier, règle écrite dans l'énoncé. Inconnues de QA9.
+
+## D-223 — ATLAS 1B : la page où arrive une publicité
+
+**Pourquoi.** La recherche « landing page » ne trouvait rien, alors que c'est la première chose qu'une campagne paye. Les activités existantes parlaient de la page vue de Google ou d'un partage, jamais d'après un clic payé.
+
+**Contenu.** Une publicité promet 15 % jusqu'au 30 juin. La page dit « Welcome », demande un anniversaire et cache le prix sous le formulaire. L'apprenant remonte la promesse, le prix, la livraison et le retour, retire le menu, ne garde qu'un champ, écrit un bouton qui dit ce qui se passe, et retire « only 2 left » : il y en a 140. Compétence `web.page-landing.apply`. Lien depuis le laboratoire prévu « Paid acquisition », et recherche « landing page », « CRO ».
+
+**Contrôle.** Deux autres bonnes écritures acceptées, 20 erreurs types refusées par le contrôle prévu, essai dans le navigateur : le prix passe de plus de 900 px à moins de 250 px du haut sur un téléphone, et le formulaire envoie seulement l'adresse.
+
+**Limites.** Les règles lisent des mots, pas la qualité d'un texte. La fausse urgence est cherchée par une liste de tournures anglaises : une autre formule passerait. Chiffres inventés. Aucune promesse de résultat : la correction renvoie à la comparaison de deux versions. Relue par moi seul. Inconnue de QA9.

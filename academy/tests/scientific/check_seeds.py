@@ -5,7 +5,7 @@ seeds, with the harness of the runner, then the other right answers of
 alternatives.py. An unlucky draw that refuses a right
 answer (py6.export@1 did, about 9 times out of 100) is an error here.
 
-    python3 academy/tests/scientific/check_seeds.py [seeds]
+    python3 academy/tests/scientific/check_seeds.py [seeds] [seconds for one exercise]
 """
 import asyncio, contextlib, io, json, os, pathlib, random, subprocess, sys, tempfile, time
 
@@ -14,13 +14,12 @@ from alternatives import ALTERNATIVES
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SEEDS = int(sys.argv[1]) if len(sys.argv) > 1 else 60
-SECONDS = 4  # at most, for one slow exercise
+SECONDS = float(sys.argv[2]) if len(sys.argv) > 2 else 4  # at most, for one slow exercise
 exercises = json.loads(subprocess.run(["node", "--input-type=module", "-e",
     "const m = await import(process.argv[1]); console.log(JSON.stringify(m.EXERCISES.filter(e => e.tests && !e.requires?.length)))",
     (ROOT / "python" / "content" / "index.mjs").as_uri()], capture_output=True, text=True, check=True).stdout)
 harness = {}
 exec(compile((ROOT / "python-runner" / "harness.py").read_text(encoding="utf-8"), "harness.py", "exec"), harness)
-draw = random.Random(20261225)
 failures = runs = 0
 home = os.getcwd()
 unknown = set(ALTERNATIVES) - {ex["id"] for ex in exercises}
@@ -29,6 +28,7 @@ cases = [(ex, ex["solution"], ex["id"]) for ex in exercises]
 cases += [(ex, code, f"{ex['id']}, other answer {n}") for ex in exercises for n, code in enumerate(ALTERNATIVES.get(ex["id"], []), 1)]
 for ex, solution, label in cases:
     start = time.time()
+    draw = random.Random(label)  # its own seeds: a new exercise does not change those of the others
     with tempfile.TemporaryDirectory() as data:
         fix = lambda s: s.replace("/data/", data + "/").replace('"/data"', f'"{data}"')
         for i in range(SEEDS):
