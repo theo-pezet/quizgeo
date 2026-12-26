@@ -9,7 +9,8 @@ export function pythonReference(modules) {
   const kept = new Set();
   return all.filter((e) => {
     const key = e.title + "\n" + e.text;
-    if (seen.get(key) > 2 || kept.has(key)) return false;
+    // “The tables” describes the data of an SQL activity, however rare it is.
+    if (seen.get(key) > 2 || kept.has(key) || e.title === "The tables") return false;
     kept.add(key);
     return true;
   });
