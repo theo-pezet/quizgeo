@@ -1481,3 +1481,15 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Sécurité.** `harness.py` est modifié, sans fichier ajouté au Runner. Un message reste sous 600 signes. Il est affiché comme du texte, jamais comme du HTML. Une valeur qui refuse de s'afficher ne casse pas le contrôle.
 
 **À savoir.** 27 échecs sur 821 gardent la condition seule, car elle porte sur toute une boucle ou un « ou ». Les programmes abîmés viennent de règles automatiques, pas de vrais débutants. Relu par moi seul.
+
+## D-186 — ATLAS : « NaN », « undefined », « null » et « [object Object] » expliqués
+
+**Pourquoi.** 277 vérifications lancées sur 67 exercices avec le code de départ ou une solution abîmée, et 734 échecs lus. Les messages disent déjà le geste, l'attendu et l'obtenu. Mais une page qui affiche « Total: €NaN » n'aide pas quelqu'un qui n'a jamais vu ce mot.
+
+**Décision.** Quand un de ces mots apparaît dans le résultat obtenu et pas dans l'attendu, une phrase dit ce qu'il signifie et où regarder. Une seule fois par vérification. Une fonction qui ne rend rien a sa propre phrase. Deux erreurs sans conseil en ont un : « not an object », et une erreur sur une ligne de la boutique causée par ce qu'une fonction de l'apprenant a rendu.
+
+**Ce qui ne change pas.** Aucun correcteur, aucun exercice, aucune donnée enregistrée, rien dans le Runner.
+
+**Regardé et laissé.** Le grand atelier JavaScript (16 300 pixels de haut sur téléphone) reste la page de diagnostic voulue par D-011. Aucun exercice n'y mène : on n'y va que par son bouton, en bas de la page ATLAS.
+
+**À savoir.** Seule la première raison probable est donnée ; la cause peut être ailleurs. Phrases relues par moi seul.

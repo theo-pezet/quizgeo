@@ -178,6 +178,7 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Unsupported selector/) && /getElementById\(\s*["']#/.test(source)) return "getElementById takes the id alone, without #.";
   if (has(/^cannot read property 'Symbol\.iterator' of/)) return `This for … of has nothing to go through: the value after “of” is ${/null$/.test(message) ? "null: it is empty. Test it first" : "undefined. Check its spelling, and look at it with console.log"}.`;
   if (has(/^cannot read property '(?:then|catch)' of undefined/)) return "This function gives nothing back, so .then has nothing to work on. Give it a function, which runs when the answer arrives.";
+  if (has(/^not an object$/)) return "This line writes into something that cannot hold a value: a text, a number, true or false. Look at what stands before the dot with console.log.";
   if (has(/^cannot convert to object/)) return "This value is null or undefined, so it has no names to read. Test it first, or look where it gets its value.";
   if (has(/^value is not iterable/) && /\baskServer\b/.test(code)) return "for … of needs an array. When the server answers, your function receives two values in this order: status, then data. Look at both with console.log.";
   if (has(/^value is not iterable/)) return "for … of goes through an array (or the letters of a text). This value is something else: look at it with console.log.";
@@ -208,6 +209,27 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
     return has(/^not/) ? "What stands before the ( ) is not a function. Check its spelling and its type." : "Elements have no property with this name. Check its spelling.";
   }
   return "";
+}
+
+// The error is on a line of the shop: it could not use what a function gave back.
+export function shopHelp(message = "") {
+  if (/\bof undefined\b/.test(message)) return "The shop's code used what one of your functions gave back, and there was nothing. Is a return missing, or written inside the loop?";
+  if (/^(?:not a function|not an object|value is not iterable)$|\bof null\b/.test(message)) return "The shop's code could not use what one of your functions gave back: it is not the kind of value the brief asks for. Compare your return with the brief: a list, an object, a text or a number?";
+  return "";
+}
+
+// Words that JavaScript shows when a value is missing or of the wrong kind.
+// They mean nothing to a beginner, who sees them on the page.
+const STRANGE = [
+  ["[object Object]", "[object Object] is a whole object shown as a text. Choose one of its values, for example product.name."],
+  ["NaN", "NaN means “not a number”: a calculation met a text or a missing value. Look at each value of the calculation with console.log."],
+  ["undefined", "undefined means “no value here”: a misspelled name after a dot, a place the array does not have, or a function without return."],
+  ["null", "null means “empty”: nothing was found. Test the value with if before you show it."],
+];
+export function strangeValue(expected, actual) {
+  const found = STRANGE.find(([word]) => actual.includes(word) && !expected.includes(word));
+  if (found?.[0] === "undefined" && /^undefined(?: \(undefined\))?$/.test(actual.trim())) return "Your function gave nothing back. Check that it ends with return and the value, on every path.";
+  return found?.[1] ?? "";
 }
 
 // An error as the correctors of Modules 2 and 3 keep it, "TypeError: not a
