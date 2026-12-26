@@ -2393,3 +2393,12 @@ Copywriting, storytelling, appel à l'action et carte de chaleur ne donnaient au
 « Bayes » ne menait qu'à la leçon sur les intervalles de confiance, et rien n'enseignait l'effet d'un taux de base faible. Or un responsable marketing achète des outils de ce type : fraude, départ d'un client, faux avis, texte écrit par une IA. La leçon fait compter des commandes avant tout pourcentage, choisit un réglage par son coût, puis montre le même outil utile sur une liste et trompeur sur une autre. Le test recalcule les réponses par la formule de Bayes, sans compter personne.
 
 **Limites.** Taux inventés, supposés constants d'une liste à l'autre : en réalité un outil change aussi quand les gens changent. La vérification humaine est supposée parfaite dans le deuxième exercice, et c'est dit. La formule n'est pas demandée. La gêne d'un client accusé à tort n'est pas chiffrée, et c'est dit.
+
+## D-280 — Relecture critique des leçons ajoutées : une affirmation fausse, trois corrections mal adressées
+
+Relecture complète des leçons Finance et marketing ajoutées depuis QA9 et des quelque 190 questions dont les réponses ont été réécrites. Deux défauts trouvés, aucun en ligne :
+
+- la leçon de copywriting affirmait qu'une lampe de 6 W « ne chauffe jamais » et que « vos enfants peuvent la toucher ». C'est faux et risqué, dans une leçon sur la vérité. Remplacé par une lampe à batterie, corrigé avant la fusion de la PR 196 ;
+- trois corrections désignaient une réponse par sa place (« la deuxième est… ») alors que l'écran mélange l'ordre. Textes repris ; pour les deux leçons déjà fusionnées, par une version 4 et sans toucher aux précédentes. `content/answer-places.test.mjs` refuse maintenant cette formulation dans toutes les questions rapides.
+
+**Limites.** Relecture faite par la même personne que l'écriture : ce n'est pas une revue indépendante. Les missions et les exercices Python et web n'ont pas été relus dans cette passe.

@@ -462,3 +462,4 @@
 - Marketing : leçon « Write words that sell, and that are true » (D-277).
 - SEO : exercice « They recommend a page that is gone » (D-278).
 - Statistiques : leçon « The alarm that is usually wrong » (D-279). Passe Node complète après D-278 : 1 102 réussis, 0 échec.
+- Relecture critique des leçons ajoutées : une affirmation fausse et trois corrections mal adressées reprises (D-280).
