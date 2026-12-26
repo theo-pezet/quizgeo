@@ -50,6 +50,21 @@ const unsaved = (repo, except = []) => {
 };
 const rebuilt = (repo, start, from = tipOf(repo)) => history(start, start.branches.main).every((c) => within(repo, c.id, from)) ? "" : "Commits that were there at the start are gone from main.";
 
+// The commit named on the first line of answer.txt, or what is wrong with it.
+function namedCommit(repo) {
+  const line = (repo.files["answer.txt"] ?? "").split("\n")[0].trim();
+  if (!line) return repo.files["answer.txt"] === undefined ? "answer.txt does not exist yet." : "The first line of answer.txt is empty.";
+  const id = /\b[0-9a-f]{4,40}\b/.exec(line)?.[0], found = history(repo).filter((c) => id && (c.id.startsWith(id) || id.startsWith(c.id)));
+  return found.length === 1 ? found[0] : `${say(line)} is not the name of a commit of this repository.`;
+}
+// Reading leaves the history and the site as they were.
+const onlyRead = { check: "only-read", label: "Comparing the repository with the start", wants: "the same commits, and the same files apart from answer.txt", read: ({ repo, start }) => {
+  if (repo.files["answer.txt"] === undefined) return "answer.txt does not exist yet, so the search is not finished.";
+  if (tipOf(repo) !== tipOf(start) || repo.head !== start.head) return "The history has moved. This exercise only needs commands that read.";
+  const moved = [...new Set([...Object.keys(repo.files), ...Object.keys(start.files)])].filter((p) => p !== "answer.txt" && repo.files[p] !== start.files[p]);
+  return moved.length ? `${names(moved)} changed in the folder.` : "";
+} };
+
 // ---- 1. The first save -----------------------------------------------------------
 
 const first = {
@@ -206,11 +221,9 @@ const read = {
   skillChecks: { "web.git-read.apply": ["right-commit", "old-price", "only-read"] },
   rules: [
     { check: "right-commit", label: "Reading the first line of answer.txt", wants: "the name of the commit that raised the price to €9", read: ({ repo }) => {
-      const line = (repo.files["answer.txt"] ?? "").split("\n")[0].trim();
-      if (!line) return repo.files["answer.txt"] === undefined ? "answer.txt does not exist yet." : "The first line of answer.txt is empty.";
-      const id = /\b[0-9a-f]{4,40}\b/.exec(line)?.[0], found = history(repo).filter((c) => id && (c.id.startsWith(id) || id.startsWith(c.id)));
-      if (found.length !== 1) return `${say(line)} is not the name of a commit of this repository.`;
-      const [c] = found, before = treeOf(repo, c.parents[0])["delivery.txt"];
+      const c = namedCommit(repo);
+      if (typeof c === "string") return c;
+      const before = treeOf(repo, c.parents[0])["delivery.txt"];
       if (/€9/.test(c.tree["delivery.txt"]) && !/€9/.test(before ?? "")) return "";
       return `${say(c.id)} is the commit ${say(title(c))}. ${before === c.tree["delivery.txt"] ? "It does not change delivery.txt." : `Its price goes from ${/€\d+/.exec(before ?? "")?.[0] ?? "nothing"} to ${/€\d+/.exec(c.tree["delivery.txt"])[0]}.`}`;
     } },
@@ -219,12 +232,7 @@ const read = {
       if (lines.length < 2) return "answer.txt has no second line yet.";
       return /(^|\D)7($|\D)/.test(lines.at(-1)) ? "" : `The last line of answer.txt is ${say(lines.at(-1).trim())}.`;
     } },
-    { check: "only-read", label: "Comparing the repository with the start", wants: "the same commits, and the same files apart from answer.txt", read: ({ repo, start }) => {
-      if (repo.files["answer.txt"] === undefined) return "answer.txt does not exist yet, so the search is not finished.";
-      if (tipOf(repo) !== tipOf(start) || repo.head !== start.head) return "The history has moved. This exercise only needs commands that read.";
-      const moved = [...new Set([...Object.keys(repo.files), ...Object.keys(start.files)])].filter((p) => p !== "answer.txt" && repo.files[p] !== start.files[p]);
-      return moved.length ? `${names(moved)} changed in the folder.` : "";
-    } },
+    onlyRead,
   ],
 };
 
@@ -682,7 +690,70 @@ git status
   ],
 };
 
-export const GIT_ITEMS = Object.freeze([first, stage, read, undo, ignore, branches, conflict, share, back, project].map((item, index) => Object.freeze({ ...item, language: "git", version: 1, number: index + 1 })));
+// ---- 11. A second search in the history --------------------------------------------
+
+const PHONE = /555 ?01\d\d/;
+const phoneOf = (tree) => PHONE.exec(tree["contact.html"] ?? "")?.[0].replace(" ", "") ?? null;
+const lost = {
+  id: "atlas.forms-git-lost", kind: "activity",
+  title: "The phone number that disappeared",
+  summary: "A line has left a page and nobody said so: find when, and what it was.",
+  skills: ["web.git-read.apply"],
+  concept: [
+    "A line that is not in the file any more cannot be found in the file. It is in the history: each commit keeps the whole folder as it was.",
+    "Two ways lead to it. Open the commits of one file, one by one, with git show, and look for a line that starts with -. Or read the file at several moments, with git show HEAD~3:menu.txt, and find the first one where the line is missing.",
+    "A line with - followed by a similar line with + is a change. A line with - alone has really gone.",
+    "People often remove a line by accident, while they do something else. The message then speaks about the other thing. This is one more reason to run git diff before each commit.",
+  ],
+  example: "git log --oneline -- menu.txt\ngit show HEAD~2\ngit show HEAD~3:menu.txt\ngit diff HEAD~3 HEAD -- menu.txt",
+  brief: "Harbor & Pine used to get ten calls a day. For two weeks, the phone has been silent: the number is not on the contact page any more. The boss wants to know which commit took it away, and which number to put back.",
+  tasks: [
+    "Find the commit after which contact.html has no phone number.",
+    "Write its name in answer.txt, with: echo \"the seven signs\" > answer.txt",
+    "Add the number that customers could read just before, with: echo \"the number\" >> answer.txt",
+    "Only read the history: do not repair the page yet, and do not commit.",
+  ],
+  setup: {
+    commits: [
+      { message: "Add the contact page", files: { "contact.html": "<h1>Contact</h1>\n<p>Open from 9 to 18</p>\n<p>Phone: 555 0100</p>\n", "index.html": "<h1>Harbor & Pine</h1>\n" } },
+      { message: "Remove the old phone number", author: "Ana", files: { "contact.html": "<h1>Contact</h1>\n<p>Open from 9 to 18</p>\n<p>Phone: 555 0142</p>\n" } },
+      { message: "Show the oak lamp", files: { "index.html": "<h1>Harbor & Pine</h1>\n<p>Oak lamp: €24</p>\n" } },
+      { message: "Add the address to the contact page", author: "Ana", files: { "contact.html": "<h1>Contact</h1>\n<p>Open from 9 to 18</p>\n<p>Phone: 555 0142</p>\n<p>12 Harbor Street</p>\n" } },
+      { message: "Correct the opening hours", author: "Sam", files: { "contact.html": "<h1>Contact</h1>\n<p>Open from 10 to 18</p>\n<p>12 Harbor Street</p>\n" } },
+      { message: "Check the contact page", author: "Ana", files: { "contact.html": "<h1>Contact us</h1>\n<p>Open from 10 to 18</p>\n<p>12 Harbor Street</p>\n" } },
+      { message: "Prepare the spring sale", files: { "index.html": "<h1>Harbor & Pine, spring sale</h1>\n<p>Oak lamp: €24</p>\n" } },
+    ],
+  },
+  starter: "git log --oneline\n",
+  solution: "git log --oneline -- contact.html\ngit show ca70709\necho \"ca70709\" > answer.txt\necho \"555 0142\" >> answer.txt\ncat answer.txt\n",
+  solutionNote: "Sam corrected the hours, and the line of the phone left at the same time. “Remove the old phone number” looks guilty, but it wrote the new number. The number to put back is 555 0142, not the 555 0100 of the first commit. The next step would be a small commit that puts the line back, with a message that says so.",
+  hints: [
+    "Start with the commits of the page: git log --oneline -- contact.html. One message speaks about the phone. Check it before you believe it.",
+    "Open them with git show. In a change, a line with + follows the line with -. Look for a phone line with - and no phone line with +.",
+    "The commit about the opening hours also removed the phone. The lines with - show the number as it was just before.",
+  ],
+  checks: { "right-commit": "The right commit is named", "right-number": "The number to put back is right", "only-read": "The history and the site are unchanged" },
+  skillChecks: { "web.git-read.apply": ["right-commit", "right-number", "only-read"] },
+  rules: [
+    { check: "right-commit", label: "Reading the first line of answer.txt", wants: "the name of the commit that took the number away", read: ({ repo }) => {
+      const found = namedCommit(repo);
+      if (typeof found === "string") return found;
+      const before = phoneOf(treeOf(repo, found.parents[0])), after = phoneOf(found.tree);
+      if (before && !after) return "";
+      return `${say(found.id)} is the commit ${say(title(found))}. ${after ? "After it, the page still has a phone number." : "Before it, the number was already gone."}`;
+    } },
+    { check: "right-number", label: "Reading the last line of answer.txt", wants: "the number that customers could read just before that commit", read: ({ repo }) => {
+      const lines = (repo.files["answer.txt"] ?? "").trim().split("\n");
+      if (lines.length < 2) return "answer.txt has no second line yet.";
+      const digits = lines.at(-1).replace(/\D/g, "");
+      if (digits === "5550142") return "";
+      return `The last line of answer.txt is ${say(lines.at(-1).trim())}.${digits === "5550100" ? " This number is older: the page had another one later." : ""}`;
+    } },
+    onlyRead,
+  ],
+};
+
+export const GIT_ITEMS = Object.freeze([first, stage, read, undo, ignore, branches, conflict, share, back, project, lost].map((item, index) => Object.freeze({ ...item, language: "git", version: 1, number: index + 1 })));
 
 // Everything a rule needs: the end of the work, and the folder as it was.
 export function playGit(item, code) {

@@ -325,3 +325,6 @@
 - Mission Finance « Did the work pay? » : vérifier dix mois plus tard ce que le travail a vraiment changé (D-184).
 - PR 165 : CI verte (14 contrôles). Python : un contrôle qui échoue montre maintenant ce que le code a donné, et où est la première différence. Verdicts comparés sur 2 390 programmes : aucun changé (D-185).
 - PR 166 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `b2d3438`.
+- ATLAS : « NaN », « undefined », « null » et « [object Object] » sont expliqués quand la page les affiche par erreur ; 734 échecs relus sur 67 exercices (D-186).
+- PR 166 : CI verte (14 contrôles).
+- ATLAS : un second cas pour l'audit d'accessibilité et pour la recherche dans l'historique Git (D-187).

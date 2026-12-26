@@ -1,6 +1,6 @@
 # ATLAS Module 10 — Une boutique utilisable par tous
 
-Six activités, une réparation et un projet : contenus qui s'ouvrent, annonces, place du focus, flèches du clavier, menu sous un bouton (`menu`, D-169), dialogue. Même espace de travail, correcteur et stockage que les Modules 4 à 9 (`FORMS.md`, `LISTS.md`).
+Six activités, une réparation et un projet : contenus qui s'ouvrent, annonces, place du focus, flèches du clavier, menu sous un bouton (`menu`, D-169), dialogue. Une seconde page à réparer (`saved`, D-187) suit le projet, pour ne pas changer les numéros figés. Même espace de travail, correcteur et stockage que les Modules 4 à 9 (`FORMS.md`, `LISTS.md`).
 
 | Fichier | Rôle |
 |---|---|

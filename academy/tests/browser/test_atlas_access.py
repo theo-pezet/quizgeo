@@ -8,7 +8,7 @@ import pytest
 from test_atlas_forms import PREVIEW, open_item, run, run_tests, solution, write
 from test_atlas_js import _make_page, js_browser, js_origins, jspage, wait_until  # noqa: F401
 
-ITEMS = ["questions", "results", "removal", "tabs", "menu", "dialog", "repair", "basket"]
+ITEMS = ["questions", "results", "removal", "tabs", "menu", "dialog", "repair", "basket", "saved"]
 FOCUS = "(() => { const e = document.querySelector('#formsPreview').shadowRoot.activeElement; return e ? e.getAttribute('aria-label') || e.id : null; })()"
 
 

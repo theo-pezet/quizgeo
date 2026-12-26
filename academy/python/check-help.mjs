@@ -57,6 +57,9 @@ export function sqlAdvice(message, code = "") {
   return null;
 }
 
+// NumPy shows its numbers as np.float64(0.5), np.True_. The type is noise here.
+const plainNumbers = (text) => text.replace(/\bnp\.(?:float|int|uint)\d+\((-?(?:[\d.]+(?:e[-+]?\d+)?|inf|nan))\)/g, "$1").replace(/\bnp\.(True|False)_\b/g, "$1");
+const NAN = "nan is a number that is missing. A calculation met a missing value, or divided 0 by 0.";
 const SHOWN = 4;
 // harness.py: the condition of a silent check, then the value of each side.
 const SPOKEN = /^This must be true: (.+)((?:\n.+ is: .*)*)(?:\nFirst difference: (.+))?$/;
@@ -71,8 +74,13 @@ function spokenHtml(esc, [, condition, rest, difference]) {
 // HTML for one failed check. `code` is what the learner ran; `told` holds the
 // advice already shown: several checks often fail for one cause.
 export function failureHtml(esc, message, tests, name, { code = "", told = new Set() } = {}) {
+  message = plainNumbers(message);
   const spoken = SPOKEN.exec(message);
-  if (spoken) return spokenHtml(esc, spoken);
+  if (spoken) {
+    const nan = /(?: is: |[[(: ])nan\b/.test(spoken[2]) && !/nan/i.test(spoken[1]) && !told.has(NAN);
+    if (nan) told.add(NAN);
+    return spokenHtml(esc, spoken) + (nan ? `<span class="checkadvice">→ ${esc(NAN)}</span>` : "");
+  }
   if (message !== "The check failed.") {
     const found = sqlAdvice(message, code) ?? explainCheck(message, code);
     const advice = found && !told.has(found) ? found : "";

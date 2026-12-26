@@ -23,7 +23,7 @@ import { pagePreview } from "./page-engine.mjs";
 import { playGit } from "./git-curriculum.mjs";
 import { gitCommandsHtml, gitViewHtml } from "./git-view.mjs";
 import { SHOP_PICTURES } from "./page-pictures.mjs";
-import { errorHtml, jsHelp, namesIn } from "./js-help.mjs";
+import { errorHtml, jsHelp, namesIn, shopHelp, strangeValue } from "./js-help.mjs";
 import { slipHtml } from "./js-logic-slips.mjs";
 
 const PAGE = "atlas:forms:";
@@ -256,7 +256,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   // One sentence on what to do, when the cause is clear and in the learner's code.
   // An error below the learner's last line happened in the shop's code, which
   // used what a function gave back: most often, nothing.
-  const helpFor = (code, problem) => (problem?.line > code.split("\n").length ? (/\bof undefined\b/.test(problem.message) ? "The shop's code used what one of your functions gave back, and there was nothing. Is a return missing, or written inside the loop?" : "") : problem?.line ? jsHelp(code, problem, namesIn(item().harness?.(item().given) ?? "").filter((name) => !name.startsWith("shop"))) : "");
+  const helpFor = (code, problem) => (problem?.line > code.split("\n").length ? shopHelp(problem.message) : problem?.line ? jsHelp(code, problem, namesIn(item().harness?.(item().given) ?? "").filter((name) => !name.startsWith("shop"))) : "");
   function failed(result) {
     view.run = null;
     view.error = result.status === "out_of_scope" ? scopeMessage(result.validation) : result.status === "stopped" ? null : { ...result.error, line: ownLine(result.error.line), message: RUN_FAILURES[result.status] ?? result.error.message };
@@ -389,6 +389,13 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const { grade, saved } = view.result;
     const passed = grade.checks.filter((c) => c.passed).length;
     const told = new Map();
+    let strange = "";
+    const strangeHtml = (bad) => {
+      const text = isPageItem(item()) || isGitItem(item()) ? "" : strangeValue(bad.expected, bad.actual);
+      if (!text || text === strange) return "";
+      strange = text;
+      return `<p class="lesson-cent">${esc(text)}</p>`;
+    };
     const rows = grade.checks.map((check) => {
       const bad = grade.results.find((r) => r.check === check.id && !r.passed);
       let why = "";
@@ -397,7 +404,10 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       // One cause can fail several checks: explain it once.
       const same = why && told.get(why);
       if (same) why = `<p>Same problem as “${esc(same)}”. Fix that one first.</p>`;
-      else if (why) told.set(why, check.label);
+      else if (why) {
+        told.set(why, check.label);
+        if (!bad.failure) why += strangeHtml(bad);
+      }
       return `<li data-check="${esc(check.id)}" data-passed="${check.passed}"><strong><span aria-hidden="true">${check.passed ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${check.passed ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
     // An error already has its advice. A wrong result has none: look for its cause in the code.
