@@ -422,4 +422,9 @@
 - Lexique de 62 mots du métier, avec leur nom français, et leur sens dans chaque leçon qui les emploie (D-245).
 - Finance : vendre à des entreprises, du contact au contrat (D-246). Passe Node complète après D-244.
 - IA : comparer des sens avec des listes de nombres (D-247).
+- Grand contrôle Python : deux exercices de hasard allégés (D-248).
+- Bibliothèque : 51 mots du code, du web, des bases, de Git et de l’IA (D-249).
+- JavaScript : les outils pour vérifier une donnée, montrés dans le projet qui les demande (D-250).
 - CI : groupe « pages » arrêté par sa limite de temps, sans échec ; groupes coupés, contrôle de couverture ajouté (D-251).
+- PR 186 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `b74df41`.
+- Python : module « Classes and objects: first steps », sept activités (D-252).

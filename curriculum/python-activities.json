@@ -1094,6 +1094,102 @@
    ]
   },
   {
+   "id": "python:py9.obj-product",
+   "version": 1,
+   "module": "objects-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-oop-1"
+   ],
+   "skills": [
+    "python.string-formatting.write",
+    "python.classes-and-objects.write"
+   ]
+  },
+  {
+   "id": "python:py9.obj-basket",
+   "version": 1,
+   "module": "objects-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-oop-1"
+   ],
+   "skills": [
+    "python.classes-and-objects.write",
+    "python.lists.write"
+   ]
+  },
+  {
+   "id": "python:py9.obj-shared",
+   "version": 1,
+   "module": "objects-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-oop-1"
+   ],
+   "skills": [
+    "python.classes-and-objects.debug",
+    "python.lists.write"
+   ]
+  },
+  {
+   "id": "python:py9.obj-stock",
+   "version": 1,
+   "module": "objects-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-oop-1"
+   ],
+   "skills": [
+    "python.classes-and-objects.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py9.obj-data",
+   "version": 1,
+   "module": "objects-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-oop-1"
+   ],
+   "skills": [
+    "python.classes-and-objects.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py9.obj-parent",
+   "version": 1,
+   "module": "objects-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-oop-1"
+   ],
+   "skills": [
+    "python.classes-and-objects.write"
+   ]
+  },
+  {
+   "id": "python:py9.obj-choice",
+   "version": 1,
+   "module": "objects-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-oop-1"
+   ],
+   "skills": [
+    "python.classes-and-objects.read"
+   ]
+  },
+  {
    "id": "python:py9.chart-bars",
    "version": 1,
    "module": "first-charts",
@@ -4342,6 +4438,71 @@
    "from": "python:py2.ai-sort",
    "type": "practises",
    "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.obj-product",
+   "type": "practises",
+   "to": "concept:classes-and-objects"
+  },
+  {
+   "from": "python:py9.obj-product",
+   "type": "practises",
+   "to": "concept:string-formatting"
+  },
+  {
+   "from": "python:py9.obj-basket",
+   "type": "practises",
+   "to": "concept:classes-and-objects"
+  },
+  {
+   "from": "python:py9.obj-basket",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.obj-shared",
+   "type": "practises",
+   "to": "concept:classes-and-objects"
+  },
+  {
+   "from": "python:py9.obj-shared",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.obj-stock",
+   "type": "practises",
+   "to": "concept:classes-and-objects"
+  },
+  {
+   "from": "python:py9.obj-stock",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py9.obj-data",
+   "type": "practises",
+   "to": "concept:classes-and-objects"
+  },
+  {
+   "from": "python:py9.obj-data",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.obj-parent",
+   "type": "practises",
+   "to": "concept:classes-and-objects"
+  },
+  {
+   "from": "python:py9.obj-parent",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.obj-choice",
+   "type": "practises",
+   "to": "concept:classes-and-objects"
   },
   {
    "from": "python:py9.chart-bars",

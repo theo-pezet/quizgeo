@@ -2118,6 +2118,26 @@ Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre ou
 
 **Limites.** Trois nombres écrits à la main, dit dans l'énoncé ; aucun vrai modèle appelé. Choix de la limite et découpage des longs textes non pratiqués. Inconnu de QA9.
 
+## D-248 — Deux exercices de hasard allégés, pour la marge du grand contrôle Python
+
+Mesure par exercice du contrôle limité à 300 s : `py9.llm-doubt` et `py9.stat-shuffle` prenaient 68 s sur 260, et une exécution de `stat-shuffle` approchait la garde de 5 s qui avait rendu la PR 184 rouge (D-239). Répétitions du programme de départ : 1 000 → 300 et 2 000 → 500 ; essais de `llm-doubt` : 1 000 → 400, bornes inchangées. Vérifié : 1 500 tirages simulés loin des bornes, 800 exécutions de chaque corrigé sans échec, réponses fausses refusées sur 200 tirages. Le grand contrôle, qui dépassait 300 s ici, prend 250 s. Exercices jamais publiés.
+
+## D-249 — Le lexique couvre aussi le code
+
+**Lacune.** Le lexique (D-245) s'arrêtait au métier, alors qu'un débutant bute autant sur « argument », « selector » ou « commit ».
+
+**Contenu.** `code-words.mjs` : 51 mots (code, pages web, données, bases, Git, IA), avec nom français, définition et activité où le mot se pratique. Trouvés par le filtre de la Bibliothèque et par la recherche générale. Sans le laboratoire web, le mot reste lisible, sans lien. Un essai vérifie que chaque activité existe et parle du sujet ; onze montrent la chose sans dire le terme, et sont déclarées dans l'essai.
+
+**Limites.** Définitions et traductions relues par moi seul. Pas de « Words used here » dans les activités de code. Affichage seulement, rien n'est enregistré.
+
+## D-250 — Projet JavaScript « moteur de commandes » : les outils manquants sont montrés
+
+**Mesure.** Même méthode que D-244, sur les modules JavaScript 2 et 3 : chaque notion est expliquée avant d'être demandée, sauf dans ce projet, qui exige `typeof`, `Array.isArray`, `isFinite`, `!` et l'essai de `null` sans les avoir montrés ; seul le dernier indice les nommait, et lire un indice compte comme une aide.
+
+**Décision.** Un encart fermé « New here: look at a value before you trust it », sur la page de l'exercice : six outils et un exemple sur un autre objet (un colis). Le texte publié, les essais et la correction ne changent pas ; ouvrir l'encart n'est pas une aide. L'essai exécute l'exemple dans le vrai bac à sable.
+
+**Limites.** Absent de l'ancienne page de diagnostic. Le projet reste long (cinq fonctions).
+
 ## D-251 — Essais navigateur : deux groupes coupés, et un contrôle que rien n'est oublié
 
 **Fait.** Le groupe « pages » de la PR 186 a été arrêté à la limite de 15 minutes, à 90 % : aucun essai n'avait échoué. Il grandissait d'un fichier par exercice ajouté. « Atlas lessons, webkit » était à 13 min 23.
@@ -2125,3 +2145,13 @@ Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre ou
 **Décision.** Couper, sans relever la limite ni retirer un essai : `pages` et `python lessons` ; `atlas lessons a-l` et `m-z` dans chacun des trois navigateurs. 10 groupes deviennent 14. Le nouveau `ci-parts.test.mjs` refuse un fichier d'essai absent de tous les groupes, ou présent dans deux.
 
 **Conséquence.** Une CI complète a maintenant 18 vérifications (19 quand Python change), au lieu de 14 et 15.
+
+## D-252 — Python : premiers pas avec les classes
+
+**Lacune.** L'application mobile a une unité « Classes and objects » ; la carte du programme la notait « à pratiquer » depuis le début, et rien ne la pratiquait. Deux exercices web demandent pourtant de compléter une classe tirée de `HTMLParser`.
+
+**Contenu.** Module `objects-first-steps`, sept activités avant les graphiques : un produit, un panier par client, une liste partagée par erreur (à réparer), un stock qui refuse de passer sous zéro, `@dataclass`, une classe tirée d'une autre, puis « classe, fonction ou dictionnaire ? ». Trois compétences. Trois mots au lexique. Deux conseils pour « takes no arguments » (oubli de `__init__` ou de `@dataclass`).
+
+**Contrôles.** 150 tirages par corrigé, réponses fausses refusées sur 100 tirages, 12 autres bonnes écritures acceptées, réponses des questions calculées par Python. Mutations survivantes : seulement dans les lignes d'exemple.
+
+**Limites.** Pas de `@property`, de méthode de classe ni de `Protocol`. Les types écrits ne sont pas vérifiés par Python (dit). Inconnu de QA9 : retour en arrière comme les autres modules nouveaux.

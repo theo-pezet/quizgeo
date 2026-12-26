@@ -274,8 +274,8 @@ def by_question(rng, results, times):
 # ten questions, asked 20 times each: how many answers name the shop?
 found = [18, 1, 0, 0, 0, 0, 1, 0, 0, 0]
 results = {f"question {n + 1}": [1] * k + [0] * (20 - k) for n, k in enumerate(found)}
-print("by answer:  ", by_answer(random.Random(7), results, 1000))
-print("by question:", by_question(random.Random(7), results, 1000))
+print("by answer:  ", by_answer(random.Random(7), results, 300))
+print("by question:", by_question(random.Random(7), results, 300))
 `,
   exam: `def compare(truth, old, new):
     fixed = [i for i in truth if old.get(i) != truth[i] and new.get(i) == truth[i]]
@@ -1160,13 +1160,13 @@ def _groups(found, size=20):
 
 def test_by_answer():
     """Answer by answer: between about 6% and 14%."""
-    low, high = _pair(by_answer(_random.Random(SEED), _groups([18, 1, 0, 0, 0, 0, 1, 0, 0, 0]), 1000), "by_answer")
+    low, high = _pair(by_answer(_random.Random(SEED), _groups([18, 1, 0, 0, 0, 0, 1, 0, 0, 0]), 400), "by_answer")
     assert high > 1, f"Percentages are expected: 10, and not 0.1. Yours: {low} and {high}."
     assert 4.5 <= low <= 7.5 and 12.5 <= high <= 16, f"Between about 6 and 14 is expected. Yours: {low:.1f} and {high:.1f}."
 
 def test_by_question():
     """Question by question: from almost nothing to more than a quarter."""
-    low, high = _pair(by_question(_random.Random(SEED), _groups([18, 1, 0, 0, 0, 0, 1, 0, 0, 0]), 1000), "by_question")
+    low, high = _pair(by_question(_random.Random(SEED), _groups([18, 1, 0, 0, 0, 0, 1, 0, 0, 0]), 400), "by_question")
     assert high > 1, f"Percentages are expected: 10, and not 0.1. Yours: {low} and {high}."
     assert low <= 1.5 and 24 <= high <= 40, f"Between about 0 and 28 is expected. Yours: {low:.1f} and {high:.1f}. Draw whole questions, with all their answers."
 

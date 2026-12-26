@@ -5,6 +5,13 @@
 // "exercise@version" -> question id -> one reason per option (null = right one).
 
 export const WHY_WRONG = {
+  "py9.obj-choice@1": {
+    q_two: ["Two presses are written a.press(). A third one reaches the same object under its other name.", "count is created in __init__, with self.: each counter has its own. Only step is shared.", null, "self.count is a value of the object: any line can read it, with a.count."],
+    q_step: [null, "That would be two steps of 1. The step of b changed before its last press.", "The first press came before the change: it added 1, not 10.", "The value is looked for in the object, then in its class. Writing it creates one in the object, without any error."],
+    q_forgot: ["The name of the method is read, and nothing runs.", "Only a new Counter(…) starts at 0.", "Naming a method is allowed: you could put it in a variable. So Python says nothing.", null],
+    q_need: ["The methods would share no value. Each program would have to create an object, only to throw it away.", null, "A parent is useful when two kinds of objects exist. Here there is one calculation.", "The day the tax changes, one of the three will be forgotten."],
+    q_ai: ["It is a good habit of writing, but it does not say whether the class is needed.", null, "Most useful classes have no parent. A parent is one more thing to understand.", "Files and classes are counted separately: a file of functions without any class is normal."],
+  },
   "py9.text-choice@1": {
     q_all: ["The digits are right, but they are still text: a pattern reads text and gives text.", null, "That is what search would find: the first one only. findall gives them all.", "That would be \\d alone, one digit at a time. The + keeps neighbours together."],
     q_none: ["An empty text would mean that something of length zero was found. Here nothing was found at all.", "0 would be a number of results. search gives a match or None, never a count.", "search does not cut the sentence, and it never gives it back when nothing fits.", null],
