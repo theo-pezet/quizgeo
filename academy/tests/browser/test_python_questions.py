@@ -93,3 +93,19 @@ def test_a_wrong_choice_says_why_it_is_wrong(page):
     assert first[0].startswith("✗ Not quite. That would count the missing amount as 0.") and first[1].startswith("mean() skips NaN")
     assert fields.nth(1).locator("p").all_inner_texts()[0].startswith("✓ Right.") and fields.nth(1).locator("p").count() == 1
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
+
+
+def test_right_answers_read_in_the_correction_count_with_help(page):
+    _open(page, "py9.fix-read")
+    right = page.evaluate("import('/python/content/index.mjs').then(m => m.exerciseById['py9.fix-read'].questions.map(q => [q.id, q.answer]))")
+    for qid, place in right:
+        page.locator(f'#pyQuestions input[name="{qid}"][value="{(place + 1) % 4}"]').check()
+    act(page, "py-answer-py9.fix-read")
+    for qid, place in right:
+        page.locator(f'#pyQuestions input[name="{qid}"][value="{place}"]').check()
+    act(page, "py-answer-py9.fix-read")
+    assert "Passed after reading the correction. From " in page.inner_text("#pyTests")
+    act(page, "skill")
+    text = page.inner_text("#pyPassport")
+    assert "Shown with help" in text and "Shown on your own" not in text and "questions v1" in text
+    assert page.errors == []

@@ -10,6 +10,7 @@
 // - Never throws on a storage failure: reports it, keeps the in-memory copy,
 //   and never overwrites a save it could not read.
 
+import { freshCorrection } from "./evidence.mjs";
 import { uuid, canonical } from "../ids.mjs";
 import { validateProject, newProject, saveFile, deleteFile, restoreDeleted, setEntry, restoreRevision } from "./projects.mjs";
 import { isReferenceKey, referenceKey } from "./referentials.mjs";
@@ -308,6 +309,7 @@ export function status(store, exerciseId) {
     const later = attempts.find((a) => a.total > 0 && a.passed === a.total && a.at > firstOk.at && a.seed !== firstOk.seed);
     return { level: "after-solution", label: later ? "Passed after the solution, then again on new data" : "Passed after seeing the solution" };
   }
+  if (freshCorrection(attempts, firstOk)) return { level: "with-hints", label: "Passed after reading the correction" };
   if (before.length) return { level: "with-hints", label: `Passed with ${before.length} hint${before.length > 1 ? "s" : ""}` };
   return { level: "independent", label: "Passed on your own" };
 }

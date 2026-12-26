@@ -1148,3 +1148,25 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Écarté.** Allonger l'explication commune : elle deviendrait un bloc que personne ne lit.
 
 **Limites.** Le test vérifie la présence, pas la justesse : 372 textes écrits et relus par moi seul, à auditer.
+
+## D-162 — Python : recopier la correction n'est plus une preuve
+
+**Constat.** Dans les 23 exercices de questions, la correction s'affiche après une erreur. Il suffisait de cocher la bonne case et de revalider pour lire « Shown on your own » dans le passeport. Défaut présent dans QA9.
+
+**Décision.** Nouvelle règle versionnée, `python-questions@1` : pendant 7 jours, une réponse juste à une question ratée compte « avec aide ». Ensuite, la même question peut redevenir une preuve. Ce qui était juste du premier coup le reste. Le message dit à partir de quel jour.
+
+**Pourquoi une règle séparée.** Un test publié fixe la version 2 de la politique Python. Elle ne change pas.
+
+**Données.** Rien n'est ajouté ni réécrit : la règle est calculée depuis les tentatives. Un ancien résultat peut donc passer de « seul » à « avec aide » à la lecture. QA9 relit les mêmes données comme avant.
+
+**Aussi.** Refaire les mêmes questions ne s'affiche plus comme une réussite « on new data ».
+
+**À auditer.** Le délai de 7 jours reprend celui des indices ; c'est un choix, pas une mesure.
+
+## D-163 — Données abîmées et parcours au hasard : rien à corriger
+
+**Méthode.** Une sauvegarde riche est chargée après y avoir faussé une valeur au hasard (type, date, liste, champ absent), dans Finance, Python ou ATLAS. L'application démarre, puis huit pages sont ouvertes : 607 essais. Par ailleurs, trois parcours au hasard de 25 minutes sur les trois labs : 8 183 actions.
+
+**Résultat.** Aucun plantage ni page vide. Sur 45 essais comparés avant et après, les données enregistrées sont restées identiques. Une partie refusée est annoncée et l'écriture est bloquée.
+
+**Limites.** Chromium seulement. Une valeur fausse mais plausible n'est pas signalée.
