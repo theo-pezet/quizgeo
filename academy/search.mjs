@@ -79,6 +79,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "yield, generators, lazy": "generator",
   "refactor, refactoring, clean code, dry, duplication, technical debt": "one place",
   "embedding, embeddings, semantic search, vector, vectors, vector database, cosine similarity, similarity": "same meaning",
+  "referral, referrals, refer a friend, word of mouth, viral, virality, viral coefficient, k-factor, parrainage, ambassador, ambassadors": "customers who bring customers",
   "b2b, lead, leads, lead generation, lead scoring, mql, sales pipeline, sales funnel, win rate, quotation, prospect, prospects, sales team, devis": "contact to a contract",
   "influencer, influencers, influencer marketing, social media, content creator, ugc, sponsored post, tiktok, instagram, youtube, followers, affiliate, affiliation, commission": "creator",
   "abandoned cart, abandoned carts, cart abandonment, checkout, checkout rate, basket abandonment, cart recovery, panier abandonné, paniers abandonnés": "nobody pays",

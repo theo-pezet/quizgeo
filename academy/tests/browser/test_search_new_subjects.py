@@ -32,6 +32,7 @@ import pytest
     ("refactoring", "Repair: three amounts for one order"),
     ("decorator", "The line that starts with @"),
     ("semantic search", "Same meaning, other words"),
+    ("word of mouth", "Customers who bring customers"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

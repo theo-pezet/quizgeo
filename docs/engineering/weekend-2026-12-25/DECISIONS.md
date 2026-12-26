@@ -2193,3 +2193,13 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Limites.** Pas de `*args`, de décorateur à paramètres ni d'annotations de types vérifiées. La règle unique est contrôlée en changeant les deux constantes, pas en lisant le code.
 
 **Programme.** Restent sans pratique dans l'atelier Python : deux notions « théorie seulement », `version-control` (pratiqué dans ATLAS) et `model-training-loop` (une étape d'entraînement existe, sous un autre nom).
+
+## D-257 — Finance et marketing : les clients qui amènent des clients
+
+**Lacune.** Parrainage, bouche-à-oreille, coefficient de viralité : rien dans le cours, et la recherche ne trouvait rien.
+
+**Contenu.** Leçon `cust.referrals`, trois exercices : ce que coûte un ami invité avec les deux récompenses, combien seraient venus sans le programme, et si les vagues grandissent. Six questions, deux mots au lexique, lien depuis « Marketing strategy ».
+
+**Choix.** Le coût réel ne compte que les amis amenés par le programme. La leçon conseille de dire que l'invitation est récompensée, sans citer de loi.
+
+**Limites.** Chiffres inventés. Les taux restent constants d'une vague à l'autre, ce que la leçon dit. « Presque toutes les boutiques sont sous 1 » : jugement du métier, sans source.

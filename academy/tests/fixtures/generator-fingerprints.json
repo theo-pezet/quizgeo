@@ -1125,5 +1125,16 @@
  "bank.acq.leads@1": "bb8c0a6ccecc2ee1",
  "bank.acq.leads@2": "bb8c0a6ccecc2ee1",
  "bank.stat.interviews@1": "ac1c64fea0732851",
- "bank.stat.interviews@2": "ac1c64fea0732851"
+ "bank.stat.interviews@2": "ac1c64fea0732851",
+ "cust.referral-cost@1": "9bd7e140d87fce82",
+ "cust.referral-extra@1": "f31306b7483c0a29",
+ "cust.referral-waves@1": "86f93b5f4f7cf4a9",
+ "check.cust.referrals.both@1": "7deeb1a11c42d9df",
+ "check.cust.referrals.k@1": "356ea6ddf9096a9f",
+ "check.cust.referrals.below@1": "65ecc53d0d0fbbb6",
+ "check.cust.referrals.alone@1": "fca255ed9a7214a7",
+ "check.cust.referrals.cheat@1": "ff5f63b95b4bf394",
+ "check.cust.referrals.when@1": "920a837d20cf7b33",
+ "bank.cust.referrals@1": "3350055c64bcecf8",
+ "bank.cust.referrals@2": "3350055c64bcecf8"
 }

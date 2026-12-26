@@ -52,6 +52,8 @@ export const TRADE_WORDS = [
     ["Payback", "", "délai de récupération", "The time that a customer needs to pay back what it cost to win them.", "cust.ltv-cac"],
     ["Retention", "", "rétention, fidélisation", "The share of customers who are still there after a given time.", "cust.retention"],
     ["Churn", "", "attrition", "The share of customers who leave during a period. Retention and churn add up to 100%.", "cust.retention"],
+    ["Referral", "Referral programme", "parrainage", "A customer invites a friend with a link, and the shop gives a reward. Without a reward, it is word of mouth.", "cust.referrals"],
+    ["K", "Viral coefficient", "coefficient de viralité", "Friends invited by one new customer × the share who order. Below 1, each wave is smaller than the last one.", "cust.referrals"],
     ["Cohort", "", "cohorte", "The people who started in the same period, followed together.", "cust.cohorts"],
     ["RFM", "Recency, frequency, monetary value", "récence, fréquence, montant", "Three questions to sort customers: when did they last buy, how often, and for how much?", "ana.rfm"],
     ["CRM", "Customer relationship management", "gestion de la relation client (GRC)", "The tool, or the team, that keeps the customers’ history and writes to them.", "ana.rfm"],
