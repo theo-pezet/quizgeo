@@ -29,7 +29,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PY = sys.executable
-EXPECTED_PRODUCT = "032f12c5d564207b2efa0a910a31582315331acf"
+EXPECTED_PRODUCT = "c240ad769741b52f4773943f70b62dfd78e0961a"
 JS_RUNNER = "https://skilltrail-qa-js-runner.fico0012.workers.dev"
 EXPECTED_PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 BASE = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
