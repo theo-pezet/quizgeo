@@ -386,3 +386,4 @@
 - Page Missions sur téléphone : étape suivante en entier, les autres en court (D-218).
 - Module 18 de Python : compter qui est nommé, et le doute quand les réponses se ressemblent (D-219).
 - Mission « Should the lamp cost more? » : hausse d'un prix, essai par région, décision réversible (D-220).
+- Recherche : « raise the price », « inflation », « AI overviews », « visibility », « emailing » mènent au bon contenu.
