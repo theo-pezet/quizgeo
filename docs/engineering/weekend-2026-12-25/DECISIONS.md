@@ -1963,3 +1963,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** 300 tirages sans refus injuste ; 10 erreurs types refusées sur 60 tirages chacune ; 46 variantes automatiques, les 19 acceptées ne touchent que les données d'exemple et l'affichage. Une autre écriture passe, arrondie au centième.
 
 **Limites.** Le poids en fonction de la surface est une estimation, c'est dit. Le serveur, les programmes et les mesures « Core Web Vitals » elles-mêmes ne sont pas enseignés : seulement annoncés comme absents. Inconnue de QA9.
+
+## D-230 — Leçon « Is it worth buying? Payback, and money that comes later »
+
+**Pourquoi.** Aucune leçon ne parlait d'un achat qui sert plusieurs années : retour sur investissement, argent reçu plus tard, emprunt. Un responsable marketing demande pourtant ce genre de budget.
+
+**Contenu.** Chapitre budget. Une machine et le mois où elle est payée ; trois années ramenées à aujourd'hui, avec une fois sur deux environ un total simple qui dit oui et un calcul juste qui dit non ; une remise si l'on paie aujourd'hui, contre un an de délai. Compétences `budget.invest.*`.
+
+**Contrôle.** Réponses recalculées autrement (mois par mois, année par année) ; 20 000 cas parcourus sans texte cassé ; erreurs types nommées, dont le total simple. Navigateur : ordinateur et téléphone.
+
+**Limites.** Impôts, amortissement comptable et inflation laissés de côté. Le taux de l'emprunt sert seul de référence. Réponses au centime : arrondir chaque année séparément peut être refusé, la consigne le dit. Relue par moi seul. Inconnue de QA9.

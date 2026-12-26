@@ -427,6 +427,24 @@ export const TYPICAL = {
     margin: [[want.margin / 100, "This is the margin as a decimal. In points, multiply by 100."], [want.margin / 1.96, "This is the standard error. For 95%, multiply by 1.96."], [196 * Math.sqrt((r.p + r.d) / 100 / r.n), "Take (P − D)² away under the square root."], [(196 * Math.sqrt((r.p + r.d) / 100 - ((r.p - r.d) / 100) ** 2)) / r.n, "Divide by the number of answers before the square root, not after."]],
     both: [[want.margin + r.before, "Two margins are not added. Take the square root of the sum of their squares."], [Math.max(want.margin, r.before), "The change has the doubt of both quarters: its margin is larger than each one."], [want.margin ** 2 + r.before ** 2, "Now take the square root."], [Math.abs(want.margin - r.before), "The doubts do not cancel each other. Add the squares, then take the square root."]],
   }),
+  "bud.invest-payback": (r, want) => ({
+    month: [[r.lamps * r.more, "This is what customers pay. Take away the power, the time and the care of the machine."], [r.lamps * (r.more - r.wear), "The care of the machine is missing: it is paid each month."], [r.lamps * (r.more - r.wear - r.care), "The care is paid once a month, and not for each lamp."]],
+    months: [[Math.floor(r.price / want.month), "After this month, a small part is still to pay. Count the month that ends it."], [Math.ceil(r.price / (r.lamps * r.more)), "Divide by what is left each month, and not by what customers pay."]],
+    total: [[want.month * 12 * r.years, "The price of the machine is not taken away yet."], [want.month * r.years - r.price, "The machine leaves this amount each month. A year has 12."]],
+  }),
+  "bud.invest-today": (r, want) => {
+    const all = r.amounts.reduce((a, b) => a + b, 0), f = 1 + r.rate / 100;
+    return {
+      third: [[r.amounts[2] / f, "One division is for one year. This money comes after three."], [r.amounts[2] * f ** 3, "This goes the other way, from today to later. Divide instead."], [r.amounts[2] * (1 - r.rate / 100) ** 3, "To go back one year, divide by 1 + the rate. It is not the same as taking the % away."], [r.amounts[2] * (1 - (3 * r.rate) / 100), "To go back one year, divide by 1 + the rate, once for each year."]],
+      today: [[all, "This is the simple sum. Money that comes later is worth less today."], [all / f, "Each year has its own number of divisions: one, two, then three."], [all / f ** 3, "Only the last amount waits for three years."]],
+      result: [[all - r.price, "This takes the simple sum. Use what the amounts are worth today."], [-want.result, "Money that comes in, minus the price: the sign is the other way round."], [want.today, "The price is not taken away yet."]],
+    };
+  },
+  "bud.invest-later": (r, want) => ({
+    now: [[(r.price * r.off) / 100, "This is the discount. Take it away from the full price."], [r.price / (1 + r.off / 100), "The discount is a part of the full price: full price × (100 − discount) ÷ 100."]],
+    owed: [[(want.now * r.rate) / 100, "These are the interests. The shop also gives back what it borrowed."], [r.price * (1 + r.rate / 100), "The shop borrows only the price of today, after the discount."], [want.now + r.rate, "The rate is a percentage of the loan, and not an amount in euros."]],
+    worth: [[r.off, "The discount is counted from the full price. Here, start from the price of today."], [(100 * want.now) / r.price, "This is the price of today as a part of the full price. The question asks how much higher the full price is."]],
+  }),
   "bud.stock-point": (r, want) => ({
     usual: [[r.busy, "This is the busiest period. Start with an average one."], [r.day, "This is one day. The shop waits longer than that."]],
     safety: [[r.busy, "This is all that a busy period sells. The safety stock is only what goes beyond an average period."], [r.stock - want.usual, "The safety stock does not depend on what is on the shelf today. Compare the two periods."]],

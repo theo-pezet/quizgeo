@@ -432,6 +432,10 @@ export const WHY_NOT = {
     ["It may be only", "The change is larger than its margin. Chance alone would do that less than 5 times in 100."],
     ["Nothing changed", "No survey can prove that nothing changed. A small change can always hide inside the margin."],
   ],
+  "bud.invest-later": [
+    ["Pay in 12", "Here, the bank asks for less than the supplier: compare what is given back in a year with the full price."],
+    ["Borrow, and", "Here, the bank asks for more than the supplier: compare what is given back in a year with the full price."],
+  ],
   "bud.stock-order": [
     ["The big order", "Its price for one lamp is lower, but the lamps left in autumn lose more than that. Compare the two totals."],
     ["The small batches", "Nothing is left in autumn, but each lamp costs more. Here, the price off is worth more than the lamps left."],

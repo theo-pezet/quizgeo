@@ -400,3 +400,4 @@
 - Balayage : 492 829 tirages au hasard sur les 152 exercices Python de la bibliothèque standard et 28 autres bonnes écritures. Aucune bonne réponse refusée.
 - Projet Python « Which words waste our money? » : 77 recherches lues mot par mot, relié au cas de la publicité (D-228).
 - Python : peser une page lente et trouver les images trop grandes (D-229).
+- Leçon Finance sur les achats : retour sur investissement, valeur aujourd’hui, payer maintenant ou plus tard (D-230).

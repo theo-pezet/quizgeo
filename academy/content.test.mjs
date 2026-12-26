@@ -336,6 +336,24 @@ const FORMULAS = {
     const normal = (day * brings - ads) * days;
     return { missing: normal + ads * days, stopped: normal, lamps: day * days };
   },
+  "bud.invest-payback": ({ lamps, more, wear, care, price, years }) => {
+    const month = lamps * more - lamps * wear - care;
+    let months = 0, paid = 0;
+    while (paid < price) { paid += month; months++; }
+    assert.ok(month > 0 && months < 12 * years, "the machine is paid before it is worth nothing");
+    return { month, months, total: 12 * years * month - price };
+  },
+  "bud.invest-today": ({ rate, amounts, price }) => {
+    // From the last year back to today, one year at a time.
+    const back = (x) => (100 * x) / (100 + rate), today = back(amounts[0] + back(amounts[1] + back(amounts[2])));
+    assert.ok(amounts.reduce((a, b) => a + b, 0) > price && Math.abs(today - price) > 20, "the simple sum always says yes");
+    return { third: back(back(back(amounts[2]))), today, result: today - price };
+  },
+  "bud.invest-later": ({ price, off, rate }) => {
+    const now = price - (price * off) / 100, owed = now + (now * rate) / 100;
+    assert.ok(Math.abs(owed - price) > 0.004 * price, "one way is clearly cheaper");
+    return { now, owed, worth: (100 * (price - now)) / now, choice: owed < price ? 1 : 0 };
+  },
   "bud.cash-profit": ({ customers, cac, monthly, months }) => ({ out: customers * cac, in: customers * monthly * months }),
   // Tables: the same figures, reached line by line and not by group.
   "sheet.first-amounts": ({ rows }) => Object.fromEntries(rows.map((x, i) => ["D" + (i + 2), Array(x.quantity).fill(x.price).reduce((a, b) => a + b, 0)])),
@@ -991,6 +1009,7 @@ test("worked examples are arithmetically right", () => {
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
     "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.survey": [[(100 * 200) / 2000, 10], [50 - 20, 30], [Math.round(1960 * Math.sqrt((0.5 + 0.2 - 0.09) / 200)) / 10, 10.8]],
+    "bud.invest": [[1100 + 1210 - 2000, 310], [1100 / 1.1, 1000], [1210 / 1.1 ** 2, 1000], [1000 + 1000 - 2000, 0]],
     "bud.stock": [[6 * 10, 60], [84 - 60, 24], [60 + 24, 84], [(120 - 84) / 6, 6]],
     "bud.cash": [[80000 * 0.8 + 6000, 70000], [40000 + 25000, 65000], [30000 + 70000 - 65000, 35000]],
     "stat.centre": [[50 + 52 + 55 + 58 + 60 + 61 + 64 + 66 + 400, 866], [866 / 9, 96.22], [466 / 8, 58.25]],
