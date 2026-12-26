@@ -457,3 +457,4 @@
 - Runner Python : nom de cache corrigé et garde-fou (D-273) ; fichiers écrits par un projet affichés (D-274).
 - PR 194 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `965f68c`.
 - ATLAS : « A link that is not an address » (D-275).
+- PR 195 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `11cce5c`.

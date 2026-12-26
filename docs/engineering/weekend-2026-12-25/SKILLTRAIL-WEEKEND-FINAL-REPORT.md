@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`965f68c`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`11cce5c`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -138,6 +138,7 @@
 | 192 | `17bf37c` | Monnaie, positionnement, questions rapides (D-266 à D-268) |
 | 193 | `6873e31` | Sessions et CSRF, brouillon qui revient (D-269 à D-271) |
 | 194 | `965f68c` | Projet serveur, cache du Runner, fichiers écrits (D-272 à D-274) |
+| 195 | `11cce5c` | Adresse donnée par un client (D-275) |
 
 ## C. Développements
 
