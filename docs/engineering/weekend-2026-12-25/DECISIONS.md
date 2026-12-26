@@ -2011,3 +2011,9 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contenu.** Leçon `acq.creators`, à la fin du chapitre Acquisition, trois exercices : prix de 1 000 vues, produit donné compris ; commandes ajoutées, par les jours d'avant et d'après, face à ce que dit le code ; forfait ou part de chaque vente. Formules indépendantes, erreurs types, explications des mauvais choix.
 
 **Limites.** Chiffres inventés. Avant/après suppose que rien d'autre n'a changé (dit). La mention « publicité » est rappelée sans citer de loi. Le hasard d'une semaine à l'autre n'est pas calculé. Inconnu de QA9.
+
+## D-235 — « 2,5 régions » : nouvelle version de « Design a geo test »
+
+**Défaut.** Dans `ana.geo-design`, publié et en ligne, un quart de dix régions donnait « 2,5 régions » : un tirage sur huit. La correction affichait 3.
+
+**Correction.** Version 3, sans ces tirages, par le mécanisme des versions révisées. Les versions 1 et 2 ne changent pas : les anciens résultats restent lisibles. Un test vérifie maintenant, sur 200 tirages de chaque exercice servi, que toute réponse en nombre entier l'est.
