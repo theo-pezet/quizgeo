@@ -303,6 +303,26 @@ export const WHY_NOT = {
     ["Never again", "The day paid for itself, and one message could bring 14 more people. That is worth a second try."],
     ["Pay to share", "The group has the lowest rate, 5%. Bring the 49 people who already had a place first: it is free."],
   ],
+  "mission.advert.first": [
+    ["Yes, clicks at this price", "Rare or not, 333 of these clicks sold one lamp. They cost €83 for a lamp that leaves €11."],
+    ["No, a good click costs", "There is no such limit. Some shops win with clicks at €3, as their page sells and their products leave more."],
+    ["Buy more clicks", "Each lamp costs €83 of advert. More of the same clicks is a larger loss."],
+  ],
+  "mission.advert.page": [
+    ["The new page does not work", "It sells 20 lamps when the old one sells 3, with the same clicks. The page works; the clicks cost too much."],
+    ["The new page earns seven", "It sells about seven times more lamps. But this half still loses €30, so it earns nothing yet."],
+    ["Nothing: 20 lamps", "Few lamps leave a doubt on the exact rate. But chance alone almost never gives 3 on one side and 20 on the other."],
+  ],
+  "mission.advert.words": [
+    ["Put all the money", "Only so many people type the name of the shop each week. And would they have bought without the advert? It is the next step."],
+    ["Stop the whole advert", "The total hides two lines that bring money and one that loses €189. Stop the one that loses."],
+    ["Pay more for each click", "One of the three searches loses money already. Paying more would only make it worse."],
+  ],
+  "mission.advert.name": [
+    ["It is the best line", "The tool counts the lamps that came by the advert. When it was stopped, 20 people bought anyway."],
+    ["It adds nothing at all", "There were 3 more lamps with it. It is little, and one week proves neither 3 nor zero."],
+    ["It takes customers", "People moved from the free result to the advert, but these lamps were still sold. The advert costs €30, and not €198."],
+  ],
   "mission.price.lose": [
     ["Because January is a good", "The figures use an ordinary month. The season is not the reason."],
     ["Because the owner wants", "Choosing a comparison because it helps your idea is the mistake to avoid. Here, there is a better reason."],
@@ -397,6 +417,20 @@ export const WHY_NOT = {
     ["New lamps", "It brought more in all, because its list is much longer. For 1,000 e-mails, it brings less."],
     ["Light for your desk", "It went to the right people, and still brings less for 1,000 e-mails. Look at the message itself."],
     ["Both the same", "Compare the two amounts for 1,000 e-mails: they are different."],
+  ],
+  "exec.market-range": [
+    ["Shops that", "Its lowest and its highest are close to each other. Another line moves the total more: compare highest ÷ lowest."],
+    ["Orders of", "Its lowest and its highest are close to each other. Another line moves the total more: compare highest ÷ lowest."],
+    ["Amount of", "Its lowest and its highest are close to each other. Another line moves the total more: compare highest ÷ lowest."],
+  ],
+  "stat.survey-silent": [
+    ["Right: enough", "The number of answers makes the margin smaller. It does not change who answers: here, the regular customers answer much more."],
+    ["Too bad", "It happens in some surveys. Here, look at the table: the group with the better score is the one that answers more."],
+  ],
+  "stat.survey-change": [
+    ["Customers changed", "The change is smaller than its margin. An explanation now would be a story, and not a fact."],
+    ["It may be only", "The change is larger than its margin. Chance alone would do that less than 5 times in 100."],
+    ["Nothing changed", "No survey can prove that nothing changed. A small change can always hide inside the margin."],
   ],
   "bud.stock-order": [
     ["The big order", "Its price for one lamp is lower, but the lamps left in autumn lose more than that. Compare the two totals."],

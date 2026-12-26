@@ -63,8 +63,11 @@
     "py2.validate-row@1": "0206d1f2ec6211e6867044c8b2180fdc3c8705f95de3d9decfa15500b1f67110",
     "py2.validate-row@2": "0206d1f2ec6211e6867044c8b2180fdc3c8705f95de3d9decfa15500b1f67110",
     "py2.weekly-crash@1": "378de6a8a2434d15b5f817ce27d5b9b8dc6e6bf632ca65541f2a4645fc76193e",
+    "py3.busiest@1": "ab8df274c4ff3bde5277a23dfd086c8d863f03d744029e9e04e01377809d08d2",
     "py3.channel-kpis@1": "cc4346d45e25813c3c264e53e23ee196459ecbb65e4d1f7d98d619f6dae2d758",
     "py3.channel-kpis@2": "03e5ca94e3b0f3429baad52c4e5ccb03835fa4858b753ca6b6840f2ef463a033",
+    "py3.money-makers@1": "251bb79acce2c9d14ce386b3a17397e8d98aa74645d7910fbfd94c5d6336cb8d",
+    "py3.order-day@1": "c61981acbf172fc2712ce40358ec768623826b0c3f38098fb9c1ac821c89b957",
     "py3.pd-chart@1": "07be53cef8d13be16fe114e0eff7b98f04945de9acba38e3e6750a6475492507",
     "py3.pd-clean@1": "192c549b192c65ebf017ed5e29ad7a8ed6af54428c3458118ec6e7e19762754c",
     "py3.pd-clean@2": "69baaf5f49ce7bd5a95707bfca7609b3db6b28338b63cc9b58f77c4ad65fac7d",
@@ -84,6 +87,7 @@
     "py3.pd-shares@1": "552260c46f0bff4230ad31e0f5b420f8c8c493c604c0510b20ac7ebd8abe6793",
     "py3.pd-top@1": "398d580635a3eed81861d93d44d06048ce1ec9052d44435d4f036a51ff7f9d64",
     "py3.profile@1": "fb7378a4dd567da8537374d2f213e8ddbb967a94b63c9af5f6ee643660849c8a",
+    "py3.sold-out-days@1": "f1a2fbc2318a1f72a70b1903ea0382d0169118cddc1e3b194778cae46577b6d3",
     "py4.ab-test@1": "91b85d4e49daf919241d188ca117101132222621d733cd2eb34e5e878a0de321",
     "py4.ab-test@2": "635cd233acd367bf0524d746b043aab7cb01685e8b9b77b4060f3f83d8bc21df",
     "py4.bootstrap@1": "fd053be167322a0119fcb2ade310e9af443f98dacfa044c3a011c6835abb096f",
@@ -243,6 +247,8 @@
     "py9.model-unseen@1": "80df744a8fca40466b1b4836719e63c85fcb4f9c5c4751aa7b7627caa0c708ad",
     "py9.page-titles@1": "a9bdab423b21cdbda8d0d5efbd23a966382d49fee80fee87e3df97e6fcf3f9d3",
     "py9.read-exchange@1": "19477a99c3a486ca026473be45d4bc2828a87c6f0920f5849c492358ab3ff979",
+    "py9.robots@1": "06a6161c36c25af7578963893fbbd011cd523838e903c9c8b6a4b13cf5a58e88",
+    "py9.sitemap@1": "2ca827720d5b3d9cace70579bf47e2f0d08fb441f4f711d869742982fc944a28",
     "py9.stat-again@1": "e3bfe49fd62d804351e85be829b3f268ff591f75e0d2113859e90f4dd4d740a1",
     "py9.stat-chance@1": "2add900dff52c3c1b2a18340fd558841751c283639051e68008e64699f696665",
     "py9.stat-day@1": "54dec6388d5973a323c83bfc41e759afd6c2b738e10592388e96fcfb000ee2fd",
@@ -263,6 +269,7 @@
     "py9.text-pieces@1": "3f7619c42153b6518eafb01e5db97b54060fc5c1465a680637d2c17b28c5e003",
     "py9.text-replace@1": "030edcdf1a0a4fdca2d1f437852b34e6b9e2f93bf7083581aca764c8f41fcad6",
     "py9.text-search@1": "a843066db6abdeaae8c30f0cb899b97f27b1b9ded70a94cd3ff1cef26af3702d",
-    "py9.text-shape@1": "9bdffac5ffbfc290edbd4b1fb10e4ad75c166607e4ca07710a699a68dfaffec6"
+    "py9.text-shape@1": "9bdffac5ffbfc290edbd4b1fb10e4ad75c166607e4ca07710a699a68dfaffec6",
+    "py9.why-hidden@1": "391c0d6a388caf5ea47c4e0e20cbbc4da67887f1fdf90597f8f149be95751ca7"
   }
 }

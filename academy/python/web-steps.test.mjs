@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { WEB_STEPS } from "./content/web-steps.mjs";
+import { SEO_STEPS } from "./content/seo-steps.mjs";
 import { MODEL_STEPS } from "./content/model-steps.mjs";
 import { MODULES } from "./content/index.mjs";
 
@@ -47,7 +48,7 @@ test("other right ways of writing pass", { timeout: 120_000 }, async (t) => {
   py.runPython(readFileSync(new URL("../python-runner/harness.py", import.meta.url), "utf8"), { globals: harness });
   py.runPython("import os\nos.makedirs('/data', exist_ok=True)");
   for (const x of [...WEB_STEPS.exercises, ...MODEL_STEPS.exercises]) {
-    if (x.kind === "questions") continue;
+    if (x.kind === "questions" || SEO_STEPS.some((s) => s.id === x.id)) continue; // seo-steps.test.mjs has their other answers
     for (const [name, text] of Object.entries(x.files ?? {})) py.FS.writeFile("/data/" + name, text);
     const others = OTHERS[x.id.slice(4)];
     assert.ok(others?.length, x.id);

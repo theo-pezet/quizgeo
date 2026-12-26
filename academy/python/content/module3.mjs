@@ -3,6 +3,7 @@
 // and says so. Part 2 (pandas, matplotlib, Project 2) is module3-pandas.mjs;
 // both reach the same figures as datasets/reference.py.
 
+import { SHOP_STEPS } from "./shop-steps.mjs";
 import { CAMPAIGNS_CSV, CAMPAIGNS_EXPECTED } from "../datasets/campaigns-2026-q3.mjs";
 
 const FILES = { "campaigns.csv": CAMPAIGNS_CSV };
@@ -11,9 +12,10 @@ const E = CAMPAIGNS_EXPECTED;
 export const MODULE3_FIRST_LOOK = {
   id: "data-first-look",
   title: "Data analysis: a first look (standard library)",
-  summary: "Profile a messy campaign export and compute channel KPIs with the csv module — the same questions pandas will answer in the next module.",
+  summary: "Find what makes the money, the busiest days and the day of the next order. Then profile a messy campaign export and compute channel KPIs with the csv module — the same questions pandas will answer in the next module.",
   recap: "On mobile: Pandas: reading data, cleaning and aggregating, the concepts. This part uses only Python's standard library; the next part redoes it with pandas and must find the same figures.",
   exercises: [
+    ...SHOP_STEPS,
     {
       id: "py3.profile",
       version: 1,

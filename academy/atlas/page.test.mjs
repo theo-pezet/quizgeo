@@ -38,7 +38,7 @@ test("each solution passes; each starter fails what it asks, and is clean code",
     const solved = grade(i, i.solution);
     assert.deepEqual(failed(solved), [], i.id);
     assert.ok(Object.values(solved.skills).every(Boolean));
-    const kept = /repair|search|guide|share|data/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
+    const kept = /repair|search|guide|share|data|landing/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
     assert.deepEqual(failed(grade(i, i.starter)), Object.keys(i.checks).filter((c) => !kept.includes(c)), i.id);
     assert.notDeepEqual(failed(grade(i, "")), [], i.id);
   }
@@ -176,6 +176,26 @@ const MUTANTS = [
   ["search", "read more", "delivery times and prices", "Read more…", ["links-speak"], "put the subject in the link"],
   ["search", "a link removed", '<a href="#delivery">delivery times and prices</a>', "see below", ["links-speak"], "No link goes to #delivery"],
   ["search", "a price lost", "100 cm wide: €52. ", "", ["promise-kept", "nothing-lost"], "is not in the page"],
+  ["landing", "Welcome stays", "Pier lamp: 15% off until 30 June</h1>", "Welcome!</h1>\n    <p>Pier lamp: 15% off until 30 June</p>", ["promise-first"], "The advert spoke of the Pier lamp"],
+  ["landing", "the date is lost", " until 30 June", "", ["promise-first"], "until 30 June"],
+  ["landing", "the discount far away", "Pier lamp: 15% off until 30 June</h1>", "Pier lamp</h1>\n    <p>Green.</p>\n    <p>Small.</p>\n    <p>15% off until 30 June.</p>", ["promise-first"], "15% off"],
+  ["landing", "only the new price", " instead of €24", "", ["price-clear"], "nobody sees what they win"],
+  ["landing", "the old price alone", "<strong>€20.40</strong> instead of €24", "€24", ["price-clear"], "€20.40"],
+  ["landing", "the delivery under the form", " Delivered in three days in France.</p>", "</p>", ["doubts-answered"], "three days"],
+  ["landing", "the return is lost", / *<p>Not the right one.*\n/, "", ["doubts-answered"], "sent back"],
+  ["landing", "a small menu", "  <main>", '  <nav><a href="#conditions">Conditions</a></nav>\n  <main>', ["one-way"], "menu"],
+  ["landing", "links without a menu", "<h2>Good to know</h2>", '<h2>Good to know</h2>\n    <p><a href="#shelves">See our shelves</a></p>', ["one-way"], "2 links"],
+  ["landing", "the phone too", "      <button>", '      <label for="phone">Phone</label>\n      <input id="phone" name="phone" type="tel">\n      <button>', ["asks-little"], "“Phone”"],
+  ["landing", "a label left alone", "      <button>", '      <label for="phone">Phone</label>\n      <button>', ["asks-little"], "has lost its field"],
+  ["landing", "no label", '      <label for="email">Your email</label>\n', "", ["asks-little"], "no label"],
+  ["landing", "Submit", "Keep a lamp for me at €20.40", "Submit", ["button-speaks"], "What happens after the click"],
+  ["landing", "Send the form", "Keep a lamp for me at €20.40", "Send the form", ["button-speaks"], "What happens after the click"],
+  ["landing", "a second button", "    </form>", "    </form>\n    <button type=\"button\">Ask a question</button>", ["button-speaks"], "2 buttons"],
+  ["landing", "almost gone", "€24. Delivered", "€24. Almost sold out! Delivered", ["only-true"], "140 lamps"],
+  ["landing", "false hurry", "€24. Delivered", "€24. Last lamps! Delivered", ["only-true"], "140 lamps"],
+  ["landing", "the best lamp", "Not the right one?", "The best lamp of the year!", ["only-true"], "“best”"],
+  ["landing", "no picture", / *<img .*\n/, "", ["nothing-lost"], "lamp.svg"],
+  ["landing", "nobody says when to pay", ", and you pay when the lamp leaves the workshop", "", ["nothing-lost"], "when people pay"],
   ["product", "one column everywhere", "    #product { grid-template-columns: 1fr 1fr; }\n", "", ["two-layouts"], "has 1 column"],
   ["product", "two columns on a phone", "#product { display: grid; gap: 24px; }", "#product { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }", ["two-layouts"], "On a phone"],
   ["product", "the table outside #sizes", '<div id="sizes">', '<div id="other">', ["sizes-right"], "#sizes"],
@@ -214,6 +234,8 @@ const OTHERS = [
   ["search", change("search", ["Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine", "Wall Shelves in Solid Pine – Harbor and Pine"], [/ content="Solid.*?"/, ' content="Wall shelves in solid pine wood: 60 cm (€35) or 100 cm (€52). Free delivery from €50, 3 days in France."'], ["<h1>Pine wall shelves</h1>", "<h1>Wall shelves in solid pine</h1>"])],
   ["search", change("search", [/<!doctype html>\n<html lang="en">\n<head>\n/, '<html lang="en">'], ["</head>\n<body>\n", ""], ["</body>\n", ""], ["  <main>", "<main>"])],
   ["search", change("search", [/<title>(.*)<\/title>\n(.*)\n/, "$2\n<title>$1</title>\n"], ["See <a", "<strong>New?</strong> <a"], ["how to hang a shelf", "Learn more about hanging a shelf"])],
+  ["landing", change("landing", ["Pier lamp: 15% off until 30 June</h1>", "Your Pier lamp</h1>\n    <h2>Until June 30: 15 % off</h2>"], ["<strong>€20.40</strong> instead of €24. Delivered in three days in France.", "€24, now €20.40, at your door in 3 days."], ["30 days to send it back", "thirty days to change your mind"], ["Keep a lamp for me at €20.40", "Get my lamp"])],
+  ["landing", change("landing", [/: <a href="#conditions">.*?<\/a>/, ""], ['<label for="email">Your email</label>\n      <input id="email" name="email" type="email" autocomplete="email" required>', '<label>Email <input id="email" name="mail" type="email" required></label>'])],
   ["product", change("product", ["#product { display: grid; gap: 24px; }", "#product { display: flex; flex-direction: column; gap: 24px; }"], ["#product { grid-template-columns: 1fr 1fr; }", "#product { flex-direction: row; }"])],
 ];
 test("other right ways pass", () => {
@@ -336,6 +358,7 @@ const FINGERPRINTS = {
   "atlas.forms-page-fields@1": "f6d80a6aeecf6ee4b46fe774a204a31b",
   "atlas.forms-page-fit@1": "3796fcf1abe3559f23efc6281033c081",
   "atlas.forms-page-guide@1": "3b07d62ffb66514f0c98ebdde51f9977",
+  "atlas.forms-page-landing@1": "7e57b839ed22d679dc00879ac568e0d6",
   "atlas.forms-page-letter-repair@1": "ba8f42a4735f452cf720afa1bba36bb1",
   "atlas.forms-page-pictures@1": "4a1fce074c09cb0d3b81ae6519d8165f",
   "atlas.forms-page-product@1": "9171bb4917f8f52fdd363a7a038968c9",

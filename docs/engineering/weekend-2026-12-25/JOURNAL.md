@@ -389,4 +389,12 @@
 - Mission « Should the lamp cost more? » : hausse d'un prix, essai par région, décision réversible (D-220).
 - Recherche : « raise the price », « inflation », « AI overviews », « visibility », « emailing » mènent au bon contenu.
 - Leçon Finance « Stock: when to order, and how many » : point de commande, grosse commande, rupture pendant une campagne (D-221).
+- Module 6 de Python : quatre activités sur les chiffres d'une boutique, avant l'export en désordre (D-222).
 - CI de la PR 181 rouge, à raison : le contrôle au hasard de « 200 answers, or ten questions? » refusait une bonne réponse environ 2 fois sur 100, et la leçon « Stock » coupait un chapitre en deux dans la bibliothèque. Les deux sont corrigés. Le contrôle des tirages donne maintenant à chaque exercice ses propres tirages, et accepte une durée plus longue.
+- PR 181 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `6ec3ac2`.
+- ATLAS 1B : « The page where the advert arrives », la page qui tient la promesse d’une publicité (D-223).
+- Mission « Should we pay for these clicks? » et parcours « An advert that loses money » : page, comparaison, recherches, réponse au propriétaire (D-224).
+- Leçon Finance « What customers say: surveys and the NPS » : score, clients silencieux, changement ou hasard (D-225).
+- Python : robots.txt, sitemap, et la première cause qui cache une page (D-226).
+- Leçon Finance « How large is this market? » : la part servie, « seulement 1 % », l’hypothèse à vérifier d’abord (D-227).
+- Balayage : 492 829 tirages au hasard sur les 152 exercices Python de la bibliothèque standard et 28 autres bonnes écritures. Aucune bonne réponse refusée.

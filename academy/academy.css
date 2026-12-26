@@ -3837,14 +3837,14 @@ textarea,
 }
 
 /* Missions: the Harbor & Pine path */
-:is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase) .rows h3 {
+:is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase, #advertCase) .rows h3 {
   margin: 0;
   padding: 20px 12px 4px;
 }
-:is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase) .listrow .tag {
+:is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase, #advertCase) .listrow .tag {
   margin: 0;
 }
-:is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase) .listrow small {
+:is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase, #advertCase) .listrow small {
   display: block;
 }
 
@@ -3995,10 +3995,10 @@ textarea,
 
 /* Exercise lists on a phone: the state goes under the text, not beside it. */
 @media (max-width: 600px) {
-  :is(.atlas-row, :is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) {
+  :is(.atlas-row, :is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase, #advertCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) {
     flex-wrap: wrap;
   }
-  :is(.atlas-row, :is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) .status {
+  :is(.atlas-row, :is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase, #advertCase) .listrow, .listrow[data-action^="py-open-"], .listrow[data-action^="l-chapter-"], .listrow[data-action^="l-lesson-"]) .status {
     order: 1;
     flex-basis: 100%;
     text-align: left;
@@ -4011,7 +4011,7 @@ textarea,
     line-height: 1.45;
   }
   /* Five cases on one page: the next step in full, the others by what they make. */
-  :is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase) .listrow:not([aria-current]) small:first-of-type {
+  :is(#journey, #deliveryCase, #searchCase, #mondayCase, #opendayCase, #advertCase) .listrow:not([aria-current]) small:first-of-type {
     display: none;
   }
   /* 150 Python exercises on one page: one line for the goal, which the exercise

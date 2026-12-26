@@ -50,6 +50,14 @@ export const OPENDAY_CASE = Object.freeze([
   { stage: "4 · Decide", key: "openday-advice", lab: "finance", id: "mission.openday", part: "recommend", title: "Answer the owner", why: "“Let's open every month. Do you agree?”", make: "Your answer, in about 180 words" },
 ].map(Object.freeze));
 
+// "An advert that loses money": the page, a fair trial, the searches, the answer.
+export const ADVERT_CASE = Object.freeze([
+  { stage: "1 · Repair", key: "advert-page", lab: "atlas", id: "atlas.forms-page-landing", title: "Repair the page where the advert arrives", why: "2,000 people clicked for a lamp at 15% off. The page says “Welcome”, and 6 of them buy one.", make: "A page that keeps the promise, with one thing to do" },
+  { stage: "2 · Compare", key: "advert-trial", lab: "atlas", id: "atlas.forms-measure-split", title: "Show two versions, fairly", why: "The new page looks better. To know, the same person must always see the same version.", make: "A JavaScript function that shares the visitors out" },
+  { stage: "3 · Count", key: "advert-count", lab: "finance", id: "mission.advert", title: "Find the clicks that bring money", why: "Even with a better page, the total is close to zero. One search takes what the others bring.", make: "Four short calculations: a lamp, a click, each search, and what the advert really adds" },
+  { stage: "4 · Decide", key: "advert-answer", lab: "finance", id: "mission.advert", part: "recommend", title: "Answer the owner", why: "“Adverts do not work for small shops. Shall we stop?”", make: "Your answer, in about 180 words" },
+].map(Object.freeze));
+
 function pythonFinished(data, name) {
   const p = data.projects[name], t = PRACTICE_TEMPLATES[p.template];
   return Boolean(t && p.files) && projectState(t, (path) => p.files[path] && headOf(p.files[path]), data.reviews?.[name]?.checked).finished;

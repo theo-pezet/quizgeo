@@ -1883,3 +1883,63 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées par une autre méthode (le jour de commande est trouvé jour par jour). Aucune égalité entre les deux commandes sur 3 000 cas. Erreurs habituelles expliquées, page à 390 px essayée.
 
 **Limites.** Méthode simple : la période la plus chargée de l'an dernier, sans loi statistique. Frais de stockage et de commande laissés de côté. Textes relus par moi seul. Inconnue de QA9.
+
+## D-222 — Python, module 6 : les chiffres d'une boutique
+
+**Pourquoi.** « Data analysis: a first look » n'avait que deux activités, dont une à cinq règles. Une marche manquait, et le stock (D-221) méritait sa version en Python.
+
+**Contenu.** Les produits qui font l'argent (80 %), la semaine la plus chargée où qu'elle commence, le jour de la prochaine commande, et une réparation : une moyenne qui prend un jour de rupture pour un jour calme.
+
+**Contrôle.** Sept autres bonnes écritures acceptées, 23 erreurs types refusées, 107 variantes automatiques : les 57 acceptées ne touchent que les données d'exemple, sont équivalentes, ou changent un calcul de 1 %. Essai dans le navigateur.
+
+**Limites.** Écarter les jours de rupture sous-estime encore la demande : l'activité le dit. Un groupe de jours égaux garde le premier, règle écrite dans l'énoncé. Inconnues de QA9.
+
+## D-223 — ATLAS 1B : la page où arrive une publicité
+
+**Pourquoi.** La recherche « landing page » ne trouvait rien, alors que c'est la première chose qu'une campagne paye. Les activités existantes parlaient de la page vue de Google ou d'un partage, jamais d'après un clic payé.
+
+**Contenu.** Une publicité promet 15 % jusqu'au 30 juin. La page dit « Welcome », demande un anniversaire et cache le prix sous le formulaire. L'apprenant remonte la promesse, le prix, la livraison et le retour, retire le menu, ne garde qu'un champ, écrit un bouton qui dit ce qui se passe, et retire « only 2 left » : il y en a 140. Compétence `web.page-landing.apply`. Lien depuis le laboratoire prévu « Paid acquisition », et recherche « landing page », « CRO ».
+
+**Contrôle.** Deux autres bonnes écritures acceptées, 20 erreurs types refusées par le contrôle prévu, essai dans le navigateur : le prix passe de plus de 900 px à moins de 250 px du haut sur un téléphone, et le formulaire envoie seulement l'adresse.
+
+**Limites.** Les règles lisent des mots, pas la qualité d'un texte. La fausse urgence est cherchée par une liste de tournures anglaises : une autre formule passerait. Chiffres inventés. Aucune promesse de résultat : la correction renvoie à la comparaison de deux versions. Relue par moi seul. Inconnue de QA9.
+
+## D-224 — Mission « Should we pay for these clicks? » et le parcours « An advert that loses money »
+
+**Pourquoi.** La page d'arrivée (D-223) ne dit pas si la publicité vaut son prix. Le propriétaire écrit : « Les publicités ne marchent pas pour les petites boutiques. On arrête ? » Rien ne reliait la page, la comparaison honnête et le compte en euros.
+
+**Contenu.** Quatre calculs : ce que coûte une lampe vendue, ce que vaut un clic après la réparation (elle vend sept fois plus et perd encore un peu), les recherches une par une (« cheap lamp » prend presque tout le gain), puis une pause sur le nom de la boutique : l'outil compte 18 lampes, la publicité en ajoute 3. Enfin, la réponse au propriétaire. Un sixième parcours sur la page Missions relie la page (ATLAS), le partage des visiteurs (ATLAS), la mission et la réponse.
+
+**Contrôle.** Chaque réponse et chaque chiffre des textes recalculés par un fichier séparé, y compris « 20 lampes auraient pu être 12 ou 30 ». Erreurs types nommées, chaque mauvaise option expliquée. Essai dans le navigateur, sur ordinateur et téléphone.
+
+**Limites.** Chiffres inventés. Une seule semaine de pause : le texte dit que trois lampes d'écart peuvent venir du hasard. Les achats suivants du client ne sont pas comptés, c'est dit. Textes relus par moi seul. Inconnue de QA9 ; retour à QA9 : comme D-196.
+
+## D-225 — Leçon « What customers say: surveys and the NPS »
+
+**Pourquoi.** « satisfaction », « NPS » et « survey » ne menaient à rien d'utile, alors que ce chiffre est dans presque tous les comités. Il est aussi souvent mal lu : peu de réponses, surtout des habitués, et chaque petit mouvement expliqué.
+
+**Contenu.** Dans le chapitre de statistiques, après les intervalles. Trois exercices : le score et la part de réponses, les clients silencieux (le score des réponses contre celui de tous les clients), la marge d'un changement. Compétences `stats.survey.*`.
+
+**Contrôle.** Réponses recalculées par une autre formule (moyenne et variance de +100, 0 et −100), cas limites exclus par construction, erreurs types nommées. Navigateur : ordinateur et téléphone.
+
+**Limites.** La marge suppose des réponses indépendantes et au moins une centaine. La pondération suppose que les silencieux d'un groupe pensent comme ceux qui parlent : la leçon le dit. Le texte dit que payer un bon avis public est « souvent » interdit, sans citer de loi. Relue par moi seul. Inconnue de QA9.
+
+## D-226 — Python : un moteur de recherche peut-il trouver cette page ?
+
+**Pourquoi.** « robots.txt », « sitemap » et « noindex » ne menaient à rien, alors qu'une seule ligne peut fermer la moitié d'une boutique. Le module suivant demande un audit complet d'emblée : une marche manquait.
+
+**Contenu.** Dans « Web data: first steps » : les règles de robots.txt (« /la » a fermé toutes les lampes ; la règle la plus longue décide), la comparaison du sitemap avec les vraies pages, et une réparation : la première cause qui cache une page, dans l'ordre où un moteur la rencontre.
+
+**Contrôle.** Quatre autres bonnes écritures acceptées, 19 erreurs types refusées, 88 variantes automatiques : les 32 acceptées ne touchent que le code donné ou les exemples. 900 tirages sans refus injuste. Essai dans le navigateur.
+
+**Limites.** Les signes `*` et `$` de robots.txt sont laissés de côté, c'est dit. « La plus longue règle décide, à égalité allow gagne » est la règle de Google et de la norme RFC 9309 ; d'autres robots peuvent faire autrement. Rien ne va sur le réseau. Le test des activités du web, non publié, renvoie ces trois-là à leur propre fichier. Inconnues de QA9.
+
+## D-227 — Leçon « How large is this market? »
+
+**Pourquoi.** « market size » ne menait à rien. La phrase « il nous suffit de 1 % du marché » est l'erreur la plus fréquente d'un plan, et personne ne la compte.
+
+**Contenu.** Chapitre exécutif. Descendre d'un pays à la part que la boutique peut servir, traduire « 1 % » en commandes et en visites, puis trois hypothèses avec leur minimum et leur maximum : laquelle vérifier d'abord ? Compétences `executive.market.*`.
+
+**Contrôle.** Réponses recalculées par ailleurs ; commandes et visites entières ; l'hypothèse la moins sûre l'est toujours nettement. Erreurs types nommées, dont l'année comparée à un mois. Navigateur : ordinateur et téléphone.
+
+**Limites.** Chiffres inventés, dits comme tels par le cadre fictif. « Le plus grand rapport » ne regarde pas ce que coûte la vérification. Relue par moi seul. Inconnue de QA9.

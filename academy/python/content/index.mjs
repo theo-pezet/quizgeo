@@ -21,6 +21,7 @@ import { TEST_STEPS } from "./test-steps.mjs";
 import { STAT_STEPS } from "./stat-steps.mjs";
 import { TEXT_STEPS } from "./text-steps.mjs";
 import { WEB_STEPS } from "./web-steps.mjs";
+import { SEO_STEPS } from "./seo-steps.mjs";
 import { PANDAS_STEPS } from "./pandas-steps.mjs";
 import { withQuestionsV2 } from "./questions-v2.mjs";
 import { withStricterTests } from "./stricter.mjs";
@@ -35,6 +36,8 @@ MODULE3_PANDAS.exercises.push(...M3_EXTRA);
 // One tool at a time, before the first real export.
 MODULE3_PANDAS.exercises.unshift(...PANDAS_STEPS);
 MODULE5.exercises.push(...M5_EXTRA);
+// Before the last activity, which puts the module together.
+WEB_STEPS.exercises.splice(-1, 0, ...SEO_STEPS);
 
 // SQL (module8.mjs) comes before Web & Data Engineering, which builds on it.
 export const MODULES = [START, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, ARRAY_STEPS, STAT_STEPS, MODULE4, DATE_STEPS, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7, LLM_STEPS];
