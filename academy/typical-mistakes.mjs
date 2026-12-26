@@ -94,6 +94,16 @@ export const TYPICAL = {
     pounds: [[(100 * (r.now - r.last)) / r.now, "Divide by the sales of last year, not of this year."], [want.euros, "This is the change in euros."], [-want.pounds, "The size is right, but the sign is wrong: this year − last year."]],
     euros: [[want.pounds, "This is the change in pounds. With one rate for both years, the effect of the rate disappears: use the rate of each year."], [(100 * (r.now * r.next - r.last * r.per)) / (r.last * r.per), "The pounds were multiplied by the rates. Divide them."], [-want.euros, "The size is right, but the sign is wrong: this year − last year."]],
   }),
+  "exec.position-swot": (r) => ({
+    s: [[r.S + r.O, "This may count all that helps. What comes from outside is an opportunity."]], w: [[r.W + r.T, "This may count all that harms. What comes from outside is a threat."]],
+    o: [[r.S + r.O, "This may count all that helps. What is inside the shop is a strength."]], t: [[r.W + r.T, "This may count all that harms. What is inside the shop is a weakness."]],
+  }),
+  "exec.position-lead": (r) => Object.fromEntries(r.rows.map((x, i) => ["q" + i, [
+    [x.want * x.us, "This forgets the other shop. Take its mark away first, then multiply."], [x.us - x.them, "This is the difference between the two shops. Multiply it by how much the quality counts."], [x.want * (x.them - x.us), "The size is right, but the sign is wrong: Harbor Pine − the other shop."],
+  ]])),
+  "exec.position-message": (r) => Object.fromEntries(["a", "b"].map((k) => [k, [
+    [(100 * r[k].kept) / r[k].understood, "This divides by those who understood. Divide by all the people who saw the sentence."], [(100 * r[k].understood) / r.people, "These people said what the shop sells. How many also said why to buy here?"],
+  ]])),
   "exec.goal-progress": (r) => ({
     done: [[(100 * r.now) / r.target, "This counts from zero. Take the start away from both numbers."], [(100 * (r.now - r.start)) / r.start, "This compares with the start. Compare with the whole way: wanted − start."]],
     time: [[100 - (100 * r.week) / 12, "This is the time that is left."]],

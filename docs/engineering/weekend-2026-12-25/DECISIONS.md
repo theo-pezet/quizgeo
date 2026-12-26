@@ -2295,3 +2295,11 @@ Sixième étape, « Protect » : le projet D-261 n'était visible que dans la li
 **Contrôles.** Formule indépendante sur 300 cas, 20 000 cas sans erreur, trois exercices joués à 390 px.
 
 **Limites.** Chiffres inventés ; couverture de change, TVA à l'étranger et prix psychologiques absents. Absente de QA9.
+
+## D-267 — Finance et marketing : ce que l'on retiendra de vous
+
+**Lacune.** Positionnement, SWOT et persona : absents, alors que le parcours annonce un métier du marketing.
+
+**Contenu.** `exec.position` : ranger six faits en quatre boîtes ; croiser ce qui compte pour les clients et l'avance sur l'autre boutique ; lire un test de cinq secondes. Dans les cas tirés, ni la qualité la plus demandée ni la plus grande avance seule n'est la bonne réponse.
+
+**Limites.** Faits et notes inventés. Le classement compte les faits par boîte : l'erreur précise n'est visible que dans la correction. Écrire sa propre phrase de positionnement n'est pas corrigé. Relu par moi seul.

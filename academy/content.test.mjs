@@ -165,6 +165,20 @@ const FORMULAS = {
     assert.ok(Number.isInteger(now) && Math.abs(euros) >= 1.5 && Math.abs(euros - pounds) > 4, "the two changes are clearly different");
     return { pounds, euros, choice: now > last ? 0 : 1 };
   },
+  "exec.position-swot": ({ facts }) => {
+    assert.ok(facts.length === 6 && new Set(facts.map((f) => f.text)).size === 6);
+    return Object.fromEntries(["S", "W", "O", "T"].map((box) => [box.toLowerCase(), facts.filter((f) => f.box === box).length]));
+  },
+  "exec.position-lead": ({ rows }) => {
+    const each = rows.map((x) => x.want * x.us - x.want * x.them), best = Math.max(...each);
+    const wanted = rows.reduce((a, b) => (b.want > a.want ? b : a)), ahead = rows.reduce((a, b) => (b.us - b.them > a.us - a.them ? b : a));
+    assert.ok(each.every((x) => x === best || best - x >= 4) && rows.indexOf(wanted) !== each.indexOf(best) && rows.indexOf(ahead) !== each.indexOf(best), "neither the most wanted nor the largest lead alone");
+    return { q0: each[0], q1: each[1], q2: each[2], choice: each.indexOf(best) };
+  },
+  "exec.position-message": ({ people, a, b }) => {
+    assert.ok([a, b].every((m) => Number.isInteger(m.understood) && m.kept < m.understood) && a.kept !== b.kept && (a.kept > b.kept) !== (a.kept / a.understood > b.kept / b.understood), "the better rate among those who understood is not the better sentence");
+    return { a: (a.kept / people) * 100, b: (b.kept / people) * 100, choice: a.kept > b.kept ? 0 : 1 };
+  },
   "exec.goal-progress": ({ start, now, target, week }) => {
     const done = (100 * (now - start)) / (target - start), time = (100 * week) / 12;
     assert.ok(Number.isInteger(now) && now > start && now < target && Math.abs(done - time) > 9.9, "whole people, on the way, and a clear answer");
@@ -1113,6 +1127,7 @@ test("worked examples are arithmetically right", () => {
     "acq.creators": [[140 / 2, 70], [100 - 70, 30], [30 * 12, 360], [360 - 18 * 2 - 250, 74]],
     "acq.leads": [[60000 / 6000, 10], [10 / 0.25, 40], [40 / 0.2, 200], [8000 * 0.5 + 10000 * 0.2, 6000]],
     "fin.currency": [[36 / 0.8, 45], [45 - 30, 15], [36 / 0.9, 40], [40 - 30, 10], [45 * 0.9, 40.5]],
+    "exec.position": [[5 * (8 - 6), 10], [9 * (3 - 8), -45], [(90 / 200) * 100, 45]],
     "exec.goals": [[3000 - 2000, 1000], [2300 - 2000, 300], [(300 / 1000) * 100, 30], [(6 / 12) * 100, 50], [(6000 * 0.5) / 3, 1000]],
     "cust.referrals": [[1000 * 0.1, 100], [100 * 3, 300], [300 * 0.1, 30], [30 * 20, 600], [30 * 0.5, 15], [600 / 15, 40]],
     "cust.carts": [[100 - (240 / 1000) * 100, 76], [(600 / 1000) * 100, 60], [(300 / 600) * 100, 50], [(240 / 300) * 100, 80]],
