@@ -3,7 +3,7 @@
 
 import { explainCheck } from "./errors.mjs";
 
-const MISSING = /^None$|(?:\bgot|\breturned|→) None$|'NoneType'|NoneType object/;
+const MISSING = /^This must be true: .*\n[^\n]*(?<=\)) is: None(?:\n|$)|^None$|(?:\bgot|\breturned|→) None$|'NoneType'|NoneType object/;
 
 // True when the check met None where it needed a value from the learner's code.
 // An error inside the learner's own code has its line number instead.
@@ -58,9 +58,21 @@ export function sqlAdvice(message, code = "") {
 }
 
 const SHOWN = 4;
+// harness.py: the condition of a silent check, then the value of each side.
+const SPOKEN = /^This must be true: (.+)((?:\n.+ is: .*)*)(?:\nFirst difference: (.+))?$/;
+function spokenHtml(esc, [, condition, rest, difference]) {
+  const sides = rest.split("\n").filter(Boolean).map((line) => {
+    const at = line.indexOf(" is: ");
+    return `<li><code>${esc(line.slice(0, at))}</code> is <code>${esc(line.slice(at + 5))}</code></li>`;
+  });
+  if (difference) sides.push(`<li>First difference: <code>${esc(difference)}</code></li>`);
+  return `<span class="tiny">This must be true:<br><code>${esc(condition)}</code>${sides.length ? `<br>Here:</span><ul class="tiny checksides">${sides.join("")}</ul>` : "</span>"}`;
+}
 // HTML for one failed check. `code` is what the learner ran; `told` holds the
 // advice already shown: several checks often fail for one cause.
 export function failureHtml(esc, message, tests, name, { code = "", told = new Set() } = {}) {
+  const spoken = SPOKEN.exec(message);
+  if (spoken) return spokenHtml(esc, spoken);
   if (message !== "The check failed.") {
     const found = sqlAdvice(message, code) ?? explainCheck(message, code);
     const advice = found && !told.has(found) ? found : "";

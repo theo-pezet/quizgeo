@@ -4161,3 +4161,15 @@ p.tag {
     display: none;
   }
 }
+
+/* A failed Python check: the value of each side, one under the other. */
+.checksides {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.checksides li {
+  padding: 0.125rem 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}

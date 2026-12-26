@@ -1455,3 +1455,29 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérifié.** 20 erreurs habituelles refusées avec leur explication, trois autres façons correctes acceptées, écrans regardés à 390 px et à 1280 px.
 
 **À savoir.** La coupe à 60 et 160 signes est approximative. Les contrôles comparent des chiffres, pas le sens des phrases. Textes relus par moi seul.
+
+## D-184 — Mission « Did the work pay? »
+
+**Pourquoi.** Le cas SEO s'arrêtait au plan. Le cours explique la comparaison avec un témoin, mais l'apprenant ne vérifiait jamais une décision qu'il avait lui-même prise.
+
+**Décision.** Une dernière étape, dix mois plus tard. L'agence écrit que les clics ont été multipliés par quatre, « grâce à nous ». Quatre calculs : la hausse ; la part due au travail, page par page, en comparant avec les pages non modifiées ; la valeur en euros ramenée à un mois ordinaire ; ce qu'il faut payer ensuite.
+
+**Ce que l'apprenant découvre.** La phrase de l'agence est vraie et ne prouve rien. Une page a réussi, l'autre a seulement suivi la saison. L'argent déjà payé n'est pas une raison de continuer.
+
+**Vérifié.** Réponses et chiffres de l'avis modèle recalculés par un test indépendant. Les contrôles existants ont refusé la première version (bonne réponse toujours la plus longue, boutique non annoncée comme fictive) ; corrigé avant tout commit.
+
+**À savoir.** Chiffres inventés, un seul mois comparé : l'avis modèle le dit. Les pages « non modifiées » supposent la même saison pour tous les produits.
+
+## D-185 — Python : un contrôle qui échoue dit ce que le code a donné
+
+**Pourquoi.** 340 contrôles des exercices sur 1 356 n'avaient pas de message. L'apprenant lisait la condition attendue, jamais son propre résultat. Une centaine d'autres montraient une valeur seule, sans dire si c'était la sienne ou la bonne. C'est le moment où un débutant abandonne.
+
+**Décision.** Comme `pytest`, le Runner lit le contrôle avant de l'exécuter. En cas d'échec, il montre la condition, la valeur de chaque côté, ce qui a été donné à la fonction et, pour une liste ou un dictionnaire, où est la première différence. Les tests écrits par l'apprenant dans ses projets en profitent aussi. Les messages déjà rédigés par un exercice ne changent pas.
+
+**Ce qui ne change pas.** Aucun exercice, aucun test publié, aucune version. Chaque côté est calculé une seule fois, dans le même ordre. Le verdict reste celui de Python.
+
+**Vérifié.** Ancien et nouveau `harness.py` comparés sur 2 390 programmes (bonnes réponses, mauvaises réponses, réponses abîmées automatiquement) : 8 594 contrôles, même verdict partout. 794 échecs montrent maintenant les valeurs.
+
+**Sécurité.** `harness.py` est modifié, sans fichier ajouté au Runner. Un message reste sous 600 signes. Il est affiché comme du texte, jamais comme du HTML. Une valeur qui refuse de s'afficher ne casse pas le contrôle.
+
+**À savoir.** 27 échecs sur 821 gardent la condition seule, car elle porte sur toute une boucle ou un « ou ». Les programmes abîmés viennent de règles automatiques, pas de vrais débutants. Relu par moi seul.

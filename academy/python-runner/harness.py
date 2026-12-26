@@ -9,6 +9,151 @@ feedback; it is not tamper-proof: learner code can interfere with it.
 import traceback as _tb
 
 
+# ---------- A check that says what it saw ----------
+# "assert total(orders) == 12" says nothing when it fails. As pytest does, the
+# test is read before it runs, and each assert without a message gets one: the
+# condition, then the value of each side. "assert total(orders) == 12, total(orders)"
+# gets the same: a value alone does not say what it is. Every part is still calculated once,
+# in the same order; the message is built only after a failure.
+# One message stays under the 600 characters that the page keeps.
+
+
+def _show(value, most=170):
+    import reprlib
+
+    try:
+        big = type(value) in (list, tuple, dict, set, frozenset, range) and len(value) > 200
+        text = reprlib.repr(value) if big else repr(value)
+    except Exception as e:
+        return f"a value that cannot be shown ({type(e).__name__})"
+    if "\n" in text:
+        text = " ".join(text.split())
+    return text if len(text) <= most else text[:most] + " …"
+
+
+def _difference(a, b, path=""):
+    """Where two lists, dicts or long texts first differ, or None."""
+    kind = type(a)
+    if kind is not type(b) or kind not in (dict, list, tuple, str):
+        if not path or (type(a) in (int, float) and type(b) in (int, float) and a == b):
+            return None
+        return f"{path} is {_show(a, 50)} on the left, {_show(b, 50)} on the right"
+    if kind is str:
+        at = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+        if min(len(a), len(b)) <= 40:
+            return f"{path} is {_show(a, 50)} on the left, {_show(b, 50)} on the right" if path else None
+        start = max(0, at - 10)
+        return f"{path} character {at + 1}, in {a[start:at + 15]!r} on the left, {b[start:at + 15]!r} on the right".strip()
+    if kind is dict:
+        for side, one, other in (("left", b, a), ("right", a, b)):
+            missing = [k for k in one if k not in other]
+            if missing:
+                return f"{path + ': ' if path else ''}{_show(missing[0], 50)} is missing on the {side}"
+        keys = list(b)
+    else:
+        if len(a) != len(b):
+            return f"{path + ': ' if path else ''}{len(a)} item{'s' * (len(a) != 1)} on the left, {len(b)} on the right"
+        keys = range(len(b))
+    for k in keys:
+        if a[k] != b[k]:
+            return _difference(a[k], b[k], f"{path}[{_show(k, 30)}]")
+    return None
+
+
+def _explain(source, *sides, compared=None):
+    lines, last = [f"This must be true: {source}"], []
+    try:
+        found = _difference(*compared) if compared else None
+        if found and len(found) <= 200:
+            last = [f"First difference: {found}"]
+    except Exception:
+        pass
+    for name, value, given in sides:
+        if given and (callable(value) or type(value).__name__ == "module"):
+            continue
+        line = f"{name} is: {_show(value, 90 if given else 170)}"
+        if line not in lines and sum(map(len, lines + last)) + len(line) < 580:
+            lines.append(line)
+    return "\n".join(lines + last)
+
+
+def speaking_asserts(src, filename):
+    """The parsed file, where a failed assert explains itself."""
+    import ast
+
+    tree = ast.parse(src, filename)
+
+    def text(node, most=130):
+        found = " ".join((ast.get_source_segment(src, node) or ast.unparse(node)).split())
+        return found if len(found) <= most else found[:most] + " …"
+
+    def is_plain(node):
+        try:
+            ast.literal_eval(node)
+            return True
+        except Exception:
+            return False
+
+    def side(i, store=False):
+        return ast.Name(f"_skilltrail_side_{i}", ast.Store() if store else ast.Load())
+
+    def parts(test):
+        """What to show, and the same condition written with these parts."""
+        if isinstance(test, ast.Compare) and len(test.ops) == 1:
+            left, right = test.left, test.comparators[0]
+            # abs(a - b) < 0.01: a and b say more than their difference.
+            if isinstance(left, ast.Call) and isinstance(left.func, ast.Name) and left.func.id == "abs" and len(left.args) == 1 and isinstance(left.args[0], ast.BinOp) and isinstance(left.args[0].op, ast.Sub):
+                gap = left.args[0]
+                near = ast.Call(left.func, [ast.BinOp(side(0), ast.Sub(), side(1))], [])
+                return [gap.left, gap.right], ast.Compare(near, test.ops, [right])
+            return [left, right], ast.Compare(side(0), test.ops, [side(1)])
+        if isinstance(test, ast.Call) and len(test.args) >= 2 and not any(isinstance(a, ast.Starred) for a in test.args):
+            name = test.func.id if isinstance(test.func, ast.Name) else getattr(test.func, "attr", "")
+            if name.lstrip("_") in ("close", "isclose", "allclose", "near"):
+                return test.args[:2], ast.Call(test.func, [side(0), side(1), *test.args[2:]], test.keywords)
+            if name == "isinstance":
+                return test.args[:1], ast.Call(test.func, [side(0), *test.args[1:]], test.keywords)
+        if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not):
+            return [test.operand], ast.UnaryOp(test.op, side(0))
+        return [], test
+
+    def given(node):
+        """total(orders)["sum"] -> orders: the names handed to the function."""
+        while isinstance(node, (ast.Subscript, ast.Attribute)):
+            node = node.value
+        return [a for a in node.args if isinstance(a, ast.Name)][:2] if isinstance(node, ast.Call) else []
+
+    def bare(node):
+        """The values given as a message without a word; None: a real message."""
+        if node.msg is None:
+            return []
+        if isinstance(node.msg, ast.Tuple):
+            texts = [e for e in node.msg.elts if isinstance(e, (ast.JoinedStr, ast.Starred)) or isinstance(e, ast.Constant) and isinstance(e.value, str)]
+            return None if texts else node.msg.elts
+        if isinstance(node.msg, (ast.Name, ast.Call, ast.Subscript, ast.Attribute)) and any(ast.dump(part) == ast.dump(node.msg) for part in ast.walk(node.test)):
+            return [node.msg]
+        return None
+
+    class Speak(ast.NodeTransformer):
+        def visit_Assert(self, node, extra=None):
+            extra = bare(node) if extra is None else extra
+            if extra is None:
+                return node
+            # "A and B": two asserts, one after the other, to name the wrong one.
+            if isinstance(node.test, ast.BoolOp) and isinstance(node.test.op, ast.And):
+                return [one for v in node.test.values for one in self.visit_Assert(ast.copy_location(ast.Assert(v, node.msg), v), extra)]
+            shown, test = parts(node.test)
+            equal = isinstance(test, ast.Compare) and len(test.ops) == 1 and isinstance(test.ops[0], ast.Eq) and len(shown) == 2
+            before = [ast.Assign([side(i, True)], part) for i, part in enumerate(shown)]
+            say = [ast.Tuple([ast.Constant(text(part)), side(i), ast.Constant(False)], ast.Load()) for i, part in enumerate(shown) if not is_plain(part)]
+            say += [ast.Tuple([ast.Constant(a.id), ast.Name(a.id, ast.Load()), ast.Constant(True)], ast.Load()) for part in shown for a in given(part)]
+            say += [ast.Tuple([ast.Constant(text(part)), part, ast.Constant(False)], ast.Load()) for part in extra if not is_plain(part)]
+            message = ast.Call(ast.Name("_skilltrail_explain", ast.Load()), [ast.Constant(text(node.test, 200)), *say], [ast.keyword("compared", ast.Tuple([side(0), side(1)], ast.Load()))] if equal else [])
+            return [ast.copy_location(one, node) for one in (*before, ast.Assert(test, message))]
+
+    return ast.fix_missing_locations(Speak().visit(tree))
+
+
 def expected_tests(tests_src):
     """The test functions the exercise defines, in order (parsed, not run)."""
     import ast
@@ -30,7 +175,8 @@ def run_tests(learner_ns, tests_src, seed, output):
     ns["SEED"] = seed
     ns["OUTPUT"] = output
     ns["__name__"] = "skilltrail_tests"
-    exec(compile(tests_src, "tests.py", "exec"), ns)
+    ns["_skilltrail_explain"] = _explain
+    exec(compile(speaking_asserts(tests_src, "tests.py"), "tests.py", "exec"), ns)
     results = []
     for name in expected:
         fn = ns.get(name)
@@ -74,6 +220,34 @@ def run_test_files(paths):
     of its test_* functions is called. This is a small test runner, not
     pytest (no fixtures, no parametrize). One result per test, or one per
     file that cannot be imported."""
+    import importlib, importlib.machinery, importlib.util, sys
+
+    # The test files, and only them, are read with speaking_asserts.
+    class Reader(importlib.machinery.SourceFileLoader):
+        def get_code(self, fullname):
+            file = self.get_filename(fullname)
+            return compile(speaking_asserts(importlib.util.decode_source(self.get_data(file)), file), file, "exec", dont_inherit=True)
+
+        def exec_module(self, module):
+            module.__dict__["_skilltrail_explain"] = _explain
+            super().exec_module(module)
+
+    class Finder:
+        files = {path[:-3].replace("/", "."): "/project/" + path for path in paths}
+
+        @classmethod
+        def find_spec(cls, name, path=None, target=None):
+            file = cls.files.get(name)
+            return importlib.util.spec_from_file_location(name, file, loader=Reader(name, file)) if file else None
+
+    sys.meta_path.insert(0, Finder)
+    try:
+        return _run_test_files(paths)
+    finally:
+        sys.meta_path.remove(Finder)
+
+
+def _run_test_files(paths):
     import importlib, sys
 
     results = []
