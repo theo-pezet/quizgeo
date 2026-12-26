@@ -313,3 +313,4 @@
 - Correcteurs CSS comparés à Chrome sur des pages tirées au hasard : Modules 0 et 1 exacts ; Modules 0A et 1B ignoraient `body` ; corrigé (D-175).
 - Tests d'isolation du Runner ATLAS (42) ajoutés à la CI, qui les ignorait (D-176).
 - 627 morceaux de code, coupés ou confondus avec la phrase, sont mis en forme en entier (D-177).
+- PR 164 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `5fde743`.
