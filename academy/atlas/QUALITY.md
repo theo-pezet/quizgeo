@@ -1,6 +1,6 @@
 # ATLAS Module 6: quality, security and speed
 
-Ten exercises: writing checks, refusing bad data, safe links, private data, avoiding slow work, checking a function that may damage its list (`lists`), choosing the page after signing in (`back`), then an import desk. `lists` and `back` give a second exercise to two skills (D-167). `reviews` escapes the words of a customer, and `basket` keeps a basket in a simulated `localStorage` (D-262).
+Eleven exercises: writing checks, refusing bad data, safe links, private data, avoiding slow work, checking a function that may damage its list (`lists`), choosing the page after signing in (`back`), then an import desk. `lists` and `back` give a second exercise to two skills (D-167). `reviews` escapes the words of a customer, and `basket` keeps a basket in a simulated `localStorage` (D-262); `draft` brings a review back (D-271).
 
 ## How it works
 

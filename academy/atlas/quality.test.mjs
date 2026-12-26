@@ -34,6 +34,7 @@ const FINGERPRINTS = {
   "atlas.forms-quality-basket@1": "098e291b10525ab75208604f09cb1105",
   "atlas.forms-quality-checks@1": "27ff31608a8f50324a38aa93ef53ceb9",
   // Was 5581639523bf7207a6d1b73bccd0abdc: only its rank changed, 6 to 8 (D-167).
+  "atlas.forms-quality-draft@1": "cec64a8c7e43453ebe846ee2c92ec911",
   "atlas.forms-quality-import@1": "6f1add7d4bb99e9a2537d46dff9fc302",
   "atlas.forms-quality-input@1": "3c76e6f81d589dca469f2378a98199d0",
   "atlas.forms-quality-links@1": "1925f4d88d906ba98f9763584b2f4e33",
@@ -139,6 +140,16 @@ const MUTANTS = [
   ["reviews", "only the first <", 'replaceAll("<"', 'replace("<"', ["no-tag"]],
   ["reviews", "forgets >", '\n    .replaceAll(">", "&gt;")', "", ["no-tag", "name-closed"]],
   ["reviews", "removes script only", 'text\n    .replaceAll("&", "&amp;")', 'text.replaceAll("script", "")\n    .replaceAll("&", "&amp;")', ["no-tag"]],
+  ["draft", "never saves", '    store.setItem("draft", JSON.stringify({ text: review.value, day: today() }));\n', "", ["kept"]],
+  ["draft", "forgets the day", "text: review.value, day: today()", "text: review.value, day: 0", ["kept", "refused"]],
+  ["draft", "keeps an empty draft", '    store.removeItem("draft");\n  } else', '    store.setItem("draft", JSON.stringify({ text: "", day: today() }));\n  } else', ["kept"]],
+  ["draft", "no message", '  message.textContent = "Your draft is back";\n', "", ["back"]],
+  ["draft", "under 7 days only", "today() - draft.day <= 7", "today() - draft.day < 7", ["back"]],
+  ["draft", "one day too many", "today() - draft.day <= 7", "today() - draft.day <= 8", ["refused"]],
+  ["draft", "any day", ' || typeof draft.day !== "number"', "", ["refused"]],
+  ["draft", "any text", 'typeof draft.text !== "string" || ', "", ["refused"]],
+  ["draft", "the draft stays after sending", '  review.value = "";\n  store.removeItem("draft");\n', '  review.value = "";\n', ["cleaned"]],
+  ["draft", "the field stays full", '  review.value = "";\n', "", ["cleaned"]],
   ["basket", "never saves", '    store.setItem("basket", JSON.stringify(basket));\n', "", ["each-change", "refused"]],
   ["basket", "saves the object itself", "JSON.stringify(basket)", "basket", ["each-change"]],
   ["basket", "saves one quantity", "JSON.stringify(basket)", "JSON.stringify({ lamp: basket.lamp })", ["each-change"]],
@@ -208,6 +219,22 @@ const reviewHtml = (r) => '<p title="' + safe(r.name) + '">' + safe(r.text) + "<
 function reviewHtml(review) {
   return \`<p title="\${safe(review.name)}">\${safe(review.text)}</p>\`;
 }`],
+    ["draft", `const store = openStore(), field = document.querySelector("#review"), say = (words) => { document.querySelector("#status").textContent = words; };
+let old = null;
+try { old = JSON.parse(store.getItem("draft")); } catch (e) { old = null; }
+const good = old && typeof old.text === "string" && Number.isInteger(old.day) && old.day + 7 >= today();
+if (good) { field.value = old.text; say("Your draft is back"); }
+field.addEventListener("input", (event) => {
+  store.removeItem("draft");
+  if (event.target.value.trim()) { store.setItem("draft", JSON.stringify({ day: today(), text: event.target.value })); }
+});
+document.querySelector("#form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (field.value.trim().length === 0) { return say("Write your review first"); }
+  field.value = "";
+  store.removeItem("draft");
+  say("Thank you for your review");
+});`],
     ["basket", `const store = openStore();
 let basket = { lamp: 0, box: 0 };
 try { basket = Object.assign(basket, JSON.parse(store.getItem("basket"))); } catch (e) { basket = { lamp: 0, box: 0 }; }

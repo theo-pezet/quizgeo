@@ -2329,3 +2329,9 @@ Même défaut que D-268. « Which number would you send? » laissait deviner 5 r
 **Contrôles.** 200 tirages, dix réponses fausses refusées, 26 mutants dont 6 survivants, tous dans la démonstration.
 
 **Limites.** Aucun vrai navigateur ni cookie dans l'exercice. Les 8 heures sont un choix. Les protections par défaut des navigateurs sont citées sans détail. Absent de QA9.
+
+## D-271 — ATLAS : le brouillon qui revient
+
+Second exercice pour `web.quality-storage.apply`, qui n'en avait qu'un. Enregistrer un avis à chaque changement, le rendre à l'ouverture, refuser un brouillon de plus de 7 jours ou abîmé, tout effacer après l'envoi. Dix programmes faux refusés, une autre écriture acceptée. Runner inchangé.
+
+**Limites.** Les 7 jours sont un choix. L'envoi au serveur n'est pas simulé : la note dit d'attendre sa réponse sur une vraie page.

@@ -450,3 +450,4 @@
 - Questions rapides : mauvaises réponses réécrites dans 17 leçons, garde-fou par leçon (D-268).
 - Questions Python : trois activités corrigées, contrôle par activité (D-269).
 - Python : durée des visites, cookies, CSRF et CORS (D-270).
+- ATLAS : « The review that was lost at the last word » (D-271).

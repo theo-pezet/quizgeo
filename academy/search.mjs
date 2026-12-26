@@ -89,6 +89,7 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "swot, positioning, position, persona, personas, usp, unique selling proposition, value proposition, tagline, slogan, brand positioning, positionnement, promesse": "remember about you",
   "okr, okrs, objective, objectives, key result, key results, roadmap, prioritization, prioritisation, priority, priorities, prioritize, ice, rice, quarterly plan, objectif, objectifs, priorités": "plan a quarter",
   "clustering, cluster, clusters, k-means, kmeans, k means, unsupervised, unsupervised learning, customer segments": "look alike together",
+  "draft, drafts, autosave, auto-save, brouillon": "lost at the last word",
   "localstorage, local storage, sessionstorage, session storage, web storage, browser storage, setitem, getitem": "in the browser",
   "few shot, few-shot, one shot, zero shot, fine-tuning, fine tuning, finetuning": "not only explain",
   "deployment, deploy, deploying, hosting, host, dns, domain, domain name, certificate, ssl, tls, https, mise en ligne, hébergement, nom de domaine": "goes online",
