@@ -6,7 +6,7 @@ What the spreadsheet of the Finance lab reads when an exercise says `tables: tru
 
 - The flag is stored in the frozen snapshot of the exercise. A sheet without it keeps the published grammar: the same formulas are read, and the same ones are refused with the same words.
 - Added: texts between quotes (60 characters at most), `&`, `SUMIF(S)`, `COUNTIF(S)`, `AVERAGEIF(S)`, `COUNT`, `COUNTA`, `XLOOKUP` (four parts at most), `VLOOKUP`, `IFERROR`, `ABS`, and `AND` / `OR` inside `IF`.
-- An answer is always a number. A text can be read, compared and joined, never expected.
+- An answer is always a number. A text can be read, compared and joined, never expected (sheet-texts@1, below, adds this).
 - The limits do not change: 200 characters, 120 tokens, 20 levels, 13 columns, 30 rows.
 
 ## Safety
@@ -36,3 +36,19 @@ On 25 December 2026, 3,912 results were compared with LibreOffice 24.2 (the solu
 - `VLOOKUP` without `FALSE` on a list that is not sorted is refused. A real spreadsheet may answer anything.
 
 Excel itself was not available: its behaviour above comes from its documentation, not from a test.
+
+# Sheets for texts (sheet-texts@1)
+
+Asked with `tables: true` and `texts: true`. A sheet with `tables` alone keeps its grammar, word for word.
+
+## Contract
+
+- Added: `TRIM`, `LEFT`, `RIGHT`, `MID`, `LEN`, `FIND`, `SEARCH`, `SUBSTITUTE`, `UPPER`, `LOWER`, `PROPER`, `VALUE`, `TEXTBEFORE`, `TEXTAFTER`, and `ISNUMBER` / `ISERROR` as the first part of `IF`. Their French names are refused with the name to write.
+- In a calculation, a text made only of digits counts as a number (`"45"*2`), as in spreadsheets. `SUM` on a range still skips it.
+- An answer may be a text. It is compared letter for letter: capitals and spaces are the exercise. The field stores it as its only option and keeps `expected: 0`, because every published version refuses to read an `expected` that is not a number.
+- Spaces at the start, at the end or doubled are shown as ␣ in the grid. The CSV keeps real spaces.
+- No text of the learner becomes a `RegExp`. `SEARCH` refuses `*` and `?` instead of reading them as wildcards.
+
+## Compared with a real spreadsheet
+
+On 26 December 2026, 281 formulas were compared with LibreOffice 24.2: 251 give the same result. The others: 27 use `TEXTBEFORE` or `TEXTAFTER`, which this version does not have (checked by hand only); `FIND("", …)` and `SEARCH("", …)` give 1 here, as Excel documents, and an error there; `SUM(A8,1)` with a text in A8 is refused here, as in the published sheets. Not part of the CI. Excel was not available.

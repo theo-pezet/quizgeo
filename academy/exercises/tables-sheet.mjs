@@ -6,17 +6,20 @@
 
 import { rng, round2 } from "./kit.mjs";
 
-const field = (cell, label, expected, decimals = 2) => ({ key: cell, label: `${cell} · ${label}`, unit: "", type: "formula", expected: round2(expected), decimals });
+const field = (cell, label, expected, decimals = 2) =>
+  typeof expected === "string" // the text wanted is the only option (sheet/grade.mjs)
+    ? { key: cell, label: `${cell} · ${label}`, unit: "", type: "formula", expected: 0, options: [expected], decimals }
+    : { key: cell, label: `${cell} · ${label}`, unit: "", type: "formula", expected: round2(expected), decimals };
 const sum = (xs) => xs.reduce((s, x) => s + x, 0);
 const CHANNELS = ["Search", "Social", "Email", "Affiliates"];
 
 // A few items in a random order, always the same for a seed.
-function mixed(r, list) {
+export function mixed(r, list) {
   const left = [...list], out = [];
   while (left.length) out.push(...left.splice(r.int(0, left.length - 1), 1));
   return out;
 }
-const grid = (headers, rows, firstCol = "A", firstRow = 2) => {
+export const grid = (headers, rows, firstCol = "A", firstRow = 2) => {
   const at = (c, row) => String.fromCharCode(firstCol.charCodeAt(0) + c) + row;
   const cells = {};
   headers.forEach((h, c) => (cells[at(c, firstRow - 1)] = h));
@@ -33,7 +36,7 @@ const swap = (list, i, k) => ([list[i], list[k]] = [list[k], list[i]]);
 // One exercise: draw → cells and expected values, for the sheet and for
 // its variants. A figure of the sheet that a variant does not have is
 // emptied, so a variant is a whole sheet and not a mixture.
-function build(id, seed, { draw, cells, expected, labels, decimals = {}, ...text }) {
+export function build(id, seed, { draw, cells, expected, labels, decimals = {}, texts = false, ...text }) {
   const d = draw(rng(id, seed), 0);
   const shown = cells(d);
   const variants = [];
@@ -47,13 +50,13 @@ function build(id, seed, { draw, cells, expected, labels, decimals = {}, ...text
   return {
     id: `${id}@1-${seed}`,
     raw: d,
-    sheet: { tables: true, cells: shown, variants, inputs: Object.keys(shown).filter((c) => typeof shown[c] === "number") },
+    sheet: { tables: true, ...(texts ? { texts } : {}), cells: shown, variants, inputs: Object.keys(shown).filter((c) => typeof shown[c] === "number") },
     data: [],
     ...text,
     fields: Object.entries(e).map(([cell, v]) => field(cell, labels(cell, d), v, decimals[cell[0]] ?? 2)),
   };
 }
-const down = (col, from, to, make) => Object.fromEntries(Array.from({ length: to - from + 1 }, (_, i) => [`${col}${from + i}`, make(from + i, i)]));
+export const down = (col, from, to, make) => Object.fromEntries(Array.from({ length: to - from + 1 }, (_, i) => [`${col}${from + i}`, make(from + i, i)]));
 
 // ---------- The first formulas ----------
 
