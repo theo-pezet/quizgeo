@@ -2204,6 +2204,20 @@ button.tile {
   border-style: dashed;
   box-shadow: none;
 }
+.already {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.already .linkish {
+  padding-inline: 0;
+  text-align: start;
+}
+.already .muted {
+  display: block;
+}
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

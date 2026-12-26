@@ -1,0 +1,43 @@
+// The planned labs have no lab of their own, but part of their work is already
+// taught in the open ones. Titles are checked in already-here.test.mjs.
+const item = (title, lab, action) => Object.freeze({ title, lab, action });
+const mission = (id, title) => item(title, "Finance", "l-lesson-" + id);
+const web = (id, title) => item(title, "ATLAS", "atlas-forms-open-atlas.forms-" + id);
+const python = (id, title) => item(title, "Python", "py-open-" + id);
+
+export const ALREADY_HERE = Object.freeze({
+  "seo-geo": Object.freeze([
+    mission("mission.seo", "Mission: The SEO plan"),
+    mission("mission.proof", "Mission: Did the work pay?"),
+    web("page-search", "The page in a list of results"),
+    web("page-guide", "A good guide that nobody opens"),
+    web("page-data", "The price that nobody changed"),
+  ]),
+  "paid-acquisition": Object.freeze([
+    item("Marketing Experimentation", "Finance", "l-chapter-experimentation"),
+    mission("mission.exp", "Mission: Experimentation Review"),
+    mission("mission.claims", "Mission: Who made the sale?"),
+    web("measure-links", "One campaign, four names"),
+    python("py8.last-visit", "Which link came just before the sale?"),
+  ]),
+  "marketing-strategy": Object.freeze([
+    item("Customer Economics", "Finance", "l-chapter-customer"),
+    mission("mission.quiet", "Mission: Should we win back quiet customers?"),
+    mission("mission.delivery", "Mission: The delivery question"),
+    mission("ana.rfm", "RFM segmentation"),
+    python("py8.cohorts", "Do the customers of January come back?"),
+  ]),
+  "ai-engineering": Object.freeze([
+    mission("mission.drafts", "Mission: Can the assistant write our product pages?"),
+    item("A language model in your program", "Python", "learn-module-python-18"),
+    item("Towards AI Engineering", "Python", "learn-module-python-17"),
+  ]),
+  "cmo-leadership": Object.freeze([
+    item("Budgeting & Forecasting", "Finance", "l-chapter-budgeting"),
+    mission("mission.qbr", "Mission: Quarterly Marketing Budget Review"),
+    mission("mission.quarter", "Mission: Run a quarter"),
+    mission("mission.openday", "Mission: The open day"),
+  ]),
+});
+
+export const alreadyHere = (labId, { atlas = false } = {}) => (ALREADY_HERE[labId] ?? []).filter((x) => atlas || x.lab !== "ATLAS");

@@ -1827,3 +1827,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** 19 erreurs prévues refusées, 29 mutations automatiques : les 2 acceptées donnent le même résultat. Quatre autres écritures justes acceptées.
 
 **Limites.** SQLite seulement. Données inventées, textes relus par moi seul. Les deux exercices sont inconnus de QA9.
+
+## D-216 — Un laboratoire prévu n'est plus une impasse
+
+**Constat.** En ouvrant l'Academy comme un débutant sur téléphone : la page Learn annonçait « SEO & GEO », « Paid Acquisition » ou « AI Engineering » avec « no content yet », alors que des leçons, missions et activités sur ces sujets existent dans les laboratoires ouverts.
+
+**Décision.** Chaque laboratoire prévu liste ce qu'on peut déjà y faire (22 liens). Un appui sur sa ligne ouvre cette liste. Il reste « Planned » : rien n'est présenté comme fini. Le sommaire des Missions dit quels laboratoires chaque parcours utilise.
+
+**Contrôle.** Un test compare chaque titre à son contenu réel ; un autre ouvre les 22 liens dans un navigateur. Sans ATLAS, ses liens ne sont pas proposés.
+
+**Limites.** Le choix des liens est mon jugement. « Web Development » n'a pas de liste, car ATLAS le remplace.
