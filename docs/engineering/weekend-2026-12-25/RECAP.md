@@ -13,7 +13,7 @@
 | | QA9 (en ligne) | QA12 (prête) |
 |---|---|---|
 | Activités web (ATLAS) | 35 | 131 |
-| Exercices Python et SQL | 103 | 235 |
+| Exercices Python et SQL | 103 | 238 |
 | Leçons et missions Finance et marketing | 77 | 102 |
 | Exercices dans ces leçons | 185 | 272 |
 | dont missions | 3 | 15 |

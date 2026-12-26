@@ -394,3 +394,4 @@
 - ATLAS 1B : « The page where the advert arrives », la page qui tient la promesse d’une publicité (D-223).
 - Mission « Should we pay for these clicks? » et parcours « An advert that loses money » : page, comparaison, recherches, réponse au propriétaire (D-224).
 - Leçon Finance « What customers say: surveys and the NPS » : score, clients silencieux, changement ou hasard (D-225).
+- Python : robots.txt, sitemap, et la première cause qui cache une page (D-226).

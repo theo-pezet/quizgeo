@@ -291,6 +291,9 @@ export const REFERENTIALS = Object.freeze({
   "py3.busiest@1": freezeTests({"test_in_the_middle":"python.lists.write","test_at_the_end":"python.lists.write","test_equal":"python.loops.write","test_whole_list":"python.lists.write","test_too_short":"python.conditionals.write","test_other_days":"python.lists.write"}),
   "py3.order-day@1": freezeTests({"test_the_shelf_looks_full":"python.functions.write","test_whole_days":"python.conditionals.write","test_already_low":"python.conditionals.write","test_longer_wait":"python.conditionals.write","test_other_shops":"python.functions.write"}),
   "py3.sold-out-days@1": freezeTests({"test_the_report":"python.lists.debug","test_last_lamp":"python.lists.debug","test_quiet_day":"python.data-validation.write","test_nothing_left":"python.data-validation.write","test_other_weeks":"python.lists.debug"}),
+  "py9.robots@1": freezeTests({"test_open_and_closed":"python.string-methods.write","test_the_lamps":"python.seo-technical-audit.write","test_longest":"python.seo-technical-audit.write","test_same_length":"python.seo-technical-audit.write","test_no_rule":"python.string-methods.write","test_new_sites":"python.seo-technical-audit.write"}),
+  "py9.sitemap@1": freezeTests({"test_missing":"python.seo-technical-audit.write","test_not_good":"python.seo-technical-audit.write","test_bad_pages_are_not_missing":"python.seo-technical-audit.write","test_unknown":"python.data-validation.write","test_twice":"python.data-validation.write","test_new_sites":"python.seo-technical-audit.write"}),
+  "py9.why-hidden@1": freezeTests({"test_one_cause":"python.seo-technical-audit.write","test_nothing_hides_it":"python.dictionaries.write","test_closed_first":"python.seo-technical-audit.write","test_status_before_the_page":"python.seo-technical-audit.write","test_new_pages":"python.seo-technical-audit.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

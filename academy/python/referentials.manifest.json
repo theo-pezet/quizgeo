@@ -247,6 +247,8 @@
     "py9.model-unseen@1": "80df744a8fca40466b1b4836719e63c85fcb4f9c5c4751aa7b7627caa0c708ad",
     "py9.page-titles@1": "a9bdab423b21cdbda8d0d5efbd23a966382d49fee80fee87e3df97e6fcf3f9d3",
     "py9.read-exchange@1": "19477a99c3a486ca026473be45d4bc2828a87c6f0920f5849c492358ab3ff979",
+    "py9.robots@1": "06a6161c36c25af7578963893fbbd011cd523838e903c9c8b6a4b13cf5a58e88",
+    "py9.sitemap@1": "2ca827720d5b3d9cace70579bf47e2f0d08fb441f4f711d869742982fc944a28",
     "py9.stat-again@1": "e3bfe49fd62d804351e85be829b3f268ff591f75e0d2113859e90f4dd4d740a1",
     "py9.stat-chance@1": "2add900dff52c3c1b2a18340fd558841751c283639051e68008e64699f696665",
     "py9.stat-day@1": "54dec6388d5973a323c83bfc41e759afd6c2b738e10592388e96fcfb000ee2fd",
@@ -267,6 +269,7 @@
     "py9.text-pieces@1": "3f7619c42153b6518eafb01e5db97b54060fc5c1465a680637d2c17b28c5e003",
     "py9.text-replace@1": "030edcdf1a0a4fdca2d1f437852b34e6b9e2f93bf7083581aca764c8f41fcad6",
     "py9.text-search@1": "a843066db6abdeaae8c30f0cb899b97f27b1b9ded70a94cd3ff1cef26af3702d",
-    "py9.text-shape@1": "9bdffac5ffbfc290edbd4b1fb10e4ad75c166607e4ca07710a699a68dfaffec6"
+    "py9.text-shape@1": "9bdffac5ffbfc290edbd4b1fb10e4ad75c166607e4ca07710a699a68dfaffec6",
+    "py9.why-hidden@1": "391c0d6a388caf5ea47c4e0e20cbbc4da67887f1fdf90597f8f149be95751ca7"
   }
 }

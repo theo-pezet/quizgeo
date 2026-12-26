@@ -1923,3 +1923,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées par une autre formule (moyenne et variance de +100, 0 et −100), cas limites exclus par construction, erreurs types nommées. Navigateur : ordinateur et téléphone.
 
 **Limites.** La marge suppose des réponses indépendantes et au moins une centaine. La pondération suppose que les silencieux d'un groupe pensent comme ceux qui parlent : la leçon le dit. Le texte dit que payer un bon avis public est « souvent » interdit, sans citer de loi. Relue par moi seul. Inconnue de QA9.
+
+## D-226 — Python : un moteur de recherche peut-il trouver cette page ?
+
+**Pourquoi.** « robots.txt », « sitemap » et « noindex » ne menaient à rien, alors qu'une seule ligne peut fermer la moitié d'une boutique. Le module suivant demande un audit complet d'emblée : une marche manquait.
+
+**Contenu.** Dans « Web data: first steps » : les règles de robots.txt (« /la » a fermé toutes les lampes ; la règle la plus longue décide), la comparaison du sitemap avec les vraies pages, et une réparation : la première cause qui cache une page, dans l'ordre où un moteur la rencontre.
+
+**Contrôle.** Quatre autres bonnes écritures acceptées, 19 erreurs types refusées, 88 variantes automatiques : les 32 acceptées ne touchent que le code donné ou les exemples. 900 tirages sans refus injuste. Essai dans le navigateur.
+
+**Limites.** Les signes `*` et `$` de robots.txt sont laissés de côté, c'est dit. « La plus longue règle décide, à égalité allow gagne » est la règle de Google et de la norme RFC 9309 ; d'autres robots peuvent faire autrement. Rien ne va sur le réseau. Le test des activités du web, non publié, renvoie ces trois-là à leur propre fichier. Inconnues de QA9.

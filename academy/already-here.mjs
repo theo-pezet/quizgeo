@@ -11,6 +11,7 @@ export const ALREADY_HERE = Object.freeze({
     mission("mission.proof", "Mission: Did the work pay?"),
     mission("mission.answers", "Mission: Do AI assistants recommend us?"),
     python("py9.llm-named", "Who is in the answers?"),
+    python("py9.robots", "The lamps have disappeared from Google"),
     web("page-search", "The page in a list of results"),
     web("page-guide", "A good guide that nobody opens"),
     web("page-data", "The price that nobody changed"),

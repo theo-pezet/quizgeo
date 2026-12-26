@@ -2461,6 +2461,48 @@
    ]
   },
   {
+   "id": "python:py9.robots",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.string-methods.write",
+    "python.seo-technical-audit.write"
+   ]
+  },
+  {
+   "id": "python:py9.sitemap",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.seo-technical-audit.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py9.why-hidden",
+   "version": 1,
+   "module": "web-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.seo-technical-audit.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
    "id": "python:py9.catalogue",
    "version": 1,
    "module": "web-first-steps",
@@ -5148,6 +5190,51 @@
    "from": "python:py9.read-exchange",
    "type": "practises",
    "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py9.robots",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py9.robots",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.robots",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.sitemap",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py9.sitemap",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.sitemap",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py9.why-hidden",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py9.why-hidden",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.why-hidden",
+   "type": "practises",
+   "to": "concept:dictionaries"
   },
   {
    "from": "python:py9.catalogue",

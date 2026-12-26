@@ -8,6 +8,8 @@ import pytest
     ("AI overviews", "Do AI assistants recommend us?"),
     ("visibility", "Do AI assistants recommend us?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
+    ("robots.txt", "The lamps have disappeared from Google"),
+    ("sitemap", "The list that you give to search engines"),
     ("inventory", "Stock: when to order, and how many"),
     ("emailing", "E-mail: read a newsletter in euros"),
 ])
