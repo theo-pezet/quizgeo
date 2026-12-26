@@ -1983,3 +1983,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Contrôle.** Réponses recalculées autrement ; 20 000 cas parcourus ; erreurs types nommées. Navigateur : ordinateur et téléphone. « upsell » mène aussi à la mission du panier plus gros.
 
 **Limites.** Chiffres inventés. « Plus de la moitié des paniers ne sont jamais payés » est un ordre de grandeur courant, sans source citée. Le hasard sur la différence entre les deux moitiés est signalé, pas calculé (les leçons d'expériences le font). Relue par moi seul. Inconnue de QA9.
+
+## D-232 — Une ligne par question
+
+**Pourquoi.** 111 exercices de Finance posent deux ou trois questions de suite, dans un seul bloc gras. Sur téléphone, on perd la deuxième.
+
+**Choix.** Chaque question commence une nouvelle ligne ; aucun mot ne change, donc aucun exercice, brouillon ni résultat n'est touché. Une question à l'intérieur de guillemets reste avec sa phrase.
+
+**Contrôle.** Le texte de chaque exercice publié est identique une fois les lignes réunies (tous les générateurs, trois tirages, et toutes les questions rapides). 46 essais dans le navigateur.
+
+**Au passage.** Cette vue a montré une consigne ambiguë dans la leçon des paniers (« Round to a whole number » semblait viser trois réponses) : corrigée avant la fusion.
