@@ -342,3 +342,5 @@
 - ATLAS : fautes glissées dans les 17 activités récentes ; deux exercices en laissaient passer une, corrigés avant leur première mise en ligne (D-195).
 - Nouvelle mission sans code sur l'IA : « Can the assistant write our product pages? » (D-196).
 - PR 169 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `554a17e`.
+- La page Missions a un sommaire avec l'avancement ; la recherche connaît « chatbot » et « copywriter » (D-197).
+- Parcours au hasard refait après D-192 à D-197 : 2 297 actions en 3 tirages, aucun plantage, aucun texte cassé (Chromium).

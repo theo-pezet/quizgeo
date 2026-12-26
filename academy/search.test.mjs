@@ -43,6 +43,7 @@ test("spaces, hyphens, accents and capitals do not matter", () => {
 test("other names find the same content, and the page says so", () => {
   assert.equal(searchAcademy(ENTRIES, "chatgpt").also, "language model");
   assert.deepEqual(titles("ChatGPT"), ["How a model writes"]);
+  assert.deepEqual(titles("chatbot"), ["How a model writes"]);
   assert.equal(titles("image")[0], "A picture, and its words");
   assert.equal(titles("password")[0], "API keys");
   assert.equal(searchAcademy(ENTRIES, "revenue").also, null);
