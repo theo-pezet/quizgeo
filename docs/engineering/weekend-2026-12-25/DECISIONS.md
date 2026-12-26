@@ -2437,3 +2437,11 @@ Deux compétences nouvelles : `files-and-paths.write` et `modules-and-packages.r
 **Défauts trouvés en route.** Mes tests aléatoires ont refusé ma propre solution (`a//..`) : corrigée. Et une capture sur téléphone a montré qu'une réponse contenant du code se coupait en colonnes, dans toutes les questions Python ; ce défaut venait d'un changement de ce week-end, absent de QA9. Corrigé, avec un test ; 31 activités de lecture parcourues, aucun autre cas.
 
 **Limites.** Transcription écrite à la main pour un Mac, avec une note pour Windows ; les messages de fichier et de module ont été comparés à un vrai Python sous Linux, pas ceux de `zsh`. Aucun ordinateur Mac ou Windows essayé. Les adresses Windows sont seulement expliquées.
+
+## D-285 — Web : le site qui marchait sur mon ordinateur
+
+Suite de D-283 et D-284. Chaque activité web tient dans une page ; rien ne disait comment en faire un site de plusieurs fichiers, ni pourquoi il perd ses images une fois en ligne. `forms-quality-online`, à la fin du module 6 : l'élève écrit le contrôle qui lit chaque lien. Bon dossier, majuscules, adresse de son propre disque, dossier qui ouvre son `index.html`. Le texte montre comment relier `style.css` et `script.js`, et ce qu'est un hébergement.
+
+**Contrôles.** Treize erreurs plausibles refusées par le contrôle prévu, une autre bonne solution acceptée, moteur réel, 390 px.
+
+**Limites.** Aucun vrai hébergement essayé. Les adresses avec `?`, les espaces codés `%20` et le point seul ne sont pas traités. Le cas d'un site placé dans un sous-dossier (GitHub Pages) est seulement expliqué. L'espace web compte 138 activités pour 150 places dans le stockage : à surveiller avant tout nouveau module.

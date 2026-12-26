@@ -42,6 +42,7 @@ export const CODE_WORDS = [
     ["CORS", "partage entre origines", "The rules that say which other sites may read the answers of a server.", "py9.srv-cookie"],
     ["Cookie", "cookie, témoin de connexion", "A short text that a site gives to the browser, and that the browser sends back with each request to this site.", "py9.srv-cookie"],
     ["Rate limiting", "limitation du nombre d'essais", "Refusing for a while a person or a program that asks too often.", "py9.srv-limit"],
+    ["Hosting", "hébergement", "A machine that keeps the files of your site and shows them to everybody, day and night. Some are free for a small site.", "atlas.forms-quality-online"],
     ["Backlink", "lien entrant, lien retour", "A link from another site to yours. It brings visitors, and helps a search engine to know which pages people trust.", "py9.links-in"],
     ["DNS", "système de noms de domaine", "The directory of the internet: it gives the number of the machine for a name such as shop.example.", "py9.srv-online"],
     ["Deploying", "déploiement, mise en ligne", "Putting a new version of a site or a program where people use it. Always keep the last one, to go back.", "py9.srv-online"],

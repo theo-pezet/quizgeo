@@ -1,6 +1,6 @@
 # ATLAS Module 6: quality, security and speed
 
-Twelve exercises: writing checks, refusing bad data, safe links, private data, avoiding slow work, checking a function that may damage its list (`lists`), choosing the page after signing in (`back`), then an import desk. `lists` and `back` give a second exercise to two skills (D-167). `reviews` escapes the words of a customer, and `basket` keeps a basket in a simulated `localStorage` (D-262); `draft` brings a review back (D-271); `site` refuses addresses that run code (D-275).
+Thirteen exercises: writing checks, refusing bad data, safe links, private data, avoiding slow work, checking a function that may damage its list (`lists`), choosing the page after signing in (`back`), then an import desk. `lists` and `back` give a second exercise to two skills (D-167). `reviews` escapes the words of a customer, and `basket` keeps a basket in a simulated `localStorage` (D-262); `draft` brings a review back (D-271); `site` refuses addresses that run code (D-275).
 
 ## How it works
 
@@ -20,3 +20,5 @@ Twelve exercises: writing checks, refusing bad data, safe links, private data, a
 ## Adding a version
 
 Any change to a published exercise (text, tests, shop code) needs a new version: the fingerprints in `quality.test.mjs` are frozen once published.
+
+`online` (D-285) checks the links of a whole site before it goes online: wrong folder, capital letters, address of one's own disk. The site is a list of names: no file is read and nothing is sent.

@@ -19,7 +19,7 @@ async function grade(exercise, seed, code) {
     const answer = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
     assert.equal(answer.type, "result", answer.reason);
     if (answer.result.status === "out_of_scope") {
-      assert.match(answer.result.validation.message, /^Global identifier "(check|canOpen|forSupport|linkHtml|pageAfter|reviewHtml)"/);
+      assert.match(answer.result.validation.message, /^Global identifier "(check|canOpen|forSupport|linkHtml|pageAfter|problem|reviewHtml)"/);
       return null;
     }
     observations.push(C.observeFormsResult(scenario, answer.result));
@@ -39,6 +39,7 @@ const FINGERPRINTS = {
   "atlas.forms-quality-input@1": "3c76e6f81d589dca469f2378a98199d0",
   "atlas.forms-quality-links@1": "1925f4d88d906ba98f9763584b2f4e33",
   "atlas.forms-quality-lists@1": "c123f02b3464741525242601340f0f9b",
+  "atlas.forms-quality-online@1": "7b13799cf4a695ac856dc95fa37007d5",
   "atlas.forms-quality-privacy@1": "9be5aab8bccd983da960008d5cdd60e0",
   "atlas.forms-quality-reviews@1": "dc59f734f48de0fd45f674cb41f2777c",
   "atlas.forms-quality-site@1": "0d4ace80e92a19187e923e7b69945a0d",
@@ -141,6 +142,19 @@ const MUTANTS = [
   ["reviews", "only the first <", 'replaceAll("<"', 'replace("<"', ["no-tag"]],
   ["reviews", "forgets >", '\n    .replaceAll(">", "&gt;")', "", ["no-tag", "name-closed"]],
   ["reviews", "removes script only", 'text\n    .replaceAll("&", "&amp;")', 'text.replaceAll("script", "")\n    .replaceAll("&", "&amp;")', ["no-tag"]],
+  ["online", "forgets the folder of the page", "  parts.pop();\n  if", "  parts = [];\n  if", ["fine", "missing"]],
+  ["online", "keeps the name of the page", "  parts.pop();\n  if", "  if", ["fine"]],
+  ["online", "the top of the site is not known", 'path.startsWith("/")', "false", ["fine"]],
+  ["online", ".. is a name", 'name === ".."', "false", ["fine"]],
+  ["online", "a folder is not a page", 'path.endsWith("/")', "false", ["fine"]],
+  ["online", "keeps what follows the #", 'link.split("#")[0]', "link", ["fine"]],
+  ["online", "other sites are files", 'link.startsWith("https://") || link.startsWith("http://") || ', "", ["fine"]],
+  ["online", "capitals make no difference", "files.includes(wanted)", "files.some((file) => file.toLowerCase() === wanted.toLowerCase())", ["letters"]],
+  ["online", "says not there for a capital", 'return "capital letters"', 'return "not there"', ["letters"]],
+  ["online", "only the capitals of the link", "file.toLowerCase() === wanted", "file === wanted", ["letters"]],
+  ["online", "only file:", ' || link.includes("\\\\")', "", ["computer"]],
+  ["online", "only the other bar", 'link.startsWith("file:") || ', "", ["computer"]],
+  ["online", "everything is fine", 'return "not there"', 'return ""', ["missing"]],
   ["site", "every address is a link", 'start.startsWith("https://") || start.startsWith("http://")', "true", ["no-code"]],
   ["site", "a list of the forbidden", 'start.startsWith("https://") || start.startsWith("http://")', '!start.startsWith("javascript:")', ["no-code"]],
   ["site", "https:// anywhere", 'start.startsWith("https://")', 'start.includes("https://")', ["no-code"]],
@@ -230,6 +244,17 @@ const reviewHtml = (r) => '<p title="' + safe(r.name) + '">' + safe(r.text) + "<
     ["reviews", `const safe = (text) => text.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
 function reviewHtml(review) {
   return \`<p title="\${safe(review.name)}">\${safe(review.text)}</p>\`;
+}`],
+    ["online", `function problem(files, page, link) {
+  if (["https://", "http://", "#"].some((start) => link.startsWith(start))) return "";
+  if (link.includes("\\\\") || link.slice(0, 5) === "file:") return "only on your computer";
+  let path = link.slice(0, 1) === "/" ? link.slice(1) : page.slice(0, page.lastIndexOf("/") + 1) + link;
+  if (path.includes("#")) path = path.slice(0, path.indexOf("#"));
+  if (path === "" || path.endsWith("/")) path = path + "index.html";
+  const steps = [];
+  path.split("/").forEach((step) => { if (step === "..") steps.pop(); else steps.push(step); });
+  const found = files.find((file) => file.toLowerCase() === steps.join("/").toLowerCase());
+  return files.includes(steps.join("/")) ? "" : found ? "capital letters" : "not there";
 }`],
     ["site", `const safe = (text) => text.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
 function linkHtml(person) {
