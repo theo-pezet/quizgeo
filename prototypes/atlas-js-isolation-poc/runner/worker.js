@@ -18,6 +18,7 @@ import {
   validateWorkerControlMessage,
 } from "/shared/protocol.mjs";
 import { BOOTSTRAP_CODE } from "./guest-bootstrap.mjs";
+import { BROWSER_RULES_CODE } from "./forms-guest.mjs";
 import { createVirtualDom, hostError, serializeVirtualDom } from "./virtual-dom.mjs";
 import { validateSynchronousSource } from "/shared/js-subset.mjs";
 import { FORMS_REQUESTS, validateFormsRequest } from "/shared/forms-protocol.mjs";
@@ -661,7 +662,7 @@ async function executeRun(id, code, document) {
     }
     let bootstrapResult = null;
     try {
-      bootstrapResult = context.evalCode(BOOTSTRAP_CODE, "atlas-bootstrap.js");
+      bootstrapResult = context.evalCode(BROWSER_RULES_CODE + BOOTSTRAP_CODE, "atlas-bootstrap.js");
       if (bootstrapResult.error) {
         throw hostError("RunnerError", "Bootstrap failed.");
       }
@@ -1040,7 +1041,7 @@ async function executeEvaluation(id, code, entry, args, clicks, observeIds, docu
     }
     let bootstrapResult = null;
     try {
-      bootstrapResult = context.evalCode(BOOTSTRAP_CODE, "atlas-bootstrap.js");
+      bootstrapResult = context.evalCode(BROWSER_RULES_CODE + BOOTSTRAP_CODE, "atlas-bootstrap.js");
       if (bootstrapResult.error) throw hostError("RunnerError", "Bootstrap failed.");
       const bootstrapObject = bootstrapResult.value;
       try {

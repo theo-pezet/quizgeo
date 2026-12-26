@@ -1322,3 +1322,21 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Vérification croisée.** Les 477 scénarios de test des 69 exercices sont rejoués sur les pages téléchargées, avec leurs solutions et de vrais gestes, dans un navigateur sans Runner. Résultat attendu partout. C'est la première preuve directe que la page simulée se comporte comme une vraie, pour les solutions de référence. Le code d'un apprenant peut encore révéler un écart.
 
 **Limites.** Sur un téléphone, ouvrir un .zip est peu pratique. Les pages de « Talk to a server » jouent un faux serveur, ce que dit le README. Les scénarios du module 3 ne sont pas rejoués ; son panier est ouvert et cliqué.
+
+## D-174 — ATLAS : un tri faux dans Chrome réussissait tous les tests
+
+**Comment c'est apparu.** Les pages téléchargées (D-173) permettent de comparer le moteur des exercices (QuickJS) à un vrai navigateur. 7 818 essais ont été joués des deux côtés : solutions, autres réponses, et solutions abîmées au hasard. Puis 101 expressions courantes ont été comparées.
+
+**Trouvé.**
+1. `sort((a, b) => a.price > b.price)`, l'erreur de tri la plus classique : QuickJS trie, Chrome laisse la liste en désordre. L'exercice « sorting » était **réussi** avec ce code.
+2. `(a, b) => a.price < b.price ? -1 : 1`, courant et juste dans Chrome : l'ordre des ex æquo s'inversait ici.
+3. `localeCompare` : « Zebra » avant « apple », « Étui » à la fin. Aucune leçon ne l'emploie, mais un apprenant peut le faire.
+4. `toLocaleString` : le nombre revenait sans mise en forme, sans le dire.
+
+**Décision.** Le Runner suit Chrome, ou s'arrête et explique. Analyse des menaces et contrat : `EVALUATION-CONTRACT.md`, section 8. La leçon sur le tri dit aussi pourquoi `>` ne suffit pas.
+
+**Écarté.** Avertir sans refuser : l'exercice serait resté réussi avec un code faux. Un nouveau fichier du Runner : les listes de fichiers servis sont fermées, y compris dans des tests publiés.
+
+**Vérifié.** Tri : 40 000 listes, aucun écart avec Chrome. Comparaison de textes : 60 000 paires, aucun écart, sur un alphabet de lettres accentuées, chiffres et signes courants. Les écarts restants des essais sont des refus expliqués, des éléments cachés, l'espace entre deux choix d'une liste, ou la touche Tab, volontairement non transmise.
+
+**À savoir.** Un apprenant qui a réussi avec ce tri garde son résultat ; s'il relance les tests, ils échouent. Au-delà de 64 éléments, l'ordre des ex æquo d'une fonction incohérente peut différer. Firefox et Safari n'ont pas été comparés sur ce point. Le défaut existe dans QA9.

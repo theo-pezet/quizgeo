@@ -6,7 +6,7 @@
 // this profile too, so code accepted by Run is accepted by Run tests.
 import { FORMS_LIMITS, FORMS_LIST_LIMITS, FORMS_MESSAGE_VERSION, FORMS_MOVES, FORMS_RESULT_KINDS, validateFormsDocument } from "/shared/forms-protocol.mjs";
 import { createFormsDom, formsError } from "./forms-dom.mjs";
-import { FORMS_GUEST_CODE } from "./forms-guest.mjs";
+import { BROWSER_RULES_CODE, FORMS_GUEST_CODE } from "./forms-guest.mjs";
 
 const EVENT_TYPES = new Set(["input", "change", "submit", "click"]);
 const INSPECTION_MS = 50;
@@ -117,7 +117,7 @@ export function createFormsRuntime(tools) {
         return Boolean(session.step.interruptReason);
       });
       install(session);
-      const guest = context.evalCode(FORMS_GUEST_CODE, "atlas-forms.js");
+      const guest = context.evalCode(BROWSER_RULES_CODE + FORMS_GUEST_CODE, "atlas-forms.js");
       try {
         if (guest.error) throw formsError("RunnerError", "The forms bootstrap failed.");
         session.dispatchHandle = context.getProp(guest.value, "dispatch");
