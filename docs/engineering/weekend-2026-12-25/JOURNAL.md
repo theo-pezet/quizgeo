@@ -306,3 +306,4 @@
 - PR 160 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `69fb107`.
 - Mots et montants coupés cherchés sur toutes les pages au téléphone ; établi JavaScript remis en une colonne (D-172).
 - PR 161 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `db7e951`.
+- ATLAS : « Download this page » ; 477 scénarios rejoués dans un vrai navigateur sans Runner (D-173).

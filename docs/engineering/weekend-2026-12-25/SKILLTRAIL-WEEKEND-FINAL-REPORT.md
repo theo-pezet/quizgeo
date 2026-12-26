@@ -147,6 +147,7 @@
 | Run Harbor & Pine (D-016) | Un fil qui relie les trois labs | Relie des projets existants |
 | Aide aux erreurs (D-025, D-030) | Une erreur dit quoi faire | Se tait quand la cause n'est pas sûre |
 | Questions rapides et choix (D-047 à D-049) | On ne peut plus deviner à la longueur ou à la place | Environ 320 formulations sans relecture humaine ; 4 étapes de mission inchangées |
+| ATLAS, « Download this page » (D-173) | Emporter sa page en vrais fichiers et l'ouvrir sans l'Academy | 477 scénarios rejoués dans un vrai navigateur sans Runner ; peu pratique sur téléphone |
 | Finance, « From a question to a number » (D-171) | Choisir soi-même la mesure et les lignes du rapport, comme au travail | Douze questions, formulées par moi seul |
 | Quatre activités ATLAS, modules 7, 8 et 10 (D-169) | Garder une réponse, mesurer sans données personnelles, deux accords séparés, menu au clavier | Textes relus par moi seul |
 | Quatre activités ATLAS, modules 2B et 6 (D-167) | Places, fonctions, contrôles et liens pratiqués deux fois | Textes relus par moi seul |
@@ -161,7 +162,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 172 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 173 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -198,7 +199,7 @@ Les 172 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 932 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
+- **Node :** 935 tests réussis le 26 décembre (5 h, Paris), 0 échec, et `python/content.test.mjs` lancé à part.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

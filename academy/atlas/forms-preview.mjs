@@ -9,7 +9,7 @@
 // shows the focus exactly as the learner's code left it: lost when it is lost.
 import { FORMS_KEYS, formsHasKeys } from "./forms-protocol.mjs";
 
-const STYLE = `
+export const STYLE = `
 :host { display: block; color: #16202b; background: #fff; font: 400 16px/1.5 system-ui, sans-serif; }
 .page { padding: 16px; }
 ul { margin: 8px 0; padding: 0; list-style: none; }

@@ -35,8 +35,10 @@ import { openAtlasStore, createAtlasMemoryStore, latestWorkDate } from "./storag
 import { isAtlasHosted, isAtlasJsWorkspaceRequested } from "./activation.mjs";
 import { createAtlasJsWorkspace } from "./js-workspace.mjs";
 import { createFormsWorkspace, isFormsPage } from "./forms-workspace.mjs";
-import { inModuleOrder, modulesToFollow } from "./forms-curriculum.mjs";
+import { getFormsItem, inModuleOrder, modulesToFollow } from "./forms-curriculum.mjs";
 import { createLessons, isLessonPage } from "./js-lessons.mjs";
+import { zip } from "../python/zip.mjs";
+import { takeAway, takeAwayHtml } from "./take-away.mjs";
 import { newAtlasJsId, createAtlasJsAttemptFromSummary } from "./js-storage.mjs";
 import { getAtlasJsCurriculumItem } from "./js-curriculum-content.mjs";
 import { getAtlasJsDomItem } from "./js-dom-curriculum.mjs";
@@ -1060,6 +1062,16 @@ export function createAtlasUI(ctx) {
     return displayDraft(id);
   }
 
+  // The page on screen, with the code of its editor as it is now.
+  function takePage() {
+    const forms = document.getElementById("formsWorkspace")?.dataset.formsItem;
+    const lesson = document.getElementById("lessonWorkspace")?.dataset.lesson;
+    const item = forms ? getFormsItem(forms) : lesson ? getAtlasJsDomItem(lesson) : atlasWorkItem(ui.activityId);
+    if (!item) return;
+    const { name, files } = takeAway(item, forms ? document.getElementById("formsCode").value : lesson ? document.getElementById("atlasJsCode").value : currentEditorDraft(item.id));
+    downloadText(name, zip(files), "application/zip");
+  }
+
   function downloadText(filename, text, type = "application/json") {
     const blob = new Blob([text], { type });
     const url = URL.createObjectURL(blob);
@@ -1321,7 +1333,7 @@ export function createAtlasUI(ctx) {
            ${versionsHtml(item)}</div>
          </div>
          <div class="atlas-side">
-          <div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Your page</h2></div><p class="tiny muted" id="atlasPreviewStatus">What a visitor sees. Press Update preview after a change.</p><div class="actions" id="atlasPreviewWidths" role="group" aria-label="Preview viewport width">${btn(`Mobile ${ATLAS_STATIC_VIEWPORTS.mobile}px`, "atlas-preview-width-mobile", previewMode === "mobile")}${btn(`Desktop ${ATLAS_STATIC_VIEWPORTS.desktop}px`, "atlas-preview-width-desktop", previewMode === "desktop")}${btn("Fit panel", "atlas-preview-width-full", previewMode === "full")}</div><p class="tiny muted" id="atlasPreviewWidthStatus">Page width: ${previewStatus}. Checks look at ${ATLAS_STATIC_VIEWPORTS.mobile}px and ${ATLAS_STATIC_VIEWPORTS.desktop}px; this is not a full responsive rendering audit: an intermediate width can still look wrong.</p><div class="atlas-preview-shell"><iframe id="atlasPreview" class="${previewClass}" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe></div></div>
+          <div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Your page</h2></div><p class="tiny muted" id="atlasPreviewStatus">What a visitor sees. Press Update preview after a change.</p><div class="actions" id="atlasPreviewWidths" role="group" aria-label="Preview viewport width">${btn(`Mobile ${ATLAS_STATIC_VIEWPORTS.mobile}px`, "atlas-preview-width-mobile", previewMode === "mobile")}${btn(`Desktop ${ATLAS_STATIC_VIEWPORTS.desktop}px`, "atlas-preview-width-desktop", previewMode === "desktop")}${btn("Fit panel", "atlas-preview-width-full", previewMode === "full")}</div><p class="tiny muted" id="atlasPreviewWidthStatus">Page width: ${previewStatus}. Checks look at ${ATLAS_STATIC_VIEWPORTS.mobile}px and ${ATLAS_STATIC_VIEWPORTS.desktop}px; this is not a full responsive rendering audit: an intermediate width can still look wrong.</p><div class="atlas-preview-shell"><iframe id="atlasPreview" class="${previewClass}" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe></div>${takeAwayHtml}</div>
           <div class="panel atlas-panel-result" id="atlasFeedbackPanel" data-outcome="${esc(bandOutcome)}"><div class="sectionhead"><h2>Check results</h2></div>${noteHtml}<div id="atlasFeedback" class="ws-result-band" tabindex="-1" aria-live="polite">${feedbackHtml(item, id)}</div><div class="actions">${nextButton}</div></div>
          </div>
         </div>
@@ -1613,6 +1625,7 @@ export function createAtlasUI(ctx) {
       focusModule(action.slice("atlas-goto-".length));
       return;
     }
+    if (action === "atlas-take-page") return takePage();
     if (action.startsWith("atlas-forms-")) {
       formsWorkspace.click(action);
       return;
