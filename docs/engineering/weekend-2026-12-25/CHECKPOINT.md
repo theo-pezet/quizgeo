@@ -21,7 +21,7 @@
 | Listes Finance, dates de sauvegarde, notes QA12 (hors QA12) | Fusionnés (PR 83) |
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
 | Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 154) |
-| Suite | Quatre activités Python (D-164), indices des questions (D-162) : PR 154, CI en cours |
+| Suite | ATLAS : indices (D-165) et débogage (D-166) : PR 155, CI en cours |
 | Parcours au hasard Firefox et WebKit | Fini : 12 parcours, environ 60 000 actions, téléphone et ordinateur, aucun défaut (fausses alertes : consignes qui emploient « undefined ») |
 | Rapport final | Lundi 28 décembre |
 

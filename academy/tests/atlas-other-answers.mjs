@@ -378,6 +378,90 @@ document.querySelector("#find").addEventListener("click", function () {
   const orders = c.orders || [];
   answer.textContent = c.name + ": " + orders.length + (orders.length === 1 ? " order" : " orders");
 });`],
+"atlas.forms-debug-version":[`const last = lastVersion();
+let low = 1, high = last + 1;
+while (low < high) {
+  const mid = Math.floor((low + high) / 2);
+  if (mid <= last && priceIsRight(mid)) { low = mid + 1; } else { high = mid; }
+}
+document.querySelector("#answer").textContent = low > last ? "The price is right in all versions." : \`Version \${low} broke the price.\`;`,
+`const last = lastVersion();
+let step = 1;
+while (step < last) { step = step * 2; }
+let right = 0;
+while (step >= 1) {
+  if (right + step <= last && priceIsRight(right + step)) { right = right + step; }
+  step = Math.floor(step / 2);
+}
+const answer = document.querySelector("#answer");
+if (right === last) { answer.textContent = "The price is right in all versions."; }
+else { answer.textContent = "Version " + (right + 1) + " broke the price."; }`],
+"atlas.forms-debug-payments":[`const all = readPayments();
+const wrong = all.filter((p) => p.price !== p.received);
+const right = all.filter((p) => p.price === p.received);
+const has = (value) => (p) => p.country === value || p.delivery === value;
+const values = wrong.length ? [wrong[0].country, wrong[0].delivery] : [];
+const cause = values.find((v) => wrong.every(has(v)) && !right.some(has(v)));
+document.querySelector("#first").textContent = wrong.length ? \`Order \${wrong[0].order}: €\${wrong[0].price} expected, €\${wrong[0].received} received.\` : "All payments are right.";
+document.querySelector("#cause").textContent = !wrong.length ? "Nothing to repair." : cause ? \`Look at: \${cause}\` : "No single cause.";`,
+`const counts = {};
+let bad = 0;
+let text = "All payments are right.";
+for (const p of readPayments()) {
+  const isBad = p.price !== p.received;
+  if (isBad) {
+    bad = bad + 1;
+    if (bad === 1) { text = "Order " + p.order + ": €" + p.price + " expected, €" + p.received + " received."; }
+  }
+  for (const value of [p.country, p.delivery]) {
+    if (counts[value] === undefined) { counts[value] = { all: 0, bad: 0 }; }
+    counts[value].all++;
+    if (isBad) { counts[value].bad++; }
+  }
+}
+let cause = bad === 0 ? "Nothing to repair." : "No single cause.";
+for (const value of Object.keys(counts)) {
+  if (bad > 0 && counts[value].bad === bad && counts[value].all === bad) { cause = "Look at: " + value; }
+}
+document.querySelector("#first").textContent = text;
+document.querySelector("#cause").textContent = cause;`],
+"atlas.forms-debug-members":[q("number","card","prices","show","visit","member","normal")+li+`const people = readMembers(), products = readProducts();
+let who = null;
+const say = () => { card.textContent = who ? \`\${who.name}: \${who.points} points\` : "No member with this number."; };
+const draw = (off) => prices.replaceChildren(...products.map((p) => li(\`\${p.name}: €\${p.price - off}\`)));
+show.addEventListener("click", () => { who = people.find((p) => p.number === number.value) || null; say(); });
+visit.addEventListener("click", () => { if (who) { who.points += 10; say(); } });
+member.addEventListener("click", () => draw(5));
+normal.addEventListener("click", () => draw(0));
+draw(0);`,
+`const points = {}, names = {};
+for (const m of readMembers()) { points[m.number] = m.points; names[m.number] = m.name; }
+let shown = null;
+function write() { document.querySelector("#card").textContent = names[shown] + ": " + points[shown] + " points"; }
+document.querySelector("#show").addEventListener("click", function () {
+  const typed = document.querySelector("#number").value;
+  shown = names[typed] === undefined ? null : typed;
+  if (shown === null) { document.querySelector("#card").textContent = "No member with this number."; } else { write(); }
+});
+document.querySelector("#visit").addEventListener("click", function () {
+  if (shown === null) { return; }
+  points[shown] = points[shown] + 10;
+  write();
+});
+function draw(products) {
+  const list = document.querySelector("#prices");
+  list.replaceChildren();
+  for (const p of products) {
+    const line = document.createElement("li");
+    line.textContent = p.name + ": €" + p.price;
+    list.append(line);
+  }
+}
+document.querySelector("#member").addEventListener("click", function () {
+  draw(readProducts().map(function (p) { return { name: p.name, price: p.price - 5 }; }));
+});
+document.querySelector("#normal").addEventListener("click", function () { draw(readProducts()); });
+draw(readProducts());`],
 "atlas.forms-debug-monday":[`const $ = (id) => document.getElementById(id);
 let basket = [], coupon = false;
 function draw() {
