@@ -306,13 +306,13 @@ export function createLessonsUI(ctx) {
       delete quarterRefused[m.id];
       const last = typed ?? game.months.at(-1)?.budgets ?? Q.world(game.seed).reference;
       const lastQ = view.history.reduce((t, h) => t + h.newCustomers, 0);
-      return `<div class="lesson quarter" data-game-id="${esc(game.id)}">${head}${monthResult(view, state.results)}<h2>Month ${mo} of ${Q.MONTHS}</h2>
+      return `<div class="lesson quarter" data-game-id="${esc(game.id)}">${head}${monthResult(view, state.results)}<h2 id="quarterMonthTitle" tabindex="-1">Month ${mo} of ${Q.MONTHS}</h2>
  <div class="kpis"><div><small>Cash now</small><strong>${eur0(view.cash)}</strong></div><div><small>Suppliers due this month</small><strong>${eur0(view.payable)}</strong></div><div><small>New customers so far</small><strong>${int0(state.results.reduce((t, r) => t + r.newCustomers, 0))} <span class="tiny muted">/ last Q ${int0(lastQ)}</span></strong></div></div>
  <p class="muted tiny">Facts you know: first order €${view.firstAov} on average · contribution rate ${Math.round(view.contributionRate * 100)}% · fixed costs ${eur0(view.fixed)} a month · objectives +${view.objectives.newCustomersGrowth}% new customers, cash ≥ ${eur0(view.objectives.cashFloor)}. You do not know the channels' response curves: estimate them from the figures.</p>
  ${monthsTable(view, state.results)}
  ${decided ? `<h3>Your decisions so far</h3><ul>${decided}</ul>` : ""}
  ${ctx.blocked?.() ? `<p class="notice">Saving is disabled in this tab (another tab is active, or storage is unavailable): the quarter can be read here, not played.</p>` : `<form id="quarterMonth" data-mission="${esc(m.id)}" data-game="${esc(game.id)}" data-month="${mo}">
- <fieldset><legend><strong>Budgets for month ${mo}</strong> <span class="tiny muted">(whole euros; total at most ${eur0(Math.min(view.budgetCap, Math.max(0, view.cash)))})</span></legend>
+ <fieldset class="budgets"><legend><strong>Budgets for month ${mo}</strong> <span class="tiny muted">(whole euros; total at most ${eur0(Math.min(view.budgetCap, Math.max(0, view.cash)))})</span></legend>
  <div class="fields">${Q.CHANNELS.map((ch) => `<label>${ch} <span class="tiny muted">max ${eur0(view.caps[ch])}</span><input name="${ch}" inputmode="numeric" value="${esc(String(last[ch] ?? ""))}" data-budget></label>`).join("")}</div>
  <p class="tiny" role="status" id="quarterTotal"></p></fieldset>
  <label for="quarterWhy"><strong>Why this allocation?</strong> <span class="tiny muted">What you expect, and what would make you change course.</span></label>
@@ -327,10 +327,12 @@ export function createLessonsUI(ctx) {
     const expected = Q.replay(game.seed, game.months.map((x) => ({ budgets: x.budgets })), { noise: false, counterfactual: true });
     const lastQ = view.history.reduce((t, h) => t + h.newCustomers, 0);
     const growth = 100 * (sum.newCustomers / lastQ - 1);
-    const refs = Q.referenceStrategies(game.seed).map((r) => {
+    const own = { name: "Hindsight: your totals, best split", decisions: Q.ownTotalsBestSplit(game.seed, game.months) };
+    const refs = [own, ...Q.referenceStrategies(game.seed)].map((r) => {
       const s = Q.replay(game.seed, r.decisions, { counterfactual: true });
       return { ...r, sum: Q.summary(s), ahead: Q.contributionAhead(s), overdraft: s.results.some((x) => x.overdraft) };
     });
+    const more = refs[0].sum.newCustomers - sum.newCustomers;
     const mine = { name: "Your quarter", sum, ahead: Q.contributionAhead(state) };
     const row = (x) => [x.name + (x.overdraft ? " †" : ""), int0(x.sum.newCustomers), eur0(x.sum.adSpend), eur0(x.sum.operatingProfit), eur0(x.sum.minCash), eur0(x.ahead)];
     const d = game.debrief ?? { ratings: {}, analysis: "" };
@@ -347,7 +349,8 @@ export function createLessonsUI(ctx) {
  ${table({ caption: "Decisions vs luck, month by month", columns: ["Month", "Customers", "Expected", "Luck", "Profit", "Expected profit"], rows: state.results.map((r, i) => { const e = expected.results[i]; return ["Month " + r.month, int0(r.newCustomers), int0(e.newCustomers), (r.newCustomers - e.newCustomers >= 0 ? "+" : "−") + int0(Math.abs(r.newCustomers - e.newCustomers)), eur0(r.operatingProfit), eur0(e.operatingProfit)]; }) })}
  ${table({ caption: "Reference strategies, same luck as you", columns: ["Strategy", "Customers", "Ads", "Profit", "Lowest cash", "Value ahead*"], rows: [row(mine), ...refs.map(row)] })}
  ${refs.some((x) => x.overdraft) || expected.results.some((x) => x.overdraft) ? `<p class="tiny muted">† In this replay the budget exceeded the cash available in at least one month: a real company could not have spent it.</p>` : ""}
- <p class="tiny muted">The hindsight strategy knows the true response curves, which you could not see: it is a benchmark, not what you should have done. *Value ahead: the model's estimate of the contribution that the customers acquired this quarter will bring over the next 12 months if their loyalty holds — acquisition is partly an investment. Your result is shown, not rated: a good quarter can come from luck, and a careful one can have a bad draw.</p>
+ ${sum.adSpend ? `<p>${more > 0 ? `With the same money each month, the best split between the channels would have brought ${int0(more)} more customer${more === 1 ? "" : "s"} (${pct1((100 * more) / sum.newCustomers)}).` : "With the same money each month, your split between the channels was as good as the best one, or better thanks to luck."} The rest of the difference with the other lines comes from how much was spent.</p>` : ""}
+ <p class="tiny muted">The hindsight strategies know the true response curves, which you could not see: they are a benchmark, not what you should have done. *Value ahead: the model's estimate of the contribution that the customers acquired this quarter will bring over the next 12 months if their loyalty holds — acquisition is partly an investment. Your result is shown, not rated: a good quarter can come from luck, and a careful one can have a bad draw.</p>
  <form id="quarterDebrief" data-mission="${esc(m.id)}" data-game="${esc(game.id)}">
  <h3>Self-assessment</h3>
  <p class="muted tiny">Rate the quality of your process, not the result. For you only: it is not evidence in the passport.</p>
@@ -1123,7 +1126,7 @@ export function createLessonsUI(ctx) {
           if (!ctx.save()) st().games.pop();
         }
         currentItem[arg] = "quarter";
-        return ctx.go("lesson:" + arg, "#quarterMonth input");
+        return ctx.go("lesson:" + arg, "#quarterMonthTitle"); // the figures first, not the fields
       }
       case "model":
         shownModel.add(arg);

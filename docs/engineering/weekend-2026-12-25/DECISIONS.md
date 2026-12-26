@@ -980,3 +980,19 @@ Le Module 0A apprend que `href="https://…"` mène à un autre site, puis son p
 **Constat.** `git commit "message"` répondait « mets le message entre guillemets » alors qu'il y était. `gti`, `gitstatus`, `-oneline`, un fichier ou une branche mal tapés ne recevaient aucune piste.
 
 **Décision.** Le message de Git reste en premier. Une ligne de l'Academy suit : `-m` attendu, deux tirets, espace après `git`, ou nom proche s'il n'y en a qu'un. L'état du dépôt et la notation ne changent pas ; la comparaison avec le vrai Git passe toujours. Tests : `atlas/git-slips.test.mjs`.
+
+## D-145 — NumPy et pandas : la faute est cherchée dans le code
+
+**Constat.** 1 264 programmes fautifs tirés des solutions qui utilisent NumPy ou pandas. Deux conseils étaient faux : une faute de frappe sur une ligne `raise` passait pour un arrêt voulu, et `array(…)` sans `np.` proposait `import array`.
+
+**Décision.** `python/library-slips.mjs` lit la ligne en cause : `npsum`, `mean(` sans `np.`, `orders[price]` sans guillemets, `.sum` sans parenthèses, `.dtype()` en trop, `"0"` au lieu de `0`, une colonne écrite de deux façons. 326 messages deviennent plus précis. Hors de ces cas, l'ancien conseil reste.
+
+**Limite.** Mesuré avec NumPy 2.5 et pandas 3.0 sur Python 3.13 ; quatre exercices qui demandent SciPy n'ont pas pu être mesurés.
+
+## D-146 — Le jeu du trimestre compare le joueur à son propre budget
+
+**Constat.** Le bilan montrait « Hindsight: same total », mais ce total était celui du trimestre précédent, pas celui du joueur. Le modèle de réponse, lui, parlait bien du total du joueur.
+
+**Décision.** Une ligne de plus : les totaux mensuels du joueur, répartis au mieux entre les canaux, avec la même chance. Une phrase donne l'écart en clients. L'ancienne ligne reste, avec un nom exact. Les parties enregistrées ne changent pas.
+
+**Téléphone.** Au début d'un mois, la page s'ouvre sur les chiffres et non sur un champ, qui faisait sortir le clavier. L'auto-évaluation tient en deux rangées de deux réponses.

@@ -151,3 +151,14 @@ test("counterfactual replays never refuse for lack of cash; they flag it", () =>
   const ds = [keep(2), keep(2), keep(2)];
   assert.deepEqual(Q.replay(2, ds), Q.replay(2, ds, { counterfactual: true }));
 });
+
+test("the learner's own totals, shared in hindsight, spend the same and never bring fewer expected customers", () => {
+  for (let seed = 1; seed <= 30; seed++) {
+    const mine = [plan(25000, 20000, 6000), plan(9999, 31001, 0), plan(40000, 10000, 20000)];
+    const best = Q.ownTotalsBestSplit(seed, mine);
+    const a = Q.summary(Q.replay(seed, mine, { noise: false, counterfactual: true })), b = Q.summary(Q.replay(seed, best, { noise: false, counterfactual: true }));
+    assert.equal(b.adSpend, a.adSpend);
+    assert.ok(b.newCustomers >= a.newCustomers, `seed ${seed}: ${b.newCustomers} < ${a.newCustomers}`);
+  }
+  assert.deepEqual(Q.ownTotalsBestSplit(1, [plan(0, 0, 0)]), [plan(0, 0, 0)]);
+});

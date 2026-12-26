@@ -1505,11 +1505,35 @@ table.sheet tbody th {
 .quarter .datatable td {
   white-space: nowrap;
 }
+/* The question of a self-assessment is long: inside the box, not on its edge. */
+.quarter .budgets {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  padding: 12px;
+  margin: 16px 0;
+}
+.quarter .budgets legend,
+.quarter .choice legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  grid-column: 1 / -1;
+}
+.quarter .budgets .fields {
+  clear: both;
+}
+.quarter .choice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7em, 1fr));
+}
 .quarter .choice label.inline {
-  display: inline-flex;
-  min-height: 0;
-  gap: 6px;
-  margin-right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
 }
 .quarter .datatable th {
   white-space: nowrap;
