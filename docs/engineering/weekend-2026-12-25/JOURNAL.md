@@ -321,3 +321,6 @@
 - Nouvelle mission Finance « The SEO plan » : quatre étapes et un avis, chiffres recalculés par un test indépendant (D-181).
 - Nouveau projet Python : lire tout le rapport de recherche et choisir les pages à améliorer, en euros (D-182).
 - ATLAS : écrire le titre et la description d'une page, avec un aperçu du résultat de recherche. Nouveau cas en quatre étapes sur la page Missions (D-183).
+- PR 165 fusionnée, CI verte (15 contrôles). `academy/qa12-ready` avancée à `5a56fd9`.
+- Mission Finance « Did the work pay? » : vérifier dix mois plus tard ce que le travail a vraiment changé (D-184).
+- PR 165 : CI verte (14 contrôles). Python : un contrôle qui échoue montre maintenant ce que le code a donné, et où est la première différence. Verdicts comparés sur 2 390 programmes : aucun changé (D-185).

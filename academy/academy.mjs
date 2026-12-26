@@ -1631,7 +1631,7 @@ function deliveryCase() {
 }
 function searchCase() {
   const rows = pathRows(journeySteps(todayData, lessonsUI.missionSummaries(), { atlas: Boolean(atlasUI), steps: SEARCH_CASE }), "Create it from “Harbor &amp; Pine — Which pages should we improve first?”.");
-  return `<div class="section" id="searchCase"><div class="sectionhead"><h2>From a search to a sale</h2><span class="tag">Case</span></div><p class="muted">People search, see the shop in a list of results, and few open it. Which page deserves the work, and what must change in it? Calculate by hand, read the whole report with Python, repair the page, then write your plan. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
+  return `<div class="section" id="searchCase"><div class="sectionhead"><h2>From a search to a sale</h2><span class="tag">Case</span></div><p class="muted">People search, see the shop in a list of results, and few open it. Which page deserves the work, and what must change in it? Calculate by hand, read the whole report with Python, repair the page, write your plan, then check what it really changed. You can start anywhere.</p><div class="rows">${rows}</div></div>`;
 }
 function missions() {
   return (

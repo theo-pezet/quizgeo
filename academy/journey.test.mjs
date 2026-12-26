@@ -57,11 +57,11 @@ test("the search case: each step exists, and its status follows the labs", () =>
   const go = (data, missions, options) => journeySteps({ ...empty, ...data }, missions, { steps: SEARCH_CASE, ...options }).map((s) => [s.key, s.state, s.action]);
   assert.deepEqual(go({}, []), [
     ["seo-hand", "new", "l-lesson-mission.seo"], ["seo-all", "new", "py-projects"],
-    ["seo-page", "new", "atlas-forms-open-atlas.forms-page-search"], ["seo-advice", "new", "l-item-mission.seo|recommend"],
+    ["seo-page", "new", "atlas-forms-open-atlas.forms-page-search"], ["seo-advice", "new", "l-item-mission.seo|recommend"], ["seo-proof", "new", "l-lesson-mission.proof"],
   ]);
   const atlas = { jsModules: [{ items: [{ id: "atlas.forms-page-search", passed: true }] }] };
   const python = { projects: { mine: { template: "harbor-pine-search" } } };
   const mission = [{ id: "mission.seo", status: "4/4 steps solved", solved: true, finished: true, written: true }];
-  assert.deepEqual(go({ atlas, python }, mission).map(([, state]) => state), ["passed", "started", "passed", "passed"]);
-  assert.equal(go({}, [], { atlas: false }).length, 3);
+  assert.deepEqual(go({ atlas, python }, mission).map(([, state]) => state), ["passed", "started", "passed", "passed", "new"]);
+  assert.equal(go({}, [], { atlas: false }).length, 4);
 });
