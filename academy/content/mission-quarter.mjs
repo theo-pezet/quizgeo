@@ -91,6 +91,18 @@ export const STEPS = {
     const e = STEPS["mission.quarter.cash@1"]();
     return { ...e, id: "mission.quarter.cash@2", steps: e.steps.with(2, `Profit: ${eur(P.cash.revenue)} − ${eur(F.variable)} − ${eur(P.cash.ads)} − ${eur(P.cash.fixed)} = ${eur(F.profit)}`) };
   },
+  // Version 3 (and luck 2): the right answer was the first one in every step of
+  // this mission, and the longest.
+  "mission.quarter.cash@3": () => {
+    const e = STEPS["mission.quarter.cash@2"]();
+    const choice = { ...e.fields[2], options: ["Ad spend is not a cost of the month", "Revenue is collected the following month", `Suppliers are paid later: payables rose by ${eur(F.payableOut - P.cash.payableIn)}`, "Fixed costs are not paid in cash"], expected: 2 };
+    return { ...e, id: "mission.quarter.cash@3", fields: [...e.fields.slice(0, 2), choice] };
+  },
+  "mission.quarter.luck@2": () => {
+    const e = STEPS["mission.quarter.luck@1"]();
+    const choice = { ...e.fields[3], options: ["The decision was good, since the results were good", "Part of it was luck: judge the decision without it", "The decision was bad, since the reference did better", "Nothing can be learnt from one month"], expected: 1 };
+    return { ...e, id: "mission.quarter.luck@2", fields: [...e.fields.slice(0, 3), choice], steps: [...e.steps, "Judge the decision on the expected figures, and on what was known at the time"] };
+  },
   "mission.quarter.luck@1": () => ({
     ...base,
     id: "mission.quarter.luck@1",
@@ -138,8 +150,8 @@ export const MISSIONS = [
     exercises: [
       { id: "unit", level: 1, title: "Unit economics", generator: { id: "mission.quarter.unit", version: 1 }, skillOf: { Search: "acquisition.blended-cac.apply", Social: "acquisition.blended-cac.apply", Affiliates: "acquisition.blended-cac.apply", contrib1: "finance.contribution-margin.apply" } },
       { id: "marginal", level: 2, title: "The next euro", generator: { id: "mission.quarter.marginal", version: 1 }, skillOf: { marginal: "budget.marginal.apply", average: "acquisition.blended-cac.apply", gap: "budget.marginal.interpret" } },
-      { id: "cash", level: 3, title: "Cash vs profit", generator: { id: "mission.quarter.cash", version: 2 }, skillOf: { cash: "budget.cash.apply", profit: "budget.operating-margin.apply", choice: "budget.cash.interpret" } },
-      { id: "luck", level: 4, title: "Decision vs luck", generator: { id: "mission.quarter.luck", version: 1 }, skillOf: { luck: "executive.decision.apply", luckPct: "executive.decision.apply", gap: "executive.decision.apply", choice: "executive.decision.interpret" } },
+      { id: "cash", level: 3, title: "Cash vs profit", generator: { id: "mission.quarter.cash", version: 3 }, skillOf: { cash: "budget.cash.apply", profit: "budget.operating-margin.apply", choice: "budget.cash.interpret" } },
+      { id: "luck", level: 4, title: "Decision vs luck", generator: { id: "mission.quarter.luck", version: 2 }, skillOf: { luck: "executive.decision.apply", luckPct: "executive.decision.apply", gap: "executive.decision.apply", choice: "executive.decision.interpret" } },
     ],
     recommendation: {
       prompt: [

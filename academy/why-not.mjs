@@ -237,6 +237,34 @@ export const WHY_NOT = {
     ["Impossible to judge", "What was known, the options and the risk are already there to be judged. The next results add luck, good or bad."],
     ["A bad decision", "This judges by the result. The expected value was good and the risk was known; the bad case simply happened."],
   ],
+  "mission.qbr.channels": [
+    ["Search", "Divide its LTV by its CAC: a customer brings more in 12 months than they cost. Below 1 means the reverse."],
+    ["Affiliates", "Its customers cost more than those of Search, but they also bring more: LTV ÷ CAC stays above 1."],
+    ["None", "Divide the LTV by the CAC for each channel. One of them costs more for a customer than this customer brings."],
+  ],
+  "mission.qbr.margin": [
+    ["Both", "New customers are not enough: compare what each extra one costs with what they bring in 12 months, the LTV."],
+    ["Only Search", "Search is cheap on average (€30), but this block costs €50 for each customer, more than the €46 they bring."],
+    ["Only Social", "This money is spent again every month. Each of its last customers costs €50 and brings €38."],
+  ],
+  "mission.delivery.limit": [
+    ["The table and 2 lamps only", "It does keep its result. Look also for an order that already pays delivery today: the new limit changes nothing for it."],
+    ["None of them", "The limit changes an order only between €50 and €130 of products. Look for the orders outside."],
+  ],
+  "mission.delivery.leave": [
+    ["The shop earns €1,200 less", "This is what the shop sells less. Ask what these orders bring once the table, the parcel and the fee are paid."],
+    ["The shop earns €54 less", "Each of these orders loses money today. Without them, the loss goes away."],
+  ],
+  "mission.delivery.compare": [
+    ["€50", "Compare your two results with €933.94, the result of today: one new limit at least does better."],
+    ["€200", "It is the best limit if every customer stays. With 40% who leave, compare your two results again."],
+  ],
+  "mission.exp.tests": [
+    ["E2 only", "E2 has the smallest z of the three: with so few users, this difference can come from chance."],
+    ["All three", "Compare each z with 1.96. The one of E2 is below."],
+    ["None", "Compare each z with 1.96. Two of them are above."],
+  ],
+  "mission.exp.quality": [["Yes", "With a random 50/50 split, a gap of 1,200 people almost never happens. Something sorted the recipients, so the two groups are not comparable, whatever the open rates."]],
   "mission.quarter.cash": [
     ["Ad spend", "Ads are a cost, and they are paid this month: they lower cash and profit by the same amount."],
     ["Revenue", "The customers of this shop pay when they order: revenue enters cash the same month."],

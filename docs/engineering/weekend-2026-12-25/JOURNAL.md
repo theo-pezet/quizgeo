@@ -315,3 +315,4 @@
 - 627 morceaux de code, coupés ou confondus avec la phrase, sont mis en forme en entier (D-177).
 - Finance relue au téléphone : compétences comptées deux fois au passeport, formules coupées au mauvais endroit, titres coupés, codes dans l'historique ; corrigé (D-178).
 - CI de la PR 164 : 31 tests d'isolation sur 32 réussis au premier passage. Le dernier appelle `git`, qui refusait de lire le dossier dans le conteneur ; dossier déclaré sûr dans le workflow, test inchangé.
+- Missions Finance relues : bonne réponse toujours en premier dans deux missions, corrigé en nouvelles versions ; raisons ajoutées à chaque mauvais choix ; dossier lisible sur téléphone (D-179).

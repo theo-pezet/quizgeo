@@ -1,13 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { WHY_NOT, whyNot } from "./why-not.mjs";
-import { EXERCISES } from "./exercises/registry.mjs";
-import { LESSONS } from "./content/index.mjs";
-import { STEPS } from "./content/mission-quarter.mjs";
+import { GENERATORS, LESSONS } from "./content/index.mjs";
 import * as P from "./progress.mjs";
 
 const served = new Map(LESSONS.flatMap((l) => (l.exercises ?? []).map((e) => [e.generator.id, { version: e.generator.version, lesson: l.id, item: e.id }])));
-const make = (id) => EXERCISES[`${id}@${served.get(id).version}`] ?? STEPS[`${id}@${served.get(id).version}`];
+const make = (id) => GENERATORS[`${id}@${served.get(id).version}`];
 
 test("every wrong option of these exercises has its own reason, and every reason is used", () => {
   for (const [id, reasons] of Object.entries(WHY_NOT)) {
@@ -37,4 +35,17 @@ test("the reason is about the option that was ticked, and is not shown for the r
     }
   }
   assert.equal(whyNot("no.such", "Yes"), null);
+});
+
+// The four missions are fixed cases: nothing shuffles their options. In two of
+// them the right answer was the first one at every step, and the longest.
+test("in a mission, neither the place nor the length of an option gives the answer", () => {
+  for (const mission of LESSONS.filter((l) => l.kind === "mission")) {
+    const choices = mission.exercises.map((e) => make(e.generator.id)(1).fields.find((f) => f.type === "choice")).filter(Boolean);
+    const places = new Set(choices.map((f) => f.expected));
+    assert.ok(places.size > 1, `${mission.id}: always the option ${[...places]}`);
+    const longest = choices.filter((f) => f.options.every((o, i) => i === f.expected || o.length < f.options[f.expected].length));
+    assert.ok(longest.length <= 1, `${mission.id}: ${longest.map((f) => f.options[f.expected])}`);
+    for (const e of mission.exercises.filter((e) => make(e.generator.id)(1).fields.some((f) => f.type === "choice"))) assert.ok(WHY_NOT[e.generator.id], e.generator.id);
+  }
 });

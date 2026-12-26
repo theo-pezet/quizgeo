@@ -161,6 +161,16 @@ STEPS["mission.exp.quality@3"] = () => {
   return { ...e, id: "mission.exp.quality@3", steps: [e.steps[0], "E2: p̄ = (0.032 + 0.037) ÷ 2 = 0.0345; n = (1.96 × √(2 × 0.0345 × 0.9655) + 0.8416 × √(0.032 × 0.968 + 0.037 × 0.963))² ÷ 0.005², rounded up", e.steps[1]] };
 };
 
+// The right answer was the first one in both steps, and the longest.
+STEPS["mission.exp.tests@3"] = () => {
+  const e = STEPS["mission.exp.tests@2"]();
+  return { ...e, id: "mission.exp.tests@3", fields: e.fields.map((f) => (f.key === "choice" ? { ...f, options: ["E2 only", "All three", "E1 and E4", "None"], expected: 2 } : f)) };
+};
+STEPS["mission.exp.quality@4"] = () => {
+  const e = STEPS["mission.exp.quality@3"]();
+  return { ...e, id: "mission.exp.quality@4", fields: e.fields.map((f) => (f.key === "choice" ? { ...f, options: ["Yes: the treatment wins by 1.3 points, on many emails", "No: sample ratio mismatch; find the cause, then rerun"], expected: 1 } : f)) };
+};
+
 export const MISSIONS = [
   {
     id: "mission.exp",
@@ -187,8 +197,8 @@ export const MISSIONS = [
     },
     exercises: [
       { id: "effects", level: 1, title: "Effects", generator: { id: "mission.exp.effects", version: 3 }, skillOf: Object.fromEntries(["E1", "E2", "E4"].flatMap((k) => [[k + "abs", "experiment.metrics.apply"], [k + "rel", "experiment.metrics.apply"]])) },
-      { id: "tests", level: 2, title: "Significance", generator: { id: "mission.exp.tests", version: 2 }, skillOf: { E1z: "experiment.ztest.apply", E2z: "experiment.ztest.apply", E4z: "experiment.ztest.apply", choice: "experiment.ztest.interpret" } },
-      { id: "quality", level: 3, title: "Quality checks", generator: { id: "mission.exp.quality", version: 3 }, skillOf: { chi2: "experiment.pitfalls.apply", choice: "experiment.pitfalls.interpret", n: "experiment.power.apply" } },
+      { id: "tests", level: 2, title: "Significance", generator: { id: "mission.exp.tests", version: 3 }, skillOf: { E1z: "experiment.ztest.apply", E2z: "experiment.ztest.apply", E4z: "experiment.ztest.apply", choice: "experiment.ztest.interpret" } },
+      { id: "quality", level: 3, title: "Quality checks", generator: { id: "mission.exp.quality", version: 4 }, skillOf: { chi2: "experiment.pitfalls.apply", choice: "experiment.pitfalls.interpret", n: "experiment.power.apply" } },
       { id: "value", level: 4, title: "Economic value", generator: { id: "mission.exp.value", version: 3 }, skillOf: { e1gain: "experiment.business.apply", e4net: "experiment.business.apply", e4low: "experiment.business.apply" } },
     ],
     recommendation: {

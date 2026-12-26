@@ -22,6 +22,7 @@ import { stream } from "./sim/prng.mjs";
 import { uuid } from "./ids.mjs";
 import * as Q from "./sim/quarter.mjs";
 import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
+import { cardTables } from "./card-tables.mjs";
 import { formulaLines, formulaText } from "./sheet/formula-text.mjs";
 import { signKey } from "./answer-sign.mjs";
 import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, solved as isSolved } from "./next-step.mjs";
@@ -109,7 +110,7 @@ export function createLessonsUI(ctx) {
             .map((lid) => {
               const l = lessonById[lid];
               const pre = l.prerequisites.map((p) => lessonById[p]?.title).filter(Boolean);
-              return `<button class="listrow" data-action="l-lesson-${l.id}"><span class="grow"><strong>${esc(l.title)}</strong><small>${esc(l.summary)} · ${l.minutes} min${pre.length ? " · Builds on: " + esc(pre.join(", ")) : ""}</small></span><span class="status">${status(l)}</span><span aria-hidden="true">›</span></button>`;
+              return `<button class="listrow" data-action="l-lesson-${l.id}"><span class="grow"><strong>${esc(l.title)}</strong><small>${esc(l.summary)} ${l.minutes} min${pre.length ? " · Builds on: " + esc(pre.join(", ")) : ""}</small></span><span class="status">${status(l)}</span><span aria-hidden="true">›</span></button>`;
             })
             .join("")}</div></div>`
         : "") +
@@ -117,7 +118,7 @@ export function createLessonsUI(ctx) {
         ? `<div class="section"><h2>Professional mission</h2><div class="rows">${c.missions
             .map((mid) => {
               const m = lessonById[mid];
-              return `<button class="listrow" data-action="l-lesson-${m.id}"><span class="grow"><strong>${esc(m.title)}</strong><small>${esc(m.summary)} · about ${m.minutes} min · Builds on: ${esc(m.prerequisites.map((p) => lessonById[p]?.title).filter(Boolean).join(", "))}</small></span><span class="status">${missionStatus(m)}</span><span aria-hidden="true">›</span></button>`;
+              return `<button class="listrow" data-action="l-lesson-${m.id}"><span class="grow"><strong>${esc(m.title)}</strong><small>${esc(m.summary)} About ${m.minutes} min · Builds on: ${esc(m.prerequisites.map((p) => lessonById[p]?.title).filter(Boolean).join(", "))}</small></span><span class="status">${missionStatus(m)}</span><span aria-hidden="true">›</span></button>`;
             })
             .join("")}</div></div>`
         : "") +
@@ -526,8 +527,13 @@ export function createLessonsUI(ctx) {
     return `<figure class="chart line"><figcaption class="tiny muted">${esc(c.title)} · axis starts at 0</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><line class="axis" x1="${L}" x2="${W - 8}" y1="${y(0)}" y2="${y(0)}"></line>${yt}${ticks}${ref}${lines}</svg>${legend}</figure>`;
   }
 
+  // Whole sentences beside each other: read from the left, and one card for each
+  // row on a phone. Figures stay on the right, in columns.
+  const wordy = (t) => t.columns.length > 2 && t.rows.some((r) => r.slice(1).some((v) => String(v).length > 30 && /\p{L}{3}/u.test(v)));
   function table(t) {
-    return `<div class="tablewrap"><table class="datatable"><caption class="tiny muted">${esc(t.caption)}</caption><thead><tr>${t.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((v, i) => (i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const cards = wordy(t);
+    const made = `<table class="${cards ? "table" : "datatable"}"><caption class="tiny muted">${esc(t.caption)}</caption><thead><tr>${t.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((v, i) => (i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`)).join("")}</tr>`).join("")}</tbody></table>`;
+    return `<div class="tablewrap">${cards ? cardTables(made) : made}</div>`;
   }
 
   // ---------- Interactive demo (Learn tab) ----------
@@ -1358,7 +1364,7 @@ export function createLessonsUI(ctx) {
     return ids
       .map((mid) => {
         const m = lessonById[mid];
-        return `<button class="listrow" data-action="l-lesson-${m.id}"><span class="grow"><strong>${esc(m.title)}</strong><small>${esc(m.summary)} · about ${m.minutes} min</small></span><span class="status">${missionStatus(m)}</span><span aria-hidden="true">›</span></button>`;
+        return `<button class="listrow" data-action="l-lesson-${m.id}"><span class="grow"><strong>${esc(m.title)}</strong><small>${esc(m.summary)} About ${m.minutes} min</small></span><span class="status">${missionStatus(m)}</span><span aria-hidden="true">›</span></button>`;
       })
       .join("");
   }

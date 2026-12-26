@@ -1348,7 +1348,8 @@ table.sheet th:first-child {
   font-variant-numeric: tabular-nums;
   font-size: var(--size-s);
 }
-.datatable caption {
+.datatable caption,
+.cardtable caption {
   text-align: left;
   padding: 8px 10px 4px;
 }
@@ -1382,6 +1383,9 @@ table.sheet th:first-child {
   .datatable th {
     letter-spacing: 0;
   }
+}
+.cardtable thead th {
+  overflow-wrap: normal;
 }
 .datatable tr:last-child td {
   border-bottom: 0;

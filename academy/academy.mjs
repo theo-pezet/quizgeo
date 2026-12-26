@@ -1639,7 +1639,7 @@ function missions() {
     journeySection() +
     deliveryCase() +
     (lessonsUI.missionRows() ? `<div class="section"><h2>Finance &amp; Analytics missions</h2><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
-    `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">Future missions: profitability audit, A/B test interpretation, SEO growth plan and website project. Planned.</div>`
+    `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">The Python lab${atlasUI ? " and ATLAS have projects of their own" : " has projects of its own"}: open ${atlasUI ? "a lab" : "the lab"} from Learn. Planned here: an SEO growth plan.</div>`
   );
 }
 function labCatalogPage() {
@@ -1722,7 +1722,7 @@ function render() {
     tabbar._html = tabMarkup;
   }
   // “ATLAS · A title and a paragraph”: on a phone, only the end has room (academy.css).
-  const cut = crumb.lastIndexOf(" · ") + 3;
+  const cut = crumb.startsWith("Mission: ") ? 9 : crumb.lastIndexOf(" · ") + 3;
   const where = document.createElement("span");
   where.className = "crumb-lab";
   where.textContent = cut > 2 ? crumb.slice(0, cut) : "";

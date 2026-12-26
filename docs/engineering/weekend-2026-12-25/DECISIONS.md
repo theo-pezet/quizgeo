@@ -1392,3 +1392,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Une compétence a une seule ligne, dans le premier chapitre qui l'enseigne ; ses preuves comptent toujours, d'où qu'elles viennent. Une formule est coupée d'abord avant un signe « = ». Sur téléphone, la barre ne garde que le titre. L'historique nomme l'exercice.
 
 **Conséquence.** Le nombre de compétences pratiquées en Finance peut baisser à l'écran : il était trop haut. Aucune donnée enregistrée ne change.
+
+## D-179 — Les quatre missions Finance : la place de la réponse ne la donne plus
+
+**Trouvé.** Les options d'une mission ne sont pas mélangées : c'est un cas fixe. Dans « Experimentation Review » et « Run a quarter », la bonne réponse était **la première à chaque étape**, et presque toujours la plus longue. On pouvait réussir sans lire.
+
+**Décision.** Cinq étapes passent en nouvelle version, avec un autre ordre et des longueurs proches : `mission.exp.tests@3`, `mission.exp.quality@4`, `mission.quarter.cash@3`, `mission.quarter.luck@2`, `mission.qbr.margin@2`. Les anciennes restent. Chaque mauvais choix des quatre missions reçoit sa raison. Un test refuse une mission dont la place ou la longueur donne la réponse.
+
+**Aussi.** Le dossier des quatre expériences se lit en fiches sur téléphone : sa dernière colonne, les remarques de l'équipe, était hors de l'écran. La page Missions n'annonce plus comme « à venir » des cas qui existent déjà ; il ne reste que le plan SEO.
+
+**À savoir.** Le calcul demandé n'a pas changé. Les résultats déjà obtenus restent acquis.
