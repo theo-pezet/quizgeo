@@ -6,7 +6,7 @@
 // Nothing of the text is copied: the preview is written again from the tree,
 // and shown in an iframe without scripts, network, forms or shared origin.
 import { escapeAttr, escapeText, bodyChildren, cleanText, elements, parseHtml, walk } from "./html.mjs";
-import { isFullyTransparentColor, isLengthToken, mediaMatchesViewport, parseCss, sanitizeCss, splitCssValueTokens, validateCssValue } from "./css.mjs";
+import { colorParts, isFullyTransparentColor, isLengthToken, mediaMatchesViewport, parseCss, sanitizeCss, splitCssValueTokens, validateCssValue } from "./css.mjs";
 import { closest } from "./js-help.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
 import { SHOP_PICTURES, shopPicture } from "./page-pictures.mjs";
@@ -340,7 +340,7 @@ export function solidColor(value) {
   if (hex) return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const fn = /^(rgb|hsl)\(([^)]*)\)$/.exec(v);
   if (!fn) return null;
-  const parts = fn[2].split(",").map((p) => p.trim());
+  const parts = colorParts(fn[2]);
   if (fn[1] === "rgb") return parts.map((p) => (p.endsWith("%") ? parseFloat(p) * 2.55 : Number(p)));
   const [h, s, l] = [parseFloat(parts[0]), parseFloat(parts[1]) / 100, parseFloat(parts[2]) / 100];
   const k = (n) => (((n + h / 30) % 12) + 12) % 12;

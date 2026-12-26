@@ -1,6 +1,8 @@
 // The pictures of the shop, for Module 1B. They are drawn here and sent to the
 // preview as text: a learner's page names a file, and never loads one.
-const svg = (width, height, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${body}</svg>`;
+// preserveAspectRatio="none" makes a drawing behave like a photo: with a wrong
+// height it is squashed, as the lessons say, and not left between empty bands.
+const svg = (width, height, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">${body}</svg>`;
 const rect = (x, y, w, h, fill, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${r}"/>`;
 
 const files = {

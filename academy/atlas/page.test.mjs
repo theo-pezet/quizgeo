@@ -38,7 +38,7 @@ test("each solution passes; each starter fails what it asks, and is clean code",
     const solved = grade(i, i.solution);
     assert.deepEqual(failed(solved), [], i.id);
     assert.ok(Object.values(solved.skills).every(Boolean));
-    const kept = /repair|search/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
+    const kept = /repair|search|guide/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
     assert.deepEqual(failed(grade(i, i.starter)), Object.keys(i.checks).filter((c) => !kept.includes(c)), i.id);
     assert.notDeepEqual(failed(grade(i, "")), [], i.id);
   }
@@ -111,6 +111,25 @@ const MUTANTS = [
   ["states", "small buttons", "min-height: 44px; ", "", ["big-enough"], "44px"],
   ["repair", "a new page loses the price", "€38, made", "Made", ["nothing-lost"], "€38"],
   ["repair", "the outline only on the button", ":focus-visible {", "button:focus-visible {", ["keyboard-seen"], "#email"],
+  ["letter-repair", "no name", ' name="email"', "", ["address-sent"], "without the address"],
+  ["letter-repair", "a button that sends nothing", "<button>", '<button type="button">', ["address-sent"], "does not send"],
+  ["letter-repair", "a field for any words", 'type="email"', 'type="text"', ["right-keyboard"], "without @"],
+  ["letter-repair", "only a placeholder", '<label for="email">Your email</label>\n    <input id="email"', '<input id="email" placeholder="Your email"', ["field-named"], "disappears at the first letter"],
+  ["letter-repair", "a label for nobody", 'for="email"', 'for="mail"', ["field-named"], "points to #mail"],
+  ["letter-repair", "still pale", "#5b6770", "#8a949c", ["words-read"], "contrast"],
+  ["letter-repair", "a fixed height", "height: auto;", "height: 300px;", ["shape-kept"], "squashed"],
+  ["letter-repair", "dashes in the list", "<li>new lamps", "<li>- new lamps", ["list-heard"], "draws its own dots"],
+  ["letter-repair", "a line outside the list", "    <li>small prices for our readers</li>\n  </ul>", "  </ul>\n  <p>small prices for our readers</p>", ["list-heard"], "is not in an <li>"],
+  ["letter-repair", "the small words are gone", '    <p class="small">One letter a month. You can stop at any time.</p>\n', "", ["nothing-lost"], "no longer in the page"],
+  ["guide", "the title of the shelves stays", "How to oil a wooden table, step by step |", "Pine wall shelves, 60 and 100 cm |", ["title-says", "promise-kept"], "how to oil a wooden table"],
+  ["guide", "oil again and again", "How to oil a wooden table, step by step", "Oil table, table oil, wood oil", ["title-says"], "looks like spam"],
+  ["guide", "the shop first", "How to oil a wooden table, step by step | Harbor &amp; Pine", "Harbor &amp; Pine | How to oil a wooden table", ["title-says"], "Start with what the guide teaches"],
+  ["guide", "ten minutes stay", "the 12 hours to wait", "10 minutes of work", ["promise-kept"], "The result says 10"],
+  ["guide", "a description without a fact", / content="Oil.*?"/, ' content="Oil a wooden table yourself with our friendly guide, written for people who love old wood."', ["description-helps"], "how much to buy"],
+  ["guide", "a part in bold", '<h2 id="steps">Step by step</h2>', '<p id="steps"><strong>Step by step</strong></p>', ["outline"], "is not a heading"],
+  ["guide", "the shop is a subject too", "    <h1>How", "    <h1>Harbor &amp; Pine</h1>\n    <h1>How", ["outline"], "2 <h1>"],
+  ["guide", "go here", "the steps to oil the table", "here", ["links-speak"], "does not say where it goes"],
+  ["guide", "the danger is lost", / *<p>Then dry the cloth.*\n/, "", ["nothing-lost"], "danger"],
   ["search", "the shop first", "Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine", "Harbor &amp; Pine | Pine wall shelves", ["title-says"], "the end is cut first"],
   ["search", "no shop", " | Harbor &amp; Pine", "", ["title-says"], "does not name the shop"],
   ["search", "only the name", "Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine", "Shelves | Harbor &amp; Pine", ["title-says"], "does not see these words"],
@@ -159,6 +178,10 @@ const OTHERS = [
   ["states", change("states", ["button { min-height", "#add, #sold { min-height"], ["button:hover {", "#add:hover {"], ["#1b6257", "teal"], ["#124239", "rgb(0, 60, 60)"], ["button:disabled {", "#sold:disabled {"], ["button:focus-visible, a:focus-visible", ":focus"])],
   ["states", change("states", ["button:hover", "button:hover, button:focus"], ["2px; }", "2px; background: #ffffff; color: #000000; }"])],
   ["repair", change("repair", ["  :focus-visible { outline: 3px solid #b45309; }\n", "  :focus-visible { outline: 3px solid #b45309; }\n  form input:focus, form button:focus { outline: 2px dashed navy; }\n"])],
+  ["letter-repair", change("letter-repair", ['<label for="email">Your email</label>\n    <input id="email" name="email"', '<label>Your email <input id="email" name="address" placeholder="ada@example.com"'], ["autocomplete=\"email\" required>", "autocomplete=\"email\" required></label>"], ["#5b6770", "#555555"], ["width: 100%; height: auto;", "max-width: 100%; height: auto;"], ["<ul>", "<ol>"], ["</ul>", "</ol>"])],
+  ["search", change("search", ["Two screws are enough to hang them.", "One person can hang them."])],
+  ["guide", change("guide", ["One bottle of 100 ml is enough.", "Then 2 times a year."])],
+  ["guide", change("guide", ["How to oil a wooden table, step by step |", "Oiling a table at home: the guide –"], [/ content="Oil.*?"/, ' content="Your table is dry and grey? Oil it every six months. You need one bottle at €9, a cloth, and a night to let it dry."'], ["<h1>How to oil a wooden table</h1>", "<h1>Oiling your wooden table</h1>"], ["when to oil it again", "how to keep it beautiful"])],
   ["search", change("search", ["Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine", "Wall Shelves in Solid Pine – Harbor and Pine"], [/ content="Solid.*?"/, ' content="Wall shelves in solid pine wood: 60 cm (€35) or 100 cm (€52). Free delivery from €50, 3 days in France."'], ["<h1>Pine wall shelves</h1>", "<h1>Wall shelves in solid pine</h1>"])],
   ["search", change("search", [/<!doctype html>\n<html lang="en">\n<head>\n/, '<html lang="en">'], ["</head>\n<body>\n", ""], ["</body>\n", ""], ["  <main>", "<main>"])],
   ["search", change("search", [/<title>(.*)<\/title>\n(.*)\n/, "$2\n<title>$1</title>\n"], ["See <a", "<strong>New?</strong> <a"], ["how to hang a shelf", "Learn more about hanging a shelf"])],
@@ -216,6 +239,8 @@ test("the older preview and the older CSS subset have not moved", () => {
 
 test("the pictures are plain drawings", () => {
   for (const [name, p] of Object.entries(SHOP_PICTURES)) {
+    // Without this, a wrong height leaves empty bands, and the lessons say “squashed”.
+    assert.match(decodeURIComponent(p.uri), /preserveAspectRatio="none"/, name);
     const svg = decodeURIComponent(p.uri.slice("data:image/svg+xml,".length));
     assert.match(svg, new RegExp(`^<svg xmlns="http://www.w3.org/2000/svg" width="${p.width}" height="${p.height}"`), name);
     assert.doesNotMatch(svg.replace("http://www.w3.org/2000/svg", ""), /script|href|http|foreignObject|\son|style|url/i, name);
@@ -278,6 +303,8 @@ const FINGERPRINTS = {
   "atlas.forms-page-choices@1": "b7f735c65e2d10b9f7cfa26d55db6f2b",
   "atlas.forms-page-fields@1": "f6d80a6aeecf6ee4b46fe774a204a31b",
   "atlas.forms-page-fit@1": "3796fcf1abe3559f23efc6281033c081",
+  "atlas.forms-page-guide@1": "3b07d62ffb66514f0c98ebdde51f9977",
+  "atlas.forms-page-letter-repair@1": "ba8f42a4735f452cf720afa1bba36bb1",
   "atlas.forms-page-pictures@1": "4a1fce074c09cb0d3b81ae6519d8165f",
   "atlas.forms-page-product@1": "9171bb4917f8f52fdd363a7a038968c9",
   "atlas.forms-page-repair@1": "1f09ec7f5cb9565c3a96c5648612fea7",
