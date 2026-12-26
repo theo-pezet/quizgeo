@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { LESSONS, exerciseFor, itemOf } from "./content/index.mjs";
-import { beginItem, load, submitItem } from "./progress.mjs";
+import { beginItem, load, notRead, submitItem } from "./progress.mjs";
 
 const refs = LESSONS.flatMap((l) => (l.exercises ?? []).map((e) => ({ l: l.id, e: e.id, ref: itemOf(l.id, e.id).ref })));
 function answer({ l, e }, seed, key, typed) {
@@ -53,4 +53,30 @@ test("a comma for the decimals is still read, with three of them too", () => {
     }
   }
   assert.ok(three > 50);
+});
+
+test("1.290 for 1290 is asked again too, and never graded wrong", () => {
+  let asked = 0;
+  for (const r of refs) for (const seed of [1, 4]) {
+    const ex = exerciseFor({ ...r.ref, seed });
+    if (ex.sheet) continue;
+    for (const f of ex.fields) {
+      if (f.type === "choice" || Math.abs(f.expected) < 1000 || !Number.isInteger(f.expected)) continue;
+      const typed = f.expected.toLocaleString("de-DE");
+      const { state, result } = answer(r, seed, f.key, typed);
+      assert.ok(result.errors?.[f.key], `${r.ref.id} ${typed}`);
+      assert.equal(state.attempts.length, 0);
+      asked++;
+    }
+  }
+  assert.ok(asked > 100, String(asked));
+  // A small answer with three decimals is a decimal, as before.
+  const small = refs.find((x) => x.ref.id === "math.share"), field = exerciseFor({ ...small.ref, seed: 1 }).fields[0];
+  assert.equal(answer(small, 1, field.key, "1.290").result.errors, undefined);
+});
+
+test("a number written in another way is given back as the page reads it", () => {
+  for (const [typed, read] of [["1 290", "1290"], ["1\u202f290,5", "1290.5"], ["1'290", "1290"], ["6.133,33", "6133.33"], ["6,133.33", "6133.33"], ["(45)", "-45"], ["45-", "-45"], ["~0.4", "0.4"], ["= 12", "12"], ["×4", "4"], ["2.8 percent", "2.8"], ["1290.", "1290"], ["−1 290", "-1290"]])
+    assert.equal(notRead(typed), `“${typed}” is not read here. Write ${read}`);
+  for (const typed of ["", "twelve", "12 34", "1.2.3", "5-3", "$12"]) assert.match(notRead(typed), /^Enter a number/, typed);
 });

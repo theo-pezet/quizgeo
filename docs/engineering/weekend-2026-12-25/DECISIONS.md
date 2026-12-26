@@ -1579,3 +1579,15 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 **Décision.** Si la formule devient juste une fois ses `ROUND` retirés, la correction le dit. Le verdict ne change jamais : seule la phrase change.
 
 **Limite.** `IFERROR` et `COUNT` restent refusés dans les anciennes feuilles qui ne les enseignent pas, avec la liste des fonctions disponibles.
+
+## D-193 — Finance : « 1.290 » n'est plus compté faux sans un mot
+
+**Mesure.** 393 champs chiffrés, 2 cas chacun, 27 façons d'écrire la bonne réponse (unités, signe moins, espaces, virgules…).
+
+**Trouvé.**
+- « 1.290 », façon courante d'écrire 1290 dans plusieurs pays, était lu 1,29 et compté faux : 177 cas sur 195. « 1,290 » était déjà demandé à nouveau.
+- « 1 290 », « 1'290 », « 1290. », « (45) » ou « ~0.4 » n'étaient pas comptés, avec une phrase générale.
+
+**Décision.** « 1.290 » est demandé à nouveau quand la réponse attendue vaut au moins 1 000 ; rien n'est enregistré. Pour les autres écritures, la page donne la forme qu'elle sait lire : « Write 1290 ». Le refus des séparateurs reste : un test publié le fixe.
+
+**Limites.** La question posée pour « 1.290 » laisse deviner que l'ordre de grandeur attendu est en milliers. Un `$` n'est jamais retiré : ce n'est pas la bonne monnaie. Défaut présent dans QA9.

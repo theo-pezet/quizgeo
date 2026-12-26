@@ -335,3 +335,4 @@
 - JavaScript et Python : 3 539 réécritures équivalentes des solutions, aucun refus injuste ; trois conseils JavaScript corrigés, dont `DOMContentLoaded` (D-191).
 - PR 167 : un test de navigateur cherchait un bouton par son nom et non par son texte ; test corrigé, nouvelle CI.
 - Tableur : 288 réécritures des formules ; un `ROUND` placé trop tôt est maintenant expliqué (D-192).
+- Finance : 27 façons d'écrire les réponses chiffrées ; « 1.290 » pour 1290 était compté faux, la page demande maintenant de préciser (D-193).

@@ -168,7 +168,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 192 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 193 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -208,6 +208,7 @@ Les 192 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | `rgb(27 98 87)` et `&euro;` refusés dans les leçons HTML et CSS | Écritures courantes non lues | Lues, et 28 réécritures équivalentes testées en permanence (D-190) |
 | Un code de tutoriel (`DOMContentLoaded`) recevait un conseil sans rapport | Le message du moteur était affiché seul | La page dit quoi enlever (D-191) |
 | Tableur : un `ROUND` au milieu d'un calcul recevait une explication fausse, ou aucune | Aucun conseil ne le cherchait | Nommé quand la formule est juste sans lui (D-192) |
+| Finance : « 1.290 » pour 1290 compté faux sans un mot | Le point lu comme une décimale | La page demande de préciser, rien n'est enregistré (D-193) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
