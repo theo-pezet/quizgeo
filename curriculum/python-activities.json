@@ -3245,6 +3245,20 @@
    ]
   },
   {
+   "id": "python:py9.model-groups",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.loops.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
    "id": "python:py9.model-trust",
    "version": 1,
    "module": "first-model",
@@ -6328,6 +6342,21 @@
    "from": "python:py9.model-one-step",
    "type": "practises",
    "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.model-groups",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.model-groups",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.model-groups",
+   "type": "practises",
+   "to": "concept:functions"
   },
   {
    "from": "python:py9.model-trust",

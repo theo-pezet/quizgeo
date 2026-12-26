@@ -152,6 +152,21 @@ const FORMULAS = {
     assert.ok(Number.isInteger(usual) && code !== added && code <= after, "the code never tells the truth alone");
     return { usual, added, result: added * leaves - code * off - fee };
   },
+  "exec.goal-progress": ({ start, now, target, week }) => {
+    const done = (100 * (now - start)) / (target - start), time = (100 * week) / 12;
+    assert.ok(Number.isInteger(now) && now > start && now < target && Math.abs(done - time) > 9.9, "whole people, on the way, and a clear answer");
+    return { done, time, choice: done > time ? 0 : 1 };
+  },
+  "exec.idea-rank": ({ ideas }) => {
+    const each = ideas.map((x) => (x.gain / x.weeks) * (x.chance / 100)), sorted = [...each].sort((a, b) => b - a);
+    assert.ok(ideas.every((x) => Number.isInteger(x.gain)) && sorted[0] > 1.5 * sorted[1]);
+    return { i0: each[0], i1: each[1], i2: each[2], choice: each.indexOf(sorted[0]) };
+  },
+  "exec.quarter-weeks": ({ people, away, daily, ideas }) => {
+    const free = (people * 12 - away) * (1 - daily / 100), wanted = ideas.reduce((s, x) => s + x.weeks, 0), least = ideas.reduce((a, b) => (b.perWeek < a.perWeek ? b : a));
+    assert.ok(Number.isInteger(free) && wanted > free && ideas.every((x) => x.weeks > 0 && wanted - x.weeks <= free) && away > 0, "one idea less is enough, whichever it is");
+    return { free, wanted, choice: ideas.indexOf(least) };
+  },
   "cust.referral-cost": ({ customers, share, each, join, off, voucher, used, advert }) => {
     const friends = customers * (share / 100) * each * (join / 100), one = off + voucher * (used / 100);
     assert.ok(Math.abs(friends - Math.round(friends)) < 1e-6 && Math.abs(one - advert) > 0.15 * one, "whole friends and a clear answer");
@@ -1084,6 +1099,7 @@ test("worked examples are arithmetically right", () => {
     "acq.click-value": [[(10 / 400) * 100, 2.5], [40 * 0.025, 1], [1 * 0.5, 0.5], [0.2 * 500, 100], [1 * 20, 20]],
     "acq.creators": [[140 / 2, 70], [100 - 70, 30], [30 * 12, 360], [360 - 18 * 2 - 250, 74]],
     "acq.leads": [[60000 / 6000, 10], [10 / 0.25, 40], [40 / 0.2, 200], [8000 * 0.5 + 10000 * 0.2, 6000]],
+    "exec.goals": [[3000 - 2000, 1000], [2300 - 2000, 300], [(300 / 1000) * 100, 30], [(6 / 12) * 100, 50], [(6000 * 0.5) / 3, 1000]],
     "cust.referrals": [[1000 * 0.1, 100], [100 * 3, 300], [300 * 0.1, 30], [30 * 20, 600], [30 * 0.5, 15], [600 / 15, 40]],
     "cust.carts": [[100 - (240 / 1000) * 100, 76], [(600 / 1000) * 100, 60], [(300 / 600) * 100, 50], [(240 / 300) * 100, 80]],
     "cust.email": [[10000 - 200, 9800], [(245 / 9800) * 100, 2.5], [49 * 20, 980], [(980 / 9800) * 1000, 100], [(900 / 20000) * 1000, 45], [(300 / 3000) * 1000, 100]],

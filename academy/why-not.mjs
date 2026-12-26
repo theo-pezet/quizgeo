@@ -417,6 +417,10 @@ export const WHY_NOT = {
     ["The large account", "It has more followers, but what counts is the price of 1,000 views, and here it is higher."],
     ["The small account", "A larger part of its followers watch, but what counts is the price of 1,000 views, and here it is higher."],
   ],
+  "exec.goal-progress": [
+    ["Ahead", "A smaller part of the way is done than of the time. Count the way from the start, and not from zero."],
+    ["Late", "A larger part of the way is done than of the time that has passed."],
+  ],
   "cust.referral-cost": [
     ["The invitations", "With the two rewards, one friend costs more than a customer from the adverts. Add both, then compare."],
     ["The adverts", "Even with the two rewards, one friend costs less than a customer from the adverts."],

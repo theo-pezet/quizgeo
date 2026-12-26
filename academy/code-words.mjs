@@ -36,6 +36,7 @@ export const CODE_WORDS = [
     ["Event", "événement", "Something that happens in the page, such as a click or a key. The code can wait for it.", "atlas.js-dom-events"],
     ["Accessibility", "accessibilité", "Making a page that everybody can use: without a mouse, without seeing the screen, with large letters.", "atlas.html-accessibility"],
     ["XSS", "injection de script", "Text typed by a stranger that becomes code in the page of someone else. Show texts as text, never as HTML.", "atlas.forms-quality-reviews", "Cross-site scripting"],
+    ["localStorage", "stockage local du navigateur", "Small texts that the browser keeps for a site after the page is closed. Never a password.", "atlas.forms-quality-basket"],
   ]),
   g("Data from elsewhere", [
     ["URL", "adresse web", "The address of a page. What follows the ? gives values to the page.", "py9.build-address", "Uniform Resource Locator"],
@@ -65,6 +66,7 @@ export const CODE_WORDS = [
   ]),
   g("Models and AI", [
     ["Model", "modèle", "A calculation adjusted on examples, which then gives an answer for a new case.", "py9.model-learn"],
+    ["Clustering", "regroupement, partitionnement", "Putting together the rows that look alike, when nobody has given the right answers. You choose how many groups.", "py9.model-groups"],
     ["Training", "entraînement", "Changing the numbers inside a model, little by little, to make fewer mistakes on the examples.", "py9.model-one-step"],
     ["Overfitting", "surapprentissage", "A model that knows its examples by heart and fails on new cases. Always judge it on data it never saw.", "py9.model-unseen"],
     ["LLM", "grand modèle de langage", "A model that writes a text one piece after the other, choosing what is likely to come next. Likely does not mean true.", "py9.llm-next-word", "Large language model"],

@@ -7,12 +7,13 @@
 // learner's code so that line numbers stay right. It provides functions or uses
 // the ones the learner wrote. It holds no expected value: those stay in Academy.
 import { FORMS_LIST_CONTRACT } from "./forms-protocol.mjs";
-import { el, line } from "./forms-page.mjs";
+import { button, click, el, line } from "./forms-page.mjs";
 
 export const QUALITY_POLICY = "atlas-quality-durable@1";
 export const QUALITY_SKILLS = Object.freeze({
   "web.quality-tests.apply": "Write checks that accept good code and catch mistakes",
   "web.security-input.apply": "Refuse data that is broken, incomplete or absurd",
+  "web.quality-storage.apply": "Keep data in the browser, and go on when it is damaged or refused",
   "web.security-links.apply": "Decide safely whether a link can be opened",
   "web.security-text.apply": "Put the words of a customer in HTML without letting them become code",
   "web.security-privacy.apply": "Share only the personal data that is needed",
@@ -611,4 +612,101 @@ for (const shopReview of shopReviews) {
   },
 };
 
-export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project, reviews].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));
+// ---- 10. A basket that stays ------------------------------------------------
+
+const counts = (b) => `Lamps: ${b.lamp}, boxes: ${b.box}`;
+const amount = (n) => (typeof n === "number" && Number.isInteger(n) && n >= 0 ? n : 0);
+
+const basket = {
+  id: "atlas.forms-quality-basket",
+  kind: "activity",
+  title: "The basket that forgets everything",
+  summary: "Keep the basket in the browser, and survive a damaged or full memory.",
+  skills: ["web.quality-storage.apply"],
+  document: page("Your basket", line("status", "…", { role: "status" }), button("addLamp", "Add a lamp", { type: "button" }), button("addBox", "Add a box", { type: "button" }), el("section", {}, el("h2", {}, "What the browser keeps"), line("kept", "–"))),
+  given: { text: js({ lamp: 2, box: 1 }), full: false },
+  // The Runner has no localStorage: the shop gives an object with the same two functions.
+  harness: ({ text, full }) => `var shopText;
+function openStore() {
+  if (shopText === undefined) { shopText = ${js(text)}; }
+  return {
+    getItem: function (key) { return key === "basket" ? shopText : null; },
+    setItem: function (key, value) {
+      if (${js(full)}) { throw "The memory of the browser is full"; }
+      if (key === "basket") { shopText = String(value); shopShow(); }
+    }
+  };
+}
+function shopShow() {
+  let shopKept = "nothing that can be read";
+  try {
+    const shopBasket = shopText === null ? { lamp: 0, box: 0 } : JSON.parse(shopText);
+    shopKept = "Lamps: " + shopBasket.lamp + ", boxes: " + shopBasket.box;
+  } catch (error) {}
+  document.querySelector("#kept").textContent = shopKept;
+}
+openStore();
+shopShow();`,
+  concept: [
+    "A variable lives as long as the page. The visitor reloads, or comes back tomorrow, and the basket is empty. The browser can keep small texts for a site: this is called localStorage.",
+    'It has two main functions. localStorage.setItem("basket", text) saves a text under a name, and localStorage.getItem("basket") gives it back, or null if there is nothing. It keeps texts only: use JSON.stringify to save an object, and JSON.parse to read it.',
+    "What you read can be damaged: an old version of the site wrote it differently, or the visitor changed it. Check it like any data from outside.",
+    "Saving can fail too, for example when the memory is full. The basket must still work, and the visitor should know.",
+    "Never keep a password or a card number there: every script of the page can read it.",
+  ],
+  example: 'const store = openStore(); // on a real page: localStorage\n\nstore.setItem("settings", JSON.stringify({ dark: true }));\n\nconst text = store.getItem("settings");\nconst settings = text === null ? { dark: false } : JSON.parse(text);\nconsole.log(settings.dark); // true',
+  brief: "Customers complain: “I closed the page, and my basket was empty.” Keep it. Here, openStore() gives you an object that works like localStorage.",
+  tasks: [
+    'When the page opens, read "basket" in the store. The text looks like {"lamp":2,"box":1}. Write in #status: Lamps: 2, boxes: 1',
+    "On a first visit, getItem gives null: the basket starts with 0 and 0. Do the same if the text cannot be read, or does not hold an object.",
+    "Look at each quantity. If it is not a whole number, 0 or more, it counts as 0. The other one stays.",
+    'Each button adds one, writes #status again, and saves the whole basket in "basket", as JSON.',
+    "If setItem stops with an error, the basket goes on. Add (not saved) at the end: Lamps: 3, boxes: 1 (not saved)",
+  ],
+  starter: 'const store = openStore();\nconst message = document.querySelector("#status");\nconst basket = { lamp: 0, box: 0 };\n\nfunction show() {\n  // Write the two quantities in #status.\n}\n\ndocument.querySelector("#addLamp").addEventListener("click", function () {\n  basket.lamp = basket.lamp + 1;\n  show();\n});\n',
+  solution: 'const store = openStore();\nconst message = document.querySelector("#status");\n\nfunction quantity(value) {\n  return typeof value === "number" && value % 1 === 0 && value >= 0 ? value : 0;\n}\n\nfunction readBasket() {\n  let data = null;\n  try {\n    data = JSON.parse(store.getItem("basket"));\n  } catch (error) {\n    data = null;\n  }\n  if (typeof data !== "object" || data === null) {\n    return { lamp: 0, box: 0 };\n  }\n  return { lamp: quantity(data.lamp), box: quantity(data.box) };\n}\n\nconst basket = readBasket();\n\nfunction show(end) {\n  message.textContent = "Lamps: " + basket.lamp + ", boxes: " + basket.box + end;\n}\n\nfunction add(name) {\n  basket[name] = basket[name] + 1;\n  try {\n    store.setItem("basket", JSON.stringify(basket));\n    show("");\n  } catch (error) {\n    show(" (not saved)");\n  }\n}\n\ndocument.querySelector("#addLamp").addEventListener("click", function () {\n  add("lamp");\n});\ndocument.querySelector("#addBox").addEventListener("click", function () {\n  add("box");\n});\nshow("");\n',
+  solutionNote: "One function reads and repairs, and the rest of the page can trust the basket. JSON.parse(null) gives null, so a first visit needs no special line. On your own site, write localStorage in the place of store. If two tabs are open, each one has its own basket in its variables, and the last one to save wins: real shops keep the basket on the server too.",
+  hints: [
+    'JSON.parse(store.getItem("basket")) inside try. In catch, start with an empty basket.',
+    "JSON.parse can give null, a number or a text without any error. Look at typeof data, and at null, before you read data.lamp.",
+    "Put setItem in its own try, inside the function of the buttons. The basket has already changed: only the end of the sentence is different.",
+  ],
+  checks: { "comes-back": "The basket comes back", "each-change": "Each change is saved", "damaged": "Damaged data does not stop the page", "refused": "The basket works without the memory" },
+  skillChecks: { "web.quality-storage.apply": ["comes-back", "each-change", "damaged", "refused"] },
+  model: {
+    load(w, { text, full }) {
+      const data = parse(text) ?? {};
+      Object.assign(w, { full, basket: { lamp: amount(data.lamp), box: amount(data.box) } });
+      w.status = counts(w.basket);
+      w.kept = text === null ? counts({ lamp: 0, box: 0 }) : counts(data);
+    },
+    on({ target }, w) {
+      w.basket = { ...w.basket, [target === "addLamp" ? "lamp" : "box"]: w.basket[target === "addLamp" ? "lamp" : "box"] + 1 };
+      w.status = counts(w.basket) + (w.full ? " (not saved)" : "");
+      if (!w.full) w.kept = counts(w.basket);
+    },
+  },
+  scenarios(r) {
+    const lamp = click("addLamp"), box = click("addBox");
+    const both = ["status", "kept"], a = r.int(2, 9), b = r.int(2, 9);
+    const open = (check, label, text, actions = [], more = {}) => ({ check, label, see: ["status"], actions, given: { text: typeof text === "string" || text === null ? text : js(text), full: false }, ...more });
+    return [
+      open("comes-back", "Two lamps and a box", { lamp: 2, box: 1 }),
+      open("comes-back", "Another basket", { lamp: a, box: b }, [], { generated: true }),
+      open("comes-back", "A first visit", null),
+      open("each-change", "Three clicks", { lamp: 2, box: 1 }, [lamp, box, box], { see: both }),
+      open("each-change", "From an empty basket", null, [box, lamp], { see: both }),
+      open("each-change", "More clicks", { lamp: a, box: b }, [lamp, lamp, box], { generated: true, see: both }),
+      open("damaged", "A text cut in the middle", '{"lamp":2,"bo', [lamp]),
+      open("damaged", "Valid JSON, but not a basket", "null", [box]),
+      open("damaged", "A number and an empty text", r.pick(["7", '""', "true"]), [lamp], { generated: true }),
+      open("damaged", "One quantity is a text", { lamp: "2", box: a }, [lamp, box], { generated: true }),
+      open("damaged", "Less than zero, and a half", { lamp: -1, box: 1.5 }, [lamp, box]),
+      open("damaged", "An old basket without boxes", { lamp: 3 }, [box]),
+      open("refused", "The memory is full", { lamp: 2, box: 1 }, [lamp, box], { see: both, given: { text: js({ lamp: 2, box: 1 }), full: true } }),
+      open("refused", "Full, from another basket", null, [box, box, lamp], { generated: true, given: { text: js({ lamp: a, box: b }), full: true } }),
+    ];
+  },
+};
+
+export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project, reviews, basket].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));
