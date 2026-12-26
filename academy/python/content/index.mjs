@@ -18,6 +18,7 @@ import { LLM_STEPS } from "./llm-steps.mjs";
 import { DATE_STEPS } from "./date-steps.mjs";
 import { ARRAY_STEPS } from "./array-steps.mjs";
 import { OBJECT_STEPS } from "./object-steps.mjs";
+import { SERVER_STEPS } from "./server-steps.mjs";
 import { TEST_STEPS } from "./test-steps.mjs";
 import { STAT_STEPS } from "./stat-steps.mjs";
 import { TEXT_STEPS } from "./text-steps.mjs";
@@ -41,7 +42,7 @@ MODULE5.exercises.push(...M5_EXTRA);
 WEB_STEPS.exercises.splice(-1, 0, ...SEO_STEPS);
 
 // SQL (module8.mjs) comes before Web & Data Engineering, which builds on it.
-export const MODULES = [START, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, OBJECT_STEPS, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, ARRAY_STEPS, STAT_STEPS, MODULE4, DATE_STEPS, MODULE5, MODULE8, WEB_STEPS, MODULE6, MODEL_STEPS, MODULE7, LLM_STEPS];
+export const MODULES = [START, TEXT_STEPS, MODULE1, TEST_STEPS, MODULE2, OBJECT_STEPS, CHART_STEPS, MODULE3_FIRST_LOOK, MODULE3_PANDAS, ARRAY_STEPS, STAT_STEPS, MODULE4, DATE_STEPS, MODULE5, MODULE8, WEB_STEPS, SERVER_STEPS, MODULE6, MODEL_STEPS, MODULE7, LLM_STEPS];
 for (const m of MODULES) m.exercises = m.exercises.map(withQuestionsV2).map(withStricterTests);
 // Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
 // The list of modules, in four parts: where the course is going. Each part

@@ -22,6 +22,17 @@ const OTHERS = {
   ],
   "llm-again": [`def classify(ask, message, allowed, tries=3):\n    if tries == 0:\n        return None\n    a = ask(message + "\\nLabels: " + " / ".join(allowed)).strip().lower()\n    return a if a in allowed else classify(ask, message, allowed, tries - 1)`],
   "llm-search": [`import re\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower())) - {"a", "an", "the", "is", "i", "to", "of", "my", "for", "can", "how"}\ndef best_pages(question, pages, k):\n    ranked = []\n    for title in sorted(pages):\n        n = len(words(question).intersection(words(pages[title])))\n        if n:\n            ranked.append((n, title))\n    ranked.sort(key=lambda p: p[0], reverse=True)\n    return [t for _, t in ranked[:k]]`],
+  "llm-tokens": [
+    `def tokens(text, vocabulary):\n    if not text:\n        return []\n    for size in range(len(text), 0, -1):\n        if text[:size] in vocabulary or size == 1:\n            return [text[:size]] + tokens(text[size:], vocabulary)`,
+    `def tokens(text, vocabulary):\n    out, i = [], 0\n    while i < len(text):\n        fits = [v for v in vocabulary if v and text.startswith(v, i)] + [text[i]]\n        out.append(max(fits, key=len))\n        i += len(out[-1])\n    return out`,
+  ],
+  "llm-dice": [
+    `import math\ndef chances(scores, temperature):\n    top = max(scores.values())\n    if not temperature:\n        n = list(scores.values()).count(top)\n        return {w: (s == top) / n for w, s in scores.items()}\n    total = math.fsum(math.exp((s - top) / temperature) for s in scores.values())\n    return {w: math.exp((s - top) / temperature) / total for w, s in scores.items()}\ndef pick(number, shares):\n    for word, share in shares.items():\n        number -= share\n        if number < -1e-12:\n            return word\n    return word`,
+  ],
+  "llm-look": [
+    `import math\ndef look_at(asked, keys):\n    parts = [math.exp(math.sumprod(asked, k)) for k in keys]\n    total = sum(parts)\n    return [p / total for p in parts]\ndef mix(weights, values):\n    result = [0] * len(values[0])\n    for w, v in zip(weights, values):\n        for i, x in enumerate(v):\n            result[i] += w * x\n    return result`,
+    `import math\ndef look_at(asked, keys):\n    scores = []\n    for key in keys:\n        t = 0\n        for i in range(len(asked)):\n            t += asked[i] * key[i]\n        scores.append(t)\n    e = [math.e ** s for s in scores]\n    return tuple(x / sum(e) for x in e)\ndef mix(weights, values):\n    return [sum(w * x for w, x in zip(weights, column)) for column in zip(*values)]`,
+  ],
   "llm-meaning": [
     `def similarity(a, b):\n    norm = lambda v: sum(n ** 2 for n in v) ** 0.5\n    if not norm(a) or not norm(b):\n        return 0.0\n    return sum(a[i] * b[i] for i in range(len(a))) / (norm(a) * norm(b))\ndef closest(question, pages, limit):\n    if not pages:\n        return None\n    title = max(pages, key=lambda t: similarity(question, pages[t]))\n    return title if similarity(question, pages[title]) >= limit else None`,
     `import math\ndef similarity(a, b):\n    s = math.hypot(*a) * math.hypot(*b)\n    return math.sumprod(a, b) / s if s else 0\ndef closest(question, pages, limit):\n    good = sorted((-similarity(question, v), t) for t, v in pages.items() if similarity(question, v) >= limit)\n    return good[0][1] if good else None`,

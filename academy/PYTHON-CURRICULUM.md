@@ -372,3 +372,10 @@ Quatre activités `py8.first-*` au début du module SQL : `columns` (`SELECT`), 
 
 - **Compétences ajoutées (3) :** `classes-and-objects.write`, `.debug`, `.read`.
 - D'autres écritures justes passent, et les questions sont exécutées (`object-steps.test.mjs`).
+
+## Du côté du serveur (26 décembre 2026)
+
+**`python/content/server-steps.mjs`**, module `server-first-steps`, six activités `py9.srv-*` entre « Web data: first steps » et « Web & Data Engineering » : `route`, `order`, `own` (à réparer), `once` (webhook), `sign`, `trust` (questions).
+
+- Une requête est un dictionnaire ou un texte donné à une fonction ; rien n'écoute le réseau.
+- **Compétences ajoutées (3) :** `web-backends.write`, `.debug`, `.read`.

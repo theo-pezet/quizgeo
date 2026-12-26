@@ -2728,6 +2728,90 @@
    ]
   },
   {
+   "id": "python:py9.srv-route",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py9.srv-order",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.write",
+    "python.data-validation.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py9.srv-own",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.debug",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py9.srv-once",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py9.srv-sign",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py9.srv-trust",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.read"
+   ]
+  },
+  {
    "id": "python:py6.normalize-url",
    "version": 1,
    "module": "web-data",
@@ -3312,6 +3396,48 @@
    "skills": [
     "python.dictionaries.write",
     "python.language-models-in-code.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-tokens",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.tokens-and-transformers-in-code.write",
+    "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-dice",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.tokens-and-transformers-in-code.write",
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-look",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.tokens-and-transformers-in-code.write",
+    "python.lists.write"
    ]
   },
   {
@@ -5655,6 +5781,66 @@
    "to": "concept:data-validation"
   },
   {
+   "from": "python:py9.srv-route",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-route",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.srv-route",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.srv-order",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-order",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py9.srv-own",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-own",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.srv-once",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-once",
+   "type": "practises",
+   "to": "concept:tuples-and-sets"
+  },
+  {
+   "from": "python:py9.srv-sign",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-sign",
+   "type": "practises",
+   "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py9.srv-trust",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
    "from": "python:py6.normalize-url",
    "type": "practises",
    "to": "concept:urls-and-tracking-parameters"
@@ -6178,6 +6364,36 @@
    "from": "python:py9.llm-next-word",
    "type": "practises",
    "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.llm-tokens",
+   "type": "practises",
+   "to": "concept:tokens-and-transformers-in-code"
+  },
+  {
+   "from": "python:py9.llm-tokens",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.llm-dice",
+   "type": "practises",
+   "to": "concept:tokens-and-transformers-in-code"
+  },
+  {
+   "from": "python:py9.llm-dice",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.llm-look",
+   "type": "practises",
+   "to": "concept:tokens-and-transformers-in-code"
+  },
+  {
+   "from": "python:py9.llm-look",
+   "type": "practises",
+   "to": "concept:lists"
   },
   {
    "from": "python:py9.llm-memory",
