@@ -5,7 +5,7 @@ from conftest import act
 from test_atlas_forms import PREVIEW, forms, open_item, run, run_tests, solution, write
 from test_atlas_js import _make_page, js_browser, js_origins, jspage, open_atlas  # noqa: F401
 
-ITEMS = ["checks", "input", "links", "privacy", "speed", "import"]
+ITEMS = ["checks", "input", "links", "privacy", "speed", "lists", "back", "import"]
 
 
 @pytest.mark.parametrize("name", ITEMS)
@@ -67,13 +67,13 @@ def test_saved_and_shown_everywhere(jspage):  # noqa: F811
     p.reload()
     p.wait_for_selector("#nav button")
     open_atlas(p)
-    assert "1 of 6 passed" in p.inner_text("#atlasQualityEntry") and "0 of 6 passed" in p.inner_text("#atlasListsEntry")
+    assert "1 of 8 passed" in p.inner_text("#atlasQualityEntry") and "0 of 6 passed" in p.inner_text("#atlasListsEntry")
     act(p, "skill")
     assert p.locator("#qualityPassport [data-forms-skill='web.security-privacy.apply']").get_attribute("data-forms-evidence") == "independent"
     assert p.locator("#listsPassport").count() == 0
     act(p, "lab")
     act(p, "learn-tab-atlas")
-    p.locator(".trail li", has_text="Module 6").get_by_text("1/6 activities passed").wait_for()
+    p.locator(".trail li", has_text="Module 6").get_by_text("1/8 activities passed").wait_for()
     assert p.errors == []
 
 

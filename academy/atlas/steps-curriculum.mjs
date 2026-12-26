@@ -400,7 +400,141 @@ shopWrite("text", "Products: " + shopReady.length + " of " + shopProducts.length
   },
 };
 
-// ---- 7. Project: the end of the day ----------------------------------------------------
+// ---- 7. Places again: one day and the day before ------------------------------
+
+const VISITS = [80, 95, 60, 75];
+
+const days = {
+  id: "atlas.forms-steps-days",
+  kind: "activity",
+  title: "Better than yesterday?",
+  summary: "Compare the last two numbers of a list, and find the number of one day.",
+  skills: ["web.steps-place.apply"],
+  document: page("Visits to the shop", line("change", "…"), line("day", "…")),
+  given: { visits: VISITS, day: 2 },
+  harness: ({ visits, day }) => `${WRITE}const shopVisits = ${js(visits)};
+shopWrite("change", "Since yesterday: " + change(shopVisits));
+shopWrite("day", "Day ${day}: " + visitsOn(shopVisits, ${day}));`,
+  concept: [
+    "The place of a value can be calculated. If list.length - 1 is the last place, list.length - 2 is the one just before.",
+    "People count days from 1, and lists count places from 0. So day 1 stands at place 0, and day 5 at place 4: the place is always one less than the day.",
+    "Before you use a place, ask whether it exists. The smallest place is 0 and the largest is list.length - 1.",
+    "Zero is a real value. A day with 0 visits is known: it is not a missing day.",
+  ],
+  example: 'const heights = [120, 124, 131];\nconst last = heights.length - 1;\n\nconsole.log(heights[last] - heights[last - 1]);   // 7\n\nconst birthday = 2;                 // the second one\nconsole.log(heights[birthday - 1]); // 124',
+  brief: "Every evening, the shop adds the number of visits of the day to a list. The owner wants two answers: how much changed since yesterday, and how many visits there were on a given day.",
+  tasks: [
+    "change(visits) gives back the last number minus the one before. After [80, 95, 60, 75] it is 15. After a quieter day it is below zero: -35.",
+    "With fewer than two days in the list, change gives back the text Not enough days.",
+    "visitsOn(visits, day) gives back the visits of one day. The first day is day 1.",
+    "If this day is not in the list, visitsOn gives back the text Unknown day.",
+  ],
+  starter: "function change(visits) {\n  // The last number, minus the one before.\n}\n\nfunction visitsOn(visits, day) {\n  return visits[day];\n}\n",
+  solution: 'function change(visits) {\n  if (visits.length < 2) {\n    return "Not enough days";\n  }\n  const last = visits.length - 1;\n  return visits[last] - visits[last - 1];\n}\n\nfunction visitsOn(visits, day) {\n  if (day < 1 || day > visits.length) {\n    return "Unknown day";\n  }\n  return visits[day - 1];\n}\n',
+  solutionNote: "In visitsOn, the limits are written in days, as people say them: from 1 to visits.length. Only then is the day changed into a place, with day - 1.",
+  hints: [
+    "Write const last = visits.length - 1; then use visits[last] and visits[last - 1].",
+    "visits[day] gives the day after the one you want. Which place does day 1 have?",
+    'Before you read the list: if (day < 1 || day > visits.length) { return "Unknown day"; }. In change, look at visits.length in the same way.',
+  ],
+  checks: { "since-yesterday": "The change since yesterday is right", "one-day": "The visits of a day are right, even 0", "missing-days": "Missing days are explained" },
+  skillChecks: { "web.steps-place.apply": ["since-yesterday", "one-day", "missing-days"] },
+  model: {
+    load(w, { visits, day }) {
+      w.change = `Since yesterday: ${visits.length < 2 ? "Not enough days" : visits.at(-1) - visits.at(-2)}`;
+      w.day = `Day ${day}: ${visits[day - 1] ?? "Unknown day"}`;
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const some = Array.from({ length: r.int(3, 9) }, (_, i) => 100 + 11 * i + r.int(0, 10));
+    const down = [...some].reverse();
+    const file = (check, label, visits, day, see, generated = false) => ({ check, label, given: { visits, day }, see, generated, actions: [] });
+    return [
+      file("since-yesterday", "Four days", VISITS, 2, ["change"]),
+      file("since-yesterday", "A quieter day", [80, 95, 60], 1, ["change"]),
+      file("since-yesterday", "Other days", down, 1, ["change"], true),
+      file("one-day", "The second day", VISITS, 2, ["day"]),
+      file("one-day", "The shop was closed on day 3", [40, 52, 0, 61], 3, ["day"]),
+      file("one-day", "The last day of another list", some, some.length, ["day"], true),
+      file("missing-days", "One day only", [80], 2, ["change", "day"]),
+      file("missing-days", "No list yet, and day 0", [], 0, ["change", "day"]),
+      file("missing-days", "Two days are enough", [30, 42], 3, ["change", "day"]),
+    ];
+  },
+};
+
+// ---- 8. A function that receives a function -------------------------------------
+
+const PARCELS = [
+  { customer: "Mina", city: "Bergen", days: 2, sent: true },
+  { customer: "Omar", city: "Lisbon", days: 6, sent: true },
+  { customer: "Ines", city: "Bergen", days: 9, sent: false },
+  { customer: "Rosa", city: "Osaka", days: 4, sent: true },
+];
+
+const parcels = {
+  id: "atlas.forms-steps-parcels",
+  kind: "activity",
+  title: "Ask any question to a list",
+  summary: "Use filter and map with a limit you receive, then write a function that receives a function.",
+  skills: ["web.steps-functions.apply"],
+  document: page("Parcels on their way", list("labels", "Labels of the slow parcels"), line("sent", "…"), line("city", "…")),
+  given: { parcels: PARCELS, limit: 5 },
+  harness: ({ parcels: all, limit }) => `${WRITE}${LINES}const shopParcels = ${js(all)};
+shopLines("labels", slowLabels(shopParcels, ${limit}));
+shopWrite("sent", "Sent: " + countIf(shopParcels, function (parcel) { return parcel.sent; }));
+shopWrite("city", "To ${all[0].city}: " + countIf(shopParcels, function (parcel) { return parcel.city === ${js(all[0].city)}; }));`,
+  concept: [
+    "filter and map can follow each other: filter keeps some items, and map turns each of the kept ones into a text. The order matters, because after map the objects are gone.",
+    "The function you give can use the values around it. If your function receives limit, the inner function can write item.days > limit.",
+    "You can write your own function that receives a function. Its parameter is then the name of a function, and you call it with brackets: test(item).",
+    "This is what filter does inside: it calls your function once for each item, and looks at the answer.",
+  ],
+  example: 'function sumOf(list, valueOf) {\n  let sum = 0;\n  for (const item of list) {\n    sum = sum + valueOf(item);\n  }\n  return sum;\n}\n\nconst boxes = [{ weight: 2, width: 30 }, { weight: 5, width: 20 }];\n\nconsole.log(sumOf(boxes, function (box) { return box.weight; })); // 7\nconsole.log(sumOf(boxes, function (box) { return box.width; }));  // 50',
+  brief: "The shop follows its parcels. It wants the labels of the slow ones, and it asks a new question every day: how many are sent? How many go to Bergen? One function must answer them all.",
+  tasks: [
+    "slowLabels(parcels, limit) gives back a list of texts for the parcels that take more than limit days: Omar, Lisbon (6 days).",
+    "countIf(list, test) gives back the number of items for which test(item) gives back true. test is a function: the shop writes it, you only call it.",
+    "countIf must work for any list and any question. Without an item, it gives back 0.",
+  ],
+  starter: "function slowLabels(parcels, limit) {\n  return [];\n}\n\nfunction countIf(list, test) {\n  // Call test(item) for each item of the list.\n}\n",
+  solution: 'function slowLabels(parcels, limit) {\n  const slow = parcels.filter(function (parcel) {\n    return parcel.days > limit;\n  });\n  return slow.map(function (parcel) {\n    return parcel.customer + ", " + parcel.city + " (" + parcel.days + " days)";\n  });\n}\n\nfunction countIf(list, test) {\n  let count = 0;\n  for (const item of list) {\n    if (test(item)) {\n      count = count + 1;\n    }\n  }\n  return count;\n}\n',
+  solutionNote: "countIf knows nothing about parcels. It goes through a list and asks, and the question comes from outside. A shorter way is return list.filter(test).length; here test is given to filter without brackets, because filter will call it.",
+  hints: [
+    "In slowLabels, keep the slow parcels first: parcels.filter(function (parcel) { return parcel.days > limit; }). Then use map on the result.",
+    "In countIf, start a count at 0 and go through the list, as you did to count the products that run low.",
+    "For each item: if (test(item)) { count = count + 1; }. Do not write parcel.sent in countIf: the shop asks other questions.",
+  ],
+  checks: { "slow-labels": "The slow parcels have their label", "the-limit": "The limit is the one received", "any-question": "Every question gets its number" },
+  skillChecks: { "web.steps-functions.apply": ["slow-labels", "the-limit", "any-question"] },
+  model: {
+    load(w, { parcels: all, limit }) {
+      show(w, "labels", all.filter((p) => p.days > limit).map((p) => `${p.customer}, ${p.city} (${p.days} days)`));
+      w.sent = `Sent: ${all.filter((p) => p.sent).length}`;
+      w.city = `To ${all[0].city}: ${all.filter((p) => p.city === all[0].city).length}`;
+    },
+    on() {},
+  },
+  scenarios(r) {
+    const cities = ["Bergen", "Lisbon", "Osaka"];
+    const limit = r.int(3, 5);
+    // The first three: one at the limit, one above, one below.
+    const some = r.people(r.int(4, 6)).map(({ name }, i) => ({ customer: name.split(" ")[0], city: r.pick(cities), days: [limit, limit + r.int(1, 4), limit - 1][i] ?? r.int(1, 12), sent: i === 0 || (i !== 1 && r.pick([true, false])) }));
+    const file = (check, label, all, max, see, generated = false) => ({ check, label, given: { parcels: all, limit: max }, see, generated, actions: [] });
+    return [
+      file("slow-labels", "More than five days", PARCELS, 5, ["labels.items"]),
+      file("slow-labels", "Other parcels", some, limit, ["labels.items"], true),
+      file("the-limit", "More than four days: Rosa's parcel is not slow", PARCELS, 4, ["labels.items"]),
+      file("the-limit", "More than eight days", PARCELS, 8, ["labels.items"]),
+      file("any-question", "Sent, and to Bergen", PARCELS, 5, ["sent", "city"]),
+      file("any-question", "Nothing is sent", PARCELS.map((p) => ({ ...p, sent: false })), 5, ["sent", "city"]),
+      file("any-question", "Other parcels", some, limit, ["sent", "city"], true),
+    ];
+  },
+};
+
+// ---- 9. Project: the end of the day ----------------------------------------------------
 
 const totalOf = (order) => order.lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
 const sold = (name, price, quantity) => ({ name, price, quantity });
@@ -488,4 +622,4 @@ shopLines("reminders", shopNames);`,
   },
 };
 
-export const STEPS_ITEMS = Object.freeze([place, object, loop, find, build, functions, evening].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: "2B" })));
+export const STEPS_ITEMS = Object.freeze([place, object, loop, find, build, functions, days, parcels, evening].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: "2B" })));

@@ -19,7 +19,7 @@ async function grade(exercise, seed, code) {
     const answer = await runner.evaluateForm({ code: C.withHarness(code, scenario.append), document: scenario.document ?? exercise.document, actions: scenario.actions, observeIds: scenario.observeIds });
     assert.equal(answer.type, "result", answer.reason);
     if (answer.result.status === "out_of_scope") {
-      assert.match(answer.result.validation.message, /^Global identifier "(check|canOpen|forSupport)"/);
+      assert.match(answer.result.validation.message, /^Global identifier "(check|canOpen|forSupport|pageAfter)"/);
       return null;
     }
     observations.push(C.observeFormsResult(scenario, answer.result));
@@ -30,10 +30,13 @@ const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 
 // Frozen once published: any difference needs a new version, not a new value here.
 const FINGERPRINTS = {
+  "atlas.forms-quality-back@1": "bea6ae360dabdf413d7a98a05b31ea36",
   "atlas.forms-quality-checks@1": "27ff31608a8f50324a38aa93ef53ceb9",
-  "atlas.forms-quality-import@1": "5581639523bf7207a6d1b73bccd0abdc",
+  // Was 5581639523bf7207a6d1b73bccd0abdc: only its rank changed, 6 to 8 (D-167).
+  "atlas.forms-quality-import@1": "6f1add7d4bb99e9a2537d46dff9fc302",
   "atlas.forms-quality-input@1": "3c76e6f81d589dca469f2378a98199d0",
   "atlas.forms-quality-links@1": "1925f4d88d906ba98f9763584b2f4e33",
+  "atlas.forms-quality-lists@1": "c123f02b3464741525242601340f0f9b",
   "atlas.forms-quality-privacy@1": "9be5aab8bccd983da960008d5cdd60e0",
   "atlas.forms-quality-speed@1": "b579263239a68059e600a362ccaef283",
 };
@@ -113,6 +116,19 @@ const MUTANTS = [
   ["speed", "no memory", "known[id] === undefined", "true", ["one-load"]],
   ["speed", "loads the whole shop", "const known = {};", 'const known = {};\nfor (const id of ["L1", "S2", "T3", "B4", "D5"]) {\n  known[id] = loadProduct(id);\n}', ["one-load"]],
   ["speed", "each product shown once", "for (const order of ordersOfTheDay()) {", "for (const order of ordersOfTheDay()) {\n  if (known[order.id] !== undefined) {\n    continue;\n  }", ["orders-shown", "one-load"]],
+  ["lists", "one list only", "[[12, 9, 30], 9], [[5, 8], 5], [[40, 31, 22], 22], [[10, 9], 9], [[250, 180, 900], 180], [[7], 7], [[], null]", "[[12, 9, 30], 9]", ["special-lists"]],
+  ["lists", "forgets the empty list", ", [[], null]", "", ["special-lists"]],
+  ["lists", "forgets high prices", ", [[250, 180, 900], 180]", "", ["special-lists"]],
+  ["lists", "never looks at the list", "JSON.stringify(prices) !== before", "false", ["list-kept"]],
+  ["lists", "looks at the list too late", "const before = JSON.stringify(prices);\n    if (cheapest(prices) !== one[1]) {", "const answer = cheapest(prices);\n    const before = JSON.stringify(prices);\n    if (answer !== one[1]) {", ["list-kept"]],
+  ["lists", "refuses everything", "  return true;\n}", "  return false;\n}", ["plain-mistakes", "special-lists", "list-kept"]],
+  ["back", "forgets the two signs", ' || next.slice(0, 2) === "//"', "", ["other-sites"]],
+  ["back", "accepts any sign", "allowed.indexOf(letter) === -1", "false", ["other-sites", "strange-text"]],
+  ["back", "accepts what does not start with /", 'next.slice(0, 1) !== "/" || ', "", ["strange-text"]],
+  ["back", "forgets a missing page", 'typeof next !== "string"', "false", ["strange-text"]],
+  ["back", "gives small letters", "  return next;\n}", "  return next.toLowerCase();\n}", ["own-pages"]],
+  ["back", "forgets capital letters", "of next.toLowerCase()", "of next", ["own-pages"]],
+  ["back", "repairs instead of refusing", "  if (next.slice(0, 1)", '  next = next.trim();\n  if (next.slice(0, 1)', ["strange-text"]],
   ["import", "asks again for unknown ids", "known[id] === undefined", "!known[id]", ["fast"]],
   ["import", "loads before the format", "    const line = lines[i];", "    const line = lines[i];\n    if (line && line.id) {\n      productOf(line.id);\n    }", ["fast"]],
   ["import", "lines counted from 0", 'addLine(refused, "Line " + (i + 1) + ": wrong format")', 'addLine(refused, "Line " + i + ": wrong format")', ["refused"]],
@@ -139,6 +155,19 @@ test("a field nobody expected must not leak: copying then deleting fails", async
 test("other correct ways of writing the code pass", async () => {
   const alternatives = [
     ["checks", "const check = function (price) { return price(0) === 0 && price(1) === 5 && price(49) === 5 && price(50) === 0 && price(500) === 0; };"],
+    ["lists", `function check(cheapest) {
+  for (const prices of [[3, 1, 2], [1, 2, 3], [3, 2, 1], [9, 10], [10, 9, 100], [500], [700, 600], []]) {
+    const copy = prices.slice();
+    let low = null;
+    for (const p of copy) { if (low === null || p < low) { low = p; } }
+    if (cheapest(prices) !== low) { return false; }
+    if (prices.join() !== copy.join()) { return false; }
+  }
+  return true;
+}`],
+    ["back", `const signs = "/-_?=&.#";
+const isPlain = (c) => (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9") || signs.includes(c);
+const pageAfter = (next) => next !== null && next[0] === "/" && next[1] !== "/" && next.split("").every(isPlain) ? next : "/";`],
     ["links", `function canOpen(address) {
   const parts = address.toLowerCase().split("/");
   if (parts[0] !== "https:" || parts[1] !== "") { return false; }

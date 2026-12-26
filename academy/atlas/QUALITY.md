@@ -1,6 +1,6 @@
 # ATLAS Module 6: quality, security and speed
 
-Six exercises: writing checks, refusing bad data, safe links, private data, avoiding slow work, then an import desk that joins them.
+Eight exercises: writing checks, refusing bad data, safe links, private data, avoiding slow work, checking a function that may damage its list (`lists`), choosing the page after signing in (`back`), then an import desk. `lists` and `back` give a second exercise to two skills (D-167).
 
 ## How it works
 

@@ -5,7 +5,7 @@ from conftest import act
 from test_atlas_forms import PREVIEW, open_item, run, run_tests, solution, write
 from test_atlas_js import _make_page, js_browser, js_origins, jspage, open_atlas  # noqa: F401
 
-ITEMS = ["place", "object", "loop", "find", "build", "functions", "evening"]
+ITEMS = ["place", "object", "loop", "find", "build", "functions", "days", "parcels", "evening"]
 
 
 @pytest.mark.parametrize("name", ITEMS)
@@ -24,7 +24,7 @@ def test_every_solution_passes_and_the_starter_does_not(jspage, name):  # noqa: 
 def test_run_shows_what_the_functions_give_back(jspage):  # noqa: F811
     p = jspage
     open_item(p, "steps-build")
-    assert "module 2b · activity 5 of 6" in p.inner_text(".ws-head").lower()
+    assert "module 2b · activity 5 of 8" in p.inner_text(".ws-head").lower()
     write(p, solution(p, "steps-build"))
     run(p)
     p.locator(PREVIEW + "#count", has_text="Presents up to €24: 2").wait_for()
@@ -58,7 +58,7 @@ def test_its_place_is_between_modules_2_and_3(jspage):  # noqa: F811
     open_atlas(p)
     heads = [h for h in p.locator("#main .sectionhead h2").all_inner_texts() if h.startswith("Module")]
     assert [h.split(":")[0].split(" ·")[0] for h in heads[:8]] == ["Module 0A", "Module 0", "Module 1", "Module 1B", "Module 1C", "Module 2", "Module 2B", "Module 3"]
-    assert "1 of 7 passed" in p.inner_text("#atlasModule2BEntry")
+    assert "1 of 9 passed" in p.inner_text("#atlasModule2BEntry")
     for number in ["2", "2B", "3", "11"]:
         p.locator(f"[data-action=atlas-goto-{number}]").click()
         assert p.evaluate("document.activeElement.textContent").startswith(f"Module {number}:")
@@ -67,7 +67,7 @@ def test_its_place_is_between_modules_2_and_3(jspage):  # noqa: F811
     act(p, "lab")
     act(p, "learn-tab-atlas")
     row = p.locator(".trail li", has_text="Lists and objects, step by step")
-    row.get_by_text("1/7 activities passed").wait_for()
+    row.get_by_text("1/9 activities passed").wait_for()
     assert row.locator(".dot").inner_text() == "2B"
     # Each line leads to its own module, also after the new one.
     for number, title in [("2B", "Lists and objects, step by step"), ("4", "Forms and interactive apps")]:
