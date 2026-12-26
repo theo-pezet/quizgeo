@@ -133,6 +133,18 @@ const FORMULAS = {
     const each = added * (margin / 100) - fee;
     return { each, given: already * fee, result: more * each - already * fee };
   },
+  "acq.click-value": ({ brings, per, keep }) => ({ rate: (1 / per) * 100, value: brings / per, max: (brings * (100 - keep)) / 100 / per }),
+  "acq.search-words": ({ brings, rows }) => {
+    const out = rows.map((x) => brings * x.orders - x.cost);
+    return { r1: out[0], r2: out[1], r3: out[2], choice: [0, 1, 2].sort((a, b) => out[a] - out[b])[0] };
+  },
+  "acq.higher-bid": ({ per, brings, low, high, before, after }) => {
+    const cost = after * high - before * low, extra = ((after - before) / per) * brings;
+    return { cost, extra, result: extra - cost };
+  },
+  "cust.email-rates": ({ sent, bounced, clicked, left }) => ({ arrived: sent - bounced, click: (100 * clicked) / (sent - bounced), left: (100 * left) / (sent - bounced) }),
+  "cust.email-compare": ({ brings, large, small, a, b }) => ({ lamps: (a * brings) / (large / 1000), desk: (b * brings) / (small / 1000), choice: a / large > b / small ? 0 : 1 }),
+  "cust.email-more": ({ brings, orders, value, tool, left }) => ({ gain: orders * brings - tool, lost: left * value, result: orders * brings - tool - left * value }),
   "fin.price-cut": ({ price, cost, shipping, feeRate, fixed, cut }) => {
     const unit = (p) => r2(p - cost - shipping - r2((p * feeRate) / 100));
     const after = unit(r2(price * (1 - cut / 100)));
@@ -909,6 +921,8 @@ test("worked examples are arithmetically right", () => {
     "fin.sheet-lookup": [[3 * 12, 36]],
     "fin.sheet-report": [[(100 * 10 + 900 * 50) / 100, 460], [(460 / 1000) * 100, 46], [(10 + 50) / 2, 30]],
     "fin.sheet-check": [[500 - 420, 80], [4 - 3, 1]],
+    "acq.click-value": [[(10 / 400) * 100, 2.5], [40 * 0.025, 1], [1 * 0.5, 0.5], [0.2 * 500, 100], [1 * 20, 20]],
+    "cust.email": [[10000 - 200, 9800], [(245 / 9800) * 100, 2.5], [49 * 20, 980], [(980 / 9800) * 1000, 100], [(900 / 20000) * 1000, 45], [(300 / 3000) * 1000, 100]],
     "fin.promotions": [[50 - 30, 20], [50 * 0.9 - 30, 15], [300 * 20, 6000], [6000 / 15, 400], [Math.round((400 / 300 - 1) * 100), 33], [Math.round((5 / 20) * 100), 25], [20 - 50 * 0.2, 10]],
     "fin.sheet-dates": [[(Date.UTC(2026, 2, 3) - Date.UTC(2026, 1, 27)) / 86400000, 4], [1 + 3, 4]],
     "fin.sheet-text": [["DE_search_boxes".indexOf("_", 3) + 1, 10], [10 - 4, 6], ["DE_email_boxes".indexOf("_", 3) + 1, 9], [9 - 4, 5]],
