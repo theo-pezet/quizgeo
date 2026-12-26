@@ -20,6 +20,83 @@ const empty = (code, name) => {
 };
 
 const S = {
+  dice: `import math
+import random
+
+
+def chances(scores, temperature):
+    best = max(scores.values())
+    if temperature == 0:
+        winners = [word for word in scores if scores[word] == best]
+        return {word: 1 / len(winners) if word in winners else 0 for word in scores}
+    parts = {word: math.exp((score - best) / temperature) for word, score in scores.items()}
+    total = sum(parts.values())
+    return {word: part / total for word, part in parts.items()}
+
+
+def pick(number, shares):
+    so_far = 0
+    for word, share in shares.items():
+        so_far += share
+        if number < so_far:
+            return word
+    return word
+
+
+# what a model could give after “Our new lamp is”
+scores = {"bright": 3, "small": 2, "delicious": -1}
+for temperature in [0, 0.5, 1, 2]:
+    shares = chances(scores, temperature)
+    print(temperature, {word: round(share, 2) for word, share in shares.items()})
+
+rng = random.Random(7)
+print([pick(rng.random(), chances(scores, 1)) for _ in range(8)])
+`,
+  tokens: `def tokens(text, vocabulary):
+    pieces = []
+    while text:
+        size = len(text)
+        while size > 1 and text[:size] not in vocabulary:
+            size -= 1
+        pieces.append(text[:size])
+        text = text[size:]
+    return pieces
+
+
+# a real vocabulary holds about 100,000 pieces or more
+VOCABULARY = {"The", " lamp", " is", " bright", "straw", "berry", "La", " est", " lum", "ine", "use"}
+
+for text in ["The lamp is bright", "La lampe est lumineuse", "strawberry"]:
+    pieces = tokens(text, VOCABULARY)
+    print(len(pieces), pieces)
+`,
+  look: `import math
+
+
+def shares(scores):
+    best = max(scores)
+    parts = [math.exp(score - best) for score in scores]
+    return [part / sum(parts) for part in parts]
+
+
+def look_at(asked, keys):
+    scores = [sum(a * k for a, k in zip(asked, key)) for key in keys]
+    return shares(scores)
+
+
+def mix(weights, values):
+    return [sum(w * value[i] for w, value in zip(weights, values)) for i in range(len(values[0]))]
+
+
+# “The lamp stood by the desk because it was bright.”  What is “it”?
+words = ["lamp", "desk", "bright"]
+keys = [[3, 0], [1, 1], [0, 2]]       # what each word offers: a thing that shines? a quality?
+values = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+weights = look_at([2, 0], keys)       # what “it” is looking for: a thing that shines
+for word, weight in zip(words, weights):
+    print(word, round(weight, 2))
+print("“it” becomes:", [round(x, 2) for x in mix(weights, values)])
+`,
   meaning: `import math
 
 # three numbers for each text: about money, about waiting, about light
@@ -507,6 +584,223 @@ def test_new_data():
       docs: [["Likely is not true", "The model adds what often comes next. Nothing in it checks whether the sentence is right."], ["A real model", "It looks at thousands of tokens and not at one word, and draws the next one among the likely ones: the same question can give two answers."]],
       takeaway: "A model writes what is likely. Whether it is true is for you, or your program, to check.",
       objectives: { test_counts: "python.dictionaries.write" },
+    }),
+    step({
+      id: "py9.llm-tokens",
+      title: "Why does it cost more in French?",
+      concepts: ["tokens-and-transformers-in-code", "string-methods"],
+      skill: "python.tokens-and-transformers-in-code.write",
+      goal: "Cut a text into tokens, the only thing that a language model can read.",
+      instructions: [
+        "A model has a fixed list of pieces, its vocabulary. Your text is cut into these pieces before the model sees it. You pay for each piece, and this is also what fills its memory.",
+        "Write tokens(text, vocabulary): the list of the pieces, in order. At each step, take the longest piece of the vocabulary that starts the rest of the text. A space is a character like the others: \" lamp\" is one piece.",
+        "If no piece fits, take one character alone, so that nothing is ever lost: put together, the pieces give back the text.",
+        "Then look at the result: the French sentence needs more pieces. The vocabulary was made mostly from English texts.",
+      ],
+      starter: empty(S.tokens, "tokens").replace("    print(len(pieces), pieces)", "    print(pieces)"),
+      solution: S.tokens,
+      tests: tests(`
+WORDS = {"The", " lamp", " is", " bright", "straw", "berry", " l", "am", "p"}
+
+def test_example():
+    """Each word of the sentence is one piece."""
+    _expect(tokens("The lamp is bright", WORDS), ["The", " lamp", " is", " bright"])
+
+def test_longest():
+    """The longest piece wins: “ lamp” and not “ l”, “am”, “p”."""
+    _expect(tokens(" lamp", WORDS), [" lamp"])
+    _expect(tokens("aaab", {"a", "aa", "aab"}), ["aa", "a", "b"])
+
+def test_two_pieces():
+    """strawberry is two pieces: the model does not see its letters."""
+    _expect(tokens("strawberry", WORDS), ["straw", "berry"])
+
+def test_unknown():
+    """A character that is in no piece stays alone. An empty text has no piece."""
+    _expect(tokens("The é!", WORDS), ["The", " ", "é", "!"])
+    _expect(tokens("", WORDS), [])
+    _expect(tokens("The  ", WORDS), ["The", " ", " "])
+
+def test_new_data():
+    """Other texts, different at every test run: nothing is lost."""
+    r = _random.Random(SEED)
+    for _ in range(6):
+        known = {"".join(r.choice("abc ") for _ in range(r.randint(2, 4))) for _ in range(12)}
+        text = "".join(r.choice("abc ") for _ in range(25))
+        want, i = [], 0
+        while i < len(text):
+            n = max([k for k in range(2, 5) if i + k <= len(text) and text[i:i + k] in known], default=1)
+            want.append(text[i:i + n])
+            i += n
+        got = tokens(text, known)
+        assert isinstance(got, list), f"A list is expected. Yours is: {type(got).__name__}."
+        assert "".join(got) == text, f"Put together, the pieces must give {text!r}. Yours give {''.join(map(str, got))!r}."
+        _expect(got, want)`),
+      wrong: [
+        "def tokens(text, vocabulary):\n    return text.split()\n",
+        "def tokens(text, vocabulary):\n    return list(text)\n",
+        but(S.tokens, ["        size = len(text)\n        while size > 1 and text[:size] not in vocabulary:\n            size -= 1\n", "        size = 1\n        while size < len(text) and text[:size] not in vocabulary:\n            size += 1\n        if text[:size] not in vocabulary:\n            size = 1\n"]),
+        but(S.tokens, ["        pieces.append(text[:size])\n", "        if text[:size] in vocabulary:\n            pieces.append(text[:size])\n"]),
+        but(S.tokens, ["while text:", "while text.strip():"]),
+      ],
+      hints: [
+        "Work on the beginning of the text only. When you have a piece, remove it: text = text[size:].",
+        "Start with size = len(text), and make it smaller until text[:size] is in the vocabulary.",
+        "Stop at size 1: a character alone is always accepted.",
+      ],
+      docs: [["Why it cannot count letters", "Asked how many r there are in strawberry, a model sees two numbers, one for “straw” and one for “berry”. The letters are not there."], ["In a real model", "The vocabulary is learned from a large quantity of text, and the way of cutting is a little different. The idea is the same. To estimate a price, use the counter that the service gives, on your own texts."]],
+      takeaway: "A model reads pieces, not words or letters. A language, a name or a code that is rare in its vocabulary costs more pieces.",
+      objectives: { test_unknown: "python.string-methods.write" },
+    }),
+    step({
+      id: "py9.llm-dice",
+      title: "The same question, another answer",
+      concepts: ["tokens-and-transformers-in-code", "dictionaries"],
+      skill: "python.tokens-and-transformers-in-code.write",
+      goal: "Turn the scores of a model into chances, and see what the temperature changes.",
+      instructions: [
+        "For each possible next piece, a model gives a score. Then one piece is drawn: the best one often, another one sometimes. This is why the same question can give two answers.",
+        "Write chances(scores, temperature). For each word, calculate math.exp(score / temperature), then divide by the sum of all of them. The shares then add up to 1.",
+        "With a temperature of 0, the word with the best score gets 1 and the others 0. If several words are equal at the top, they share.",
+        "Write pick(number, shares). number is drawn between 0 and 1. Add the shares one after the other, in order: the answer is the first word where the sum becomes larger than number.",
+      ],
+      starter: empty(empty(S.dice, "chances"), "pick").replace("    print(temperature, {word: round(share, 2) for word, share in shares.items()})", "    print(temperature, shares)"),
+      solution: S.dice,
+      tests: tests(`
+import math as _math
+
+def _shares(got, want):
+    assert isinstance(got, dict), f"A dictionary is expected. Yours is: {got!r}."
+    _expect(set(got), set(want), "The words of your answer are")
+    for w in want:
+        assert isinstance(got[w], (int, float)) and abs(got[w] - want[w]) < 1e-9, f"For {w!r}: expected {round(want[w], 4)}, yours is {got[w]!r}."
+
+def test_chances():
+    """Two scores with a difference of 1: 73% and 27%."""
+    big = _math.e / (_math.e + 1)
+    _shares(chances({"bright": 3, "small": 2}, 1), {"bright": big, "small": 1 - big})
+
+def test_temperature():
+    """At 0.5 the best word takes more; at 2 the others get a larger part."""
+    for t in (0.5, 2):
+        x = _math.exp(1 / t)
+        _shares(chances({"bright": 3, "small": 2}, t), {"bright": x / (x + 1), "small": 1 / (x + 1)})
+
+def test_zero():
+    """At 0, the best word is certain. Two equal words at the top share."""
+    _shares(chances({"a": 1, "b": 5, "c": 4.9}, 0), {"a": 0, "b": 1, "c": 0})
+    _shares(chances({"a": 5, "b": 5, "c": 1}, 0), {"a": 0.5, "b": 0.5, "c": 0})
+
+def test_large_scores():
+    """Real scores can be large. math.exp stops above 709: take the best score away first."""
+    try:
+        got = chances({"a": 1001, "b": 1000}, 1)
+    except OverflowError:
+        raise AssertionError("math.exp(1001) is too large for Python. Take the best score away from each score first: the shares are the same.")
+    _shares(got, {"a": _math.e / (_math.e + 1), "b": 1 / (_math.e + 1)})
+
+def test_pick():
+    """The number falls in the part of one word."""
+    shares = {"bright": 0.5, "small": 0.25, "old": 0.25}
+    _expect([pick(n, shares) for n in (0, 0.49, 0.5, 0.74, 0.75, 0.99)], ["bright", "bright", "small", "small", "old", "old"], "For the numbers 0, 0.49, 0.5, 0.74, 0.75 and 0.99, pick gives")
+
+def test_new_data():
+    """Other scores, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(5):
+        scores = {w: r.randint(-30, 50) / 10 for w in ["lamp", "box", "desk", "shelf"]}
+        t = r.choice([0.3, 0.7, 1, 1.5])
+        parts = {w: _math.exp(x / t) for w, x in scores.items()}
+        _shares(chances(scores, t), {w: x / sum(parts.values()) for w, x in parts.items()})
+        n = r.randrange(1, 40) / 40 + 0.0123
+        shares, total = {"a": 0.1, "b": 0.4, "c": 0.3, "d": 0.2}, 0
+        for want, part in shares.items():
+            total += part
+            if n < total:
+                break
+        _expect(pick(n, shares), want, f"For {n:.4f}, pick gives")`),
+      wrong: [
+        but(S.dice, ["(score - best) / temperature", "(score - best)"]),
+        but(S.dice, ["(score - best) / temperature", "(score - best) * temperature"]),
+        but(S.dice, ["(score - best) / temperature", "score / temperature"]),
+        but(S.dice, ["1 / len(winners) if word in winners", "1 if word in winners"]),
+        but(S.dice, ["return {word: part / total for word, part in parts.items()}", "return parts"]),
+        but(S.dice, ["if number < so_far", "if number < share"]),
+        but(S.dice, ["if number < so_far:\n            return word\n    return word", "if share == max(shares.values()):\n            return word\n    return word"]),
+      ],
+      hints: [
+        "Deal with the temperature 0 first, because nobody can divide by 0.",
+        "best = max(scores.values()), then math.exp((score - best) / temperature) for each word. Divide each one by the sum.",
+        "In pick, keep a sum that grows: so_far += share. The first time that number < so_far, return the word.",
+      ],
+      docs: [["Which temperature?", "Low, near 0: to sort, extract or calculate. Higher: to look for ideas. Neither makes an answer more true."], ["0 is not a promise", "Even at 0, a real service can give two different answers, because of the way its computers share the work. Some recent models do not let you choose the temperature."]],
+      takeaway: "An answer is one draw among several. To judge a prompt, ask several times, and never trust one good result.",
+      objectives: { test_pick: "python.loops.write" },
+    }),
+    step({
+      id: "py9.llm-look",
+      title: "What does “it” mean?",
+      concepts: ["tokens-and-transformers-in-code", "lists"],
+      skill: "python.tokens-and-transformers-in-code.write",
+      goal: "Build the small calculation that lets a word look at the others: attention.",
+      instructions: [
+        "“The lamp stood by the desk because it was bright.” To understand “it”, you look back at the lamp. A model does it with numbers: each word asks for something, and each word offers something.",
+        "shares(scores) is given: it turns scores into parts that add up to 1.",
+        "Write look_at(asked, keys). asked is the list of the word that asks; keys holds one list for each word. The score of a word: multiply the two lists two by two, and add up. Return the shares of these scores.",
+        "Write mix(weights, values): one new list. Each of its numbers is the sum of the values at the same place, each one multiplied by the weight of its word. The word that was looked at most counts most.",
+      ],
+      starter: empty(empty(S.look, "look_at"), "mix").replace(/for word, weight in zip[\s\S]*$/, "print(weights)\n"),
+      solution: S.look,
+      tests: tests(`
+import math as _math
+
+def _list(got, want, what):
+    if got is None or got is ...:
+        raise AssertionError("Your function gives nothing back. Is the return missing?")
+    assert isinstance(got, (list, tuple)) and len(got) == len(want), f"{what}: a list of {len(want)} numbers is expected. Yours: {got!r}."
+    for i, (a, b) in enumerate(zip(got, want)):
+        assert isinstance(a, (int, float)) and abs(a - b) < 1e-9, f"{what}, number {i + 1}: expected {round(b, 4)}, yours is {a!r}."
+
+def test_look():
+    """Scores 1 and 0: 73% and 27%."""
+    big = _math.e / (_math.e + 1)
+    _list(look_at([1, 0], [[1, 5], [0, 9]]), [big, 1 - big], "look_at([1, 0], [[1, 5], [0, 9]])")
+
+def test_equal():
+    """Three words that offer the same: one third each."""
+    _list(look_at([1, 2], [[1, 1], [3, 0], [0, 1.5]]), [1 / 3] * 3, "look_at([1, 2], [[1, 1], [3, 0], [0, 1.5]])")
+
+def test_mix():
+    """Half of one word and half of the other; then one word alone."""
+    _list(mix([0.5, 0.5], [[2, 0], [4, 10]]), [3, 5], "mix([0.5, 0.5], [[2, 0], [4, 10]])")
+    _list(mix([0, 1], [[2, 0, 7], [4, 10, 1]]), [4, 10, 1], "mix([0, 1], [[2, 0, 7], [4, 10, 1]])")
+
+def test_new_data():
+    """Other words, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(5):
+        asked = [r.randint(-2, 2) for _ in range(3)]
+        keys = [[r.randint(-2, 2) for _ in range(3)] for _ in range(4)]
+        values = [[r.randint(0, 9) for _ in range(2)] for _ in range(4)]
+        parts = [_math.exp(sum(a * k for a, k in zip(asked, key))) for key in keys]
+        weights = [p / sum(parts) for p in parts]
+        _list(look_at(asked, keys), weights, f"look_at({asked}, {keys})")
+        _list(mix([0.1, 0.2, 0.3, 0.4], values), [sum(w * v[i] for w, v in zip([0.1, 0.2, 0.3, 0.4], values)) for i in range(2)], f"mix([0.1, 0.2, 0.3, 0.4], {values})")`),
+      wrong: [
+        but(S.look, ["    return shares(scores)", "    return scores"]),
+        but(S.look, ["    return shares(scores)", "    return [score / sum(scores) for score in scores]"]),
+        but(S.look, ["sum(a * k for a, k in zip(asked, key))", "sum(a + k for a, k in zip(asked, key))"]),
+        but(S.look, ["sum(w * value[i] for w, value in zip(weights, values))", "sum(value[i] for value in values) / len(values)"]),
+        but(S.look, ["    return [sum(w * value[i] for w, value in zip(weights, values)) for i in range(len(values[0]))]", "    return values[weights.index(max(weights))]"]),
+      ],
+      hints: [
+        "For one word: sum(a * k for a, k in zip(asked, key)). Do it for each key, in a list.",
+        "The last line of look_at: return shares(scores).",
+        "In mix, i goes through the places: for i in range(len(values[0])). At each place, add up w * value[i] for all the words.",
+      ],
+      docs: [["In a real model", "Nobody writes these lists: they are learned. There are hundreds of numbers for each word, many of these looks side by side, then many layers. The scores are also divided by a fixed number. The calculation is the one that you wrote."], ["Transformer", "The name of the models built around this calculation. It is the T of GPT."]],
+      takeaway: "A model links words by calculation: each one takes a part of the others. What is not in the text it reads cannot be looked at, so give it the facts it needs.",
+      objectives: { test_mix: "python.lists.write" },
     }),
     step({
       id: "py9.llm-memory",

@@ -2171,3 +2171,13 @@ Mesure par exercice du contrôle limité à 300 s : `py9.llm-doubt` et `py9.stat
 ## D-254 — Liens vers les modules Python : par leur nom, plus par leur rang
 
 La page des laboratoires prévus visait « le module 18 ». En insérant les classes (D-252), le lien menait au mauvais module : trouvé par la passe complète et par la CI de la PR 187, avant fusion. Le rang est désormais calculé depuis l'identifiant.
+
+## D-255 — IA : ce qu'un modèle de langage calcule
+
+**Lacune.** « Tokens and transformers in code » était prévue et jamais pratiquée. Le parcours disait que la même question peut donner deux réponses, sans montrer pourquoi.
+
+**Contenu.** Trois activités après « How a model writes » : couper un texte en jetons (et voir qu'une phrase française en demande plus), transformer des scores en chances selon la température puis tirer un mot, écrire le petit calcul d'attention. Une compétence, deux mots au lexique, alias de recherche.
+
+**Contrôles.** Formules recalculées séparément dans les essais, 300 tirages par corrigé, réponses fausses refusées sur 150 à 200 tirages après l'ajout d'un cas pour les espaces de fin.
+
+**Limites.** Vocabulaire et vecteurs écrits à la main ; découpe « le plus long d'abord », différente de celle des vrais modèles (dit) ; pas d'entraînement, ni de têtes multiples. Le « 7 morceaux contre 4 » vient de ce petit vocabulaire, pas d'une mesure.

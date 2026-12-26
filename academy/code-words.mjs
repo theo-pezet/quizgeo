@@ -66,6 +66,8 @@ export const CODE_WORDS = [
     ["Overfitting", "surapprentissage", "A model that knows its examples by heart and fails on new cases. Always judge it on data it never saw.", "py9.model-unseen"],
     ["LLM", "grand modèle de langage", "A model that writes a text one piece after the other, choosing what is likely to come next. Likely does not mean true.", "py9.llm-next-word", "Large language model"],
     ["Token", "jeton", "The small piece of text that a language model reads and writes: often a part of a word. The price is counted in tokens.", "py9.llm-cost"],
+    ["Temperature", "température", "A setting of a language model. Low: almost always the most likely word. High: more surprises. It does not make an answer more true.", "py9.llm-dice"],
+    ["Attention", "attention", "The calculation that lets each word of a text take a part of the others. It is the heart of the models called transformers.", "py9.llm-look"],
     ["Prompt", "consigne, invite", "The text sent to a model: what you want, the data, and the form of the answer.", "py9.llm-exam"],
     ["Hallucination", "hallucination, réponse inventée", "An answer that sounds right and is invented, such as a page that does not exist.", "py9.llm-quotes"],
     ["RAG", "génération augmentée par la recherche", "Look for the right pages first, then send them to the model with the question.", "py9.llm-search", "Retrieval-augmented generation"],

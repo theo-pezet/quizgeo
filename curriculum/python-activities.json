@@ -3399,6 +3399,48 @@
    ]
   },
   {
+   "id": "python:py9.llm-tokens",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.tokens-and-transformers-in-code.write",
+    "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-dice",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.tokens-and-transformers-in-code.write",
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.llm-look",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.tokens-and-transformers-in-code.write",
+    "python.lists.write"
+   ]
+  },
+  {
    "id": "python:py9.llm-memory",
    "version": 1,
    "module": "language-model-steps",
@@ -6322,6 +6364,36 @@
    "from": "python:py9.llm-next-word",
    "type": "practises",
    "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.llm-tokens",
+   "type": "practises",
+   "to": "concept:tokens-and-transformers-in-code"
+  },
+  {
+   "from": "python:py9.llm-tokens",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py9.llm-dice",
+   "type": "practises",
+   "to": "concept:tokens-and-transformers-in-code"
+  },
+  {
+   "from": "python:py9.llm-dice",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.llm-look",
+   "type": "practises",
+   "to": "concept:tokens-and-transformers-in-code"
+  },
+  {
+   "from": "python:py9.llm-look",
+   "type": "practises",
+   "to": "concept:lists"
   },
   {
    "from": "python:py9.llm-memory",

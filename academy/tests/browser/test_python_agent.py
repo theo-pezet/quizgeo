@@ -33,3 +33,19 @@ def test_meaning_and_not_words(page):  # noqa: F811
     check(p, ex, right)
     assert "Do you sell chairs?   None" in p.inner_text("#pyConsole")
     assert p.get_by_text("All tests passed on these cases").first.is_visible()
+
+
+@pytest.mark.parametrize("ex, shown, break_it, said", [
+    ("py9.llm-tokens", "7 ['La', ' lamp', 'e', ' est', ' lum', 'ine', 'use']", ("size > 1", "size > 2"), "Expected"),
+    ("py9.llm-dice", "0.5 {'bright': 0.88, 'small': 0.12, 'delicious': 0.0}", ("(score - best) / temperature", "score / temperature"), "too large for Python"),
+    ("py9.llm-look", "lamp 0.98", ("return shares(scores)", "return scores"), "73%"),
+])
+def test_inside_a_model(page, ex, shown, break_it, said):  # noqa: F811
+    p = page
+    open_exercise(p, ex)
+    right = solution(p, ex)
+    check(p, ex, right.replace(*break_it))
+    assert said in p.inner_text("#pyTests"), p.inner_text("#pyTests")
+    check(p, ex, right)
+    assert shown in p.inner_text("#pyConsole"), p.inner_text("#pyConsole")
+    assert p.get_by_text("All tests passed on these cases").first.is_visible()

@@ -317,6 +317,9 @@ export const REFERENTIALS = Object.freeze({
   "py9.srv-once@1": freezeTests({"test_first_time":"python.web-backends.write","test_again":"python.conditionals.write","test_two_messages":"python.web-backends.write","test_wrong_amount":"python.web-backends.write","test_unknown_order":"python.web-backends.write","test_new_data":"python.web-backends.write"}),
   "py9.srv-sign@1": freezeTests({"test_real":"python.web-backends.write","test_changed":"python.web-backends.write","test_other_secret":"python.web-backends.write","test_missing":"python.exception-handling.write","test_safe_comparison":"python.web-backends.write","test_new_data":"python.web-backends.write"}),
   "py9.srv-trust@1": freezeTests({"q_hidden":"python.web-backends.read","q_refund":"python.web-backends.read","q_silent":"python.web-backends.read","q_first":"python.web-backends.read"}),
+  "py9.llm-tokens@1": freezeTests({"test_example":"python.tokens-and-transformers-in-code.write","test_longest":"python.tokens-and-transformers-in-code.write","test_two_pieces":"python.tokens-and-transformers-in-code.write","test_unknown":"python.string-methods.write","test_new_data":"python.tokens-and-transformers-in-code.write"}),
+  "py9.llm-dice@1": freezeTests({"test_chances":"python.tokens-and-transformers-in-code.write","test_temperature":"python.tokens-and-transformers-in-code.write","test_zero":"python.tokens-and-transformers-in-code.write","test_large_scores":"python.tokens-and-transformers-in-code.write","test_pick":"python.loops.write","test_new_data":"python.tokens-and-transformers-in-code.write"}),
+  "py9.llm-look@1": freezeTests({"test_look":"python.tokens-and-transformers-in-code.write","test_equal":"python.tokens-and-transformers-in-code.write","test_mix":"python.lists.write","test_new_data":"python.tokens-and-transformers-in-code.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;
