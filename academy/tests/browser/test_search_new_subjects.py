@@ -37,6 +37,7 @@ import pytest
     ("301", "The shop has moved three times"),
     ("OKR", "Plan a quarter: goals, order, and what to leave out"),
     ("prioritisation", "Plan a quarter: goals, order, and what to leave out"),
+    ("clustering", "Groups that nobody named"),
     ("TAM", "How large is this market?"),
     ("customer satisfaction", "What customers say: surveys and the NPS"),
     ("robots.txt", "The lamps have disappeared from Google"),

@@ -2225,3 +2225,11 @@ La page des laboratoires prévus visait « le module 18 ». En insérant les cla
 **Choix.** Un seul calcul de priorité, en euros par semaine ; ICE et RICE sont nommés, pas enseignés comme des vérités. La leçon rappelle que gains et chances sont des estimations.
 
 **Limites.** Chiffres inventés, dépendances entre idées et compétences de chacun laissées de côté.
+
+## D-260 — Python : regrouper des clients sans réponse connue
+
+**Lacune.** Le cours n'enseignait que l'apprentissage avec réponses connues.
+
+**Contenu.** `py9.model-groups`, dans « Your first model, by hand » : k-means en deux fonctions. L'activité dit qu'on choisit le nombre de groupes, que le programme en trouve toujours, et qu'il faut mettre les indices à la même échelle.
+
+**Limites.** Choix du nombre de groupes, plusieurs départs et mesure de qualité seulement nommés. Rattachée aux compétences « boucles » et « listes », sans compétence propre.

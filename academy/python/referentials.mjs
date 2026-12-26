@@ -327,6 +327,7 @@ export const REFERENTIALS = Object.freeze({
   "py9.fn-wrap@1": freezeTests({"test_same_answer":"python.advanced-functions.write","test_asked_once":"python.dictionaries.write","test_not_before":"python.advanced-functions.write","test_nothing_is_an_answer":"python.advanced-functions.write","test_two_functions":"python.advanced-functions.write","test_new_data":"python.advanced-functions.write"}),
   "py9.fn-once@1": freezeTests({"test_rule":"python.code-quality.debug","test_edge":"python.conditionals.write","test_same_amount":"python.code-quality.debug","test_one_place":"python.code-quality.debug","test_new_data":"python.code-quality.debug"}),
   "py9.fn-read@1": freezeTests({"q_twice":"python.code-quality.read","q_all":"python.advanced-functions.read","q_second":"python.advanced-functions.read","q_ask":"python.code-quality.read","q_before":"python.code-quality.read"}),
+  "py9.model-groups@1": freezeTests({"test_nearest":"python.loops.write","test_both_clues":"python.loops.write","test_equal":"python.loops.write","test_move":"python.loops.write","test_empty_group":"python.data-validation.write","test_new_data":"python.loops.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;
