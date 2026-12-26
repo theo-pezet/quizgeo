@@ -1,0 +1,70 @@
+// The words of code, of the web, of databases, of Git and of AI, like those of the
+// job (trade-words.mjs): a definition that stands alone, the French name, and one
+// activity where the word is practised. Reading them is never recorded.
+const g = (title, rows) => ({ title, words: rows.map(([word, fr, text, activity, long = ""]) => ({ word, long, fr, text, activity })) });
+
+export const CODE_WORDS = [
+  g("Code", [
+    ["Variable", "variable", "A name given to a value, to use it again further down. The value can change.", "py0.first-name"],
+    ["String", "chaîne de caractères", "A text in a program, between quotes. \"24\" is a string: two signs, and not a number.", "py0.first-quotes"],
+    ["Boolean", "booléen", "A value that is only true or false.", "py0.first-choice"],
+    ["Function", "fonction", "A few lines with a name. You call the name, and the lines do their work.", "py0.first-function"],
+    ["Parameter", "paramètre", "The name that a function gives to what it receives. The value sent is called the argument.", "py0.first-function"],
+    ["Return", "renvoyer, retourner", "What a function gives back. Printing shows a value on the screen; returning lets the rest of the program use it.", "py0.first-function"],
+    ["Loop", "boucle", "Lines that are repeated, often once for each element of a list.", "py0.first-list"],
+    ["List", "liste ; en JavaScript, tableau (array)", "Several values in order. The first one has the number 0.", "py0.first-list"],
+    ["Dictionary", "dictionnaire ; en JavaScript, objet", "Values that each have a name, called the key: price → 24.", "py0.by-channel"],
+    ["Module", "module", "A file of ready-made code. import brings it into your program.", "py9.text-search"],
+    ["Regular expression", "expression régulière, ou rationnelle", "A small pattern that describes the shape of a text, such as “four digits”. Often written regex.", "py9.text-search"],
+    ["Bug", "bogue, bug", "A mistake in a program. The hardest ones give a wrong result without any message.", "py9.fix-print"],
+    ["Traceback", "trace d’erreur", "The message of Python when it stops. Read the last line first: it says what went wrong.", "py2.traceback"],
+    ["Test", "test", "A few lines that call your code with a known case, and compare the result with the right answer.", "py9.fix-first-test"],
+  ]),
+  g("Web pages", [
+    ["HTML", "langage HTML", "The language that says what each part of a page is: a title, a paragraph, a button.", "atlas.forms-start-title", "HyperText Markup Language"],
+    ["Tag", "balise", "A word between < and > that opens or closes an element of the page, such as <p>.", "atlas.forms-start-title"],
+    ["CSS", "feuilles de style", "The language that says how the page looks: colours, sizes, places.", "atlas.forms-start-colours", "Cascading Style Sheets"],
+    ["Selector", "sélecteur", "The start of a CSS rule: it says which elements the rule is for. #name is one element, .name a group.", "atlas.css-selectors"],
+    ["Responsive", "adaptatif", "Said of a page that changes with the width of the screen, from a phone to a computer.", "atlas.layout-media-query"],
+    ["DOM", "DOM, l’arbre de la page", "The page as JavaScript sees it: a tree of elements that the code can read and change.", "atlas.js-dom-selecting", "Document Object Model"],
+    ["Event", "événement", "Something that happens in the page, such as a click or a key. The code can wait for it.", "atlas.js-dom-events"],
+    ["Accessibility", "accessibilité", "Making a page that everybody can use: without a mouse, without seeing the screen, with large letters.", "atlas.html-accessibility"],
+    ["XSS", "injection de script", "Text typed by a stranger that becomes code in the page of someone else. Show texts as text, never as HTML.", "atlas.forms-quality-reviews", "Cross-site scripting"],
+  ]),
+  g("Data from elsewhere", [
+    ["URL", "adresse web", "The address of a page. What follows the ? gives values to the page.", "py9.build-address", "Uniform Resource Locator"],
+    ["API", "interface de programmation", "A door made for programs: your code asks a question at an address, and receives data and not a page.", "py9.json-answer", "Application programming interface"],
+    ["JSON", "format JSON", "A way to write lists and names with values as text. Most programs use it to talk to each other.", "py9.json-answer", "JavaScript Object Notation"],
+    ["HTTP status", "code de statut HTTP", "The number that comes with every answer: 200 all is well, 404 not found, 500 the server has a problem.", "py9.status"],
+    ["CSV", "fichier CSV", "A table saved as text: one line for each row, with a comma or a semicolon between the columns.", "py9.file-rows", "Comma-separated values"],
+    ["Encoding", "encodage", "The way letters are written in a file. When the wrong one is used to read it, é becomes Ã©. UTF-8 is the usual one.", "py9.file-lines"],
+    ["Cache", "cache", "An answer kept for some time, so as not to ask again. It can be out of date.", "atlas.forms-server-remember"],
+  ]),
+  g("Databases", [
+    ["Database", "base de données", "Tables kept together by a program that answers questions about them.", "py8.first-columns"],
+    ["SQL", "langage SQL", "The language of the questions asked to a database. You say what you want, and not how to find it.", "py8.first-columns", "Structured Query Language"],
+    ["Query", "requête", "One question written in SQL.", "py8.first-rows"],
+    ["NULL", "valeur absente", "In a database, a value that is not known. It is not 0, and it is not equal to anything, not even to another NULL.", "py8.null"],
+    ["Join", "jointure", "Bringing two tables together with a column that they share, such as the number of the customer.", "py8.join"],
+    ["GROUP BY", "regroupement", "One result for each group of rows, such as the revenue of each month. In a spreadsheet, this is a pivot table.", "py8.group"],
+  ]),
+  g("Git and teamwork", [
+    ["Repository", "dépôt", "The folder of a project, with all its past versions.", "atlas.forms-git-first"],
+    ["Commit", "commit, enregistrement", "One saved step of a project, with a sentence that says why.", "atlas.forms-git-first"],
+    ["Branch", "branche", "A separate line of work. You can try something without touching the main version.", "atlas.forms-git-branches"],
+    ["Merge", "fusion", "Bringing the work of a branch into another one.", "atlas.forms-git-branches"],
+    ["Conflict", "conflit", "Two branches changed the same lines. Git cannot choose: a person does.", "atlas.forms-git-conflict"],
+  ]),
+  g("Models and AI", [
+    ["Model", "modèle", "A calculation adjusted on examples, which then gives an answer for a new case.", "py9.model-learn"],
+    ["Training", "entraînement", "Changing the numbers inside a model, little by little, to make fewer mistakes on the examples.", "py9.model-one-step"],
+    ["Overfitting", "surapprentissage", "A model that knows its examples by heart and fails on new cases. Always judge it on data it never saw.", "py9.model-unseen"],
+    ["LLM", "grand modèle de langage", "A model that writes a text one piece after the other, choosing what is likely to come next. Likely does not mean true.", "py9.llm-next-word", "Large language model"],
+    ["Token", "jeton", "The small piece of text that a language model reads and writes: often a part of a word. The price is counted in tokens.", "py9.llm-cost"],
+    ["Prompt", "consigne, invite", "The text sent to a model: what you want, the data, and the form of the answer.", "py9.llm-exam"],
+    ["Hallucination", "hallucination, réponse inventée", "An answer that sounds right and is invented, such as a page that does not exist.", "py9.llm-quotes"],
+    ["RAG", "génération augmentée par la recherche", "Look for the right pages first, then send them to the model with the question.", "py9.llm-search", "Retrieval-augmented generation"],
+    ["Embedding", "plongement, vecteur de sens", "A list of numbers that stands for the meaning of a text. Texts with a similar meaning get similar lists.", "py9.llm-meaning"],
+    ["Agent", "agent", "A program where the model chooses the next step itself, among the tools that you allow.", "py9.llm-agent"],
+  ]),
+];

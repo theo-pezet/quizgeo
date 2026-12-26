@@ -2121,3 +2121,11 @@ Même comparaison que D-242, sur les 91 activités à éditeur libre : quatre ou
 ## D-248 — Deux exercices de hasard allégés, pour la marge du grand contrôle Python
 
 Mesure par exercice du contrôle limité à 300 s : `py9.llm-doubt` et `py9.stat-shuffle` prenaient 68 s sur 260, et une exécution de `stat-shuffle` approchait la garde de 5 s qui avait rendu la PR 184 rouge (D-239). Répétitions du programme de départ : 1 000 → 300 et 2 000 → 500 ; essais de `llm-doubt` : 1 000 → 400, bornes inchangées. Vérifié : 1 500 tirages simulés loin des bornes, 800 exécutions de chaque corrigé sans échec, réponses fausses refusées sur 200 tirages. Le grand contrôle, qui dépassait 300 s ici, prend 250 s. Exercices jamais publiés.
+
+## D-249 — Le lexique couvre aussi le code
+
+**Lacune.** Le lexique (D-245) s'arrêtait au métier, alors qu'un débutant bute autant sur « argument », « selector » ou « commit ».
+
+**Contenu.** `code-words.mjs` : 51 mots (code, pages web, données, bases, Git, IA), avec nom français, définition et activité où le mot se pratique. Trouvés par le filtre de la Bibliothèque et par la recherche générale. Sans le laboratoire web, le mot reste lisible, sans lien. Un essai vérifie que chaque activité existe et parle du sujet ; onze montrent la chose sans dire le terme, et sont déclarées dans l'essai.
+
+**Limites.** Définitions et traductions relues par moi seul. Pas de « Words used here » dans les activités de code. Affichage seulement, rien n'est enregistré.

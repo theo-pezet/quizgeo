@@ -89,11 +89,11 @@ export const TRADE_WORDS = [
 
 const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").replace(/-/g, " ").toLowerCase();
 // Every word of the request is there, accents and capitals aside. The names come first.
-export function findTradeWords(query) {
+export function findTradeWords(query, groups = TRADE_WORDS) {
   const asked = plain(query).split(/\s+/).filter(Boolean);
   const has = (text) => asked.every((w) => plain(text).includes(w));
   const names = (w) => [w.word, w.long, w.fr].join(" ");
-  return TRADE_WORDS.map(({ title, words }) => ({ title, words: [...words.filter((w) => has(names(w))), ...words.filter((w) => !has(names(w)) && has(names(w) + " " + w.text))] })).filter((x) => x.words.length);
+  return groups.map(({ title, words }) => ({ title, words: [...words.filter((w) => has(names(w))), ...words.filter((w) => !has(names(w)) && has(names(w) + " " + w.text))] })).filter((x) => x.words.length);
 }
 
 // Words that also have an everyday meaning, or another one in statistics: they are

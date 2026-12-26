@@ -1,4 +1,5 @@
 import { TRADE_WORDS, findTradeWords } from "./trade-words.mjs";
+import { CODE_WORDS } from "./code-words.mjs";
 import { codeText } from "./code-text.mjs";
 import { formulaLines } from "./sheet/formula-text.mjs";
 import { coach } from "./coaching.mjs";
@@ -1246,10 +1247,23 @@ function compareHtml() {
     .join("")}<p class="comparetrap"><strong>Watch out.</strong> ${esc(q.trap)}</p></details>`).join("")}</div>`;
 }
 // The words of the job, then those of the Academy. Reading them is never recorded.
-const tradeWordRow = (w) => `<tr data-academy-word="${esc(w.word)}"><td><b>${esc(w.word)}</b>${w.long ? `<small>${esc(w.long)}</small>` : ""}</td><td>${esc(w.text)}<small>In French: <span lang="fr">${esc(w.fr)}</span></small><small>Lesson: <button type="button" class="linkish" data-action="l-lesson-${w.lesson}">${esc(lessonById[w.lesson].title)}</button></small></td></tr>`;
+// A word of the web stays readable without ATLAS: only its link is missing.
+const wordGroups = [...TRADE_WORDS, ...CODE_WORDS];
+let webTitles = null;
+function wordLink(w) {
+  const link = (action, title) => `<button type="button" class="linkish" data-action="${esc(action)}">${esc(title)}</button>`;
+  if (w.lesson) return `Lesson: ${link("l-lesson-" + w.lesson, lessonById[w.lesson].title)}`;
+  if (w.activity.startsWith("py")) return `Activity: ${link("py-open-" + w.activity, pyExerciseById[w.activity].title)}`;
+  if (!atlasUI) return "";
+  webModules ??= webReference();
+  webTitles ??= new Map(webModules.flatMap((m) => m.notes).map((n) => [n.action.replace(/^atlas-(?:forms-|lesson-)?open-/, ""), n]));
+  const note = webTitles.get(w.activity);
+  return `Activity: ${link(note.action, note.title)}`;
+}
+const tradeWordRow = (w) => `<tr data-academy-word="${esc(w.word)}"><td><b>${esc(w.word)}</b>${w.long ? `<small>${esc(w.long)}</small>` : ""}</td><td>${esc(w.text)}<small>In French: <span lang="fr">${esc(w.fr)}</span></small><small>${wordLink(w)}</small></td></tr>`;
 const wordTable = (caption, rows) => `<div class="tablewrap"><table class="table wordtable"><caption>${esc(caption)}</caption><thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 function tradeWordsHtml(query) {
-  const found = findTradeWords(query);
+  const found = findTradeWords(query, wordGroups);
   const n = found.reduce((sum, x) => sum + x.words.length, 0);
   return `<p class="tiny muted" role="status">${n ? `${n} word${n > 1 ? "s" : ""}` : "Nothing found. Try the abbreviation, or the French name."}</p>` + found.map((x) => wordTable(x.title, x.words.map(tradeWordRow).join(""))).join("");
 }
@@ -1259,7 +1273,7 @@ function library() {
     heading(
       "LIBRARY",
       "Formulas, words and code",
-      `Every formula used in the labs, the words of the job and the explanations of the Python${atlasUI ? " and web" : ""} exercises, in one place.`,
+      `Every formula used in the labs, the words of the job and of code, and the explanations of the Python${atlasUI ? " and web" : ""} exercises, in one place.`,
     ) +
     `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-compare" aria-selected="${tab === "compare"}" aria-controls="libpanel" tabindex="${tab === "compare" ? 0 : -1}" data-action="library-tab-compare">Compare</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Words</button><button type="button" role="tab" id="lib-tab-python" aria-selected="${tab === "python"}" aria-controls="libpanel" tabindex="${tab === "python" ? 0 : -1}" data-action="library-tab-python">Python</button>${atlasUI ? `<button type="button" role="tab" id="lib-tab-web" aria-selected="${tab === "web"}" aria-controls="libpanel" tabindex="${tab === "web" ? 0 : -1}" data-action="library-tab-web">Web</button>` : ""}</div>` +
     (tab === "python"
@@ -1269,7 +1283,7 @@ function library() {
       : tab === "web"
       ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-web" class="section"><input class="field filter" id="webSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the web lessons" placeholder="Search flex, label, addEventListener…"><div class="panel" id="webNotes">${webNotesHtml("")}</div></div>`
       : tab === "words"
-      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><h2>Words of the job</h2><input class="field filter" id="wordSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the words" placeholder="Search CAC, churn, marge…"><div id="tradeWords">${tradeWordsHtml("")}</div><h2>Words of the Academy</h2>${wordTable("How the Academy works", ACADEMY_WORDS.map(([w, d], wi) => `<tr data-academy-word="${esc(w)}" data-word-index="${wi}"><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join(""))}</div>`
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><h2>Words of the job and of code</h2><input class="field filter" id="wordSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the words" placeholder="Search CAC, marge, commit…"><div id="tradeWords">${tradeWordsHtml("")}</div><h2>Words of the Academy</h2>${wordTable("How the Academy works", ACADEMY_WORDS.map(([w, d], wi) => `<tr data-academy-word="${esc(w)}" data-word-index="${wi}"><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join(""))}</div>`
       : `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-formulas" class="section"><input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div></div>`)
   );
 }
@@ -1378,7 +1392,7 @@ function buildSearchIndex() {
       question: q.id,
     });
   }
-  for (const w of TRADE_WORDS.flatMap((x) => x.words))
+  for (const w of wordGroups.flatMap((x) => x.words))
     add({ kind: "word", category: "Word", title: w.word, subtitle: w.text, keywords: [w.long, w.fr, "glossary word definition"].join(" "), word: w.word });
   for (const [word, definition] of ACADEMY_WORDS) {
     add({
