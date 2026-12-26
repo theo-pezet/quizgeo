@@ -4,7 +4,7 @@
 // do not, on their own, prove understanding — the correction says so.
 
 import { parse, evaluateSheet, references, isError, sheetBounds } from "./formula.mjs";
-import { repairAdvice } from "./repair.mjs";
+import { repairAdvice, withoutRound } from "./repair.mjs";
 
 const close = (x, expected, decimals) => typeof x === "number" && Math.abs(x - expected) <= 0.5 * 10 ** -decimals + 1e-9;
 const show = (v) => (isError(v) ? v.code : typeof v === "number" ? String(Math.round(v * 10000) / 10000) : String(v));
@@ -42,7 +42,14 @@ export function gradeSheet(sheet, fields, answers) {
   const isRight = (f, candidate) =>
     [{ cells: {}, expected: { [f.key]: f.expected } }, ...sheet.variants].every((v) =>
       close(evaluateSheet({ ...sheet.cells, ...v.cells, ...formulas, [f.key]: candidate }, bounds, tables, [f.key])[f.key], v.expected[f.key], f.decimals));
-  const whereItGoesWrong = (f) => repairAdvice(formulas[f.key], (candidate) => isRight(f, candidate), {
+  // A ROUND on the way: each cell looks right, and the next ones are not.
+  const roundedTooSoon = (f) => {
+    const whole = Object.fromEntries(Object.entries(formulas).map(([k, text]) => [k, /ROUND/i.test(text) ? withoutRound(text) : text]));
+    if (Object.entries(whole).every(([k, text]) => text === formulas[k])) return null;
+    return [{ cells: {}, expected: { [f.key]: f.expected } }, ...sheet.variants].every((v) => close(evaluateSheet({ ...sheet.cells, ...v.cells, ...whole }, bounds, tables, [f.key])[f.key], v.expected[f.key], f.decimals))
+      ? "ROUND removes decimals that the calculation still needs. Leave all of them in the cell, and round only the figure you write in a report." : null;
+  };
+  const whereItGoesWrong = (f) => roundedTooSoon(f) ?? repairAdvice(formulas[f.key], (candidate) => isRight(f, candidate), {
     key: f.key,
     cells: [...readable, ...fields.map((x) => x.key)].filter((k) => k !== f.key),
     numbers: sheet.cells,

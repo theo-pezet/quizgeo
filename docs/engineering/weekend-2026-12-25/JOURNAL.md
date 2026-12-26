@@ -334,3 +334,4 @@
 - HTML et CSS : les solutions réécrites de 28 façons équivalentes ; deux refus injustes corrigés, `rgb(1 2 3)` et `&euro;` (D-190). Node complet : 975 réussis, 0 échec.
 - JavaScript et Python : 3 539 réécritures équivalentes des solutions, aucun refus injuste ; trois conseils JavaScript corrigés, dont `DOMContentLoaded` (D-191).
 - PR 167 : un test de navigateur cherchait un bouton par son nom et non par son texte ; test corrigé, nouvelle CI.
+- Tableur : 288 réécritures des formules ; un `ROUND` placé trop tôt est maintenant expliqué (D-192).

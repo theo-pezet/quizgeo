@@ -1569,3 +1569,13 @@ Chaque mauvaise mesure choisie dit à quelle question elle répond. Chaque erreu
 - `element.ariaInvalid = …` : la page donne la bonne écriture.
 
 **Limites.** Réécritures automatiques, pas de vrais débutants. Mesure faite une fois avec TypeScript et Prettier, qui ne sont pas dans le projet : elle n'est pas un test permanent, contrairement à D-190. Les Modules 2 et 3 d'ATLAS ont été mesurés à part, dans le navigateur : 153 réécritures, aucun refus injuste ; leur phrase sur un outil absent ne parle plus de « isolated prototype ».
+
+## D-192 — Tableur : dire quand un `ROUND` arrive trop tôt
+
+**Pourquoi.** Même mesure que D-190 et D-191, sur les 21 exercices de tableur : 288 réécritures des formules (minuscules, espaces, `$`, `=+`, `;`, liste de cellules à la place d'une plage, noms français…). Tout ce qui est juste est accepté, et `SOMME` ou `MOYENNE` reçoivent le nom anglais. Un cas était mal expliqué : arrondir au milieu d'un calcul.
+
+**Avant.** La cellule arrondie semblait juste, la suivante était refusée avec « a figure may be typed inside the formula » (faux), ou sans aucune phrase.
+
+**Décision.** Si la formule devient juste une fois ses `ROUND` retirés, la correction le dit. Le verdict ne change jamais : seule la phrase change.
+
+**Limite.** `IFERROR` et `COUNT` restent refusés dans les anciennes feuilles qui ne les enseignent pas, avec la liste des fonctions disponibles.
