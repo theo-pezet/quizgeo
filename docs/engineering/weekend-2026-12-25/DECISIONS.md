@@ -2818,7 +2818,7 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 
 ## D-325 — Une progression abîmée ne bloque plus un exercice
 
-**Constat.** Une vraie progression Finance a été abîmée au hasard, un endroit à la fois ; 354 versions que le chargement accepte ont été ouvertes dans Chromium, sur chaque page. L'application n'est jamais tombée et rien n'a été perdu. Mais 32 dégâts dans l'énoncé gardé d'un exercice ouvert rendaient cet exercice muet pour toujours : un clic, et rien.
+**Constat.** Une vraie progression Finance a été abîmée au hasard, un endroit à la fois ; 354 versions que le chargement accepte ont été ouvertes dans Chromium, sur chaque page. L'application n'est jamais tombée et rien n'a été perdu. Mais 37 dégâts dans l'énoncé gardé d'un exercice ouvert rendaient cet exercice muet pour toujours : un clic, et rien.
 
 **Décision.** À l'ouverture, `openedItem` vérifie que l'énoncé gardé est affichable. Sinon il est refait à partir du générateur et du numéro de cas figés : même exercice, mêmes aides déjà comptées. Un énoncé affichable n'est jamais remplacé, même ancien. La règle de chargement ne change pas : la durcir aurait rendu toute une sauvegarde illisible pour un seul exercice.
 
