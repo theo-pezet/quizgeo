@@ -2922,3 +2922,17 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 **Contrôles.** Ancien et nouveau code comparés : 295 000 textes pour la mise en forme et les formules, 60 000 erreurs Python, 32 000 programmes Python, 40 000 requêtes SQL et 40 000 programmes JavaScript abîmés au hasard. Aucun écart. Le test est rouge sur l'ancien code. 863 tests Node, 252 tests Node Python, 7 tests navigateur du démarrage.
 
 **Limites.** Aucun vieil iPhone, ni aucun Safari 15, n'était disponible : le plancher vient des tables de compatibilité que je connais, et la liste des écritures surveillées est la mienne. Le laboratoire Python peut demander un navigateur plus récent ; dans ce cas il le dit et le reste du site s'ouvre.
+
+## D-333 — Tout le site dans le moteur de l'iPhone
+
+**Constat.** La CI essayait ATLAS dans WebKit, le moteur de Safari. Finance, missions, passeport, sauvegarde et leçons Python n'y avaient jamais tourné, alors que beaucoup d'apprenants lisent sur un téléphone. Premier essai complet : environ 490 tests, trois échecs.
+
+1. **« Try again » demandait deux appuis.** Quand un fichier n'arrive pas, WebKit s'en souvient et ne le redemande pas au premier rechargement. Mesuré de seize façons (connexion coupée ou erreur 503, avec ou sans en-tête de cache) : toujours le même résultat. Chromium et Firefox n'ont pas ce défaut. La page redemande maintenant le fichier manquant avant de se recharger. S'il n'arrive toujours pas, elle reste ouverte et le dit.
+2. **« The first time takes longer » pouvait ne jamais s'afficher** : la phrase dépendait d'une animation. C'est maintenant une simple minuterie.
+3. Un test publié ne sait pas simuler un stockage lent dans WebKit. La page y est juste. Le test publié reste intact et tourne toujours dans Chromium ; un équivalent, écrit pour tous les moteurs, le remplace dans WebKit.
+
+**Décision.** Trois groupes de plus dans la CI : chaque fichier de test passe désormais dans Chromium et dans WebKit, et un contrôle le vérifie. Aucune protection n'est retirée. Dépôt public : ces minutes de CI ne coûtent rien.
+
+**À savoir.** La mémoire du navigateur utilisée par Finance est deux fois plus petite dans WebKit. D'après la mesure de capacité faite dans Chrome, l'historique y tiendrait environ 4 000 exercices au lieu de 8 000 (estimation, non mesurée).
+
+**Limites.** Le WebKit de Playwright est proche de Safari, mais ce n'est pas Safari, et aucun iPhone n'a été utilisé. Firefox reste limité à ATLAS et à l'isolation Python. Relu par moi seul.
