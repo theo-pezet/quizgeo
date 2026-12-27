@@ -136,7 +136,7 @@ const NAMES = Object.entries({
   "margin of error, marge d'erreur": "confidence interval",
   "index match, index equiv": "vlookup",
   "context window, memory of the model": "what it forgets",
-  "await, async await, xhr, ajax": "talk to a server",
+  "await, async await, xhr, ajax, fetch api, promise, promises": "say what is happening",
   "ga4, google analytics, analytics tool, tag manager, gtm, event tracking, tracking plan, matomo": "record what really happened",
   "power bi, looker, looker studio, data studio, metabase": "dashboard",
   "alt, alt text, alt attribute, alternative text, texte alternatif": "picture, and its words",
