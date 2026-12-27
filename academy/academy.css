@@ -3028,6 +3028,15 @@ button.sheetref {
   padding: 0;
   border-radius: 2px;
 }
+/* The whole cell inserts its reference, and not only its text. */
+table.sheet td:not(.answer) {
+  position: relative;
+}
+button.sheetref::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
 table.sheet td.num button.sheetref,
 table.sheet td.num {
   text-align: right;
@@ -4302,6 +4311,16 @@ p.tag {
   .field,
   .sheetcell {
     font-size: 1rem;
+  }
+  /* A finger needs more room than a mouse. */
+  summary {
+    padding-block: 5px;
+  }
+  label.check {
+    padding-block: 4px;
+  }
+  input[type="range"] {
+    min-height: 32px;
   }
   .sheetcell::placeholder {
     font-size: var(--size-s);

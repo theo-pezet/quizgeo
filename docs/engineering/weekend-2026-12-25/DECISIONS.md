@@ -3183,3 +3183,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** La même rangée pour les cellules, avec les signes d'une formule, `=` en premier. Aucun nom de fonction : ce serait donner la réponse. Sur ordinateur, rien ne change.
 
 **Contrôle.** Un test écrit `=SUM(C2:$C$4)` avec les signes et une référence touchée dans la feuille ; la ligne du dessus et le résultat suivent, le clavier reste ouvert. **Limite.** Écran tactile simulé ; le vrai clavier d'un téléphone n'a pas été essayé.
+
+## D-359 — Des zones assez grandes pour un doigt
+
+**Constat.** Tous les boutons des pages et de cinq ateliers mesurés au format téléphone. Un vrai défaut : dans le tableur, toucher une case insère sa référence, mais seul le texte réagissait, soit 20 px sur 32. Un doigt posé au bord ne faisait rien. Les titres à déplier et les cases à cocher faisaient 23 px.
+
+**Décision.** Toute la case réagit, à la souris aussi. Sur écran tactile, titres, cases à cocher et curseurs de réglage sont plus hauts.
+
+**Contrôle.** Un test touche deux coins d'une case : rouge avant, vert après. **Limite.** Mesures dans Chromium, sans vrai doigt. L'aperçu des pages de l'apprenant n'est pas concerné.
