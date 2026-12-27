@@ -58,11 +58,17 @@ export const PAGE_TAGS = Object.freeze({
 const NOT_DRAWN = new Set(["action", "method", "autofocus"]);
 const PHRASE = new Set("a strong em b i small mark abbr code span br img input select textarea button label".split(" "));
 
+// Attributes that people invent, and the one that does this work.
+const ATTRIBUTES = { a: { link: "href", url: "href", to: "href", src: "href", address: "href" }, img: { href: "src", source: "src", url: "src", link: "src", picture: "src", file: "src", description: "alt", text: "alt", caption: "alt", legend: "alt" }, label: { field: "for", input: "for", "for-id": "for" }, input: { default: "value", hint: "placeholder", mandatory: "required", obligatory: "required" } };
 function attributeProblem(tag, name, value) {
   const at = `<${tag}>`;
+  const meant = Object.hasOwn(ATTRIBUTES, tag) && Object.hasOwn(ATTRIBUTES[tag], name) ? ATTRIBUTES[tag][name] : null;
+  if (meant) return `${name} is not an attribute of ${at}. Here, it is called ${meant}: ${meant}="…".`;
   if (name.startsWith("on")) return `${name} on ${at} is JavaScript. This page is only HTML and CSS: remove it.`;
   if (name === "style") return `Remove the style attribute of ${at} and write a rule in the <style> block.`;
   const rule = Object.hasOwn(COMMON, name) ? COMMON[name] : Object.hasOwn(PAGE_TAGS[tag], name) ? PAGE_TAGS[tag][name] : null;
+  if (!rule && /^["']/.test(name)) return `The = is missing in ${at}, just before ${name.slice(0, 40)}.`;
+  if (!rule && /^[a-z-]+:["']/.test(name)) return `In HTML, an attribute takes = and not :. Write ${name.replace(/:.*/, "")}="…" in ${at}.`;
   if (!rule && /["']/.test(name)) return `The = is missing in ${at}: write ${name.replace(/["'].*/, "")}="…".`;
   const near = rule ? null : closest(name, [...Object.keys(COMMON), ...Object.keys(PAGE_TAGS[tag])]);
   if (near) return `${name} is not an attribute of ${at}. Did you mean ${near}?`;
@@ -74,6 +80,11 @@ function attributeProblem(tag, name, value) {
   if (name === "href") return /^http:/i.test(value.trim()) ? "Write https:// and not http://: without the s, anyone on the way can read or change the page." : `This address is not understood. For a part of this page, write # and its id: href="#order". For another site, write its whole address: href="https://…".`;
   if ((name === "width" || name === "height") && tag === "img") return `${name}="${value.slice(0, 20)}" is not a whole number. Write ${name}="600", without px.`;
   if (tag === "input" && name === "type" && /^(?:submit|button|reset|image)$/i.test(value.trim())) return "For a button, write <button>Send</button>: its text goes between the two tags.";
+  if (name === "class" && !value.trim()) return `class has no value on ${at}. Write class="…" with a name, or remove it.`;
+  if (name === "class" && /(?:^|\s)\.[A-Za-z]/.test(value)) return `The dot is for CSS only. In HTML, write class="${value.trim().replace(/(^|\s)\./g, "$1").slice(0, 40)}".`;
+  if ((name === "id" || name === "for") && ID.test(value.trim().replace(/^#/, "")) && value.trim()[0] === "#") return `The # is for CSS and for links. Here, write ${name}="${value.trim().slice(1, 41)}".`;
+  if ((name === "id" || name === "for") && /\S\s+\S/.test(value)) return `${name}="${value.slice(0, 40)}": an id is one name, without spaces. Write ${name}="${value.trim().replace(/\s+/g, "-").slice(0, 40)}".`;
+  if ((name === "class" || name === "id" || name === "for") && /^\d/.test(value.trim())) return `${name}="${value.slice(0, 40)}": the name starts with a letter, such as step1.`;
   return `${name}="${value.slice(0, 40)}" is not a value of ${name} on ${at} in this course.`;
 }
 
@@ -85,13 +96,36 @@ const blank = (source, re) => source.replace(re, (m) => m.replace(/[^\n]/g, " ")
 const DATA = /<script\s+type\s*=\s*(["'])application\/ld\+json\1\s*>([\s\S]*?)<\/script\s*>/gi;
 const STYLE = /<style(?:\s[^>]*)?>([\s\S]*?)<\/style\s*>/gi;
 
+// Tags that people invent, and the one that does this work. <paragraph> is left
+// out: an exercise asks the learner to find it (start-curriculum.mjs).
+const INVENTED = {
+  bold: "strong", italic: "em", title1: "h1", title2: "h2", title3: "h3", heading: "h2", heading1: "h1", heading2: "h2", heading3: "h3", h7: "h6", h0: "h1", text: "p", par: "p", para: "p",
+  list: "ul", item: "li", photo: "img", box: "div", block: "div", container: "div", row: "tr", column: "td", cell: "td", field: "input", dropdown: "select", choice: "option", quote: "blockquote", url: "a", linebreak: "br", newline: "br",
+};
+// Signs in the wrong place. Read only when the tags do not match.
+function signSlip(html) {
+  const line = (at) => `on line ${html.slice(0, at).split("\n").length}`;
+  let m = /<\s+\/?\s*([a-z][a-z0-9]*)\s*>/i.exec(html);
+  if (m && Object.hasOwn(PAGE_TAGS, m[1].toLowerCase())) return `No space just after the < ${line(m.index)}: write ${m[0].replace(/\s+/g, "")}.`;
+  m = /<\\([a-z][a-z0-9]*)\s*>/i.exec(html);
+  if (m) return `The closing tag takes a / ${line(m.index)}, not a \\: </${m[1]}>.`;
+  m = /<([a-z][a-z0-9]*)\s*\/>/i.exec(html);
+  if (m && Object.hasOwn(PAGE_TAGS, m[1].toLowerCase()) && !VOID.has(m[1].toLowerCase())) return `<${m[1]}/> ${line(m.index)} opens a tag. To close it, the / goes first: </${m[1]}>.`;
+  return "";
+}
+// A comment without its end hides the rest of the page.
+function openComment(code) {
+  const m = /<!--(?![\s\S]*?-->)[\s\S]*$/.exec(code.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, " ")));
+  return m && /<\/?[a-z]/i.test(m[0]) ? `The comment that starts on line ${code.slice(0, m.index).split("\n").length} never ends: write -->. It hides everything after it.` : "";
+}
+
 // <aticle>: named before the tags that no longer match because of it.
 function misspelledTag(html) {
   const known = [...Object.keys(PAGE_TAGS), "style"];
   for (const m of html.matchAll(/<(\/?)([a-z][a-z0-9]*)(?=[\s>\/])/gi)) {
     const tag = m[2].toLowerCase();
     if (known.includes(tag) || DOCUMENT_TAGS.has(tag) || VOID.has(tag) || ELSEWHERE.has(tag)) continue;
-    const near = tag === "ig" || tag === "im" ? "img" : closest(tag, known);
+    const near = tag === "ig" || tag === "im" ? "img" : Object.hasOwn(INVENTED, tag) ? INVENTED[tag] : closest(tag, known);
     if (near) return `<${m[1]}${tag}> on line ${html.slice(0, m.index).split("\n").length} is not a tag. Did you mean <${m[1]}${near}>?`;
   }
   return "";
@@ -274,9 +308,12 @@ export function readPage(source, { scheme = null } = {}) {
   const loose = /<\/?style/i.test(html) ? "The <style> block is not closed. Write </style> after your last rule." : "";
   const curly = CURLY_ATTRIBUTE.exec(html);
   const script = /<script\b[^>]*>\s*[{[]/i.test(html) ? 'These data need <script type="application/ld+json">, and </script> after them. With another type, a browser would run them as JavaScript.' : "";
+  const unbalanced = balanceProblem(html), invented = misspelledTag(html);
+  // Said once: the same tag, without the line and the right name, adds nothing.
+  const again = /^<\/?([a-z0-9]+)> on line/.exec(invented)?.[1];
   const problems = [
-    script || misspelledTag(html) || loose || (curly ? `The quotes around the value of ${curly[1].toLowerCase()} are curly. HTML needs straight ones: ${curly[1].toLowerCase()}="…". Phones and documents often change them.` : balanceProblem(html)),
-    ...(curly ? [] : inTree),
+    openComment(code), script || invented || loose || (curly ? `The quotes around the value of ${curly[1].toLowerCase()} are curly. HTML needs straight ones: ${curly[1].toLowerCase()}="…". Phones and documents often change them.` : unbalanced && (signSlip(html) || unbalanced)),
+    ...(curly ? [] : inTree.filter((problem) => !again || script || problem !== foreignTag(again))),
     ...(theme?.problems ?? []).map((problem) => `CSS: ${problem}`),
     ...css.errors.map((e) => `CSS: ${e.message}`),
     parsed.limitsExceeded.length || css.limitsExceeded.length ? "The page is too long for this exercise." : "",

@@ -3051,3 +3051,13 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** `atlas/css-slips.mjs`, lu en dernier : les conseils déjà précis ne changent pas. Il donne le mot juste, ou la propriété qui fait ce travail. Pour `visibility` ou `z-index`, il dit que c'est du CSS valide, mais hors du cours. Rien de refusé n'est accepté, rien d'accepté n'est refusé.
 
 **Contrôle.** 44 écritures fausses, et chaque correction proposée passe dans le même analyseur. Anciens tests inchangés. **Limite.** Liste choisie par moi ; le défaut existe dans QA9.
+
+## D-343 — Les balises et les attributs inventés
+
+**Constat.** 66 morceaux de HTML essayés dans les pages d'ATLAS. L'essentiel était bien expliqué. Mais `<bold>` proposait `<ol>`, `<a link="…">` proposait `lang`, `< h1>` était compté comme une balise jamais ouverte, et un commentaire jamais fermé cachait le reste de la page sans un mot.
+
+**Décision.** Une petite table donne la vraie balise et le vrai attribut. Une même balise inconnue n'est plus signalée deux fois. `<paragraph>` garde son ancien message : l'exercice « repair » demande justement de trouver la bonne balise.
+
+**Effet sur la notation.** Un seul cas change : un commentaire ouvert, jamais fermé, et suivi de balises est maintenant un problème. Avant, ces balises disparaissaient déjà de la page.
+
+**Contrôle.** 19 fautes, et chaque correction proposée donne une page sans problème. Anciens tests inchangés. **Limite.** Liste choisie par moi. Les modules 0 et 1, plus anciens, gardent leur message court.
