@@ -598,6 +598,26 @@ export const WHY_NOT = {
     ["The sales that only", "They are taken away already: €720 for the lamps, and €240 for the shelves."],
     ["The subscription", "€110 is taken away for two months."],
   ],
+  "mission.recall.signal": [
+    ["Batch A has no", "40 lamps cannot prove this for 700. If one lamp in 13 were too hot, this test would still find none about one time in 25."],
+    ["The test of", "Nothing says so: the same people made the same test on both batches."],
+    ["Batch A is as", "With the 15% of batch B, 40 lamps would show about 6. This test found none."],
+  ],
+  "mission.recall.wait": [
+    ["The supplier must", "Nothing shows it. The supplier may be right, and the decision is the same."],
+    ["A laboratory always", "It may find nothing. Then we start to sell again."],
+    ["The other lamps", "Perhaps, and this is not a reason. The question is what happens if the lamp is dangerous."],
+  ],
+  "mission.recall.reach": [
+    ["Send the same", "The people in town gave no address: they will not receive it. On the site, the silent ones have had it already."],
+    ["Stop there", "About 39 lamps too hot are still in houses. Many people have not seen the message."],
+    ["Wait until", "In one week, the poster brought 10 answers for 110 lamps. People who live far away do not walk past the door."],
+  ],
+  "mission.recall.cost": [
+    ["The title is", "Its length is good. What it hides is the problem: nobody unplugs a lamp because of it."],
+    ["People will all", "The title does not change what they choose. It changes how many people understand that they are in danger."],
+    ["The supplier will", "This may be true with any title. It is not the reason why this one is wrong."],
+  ],
   "mission.quiet.who": [
     ["Someone who did not", "The shop does not know it. Many people are happy with a lamp and do not need a second one yet."],
     ["Someone lost", "Some of them will come back alone: 18 in this group, if the habit holds."],

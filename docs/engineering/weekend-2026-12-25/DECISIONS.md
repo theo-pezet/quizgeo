@@ -2481,3 +2481,29 @@ Seizième mission, écrite pour mettre la leçon D-286 au service d'une décisio
 **Contrôles.** Chaque chiffre retrouvé par un second calcul à partir des tableaux lus par l'élève. Une garde existante a refusé ma première version : la bonne réponse était trop souvent la plus longue. Réécrite.
 
 **Limites.** Cas inventé. La comparaison suppose que les trois produits auraient suivi la même saison que les autres : c'est dit. Les petits nombres peuvent être de la chance : dit aussi. Le texte de l'élève n'est pas noté par la machine.
+
+## D-290 — Web : la page qui demande un devis
+
+La compétence « page d'arrivée » n'avait qu'un exercice : une compétence prouvée une seule fois ne dit pas grand-chose. `forms-page-quote` la reprend pour des entreprises, avec une idée nouvelle : remplacer « des centaines de clients satisfaits » par un fait que l'on peut vérifier. Comme dans la première, tout est déjà écrit sur la page, au mauvais endroit.
+
+**Contrôles.** Dix-huit erreurs plausibles refusées par le contrôle prévu avec le bon message, une autre bonne page acceptée.
+
+**Limites.** Les règles lisent des mots et des chiffres : une vantardise hors de la liste passe. Entreprise et chiffres inventés. L'exercice dit de demander l'accord d'un client avant de le nommer, il ne peut pas le vérifier.
+
+## D-291 — SQL : le rapport qui lit toute la table, et des synonymes surveillés
+
+**L'exercice.** `py9.sql-slow` : un rapport juste mais lent. L'apprenant crée un index et réécrit la condition pour que la base puisse s'en servir. Le correcteur lit le plan de SQLite, pas la forme de la requête : une autre écriture qui lit seulement le mois est acceptée.
+
+**La recherche.** Un mot écrit dans deux lignes de synonymes ne menait plus qu'à la dernière, sans erreur nulle part ; les deux sujets sont maintenant trouvés. « ajax » et trois autres mots visaient un nom qui n'existe pas dans la recherche. Un test parcourt désormais toutes les destinations dans la page.
+
+**Contrôles.** 60 tirages sans échec, huit mauvaises réponses refusées, deux autres bonnes réponses acceptées. Les mutants survivants ne changent que les données d'exemple. Le même genre de doublon a été cherché dans tout le code : cinq cas aux valeurs identiques, sans effet.
+
+**Limites.** SQLite seulement ; index sur plusieurs colonnes et coût des écritures seulement cités. La durée n'est pas mesurée, seul le plan est lu.
+
+## D-292 — Mission : la lampe qui chauffe trop
+
+Aucune activité ne parlait de crise, alors qu'un directeur marketing en écrit souvent le premier message. Dix-septième mission : quatre messages de clients, un fournisseur qui demande d'attendre, 500 lampes vendues. L'apprenant mesure le problème lui-même (le nombre de plaintes mesure ceux qui écrivent, pas les lampes dangereuses), compare les deux erreurs possibles, compte les réponses lieu par lieu, chiffre le rappel, puis écrit au propriétaire et aux acheteurs. La réponse modèle dit le danger et « débranchez » avant de parler d'argent.
+
+**Contrôles.** Chaque chiffre recalculé dans un test séparé, erreurs habituelles nommées, parcours complet à 390 px. La règle européenne citée (choix entre au moins deux solutions : réparation, remplacement, remboursement ; modèle d'avis de rappel) a été vérifiée par une recherche : règlement (UE) 2023/988, articles 36 et 37, et règlement d'exécution 2024/1435.
+
+**Limites.** Cas et chiffres inventés ; 6 lampes sur 40 est un petit essai, c'est dit. Pas un conseil juridique : l'autorité à prévenir, les délais et le modèle d'avis ne sont pas détaillés. Le texte de l'apprenant n'est pas noté.

@@ -340,6 +340,7 @@ export const REFERENTIALS = Object.freeze({
   "py9.sql-every-price@1": freezeTests({"q_all":"python.sql-from-python.read","q_undo":"python.sql-from-python.read","q_look":"python.sql-from-python.read","q_null":"python.sql-from-python.read","q_twice":"python.sql-from-python.read","q_night":"python.sql-from-python.read"}),
   "py9.sql-price@1": freezeTests({"test_one_price":"python.sql-from-python.write","test_old_price":"python.sql-from-python.write","test_unknown_product":"python.sql-from-python.write","test_saved":"python.sql-from-python.write","test_both_or_none":"python.sql-from-python.write","test_another_shop":"python.sql-from-python.write"}),
   "py9.sql-forget@1": freezeTests({"test_newsletter":"python.sql-from-python.write","test_orders":"python.sql-from-python.write","test_numbers":"python.sql-from-python.write","test_nobody_else":"python.sql-from-python.write","test_saved":"python.sql-from-python.write","test_together":"python.sql-from-python.write","test_another_shop":"python.sql-from-python.write"}),
+  "py9.sql-slow@1": freezeTests({"test_same_result":"python.sql-queries.debug","test_prepare_again":"python.sql-queries.debug","test_reads_the_month_only":"python.sql-queries.debug","test_other_years":"python.sql-queries.debug"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

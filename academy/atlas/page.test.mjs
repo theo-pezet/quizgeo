@@ -38,7 +38,7 @@ test("each solution passes; each starter fails what it asks, and is clean code",
     const solved = grade(i, i.solution);
     assert.deepEqual(failed(solved), [], i.id);
     assert.ok(Object.values(solved.skills).every(Boolean));
-    const kept = /repair|search|guide|share|data|landing/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
+    const kept = /repair|search|guide|share|data|landing|quote/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
     assert.deepEqual(failed(grade(i, i.starter)), Object.keys(i.checks).filter((c) => !kept.includes(c)), i.id);
     assert.notDeepEqual(failed(grade(i, "")), [], i.id);
   }
@@ -176,6 +176,24 @@ const MUTANTS = [
   ["search", "read more", "delivery times and prices", "Read more…", ["links-speak"], "put the subject in the link"],
   ["search", "a link removed", '<a href="#delivery">delivery times and prices</a>', "see below", ["links-speak"], "No link goes to #delivery"],
   ["search", "a price lost", "100 cm wide: €52. ", "", ["promise-kept", "nothing-lost"], "is not in the page"],
+  ["quote", "a vague heading", "Lamps for your office: your quote in one working day", "Light for modern spaces: your quote in one working day", ["promise-first"], "lamps for an office"],
+  ["quote", "nobody says when", " in one working day", " quickly", ["promise-first"], "when the quote arrives"],
+  ["quote", "no quote in the first lines", ": your quote in one working day</h1>", " in one working day</h1>", ["promise-first"], "promised a quote"],
+  ["quote", "the price is lost", / *<p>From 10 lamps.*\n/, "", ["offer-clear"], "no price"],
+  ["quote", "from how many?", "From 10 lamps, the", "The", ["offer-clear"], "From how many"],
+  ["quote", "the proof is lost", / *<p>In 2025.*\n/, "", ["proof-real"], "nothing proves"],
+  ["quote", "a boast stays", "In 2025, we", "Trusted by hundreds of companies. In 2025, we", ["proof-real"], "Everybody can write that"],
+  ["quote", "the best lamps", "In 2025, we", "The best lamps! In 2025, we", ["proof-real"], "Everybody can write that"],
+  ["quote", "the newsletter stays", "    <h2>Good", '    <form action="/letter" method="post"><label for="n">News</label><input id="n" name="n" type="email"></form>\n    <h2>Good', ["one-way"], "2 forms"],
+  ["quote", "a small menu", "  <main>", '  <nav><a href="#email">Quote</a></nav>\n  <main>', ["one-way"], "menu"],
+  ["quote", "the phone too", "      <button>", '      <label for="phone">Phone</label>\n      <input id="phone" name="phone" type="tel">\n      <button>', ["asks-little"], "“Phone”"],
+  ["quote", "any text for the number", 'type="number" min="10" ', "", ["asks-little"], "a few"],
+  ["quote", "from one lamp", ' min="10"', "", ["asks-little"], "starts at 10"],
+  ["quote", "the project is required", 'rows="3"', 'rows="3" required', ["asks-little"], "#message is required"],
+  ["quote", "the number can stay empty", 'min="10" required', 'min="10"', ["asks-little"], "#lamps is not required"],
+  ["quote", "a label left alone", "      <button>", '      <label for="job">Job</label>\n      <button>', ["asks-little"], "has lost its field"],
+  ["quote", "Submit", "Get my quote", "Submit", ["button-speaks"], "after the click"],
+  ["quote", "no guarantee", "Each lamp is guaranteed for five years.", "Thank you.", ["nothing-lost"], "guaranteed"],
   ["landing", "Welcome stays", "Pier lamp: 15% off until 30 June</h1>", "Welcome!</h1>\n    <p>Pier lamp: 15% off until 30 June</p>", ["promise-first"], "The advert spoke of the Pier lamp"],
   ["landing", "the date is lost", " until 30 June", "", ["promise-first"], "until 30 June"],
   ["landing", "the discount far away", "Pier lamp: 15% off until 30 June</h1>", "Pier lamp</h1>\n    <p>Green.</p>\n    <p>Small.</p>\n    <p>15% off until 30 June.</p>", ["promise-first"], "15% off"],
@@ -234,6 +252,7 @@ const OTHERS = [
   ["search", change("search", ["Pine wall shelves, 60 and 100 cm | Harbor &amp; Pine", "Wall Shelves in Solid Pine – Harbor and Pine"], [/ content="Solid.*?"/, ' content="Wall shelves in solid pine wood: 60 cm (€35) or 100 cm (€52). Free delivery from €50, 3 days in France."'], ["<h1>Pine wall shelves</h1>", "<h1>Wall shelves in solid pine</h1>"])],
   ["search", change("search", [/<!doctype html>\n<html lang="en">\n<head>\n/, '<html lang="en">'], ["</head>\n<body>\n", ""], ["</body>\n", ""], ["  <main>", "<main>"])],
   ["search", change("search", [/<title>(.*)<\/title>\n(.*)\n/, "$2\n<title>$1</title>\n"], ["See <a", "<strong>New?</strong> <a"], ["how to hang a shelf", "Learn more about hanging a shelf"])],
+  ["quote", change("quote", ["Lamps for your office: your quote in one working day</h1>", "Office lamps, from ten pieces</h1>\n    <h2>You receive a quote within 1 working day</h2>"], ["From 10 lamps, the Pier lamp costs <strong>€21</strong> instead of €24, without VAT.", "€21 each."], ["In 2025, we made the lamps of 38 offices. The library", "The library"], ["Get my quote", "Send me a price"], [/ *<label for="message">.*\n.*\n/, ""])],
   ["landing", change("landing", ["Pier lamp: 15% off until 30 June</h1>", "Your Pier lamp</h1>\n    <h2>Until June 30: 15 % off</h2>"], ["<strong>€20.40</strong> instead of €24. Delivered in three days in France.", "€24, now €20.40, at your door in 3 days."], ["30 days to send it back", "thirty days to change your mind"], ["Keep a lamp for me at €20.40", "Get my lamp"])],
   ["landing", change("landing", [/: <a href="#conditions">.*?<\/a>/, ""], ['<label for="email">Your email</label>\n      <input id="email" name="email" type="email" autocomplete="email" required>', '<label>Email <input id="email" name="mail" type="email" required></label>'])],
   ["product", change("product", ["#product { display: grid; gap: 24px; }", "#product { display: flex; flex-direction: column; gap: 24px; }"], ["#product { grid-template-columns: 1fr 1fr; }", "#product { flex-direction: row; }"])],
@@ -362,6 +381,7 @@ const FINGERPRINTS = {
   "atlas.forms-page-letter-repair@1": "ba8f42a4735f452cf720afa1bba36bb1",
   "atlas.forms-page-pictures@1": "4a1fce074c09cb0d3b81ae6519d8165f",
   "atlas.forms-page-product@1": "9171bb4917f8f52fdd363a7a038968c9",
+  "atlas.forms-page-quote@1": "abc8e1b3249eabcc1e238f9e287d27c6",
   "atlas.forms-page-repair@1": "1f09ec7f5cb9565c3a96c5648612fea7",
   "atlas.forms-page-search@1": "7194dc426e0750dafbd246dc4fcb71d5",
   "atlas.forms-page-share@1": "0145db6daa7c7e98ae15fd7a027a9e73",
