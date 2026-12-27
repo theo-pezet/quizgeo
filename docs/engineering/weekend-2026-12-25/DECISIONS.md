@@ -2524,6 +2524,8 @@ Le recrutement manquait, et la leçon sur l'agence s'arrêtait à « une agence 
 
 **Correction.** `tagName` et `nodeName` donnent la vraie valeur, en lecture seule. Les autres noms s'arrêtent avec le message habituel et un conseil.
 
+Le premier laboratoire JavaScript (Modules 2 et 3) avait le même défaut, avec le même remède.
+
 **Menace.** Aucune nouvelle fonction de l'hôte n'est exposée : `tagName` lit la balise d'un élément de la page virtuelle déjà lisible, les autres ne font que lever une erreur. `LIMITS`, l'isolation et les contrats de page sont inchangés.
 
 **Limites.** Un programme qui teste `if (element.closest)` s'arrête désormais avec un message au lieu de continuer. Un test non publié (Module 10) attendait `undefined` pour `hidden` : il attend maintenant le message. `document.body`, `document.title` et les propriétés rares de l'événement ne sont pas traités.
