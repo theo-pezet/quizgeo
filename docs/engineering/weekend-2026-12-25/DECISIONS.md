@@ -2630,3 +2630,74 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Décision.** Un exercice de plus dans « un modèle de langage dans votre programme » : `py9.llm-route`. Une réponse déjà donnée, sinon le petit modèle, sinon le grand, sinon une personne ; les deux appels sont payés. C'est la première cause de facture trop haute d'un assistant, et rien n'en parlait.
 
 **Limites.** Modèles simulés, prix inventés. Garder une réponse n'est juste que si elle vaut pour tout le monde : dit dans la documentation de l'exercice, non contrôlé par les tests.
+
+## D-308 — Une affirmation fausse corrigée dans la leçon sur les enchères
+
+**Constat.** Relecture de D-305 avec les pages d'aide de Google Ads. La leçon disait qu'un changement de cible fait recommencer l'apprentissage. [Google dit le contraire](https://support.google.com/google-ads/answer/10433846?hl=en). Le vrai motif d'attendre est le délai entre le clic et la commande.
+
+**Décision.** Texte corrigé, et le minimum donné par Google (15 commandes en 30 jours pour une cible de ROAS, [source](https://support.google.com/google-ads/answer/6268637?hl=en)) ajouté. L'exclusion du nom de la marque dans une campagne automatique existe bien ([source](https://support.google.com/google-ads/answer/14505308?hl=en)). Une question rapide dit encore « the machine is still learning » : elle est fusionnée, sa formulation reste acceptable, elle n'est pas modifiée en place.
+
+**Limite.** Vérifié sur des extraits de recherche, pas sur les pages entières. Les règles d'un autre outil publicitaire peuvent différer.
+
+## D-309 — Relecture des affirmations sans source
+
+**Méthode.** Les affirmations que mes propres limites notaient « sans source » ont été cherchées sur le web.
+
+| Affirmation du parcours | Résultat |
+|---|---|
+| Plus de la moitié des paniers ne sont jamais payés | Confirmé : 70 % en moyenne ([Baymard](https://baymard.com/research/cart-abandonment-rate)) |
+| L'entretien structuré prédit mieux que la conversation libre | Confirmé dans l'ensemble ([Sackett et al.](https://www.gwern.net/doc/statistics/meta-analysis/2021-sackett.pdf)) ; une étude ancienne trouve l'inverse dans une de ses analyses, et les résultats varient beaucoup |
+| Un revendeur garde 30 à 50 % | Plausible (40 à 55 % selon des blogs de vendeurs) : source faible |
+| Le français demande plus de morceaux que l'anglais | Cohérent avec [une étude](https://arxiv.org/abs/2305.15425) sur d'autres langues ; l'écart dépend du modèle |
+| Un titre est coupé vers 60 caractères | Ordre de grandeur courant ; [Google](https://developers.google.com/search/docs/appearance/title-link) ne donne pas de nombre, il coupe selon la largeur |
+| Changer une cible fait recommencer l'apprentissage | **Faux** : corrigé (D-308) |
+
+**Ajout.** La leçon sur l'essai gratuit parle maintenant du droit de changer d'avis (14 jours) et de la [fonction de rétractation en ligne](https://www.hoganlovells.com/en/publications/eu-consumer-protection-law-update-new-mandatory-withdrawal-button-what-online-traders-need-to-know) exigée dans l'Union européenne depuis le 19 juin 2026.
+
+**Limites.** Lu dans des extraits de recherche. La transposition varie selon les pays ; rien trouvé de propre à la France. « Presque toutes les boutiques ont un K sous 1 » n'a pas été vérifié.
+
+## D-310 — Après la vente : retours, messages, et outils qui ne comptent pas pareil
+
+**Constat.** L'école part d'une boutique en ligne, mais ne parlait ni des retours, ni du service client, ni des écarts entre la caisse, l'outil d'analyse et les publicités. Ce sont trois sujets de chaque semaine.
+
+**Décision.** Trois leçons, neuf exercices, dix-huit questions : `cust.returns` (coût réel d'un retour, page à réparer d'abord, retours gratuits ou non), `cust.help` (messages pour 100 commandes, cause à supprimer, assistant IA jugé avec ses mauvaises réponses), `ana.tools` (part vue par l'outil, commandes comptées deux fois, fausse baisse due au bandeau). La recherche de « service client » mène maintenant à la bonne leçon.
+
+**Vérification.** Chaque attendu recalculé autrement ; dans tous les exercices à choix, les deux réponses sortent à peu près aussi souvent.
+
+**Sources.** Remboursement : [Your Europe](https://europa.eu/youreurope/citizens/consumers/shopping/returns) et [article 13 de la directive](https://www.legislation.gov.uk/eudr/2011/83/article/13). Commandes absentes de l'outil : pages de [vendeurs d'outils](https://analyzify.com/hub/ga4-revenue-not-match-Shopify), source faible.
+
+**Limites.** Chiffres inventés, aucun outil d'analyse ouvert. Le compte au jour du clic est confirmé par [Google](https://support.google.com/google-ads/answer/9549009?hl=en) ; non vérifié pour les autres régies. Pas de conseil juridique.
+
+## D-311 — À qui est cette image ?
+
+**Constat.** D-304 laissait sans réponse « copyright », « image generation » et leurs voisins. Une équipe marketing publie des images tous les jours, et des images faites par IA de plus en plus.
+
+**Décision.** Leçon `acq.images` : ce qu'un contrat de photographe donne, photo d'un client, prix réel d'une image faite par IA (avec les heures), affiches permises ou non, image qui montre un tapis plus épais qu'il n'est. Dans ce dernier exercice, la bonne réponse ne dépend pas du gain : une image fausse ne se garde pas, même quand elle rapporte.
+
+**Sources.** Étiquetage : l'article 50 du règlement européen sur l'IA s'applique depuis le 2 août 2026 ([aiactblog](https://www.aiactblog.nl/en/posts/article-50-transparency-deadline-2-august-2026), [Lewis Silkin](https://www.lewissilkin.com/insights/2026/07/24/the-eus-new-ai-labelling-rules-what-every-organisation-needs-to-know-102ne35)). Image de produit trompeuse, avec ou sans étiquette : [Bird & Bird](https://brandwrites.twobirds.com/post/102ng3r/when-marketing-meets-genai-update-what-do-the-final-eu-ai-act-transparency-gui). Droits non présumés cédés en France : [analyse de Philippe Mouron](https://halshs.archives-ouvertes.fr/halshs-02451571v1/file/MOURON%20Philippe%20-%20Cession%20droits%20photographies%20-%20Dalloz%20IP-IT%20-%20HAL.pdf).
+
+**Limites.** Lu dans des extraits de recherche, pas dans les textes officiels. La leçon dit que les règles sont neuves et renvoie vers quelqu'un qui sait. Prix inventés. La protection d'une image faite par IA n'est pas traitée.
+
+## D-312 — Mission « The best month ever »
+
+**Décision.** Une dix-huitième mission, qui réunit les promotions, les retours et les outils : un mois record (+53 %) laisse moins d'argent que le précédent. Quatre étapes, puis une lettre à quelqu'un de fier de son résultat. Le piège central : les retours des dernières semaines ne sont pas encore arrivés.
+
+**Limites.** Chiffres inventés ; les quatre semaines sont supposées se ressembler (dit) ; loyer et salaires laissés de côté (dit). La lettre n'est pas notée automatiquement.
+
+## D-313 — SQL : la campagne qui paraissait la meilleure
+
+**Décision.** `py8.returns` : taux de retour par campagne, en gardant seulement les commandes qui ont eu leurs 30 jours. Sans cette règle, la campagne la plus récente paraît toujours la meilleure. L'exercice fait aussi voir une condition dans `ON` plutôt que dans `WHERE`, et `COUNT(DISTINCT …)`.
+
+**Vérification.** Neuf mauvaises requêtes refusées, une autre bonne écriture acceptée, passage dans le vrai espace de travail.
+
+**Limites.** SQLite seulement : `date(x, '+30 days')` s'écrit autrement ailleurs (non dit dans l'exercice).
+
+## D-314 — Choisir un prix, et publier sans payer
+
+**Constat.** Une mission parlait d'une hausse de prix, aucune leçon n'apprenait à en choisir un. « social media » menait aux créateurs payés, « engagement rate » à une leçon sur l'abandon d'un site.
+
+**Décision.** `fin.pricing` : prix plancher avec la TVA, trois prix comparés par ce qu'ils laissent, lot lampe et ampoule. `acq.social` : taux d'engagement (« % de quoi ? »), heures derrière « gratuit », type de publication à garder. Dans l'exercice sur deux publications, celle qui a le plus de réactions n'est jamais la préférée : c'est le piège voulu, donc à connaître pour l'audit.
+
+**Sources.** Prix personnalisé par un programme, à annoncer dans l'Union européenne : [Charles Russell Speechlys](https://www.charlesrussellspeechlys.com/en/insights/expert-insights/commercial/2020/enforcement-and-modernisation-directive-eu-20192161-the-omnibus-directive/). Petite part des abonnés touchée : [Socialinsider](https://www.socialinsider.io/blog/social-media-statistics-2026/), chiffres très variables d'une source à l'autre, donc aucun chiffre donné.
+
+**Limites.** Trois villes supposées semblables (dit). TVA à 20 % seulement. Chiffres inventés.

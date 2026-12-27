@@ -439,6 +439,27 @@ export const TYPICAL = {
     year: [[20640, "€1,720 is for two months: there are six times two months in a year."], [3440, "This is for four months."]],
     limit: [[10.56, "This is what can be added to the 15% of today."], [44.44, "This leaves out the adverts and the sales that changed place."], [38.89, "This leaves out the sales that changed place."], [29.44, "Add a part of the price, and not of what the lamp leaves."]],
   }),
+  "mission.record.sales": () => ({
+    growth: [[80, "This is the growth of the orders. Each order was also cheaper."], [153, "This is November as a share of October. The growth is what was added."], [34.64, "Divide by October, and not by November."]],
+    october: [[40000, "This is the revenue. Take away the €56 that each order costs."], [28000, "This is what the orders cost. The question asks for what is left."]],
+    november: [[61200, "This is the revenue. Take away the €56 that each order costs."], [21600, "In November, one order leaves €68 − €56 = €12, and not €24."], [18360, "The 15% is taken from the price of €80, and not from the €24 that is left."]],
+  }),
+  "mission.record.returns": () => ({
+    today: [[22, "This is the first week. Add the four weeks, then divide by the 900 orders."], [12.75, "Do not take the average of the four shares: the weeks do not have the same number of orders."], [104, "This is a number of orders. Divide it by the 900."]],
+    back: [[104, "This is until today. Take the share of the first week for the 900 orders."], [90, "This is the share of October. Use the first week of November."]],
+    october: [[10800, "Take away the cost of the 50 returns."], [11300, "An order that comes back leaves nothing: count the 450 that were kept."]],
+    november: [[8424, "Take away the cost of the 198 returns."], [8028, "An order that comes back leaves nothing: count the 702 that were kept."], [8096, "This stops on 4 December. More parcels will come back."]],
+  }),
+  "mission.record.adverts": () => ({
+    extra: [[1040, "This is what the tools claim together. Take the 900 orders of the till away."], [-140, "The sign is the wrong way round: start with what the tools claim."]],
+    october: [[13100, "The adverts are a cost: take them away."], [4100, "October had €3,000 of adverts, and not €6,000."]],
+    november: [[348, "The adverts cost more than the orders left: write a minus sign."], [11652, "The adverts are a cost: take them away."], [2652, "November had €6,000 of adverts, and not €3,000."]],
+  }),
+  "mission.record.december": () => ({
+    october: [[22.44, "Divide by the 500 orders sent, and not by the 450 that were kept."], [24, "This is an order that is kept. Some of them come back."]],
+    november: [[8.05, "Divide by the 900 orders sent, and not by the 702 that were kept."], [12, "This is an order that is kept. Some of them come back."]],
+    needed: [[2085, "With 2,085 orders, a little is still missing: round up."], [1131, "December must pay its adverts first: add the €6,000."], [956, "The adverts are paid by the orders, but December must also leave €7,100."], [1092, "One order leaves €6.28 once the returns are paid, and not €12."]],
+  }),
   "mission.recall.signal": () => ({
     wrote: [[0.33, "This divides by all the lamps. The 4 messages come from batch B: divide by its 500 buyers."], [4, "This is a number of people. Divide it by the 500 buyers of batch B."], [10, "This divides by the 40 tested lamps. The people who wrote are among the 500 buyers."]],
     rate: [[6, "This is a number of lamps. Divide it by the 40 tested."], [7.5, "This counts the tests of batch A too. Keep batch B only."], [1.2, "This divides by the lamps sold. Divide by the 40 tested."]],
@@ -613,6 +634,85 @@ export const TYPICAL = {
   "exec.launch-pay": ({ once, first, later }, want) => ({
     months: [[want.months - 1, "The first month counts too: add one."], [Math.ceil(once / first), "This takes the first month as the rule. The later months bring less."], [Math.ceil(once / later), "The first month brings more than the others: take it away first."]],
     year: [[first * 12 - once, "This takes the first month as the rule. The eleven others bring less."], [first + 12 * later - once, "This counts 13 months: the first one, and 12 others."], [first + 11 * later, "Take away what was paid once."]],
+  }),
+  "fin.price-floor": ({ product, parcel, adverts, want, asked }, want_) => ({
+    floor: [[product + parcel + adverts, "This is without VAT. The price on the page includes it: × 1.2."], [(product + parcel) * 1.2, "The adverts of the order are a cost too."]],
+    price: [[product + parcel + adverts + want, "This is without VAT. The price on the page includes it: × 1.2."], [(product + parcel + adverts) * 1.2 + want, "Add what the shop wants before the VAT, and not after: the VAT is counted on it too."]],
+    left: [[asked - product - parcel - adverts, "A part of this price is VAT. Divide it by 1.2 first."], [(asked * 4) / 5 - product - parcel - adverts, "Taking 20% away is not the opposite of adding 20%: divide by 1.2."], [asked - want_.floor, "Take the VAT away from the two prices, or this counts it as money for the shop."]],
+  }),
+  "fin.price-three": ({ prices, cost, orders }) => Object.fromEntries(["low", "middle", "high"].map((key, i) => [key, [[orders[i] * prices[i], "This is the revenue. Take away what each lamp costs."], [orders[i] * prices[i] - cost, "Each lamp sold costs this, and not only one."]]])),
+  "fin.price-pack": ({ orders, lamp, bulb, off, n1, n2 }) => ({
+    before: [[orders * (lamp + bulb), "Only a part of the buyers took a bulb."], [orders * lamp, "Add what the bulbs left."]],
+    after: [[orders * lamp + n2 * bulb, "In a pack, the bulb leaves less: take the discount away."], [orders * (lamp - off) + n2 * bulb, "Only the packs have the discount."], [orders * lamp + n1 * bulb + n2 * (bulb - off), "The people who took a bulb before now take the pack: do not count them twice."]],
+    needed: [[n1, "Each pack leaves less than a bulb at the normal price: more packs are needed."]],
+  }),
+  "acq.social-seen": ({ followers, one, two }) => ({
+    part: [[one[0] / followers, "This is the share as a number. The field wants a percentage: multiply by 100."], [(100 * two[0]) / followers, "This is the second post."]],
+    one: [[(100 * one[1]) / followers, "This divides by the followers. Divide by the people who saw the post."], [one[1] / one[0], "This is the share as a number. The field wants a percentage: multiply by 100."]],
+    two: [[(100 * two[1]) / followers, "This divides by the followers. Divide by the people who saw the post."], [two[1] / two[0], "This is the share as a number. The field wants a percentage: multiply by 100."]],
+  }),
+  "acq.social-cost": ({ posts, hours, hour, orders, leaves }, want) => ({
+    cost: [[posts * hour, "One post takes more than one hour: multiply by the hours too."], [hours * hour, "This is one post. Count all of them."], [posts * hours, "These are hours. Multiply by the price of one hour."]],
+    left: [[orders * leaves, "Take away the cost of the posts."], [want.cost - orders * leaves, "The sign is the wrong way round: start with what the orders leave."]],
+  }),
+  "acq.social-keep": ({ rows }) => Object.fromEntries(["video", "photo", "guide"].map((key, i) => [key, [[rows[i][2] / rows[i][0], "This is for one post. Divide by all the hours."], [rows[i][2] / rows[i][1], "These are the hours of one post. Count the hours of all of them."]]])),
+  "acq.image-cost": ({ day, shot, tool, hours, hour, made }, want) => ({
+    photo: [[day / shot, "The right to use the photos is a part of their price: add it."]],
+    total: [[tool, "The tool is not the whole cost: add the hours of the team."], [hours * hour, "Add the price of the tool."]],
+    ai: [[tool / made, "The tool is not the whole cost: add the hours of the team."], [want.total, "This is the cost of all the pictures. Divide it by those that can be used."]],
+  }),
+  "acq.image-rights": ({ extend, fee, each }, want) => ({
+    ready: [[5 - want.ready, "These are the photos that cannot be used yet."]],
+    extend: [[5 * extend, "Some photos are ready. Pay only for the others."], [want.ready * extend, "These photos are ready already. Pay for the others."]],
+    fresh: [[fee, "Add the price of each new photo."], [fee + 5 * each, "Some photos are ready. Count only the others."]],
+  }),
+  "acq.image-true": ({ n1, r1, n2, r2, leaves }, want) => ({
+    kept: [[(n2 * r2) / 100, "These are the orders that came back."]],
+    photo: [[(n1 - (n1 * r1) / 100) * leaves, "Take away what the returns cost."]],
+    ai: [[want.kept * leaves, "Take away what the returns cost."]],
+  }),
+  "cust.return-cost": ({ orders, rate, leaves, out, label }, want) => ({
+    back: [[orders - want.back, "These are the orders that were kept."]],
+    each: [[out + label, "The two parcels are not all: add the working time, and the value lost."]],
+    left: [[(orders - want.back) * leaves, "Take away what the returns cost."], [orders * leaves - want.back * want.each, "An order that came back does not leave anything: count only those that were kept."]],
+    per: [[want.left / (orders - want.back), "This divides by the orders that were kept. The question asks for each order sent."], [leaves, "This is an order that is kept. Some of them come back."]],
+  }),
+  "cust.return-why": ({ soldA, costA, soldB, costB }) => ({
+    costA: [[soldA * costA, "Only the lamps that came back cost this, and not all those sold."]],
+    costB: [[soldB * costB, "Only the rugs that came back cost this, and not all those sold."]],
+  }),
+  "cust.return-free": ({ n1, r1, c1, n2, r2, c2, leaves }, want) => ({
+    kept: [[(n1 * r1) / 100, "These are the orders that came back."]],
+    free: [[want.kept * leaves, "Take away what the returns cost."], [n1 * leaves - ((n1 * r1) / 100) * c1, "An order that came back does not leave anything: count only those that were kept."]],
+    paid: [[(n2 - (n2 * r2) / 100) * leaves, "Take away what the returns cost."], [n2 * leaves - ((n2 * r2) / 100) * c2, "An order that came back does not leave anything: count only those that were kept."]],
+  }),
+  "cust.help-cost": ({ orders, messages, minutes, hour }, want) => ({
+    per: [[messages / orders, "This is for one order. Multiply by 100."], [orders / messages, "This is the number of orders for one message. Turn it round."]],
+    each: [[hour / minutes, "Divide the hour by 60 to have one minute, then multiply by the minutes."], [hour * minutes, "The minutes are a part of an hour: divide by 60."]],
+    order: [[want.each, "This is one message. Most orders bring no message at all."], [(messages * want.each) / 100, "Divide by all the orders."]],
+  }),
+  "cust.help-reasons": ({ parcel, m1, other, broken, m3 }) => ({
+    share: [[parcel / (parcel + other + broken), "This is the share as a number. The field wants a percentage: multiply by 100."]],
+    parcel: [[parcel * m1, "These are minutes. Divide by 60."]],
+    broken: [[broken * m3, "These are minutes. Divide by 60."]],
+  }),
+  "cust.help-bot": ({ messages, person, solved, wrong, worth }, want) => ({
+    pay: [[(messages * (100 - solved) * person) / 100, "The assistant reads every message, and each one costs something: add it."], [messages * 0.1, "Some messages still go to a person: add them."], [(messages * solved * person) / 100, "The people answer the other messages, and not those of the assistant."]],
+    lost: [[(messages * wrong * worth) / 100, "The assistant answers only a part of the messages alone. Take the wrong ones among them."]],
+  }),
+  "ana.tool-gap": ({ orders, phone, seen, shown }, want) => ({
+    site: [[orders, "The orders by phone never went through the site: take them away."], [orders + phone, "The orders by phone are already in the till: take them away."]],
+    share: [[(seen / orders) * 100, "The orders by phone never went through the site: take them away first."], [seen / want.site, "This is the share as a number. The field wants a percentage: multiply by 100."], [100 - want.share, "This is what the tool misses."]],
+    real: [[Math.round(shown * (seen / want.site)), "The real number is larger than the one of the tool: divide by the share."], [shown, "This is what the tool shows. It misses some orders."]],
+  }),
+  "ana.tool-sum": ({ search, social, email, till, spend }) => ({
+    claimed: [[spend / (search + social), "Add the orders of the e-mails too: their cost is in the amount."]],
+    extra: [[till - search - social - email, "The sign is the wrong way round: start with what the tools claim."]],
+  }),
+  "ana.tool-drop": ({ till1, seen1, till2, seen2 }) => ({
+    seen: [[seen2 - seen1, "This is a number of orders. Divide it by the orders of last month."], [((seen2 - seen1) / seen2) * 100, "Divide by the old number, and not by the new one."]],
+    till: [[till2 - till1, "This is a number of orders. Divide it by the orders of last month."]],
+    share: [[(seen1 / till1) * 100, "This is the share of last month."], [seen2 / till2, "This is the share as a number. The field wants a percentage: multiply by 100."]],
   }),
   "cust.trial-cost": ({ started, customers, cost, worth }, want) => ({
     rate: [[customers / started, "This is the share as a number. The field wants a percentage: multiply by 100."]],
