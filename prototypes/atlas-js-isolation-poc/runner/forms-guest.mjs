@@ -305,9 +305,14 @@ export const BROWSER_RULES_CODE = String.raw`
       if (code >= 0x300 && code <= 0x36f) { if (accents.length) accents[accents.length - 1] = accents[accents.length - 1] * 128 + (code === 0x300 ? 2 : code === 0x301 ? 1 : code - 0x2ff); continue; }
       var small = apply(lower, plain[i], []), letters = DOUBLE[small] || small;
       if (code >= 48 && code <= 57) {
-        var value = code - 48;
-        if (numeric) while (i + 1 < plain.length && plain[i + 1] >= "0" && plain[i + 1] <= "9") value = value * 10 + apply(codeAt, plain, [++i]) - 48;
-        add(base, 1000 + (numeric ? value / (value + 1) : value)); add(accents, 0); add(capitals, 0);
+        // A whole number: its length first, then its digits. A long order number
+        // turned into one value would lose its last digits.
+        var end = i + 1, first = i;
+        if (numeric) while (end < plain.length && plain[end] >= "0" && plain[end] <= "9") end++;
+        while (first < end - 1 && plain[first] === "0") first++;
+        if (numeric) { add(base, 1000 + (end - first) / 1e5); add(accents, 0); add(capitals, 0); }
+        for (k = first; k < end; k++) { add(base, 1000 + apply(codeAt, plain, [k]) - 48); add(accents, 0); add(capitals, 0); }
+        i = end - 1;
         continue;
       }
       for (k = 0; k < letters.length; k++) {

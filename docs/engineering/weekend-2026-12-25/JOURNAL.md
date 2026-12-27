@@ -532,3 +532,5 @@
 - PR 213 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `1420d0f`.
 - Neuf marches au hasard : une course au démarrage trouvée et corrigée (D-327).
 - PR 214 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `86f0275`.
+- Neuf autres marches au hasard, depuis des progressions déjà riches (environ 13 000 actions) : aucune erreur de script. Une marche arrêtée par le délai de l'outil au rechargement, sous forte charge.
+- Récapitulatif et rapport remis à jour ; relecture du Runner web, puis 2 600 programmes au hasard comparés à Chromium : trois défauts corrigés (D-328).

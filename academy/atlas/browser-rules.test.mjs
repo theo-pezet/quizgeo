@@ -56,6 +56,16 @@ test("texts are compared as a reader does", async () => {
   await same(['["Zebra", "apple", "Étui", "Banana"].sort((a, b) => a.localeCompare(b)).join()', '["item 10", "item 9"].sort((a, b) => a.localeCompare(b, "en", { numeric: true })).join()']);
 });
 
+test("long numbers inside a text are compared to their last digit", async () => {
+  const digits = (n) => Array.from({ length: n }, () => pick(10)).join("");
+  const pairs = Array.from({ length: 200 }, (_, k) => {
+    const start = ["", "ORD-", "#", "item "][k % 4], end = ["", "b", "-12"][k % 3], number = "0".repeat(k % 5 ? 0 : 2) + digits(1 + pick(16));
+    const other = k % 2 ? number.slice(0, -1) + pick(10) : digits(1 + pick(16));
+    return `Math.sign(${JSON.stringify(start + number + end)}.localeCompare(${JSON.stringify(start + other + end)}, "en", { numeric: true }))`;
+  });
+  await same(["Math.sign('ORD-20260004'.localeCompare('ORD-20260005', 'en', { numeric: true }))", "Math.sign('99999999'.localeCompare('100000000', 'en', { numeric: true }))", ...pairs]);
+});
+
 test("an amount is not left without its format in silence", async () => {
   const { status, error } = await run("console.log(1);\nconsole.log((1234.5).toLocaleString('en-GB'));");
   assert.deepEqual([status, error.name, error.line], ["error", "UnsupportedApiError", 2]);
