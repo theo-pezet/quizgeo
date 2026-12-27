@@ -2805,3 +2805,13 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** Chaque chiffre retrouvé dans un second modèle (une liste de mouvements datés) ; 354 tests Node, 12 tests navigateur, à 390 px compris.
 
 **Limites.** Chiffres inventés, hors TVA ; compte vu à la fin du mois seulement (dit) ; taux de 9 % arbitraire ; la lettre n'est pas notée.
+
+## D-324 — Des textes qui gelaient la page
+
+**Constat.** Les 1 186 expressions régulières de l'application ont été passées dans un détecteur de lenteur (`recheck`, hors dépôt), puis attaquées pour de vrai avec un texte de quelques milliers de caractères. Quatre lecteurs bloquaient la page plus de six secondes : l'aide CSS (accolade oubliée), l'aide aux boucles Python, l'aide aux boucles JavaScript, et l'affichage d'un contrôle Python raté, dès 26 lignes contenant « is: ». S'y ajoute le lecteur de noms de couleurs de D-317 : jusqu'à 0,6 s pour 956 caractères, multiplié à chaque nom.
+
+**Décision.** Les espaces sont réduits avant la lecture, l'ambiguïté du contrôle est levée, et un nom en échec n'est plus recalculé. Aucun verdict ne change.
+
+**Contrôles.** `slow-text.test.mjs` : ces textes, tous sous la seconde (0,09 s au total). 1 010 tests Node (racine, Python, ATLAS), 27 tests navigateur de la page. L'aperçu de D-317 a reçu 3,3 millions de feuilles hostiles tirées au hasard : aucune adresse, aucun script n'en sort.
+
+**Limites.** Cent autres motifs restent quadratiques : 0,2 s au pire pour 12 000 caractères. Les motifs fabriqués à l'exécution n'ont pas été analysés. Le code de l'apprenant dans le Runner a déjà sa propre limite de temps. QA9 garde ces gels.

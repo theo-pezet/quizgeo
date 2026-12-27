@@ -121,7 +121,7 @@ const SLIPS = {
     const m = next && next.indent === s.indent && /^(\w+)(?:\.(?:append|add)\((.*)\)|\s*\+=\s*(.*))$/.exec(next.text);
     if (!m || body.some((y) => has(y.text, m[1]))) return null;
     const known = before(i).map((x) => x.text).join("\n");
-    const born = [...(/^(?:async )?for\s+(.+?)\s+in\b/.exec(s.text)?.[1] ?? "").matchAll(/\w+/g), ...body.map((y) => /^(\w+)\s*=[^=]/.exec(y.text)?.[1]).filter(Boolean).map((n) => [n])].map(([n]) => n);
+    const born = [...(/^(?:async )?for (.+?) in\b/.exec(s.text.replace(/\s+/g, " "))?.[1] ?? "").matchAll(/\w+/g), ...body.map((y) => /^(\w+)\s*=[^=]/.exec(y.text)?.[1]).filter(Boolean).map((n) => [n])].map(([n]) => n);
     return born.some((n) => has(m[2] ?? m[3], n) && !has(known, n)) && all.includes(next) ? [next.line, "This line is after the loop: it runs once, with the last item only. To do it for every item, move it 4 spaces to the right."] : null;
   },
   "shrinking-list": (s, i, { inside }) => {
