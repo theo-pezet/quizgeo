@@ -29,3 +29,9 @@ export const KEEP_TEXT = Object.freeze({
   kept: "This browser agreed not to delete your work when the device runs short of space. Clearing its data yourself still removes it.",
   refused: "The browser did not agree. Nothing is lost, but save a file regularly.",
 });
+
+// Safari's engine, which every browser of an iPhone or an iPad uses: what a site
+// saved is deleted after seven days of use without a visit to that site.
+// https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/
+export const forgetsAfterAWeek = (agent = globalThis.navigator?.userAgent ?? "") => /AppleWebKit/.test(agent) && !/Chrome|Chromium|Android/.test(agent);
+export const WEEK_TEXT = "On iPhone, on iPad and in Safari, the browser deletes what a site saved after seven days of use without opening that site. Before a holiday, or any long break, save a file.";
