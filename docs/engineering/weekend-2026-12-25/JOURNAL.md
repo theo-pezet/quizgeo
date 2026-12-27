@@ -506,3 +506,4 @@
 - Leçon sur les images : droits, prix, images faites par IA (D-311).
 - Mission « The best month ever » (D-312).
 - SQL : comparer des campagnes d'âges différents (D-313).
+- Leçons : choisir un prix, publier sans payer (D-314).

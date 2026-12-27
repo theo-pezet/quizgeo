@@ -2691,3 +2691,13 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Vérification.** Neuf mauvaises requêtes refusées, une autre bonne écriture acceptée, passage dans le vrai espace de travail.
 
 **Limites.** SQLite seulement : `date(x, '+30 days')` s'écrit autrement ailleurs (non dit dans l'exercice).
+
+## D-314 — Choisir un prix, et publier sans payer
+
+**Constat.** Une mission parlait d'une hausse de prix, aucune leçon n'apprenait à en choisir un. « social media » menait aux créateurs payés, « engagement rate » à une leçon sur l'abandon d'un site.
+
+**Décision.** `fin.pricing` : prix plancher avec la TVA, trois prix comparés par ce qu'ils laissent, lot lampe et ampoule. `acq.social` : taux d'engagement (« % de quoi ? »), heures derrière « gratuit », type de publication à garder. Dans l'exercice sur deux publications, celle qui a le plus de réactions n'est jamais la préférée : c'est le piège voulu, donc à connaître pour l'audit.
+
+**Sources.** Prix personnalisé par un programme, à annoncer dans l'Union européenne : [Charles Russell Speechlys](https://www.charlesrussellspeechlys.com/en/insights/expert-insights/commercial/2020/enforcement-and-modernisation-directive-eu-20192161-the-omnibus-directive/). Petite part des abonnés touchée : [Socialinsider](https://www.socialinsider.io/blog/social-media-statistics-2026/), chiffres très variables d'une source à l'autre, donc aucun chiffre donné.
+
+**Limites.** Trois villes supposées semblables (dit). TVA à 20 % seulement. Chiffres inventés.

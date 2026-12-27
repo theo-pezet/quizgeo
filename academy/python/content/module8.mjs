@@ -92,7 +92,7 @@ INSERT INTO returns VALUES
 `;
 const BACK_TABLES = [
   ["The tables", "orders (id, campaign, sent): one row per order. returns (order_id, back): one row per parcel that came back. An order sent in two parcels can have two rows in returns, and an order that was kept has none."],
-  ["Dates", "sent and back are texts such as 2026-04-18, without the hour. date(sent, '+30 days') gives the text of the day 30 days later. Two such texts compare like two days."],
+  ["Dates", "sent and back are texts such as 2026-04-18, without the hour. date(sent, '+30 days') gives the text of the day 30 days later (PostgreSQL writes sent + INTERVAL '30 days'). Two such texts compare like two days."],
 ];
 
 const TABLES = [

@@ -635,6 +635,27 @@ export const TYPICAL = {
     months: [[want.months - 1, "The first month counts too: add one."], [Math.ceil(once / first), "This takes the first month as the rule. The later months bring less."], [Math.ceil(once / later), "The first month brings more than the others: take it away first."]],
     year: [[first * 12 - once, "This takes the first month as the rule. The eleven others bring less."], [first + 12 * later - once, "This counts 13 months: the first one, and 12 others."], [first + 11 * later, "Take away what was paid once."]],
   }),
+  "fin.price-floor": ({ product, parcel, adverts, want, asked }, want_) => ({
+    floor: [[product + parcel + adverts, "This is without VAT. The price on the page includes it: × 1.2."], [(product + parcel) * 1.2, "The adverts of the order are a cost too."]],
+    price: [[product + parcel + adverts + want, "This is without VAT. The price on the page includes it: × 1.2."], [(product + parcel + adverts) * 1.2 + want, "Add what the shop wants before the VAT, and not after: the VAT is counted on it too."]],
+    left: [[asked - product - parcel - adverts, "A part of this price is VAT. Divide it by 1.2 first."], [(asked * 4) / 5 - product - parcel - adverts, "Taking 20% away is not the opposite of adding 20%: divide by 1.2."], [asked - want_.floor, "Take the VAT away from the two prices, or this counts it as money for the shop."]],
+  }),
+  "fin.price-three": ({ prices, cost, orders }) => Object.fromEntries(["low", "middle", "high"].map((key, i) => [key, [[orders[i] * prices[i], "This is the revenue. Take away what each lamp costs."], [orders[i] * prices[i] - cost, "Each lamp sold costs this, and not only one."]]])),
+  "fin.price-pack": ({ orders, lamp, bulb, off, n1, n2 }) => ({
+    before: [[orders * (lamp + bulb), "Only a part of the buyers took a bulb."], [orders * lamp, "Add what the bulbs left."]],
+    after: [[orders * lamp + n2 * bulb, "In a pack, the bulb leaves less: take the discount away."], [orders * (lamp - off) + n2 * bulb, "Only the packs have the discount."], [orders * lamp + n1 * bulb + n2 * (bulb - off), "The people who took a bulb before now take the pack: do not count them twice."]],
+    needed: [[n1, "Each pack leaves less than a bulb at the normal price: more packs are needed."]],
+  }),
+  "acq.social-seen": ({ followers, one, two }) => ({
+    part: [[one[0] / followers, "This is the share as a number. The field wants a percentage: multiply by 100."], [(100 * two[0]) / followers, "This is the second post."]],
+    one: [[(100 * one[1]) / followers, "This divides by the followers. Divide by the people who saw the post."], [one[1] / one[0], "This is the share as a number. The field wants a percentage: multiply by 100."]],
+    two: [[(100 * two[1]) / followers, "This divides by the followers. Divide by the people who saw the post."], [two[1] / two[0], "This is the share as a number. The field wants a percentage: multiply by 100."]],
+  }),
+  "acq.social-cost": ({ posts, hours, hour, orders, leaves }, want) => ({
+    cost: [[posts * hour, "One post takes more than one hour: multiply by the hours too."], [hours * hour, "This is one post. Count all of them."], [posts * hours, "These are hours. Multiply by the price of one hour."]],
+    left: [[orders * leaves, "Take away the cost of the posts."], [want.cost - orders * leaves, "The sign is the wrong way round: start with what the orders leave."]],
+  }),
+  "acq.social-keep": ({ rows }) => Object.fromEntries(["video", "photo", "guide"].map((key, i) => [key, [[rows[i][2] / rows[i][0], "This is for one post. Divide by all the hours."], [rows[i][2] / rows[i][1], "These are the hours of one post. Count the hours of all of them."]]])),
   "acq.image-cost": ({ day, shot, tool, hours, hour, made }, want) => ({
     photo: [[day / shot, "The right to use the photos is a part of their price: add it."]],
     total: [[tool, "The tool is not the whole cost: add the hours of the team."], [hours * hour, "Add the price of the tool."]],

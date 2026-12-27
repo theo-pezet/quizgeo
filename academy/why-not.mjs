@@ -510,6 +510,18 @@ export const WHY_NOT = {
     ["Launch it", "After 12 months, the amount is still below zero. The shop asked for its money back within a year."],
     ["Not like this", "After 12 months, the amount is above zero: this is what the shop asked for."],
   ],
+  "fin.price-pack": [
+    ["leaves more", "More bulbs are sold, but those who already took one pay less too. The total goes down."],
+    ["leaves less", "The new buyers of the bulb bring more than the discount given to the others."],
+  ],
+  "acq.social-seen": [
+    ["The lamp being made", "It has more reactions because more people saw it. Compare the shares."],
+    ["Three ways", "It has more reactions because more people saw it. Compare the shares."],
+  ],
+  "acq.social-cost": [
+    ["Yes", "The hours cost more than these orders leave."],
+    ["No", "These orders leave more than the hours cost."],
+  ],
   "acq.image-cost": [
     ["The photo", "Compare the price of one usable picture, with the rights and the hours. The AI picture costs less."],
     ["The AI picture", "The tool is cheap, but the hours are not. One of its usable pictures costs more than a photo."],

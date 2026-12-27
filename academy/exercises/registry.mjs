@@ -24,6 +24,7 @@ import * as hiring from "./hiring.mjs";
 import * as growth from "./growth.mjs";
 import * as afterSale from "./after-sale.mjs";
 import * as images from "./images.mjs";
+import * as offer from "./offer.mjs";
 import * as agency from "./agency.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
@@ -230,6 +231,12 @@ export const EXERCISES = {
   "acq.image-cost@1": images.imageCost,
   "acq.image-rights@1": images.imageRights,
   "acq.image-true@1": images.imageTrue,
+  "fin.price-floor@1": offer.priceFloor,
+  "fin.price-three@1": offer.priceThree,
+  "fin.price-pack@1": offer.pricePack,
+  "acq.social-seen@1": offer.socialSeen,
+  "acq.social-cost@1": offer.socialCost,
+  "acq.social-keep@1": offer.socialKeep,
   "cust.return-cost@1": afterSale.returnCost,
   "cust.return-why@1": afterSale.returnWhy,
   "cust.return-free@1": afterSale.returnFree,
