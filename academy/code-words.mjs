@@ -21,6 +21,8 @@ export const CODE_WORDS = [
     ["Regular expression", "expression régulière, ou rationnelle", "A small pattern that describes the shape of a text, such as “four digits”. Often written regex.", "py9.text-search"],
     ["Generator", "générateur", "A function that gives its results one at a time, with yield, and works only when the next one is asked for.", "py9.fn-yield"],
     ["Decorator", "décorateur", "A line that starts with @ above a function. It puts another function around it, to add something.", "py9.fn-wrap"],
+    ["Star schema", "schéma en étoile", "A large table of facts in the middle, and small tables around it that describe them.", "py8.star"],
+    ["Dimension", "dimension", "A table that describes the facts: the products, the customers, the days.", "py8.star"],
     ["Big O", "complexité", "A way to say how the work of a program grows with the data. O(n²): ten times more lines, a hundred times more work.", "py9.fn-fast"],
     ["Binary search", "recherche dichotomique", "Looking in the middle of a sorted list, and throwing away one half each time.", "py9.fn-half"],
     ["Recursion", "récursivité", "A function that calls itself on something smaller, until nothing is left inside.", "py9.fn-tree"],

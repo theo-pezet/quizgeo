@@ -517,3 +517,4 @@
 - 170 mots de métier essayés dans la recherche ; trois leçons ajoutées : bilan, travail qui attend, boutique locale (D-318).
 - Trois exercices : programme trop lent, recherche dichotomique, récursion (D-319). Passage Node complet sur une copie après D-318 : 1 150 réussis, 0 échec, 0 ignoré. Le conteneur a redémarré ; rien de perdu.
 - Deux leçons : e-mails non vus, panne du site (D-320).
+- SQL : entrepôt en étoile et descriptions datées (D-321).

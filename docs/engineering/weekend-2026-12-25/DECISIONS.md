@@ -2765,3 +2765,13 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** Réponses recalculées autrement ; tests Node et 91 tests navigateur, à 390 px compris.
 
 **Limites.** Chiffres inventés ; les réglages du domaine sont expliqués, pas pratiqués ; comparer les services suppose des lecteurs semblables (dit).
+
+## D-321 — Un entrepôt de données où les descriptions changent
+
+**Constat.** « star schema » et « data warehouse » ne menaient qu'au SQL en général. Or l'erreur la plus fréquente d'un rapport d'entreprise y est absente du parcours : le passé qui change parce qu'un produit a changé de famille.
+
+**Décision.** `py8.star` : table de ventes, table de produits avec une ligne par période, chiffre d'affaires selon la famille du jour de la vente, ventes sans description gardées sous « unknown ».
+
+**Contrôles.** Huit mauvaises réponses refusées, une autre bonne réponse acceptée, 40 passages au hasard sans échec, 82 tests navigateur.
+
+**Limites.** SQLite seulement ; périodes supposées sans chevauchement ; dbt, Airflow et les lacs de données restent seulement nommés.

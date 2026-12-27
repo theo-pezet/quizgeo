@@ -116,6 +116,8 @@ TRADE = {
     "spam": "The e-mails that nobody sees",
     "post-mortem": "The day the site falls",
     "downtime": "The day the site falls",
+    "star schema": "The lamp that changed shelf",
+    "data warehouse": "The lamp that changed shelf",
     "balance sheet": "What the shop owns, and what it owes",
     "bilan": "What the shop owns, and what it owes",
     "kanban": "The work that waits",

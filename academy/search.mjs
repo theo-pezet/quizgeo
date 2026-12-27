@@ -246,6 +246,7 @@ const NAMES = Object.entries({
   "erreur, erreurs": "error",
   "trier": "sort",
   "filtrer": "filter",
+  "star schema, dimension, dimensions, fact table, dimension table, data warehouse, warehouse, data model, data modeling, data modelling, slowly changing dimension, scd, data lake, analytics engineer, schéma en étoile, entrepôt de données": "changed shelf",
   "base de données, bigquery, data warehouse, warehouse, snowflake, redshift, dbt, etl, elt, postgres, postgresql, mysql": "sql",
   "jointure, jointures": "join",
   "chaîne, chaîne de caractères, texte": "text",
