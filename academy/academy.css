@@ -200,10 +200,10 @@ textarea,
 select {
   font: inherit;
 }
-/* In WebKit, a long chosen option runs out of its box and widens the page. */
+/* In WebKit, a long chosen option runs out of its box and widens the page:
+   overflow has no effect on it there. */
 select {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  contain: paint;
 }
 button {
   cursor: pointer;
