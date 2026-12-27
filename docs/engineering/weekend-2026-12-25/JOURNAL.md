@@ -500,3 +500,4 @@
 - PR 205 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `a972f8c`.
 - Arbre de décision, validation croisée, mots techniques reliés (D-306).
 - Exercice « d'abord le petit modèle » (D-307).
+- PR 206 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `a844fb2`.
