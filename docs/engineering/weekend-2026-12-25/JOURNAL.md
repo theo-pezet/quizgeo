@@ -560,3 +560,4 @@
 - PR 230 fusionnée, CI verte (23 contrôles). `academy/qa12-ready` avancée à `12b7091`.
 - PR 231 fusionnée, CI verte (23 contrôles). `academy/qa12-ready` reste à `12b7091` : documentation et épingle seulement. Relecture des leçons et missions Finance : une erreur corrigée (D-361).
 - PR 232 fusionnée, CI verte (23 contrôles). `academy/qa12-ready` avancée à `184499c`.
+- Relecture des leçons web et des aide-mémoire Python et SQL (D-362) : un écart d'une unité dans une note, reporté après QA12. Aucun changement de produit.
