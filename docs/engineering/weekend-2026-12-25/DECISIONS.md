@@ -3027,3 +3027,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Contrôle.** 46 fautes jouées dans SQLite, et la requête écrite selon chaque conseil y passe. Aucune solution du cours n'est soupçonnée par les règles silencieuses. Anciens tests inchangés.
 
 **Limites.** Liste choisie par moi. SQLite de cette machine, pas exactement celui de l'atelier : si un message change, l'ancien conseil général revient. Le défaut existe dans QA9.
+
+## D-340 — Les signes d'ailleurs dans une formule
+
+**Constat.** 57 formules essayées dans le tableur. Les noms de fonctions français ou étrangers étaient déjà bien expliqués. Une quinzaine de signes ne l'étaient pas : `=IF(B2>2 and B3>2,1,0)` répondait « IF needs three parts », et `==`, `!=`, `=>`, `&&`, `²`, `√` donnaient seulement « Unexpected character ».
+
+**Décision.** Le conseil donne l'écriture à utiliser, selon le niveau de la feuille : deux IF l'un dans l'autre au début, AND(…) ensuite. La grammaire ne change pas : une formule refusée reste refusée.
+
+**Contrôle.** 21 formules, et chaque écriture proposée est calculée par le tableur. Anciens tests inchangés. **Limite.** Liste choisie par moi ; le défaut existe dans QA9.
