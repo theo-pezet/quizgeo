@@ -21,7 +21,7 @@ export const FORMS_GUEST_CODE = String.raw`
 
   // Captured before learner code, so later changes to globals cannot reach here.
   var freeze = Object.freeze, define = Object.defineProperty, descriptor = Object.getOwnPropertyDescriptor;
-  var StringOf = String, apply = Reflect.apply, slice = StringOf.prototype.slice, protoOf = Object.getPrototypeOf;
+  var StringOf = String, apply = Reflect.apply, slice = StringOf.prototype.slice, split = StringOf.prototype.split, protoOf = Object.getPrototypeOf;
   var TypeErr = TypeError, Err = Error;
   var refs = new WeakMap(), refGet = WeakMap.prototype.get, refSet = WeakMap.prototype.set;
   var cache = Object.create(null);
@@ -72,6 +72,8 @@ export const FORMS_GUEST_CODE = String.raw`
   property("disabled", "disabled", "setDisabled", toFlag);
   property("id", "id");
   property("name", "name");
+  property("tagName", "tagName");
+  property("nodeName", "tagName");
   function method(name, value) { define(Element.prototype, name, { value: value }); }
   method("addEventListener", function (type, handler) {
     if (typeof handler !== "function") throw new TypeErr("addEventListener needs a function as its second argument. Pass the function itself, without parentheses.");
@@ -84,6 +86,7 @@ export const FORMS_GUEST_CODE = String.raw`
   function blocked(name, hint) {
     define(Element.prototype, name, { get: function () { throw unsupported(name, hint); }, set: function () { throw unsupported(name, hint); } });
   }
+  function group(names, hint) { return apply(split, names, [" "]).map(function (name) { return [name, hint]; }); }
   blocked("innerHTML", "Use textContent: it never turns a customer's text into HTML.");
   blocked("outerHTML", "Use textContent.");
   blocked("style", "Use classList and the classes listed in the brief.");
@@ -135,7 +138,27 @@ export const FORMS_GUEST_CODE = String.raw`
     ["onchange", "Use addEventListener('change', yourFunction)."],
     ["firstChild", lists ? "To empty an element, use replaceChildren()." : "Use document.querySelector('#id')."],
     ["childNodes", lists ? "Rebuild the list from your data instead of reading it back." : "Use document.querySelector('#id')."]
-  ].forEach(function (one) { if (!descriptor(Element.prototype, one[0])) blocked(one[0], one[1]); });
+  ].concat(
+    // In a browser these exist. Here they were undefined, without a word, and a
+    // right program gave a wrong page: “if (event.target.closest)”, “line.dataset.id”.
+    group("closest matches contains", "Compare the element with one that you know, or read its tagName."),
+    group("dataset", "Keep the data in your program, and use it in the function of the button."),
+    group("parentElement parentNode children firstElementChild lastElementChild nextElementSibling previousElementSibling childElementCount lastChild nextSibling previousSibling offsetParent", lists ? "Keep in a variable the elements that you create." : "Use document.querySelector('#id')."),
+    group("querySelector getElementsByTagName getElementsByClassName", "Use document.querySelector('#id')."),
+    group("hidden tabIndex", "On this page, change the text or the classes."),
+    group("hasAttribute toggleAttribute", "Use getAttribute, and compare with null."),
+    group("className", "Use classList.add('name')."),
+    group("appendChild append prepend before after insertBefore replaceChildren replaceChild removeChild replaceWith cloneNode insertAdjacentElement insertAdjacentText remove", lists ? "Use append, replaceChildren and remove." : "The page structure is fixed; change text, values and classes."),
+    group("type min max step required placeholder readOnly title htmlFor role", "It is written in the page and does not change: use the value that you read there."),
+    group("options selectedIndex selectedOptions defaultValue defaultChecked", "Read value: it is the choice of the visitor."),
+    group("valueAsNumber", "Use Number(field.value)."),
+    group("valueAsDate", "Read value: it is a text."),
+    group("form labels", "Use document.querySelector('#id')."),
+    group("checkValidity reportValidity setCustomValidity validity validationMessage willValidate", "Check the value yourself, then write the error in the page."),
+    group("requestSubmit click dispatchEvent", "Call your own function instead."),
+    group("blur select setSelectionRange scrollIntoView scrollTo", "Use focus()."),
+    group("onfocus onblur onkeydown onkeyup onkeypress", "Use addEventListener.")
+  ).forEach(function (one) { if (!descriptor(Element.prototype, one[0])) blocked(one[0], one[1]); });
   freeze(Element.prototype);
 
   var page = {};

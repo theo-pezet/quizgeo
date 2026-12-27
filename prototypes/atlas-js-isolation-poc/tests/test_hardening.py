@@ -851,3 +851,11 @@ def test_robustness_markers_network_preview_and_browser_api_absence(page, poc_se
     assert page.locator("#previewFrame").get_attribute("sandbox") == ""
     assert page.locator("#runnerFrame").get_attribute("sandbox") == "allow-scripts allow-same-origin"
     assert page.poc_errors == []
+
+
+def test_names_that_a_browser_knows_are_refused_and_never_undefined(page):
+    for name in ("innerText", "className", "tagName", "dataset", "closest", "children", "value", "onclick"):
+        for code in (f"console.log(document.querySelector('#status').{name});", f"document.querySelector('#status').{name} = 'x';"):
+            state = S.run_code(page, code)
+            error = state["lastResult"]["error"]
+            assert error["name"] == "UnsupportedApiError" and f"Element.{name} is not available" in error["message"], code

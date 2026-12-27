@@ -336,6 +336,21 @@ export const BOOTSTRAP_CODE = String.raw`
   defineUnsupportedMethod("appendChild", "Element.appendChild", "The DOM is a fixed virtual fixture; mutate textContent/classList instead.");
   defineUnsupportedMethod("remove", "Element.remove", "The DOM is a fixed virtual fixture.");
 
+  // In a browser these exist. Here they were undefined, without a word.
+  function defineAbsent(names, hint) {
+    names.split(" ").forEach(function (name) {
+      function refuse() { throw unsupported("Element." + name, hint); }
+      if (!Object.getOwnPropertyDescriptor(Element.prototype, name)) Object.defineProperty(Element.prototype, name, { enumerable: false, get: refuse, set: refuse });
+    });
+  }
+  defineAbsent("innerText nodeValue", "Use textContent.");
+  defineAbsent("className", "Use classList.add('name').");
+  defineAbsent("hidden disabled value checked title dataset tagName id name type", "This page only has texts and classes: use textContent and classList.");
+  defineAbsent("closest matches parentElement parentNode children childNodes firstChild lastChild firstElementChild lastElementChild nextElementSibling previousElementSibling querySelector querySelectorAll", "Use document.querySelector('#id').");
+  defineAbsent("append prepend before after replaceChildren replaceWith insertBefore removeChild cloneNode insertAdjacentHTML", "The parts of this page are fixed: change their text and their classes.");
+  defineAbsent("onclick", "Use addEventListener('click', yourFunction).");
+  defineAbsent("click focus blur dispatchEvent", "Call your own function instead.");
+
   var documentObject = {};
   Object.defineProperties(documentObject, {
     querySelector: {

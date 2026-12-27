@@ -489,6 +489,15 @@ export const WHY_NOT = {
     ["The choice of the colour", "Many visitors arrive there, but few are stopped. The form stops more people in a month."],
     ["The form", "It stops most of those who arrive there, but few visitors do. The choice of the colour stops more people in a month."],
   ],
+  "exec.hiring-worth": [
+    ["Hire: even", "Look at the sign of the careful guess: with it, the job costs more than it brings."],
+    ["Try the work", "A trial is for a doubt. Here the two guesses have the same sign, so they give the same answer."],
+    ["Do not hire", "At least one of the two guesses leaves money each month. Look at the signs again."],
+  ],
+  "exec.hiring-score": [
+    ["Person A", "Look at the totals with the weights: the other person has more points on what the job needs most."],
+    ["Person B", "Look at the totals with the weights: the other person has more points on what the job needs most."],
+  ],
   "exec.benchmark-share": [
     ["We won ground", "The market grew faster than our sales, so our part of it is smaller than last year."],
     ["We lost ground", "Our sales grew faster than the market, so our part of it is larger than last year."],

@@ -1262,5 +1262,16 @@
  "mission.recall.signal@1": "5b6d642585af1b9e",
  "mission.recall.wait@1": "2a0af171a0c91f80",
  "mission.recall.reach@1": "3658540513a427f5",
- "mission.recall.cost@1": "b1a5a221777836ce"
+ "mission.recall.cost@1": "b1a5a221777836ce",
+ "exec.hiring-cost@1": "2c96cba9032187ee",
+ "exec.hiring-score@1": "e93790131d0a74b1",
+ "exec.hiring-worth@1": "26ce879297281f37",
+ "check.exec.hiring.start@1": "a23a5b71cc7caf15",
+ "check.exec.hiring.charges@1": "154e41590f8e7d61",
+ "check.exec.hiring.same@1": "a664d58ddcf12a95",
+ "check.exec.hiring.like@1": "9693ffc576dc6249",
+ "check.exec.hiring.task@1": "9079e009ae42c846",
+ "check.exec.hiring.leave@1": "d63628a93c4ec9d9",
+ "bank.exec.hiring@1": "cb82ebb9e912129f",
+ "bank.exec.hiring@2": "cb82ebb9e912129f"
 }

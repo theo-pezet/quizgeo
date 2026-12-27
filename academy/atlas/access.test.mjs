@@ -269,8 +269,10 @@ test("older pages are untouched: no keys, no hidden, same readings", async () =>
     const old = (code, actions = []) => run(code, { contract, actions });
     assert.match((await old('document.querySelector("#a").addEventListener("keydown", () => {});')).result.error.message, /Use input, change, submit or click\./);
     assert.equal((await old('document.querySelector("#a").setAttribute("aria-expanded", "true");')).result.status, "error");
-    const plain = await old('const a = document.querySelector("#a");\na.focus();\nconsole.log(typeof a.hidden, typeof document.activeElement);');
-    assert.deepEqual(logs(plain), ["undefined undefined"]);
+    const plain = await old('const a = document.querySelector("#a");\na.focus();\nconsole.log(typeof document.activeElement);');
+    assert.deepEqual(logs(plain), ["undefined"]);
+    // Until D-295, hidden was undefined there without a word.
+    assert.match((await old('document.querySelector("#a").hidden = true;')).result.error.message, /^hidden is not available/);
     assert.ok(P.FORMS_ACCESS_KEYS.every((name) => !(name in plain.result.steps[0].readings[0])));
     assert.equal((await old("", [key("Escape")])).type, "rejected");
     assert.equal(P.validateFormsDocument(page(contract, el("div", { hidden: "" }))), null);
