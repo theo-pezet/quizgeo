@@ -1431,5 +1431,9 @@
  "bank.cust.inbox@1": "08c66e0a0fbcb017",
  "bank.cust.inbox@2": "08c66e0a0fbcb017",
  "bank.exec.incident@1": "b2d23075fbee0937",
- "bank.exec.incident@2": "b2d23075fbee0937"
+ "bank.exec.incident@2": "b2d23075fbee0937",
+ "mission.winter.usual@1": "b725d2bdd9292c75",
+ "mission.winter.hotel@1": "0977a0053118485f",
+ "mission.winter.adverts@1": "a7b8828528a81251",
+ "mission.winter.help@1": "7ceda83d897afc35"
 }

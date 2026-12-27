@@ -2795,3 +2795,13 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **À faire après la publication, en premier.** Charger les textes d'ATLAS et de Python à l'ouverture de leur laboratoire (environ 1,2 Mo sur 2,3), en ne gardant au départ que les titres.
 
 **Limites.** Serveur local ; ni Cloudflare, ni vrai téléphone.
+
+## D-323 — Une mission sur la trésorerie
+
+**Constat.** Dix-huit missions, aucune sur le compte en banque. C'est pourtant la première raison pour laquelle un budget marketing rentable est refusé.
+
+**Décision.** `mission.winter`, « Good orders, empty account » : trouver le mois le plus bas, ajouter une commande d'hôtel payée en février, ajouter des publicités de Noël rentables, combler le trou (acompte, délai du fournisseur, petit prêt), essayer le mauvais cas, puis écrire au patron.
+
+**Contrôles.** Chaque chiffre retrouvé dans un second modèle (une liste de mouvements datés) ; 354 tests Node, 12 tests navigateur, à 390 px compris.
+
+**Limites.** Chiffres inventés, hors TVA ; compte vu à la fin du mois seulement (dit) ; taux de 9 % arbitraire ; la lettre n'est pas notée.

@@ -519,3 +519,5 @@
 - Deux leçons : e-mails non vus, panne du site (D-320).
 - SQL : entrepôt en étoile et descriptions datées (D-321).
 - Premier chargement mesuré à nouveau : doublé depuis QA9 (2,9 s en 4G). Écran d'attente plus clair, plafond de poids testé (D-322). Défaut trouvé par la CI de la PR 210 et corrigé : deux chapitres affichés deux fois dans la bibliothèque.
+- PR 210, deuxième passage : deux tests Firefox consécutifs (page SEO) ont dépassé leur délai, le reste vert ; code ATLAS non touché par cette PR. Relancé une fois. Cause non établie.
+- Mission sur la trésorerie (D-323).

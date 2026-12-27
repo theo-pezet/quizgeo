@@ -460,6 +460,28 @@ export const TYPICAL = {
     november: [[8.05, "Divide by the 900 orders sent, and not by the 702 that were kept."], [12, "This is an order that is kept. Some of them come back."]],
     needed: [[2085, "With 2,085 orders, a little is still missing: round up."], [1131, "December must pay its adverts first: add the €6,000."], [956, "The adverts are paid by the orders, but December must also leave €7,100."], [1092, "One order leaves €6.28 once the returns are paid, and not €12."]],
   }),
+  "mission.winter.usual": () => ({
+    october: [[-3000, "This is the change of the month. Add what was in the bank."], [30000, "Take away what is paid."]],
+    november: [[8000, "Begin with the end of October, and not with 1 October."], [-4000, "This is the change of the month. Add the end of October."]],
+    december: [[21000, "Begin with the end of November, and not with 1 October."], [9000, "This is the change of the month. Add the end of November."]],
+  }),
+  "mission.winter.hotel": () => ({
+    earn: [[12000, "This is what the hotel pays. Take away what the lamps cost."], [6600, "This is what the lamps cost. Take it away from the price."]],
+    november: [[10400, "The hotel pays in February. In November, only the wood is paid."], [11600, "The wood is paid: the money leaves the account."]],
+    december: [[19400, "The hotel pays in February: 10 December + 60 days."], [14000, "The wood of November is still paid."]],
+  }),
+  "mission.winter.adverts": () => ({
+    earn: [[8400, "This is before the adverts. Take away their €6,000."], [4800, "Each lamp also costs a parcel of €10."], [12000, "The lamps must also be made and sent."]],
+    need: [[6000, "The lamps to sell must also be made in November."], [15600, "The parcels are paid in December."]],
+    november: [[-7600, "The 240 lamps must also be made in November."], [-8200, "This is without the hotel. Take both projects."]],
+    december: [[12200, "The parcels must be paid too: €10 for each lamp."], [3200, "This is the end of November plus the sales. December also has its usual receipts and payments."], [16400, "This is without the hotel. Take both projects."]],
+  }),
+  "mission.winter.help": () => ({
+    november: [[-8800, "The supplier also waits until December."], [-8200, "The hotel also pays its deposit in November."], [3800, "The hotel pays half of the €12,000 now, and not all of it."]],
+    borrow: [[2200, "This brings the account to zero. The owner wants €2,000 in it."]],
+    interest: [[378, "This is the interest of a year. Take one month."], [37.8, "This is 9% for a tenth of a year. A month is a twelfth."]],
+    half: [[8000, "Pay the interest of the loan too."], [15768.5, "This is the good case. In the bad one, 120 lamps are not sold."], [6768.5, "The parcels of the lamps not sold are not paid either."]],
+  }),
   "mission.recall.signal": () => ({
     wrote: [[0.33, "This divides by all the lamps. The 4 messages come from batch B: divide by its 500 buyers."], [4, "This is a number of people. Divide it by the 500 buyers of batch B."], [10, "This divides by the 40 tested lamps. The people who wrote are among the 500 buyers."]],
     rate: [[6, "This is a number of lamps. Divide it by the 40 tested."], [7.5, "This counts the tests of batch A too. Keep batch B only."], [1.2, "This divides by the lamps sold. Divide by the 40 tested."]],
