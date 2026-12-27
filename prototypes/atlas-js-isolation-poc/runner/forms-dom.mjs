@@ -184,6 +184,7 @@ export function createFormsDom(document) {
       case "setText": return setText(node, arg);
       case "id": return node.id ?? "";
       case "name": return node.attrs.name ?? "";
+      case "tagName": return node.tag.toUpperCase();
       case "value": return valueOf(node) ?? undefined;
       case "setValue": return setValue(node, arg);
       case "checked": return node.tag === "input" ? node.checked : undefined;

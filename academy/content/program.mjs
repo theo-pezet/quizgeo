@@ -70,7 +70,7 @@ export const CHAPTERS = [
     id: "executive",
     title: "Executive Decision-Making",
     summary: "Answering a question with the right figure, dashboards, strategic allocation, risk and uncertainty, reporting and decision quality — then run a quarter.",
-    lessons: ["exec.question", "exec.dashboard", "exec.allocation", "exec.risk", "exec.reporting", "exec.decision", "exec.market", "exec.position", "exec.goals", "exec.agency", "exec.benchmark"],
+    lessons: ["exec.question", "exec.dashboard", "exec.allocation", "exec.risk", "exec.reporting", "exec.decision", "exec.market", "exec.position", "exec.goals", "exec.agency", "exec.benchmark", "exec.hiring"],
     missions: ["mission.price", "mission.quarter", "mission.recall"],
     planned: [],
   },

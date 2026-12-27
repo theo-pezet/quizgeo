@@ -741,6 +741,23 @@ const FORMULAS = {
     assert.ok(large.stuck > small.stuck && Math.abs(colour - form) > 0.1 * Math.max(colour, form), "a clear difference");
     return { colour, form, choice: colour > form ? 0 : 1 };
   },
+  "exec.hiring-cost": ({ salary, charges, start, learn }) => {
+    // Month by month: what is paid, and how much work is done.
+    let year = start, useful = 0;
+    for (let m = 1; m <= 12; m += 1) { year += salary + (salary / 100) * charges; useful += m <= learn ? 0.5 : 1; }
+    return { month: salary + (salary / 100) * charges, year, useful, each: year / useful };
+  },
+  "exec.hiring-score": ({ weights, a, b }) => {
+    const total = (s) => weights.flatMap((w, i) => Array(w).fill(s[i])).reduce((x, y) => x + y, 0), sum = (s) => s.reduce((x, y) => x + y, 0);
+    assert.ok(Math.abs(total(a) - total(b)) >= 4 && (total(a) > total(b)) === (sum(a) <= sum(b)), "clear, and the weights matter");
+    return { a: total(a), b: total(b), choice: total(a) > total(b) ? 0 : 1 };
+  },
+  "exec.hiring-worth": ({ cost, left, careful, hopeful }) => {
+    let need = 0; while (need * left < cost) need += 1;
+    const low = careful * left - cost, high = hopeful * left - cost;
+    assert.ok(high > low && Math.min(Math.abs(low), Math.abs(high)) > cost * 0.1, "two different guesses, two clear signs");
+    return { need, low, high, choice: low > 0 ? 0 : high > 0 ? 1 : 2 };
+  },
   "exec.benchmark-share": ({ market, own, market2, own2 }) => {
     const before = own / (market / 100), after = own2 / (market2 / 100);
     assert.ok(Math.abs(after / before - 1) > 0.03, "a clear difference");
@@ -1267,6 +1284,7 @@ test("worked examples are arithmetically right", () => {
     "exec.market": [[(10 * 5 * 200) / 100, 100], [100 * 0.3, 30], [30e6 / 100, 300000], [300000 / 250, 1200], [1200 / 0.02, 60000]],
     "stat.interviews": [[1 - 0.25, 0.75], [Math.round(1000 * 0.75 ** 5) / 1000, 0.237], [100 - 23.7, 76.3], [Math.round(100 - 100 * 0.75 ** 10), 94]],
     "exec.benchmark": [[(4.4 - 4) / 4 * 100, 10], [(60 - 50) / 50 * 100, 20], [4 / 50 * 100, 8], [Math.round(4.4 / 60 * 1e4) / 100, 7.33], [90 * 1.5 / 100 + 10 * 3.5 / 100, 1.7]],
+    "exec.hiring": [[2500 * 1.4, 3500], [12 * 3500 + 4000, 46000], [12 - 4 / 2, 10], [46000 / 10, 4600], [3500 / 25, 140]],
     "exec.agency": [[5000 * 0.1, 500], [800 / 0.1, 8000], [600 + 5 * 800, 4600]],
     "acq.resale": [[120 / 1.2, 100], [100 * 0.6, 60], [60 - 35, 25], [50 * 20, 1000], [10 * 45, 450], [1000 - 450, 550]],
     "acq.reach": [[90000 / 30000, 3], [Math.round(100 - 70 * 0.5), 65], [14 - 8, 6], [11 - 9, 2], [6 - 2, 4], [Math.round(50 * 0.7), 35]],

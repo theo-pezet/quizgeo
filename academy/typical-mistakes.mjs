@@ -578,6 +578,21 @@ export const TYPICAL = {
   "stat.interviews-repair": (r) => Object.fromEntries([["colour", r.small], ["form", r.large]].map(([key, x]) => [key, [
     [x.visitors * x.stuck, "Divide by the number of people in the trial."], [x.visitors - (x.visitors * x.stuck) / r.n, "These visitors go on. Count those who are stopped."], [x.visitors / r.n, "This is for one person stopped. Multiply by the number of people stopped."],
   ]])),
+  "exec.hiring-cost": ({ salary, charges, start, learn }, want) => ({
+    month: [[salary, "This is the salary of the contract. The shop pays the charges on top."], [(salary * charges) / 100, "These are the charges alone. Add the salary."]],
+    year: [[want.year - start, "Add what is paid once: the advert, the computer, the training."], [salary * 12 + start, "The charges are missing: the shop pays them each month."], [want.month + start, "This counts one month only. A year has 12."]],
+    useful: [[12 - learn, "A month of learning is not lost: it counts for a half."], [12, "The first months count for a half, as the person is learning."], [learn / 2, "This is what is lost by learning. Take it away from 12."]],
+    each: [[want.year / 12, "Divide by the full months of work, and not by 12."], [want.year / (12 - learn), "A month of learning counts for a half: divide by the full months of work."]],
+  }),
+  "exec.hiring-score": ({ weights, a, b }, want) => {
+    const sum = (s) => s.reduce((x, y) => x + y, 0), no = "These are the points without their weights. Multiply each line by its weight first.", swap = "This is the total of the other person.", all = sum(weights);
+    return { a: [[sum(a), no], [want.a / all, `This is an average. The question asks for the total: do not divide by ${all}.`], [want.b, swap]], b: [[sum(b), no], [want.b / all, `This is an average. The question asks for the total: do not divide by ${all}.`], [want.a, swap]] };
+  },
+  "exec.hiring-worth": ({ cost, left, careful, hopeful }, want) => ({
+    need: [[Math.floor(cost / left), "With this number, a little of the cost is still to pay. Take the next whole number."]],
+    low: [[careful * left, "Take away the cost of the person."], [cost - careful * left, "The sign is the wrong way round: start with what the orders leave, then take the cost away."], [want.high, "This is the hopeful guess."]],
+    high: [[hopeful * left, "Take away the cost of the person."], [cost - hopeful * left, "The sign is the wrong way round: start with what the orders leave, then take the cost away."], [want.low, "This is the careful guess."]],
+  }),
   "exec.benchmark-share": (r, want) => ({
     up: [[(100 * (r.own2 - r.own)) / r.own2, "Divide by the sales of last year, where the rise starts."], [want.after - want.before, "This is the change of the market share, in points. The question asks for our sales."]],
     all: [[(100 * (r.market2 - r.market)) / r.market2, "Divide by the sales of last year, where the rise starts."]],
