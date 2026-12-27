@@ -88,6 +88,9 @@ export const CODE_WORDS = [
   g("Models and AI", [
     ["Model", "modèle", "A calculation adjusted on examples, which then gives an answer for a new case.", "py9.model-learn"],
     ["Clustering", "regroupement, partitionnement", "Putting together the rows that look alike, when nobody has given the right answers. You choose how many groups.", "py9.model-groups"],
+    ["Decision tree", "arbre de décision", "A model made of questions, one after the other. You can read it, and it can learn its examples by heart.", "py9.model-tree"],
+    ["Random forest", "forêt aléatoire", "Many decision trees, each made with other rows and other clues, that vote.", "py9.model-tree"],
+    ["Cross validation", "validation croisée", "Judging a model several times: each part of the data is the exam once, and the rest is used to learn.", "py9.model-folds"],
     ["Few-shot", "avec quelques exemples", "A prompt that shows some solved cases before the new one.", "py9.llm-examples"],
     ["Fine-tuning", "ajustement, réentraînement", "Training a model again on many examples of your own. Try examples in the prompt first.", "py9.llm-examples"],
     ["Training", "entraînement", "Changing the numbers inside a model, little by little, to make fewer mistakes on the examples.", "py9.model-one-step"],

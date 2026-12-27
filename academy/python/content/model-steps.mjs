@@ -14,6 +14,72 @@ const tests = (body) => kit(NEAR + "\n" + body.trim());
 const step = (e) => ({ version: 1, kind: "function", mobile: ["py-ia-1"], ...e });
 
 const S = {
+  tree: `def mistakes(rows):
+    """Everybody gets the most common answer: how many are wrong?"""
+    left = sum(row["left"] for row in rows)
+    return min(left, len(rows) - left)
+
+
+def best_question(rows, clues):
+    """The clue and the limit that leave the fewest mistakes, or None."""
+    best, fewest = None, mistakes(rows)
+    for clue in clues:
+        for limit in sorted({row[clue] for row in rows}):
+            yes = [row for row in rows if row[clue] >= limit]
+            no = [row for row in rows if row[clue] < limit]
+            total = mistakes(yes) + mistakes(no)
+            if total < fewest:
+                best, fewest = (clue, limit), total
+    return best
+
+
+# Given: ask the best question, then do the same in each group, twice at most.
+def show(rows, clues, space=""):
+    question = best_question(rows, clues) if len(space) < 8 else None
+    if question is None:
+        left = sum(row["left"] for row in rows)
+        print(space + f"{'leaves' if left > len(rows) / 2 else 'stays'} (customers: {len(rows)}, wrong: {mistakes(rows)})")
+        return
+    clue, limit = question
+    print(space + f"{clue} >= {limit}?  yes:")
+    show([row for row in rows if row[clue] >= limit], clues, space + "    ")
+    print(space + "no:")
+    show([row for row in rows if row[clue] < limit], clues, space + "    ")
+
+
+table = [(12, 5, 0), (75, 1, 1), (90, 8, 0), (20, 1, 0), (80, 2, 1), (95, 1, 1), (35, 2, 0), (70, 6, 0), (15, 3, 0), (88, 1, 1)]
+customers = [{"days": days, "orders": orders, "left": left} for days, orders, left in table]
+show(customers, ["days", "orders"])
+`,
+  folds: `def folds(rows, k):
+    """k groups: the rows go into them one after the other, like cards."""
+    return [rows[start::k] for start in range(k)]
+
+
+def exams(rows, k, learn, score):
+    """One mark per group, each time with a model that never saw this group."""
+    groups = folds(rows, k)
+    marks = []
+    for number, group in enumerate(groups):
+        others = [row for i, g in enumerate(groups) if i != number for row in g]
+        marks.append(score(learn(others), group))
+    return marks
+
+
+# Given: a small model that learns one limit, and its accuracy.
+def learn_limit(rows):
+    return min(sorted(days for days, left in rows), key=lambda x: sum((days >= x) != left for days, left in rows))
+
+
+def accuracy(limit, rows):
+    return sum((days >= limit) == left for days, left in rows) / len(rows)
+
+
+customers = [(3, 0), (12, 0), (75, 1), (40, 1), (90, 1), (8, 0), (20, 1), (45, 0), (50, 0), (80, 1), (66, 1), (5, 0), (30, 0), (70, 0), (95, 1)]
+marks = exams(customers, 5, learn_limit, accuracy)
+print("Five exams:", [f"{mark:.0%}" for mark in marks])
+print(f"From {min(marks):.0%} to {max(marks):.0%}, {sum(marks) / len(marks):.0%} on average")
+`,
   groups: `def nearest(points, centres):
     """For each customer, the number of the closest centre."""
     chosen = []
@@ -708,6 +774,174 @@ def test_new_data():
       takeaway: "The program always finds as many groups as you ask for, even if there are none. A group is useful when you can name it, and would treat it differently.",
       skill: "python.loops.write",
       objectives: { test_empty_group: "python.data-validation.write" },
+    }),
+    step({
+      id: "py9.model-tree",
+      title: "One question, then another",
+      concepts: ["loops", "conditionals", "functions"],
+      goal: "Find the question that separates the customers best: the first branch of a decision tree.",
+      instructions: [
+        "A decision tree is a model that you can read: “60 days or more since the last order?”, then, for those who say yes, “2 orders or more?”. At the end of each path, there is an answer. The computer finds the questions alone, one after the other.",
+        "Each customer is a dictionary, with clues and the answer: {\"days\": 75, \"orders\": 1, \"left\": 1}. left is 1 for those who left, and 0 for the others.",
+        "Write mistakes(rows): if you give the most common answer to all these customers, how many are wrong? With 3 who left and 7 who stayed, it is 3. For an empty list, 0.",
+        "Write best_question(rows, clues): try each clue, in the order of the list, and each limit found in the customers, from the smallest. The customers with row[clue] >= limit go to one side, the others to the other side.",
+        "Give back the pair (clue, limit) with the fewest mistakes in the two sides together. If two are equal, keep the first. If no question does better than no question at all, give back None.",
+      ],
+      starter: S.tree.replace(/    left = sum[\s\S]*?len\(rows\) - left\)\n/, "    ...\n").replace(/    best, fewest = None[\s\S]*?return best\n/, "    ...\n"),
+      solution: S.tree,
+      tests: tests(`
+def _rows(*table):
+    return [{"days": d, "orders": o, "left": a} for d, o, a in table]
+
+def _ask(rows, clues, want):
+    got = best_question(rows, clues)
+    got = tuple(got) if isinstance(got, list) else got
+    assert got == want, f"For {rows}, the best question is {want!r}. Yours: {got!r}."
+
+def _wrong(rows):
+    ones = [row for row in rows if row["left"] == 1]
+    return min(len(ones), len(rows) - len(ones))
+
+def test_mistakes():
+    """The least common answer is the number of mistakes."""
+    for answers, want in [([1, 1, 0, 0, 0, 0], 2), ([1, 1, 1, 0], 1), ([1, 1], 0), ([0, 1], 1), ([], 0)]:
+        got = mistakes(_rows(*[(1, 1, a) for a in answers]))
+        assert got == want, f"With the answers {answers}, {want} are wrong. Yours: {got!r}."
+
+def test_one_clue():
+    """The limit that separates those who left from the others."""
+    _ask(_rows((10, 1, 0), (20, 1, 0), (70, 1, 1), (90, 1, 1)), ["days"], ("days", 70))
+    _ask(_rows((90, 1, 1), (20, 1, 0), (10, 1, 0), (70, 1, 1), (80, 1, 0)), ["days"], ("days", 70))
+
+def test_other_side():
+    """The question also works when those below the limit are the ones who left."""
+    _ask(_rows((50, 1, 1), (50, 2, 1), (50, 5, 0), (50, 8, 0)), ["days", "orders"], ("orders", 5))
+
+def test_best_clue():
+    """All the clues are tried, and the best one wins."""
+    rows = _rows((10, 1, 1), (20, 9, 0), (70, 2, 1), (90, 8, 0), (95, 1, 1))
+    _ask(rows, ["days", "orders"], ("orders", 8))
+    _ask(rows, ["days"], None)
+
+def test_equal():
+    """Two questions as good: the first clue, then the smallest limit."""
+    rows = _rows((10, 1, 0), (80, 7, 1))
+    _ask(rows, ["days", "orders"], ("days", 80))
+    _ask(rows, ["orders", "days"], ("orders", 7))
+    _ask(_rows((1, 0, 0), (2, 0, 1), (3, 0, 0), (4, 0, 1)), ["days"], ("days", 2))
+    _ask(_rows((1, 0, 0), (9, 0, 1), (10, 0, 0), (40, 0, 1)), ["days"], ("days", 9))
+
+def test_no_question():
+    """No question helps: None."""
+    _ask(_rows((10, 1, 0), (80, 7, 0)), ["days", "orders"], None)
+    _ask(_rows((10, 1, 0), (10, 1, 1)), ["days", "orders"], None)
+
+def test_new_data():
+    """Other customers, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(6):
+        rows = _rows(*[(r.randint(1, 30), r.randint(0, 6), r.randint(0, 1)) for _ in range(12)])
+        tries = [(sum(_wrong([x for x in rows if (x[c] >= v) == side]) for side in (True, False)), i, v, c) for i, c in enumerate(["days", "orders"]) for v in {x[c] for x in rows}]
+        few, _, limit, clue = min(tries)
+        _ask(rows, ["days", "orders"], (clue, limit) if few < _wrong(rows) else None)`),
+      wrong: [
+        but(S.tree, ["return min(left, len(rows) - left)", "return left"]),
+        but(S.tree, ["return min(left, len(rows) - left)", "return len(rows) - left"]),
+        but(S.tree, ["if row[clue] >= limit]\n            no", "if row[clue] > limit]\n            no"]),
+        but(S.tree, ["if total < fewest:", "if total <= fewest:"]),
+        but(S.tree, ["best, fewest = None, mistakes(rows)", "best, fewest = None, len(rows) + 1"]),
+        but(S.tree, ["mistakes(yes) + mistakes(no)", "mistakes(yes)"]),
+        but(S.tree, ["    for clue in clues:\n", "    for clue in clues[:1]:\n"]),
+        but(S.tree, ["best, fewest = (clue, limit), total", "best = (clue, limit)"]),
+      ],
+      hints: [
+        "In mistakes, count those who left, then those who stayed. The smaller number is wrong.",
+        "In best_question, keep two variables: the best question so far, and its number of mistakes. Start with None and mistakes(rows).",
+        "For each limit: make the list yes, make the list no, then add mistakes(yes) and mistakes(no). Change the best only if this total is smaller.",
+      ],
+      docs: [["Random forest", "Hundreds of small trees, each made with other customers and other clues, then a vote. It is often better than one tree, and nobody can read it any more."], ["In a real project", "scikit-learn has DecisionTreeClassifier. It measures how mixed the groups are in a finer way, but the idea is this one."]],
+      takeaway: "With enough questions, a tree makes no mistake at all on the customers it knows: it has a path for each of them. This is why a tree is stopped early, and judged on others.",
+      skill: "python.functions.write",
+      objectives: { test_no_question: "python.data-validation.write" },
+    }),
+    step({
+      id: "py9.model-folds",
+      title: "Five exams, not one",
+      concepts: ["honest-model-evaluation", "functions"],
+      goal: "Judge a model several times, each time on customers it never saw, and see how much its mark moves.",
+      instructions: [
+        "With 15 customers, keeping 3 aside gives a mark that depends on luck: which 3? So take turns. Cut the customers into 5 groups. Each group is the exam once, and the model learns on the 4 others. This is called cross validation.",
+        "Write folds(rows, k): a list of k groups. The rows go into them one after the other, like cards: the first into group 0, the second into group 1, and so on, then again from group 0.",
+        "Write exams(rows, k, learn, score): the list of the k marks, in the order of the groups. learn(others) receives all the rows of the other groups, and gives a new model. score(model, group) gives its mark.",
+        "Here, learn and score are functions that you receive, like any other value. This way, exams works for every model.",
+      ],
+      starter: S.folds.replace(/    return \[rows\[start::k\][^\n]*\n/, "    ...\n").replace(/    groups = folds\(rows, k\)[\s\S]*?return marks\n/, "    ...\n"),
+      solution: S.folds,
+      tests: tests(`
+def _spy(rows, k):
+    seen = []
+    def learn(others):
+        seen.append(sorted(others))
+        return len(seen)
+    def score(model, group):
+        return (model, sorted(group))
+    return exams(rows, k, learn, score), seen
+
+def test_folds():
+    """The rows are given like cards."""
+    for rows, k, want in [([1, 2, 3, 4, 5, 6], 3, [[1, 4], [2, 5], [3, 6]]), ([1, 2, 3, 4, 5], 2, [[1, 3, 5], [2, 4]]), (["a", "b"], 2, [["a"], ["b"]])]:
+        got = folds(rows, k)
+        assert isinstance(got, list) and [list(g) for g in got] == want, f"folds({rows}, {k}) gives {want}. Yours: {got!r}."
+
+def test_never_seen():
+    """The model never learns with the group of its exam."""
+    marks, seen = _spy([1, 2, 3, 4, 5, 6], 3)
+    assert len(seen) == 3, f"A new model learns for each of the 3 groups. Yours learned {len(seen)} times."
+    for others, exam in zip(seen, [[1, 4], [2, 5], [3, 6]]):
+        both = [row for row in exam if row in others]
+        assert not both, f"The model learned with {both}, and these rows are in its exam."
+        assert sorted(others + exam) == [1, 2, 3, 4, 5, 6], f"For the exam {exam}, the model learns with all the others. Yours received {others}."
+
+def test_marks():
+    """One mark for each group, in order, each with its own model."""
+    marks, seen = _spy([1, 2, 3, 4, 5, 6], 3)
+    want = [(1, [1, 4]), (2, [2, 5]), (3, [3, 6])]
+    assert marks is not None and list(marks) == want, f"Each group is marked with the model that learned without it. Expected {want}, yours: {marks!r}."
+
+def test_same_values():
+    """Two equal rows are two customers: both are used."""
+    marks, seen = _spy([7, 7, 7, 7], 2)
+    assert seen == [[7, 7], [7, 7]], f"Four customers look the same: each model learns with two of them. Yours received {seen}."
+
+def test_new_data():
+    """Other rows and other numbers of groups, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(5):
+        k = r.randint(2, 5)
+        rows = [r.randint(0, 50) for _ in range(r.randint(k * 2, 20))]
+        groups = [[row for i, row in enumerate(rows) if i % k == n] for n in range(k)]
+        got = exams(rows, k, lambda others: sum(others) / len(others), lambda model, group: sum(group) / len(group) - model)
+        want = [sum(g) / len(g) - (sum(rows) - sum(g)) / (len(rows) - len(g)) for g in groups]
+        assert isinstance(got, (list, tuple)) and len(got) == k, f"{k} marks are expected. Yours: {got!r}."
+        for number, (a, b) in enumerate(zip(got, want)):
+            _near(a, b, f"Mark of group {number}")`),
+      wrong: [
+        but(S.folds, ["if i != number for row in g]", "for row in g]"]),
+        but(S.folds, ["others = [row for i, g in enumerate(groups) if i != number for row in g]", "others = [row for row in rows if row not in group]"]),
+        but(S.folds, ["score(learn(others), group)", "score(learn(group), others)"]),
+        but(S.folds, ["score(learn(others), group)", "score(learn(others), others)"]),
+        but(S.folds, ["[rows[start::k] for start in range(k)]", "[rows[start * (len(rows) // k):(start + 1) * (len(rows) // k)] for start in range(k)]"]),
+        but(S.folds, ["    return marks\n", "    return sum(marks) / k\n"]),
+      ],
+      hints: [
+        "rows[start::k] takes one row out of k, from the place start.",
+        "In exams, for each number of group, put the rows of all the other groups into one new list.",
+        "Then model = learn(others), and score(model, group) goes at the end of the list of marks.",
+      ],
+      docs: [["How many groups?", "Five or ten is usual. More groups give more to learn from each time, and take longer."], ["Not for every table", "If one customer has several rows, keep them in one group. And with dates, never learn from the future: always put the exam after the lesson."]],
+      takeaway: "One mark is an opinion. Five marks also say how much to trust it: if they go from 33% to 100%, you know that you need more customers, not one more decimal.",
+      skill: "python.honest-model-evaluation.write",
+      objectives: { test_folds: "python.functions.write" },
     }),
     {
       id: "py9.model-trust",

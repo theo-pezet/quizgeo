@@ -2614,3 +2614,19 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Vérification.** Calculs refaits par une seconde méthode dans les tests, une réponse pour chaque erreur courante, neuf exercices joués sur un écran de téléphone simulé.
 
 **Limites.** Chiffres inventés. Aucun outil publicitaire ouvert ; le temps d'apprentissage « deux ou trois semaines » est un ordre de grandeur. « Compter la moitié » des commandes d'avance est une prudence, dite comme telle. Aucun conseil juridique sur les abonnements. Relu par son seul auteur.
+
+## D-306 — Arbre de décision, validation croisée, et les mots techniques
+
+**Constat.** 290 mots techniques, en anglais et en français, ont été tapés dans la recherche. Près de 80 ne donnaient rien. La plupart ont leur sujet sous un autre titre. Deux manquaient vraiment au parcours « premier modèle ».
+
+**Décision.** `py9.model-tree` : trouver la question qui sépare le mieux les clients ; le programme affiche ensuite un petit arbre lisible. `py9.model-folds` : cinq examens au lieu d'un, chaque fois sur des clients jamais vus. Environ 90 mots reliés, 25 destinations vérifiées par un test.
+
+**Vérification.** Aucune des fautes glissées une à une dans les fonctions demandées ne passe, après ajout d'un cas (limites essayées dans le désordre). Les fautes restantes touchent le programme donné ou sont équivalentes.
+
+**Limites.** L'arbre compte les erreurs, là où scikit-learn mesure le mélange des groupes (dit). Forêt aléatoire et recherche de réglages seulement nommées. Kubernetes, AWS et « cloud » mènent à la lecture d'un projet : le sujet lui-même n'est pas enseigné.
+
+## D-307 — D'abord le petit modèle
+
+**Décision.** Un exercice de plus dans « un modèle de langage dans votre programme » : `py9.llm-route`. Une réponse déjà donnée, sinon le petit modèle, sinon le grand, sinon une personne ; les deux appels sont payés. C'est la première cause de facture trop haute d'un assistant, et rien n'en parlait.
+
+**Limites.** Modèles simulés, prix inventés. Garder une réponse n'est juste que si elle vaut pour tout le monde : dit dans la documentation de l'exercice, non contrôlé par les tests.
