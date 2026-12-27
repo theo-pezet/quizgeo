@@ -26,3 +26,16 @@ def test_show_draws_without_a_warning(page):  # noqa: F811
     console = run(page, 'import matplotlib.pyplot as plt\nplt.plot([1, 2])\nplt.show()\nprint("done")')
     page.wait_for_selector("#pyFigures img")
     assert "Warning" not in console and "done" in console
+
+
+def test_a_query_for_another_database_is_explained(page):  # noqa: F811
+    open_exercise(page)
+    start = 'import sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE orders (city TEXT, day TEXT)")\n'
+    for query, advice in (
+        ("SELECT TOP 5 * FROM orders", "LIMIT 5"),
+        ("SELECT LEN(city) FROM orders", "LENGTH(city)"),
+        ("SELECT DATE_TRUNC('month', day) FROM orders", "strftime('%Y-%m', day)"),
+        ("SELECT day::date FROM orders", "belongs to PostgreSQL"),
+    ):
+        run(page, f'{start}print(db.execute("{query}").fetchall())')
+        assert advice in page.inner_text("#pyExplain"), query

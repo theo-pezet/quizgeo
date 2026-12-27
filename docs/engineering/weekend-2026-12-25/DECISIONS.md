@@ -2566,3 +2566,11 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Décision.** `python/workspace-slips.mjs` dit pourquoi la ligne s'arrête et quoi écrire : réseau fermé, terminal, carnet Jupyter, secret, programme lancé par un autre, Excel, noms que pandas a changés. `plt.show()` n'affiche plus d'avertissement au-dessus d'un graphique correct. Aucune ouverture : le réseau et les paquets restent fermés. Le défaut existe dans QA9.
 
 **Limites.** `os.system()` ne fait rien et ne dit rien. La liste de paquets est la mienne.
+
+## D-300 — SQL écrit pour une autre base
+
+**Constat.** 83 requêtes courantes de MySQL, PostgreSQL, SQL Server et BigQuery, essayées dans SQLite. Une quarantaine s'arrêtaient avec un conseil vague ou faux : `LEN` et `NVL` renvoyaient vers les dates, `QUALIFY` vers une virgule oubliée, `ILIKE` vers une faute de frappe. Quatre donnaient un résultat faux sans erreur.
+
+**Décision.** `python/sql-dialects.mjs` nomme la base d'origine et l'écriture à utiliser ici. Chaque équivalent est exécuté par un test. Après un essai raté, la page signale aussi quatre écritures qui passent sans erreur : `= NULL`, `CAST(… AS DATE)` qui ne garde que l'année, les dates 31/01/2026 comparées comme des textes, et `+` pour joindre des textes.
+
+**Limites.** SQLite seulement : les équivalents ne disent rien de la vitesse. `GREATEST` et `MAX(a, b)` traitent NULL différemment selon les bases, ce n'est pas dit. `julianday` donne une différence en jours avec des décimales si l'heure est présente.
