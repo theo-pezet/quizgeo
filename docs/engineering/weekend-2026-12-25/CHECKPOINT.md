@@ -21,7 +21,7 @@
 | Listes Finance, dates de sauvegarde, notes QA12 (hors QA12) | Fusionnés (PR 83) |
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
 | Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 207) |
-| Suite | D-308 à D-314 en contrôle ; ensuite : nouvelles lacunes, puis rapport final : PR 207, CI en cours |
+| Suite | D-315 et D-316 en contrôle ; ensuite : nouvelles lacunes, puis rapport final : PR 208, CI en cours |
 | Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 207) |
 | Suite | Tableur : fonctions de texte, leçon « Clean the names in an export » (D-203) : PR 174, CI en cours |
 | Parcours au hasard Firefox et WebKit | Fini : 12 parcours, environ 60 000 actions, téléphone et ordinateur, aucun défaut (fausses alertes : consignes qui emploient « undefined ») |

@@ -14,6 +14,65 @@ const tests = (body) => kit(NEAR + "\n" + body.trim());
 const step = (e) => ({ version: 1, kind: "function", mobile: ["py-ia-1"], ...e });
 
 const S = {
+  rank: `def share_found(customers, calls):
+    """Among those who left, the share that the first calls reach."""
+    left = sum(gone for score, gone in customers)
+    if left == 0:
+        return None
+    first = sorted(customers, key=lambda c: c[0], reverse=True)[:calls]
+    return sum(gone for score, gone in first) / left
+
+
+def well_ordered(customers):
+    """How often does somebody who left have a higher score than somebody who stayed?"""
+    left = [score for score, gone in customers if gone]
+    stayed = [score for score, gone in customers if not gone]
+    if not left or not stayed:
+        return None
+    points = 0
+    for a in left:
+        for b in stayed:
+            if a > b:
+                points += 1
+            elif a == b:
+                points += 0.5
+    return points / (len(left) * len(stayed))
+
+
+# Given: ten customers, with the score of the model and what happened (1: left).
+customers = [(0.9, 1), (0.2, 0), (0.7, 0), (0.6, 1), (0.1, 0), (0.4, 0), (0.8, 1), (0.3, 0), (0.3, 1), (0.05, 0)]
+for calls in (2, 4, 10):
+    share = share_found(customers, calls)
+    if share is not None:
+        print(f"{calls} calls reach {share:.0%} of those who left; without a model, about {calls / len(customers):.0%}")
+print("Pairs in the right order:", well_ordered(customers))
+`,
+  together: `def goes_with(orders, product, least=2):
+    """The products bought more often with this one than in general."""
+    baskets = [set(order) for order in orders]
+    with_it = [basket for basket in baskets if product in basket]
+    found = []
+    for other in sorted(set().union(*baskets) - {product}):
+        both = sum(other in basket for basket in with_it)
+        if both < least:
+            continue
+        here = both / len(with_it)
+        everywhere = sum(other in basket for basket in baskets) / len(baskets)
+        if here > everywhere:
+            found.append((other, here / everywhere))
+    return sorted(found, key=lambda pair: -pair[1])
+
+
+# Given: twelve orders. The gift card is in most of them.
+orders = [
+    ["lamp", "bulb", "card"], ["lamp", "bulb"], ["lamp", "bulb", "card"], ["lamp", "card"],
+    ["rug", "card"], ["rug", "mat", "card"], ["rug", "mat"], ["vase", "card"],
+    ["vase", "card"], ["vase", "card"], ["bulb", "card"], ["mat", "card"],
+]
+for product in ("lamp", "rug"):
+    for other, times in goes_with(orders, product) or []:
+        print(f"With the {product}, the {other} is bought {times:.1f} times more often than usual")
+`,
   tree: `def mistakes(rows):
     """Everybody gets the most common answer: how many are wrong?"""
     left = sum(row["left"] for row in rows)
@@ -942,6 +1001,180 @@ def test_new_data():
       takeaway: "One mark is an opinion. Five marks also say how much to trust it: if they go from 33% to 100%, you know that you need more customers, not one more decimal.",
       skill: "python.honest-model-evaluation.write",
       objectives: { test_folds: "python.functions.write" },
+    }),
+    step({
+      id: "py9.model-rank",
+      title: "Who do we call first?",
+      concepts: ["honest-model-evaluation", "functions"],
+      goal: "Judge a model by the order it gives to customers, when the team can only call a few of them.",
+      instructions: [
+        "The team can make 200 calls, and the shop has 10,000 customers. “Will this one leave, yes or no?” does not help. The model must put the customers in the right order. Each customer is a pair: the score of the model, then 1 if they left, 0 if they stayed.",
+        "Write share_found(customers, calls): call the customers with the highest scores first. Among all those who left, which share do these calls reach? A number from 0 to 1. If nobody left, give back None.",
+        "If two customers have the same score, keep the order of the list. The list that you receive must not change.",
+        "Write well_ordered(customers): take every pair made of one who left and one who stayed. The pair gives 1 point if the one who left has the higher score, half a point if the scores are equal. Give back points ÷ number of pairs.",
+        "If nobody left, or if everybody left, there is no pair: None.",
+      ],
+      starter: S.rank.replace(/    left = sum\(gone[\s\S]*?\/ left\n/, "    ...\n").replace(/    left = \[score[\s\S]*?len\(stayed\)\)\n/, "    ...\n").replace("    if share is not None:\n", "    if isinstance(share, float):\n"),
+      solution: S.rank.replace("    if share is not None:\n", "    if isinstance(share, float):\n"),
+      tests: tests(`
+def _pairs(rows):
+    a = [s for s, g in rows if g]
+    b = [s for s, g in rows if not g]
+    return sum((x > y) + (x == y) / 2 for x in a for y in b) / (len(a) * len(b))
+
+def test_share():
+    """The calls go to the highest scores."""
+    rows = [(0.2, 0), (0.9, 1), (0.5, 1), (0.7, 0), (0.1, 1), (0.3, 1)]
+    for calls, want in [(1, 0.25), (2, 0.25), (3, 0.5), (6, 1)]:
+        _near(share_found(list(rows), calls), want, f"{calls} call(s) for {rows}")
+
+def test_same_score():
+    """Same score: the order of the list decides."""
+    _near(share_found([(0.5, 0), (0.5, 1), (0.5, 1)], 1), 0, "Three equal scores, and the first customer stayed")
+    _near(share_found([(0.5, 1), (0.5, 0), (0.5, 0)], 1), 1, "Three equal scores, and the first customer left")
+
+def test_list_kept():
+    """The list of the shop is not changed."""
+    rows = [(0.2, 0), (0.9, 1), (0.5, 1)]
+    share_found(rows, 2)
+    well_ordered(rows)
+    assert rows == [(0.2, 0), (0.9, 1), (0.5, 1)], f"The list has changed: {rows}. Use sorted(), which makes a new list."
+
+def test_order():
+    """The share of pairs in the right order."""
+    for rows, want in [([(0.9, 1), (0.8, 1), (0.1, 0)], 1), ([(0.1, 1), (0.9, 0)], 0), ([(0.5, 1), (0.5, 0)], 0.5), ([(0.9, 1), (0.3, 1), (0.6, 0), (0.1, 0)], 0.75)]:
+        _near(well_ordered(rows), want, f"well_ordered({rows})")
+
+def test_nobody():
+    """Nobody left, or everybody: there is nothing to measure."""
+    got = share_found([(0.4, 0), (0.2, 0)], 1)
+    assert got is None, f"Nobody left: share_found gives None. Yours: {got!r}."
+    for rows in ([(0.4, 0), (0.2, 0)], [(0.4, 1), (0.2, 1)], []):
+        got = well_ordered(rows)
+        assert got is None, f"well_ordered({rows}) gives None: there is no pair. Yours: {got!r}."
+
+def test_new_data():
+    """Other customers, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(6):
+        rows = [(r.randint(0, 20) / 20, int(r.random() < 0.4)) for _ in range(r.randint(6, 25))] + [(0.5, 1), (0.45, 0)]
+        calls = r.randint(1, len(rows))
+        top = sorted(rows, key=lambda c: -c[0])[:calls]
+        _near(share_found(list(rows), calls), sum(g for s, g in top) / sum(g for s, g in rows), f"{calls} call(s) for {rows}")
+        _near(well_ordered(list(rows)), _pairs(rows), f"well_ordered({rows})")`),
+      wrong: [
+        but(S.rank, ["key=lambda c: c[0], reverse=True)", "key=lambda c: c[0])"]),
+        but(S.rank, ["key=lambda c: c[0], reverse=True)", "reverse=True)"]),
+        but(S.rank, ["for score, gone in first) / left", "for score, gone in first) / calls"]),
+        but(S.rank, ["points += 0.5", "points += 1"]),
+        but(S.rank, ["points += 0.5", "points += 0"]),
+        but(S.rank, ["if not left or not stayed:", "if not left:"]),
+        but(S.rank, ["    if left == 0:\n        return None\n", ""]),
+        but(S.rank, ["    first = sorted(customers, key=lambda c: c[0], reverse=True)[:calls]", "    customers.sort(key=lambda c: c[0], reverse=True)\n    first = customers[:calls]"]),
+      ],
+      hints: [
+        "sorted(customers, key=lambda c: c[0], reverse=True) gives a new list, with the highest scores first. [:calls] keeps the first ones.",
+        "The last figure of each pair is 1 or 0: sum() counts those who left.",
+        "For well_ordered, make two lists of scores: left and stayed. Then two loops, one inside the other, compare each with each.",
+      ],
+      docs: [["AUC", "The name of the second mark in the reports: area under the ROC curve. 1 is a perfect order, 0.5 is what luck gives, and 0 is the order upside down. scikit-learn has roc_auc_score."], ["Lift", "What the first calls reach, compared with calls made by chance. If 10% of the calls reach 40% of those who left, the lift is 4."]],
+      takeaway: "A mark for all the customers says if the model puts them in a good order. The share found with your number of calls says if it is useful to you. Always ask for the second one.",
+      skill: "python.honest-model-evaluation.write",
+      objectives: { test_nobody: "python.data-validation.write" },
+    }),
+    step({
+      id: "py9.model-together",
+      title: "Bought together, or only popular?",
+      concepts: ["dictionaries", "lists", "functions"],
+      goal: "Find the products that really go together, and not those that everybody buys anyway.",
+      instructions: [
+        "Under the lamp, the page says: “Often bought together”. The easy way counts the products found most often in the orders of the lamp. The gift card wins. It wins with the rug too, because it is in most orders.",
+        "Write goes_with(orders, product, least=2). For each other product, compare two shares: its share in the orders that hold this product, and its share in all the orders. Divide the first by the second. This is called the lift.",
+        "Keep a product only if its lift is above 1, and if at least least orders hold the two products together. One order proves nothing.",
+        "Give back a list of pairs (other product, lift): the highest lift first, and the alphabetical order when two are equal. A product written twice in one order counts once. If nobody bought this product, give back an empty list.",
+      ],
+      starter: S.together.replace(/    baskets = \[set[\s\S]*?-pair\[1\]\)\n/, "    ...\n"),
+      solution: S.together,
+      tests: tests(`
+def _go(orders, product, want, **more):
+    copy = [list(order) for order in orders]
+    got = goes_with(copy, product, **more)
+    assert isinstance(got, list), f"A list of pairs is expected. Yours: {got!r}."
+    assert copy == orders, "The orders have changed. Work on new lists."
+    assert all(isinstance(pair, (tuple, list)) and len(pair) == 2 for pair in got), f"Each element is a pair (product, lift). Yours: {got!r}."
+    assert [pair[0] for pair in got] == [name for name, _ in want], f"With {product!r} in {orders}, the products are {[name for name, _ in want]}, in this order. Yours: {[pair[0] for pair in got]}."
+    for (name, lift), pair in zip(want, got):
+        _near(pair[1], lift, f"The lift of {name!r} with {product!r}")
+
+_ORDERS = [["lamp", "bulb", "card"], ["lamp", "bulb", "card"], ["lamp", "card"], ["rug", "card"], ["rug", "card"], ["rug", "card"], ["vase", "bulb"], ["vase", "card"]]
+
+def test_lift():
+    """The share with the product, divided by the share in all the orders."""
+    _go([["lamp", "bulb"], ["lamp", "bulb"], ["rug"], ["rug"]], "lamp", [("bulb", 2)])
+    _go([["a", "b"], ["a", "b"], ["a"], ["b"], ["c"], ["c"], ["c"], ["c"]], "a", [("b", 16 / 9)])
+
+def test_popular():
+    """What is in every order is not a companion."""
+    _go([["lamp", "bulb", "card"], ["lamp", "bulb", "card"], ["rug", "card"], ["rug", "card"]], "lamp", [("bulb", 2)])
+    _go(_ORDERS, "vase", [])
+
+def test_least():
+    """One order proves nothing, except if you ask for it."""
+    orders = [["lamp", "mat"], ["lamp", "bulb"], ["lamp", "bulb"], ["rug"], ["rug"], ["rug"]]
+    _go(orders, "lamp", [("bulb", 2)])
+    _go(orders, "lamp", [("bulb", 2), ("mat", 2)], least=1)
+    _go(orders, "lamp", [], least=3)
+
+def test_order_of_the_list():
+    """The highest lift first, then the alphabetical order."""
+    orders = [["tea", "cup", "milk", "bag"], ["tea", "cup", "milk", "bag"], ["bag"], ["rug"], ["rug"], ["rug"]]
+    _go(orders, "tea", [("cup", 3), ("milk", 3), ("bag", 2)])
+
+def test_twice():
+    """Two bulbs in one order: one order."""
+    _go([["lamp", "bulb", "bulb"], ["lamp"], ["rug"], ["rug"]], "lamp", [])
+    _go([["lamp", "lamp", "bulb"], ["lamp", "bulb", "bulb"], ["rug"], ["rug"]], "lamp", [("bulb", 2)])
+
+def test_never_bought():
+    """A product that nobody bought, or no order at all."""
+    _go(_ORDERS, "sofa", [])
+    _go([], "lamp", [])
+
+def test_new_data():
+    """Other orders, different at every test run."""
+    r = _random.Random(SEED)
+    for _ in range(5):
+        orders = [r.sample(["a", "b", "c", "d", "e"], r.randint(1, 3)) for _ in range(r.randint(8, 24))]
+        n, mine = len(orders), sum("a" in o for o in orders)
+        want = {}
+        for x in "bcde":
+            both, all_x = sum("a" in o and x in o for o in orders), sum(x in o for o in orders)
+            if both >= 2 and both * n > mine * all_x:
+                want[x] = both * n / (mine * all_x)
+        got = goes_with([list(o) for o in orders], "a")
+        assert isinstance(got, list) and {p[0] for p in got} == set(want), f"With 'a' in {orders}, the products are {sorted(want)}. Yours: {got!r}."
+        for name, lift in got:
+            _near(lift, want[name], f"The lift of {name!r}")
+        assert all(x[1] >= y[1] - 1e-9 for x, y in zip(got, got[1:])), f"The highest lift comes first. Yours: {got!r}."`),
+      wrong: [
+        but(S.together, ["found.append((other, here / everywhere))", "found.append((other, here))"]),
+        but(S.together, ["        if here > everywhere:\n            found", "        if True:\n            found"]),
+        but(S.together, ["if both < least:", "if both <= least:"]),
+        but(S.together, ["if both < least:", "if both < 2:"]),
+        but(S.together, ["[set(order) for order in orders]", "[list(order) for order in orders]"], ["set().union(*baskets)", "{x for b in baskets for x in b}"], ["sum(other in basket for basket in with_it)", "sum(basket.count(other) for basket in with_it)"]),
+        but(S.together, ["key=lambda pair: -pair[1])", "key=lambda pair: pair[1])"]),
+        but(S.together, ["for other in sorted(set().union(*baskets) - {product}):", "for other in sorted(set().union(*baskets) - {product}, reverse=True):"]),
+        but(S.together, ["/ len(baskets)\n", "/ len(with_it)\n"]),
+      ],
+      hints: [
+        "Turn each order into a set first: a product is in it or not, and never twice.",
+        "Make the list of the orders that hold the product. If other is in 2 of these 3, its share here is 2 / 3. Then the same in all the orders.",
+        "Put (other, here / everywhere) in a list. For the order at the end: sort the names first, then sorted(found, key=lambda pair: -pair[1]). When two are equal, sorted keeps the order they had.",
+      ],
+      docs: [["In a real shop", "Thousands of products and millions of orders: the same count is written in SQL, where a table of orders is joined with itself. The minimum is then far above 2."], ["Recommendation", "Large sites also look at people: “those who bought what you bought also liked…”. The danger is the same: what is popular comes out everywhere."]],
+      takeaway: "Before you say that two things go together, ask how often the second one happens anyway. It is true for products, for adverts and for the causes of a breakdown.",
+      skill: "python.functions.write",
+      objectives: { test_popular: "python.honest-model-evaluation.write" },
     }),
     {
       id: "py9.model-trust",
