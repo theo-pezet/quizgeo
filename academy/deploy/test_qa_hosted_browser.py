@@ -215,7 +215,9 @@ def test_the_js_runner_refuses_to_be_framed_by_another_site(hosted):
         if refused:
             break
         p.wait_for_timeout(100)
-    assert refused and ACADEMY in refused[0], refused
+    # WebKit names the page it refused, and not who may show it.
+    named = JS_RUNNER if hosted.browser_type.name == "webkit" else ACADEMY
+    assert refused and named in refused[0], refused
     context.close()
 
 
