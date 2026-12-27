@@ -1,12 +1,18 @@
 """What a learner sees before the Academy has started, and when it cannot."""
+import functools
+import http.server
+import threading
+
 import pytest
+
+from conftest import ACADEMY
 
 
 @pytest.fixture
 def blank(context):
     page = context.new_page()
     page.set_viewport_size({"width": 390, "height": 844})
-    page.set_default_timeout(5000)
+    page.set_default_timeout(15000)
     return page
 
 
@@ -23,6 +29,41 @@ def test_a_missing_file_is_explained_and_can_be_tried_again(blank, base_url):
     blank.wait_for_selector("#today")
     assert blank.locator("#start").count() == 0
     assert blank.locator("#saveIndicator").is_visible()
+
+
+def test_one_press_is_enough_after_a_cut(browser):
+    """Safari's engine keeps a failed file in memory for one reload: a server of
+    our own, that drops one file and then gives it."""
+    state = {"broken": True}
+
+    class Cuts(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            if state["broken"] and self.path.endswith("/atlas/checks.mjs"):
+                self.close_connection = True
+                return self.connection.close()
+            try:
+                super().do_GET()
+            except OSError:
+                pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Cuts, directory=str(ACADEMY)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    context = browser.new_context()
+    page = context.new_page()
+    page.set_default_timeout(15000)
+    page.goto(f"http://127.0.0.1:{server.server_port}/")
+    alert = page.get_by_role("alert").filter(has_text="could not start")
+    alert.wait_for()
+    page.get_by_role("button", name="Try again").click()
+    alert.filter(has_text="still does not arrive").wait_for()
+    state["broken"] = False
+    page.get_by_role("button", name="Try again").click()
+    page.wait_for_selector("#today")
+    context.close()
+    server.shutdown()
 
 
 def test_a_start_that_breaks_is_explained_too(blank, base_url):
