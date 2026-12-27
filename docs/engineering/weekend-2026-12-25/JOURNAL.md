@@ -556,3 +556,4 @@
 - PR 226 fusionnée, CI verte (23 contrôles). `academy/qa12-ready` avancée à `186c7b1`.
 - PR 227 fusionnée, CI verte (23 contrôles). `academy/qa12-ready` avancée à `63511cc`.
 - PR 228 fusionnée, CI verte (23 contrôles). `academy/qa12-ready` avancée à `0072fba`.
+- PR 229 fusionnée, CI verte (23 contrôles). `academy/qa12-ready` avancée à `4b1f6df`.
