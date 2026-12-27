@@ -3207,7 +3207,8 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 
 ## D-362 — Relecture des leçons web et des aide-mémoire Python et SQL
 
-- **Lu :** l'explication et la note de solution de chaque activité web (de la première balise aux études de cas), et tout l'aide-mémoire Python, SQL, statistiques et IA. Pas relus ce jour : consignes, indices et messages des tests.
+- **Lu :** l'explication et la note de solution de chaque activité web (de la première balise aux études de cas), et tout l'aide-mémoire Python, SQL, statistiques et IA. Relus ensuite, vers 19 h : énoncés, consignes et indices de toutes les activités web. Pas relus : les messages des tests.
 - **Trouvé :** un écart d'une unité. Dans « Find the one that breaks everything », la note dit « twenty would be enough for a million ». Avec le premier essai sur la liste entière, il en faut 21 (1 + 20) ; le chiffre pour 100 commandes, huit (1 + 7), est juste.
-- **Décision :** ne pas corriger dans QA12. Une nouvelle épingle pour un mot ne vaut pas de déplacer une version déjà vérifiée. À corriger dans la version suivante.
+- **Trouvé aussi :** dans « Two versions, fairly », la consigne écrit `records("ordered", …)` alors que la fonction s'appelle `record`. Un apprenant peut copier le mauvais nom ; le navigateur lui dit alors que ce nom n'existe pas, et l'exemple au-dessus est juste.
+- **Décision :** ne pas corriger dans QA12. Une nouvelle épingle pour deux mots ne vaut pas de déplacer une version déjà vérifiée. À corriger dans la version suivante.
 - **Limite :** même relecteur que l'auteur ; lecture seule, les exemples n'ont pas tous été exécutés.
