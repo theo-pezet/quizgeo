@@ -75,3 +75,23 @@ def test_a_late_answer_leaves_the_chosen_file_alone(page):
     page.evaluate("window.answer(false)")
     page.wait_for_selector("#keepWork button")
     assert page.evaluate("window.input === document.querySelector('#globalImportFile')")
+
+
+PHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"
+COMPUTER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+
+@pytest.mark.parametrize("agent, said", [(PHONE, True), (COMPUTER, False)])
+def test_an_iphone_learner_knows_about_the_seven_days(browser, base_url, agent, said):
+    context = browser.new_context(user_agent=agent, viewport={"width": 390, "height": 844})
+    page = context.new_page()
+    page.set_default_timeout(10000)
+    page.goto(base_url)
+    page.wait_for_selector("#nav button", state="attached")
+    practise(page, 10)
+    assert ("seven days" in page.inner_text("#todayFirstBackup")) == said
+    act(page, "backup")
+    page.wait_for_selector("#exportPanel")
+    assert (page.locator("#weekNotice").count() == 1) == said
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    context.close()
