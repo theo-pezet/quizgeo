@@ -65,12 +65,14 @@ function attributeProblem(tag, name, value) {
   if (!rule && /["']/.test(name)) return `The = is missing in ${at}: write ${name.replace(/["'].*/, "")}="…".`;
   const near = rule ? null : closest(name, [...Object.keys(COMMON), ...Object.keys(PAGE_TAGS[tag])]);
   if (near) return `${name} is not an attribute of ${at}. Did you mean ${near}?`;
+  if (!rule && (name === "target" || name.startsWith("data-") || name === "hidden")) return `${name} exists, but not in this course. Remove it: the page works without it.`;
   if (!rule) return `${name} is not an attribute of ${at} in this course. Check the spelling, or remove it.`;
   if (rule(value)) return "";
   if (name === "src") return `There is no picture called “${value.slice(0, 60)}”. The shop has ${Object.keys(SHOP_PICTURES).join(", ")}.`;
   if (name === "href" && ID.test(value.trim())) return `For the part of this page with id="${value.trim()}", write a # first: href="#${value.trim()}". For another site, write its whole address: href="https://…".`;
   if (name === "href") return /^http:/i.test(value.trim()) ? "Write https:// and not http://: without the s, anyone on the way can read or change the page." : `This address is not understood. For a part of this page, write # and its id: href="#order". For another site, write its whole address: href="https://…".`;
   if ((name === "width" || name === "height") && tag === "img") return `${name}="${value.slice(0, 20)}" is not a whole number. Write ${name}="600", without px.`;
+  if (tag === "input" && name === "type" && /^(?:submit|button|reset|image)$/i.test(value.trim())) return "For a button, write <button>Send</button>: its text goes between the two tags.";
   return `${name}="${value.slice(0, 40)}" is not a value of ${name} on ${at} in this course.`;
 }
 
@@ -96,6 +98,19 @@ function misspelledTag(html) {
 // Real tags that this course does not use: not spelling mistakes.
 const ELSEWHERE = new Set("u s i b tt del ins sub sup dl dt dd div pre code kbd samp var q cite dfn time data link base area map nav menu col colgroup audio video embed object iframe script template slot svg path math canvas dialog details summary progress meter output datalist picture source track wbr hgroup search address blockquote center font big".split(" "));
 
+const EMPTY = new Set("area base col embed link param source track wbr".split(" "));
+const OLD_LOOK = "belongs to old pages. The look of a page is written in CSS, in the <style> block";
+const INSTEAD = {
+  link: "is right in a real page, to load another file. Here, the page is alone: write the rules in the <style> block.",
+  script: "is not part of this page: it holds JavaScript or loads it, and here there is only HTML and CSS. Remove it.",
+  video: "is a real tag, but nothing can be loaded here except the pictures of the shop. Use <img>.",
+  center: `${OLD_LOOK}: text-align: center.`, font: `${OLD_LOOK}: color, font-size.`, big: `${OLD_LOOK}: font-size.`, marquee: `${OLD_LOOK}. Moving text is also hard to read.`,
+};
+for (const tag of ["audio", "iframe", "embed", "object"]) INSTEAD[tag] = "is a real tag, but nothing can be loaded here except the pictures of the shop. Remove it.";
+for (const tag of ["picture", "source"]) INSTEAD[tag] = "is a real tag, to offer the same picture in several sizes. Here, one <img> is enough.";
+for (const tag of ["svg", "canvas", "path"]) INSTEAD[tag] = "is a real tag, to draw. Here, use one of the pictures of the shop, with <img>.";
+const foreignTag = (tag) => (Object.hasOwn(INSTEAD, tag) ? `<${tag}> ${INSTEAD[tag]}` : ELSEWHERE.has(tag) ? `<${tag}> is a real tag, but it is not part of this course. Use another one here.` : `<${tag}> is not part of this course. Check the spelling, or remove it.`);
+
 // The browser guesses when a tag is not closed. A learner needs to know where.
 function balanceProblem(html) {
   const open = [];
@@ -118,6 +133,8 @@ function balanceProblem(html) {
       if (slash) return `<${tag}> has no closing tag: remove </${tag}> on line ${line(m.index)}.`;
       continue;
     }
+    // Of another course, and never closed: <link …>, <circle … />.
+    if (EMPTY.has(tag) || (html[end - 1] === "/" && !Object.hasOwn(PAGE_TAGS, tag))) continue;
     if (!slash) { open.push({ tag, at: m.index }); continue; }
     const last = open.pop();
     if (last?.tag === tag) continue;
@@ -143,7 +160,7 @@ function treeProblems(nodes) {
     }
     const { tag } = node;
     if (DOCUMENT_TAGS.has(tag)) { if (tag !== "head") for (const c of node.children) visit(c, parents); return; }
-    if (!Object.hasOwn(PAGE_TAGS, tag)) { out.push(`<${tag}> is not part of this course. Check the spelling, or remove it.`); return; }
+    if (!Object.hasOwn(PAGE_TAGS, tag)) { out.push(foreignTag(tag)); return; }
     const parent = parents.at(-1) ?? "body";
     if (PARENTS[tag] && !PARENTS[tag].includes(parent)) out.push(`<${tag}> must be directly inside ${PARENTS[tag].map((t) => `<${t}>`).join(" or ")}, not in <${parent}>.`);
     else if (CHILDREN[parent] && !CHILDREN[parent].includes(tag)) out.push(`<${tag}> cannot be directly inside <${parent}>.`);

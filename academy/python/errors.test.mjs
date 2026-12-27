@@ -173,7 +173,7 @@ const REAL = [
   ["c.execute(\"SELECT a FROM s GROUP BY SUM(b)\")", "sqlite3.OperationalError: aggregate functions are not allowed in the GROUP BY clause", "Group by a column, not by a SUM"],
   ["c.execute(\"SELECT x.a FROM s\")", "sqlite3.OperationalError: no such column: x.a", "Either x is not in FROM or JOIN, or it has no column a."],
   ["c.execute(\"SELECT a FROM s LIMIT 1 ORDER BY a\")", "sqlite3.OperationalError: near \"ORDER\": syntax error", "SQL did not expect ORDER here."],
-  ["c.execute(\"SELECT DATE_TRUNC('month', a) FROM s\")", "sqlite3.OperationalError: no such function: DATE_TRUNC", "SQLite has no function DATE_TRUNC."],
+  ["c.execute(\"SELECT DATE_TRUNC('month', a) FROM s\")", "sqlite3.OperationalError: no such function: DATE_TRUNC", "DATE_TRUNC belongs to another database"],
   ["c.execute(\"SELECT a FROM s WHERE a = 'x\")", "sqlite3.OperationalError: unrecognized token: \"'x\"", "A text is not closed: add the missing single quote"],
   ["c.execute(\"SELECT a FROM s WHERE b => 2\")", "sqlite3.OperationalError: near \">\": syntax error", "SQL has its own signs: AND, OR, >="],
   ["c.execute(\"WITH t AS (SELECT 1), SELECT 1\")", "sqlite3.OperationalError: near \"SELECT\": syntax error", "Look just before SELECT: a comma too many"],

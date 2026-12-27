@@ -20,6 +20,11 @@ const EXAMPLES = [
   { kind: "not-called", line: 1, wrong: "name = text.strip\nprint(name)\n", right: "name = text.strip()\nprint(name)\n" },
   { kind: "two-equals", line: 1, wrong: "total == 5\nprint(total)\n", right: "total = 5\nprint(total == 5)\n" },
   { kind: "equals-plus", line: 3, wrong: "count = 1\nif found:\n    count =+ 1\n", right: "count = 1\nif found:\n    count += 1\n" },
+  { kind: "sql-other-meaning", line: 4, wrong: 'rows = db.execute("""\nSELECT city\nFROM orders\nWHERE paid = NULL\n""")\n', right: 'rows = db.execute("""\nSELECT city\nFROM orders\nWHERE paid IS NULL\n""")\n' },
+  { kind: "sql-other-meaning", line: 1, wrong: 'sql = "SELECT CAST(day AS DATE) FROM orders"\n', right: 'sql = "SELECT CAST(amount AS INTEGER), date(day) FROM orders"\n' },
+  { kind: "sql-other-meaning", line: 1, wrong: "sql = \"SELECT id FROM orders WHERE day >= '31/01/2026'\"\n", right: "sql = \"SELECT id FROM orders WHERE day >= '2026-01-31'\"\n" },
+  { kind: "sql-other-meaning", line: 1, wrong: "sql = \"SELECT city + ' shop' FROM orders\"\n", right: "sql = \"SELECT city || ' shop', amount + 1, date(day, '+7 days') FROM orders WHERE city <> 'Lyon'\"\n" },
+  { kind: "sql-other-meaning", line: 1, wrong: 'db.execute("UPDATE orders SET city = 1 WHERE city <> NULL")\n', right: 'db.execute("UPDATE orders SET city = NULL WHERE id = 1")\n' },
   { kind: "never-runs", line: 3, wrong: "def add(a, b):\n    return a + b\n    print(a)\n", right: "def add(a, b):\n    print(a)\n    return a + b\n" },
   { kind: "name-in-quotes", line: 3, wrong: "def add(a, b):\n    total = a + b\n    return 'total'\n", right: "def add(a, b):\n    total = a + b\n    return total\n" },
 ];

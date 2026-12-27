@@ -46,6 +46,10 @@ export const CODE_WORDS = [
     ["Backlink", "lien entrant, lien retour", "A link from another site to yours. It brings visitors, and helps a search engine to know which pages people trust.", "py9.links-in"],
     ["DNS", "système de noms de domaine", "The directory of the internet: it gives the number of the machine for a name such as shop.example.", "py9.srv-online"],
     ["Deploying", "déploiement, mise en ligne", "Putting a new version of a site or a program where people use it. Always keep the last one, to go back.", "py9.srv-online"],
+    ["package.json", "fichier de description du projet", "The list of the packages and of the commands of a JavaScript project.", "py9.srv-project"],
+    ["Docker", "Docker, conteneur", "A way to describe a small machine in a file, so that a program runs the same way everywhere.", "py9.srv-project"],
+    ["React", "React", "A tool to write a page as functions: each one receives values and gives back what to show.", "py9.srv-react"],
+    ["TypeScript", "TypeScript", "JavaScript with a note that says what each value must be. The notes are checked before the page is published.", "py9.srv-react"],
     ["localStorage", "stockage local du navigateur", "Small texts that the browser keeps for a site after the page is closed. Never a password.", "atlas.forms-quality-basket"],
   ]),
   g("Data from elsewhere", [
