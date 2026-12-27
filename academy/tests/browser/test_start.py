@@ -54,3 +54,27 @@ def test_without_javascript_the_page_says_so(browser, base_url):
     page.goto(base_url)
     assert "needs JavaScript" in page.inner_text("#main")
     context.close()
+
+
+# The browser may take its time to say which tab saves. Until then nothing is
+# open yet, and a quick finger already taps.
+SLOW_LOCK = """() => {
+  const ask = navigator.locks.request.bind(navigator.locks);
+  navigator.locks.request = async (...a) => { await new Promise((ok) => setTimeout(ok, 1500)); return ask(...a); };
+}"""
+
+
+def test_a_tap_before_the_saved_work_is_open_is_kept(context, base_url):
+    p = context.new_page()
+    errors = []
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    p.add_init_script(f"({SLOW_LOCK})()")
+    p.goto(base_url)
+    p.locator("#theme[data-action]").wait_for()  # the page listens, and nothing is open yet
+    assert p.locator("#main h1").count() == 0, "the page is not open yet"
+    dark = p.evaluate("document.body.classList.contains('dark')")
+    p.evaluate("""() => { document.getElementById('theme').click();
+      const b = document.createElement('button'); b.dataset.action = 'book'; document.getElementById('main').append(b); b.click(); b.remove(); }""")
+    p.locator("#main h1", has_text="Formulas, words and code").wait_for(timeout=8000)
+    assert p.evaluate("document.body.classList.contains('dark')") != dark
+    assert errors == []

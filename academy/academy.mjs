@@ -1741,6 +1741,9 @@ function labCatalogPage() {
 }
 const PAGE_LABELS = { today: "Today", learn: "Learn", missions: "Missions", passport: "Passport", library: "Library", backup: "Backup", settings: "Settings", more: "More" };
 function render() {
+  // A very early tap (theme, menu): start() draws the page asked for, once the
+  // saved work is open.
+  if (!store) return;
   const owned = registry.page(page);
   const reviewsPage = page === "review" || page.startsWith("review-item:");
   let html;
