@@ -1,6 +1,7 @@
 // Explains a Python traceback in plain English: where (the line of the
 // learner's code), what, and the usual fix. The full traceback stays visible.
 // Each explanation names the mobile units that teach the error.
+import { workspaceSlip } from "./workspace-slips.mjs";
 import { librarySlip } from "./library-slips.mjs";
 import { oneSlip, sqlSlip } from "./sql-slips.mjs";
 
@@ -297,6 +298,8 @@ const fromCsv = (message, stderr, code, source) => /DictReader/.test(stderr) || 
 
 function byRule({ type, message }, stderr, source) {
   const code = failedLine(stderr, source);
+  const elsewhere = workspaceSlip(type, message, code, source);
+  if (elsewhere) return elsewhere;
   if (type === "SyntaxError") {
     const text = syntaxAdvice(message, code);
     if (text) return text;

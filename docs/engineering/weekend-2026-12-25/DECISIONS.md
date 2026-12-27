@@ -2556,3 +2556,13 @@ Les écritures refusées ont révélé cinq conseils à reprendre : `??` (l'anci
 **Contrôles.** Treize programmes faux refusés, deux autres réponses justes acceptées, 400 tirages sans égalité ambiguë.
 
 **Limites.** Prix inventés. Pas de contrat, de poids ni de délai de livraison. L'activité n'est pas une étape du parcours « livraison ».
+
+## D-299 — Python : les lignes qui marchent ailleurs, mais pas ici
+
+Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de tutoriels ou d'assistants.
+
+**Constat.** `input("Your name? ")`, la première fonction de presque tous les cours, donnait « I/O error » sans conseil. Un conseil existait, mais écrit pour le message du Python d'un ordinateur (`EOFError`) ; celui de l'atelier est différent (`OSError 29`), et le test utilisait le mauvais. `requests` répondait qu'il fallait ajouter le paquet ; `pip install`, « il manque deux points » ; `flask` ou `sklearn`, « vérifiez l'orthographe » ; `df.append`, « ce tableau n'a pas de colonne append ».
+
+**Décision.** `python/workspace-slips.mjs` dit pourquoi la ligne s'arrête et quoi écrire : réseau fermé, terminal, carnet Jupyter, secret, programme lancé par un autre, Excel, noms que pandas a changés. `plt.show()` n'affiche plus d'avertissement au-dessus d'un graphique correct. Aucune ouverture : le réseau et les paquets restent fermés. Le défaut existe dans QA9.
+
+**Limites.** `os.system()` ne fait rien et ne dit rien. La liste de paquets est la mienne.
