@@ -816,6 +816,25 @@ const SHELL = {
   },
 };
 
+// Real commands that this course leaves out, and what to do here instead.
+const REAL = {
+  stash: "It puts your changes aside. Here, commit them on your branch.", rebase: "It rewrites the history. Here, use git merge.",
+  "cherry-pick": "", tag: "It gives a name to a commit, such as v1.0.", clone: "It brings a repository to a computer for the first time. Here, the folder is already in place.",
+  mv: "It gives a file a new name.", blame: "It says who changed each line.", bisect: "It looks for the commit that broke something.", worktree: "", submodule: "",
+  clean: "It deletes the files that Git does not know, for good.", reflog: "It lists the places where HEAD has been, to find a lost commit.", shortlog: "", gui: "", "ls-files": "Here, git status and ls show the files.",
+  help: "Each activity explains its own commands.", version: "", "--version": "", "-h": "Each activity explains its own commands.", "--help": "Each activity explains its own commands.",
+};
+const EDITORS = "There is no text editor here. Change a file with echo \"text\" > file.txt (replaces all) or >> file.txt (adds a line).";
+const TERMINAL = {
+  nano: EDITORS, vim: EDITORS, vi: EDITORS, code: EDITORS, open: EDITORS, notepad: EDITORS,
+  touch: "To create a file, write echo \"text\" > file.txt.", mkdir: "The folders are already there. To create a file in a new one: echo \"text\" > folder/file.txt.",
+  cd: "You are always at the top of the project here. Write the path of the file: folder/file.txt.", pwd: "You are always at the top of the project here.",
+  dir: "Write ls to see the files.", type: "Write cat and the name of the file.", less: "Write cat and the name of the file.", more: "Write cat and the name of the file.", head: "Write cat and the name of the file.", tail: "Write cat and the name of the file.",
+  grep: "Write cat and the name of the file, then read it.", clear: "The screen starts clean each time you run.", cp: "Here, write the new file with echo \"text\" > file.txt.", mv: "Here, write the new file with echo, then rm the old one.",
+  sudo: "It gives all rights to a command. Git never needs it in your own project: write the command alone.", exit: "There is nothing to close here.",
+  gh: "It talks to GitHub, and nothing leaves this page.", npm: "Nothing can be installed here.", pip: "Nothing can be installed here.",
+};
+
 // How many letters differ between two short words.
 function distance(a, b) {
   if (Math.abs(a.length - b.length) > 2) return 9;
@@ -845,7 +864,7 @@ function play(repo, line, out) {
     if (!verb) fail("Write a command after git, for example git status.");
     if (!own(GIT, verb)) {
       const near = Object.keys(GIT).find((k) => distance(k, verb) <= (k.length > 3 ? 2 : 1));
-      fail(["stash", "rebase", "tag", "clone", "cherry-pick", "mv", "blame", "bisect", "worktree", "clean"].includes(verb) ? `git ${verb} exists, but it is not part of this course.` : `git: '${verb}' is not a git command.${near ? ` Did you mean git ${near}?` : ""}`);
+      fail(own(REAL, verb) ? `git ${verb} exists, but it is not part of this course.${REAL[verb] ? " " + REAL[verb] : ""}` : `git: '${verb}' is not a git command.${near ? ` Did you mean git ${near}?` : ""}`);
     }
     if (!repo.index && verb !== "init" && verb !== "config") fatal("not a git repository (or any of the parent directories): .git");
     return GIT[verb](repo, more, out);
@@ -854,13 +873,17 @@ function play(repo, line, out) {
   const joined = /^git-?([a-z]+)$/.exec(name)?.[1];
   if (joined && own(GIT, joined)) fail(`${name}: command not found. Write a space after git: git ${joined}`, 127);
   if (["gti", "gt", "got", "igt", "gitt", "it", "gi"].includes(name)) fail(`${name}: command not found. Did you mean git?`, 127);
+  if (own(TERMINAL, name)) fail(`${name}: command not found\n${TERMINAL[name]}`, 127);
   fail(`${name}: command not found${/^Git$|^GIT$/.test(name) ? ". Write git in small letters." : own(GIT, name) ? `. Did you mean git ${name}?` : ""}`, 127);
 }
 
 // What Git does not say: a name written almost like one that exists.
 const OPTIONS = { oneline: "--oneline", staged: "--staged", cached: "--cached", soft: "--soft", hard: "--hard", source: "--source", c: "-c", d: "-d", a: "-a", m: "-m" };
 function nearName(repo, message) {
+  if (/'[–—]\S*'/.test(message)) return "This dash is too long, often copied from a document. Write the short one: -m";
   if (/comes after -m/.test(message)) return ""; // said already
+  const left = /^(--amend|--force\S*|-f|--rebase|-M|-p|--stat) is not part of this course/.exec(message)?.[1];
+  if (left) return { "--amend": "It replaces the last commit. Here, make another commit.", "--rebase": "Here, use git pull alone: it merges.", "-M": "The branch is already called main.", "-p": "Here, name the files that you want.", "--stat": "Here, read the whole difference, without this option." }[left] ?? "It would erase what others have sent. Here, use git pull first, then git push.";
   const word = /^(?:fatal|error): (?:pathspec|ambiguous argument) '([^']+)'|^cat: (.+): No such|^rm: cannot remove '([^']+)'|^fatal: invalid reference: (.+)$|^merge: (\S+) - not something/m.exec(message);
   const name = word?.slice(1).find(Boolean);
   if (!name || /\s/.test(name)) return "";

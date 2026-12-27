@@ -24,4 +24,15 @@ test("a right page and a real tag of elsewhere are not called misspelled", () =>
   assert.deepEqual(readPage("<style>th { border: 1px solid teal; padding: 0 12px; }</style><h2 id=\"a\">x</h2><p><a href=\"#a\">x</a></p>").problems, []);
   assert.doesNotMatch(readPage("<details>x</details>").problems.join(), /Did you mean/);
   assert.match(readPage("<details>x</details>").problems.join(), /not part of this course/);
+  for (const [code, expected] of [
+    ['<link rel="stylesheet" href="style.css"><p>x</p>', /rules in the <style> block/], ['<script src="https://cdn.example/x.js"></script>', /holds JavaScript/],
+    ['<picture><source srcset="a.webp"><img src="lamp.svg" alt="x"></picture>', /one <img> is enough/], ['<svg width="10"><circle r="5"/></svg>', /pictures of the shop/],
+    ["<center>x</center>", /text-align: center/], ['<iframe src="https://a.example"></iframe>', /nothing can be loaded/], ['<input type="submit" value="Send">', /<button>Send<\/button>/],
+    ['<a href="https://a.example" target="_blank">x</a>', /target exists/], ['<p data-id="1">x</p>', /data-id exists/],
+  ]) {
+    const said = readPage(code).problems.join(" | ");
+    assert.match(said, expected, code);
+    assert.doesNotMatch(said, /not closed|never closed|Check the spelling/, code);
+  }
+  assert.match(readPage("<my-card>x</my-card>").problems.join(), /Check the spelling/);
 });

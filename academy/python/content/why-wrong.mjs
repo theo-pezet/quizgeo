@@ -20,6 +20,22 @@ export const WHY_WRONG = {
     q_day: ["Search engines are not the first problem: people themselves are stopped.", null, "A certificate does not change the speed.", "The DNS gives the number of the machine. It does not replace the certificate."],
     q_lock: ["Anybody can get a certificate, also a false shop.", "https says nothing about the code behind it.", "What the shop does with the number after it arrives is another question.", null],
   },
+  "py9.srv-project@1": {
+    q_start: ["The browser would only show the text of the file. It starts nothing.", null, "npm run only runs a command. It would say that next is not found.", "build prepares the site for publication. The folder src holds code, and not pages that a browser can open."],
+    q_env: ["This file goes into Git: the key would be public for everybody who has the project.", "The key would go into Git with the page, and perhaps to every visitor.", "The site would start, and no customer would receive a mail.", null],
+    q_lock: [null, "That list is in package.json, and it is much shorter.", "The pages are in src/. This file speaks only of packages.", "The same names, but not the same versions: some have changed since."],
+    q_caret: ["That would be written 19.1.0, without the sign.", "The first number would change from 19 to 20: ^ stops exactly there.", null, "19.0.5 is older than 19.1.0, the lowest version that is accepted."],
+    q_docker: ["The site has the same code and the same speed. Only the way to prepare it is written down.", "Nothing in it speaks of orders. They live in the database.", null, "It sends nothing anywhere. A host may read it once the project is there."],
+    q_red: [null, "The tests run on a proposed change. The customers still use the published version.", "Rights are checked before, and the message would speak of a permission.", "The proposal stays open: the colleague can repair it and push again."],
+  },
+  "py9.srv-react@1": {
+    q_type: [null, "Nothing here speaks to a server: the lamps are already in the page.", "filter gives a new list, and lamps keeps all its lines.", "The label only names the field for the person who uses it."],
+    q_case: ["That needs the same letters. P and p are two different ones here.", "Nothing stops: a list without any line is a normal result.", null, "All the lamps appear when the field is empty, and not when nothing fits."],
+    q_props: ["useState keeps search, and nothing else here.", null, "type describes the shape of a lamp. It contains no lamp.", "React knows no database. Some other code reads it, and passes the lamps on."],
+    q_error: ["The message would stop, and toFixed would fail in front of a customer.", "A name of a variable can start with a small letter. The message speaks of a type.", "An older version would say the same thing. The tool works: it found a mistake.", null],
+    q_server: ["The tool has finished its work long before. It is not in the published page.", "A note converts nothing. For that, you need Number(…) in the code.", null, "toFixed exists for numbers only. On a text, it is an error."],
+    q_stock: ["That is for a stock of 0. A missing value is not equal to 0.", "The result of the comparison is false, and React shows nothing for false.", "Comparing a missing value with 0 is allowed. It is simply false.", null],
+  },
   "py9.file-computer@1": {
     q_name: ["The terminal did not even find Python: nothing says that it is broken.", "report.py was not opened yet. The command itself is missing.", null, "The terminal looks for a command on this computer, and not on the internet."],
     q_folder: [null, "An empty program starts, and writes nothing. Here the file was not found.", "The message would say “Permission denied”.", "Any name is fine. The address in the message is what is wrong."],

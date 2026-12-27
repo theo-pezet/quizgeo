@@ -12,6 +12,14 @@ const NEW_TABLE = "sort_values|dropna|fillna|rename|drop_duplicates|reset_index|
 const escaped = (name) => name.replace(/[.$]/g, "\\$&");
 const has = (text, name) => new RegExp(`(?<![\\w.])${escaped(name)}(?!\\w)`).test(text);
 
+// SQL that runs and answers something else, without any error.
+const SQL_SLIPS = [
+  [/\b(?:WHERE|AND|OR|ON|WHEN)\s+[\w.]+\s*(?:=|<>|!=)\s*NULL\b/i, "In SQL, nothing is equal to NULL, not even NULL: this condition never keeps a row. Write IS NULL, or IS NOT NULL."],
+  [/\bCAST\s*\(\s*[\w.]+\s+AS\s+DATE(?:TIME)?\s*\)/i, "SQLite has no type for dates: CAST … AS DATE keeps only the first number, the year. Write date(day)."],
+  [/(?:BETWEEN|[<>]=?)\s*'\d{1,2}\/\d{1,2}\/\d{4}'/i, "SQLite compares these dates as texts, sign by sign: '31/01/2026' comes after '01/12/2026'. Dates written 2026-01-31 sort well."],
+  [/\+\s*'T+'|'T+'\s*\+/, "In SQLite, + adds numbers, and a text counts as 0. To join texts, write ||: city || ' shop'."],
+];
+
 // One entry per statement: texts are emptied, comments removed, and a statement
 // that goes on over several lines is put back on one.
 export function statements(code) {
@@ -151,6 +159,16 @@ const SLIPS = {
   "equals-plus": (s) => {
     const m = /^([A-Za-z_]\w*)\s*=\+/.exec(s.text);
     return m ? [s.line, `=+ replaces ${m[1]} by the value on the right. To add, write +=.`] : null;
+  },
+  "sql-other-meaning": (s) => {
+    if (!/\b(?:SELECT|UPDATE|DELETE)\b/.test(s.raw)) return null;
+    const sql = s.raw.replace(/--.*$/gm, (note) => " ".repeat(note.length));
+    for (const [pattern, text] of SQL_SLIPS) {
+      // For the +, each text is replaced by as many T, or by its own signs if it is a number.
+      const m = pattern.exec(pattern.source.includes("T+") ? sql.replace(/'([^']*)'/g, (all, inside) => (/^[^\d+-]/.test(inside) ? `'${"T".repeat(inside.length)}'` : `'${"0".repeat(inside.length)}'`)) : sql);
+      if (m) return [s.line + sql.slice(0, m.index + m[0].length).split("\n").length - 1, text];
+    }
+    return null;
   },
   "never-runs": (s, i, { all }) => {
     const next = all[i + 1];

@@ -3,6 +3,7 @@
 // Nothing listens to the network: a request is a dictionary given to a function,
 // as Flask or FastAPI would do. Standard library only.
 import { CHANGE_STEPS } from "./change-steps.mjs";
+import { PROJECT_STEPS } from "./project-steps.mjs";
 import { but, tests as kit } from "./web-steps.mjs";
 
 const tests = (body) => kit(`
@@ -1102,6 +1103,7 @@ The page about cats, on cats.example
       docs: [["After each deployment", "Do the most important thing yourself: here, one real order. A page that answers 200 does not say that people can buy."]],
       takeaway: "Name, certificate, server, code, settings: find the step that fails before you repair. And always keep a way back.",
     },
+    ...PROJECT_STEPS,
     {
       id: "py9.srv-trust",
       version: 1,
