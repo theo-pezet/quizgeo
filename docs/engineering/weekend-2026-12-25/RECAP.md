@@ -23,7 +23,16 @@
 3. **Une erreur est expliquée :** la page dit souvent quelle ligne ou quel calcul regarder, pas seulement « incorrect ».
 4. **Une bonne réponse écrite autrement est acceptée.** Mesuré sur plusieurs milliers de réécritures.
 5. **Le travail se perd moins :** sauvegardes réunies entre deux appareils, longs historiques, retour à une version plus ancienne.
-6. **Téléphone :** pages plus courtes, touches de code, tableaux lisibles.
+6. **Téléphone :** pages plus courtes, touches de code et de formule, tableaux lisibles. Sur iPhone, toucher un champ ne devrait plus agrandir la page.
+
+## Jour par jour
+
+| Jour | PR fusionnées | Décisions | L'essentiel |
+|---|---|---|---|
+| Jeudi 24 | 17 | D-001 à D-041 | QA8 puis QA9 mises en ligne. Formulaires et Modules 5 à 7 du web, projets Python, premières erreurs expliquées |
+| Vendredi 25 | 55 | D-042 à D-141 | Partir de zéro en Python, SQL, web et tableur. Git, accessibilité, premier modèle. Sauvegardes réunies entre deux appareils |
+| Samedi 26 | 56 | D-142 à D-282 | Réponses écrites autrement acceptées. Missions et leçons de marketing et de finance. Lexique, sécurité des sites |
+| Dimanche 27 | 31 et plus | D-283 à D-360 | Peu de contenu nouveau, surtout de la solidité : lenteurs, progression abîmée, iPhone, fautes silencieuses expliquées |
 
 ## Ce que tu as à faire
 
