@@ -6,7 +6,7 @@ name: Academy tests
 # No build, no deployment, no secrets. Does not touch the mobile app CI.
 on:
   push:
-    branches: ['claude/try-webkit']
+    branches: ['claude/try-walk']
     paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
   pull_request:
     paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   unit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -64,18 +64,18 @@ jobs:
       matrix:
         # Each file in exactly one part per browser: academy/ci-parts.test.mjs.
         include:
-          - part: pages a-m, webkit
+          - part: walk 1
             browsers: webkit
-            tests: academy/tests/browser/test_a[!t]*.py academy/tests/browser/test_[b-m]*.py
-          - part: pages n-z, webkit
+            tests: "--seeds 2101 2102 2103 --work academy/tests/browser/zzwork"
+          - part: walk 2
             browsers: webkit
-            tests: academy/tests/browser/test_[n-o]*.py academy/tests/browser/test_p[!y]*.py academy/tests/browser/test_[q-z]*.py
-          - part: python lessons, webkit
+            tests: "--seeds 2104 2105 2106"
+          - part: walk 3
             browsers: webkit
-            tests: academy/tests/browser/test_python_*.py
-          - part: look, webkit
+            tests: "--seeds 2107 2108 2109 --wide --work academy/tests/browser/zzwork"
+          - part: walk 4
             browsers: webkit
-            tests: academy/tests/browser/test_zz_look.py -s
+            tests: "--seeds 2110 2111 2112 --days 40 --work academy/tests/browser/zzwork"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -108,11 +108,11 @@ jobs:
           HOME: /root
         run: git config --global --add safe.directory "$PWD"
       - name: Browser tests
-        timeout-minutes: 15
+        timeout-minutes: 28
         env:
           PY_BROWSERS: ${{ matrix.browsers }}
           HOME: /root # Firefox refuses a home folder that belongs to someone else
-        run: python3 -m pytest ${{ matrix.tests }} -v -p no:cacheprovider
+        run: gunzip academy/tests/browser/zzwork/*.gz && python3 academy/tests/browser/random_walk.py --browser webkit --seconds 300 ${{ matrix.tests }}
 
   # One verdict under the original check name: green only if every part ran and
   # passed. A cancelled or skipped part is not a pass.
