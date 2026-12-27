@@ -2,6 +2,7 @@
 // show each customer their own data only, take a message once, know who sent it.
 // Nothing listens to the network: a request is a dictionary given to a function,
 // as Flask or FastAPI would do. Standard library only.
+import { CHANGE_STEPS } from "./change-steps.mjs";
 import { but, tests as kit } from "./web-steps.mjs";
 
 const tests = (body) => kit(`
@@ -228,7 +229,7 @@ ${SESSION_END}`;
 export const SERVER_STEPS = {
   id: "server-first-steps",
   title: "On the side of the server: first steps",
-  summary: "What happens between a click and an answer. Write the function that answers, and never trust what arrives: the page can be changed by anybody.",
+  summary: "What happens between a click and an answer. Write the function that answers, never trust what arrives, and change a database without losing anything.",
   recap: "On mobile: Python and HTTP APIs. Here: you write the other side, the one that answers. Tools such as Flask or FastAPI call functions like these.",
   exercises: [
     step({
@@ -1063,6 +1064,7 @@ The page about cats, on cats.example
       docs: [["A good start", "Set-Cookie: session=…; Path=/; Secure; HttpOnly; SameSite=Lax. Then a CSRF token in the forms, and no change with GET."], ["Do browsers not do it alone?", "Some already refuse such cookies by default, and not all in the same way. Write your choice in the cookie."]],
       takeaway: "A good cookie says who is signed in. It does not say who wanted the request. Check both.",
     },
+    ...CHANGE_STEPS,
     {
       id: "py9.srv-online",
       version: 1,

@@ -2993,6 +2993,45 @@
    ]
   },
   {
+   "id": "python:py9.sql-every-price",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-from-python.read"
+   ]
+  },
+  {
+   "id": "python:py9.sql-price",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-from-python.write"
+   ]
+  },
+  {
+   "id": "python:py9.sql-forget",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-from-python.write"
+   ]
+  },
+  {
    "id": "python:py9.srv-online",
    "version": 1,
    "module": "server-first-steps",
@@ -6209,6 +6248,21 @@
    "from": "python:py9.srv-cookie",
    "type": "practises",
    "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.sql-every-price",
+   "type": "practises",
+   "to": "concept:sql-from-python"
+  },
+  {
+   "from": "python:py9.sql-price",
+   "type": "practises",
+   "to": "concept:sql-from-python"
+  },
+  {
+   "from": "python:py9.sql-forget",
+   "type": "practises",
+   "to": "concept:sql-from-python"
   },
   {
    "from": "python:py9.srv-online",

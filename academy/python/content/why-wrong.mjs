@@ -28,6 +28,14 @@ export const WHY_WRONG = {
     q_morning: ["Python answers, so it is there. It does not find pandas.", null, "A copied package often lacks a part, and must be copied again at each new version.", "The next lines use pandas: the program would stop a little later."],
     q_send: ["pip has read it on this computer. Ana needs it for hers.", "This is the project itself.", null, "Some folders are made for one computer, and are made again in a minute."],
   },
+  "py9.sql-every-price@1": {
+    q_all: ["The database does not judge a price. It changes the rows that it is told to change.", "BEGIN only opens a transaction. It chooses no row and no table.", null, "The SELECT below finds one oak lamp only."],
+    q_undo: [null, "COMMIT makes the 214 wrong prices final.", "This removes all the products, on top of the wrong prices.", "All the products would cost €45. The old prices were not the same everywhere."],
+    q_look: ["A SELECT like this one only reads. Other people can still change the row.", "The time is the same. The use is for the person who reads.", "It shows the old price in the window, and writes nothing in the database.", null],
+    q_null: ["A DELETE finds its rows at once. COMMIT only makes the change final.", null, "Nothing here says so. An empty table would answer 0 as well, but this condition can never be true.", "No address is asked here: these carts have none."],
+    q_twice: ["The line was run twice, and each time it took 10% off.", "The second 10% is counted on €90, and not on €100.", null, "Both lines answered “31 rows changed”: they did their work."],
+    q_night: ["ROLLBACK only goes back to a BEGIN of the same window. There was none.", null, "There is no such UPDATE: nobody knows what each price was.", "Perhaps, if there is no copy. Look for one first."],
+  },
   "py9.srv-cookie@1": {
     q_image: ["No click is needed: the browser loads the images of a page by itself.", "The browser hopes for a picture, but the shop runs its code before it answers.", null, "The stranger's page sees no text of the shop: only an image that does not load."],
     q_get: ["True, and it is not serious here: Ada may know the number of her own order.", null, "404 means that there is nothing at this address. A success is 200 or 204.", "Nobody types it. The length changes nothing."],

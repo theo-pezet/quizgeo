@@ -578,6 +578,26 @@ export const WHY_NOT = {
     ["The other customers", "There were 5 other orders, against 6 the week before. One order less is not an alarm."],
     ["The report is wrong", "The hotel paid, so its order counts. The report must show it, and say what it does to the total."],
   ],
+  "mission.market.sale": [
+    ["The shop also sells", "This is true, and the message does not speak of it. Step 3 does. The question is about the 400 sales themselves."],
+    ["The commission", "Every shop pays it here. The figure hides what each sale leaves."],
+    ["The number of people", "It would tell how many people buy, and not what these sales bring."],
+  ],
+  "mission.market.trial": [
+    ["Too few", "240 were sold, more than any other product. Each one adds to the loss."],
+    ["The subscription", "It is paid once for all the products, and it is not counted in this line."],
+    ["Their price", "One box sells for €20 and costs €14. Something else makes the loss."],
+  ],
+  "mission.market.moved": [
+    ["To choose the next", "The trial is over, and these products were not in it. They have another use here."],
+    ["To sell more", "Nothing was done to sell them. This is why they are useful: only the season moved them."],
+    ["To check that", "A mistake could be anywhere. These products answer another question: what would have happened without the trial?"],
+  ],
+  "mission.market.plan": [
+    ["The adverts on", "They are counted in what the lamps and the shelves bring."],
+    ["The sales that only", "They are taken away already: €720 for the lamps, and €240 for the shelves."],
+    ["The subscription", "€110 is taken away for two months."],
+  ],
   "mission.quiet.who": [
     ["Someone who did not", "The shop does not know it. Many people are happy with a lamp and do not need a second one yet."],
     ["Someone lost", "Some of them will come back alone: 18 in this group, if the habit holds."],

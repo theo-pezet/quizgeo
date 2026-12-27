@@ -60,6 +60,7 @@ export const CODE_WORDS = [
     ["Terminal", "terminal, invite de commandes", "A window where you type commands and the computer answers with text.", "py9.file-computer"],
     ["Package", "paquet, bibliothèque", "Code that other people wrote, such as pandas. In Python, pip brings it.", "py9.file-computer"],
     ["Virtual environment", "environnement virtuel", "A folder with the packages of one project, so that two projects are never mixed.", "py9.file-computer", "venv"],
+    ["Transaction", "transaction", "Several changes in a database that are saved together with COMMIT, or undone together with ROLLBACK.", "py9.sql-every-price"],
     ["Encoding", "encodage", "The way letters are written in a file. When the wrong one is used to read it, é becomes Ã©. UTF-8 is the usual one.", "py9.file-lines"],
     ["Cache", "cache", "An answer kept for some time, so as not to ask again. It can be out of date.", "atlas.forms-server-remember"],
   ]),

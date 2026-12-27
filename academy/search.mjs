@@ -116,6 +116,8 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "brand awareness, awareness, brand campaign, brand advertising, branding campaign, reach, frequency, reach and frequency, media plan, media planning, radio, television, tv, poster, posters, billboard, billboards, outdoor advertising, notoriété": "be known by people",
   "benchmark, benchmarks, benchmarking, market share, industry average, sector average, competitor, competitors, competitive analysis, competition, simpson, simpson's paradox, part de marché, concurrent, concurrence": "compare yourself with the others",
   "brief, creative brief, agency brief, choose an agency, freelance, freelancer, contract, contracts, supplier contract, in-house, outsourcing, negotiation, prestataire": "work with an agency",
+  "update set, sql update, sql delete, delete from, commit, rollback, insert into, update without where": "214 rows changed",
+  "gdpr, rgpd, right to be forgotten, right to erasure, delete personal data, personal data, anonymize, anonymise, droit à l'oubli": "a customer asks to be forgotten",
   "terminal, command line, command prompt, shell, pip, venv, virtual environment, requirements.txt, install python, vs code, vscode, module not found, modulenotfounderror": "the first evening on your own",
   "backlink, backlinks, inbound link, inbound links, link building, linkbuilding, netlinking, referring domain, referring domains, domain authority, nofollow, off-page seo, broken links": "a page that is gone",
   "cannibalisation, cannibalization, keyword cannibalisation, keyword cannibalization": "two pages, one search",
