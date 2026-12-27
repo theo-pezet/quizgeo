@@ -1,7 +1,7 @@
 """Scientific stack check and benchmark (CI workflow "Python scientific stack").
 
 Runs the real Academy + runner (two origins, serve-python.py) in headless
-Chromium, with the wheels fetched by tools/fetch-pyodide-packages.py, and
+Chromium (or --browser firefox, webkit), with the wheels fetched by tools/fetch-pyodide-packages.py, and
 measures in the browser:
   - Python ready (core only);
   - first import of NumPy, pandas, matplotlib, SciPy (download from the local
@@ -31,6 +31,7 @@ CSV = (ACADEMY / "python" / "datasets" / "campaigns-2026-q3.csv").read_text(enco
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
+ap.add_argument("--browser", default="chromium", choices=("chromium", "firefox", "webkit"))
 args = ap.parse_args()
 academy, runner, servers = sp.start(0, 0)
 res = {"machine": {"os": platform.platform(), "cpus": os.cpu_count(), "where": os.environ.get("RUNNER_NAME", "local") + " (" + os.environ.get("RUNNER_OS", platform.system()) + ")", "note": "CI machine, loopback network: not Théo's computer or phone"}, "packages_offered": sp.packages_present(), "runs": [], "checks": []}
@@ -50,8 +51,8 @@ RUN = """async ([code, tests, files]) => {
 }"""
 
 with sync_playwright() as pw:
-    b = pw.chromium.launch(args=["--no-sandbox"])
-    res["machine"]["browser"] = "Chromium " + b.version + " (headless, Playwright)"
+    b = getattr(pw, args.browser).launch(args=["--no-sandbox"] if args.browser == "chromium" else [])
+    res["machine"]["browser"] = args.browser.capitalize() + " " + b.version + " (headless, Playwright)"
     page = b.new_page()
     wheels = []
     page.on("request", lambda r: wheels.append((time.time(), r.url)) if r.url.endswith(".whl") else None)

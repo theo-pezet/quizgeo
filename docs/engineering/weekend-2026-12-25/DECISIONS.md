@@ -3159,3 +3159,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Un contrôle de plus quand le paquet change : les mêmes six tests dans Firefox et WebKit. Le test publié garde ses exigences dans Chromium. Une seule adaptation, pour WebKit : il refuse bien qu'un autre site affiche le Runner, mais son message ne nomme pas l'adresse autorisée.
 
 **Contrôle.** Essai sur branche jetable : 11 réussis sur 12 au premier passage ; le douzième était ce message. JavaScript, formulaires, Python, sauvegarde et rechargement marchent dans les deux moteurs. **Limite.** Une simulation : ni Cloudflare Access, ni un vrai iPhone.
+
+## D-356 — Pandas, NumPy, SciPy et matplotlib dans le moteur de l'iPhone
+
+**Constat.** Ces bibliothèques n'avaient tourné que dans Chromium. Et deux tests du Module 7 et du projet 7 disaient « le contrôle scientifique lance celui-ci », alors qu'il ne les lançait pas : ils n'étaient joués qu'à la main.
+
+**Décision.** Le banc scientifique complet et ces leçons tournent aussi dans Firefox et WebKit, et les deux tests oubliés dans les trois moteurs. `ci-parts.test.mjs` refuse qu'un test compte sur ce contrôle sans y figurer.
+
+**Contrôle.** Essai sur branche jetable : tout passe du premier coup, projets 2 à 7 compris, avec les mêmes chiffres de référence. Dans WebKit, sur la machine de CI : pandas prêt en 3,5 s, un graphique en 2,7 s, SciPy en 4,4 s. **Limite.** Une machine de CI a plus de mémoire qu'un téléphone, et son réseau est local : un vrai iPhone peut être plus lent ou manquer de mémoire.
