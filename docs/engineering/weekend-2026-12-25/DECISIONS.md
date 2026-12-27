@@ -2989,3 +2989,23 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Contrôle.** 23 tests, plus tous les anciens tests de conseils, inchangés.
 
 **Limites.** Liste choisie par moi. Python 3.13 ici, 3.14 dans l'atelier : les propositions de Python peuvent varier, mais ces conseils passent avant elles.
+
+## D-338 — Les habitudes de Python, de SQL ou du tableur, dans l'atelier JavaScript
+
+**Constat.** L'essai inverse de D-337, avec 125 lignes et les vrais messages du Runner. Le conseil était vague ou faux pour plus de la moitié :
+
+| Ligne | Avant | Maintenant |
+|---|---|---|
+| `items.count(2)` | Did you mean round? | The number of items is items.length… |
+| `items.size()` | Did you mean slice? | items.length, sans parenthèses |
+| `raise Error("x")` | Did you mean false? | throw Error("…") |
+| `from math import sqrt` | Did you mean for? | rien à importer ici |
+| `name.upper()` | « not a function », vérifier l'orthographe | .toUpperCase() |
+| `x = a if n else b` | « Look for a missing + » | total > 50 ? "free" : "paid" |
+| `if (n == 3): x = 1` | aucun conseil | le bloc va entre { } |
+
+**Décision.** `atlas/js-borrowed.mjs`, lu avant la recherche du nom le plus proche. Une méthode que l'apprenant a écrite dans son propre objet n'est pas concernée.
+
+**Contrôle.** 25 fautes jouées dans le Runner, et les écritures proposées y sont jouées aussi : elles marchent toutes. Les anciens tests de conseils sont inchangés.
+
+**Limites.** Liste choisie par moi. Le Runner n'est pas touché. `n // 2` ne donne aucune erreur, car `//` ouvre un commentaire : rien n'est dit. Le défaut existe dans QA9.
