@@ -40,7 +40,7 @@ import { PRACTICE_TEMPLATES } from "./python/content/harbor-pine.mjs";
 import { PROJECT_TEMPLATES } from "./python/content/projects.mjs";
 import { PROJECT_AFTER, PROJECT_GOALS } from "./python/project-brief.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
-import { askToKeep, firstBackupDue, keepState, KEEP_TEXT } from "./keep-work.mjs";
+import { askToKeep, firstBackupDue, forgetsAfterAWeek, keepState, KEEP_TEXT, WEEK_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
 import { searchAcademy, searchEntry, searchNormalize } from "./search.mjs";
 import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved } from "./next-step.mjs";
@@ -939,7 +939,7 @@ function todayPage() {
       </div>`
     : "";
   const reminder = returning ? backupReminderInfo() : null;
-  const reminderHtml = reminder ? `<p class="notice tiny" id="todayBackupReminder" role="status">${esc(reminder.text)} ${btn("Open Backup", "backup")}</p>` : info.loaded && firstBackupMissing() ? `<p class="notice tiny row" id="todayFirstBackup" role="status"><span>Your work is in this browser only, and you have not saved a copy yet. It takes one click.</span> ${btn("Open Backup", "backup")}</p>` : "";
+  const reminderHtml = reminder ? `<p class="notice tiny" id="todayBackupReminder" role="status">${esc(reminder.text)} ${btn("Open Backup", "backup")}</p>` : info.loaded && firstBackupMissing() ? `<p class="notice tiny row" id="todayFirstBackup" role="status"><span>Your work is in this browser only, and you have not saved a copy yet. ${forgetsAfterAWeek() ? "This browser deletes it after seven days of use without a visit here. " : ""}It takes one click.</span> ${btn("Open Backup", "backup")}</p>` : "";
   const atlas = todayData.atlas;
   const jsUnavailable = Boolean(atlasUI && atlas && atlas.jsAvailable === false && atlas.jsHasData);
   let jsUnavailableHtml = "";
@@ -2480,6 +2480,7 @@ function backupPage() {
     `<div class="section panel card" id="exportPanel"><h2>Save a copy of your work</h2>
   <p>Your work is in this browser only. If you clear its data or lose this device, it is gone. Save a file from time to time and keep it somewhere else.</p>
   <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : primaryButtons}</div>
+  ${forgetsAfterAWeek() ? `<p class="notice" id="weekNotice">${WEEK_TEXT}</p>` : ""}
   <div class="section" id="keepWork" role="status" tabindex="-1"></div>
   <h3>What the file holds</h3>
   ${referenceBox("What the file holds", `<p class="muted tiny"><strong>Export all my Skilltrail data</strong> with a global backup. ${atlasAvailable ? "Global version 2 includes Finance &amp; Analytics, the Python workspace, ATLAS (including saved JavaScript Module 2 work, preserved even when the JavaScript editor is disabled) and supported preferences; a separate version 1 compatibility export remains available for QA6 and does not contain ATLAS." : "In this normal mode ATLAS is disabled and its section is unavailable, so a complete global version 2 backup cannot be produced here. The export button creates an explicit global version 1 compatibility backup for Finance &amp; Analytics, the Python workspace and supported preferences; ATLAS is not included."}</p>${sectionSummary}<p class="tiny muted">A local backup is a practice record, not a certificate and not tamper-proof. Keep it private. Version 1 compatibility exports stay readable and importable; version 2 adds the ATLAS section additively.</p>`)}
