@@ -61,3 +61,41 @@ jobs:
           path: qa-dist/
           retention-days: 1
           if-no-files-found: error
+
+  # The same rehearsal in the engines of Firefox and of the iPhone (Playwright's
+  # WebKit: close to Safari, but not Safari). The image has them already:
+  # nothing comes from the Ubuntu mirrors. Same image as academy-tests.yml.
+  hosted-engines:
+    name: hosted bundle (firefox and webkit)
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.63.0-noble@sha256:72bd171a9ffc2b4b59532aaa6210e21014d07093120dc25528870c0b840da1f0
+      options: --ipc=host
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Let git read this checkout
+        env:
+          HOME: /root
+        run: git config --global --add safe.directory "$PWD"
+      - name: Fetch pinned runtime
+        run: bash academy/python-runner/fetch-pyodide.sh
+      - name: Verify scientific packages
+        run: python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy tzdata --report /tmp/qa-packages.json
+      - name: Build separate static bundles
+        env:
+          HOME: /root
+        run: python3 academy/tools/build-qa.py
+      - name: Browser test of the built bundle
+        env:
+          PY_BROWSERS: firefox,webkit
+          HOME: /root # Firefox refuses a home folder that belongs to someone else
+        run: |
+          python3 -m pip install --break-system-packages -r academy/tests/requirements.txt
+          python3 -m pytest academy/deploy/test_qa_hosted_browser.py -v -p no:cacheprovider

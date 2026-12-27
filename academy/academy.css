@@ -4291,3 +4291,29 @@ p.tag {
 .wait-more.late {
   visibility: visible;
 }
+
+/* An iPhone enlarges the whole page when a field is written in less than 16px (1rem),
+   and the learner must shrink it back by hand after each tap. Never fixed by
+   blocking the zoom of the page: some people need it. */
+@media (hover: none) and (pointer: coarse) {
+  input,
+  textarea,
+  select,
+  .field,
+  .sheetcell {
+    font-size: 1rem;
+  }
+  .sheetcell::placeholder {
+    font-size: var(--size-s);
+  }
+  .field.search-input,
+  .search-input {
+    font-size: var(--size-l);
+  }
+  #pyCode,
+  .ws-main #pyCode,
+  .atlas-code,
+  .cm-host .cm-editor {
+    font-size: max(1rem, var(--code-size));
+  }
+}
