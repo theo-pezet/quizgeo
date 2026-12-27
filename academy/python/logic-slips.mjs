@@ -8,7 +8,7 @@
 
 const IN_PLACE = "sort|append|extend|reverse|insert";
 const NEW_TEXT = "strip|lstrip|rstrip|lower|upper|title|capitalize|replace|split|removeprefix|removesuffix|zfill";
-const NEW_TABLE = "sort_values|dropna|fillna|rename|drop_duplicates|reset_index|set_index|astype";
+const NEW_TABLE = "sort_values|dropna|fillna|rename|drop_duplicates|reset_index|set_index|astype|drop|merge|assign|sort_index";
 const escaped = (name) => name.replace(/[.$]/g, "\\$&");
 const has = (text, name) => new RegExp(`(?:^|[^\\w.])${escaped(name)}(?!\\w)`).test(text);
 
@@ -156,6 +156,12 @@ const SLIPS = {
   "result-lost": (s) => {
     let m = new RegExp(`^([\\w.]+)\\.(${NEW_TEXT}|${NEW_TABLE})\\(.*\\)$`).exec(s.text);
     if (m && !/\binplace\b/.test(s.text) && !/^(?:plt|ax|axes|fig)\b/.test(m[1])) return [s.line, `.${m[2]}() gives a new ${new RegExp(`^(?:${NEW_TABLE})$`).test(m[2]) ? "table" : "text"} and leaves ${m[1]} as it was. Keep the result: ${m[1]} = ${m[1]}.${m[2]}(…).`];
+    // df["city"].str.strip() or df["price"].fillna(0): the column stays as it was.
+    m = new RegExp(`^(\\w+\\["+\\])(\\.str)?\\.(${NEW_TEXT}|${NEW_TABLE}|round)\\(.*\\)$`).exec(s.text);
+    if (m && !/\binplace\b/.test(s.text)) {
+      const column = /^\w+\[[^\]]+\]/.exec(s.raw)?.[0] ?? m[1];
+      return [s.line, `.${m[3]}() gives a new result and leaves ${column} as it was. Keep it: ${column} = ${column}${m[2] ?? ""}.${m[3]}(…).`];
+    }
     m = /^(sorted|round|sum|len|max|min|abs|str)\(.*\)$/.exec(s.text);
     return m ? [s.line, `${m[1]}() gives a result, and this line does not keep it. Give it a name, or return it.`] : null;
   },

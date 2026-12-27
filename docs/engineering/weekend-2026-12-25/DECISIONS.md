@@ -3095,3 +3095,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** `atlas/css-no-effect.mjs` lit la page après un contrôle raté, quand elle n'a pas d'autre faute. Trois familles : la règle ne touche aucune balise, la propriété ne peut rien faire à cet endroit, ou une autre règle gagne. Deux notes au plus. Ce qui est déjà dans le code de départ n'est pas signalé. Vaut pour les modules 0, 1, 0A, 1B et les pages suivantes. Dans les pages des modules 0A, 1B et suivants, la même note dit qu'un lien ou un `label` vise un `id` absent, ou qu'une balise `<a>` n'a pas d'adresse. La notation ne change pas.
 
 **Contrôle.** 33 exemples, soumis à un vrai Chromium : la page a la même image avec et sans la ligne, et une autre image quand le conseil est suivi. Aucune solution du cours ne reçoit de note. **Limite.** Une règle battue n'est signalée que dans deux cas nets : écrite deux fois, ou écrite plus bas pour une classe ou un id. Une règle générale battue par une plus précise est du bon CSS. Absent de QA9.
+
+## D-348 — Une colonne nettoyée, puis oubliée
+
+**Constat.** `df["city"].str.strip()`, `df["price"].fillna(0)` ou `df.drop(columns=["note"])`, seuls sur leur ligne, ne changent rien. Le conseil « keep the result » existait pour `name.strip()`, pas pour une colonne ni pour `drop`.
+
+**Décision.** Ces formes sont lues, et la ligne à écrire est donnée. `query` est laissé de côté : c'est aussi un nom courant pour interroger une base.
+
+**Contrôle.** Aucune solution du cours n'est soupçonnée. **Limite.** Absent de QA9.
