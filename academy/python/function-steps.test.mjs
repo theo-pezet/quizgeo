@@ -26,6 +26,17 @@ const OTHERS = {
   once: [
     `FREE_FROM = 50\nMEMBER_PART = 0.9\ndef to_pay(total, member):\n    left = total * (MEMBER_PART if member else 1)\n    if left < FREE_FROM:\n        left += 5\n    return round(left, 2)\ndef text(amount):\n    return f"€{amount:.2f}"\ndef basket_line(total, member):\n    return "To pay: " + text(to_pay(total, member))\ndef letter(name, total, member):\n    amount = to_pay(total, member)\n    return "Hello " + name + ", we have received your payment of " + text(amount) + "."\ndef invoice(number, total, member):\n    amount = to_pay(total, member)\n    return dict(number=number, amount=amount)`,
   ],
+  fast: [
+    `def with_names(orders, customers):\n    names = {c["id"]: c["name"] for c in customers}\n    return [(o["number"], names[o["customer"]] if o["customer"] in names else "?") for o in orders]`,
+  ],
+  half: [
+    `from bisect import bisect_left\ndef first_from(days, day):\n    return bisect_left(days, day)`,
+    `def first_from(days, day, low=0, high=None):\n    high = len(days) if high is None else high\n    if low == high:\n        return low\n    middle = (low + high) // 2\n    if days[middle] >= day:\n        return first_from(days, day, low, middle)\n    return first_from(days, day, middle + 1, high)`,
+  ],
+  tree: [
+    `def walk(category, before=()):\n    here = [*before, category["name"]]\n    yield here, category["products"]\n    for child in category["inside"]:\n        yield from walk(child, here)\ndef count_all(category):\n    return sum(n for _, n in walk(category))\ndef path_to(category, name):\n    return next((path for path, _ in walk(category) if path[-1] == name), None)`,
+    `def count_all(category):\n    total, waiting = 0, [category]\n    while waiting:\n        c = waiting.pop()\n        total += c["products"]\n        waiting.extend(c["inside"])\n    return total\ndef path_to(category, name):\n    waiting = [(category, [category["name"]])]\n    while waiting:\n        c, path = waiting.pop()\n        if c["name"] == name:\n            return path\n        for child in c["inside"]:\n            waiting.append((child, path + [child["name"]]))`,
+  ],
 };
 
 test("the module closes the first part of the course", () => {

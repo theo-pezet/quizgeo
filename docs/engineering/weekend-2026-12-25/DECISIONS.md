@@ -2731,3 +2731,25 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Limites.** Une page très claire de nuit est refusée au-dessus d'un seuil choisi par moi. `light-dark()` refusé. Firefox et WebKit : CI seulement.
 
 **Vérifications jointes (suite de D-309).** Prix imposé à un revendeur : [CMS](https://cms.law/en/deu/legal-updates/10-key-aspects-of-the-revised-eu-competition-law-in-the-field-of-distribution-vber-vgl2), un prix conseillé ou maximum est permis ; la leçon le dit maintenant. Avis payés pour être bons : [CMA](https://assets.publishing.service.gov.uk/media/67eeb64fe9c76fa33048c790/CMA208_-_Fake_reviews_guidance.pdf) et règle américaine de la FTC ; rien trouvé de propre à l'Union européenne. Lu dans des extraits de recherche.
+
+## D-318 — Le bilan, le travail qui attend, et la boutique du quartier
+
+**Constat.** 170 mots de métier essayés dans la recherche d'Academy. « balance sheet », « kanban », « sprint », « local seo » ou « burn rate » ne menaient à rien, et aucune leçon n'en parlait. Un directeur marketing les rencontre pourtant chaque mois.
+
+**Décision.** Trois leçons, neuf exercices : `bud.balance` (bilan, flux de trésorerie, mois de trésorerie restants), `exec.flow` (loi de Little, limite de travaux en cours, date donnée avec son risque), `acq.local` (fiche sur les cartes, avis honnêtes, visites réelles). Le groupe « Words, pictures and posts » devient « Be seen without buying each click ».
+
+**Sources.** Classement local : [aide de Google](https://support.google.com/business/answer/7091?hl=en). Avis payés ou demandés aux seuls clients contents : interdits par la [règle de Google](https://support.google.com/contributionpolicy/answer/7400114?hl=en). Lu dans des extraits de recherche.
+
+**Contrôles.** Chaque réponse recalculée autrement dans `content.test.mjs` ; 405 tests Node et 89 tests navigateur.
+
+**Limites.** Chiffres inventés. Bilan réduit à six lignes, sans impôt ni dividendes. « Le travail attend plus qu'il n'avance » et « un rythme moyen est manqué une fois sur deux » sont des ordres de grandeur. Aucun outil de tableau (Jira, Trello) ouvert. Restent sans leçon : HubSpot, Google Tag Manager, délivrabilité des e-mails, Airflow, schéma en étoile.
+
+## D-319 — Un programme juste mais trop lent
+
+**Constat.** Aucun exercice Python ne parlait de vitesse : une boucle dans une boucle est pourtant le défaut le plus courant d'un programme écrit vite, par une personne ou par une IA. « big o » menait à un tri ; « recursion » et « binary search » à rien.
+
+**Décision.** Trois exercices : `py9.fn-fast` (réparer un rapport qui relit la liste des clients pour chaque commande), `py9.fn-half` (recherche dans une liste triée), `py9.fn-tree` (catégories dans des catégories). La vitesse se juge en comptant les lectures, jamais au chronomètre : le résultat ne dépend pas de l'appareil. Compétence ajoutée : `python.advanced-functions.apply`.
+
+**Contrôles.** 44 programmes faussés, 13 survivants, tous dans les données d'exemple. 120 passages au hasard sans échec. Autres bonnes réponses testées (`bisect`, récursion, générateur, pile). Dans le navigateur, une boucle sans fin dans les exemples arrêtait le programme avant les tests : la fiche d'aide l'explique maintenant.
+
+**Limites.** « De la même durée dans un petit et un grand dictionnaire » est une moyenne. Le tri et ses algorithmes ne sont pas écrits à la main. Un élève peut obtenir le bon résultat de `fn-half` avec `bisect` : accepté.

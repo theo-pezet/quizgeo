@@ -14,7 +14,7 @@ export function cases(lists, ok) {
 }
 export const whole = (x) => Math.abs(x - Math.round(x)) < 1e-9;
 // Never exactly between two cents: everybody rounds it the same way.
-const clear = (x) => Math.abs((Math.abs(x) * 1000) % 10 - 5) > 0.05;
+export const clear = (x) => Math.abs((Math.abs(x) * 1000) % 10 - 5) > 0.05;
 export const far = (a, b, part) => Math.abs(a - b) >= part * Math.max(Math.abs(a), Math.abs(b));
 
 // ---- Returns ----------------------------------------------------------------
