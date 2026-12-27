@@ -1,7 +1,11 @@
 // Tags and attributes that people invent, and signs in the wrong place.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readPage } from "./page-engine.mjs";
+import * as content from "./content.mjs";
+import { atlasWorkItem } from "./content.mjs";
+import { evaluateAtlasWork } from "./evaluate.mjs";
+import { ATLAS_RENDER_TAGS } from "./html.mjs";
+import { readPage, sourceNotes } from "./page-engine.mjs";
 
 const said = (html) => readPage(html).problems.join("\n");
 const CASES = [
@@ -39,4 +43,33 @@ test("an invented tag is named once", () => {
 
 test("a right page is left alone", () => {
   for (const html of ["<!-- one --><p>5 < 6</p><!-- two -->", "<p>Write < h1 to start</p>", "<br/><hr/>", "<p>a \\ b</p>", "<!-- open at the end"]) assert.equal(said(html), "", html);
+});
+
+const NOTED = [
+  // [in the solution, the slip, words of the note, does the work still pass?]
+  ["</h1>", "", "<h1> on line 9 is not closed", true],
+  ["</h1>", "</h2>", "</h2> on line 9 closes nothing", true],
+  ["</h1>", "<h1>", "<h1> on line 9 is not closed", false],
+  ["<h1>", "< h1>", "No space just after the <", false],
+  ["<h1>", "<!-- title\n<h1>", "never ends", false],
+  ["</p>", "<p/>", "the / goes first", true],
+  ["<p>", '<p clas="note">', "Did you mean class?", false],
+  ["<p>", "<p class=“note”>", "are curly", false],
+];
+test("Modules 0 and 1 say the line and the cause, and grade as before", () => {
+  const work = atlasWorkItem("atlas.html-headings");
+  for (const [right, slip, words, ok] of NOTED) {
+    const result = evaluateAtlasWork(work, { html: work.solutionHtml.replace(right, slip), css: work.solutionCss });
+    const notes = result.diagnostics.filter((d) => d.code === "html-note").map((d) => d.message);
+    assert.equal(notes.length, 1, slip + notes);
+    assert.ok(notes[0].includes(words), notes[0]);
+    assert.equal(result.ok, ok, slip);
+  }
+});
+
+test("no solution and no start code of Modules 0 and 1 gets a note", () => {
+  let read = 0;
+  for (const work of Object.values(content).flat().filter((x) => typeof x?.solutionHtml === "string"))
+    for (const html of [work.solutionHtml, work.starterHtml]) { read++; assert.deepEqual(sourceNotes(html, ATLAS_RENDER_TAGS), [], work.id); }
+  assert.ok(read >= 28, String(read));
 });

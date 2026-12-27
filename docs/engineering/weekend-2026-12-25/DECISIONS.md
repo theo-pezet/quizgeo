@@ -3077,3 +3077,13 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Les trois formes nouvelles vont dans `logic-slips.mjs`, l'ajout de `check-help.mjs` est retiré. Trois pièges de Python s'y ajoutent : `def add(item, basket=[])`, `good = bad = []` ou `[[0] * 3] * 3`, et `if "a" and "b" in text`.
 
 **Contrôle.** Chaque piège joué dans Python et SQLite pour vérifier ce que dit la phrase. Aucune solution du cours n'est soupçonnée. **Limite.** Liste choisie par moi ; absent de QA9.
+
+## D-346 — Les premiers modules disent aussi la ligne et la cause
+
+**Constat.** Les modules 0 et 1, ouverts par tous les débutants, ont leur propre lecteur de HTML. `<h1>` écrit deux fois au lieu d'être fermé donnait « found 2 ». `<heading>` était « removed », sans la bonne balise. Un commentaire jamais fermé donnait « found 0 ».
+
+**Décision.** Le lecteur des modules suivants relit la page et ajoute jusqu'à trois notes : la ligne, la cause, ce qu'il faut écrire. Une balise n'est proposée que si elle fait partie de ces leçons.
+
+**Notation inchangée.** Les notes ne comptent pas dans la réussite. Une page qui passait passe toujours, même avec une balise mal fermée ; elle reçoit maintenant la note. C'est un choix : durcir une notation publiée ne se fait pas en silence.
+
+**Contrôle.** Huit fautes testées, avec leur résultat avant et après. Aucune solution et aucun code de départ des 14 exercices ne reçoit de note. **Limite.** Absent de QA9.

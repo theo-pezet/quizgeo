@@ -277,6 +277,7 @@ function compile(selector) {
 // class=“offer”: curly quotes open no value, so the next words become attributes.
 // A curly quote inside a straight one, or in a text, is ordinary writing.
 const CURLY_ATTRIBUTE = /<[a-z][a-z0-9]*(?:\s+[a-z-]+(?:=(?:"[^"]*"|'[^']*'|[^\s"'<>=“”„‘’«»]+))?)*\s+([a-z-]+)\s?=\s?[“”„‘’«»]/i;
+const curlyNote = ([, name]) => `The quotes around the value of ${name.toLowerCase()} are curly. HTML needs straight ones: ${name.toLowerCase()}="…". Phones and documents often change them.`;
 // scheme: "light" or "dark", for the exercises about named colours. Without it,
 // nothing changes: var(), :root and prefers-color-scheme are refused as before.
 export function readPage(source, { scheme = null } = {}) {
@@ -312,7 +313,7 @@ export function readPage(source, { scheme = null } = {}) {
   // Said once: the same tag, without the line and the right name, adds nothing.
   const again = /^<\/?([a-z0-9]+)> on line/.exec(invented)?.[1];
   const problems = [
-    openComment(code), script || invented || loose || (curly ? `The quotes around the value of ${curly[1].toLowerCase()} are curly. HTML needs straight ones: ${curly[1].toLowerCase()}="…". Phones and documents often change them.` : unbalanced && (signSlip(html) || unbalanced)),
+    openComment(code), script || invented || loose || (curly ? curlyNote(curly) : unbalanced && (signSlip(html) || unbalanced)),
     ...(curly ? [] : inTree.filter((problem) => !again || script || problem !== foreignTag(again))),
     ...(theme?.problems ?? []).map((problem) => `CSS: ${problem}`),
     ...css.errors.map((e) => `CSS: ${e.message}`),
@@ -393,6 +394,31 @@ export function readPage(source, { scheme = null } = {}) {
     text: (node) => (node ? cleanText(node) : ""),
     inside: (el, tag) => { for (let up = parent(el); up; up = parent(up)) if (up.tag === tag) return up; return null; },
   };
+}
+
+// The same reading for Modules 0 and 1, whose own sanitizer removes a tag and
+// says no more. Notes only: they never change a grade. allowed: the tags of
+// those lessons. A name is proposed only if it is one of them.
+export function sourceNotes(source, allowed) {
+  const code = typeof source === "string" ? source : "";
+  const html = blank(blank(blank(code, /<!--[\s\S]*?(?:-->|$)/g), DATA), STYLE);
+  const invented = misspelledTag(html), curly = CURLY_ATTRIBUTE.exec(html);
+  const right = /Did you mean <\/?([a-z0-9]+)>/.exec(invented)?.[1];
+  const comment = openComment(code);
+  const notes = [comment, right && allowed.includes(right) ? invented : ""];
+  if (curly) notes.push(curlyNote(curly));
+  else {
+    const unbalanced = balanceProblem(html);
+    if (!invented && !comment && unbalanced) notes.push(signSlip(html) || unbalanced);
+    for (const tag of allowed)
+      if (Object.hasOwn(PAGE_TAGS, tag))
+        for (const el of elements(parseHtml(html).root, tag))
+          for (const [name, value] of Object.entries(el.attrs)) {
+            const problem = attributeProblem(tag, name, value);
+            if (/Did you mean|it is called|^The = is missing|takes = and not|^The dot is for CSS|^The # is for CSS|without spaces|starts with a letter/.test(problem)) notes.push(problem);
+          }
+  }
+  return [...new Set(notes.filter(Boolean))].slice(0, 3);
 }
 
 // A page with a day and a night version: the day, with the night next to it.
