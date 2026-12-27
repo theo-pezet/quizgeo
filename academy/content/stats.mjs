@@ -272,7 +272,7 @@ export const STATS_LESSONS = [
     example: {
       context: "Daily revenue ≈ normal, mean €4,000, SD €500. How often is a day below €3,000?",
       steps: ["z = (3,000 − 4,000) ÷ 500 = −2", "P(Z ≤ −2) = 2.28%"],
-      answer: "About 2.28% of days, roughly one week day in 44.",
+      answer: "About 2.28% of days, roughly one day in 44.",
     },
     mistakes: [
       { title: "Assuming normality by default", text: "Check the shape first (histogram, mean vs median): skewed data give wrong tail probabilities." },
