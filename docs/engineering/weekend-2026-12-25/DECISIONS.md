@@ -2598,3 +2598,19 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Vérification.** La page et ses réponses ont été exécutées une fois avec React 19 et TypeScript 7, hors d'Academy : « pier » donne bien « No lamp found. », le message TS2322 est le vrai, un prix en texte casse `toFixed`.
 
 **Limites.** Lecture seulement. Le module est un module Python, choisi parce qu'il sait poser ces questions. Le Dockerfile et le fichier de contrôles (abrégé) n'ont pas été exécutés.
+
+## D-304 — Les mots du métier mènent quelque part
+
+**Constat.** 210 mots courants du marketing, de la finance et de la donnée ont été tapés dans la recherche. Environ 55 ne donnaient rien (« MRR », « deliverability », « competitor analysis », « prompt engineering »…), alors que le sujet existait le plus souvent sous un titre plus simple.
+
+**Décision.** Ces mots, et leur équivalent français quand il est courant, sont reliés au sujet existant. Un test vérifie la destination, et non la seule présence d'un résultat. Restent sans réponse, volontairement : génération d'images, droit d'auteur, communauté, « clean room », Airflow. Aucun contenu n'en parle, et la recherche le dit.
+
+## D-305 — Trois sujets absents : enchères automatiques, lancement, essai gratuit
+
+**Constat.** La même liste a montré trois vrais manques pour un futur directeur marketing.
+
+**Décision.** Trois leçons et neuf exercices : `acq.bidding` (quel ROAS demander, juger une cible plus basse sur ce qu'elle ajoute, le nom de la boutique qui embellit le rapport), `exec.launch` (ventes prises aux autres produits, commandes payées d'avance, remboursement avec les mois ordinaires), `cust.trial` (coût du gratuit par client payant, carte bancaire au départ ou non, part qui doit payer).
+
+**Vérification.** Calculs refaits par une seconde méthode dans les tests, une réponse pour chaque erreur courante, neuf exercices joués sur un écran de téléphone simulé.
+
+**Limites.** Chiffres inventés. Aucun outil publicitaire ouvert ; le temps d'apprentissage « deux ou trois semaines » est un ordre de grandeur. « Compter la moitié » des commandes d'avance est une prudence, dite comme telle. Aucun conseil juridique sur les abonnements. Relu par son seul auteur.

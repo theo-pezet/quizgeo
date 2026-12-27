@@ -494,6 +494,26 @@ export const WHY_NOT = {
     ["Try the work", "A trial is for a doubt. Here the two guesses have the same sign, so they give the same answer."],
     ["Do not hire", "At least one of the two guesses leaves money each month. Look at the signs again."],
   ],
+  "acq.bid-lower": [
+    ["The strict one", "Its ROAS is finer, but the other month leaves more euros after the adverts."],
+    ["The lower one", "It brings more revenue, but the added money costs more than it leaves. Compare the two amounts left."],
+  ],
+  "acq.bid-brand": [
+    ["Yes: the others", "Look at the others alone: their adverts cost more than their orders leave."],
+    ["No: the name", "Look at the others alone: after their adverts, something is left."],
+  ],
+  "exec.launch-net": [
+    ["adds money", "The large lamps not sold would have left more than the small ones bring."],
+    ["takes more", "The small lamps leave more than what is lost on the large ones."],
+  ],
+  "exec.launch-pay": [
+    ["Launch it", "After 12 months, the amount is still below zero. The shop asked for its money back within a year."],
+    ["Not like this", "After 12 months, the amount is above zero: this is what the shop asked for."],
+  ],
+  "cust.trial-card": [
+    ["E-mail only", "Count those who are still there after three months: the other way has more."],
+    ["With the card", "It has more first payments. After three months, the other way has more customers."],
+  ],
   "exec.hiring-score": [
     ["Person A", "Look at the totals with the weights: the other person has more points on what the job needs most."],
     ["Person B", "Look at the totals with the weights: the other person has more points on what the job needs most."],

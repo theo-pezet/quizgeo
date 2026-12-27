@@ -741,6 +741,54 @@ const FORMULAS = {
     assert.ok(large.stuck > small.stuck && Math.abs(colour - form) > 0.1 * Math.max(colour, form), "a clear difference");
     return { colour, form, choice: colour > form ? 0 : 1 };
   },
+  "acq.bid-target": ({ margin, keep, order }) => {
+    const free = (order / 100) * margin - (order / 100) * keep;
+    assert.ok(free > 0);
+    return { zero: order / ((order / 100) * margin), most: free, target: order / free };
+  },
+  "acq.bid-lower": ({ margin, spend, revenue, spend2, revenue2 }) => {
+    const left = (s, v) => v - v * (1 - margin / 100) - s, strict = left(spend, revenue), lower = left(spend2, revenue2);
+    assert.ok(spend2 > spend && revenue / spend > revenue2 / spend2, "the lower target has a lower ROAS");
+    assert.ok(Math.abs(lower - strict) >= 100, "a clear difference");
+    return { strict, lower, next: (revenue2 - revenue) / (spend2 - spend), choice: lower > strict ? 1 : 0 };
+  },
+  "acq.bid-brand": ({ margin, spend, revenue, name, nameRevenue }) => {
+    const all = (revenue + nameRevenue) / (spend + name), left = revenue - revenue * (1 - margin / 100) - spend;
+    assert.ok(all * margin > 100, "the report always looks good");
+    assert.ok(Math.abs(left) > 0.09 * spend, "a clear sign");
+    return { all, others: revenue / spend, left, choice: left > 0 ? 0 : 1 };
+  },
+  "exec.launch-net": ({ sold, share, leaves, old }) => {
+    const taken = sold / (100 / share), before = sold * old * (share / 100), net = sold * leaves - before;
+    assert.ok(old > leaves && Math.abs(net) > sold, "a clear sign");
+    return { taken: Math.round(taken), gross: sold * leaves, net, choice: net > 0 ? 0 : 1 };
+  },
+  "exec.launch-first": ({ visitors, paid, later, made, cost }) => {
+    const sold = ((paid / visitors) * later) / 2;
+    assert.ok(made > sold);
+    return { rate: (paid / visitors) * 100, sold: Math.round(sold), left: made - Math.round(sold), asleep: (made - Math.round(sold)) * cost };
+  },
+  "exec.launch-pay": ({ once, first, later }) => {
+    let months = 1, till = first - once, year = till;
+    while (till < 0) { months += 1; till += later; }
+    for (let m = 2; m <= 12; m += 1) year += later;
+    assert.ok(Math.abs(year) >= 400, "a clear sign");
+    return { months, year, choice: year > 0 ? 0 : 1 };
+  },
+  "cust.trial-cost": ({ started, customers, cost, worth }) => {
+    assert.ok(started * cost < customers * worth);
+    return { rate: (customers / started) * 100, each: (started * cost) / customers, left: customers * worth - started * cost, most: (customers * worth) / started };
+  },
+  "cust.trial-card": ({ visitors, s1, p1, k1, s2, p2, k2 }) => {
+    const walk = (...shares) => Math.round(shares.reduce((n, s) => n * (s / 100), visitors)), mail = walk(s1, p1, k1), card = walk(s2, p2, k2);
+    assert.ok(walk(s2, p2) > walk(s1, p1) && Math.abs(mail - card) > 0.1 * Math.max(mail, card), "the first payment always says: the card");
+    return { once: walk(s2, p2), mail, card, choice: mail > card ? 0 : 1 };
+  },
+  "cust.free-version": ({ people, cost, share, price }) => {
+    const income = people * (share / 100) * price, all = people * cost;
+    assert.equal((income > all), share > (cost / price) * 100);
+    return { income, cost: all, left: income - all, zero: (cost / price) * 100 };
+  },
   "exec.hiring-cost": ({ salary, charges, start, learn }) => {
     // Month by month: what is paid, and how much work is done.
     let year = start, useful = 0;
@@ -1285,6 +1333,9 @@ test("worked examples are arithmetically right", () => {
     "stat.interviews": [[1 - 0.25, 0.75], [Math.round(1000 * 0.75 ** 5) / 1000, 0.237], [100 - 23.7, 76.3], [Math.round(100 - 100 * 0.75 ** 10), 94]],
     "exec.benchmark": [[(4.4 - 4) / 4 * 100, 10], [(60 - 50) / 50 * 100, 20], [4 / 50 * 100, 8], [Math.round(4.4 / 60 * 1e4) / 100, 7.33], [90 * 1.5 / 100 + 10 * 3.5 / 100, 1.7]],
     "exec.hiring": [[2500 * 1.4, 3500], [12 * 3500 + 4000, 46000], [12 - 4 / 2, 10], [46000 / 10, 4600], [3500 / 25, 140]],
+    "exec.launch": [[200 * 18, 3600], [200 * 0.25, 50], [50 * 32, 1600], [3600 - 1600, 2000], [5000 - 2000, 3000], [3000 / 500, 6]],
+    "acq.bidding": [[100 / 40, 2.5], [100 / 25, 4], [15000 * 0.4 - 3000, 3000], [21000 * 0.4 - 5000, 3400], [(21000 - 15000) / 2000, 3]],
+    "cust.trial": [[(50 / 1000) * 100, 5], [2 / 0.05, 40], [50 * 70 - 1000 * 2, 1500], [(0.1 / 5) * 100, 2]],
     "exec.agency": [[5000 * 0.1, 500], [800 / 0.1, 8000], [600 + 5 * 800, 4600]],
     "acq.resale": [[120 / 1.2, 100], [100 * 0.6, 60], [60 - 35, 25], [50 * 20, 1000], [10 * 45, 450], [1000 - 450, 550]],
     "acq.reach": [[90000 / 30000, 3], [Math.round(100 - 70 * 0.5), 65], [14 - 8, 6], [11 - 9, 2], [6 - 2, 4], [Math.round(50 * 0.7), 35]],

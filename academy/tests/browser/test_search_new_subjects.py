@@ -80,3 +80,43 @@ def test_a_word_of_the_trade_leads_to_the_subject(page, typed, found):
     page.click("#globalSearchBtn")
     page.fill("#globalSearchInput", typed)
     page.locator("#globalSearchResults", has_text=found).wait_for(timeout=5000)
+
+
+# Words of the trade (Finance and Python; those of the web are in test_atlas_library.py) for subjects that have a plainer title. One page for all of
+# them: opening it once per word would take minutes.
+TRADE = {
+    "buyer persona": "What will people remember about you?",
+    "marketing mix modeling": "Marketing mix modelling: the ideas",
+    "multi-touch attribution": "Attribution modelling",
+    "mrr": "Subscriptions: churn and lifetime",
+    "deliverability": "E-mail: read a newsletter in euros",
+    "competitor analysis": "Compare yourself with the others: benchmarks and market share",
+    "stakeholders": "Executive reporting",
+    "delegation": "Hire someone: the need, the cost, a fair choice",
+    "procurement": "Work with an agency: the brief, the price, the way out",
+    "prompt engineering": "Show it, do not only explain it",
+    "zapier": "The message that arrives twice",
+    "unit economics": "First-order profitability",
+    "wacc": "Is it worth buying? Payback, and money that comes later",
+    "international": "Sell in another currency",
+    "data quality": "Clean the names in an export",
+    "facebook ads": "Be known by people who do not buy today",
+    "webinar": "Sell to companies: from a contact to a contract",
+    "retail media": "Sell through somebody else: a marketplace, a reseller",
+    "smart bidding": "Let the machine set the bids",
+    "quality score": "Let the machine set the bids",
+    "product launch": "Launch a new product",
+    "go to market": "Launch a new product",
+    "freemium": "Free first: a trial, or a free version",
+    "essai gratuit": "Free first: a trial, or a free version",
+    "north star": "Plan a quarter: goals, order, and what to leave out",
+    "customer service": "What customers say: surveys and the NPS",
+}
+
+
+def test_usual_words_lead_to_a_plainer_title(page):
+    page.click("#globalSearchBtn")
+    for typed, found in TRADE.items():
+        page.fill("#globalSearchInput", typed)
+        page.locator("#globalSearchStatus", has_text=typed).wait_for(timeout=5000)
+        assert found in page.inner_text("#globalSearchResults"), f"{typed}: {page.inner_text('#globalSearchResults')[:300]}"
