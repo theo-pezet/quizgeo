@@ -498,3 +498,5 @@
 - PR 204 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `efbe5b1`.
 - Mots du métier reliés aux leçons (D-304) ; leçons enchères automatiques, lancement et essai gratuit (D-305).
 - PR 205 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `a972f8c`.
+- Arbre de décision, validation croisée, mots techniques reliés (D-306).
+- Exercice « d'abord le petit modèle » (D-307).

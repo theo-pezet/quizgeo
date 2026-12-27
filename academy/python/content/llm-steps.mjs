@@ -163,6 +163,48 @@ def closest(question, pages, limit):
 print("I want my money back:", closest([0.8, 0.3, 0.1], PAGES, 0.8))
 print("Do you sell chairs?  ", closest([0.2, 0.2, 0.3], PAGES, 0.8))
 `,
+  route: `def answer(question, small, large, ok, kept):
+    """Kept answer, small model, large model, then a person."""
+    key = " ".join(question.lower().split())
+    if key in kept:
+        return {"text": kept[key], "cost": 0, "by": "kept"}
+    text, cost = small(question)
+    by = "small"
+    if not ok(text):
+        text, more = large(question)
+        cost += more
+        by = "large"
+    if not ok(text):
+        return {"text": None, "cost": cost, "by": "person"}
+    kept[key] = text
+    return {"text": text, "cost": cost, "by": by}
+
+
+def average(results):
+    """The average cost of one question."""
+    if not results:
+        return 0
+    return sum(result["cost"] for result in results) / len(results)
+
+
+# Prepared answers and prices stand for two real models.
+KNOWN = {"when do you open?": "At 10, every day but Sunday.", "do you deliver?": "Yes, in three days."}
+
+def small(question):
+    return KNOWN.get(" ".join(question.lower().split()), "I do not know"), 0.001
+
+def large(question):
+    return ("I do not know" if "job" in question else "Yes: the Pier lamp fits this bulb."), 0.02
+
+def ok(text):
+    return text != "I do not know"
+
+kept, results = {}, []
+for question in ["When do you open?", "Do you deliver?", "Does an E27 bulb fit?", "when do you  open?", "Do you have a job for me?"]:
+    results.append(answer(question, small, large, ok, kept))
+    print(f"{results[-1]['by']:7}{results[-1]['cost']:.3f}  {question}")
+print(f"One question costs {average(results):.4f} on average, and 0.0200 with the large model alone")
+`,
   cost: `def cost(tokens_in, tokens_out, price_in, price_out):
     return (tokens_in * price_in + tokens_out * price_out) / 1_000_000
 
@@ -1199,6 +1241,115 @@ def test_new_data():
       ],
       docs: [["A function as an argument", "classify does not know which model is behind ask. That is how you test it for free, and change the model later."]],
       takeaway: "Every call can fail. Decide how many times to try, and what happens after that.",
+    }),
+    step({
+      id: "py9.llm-route",
+      title: "The small model first",
+      concepts: ["language-models-in-code", "conditionals"],
+      goal: "Pay for the large model only when the small one is not enough.",
+      instructions: [
+        "Most questions are easy, and a small model answers them for a twentieth of the price. So ask it first. If its answer cannot be used, ask the large one. And if the same question has already been answered, ask nobody.",
+        "small(question) and large(question) give back a pair: the text, and what it cost. ok(text) says True when the text can be used. kept is a dictionary of the good answers already given.",
+        "Write answer(question, small, large, ok, kept). It gives back a dictionary with \"text\", \"cost\" and \"by\": \"kept\", \"small\" or \"large\". A kept answer costs 0. When both models were asked, the cost is the sum of the two.",
+        "If the large model has no good answer either: \"text\" is None and \"by\" is \"person\". The two calls are still paid.",
+        "Keep each good answer, and only the good ones. “When do you open?” and “when do you  open?” are the same question: ignore the capital letters and the extra spaces in the key of kept. Give the question to the models as it was written.",
+        "Write average(results): the average cost of these dictionaries, and 0 for an empty list.",
+      ],
+      starter: empty(empty(S.route, "answer"), "average").replace(/\nkept, results = [\s\S]*$/, "\nkept = {}\nprint(answer(\"When do you open?\", small, large, ok, kept))\nprint(answer(\"when do you  open?\", small, large, ok, kept))\nprint(answer(\"Does an E27 bulb fit?\", small, large, ok, kept))\n"),
+      solution: S.route,
+      tests: tests(`
+def _shop(small_says, large_says="Good", small_costs=1, large_costs=20):
+    """Two models with prepared answers, and the list of who was asked."""
+    asked = []
+    def small(question):
+        asked.append(("small", question))
+        return small_says, small_costs
+    def large(question):
+        asked.append(("large", question))
+        return large_says, large_costs
+    return small, large, asked
+
+def _ok(text):
+    return text != "?"
+
+def _same(got, text, cost, by):
+    assert isinstance(got, dict) and {"text", "cost", "by"} <= set(got), f"A dictionary with text, cost and by is expected. Yours: {got!r}."
+    assert got["by"] == by, f"by must be {by!r}. Yours: {got['by']!r}."
+    assert got["text"] == text, f"The text must be {text!r}. Yours: {got['text']!r}."
+    _near(got["cost"], cost, "Cost")
+
+def test_small():
+    """The small model is enough: the large one is not asked."""
+    small, large, asked = _shop("At 10.")
+    _same(answer("When do you open?", small, large, _ok, {}), "At 10.", 1, "small")
+    assert asked == [("small", "When do you open?")], f"Only the small model is asked, once, with the question as written. Yours: {asked}."
+
+def test_large():
+    """The small model is not enough: both calls are paid."""
+    small, large, asked = _shop("?", "It fits.")
+    _same(answer("Does it fit?", small, large, _ok, {}), "It fits.", 21, "large")
+    assert [who for who, _ in asked] == ["small", "large"], f"First the small model, then the large one, once each. Yours: {asked}."
+
+def test_person():
+    """Nobody knows: a person answers, and the calls are paid all the same."""
+    small, large, _ = _shop("?", "?")
+    kept = {}
+    _same(answer("Do you have a job?", small, large, _ok, kept), None, 21, "person")
+    assert kept == {}, f"A bad answer is not kept: it would be given to the next customer. Yours kept {kept}."
+
+def test_kept():
+    """The same question again: nobody is asked, and it costs nothing."""
+    small, large, asked = _shop("?", "It fits.")
+    kept = {}
+    answer("Does it fit?", small, large, _ok, kept)
+    for again in ["Does it fit?", "does it  FIT?", "  Does it fit? "]:
+        _same(answer(again, small, large, _ok, kept), "It fits.", 0, "kept")
+    assert len(asked) == 2, f"The models were asked {len(asked)} times. The first question needed 2 calls, and the others none."
+
+def test_other_question():
+    """Another question does not get the kept answer."""
+    small, large, asked = _shop("Yes.")
+    kept = {}
+    answer("Do you deliver?", small, large, _ok, kept)
+    _same(answer("Do you deliver to Spain?", small, large, _ok, kept), "Yes.", 1, "small")
+
+def test_average():
+    """The average of the costs, and 0 without any question."""
+    _near(average([{"text": "a", "cost": 1, "by": "small"}, {"text": "b", "cost": 21, "by": "large"}, {"text": "a", "cost": 0, "by": "kept"}, {"text": None, "cost": 22, "by": "person"}]), 11, "Average")
+    _near(average([]), 0, "Average of an empty list")
+
+def test_new_data():
+    """A day with other questions and other prices, different at every test run."""
+    r = _random.Random(SEED)
+    cheap, dear = r.randint(1, 5), r.randint(10, 40)
+    easy = {f"q{i}?" for i in range(12) if r.random() < 0.6}
+    small = lambda q: ("small " + q if q in easy else "?", cheap)
+    large = lambda q: ("large " + q, dear)
+    kept, results, seen, want = {}, [], set(), 0
+    for _ in range(30):
+        q = f"q{r.randint(0, 11)}?"
+        results.append(answer(q, small, large, _ok, kept))
+        want += 0 if q in seen else cheap if q in easy else cheap + dear
+        seen.add(q)
+        assert results[-1]["text"] == ("small " if q in easy else "large ") + q, f"Wrong answer for {q}: {results[-1]!r}."
+    _near(average(results), want / 30, "Average of the day")`),
+      wrong: [
+        but(S.route, ["        cost += more\n", "        cost = more\n"]),
+        but(S.route, ["    kept[key] = text\n", ""]),
+        but(S.route, ["    if not ok(text):\n        return {\"text\": None", "    kept[key] = text\n    if not ok(text):\n        return {\"text\": None"]),
+        but(S.route, ['" ".join(question.lower().split())', "question"]),
+        but(S.route, ["    text, cost = small(question)", "    text, cost = small(key)"]),
+        but(S.route, ['return {"text": None, "cost": cost, "by": "person"}', 'return {"text": text, "cost": cost, "by": "large"}']),
+        but(S.route, ["    if not results:\n        return 0\n", ""]),
+      ],
+      hints: [
+        "Four steps, in this order: look in kept, ask the small model, ask the large one if needed, give up if needed.",
+        "text, cost = small(question) takes the pair apart. For the large one: text, more = large(question), then cost += more.",
+        "The key is \" \".join(question.lower().split()). Write kept[key] = text only after both checks.",
+      ],
+      docs: [["When does it pay?", "Each question that goes to both costs more than the large model alone. With a price of 1 and 20, asking the small one first is worth it as long as it answers more than 1 question out of 20."], ["Not everything can be kept", "“When do you open?” has one answer for everybody, until the hours change. “Where is my lamp?” does not: never give the answer of one customer to another."], ["Who writes ok?", "This is the hard part. Check what a program can check: the label is in the list, the figure is in the page, the text is not empty."]],
+      takeaway: "The price of an assistant depends less on the model than on the path: who is asked first, who checks, and what is never asked twice.",
+      objectives: { test_average: "python.data-validation.write", test_kept: "python.dictionaries.write" },
     }),
     step({
       id: "py9.llm-search",
