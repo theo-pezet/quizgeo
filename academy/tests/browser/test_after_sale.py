@@ -8,6 +8,8 @@ from test_lessons import fill_expected, open_lesson
 @pytest.mark.parametrize("chapter,lesson,words,items", [
     ("business", "fin.pricing", "is called the price elasticity", ("floor", "three", "pack")),
     ("acquisition", "acq.social", "is often called organic", ("seen", "cost", "keep")),
+    ("customer", "cust.inbox", "SPF is the list of the servers", ("spam", "where", "silent")),
+    ("executive", "exec.incident", "Developers call this an incident", ("cost", "minutes", "clock")),
     ("budgeting", "bud.balance", "A company has three financial statements.", ("sheet", "where", "burn")),
     ("executive", "exec.flow", "Little's law says it in one line", ("time", "wait", "date")),
     ("acquisition", "acq.local", "This is local search", ("count", "stars", "reach")),

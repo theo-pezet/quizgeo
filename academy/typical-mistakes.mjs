@@ -656,6 +656,37 @@ export const TYPICAL = {
     left: [[orders * leaves, "Take away the cost of the posts."], [want.cost - orders * leaves, "The sign is the wrong way round: start with what the orders leave."]],
   }),
   "acq.social-keep": ({ rows }) => Object.fromEntries(["video", "photo", "guide"].map((key, i) => [key, [[rows[i][2] / rows[i][0], "This is for one post. Divide by all the hours."], [rows[i][2] / rows[i][1], "These are the hours of one post. Count the hours of all of them."]]])),
+  "cust.inbox-spam": ({ seen, complaints }) => ({
+    rate: [[complaints / seen, "This is the rate as a number. The field wants a percentage: multiply by 100."], [(1000 * complaints) / seen, "This is the number for 1,000 messages. A percentage is for 100."]],
+    most: [[seen / 100, "This is 1%. 0.1% is ten times less."], [seen / 10000, "This is 0.01%. 0.1% is one in a thousand."]],
+  }),
+  "cust.inbox-where": ({ sizes, clicks }, want) => {
+    const rates = sizes.map((n, k) => (100 * clicks[k]) / n), ill = rates.indexOf(Math.min(...rates));
+    return {
+      all: [[rates.reduce((a, b) => a + b) / 3, "The three services do not have the same size: divide all the clicks by all the messages."]],
+      low: [[Math.max(...rates), "This is the rate where all goes well."]],
+      missing: [[want.missing + clicks[ill], "Take away the clicks that really came."]],
+    };
+  },
+  "cust.inbox-silent": ({ active, silent, goodSpam, badSpam, orders }) => ({
+    before: [[(100 * badSpam) / silent, "This is the silent part alone. Take the whole list."], [(100 * goodSpam) / active + (100 * badSpam) / silent, "Two rates cannot be added: add the complaints, then the messages."]],
+    after: [[(100 * goodSpam) / (active + silent), "If you write only to those who clicked, divide by them only."]],
+    lost: [[orders, "This is the number of orders. Multiply by what one order leaves."]],
+  }),
+  "exec.incident-cost": ({ minutes, hour, back, leaves, ads }) => ({
+    missed: [[minutes * hour, "The orders are counted for one hour: change the minutes into hours."]],
+    lost: [[(minutes / 60) * hour * (back / 100), "These are the customers who came back. Take them away."]],
+    cost: [[(minutes / 60) * hour * (1 - back / 100) * leaves, "The adverts were also paid during the breakdown."], [(minutes / 60) * hour * (1 - back / 100) * leaves + ads, "The adverts are given for one hour: count the time of the breakdown."]],
+  }),
+  "exec.incident-minutes": ({ promise, each }) => ({
+    allowed: [[(100 - promise) * 14.4, "This is for one day. Count the 30 days."], [432 * promise, "These are the minutes when it must work. The question is about the breakdowns."], [7.2 * (100 - promise), "These are hours. Multiply by 60."]],
+    real: [[each.reduce((a, b) => a + b) / 432, "This is the share of the breakdowns. Take it away from 100."]],
+  }),
+  "exec.incident-clock": ({ blind, repair, per, saved }) => ({
+    blind: [[blind + repair, "This is the whole breakdown. Stop when the team learns it."]],
+    repair: [[blind + repair, "This is the whole breakdown. Begin when the team learns it."]],
+    orders: [[saved * per, "The orders are counted for one hour: divide by 60."], [((blind + repair) * per) / 60, "These are all the orders of the breakdown. Count only the minutes saved."]],
+  }),
   "bud.balance": ({ bank, stock, machines, clients, suppliers, loan }) => ({
     own: [[bank + stock + machines, "What customers still have to pay belongs to the shop too."], [bank, "This is the bank account only."]],
     owe: [[suppliers + loan + clients, "What customers still have to pay is owned by the shop, and not owed."], [loan, "The bills of the suppliers must be paid too."]],

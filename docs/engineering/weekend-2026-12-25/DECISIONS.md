@@ -2753,3 +2753,15 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** 44 programmes faussés, 13 survivants, tous dans les données d'exemple. 120 passages au hasard sans échec. Autres bonnes réponses testées (`bisect`, récursion, générateur, pile). Dans le navigateur, une boucle sans fin dans les exemples arrêtait le programme avant les tests : la fiche d'aide l'explique maintenant.
 
 **Limites.** « De la même durée dans un petit et un grand dictionnaire » est une moyenne. Le tri et ses algorithmes ne sont pas écrits à la main. Un élève peut obtenir le bon résultat de `fn-half` avec `bisect` : accepté.
+
+## D-320 — Deux pertes silencieuses : l'e-mail non vu, le site en panne
+
+**Constat.** La leçon e-mail comptait ce qui est « arrivé », sans dire que « livré » ne veut pas dire « vu ». Rien ne parlait de SPF, DKIM, DMARC, ni d'une panne.
+
+**Décision.** `cust.inbox` (taux de plaintes, service où le message disparaît, partie muette de la liste) et `exec.incident` (coût d'une panne, sens de « 99,9 % », où le temps s'est perdu). Six exercices.
+
+**Sources.** [Règles de Google](https://support.google.com/a/answer/14229414?hl=en-GB) : trois preuves dès 5 000 messages par jour vers Gmail, moins de 0,1 % de plaintes, jamais 0,3 %, désinscription traitée en 48 h. [Règles de Microsoft](https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730). Lu dans des extraits. Délai de 72 heures : [article 33 du RGPD](https://gdpr-text.com/read/article-33/).
+
+**Contrôles.** Réponses recalculées autrement ; tests Node et 91 tests navigateur, à 390 px compris.
+
+**Limites.** Chiffres inventés ; les réglages du domaine sont expliqués, pas pratiqués ; comparer les services suppose des lecteurs semblables (dit).

@@ -522,6 +522,28 @@ export const WHY_NOT = {
     ["Yes", "The hours cost more than these orders leave."],
     ["No", "These orders leave more than the hours cost."],
   ],
+  "cust.inbox-spam": [
+    ["Under 0.1%", "The rate is above 0.1%. Compare it with the two limits."],
+    ["Between 0.1% and 0.3%", "The rate is not between the two limits. Look at the place of the decimal point."],
+    ["Above 0.3%", "The rate is under 0.3%. Look at the place of the decimal point."],
+  ],
+  "cust.inbox-where": [
+    ["Gmail", "People click there as much as in another service: they see the message."],
+    ["Outlook", "People click there as much as in another service: they see the message."],
+    ["Yahoo", "People click there as much as in another service: they see the message."],
+  ],
+  "cust.inbox-silent": [
+    ["Stop writing", "The rate is far under the limit, and these people still bring orders. Nothing asks you to lose them."],
+    ["Go on", "The rate of the whole list is above 0.3%. The messages of the good readers are in danger too."],
+  ],
+  "exec.incident-minutes": [
+    ["Yes", "The breakdowns lasted longer than the minutes that the promise allows."],
+    ["No", "The breakdowns together are shorter than the minutes that the promise allows."],
+  ],
+  "exec.incident-clock": [
+    ["An alarm", "The team knew it quickly. The long wait is the repair."],
+    ["A quick way back", "The repair was quick. The long wait is the time when nobody knew."],
+  ],
   "bud.balance": [
     ["does not change", "Money leaves or enters, and nothing of the same value takes its place."],
     ["goes up", "The shop is not richer: what it owns and what it owes move together, or money leaves for good."],

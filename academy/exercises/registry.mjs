@@ -26,6 +26,7 @@ import * as afterSale from "./after-sale.mjs";
 import * as images from "./images.mjs";
 import * as offer from "./offer.mjs";
 import * as running from "./running.mjs";
+import * as arrival from "./arrival.mjs";
 import * as agency from "./agency.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
@@ -238,6 +239,12 @@ export const EXERCISES = {
   "acq.social-seen@1": offer.socialSeen,
   "acq.social-cost@1": offer.socialCost,
   "acq.social-keep@1": offer.socialKeep,
+  "cust.inbox-spam@1": arrival.inboxSpam,
+  "cust.inbox-where@1": arrival.inboxWhere,
+  "cust.inbox-silent@1": arrival.inboxSilent,
+  "exec.incident-cost@1": arrival.incidentCost,
+  "exec.incident-minutes@1": arrival.incidentMinutes,
+  "exec.incident-clock@1": arrival.incidentClock,
   "bud.balance@1": running.balance,
   "bud.where-cash@1": running.whereCash,
   "bud.burn-rate@1": running.burnRate,
