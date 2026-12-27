@@ -3035,3 +3035,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Le conseil donne l'écriture à utiliser, selon le niveau de la feuille : deux IF l'un dans l'autre au début, AND(…) ensuite. La grammaire ne change pas : une formule refusée reste refusée.
 
 **Contrôle.** 21 formules, et chaque écriture proposée est calculée par le tableur. Anciens tests inchangés. **Limite.** Liste choisie par moi ; le défaut existe dans QA9.
+
+## D-341 — Le terminal Git répond aux mots que les gens essaient
+
+**Constat.** 129 commandes essayées dans l'atelier Git. La plupart étaient bien expliquées. Il manquait `git save`, `git undo`, `git add everything`, `--one-line`, `HEAD-1`, `del`, `copy`. Et `git remove` proposait `git remote`.
+
+**Décision.** Le message de Git reste, une phrase dit quelle commande fait ce travail. Un nom de branche inconnu reçoit la commande qui la crée. `git reset --hard HEAD~50` dit maintenant, comme le vrai Git, que cette révision est inconnue.
+
+**Contrôle.** 18 nouveaux cas, comparaison avec le vrai Git inchangée et réussie (71 tests). **Limite.** Mots choisis par moi ; le défaut existe dans QA9.

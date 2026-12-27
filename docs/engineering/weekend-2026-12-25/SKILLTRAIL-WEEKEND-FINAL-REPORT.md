@@ -222,7 +222,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 340 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 341 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -300,6 +300,7 @@ Les 340 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | JavaScript : `items.count()` proposait « round », `raise Error` proposait « false » (QA9 aussi) | Le nom JavaScript le plus proche était cherché en premier | L'écriture de JavaScript est donnée ; chaque écriture proposée est jouée dans le Runner (D-338) |
 | SQL : conseil général, parfois à côté, pour des fautes courantes (`COUNT DISTINCT name`, `= None`, `= MAX(price)`) (QA9 aussi) | SQLite s'arrête un mot trop tard | La forme de la requête donne la cause ; chaque correction proposée est jouée dans SQLite (D-339) |
 | Tableur : `and`, `==`, `!=`, `=>`, `²` refusés sans dire quoi écrire (QA9 aussi) | Seuls les noms de fonctions étaient expliqués | L'écriture juste est donnée, et calculée dans les tests (D-340) |
+| Git : `git remove` proposait `git remote`, `git undo` et `git save` restaient sans aide (QA9 aussi) | Seule l'orthographe était comparée | La commande qui fait ce travail est donnée (D-341) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

@@ -18,6 +18,25 @@ const CASES = [
   ["cat hors.txt", /Did you mean hours\.txt\?/],
   ["git switch sal", /Did you mean sale\?/],
   ["git merge sle", /Did you mean sale\?/],
+  // Words and signs that people try (D-341)
+  ["git save", /git commit -m/],
+  ["git undo", /git restore/],
+  ["git remove hours.txt", /git rm and its name/],
+  ["git upload", /git push/],
+  ["git add everything", /write a dot: git add \./],
+  ["git commit -m", /after -m, between quotes/],
+  ["git commit --m \"Open\"", /One dash is enough/],
+  ["git log --one-line", /Write it --oneline/],
+  ["git diff --stage", /Write it --staged/],
+  ["git switch -b winter", /the letter is -c/],
+  ["git switch -c new page", /new-page/],
+  ["git switch winter", /To create it: git switch -c winter/],
+  ["git merge winter", /No branch has this name/],
+  ["git reset HEAD-1", /HEAD~1/],
+  ["git revert HEAD-1", /HEAD~1/],
+  ["git reset --hard HEAD~50", /not that many commits/],
+  ["rm -rf .git", /only names of files/],
+  ["del hours.txt", /Write rm/],
 ];
 for (const [command, expected] of CASES) test(command, () => { const step = said(command); assert.notEqual(step.code, 0); assert.match(step.text, expected); });
 

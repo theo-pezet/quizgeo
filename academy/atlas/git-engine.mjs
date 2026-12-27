@@ -658,7 +658,10 @@ const GIT = {
     const id = rest.length && seen["--"] !== 0 ? commitish(repo, rest[0]) : null;
     const paths = id ? rest.slice(1) : rest;
     if (paths.length) {
-      if (seen["--soft"] || seen["--hard"]) fatal("Cannot do hard reset with paths.");
+      if (seen["--soft"] || seen["--hard"]) {
+        const unknown = seen["--"] === undefined && paths.find((spec) => spec !== "." && !matching(repo, spec, Object.keys(repo.files)).length);
+        fatal(unknown ? `ambiguous argument '${unknown}': unknown revision or path not in the working tree.` : "Cannot do hard reset with paths.");
+      }
       const source = id ? repo.commits[id].tree : headTree(repo);
       for (const spec of paths) {
         const hit = matching(repo, spec, [...new Set([...Object.keys(source), ...Object.keys(repo.index)])]);
@@ -914,7 +917,20 @@ const TERMINAL = {
   dir: "Write ls to see the files.", type: "Write cat and the name of the file.", less: "Write cat and the name of the file.", more: "Write cat and the name of the file.", head: "Write cat and the name of the file.", tail: "Write cat and the name of the file.",
   grep: "Write cat and the name of the file, then read it.", clear: "The screen starts clean each time you run.", cp: "Here, write the new file with echo \"text\" > file.txt.", mv: "Here, write the new file with echo, then rm the old one.",
   sudo: "It gives all rights to a command. Git never needs it in your own project: write the command alone.", exit: "There is nothing to close here.",
+  cls: "The screen starts clean each time you run.", del: "Write rm and the name of the file.", erase: "Write rm and the name of the file.", copy: "Here, write the new file with echo \"text\" > file.txt.",
+  ren: "Here, write the new file with echo, then rm the old one.", rename: "Here, write the new file with echo, then rm the old one.", move: "Here, write the new file with echo, then rm the old one.", edit: EDITORS, start: EDITORS,
+  help: "The commands of this course are listed in the activity.", python: "Nothing runs here but Git and the names of files.", python3: "Nothing runs here but Git and the names of files.", node: "Nothing runs here but Git and the names of files.",
   gh: "It talks to GitHub, and nothing leaves this page.", npm: "Nothing can be installed here.", pip: "Nothing can be installed here.",
+};
+
+// Words that people try, and the command that does this work.
+const VERBS = {
+  save: "To save your work: git add the files, then git commit -m \"What changed\".", undo: "To drop a change that is not committed: git restore and the file. To undo a commit: git revert and its id.",
+  discard: "To drop a change that is not committed: git restore and the file.", unstage: "To take a file out of the next commit: git restore --staged and the file.",
+  delete: "To delete a file: git rm and its name. To delete a branch: git branch -d and its name.", remove: "To delete a file: git rm and its name.",
+  upload: "To send your commits: git push.", publish: "To send your commits: git push.", download: "To receive the commits of others: git pull.", update: "To receive the commits of others: git pull.", sync: "To receive the commits of others: git pull. To send yours: git push.",
+  history: "To read the commits: git log --oneline.", ls: "git status shows the files that changed, and ls shows all of them.", list: "git status shows the files that changed, and ls shows all of them.",
+  changes: "To read what changed: git status, then git diff.", new: "To create a branch: git switch -c and its name.", create: "To create a branch: git switch -c and its name.",
 };
 
 // How many letters differ between two short words.
@@ -946,7 +962,7 @@ function play(repo, line, out) {
     if (!verb) fail("Write a command after git, for example git status.");
     if (!own(GIT, verb)) {
       const near = Object.keys(GIT).find((k) => distance(k, verb) <= (k.length > 3 ? 2 : 1));
-      fail(own(REAL, verb) ? `git ${verb} exists, but it is not part of this course.${REAL[verb] ? " " + REAL[verb] : ""}` : `git: '${verb}' is not a git command.${near ? ` Did you mean git ${near}?` : ""}`);
+      fail(own(REAL, verb) ? `git ${verb} exists, but it is not part of this course.${REAL[verb] ? " " + REAL[verb] : ""}` : `git: '${verb}' is not a git command.${own(VERBS, verb) ? `\n${VERBS[verb]}` : near ? ` Did you mean git ${near}?` : ""}`);
     }
     if (!repo.index && verb !== "init" && verb !== "config") fatal("not a git repository (or any of the parent directories): .git");
     return GIT[verb](repo, more, out);
@@ -961,19 +977,36 @@ function play(repo, line, out) {
 
 // What Git does not say: a name written almost like one that exists.
 const OPTIONS = { oneline: "--oneline", staged: "--staged", cached: "--cached", soft: "--soft", hard: "--hard", source: "--source", c: "-c", d: "-d", a: "-a", m: "-m" };
-function nearName(repo, message) {
+const NEAR_OPTIONS = { "--one-line": "--oneline", "--one_line": "--oneline", "--stage": "--staged", "--stages": "--staged", "--cache": "--cached", "--message": "-m" };
+function nearName(repo, message, command) {
   if (/'[–—]\S*'/.test(message)) return "This dash is too long, often copied from a document. Write the short one: -m";
   if (/comes after -m/.test(message)) return ""; // said already
+  if (/^git commit\b/.test(command) && /switch `m' requires a value/.test(message)) return "Write the message after -m, between quotes: git commit -m \"What changed\"";
+  if (/^git commit\b/.test(command) && /^--m is not part/.test(message)) return "One dash is enough: git commit -m \"What changed\"";
+  const minus = /^fatal: bad revision 'HEAD-(\d*)'/.exec(message);
+  if (minus) return `The commits before are written with ~: HEAD~${minus[1] || 1}.`;
+  const spaced = /^git (?:switch -c|checkout -b|branch) ([^\s-]\S*) (\S+)$/.exec(command);
+  if (spaced && /not a valid object name|invalid reference/.test(message)) return `If this is one name, write it without a space: ${spaced[1]}-${spaced[2]}`;
+  const option = /^(-\S+) is not part of this course/.exec(message)?.[1];
+  if (option && own(NEAR_OPTIONS, option)) return `Write it ${NEAR_OPTIONS[option]}.`;
+  if (/^git switch\b.* -b\b/.test(command) && option === "-b") return "With git switch, the letter is -c: git switch -c and the name.";
+  if (/^rm: cannot remove '-/.test(message)) return "Here, rm takes only names of files, without options.";
   const left = /^(--amend|--force\S*|-f|--rebase|-M|-p|--stat) is not part of this course/.exec(message)?.[1];
   if (left) return { "--amend": "It replaces the last commit. Here, make another commit.", "--rebase": "Here, use git pull alone: it merges.", "-M": "The branch is already called main.", "-p": "Here, name the files that you want.", "--stat": "Here, read the whole difference, without this option." }[left] ?? "It would erase what others have sent. Here, use git pull first, then git push.";
   const word = /^(?:fatal|error): (?:pathspec|ambiguous argument) '([^']+)'|^cat: (.+): No such|^rm: cannot remove '([^']+)'|^fatal: invalid reference: (.+)$|^merge: (\S+) - not something/m.exec(message);
   const name = word?.slice(1).find(Boolean);
   if (!name || /\s/.test(name)) return "";
   if (own(OPTIONS, name)) return `An option starts with dashes: ${OPTIONS[name]}`;
+  if (/^(?:all|everything|\*\.\*)$/.test(name) && /^git add\b/.test(command)) return "To add all the files, write a dot: git add .";
+  const before = /^HEAD-(\d*)$/.exec(name);
+  if (before) return `The commits before are written with ~: HEAD~${before[1] || 1}.`;
+  if (/^HEAD(?:[~^]\d*)+$/.test(name)) return "There are not that many commits. Count them with git log --oneline.";
   const branch = word[4] ?? word[5];
   const known = branch ? Object.keys(repo.branches) : [...new Set([...Object.keys(repo.files), ...Object.keys(repo.index ?? {})])].sort();
   const near = known.filter((k) => k !== name && (k.startsWith(name + ".") || distance(k, name) <= (name.length > 4 ? 2 : 1)));
-  return near.length === 1 ? `Did you mean ${near[0]}?` : "";
+  if (near.length === 1) return `Did you mean ${near[0]}?`;
+  if (branch && !near.length) return word[4] && /^git (?:switch|checkout) [^\s-]/.test(command) ? `No branch has this name. git branch lists them. To create it: git switch -c ${name}` : "No branch has this name. git branch lists them.";
+  return "";
 }
 
 // Plays every line from the top, on a fresh copy of the folder.
@@ -997,7 +1030,7 @@ export function runCommands(setup, source) {
       if (!(e instanceof GitError)) throw e;
       code = e.code;
       if (e.message) out.push(...e.message.split("\n"));
-      const near = nearName(repo, e.message);
+      const near = nearName(repo, e.message, command);
       if (near) out.push(near);
     }
     const output = out.flatMap((l) => l.split("\n")).slice(0, Math.max(0, room));
