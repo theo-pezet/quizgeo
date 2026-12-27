@@ -2825,3 +2825,15 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** Tous les exercices Finance passent la vérification avant et après enregistrement ; 419 tests Node ; second tirage de 319 dégâts : aucun plantage, un seul texte « undefined », pour un résultat attendu de 1e308.
 
 **Limites.** Finance seulement : ni Python, ni ATLAS n'ont subi ce tirage. Une réponse attendue fausse mais bien formée est crue. Chromium seulement.
+
+## D-326 — Une sortie quand le travail Python ou ATLAS est illisible
+
+**Constat.** Une sauvegarde illisible n'est jamais écrasée : c'est voulu. Mais seule la Finance offrait une suite. Pour Python et ATLAS, plus rien ne pouvait être enregistré sur l'appareil, sans fin. Et le message Python disait « Export it » : cet export n'aurait contenu que des listes vides.
+
+**Décision.** Même modèle que la Finance (`rescue.mjs`) : télécharger le texte tel quel, puis, sur demande, copier la sauvegarde sous une clé à part dans la même base, relire la copie, et seulement alors repartir. L'original n'est retiré que s'il est encore identique à la copie. Un travail écrit par une version plus récente n'est pas mis de côté : recharger la page suffit. L'onglet doit avoir le droit d'écrire.
+
+Au passage : le nom de l'erreur ATLAS était perdu (parenthèse mal placée), sans effet visible jusqu'ici.
+
+**Contrôles.** Navigateur réel : cinq parcours (Python, ATLAS, ancienne sauvegarde Python, versions plus récentes), texte téléchargé identique, copie présente, nouvel enregistrement possible, 320 px. 1 015 tests Node, 28 tests navigateur.
+
+**Limites.** La copie mise de côté n'entre pas dans la sauvegarde globale : d'où le téléchargement proposé d'abord. Aucun outil ne la répare. Si une vieille sauvegarde Python lisible (avant IndexedDB) existe encore, c'est elle qui revient, et non une page vide. Chromium en local ; Firefox et WebKit selon le découpage de la CI.
