@@ -2437,3 +2437,25 @@ Deux compétences nouvelles : `files-and-paths.write` et `modules-and-packages.r
 **Défauts trouvés en route.** Mes tests aléatoires ont refusé ma propre solution (`a//..`) : corrigée. Et une capture sur téléphone a montré qu'une réponse contenant du code se coupait en colonnes, dans toutes les questions Python ; ce défaut venait d'un changement de ce week-end, absent de QA9. Corrigé, avec un test ; 31 activités de lecture parcourues, aucun autre cas.
 
 **Limites.** Transcription écrite à la main pour un Mac, avec une note pour Windows ; les messages de fichier et de module ont été comparés à un vrai Python sous Linux, pas ceux de `zsh`. Aucun ordinateur Mac ou Windows essayé. Les adresses Windows sont seulement expliquées.
+
+## D-285 — Web : le site qui marchait sur mon ordinateur
+
+Suite de D-283 et D-284. Chaque activité web tient dans une page ; rien ne disait comment en faire un site de plusieurs fichiers, ni pourquoi il perd ses images une fois en ligne. `forms-quality-online`, à la fin du module 6 : l'élève écrit le contrôle qui lit chaque lien. Bon dossier, majuscules, adresse de son propre disque, dossier qui ouvre son `index.html`. Le texte montre comment relier `style.css` et `script.js`, et ce qu'est un hébergement.
+
+**Contrôles.** Treize erreurs plausibles refusées par le contrôle prévu, une autre bonne solution acceptée, moteur réel, 390 px.
+
+**Limites.** Aucun vrai hébergement essayé. Les adresses avec `?`, les espaces codés `%20` et le point seul ne sont pas traités. Le cas d'un site placé dans un sous-dossier (GitHub Pages) est seulement expliqué. L'espace web compte 138 activités pour 150 places dans le stockage : à surveiller avant tout nouveau module.
+
+## D-286 — Finance : vendre par une place de marché ou un revendeur
+
+Aucune leçon ne parlait de vendre ailleurs que sur son propre site, alors que c'est une décision courante d'un responsable marketing. Leçon `acq.resale`, chapitre 3 : ce que laisse une vente avec commission et abonnement ; du prix public TTC au prix de gros ; et les ventes qui ont seulement changé de place, avec la part au-delà de laquelle la place de marché n'ajoute rien. Trois mots dans la Library.
+
+**Contrôle de route.** La même recherche que le défaut de D-284 (texte coupé en colonnes sur téléphone) a été faite sur 358 écrans de Finance, réponses fausses comprises, et 110 activités web : aucun autre cas.
+
+**Limites.** Chiffres inventés ; « entre 30 et 50 % » pour un revendeur est un ordre de grandeur courant, sans source citée. La règle européenne sur le prix imposé est dite en une phrase, sans texte de loi. La part de clients déplacés vient d'une enquête, et la leçon le dit. Retours, publicité payée sur la place de marché et TVA d'autres pays laissés de côté.
+
+## D-287 — Finance : se comparer aux autres
+
+« 1,8 % de conversion, est-ce bien ? » Le mot « benchmark » n'apparaissait que deux fois, sans explication. Leçon `exec.benchmark`, chapitre 9 : la part de marché (grandir et perdre du terrain à la fois), la comparaison à visiteurs égaux (le total trompe, les groupes disent la vérité), et l'écart à combler en premier, compté en euros. Les deux réponses sortent aussi souvent l'une que l'autre dans chaque exercice à choix.
+
+**Limites.** Chiffres et études inventés. Aucune source réelle de comparaison n'est conseillée. Le troisième exercice compte les retours sur les commandes d'aujourd'hui, et ne chiffre ni le travail à faire ni les retours des commandes ajoutées.

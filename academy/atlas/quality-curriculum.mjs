@@ -877,4 +877,80 @@ for (const shopCustomer of shopCustomers) {
   },
 };
 
-export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project, reviews, basket, draft, site].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));
+// The address, in the folder of the site, that a link of a page asks for.
+function siteFile(page, link) {
+  const path = link.split("#")[0], parts = path.startsWith("/") ? [] : page.split("/").slice(0, -1);
+  for (const name of path.split("/")) if (name === "..") parts.pop(); else if (name) parts.push(name);
+  return parts.concat(path.endsWith("/") ? ["index.html"] : []).join("/");
+}
+function siteProblem(files, page, link) {
+  if (/^(https?:\/\/|#)/.test(link)) return "";
+  if (/^file:|\\/.test(link)) return "only on your computer";
+  const file = siteFile(page, link);
+  return files.includes(file) ? "" : files.some((f) => f.toLowerCase() === file.toLowerCase()) ? "capital letters" : "not there";
+}
+const SITE_FILES = ["index.html", "style.css", "contact.html", "lamps/index.html", "lamps/pier.html", "lamps/pier.jpg", "images/workshop.jpg"];
+
+const online = {
+  id: "atlas.forms-quality-online",
+  kind: "activity",
+  title: "It worked on my computer",
+  summary: "Check all the links of a site before you put it online.",
+  skills: ["web.quality-tests.apply"],
+  document: page("Before the site goes online", list("links", "Links of the site")),
+  given: { files: SITE_FILES, links: [{ page: "index.html", link: "style.css" }, { page: "lamps/pier.html", link: "style.css" }, { page: "lamps/pier.html", link: "Pier.JPG" }, { page: "index.html", link: "C:\\Users\\Noor\\workshop.jpg" }] },
+  harness: (site) => `var shopSite = ${js(site)};
+for (const shopLink of shopSite.links) {
+  const shopLine = document.createElement("li");
+  shopLine.textContent = shopLink.page + " > " + shopLink.link + ": " + (problem(shopSite.files, shopLink.page, shopLink.link) || "fine");
+  document.querySelector("#links").append(shopLine);
+}`,
+  concept: [
+    "Here, one page holds everything. A real site is a folder: index.html, the page that opens first, then other pages, pictures, style.css and script.js. In <head>, <link rel=\"stylesheet\" href=\"style.css\"> brings the CSS, and <script src=\"script.js\" defer></script> the JavaScript.",
+    "To put the site online, you copy this folder to a machine that is always on. This service is called hosting. Some are free for a small site, such as GitHub Pages. The page that was perfect at home then loses a picture, or all its colours. There are three usual reasons.",
+    "Capital letters. For most of these machines, pier.jpg and Pier.JPG are two files. For Windows and most Macs, they are one. Write every name in small letters, without spaces.",
+    "An address of your own disk, such as C:\\Users\\Noor\\pier.jpg or file:///Users/noor/pier.jpg. You have this file, and nobody else does.",
+    "The wrong folder. An address starts from the folder of the page: in lamps/pier.html, pier.jpg means lamps/pier.jpg. Each .. goes up one folder. An address that starts with / starts from the top of the site, and one that ends with / opens the index.html of this folder.",
+  ],
+  example: 'const parts = "lamps/old/quay.html".split("/");\nparts.pop();\nconsole.log(parts.join("/")); // lamps/old\nparts.pop();\nparts.push("pier.html");\nconsole.log(parts.join("/")); // lamps/pier.html\nconsole.log("a/b/".endsWith("/")); // true',
+  brief: "The site of Harbor & Pine goes online tonight. The last time, half of the pictures were missing for a week, and nobody at the shop saw it: on their computers, everything was there. Write the check that reads each link before the site leaves.",
+  tasks: [
+    'Write function problem(files, page, link). files holds the addresses of all the files, from the top of the site, such as "lamps/pier.jpg". page is the page that holds the link.',
+    'Return "" for a link to another site (https:// or http://), for a link in the same page (it starts with #), and when the file is there.',
+    'Return "only on your computer" when the link starts with file: or holds a \\.',
+    "Otherwise, find the file that the link asks for: from the folder of the page, or from the top if it starts with /. Each .. goes up one folder. What follows # is not part of the name. An address that ends with / means its index.html.",
+    'If the file exists with other capital letters only, return "capital letters". If it does not exist, return "not there".',
+  ],
+  starter: 'function problem(files, page, link) {\n  // This only works for a page at the top of the site.\n  if (files.includes(link)) {\n    return "";\n  }\n  return "not there";\n}\n',
+  solution: 'function fileOf(page, link) {\n  const path = link.split("#")[0];\n  let parts = page.split("/");\n  parts.pop();\n  if (path.startsWith("/")) {\n    parts = [];\n  }\n  for (const name of path.split("/")) {\n    if (name === "..") {\n      parts.pop();\n    } else if (name !== "") {\n      parts.push(name);\n    }\n  }\n  if (path.endsWith("/")) {\n    parts.push("index.html");\n  }\n  return parts.join("/");\n}\n\nfunction problem(files, page, link) {\n  if (link.startsWith("https://") || link.startsWith("http://") || link.startsWith("#")) {\n    return "";\n  }\n  if (link.startsWith("file:") || link.includes("\\\\")) {\n    return "only on your computer";\n  }\n  const wanted = fileOf(page, link);\n  if (files.includes(wanted)) {\n    return "";\n  }\n  for (const file of files) {\n    if (file.toLowerCase() === wanted.toLowerCase()) {\n      return "capital letters";\n    }\n  }\n  return "not there";\n}\n',
+  solutionNote: "fileOf only finds the address, and problem only judges it: each one is easy to check alone. With some free services, your site lives in a folder of a larger one, as in name.github.io/shop/. There, an address that starts with / leaves your site: prefer the addresses that start from the page. After the copy, open the site on a phone, without the wifi of the shop.",
+  hints: [
+    "Two questions: which file does this link ask for? Is it in the list? Write a function for the first one, and look at its answer with console.log.",
+    "Cut the page at each / and remove the last part: what remains is its folder. Then take the parts of the link one by one: .. removes a part with pop(), and another name is added with push().",
+    "For the capitals, look first for the exact name. Only then compare the two texts in small letters, for each file.",
+  ],
+  checks: { "fine": "Good links are left alone", "missing": "A file that is not there is told", "letters": "Capital letters are told apart", "computer": "An address of your own disk is told" },
+  skillChecks: { "web.quality-tests.apply": ["fine", "missing", "letters", "computer"] },
+  model: { load(w, site) { show(w, "links", site.links.map(({ page: from, link }) => `${from} > ${link}: ${siteProblem(site.files, from, link) || "fine"}`)); }, on() {} },
+  scenarios(r) {
+    const see = ["links.items"], folder = r.pick(["desks", "chairs", "boxes"]), name = r.pick(["tide", "quay", "reef"]), n = r.int(2, 9);
+    const files = [...SITE_FILES, `${folder}/index.html`, `${folder}/${name}.html`, `${folder}/photos/${name}-${n}.png`];
+    const site = (list, all = SITE_FILES) => ({ files: all, links: list.map(([from, link]) => ({ page: from, link })) });
+    return [
+      { check: "fine", label: "From a page at the top", see, given: site([["index.html", "style.css"], ["index.html", "lamps/pier.html"], ["contact.html", "images/workshop.jpg"]]) },
+      { check: "fine", label: "From a page in a folder", see, given: site([["lamps/pier.html", "pier.jpg"], ["lamps/pier.html", "../style.css"], ["lamps/pier.html", "../images/workshop.jpg"], ["lamps/pier.html", "/contact.html"]]) },
+      { check: "fine", label: "Folders, places in a page, and other sites", see, given: site([["index.html", "lamps/"], ["lamps/pier.html", "../"], ["lamps/pier.html", "/"], ["index.html", "#prices"], ["contact.html", "lamps/pier.html#sizes"], ["index.html", "https://reed.example/oak.html"], ["index.html", "http://tom.example/"]]) },
+      { check: "fine", label: "Another folder", generated: true, see, given: site([[`${folder}/${name}.html`, `photos/${name}-${n}.png`], [`${folder}/${name}.html`, "../lamps/pier.jpg"], [`${folder}/${name}.html`, "../lamps/#new"]], files) },
+      { check: "missing", label: "The right name, in the wrong folder", see, given: site([["lamps/pier.html", "style.css"], ["index.html", "pier.jpg"], ["index.html", "/lamps/style.css"]]) },
+      { check: "missing", label: "A folder without index.html, and a file never copied", see, given: site([["index.html", "images/"], ["index.html", "script.js"], ["lamps/pier.html", "../lamps/quay.html"]]) },
+      { check: "missing", label: "Another folder", generated: true, see, given: site([[`${folder}/${name}.html`, `${name}-${n}.png`], [`${folder}/${name}.html`, `../photos/${name}-${n}.png`], ["index.html", `${folder}/photos/`]], files) },
+      { check: "letters", label: "Capitals in the link, or in the file", see, given: site([["lamps/pier.html", "Pier.JPG"], ["index.html", "Lamps/pier.html"], ["index.html", "images/oak.jpg"], ["index.html", "style.css"]], [...SITE_FILES, "images/Oak.jpg"]) },
+      { check: "letters", label: "Two files that differ by a capital", see, given: site([["index.html", "Oak.jpg"], ["index.html", "oak.jpg"], ["index.html", "OAK.jpg"]], ["index.html", "oak.jpg", "Oak.jpg"]) },
+      { check: "letters", label: "Another folder", generated: true, see, given: site([[`${folder}/${name}.html`, `Photos/${name}-${n}.PNG`], [`${folder}/${name}.html`, `photos/${name}-${n}.png`]], files) },
+      { check: "computer", label: "Three disks", see, given: site([["index.html", "C:\\Users\\Noor\\workshop.jpg"], ["index.html", "file:///Users/noor/style.css"], ["lamps/pier.html", "..\\style.css"]]) },
+      { check: "computer", label: "Another disk", generated: true, see, given: site([[`${folder}/${name}.html`, `file:///home/${name}/${n}.png`], ["index.html", `D:\\${folder}\\${name}.html`]], files) },
+    ].map((s) => ({ ...s, actions: [] }));
+  },
+};
+
+export const QUALITY_ITEMS = Object.freeze([checks, input, links, privacy, speed, lists, back, project, reviews, basket, draft, site, online].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 6 })));
