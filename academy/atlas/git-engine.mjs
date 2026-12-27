@@ -274,11 +274,16 @@ function checkout(repo, target, doing) {
   }
 }
 
-function summary(repo, id) {
-  const c = repo.commits[id], before = c.parents[0] ? repo.commits[c.parents[0]].tree : {};
-  const files = differ(before, c.tree);
+const treeBefore = (repo, c) => (c.parents[0] ? repo.commits[c.parents[0]].tree : {});
+function counted(before, after) {
   let plus = 0, minus = 0;
-  for (const { path } of files) for (const [x, y, x2, y2] of changes(linesOf(before[path] ?? ""), linesOf(c.tree[path] ?? ""))) { minus += y - x; plus += y2 - x2; }
+  for (const [x, y, x2, y2] of changes(linesOf(before ?? ""), linesOf(after ?? ""))) { minus += y - x; plus += y2 - x2; }
+  return { plus, minus };
+}
+const summary = (repo, id) => { const c = repo.commits[id], before = treeBefore(repo, c); return totals(differ(before, c.tree), before, c.tree); };
+function totals(files, from, to) {
+  let plus = 0, minus = 0;
+  for (const { path } of files) { const n = counted(from[path], to[path]); plus += n.plus; minus += n.minus; }
   const s = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   return ` ${s(files.length, "file")} changed${plus || !minus ? `, ${s(plus, "insertion")}(+)` : ""}${minus || !plus ? `, ${s(minus, "deletion")}(-)` : ""}`;
 }
@@ -294,6 +299,42 @@ function matching(repo, spec, candidates) {
   return candidates.filter((p) => p === clean || p.startsWith(clean + "/") || (/[*?]/.test(clean) && fits(clean, p)));
 }
 const needPaths = (paths, usage) => { if (!paths.length) fatal(usage); };
+// The commits that changed some files, as `git log -- file` follows them: a
+// merge counts when its result differs from every parent; when it took a file
+// as it was on one side, only that side is followed.
+function fileHistory(repo, id, specs) {
+  const shown = new Set(), seen = new Set(), todo = [id];
+  while (todo.length) {
+    const c = todo.pop();
+    if (seen.has(c)) continue;
+    seen.add(c);
+    const { parents, tree } = repo.commits[c];
+    const touched = (before) => { const paths = differ(before, tree).map((d) => d.path); return specs.some((spec) => matching(repo, spec, paths).length); };
+    const same = parents.find((p) => !touched(repo.commits[p].tree));
+    if (same) todo.push(same);
+    else { if (parents.length || touched({})) shown.add(c); todo.push(...parents); }
+  }
+  return shown;
+}
+// The common start of two branches: main...x in a diff.
+const forkOf = (repo, a, b) => { const mine = ancestors(repo, a); return history(repo, b).find((c) => mine.has(c.id))?.id ?? null; };
+// Changes between two trees: in full, counted, or only the names.
+const LOOKS = { "--stat": 1, "--name-only": 1 };
+function shown(list, from, to, seen) {
+  if (seen["--name-only"]) return list.map((d) => d.path);
+  if (!seen["--stat"]) return list.flatMap(({ path }) => diffLines(path, from[path] ?? null, to[path] ?? null));
+  if (!list.length) return [];
+  const wide = Math.max(...list.map((d) => d.path.length)), rows = list.map(({ path }) => ({ path, ...counted(from[path], to[path]) })), most = Math.max(...rows.map((r) => r.plus + r.minus));
+  const bar = (n) => (most > 50 && n ? Math.max(1, Math.round((n * 50) / most)) : n);
+  return [...rows.map((r) => ` ${r.path.padEnd(wide)} | ${String(r.plus + r.minus).padStart(String(most).length)} ${"+".repeat(bar(r.plus))}${"-".repeat(bar(r.minus))}`.trimEnd()), totals(list, from, to)];
+}
+// "M a.txt": the work not yet in a commit, which follows you to another branch.
+const LETTER = { new: "A", modified: "M", deleted: "D" };
+const inHand = (repo) => { const s = state(repo), rows = {}; for (const { path, kind } of [...s.changed, ...s.staged]) rows[path] = LETTER[kind]; return Object.keys(rows).sort().map((p) => `${rows[p]}\t${p}`); };
+function unstaged(repo, out) {
+  const list = state(repo).changed.map((d) => `${LETTER[d.kind]}\t${d.path}`);
+  if (list.length) out.push("Unstaged changes after reset:", ...list);
+}
 const compareRemote = (repo) => {
   const name = repo.upstream[repo.head];
   if (!name || !own(repo.tracking, name)) return null;
@@ -302,16 +343,21 @@ const compareRemote = (repo) => {
 };
 const plural = (n) => `${n} commit${n === 1 ? "" : "s"}`;
 
+function whereItStands(repo, out) {
+  const r = tip(repo) && compareRemote(repo);
+  if (r) out.push(r.ahead && r.behind ? `Your branch and 'origin/${r.name}' have diverged,\nand have ${r.ahead} and ${r.behind} different commits each, respectively.` : r.ahead ? `Your branch is ahead of 'origin/${r.name}' by ${plural(r.ahead)}.\n  (use "git push" to publish your local commits)` : r.behind ? `Your branch is behind 'origin/${r.name}' by ${plural(r.behind)}, and can be fast-forwarded.\n  (use "git pull" to update your local branch)` : `Your branch is up to date with 'origin/${r.name}'.`);
+}
 function endMerge(repo) { repo.merging = null; repo.conflicts = []; }
 // Applies the difference between two trees on HEAD. Used by merge, pull and revert.
 function apply(repo, base, theirs, label, out) {
-  const ours = headTree(repo), result = copy(ours), conflicts = [], texts = {};
+  const ours = headTree(repo), result = copy(ours), conflicts = [], texts = {}, sides = {};
   for (const path of [...new Set([...Object.keys(base), ...Object.keys(ours), ...Object.keys(theirs)])].sort()) {
     const [o, a, b] = [base[path], ours[path], theirs[path]];
     if (a === b || b === o) continue;
     if (a === o) { if (b === undefined) delete result[path]; else result[path] = b; continue; }
     if (a === undefined || b === undefined) {
       conflicts.push(path);
+      sides[path] = a === undefined ? "DU" : "UD";
       texts[path] = a ?? b;
       out.push(`CONFLICT (modify/delete): ${path} deleted in ${a === undefined ? "HEAD" : label} and modified in ${a === undefined ? label : "HEAD"}.  Version ${a === undefined ? label : "HEAD"} of ${path} left in tree.`);
       continue;
@@ -321,12 +367,13 @@ function apply(repo, base, theirs, label, out) {
     if (merged.conflict) {
       conflicts.push(path);
       texts[path] = merged.text;
+      sides[path] = o === undefined ? "AA" : "UU";
       out.push(`CONFLICT (${o === undefined ? "add/add" : "content"}): Merge conflict in ${path}`);
     } else result[path] = merged.text;
   }
-  return { result, conflicts, texts };
+  return { result, conflicts, texts, sides };
 }
-function land(repo, { result, conflicts, texts }) {
+function land(repo, { result, conflicts, texts, sides }) {
   const from = headTree(repo);
   for (const { path } of differ(from, { ...result, ...texts })) {
     const wanted = own(texts, path) ? texts[path] : result[path];
@@ -334,6 +381,7 @@ function land(repo, { result, conflicts, texts }) {
     else { repo.files[path] = wanted; repo.index[path] = own(texts, path) ? from[path] ?? wanted : wanted; }
   }
   repo.conflicts = conflicts;
+  repo.sides = sides;
 }
 function guard(repo, plan, doing) {
   const from = headTree(repo), { lost, covered } = collisions(repo, from, { ...plan.result, ...plan.texts });
@@ -440,25 +488,30 @@ const GIT = {
   status(repo, args, out) {
     const { seen } = flags(args, { "-s": 1, "--short": 1 });
     const s = state(repo);
+    // A folder where nothing is followed yet is one line: css/
+    const untracked = [...new Set(s.untracked.map((p) => {
+      const parts = p.split("/").slice(0, -1);
+      for (let i = 1; i <= parts.length; i++) { const folder = parts.slice(0, i).join("/") + "/"; if (!Object.keys(repo.index).some((q) => q.startsWith(folder)) && !s.conflicts.some((q) => q.startsWith(folder))) return folder; }
+      return p;
+    }))];
     if (seen["-s"] || seen["--short"]) {
-      const code = { new: "A", modified: "M", deleted: "D" };
-      const rows = {};
+      const code = LETTER, rows = {};
       for (const { path, kind } of s.staged) rows[path] = code[kind] + " ";
       for (const { path, kind } of s.changed) rows[path] = (rows[path]?.[0] ?? " ") + code[kind];
-      for (const path of s.conflicts) rows[path] = "UU";
-      out.push(...Object.keys(rows).sort().map((p) => `${rows[p]} ${p}`), ...s.untracked.map((p) => `?? ${p}`));
+      for (const path of s.conflicts) rows[path] = repo.sides?.[path] ?? "UU";
+      out.push(...Object.keys(rows).sort().map((p) => `${rows[p]} ${p}`), ...untracked.map((p) => `?? ${p}`));
       return;
     }
     out.push(`On branch ${repo.head}`);
-    const r = tip(repo) && compareRemote(repo);
-    if (r) out.push(r.ahead && r.behind ? `Your branch and 'origin/${r.name}' have diverged,\nand have ${r.ahead} and ${r.behind} different commits each, respectively.` : r.ahead ? `Your branch is ahead of 'origin/${r.name}' by ${plural(r.ahead)}.\n  (use "git push" to publish your local commits)` : r.behind ? `Your branch is behind 'origin/${r.name}' by ${plural(r.behind)}, and can be fast-forwarded.\n  (use "git pull" to update your local branch)` : `Your branch is up to date with 'origin/${r.name}'.`);
+    whereItStands(repo, out);
     if (!tip(repo)) out.push("", "No commits yet");
-    if (repo.merging) out.push("", ...(s.conflicts.length ? ["You have unmerged paths.", '  (fix conflicts and run "git commit")', `  (use "git ${repo.merging.kind} --abort" to stop)`] : ["All conflicts fixed but you are still merging.", '  (use "git commit" to conclude merge)']));
+    if (repo.merging?.kind === "revert") out.push("", "You are currently reverting a commit.", s.conflicts.length ? '  (fix conflicts and run "git revert --continue")' : '  (all conflicts fixed: run "git revert --continue")', '  (use "git revert --abort" to stop)');
+    else if (repo.merging) out.push("", ...(s.conflicts.length ? ["You have unmerged paths.", '  (fix conflicts and run "git commit")', '  (use "git merge --abort" to stop)'] : ["All conflicts fixed but you are still merging.", '  (use "git commit" to conclude merge)']));
     if (s.staged.length) out.push("", "Changes to be committed:", '  (use "git restore --staged <file>..." to unstage)', ...s.staged.map((d) => `\t${KINDS[d.kind]}${d.path}`));
-    if (s.conflicts.length) out.push("", "Unmerged paths:", '  (use "git add <file>..." to mark resolution)', ...s.conflicts.map((p) => `\tboth modified:   ${p}`));
+    if (s.conflicts.length) out.push("", "Unmerged paths:", '  (use "git add <file>..." to mark resolution)', ...s.conflicts.map((p) => `\t${{ UD: "deleted by them: ", DU: "deleted by us:   ", AA: "both added:      " }[repo.sides?.[p]] ?? "both modified:   "}${p}`));
     if (s.changed.length) out.push("", "Changes not staged for commit:", '  (use "git add <file>..." to update what will be committed)', '  (use "git restore <file>..." to discard changes in working directory)', ...s.changed.map((d) => `\t${KINDS[d.kind]}${d.path}`));
-    if (s.untracked.length) out.push("", "Untracked files:", '  (use "git add <file>..." to include in what will be committed)', ...s.untracked.map((p) => `\t${p}`));
-    if (!s.staged.length && !repo.merging) out.push("", s.changed.length ? 'no changes added to commit (use "git add" and/or "git commit -a")' : s.untracked.length ? 'nothing added to commit but untracked files present (use "git add" to track)' : tip(repo) ? "nothing to commit, working tree clean" : 'nothing to commit (create/copy files and use "git add" to track)');
+    if (s.untracked.length) out.push("", "Untracked files:", '  (use "git add <file>..." to include in what will be committed)', ...untracked.map((p) => `\t${p}`));
+    if (!s.staged.length && (!repo.merging || s.changed.length || s.conflicts.length)) out.push("", s.changed.length || s.conflicts.length ? 'no changes added to commit (use "git add" and/or "git commit -a")' : s.untracked.length ? 'nothing added to commit but untracked files present (use "git add" to track)' : tip(repo) ? "nothing to commit, working tree clean" : 'nothing to commit (create/copy files and use "git add" to track)');
   },
   add(repo, args, out) {
     const { seen, rest } = flags(args, { "-A": 1, "--all": 1 });
@@ -509,43 +562,69 @@ const GIT = {
   },
   log(repo, args, out) {
     let count = Infinity;
-    const { seen, rest } = flags(args.filter((a) => { const m = /^(?:-n?|--max-count=)(\d+)$/.exec(a); if (m) count = Number(m[1]); return !m; }), { "--oneline": 1, "--all": 1, "--graph": 1, "--decorate": 1, "-n": "value", "-p": 1 });
+    const { seen, rest } = flags(args.filter((a) => { const m = /^(?:-n?|--max-count=)(\d+)$/.exec(a); if (m) count = Number(m[1]); return !m; }), { "--oneline": 1, "--all": 1, "--graph": 1, "--decorate": 1, "-n": "value", "-p": 1, ...LOOKS });
     if (seen["-n"]) count = Number(seen["-n"]);
     if (!tip(repo)) fatal(`your current branch '${repo.head}' does not have any commits yet`);
     let list = seen["--all"] ? [...new Set([...Object.values(repo.branches), ...Object.values(repo.tracking)].flatMap((id) => [...ancestors(repo, id)]))].map((id) => repo.commits[id]).sort((a, b) => b.n - a.n) : history(repo);
+    const specs = [];
+    let from = tip(repo);
     for (const [i, name] of rest.entries()) {
-      const id = i < (seen["--"] ?? Infinity) ? commitish(repo, name) : null;
-      if (id) list = history(repo, id);
+      const before = i < (seen["--"] ?? Infinity), range = before && /^(.*[^.])?\.\.([^.].*)?$/.exec(name);
+      if (range && (range[1] || range[2])) {
+        // main..x: what x has and main has not.
+        const [a, b] = [range[1] ?? "HEAD", range[2] ?? "HEAD"].map((n) => commitish(repo, n) ?? fatal(`ambiguous argument '${name}': unknown revision or path not in the working tree.`));
+        const known = ancestors(repo, a);
+        from = b;
+        list = history(repo, b).filter((c) => !known.has(c.id));
+        continue;
+      }
+      const id = before ? commitish(repo, name) : null;
+      if (id) list = history(repo, (from = id));
       else {
         const known = matching(repo, name, [...new Set([...Object.keys(repo.files), ...Object.keys(repo.index)])]);
         if (!known.length && seen["--"] === undefined) fatal(`ambiguous argument '${name}': unknown revision or path not in the working tree.`);
-        list = list.filter((c) => c.parents.length < 2 && matching(repo, name, differ(c.parents[0] ? repo.commits[c.parents[0]].tree : {}, c.tree).map((d) => d.path)).length);
+        specs.push(name);
       }
     }
+    if (specs.length) {
+      const tips = seen["--all"] ? [...Object.values(repo.branches), ...Object.values(repo.tracking)] : [from];
+      const kept = new Set(tips.flatMap((id) => [...fileHistory(repo, id, specs)]));
+      list = list.filter((c) => kept.has(c.id));
+    }
+    const about = (d) => !specs.length || specs.some((spec) => matching(repo, spec, [d.path]).length);
     for (const c of list.slice(0, count)) {
       if (seen["--oneline"]) out.push(`${c.id}${names(repo, c.id)} ${c.message.split("\n")[0]}`);
       else out.push(`commit ${c.id}${names(repo, c.id)}`, ...(c.parents.length > 1 ? [`Merge: ${c.parents.join(" ")}`] : []), `Author: ${c.author}`, "", ...c.message.split("\n").map((l) => "    " + l), "");
-      if (seen["-p"]) for (const d of differ(c.parents[0] ? repo.commits[c.parents[0]].tree : {}, c.tree)) out.push(...diffLines(d.path, repo.commits[c.parents[0]]?.tree[d.path] ?? null, c.tree[d.path] ?? null), "");
+      if ((seen["-p"] || seen["--stat"] || seen["--name-only"]) && c.parents.length < 2) { const before = treeBefore(repo, c); out.push(...shown(differ(before, c.tree).filter(about), before, c.tree, seen), ...(seen["--oneline"] ? [] : [""])); }
     }
   },
   show(repo, args, out) {
-    const { rest } = flags(args, {});
-    const name = rest[0] ?? "HEAD", file = /^([^:]+):(.+)$/.exec(name);
+    const { seen, rest } = flags(args, LOOKS);
+    const name = (seen["--"] === 0 ? null : rest.shift()) ?? "HEAD", file = /^([^:]+):(.+)$/.exec(name);
     const id = commitish(repo, file ? file[1] : name);
     if (!id) fatal(`ambiguous argument '${name}': unknown revision or path not in the working tree.`);
-    const c = repo.commits[id], before = c.parents[0] ? repo.commits[c.parents[0]].tree : {};
+    const c = repo.commits[id], before = treeBefore(repo, c);
     if (file) { if (!own(c.tree, file[2])) fatal(`path '${file[2]}' does not exist in '${file[1]}'`); return out.push(...linesOf(c.tree[file[2]])); }
-    out.push(`commit ${c.id}${names(repo, c.id)}`, `Author: ${c.author}`, "", ...c.message.split("\n").map((l) => "    " + l), "");
-    if (c.parents.length < 2) for (const d of differ(before, c.tree)) out.push(...diffLines(d.path, before[d.path] ?? null, c.tree[d.path] ?? null));
+    const list = differ(before, c.tree).filter((d) => !rest.length || rest.some((spec) => matching(repo, spec, [d.path]).length));
+    if (rest.length && !list.length) return; // this commit left these files alone
+    out.push(`commit ${c.id}${names(repo, c.id)}`, ...(c.parents.length > 1 ? [`Merge: ${c.parents.join(" ")}`] : []), `Author: ${c.author}`, "", ...c.message.split("\n").map((l) => "    " + l), "");
+    if (c.parents.length < 2 || seen["--stat"]) out.push(...shown(list, before, c.tree, seen));
   },
   diff(repo, args, out) {
-    const { seen, rest } = flags(args, { "--staged": 1, "--cached": 1 });
+    const { seen, rest } = flags(args, { "--staged": 1, "--cached": 1, ...LOOKS });
     const ids = [];
-    while (rest.length && ids.length < 2 && seen["--"] === undefined) {
-      const range = /^(.+?)\.\.(.+)$/.exec(rest[0]);
-      if (range) { ids.push(...range.slice(1).map((n) => commitish(repo, n) ?? fatal(`bad revision '${rest[0]}'`))); rest.shift(); continue; }
+    // Before --, names of commits only; without --, a name may also be a file.
+    for (let before = seen["--"] ?? Infinity; rest.length && ids.length < 2 && before > 0; before--) {
+      const range = /^(.*?[^.])?(\.\.\.?)([^.].*)?$/.exec(rest[0]);
+      if (range && (range[1] || range[3])) {
+        const [a, b] = [range[1] ?? "HEAD", range[3] ?? "HEAD"].map((n) => commitish(repo, n) ?? fatal(`bad revision '${rest[0]}'`));
+        ids.push(range[2] === "..." ? (forkOf(repo, a, b) ?? fatal(`${rest[0]}: no merge base`)) : a, b);
+        rest.shift();
+        continue;
+      }
       const id = commitish(repo, rest[0]);
-      if (!id || own(repo.files, rest[0])) break;
+      if (!id && seen["--"] !== undefined) fatal(`bad revision '${rest[0]}'`);
+      if (!id || (seen["--"] === undefined && own(repo.files, rest[0]))) break;
       ids.push(id);
       rest.shift();
     }
@@ -554,9 +633,9 @@ const GIT = {
     const from = ids.length ? repo.commits[ids[0]].tree : staged ? headTree(repo) : repo.index;
     const to = ids.length === 2 ? repo.commits[ids[1]].tree : staged ? repo.index : tracked;
     let list = differ(from, to);
-    for (const spec of rest) if (!matching(repo, spec, [...Object.keys(from), ...Object.keys(to), ...Object.keys(repo.files)]).length) fatal(`ambiguous argument '${spec}': unknown revision or path not in the working tree.`);
+    if (seen["--"] === undefined) for (const spec of rest) if (!matching(repo, spec, [...Object.keys(from), ...Object.keys(to), ...Object.keys(repo.files)]).length) fatal(`ambiguous argument '${spec}': unknown revision or path not in the working tree.`);
     if (rest.length) list = list.filter((d) => rest.some((spec) => matching(repo, spec, [d.path]).length));
-    for (const { path } of list) out.push(...diffLines(path, from[path] ?? null, to[path] ?? null));
+    out.push(...shown(list, from, to, seen));
   },
   restore(repo, args, out) {
     const { seen, rest } = flags(args.flatMap((a) => (a.startsWith("--source=") ? ["--source", a.slice(9)] : [a])), { "--staged": 1, "-S": 1, "--worktree": 1, "-W": 1, "--source": "value", "-s": "value" });
@@ -586,7 +665,7 @@ const GIT = {
         if (seen["--"] === undefined && spec !== "." && !matching(repo, spec, Object.keys(repo.files)).length) fatal(`ambiguous argument '${spec}': unknown revision or path not in the working tree.`);
         for (const p of hit) { if (own(source, p)) repo.index[p] = source[p]; else delete repo.index[p]; repo.conflicts = repo.conflicts.filter((x) => x !== p); }
       }
-      return;
+      return unstaged(repo, out);
     }
     const target = id ?? tip(repo);
     if (!target) { if (!seen["--soft"]) repo.index = {}; return; }
@@ -599,6 +678,7 @@ const GIT = {
     if (!seen["--soft"]) repo.index = copy(to);
     repo.branches[repo.head] = target;
     endMerge(repo);
+    if (!seen["--hard"] && !seen["--soft"]) unstaged(repo, out);
     if (seen["--hard"]) out.push(`HEAD is now at ${target} ${repo.commits[target].message.split("\n")[0]}`);
   },
   revert(repo, args, out) {
@@ -763,10 +843,12 @@ function go(repo, name, out) {
     if (commitish(repo, name)) fatal(`a branch is expected, got commit '${name}'`);
     fatal(`invalid reference: ${name}`);
   }
-  if (name === repo.head) return out.push(`Already on '${name}'`);
-  checkout(repo, repo.branches[name], "checkout");
+  const here = name === repo.head;
+  if (!here) checkout(repo, repo.branches[name], "checkout");
   repo.head = name;
-  out.push(`Switched to branch '${name}'`);
+  if (tip(repo)) out.push(...inHand(repo));
+  out.push(`${here ? "Already on" : "Switched to branch"} '${name}'`);
+  if (tip(repo)) whereItStands(repo, out);
 }
 
 // ---- The shell: a few commands for files --------------------------------------------

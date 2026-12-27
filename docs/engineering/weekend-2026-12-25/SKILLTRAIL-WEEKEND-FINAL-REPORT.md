@@ -218,7 +218,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 330 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 331 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -286,6 +286,7 @@ Les 330 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | `* { margin: 0 }` en partie sans effet dans l'aperçu (QA9 aussi) | Le style de base de l'aperçu passait avant celui de l'apprenant | Il passe après (D-329) |
 | Modules JavaScript 2 et 3 : une réponse juste avec `event.target` refusée (QA9 aussi) | Un nouvel objet à chaque lecture, et un clic qui ne remontait pas | Même comportement qu'un navigateur (D-329) |
 | `ROUND(8.325,2)` donnait 8,32, et `AVERAGE` comptait une cellule vide (QA9 aussi) | Nombres stockés en binaire ; cellule vide lue comme 0 | Même résultat qu'un tableur (D-330) |
+| Module Git : `git diff HEAD~1 -- b.txt` refusé, `git log main..x` inconnu | Seul l'état du dossier était comparé au vrai Git | Les réponses le sont aussi (D-331) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

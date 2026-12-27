@@ -538,3 +538,5 @@
 - Récapitulatif et rapport remis à jour ; relecture du Runner web, puis programmes au hasard comparés à Chromium : trois défauts corrigés (D-328).
 - Générateur de hasard défectueux trouvé dans deux tests et mes outils ; mesures refaites, sept écarts de plus corrigés (D-329). Le chiffre de 2 600 programmes donné pour D-328 était faux : il contenait des répétitions.
 - Passe complète après D-329 : 1 168 tests Node, 0 échec. Feuille de calcul comparée à LibreOffice sur environ 32 500 formules au hasard : trois défauts corrigés (D-330).
+- Git simulé : les réponses comparées au vrai Git, et plus seulement l'état ; cinq groupes d'écarts corrigés (D-331).
+- PR 216, CI rouge dans WebKit : une `<option>` jamais affichée garde l'ancienne taille de la racine jusqu'au recalcul. Le correcteur avait raison ; le test fait maintenant recalculer l'option avant de comparer.

@@ -2881,7 +2881,7 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 
 **Contrôles.** 4 500 programmes tous différents, comparés à Chromium : 6 écarts, tous admis (focus relu dans la même instruction qu'un élément désactivé ou masqué ; le navigateur attend l'image suivante). Dix séries de feuilles de style au hasard sans écart. 968 progressions abîmées de plus, dont trois ont montré le point 3. Un test pour chaque correction ; ceux de l'aperçu et des Modules 4 à 12 vérifiés rouges avant.
 
-**Limites.** Comparaisons au hasard dans Chromium seul ; les tests ajoutés passent aussi dans Firefox et WebKit en CI, sauf ceux du dossier du Runner. Il n'y a pas de phase de capture. Un fichier emporté contient maintenant `:where( )`, expliqué par un commentaire. Relu par moi seul.
+**Limites.** Comparaisons au hasard dans Chromium seul ; les tests ajoutés sont aussi joués dans Firefox et WebKit en CI, sauf ceux du dossier du Runner. Il n'y a pas de phase de capture. Un fichier emporté contient maintenant `:where( )`, expliqué par un commentaire. Relu par moi seul.
 
 ## D-330 — La feuille de calcul comparée à un vrai tableur, au hasard
 
@@ -2896,3 +2896,19 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 **Contrôles.** Quatre tests, tous rouges avant la correction. 422 tests Node de Finance et 13 tests navigateur des feuilles. Les réponses attendues des exercices ne changent pas.
 
 **Limites.** Excel et Google Sheets n'ont pas été ouverts. L'outil de tirage n'est pas dans le dépôt. Les refus expliqués (nombre de caractères négatif, critère sans nombre, `ROUND(x,-2)`) restent différents d'un vrai tableur, volontairement. Relu par moi seul.
+
+## D-331 — Ce que Git répond, et pas seulement ce qu'il fait
+
+**Constat.** Le Module 12 était comparé au vrai Git sur l'état du dossier, jamais sur le texte des réponses. En comparant aussi les commandes de lecture, dans un module pas encore publié :
+
+1. `git diff HEAD~1 -- b.txt` était refusé, alors que c'est la forme conseillée partout.
+2. `git log main..x` répondait que la branche n'existait pas ; `git diff x...main`, `--stat` et `--name-only` manquaient.
+3. `git log -- a.txt` ne montrait jamais une fusion, et `git log -- a.txt b.txt` gardait seulement les commits qui touchent les deux fichiers.
+4. `git status` : un dossier nouveau s'écrit sur une ligne (`css/`) ; pendant un `revert`, la page conseillait de finir une fusion ; un fichier supprimé d'un côté était annoncé « modifié des deux côtés ».
+5. `git switch` ne disait pas quels fichiers modifiés vous suivent, ni `git reset` lesquels restent à enregistrer.
+
+**Décision.** Tout est aligné sur le vrai Git. Aucun exercice ne change : ils jugent l'état du dossier, resté identique.
+
+**Contrôles.** Un nouveau test joue 26 lectures dans quatre scènes, et une suite de `switch` et de `reset`, dans les deux Git. 260 suites au hasard sur l'état : un écart, un `restore --staged` sur un fichier en conflit, déjà connu. 769 tests Node, 15 tests navigateur du module.
+
+**Limites.** Un seul Git comparé, celui de ce conteneur. Un `diff` pendant un conflit garde la forme simple. Les messages d'erreur restent parfois plus courts. Relu par moi seul.
