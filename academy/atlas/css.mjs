@@ -6,6 +6,7 @@
 // sanitizer serializes validated declarations only; raw learner CSS is never
 // copied into the preview document.
 
+import { cssMediaSlip, cssNameSlip, cssPropertySlip, cssSelectorSlip, cssValueSlip } from "./css-slips.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
 
 const ALLOWED_PROPERTIES = new Set([
@@ -537,7 +538,7 @@ function propertyAdvice(prop, more = []) {
   if (Object.hasOwn(INSTEAD, prop)) return INSTEAD[prop];
   if (/^(box-shadow|text-shadow|cursor|transition|transform|opacity|outline|list-style|animation|filter)/.test(prop)) return DECORATIVE;
   const near = [...ALLOWED_PROPERTIES, ...more].find((name) => oneEditApart(prop, name));
-  return near ? `did you mean ${near}?` : "check the spelling, or remove the line.";
+  return near ? `did you mean ${near}?` : (cssPropertySlip(prop, (name) => ALLOWED_PROPERTIES.has(name)) ?? "check the spelling, or remove the line.");
 }
 // One letter missing, added, replaced or two neighbours swapped.
 function oneEditApart(a, b) {
@@ -553,6 +554,8 @@ function missingBrace(text) {
   const m = /^\s*([^\s:;{}][^:;{}]*?)\s+[a-z-]+\s*:\s*[^;{}]+[;}]/i.exec(collapse(text));
   return m ? ` The { is missing after ${m[1].slice(0, 40)}.` : "";
 }
+// What is left when no other rule opens.
+const endSlip = (text) => (/^\s*;+\s*$/.test(text) ? " Remove the ; after the last }." : /^\s*<\/style/i.test(text) ? " Remove </style>: the CSS is already in its own place here." : /^\s*[^({[]+[([]/.test(text) ? " The rules go between { and }, not ( ) or [ ]." : "");
 function valueAdvice(prop, raw) {
   const value = raw.toLowerCase();
   if (/[\s;][a-z-]+\s*:/.test(value) && !/[()<]/.test(value)) return "a semicolon is probably missing at the end of this line.";
@@ -577,6 +580,8 @@ function valueAdvice(prop, raw) {
     const bare = /(?:^|\s)([1-9]\d*)(?=\s|$)/.exec(value);
     if (bare) return `add a unit to ${bare[1]}: ${bare[1]}px.`;
   }
+  const slip = cssValueSlip(prop, raw);
+  if (slip) return slip;
   if (prop === "font-size") return "write a length such as 2rem or 32px.";
   return "check the spelling. Accepted: plain colours, lengths with a unit, font names and the usual keywords.";
 }
@@ -654,7 +659,7 @@ export function parseCss(source, dialect = null) {
               code: "css-at-rule",
               message: media
                 ? "One @media block was inside another and was ignored. Close the first one before opening the next."
-                : "This @media condition was ignored. Write one condition only, for example @media (min-width: 48rem) { … }.",
+                : `This @media condition was ignored. ${cssMediaSlip(headerText) ? cssMediaSlip(headerText) + " For example: @media (min-width: 48rem) { … }." : "Write one condition only, for example @media (min-width: 48rem) { … }."}`,
             });
             const close = findBlockEnd(j + 1, end);
             i = close < 0 ? end : close + 1;
@@ -680,7 +685,7 @@ export function parseCss(source, dialect = null) {
       }
       const open = text.indexOf("{", i);
       if (open < 0 || open >= end) {
-        errors.push({ code: "css-malformed", message: "The end of the stylesheet was ignored: a rule needs a selector and then { … }." + missingBrace(text.slice(i, end)) });
+        errors.push({ code: "css-malformed", message: "The end of the stylesheet was ignored: a rule needs a selector and then { … }." + (missingBrace(text.slice(i, end)) || endSlip(text.slice(i, end))) });
         removed.malformed++;
         break;
       }
@@ -696,7 +701,7 @@ export function parseCss(source, dialect = null) {
       const selectorParsed = validateSelectorList(selectorRaw) ?? dialect?.selector(selectorRaw) ?? null;
       if (!selectorParsed) {
         removed.selectors++;
-        errors.push({ code: "css-selector", message: missingBrace(selectorRaw) ? `A rule was ignored.${missingBrace(selectorRaw)}` : `The rule for "${selectorRaw.trim().slice(0, 60)}" was ignored: this course reads *, tags, .classes, #ids, and combinations such as .card h2.` });
+        errors.push({ code: "css-selector", message: missingBrace(selectorRaw) ? `A rule was ignored.${missingBrace(selectorRaw)}` : `The rule for "${selectorRaw.trim().slice(0, 60)}" was ignored: ${cssSelectorSlip(selectorRaw) ?? "this course reads *, tags, .classes, #ids, and combinations such as .card h2."}` });
         continue;
       }
       if (rules.length >= ATLAS_LIMITS.cssRules) {
@@ -728,7 +733,7 @@ export function parseCss(source, dialect = null) {
         const rawValue = trimmed.slice(colon + 1).trim();
         if (!/^-?[a-z][a-z-]*$/.test(prop)) {
           removed.unknownProperties++;
-          errors.push({ code: "css-property", message: "CSS property is not supported and was ignored: " + prop.slice(0, 60) });
+          errors.push({ code: "css-property", message: "CSS property is not supported and was ignored: " + prop.slice(0, 60) + (cssNameSlip(prop) ? `. ${cssNameSlip(prop)}` : "") });
           continue;
         }
         const own = dialect?.value(prop, rawValue); // undefined: not a property of the dialect

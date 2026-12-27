@@ -3043,3 +3043,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Le message de Git reste, une phrase dit quelle commande fait ce travail. Un nom de branche inconnu reçoit la commande qui la crée. `git reset --hard HEAD~50` dit maintenant, comme le vrai Git, que cette révision est inconnue.
 
 **Contrôle.** 18 nouveaux cas, comparaison avec le vrai Git inchangée et réussie (71 tests). **Limite.** Mots choisis par moi ; le défaut existe dans QA9.
+
+## D-342 — Le CSS bien orthographié, et faux quand même
+
+**Constat.** Environ 160 écritures essayées. Une trentaine recevaient « check the spelling » alors que l'orthographe est bonne : `text-align: middle`, `display: center`, `margin: center`, `padding: 10px, 20px`, `font-weight: 700px`, `align-items: top`. Un sélecteur ou un `@media` mal écrit recevait toujours la même phrase.
+
+**Décision.** `atlas/css-slips.mjs`, lu en dernier : les conseils déjà précis ne changent pas. Il donne le mot juste, ou la propriété qui fait ce travail. Pour `visibility` ou `z-index`, il dit que c'est du CSS valide, mais hors du cours. Rien de refusé n'est accepté, rien d'accepté n'est refusé.
+
+**Contrôle.** 44 écritures fausses, et chaque correction proposée passe dans le même analyseur. Anciens tests inchangés. **Limite.** Liste choisie par moi ; le défaut existe dans QA9.
