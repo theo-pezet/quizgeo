@@ -870,7 +870,7 @@ def test_new_data():
       concepts: ["honest-model-evaluation", "functions"],
       goal: "Judge a model several times, each time on customers it never saw, and see how much its mark moves.",
       instructions: [
-        "With 15 customers, keeping 3 aside gives a mark that depends on luck: which 3? So take turns. Cut the customers into 5 groups. Each group is the exam once, and the model learns on the 4 others. This is called cross-validation.",
+        "With 15 customers, keeping 3 aside gives a mark that depends on luck: which 3? So take turns. Cut the customers into 5 groups. Each group is the exam once, and the model learns on the 4 others. This is called cross validation.",
         "Write folds(rows, k): a list of k groups. The rows go into them one after the other, like cards: the first into group 0, the second into group 1, and so on, then again from group 0.",
         "Write exams(rows, k, learn, score): the list of the k marks, in the order of the groups. learn(others) receives all the rows of the other groups, and gives a new model. score(model, group) gives its mark.",
         "Here, learn and score are functions that you receive, like any other value. This way, exams works for every model.",
