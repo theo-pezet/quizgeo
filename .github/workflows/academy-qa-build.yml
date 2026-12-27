@@ -1,7 +1,7 @@
 name: Academy QA package
 on:
   push:
-    branches: ['claude/try-isolation']
+    branches: ['claude/none']
     paths:
       - 'academy/tools/build-qa.py'
       - 'academy/tools/verify-qa.py'
