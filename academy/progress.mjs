@@ -799,10 +799,31 @@ function shownOf(ex) {
   };
 }
 
+// Can this page show the figures frozen in an open exercise? A save made by a
+// very different version, or damaged, may hold a text where a table is expected.
+const listOf = (x, ok) => Array.isArray(x) && x.every(ok);
+const isText = (x) => typeof x === "string";
+const isCell = (x) => isText(x) || Number.isFinite(x);
+const isTable = (t) => isRecord(t) && listOf(t.columns, isText) && listOf(t.rows, (row) => listOf(row, isCell));
+const isSheet = (x) => isRecord(x) && isRecord(x.cells) && listOf(x.variants, (v) => isRecord(v) && isRecord(v.cells) && isRecord(v.expected));
+export function showable(shown) {
+  return isRecord(shown) && isText(shown.context) && isText(shown.question) && listOf(shown.data, isRecord) &&
+    (shown.chart == null || isRecord(shown.chart)) && (shown.table == null || isTable(shown.table)) && (shown.sheet == null || isSheet(shown.sheet)) &&
+    shown.fields?.length > 0 && listOf(shown.fields, (f) => isRecord(f) && isText(f.key) && /^[A-Z]\d+$/.test(f.key) === (shown.sheet != null) && isText(f.label) &&
+      (f.type === "choice" ? listOf(f.options, isText) && Number.isInteger(f.expected) && f.expected >= 0 && f.expected < f.options.length : shown.sheet != null || Number.isFinite(f.expected)));
+}
+// The open exercise of a slot. Figures that cannot be shown are made again from
+// the frozen generator and case number: the same exercise, with its help.
+export function openedItem(s, slot) {
+  const p = s.pending[slot];
+  if (p && !showable(p.snapshot)) p.snapshot = shownOf(exerciseFor(p.generator));
+  return p;
+}
+
 // opts.slot / opts.seed: used by reviews (their own slot, a chosen case).
 export function beginItem(s, lessonId, itemId, opts = {}) {
   const slot = opts.slot ?? slotOf(lessonId, itemId);
-  if (s.pending[slot]) return s.pending[slot];
+  if (s.pending[slot]) return openedItem(s, slot);
   const item = itemOf(lessonId, itemId);
   if (!item) throw Error("Unknown item " + slot);
   const seed = opts.seed ?? s.exerciseSeeds?.[slot] ?? 1;
