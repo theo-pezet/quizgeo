@@ -157,11 +157,11 @@ const SLIPS = {
   },
   // pandas changes a copy, and the table stays as it was.
   "copy-changed": (s, i, { inside }) => {
-    let m = /^(\w+)(?:\.loc)?\[.*[<>=~|&].*\]\["+\]\s*[-+*/]?=[^=]/.exec(s.text);
+    let m = /^(\w+)(?:\.loc)?\[(?=.*\b\1\b).*[<>=~|&].*\]\["+\]\s*[-+*/]?=[^=]/.exec(s.text);
     const names = [...s.raw.matchAll(/\[\s*(["'])([^"'\]]+)\1\s*\]/g)].map((x) => x[2]);
     const target = /\]\[\s*["']([^"']+)["']\s*\]\s*[-+*/]?=[^=]/.exec(s.raw)?.[1];
     if (m) return [s.line, `This changes a copy, and ${m[1]} stays as it was. Give the rows and the column together: ${m[1]}.loc[condition, "${target ?? "column"}"] = …`];
-    m = /^(\w+)\["+\]\[.*[<>=~|&].*\]\s*[-+*/]?=[^=]/.exec(s.text);
+    m = /^(\w+)\["+\]\[(?=.*\b\1\b).*[<>=~|&].*\]\s*[-+*/]?=[^=]/.exec(s.text);
     if (m) return [s.line, `This changes a copy, and ${m[1]} stays as it was. Give the rows and the column together: ${m[1]}.loc[condition, "${names[0] ?? "column"}"] = …`];
     m = /^(\w+)\["+\]\.(\w+)\(.*\binplace\s*=\s*True\b/.exec(s.text);
     if (m) return [s.line, `inplace=True on one column changes a copy, and ${m[1]} stays as it was. Write ${m[1]}["${names[0] ?? "column"}"] = ${m[1]}["${names[0] ?? "column"}"].${m[2]}(…), without inplace.`];
@@ -180,7 +180,7 @@ const SLIPS = {
     return m && (!/float\("/.test(m[0]) || /float\(\s*["']nan/i.test(s.raw)) ? [s.line, "nan is never equal to anything, not even to nan. For a column, write .isna() or .notna(). For one number, write math.isnan(x)."] : /\["+\]\s*[=!]=\s*None\b/.test(s.text) && /^\w+\s*=\s*\w+\[\w+\[/.test(s.text) ? [s.line, "A comparison with None never finds the empty cells of a column. Write .isna() or .notna()."] : null;
   },
   "power-sign": (s) => {
-    const m = /[\w)]\s*\^\s*\d+\b/.exec(s.text);
+    const m = /[\w)]\s*\^\s*[2-9]\b/.exec(s.text);
     return m && !/\b(?:0x|0b|set|True|False)/.test(s.text) ? [s.line, `^ is not the power in Python: 3 ^ 2 gives 1. Write **, as in 3 ** 2.`] : null;
   },
   "is-value": (s) => (/\bis\s+(?:not\s+)?(?:"|\d)/.test(s.text) ? [s.line, "“is” asks if two names are the same object, not if two values are equal. Write == or !=."] : null),

@@ -3135,3 +3135,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Six familles de plus dans `python/logic-slips.mjs` : copie modifiée, nom de boucle modifié, comparaison avec `nan` ou `None`, `^` pris pour une puissance, `is` pris pour `==`, `return print(…)`.
 
 **Contrôle.** Dix paires faux/juste ; les quatre formes de copie jouées dans un vrai pandas 3.1.2 : table inchangée, puis changée avec la correction. Aucune solution du cours soupçonnée. **Limite.** Le cours embarque pandas 3.0.2, pas 3.1.2 ; absent de QA9.
+
+## D-353 — Ne pas accuser un code juste écrit autrement
+
+**Constat.** Les règles de D-351 et D-352 ne soupçonnaient aucune solution du cours. Mais essayées sur 33 programmes justes écrits avec d'autres habitudes, elles en accusaient sept à tort : `GROUP BY LOWER(city)`, une jointure écrite dans `WHERE`, `a ^ 1`…
+
+**Décision.** Ces règles se taisent maintenant dans ces cas. Les conseils sur `UPDATE` et `DELETE` sans `WHERE` disent « For some rows only », car changer toutes les lignes peut être voulu.
+
+**Contrôle.** Même épreuve pour les règles plus anciennes : 57 programmes Python, une soixantaine en JavaScript. Restent deux cas rares en JavaScript (`grid[-1]` sur un objet, `if (a = next())`). Ces conseils ne changent jamais la note. **Limite.** Programmes écrits par moi.

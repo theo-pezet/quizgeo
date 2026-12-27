@@ -52,17 +52,20 @@ function groupTrap({ text }) {
   const alone = items(list).map(plain).filter((name) => name && !/^(?:NULL|TRUE|FALSE)$/i.test(name));
   if (!alone.length) return null;
   const group = clause(text, /\bGROUP\s+BY\b/i);
+  // WHERE city = 'Lyon': the column has one value only.
+  if (!group && alone.some((name) => new RegExp(`\\b${last(name)}\\s*=`, "i").test(clause(text, /\bWHERE\b/i)?.text ?? ""))) return null;
   if (!group) return [from.index, `COUNT or SUM without GROUP BY gives one row for everything, and ${alone[0]} is then taken from any row. For one row per ${last(alone[0])}, add GROUP BY ${alone[0]}.`];
   const keys = items(group.text);
   // GROUP BY 1, GROUP BY id: one key is enough for the other columns.
-  if (keys.some((key) => /^\d+$/.test(key) || /(?:^|[._])(?:id|key|code|email)$/i.test(key))) return null;
-  const lost = alone.find((name) => !keys.some((key) => last(key) === last(name)) && !new RegExp(`\\b${name.replace(".", "\\.")}\\s+AS\\s+(?:${keys.filter((k) => /^\w+$/.test(k)).join("|") || "-"})\\b`, "i").test(list));
+  if (keys.some((key) => /^\d+$/.test(key) || /(?:^|[._])(?:id|key|code|email|name)$/i.test(key))) return null;
+  const lost = alone.find((name) => !keys.some((key) => new RegExp(`\\b${last(name)}\\b`, "i").test(key)) && !new RegExp(`\\b${name.replace(".", "\\.")}\\s+AS\\s+(?:${keys.filter((k) => /^\w+$/.test(k)).join("|") || "-"})\\b`, "i").test(list));
   return lost ? [group.at, `${lost} is not in GROUP BY: each group has several, and SQLite shows any one of them. Add it to GROUP BY, or put it in a function such as COUNT or MAX.`] : null;
 }
 function joinTrap({ text }) {
+  const linked = /\w+\.\w+\s*=\s*\w+\.\w+/.test(clause(text, /\bWHERE\b/i)?.text ?? "");
   for (const m of text.matchAll(/\b(?:(LEFT|CROSS|NATURAL)\s+)?(?:OUTER\s+|INNER\s+)?JOIN\s+(\w+)(?:\s+AS)?(?:\s+(\w+))?/gi)) {
     const name = m[3] && !KEYWORD.test(m[3]) ? m[3] : m[2], rest = text.slice(m.index + m[0].length - (m[3] && name !== m[3] ? m[3].length : 0));
-    if (!/^(?:CROSS|NATURAL)$/i.test(m[1] ?? "") && !/^\s*(?:ON|USING)\b/i.test(rest) && /^\s*(?:$|WHERE\b|GROUP\b|ORDER\b|LIMIT\b|JOIN\b|LEFT\b)/i.test(rest)) return [m.index, `This JOIN has no ON, so every row of ${m[2]} meets every other row. Write ON, then the two columns that must be equal.`];
+    if (!linked && !/^(?:CROSS|NATURAL)$/i.test(m[1] ?? "") && !/^\s*(?:ON|USING)\b/i.test(rest) && /^\s*(?:$|WHERE\b|GROUP\b|ORDER\b|LIMIT\b|JOIN\b|LEFT\b)/i.test(rest)) return [m.index, `This JOIN has no ON, so every row of ${m[2]} meets every other row. Write ON, then the two columns that must be equal.`];
     if (!/^LEFT$/i.test(m[1] ?? "")) continue;
     const where = clause(text, /\bWHERE\b/i);
     if (where && !new RegExp(`\\b${name}\\.\\w+\\s+IS\\s+(?:NOT\\s+)?NULL\\b|\\bOR\\b`, "i").test(where.text)) {
@@ -91,7 +94,7 @@ const SHAPES = [
   [/\bSELECT\s+DISTINCT\s*\(\s*[\w.]+\s*\)\s*,/i, () => "DISTINCT looks at the whole row, not at the column in ( ). To keep one row per value, use GROUP BY."],
   [/\bWHERE\b(?:(?!\b(?:GROUP|ORDER|SELECT)\b)[^()])*?\bOR\b(?:(?!\b(?:GROUP|ORDER|SELECT)\b)[^()])*?\bAND\b/i, (m) => /\bBETWEEN\b/i.test(m[0]) ? null : "SQL reads AND before OR: a OR b AND c means a OR (b AND c). Put ( ) around the OR."],
 ];
-const EVERY_ROW = [[/\bDELETE\s+FROM\s+(\w+)\s*(?:;\s*)?$/i, (m) => `Without WHERE, this empties the whole ${m[1]} table.`], [/\bUPDATE\s+(\w+)\s+SET\b(?:(?!\bWHERE\b)[^;])*(?:;\s*)?$/i, (m) => `Without WHERE, this changes every row of ${m[1]}.`]];
+const EVERY_ROW = [[/\bDELETE\s+FROM\s+(\w+)\s*(?:;\s*)?$/i, (m) => `Without WHERE, this empties the whole ${m[1]} table. For some rows only, add WHERE and a condition.`], [/\bUPDATE\s+(\w+)\s+SET\b(?:(?!\bWHERE\b)[^;])*(?:;\s*)?$/i, (m) => `Without WHERE, this changes every row of ${m[1]}. For some rows only, add WHERE and a condition.`]];
 
 export function sqlTrap(sql) {
   for (const select of selects(sql)) {
