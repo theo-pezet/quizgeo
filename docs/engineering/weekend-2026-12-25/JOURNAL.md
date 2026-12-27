@@ -537,3 +537,4 @@
 - PR 215 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `23d2953`.
 - Récapitulatif et rapport remis à jour ; relecture du Runner web, puis programmes au hasard comparés à Chromium : trois défauts corrigés (D-328).
 - Générateur de hasard défectueux trouvé dans deux tests et mes outils ; mesures refaites, sept écarts de plus corrigés (D-329). Le chiffre de 2 600 programmes donné pour D-328 était faux : il contenait des répétitions.
+- PR 216 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `be1d3d7`.
