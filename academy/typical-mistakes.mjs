@@ -584,6 +584,53 @@ export const TYPICAL = {
     useful: [[12 - learn, "A month of learning is not lost: it counts for a half."], [12, "The first months count for a half, as the person is learning."], [learn / 2, "This is what is lost by learning. Take it away from 12."]],
     each: [[want.year / 12, "Divide by the full months of work, and not by 12."], [want.year / (12 - learn), "A month of learning counts for a half: divide by the full months of work."]],
   }),
+  "acq.bid-target": ({ margin, keep, order }, want) => ({
+    zero: [[margin / 100, "This is the share that is left, as a number. The ROAS is the other way round: 1 ÷ this share."], [want.target, "This is the target with the share of the shop. Here, the shop keeps nothing."], [(100 / margin) * 100, "The question asks for a number of times, and not for a percentage: divide by 100."]],
+    most: [[(order * margin) / 100, "With this amount, nothing is left for the shop. Take its share away first."], [(order * keep) / 100, "This is what the shop keeps. The question asks for the adverts."]],
+    target: [[want.zero, "At this ROAS nothing is left. The shop wants to keep its share."], [100 / keep, "This divides by what the shop keeps. Divide by what may go to the adverts."], [(100 / (margin - keep)) * 100, "The question asks for a number of times, and not for a percentage: divide by 100."]],
+  }),
+  "acq.bid-lower": ({ margin, spend, revenue, spend2, revenue2 }) => ({
+    strict: [[(revenue * margin) / 100, "Take the adverts away."], [revenue - spend, "The products, the parcels and the payments must be paid too: start from the share of the revenue that is left."]],
+    lower: [[(revenue2 * margin) / 100, "Take the adverts away."], [revenue2 - spend2, "The products, the parcels and the payments must be paid too: start from the share of the revenue that is left."]],
+    next: [[revenue2 / spend2, "This is the ROAS of the whole month. Take only what was added: added revenue ÷ added adverts."], [revenue / spend, "This is the ROAS of the strict month. Take only what was added."]],
+  }),
+  "acq.bid-brand": ({ margin, spend, revenue, name, nameRevenue }, want) => ({
+    all: [[(revenue / spend + nameRevenue / name) / 2, "Do not take the average of two ROAS: add the revenues, add the adverts, then divide."], [want.others, "This is the ROAS of the others alone. The report counts everybody."]],
+    others: [[want.all, "This is the ROAS of everybody. Take the line of the others."], [nameRevenue / name, "This is the ROAS of the people who typed the name of the shop."]],
+    left: [[(revenue * margin) / 100, "Take the adverts away."], [revenue - spend, "The products, the parcels and the payments must be paid too: start from the share of the revenue that is left."], [spend - (revenue * margin) / 100, "The sign is the wrong way round: start with what the orders leave, then take the adverts away."]],
+  }),
+  "exec.launch-net": ({ sold, share, leaves, old }, want) => ({
+    taken: [[sold - want.taken, "These are the buyers who would not have taken the large lamp."]],
+    gross: [[sold * old, "This is with the amount of the large lamp. The small one leaves less."]],
+    net: [[(sold - want.taken) * leaves, "A large lamp not sold loses what a large lamp leaves, and not what a small one leaves."], [want.taken * old - sold * leaves, "The sign is the wrong way round: start with what the small lamps leave."]],
+  }),
+  "exec.launch-first": ({ visitors, paid, later, made, cost }, want) => ({
+    rate: [[paid / visitors, "This is the share as a number. The field wants a percentage: multiply by 100."], [(50 * paid) / visitors, "The first question asks for the whole share. The half comes after."]],
+    sold: [[(later * paid) / visitors, "Ordinary visitors buy less often: take half of this."]],
+    left: [[made - 2 * want.sold, "This keeps the share of the best customers. Count half of it."]],
+    asleep: [[made * cost, "This is the money for all the lamps made. Count only those left."], [want.sold * cost, "These lamps are sold. Count those left."]],
+  }),
+  "exec.launch-pay": ({ once, first, later }, want) => ({
+    months: [[want.months - 1, "The first month counts too: add one."], [Math.ceil(once / first), "This takes the first month as the rule. The later months bring less."], [Math.ceil(once / later), "The first month brings more than the others: take it away first."]],
+    year: [[first * 12 - once, "This takes the first month as the rule. The eleven others bring less."], [first + 12 * later - once, "This counts 13 months: the first one, and 12 others."], [first + 11 * later, "Take away what was paid once."]],
+  }),
+  "cust.trial-cost": ({ started, customers, cost, worth }, want) => ({
+    rate: [[customers / started, "This is the share as a number. The field wants a percentage: multiply by 100."]],
+    each: [[cost, "This is one trial. Those who do not pay also cost money: share all the trials among the customers."], [started * cost, "This is the cost of all the trials. Share it among the customers."]],
+    left: [[customers * worth, "Take away the cost of all the trials."], [customers * (worth - cost), "All the trials cost money, and not only those of the people who paid."]],
+    most: [[worth, "One trial does not bring a customer each time: share this among all the trials."], [want.left / started, "This is what is left for each trial. The question asks for the highest cost: start before the cost."]],
+  }),
+  "cust.trial-card": ({ visitors, s1, p1, s2, p2, k2 }, want) => ({
+    once: [[(visitors * p2) / 100, "Only those who start the trial can pay. Apply the first share too."], [want.card, "These are the people still there after three months. The question asks for the first payment."]],
+    mail: [[(visitors * s1 * p1) / 1e4, "These people paid once. Apply the last share too."]],
+    card: [[want.once, "These people paid once. Apply the last share too."], [(visitors * s2 * k2) / 1e4, "The share of those who pay is missing."]],
+  }),
+  "cust.free-version": ({ people, cost, share, price }, want) => ({
+    income: [[people * price, "Only a few people pay. Apply their share first."]],
+    cost: [[((people * share) / 100) * cost, "Everybody costs something, and not only those who pay."]],
+    left: [[want.income, "Take away the cost of all the people."], [want.cost - want.income, "The sign is the wrong way round: start with what comes in."]],
+    zero: [[cost / price, "This is the share as a number. The field wants a percentage: multiply by 100."], [price / cost, "This is the number of people whom one payer covers. The question asks for a share."]],
+  }),
   "exec.hiring-score": ({ weights, a, b }, want) => {
     const sum = (s) => s.reduce((x, y) => x + y, 0), no = "These are the points without their weights. Multiply each line by its weight first.", swap = "This is the total of the other person.", all = sum(weights);
     return { a: [[sum(a), no], [want.a / all, `This is an average. The question asks for the total: do not divide by ${all}.`], [want.b, swap]], b: [[sum(b), no], [want.b / all, `This is an average. The question asks for the total: do not divide by ${all}.`], [want.a, swap]] };

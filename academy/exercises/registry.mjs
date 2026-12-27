@@ -21,6 +21,7 @@ import * as resale from "./resale.mjs";
 import * as reach from "./reach.mjs";
 import * as benchmark from "./benchmark.mjs";
 import * as hiring from "./hiring.mjs";
+import * as growth from "./growth.mjs";
 import * as agency from "./agency.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
@@ -215,6 +216,15 @@ export const EXERCISES = {
   "exec.hiring-cost@1": hiring.hiringCost,
   "exec.hiring-score@1": hiring.hiringScore,
   "exec.hiring-worth@1": hiring.hiringWorth,
+  "acq.bid-target@1": growth.bidTarget,
+  "acq.bid-lower@1": growth.bidLower,
+  "acq.bid-brand@1": growth.bidBrand,
+  "exec.launch-net@1": growth.launchNet,
+  "exec.launch-first@1": growth.launchFirst,
+  "exec.launch-pay@1": growth.launchPay,
+  "cust.trial-cost@1": growth.trialCost,
+  "cust.trial-card@1": growth.trialCard,
+  "cust.free-version@1": growth.freeVersion,
   "acq.reach-people@1": reach.reachPeople,
   "acq.reach-two@1": reach.reachTwo,
   "acq.reach-known@1": reach.reachKnown,
