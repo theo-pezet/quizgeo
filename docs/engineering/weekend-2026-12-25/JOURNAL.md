@@ -485,3 +485,4 @@
 - Leçon « Hire someone » : coût, choix équitable, rentabilité du poste (D-293).
 - Débogage : « The list of the stock room » (D-294).
 - Runner web : `tagName` existe, et une quarantaine de noms absents le disent (D-295). Défaut présent dans QA9.
+- PR 202 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `e4b5082`.
