@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`17e85ba`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`6ee2bfc`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -163,6 +163,7 @@
 | 217 | `e27abcd` | Tableur et Git comparés aux vrais outils, iPhone sous iOS 15 (D-330 à D-332) |
 | 218 | `775b53b` | Tout le site testé dans le moteur de l'iPhone (D-333) |
 | 219 | `17e85ba` | Sept jours sur iPhone, listes longues (D-334, D-335) |
+| 220 | `6ee2bfc` | Conseils Python : graphiques, SciPy, habitudes d'un autre langage (D-336, D-337) |
 
 ## C. Développements
 
