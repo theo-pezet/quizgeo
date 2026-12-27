@@ -196,7 +196,7 @@
   "right": null
  },
  {
-  "html": "<nav class=\"menu\"><a class=\"buy\" href=\"#x\">Buy</a></nav>",
+  "html": "<nav class=\"menu\"><a class=\"buy\" href=\"#top\">Buy</a></nav>",
   "css": ".menu a { color: teal; } .buy { color: crimson; }",
   "line": "color: crimson;",
   "says": "Write .menu .buy",

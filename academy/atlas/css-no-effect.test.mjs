@@ -29,16 +29,32 @@ test("CSS that works in another place, state or width is left alone", () => {
   for (const [html, css] of [
     ["<p>Open</p>", "p { gap: 0; margin: 0; order: 0; }"],
     ['<div class="a"><p>Open</p></div>', ".a { gap: 8px; } @media (min-width: 700px) { .a { display: flex; } }"],
-    ['<div class="a"><a href="#x">Go</a></div>', ".a { display: flex; } .a a { height: 44px; margin-top: 4px; }"],
+    ['<div class="a"><a href="#top">Go</a></div>', ".a { display: flex; } .a a { height: 44px; margin-top: 4px; }"],
     ['<button type="button">Buy</button>', "button:hover { border-color: teal; } button { width: 200px; }"],
     ["<main><p>Open</p></main>", "main { max-width: 400px; margin: 0 auto; }"],
     ["<table><tr><td>1</td></tr></table>", "table { margin: 0 auto; }"],
-    ['<a class="buy" href="#x">Buy</a>', "a { color: teal; } a:hover { color: gold; } .buy { color: crimson; }"],
+    ['<a class="buy" href="#top">Buy</a>', "a { color: teal; } a:hover { color: gold; } .buy { color: crimson; }"],
     ['<p class="a">1</p><p>2</p>', "p { color: teal; } .a { color: gold; }"],
     ['<p class="a">1</p>', "p { color: teal; } .a { color: teal; }"],
     ["<p>1</p>", "p { font-size: 1rem; } @media (min-width: 700px) { p { font-size: 1.2rem; } }"],
     ["<p>Open</p><p><em>now</em></p>", "p, em { width: 200px; }"],
   ]) assert.deepEqual(pageNotes(page(html, css), ""), [], css);
+});
+
+test("a link or a label that reaches nothing", () => {
+  for (const [html, words, right] of [
+    ['<a href="#ordr">Order</a><h2 id="order">Order</h2>', "Did you mean order?", '<a href="#order">Order</a><h2 id="order">Order</h2>'],
+    ["<a>Order</a>", "is not a link", '<a href="https://shop.example/">Order</a>'],
+    ['<label for="mail">Mail</label><input id="email">', "Did you mean email?", '<label for="email">Mail</label><input id="email">'],
+    ['<label for="town">Town</label><input id="x1">', "Write this id on the tag", "<label>Town <input></label>"],
+  ]) {
+    const notes = pageNotes(html, "");
+    assert.equal(notes.length, 1, html);
+    assert.ok(notes[0].includes(words), notes[0]);
+    assert.deepEqual(pageNotes(right, ""), [], right);
+    assert.deepEqual(pageNotes(html, html), [], "already in the start code");
+  }
+  assert.deepEqual(pageNotes('<a href="#top">Up</a>', ""), [], "every browser knows #top");
 });
 
 test("no solution of the course gets a note", () => {

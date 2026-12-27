@@ -413,10 +413,22 @@ export function readPage(source, { scheme = null } = {}) {
   };
 }
 
+// HTML that is right and goes nowhere.
+function htmlNoEffect(page) {
+  const ids = page.all().map((el) => el.attrs.id?.trim()).filter(Boolean);
+  const none = (id) => { const near = id.length > 2 ? closest(id, ids) : null; return `the page has no id="${id.slice(0, 40)}".${near ? ` Did you mean ${near}?` : " Write this id on the tag to reach."}`; };
+  return [
+    ...page.all("a").map((el) => el.attrs.href === undefined ? `<a> without href is not a link: nobody can click “${page.text(el).slice(0, 30)}”. Write href="…".` : /^#./.test(el.attrs.href.trim()) && el.attrs.href.trim() !== "#top" && !ids.includes(el.attrs.href.trim().slice(1)) ? `The link “${page.text(el).slice(0, 30)}” goes nowhere: ${none(el.attrs.href.trim().slice(1))}` : ""),
+    ...page.all("label").map((el) => el.attrs.for !== undefined && !ids.includes(el.attrs.for.trim()) ? `The label “${page.text(el).slice(0, 30)}” is tied to no field: ${none(el.attrs.for.trim())}` : ""),
+  ].filter(Boolean);
+}
+
 // CSS that is right and changes nothing, once the page has no other mistake.
 export function pageNotes(code, starter, themes = false) {
   const read = themes ? readThemes : readPage, page = read(code);
-  return page.problems.length ? [] : cssNoEffect(page.sheet(), read(starter).sheet());
+  if (page.problems.length) return [];
+  const start = read(starter), given = htmlNoEffect(start);
+  return [...new Set([...htmlNoEffect(page).filter((text) => !given.includes(text)), ...cssNoEffect(page.sheet(), start.sheet())])].slice(0, 2);
 }
 
 // The same reading for Modules 0 and 1, whose own sanitizer removes a tag and
