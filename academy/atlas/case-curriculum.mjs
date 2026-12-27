@@ -106,4 +106,94 @@ const tool = {
   },
 };
 
-export const CASE_ITEMS = Object.freeze([tool].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 9 })));
+const CARRIERS = { today: "Blue Van", carriers: [{ name: "Blue Van", month: 0, parcel: 7 }, { name: "North Post", month: 90, parcel: 5 }, { name: "City Bikes", month: 240, parcel: 4 }] };
+const costOf = (carrier, parcels) => carrier.month + carrier.parcel * parcels;
+function cheapest({ today, carriers }, parcels) {
+  const now = carriers.find((one) => one.name === today);
+  return carriers.reduce((best, one) => (costOf(one, parcels) < costOf(best, parcels) ? one : best), now);
+}
+const carrier = {
+  id: "atlas.forms-case-carrier",
+  kind: "activity",
+  title: "Which carrier should we choose?",
+  summary: "The page compares three carriers, then says if the choice survives a wrong guess.",
+  skills: ["web.decision-tool.apply"],
+  document: { contract: FORMS_LIST_CONTRACT, nodes: [el("main", {},
+    el("h1", {}, "Which carrier should we choose?"),
+    field("Parcels each month (your guess)", "parcels", { type: "number", value: "60", min: "0" }),
+    el("ul", { id: "costs", "aria-label": "Cost of each carrier" }),
+    line("advice", "…", { role: "status" }), line("doubt", "…"))] },
+  given: CARRIERS,
+  harness: (file) => `function readCarriers() {\n  return ${js(file)};\n}`,
+  concept: [
+    "Many prices have two parts: an amount each month, and an amount for each use. Carriers, telephones and software are sold like this. The one that costs nothing per month is the cheapest for a small shop, and often the dearest for a big one. So “which is the cheapest?” has no answer without a number of uses.",
+    "That number is a guess. A good tool does not hide it: it also answers “what if my guess is wrong?”. A simple way is to calculate again with half of the number, then with twice the number.",
+    "If the choice stays the same, stop discussing the guess: it does not matter here. If the choice changes, this number deserves an hour of work before you sign: count the parcels of the last months, or ask for a contract that you can leave.",
+  ],
+  example: "// Two phone contracts. A: €10 a month and €2 per hour. B: €30 a month, all included.\nfunction costA(hours) {\n  return 10 + 2 * hours;\n}\nconsole.log(costA(8), \"or\", 30);  // 26 or 30: A\nconsole.log(costA(4), \"or\", 30);  // 18 or 30: still A\nconsole.log(costA(16), \"or\", 30); // 42 or 30: now B, so the number of hours matters",
+  brief: "Three carriers have sent their prices to Harbor & Pine. The owner thinks that there will be 60 parcels each month, but is not sure. Build the page that compares the carriers, and that says if a wrong guess would change the choice.",
+  tasks: [
+    "readCarriers() gives { today: \"Blue Van\", carriers: [{ name: \"North Post\", month: 90, parcel: 5 }, … ] }. today is the carrier used now, month is the price of each month, parcel is the price of one parcel.",
+    "Cost of a carrier: month + parcel × the number typed in #parcels. Write one line per carrier in #costs, in the order received: “North Post: €390 a month”",
+    "In #advice, name the cheapest carrier and what the shop saves: “Choose North Post: €30 less than today each month.” If no carrier is cheaper than today's, even if one costs the same: “Keep Blue Van.”",
+    "In #doubt, name the choice for half of the number, then for twice the number, with the same rule: “Half as many parcels: Blue Van. Twice as many: North Post.”",
+    "Update the page when it opens and each time the field changes. If the field is empty, below 0 or not a whole number, write “Enter a whole number of parcels.” in #advice, empty #doubt, and leave the lines as they are.",
+  ],
+  starter: 'const parcelsField = document.querySelector("#parcels");\nconst list = document.querySelector("#costs");\nconst advice = document.querySelector("#advice");\nconst doubt = document.querySelector("#doubt");\nconst data = readCarriers();\n\n// Write two small functions first: cost(carrier, parcels) and best(parcels).\n',
+  solution: 'const parcelsField = document.querySelector("#parcels");\nconst list = document.querySelector("#costs");\nconst advice = document.querySelector("#advice");\nconst doubt = document.querySelector("#doubt");\nconst data = readCarriers();\nconst today = data.carriers.find(function (carrier) {\n  return carrier.name === data.today;\n});\n\nfunction cost(carrier, parcels) {\n  return carrier.month + carrier.parcel * parcels;\n}\n\nfunction best(parcels) {\n  let choice = today;\n  for (const carrier of data.carriers) {\n    if (cost(carrier, parcels) < cost(choice, parcels)) {\n      choice = carrier;\n    }\n  }\n  return choice;\n}\n\nfunction show() {\n  const text = parcelsField.value;\n  const parcels = Number(text);\n  if (text === "" || parcels < 0 || parcels % 1 !== 0) {\n    advice.textContent = "Enter a whole number of parcels.";\n    doubt.textContent = "";\n    return;\n  }\n  list.textContent = "";\n  for (const carrier of data.carriers) {\n    const item = document.createElement("li");\n    item.textContent = carrier.name + ": €" + cost(carrier, parcels) + " a month";\n    list.append(item);\n  }\n  const choice = best(parcels);\n  if (choice === today) {\n    advice.textContent = "Keep " + today.name + ".";\n  } else {\n    const saved = cost(today, parcels) - cost(choice, parcels);\n    advice.textContent = "Choose " + choice.name + ": €" + saved + " less than today each month.";\n  }\n  doubt.textContent = "Half as many parcels: " + best(parcels / 2).name + ". Twice as many: " + best(parcels * 2).name + ".";\n}\n\nparcelsField.addEventListener("input", show);\nshow();\n',
+  solutionNote: "best(parcels) receives the number instead of reading the field. So the same function answers three questions: the guess, half of it and twice it. With 60 parcels, North Post saves €30 a month, but Blue Van wins with 30: the owner should count the parcels of the last months before signing. With 120 the choice is still North Post.",
+  hints: [
+    "Test cost first with console.log: for North Post and 60 parcels, you should find 390. For Blue Van, 420.",
+    "best(parcels) starts with today's carrier and changes only for a lower cost. Then two carriers with the same cost change nothing.",
+    "For #doubt, call best(parcels / 2) and best(parcels * 2). If your function reads the field itself, give it a parameter instead.",
+  ],
+  checks: { "costs-right": "One line per carrier, with the right cost", "best-carrier": "The cheapest carrier and what it saves", "keep-carrier": "Today's carrier stays when nothing is cheaper", "wrong-guess": "The choice for half and twice as many parcels", "field-followed": "The page follows the field, and explains a wrong number" },
+  skillChecks: { "web.decision-tool.apply": ["costs-right", "best-carrier", "keep-carrier", "wrong-guess", "field-followed"] },
+  model: {
+    load(w, file) { w.file = file; this.show(w); },
+    show(w) {
+      const { file } = w, text = w["parcels.value"], n = Number(text);
+      if (text === "" || n < 0 || !Number.isInteger(n)) { w.advice = "Enter a whole number of parcels."; w.doubt = ""; return; }
+      w["costs.items"] = file.carriers.map((one) => `${one.name}: €${costOf(one, n)} a month`).join(" | ");
+      const now = file.carriers.find((one) => one.name === file.today), choice = cheapest(file, n);
+      w.advice = choice === now ? `Keep ${now.name}.` : `Choose ${choice.name}: €${costOf(now, n) - costOf(choice, n)} less than today each month.`;
+      w.doubt = `Half as many parcels: ${cheapest(file, n / 2).name}. Twice as many: ${cheapest(file, n * 2).name}.`;
+    },
+    on(_, w) { this.show(w); },
+  },
+  scenarios(r) {
+    const see = ["costs.items", "advice", "doubt"];
+    const guess = (n) => type("parcels", String(n));
+    // Two carriers other than today's never share the lowest cost: the brief does not say which one to name.
+    const clear = (file, n) => {
+      const best = Math.min(...file.carriers.map((one) => costOf(one, n)));
+      const equal = file.carriers.filter((one) => costOf(one, n) === best);
+      return equal.length === 1 || equal.some((one) => one.name === file.today);
+    };
+    const offers = (numbers, wanted, otherwise) => {
+      for (let tries = 0; tries < 400; tries += 1) {
+        const parcel = r.int(7, 9), month = r.int(4, 10) * 10;
+        const carriers = [{ name: "Red Bike", month: 0, parcel }, { name: "Coast Post", month, parcel: parcel - 2 }, { name: "Hill Van", month: month + r.int(8, 15) * 10, parcel: parcel - r.int(3, 4) }];
+        const file = { today: r.pick(carriers).name, carriers: r.pick([carriers, [...carriers].reverse()]) };
+        if (numbers.every((n) => [n / 2, n, n * 2].every((x) => clear(file, x))) && wanted(file)) return file;
+      }
+      return otherwise;
+    };
+    const name = (file, n) => cheapest(file, n).name;
+    const some = r.int(20, 50) * 2, low = r.int(4, 9) * 2;
+    const other = { today: "Red Bike", carriers: [{ name: "Red Bike", month: 0, parcel: 9 }, { name: "Coast Post", month: 40, parcel: 7 }, { name: "Hill Van", month: 190, parcel: 5 }] };
+    return [
+      { check: "costs-right", label: "The three offers", see: ["costs.items"], given: CARRIERS, actions: [] },
+      { check: "costs-right", label: "Other offers", generated: true, see: ["costs.items"], given: offers([some], () => true, other), actions: [guess(some)] },
+      { check: "best-carrier", label: "60, then 200 parcels", see: ["advice"], given: CARRIERS, actions: [guess(200)] },
+      { check: "best-carrier", label: "Another shop", generated: true, see: ["advice"], given: offers([some], (file) => name(file, some) !== file.today, other), actions: [guess(some)] },
+      { check: "keep-carrier", label: "Few parcels, then the same cost", see: ["advice"], given: CARRIERS, actions: [guess(20), guess(45)] },
+      { check: "keep-carrier", label: "Another shop has the right carrier", generated: true, see: ["advice"], given: offers([low], (file) => name(file, low) === file.today, other), actions: [guess(low)] },
+      { check: "wrong-guess", label: "60, 100, then 10 parcels", see: ["doubt"], given: CARRIERS, actions: [guess(100), guess(10)] },
+      { check: "wrong-guess", label: "Another shop, another guess", generated: true, see: ["doubt"], given: offers([some], (file) => name(file, some / 2) !== name(file, some * 2), other), actions: [guess(some)] },
+      { check: "field-followed", label: "Empty, below 0, a half parcel, then 80", see, given: CARRIERS, actions: [guess(20), guess(""), guess(-4), guess(2.5), guess(80), guess(0)] },
+    ];
+  },
+};
+
+export const CASE_ITEMS = Object.freeze([tool, carrier].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 9 })));

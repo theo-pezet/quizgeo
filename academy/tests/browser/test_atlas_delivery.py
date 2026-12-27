@@ -1,7 +1,7 @@
 """One question, three labs: the delivery case from the first calculation to the advice."""
 from conftest import act
 from phone import open_item_on_phone
-from test_atlas_forms import open_item, run_tests, solution, write
+from test_atlas_forms import PREVIEW, open_item, run, run_tests, solution, write
 from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
 from test_lessons import fill_expected
 
@@ -86,3 +86,22 @@ def test_today_leads_to_the_text_of_a_solved_mission(jspage):
     following.click()
     assert p.locator("#main textarea").first.is_visible()
     assert not p.errors
+
+
+def test_the_page_of_the_carriers_says_if_a_wrong_guess_matters(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "case-carrier")
+    run_tests(p)
+    assert p.locator("#formsResults li[data-passed=true]").count() == 0
+    write(p, solution(p, "case-carrier"))
+    run_tests(p)
+    assert p.locator("#formsResults li[data-passed=false]").count() == 0
+    page = p.locator(PREVIEW)
+    run(p)
+    assert "Choose North Post: €30 less than today each month." in page.locator("#advice").inner_text()
+    assert page.locator("#doubt").inner_text() == "Half as many parcels: Blue Van. Twice as many: North Post."
+    p.wait_for_selector("#formsResultSaved[data-saved=saved]")
+    for width in (390, 320):
+        p.set_viewport_size({"width": width, "height": 844})
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+    assert p.errors == []

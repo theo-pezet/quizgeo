@@ -161,6 +161,7 @@ const NAMES = Object.entries({
   "bénéfice, bénéfices, résultat": "profit",
   "coût, coûts, coût fixe, charges": "cost",
   "seuil de rentabilité, point mort": "break-even",
+  "transporteur, shipping company, monthly fee, abonnement ou à la pièce": "which carrier",
   "trésorerie": "cash",
   "prévision, prévisions": "forecast",
   "pourcentage, pourcentages": "percentage",

@@ -54,7 +54,7 @@ function writtenFiles(sent) {
 async function init(m) {
   const t0 = performance.now();
   PACKAGES = Array.isArray(m.packages) ? m.packages.filter((x) => typeof x === "string") : [];
-  py = await loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href, env: { HOME: "/home/learner", MPLBACKEND: "Agg" } });
+  py = await loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href, env: { HOME: "/home/learner", MPLBACKEND: "Agg", PYTHONWARNINGS: "ignore:FigureCanvasAgg is non-interactive" } });
   if (m.interrupt) py.setInterruptBuffer(new Int32Array(m.interrupt));
   harness = py.globals.get("dict")();
   py.runPython(await (await fetch(new URL("./harness.py", import.meta.url))).text(), { globals: harness });

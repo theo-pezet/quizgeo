@@ -486,3 +486,7 @@
 - Débogage : « The list of the stock room » (D-294).
 - Runner web : `tagName` existe, et une quarantaine de noms absents le disent (D-295). Défaut présent dans QA9.
 - PR 202 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `e4b5082`.
+- Runner web : { once: true } fonctionne, console.error écrit, conseils justes pour Date, Set, Intl (D-296).
+- 51 réponses justes écrites autrement sur 29 activités JavaScript, un test les exige désormais partout, cinq conseils corrigés (D-297).
+- « Which carrier should we choose? » : deuxième outil d'aide à la décision (D-298).
+- 53 lignes de tutoriels essayées dans le Python de l'atelier : input(), requests, pip, anciennes méthodes pandas ont enfin un conseil juste (D-299).
