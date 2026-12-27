@@ -4273,14 +4273,10 @@ p.tag {
   margin: 0.15rem 0 0.9rem;
 }
 
-/* The waiting screen says more only when the wait is long. */
+/* The waiting screen says more only when the wait is long: start-guard.js. */
 .wait-more {
   visibility: hidden;
-  animation: wait-more 1ms 2.5s forwards;
 }
-@keyframes wait-more {
-  to { visibility: visible; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wait-more { visibility: visible; }
+.wait-more.late {
+  visibility: visible;
 }

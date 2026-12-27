@@ -49,6 +49,11 @@
     var chip = document.getElementById("saveIndicator");
     if (chip) chip.hidden = true;
   }
+  // A clock and not an animation: WebKit may hold an animation until it draws again.
+  setTimeout(function () {
+    var more = document.querySelector("#start .wait-more");
+    if (more) more.classList.add("late");
+  }, 2500);
   addEventListener(
     "error",
     function (event) {
