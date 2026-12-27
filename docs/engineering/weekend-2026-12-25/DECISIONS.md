@@ -2805,3 +2805,23 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** Chaque chiffre retrouvé dans un second modèle (une liste de mouvements datés) ; 354 tests Node, 12 tests navigateur, à 390 px compris.
 
 **Limites.** Chiffres inventés, hors TVA ; compte vu à la fin du mois seulement (dit) ; taux de 9 % arbitraire ; la lettre n'est pas notée.
+
+## D-324 — Des textes qui gelaient la page
+
+**Constat.** Les 1 186 expressions régulières de l'application ont été passées dans un détecteur de lenteur (`recheck`, hors dépôt), puis attaquées pour de vrai avec un texte de quelques milliers de caractères. Quatre lecteurs bloquaient la page plus de six secondes : l'aide CSS (accolade oubliée), l'aide aux boucles Python, l'aide aux boucles JavaScript, et l'affichage d'un contrôle Python raté, dès 26 lignes contenant « is: ». S'y ajoute le lecteur de noms de couleurs de D-317 : jusqu'à 0,6 s pour 956 caractères, multiplié à chaque nom.
+
+**Décision.** Les espaces sont réduits avant la lecture, l'ambiguïté du contrôle est levée, et un nom en échec n'est plus recalculé. Aucun verdict ne change.
+
+**Contrôles.** `slow-text.test.mjs` : ces textes, tous sous la seconde (0,09 s au total). 1 010 tests Node (racine, Python, ATLAS), 27 tests navigateur de la page. L'aperçu de D-317 a reçu 3,3 millions de feuilles hostiles tirées au hasard : aucune adresse, aucun script n'en sort.
+
+**Limites.** Cent autres motifs restent quadratiques : 0,2 s au pire pour 12 000 caractères. Les motifs fabriqués à l'exécution n'ont pas été analysés. Le code de l'apprenant dans le Runner a déjà sa propre limite de temps. QA9 garde ces gels.
+
+## D-325 — Une progression abîmée ne bloque plus un exercice
+
+**Constat.** Une vraie progression Finance a été abîmée au hasard, un endroit à la fois ; 354 versions que le chargement accepte ont été ouvertes dans Chromium, sur chaque page. L'application n'est jamais tombée et rien n'a été perdu. Mais 37 dégâts dans l'énoncé gardé d'un exercice ouvert rendaient cet exercice muet pour toujours : un clic, et rien.
+
+**Décision.** À l'ouverture, `openedItem` vérifie que l'énoncé gardé est affichable. Sinon il est refait à partir du générateur et du numéro de cas figés : même exercice, mêmes aides déjà comptées. Un énoncé affichable n'est jamais remplacé, même ancien. La règle de chargement ne change pas : la durcir aurait rendu toute une sauvegarde illisible pour un seul exercice.
+
+**Contrôles.** Tous les exercices Finance passent la vérification avant et après enregistrement ; 419 tests Node ; second tirage de 319 dégâts : aucun plantage, un seul texte « undefined », pour un résultat attendu de 1e308.
+
+**Limites.** Finance seulement : ni Python, ni ATLAS n'ont subi ce tirage. Une réponse attendue fausse mais bien formée est crue. Chromium seulement.

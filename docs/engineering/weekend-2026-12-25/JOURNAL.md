@@ -523,3 +523,5 @@
 - PR 210, deuxième passage : deux tests Firefox consécutifs (page SEO) ont dépassé leur délai, le reste vert ; code ATLAS non touché par cette PR. Relancé une fois. Cause non établie.
 - Mission sur la trésorerie (D-323).
 - PR 211 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `118f0d6`.
+- Quatre gels possibles de la page trouvés et corrigés (D-324) ; passe Node complète après D-323 : 1 158 réussis, 0 échec.
+- Une progression abîmée ne bloque plus un exercice (D-325). PR 211 : 19 contrôles sur 19.

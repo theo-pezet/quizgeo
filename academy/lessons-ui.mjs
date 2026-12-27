@@ -10,7 +10,7 @@
 import { groupsOf, nextHere } from "./content/groups.mjs";
 import { offerHtml, unsent } from "./unsent.mjs";
 import { CHAPTERS, lessonById, itemOf, lessonSkills, exerciseFor } from "./content/index.mjs";
-import { beginItem, submitItem, nextItem, slotOf, help, helpOf, note, recommendation } from "./progress.mjs";
+import { beginItem, openedItem, submitItem, nextItem, slotOf, help, helpOf, note, recommendation } from "./progress.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { skills as REGISTRY } from "./skills.mjs";
 import { schedule, dueReviews, startReview, reviewSlot, REVIEW } from "./review.mjs";
@@ -993,7 +993,7 @@ export function createLessonsUI(ctx) {
     const isCheck = meta.kind === "check";
     const r = results[slot];
     if (r) return correction(l, itemId, r, isCheck, slot);
-    const p = st().pending[slot] ?? beginItem(st(), l.id, itemId);
+    const p = openedItem(st(), slot) ?? beginItem(st(), l.id, itemId);
     ctx.save();
     const shown = p.snapshot;
     const support = helpOf(st(), p.id).map((e) => e.label);

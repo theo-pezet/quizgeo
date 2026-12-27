@@ -73,6 +73,11 @@ test("the size stays under control", () => {
   const bomb = `:root { --a0: 1px; ${Array.from({ length: 30 }, (_, i) => `--a${i + 1}: ${`var(--a${i}) `.repeat(9)};`).join(" ")} } p { padding: var(--a30); }`;
   const start = performance.now(), out = themed(bomb, "light");
   assert.ok(performance.now() - start < 500 && out.css.length < 2000 && out.problems.length > 0, `${performance.now() - start} ms, ${out.css.length}`);
+  // Names too long at every level: without memory of the failures, 11 times more work at each one.
+  const wide = `:root { --z: ${"1".repeat(100)}; ${[..."abcdefg"].map((x, i) => `--${x}: ${`var(--${"bcdefgh"[i]})`.repeat(11)}${"var(--z)".repeat(3)};`).join(" ")} --h: #fff; } p { color: var(--a); }`;
+  const from = performance.now();
+  for (let i = 0; i < 20; i++) assert.ok(themed(wide, "dark").problems.length > 0);
+  assert.ok(performance.now() - from < 500, `${performance.now() - from} ms`);
 });
 
 test("the other exercises do not change: names and the night stay refused there", () => {

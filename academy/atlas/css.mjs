@@ -550,7 +550,7 @@ function oneEditApart(a, b) {
 }
 // "h2  color: teal; }": a declaration where a selector is expected.
 function missingBrace(text) {
-  const m = /^\s*([^\s:;{}][^:;{}]*?)\s+[a-z-]+\s*:\s*[^;{}]+[;}]/i.exec(text);
+  const m = /^\s*([^\s:;{}][^:;{}]*?)\s+[a-z-]+\s*:\s*[^;{}]+[;}]/i.exec(collapse(text));
   return m ? ` The { is missing after ${m[1].slice(0, 40)}.` : "";
 }
 function valueAdvice(prop, raw) {
