@@ -2837,3 +2837,13 @@ Au passage : le nom de l'erreur ATLAS était perdu (parenthèse mal placée), sa
 **Contrôles.** Navigateur réel : cinq parcours (Python, ATLAS, ancienne sauvegarde Python, versions plus récentes), texte téléchargé identique, copie présente, nouvel enregistrement possible, 320 px. 1 015 tests Node, 28 tests navigateur.
 
 **Limites.** La copie mise de côté n'entre pas dans la sauvegarde globale : d'où le téléchargement proposé d'abord. Aucun outil ne la répare. Si une vieille sauvegarde Python lisible (avant IndexedDB) existe encore, c'est elle qui revient, et non une page vide. Chromium en local ; Firefox et WebKit en CI (`test_atlas_rescue.py`).
+
+## D-327 — Un appui trop rapide à l'ouverture ne casse plus rien
+
+**Constat.** Neuf marches au hasard de près de trois minutes (environ 14 000 actions, téléphone, ordinateur, et douze jours plus tard) : un seul défaut, au tout début. Un appui sur le thème ou la recherche, pendant que le navigateur décide quel onglet enregistre, lançait le dessin d'une page sans données : erreur de script. Trois fois sur 175 ouvertures précipitées, processeur ralenti.
+
+**Décision.** Tant que rien n'est ouvert, `render()` ne dessine pas ; l'ouverture dessine ensuite la page demandée. L'appui est donc honoré.
+
+**Contrôles.** 212 ouvertures précipitées sans erreur ; un test qui retarde l'ouverture d'une seconde et demie, rouge avant, vert après.
+
+**Limites.** Un exercice demandé avant l'ouverture n'existe pas à l'écran à ce moment : non traité.
