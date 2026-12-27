@@ -473,3 +473,7 @@
 - Web : « It worked on my computer », contrôler les liens d'un site avant la mise en ligne (D-285).
 - Finance : vendre par une place de marché ou un revendeur (D-286) ; passe Node complète sur une copie après D-285 : 1 108 réussis, 0 échec.
 - Finance : se comparer aux autres, part de marché et point de comparaison (D-287).
+- PR 199 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `ad7e663`.
+- SQL : changer une base sans rien perdre, trois activités (D-288).
+- Mission « La place de marché veut tous nos produits » (D-289).
+- Recherche : un mot écrit dans deux lignes de synonymes ne menait plus qu'à la dernière (« gdpr », « hosting », « cta »…). Les deux sujets sont maintenant trouvés.
