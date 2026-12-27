@@ -72,26 +72,10 @@ jobs:
             tests: "--seeds 2104 2105 2106 --seconds 300"
           - part: walk 3
             browsers: webkit
-<<<<<<< HEAD
             tests: "--seeds 2107 2108 2109 --seconds 300 --wide --work academy/tests/browser/zzwork"
           - part: walk 4
             browsers: webkit
             tests: "--seeds 2110 2111 2112 --seconds 300 --days 40 --work academy/tests/browser/zzwork"
-=======
-            tests: academy/tests/browser/test_atlas_[m-z]*.py
-          # Finance, missions, passport, backup and the Python lessons in the
-          # engine of the iPhone: many learners read on a phone. One published test
-          # cannot fake a slow store there: test_loading_state.py takes its place.
-          - part: pages a-m, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_a[!t]*.py academy/tests/browser/test_[b-m]*.py
-          - part: pages n-z, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_[n-o]*.py academy/tests/browser/test_p[!y]*.py academy/tests/browser/test_[q-z]*.py --deselect=academy/tests/browser/test_sentier_v2_lot4.py::test_lot4_save_indicator_saved_panel_actions_loading_readonly_and_storage_error
-          - part: python lessons, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_python_*.py
->>>>>>> claude/friday-254
           - part: start
             browsers: webkit
             tests: "--seeds 2113 --seconds 5; cd academy/tests/browser && python3 -m pytest -v -p no:cacheprovider test_start.py test_loading_state.py"
