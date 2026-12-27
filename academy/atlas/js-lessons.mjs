@@ -380,7 +380,7 @@ ${usesPage() ? `<details><summary>HTML of the page</summary>${snippet(body)}</de
     }
     paint();
   }
-  const setHtml = (id, html) => { const el = $(id); if (el && el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; } };
+  const setHtml = (id, html) => { const el = $(id); if (el && (el.dataset.html ?? el.innerHTML) !== html) { el.innerHTML = html; el.dataset.html = html; } };
   let origin = null;
   function paint() {
     if (typeof document === "undefined" || !$("lessonWorkspace") || !lesson()) return;

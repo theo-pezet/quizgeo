@@ -3111,3 +3111,43 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** `pointer.mjs` : ces listes attendent que le doigt soit levé et le clic arrivé. Rien d'autre ne change.
 
 **Contrôle.** Un test appuie, laisse l'enregistrement finir, puis relâche : rouge sans la protection dans le module JavaScript, vert avec. **Limite.** Défaut rare, présent dans QA9.
+
+## D-350 — Le clavier garde sa place pendant un enregistrement
+
+**Constat.** Après D-349, neuf ateliers comparés avant et après un enregistrement automatique : quels boutons sont remplacés ? Aucun dans huit d'entre eux. Dans les leçons JavaScript, « Show hint » et « Show a solution » étaient refaits au premier enregistrement, sans changement. Une personne au clavier, posée dessus, était renvoyée au début de la page.
+
+**Décision.** Ces boutons ne sont refaits que si leur contenu change.
+
+**Contrôle.** Un test au clavier, rouge avant, vert après. **Limite.** Chromium seulement pour la mesure ; absent de QA9.
+
+## D-351 — Les pièges de SQL qui ne donnent aucune erreur
+
+**Constat.** Un `WHERE` sur la table de droite annule un `LEFT JOIN`. `COUNT(*)` y compte 1 pour un client sans commande. `COUNT(a) / COUNT(*)` donne 0. Une colonne oubliée dans `GROUP BY` prend une valeur au hasard. SQLite ne dit rien, et ces erreurs arrivent aussi à des professionnels.
+
+**Décision.** `python/sql-traps.mjs` lit la requête après un contrôle raté et reconnaît dix-huit formes, avec la correction à écrire. Silence au moindre doute : par exemple quand le groupe est un identifiant, ou avec `MAX`, car SQLite rend alors la bonne ligne.
+
+**Contrôle.** 19 requêtes jouées dans SQLite : aucune erreur, et un autre résultat une fois corrigées. 15 requêtes justes laissées tranquilles, aucune solution du cours soupçonnée. **Limite.** SQLite seulement ; formes choisies par moi ; absent de QA9.
+
+## D-352 — Python et pandas : ce qui change une copie
+
+**Constat.** `df[df["price"] > 2]["price"] = 0` s'exécute et ne change rien : pandas modifie une copie. Même chose avec `inplace=True` sur une colonne, avec la ligne d'un `iterrows()`, ou avec `for p in prices: p = p * 2`. Le contrôle échoue, sans raison visible.
+
+**Décision.** Six familles de plus dans `python/logic-slips.mjs` : copie modifiée, nom de boucle modifié, comparaison avec `nan` ou `None`, `^` pris pour une puissance, `is` pris pour `==`, `return print(…)`.
+
+**Contrôle.** Dix paires faux/juste ; les quatre formes de copie jouées dans un vrai pandas 3.1.2 : table inchangée, puis changée avec la correction. Aucune solution du cours soupçonnée. **Limite.** Le cours embarque pandas 3.0.2, pas 3.1.2 ; absent de QA9.
+
+## D-353 — Ne pas accuser un code juste écrit autrement
+
+**Constat.** Les règles de D-351 et D-352 ne soupçonnaient aucune solution du cours. Mais essayées sur 33 programmes justes écrits avec d'autres habitudes, elles en accusaient sept à tort : `GROUP BY LOWER(city)`, une jointure écrite dans `WHERE`, `a ^ 1`…
+
+**Décision.** Ces règles se taisent maintenant dans ces cas. Les conseils sur `UPDATE` et `DELETE` sans `WHERE` disent « For some rows only », car changer toutes les lignes peut être voulu.
+
+**Contrôle.** Même épreuve pour les règles plus anciennes : 57 programmes Python, une soixantaine en JavaScript. Restent deux cas rares en JavaScript (`grid[-1]` sur un objet, `if (a = next())`). Ces conseils ne changent jamais la note. **Limite.** Programmes écrits par moi.
+
+## D-354 — L'isolation du JavaScript est attaquée dans les trois moteurs
+
+**Constat.** En relisant le récapitulatif : « tous les tests passent dans WebKit » était faux. Les 37 tests qui attaquent la barrière entre le code de l'apprenant et l'application ne tournaient que dans Chromium (D-176). Or un iPhone utilise WebKit.
+
+**Décision.** Un contrôle de plus en CI : les mêmes tests dans Firefox et WebKit. `ci-parts.test.mjs` refuse qu'il disparaisse. Rien d'autre ne change.
+
+**Contrôle.** Premier essai sur une branche jetable (`claude/try-isolation`) : 37 réussis sur 37 dans chacun des deux moteurs, aucun sauté. La barrière tenait donc déjà. Une PR complète compte maintenant 23 contrôles. **Limite.** WebKit de Playwright, pas le Safari d'un iPhone.
