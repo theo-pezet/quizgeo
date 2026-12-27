@@ -3151,3 +3151,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Un contrôle de plus en CI : les mêmes tests dans Firefox et WebKit. `ci-parts.test.mjs` refuse qu'il disparaisse. Rien d'autre ne change.
 
 **Contrôle.** Premier essai sur une branche jetable (`claude/try-isolation`) : 37 réussis sur 37 dans chacun des deux moteurs, aucun sauté. La barrière tenait donc déjà. Une PR complète compte maintenant 23 contrôles. **Limite.** WebKit de Playwright, pas le Safari d'un iPhone.
+
+## D-355 — Le paquet à publier est essayé dans le moteur de l'iPhone
+
+**Constat.** La répétition générale (le vrai paquet, trois adresses séparées, les en-têtes de production) ne tournait que dans Chromium. C'est pourtant ce que recevront les iPhone.
+
+**Décision.** Un contrôle de plus quand le paquet change : les mêmes six tests dans Firefox et WebKit. Le test publié garde ses exigences dans Chromium. Une seule adaptation, pour WebKit : il refuse bien qu'un autre site affiche le Runner, mais son message ne nomme pas l'adresse autorisée.
+
+**Contrôle.** Essai sur branche jetable : 11 réussis sur 12 au premier passage ; le douzième était ce message. JavaScript, formulaires, Python, sauvegarde et rechargement marchent dans les deux moteurs. **Limite.** Une simulation : ni Cloudflare Access, ni un vrai iPhone.

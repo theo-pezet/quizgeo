@@ -2,7 +2,8 @@
 
 Serves qa-dist/ (built and verified) over local TLS, one virtual host per
 Worker, with the exact response headers of each `_headers` file, and gives
-Chromium a loopback proxy that only knows the three QA hostnames. Nothing
+the browser (Chromium, or those of PY_BROWSERS) a loopback proxy that only
+knows the three QA hostnames. Nothing
 reaches the network: a request to any other host is refused and reported.
 
 This is a simulation of the hosted configuration, not a check of Cloudflare
@@ -14,6 +15,7 @@ This is a simulation of the hosted configuration, not a check of Cloudflare
 import http.server
 import json
 import mimetypes
+import os
 import pathlib
 import select
 import socket
@@ -105,8 +107,8 @@ class LoopbackProxy(http.server.BaseHTTPRequestHandler):
                     (pair[1] if source is pair[0] else pair[0]).sendall(data)
 
 
-@pytest.fixture(scope="module")
-def hosted(pw, tmp_path_factory):  # noqa: F811
+@pytest.fixture(scope="module", params=[b for b in os.environ.get("PY_BROWSERS", "chromium").split(",") if b])
+def hosted(request, pw, tmp_path_factory):  # noqa: F811
     folder = tmp_path_factory.mktemp("tls")
     subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=qa-simulation",
                     "-keyout", str(folder / "key.pem"), "-out", str(folder / "cert.pem")], check=True, capture_output=True)
@@ -119,7 +121,8 @@ def hosted(pw, tmp_path_factory):  # noqa: F811
     proxy = http.server.ThreadingHTTPServer(("127.0.0.1", 0), LoopbackProxy)
     proxy.daemon_threads = True
     threading.Thread(target=proxy.serve_forever, daemon=True).start()
-    browser = pw.chromium.launch(args=["--no-sandbox", "--ignore-certificate-errors"], proxy={"server": f"http://127.0.0.1:{proxy.server_port}"})
+    args = {"args": ["--no-sandbox", "--ignore-certificate-errors"]} if request.param == "chromium" else {}
+    browser = getattr(pw, request.param).launch(**args, proxy={"server": f"http://127.0.0.1:{proxy.server_port}"})
     yield browser
     browser.close()
     proxy.shutdown()
@@ -212,7 +215,9 @@ def test_the_js_runner_refuses_to_be_framed_by_another_site(hosted):
         if refused:
             break
         p.wait_for_timeout(100)
-    assert refused and ACADEMY in refused[0], refused
+    # WebKit names the page it refused, and not who may show it.
+    named = JS_RUNNER if hosted.browser_type.name == "webkit" else ACADEMY
+    assert refused and named in refused[0], refused
     context.close()
 
 
