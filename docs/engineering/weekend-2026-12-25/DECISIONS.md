@@ -2489,3 +2489,13 @@ La compétence « page d'arrivée » n'avait qu'un exercice : une compétence pr
 **Contrôles.** Dix-huit erreurs plausibles refusées par le contrôle prévu avec le bon message, une autre bonne page acceptée.
 
 **Limites.** Les règles lisent des mots et des chiffres : une vantardise hors de la liste passe. Entreprise et chiffres inventés. L'exercice dit de demander l'accord d'un client avant de le nommer, il ne peut pas le vérifier.
+
+## D-291 — SQL : le rapport qui lit toute la table, et des synonymes surveillés
+
+**L'exercice.** `py9.sql-slow` : un rapport juste mais lent. L'apprenant crée un index et réécrit la condition pour que la base puisse s'en servir. Le correcteur lit le plan de SQLite, pas la forme de la requête : une autre écriture qui lit seulement le mois est acceptée.
+
+**La recherche.** Un mot écrit dans deux lignes de synonymes ne menait plus qu'à la dernière, sans erreur nulle part ; les deux sujets sont maintenant trouvés. « ajax » et trois autres mots visaient un nom qui n'existe pas dans la recherche. Un test parcourt désormais toutes les destinations dans la page.
+
+**Contrôles.** 60 tirages sans échec, huit mauvaises réponses refusées, deux autres bonnes réponses acceptées. Les mutants survivants ne changent que les données d'exemple. Le même genre de doublon a été cherché dans tout le code : cinq cas aux valeurs identiques, sans effet.
+
+**Limites.** SQLite seulement ; index sur plusieurs colonnes et coût des écritures seulement cités. La durée n'est pas mesurée, seul le plan est lu.

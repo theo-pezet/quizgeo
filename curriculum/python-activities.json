@@ -3032,6 +3032,19 @@
    ]
   },
   {
+   "id": "python:py9.sql-slow",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-queries.debug"
+   ]
+  },
+  {
    "id": "python:py9.srv-online",
    "version": 1,
    "module": "server-first-steps",
@@ -6263,6 +6276,11 @@
    "from": "python:py9.sql-forget",
    "type": "practises",
    "to": "concept:sql-from-python"
+  },
+  {
+   "from": "python:py9.sql-slow",
+   "type": "practises",
+   "to": "concept:sql-queries"
   },
   {
    "from": "python:py9.srv-online",

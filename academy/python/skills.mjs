@@ -84,6 +84,7 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("sql-from-python", "interpret", "Explain joins, NULL aggregates and parameterised queries"),
   S("sql-queries", "read", "Read one table in SQL: choose columns, keep rows, sort and count"),
   S("sql-queries", "write", "Write SQL that filters, sorts and groups, missing values included"),
+  S("sql-queries", "debug", "Repair an SQL query that reads the whole table"),
   S("sql-queries", "interpret", "Predict what an SQL query returns, and say what its numbers mean"),
   S("sql-joins", "write", "Join tables in SQL without losing or repeating rows"),
   S("sql-joins", "debug", "Repair an SQL query whose total is wrong"),

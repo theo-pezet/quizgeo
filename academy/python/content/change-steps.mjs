@@ -61,6 +61,27 @@ print(forget_customer(conn, "ada@example.com"))
 print(conn.execute("SELECT * FROM newsletter").fetchall())
 print(conn.execute("SELECT * FROM orders").fetchall())
 `;
+const SLOW = `import sqlite3
+
+
+def prepare(conn):
+    conn.execute("CREATE INDEX IF NOT EXISTS orders_placed ON orders (placed)")
+
+
+def month_total(conn, month):
+    row = conn.execute("SELECT COUNT(*), COALESCE(SUM(amount), 0) FROM orders WHERE placed >= ? AND placed < ?", (month + "-01", month + "-32")).fetchone()
+    return tuple(row)
+
+
+conn = sqlite3.connect(":memory:")
+conn.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, placed TEXT, amount REAL)")
+days = [f"{year}-{month:02}-{day:02} 18:30" for year in (2025, 2026) for month in range(1, 13) for day in range(1, 29)]
+conn.executemany("INSERT INTO orders (placed, amount) VALUES (?, 20)", [(day,) for day in days])
+prepare(conn)
+print(month_total(conn, "2026-03"))
+# How does the database find the rows? SCAN: it reads them all. SEARCH: it uses the index.
+print(conn.execute("EXPLAIN QUERY PLAN SELECT amount FROM orders WHERE placed >= '2026-03-01' AND placed < '2026-03-32'").fetchall())
+`;
 const starter = (solution, from, to) => solution.slice(0, solution.indexOf(from) + from.length) + "\n    ...\n\n\n" + solution.slice(solution.indexOf(to));
 
 export const CHANGE_STEPS = [
@@ -346,5 +367,124 @@ def test_another_shop():
       ["Is it really Ada?", "Before you delete, check that the message comes from the owner of the address. Otherwise anybody can remove a customer."],
     ],
     takeaway: "To delete is not always to remove a row. First ask who still needs it, and for what: then take away only the person.",
+  },
+  {
+    id: "py9.sql-slow",
+    version: 1,
+    kind: "debug",
+    mobile: ["py-sql-1"],
+    title: "Repair: the report that reads everything",
+    concepts: ["sql-queries"],
+    skill: "python.sql-queries.debug",
+    goal: "Make a query read one month of orders instead of the whole table, without changing its result.",
+    instructions: [
+      "The report of the month was immediate two years ago. Today it takes a minute, and the table grows each day. The result is right: only the way to find it is slow.",
+      "To find a word in a book, you can read every page, or open the index at the end. A database does the same. Without an index on the date, it reads all the orders. With one, it goes straight to March.",
+      "Write prepare(conn): it creates an index on the column placed of the table orders. It can be called again each morning without an error.",
+      "An index sorts the dates as they are written. substr(placed, 1, 7) makes another text for each row, so the index is of no use. Repair month_total(conn, month): compare the column placed itself with the start and the end of the month. The result stays the same, also for the last evening of the month and for a month without orders.",
+    ],
+    starter: `import sqlite3
+
+
+def prepare(conn):
+    pass
+
+
+def month_total(conn, month):
+    row = conn.execute("SELECT COUNT(*), COALESCE(SUM(amount), 0) FROM orders WHERE substr(placed, 1, 7) = ?", (month,)).fetchone()
+    return tuple(row)
+
+
+conn = sqlite3.connect(":memory:")
+conn.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, placed TEXT, amount REAL)")
+days = [f"{year}-{month:02}-{day:02} 18:30" for year in (2025, 2026) for month in range(1, 13) for day in range(1, 29)]
+conn.executemany("INSERT INTO orders (placed, amount) VALUES (?, 20)", [(day,) for day in days])
+prepare(conn)
+print(month_total(conn, "2026-03"))
+# How does the database find the rows? SCAN: it reads them all. SEARCH: it uses the index.
+print(conn.execute("EXPLAIN QUERY PLAN SELECT amount FROM orders WHERE placed >= '2026-03-01' AND placed < '2026-03-32'").fetchall())
+`,
+    solution: SLOW,
+    tests: tests(`import sqlite3
+
+def _shop(orders):
+    conn = sqlite3.connect(":memory:")
+    conn.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, placed TEXT, amount REAL)")
+    conn.executemany("INSERT INTO orders (placed, amount) VALUES (?, ?)", orders)
+    conn.commit()
+    return conn
+
+ORDERS = [("2026-02-28 23:59", 10.0), ("2026-03-01 00:00", 20.0), ("2026-03-15 12:00", 30.0), ("2026-03-31 23:59", 40.0), ("2026-04-01 00:00", 50.0), ("2025-03-10 09:00", 60.0), ("2026-12-31 22:10", 70.0), ("2027-01-01 00:05", 80.0)]
+
+def _total(conn, month, expected):
+    got = month_total(conn, month)
+    assert got is not None and got is not ..., "month_total gives nothing back. Is the return missing?"
+    assert isinstance(got, (tuple, list)) and len(got) == 2, f"Two values are expected: the number of orders, then their total. Yours: {got!r}."
+    assert tuple(got) == expected, f"For {month}, {expected} is expected. Yours: {tuple(got)}."
+
+def test_same_result():
+    """The month has the same orders as before, from its first minute to its last evening."""
+    conn = _shop(ORDERS)
+    prepare(conn)
+    _total(conn, "2026-03", (3, 90))
+    _total(conn, "2026-12", (1, 70))
+    _total(conn, "2026-07", (0, 0))
+
+def test_prepare_again():
+    """The index is made once. Calling prepare again changes nothing and stops nothing."""
+    conn = _shop(ORDERS)
+    prepare(conn)
+    try:
+        prepare(conn)
+    except sqlite3.Error as error:
+        raise AssertionError(f"The second call of prepare stops with: {error}. Add IF NOT EXISTS.")
+    assert conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == len(ORDERS), "prepare must not change the orders."
+    assert any(row[2] == "placed" for index in conn.execute("PRAGMA index_list(orders)").fetchall() for row in conn.execute(f'PRAGMA index_info("{index[1]}")') if row[0] == 0), "No index of the table orders starts with the column placed."
+
+def test_reads_the_month_only():
+    """The database goes straight to the month, and does not read all the orders."""
+    conn = _shop(ORDERS)
+    prepare(conn)
+    asked = []
+    conn.set_trace_callback(asked.append)
+    month_total(conn, "2026-03")
+    conn.set_trace_callback(None)
+    asked = [sql for sql in asked if sql.strip().upper().startswith(("SELECT", "WITH"))]
+    assert asked, "month_total does not ask the database anything."
+    for sql in asked:
+        plan = "; ".join(row[3] for row in conn.execute("EXPLAIN QUERY PLAN " + sql))
+        assert "SCAN" not in plan, f"The database still reads all the orders. Its plan: {plan}. Is there an index on placed? Does the query compare placed itself, without substr, strftime or LIKE?"
+
+def test_other_years():
+    """Other orders, different at every test run."""
+    r = _random.Random(SEED)
+    orders = [(f"{r.randint(2024, 2026)}-{r.randint(1, 12):02}-{r.randint(1, 28):02} {r.randint(0, 23):02}:{r.randint(0, 59):02}", float(r.randint(5, 90))) for _ in range(400)]
+    conn = _shop(orders)
+    prepare(conn)
+    for _ in range(10):
+        month = f"{r.randint(2024, 2026)}-{r.randint(1, 12):02}"
+        mine = [amount for placed, amount in orders if placed.startswith(month)]
+        _total(conn, month, (len(mine), sum(mine)))`),
+    wrong: [
+      but(SLOW, ["WHERE placed >= ? AND placed < ?\", (month + \"-01\", month + \"-32\")", "WHERE substr(placed, 1, 7) = ?\", (month,)"]),
+      but(SLOW, ["WHERE placed >= ? AND placed < ?\", (month + \"-01\", month + \"-32\")", "WHERE placed LIKE ?\", (month + \"%\",)"]),
+      but(SLOW, ["placed < ?", "placed <= ?"], ["month + \"-32\"", "month + \"-31\""]),
+      but(SLOW, ["month + \"-01\"", "month + \"-02\""]),
+      but(SLOW, ["IF NOT EXISTS ", ""]),
+      but(SLOW, ["orders (placed)", "orders (amount)"]),
+      but(SLOW, ["COALESCE(SUM(amount), 0)", "SUM(amount)"]),
+      but(SLOW, ["    conn.execute(\"CREATE INDEX", "    return\n    conn.execute(\"CREATE INDEX"]),
+    ],
+    hints: [
+      "Two repairs are needed: the index, and a WHERE that can use it. One alone changes nothing. Run the program and read its last line: SCAN or SEARCH?",
+      "CREATE INDEX IF NOT EXISTS orders_placed ON orders (placed). The first name is yours, and the table and its column come after ON.",
+      "The dates are texts, and they sort well. March goes from \"2026-03-01\" up to \"2026-03-32\", which no day reaches: placed >= ? AND placed < ?.",
+    ],
+    docs: [
+      ["Why not an index on every column?", "Each index is one more list to keep in order: every new order is written there too. Make one for the columns that you search or join often."],
+      ["One question, and not a thousand", "A page that asks the database once for each customer is slow with any index. Ask once, with JOIN or GROUP BY."],
+      ["Measure first", "Before you repair, ask for the plan of the slowest query. In SQLite, write EXPLAIN QUERY PLAN before it. PostgreSQL and MySQL have EXPLAIN."],
+    ],
+    takeaway: "A slow report is rarely a slow machine. Look at how many rows are read, and at how many were needed.",
   },
 ];
