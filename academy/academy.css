@@ -261,6 +261,7 @@ input[type="file"]::file-selector-button:hover {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh; /* without the bar of a phone's browser */
 }
 .brand {
   display: flex;
