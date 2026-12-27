@@ -2956,3 +2956,24 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 **Contrôle.** Un nouveau test choisit chaque modèle sur un écran de téléphone, dans les deux moteurs.
 
 **Limite.** WebKit de Playwright sous Linux : le vrai Safari dessine les listes autrement et n'avait peut-être pas ce défaut.
+
+## D-336 — Graphiques et tests statistiques : des conseils faux
+
+**Pourquoi.** Seize exercices utilisent matplotlib ou SciPy. Ils n'avaient jamais été mesurés : ces bibliothèques manquaient ici (limite de D-145 et D-157). Je les ai installées hors du dépôt.
+
+**Correction des réponses : rien à changer.** 503 programmes fautifs, 161 acceptés. Je les ai lus : aucun ne contredit la consigne (données d'exemple, conversions sans effet, rapport d'une fonction fournie).
+
+**Conseils après une faute : à corriger.** 204 programmes contenant une faute courante. Python propose le nom le plus proche, et l'Academy le répétait :
+
+| L'apprenant écrit | Ancien conseil | Nouveau |
+|---|---|---|
+| `ax.ylabel("Sales")` | Did you mean clabel? | Add set_ before the name: ax.set_ylabel(…) |
+| `ax.ylim(0, 100)` | Did you mean relim? | ax.set_ylim(…) |
+| `ax = plt.subplots()` | « a list has .append() » | Two things: fig, ax = plt.subplots() |
+| `stats` sans import | vérifier l'orthographe | from scipy import stats |
+
+Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mjs`), seulement si le programme utilise ces bibliothèques. Les bonnes propositions de Python restent.
+
+**Contrôle.** Mêmes conseils avec les versions exactes de l'atelier (matplotlib 3.10.8, SciPy 1.18.0) et avec les dernières. 24 tests.
+
+**Limites.** Fautes choisies par moi, pas relevées chez de vrais apprenants. `stats.t.pff` : la page cite les quatre fonctions possibles, sans choisir. Présent aussi dans QA9.
