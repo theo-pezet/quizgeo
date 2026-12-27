@@ -77,7 +77,13 @@ export const FORMS_GUEST_CODE = String.raw`
   function method(name, value) { define(Element.prototype, name, { value: value }); }
   method("addEventListener", function (type, handler) {
     if (typeof handler !== "function") throw new TypeErr("addEventListener needs a function as its second argument. Pass the function itself, without parentheses.");
-    listen(refOf(this), StringOf(type), handler);
+    // The third argument was ignored: a function for one click ran at each click.
+    var once = arguments.length > 2 && arguments[2] !== null && typeof arguments[2] === "object" && !!arguments[2].once, done = false;
+    listen(refOf(this), StringOf(type), !once ? handler : function (event) {
+      if (done) return;
+      done = true;
+      apply(handler, this, [event]);
+    });
   });
   method("focus", function () { op(refOf(this), "focus"); });
   method("getAttribute", function (name) { return op(refOf(this), "getAttribute", StringOf(name)); });
@@ -174,9 +180,15 @@ export const FORMS_GUEST_CODE = String.raw`
   (lists ? ["querySelectorAll", "addEventListener", "forms"] : ["querySelectorAll", "createElement", "addEventListener", "forms"]).forEach(function (name) {
     define(page, name, { get: function () { throw unsupported("document." + name, keys && name === "addEventListener" ? "Listen on the element that contains the buttons: a key press goes up to its parents." : "Use document.querySelector('#id')."); } });
   });
+  [["body", "Use document.querySelector('main')."], ["documentElement", "Use document.querySelector('main')."], ["head", "This page only has a <main>."], ["title", "Change the text of the <h1> instead."],
+    ["getElementsByTagName", "Use document.querySelector('#id')."], ["getElementsByClassName", "Use document.querySelector('.name')."], ["getElementsByName", "Use document.querySelector('#id')."],
+    ["createTextNode", lists ? "append takes a text too: line.append('Oak lamp')." : "Use textContent."], ["createDocumentFragment", lists ? "Use append with several elements: list.append(first, second)." : "Use textContent."],
+    ["removeEventListener", "Listeners are cleared on every run."]
+  ].forEach(function (one) { define(page, one[0], { get: function () { throw unsupported("document." + one[0], one[1]); }, set: function () { throw unsupported("document." + one[0], one[1]); } }); });
   if (keys) define(page, "activeElement", { enumerable: true, get: function () { var ref = active(); return ref === null ? null : wrap(ref); } });
   define(globalThis, "document", { value: freeze(page), enumerable: true });
-  define(globalThis, "console", { value: freeze({ log: function () { apply(log, null, arguments); } }), enumerable: true });
+  function show() { apply(log, null, arguments); }
+  define(globalThis, "console", { value: freeze({ log: show, info: show, warn: show, error: show, debug: show, table: show }), enumerable: true });
 
   // Runs one listener. Returns "p" (default prevented), "s" (stopped), "ps" or "".
   function dispatch(handler, type, targetRef, currentRef, alreadyPrevented, key) {

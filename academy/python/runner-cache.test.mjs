@@ -9,7 +9,7 @@ import test from "node:test";
 const read = (p) => readFileSync(new URL(`../python-runner/${p}`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 // One line for each name. A published line never changes: take a new name.
 const KNOWN = {
-  "skilltrail-python-runner-314.0.8-v4": "876157c313b243362e26289ca4e86514", // not published yet: this line may still change
+  "skilltrail-python-runner-314.0.8-v4": "85bf6c34b3ff1447648fe310b1f09d76", // not published yet: this line may still change
 };
 
 test("a cached runner file that changes takes a new cache name", () => {

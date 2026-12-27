@@ -112,3 +112,8 @@ test("other right answers pass, or are refused with advice", async () => {
     else assert.ok(!problem && C.gradeForms(item, seed, observations).passed, `${label}: ${JSON.stringify(problem)}`);
   }
 });
+
+test("every JavaScript activity of the web modules has been tried with an answer written another way", () => {
+  const without = C.FORMS_ALL_ITEMS.filter((item) => item.model && !item.language && !OTHER_ANSWERS[item.id]).map((item) => item.id);
+  assert.deepEqual(without, []);
+});

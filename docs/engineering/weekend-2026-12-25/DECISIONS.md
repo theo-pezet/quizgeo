@@ -2529,3 +2529,40 @@ Le premier laboratoire JavaScript (Modules 2 et 3) avait le même défaut, avec 
 **Menace.** Aucune nouvelle fonction de l'hôte n'est exposée : `tagName` lit la balise d'un élément de la page virtuelle déjà lisible, les autres ne font que lever une erreur. `LIMITS`, l'isolation et les contrats de page sont inchangés.
 
 **Limites.** Un programme qui teste `if (element.closest)` s'arrête désormais avec un message au lieu de continuer. Un test non publié (Module 10) attendait `undefined` pour `hidden` : il attend maintenant le message. `document.body`, `document.title` et les propriétés rares de l'événement ne sont pas traités.
+
+## D-296 — Runner web : quatre-vingts habitudes essayées une par une
+
+Suite de D-295 : j'ai fait exécuter quatre-vingts lignes que l'on trouve partout, et lu chaque réponse.
+
+- `addEventListener(…, { once: true })` était accepté et ignoré : la fonction repartait à chaque clic. Il fonctionne maintenant, et l'essai le prouve avec trois clics.
+- `document.body`, `document.title`, `getElementsByClassName`, `createTextNode`… valaient `undefined` ou donnaient un message vague : message et conseil.
+- `console.error`, `warn`, `info`, `debug`, `table` arrêtaient le programme : ils écrivent comme `log`.
+- Conseils faux corrigés : `Date.now()` répondait « Did you mean Math? », `new Set` proposait un objet au lieu de `filter`, `$`, `confirm`, `Intl` et `structuredClone` recevaient « mettez des guillemets ».
+
+**Limites.** Essais faits sur une page de liste seulement. `console.table` écrit une ligne simple, pas un tableau. `document.cookie` reste `undefined`. Les conseils sont relus par moi seul.
+
+## D-297 — Chaque activité JavaScript essayée avec une réponse juste écrite autrement
+
+Vingt-neuf activités (premiers pas, étapes, qualité, serveur, mesure, menu au clavier) n'avaient pas encore cette vérification. J'ai écrit 51 réponses justes, comme les écriraient un développeur pressé, un débutant ou un assistant : aucune n'est refusée à tort. Un test exige maintenant au moins une telle réponse pour chaque activité JavaScript des modules web.
+
+Les écritures refusées ont révélé cinq conseils à reprendre : `??` (l'ancien conseil faisait perdre un vrai 0, je m'y suis pris moi-même), les valeurs par défaut, `const [a] =`, la copie d'objet avec `...`, et le nom `top`, refusé sans explication.
+
+**Limites.** Réponses et conseils écrits par l'auteur des activités. Le périmètre du langage ne change pas : `??`, `switch`, la déstructuration restent refusés, comme le demandent des tests publiés.
+
+## D-298 — « Which carrier should we choose? », deuxième outil d'aide à la décision
+
+`forms-case-carrier`, deuxième activité de la compétence `web.decision-tool.apply`, qui n'en avait qu'une. Trois transporteurs, un prix par mois et un prix par colis. La page nomme le moins cher, ou garde celui d'aujourd'hui, puis refait le calcul avec moitié moins et deux fois plus de colis : si le choix change, l'estimation mérite une vérification avant de signer.
+
+**Contrôles.** Treize programmes faux refusés, deux autres réponses justes acceptées, 400 tirages sans égalité ambiguë.
+
+**Limites.** Prix inventés. Pas de contrat, de poids ni de délai de livraison. L'activité n'est pas une étape du parcours « livraison ».
+
+## D-299 — Python : les lignes qui marchent ailleurs, mais pas ici
+
+Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de tutoriels ou d'assistants.
+
+**Constat.** `input("Your name? ")`, la première fonction de presque tous les cours, donnait « I/O error » sans conseil. Un conseil existait, mais écrit pour le message du Python d'un ordinateur (`EOFError`) ; celui de l'atelier est différent (`OSError 29`), et le test utilisait le mauvais. `requests` répondait qu'il fallait ajouter le paquet ; `pip install`, « il manque deux points » ; `flask` ou `sklearn`, « vérifiez l'orthographe » ; `df.append`, « ce tableau n'a pas de colonne append ».
+
+**Décision.** `python/workspace-slips.mjs` dit pourquoi la ligne s'arrête et quoi écrire : réseau fermé, terminal, carnet Jupyter, secret, programme lancé par un autre, Excel, noms que pandas a changés. `plt.show()` n'affiche plus d'avertissement au-dessus d'un graphique correct. Aucune ouverture : le réseau et les paquets restent fermés. Le défaut existe dans QA9.
+
+**Limites.** `os.system()` ne fait rien et ne dit rien. La liste de paquets est la mienne.

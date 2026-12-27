@@ -9,7 +9,7 @@ import * as S from "./forms-storage.mjs";
 import { CASE_ITEMS, CASE_SKILLS } from "./case-curriculum.mjs";
 
 const runner = await createNodeFormsRunner();
-const [tool] = CASE_ITEMS;
+const [tool, carrier] = CASE_ITEMS;
 const SEEDS = [0, 1, 7919, 123456789, 0xffffffff];
 
 async function grade(exercise, seed, code) {
@@ -25,7 +25,7 @@ async function grade(exercise, seed, code) {
 const failed = (g) => g.checks.filter((c) => !c.passed).map((c) => c.id);
 
 // Frozen once published: any difference needs a new version, not a new value here.
-const FINGERPRINTS = { "atlas.forms-case-delivery@1": "aa66faf97b94b543b064ffe109bd857e" };
+const FINGERPRINTS = { "atlas.forms-case-delivery@1": "aa66faf97b94b543b064ffe109bd857e", "atlas.forms-case-carrier@1": "a594ba78ee06e0649a00d082d790bf2b" };
 function fingerprint(exercise) {
   const { solution, solutionNote, hints, concept, example, ...frozen } = exercise;
   const facts = { ...frozen, model: undefined, scenarios: undefined, harness: undefined, plans: SEEDS.map((seed) => C.buildFormsPlan(exercise, seed)) };
@@ -92,11 +92,26 @@ const MUTANTS = [
   ["empties the lines before the check", "  const text = leaveField.value;", '  list.textContent = "";\n  const text = leaveField.value;', ["wrong-value"]],
   ["refuses 100", "leave > 100", "leave >= 100", ["live-field", "wrong-value"]],
 ];
+const CARRIER_MUTANTS = [
+  ["forgets the price of the month", "return carrier.month + carrier.parcel * parcels", "return carrier.parcel * parcels", ["costs-right", "best-carrier", "keep-carrier", "wrong-guess"]],
+  ["leaves today's carrier for the same cost", "< cost(choice, parcels)", "<= cost(choice, parcels)", ["keep-carrier"]],
+  ["always names a change", "if (choice === today)", "if (false)", ["keep-carrier"]],
+  ["looks at the field in the doubt", 'best(parcels / 2).name', 'best(parcels).name', ["wrong-guess"]],
+  ["doubles the wrong way", "best(parcels * 2)", "best(parcels + 2)", ["wrong-guess"]],
+  ["gives the cost instead of the saving", "cost(today, parcels) - cost(choice, parcels)", "cost(choice, parcels)", ["best-carrier"]],
+  ["never updates", 'parcelsField.addEventListener("input", show);', "", ["costs-right", "best-carrier", "keep-carrier", "wrong-guess", "field-followed"]],
+  ["accepts an empty field", 'text === "" || ', "", ["field-followed"]],
+  ["accepts less than 0", "parcels < 0 || ", "", ["field-followed"]],
+  ["accepts half a parcel", " || parcels % 1 !== 0", "", ["field-followed"]],
+  ["refuses 0", "parcels < 0", "parcels <= 0", ["field-followed"]],
+  ["leaves the old doubt", '    doubt.textContent = "";\n', "", ["field-followed"]],
+  ["keeps the old lines", '  list.textContent = "";\n', "", ["costs-right", "field-followed"]],
+];
 test("plausible wrong programs fail the check that targets their mistake", async () => {
-  for (const [label, from, to, expected] of MUTANTS) {
-    assert.ok(tool.solution.includes(from), `${label} no longer matches the solution`);
+  for (const [exercise, mutants] of [[tool, MUTANTS], [carrier, CARRIER_MUTANTS]]) for (const [label, from, to, expected] of mutants) {
+    assert.ok(exercise.solution.includes(from), `${label} no longer matches the solution`);
     for (const seed of SEEDS) {
-      const got = failed(await grade(tool, seed, tool.solution.replace(from, to)));
+      const got = failed(await grade(exercise, seed, exercise.solution.replace(from, to)));
       for (const check of expected) assert.ok(got.includes(check), `${label}, seed ${seed}: ${check} should fail, got ${got}`);
     }
   }
@@ -116,6 +131,21 @@ test("no draw depends on the last decimal, and other shops stay possible", () =>
           const x = row.result - (row.new_result * leave) / 100;
           assert.ok(x > 0 && Math.abs((x % 1) - 0.5) > 0.004, `${seed} ${scenario.label} ${x}`);
         }
+      }
+    }
+  }
+});
+
+test("the brief of the carriers never leaves two answers possible", () => {
+  for (let seed = 0; seed < 400; seed += 1) for (const scenario of C.buildFormsPlan(carrier, seed)) {
+    const file = new Function(`${scenario.append}; return readCarriers();`)();
+    for (const text of ["60", ...scenario.actions.map((a) => a.value)].slice(scenario.generated ? 1 : 0)) {
+      const n = Number(text);
+      if (text === "" || n < 0 || n % 1) continue;
+      for (const x of [n / 2, n, n * 2]) {
+        const costs = file.carriers.map((one) => one.month + one.parcel * x), low = Math.min(...costs);
+        const names = file.carriers.filter((one, i) => costs[i] === low).map((one) => one.name);
+        assert.ok(names.length === 1 || names.includes(file.today), `${seed} ${scenario.label} ${x}: ${names}`);
       }
     }
   }
