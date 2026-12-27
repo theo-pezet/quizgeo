@@ -21,5 +21,7 @@ test("every browser test file runs in exactly one part, for each browser", () =>
   const runs = (browser, f) => parts.filter((p) => p.browsers.includes(browser) && filesOf(p).includes(f)).map((p) => p.name);
   for (const f of files) assert.equal(runs("chromium", f).length, 1, `${f}: ${runs("chromium", f)}`);
   for (const f of files) assert.equal(runs("webkit", f).length, 1, `${f}, webkit: ${runs("webkit", f)}`);
+  // What keeps the learner's code away from the application: every engine.
+  for (const browser of ["chromium", "firefox", "webkit"]) assert.equal(parts.filter((p) => p.browsers.includes(browser) && p.tests.includes("prototypes/atlas-js-isolation-poc/tests")).length, 1, browser);
   for (const f of files.filter((x) => x.startsWith("test_atlas") || x === "test_python.py")) assert.equal(runs("firefox", f).length, 1, `${f}, firefox: ${runs("firefox", f)}`);
 });

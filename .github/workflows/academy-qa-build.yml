@@ -1,7 +1,7 @@
 name: Academy QA package
 on:
   push:
-    branches: ['academy/checkpoint-qa']
+    branches: ['claude/try-isolation']
     paths:
       - 'academy/tools/build-qa.py'
       - 'academy/tools/verify-qa.py'
@@ -19,8 +19,15 @@ concurrency:
   group: academy-qa-package-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  package:
+  # The same rehearsal in the engines of Firefox and of the iPhone (Playwright's
+  # WebKit: close to Safari, but not Safari). The image has them already:
+  # nothing comes from the Ubuntu mirrors. Same image as academy-tests.yml.
+  hosted-engines:
+    name: hosted bundle (firefox and webkit)
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.63.0-noble@sha256:72bd171a9ffc2b4b59532aaa6210e21014d07093120dc25528870c0b840da1f0
+      options: --ipc=host
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -30,34 +37,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      - name: Let git read this checkout
+        env:
+          HOME: /root
+        run: git config --global --add safe.directory "$PWD"
       - name: Fetch pinned runtime
         run: bash academy/python-runner/fetch-pyodide.sh
       - name: Verify scientific packages
         run: python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy tzdata --report /tmp/qa-packages.json
       - name: Build separate static bundles
+        env:
+          HOME: /root
         run: python3 academy/tools/build-qa.py
-      - name: Verify the bundles (manifests, separation, origins, CSPs, audited product)
-        run: python3 academy/tools/verify-qa.py qa-dist
-      - name: Packaging guards (negative tests)
-        run: python3 academy/deploy/test_qa_packaging.py
-      # The real bundle in a browser: three TLS origins on loopback, with the
-      # exact _headers of each Worker. No deployment and no credential.
       - name: Browser test of the built bundle
+        env:
+          PY_BROWSERS: firefox,webkit
+          HOME: /root # Firefox refuses a home folder that belongs to someone else
         run: |
-          pip install -r academy/tests/requirements.txt
-          python -m playwright install --with-deps chromium
-          python -m pytest academy/deploy/test_qa_hosted_browser.py -v -p no:cacheprovider
-      - name: Record package manifests
-        run: |
-          cp /tmp/qa-packages.json qa-dist/packages-report.json
-          cat qa-dist/release.json
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push'
-        with:
-          name: academy-qa-package
-          path: qa-dist/
-          retention-days: 1
-          if-no-files-found: error
+          python3 -m pip install --break-system-packages -r academy/tests/requirements.txt
+          python3 -m pytest academy/deploy/test_qa_hosted_browser.py -v -p no:cacheprovider

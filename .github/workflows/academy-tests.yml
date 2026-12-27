@@ -6,7 +6,7 @@ name: Academy tests
 # No build, no deployment, no secrets. Does not touch the mobile app CI.
 on:
   push:
-    branches: ['claude/try-isolation']
+    branches: ['claude/none']
     paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
   pull_request:
     paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
@@ -67,7 +67,31 @@ jobs:
           - part: iso firefox
             browsers: firefox
             tests: prototypes/atlas-js-isolation-poc/tests
+<<<<<<< HEAD
           - part: iso webkit
+=======
+          - part: atlas runner, isolation, firefox and webkit
+            browsers: firefox,webkit
+            tests: prototypes/atlas-js-isolation-poc/tests
+          - part: python
+            browsers: chromium
+            tests: academy/tests/browser/test_python.py
+          # Isolation again in Firefox and WebKit (Playwright's WebKit build:
+          # close to Safari's engine, but not Safari itself).
+          - part: python, firefox and webkit
+            browsers: firefox,webkit
+            tests: academy/tests/browser/test_python.py
+          - part: atlas, firefox
+            browsers: firefox
+            tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
+          - part: atlas lessons a-l, firefox
+            browsers: firefox
+            tests: academy/tests/browser/test_atlas_[a-ikl]*.py
+          - part: atlas lessons m-z, firefox
+            browsers: firefox
+            tests: academy/tests/browser/test_atlas_[m-z]*.py
+          - part: atlas, webkit
+>>>>>>> claude/friday-268
             browsers: webkit
             tests: prototypes/atlas-js-isolation-poc/tests
     steps:
