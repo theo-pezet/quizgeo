@@ -65,6 +65,7 @@ export const ALREADY_HERE = Object.freeze({
     item("Budgeting & Forecasting", "Finance", "l-chapter-budgeting"),
     mission("bud.finance-words", "The words of the finance team: EBITDA, depreciation, working capital"),
     mission("exec.agency", "Work with an agency: the brief, the price, the way out"),
+    mission("exec.hiring", "Hire someone: the need, the cost, a fair choice"),
     mission("exec.benchmark", "Compare yourself with the others: benchmarks and market share"),
     mission("mission.qbr", "Mission: Quarterly Marketing Budget Review"),
     mission("mission.quarter", "Mission: Run a quarter"),

@@ -2507,3 +2507,9 @@ Aucune activité ne parlait de crise, alors qu'un directeur marketing en écrit 
 **Contrôles.** Chaque chiffre recalculé dans un test séparé, erreurs habituelles nommées, parcours complet à 390 px. La règle européenne citée (choix entre au moins deux solutions : réparation, remplacement, remboursement ; modèle d'avis de rappel) a été vérifiée par une recherche : règlement (UE) 2023/988, articles 36 et 37, et règlement d'exécution 2024/1435.
 
 **Limites.** Cas et chiffres inventés ; 6 lampes sur 40 est un petit essai, c'est dit. Pas un conseil juridique : l'autorité à prévenir, les délais et le modèle d'avis ne sont pas détaillés. Le texte de l'apprenant n'est pas noté.
+
+## D-293 — Leçon « Hire someone: the need, the cost, a fair choice »
+
+Le recrutement manquait, et la leçon sur l'agence s'arrêtait à « une agence ou une personne ? ». Trois exercices : le coût réel de la première année (charges, mise en route), le choix entre deux personnes avec des poids écrits avant l'entretien, puis le poste paie-t-il avec l'estimation prudente ? Trois réponses possibles au dernier : recruter, essayer d'abord, ne pas recruter.
+
+**Limites.** Chiffres inventés ; les charges varient selon le pays et le salaire, c'est dit. Le mois d'apprentissage compté pour moitié est une convention. « Les études sont d'accord » sur l'entretien structuré est dit sans source dans la leçon. Pas de droit du travail, ni de licenciement. Relu par l'auteur seulement.

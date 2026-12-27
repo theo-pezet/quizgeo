@@ -481,3 +481,4 @@
 - PR 200 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `5e49d79`.
 - SQL : « the report that reads everything » (D-291) ; garde sur les synonymes de la recherche.
 - Mission « The lamp that gets too hot » : rappel de produit et message de crise (D-292).
+- Leçon « Hire someone » : coût, choix équitable, rentabilité du poste (D-293).

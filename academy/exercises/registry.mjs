@@ -20,6 +20,7 @@ import * as alarm from "./alarm.mjs";
 import * as resale from "./resale.mjs";
 import * as reach from "./reach.mjs";
 import * as benchmark from "./benchmark.mjs";
+import * as hiring from "./hiring.mjs";
 import * as agency from "./agency.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
@@ -211,6 +212,9 @@ export const EXERCISES = {
   "exec.benchmark-share@1": benchmark.benchmarkShare,
   "exec.benchmark-mix@1": benchmark.benchmarkMix,
   "exec.benchmark-gap@1": benchmark.benchmarkGap,
+  "exec.hiring-cost@1": hiring.hiringCost,
+  "exec.hiring-score@1": hiring.hiringScore,
+  "exec.hiring-worth@1": hiring.hiringWorth,
   "acq.reach-people@1": reach.reachPeople,
   "acq.reach-two@1": reach.reachTwo,
   "acq.reach-known@1": reach.reachKnown,
