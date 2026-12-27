@@ -3191,3 +3191,9 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Toute la case réagit, à la souris aussi. Sur écran tactile, titres, cases à cocher et curseurs de réglage sont plus hauts.
 
 **Contrôle.** Un test touche deux coins d'une case : rouge avant, vert après. **Limite.** Mesures dans Chromium, sans vrai doigt. L'aperçu des pages de l'apprenant n'est pas concerné.
+
+## D-360 — Le téléphone tenu à l'horizontale
+
+**Constat.** Jamais regardé avant ce jour. À 844 × 390, l'accueil, le tableur, un formulaire et une leçon JavaScript se lisent bien, sans débordement ; le menu de gauche défile jusqu'à Settings. Un doute : dans Safari, `100vh` compte la barre du navigateur, et le bas du menu peut rester caché dessous.
+
+**Décision.** Le menu prend la hauteur réellement visible (`100dvh`, lu par Safari depuis la version 15.4 ; l'ancienne valeur reste avant, pour les autres). **Limite.** Effet non observable ici : il faut un vrai iPhone.
