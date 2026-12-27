@@ -32,7 +32,7 @@
 | Jeudi 24 | 17 | D-001 à D-041 | QA8 puis QA9 mises en ligne. Formulaires et Modules 5 à 7 du web, projets Python, premières erreurs expliquées |
 | Vendredi 25 | 55 | D-042 à D-141 | Partir de zéro en Python, SQL, web et tableur. Git, accessibilité, premier modèle. Sauvegardes réunies entre deux appareils |
 | Samedi 26 | 56 | D-142 à D-282 | Réponses écrites autrement acceptées. Missions et leçons de marketing et de finance. Lexique, sécurité des sites |
-| Dimanche 27 | 31 et plus | D-283 à D-360 | Peu de contenu nouveau, surtout de la solidité : lenteurs, progression abîmée, iPhone, fautes silencieuses expliquées |
+| Dimanche 27 | 37 | D-283 à D-362 | Peu de contenu nouveau, surtout de la solidité : lenteurs, progression abîmée, iPhone, fautes silencieuses expliquées |
 
 ## Ce que tu as à faire
 
@@ -52,6 +52,7 @@
 - **Aucun débutant réel n'a essayé.** Tout a été écrit et relu par moi seul.
 - Les tests des pages passent aussi dans WebKit, le moteur de l'iPhone. Les 37 tests qui attaquent l'isolation du JavaScript de l'apprenant y passent aussi, et le paquet à publier y a été répété avec ses vrais réglages. Mais rien n'a été essayé sur un vrai téléphone, avec un vrai lecteur d'écran, ni derrière Cloudflare.
 - Le premier chargement pèse 2,3 Mo, deux fois QA9 : 3 secondes en 4G simulée, 13 en 4G lente. Les visites suivantes sont courtes.
+- **Deux petites fautes de texte sont connues** et restent dans QA12 : « twenty » au lieu de 21 dans une note, et `records` au lieu de `record` dans une consigne (D-362).
 - Les deux programmes qui exécutent le code des apprenants ont changé. Leurs tests d'isolation passent, mais personne d'autre que moi ne les a relus.
 
 ## Un écart à connaître
