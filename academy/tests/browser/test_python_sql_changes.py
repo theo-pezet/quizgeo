@@ -10,6 +10,7 @@ from test_python_sql import check, solution
 @pytest.mark.parametrize("ex, shown, break_it, said", [
     ("py9.sql-price", "(1, 'Oak lamp', 49.0)", ("    with conn:", "    if True:"), "was not saved"),
     ("py9.sql-forget", "(1, 2)", ("SET name = NULL, email = NULL", "SET email = NULL"), "must be NULL"),
+    ("py9.sql-slow", "SEARCH orders USING INDEX", (" ON orders (placed)", " ON orders (amount)"), "column placed"),
 ])
 def test_a_wrong_answer_is_told_and_a_right_one_passes(page, ex, shown, break_it, said):  # noqa: F811
     p = page

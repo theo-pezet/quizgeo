@@ -36,3 +36,18 @@ def test_search_finds_web_work_by_its_everyday_name(jspage):  # noqa: F811
         p.fill("#globalSearchInput", asked)
         p.locator("#globalSearchResults .search-result strong").get_by_text(title, exact=True).first.wait_for()
     assert p.errors == []
+
+
+def test_every_other_name_of_the_search_leads_somewhere(jspage):  # noqa: F811
+    """A synonym whose subject was renamed finds nothing, and no one is told."""
+    p = jspage
+    p.set_viewport_size({"width": 1200, "height": 900})
+    subjects = p.evaluate("import('/search.mjs').then((m) => [...new Set(Object.values(m.SYNONYMS))])")
+    p.click("#globalSearchBtn")
+    dead = []
+    for subject in subjects:
+        p.fill("#globalSearchInput", subject)
+        p.locator("#globalSearchStatus", has_text=f"“{subject}”").wait_for()
+        if not p.locator("#globalSearchResults .search-result").count():
+            dead.append(subject)
+    assert len(subjects) > 150 and dead == []

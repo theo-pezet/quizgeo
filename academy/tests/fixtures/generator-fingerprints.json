@@ -1258,5 +1258,9 @@
  "mission.market.sale@1": "b51db901b9233315",
  "mission.market.trial@1": "ddb4ecf996babb7a",
  "mission.market.moved@1": "df0732b54ae9e48e",
- "mission.market.plan@1": "c56e55add4f32100"
+ "mission.market.plan@1": "c56e55add4f32100",
+ "mission.recall.signal@1": "5b6d642585af1b9e",
+ "mission.recall.wait@1": "2a0af171a0c91f80",
+ "mission.recall.reach@1": "3658540513a427f5",
+ "mission.recall.cost@1": "b1a5a221777836ce"
 }

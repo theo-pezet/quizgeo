@@ -18,6 +18,7 @@ Sept activités, un projet, puis une activité sur les résultats de recherche u
 | `forms-page-share` | le lien partagé : `og:title`, `og:description`, `og:image` et son `alt`, `og:url` |
 | `forms-page-data` | données d'un produit (JSON-LD, schema.org) : prix, stock, image, faux avis à retirer |
 | `forms-page-landing` | la page d'arrivée d'une publicité : promesse, prix, délai et retour avant le formulaire, une seule action, un seul champ, aucune fausse urgence |
+| `forms-page-quote` | la page de devis pour les entreprises : promesse, offre, preuve vérifiable à la place des vantardises, deux champs obligatoires, un seul formulaire (D-290) |
 
 ## Contrat `atlas-page@1`
 

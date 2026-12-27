@@ -2003,5 +2003,202 @@ const landing = {
   ],
 };
 
-export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter, guide, share, product, landing].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
+// ---- A page for companies: the same promise, and a proof --------------------
+
+const CLAIM = /\b(?:hundreds|thousands|dozens) of\b|\btrusted by\b|\bleaders?\b|\bleading\b|\bhappy (?:customers|companies|clients)\b|\bworld[- ]class\b|\binnovative\b/i;
+const quote = {
+  id: "atlas.forms-page-quote", kind: "activity",
+  title: "The page that asks for a quote",
+  summary: "Repair the page for companies: what they get, a proof that can be checked, two questions, one button.",
+  skills: ["web.page-landing.apply"],
+  concept: [
+    "A company rarely buys forty lamps in one click. It asks for a quote: a price for its own case. Someone then compares three shops, and shows one page to a manager. This page must be understood without you.",
+    "Say what they get, in the words of the message that brought them. “Innovative solutions for modern spaces” could be a page about chairs, software or paint. “Lamps for your office” can only be one thing.",
+    "Replace each boast by a fact. “Trusted by hundreds of happy companies” says nothing: everybody writes it. “38 offices in 2025” can be checked, and one customer with a name is worth more than ten logos. Ask this customer before you write its name.",
+    "For each question of the form, ask: can we answer without it? For a price, you need the number of lamps and an address to write to. The job of the person, the budget and the phone can wait for the first answer.",
+    "Two buttons share the attention. The newsletter has its place on another page.",
+  ],
+  example: '<main>\n  <h1>Bowls for your restaurant, from 20 pieces</h1>\n  <p>€9 each instead of €12.50. In 2025, we made the bowls of 14 restaurants.</p>\n  <form action="/bowls" method="post">\n    <label for="mail">Your email</label>\n    <input id="mail" name="email" type="email" required>\n    <label for="bowls">How many bowls?</label>\n    <input id="bowls" name="bowls" type="number" min="20" required>\n    <button>Get my price</button>\n  </form>\n</main>',
+  brief: "Harbor & Pine writes to companies: “Lamps for your office, from 10 pieces. Your quote in one working day.” 300 people open the page, and 2 ask for a quote. The facts that the shop can prove are at the bottom of the page.",
+  tasks: [
+    "First heading: lamps for an office. The quote in one working day comes in it, or just after it.",
+    "Before the form: from 10 lamps, €21 each.",
+    "Remove the boasts. In their place, before the form, give one proof: the 38 offices of 2025, or the library in Lyon with its 60 lamps.",
+    "One form, with two required fields: #email, and #lamps, a number that starts at 10. #message can stay, but it is not required.",
+    "Remove the menu and the newsletter. One button is left, and it says what happens.",
+  ],
+  starter: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For companies | Harbor &amp; Pine</title>
+  <style>
+    img { max-width: 100%; height: auto; }
+    label, input, textarea { display: block; }
+    input, textarea, button { min-height: 44px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#lamps">All our lamps</a>
+    <a href="#story">Our story</a>
+    <a href="#jobs">Work with us</a>
+  </nav>
+  <main>
+    <h1>Innovative solutions for modern spaces</h1>
+    <p>Trusted by hundreds of happy companies, Harbor &amp; Pine is a leader in its field.</p>
+    <img src="lamp.svg" alt="A green lamp on a wooden table" width="600" height="450">
+
+    <form action="/quote" method="post">
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <label for="job">Job</label>
+      <input id="job" name="job" required>
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="budget">Budget</label>
+      <input id="budget" name="budget" required>
+      <label for="lamps">How many lamps?</label>
+      <input id="lamps" name="lamps">
+      <label for="message">Your project</label>
+      <textarea id="message" name="message" rows="6" required></textarea>
+      <button>Submit</button>
+    </form>
+
+    <form action="/letter" method="post">
+      <label for="letter">Receive our newsletter</label>
+      <input id="letter" name="letter" type="email">
+      <button>Subscribe</button>
+    </form>
+
+    <h2>Good to know</h2>
+    <p>From 10 lamps, the Pier lamp costs €21 instead of €24, without VAT. You receive your quote in one working day.</p>
+    <p>In 2025, we made the lamps of 38 offices. The library in Lyon chose 60 of them, delivered in 12 days.</p>
+    <p>Each lamp is guaranteed for five years.</p>
+  </main>
+</body>
+</html>
+`,
+  solution: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lamps for offices | Harbor &amp; Pine</title>
+  <style>
+    img { max-width: 100%; height: auto; }
+    label, input, textarea { display: block; }
+    input, textarea, button { min-height: 44px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lamps for your office: your quote in one working day</h1>
+    <p>From 10 lamps, the Pier lamp costs <strong>€21</strong> instead of €24, without VAT.</p>
+    <p>In 2025, we made the lamps of 38 offices. The library in Lyon chose 60 of them, delivered in 12 days.</p>
+    <img src="lamp.svg" alt="A green lamp on a wooden table" width="600" height="450">
+
+    <form action="/quote" method="post">
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="lamps">How many lamps?</label>
+      <input id="lamps" name="lamps" type="number" min="10" required>
+      <label for="message">Your project, if you want to tell us more</label>
+      <textarea id="message" name="message" rows="3"></textarea>
+      <button>Get my quote</button>
+    </form>
+
+    <h2>Good to know</h2>
+    <p>Each lamp is guaranteed for five years.</p>
+  </main>
+</body>
+</html>
+`,
+  solutionNote: "Again, the facts were already written: they only had to change place. The other questions are not lost. The first answer of the shop can ask for the city and the date, once the person knows that somebody is there. If too many requests are not serious, add one question, and count the quotes that become orders, not only the requests.",
+  hints: [
+    "Read the message that brings people here, then the first heading. Then look for figures on the page: they are all under the forms.",
+    "Move the first two lines of “Good to know” above the form, in the place of “Trusted by…”. Remove the <nav> and the whole second <form>.",
+    "In the form, keep #email, #lamps and #message with their labels. #lamps takes type=\"number\", min=\"10\" and required, and #message loses required.",
+  ],
+  checks: {
+    "promise-first": "The first words are the ones of the message",
+    "offer-clear": "The offer is clear before the form",
+    "proof-real": "A fact takes the place of the boasts",
+    "one-way": "There is one thing to do on this page",
+    "asks-little": "The form asks only what a price needs",
+    "button-speaks": "The button says what happens",
+    "nothing-lost": "The lamp, the shop and the guarantee are still there",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-landing.apply": ["promise-first", "offer-clear", "proof-real", "one-way", "asks-little", "button-speaks"] },
+  rules: [
+    { check: "promise-first", label: "Arriving from the message", wants: "lamps for an office, and a quote in one working day, in the heading or just after it", read: (page) => {
+      const ones = page.all("h1");
+      if (ones.length !== 1) return ones.length ? `The page has ${ones.length} <h1>. Keep one: the promise of the message.` : "The page has no <h1>.";
+      const h1 = page.text(ones[0]);
+      if (!/\blamps?\b/i.test(h1) || !/\boffices?\b/i.test(h1)) return `The first heading says ${say(h1)}. The message spoke of lamps for an office.`;
+      const all = wordsBefore(page, formOf(page)), at = all.findIndex((b) => b.tag === "h1");
+      if (at < 0) return "The heading comes after the form. Put it at the top.";
+      const near = all.slice(at, at + 3).map((b) => b.words).join(" ");
+      if (!/\bquotes?\b/i.test(near)) return "The message promised a quote. The first lines do not speak of it.";
+      return /\b(?:one|1|a) working day\b/i.test(near) ? "" : "The message said “in one working day”. The first lines do not say when the quote arrives.";
+    } },
+    { check: "offer-clear", label: "Looking for the offer before the form", wants: "from 10 lamps, €21 each", read: (page) => {
+      const known = figuresOf(readFirst(page));
+      if (!known.includes(21)) return known.includes(24) ? "Before the form, people read €24 only. From 10 lamps, it is €21." : "There is no price before the form: €21 for one lamp.";
+      return known.includes(10) ? "" : "€21 is there. From how many lamps? Without “from 10”, somebody will ask this price for one.";
+    } },
+    { check: "proof-real", label: "Looking for something that can be checked", wants: "a fact with its figure before the form, and no boast", read: (page) => {
+      const words = pageText(page), boast = CLAIM.exec(words) ?? BOAST.exec(words);
+      if (boast) return `The page says ${say(boast[0])}. Everybody can write that. Give a fact in its place.`;
+      const before = readFirst(page), known = figuresOf(before);
+      return (known.includes(38) && /\boffices?\b/i.test(before)) || (known.includes(60) && /\blibrary\b/i.test(before)) ? "" : "Before the form, nothing proves that the shop has already done this: 38 offices in 2025, or the 60 lamps of the library in Lyon.";
+    } },
+    { check: "one-way", label: "Counting the ways out", wants: "one form, no menu, and one link at most", read: (page) => {
+      if (page.all("nav").length) return "The menu is still there. Each of its links leads away from the quote.";
+      if (page.all("form").length > 1) return `The page has ${page.all("form").length} forms. Keep the quote. The newsletter has its place on another page.`;
+      const links = page.all("a").length;
+      return links > 1 ? `The page has ${links} links. Keep one at most.` : "";
+    } },
+    { check: "asks-little", label: "Filling in the form", wants: "#email and #lamps, required, and #message if you want", read: (page) => {
+      const form = formOf(page);
+      if (!form) return "There is no <form>.";
+      const all = ["input", "select", "textarea"].flatMap((tag) => page.all(tag, form)), of = (id) => all.find((f) => f.attrs.id?.trim() === id);
+      const extra = all.find((f) => !["email", "lamps", "message"].includes(f.attrs.id?.trim()));
+      if (extra) return `The form asks for ${labelOf(page, extra) ? say(labelOf(page, extra)) : nameField(extra)}. Can the shop give a price without it? Then remove the field and its label.`;
+      const email = of("email"), lamps = of("lamps"), message = of("message");
+      if (!email) return "The form has no #email: where does the quote go?";
+      if (!lamps) return "The form has no #lamps: the price depends on their number.";
+      if (!same(email.attrs.type ?? "text", "email")) return 'The field #email has lost type="email".';
+      if (!same(lamps.attrs.type ?? "text", "number")) return '#lamps takes any text, such as “a few”. Give it type="number".';
+      if (Number(lamps.attrs.min) !== 10 || !lamps.attrs.min?.trim()) return 'The offer starts at 10 lamps, and #lamps does not say it. Add min="10".';
+      const nameless = all.find((f) => !f.attrs.name?.trim());
+      if (nameless) return `#${nameless.attrs.id.trim()} has no name. The form is sent without it.`;
+      if (email.attrs.required === undefined || lamps.attrs.required === undefined) return `#${email.attrs.required === undefined ? "email" : "lamps"} is not required: the shop cannot make a price without it.`;
+      if (message?.attrs.required !== undefined) return "#message is required. A person who has only a number in mind stops here. Remove required.";
+      const loose = page.all("label").find((l) => l.attrs.for && !page.byId(l.attrs.for.trim()));
+      return first(all, (f) => labelProblem(page, f)) || (loose ? `The label ${say(page.text(loose))} has lost its field. Remove it too.` : "");
+    } },
+    { check: "button-speaks", label: "Reading only the button", wants: "one button that sends, with what happens after", read: (page) => {
+      const problem = sendProblem(page), all = page.all("button");
+      if (problem) return problem;
+      if (all.length > 1) return `The page has ${all.length} buttons. Keep one: one page, one thing to do.`;
+      const words = page.text(all[0]);
+      return EMPTY_BUTTON.test(words) || words.split(/\s+/).length < 2 ? `The button says ${say(words)}. What does the person receive after the click? Say it.` : "";
+    } },
+    { check: "nothing-lost", label: "Comparing with the page before", wants: "the picture, the name of the shop and the guarantee", read: (page) => {
+      const img = picture(page, "lamp.svg"), words = `${page.head.titles.join(" ")} ${pageText(page)}`;
+      if (!img) return "lamp.svg is no longer in the page.";
+      if (!img.attrs.alt?.trim()) return "The picture has lost its alt.";
+      if (!SHOP_NAME.test(words)) return "Nothing says which shop this is any more.";
+      return /\bguarante/i.test(words) && figuresOf(words).includes(5) ? "" : "The page no longer says that a lamp is guaranteed for five years.";
+    } },
+    clean,
+  ],
+};
+
+export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter, guide, share, product, landing, quote].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
 

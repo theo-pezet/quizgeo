@@ -8,10 +8,12 @@ import { fileURLToPath } from "node:url";
 import { CHANGE_STEPS } from "./content/change-steps.mjs";
 
 const PYODIDE = new URL("../python-runner/pyodide/", import.meta.url);
-const [every, price, forget] = CHANGE_STEPS;
+const [every, price, forget, slow] = CHANGE_STEPS;
 const OTHERS = [
   [price, `def change_price(conn, product, price):\n    found = conn.execute("SELECT id, price FROM products WHERE id = :id", {"id": product}).fetchall()\n    if len(found) != 1:\n        return False\n    try:\n        conn.execute("UPDATE products SET price = ? WHERE id = ?", [price, product])\n        conn.execute("INSERT INTO price_history VALUES (?, ?)", found[0])\n    except Exception:\n        conn.rollback()\n        raise\n    conn.commit()\n    return True`],
   [price, `def change_price(conn, product, price):\n    with conn:\n        kept = conn.execute("INSERT INTO price_history SELECT id, price FROM products WHERE id = ?", (product,)).rowcount\n        conn.execute("UPDATE products SET price = ? WHERE id = ?", (price, product))\n    return kept == 1`],
+  [slow, `def prepare(conn):\n    try:\n        conn.execute("CREATE INDEX by_day ON orders (placed, amount)")\n    except Exception:\n        pass\ndef month_total(conn, month):\n    amounts = [a for (a,) in conn.execute("SELECT amount FROM orders WHERE placed GLOB ?", [month + "*"])]\n    return len(amounts), sum(amounts)`],
+  [slow, `def prepare(conn):\n    if not conn.execute("PRAGMA index_list(orders)").fetchall():\n        conn.execute("CREATE INDEX i ON orders (placed DESC)")\n        conn.commit()\ndef month_total(conn, month):\n    y, m = map(int, month.split("-"))\n    after = f"{y + m // 12}-{m % 12 + 1:02}"\n    return conn.execute("SELECT COUNT(*), TOTAL(amount) FROM orders WHERE placed BETWEEN ? AND ?", (month, after)).fetchone()`],
   [forget, `def forget_customer(conn, email):\n    with conn:\n        a = conn.execute("DELETE FROM newsletter WHERE email = ? COLLATE NOCASE", (email,))\n        b = conn.execute("UPDATE orders SET (name, email) = (NULL, NULL) WHERE email = ? COLLATE NOCASE", (email,))\n        return [a.rowcount, b.rowcount]`],
   [forget, `def forget_customer(conn, email):\n    same = "WHERE lower(email) = ?"\n    who = [email.lower()]\n    letters = conn.execute("SELECT COUNT(*) FROM newsletter " + same, who).fetchone()[0]\n    orders = conn.execute("SELECT COUNT(*) FROM orders " + same, who).fetchone()[0]\n    with conn:\n        conn.execute("DELETE FROM newsletter " + same, who)\n        conn.execute("UPDATE orders SET name = ?, email = ? " + same, [None, None] + who)\n    return letters, orders`],
 ];

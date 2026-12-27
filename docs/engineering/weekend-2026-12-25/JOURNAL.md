@@ -476,4 +476,8 @@
 - PR 199 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `ad7e663`.
 - SQL : changer une base sans rien perdre, trois activités (D-288).
 - Mission « La place de marché veut tous nos produits » (D-289).
+- Web : « The page that asks for a quote » (D-290).
 - Recherche : un mot écrit dans deux lignes de synonymes ne menait plus qu'à la dernière (« gdpr », « hosting », « cta »…). Les deux sujets sont maintenant trouvés.
+- PR 200 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `5e49d79`.
+- SQL : « the report that reads everything » (D-291) ; garde sur les synonymes de la recherche.
+- Mission « The lamp that gets too hot » : rappel de produit et message de crise (D-292).
