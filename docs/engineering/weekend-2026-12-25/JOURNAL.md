@@ -495,3 +495,4 @@
 - Tableur : 95 formules essayées, conseils pour les fonctions d'Excel et de Google Sheets absentes ici (D-301).
 - Git et HTML : commandes et balises d'ailleurs expliquées, deux conseils faux retirés (D-302).
 - Deux lectures : un projet reçu d'un autre, et une page en React et TypeScript (D-303).
+- PR 204 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `efbe5b1`.
