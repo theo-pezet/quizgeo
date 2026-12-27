@@ -2548,3 +2548,11 @@ Vingt-neuf activités (premiers pas, étapes, qualité, serveur, mesure, menu au
 Les écritures refusées ont révélé cinq conseils à reprendre : `??` (l'ancien conseil faisait perdre un vrai 0, je m'y suis pris moi-même), les valeurs par défaut, `const [a] =`, la copie d'objet avec `...`, et le nom `top`, refusé sans explication.
 
 **Limites.** Réponses et conseils écrits par l'auteur des activités. Le périmètre du langage ne change pas : `??`, `switch`, la déstructuration restent refusés, comme le demandent des tests publiés.
+
+## D-298 — « Which carrier should we choose? », deuxième outil d'aide à la décision
+
+`forms-case-carrier`, deuxième activité de la compétence `web.decision-tool.apply`, qui n'en avait qu'une. Trois transporteurs, un prix par mois et un prix par colis. La page nomme le moins cher, ou garde celui d'aujourd'hui, puis refait le calcul avec moitié moins et deux fois plus de colis : si le choix change, l'estimation mérite une vérification avant de signer.
+
+**Contrôles.** Treize programmes faux refusés, deux autres réponses justes acceptées, 400 tirages sans égalité ambiguë.
+
+**Limites.** Prix inventés. Pas de contrat, de poids ni de délai de livraison. L'activité n'est pas une étape du parcours « livraison ».

@@ -542,7 +542,7 @@ export const MEASURE_COURSE = Object.freeze({
 });
 export const CASE_COURSE = Object.freeze({
   module: 9, title: "Case: the delivery question", items: CASE_ITEMS, skills: CASE_SKILLS, policy: CASE_POLICY,
-  summary: "One project, the last step of a case that also uses Finance and Python: a page that helps the shop's owner choose. You can do it without the other steps.",
+  summary: "Two pages that help the shop's owner choose: a limit for free delivery, then a carrier. The first is the last step of a case that also uses Finance and Python. You can do them without the other steps.",
 });
 export const ACCESS_COURSE = Object.freeze({
   module: 10, title: "A shop everyone can use", items: ACCESS_ITEMS, skills: ACCESS_SKILLS, policy: ACCESS_POLICY,

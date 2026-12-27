@@ -11,6 +11,8 @@
 
 The path is shown in Missions (`DELIVERY_CASE` in `journey.mjs`). It has no storage and no score of its own.
 
+The same ATLAS module has a second page, `forms-case-carrier` (three carriers, a guess, and the same question for half and twice the guess). It is not a step of the path.
+
 ## What links the steps
 
 - The four results found by hand are the first test of the Python project.
