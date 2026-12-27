@@ -7,15 +7,15 @@ const count = (key, label, expected) => ({ key, label, unit: "", expected, decim
 const percent = (key, label, expected) => ({ key, label, unit: "%", expected: round2(expected), decimals: 2 });
 const choice = (label, options, expected) => ({ key: "choice", type: "choice", label, options, expected });
 // Every combination of the lists that keeps the figures whole and the answer clear.
-function cases(lists, ok) {
+export function cases(lists, ok) {
   let all = [{}];
   for (const [key, values] of Object.entries(lists)) all = all.flatMap((c) => values.map((v) => ({ ...c, [key]: v })));
   return all.filter(ok);
 }
-const whole = (x) => Math.abs(x - Math.round(x)) < 1e-9;
+export const whole = (x) => Math.abs(x - Math.round(x)) < 1e-9;
 // Never exactly between two cents: everybody rounds it the same way.
 const clear = (x) => Math.abs((Math.abs(x) * 1000) % 10 - 5) > 0.05;
-const far = (a, b, part) => Math.abs(a - b) >= part * Math.max(Math.abs(a), Math.abs(b));
+export const far = (a, b, part) => Math.abs(a - b) >= part * Math.max(Math.abs(a), Math.abs(b));
 
 // ---- Returns ----------------------------------------------------------------
 

@@ -1339,5 +1339,16 @@
  "bank.cust.help@1": "814dce0cdb0e7993",
  "bank.cust.help@2": "814dce0cdb0e7993",
  "bank.ana.tools@1": "6b7002f11256b089",
- "bank.ana.tools@2": "6b7002f11256b089"
+ "bank.ana.tools@2": "6b7002f11256b089",
+ "acq.image-cost@1": "893be5d6781f1389",
+ "acq.image-rights@1": "ccc846ecd53d2611",
+ "acq.image-true@1": "1448469a08313b5f",
+ "check.acq.images.contract@1": "d035dd01520e6117",
+ "check.acq.images.found@1": "b97056cd436d98e9",
+ "check.acq.images.customer@1": "01108a0dcd446144",
+ "check.acq.images.label@1": "5e4b11c50eb01166",
+ "check.acq.images.room@1": "c8202afdeeb3b523",
+ "check.acq.images.reseller@1": "43cd08695ef61cf5",
+ "bank.acq.images@1": "6022ff53014a1fd8",
+ "bank.acq.images@2": "6022ff53014a1fd8"
 }

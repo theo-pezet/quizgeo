@@ -2666,4 +2666,14 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 
 **Sources.** Remboursement : [Your Europe](https://europa.eu/youreurope/citizens/consumers/shopping/returns) et [article 13 de la directive](https://www.legislation.gov.uk/eudr/2011/83/article/13). Commandes absentes de l'outil : pages de [vendeurs d'outils](https://analyzify.com/hub/ga4-revenue-not-match-Shopify), source faible.
 
-**Limites.** Chiffres inventés, aucun outil d'analyse ouvert. La règle « l'outil publicitaire compte le jour du clic » vient de mes connaissances, sans source lue. Pas de conseil juridique.
+**Limites.** Chiffres inventés, aucun outil d'analyse ouvert. Le compte au jour du clic est confirmé par [Google](https://support.google.com/google-ads/answer/9549009?hl=en) ; non vérifié pour les autres régies. Pas de conseil juridique.
+
+## D-311 — À qui est cette image ?
+
+**Constat.** D-304 laissait sans réponse « copyright », « image generation » et leurs voisins. Une équipe marketing publie des images tous les jours, et des images faites par IA de plus en plus.
+
+**Décision.** Leçon `acq.images` : ce qu'un contrat de photographe donne, photo d'un client, prix réel d'une image faite par IA (avec les heures), affiches permises ou non, image qui montre un tapis plus épais qu'il n'est. Dans ce dernier exercice, la bonne réponse ne dépend pas du gain : une image fausse ne se garde pas, même quand elle rapporte.
+
+**Sources.** Étiquetage : l'article 50 du règlement européen sur l'IA s'applique depuis le 2 août 2026 ([aiactblog](https://www.aiactblog.nl/en/posts/article-50-transparency-deadline-2-august-2026), [Lewis Silkin](https://www.lewissilkin.com/insights/2026/07/24/the-eus-new-ai-labelling-rules-what-every-organisation-needs-to-know-102ne35)). Image de produit trompeuse, avec ou sans étiquette : [Bird & Bird](https://brandwrites.twobirds.com/post/102ng3r/when-marketing-meets-genai-update-what-do-the-final-eu-ai-act-transparency-gui). Droits non présumés cédés en France : [analyse de Philippe Mouron](https://halshs.archives-ouvertes.fr/halshs-02451571v1/file/MOURON%20Philippe%20-%20Cession%20droits%20photographies%20-%20Dalloz%20IP-IT%20-%20HAL.pdf).
+
+**Limites.** Lu dans des extraits de recherche, pas dans les textes officiels. La leçon dit que les règles sont neuves et renvoie vers quelqu'un qui sait. Prix inventés. La protection d'une image faite par IA n'est pas traitée.

@@ -108,6 +108,8 @@ TRADE = {
     "product launch": "Launch a new product",
     "go to market": "Launch a new product",
     "freemium": "Free first: a trial, or a free version",
+    "copyright": "Whose picture is it?",
+    "ai images": "Whose picture is it?",
     "refund": "The parcels that come back",
     "taux de retour": "The parcels that come back",
     "customer support": "When customers write to you",

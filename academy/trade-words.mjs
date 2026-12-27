@@ -73,6 +73,7 @@ export const TRADE_WORDS = [
     ["Structured interview", "", "entretien structuré", "An interview where everyone gets the same questions, and points on the same scale.", "exec.hiring"],
     ["Cannibalisation", "", "cannibalisation", "A new product takes sales from another product of the same shop. Count the whole shop, and not the new line alone.", "exec.launch"],
     ["Freemium", "", "version gratuite, version payante", "A version that stays free and does less, next to one that people pay for.", "cust.trial"],
+    ["Licence", "License", "licence, cession de droits", "What you may do with a picture that somebody else made: the uses, the places and the time.", "acq.images"],
     ["Return rate", "", "taux de retour", "Orders sent back ÷ orders sent. Wait until the parcels had the time to come back.", "cust.returns"],
     ["Contact rate", "", "taux de contact", "Messages received for 100 orders. It says if people need help more or less often.", "cust.help"],
     ["Activation", "", "activation, premier usage utile", "The first time that a product is really useful to a person who has just started.", "cust.trial"],

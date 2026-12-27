@@ -49,6 +49,7 @@ export const ALREADY_HERE = Object.freeze({
     mission("cust.referrals", "Customers who bring customers"),
     mission("exec.launch", "Launch a new product"),
     mission("cust.trial", "Free first: a trial, or a free version"),
+    mission("acq.images", "Whose picture is it?"),
     mission("cust.returns", "The parcels that come back"),
     mission("cust.help", "When customers write to you"),
     mission("ana.tools", "Three tools, three numbers"),

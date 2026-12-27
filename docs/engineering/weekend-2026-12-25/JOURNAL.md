@@ -503,3 +503,4 @@
 - Leçon enchères corrigée après vérification des sources (D-308). Passage Node complet sur une copie : 1 136 réussis, 0 échec.
 - Affirmations sans source vérifiées sur le web (D-309).
 - Trois leçons : retours, messages des clients, outils qui ne comptent pas pareil (D-310).
+- Leçon sur les images : droits, prix, images faites par IA (D-311).

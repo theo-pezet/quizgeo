@@ -1,4 +1,4 @@
-"""Returns, help, tools that do not agree: the nine exercises on a phone."""
+"""Pictures, returns, help, tools that do not agree: the twelve exercises on a phone."""
 import pytest
 
 from conftest import act, saved
@@ -6,6 +6,7 @@ from test_lessons import fill_expected, open_lesson
 
 
 @pytest.mark.parametrize("chapter,lesson,words,items", [
+    ("acquisition", "acq.images", "You do not have every right", ("cost", "rights", "true")),
     ("customer", "cust.returns", "is called the return rate", ("cost", "why", "free")),
     ("customer", "cust.help", "This is often called the contact rate", ("cost", "reasons", "bot")),
     ("advanced", "ana.tools", "they do not count the same thing", ("gap", "sum", "drop")),

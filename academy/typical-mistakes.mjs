@@ -614,6 +614,21 @@ export const TYPICAL = {
     months: [[want.months - 1, "The first month counts too: add one."], [Math.ceil(once / first), "This takes the first month as the rule. The later months bring less."], [Math.ceil(once / later), "The first month brings more than the others: take it away first."]],
     year: [[first * 12 - once, "This takes the first month as the rule. The eleven others bring less."], [first + 12 * later - once, "This counts 13 months: the first one, and 12 others."], [first + 11 * later, "Take away what was paid once."]],
   }),
+  "acq.image-cost": ({ day, shot, tool, hours, hour, made }, want) => ({
+    photo: [[day / shot, "The right to use the photos is a part of their price: add it."]],
+    total: [[tool, "The tool is not the whole cost: add the hours of the team."], [hours * hour, "Add the price of the tool."]],
+    ai: [[tool / made, "The tool is not the whole cost: add the hours of the team."], [want.total, "This is the cost of all the pictures. Divide it by those that can be used."]],
+  }),
+  "acq.image-rights": ({ extend, fee, each }, want) => ({
+    ready: [[5 - want.ready, "These are the photos that cannot be used yet."]],
+    extend: [[5 * extend, "Some photos are ready. Pay only for the others."], [want.ready * extend, "These photos are ready already. Pay for the others."]],
+    fresh: [[fee, "Add the price of each new photo."], [fee + 5 * each, "Some photos are ready. Count only the others."]],
+  }),
+  "acq.image-true": ({ n1, r1, n2, r2, leaves }, want) => ({
+    kept: [[(n2 * r2) / 100, "These are the orders that came back."]],
+    photo: [[(n1 - (n1 * r1) / 100) * leaves, "Take away what the returns cost."]],
+    ai: [[want.kept * leaves, "Take away what the returns cost."]],
+  }),
   "cust.return-cost": ({ orders, rate, leaves, out, label }, want) => ({
     back: [[orders - want.back, "These are the orders that were kept."]],
     each: [[out + label, "The two parcels are not all: add the working time, and the value lost."]],

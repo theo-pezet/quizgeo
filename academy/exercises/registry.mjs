@@ -23,6 +23,7 @@ import * as benchmark from "./benchmark.mjs";
 import * as hiring from "./hiring.mjs";
 import * as growth from "./growth.mjs";
 import * as afterSale from "./after-sale.mjs";
+import * as images from "./images.mjs";
 import * as agency from "./agency.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
@@ -226,6 +227,9 @@ export const EXERCISES = {
   "cust.trial-cost@1": growth.trialCost,
   "cust.trial-card@1": growth.trialCard,
   "cust.free-version@1": growth.freeVersion,
+  "acq.image-cost@1": images.imageCost,
+  "acq.image-rights@1": images.imageRights,
+  "acq.image-true@1": images.imageTrue,
   "cust.return-cost@1": afterSale.returnCost,
   "cust.return-why@1": afterSale.returnWhy,
   "cust.return-free@1": afterSale.returnFree,

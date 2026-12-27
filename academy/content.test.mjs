@@ -775,6 +775,21 @@ const FORMULAS = {
     assert.ok(Math.abs(year) >= 400, "a clear sign");
     return { months, year, choice: year > 0 ? 0 : 1 };
   },
+  "acq.image-cost": ({ day, rights, shot, tool, hours, hour, made }) => {
+    const photo = day / shot + rights / shot, total = hour * hours + tool;
+    return { photo, total, ai: total / made, choice: photo < total / made ? 0 : 1 };
+  },
+  "acq.image-rights": ({ rows, extend, fee, each }) => {
+    const ready = rows.filter((x) => /posters/.test(x.use) && x.until >= 2027).length, missing = rows.length - ready;
+    assert.equal(rows.length, 5);
+    assert.ok(missing >= 2 && ready >= 1);
+    return { ready, extend: extend * missing, fresh: each * missing + fee, choice: extend * missing < each * missing + fee ? 0 : 1 };
+  },
+  "acq.image-true": ({ n1, r1, n2, r2, cost, leaves }) => {
+    const left = (n, rate) => n * leaves - n * (rate / 100) * (leaves + cost);
+    assert.ok(n2 > n1 && r2 > r1);
+    return { kept: Math.round(n2 * (1 - r2 / 100)), photo: left(n1, r1), ai: left(n2, r2), choice: 1 };
+  },
   "cust.return-cost": ({ orders, rate, leaves, out, label, work, lost }) => {
     const back = orders / (100 / rate), each = [out, label, work, lost].reduce((a, b) => a + b), left = orders * leaves - back * (leaves + each);
     assert.ok(left > 0);
@@ -1371,6 +1386,7 @@ test("worked examples are arithmetically right", () => {
     "exec.hiring": [[2500 * 1.4, 3500], [12 * 3500 + 4000, 46000], [12 - 4 / 2, 10], [46000 / 10, 4600], [3500 / 25, 140]],
     "exec.launch": [[200 * 18, 3600], [200 * 0.25, 50], [50 * 32, 1600], [3600 - 1600, 2000], [5000 - 2000, 3000], [3000 / 500, 6]],
     "acq.bidding": [[100 / 40, 2.5], [100 / 25, 4], [15000 * 0.4 - 3000, 3000], [21000 * 0.4 - 5000, 3400], [(21000 - 15000) / 2000, 3]],
+    "acq.images": [[800 + 200, 1000], [1000 / 40, 25], [30 + 6 * 35, 240], [240 / 8, 30]],
     "cust.returns": [[300 * 0.2, 60], [240 * 25, 6000], [60 * 15, 900], [6000 - 900, 5100], [5100 / 300, 17]],
     "cust.help": [[(150 / 1000) * 100, 15], [(24 * 10) / 60, 4], [150 * 4, 600], [60 * 4, 240]],
     "ana.tools": [[660 - 60, 600], [(480 / 600) * 100, 80], [40 / 0.8, 50]],

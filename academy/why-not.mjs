@@ -510,6 +510,19 @@ export const WHY_NOT = {
     ["Launch it", "After 12 months, the amount is still below zero. The shop asked for its money back within a year."],
     ["Not like this", "After 12 months, the amount is above zero: this is what the shop asked for."],
   ],
+  "acq.image-cost": [
+    ["The photo", "Compare the price of one usable picture, with the rights and the hours. The AI picture costs less."],
+    ["The AI picture", "The tool is cheap, but the hours are not. One of its usable pictures costs more than a photo."],
+  ],
+  "acq.image-rights": [
+    ["Ask for the missing right", "Compare the two amounts: for these photos, a new session costs less."],
+    ["Make new photos", "Compare the two amounts: asking for the missing right costs less."],
+    ["Use them", "The shop paid for other uses, or for a time that has ended. The photographer can ask for money."],
+  ],
+  "acq.image-true": [
+    ["The one that leaves", "A picture that shows a thicker rug misleads people, even when it leaves more money."],
+    ["The AI picture, with", "The label says how the picture was made. The rug is still thinner than the one shown."],
+  ],
   "cust.return-why": [
     ["the lamp", "The returns of the rug cost more. Compare the euros, and not the number sold."],
     ["the rug", "Its share is higher, but the returns of the lamp cost more: many more are sold."],
