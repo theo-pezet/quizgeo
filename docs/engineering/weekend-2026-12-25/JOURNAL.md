@@ -477,3 +477,4 @@
 - SQL : changer une base sans rien perdre, trois activités (D-288).
 - Mission « La place de marché veut tous nos produits » (D-289).
 - Recherche : un mot écrit dans deux lignes de synonymes ne menait plus qu'à la dernière (« gdpr », « hosting », « cta »…). Les deux sujets sont maintenant trouvés.
+- PR 200 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `5e49d79`.
