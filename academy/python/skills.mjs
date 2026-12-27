@@ -43,6 +43,7 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("classes-and-objects", "read", "Say what an object holds, and when a class is not needed"),
   S("advanced-functions", "write", "Give functions to functions, produce results one at a time, write a decorator"),
   S("advanced-functions", "read", "Say what lambda, generators and decorators do before running them"),
+  S("advanced-functions", "apply", "Choose a way that still works with a hundred times more data"),
   S("code-quality", "debug", "Put a copied rule in one place without changing the results"),
   S("code-quality", "read", "Judge code that runs: hidden state, names, tests"),
   S("testing-with-pytest", "test", "Write tests that catch real mistakes"),

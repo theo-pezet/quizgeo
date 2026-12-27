@@ -513,3 +513,6 @@
 - Deux exercices : classer les clients, produits achetés ensemble (D-316). PR 207 fusionnée.
 - PR 208 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `3720e1d`.
 - Web : couleurs nommées et version nuit (D-317).
+- PR 209 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `877c1ca`.
+- 170 mots de métier essayés dans la recherche ; trois leçons ajoutées : bilan, travail qui attend, boutique locale (D-318).
+- Trois exercices : programme trop lent, recherche dichotomique, récursion (D-319). Passage Node complet sur une copie après D-318 : 1 150 réussis, 0 échec, 0 ignoré. Le conteneur a redémarré ; rien de perdu.

@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CHAPTERS } from "./content/program.mjs";
-import { lessonById } from "./content/index.mjs";
+import { LESSONS, lessonById } from "./content/index.mjs";
 import { GROUPS, groupsOf, nextHere } from "./content/groups.mjs";
 
 test("the groups hold each lesson of the chapter once, in the order of the programme", () => {
@@ -28,4 +28,9 @@ test("the next lesson is the first one without an answer, once something was don
   assert.equal(nextHere(c, (id) => id === order[0]), order[1]);
   assert.equal(nextHere(c, (id) => id === order[5]), order[0]);
   assert.equal(nextHere(c, () => true), null);
+});
+
+test("the list of lessons keeps each chapter in one piece: the library shows one title for each", () => {
+  const seen = LESSONS.filter((l) => l.formula).map((l) => l.chapter).filter((c, n, all) => c !== all[n - 1]);
+  assert.deepEqual(seen, [...new Set(seen)]);
 });

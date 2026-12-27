@@ -522,6 +522,29 @@ export const WHY_NOT = {
     ["Yes", "The hours cost more than these orders leave."],
     ["No", "These orders leave more than the hours cost."],
   ],
+  "bud.balance": [
+    ["does not change", "Money leaves or enters, and nothing of the same value takes its place."],
+    ["goes up", "The shop is not richer: what it owns and what it owes move together, or money leaves for good."],
+    ["goes down", "Look at what the shop receives in exchange: wood, money, or the difference between the price and the cost."],
+  ],
+  "bud.burn-rate": [
+    ["in time", "The runway is shorter than the time needed to find new money."],
+    ["too late", "The runway is longer than the time needed to find new money."],
+  ],
+  "exec.flow-wait": [
+    ["The wait for the decision", "It waits here too, but less than in front of another step."],
+    ["The wait for the texts", "It waits here too, but less than in front of another step."],
+    ["The wait for the check", "It waits here too, but less than in front of another step."],
+    ["The wait for the day", "It waits here too, but less than in front of another step."],
+  ],
+  "exec.flow-date": [
+    ["Yes", "At the pace of the slow weeks, the shop is not ready on that day. A printed leaflet cannot be corrected."],
+    ["No", "Even at the pace of the slowest weeks, the shop is ready before the fair."],
+  ],
+  "acq.local-reach": [
+    ["Within 5 km", "More of them come, but each click costs more: one visitor is dearer here."],
+    ["Within 30 km", "The clicks are cheap, but few of these people come: one visitor is dearer here."],
+  ],
   "acq.image-cost": [
     ["The photo", "Compare the price of one usable picture, with the rights and the hours. The AI picture costs less."],
     ["The AI picture", "The tool is cheap, but the hours are not. One of its usable pictures costs more than a photo."],

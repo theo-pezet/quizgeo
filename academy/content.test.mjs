@@ -805,6 +805,42 @@ const FORMULAS = {
     const [video, photo, guide] = rows.map(([posts, hours, visits]) => visits / posts / hours).map(Math.round);
     return { video, photo, guide, choice: [video, photo, guide].indexOf(Math.max(video, photo, guide)) };
   },
+  "bud.balance": ({ bank, stock, machines, clients, suppliers, loan, event }) => {
+    // Each event, written in both lists: [owned, owed].
+    const moves = [[-1000 + 1000, 0], [1000, 1000], [1000 - 500, 0], [-1000, 0]][event], change = moves[0] - moves[1];
+    return { own: bank + stock + machines + clients, owe: suppliers + loan, equity: bank + stock + machines + clients - suppliers - loan, choice: change === 0 ? 0 : change > 0 ? 1 : 2 };
+  },
+  "bud.where-cash": ({ profit, wear, stock, clients, suppliers, machine, loan }) => {
+    const activity = [profit, wear, -stock, -clients, suppliers].reduce((a, b) => a + b);
+    return { activity, change: activity - machine + loan };
+  },
+  "bud.burn-rate": ({ out, in: received, cash, loan, less }) => {
+    let months = 0, left = cash;
+    while (left > 0) { left += received - out; months += 1; }
+    assert.equal(left, 0, "a whole number of months");
+    return { burn: out - received, runway: months, longer: cash / (out - less - received), choice: months > loan ? 0 : 1 };
+  },
+  "exec.flow-time": ({ done, open, limit, late }) => {
+    assert.ok(limit < open && limit >= done);
+    return { now: open / done, less: limit / done, more: open / done + late / done };
+  },
+  "exec.flow-wait": ({ work, wait }) => {
+    const all = [...work, ...wait].reduce((a, b) => a + b), longest = Math.max(...wait);
+    assert.equal(wait.filter((x) => x > longest - 3).length, 1, "one wait is clearly the longest");
+    return { all, share: (work.reduce((a, b) => a + b) / all) * 100, after: all - longest + 2, choice: wait.indexOf(longest) };
+  },
+  "exec.flow-date": ({ weeks, left, late }) => {
+    const mean = (list) => list.reduce((a, b) => a + b) / list.length, slow = mean([...weeks].sort((a, b) => a - b).slice(0, 4));
+    assert.ok(left / mean(weeks) < late, "at the usual pace, the date holds");
+    return { usual: left / mean(weeks), bad: left / slow, choice: left / slow <= late ? 0 : 1 };
+  },
+  "acq.local-count": ({ seen, routes, came, buys, leaves }) => ({ share: (routes / seen) * 100, visits: Math.round(routes * came / 100), left: Math.round(routes * came * buys / 10000) * leaves }),
+  "acq.local-stars": ({ reviews, sum, goal, month }) => {
+    let needed = 0;
+    while ((sum + 5 * needed) / (reviews + needed) < goal - 1e-9) needed += 1;
+    return { needed, months: needed / month, angry: (sum + 1) / (reviews + 1) };
+  },
+  "acq.local-reach": ({ a, b }) => ({ click: b[0] / b[1], near: a[0] / a[2], wide: b[0] / b[2], choice: a[0] / a[2] < b[0] / b[2] ? 0 : 1 }),
   "acq.image-cost": ({ day, rights, shot, tool, hours, hour, made }) => {
     const photo = day / shot + rights / shot, total = hour * hours + tool;
     return { photo, total, ai: total / made, choice: photo < total / made ? 0 : 1 };
@@ -1418,6 +1454,9 @@ test("worked examples are arithmetically right", () => {
     "acq.bidding": [[100 / 40, 2.5], [100 / 25, 4], [15000 * 0.4 - 3000, 3000], [21000 * 0.4 - 5000, 3400], [(21000 - 15000) / 2000, 3]],
     "fin.pricing": [[25 * 1.2, 30], [(25 + 15) * 1.2, 48], [60 / 1.2 - 25, 25]],
     "acq.social": [[10 * 3, 30], [30 * 30, 900], [600 / 30, 20], [900 / 40, 22.5], [40 * 25 - 900, 100]],
+    "bud.balance": [[20000 + 5000 - 3000 + 1000, 23000], [23000 - 30000, -7000], [-7000 + 10000, 3000]],
+    "exec.flow": [[20 / 4, 5], [8 / 4, 2], [24 / 4, 6], [24 / 2, 12]],
+    "acq.local": [[40 * (4.5 - 4), 20], [20 / 0.5, 40], [150 * 0.6, 90]],
     "acq.images": [[800 + 200, 1000], [1000 / 40, 25], [30 + 6 * 35, 240], [240 / 8, 30]],
     "cust.returns": [[300 * 0.2, 60], [240 * 25, 6000], [60 * 15, 900], [6000 - 900, 5100], [5100 / 300, 17]],
     "cust.help": [[(150 / 1000) * 100, 15], [(24 * 10) / 60, 4], [150 * 4, 600], [60 * 4, 240]],
