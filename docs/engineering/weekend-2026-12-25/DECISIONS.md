@@ -3111,3 +3111,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** `pointer.mjs` : ces listes attendent que le doigt soit levé et le clic arrivé. Rien d'autre ne change.
 
 **Contrôle.** Un test appuie, laisse l'enregistrement finir, puis relâche : rouge sans la protection dans le module JavaScript, vert avec. **Limite.** Défaut rare, présent dans QA9.
+
+## D-350 — Le clavier garde sa place pendant un enregistrement
+
+**Constat.** Après D-349, neuf ateliers comparés avant et après un enregistrement automatique : quels boutons sont remplacés ? Aucun dans huit d'entre eux. Dans les leçons JavaScript, « Show hint » et « Show a solution » étaient refaits au premier enregistrement, sans changement. Une personne au clavier, posée dessus, était renvoyée au début de la page.
+
+**Décision.** Ces boutons ne sont refaits que si leur contenu change.
+
+**Contrôle.** Un test au clavier, rouge avant, vert après. **Limite.** Chromium seulement pour la mesure ; absent de QA9.

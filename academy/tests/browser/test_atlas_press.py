@@ -1,5 +1,6 @@
 """A save that ends while the finger is on a button: the list is drawn again
 only after the click, so the click is not lost (pointer.mjs)."""
+from test_atlas_lessons import open_lesson
 from test_atlas_js import js_browser, js_origins, jspage, open_js_workspace, wait_until  # noqa: F401
 
 
@@ -22,4 +23,14 @@ def test_a_save_does_not_take_the_click(jspage):  # noqa: F811
     wait_until(p, "document.querySelector('#atlasJsCode').value.length > 1")
     # And the list follows: the version just put back is in it.
     wait_until(p, "[...document.querySelectorAll('[data-js-revision-kind]')].some((li) => li.dataset.jsRevisionKind === 'restore')")
+    assert p.errors == []
+
+
+def test_a_save_does_not_take_the_place_of_the_keyboard(jspage):  # noqa: F811
+    p = jspage
+    open_lesson(p, "variables-types")
+    p.fill("#lessonWorkspace textarea", "const mine = 1;")
+    p.focus('[data-action="atlas-lesson-hint"]')
+    p.wait_for_timeout(1500)  # the code is saved in the meantime
+    assert p.evaluate("document.activeElement.dataset.action") == "atlas-lesson-hint"
     assert p.errors == []
