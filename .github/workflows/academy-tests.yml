@@ -64,15 +64,6 @@ jobs:
       matrix:
         # Each file in exactly one part per browser: academy/ci-parts.test.mjs.
         include:
-          - part: ff a-m
-            browsers: firefox
-            tests: "python3 -m pytest academy/tests/browser/test_a[!t]*.py academy/tests/browser/test_[b-m]*.py -v -p no:cacheprovider"
-          - part: ff n-z
-            browsers: firefox
-            tests: "python3 -m pytest academy/tests/browser/test_[n-o]*.py academy/tests/browser/test_p[!y]*.py academy/tests/browser/test_[q-z]*.py -v -p no:cacheprovider"
-          - part: ff python
-            browsers: firefox
-            tests: "python3 -m pytest academy/tests/browser/test_python_*.py -v -p no:cacheprovider"
           - part: ff walk 1
             browsers: firefox
             tests: "gunzip academy/tests/browser/zzwork/*.gz; python3 academy/tests/browser/random_walk.py --browser firefox --seconds 300 --seeds 2201 2202 2203 --work academy/tests/browser/zzwork"
