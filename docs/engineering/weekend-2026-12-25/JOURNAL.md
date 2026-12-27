@@ -508,3 +508,4 @@
 - Mission « The best month ever » (D-312).
 - SQL : comparer des campagnes d'âges différents (D-313).
 - Leçons : choisir un prix, publier sans payer (D-314).
+- PR 207 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `5a935ec`.
