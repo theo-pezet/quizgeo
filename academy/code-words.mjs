@@ -51,6 +51,8 @@ export const CODE_WORDS = [
     ["React", "React", "A tool to write a page as functions: each one receives values and gives back what to show.", "py9.srv-react"],
     ["TypeScript", "TypeScript", "JavaScript with a note that says what each value must be. The notes are checked before the page is published.", "py9.srv-react"],
     ["localStorage", "stockage local du navigateur", "Small texts that the browser keeps for a site after the page is closed. Never a password.", "atlas.forms-quality-basket"],
+    ["CSS variable", "variable CSS, propriété personnalisée", "A name for a value, written once in :root and used with var( ). Often for the colours of a shop.", "atlas.forms-page-names", "Custom property, design token"],
+    ["Dark mode", "mode sombre", "The colours that a page shows to people whose phone or computer uses a dark theme.", "atlas.forms-page-night"],
   ]),
   g("Data from elsewhere", [
     ["URL", "adresse web", "The address of a page. What follows the ? gives values to the page.", "py9.build-address", "Uniform Resource Locator"],

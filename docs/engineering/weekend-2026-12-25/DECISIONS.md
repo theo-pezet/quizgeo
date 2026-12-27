@@ -2719,3 +2719,13 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** Banc de mutation : 88 programmes faussés, 30 survivants, tous dans le code donné ou équivalents. 50 passages au hasard sans échec. Une autre bonne réponse testée pour chacun.
 
 **Limites.** AUC comptée paire par paire : lente au-delà de quelques milliers de clients, non dit dans l'exercice. Données inventées.
+
+## D-317 — Des noms pour les couleurs, et la version nuit
+
+**Constat.** Presque toute feuille de style écrite aujourd'hui, par une personne ou par une IA, commence par `:root { --… }`. Le parcours refusait cette écriture, et « dark mode » menait aux réglages d'Academy.
+
+**Décision.** Deux activités à la fin du Module 1B : `forms-page-names` et `forms-page-night`, avec la compétence `web.page-themes.apply`. Le lecteur CSS du cours n'est pas élargi : une étape séparée remplace les noms par leurs valeurs, puis tout repasse par le même filtre. Analyse des menaces dans `atlas/IMAGES-TABLES-FORMS.md`.
+
+**Contrôles.** 20 erreurs plausibles, chacune expliquée ; 12 essais hostiles ; couleurs comparées à Chromium, de jour et de nuit, sur des feuilles tirées au hasard. Deux tests non publiés ont changé de compte (14 → 16 activités).
+
+**Limites.** Une page très claire de nuit est refusée au-dessus d'un seuil choisi par moi. `light-dark()` refusé. Firefox et WebKit : CI seulement.

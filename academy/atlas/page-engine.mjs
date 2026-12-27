@@ -9,6 +9,7 @@ import { escapeAttr, escapeText, bodyChildren, cleanText, elements, parseHtml, w
 import { colorParts, isFullyTransparentColor, isLengthToken, mediaMatchesViewport, parseCss, sanitizeCss, splitCssValueTokens, validateCssValue } from "./css.mjs";
 import { closest } from "./js-help.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
+import { themed } from "./page-themes.mjs";
 import { SHOP_PICTURES, shopPicture } from "./page-pictures.mjs";
 
 // The only difference with the CSP of Modules 0 and 1 is img-src data:, for the
@@ -242,7 +243,9 @@ function compile(selector) {
 // class=“offer”: curly quotes open no value, so the next words become attributes.
 // A curly quote inside a straight one, or in a text, is ordinary writing.
 const CURLY_ATTRIBUTE = /<[a-z][a-z0-9]*(?:\s+[a-z-]+(?:=(?:"[^"]*"|'[^']*'|[^\s"'<>=“”„‘’«»]+))?)*\s+([a-z-]+)\s?=\s?[“”„‘’«»]/i;
-export function readPage(source) {
+// scheme: "light" or "dark", for the exercises about named colours. Without it,
+// nothing changes: var(), :root and prefers-color-scheme are refused as before.
+export function readPage(source, { scheme = null } = {}) {
   const code = typeof source === "string" ? source : "";
   const plain = blank(code, /<!--[\s\S]*?(?:-->|$)/g);
   const styles = [...plain.matchAll(STYLE)].map((m) => m[1]);
@@ -250,7 +253,8 @@ export function readPage(source) {
   const html = blank(blank(plain, DATA), STYLE);
   const parsed = parseHtml(html);
   const nodes = bodyChildren(parsed);
-  const css = parseCss(styles.join("\n"), dialect);
+  const theme = scheme ? themed(styles.join("\n"), scheme) : null;
+  const css = parseCss(theme ? theme.css : styles.join("\n"), dialect);
   const inTree = treeProblems(nodes);
   const root = { type: "root", children: nodes };
   // Like a browser: rows written directly in a table get a <tbody>.
@@ -273,6 +277,7 @@ export function readPage(source) {
   const problems = [
     script || misspelledTag(html) || loose || (curly ? `The quotes around the value of ${curly[1].toLowerCase()} are curly. HTML needs straight ones: ${curly[1].toLowerCase()}="…". Phones and documents often change them.` : balanceProblem(html)),
     ...(curly ? [] : inTree),
+    ...(theme?.problems ?? []).map((problem) => `CSS: ${problem}`),
     ...css.errors.map((e) => `CSS: ${e.message}`),
     parsed.limitsExceeded.length || css.limitsExceeded.length ? "The page is too long for this exercise." : "",
   ].filter(Boolean);
@@ -344,12 +349,18 @@ export function readPage(source) {
   };
 
   return {
-    problems, css, nodes, parent, above, style, inherited, head, data,
+    problems, css, theme, nodes, parent, above, style, inherited, head, data,
     all: (tag, within = root) => elements(within, tag).filter((el) => el !== within),
     byId: (name) => elements(root).find((el) => el.attrs.id?.trim() === name) ?? null,
     text: (node) => (node ? cleanText(node) : ""),
     inside: (el, tag) => { for (let up = parent(el); up; up = parent(up)) if (up.tag === tag) return up; return null; },
   };
+}
+
+// A page with a day and a night version: the day, with the night next to it.
+export function readThemes(source) {
+  const day = readPage(source, { scheme: "light" }), night = readPage(source, { scheme: "dark" });
+  return { ...day, night, problems: [...new Set([...day.problems, ...night.problems])] };
 }
 
 // ---- Colours --------------------------------------------------------------
@@ -462,8 +473,8 @@ function drawResult({ address, title, description, offer }) {
   return `<div role="note" aria-label="In a list of results" style="margin:0 0 24px;padding:12px 16px;border:1px solid #5f6b70;border-radius:8px;background:#ffffff;color:#20282b;font-size:1rem;text-align:left"><small style="color:#4d5156">In a list of results (an imitation)<br>${escapeText(address)}</small><br><span style="color:#1a0dab;font-size:1.15rem">${escapeText(title)}</span><br><span style="color:#4d5156">${escapeText(description || "No description: the search engine takes some words of your page.")}</span>${offer ? `<br><strong>${escapeText(offer)}</strong>` : ""}</div>`;
 }
 
-export function pagePreview(source, { address = "", share = null, offer = false } = {}) {
-  const page = readPage(source);
+export function pagePreview(source, { address = "", share = null, offer = false, scheme = null } = {}) {
+  const page = readPage(source, { scheme });
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -472,7 +483,7 @@ export function pagePreview(source, { address = "", share = null, offer = false 
 <meta http-equiv="Content-Security-Policy" content="${escapeAttr(PAGE_PREVIEW_CSP)}">
 <title>Your page</title>
 <style>${BASE}
-${sanitizeCss(page.css)}</style>
+${scheme === "dark" && /dark/.test(page.theme.colorScheme) ? ":root { color-scheme: dark; }\n" : ""}${sanitizeCss(page.css)}</style>
 </head>
 <body>${address ? drawResult({ ...searchResult(page, address), offer: offer ? drawOffer(page) : "" }) : ""}${share ? drawShared(page, share) : ""}${page.nodes.map(draw).join("")}</body>
 </html>`;
