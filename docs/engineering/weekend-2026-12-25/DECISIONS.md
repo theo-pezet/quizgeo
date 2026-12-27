@@ -3051,3 +3051,39 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** `atlas/css-slips.mjs`, lu en dernier : les conseils déjà précis ne changent pas. Il donne le mot juste, ou la propriété qui fait ce travail. Pour `visibility` ou `z-index`, il dit que c'est du CSS valide, mais hors du cours. Rien de refusé n'est accepté, rien d'accepté n'est refusé.
 
 **Contrôle.** 44 écritures fausses, et chaque correction proposée passe dans le même analyseur. Anciens tests inchangés. **Limite.** Liste choisie par moi ; le défaut existe dans QA9.
+
+## D-343 — Les balises et les attributs inventés
+
+**Constat.** 66 morceaux de HTML essayés dans les pages d'ATLAS. L'essentiel était bien expliqué. Mais `<bold>` proposait `<ol>`, `<a link="…">` proposait `lang`, `< h1>` était compté comme une balise jamais ouverte, et un commentaire jamais fermé cachait le reste de la page sans un mot.
+
+**Décision.** Une petite table donne la vraie balise et le vrai attribut. Une même balise inconnue n'est plus signalée deux fois. `<paragraph>` garde son ancien message : l'exercice « repair » demande justement de trouver la bonne balise.
+
+**Effet sur la notation.** Un seul cas change : un commentaire ouvert, jamais fermé, et suivi de balises est maintenant un problème. Avant, ces balises disparaissaient déjà de la page.
+
+**Contrôle.** 19 fautes, et chaque correction proposée donne une page sans problème. Anciens tests inchangés. **Limite.** Liste choisie par moi. Les modules 0 et 1, plus anciens, gardent leur message court.
+
+## D-344 — Les habitudes qui tournent sans erreur en JavaScript
+
+**Constat.** `items[-1]`, `items.size`, `Math.max(items)`, `total // 2`, `10 < price < 30`, `found === []` et `n === NaN` ne donnent aucune erreur. Le contrôle échoue, et rien ne dit pourquoi.
+
+**Décision.** Sept formes de plus dans `atlas/js-logic-slips.mjs`, avec sa règle : seulement après un contrôle raté, et silence au moindre doute. `.size` n'est signalé que sur un nom rempli par une liste, car une chemise a aussi une taille.
+
+**Contrôle.** Aucune solution du cours n'est soupçonnée, ni aucune des 134 autres bonnes réponses gardées pour les tests. **Limite.** Liste choisie par moi ; absent de QA9.
+
+## D-345 — Trois pièges de Python, et un seul endroit pour les fautes silencieuses
+
+**Constat.** D-339 avait ajouté quatre formes SQL silencieuses dans `check-help.mjs`. Or `logic-slips.mjs` fait déjà ce travail, avec le numéro de la ligne, et connaissait déjà le `+` entre deux textes. Deux mécanismes pour une même chose : mon erreur.
+
+**Décision.** Les trois formes nouvelles vont dans `logic-slips.mjs`, l'ajout de `check-help.mjs` est retiré. Trois pièges de Python s'y ajoutent : `def add(item, basket=[])`, `good = bad = []` ou `[[0] * 3] * 3`, et `if "a" and "b" in text`.
+
+**Contrôle.** Chaque piège joué dans Python et SQLite pour vérifier ce que dit la phrase. Aucune solution du cours n'est soupçonnée. **Limite.** Liste choisie par moi ; absent de QA9.
+
+## D-346 — Les premiers modules disent aussi la ligne et la cause
+
+**Constat.** Les modules 0 et 1, ouverts par tous les débutants, ont leur propre lecteur de HTML. `<h1>` écrit deux fois au lieu d'être fermé donnait « found 2 ». `<heading>` était « removed », sans la bonne balise. Un commentaire jamais fermé donnait « found 0 ».
+
+**Décision.** Le lecteur des modules suivants relit la page et ajoute jusqu'à trois notes : la ligne, la cause, ce qu'il faut écrire. Une balise n'est proposée que si elle fait partie de ces leçons.
+
+**Notation inchangée.** Les notes ne comptent pas dans la réussite. Une page qui passait passe toujours, même avec une balise mal fermée ; elle reçoit maintenant la note. C'est un choix : durcir une notation publiée ne se fait pas en silence.
+
+**Contrôle.** Huit fautes testées, avec leur résultat avant et après. Aucune solution et aucun code de départ des 14 exercices ne reçoit de note. **Limite.** Absent de QA9.

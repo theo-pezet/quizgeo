@@ -2,10 +2,11 @@
 // the submitted HTML/CSS text and the work item definition: no DOM, no
 // storage, no network, safe to run in Node and in the browser.
 
-import { sanitizeHtml, removedTotal } from "./html.mjs";
+import { ATLAS_RENDER_TAGS, sanitizeHtml, removedTotal } from "./html.mjs";
 import { parseCss, sanitizeCss, cssRemovedTotal } from "./css.mjs";
 import { checksForWork, createStyleEngine, ATLAS_STATIC_VIEWPORTS } from "./checks.mjs";
 import { atlasWorkItem } from "./content.mjs";
+import { sourceNotes } from "./page-engine.mjs";
 
 function describeRemoved(removed) {
   const parts = [];
@@ -48,6 +49,8 @@ export function evaluateAtlasWork(workOrId, { html = "", css = "" } = {}) {
       message: "Unsupported or unsafe HTML was removed from the page: " + (parts.join(", ") || "unsupported content") + ". These exercises use text, structure tags, classes, ids and links to a place in the page such as #contact. Images, forms, scripts, style attributes and links to other sites are valid elsewhere, but not part of this course.",
     });
   }
+  // The line and the cause, for a tag that is not closed or not a tag.
+  for (const message of sourceNotes(html, ATLAS_RENDER_TAGS)) diagnostics.push({ code: "html-note", message });
   if (cssRemoved || parsedCss.errors.length) {
     const parts = describeCssRemoved(parsedCss.removed);
     diagnostics.push({

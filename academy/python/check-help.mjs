@@ -2,8 +2,6 @@
 // Reads the exercise's own tests, which the learner can already open.
 
 import { explainCheck } from "./errors.mjs";
-import { silentSlip } from "./sql-habits.mjs";
-import { queriesIn } from "./sql-slips.mjs";
 
 const MISSING = /^This must be true: .*\n[^\n]*\) is: None(?:\n|$)|^None$|(?:\bgot|\breturned|→) None$|'NoneType'|NoneType object/;
 
@@ -71,8 +69,6 @@ export function sqlAdvice(message, code = "") {
   if (missing && extra && missing !== extra && values(missing) === values(extra)) return "The values are right, but not in the right columns: compare the order after SELECT with the task.";
   const near = missing && extra ? rowSlip(cellsOf(missing), cellsOf(extra), Number(m[1]), Number(given), code) : null;
   if (near) return near;
-  const silent = silentSlip(queriesIn(code));
-  if (silent) return silent;
   if (/(?:=|<>|!=)\s*NULL\b/i.test(code)) return "Nothing is equal to NULL, not even NULL. Write IS NULL, or IS NOT NULL.";
   if (given === "0") return "No row passes your conditions. SQL compares texts letter by letter, capitals and spaces included. Two conditions joined by AND must both be true for the same row.";
   if (missing && !extra) return "Your query loses rows. A condition or LIMIT may be too strict (< or <=?), or a JOIN may drop the rows that have nothing in the other table.";
