@@ -155,6 +155,36 @@ const SLIPS = {
     if (m) return [s.line, `${m[1]} and ${m[2]} are two names for the same object: what you add to one is in the other. Create each one on its own line.`];
     return /\[\s*\[[^\]]*\](?:\s*\*\s*[\w()]+)?\s*\]\s*\*\s*\w/.test(s.text) ? [s.line, "This repeats the same list, not copies: a change in one row shows in all of them. Write [[0] * 3 for _ in range(3)]."] : null;
   },
+  // pandas changes a copy, and the table stays as it was.
+  "copy-changed": (s, i, { inside }) => {
+    let m = /^(\w+)(?:\.loc)?\[.*[<>=~|&].*\]\["+\]\s*[-+*/]?=[^=]/.exec(s.text);
+    const names = [...s.raw.matchAll(/\[\s*(["'])([^"'\]]+)\1\s*\]/g)].map((x) => x[2]);
+    const target = /\]\[\s*["']([^"']+)["']\s*\]\s*[-+*/]?=[^=]/.exec(s.raw)?.[1];
+    if (m) return [s.line, `This changes a copy, and ${m[1]} stays as it was. Give the rows and the column together: ${m[1]}.loc[condition, "${target ?? "column"}"] = …`];
+    m = /^(\w+)\["+\]\[.*[<>=~|&].*\]\s*[-+*/]?=[^=]/.exec(s.text);
+    if (m) return [s.line, `This changes a copy, and ${m[1]} stays as it was. Give the rows and the column together: ${m[1]}.loc[condition, "${names[0] ?? "column"}"] = …`];
+    m = /^(\w+)\["+\]\.(\w+)\(.*\binplace\s*=\s*True\b/.exec(s.text);
+    if (m) return [s.line, `inplace=True on one column changes a copy, and ${m[1]} stays as it was. Write ${m[1]}["${names[0] ?? "column"}"] = ${m[1]}["${names[0] ?? "column"}"].${m[2]}(…), without inplace.`];
+    m = /^for\s+\w+\s*,\s*(\w+)\s+in\s+(\w+)\.iterrows\(\)\s*:/.exec(s.text);
+    const found = m && inside(i).find((y) => new RegExp(`^${m[1]}\\["+\\]\\s*[-+*/]?=[^=]`).test(y.text));
+    return found ? [found.line, `${m[1]} is a copy of the line, so ${m[2]} stays as it was. Calculate the whole column at once: ${m[2]}["column"] = …`] : null;
+  },
+  "loop-name-changed": (s, i, { inside, direct, after }) => {
+    const m = /^for\s+(\w+)\s+in\s+(\w+)\s*:/.exec(s.text), body = m && inside(i);
+    if (!body?.length) return null;
+    const end = direct(body).at(-1);
+    return new RegExp(`^${m[1]}\\s*[-+*/]?=[^=]`).test(end.text) && end === body.at(-1) && !after(i).some((y) => has(y.text, m[1])) ? [end.line, `${m[1]} is only a name for the item, so ${m[2]} does not change. Build a new list: [… for ${m[1]} in ${m[2]}].`] : null;
+  },
+  "equals-nothing": (s) => {
+    const m = /[=!]=\s*(?:np\.nan|numpy\.nan|math\.nan|pd\.NA|float\("+\))/.exec(s.text);
+    return m && (!/float\("/.test(m[0]) || /float\(\s*["']nan/i.test(s.raw)) ? [s.line, "nan is never equal to anything, not even to nan. For a column, write .isna() or .notna(). For one number, write math.isnan(x)."] : /\["+\]\s*[=!]=\s*None\b/.test(s.text) && /^\w+\s*=\s*\w+\[\w+\[/.test(s.text) ? [s.line, "A comparison with None never finds the empty cells of a column. Write .isna() or .notna()."] : null;
+  },
+  "power-sign": (s) => {
+    const m = /[\w)]\s*\^\s*\d+\b/.exec(s.text);
+    return m && !/\b(?:0x|0b|set|True|False)/.test(s.text) ? [s.line, `^ is not the power in Python: 3 ^ 2 gives 1. Write **, as in 3 ** 2.`] : null;
+  },
+  "is-value": (s) => (/\bis\s+(?:not\s+)?(?:"|\d)/.test(s.text) ? [s.line, "“is” asks if two names are the same object, not if two values are equal. Write == or !=."] : null),
+  "print-kept": (s) => (/^(?:return|\w+\s*=)\s*print\s*\(/.test(s.text) ? [s.line, "print() shows a value and gives back None. To give the value, write return and the value, without print."] : null),
   "result-lost": (s) => {
     let m = new RegExp(`^([\\w.]+)\\.(${NEW_TEXT}|${NEW_TABLE})\\(.*\\)$`).exec(s.text);
     if (m && !/\binplace\b/.test(s.text) && !/^(?:plt|ax|axes|fig)\b/.test(m[1])) return [s.line, `.${m[2]}() gives a new ${new RegExp(`^(?:${NEW_TABLE})$`).test(m[2]) ? "table" : "text"} and leaves ${m[1]} as it was. Keep the result: ${m[1]} = ${m[1]}.${m[2]}(…).`];

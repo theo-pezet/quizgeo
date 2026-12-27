@@ -3124,6 +3124,14 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 
 **Constat.** Un `WHERE` sur la table de droite annule un `LEFT JOIN`. `COUNT(*)` y compte 1 pour un client sans commande. `COUNT(a) / COUNT(*)` donne 0. Une colonne oubliée dans `GROUP BY` prend une valeur au hasard. SQLite ne dit rien, et ces erreurs arrivent aussi à des professionnels.
 
-**Décision.** `python/sql-traps.mjs` lit la requête après un contrôle raté et reconnaît seize formes, avec la correction à écrire. Silence au moindre doute : par exemple quand le groupe est un identifiant, ou avec `MAX`, car SQLite rend alors la bonne ligne.
+**Décision.** `python/sql-traps.mjs` lit la requête après un contrôle raté et reconnaît dix-huit formes, avec la correction à écrire. Silence au moindre doute : par exemple quand le groupe est un identifiant, ou avec `MAX`, car SQLite rend alors la bonne ligne.
 
 **Contrôle.** 19 requêtes jouées dans SQLite : aucune erreur, et un autre résultat une fois corrigées. 15 requêtes justes laissées tranquilles, aucune solution du cours soupçonnée. **Limite.** SQLite seulement ; formes choisies par moi ; absent de QA9.
+
+## D-352 — Python et pandas : ce qui change une copie
+
+**Constat.** `df[df["price"] > 2]["price"] = 0` s'exécute et ne change rien : pandas modifie une copie. Même chose avec `inplace=True` sur une colonne, avec la ligne d'un `iterrows()`, ou avec `for p in prices: p = p * 2`. Le contrôle échoue, sans raison visible.
+
+**Décision.** Six familles de plus dans `python/logic-slips.mjs` : copie modifiée, nom de boucle modifié, comparaison avec `nan` ou `None`, `^` pris pour une puissance, `is` pris pour `==`, `return print(…)`.
+
+**Contrôle.** Dix paires faux/juste ; les quatre formes de copie jouées dans un vrai pandas 3.1.2 : table inchangée, puis changée avec la correction. Aucune solution du cours soupçonnée. **Limite.** Le cours embarque pandas 3.0.2, pas 3.1.2 ; absent de QA9.

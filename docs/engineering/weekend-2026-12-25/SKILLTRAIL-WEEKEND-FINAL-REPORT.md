@@ -225,7 +225,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 351 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 352 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -309,7 +309,8 @@ Les 351 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Modules 0 et 1 : une balise mal fermée ou inventée était signalée sans ligne ni cause | Leur lecteur de HTML, plus ancien, ne faisait que compter ce qu'il retirait | Jusqu'à trois notes, sans changer la notation (D-346) |
 | CSS juste mais sans effet (`card` sans point, `align-items` sans `display: flex`) : aucune explication | Un navigateur ne signale rien non plus | La page dit pourquoi rien ne bouge, vérifié dans Chromium sur 33 exemples (D-347) |
 | Un clic sur « Restore » perdu si l'enregistrement se terminait pendant l'appui | La liste était redessinée sous le doigt | Elle attend la fin du clic (D-349) |
-| SQL : `LEFT JOIN` annulé par `WHERE`, division entière, colonne hors du `GROUP BY` : résultat faux sans explication | SQLite ne signale rien | Seize formes expliquées après un contrôle raté, jouées dans SQLite (D-351) |
+| SQL : `LEFT JOIN` annulé par `WHERE`, division entière, colonne hors du `GROUP BY` : résultat faux sans explication | SQLite ne signale rien | Dix-huit formes expliquées après un contrôle raté, jouées dans SQLite (D-351) |
+| pandas : `df[condition]["price"] = 0` ne change rien, sans explication | pandas modifie une copie | Quatre formes expliquées avec la bonne écriture (D-352) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
