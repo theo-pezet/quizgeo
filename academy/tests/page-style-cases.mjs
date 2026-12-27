@@ -34,12 +34,13 @@ for (const item of ATLAS_WORK_ITEMS) for (let k = 0; k < 8; k++) {
   }) });
 }
 
-for (const { id, solution } of [...START_ITEMS, ...PAGE_ITEMS]) for (let k = 0; k < 10; k++) {
+// With named colours, each page is read for the day and for the night.
+for (const { id, solution, themes } of [...START_ITEMS, ...PAGE_ITEMS]) for (const scheme of themes ? ["light", "dark"] : [null]) for (let k = 0; k < 10; k++) {
   const extra = k ? sheet([...BOTH, "button", "input", "label", "td", "th", "p:first-child", "li:last-child", "tr:nth-child(even)", "tr:nth-child(odd) td", "[id]", "a[href]", "input:required", "button:disabled", "*:first-child"], [...PLAIN, "background: hsl(200, 50%, 40%)", "color: #246", "min-height: 44px", "opacity: 0.5"], ["(max-width: 600px)"]) : "";
-  const code = `<style>\n${extra}\n</style>\n${solution}`, page = readPage(code);
+  const code = `<style>\n${extra}\n</style>\n${solution}`, page = readPage(code, { scheme });
   if (page.problems.length) throw Error(`${id}: ${page.problems[0]}\n${extra}`);
   const all = page.nodes.flatMap((n) => elements(n)).filter((e) => !DOCUMENT.has(e.tag));
-  out.pages.push({ id, html: `<!doctype html><style>${BASE}</style>${code.replace(/src="[^"]*"/g, "")}`, tags: all.map((e) => e.tag), read: out.widths.map((width) => all.map((e) => {
+  out.pages.push({ id, scheme: scheme ?? "light", html: `<!doctype html><style>${BASE}</style>${code.replace(/src="[^"]*"/g, "")}`, tags: all.map((e) => e.tag), read: out.widths.map((width) => all.map((e) => {
     const { color, background } = paint(page, e, [], width);
     return { own: Object.entries(page.style(e, [], width)).filter(([name]) => !/^(border|outline|padding|margin|color|background)/.test(name)), color: solidColor(color), background: solidColor(background) };
   })) });
