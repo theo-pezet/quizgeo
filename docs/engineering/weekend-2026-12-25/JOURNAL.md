@@ -500,3 +500,5 @@
 - PR 205 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `a972f8c`.
 - Arbre de décision, validation croisée, mots techniques reliés (D-306).
 - Exercice « d'abord le petit modèle » (D-307).
+- Leçon enchères corrigée après vérification des sources (D-308). Passage Node complet sur une copie : 1 136 réussis, 0 échec.
+- Affirmations sans source vérifiées sur le web (D-309).
