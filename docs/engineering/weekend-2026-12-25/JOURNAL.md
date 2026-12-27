@@ -531,3 +531,4 @@
 - Accessibilité (axe 4) sur 54 écrans ajoutés aujourd'hui, clair, sombre et 390 px : aucun défaut, défaut témoin détecté. Le raccourci du bouton Search est annoncé par `aria-keyshortcuts`. axe signale encore ce bouton (règle expérimentale) : son nom contient pourtant le mot affiché.
 - PR 213 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `1420d0f`.
 - Neuf marches au hasard : une course au démarrage trouvée et corrigée (D-327).
+- PR 214 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `86f0275`.
