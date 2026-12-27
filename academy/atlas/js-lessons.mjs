@@ -61,7 +61,7 @@ export function centAdvice(expected, returned) {
 }
 // Long lesson texts, two sentences at a time: easier to read on a phone.
 export function lessonParagraphs(text) {
-  const sentences = text.split(/(?<=[.!?]) (?=[A-Z])/);
+  const sentences = text.replace(/([.!?]) (?=[A-Z])/g, "$1\0").split("\0");
   return sentences.flatMap((_, i) => (i % 2 ? [] : [sentences.slice(i, i + 2).join(" ")]));
 }
 // The project asks for a data check that no earlier exercise has shown. Its own

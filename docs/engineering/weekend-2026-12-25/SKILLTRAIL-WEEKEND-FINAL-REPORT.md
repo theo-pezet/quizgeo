@@ -219,7 +219,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 329 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 332 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -286,6 +286,9 @@ Les 329 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Un bouton retiré par `textContent` gardait le focus ; longs numéros de commande jugés égaux au tri (jamais publié) | Deux écarts du Runner avec un vrai navigateur | Trouvés à la relecture, corrigés, testés (D-328) |
 | `* { margin: 0 }` en partie sans effet dans l'aperçu (QA9 aussi) | Le style de base de l'aperçu passait avant celui de l'apprenant | Il passe après (D-329) |
 | Modules JavaScript 2 et 3 : une réponse juste avec `event.target` refusée (QA9 aussi) | Un nouvel objet à chaque lecture, et un clic qui ne remontait pas | Même comportement qu'un navigateur (D-329) |
+| `ROUND(8.325,2)` donnait 8,32, et `AVERAGE` comptait une cellule vide (QA9 aussi) | Nombres stockés en binaire ; cellule vide lue comme 0 | Même résultat qu'un tableur (D-330) |
+| Module Git : `git diff HEAD~1 -- b.txt` refusé, `git log main..x` inconnu | Seul l'état du dossier était comparé au vrai Git | Les réponses le sont aussi (D-331) |
+| Le site ne se serait plus ouvert sur un iPhone resté à iOS 15 (QA9 n'a pas ces écritures) | Des écritures trop récentes ajoutées depuis QA9 | Réécrites, avec un test qui surveille (D-332) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -298,7 +301,7 @@ Les 329 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 1 158 tests réussis le 27 décembre (après D-323), 0 échec, 0 ignoré.
+- **Node :** 1 168 tests réussis le 27 décembre (après D-329), 0 échec, 0 ignoré.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

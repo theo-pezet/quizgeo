@@ -10,7 +10,7 @@ const IN_PLACE = "sort|append|extend|reverse|insert";
 const NEW_TEXT = "strip|lstrip|rstrip|lower|upper|title|capitalize|replace|split|removeprefix|removesuffix|zfill";
 const NEW_TABLE = "sort_values|dropna|fillna|rename|drop_duplicates|reset_index|set_index|astype";
 const escaped = (name) => name.replace(/[.$]/g, "\\$&");
-const has = (text, name) => new RegExp(`(?<![\\w.])${escaped(name)}(?!\\w)`).test(text);
+const has = (text, name) => new RegExp(`(?:^|[^\\w.])${escaped(name)}(?!\\w)`).test(text);
 
 // SQL that runs and answers something else, without any error.
 const SQL_SLIPS = [
