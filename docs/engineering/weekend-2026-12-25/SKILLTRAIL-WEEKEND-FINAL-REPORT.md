@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`3720e1d`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`877c1ca`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -152,6 +152,7 @@
 | 206 | `a844fb2` | Arbre de décision, validation croisée, petit modèle d'abord (D-306, D-307) |
 | 207 | `5a935ec` | Retours, service client, images, prix, publications, le mois record (D-308 à D-314) |
 | 208 | `3720e1d` | Longs chapitres en groupes, modèles qui classent (D-315, D-316) |
+| 209 | `877c1ca` | Noms de couleurs et version nuit (D-317) |
 
 ## C. Développements
 
