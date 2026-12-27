@@ -3143,3 +3143,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Ces règles se taisent maintenant dans ces cas. Les conseils sur `UPDATE` et `DELETE` sans `WHERE` disent « For some rows only », car changer toutes les lignes peut être voulu.
 
 **Contrôle.** Même épreuve pour les règles plus anciennes : 57 programmes Python, une soixantaine en JavaScript. Restent deux cas rares en JavaScript (`grid[-1]` sur un objet, `if (a = next())`). Ces conseils ne changent jamais la note. **Limite.** Programmes écrits par moi.
+
+## D-354 — L'isolation du JavaScript est attaquée dans les trois moteurs
+
+**Constat.** En relisant le récapitulatif : « tous les tests passent dans WebKit » était faux. Les 37 tests qui attaquent la barrière entre le code de l'apprenant et l'application ne tournaient que dans Chromium (D-176). Or un iPhone utilise WebKit.
+
+**Décision.** Un contrôle de plus en CI : les mêmes tests dans Firefox et WebKit. `ci-parts.test.mjs` refuse qu'il disparaisse. Rien d'autre ne change.
+
+**Contrôle.** Premier essai sur une branche jetable (`claude/try-isolation`) : 37 réussis sur 37 dans chacun des deux moteurs, aucun sauté. La barrière tenait donc déjà. Une PR complète compte maintenant 23 contrôles. **Limite.** WebKit de Playwright, pas le Safari d'un iPhone.

@@ -83,6 +83,9 @@ jobs:
           - part: atlas runner, isolation
             browsers: chromium
             tests: prototypes/atlas-js-isolation-poc/tests
+          - part: atlas runner, isolation, firefox and webkit
+            browsers: firefox,webkit
+            tests: prototypes/atlas-js-isolation-poc/tests
           - part: python
             browsers: chromium
             tests: academy/tests/browser/test_python.py
