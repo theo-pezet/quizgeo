@@ -1,6 +1,6 @@
 # À lire en premier (3 minutes)
 
-> Brouillon du 26 décembre 2026, terminé lundi 28. Le détail est dans `SKILLTRAIL-WEEKEND-FINAL-REPORT.md`.
+> Arrêté au dimanche 27 décembre 2026, relu lundi 28. Le détail est dans `SKILLTRAIL-WEEKEND-FINAL-REPORT.md`.
 
 ## Où on en est
 
@@ -41,7 +41,8 @@
 
 - **Aucun débutant réel n'a essayé.** Tout a été écrit et relu par moi seul.
 - Jamais essayé sur un vrai téléphone, avec un vrai lecteur d'écran, ni derrière Cloudflare.
-- Le premier chargement pèse environ 1,5 Mo : environ 10 secondes en 4G lente simulée.
+- Le premier chargement pèse 2,3 Mo, deux fois QA9 : 3 secondes en 4G simulée, 13 en 4G lente. Les visites suivantes sont courtes.
+- Les deux programmes qui exécutent le code des apprenants ont changé. Leurs tests d'isolation passent, mais personne d'autre que moi ne les a relus.
 
 ## Un écart à connaître
 
