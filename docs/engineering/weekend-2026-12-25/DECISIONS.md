@@ -3203,4 +3203,12 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 - **Pourquoi :** personne d'autre n'a relu ces leçons. J'ai relu les leçons et missions Finance et marketing (explication, exemple, erreurs fréquentes, réponse modèle), et recalculé une partie des exemples et des missions.
 - **Trouvé :** dans « Small samples: Fisher's exact test », l'exemple listait les répartitions « x = 1 … 11 ». La valeur 1 est impossible : 12 conversions et 10 personnes dans le témoin en laissent au moins 2. Le résultat (p = 0,03) était juste, vérifié avec SciPy. L'erreur existe aussi dans QA9. Corrigé, avec la raison. Dans « The normal distribution », « one week day in 44 » devient « one day in 44 ».
 - **Laissé :** « Harbor Pine » sans « & » dans la leçon sur le positionnement et ses exercices. Les exercices fusionnés ne se modifient pas, et le calcul n'en dépend pas.
-- **Limite :** même relecteur que l'auteur. Les règles de droit et des plateformes citées n'ont pas été revérifiées à la source ce jour.
+- **Limite :** même relecteur que l'auteur. Règles cherchées sur le web le 27 décembre et retrouvées telles que la leçon les dit : images faites par IA à signaler (août 2026), fonction de rétractation en ligne (juin 2026), seuils de plaintes de Google (0,1 % et 0,3 %), 15 conversions pour un ROAS cible sur Search et Shopping. Les autres règles de droit citées n'ont pas été revérifiées ce jour, et rien ici n'est un avis juridique.
+
+## D-362 — Relecture des leçons web et des aide-mémoire Python et SQL
+
+- **Lu :** l'explication et la note de solution de chaque activité web (de la première balise aux études de cas), et tout l'aide-mémoire Python, SQL, statistiques et IA. Relus ensuite, vers 19 h : énoncés, consignes et indices de toutes les activités web. Vers 20 h : intitulés de tous les tests relus, rien à corriger. Pas relu : le détail affiché quand un test échoue.
+- **Trouvé :** un écart d'une unité. Dans « Find the one that breaks everything », la note dit « twenty would be enough for a million ». Avec le premier essai sur la liste entière, il en faut 21 (1 + 20) ; le chiffre pour 100 commandes, huit (1 + 7), est juste.
+- **Trouvé aussi :** dans « Two versions, fairly », la consigne écrit `records("ordered", …)` alors que la fonction s'appelle `record`. Un apprenant peut copier le mauvais nom ; le navigateur lui dit alors que ce nom n'existe pas, et l'exemple au-dessus est juste.
+- **Décision :** ne pas corriger dans QA12. Une nouvelle épingle pour deux mots ne vaut pas de déplacer une version déjà vérifiée. À corriger dans la version suivante.
+- **Limite :** même relecteur que l'auteur ; lecture seule, les exemples n'ont pas tous été exécutés.
