@@ -501,3 +501,10 @@
 - Arbre de décision, validation croisée, mots techniques reliés (D-306).
 - Exercice « d'abord le petit modèle » (D-307).
 - PR 206 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `a844fb2`.
+- Leçon enchères corrigée après vérification des sources (D-308). Passage Node complet sur une copie : 1 136 réussis, 0 échec.
+- Affirmations sans source vérifiées sur le web (D-309).
+- Trois leçons : retours, messages des clients, outils qui ne comptent pas pareil (D-310).
+- Leçon sur les images : droits, prix, images faites par IA (D-311).
+- Mission « The best month ever » (D-312).
+- SQL : comparer des campagnes d'âges différents (D-313).
+- Leçons : choisir un prix, publier sans payer (D-314).

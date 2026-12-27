@@ -775,6 +775,87 @@ const FORMULAS = {
     assert.ok(Math.abs(year) >= 400, "a clear sign");
     return { months, year, choice: year > 0 ? 0 : 1 };
   },
+  "fin.price-floor": ({ product, parcel, adverts, want, asked }) => {
+    const cost = product + parcel + adverts;
+    return { floor: cost + cost / 5, price: (cost + want) * 1.2, left: asked - asked / 6 - cost };
+  },
+  "fin.price-three": ({ prices, cost, orders }) => {
+    const left = prices.map((p, i) => orders[i] * p - orders[i] * cost), top = Math.max(...left);
+    assert.ok(orders[0] > orders[1] && orders[1] > orders[2], "a higher price has fewer orders");
+    assert.equal(left.filter((x) => x > 0.93 * top).length, 1, "a clear best price");
+    return { low: left[0], middle: left[1], high: left[2], choice: left.indexOf(top) };
+  },
+  "fin.price-pack": ({ orders, lamp, bulb, off, n1, n2 }) => {
+    const before = orders * lamp + n1 * bulb, after = orders * lamp + n2 * bulb - n2 * off;
+    let needed = 0;
+    while (needed * (bulb - off) < n1 * bulb) needed += 1;
+    assert.ok(n2 > n1 && n2 < orders);
+    return { before, after, needed, choice: after > before ? 0 : 1 };
+  },
+  "acq.social-seen": ({ followers, one, two }) => {
+    const [a, b] = [one, two].map(([seen, did]) => (did / seen) * 100);
+    assert.ok((one[1] > two[1]) !== (a > b), "the most reactions are never on the best post");
+    return { part: (one[0] / followers) * 100, one: a, two: b, choice: a > b ? 0 : 1 };
+  },
+  "acq.social-cost": ({ posts, hours, hour, orders, leaves }) => {
+    const cost = posts * hours * hour;
+    return { cost, each: cost / orders, left: orders * leaves - cost, choice: orders * leaves > cost ? 0 : 1 };
+  },
+  "acq.social-keep": ({ rows }) => {
+    const [video, photo, guide] = rows.map(([posts, hours, visits]) => visits / posts / hours).map(Math.round);
+    return { video, photo, guide, choice: [video, photo, guide].indexOf(Math.max(video, photo, guide)) };
+  },
+  "acq.image-cost": ({ day, rights, shot, tool, hours, hour, made }) => {
+    const photo = day / shot + rights / shot, total = hour * hours + tool;
+    return { photo, total, ai: total / made, choice: photo < total / made ? 0 : 1 };
+  },
+  "acq.image-rights": ({ rows, extend, fee, each }) => {
+    const ready = rows.filter((x) => /posters/.test(x.use) && x.until >= 2027).length, missing = rows.length - ready;
+    assert.equal(rows.length, 5);
+    assert.ok(missing >= 2 && ready >= 1);
+    return { ready, extend: extend * missing, fresh: each * missing + fee, choice: extend * missing < each * missing + fee ? 0 : 1 };
+  },
+  "acq.image-true": ({ n1, r1, n2, r2, cost, leaves }) => {
+    const left = (n, rate) => n * leaves - n * (rate / 100) * (leaves + cost);
+    assert.ok(n2 > n1 && r2 > r1);
+    return { kept: Math.round(n2 * (1 - r2 / 100)), photo: left(n1, r1), ai: left(n2, r2), choice: 1 };
+  },
+  "cust.return-cost": ({ orders, rate, leaves, out, label, work, lost }) => {
+    const back = orders / (100 / rate), each = [out, label, work, lost].reduce((a, b) => a + b), left = orders * leaves - back * (leaves + each);
+    assert.ok(left > 0);
+    return { back: Math.round(back), each, left, per: left / orders };
+  },
+  "cust.return-why": ({ soldA, backA, costA, soldB, backB, costB }) => {
+    assert.ok(backB / soldB > backA / soldA, "the rug always has the highest share");
+    return { rateA: (100 * backA) / soldA, rateB: (100 * backB) / soldB, costA: backA * costA, costB: backB * costB, choice: backA * costA > backB * costB ? 0 : 1 };
+  },
+  "cust.return-free": ({ n1, r1, c1, n2, r2, c2, leaves }) => {
+    const left = (n, rate, cost) => n * leaves - n * (rate / 100) * (leaves + cost), free = left(n1, r1, c1), paid = left(n2, r2, c2);
+    assert.ok(n1 > n2 && r1 > r2 && Math.abs(free - paid) > 0.04 * free, "a clear difference");
+    return { kept: Math.round(n1 * (1 - r1 / 100)), free, paid, choice: free > paid ? 0 : 1 };
+  },
+  "cust.help-cost": ({ orders, messages, minutes, hour }) => ({ per: Math.round(messages / (orders / 100)), each: (hour / 60) * minutes, order: ((hour / 60) * minutes * messages) / orders }),
+  "cust.help-reasons": ({ parcel, m1, other, broken, m3 }) => {
+    assert.ok(parcel > other && parcel > broken && other * 6 < Math.max(parcel * m1, broken * m3), "the middle line is never the answer");
+    return { share: (parcel / (parcel + other + broken)) * 100, parcel: parcel / (60 / m1), broken: broken / (60 / m3), choice: parcel * m1 > broken * m3 ? 0 : 1 };
+  },
+  "cust.help-bot": ({ messages, person, solved, wrong, worth }) => {
+    const alone = (messages / 100) * solved, before = messages * person, pay = before - alone * person + messages / 10, lost = (alone / 100) * wrong * worth;
+    assert.ok(pay < before, "the invoice is always lower");
+    return { before, pay, lost, choice: pay + lost < before ? 0 : 1 };
+  },
+  "ana.tool-gap": ({ orders, phone, seen, shown }) => ({ site: orders - phone, share: (seen / (orders - phone)) * 100, real: Math.round((shown * (orders - phone)) / seen) }),
+  "ana.tool-sum": ({ search, social, email, till, spend }) => {
+    const sum = search + social + email;
+    assert.ok(sum > till && Math.max(search, social, email) < till);
+    return { sum, extra: sum - till, claimed: spend / sum, real: spend / till };
+  },
+  "ana.tool-drop": ({ till1, seen1, till2, seen2 }) => {
+    const share1 = seen1 / till1, share2 = seen2 / till2, steady = Math.abs(share1 - share2) < 0.02;
+    assert.ok(seen2 < 0.87 * seen1, "the tool always shows a fall");
+    assert.equal(steady, till2 < 0.9 * till1);
+    return { seen: (seen2 / seen1) * 100 - 100, till: (till2 / till1) * 100 - 100, share: share2 * 100, choice: steady ? 1 : 0 };
+  },
   "cust.trial-cost": ({ started, customers, cost, worth }) => {
     assert.ok(started * cost < customers * worth);
     return { rate: (customers / started) * 100, each: (started * cost) / customers, left: customers * worth - started * cost, most: (customers * worth) / started };
@@ -1335,6 +1416,12 @@ test("worked examples are arithmetically right", () => {
     "exec.hiring": [[2500 * 1.4, 3500], [12 * 3500 + 4000, 46000], [12 - 4 / 2, 10], [46000 / 10, 4600], [3500 / 25, 140]],
     "exec.launch": [[200 * 18, 3600], [200 * 0.25, 50], [50 * 32, 1600], [3600 - 1600, 2000], [5000 - 2000, 3000], [3000 / 500, 6]],
     "acq.bidding": [[100 / 40, 2.5], [100 / 25, 4], [15000 * 0.4 - 3000, 3000], [21000 * 0.4 - 5000, 3400], [(21000 - 15000) / 2000, 3]],
+    "fin.pricing": [[25 * 1.2, 30], [(25 + 15) * 1.2, 48], [60 / 1.2 - 25, 25]],
+    "acq.social": [[10 * 3, 30], [30 * 30, 900], [600 / 30, 20], [900 / 40, 22.5], [40 * 25 - 900, 100]],
+    "acq.images": [[800 + 200, 1000], [1000 / 40, 25], [30 + 6 * 35, 240], [240 / 8, 30]],
+    "cust.returns": [[300 * 0.2, 60], [240 * 25, 6000], [60 * 15, 900], [6000 - 900, 5100], [5100 / 300, 17]],
+    "cust.help": [[(150 / 1000) * 100, 15], [(24 * 10) / 60, 4], [150 * 4, 600], [60 * 4, 240]],
+    "ana.tools": [[660 - 60, 600], [(480 / 600) * 100, 80], [40 / 0.8, 50]],
     "cust.trial": [[(50 / 1000) * 100, 5], [2 / 0.05, 40], [50 * 70 - 1000 * 2, 1500], [(0.1 / 5) * 100, 2]],
     "exec.agency": [[5000 * 0.1, 500], [800 / 0.1, 8000], [600 + 5 * 800, 4600]],
     "acq.resale": [[120 / 1.2, 100], [100 * 0.6, 60], [60 - 35, 25], [50 * 20, 1000], [10 * 45, 450], [1000 - 450, 550]],

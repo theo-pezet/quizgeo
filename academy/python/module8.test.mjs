@@ -44,6 +44,7 @@ function write(exercise, queries) {
 
 const PAID = "FROM lines JOIN products ON products.id = product_id JOIN orders ON orders.id = order_id WHERE status = 'paid'";
 const OTHERS = [
+  ["returns", "WITH old AS (SELECT *, EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.id AND julianday(r.back) - julianday(o.sent) <= 30) AS b FROM orders o WHERE julianday('2026-06-30') - julianday(sent) >= 30) SELECT campaign, COUNT(*), ROUND(AVG(b) * 100, 1) AS share FROM old GROUP BY 1 ORDER BY 3 DESC, 1"],
   ["first-columns", "select products.name, products.price from products order by price;"],
   ["first-rows", { LAMPS: "SELECT name, price FROM products WHERE category LIKE 'lamps' ORDER BY price", CHEAP: "SELECT name, price FROM products WHERE NOT price >= 30" }],
   ["first-order", "SELECT name, price FROM products ORDER BY 2 DESC, 1 ASC LIMIT 3"],

@@ -510,6 +510,51 @@ export const WHY_NOT = {
     ["Launch it", "After 12 months, the amount is still below zero. The shop asked for its money back within a year."],
     ["Not like this", "After 12 months, the amount is above zero: this is what the shop asked for."],
   ],
+  "fin.price-pack": [
+    ["leaves more", "More bulbs are sold, but those who already took one pay less too. The total goes down."],
+    ["leaves less", "The new buyers of the bulb bring more than the discount given to the others."],
+  ],
+  "acq.social-seen": [
+    ["The lamp being made", "It has more reactions because more people saw it. Compare the shares."],
+    ["Three ways", "It has more reactions because more people saw it. Compare the shares."],
+  ],
+  "acq.social-cost": [
+    ["Yes", "The hours cost more than these orders leave."],
+    ["No", "These orders leave more than the hours cost."],
+  ],
+  "acq.image-cost": [
+    ["The photo", "Compare the price of one usable picture, with the rights and the hours. The AI picture costs less."],
+    ["The AI picture", "The tool is cheap, but the hours are not. One of its usable pictures costs more than a photo."],
+  ],
+  "acq.image-rights": [
+    ["Ask for the missing right", "Compare the two amounts: for these photos, a new session costs less."],
+    ["Make new photos", "Compare the two amounts: asking for the missing right costs less."],
+    ["Use them", "The shop paid for other uses, or for a time that has ended. The photographer can ask for money."],
+  ],
+  "acq.image-true": [
+    ["The one that leaves", "A picture that shows a thicker rug misleads people, even when it leaves more money."],
+    ["The AI picture, with", "The label says how the picture was made. The rug is still thinner than the one shown."],
+  ],
+  "cust.return-why": [
+    ["the lamp", "The returns of the rug cost more. Compare the euros, and not the number sold."],
+    ["the rug", "Its share is higher, but the returns of the lamp cost more: many more are sold."],
+  ],
+  "cust.return-free": [
+    ["Free returns", "More orders arrive, but the returns take more than these orders bring."],
+    ["Returns paid", "Each return costs less, but too many orders are lost."],
+  ],
+  "cust.help-reasons": [
+    ["The parcel", "More people write about it, but each answer is short. Compare the hours."],
+    ["The broken lamps", "Each one takes a long time, but there are few of them. Compare the hours."],
+  ],
+  "cust.help-bot": [
+    ["costs less", "The invoice is lower. Add what the wrong answers lose: the total is higher than before."],
+    ["costs more", "Even with the wrong answers, the total is lower than before."],
+  ],
+  "ana.tool-drop": [
+    ["The tool sees", "The tool sees the same share of the orders as last month, and the till fell too."],
+    ["The shop sells", "The till is almost the same as last month. Only the tool shows a fall."],
+  ],
   "cust.trial-card": [
     ["E-mail only", "Count those who are still there after three months: the other way has more."],
     ["With the card", "It has more first payments. After three months, the other way has more customers."],
@@ -626,6 +671,22 @@ export const WHY_NOT = {
     ["The adverts on", "They are counted in what the lamps and the shelves bring."],
     ["The sales that only", "They are taken away already: €720 for the lamps, and €240 for the shelves."],
     ["The subscription", "€110 is taken away for two months."],
+  ],
+  "mission.record.sales": [
+    ["It went down by 15%", "The price lost 15%. The costs did not move, so the part that is left lost much more: €24, then €12."],
+    ["It stayed the same", "The costs stayed the same, and the price did not. The €12 of the discount come from what is left."],
+  ],
+  "mission.record.returns": [
+    ["People liked", "Nobody knows yet: people have 30 days, and this week is only some days old."],
+    ["The post has lost", "Nothing says so. These customers opened their parcels a few days ago."],
+  ],
+  "mission.record.adverts": [
+    ["The till must", "The till knows every order that was paid. The money in the bank says the same."],
+    ["The tools have invented", "These orders exist. One person can meet two adverts and an e-mail before one order."],
+  ],
+  "mission.record.december": [
+    ["The same offer, with twice", "Each order leaves about €6. Twice the adverts would need even more orders to be paid."],
+    ["A larger discount", "One order would leave almost nothing. The number of orders to reach would go up again."],
   ],
   "mission.recall.signal": [
     ["Batch A has no", "40 lamps cannot prove this for 700. If one lamp in 13 were too hot, this test would still find none about one time in 25."],
