@@ -72,7 +72,7 @@ export function sqlSlip(message, source) {
   }
   if ((query.split("'").length - 1) % 2) return "A quote ' is missing in this query: a text starts and ends with one.";
   const [opened, closed] = [bare.split("(").length, bare.split(")").length];
-  const at = new RegExp(`(?<![\\w])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w])`, "gi");
+  const at = new RegExp(`${/^\w/.test(word) ? "\\b" : "\\B"}${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w])`, "gi");
   const glued = /\b(GROUP|ORDER|LEFT)(BY|JOIN)\b/i.exec(bare);
   if (glued) return `Write ${glued[1].toUpperCase()} ${glued[2].toUpperCase()} in two words.`;
   const taken = /\b(FROM|JOIN)\s+(ORDER|GROUP)\b/i.exec(bare);

@@ -219,8 +219,8 @@ function advice(text, { message }, tables = false) {
   if (/Unexpected character “["'“”]”/.test(message)) return "Formulas of this sheet work with numbers only, without quotes.";
   if (/Unexpected character “\^”/.test(message) || /\*\s*\*/.test(body)) return "There is no power sign here. Multiply the cell by itself: B2*B2.";
   if (/\d\s*\.\.+\s*[A-Z]/i.test(body)) return "Between the first and the last cell, write one colon: B2:B5.";
-  if (/^Unexpected “,”/.test(message) && /(?<![A-Z\d.$])\d+,\d/i.test(body)) return "In a formula, decimals use a dot: 1.5, not 1,5.";
-  if (/(?<![A-Z\d.$])\d{1,3}[ \u00a0\u202f]\d{3}(?!\d)/i.test(body)) return "Write numbers without spaces: 1000, not 1 000.";
+  if (/^Unexpected “,”/.test(message) && /(?:^|[^A-Z\d.$])\d+,\d/i.test(body)) return "In a formula, decimals use a dot: 1.5, not 1,5.";
+  if (/(?:^|[^A-Z\d.$])\d{1,3}[ \u00a0\u202f]\d{3}(?!\d)/i.test(body)) return "Write numbers without spaces: 1000, not 1 000.";
   if (/Unexpected “X(?:\d*|[A-Z]\d+)”/.test(message)) return "To multiply, write * and not x.";
   if (/^\d+[A-Z]\b/i.test(body)) return "A cell starts with its letter: B2, not 2B.";
   const called = /\b(SUM|AVERAGE|MIN|MAX|ROUND|SQRT|IF)\b(?!\s*\()/i.exec(body);
@@ -364,7 +364,7 @@ function read(text, tables) {
   const tree = joined();
   if (tokens[pos]?.t === ":") throw err("#SYNTAX!", tables ? "A range like B2:B5 only works inside a function such as SUM or SUMIF." : "A range like B2:B5 only works inside SUM, AVERAGE, MIN or MAX.");
   if (tokens[pos]?.t === "cmp") throw err("#SYNTAX!", `A comparison (${tokens[pos].op}) only works as the first part of IF.`);
-  if (/(?<![A-Z\d.])\d+,\d/i.test(text) && tokens[pos]?.t === ",") throw err("#SYNTAX!", "In a formula, decimals use a dot: 1.5, not 1,5.");
+  if (/(?:^|[^A-Z\d.])\d+,\d/i.test(text) && tokens[pos]?.t === ",") throw err("#SYNTAX!", "In a formula, decimals use a dot: 1.5, not 1,5.");
   if (pos < tokens.length) throw err("#SYNTAX!", `Unexpected “${tokens[pos].text ?? tokens[pos].v ?? tokens[pos].t}” after the end of the formula.`);
   return tree;
 }

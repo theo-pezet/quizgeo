@@ -31,6 +31,22 @@ def test_a_start_that_breaks_is_explained_too(blank, base_url):
     blank.get_by_role("alert").filter(has_text="could not start").wait_for()
 
 
+def test_a_browser_that_is_too_old_is_told_so(blank, base_url):
+    """Safari before 15.4: a check of the connection would send people the wrong way."""
+    blank.add_init_script("delete Object.hasOwn")
+    blank.goto(base_url)
+    alert = blank.get_by_role("alert").filter(has_text="could not start")
+    alert.wait_for()
+    assert "too old" in alert.inner_text() and "connection" not in alert.inner_text()
+    assert blank.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_words_that_the_browser_cannot_read(blank, base_url):
+    blank.route("**/keep-work.mjs", lambda r: r.fulfill(content_type="text/javascript", body="const x = @new;"))
+    blank.goto(base_url)
+    blank.get_by_role("alert").filter(has_text="too old").wait_for()
+
+
 def test_waiting_is_not_an_empty_page(blank, base_url):
     held = []
     blank.route("**/atlas/checks.mjs", lambda r: held.append(r))

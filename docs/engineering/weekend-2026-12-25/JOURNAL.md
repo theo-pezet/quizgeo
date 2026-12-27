@@ -540,3 +540,6 @@
 - Passe complète après D-329 : 1 168 tests Node, 0 échec. Feuille de calcul comparée à LibreOffice sur environ 32 500 formules au hasard : trois défauts corrigés (D-330).
 - Git simulé : les réponses comparées au vrai Git, et plus seulement l'état ; cinq groupes d'écarts corrigés (D-331).
 - PR 216, CI rouge dans WebKit : une `<option>` jamais affichée garde l'ancienne taille de la racine jusqu'au recalcul. Le correcteur avait raison ; le test fait maintenant recalculer l'option avant de comparer.
+- 275 714 égalités écrites dans les corrigés Finance, sur 200 tirages par exercice : aucune fausse.
+- Des écritures ajoutées depuis QA9 auraient fermé le site aux iPhone restés à iOS 15 : réécrites et surveillées (D-332).
+- Constat : Finance, missions, passeport et leçons Python n'ont jamais tourné dans WebKit. Essai lancé en CI sur `claude/try-webkit`, branche jetable.

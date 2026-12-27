@@ -2912,3 +2912,13 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 **Contrôles.** Un nouveau test joue 26 lectures dans quatre scènes, et une suite de `switch` et de `reset`, dans les deux Git. 260 suites au hasard sur l'état : un écart, un `restore --staged` sur un fichier en conflit, déjà connu. 769 tests Node, 15 tests navigateur du module.
 
 **Limites.** Un seul Git comparé, celui de ce conteneur. Un `diff` pendant un conflit garde la forme simple. Les messages d'erreur restent parfois plus courts. Relu par moi seul.
+
+## D-332 — Les iPhone qui ne vont pas plus loin qu'iOS 15
+
+**Constat.** Depuis QA9, 22 lignes ajoutées dans 13 fichiers utilisaient des écritures que Safari ne lit qu'à partir de la version 16 ou 16.4 (`(?<!…)`, `toSpliced`, `with`). Dans un module, un seul mot inconnu suffit : rien ne s'ouvre. Un iPhone resté à iOS 15 aurait perdu tout le site avec QA12, y compris la Finance. Le message aurait conseillé de vérifier la connexion. QA9 ne contenait aucune de ces écritures.
+
+**Décision.** Ces lignes sont réécrites avec des mots plus anciens. Le plancher devient Safari 15.4 (mars 2022), et un test relit chaque fichier livré pour le tenir. En dessous, la page dit maintenant que le navigateur est trop ancien.
+
+**Contrôles.** Ancien et nouveau code comparés : 295 000 textes pour la mise en forme et les formules, 60 000 erreurs Python, 32 000 programmes Python, 40 000 requêtes SQL et 40 000 programmes JavaScript abîmés au hasard. Aucun écart. Le test est rouge sur l'ancien code. 863 tests Node, 252 tests Node Python, 7 tests navigateur du démarrage.
+
+**Limites.** Aucun vieil iPhone, ni aucun Safari 15, n'était disponible : le plancher vient des tables de compatibilité que je connais, et la liste des écritures surveillées est la mienne. Le laboratoire Python peut demander un navigateur plus récent ; dans ce cas il le dit et le reste du site s'ouvre.
