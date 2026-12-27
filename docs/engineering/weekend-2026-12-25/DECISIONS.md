@@ -3175,3 +3175,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Sur un écran tactile, aucun champ sous 16 px. Le zoom de la page n'est pas bloqué : des personnes en ont besoin. À la souris, rien ne change. Le réglage « Code size » le dit : sur un écran tactile, jamais moins de 16.
 
 **Contrôle.** `test_touch_fields.py` ouvre le tableur, trois ateliers et les pages avec un champ ; relu à l'écran. **Limites.** Environ 34 signes de code par ligne sur un téléphone, au lieu de 40. L'agrandissement lui-même n'a pas été vu : il faut un vrai iPhone. Les champs des pages écrites par l'apprenant, dans l'aperçu, gardent sa taille.
+
+## D-358 — Écrire une formule sur un téléphone
+
+**Constat.** Les éditeurs de code ont une rangée de signes au-dessus du clavier. Le tableur n'en avait pas. Pourtant `=`, `:`, `(` et `$` sont cachés derrière une ou deux touches sur un clavier de téléphone, et une formule du cours en demande jusqu'à quinze.
+
+**Décision.** La même rangée pour les cellules, avec les signes d'une formule, `=` en premier. Aucun nom de fonction : ce serait donner la réponse. Sur ordinateur, rien ne change.
+
+**Contrôle.** Un test écrit `=SUM(C2:$C$4)` avec les signes et une référence touchée dans la feuille ; la ligne du dessus et le résultat suivent, le clavier reste ouvert. **Limite.** Écran tactile simulé ; le vrai clavier d'un téléphone n'a pas été essayé.

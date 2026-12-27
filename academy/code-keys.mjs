@@ -1,11 +1,11 @@
 // Writing code on a phone: a row of the signs that phone keyboards hide, shown
-// while a code editor is in use on a touch screen. The ATLAS editors also keep
+// while a code editor or a spreadsheet cell is in use on a touch screen. The ATLAS editors also keep
 // the indentation on a new line, on every device (Python already does it).
-const EDITORS = "#pyCode, .atlas-code";
+const EDITORS = "#pyCode, .atlas-code, .sheetcell";
 const NAMES = {
   "{": "Open brace", "}": "Close brace", "(": "Open parenthesis", ")": "Close parenthesis", "[": "Open bracket", "]": "Close bracket",
   "<": "Less than", ">": "Greater than", "/": "Slash", "=": "Equals", '"': "Double quote", "'": "Single quote", ";": "Semicolon", ":": "Colon",
-  ".": "Dot", ",": "Comma", "#": "Hash", "_": "Underscore", "+": "Plus", "-": "Minus", "*": "Star", "%": "Percent", "!": "Exclamation mark", "&": "Ampersand", "|": "Vertical bar", "~": "Tilde", "@": "At sign",
+  ".": "Dot", ",": "Comma", "#": "Hash", "_": "Underscore", "+": "Plus", "-": "Minus", "*": "Star", "%": "Percent", "!": "Exclamation mark", "&": "Ampersand", "|": "Vertical bar", "~": "Tilde", "@": "At sign", "$": "Dollar",
 };
 const SIGNS = {
   python: `():"'=[]_{},.#+-*/%<>!`,
@@ -13,6 +13,7 @@ const SIGNS = {
   html: `<>/="!-&#;`,
   css: `{}:;.#-(),%`,
   page: `<>/="{}:;-.#!@()%&`,
+  sheet: `=()$:,"+-*/<>&%.`, // a formula starts with =, far away on a phone
   git: `"->.~/_*'#`,
 };
 export const languageOf = (id) => ({ pyCode: "python", atlasHtml: "html", atlasCss: "css" })[id] ?? "js";
@@ -68,7 +69,7 @@ export function installCodeKeys(esc) {
     if (next && next !== editor) {
       const language = next.dataset.keys ?? languageOf(next.id);
       const key = (value, name, text) => `<button type="button" data-key="${esc(value)}" aria-label="${name}">${esc(text)}</button>`;
-      bar.innerHTML = key("indent", "Indent", "⇥") + key("left", "Move left", "←") + key("right", "Move right", "→") + signsFor(language).map((s) => key(s.sign, s.name, s.sign)).join("");
+      bar.innerHTML = (language === "sheet" ? "" : key("indent", "Indent", "⇥")) + key("left", "Move left", "←") + key("right", "Move right", "→") + signsFor(language).map((s) => key(s.sign, s.name, s.sign)).join("");
       bar.scrollLeft = 0;
     }
     editor = next;
