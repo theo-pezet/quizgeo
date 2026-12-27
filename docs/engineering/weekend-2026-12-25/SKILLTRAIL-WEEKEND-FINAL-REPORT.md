@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`5a935ec`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`3720e1d`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -151,6 +151,7 @@
 | 205 | `a972f8c` | Mots du métier reliés, enchères automatiques, lancement, essai gratuit (D-304, D-305) |
 | 206 | `a844fb2` | Arbre de décision, validation croisée, petit modèle d'abord (D-306, D-307) |
 | 207 | `5a935ec` | Retours, service client, images, prix, publications, le mois record (D-308 à D-314) |
+| 208 | `3720e1d` | Longs chapitres en groupes, modèles qui classent (D-315, D-316) |
 
 ## C. Développements
 
@@ -208,7 +209,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 316 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 317 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.

@@ -19,6 +19,7 @@ export const PAGE_SKILLS = Object.freeze({
   "web.page-search.apply": "Write the title, the description and the headings that a search result shows",
   "web.page-share.apply": "Write what other sites show of a page: a shared link, the price and the stock",
   "web.page-landing.apply": "Make a page that keeps the promise of an advert",
+  "web.page-themes.apply": "Name the colours of a page, and give it a night version",
   "web.page-repair.apply": "Find the cause of a customer's complaint in HTML and CSS",
 });
 
@@ -2200,5 +2201,280 @@ const quote = {
   ],
 };
 
-export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter, guide, share, product, landing, quote].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
+// ---- Named colours, day and night -------------------------------------------------
+
+const THEME_PAGE = `<header>
+  <p class="shop">Harbor &amp; Pine</p>
+</header>
+<main>
+  <h1>Pier lamp</h1>
+  <section class="card">
+    <h2>Read without tired eyes</h2>
+    <p>A warm light, on a foot of pine. €24, delivered in three days.</p>
+    <p class="note">Made in Lorient. Guaranteed for five years.</p>
+    <p><a href="#letter">Tell me when it is back</a></p>
+  </section>
+  <form id="letter" action="/letter" method="post">
+    <label for="email">Your email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <button>Write to me</button>
+  </form>
+</main>
+`;
+// What people read, and the place of each: [the words of the message, how to find it].
+const READ = [
+  ["the name of the shop", (page) => page.all("p").find((p) => p.attrs.class === "shop")],
+  ["the first heading", (page) => page.all("h1")[0]],
+  ["the heading of the card", (page) => page.all("h2")[0]],
+  ["the text of the card", (page) => page.all("p", page.all("section")[0] ?? undefined)[0]],
+  ["the small note", (page) => page.all("p").find((p) => p.attrs.class === "note")],
+  ["the link", (page) => page.all("a")[0]],
+  ["the label", (page) => page.all("label")[0]],
+  ["the field", (page) => page.byId("email")],
+  ["the button", (page) => page.all("button")[0]],
+];
+const whole = (read) => (page) => (READ.every(([, find]) => find(page)) && page.all("section").length === 1 ? read(page) : "Keep the HTML of the page as it was: only the CSS changes here.");
+const paints = (page) => READ.map(([name, find]) => ({ name, ...paint(page, find(page)) }));
+function unreadable(page, when) {
+  return first(paints(page), ({ name, color, background }) => {
+    const [a, b] = [solidColor(color), solidColor(background)];
+    if (!a || !b) return `The colour ${a ? background : color} cannot be measured here. Write it as #rrggbb.`;
+    const ratio = contrast(a, b);
+    return ratio >= 4.5 ? "" : `${when}, ${name} is ${color} on ${background}: a contrast of ${(Math.floor(ratio * 10) / 10).toFixed(1)}. It needs 4.5.`;
+  });
+}
+const lightness = (color) => { const c = solidColor(color); return c ? contrast(c, [0, 0, 0]) : null; }; // 1 for black, 21 for white
+const COLORED = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(|\b(?:black|white|gr[ae]y|silver|red|orange|gold|yellow|green|blue|navy|purple|pink|brown|beige|ivory|teal|maroon|olive|crimson|tomato|coral|salmon|khaki|linen|snow|dark\w+|light\w+)\b/i;
+const written = (page) => page.theme.direct.find(({ prop, value }) => /color|background|border|outline/.test(prop) && COLORED.test(value));
+
+const names = {
+  id: "atlas.forms-page-names", kind: "activity", themes: true,
+  title: "One colour, written in six places",
+  summary: "Give names to the colours of a page, then change the colour of the shop in one place.",
+  skills: ["web.page-themes.apply"],
+  concept: [
+    "A shop has a few colours: one for the page, one for the text, one for what can be clicked. In the CSS, each of them is written many times. The day it changes, somebody forgets one, and the page has two greens.",
+    "CSS can give a name to a value. The names start with two dashes, and they are written once, in :root, which is the whole page: :root { --brand: #1b6257; }. Everywhere else, write var(--brand) in the place of the colour.",
+    "Choose a name that says what the colour is for, not what it looks like. --brand stays true when the shop becomes blue. --green does not.",
+    "People also call them CSS variables or custom properties. In a company, the list of these names is often called the design tokens, and designers and developers share it.",
+  ],
+  example: '<style>\n  :root { --page: #ffffff; --price: #8a2f1d; }\n  body { background: var(--page); }\n  .price { color: var(--price); }\n  .sale { border: 2px solid var(--price); }\n</style>',
+  brief: "Harbor & Pine has a new colour: the red #8a2f1d becomes the green #1b6257. A colleague has started to replace it by hand. They changed two places, forgot others, and in one place the red was not exactly the same. Give names to the colours, so that this never happens again.",
+  tasks: [
+    "In :root, name the colours of the page. Choose the names yourself.",
+    "No other rule contains a colour: each one uses var( … ).",
+    "The new green #1b6257 is written once. The name of the shop, the link, the border of the card and the button all use it.",
+    "No red is left, and all the words can still be read.",
+  ],
+  starter: `<style>
+  body { color: #2b2320; background: #faf6ee; }
+  .shop { color: #1b6257; font-weight: 700; }
+  h1 { color: #2b2320; }
+  .card { padding: 16px; color: #2b2320; background: #ffffff; border: 2px solid #8a2f1d; border-radius: 8px; }
+  .note { color: #6a5d55; }
+  a { color: #8a2f1e; }
+  label { display: block; margin-top: 16px; color: #2b2320; }
+  input { min-height: 44px; color: #2b2320; background: #ffffff; border: 1px solid #6a5d55; }
+  button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; color: #ffffff; background: #1b6257; }
+  button:hover { background: #8a2f1d; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #8a2f1d; outline-offset: 2px; }
+</style>
+
+${THEME_PAGE}`,
+  solution: `<style>
+  :root {
+    --page: #faf6ee;
+    --surface: #ffffff;
+    --text: #2b2320;
+    --quiet: #6a5d55;
+    --brand: #1b6257;
+    --brand-strong: #124239;
+    --on-brand: #ffffff;
+  }
+
+  body { color: var(--text); background: var(--page); }
+  .shop { color: var(--brand); font-weight: 700; }
+  h1 { color: var(--text); }
+  .card { padding: 16px; color: var(--text); background: var(--surface); border: 2px solid var(--brand); border-radius: 8px; }
+  .note { color: var(--quiet); }
+  a { color: var(--brand); }
+  label { display: block; margin-top: 16px; color: var(--text); }
+  input { min-height: 44px; color: var(--text); background: var(--surface); border: 1px solid var(--quiet); }
+  button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; color: var(--on-brand); background: var(--brand); }
+  button:hover { background: var(--brand-strong); }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+</style>
+
+${THEME_PAGE}`,
+  solutionNote: "The white of the card and the white of the words on the button are two names, although the colour is the same today: they have two different jobs. This will help at night. A darker green for the mouse is a choice; the same green for the button and the mouse would hide the change.",
+  hints: [
+    "Start with an empty :root { } at the top of the CSS. For each colour that you meet, ask what it is for: the page, a surface, the text, a quiet text, the shop.",
+    "Write --brand: #1b6257; in :root. Then replace by var(--brand) the red of the border, of the link and of the outline, and the green of .shop and of button.",
+    "Look for every # left below :root. button:hover needs a darker green with its own name, for example --brand-strong: #124239.",
+  ],
+  checks: {
+    named: "The colours have names, in :root",
+    "only-names": "Every other rule uses the names",
+    "one-green": "The new green is written once, and used everywhere",
+    "no-red": "The old red has gone",
+    readable: "All the words can be read",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-themes.apply": ["named", "only-names", "one-green", "no-red"] },
+  rules: [
+    { check: "named", label: "Reading :root", wants: "three names or more, all used", read: whole((page) => {
+      const all = [...page.theme.names.keys()], colours = all.filter((name) => COLORED.test(page.theme.names.get(name).value));
+      if (!all.length) return "There is no name yet. Write :root { --brand: #1b6257; } at the top of the CSS.";
+      if (colours.length < 3) return `:root names ${colours.length} colour${colours.length === 1 ? "" : "s"}. The page has more: its background, its text, its quiet text…`;
+      const idle = all.find((name) => !page.theme.used.has(name));
+      if (idle) return `${idle} has a colour, and no rule uses it.`;
+      const looks = colours.find((name) => /red|green|blue|white|black|brown|gr[ae]y/i.test(name));
+      return looks ? `${looks} says what the colour looks like. The day it changes, the name is false: say what it is for.` : "";
+    }) },
+    { check: "only-names", label: "Looking for a colour outside :root", wants: "var( … ) in every rule", read: whole((page) => {
+      const left = written(page);
+      return left ? `In “${left.selector}”, ${left.prop} still has its own colour: ${left.value}.` : page.theme.names.size ? "" : "No colour has a name yet.";
+    }) },
+    { check: "one-green", label: "Counting #1b6257", wants: "once in :root, for the shop, the link, the border and the button", read: whole((page) => {
+      const is = (value) => { const c = solidColor(value); return Boolean(c) && c.map(Math.round).join() === "27,98,87"; };
+      const green = [...page.theme.names].filter(([, { value }]) => is(value)).map(([name]) => name);
+      if (green.length !== 1) return green.length ? `${green.length} names have the value #1b6257: ${green.join(", ")}. Keep one for the colour of the shop.` : "No name has the value #1b6257.";
+      const card = page.style(page.all("section")[0]), border = card["border-color"] ?? card.border ?? "";
+      if (!is(paints(page)[0].color)) return "The name of the shop is not in the new green.";
+      if (!is(paints(page)[5].color)) return `The link is ${paints(page)[5].color}, and not the new green.`;
+      if (!splitCssValueTokens(border).some(is)) return "The border of the card is not in the new green.";
+      return is(paints(page)[8].background) ? "" : "The button is not in the new green.";
+    }) },
+    { check: "no-red", label: "Looking for the old red", wants: "no #8a2f1d, and nothing that looks like it", read: whole((page) => {
+      const red = (value) => { const c = solidColor(value); return Boolean(c) && c[0] > 90 && c[0] > 2 * c[1] && c[0] > 2 * c[2]; };
+      const old = [...page.theme.names].find(([, { value }]) => red(value));
+      if (old) return `${old[0]} is still the old red: ${old[1].value}.`;
+      const left = page.theme.direct.find(({ value }) => splitCssValueTokens(value).some(red));
+      return left ? `“${left.selector}” still has the old red: ${left.value}.` : "";
+    }) },
+    { check: "readable", label: "Measuring the contrasts", wants: "4.5 or more everywhere", read: whole((page) => unreadable(page, "On this page")) },
+    clean,
+  ],
+};
+
+const night = {
+  id: "atlas.forms-page-night", kind: "activity", themes: true,
+  title: "The shop at night",
+  summary: "Give the page a night version: other values for the same names, and nothing forgotten.",
+  skills: ["web.page-themes.apply"],
+  concept: [
+    "Many people set their phone to a dark theme, for the evening or all day long. This is often called dark mode. The browser tells the page, and the page may answer: @media (prefers-color-scheme: dark) { … } holds the rules for them.",
+    "With named colours, the night is short to write. In this block, give other values to the same names, in :root again. No other rule changes. Write it after the day: when two rules are equal, the last one wins.",
+    "The night is not the day upside down. A very dark grey tires the eyes less than pure black, and a surface in front is a little lighter than the page. The colour of the shop must often be lighter, or nobody can read it on a dark background. Then the words on the button may need to be dark.",
+    "color-scheme: light dark, in :root, tells the browser that your page knows both. It then draws its own parts for the night too: the scroll bar, the lists, the fields that have no colour.",
+  ],
+  example: '<style>\n  :root { color-scheme: light dark; --page: #ffffff; --price: #8a2f1d; }\n  @media (prefers-color-scheme: dark) {\n    :root { --page: #1a1614; --price: #f0a48f; }\n  }\n  body { background: var(--page); }\n  .price { color: var(--price); }\n</style>',
+  brief: "A customer writes: “I look at your lamps in bed, at eleven in the evening, and your page lights the whole room.” The colours already have names. Add the night. Press Night above the page to see it: your own phone does not need to change.",
+  tasks: [
+    "In @media (prefers-color-scheme: dark), give new values to the names in :root. Copy no other rule.",
+    "At night, the page is dark, and the card is a little lighter than the page.",
+    "By day and by night, all the words have a contrast of 4.5 or more.",
+    "By day, the page looks as it did before.",
+    "Tell the browser that the page knows both: color-scheme: light dark.",
+  ],
+  starter: `<style>
+  :root {
+    --page: #faf6ee;
+    --surface: #ffffff;
+    --text: #2b2320;
+    --quiet: #6a5d55;
+    --brand: #1b6257;
+    --on-brand: #ffffff;
+  }
+
+  body { color: var(--text); background: var(--page); }
+  .shop { color: var(--brand); font-weight: 700; }
+  .card { padding: 16px; background: var(--surface); border-radius: 8px; }
+  .card h2 { color: #2b2320; }
+  .note { color: var(--quiet); }
+  a { color: var(--brand); }
+  label { display: block; margin-top: 16px; }
+  input { min-height: 44px; color: var(--text); background: var(--surface); border: 1px solid var(--quiet); }
+  button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; color: var(--on-brand); background: var(--brand); }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+</style>
+
+${THEME_PAGE}`,
+  solution: `<style>
+  :root {
+    color-scheme: light dark;
+    --page: #faf6ee;
+    --surface: #ffffff;
+    --text: #2b2320;
+    --quiet: #6a5d55;
+    --brand: #1b6257;
+    --on-brand: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1a1614;
+      --surface: #2a2421;
+      --text: #f3ede6;
+      --quiet: #c3b6ab;
+      --brand: #7cc8b9;
+      --on-brand: #10201d;
+    }
+  }
+
+  body { color: var(--text); background: var(--page); }
+  .shop { color: var(--brand); font-weight: 700; }
+  .card { padding: 16px; background: var(--surface); border-radius: 8px; }
+  .card h2 { color: var(--text); }
+  .note { color: var(--quiet); }
+  a { color: var(--brand); }
+  label { display: block; margin-top: 16px; }
+  input { min-height: 44px; color: var(--text); background: var(--surface); border: 1px solid var(--quiet); }
+  button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; color: var(--on-brand); background: var(--brand); }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+</style>
+
+${THEME_PAGE}`,
+  solutionNote: "The heading of the card had its own dark colour, written by hand. By day nobody sees it. At night it disappears: this is the usual bug of a dark theme. And the light green of the night needs dark words on the button. This is why --on-brand is a name of its own.",
+  hints: [
+    "After the :root of the day, write @media (prefers-color-scheme: dark) { :root { … } } with the same six names inside. Begin with --page: #1a1614 and --text: #f3ede6.",
+    "The green #1b6257 is too dark for a dark page. Try #7cc8b9. Then white words on the button can no longer be read: give a dark value to --on-brand.",
+    "One heading stays dark at night. Look for a colour that is still written by hand in a rule, and use a name instead. For the browser, add color-scheme: light dark; in the first :root.",
+  ],
+  checks: {
+    "night-block": "The night gives other values to the names",
+    "dark-page": "At night, the page does not light the room",
+    "night-words": "At night, all the words can be read",
+    "day-kept": "The day has not changed",
+    "browser-told": "The browser knows that the page has both",
+    clean: CLEAN,
+  },
+  skillChecks: { "web.page-themes.apply": ["night-block", "dark-page", "night-words", "day-kept"] },
+  rules: [
+    { check: "night-block", label: "Reading the block of the night", wants: "names in :root, and no rule copied", read: whole((page) => {
+      const day = page.theme.names, dark = page.night.theme.names, changed = [...dark].filter(([name, { value, at }]) => at === "dark" && day.get(name)?.value !== value);
+      if (page.night.css.rules.length !== page.css.rules.length) return "The block of the night holds rules of the page too. Only :root and the names are needed there.";
+      if (changed.length) return "";
+      return "By night, every name has the same value as by day. Is there a @media (prefers-color-scheme: dark) block, and does it come after the :root of the day?";
+    }) },
+    { check: "dark-page", label: "Opening the page at night", wants: "a dark page, and a card a little lighter", read: whole((page) => {
+      const n = page.night, back = paint(n, n.all("h1")[0]).background, card = paint(n, n.all("h2")[0]).background, [a, b] = [lightness(back), lightness(card)];
+      if (a === null || b === null) return "The background cannot be measured here. Write it as #rrggbb.";
+      if (a > 2) return `At night, the page is ${back}. This still lights the room.`;
+      if (b > 4) return `At night, the card is ${card}. It shines in the middle of the page.`;
+      return b > a ? "" : b === a ? "At night, the card has the colour of the page: nobody sees where it begins." : "At night, the card is darker than the page. What is in front is a little lighter.";
+    }) },
+    { check: "night-words", label: "Measuring the contrasts at night", wants: "4.5 or more everywhere", read: whole((page) => (lightness(paint(page.night, page.night.all("h1")[0]).background) > 2 ? "The page is not dark yet: the words of the night cannot be measured." : unreadable(page.night, "At night"))) },
+    { check: "day-kept", label: "Opening the page by day", wants: "the same colours as before", read: whole((page) => {
+      const before = { "the first heading": ["#2b2320", "#faf6ee"], "the heading of the card": ["#2b2320", "#ffffff"], "the small note": ["#6a5d55", "#ffffff"], "the link": ["#1b6257", "#ffffff"], "the field": ["#2b2320", "#ffffff"], "the button": ["#ffffff", "#1b6257"] };
+      return first(paints(page), ({ name, color, background }) => {
+        const [c, b] = before[name] ?? [color, background], eq = (x, y) => solidColor(x)?.map(Math.round).join() === solidColor(y)?.map(Math.round).join();
+        return eq(color, c) && eq(background, b) ? "" : `By day, ${name} was ${c} on ${b}. Now it is ${color} on ${background}.`;
+      });
+    }) },
+    { check: "browser-told", label: "Reading color-scheme", wants: "color-scheme: light dark in :root", read: whole((page) => (/light/.test(page.theme.colorScheme) && /dark/.test(page.theme.colorScheme) && !/only/.test(page.theme.colorScheme) ? "" : page.theme.colorScheme ? `color-scheme: ${page.theme.colorScheme} speaks of one version only. The page has two.` : "Nothing tells the browser that this page knows the night. Its scroll bar stays white.")) },
+    clean,
+  ],
+};
+
+export const PAGE_ITEMS = Object.freeze([pictures, fit, tables, fields, groups, states, repair, project, search, letter, guide, share, product, landing, quote, names, night].map((item, index) => Object.freeze({ ...item, language: "html", version: 1, number: index + 1 })));
 

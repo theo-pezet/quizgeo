@@ -45,6 +45,7 @@ def test_the_correctors_read_a_page_as_the_browser_does(js_browser):  # noqa: F8
         page = js_browser.new_page(viewport={"width": width, "height": 800})
         for part in ("modules01", "pages"):
             for case in cases[part]:
+                page.emulate_media(color_scheme=case.get("scheme", "light"))
                 page.set_content(case["html"])
                 found = page.evaluate(COMPARE, [{"tags": case["tags"], "read": case["read"][index], "base": 2}, part == "pages"])
                 gaps += [(case["id"], width, *gap) for gap in found]

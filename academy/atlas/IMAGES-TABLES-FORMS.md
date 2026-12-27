@@ -19,6 +19,8 @@ Sept activités, un projet, puis une activité sur les résultats de recherche u
 | `forms-page-data` | données d'un produit (JSON-LD, schema.org) : prix, stock, image, faux avis à retirer |
 | `forms-page-landing` | la page d'arrivée d'une publicité : promesse, prix, délai et retour avant le formulaire, une seule action, un seul champ, aucune fausse urgence |
 | `forms-page-quote` | la page de devis pour les entreprises : promesse, offre, preuve vérifiable à la place des vantardises, deux champs obligatoires, un seul formulaire (D-290) |
+| `forms-page-names` | des noms pour les couleurs (`--brand`, `var()`), une seule valeur à changer |
+| `forms-page-night` | la version nuit (`prefers-color-scheme`), les mots encore lisibles, `color-scheme` |
 
 ## Contrat `atlas-page@1`
 
@@ -56,3 +58,13 @@ La seule différence de CSP avec les Modules 0 et 1 est `img-src data:`. 31 atta
 - Un seul script est lu : `<script type="application/ld+json">`, sans autre attribut. Le moteur le retire du HTML avant toute lecture, le garde comme texte dans `page.data`, et le passe à `JSON.parse`. Il n'est ni exécuté ni recopié dans l'aperçu. Tout autre `<script>` reste une balise refusée.
 - La virgule en trop est dite une seule fois : les autres contrôles lisent les données comme si elle n'y était pas.
 - Limite : ce lecteur ne connaît que ce que l'exercice demande. Il ne remplace pas l'outil d'un moteur de recherche.
+
+## Couleurs nommées et version nuit (D-317)
+
+- `item.themes` : seuls ces exercices lisent `--nom`, `var()`, `:root` et `prefers-color-scheme`. Partout ailleurs, ils restent refusés comme avant (test dédié). Contrat `atlas-page@1` inchangé pour les exercices existants.
+- `page-themes.mjs` ne fait que réécrire du texte : chaque nom est remplacé par sa valeur, pour le jour ou pour la nuit. Le résultat passe ensuite par le même lecteur et les mêmes listes fermées. L'aperçu n'est écrit qu'à partir de ce résultat filtré.
+- Menace : faire entrer par un nom ce qui est refusé en direct (`url()` coupée en deux, `position: var(--x)`, fermeture de `<style>`, échappements). Douze essais, jour et nuit, dans `page-themes.test.mjs` : rien n'arrive dans l'aperçu.
+- Menace : des noms qui s'appellent en chaîne et gonflent le texte. Quarante noms au plus, 200 signes par valeur, six niveaux.
+- Les boutons Jour et Nuit ne changent que l'aperçu. Les contrôles lisent toujours les deux.
+- `test_atlas_page_styles.py` compare les couleurs lues avec celles d'un vrai navigateur, dans les deux modes.
+- Limites : les noms sont tous dans `:root` ; `:root` compte ici comme `html` (dans un navigateur, il pèse un peu plus) ; `light-dark()`, `@property`, et un bouton jour/nuit dans la page ne sont pas enseignés.

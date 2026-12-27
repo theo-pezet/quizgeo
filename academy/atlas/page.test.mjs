@@ -5,7 +5,7 @@ import test from "node:test";
 import * as C from "./forms-curriculum.mjs";
 import * as S from "./forms-storage.mjs";
 import { PAGE_ITEMS, PAGE_SKILLS } from "./page-curriculum.mjs";
-import { PAGE_PREVIEW_CSP, contrast, pagePreview, readPage, solidColor } from "./page-engine.mjs";
+import { PAGE_PREVIEW_CSP, contrast, pagePreview, readPage, readThemes, solidColor } from "./page-engine.mjs";
 import { SHOP_PICTURES } from "./page-pictures.mjs";
 import { parseCss } from "./css.mjs";
 import { PREVIEW_CSP } from "./render.mjs";
@@ -38,7 +38,7 @@ test("each solution passes; each starter fails what it asks, and is clean code",
     const solved = grade(i, i.solution);
     assert.deepEqual(failed(solved), [], i.id);
     assert.ok(Object.values(solved.skills).every(Boolean));
-    const kept = /repair|search|guide|share|data|landing|quote/.test(i.id) ? ["clean", "nothing-lost"] : ["clean"];
+    const kept = /repair|search|guide|share|data|landing|quote/.test(i.id) ? ["clean", "nothing-lost"] : i.themes ? ["clean", "readable", "day-kept"] : ["clean"];
     assert.deepEqual(failed(grade(i, i.starter)), Object.keys(i.checks).filter((c) => !kept.includes(c)), i.id);
     assert.notDeepEqual(failed(grade(i, "")), [], i.id);
   }
@@ -47,12 +47,32 @@ test("each solution passes; each starter fails what it asks, and is clean code",
 test("examples are correct pages, apart from their pictures", () => {
   for (const i of PAGE_ITEMS) {
     if (i.id.endsWith("repair")) continue;
-    assert.deepEqual(readPage(i.example).problems.filter((p) => !p.startsWith("There is no picture called")), [], i.id);
+    assert.deepEqual((i.themes ? readThemes : readPage)(i.example).problems.filter((p) => !p.startsWith("There is no picture called")), [], i.id);
   }
 });
 
 // [exercise, mistake, text of the solution, replacement, checks that must fail, words of the explanation]
 const MUTANTS = [
+  ["names", "a colour left in a rule", ".note { color: var(--quiet); }", ".note { color: #6a5d55; }", ["only-names"], "still has its own colour: #6a5d55"],
+  ["names", "the red named as it is", "--brand: #1b6257", "--brand: #8a2f1d", ["one-green", "no-red"], "No name has the value #1b6257"],
+  ["names", "the red that was almost the same", "a { color: var(--brand); }", "a { color: #8a2f1e; }", ["only-names", "one-green", "no-red"], "still has its own colour"],
+  ["names", "a name with a colour in it", /--brand\b(?!-)/g, "--green", ["named"], "say what it is for"],
+  ["names", "a name for nothing", "    --page: #faf6ee;", "    --page: #faf6ee;\n    --line: #dddddd;", ["named"], "no rule uses it"],
+  ["names", "the green named twice", "--brand-strong: #124239", "--brand-strong: #1B6257", ["one-green"], "Keep one"],
+  ["names", "a spelling mistake", "a { color: var(--brand); }", "a { color: var(--brnad); }", ["one-green", "clean"], "is #0000ee, and not the new green"],
+  ["names", "one dash", "a { color: var(--brand); }", "a { color: var(-brand); }", ["one-green", "clean"], "not the new green"],
+  ["names", "a pale quiet text", "--quiet: #6a5d55", "--quiet: #b5a79d", ["readable"], "the small note is #b5a79d"],
+  ["night", "the night before the day", /(  :root \{[\s\S]*?\n  \}\n)(  @media[\s\S]*?\n  \}\n)/, "$2$1", ["night-block", "dark-page", "night-words"], "after the :root of the day"],
+  ["night", "the heading forgotten", ".card h2 { color: var(--text); }", ".card h2 { color: #2b2320; }", ["night-words"], "the heading of the card is #2b2320"],
+  ["night", "white words on a light button", "--on-brand: #10201d", "--on-brand: #ffffff", ["night-words"], "the button is #ffffff"],
+  ["night", "the green of the day", "--brand: #7cc8b9", "--brand: #1b6257", ["night-words"], "the name of the shop"],
+  ["night", "the day upside down", "--surface: #2a2421", "--surface: #000000", ["dark-page"], "a little lighter"],
+  ["night", "the same dark everywhere", "--surface: #2a2421", "--surface: #1a1614", ["dark-page"], "nobody sees where it begins"],
+  ["night", "a grey that shines", "--page: #1a1614", "--page: #777777", ["dark-page", "night-words"], "still lights the room"],
+  ["night", "dark for everybody", "@media (prefers-color-scheme: dark)", "@media (prefers-color-scheme: light)", ["night-block", "dark-page", "night-words", "day-kept"], "every name has the same value"],
+  ["night", "a rule copied in the night", "      --on-brand: #10201d;\n    }", "      --on-brand: #10201d;\n    }\n    .note { color: #c3b6ab; }", ["night-block"], "holds rules of the page too"],
+  ["night", "one version only", "color-scheme: light dark", "color-scheme: dark", ["browser-told"], "one version only"],
+  ["night", "the browser is not told", "    color-scheme: light dark;\n", "", ["browser-told"], "stays white"],
   ["pictures", "no alt on a product", ' alt="A green lamp on a wooden table"', "", ["words-useful"], "has no alt attribute"],
   ["pictures", "empty alt on a product", 'alt="A green lamp on a wooden table"', 'alt=""', ["words-useful"], "skip this picture"],
   ["pictures", "the name of the file", "A green lamp on a wooden table", "lamp.svg", ["words-useful"], "name of the file"],
@@ -379,6 +399,8 @@ const FINGERPRINTS = {
   "atlas.forms-page-guide@1": "3b07d62ffb66514f0c98ebdde51f9977",
   "atlas.forms-page-landing@1": "7e57b839ed22d679dc00879ac568e0d6",
   "atlas.forms-page-letter-repair@1": "ba8f42a4735f452cf720afa1bba36bb1",
+  "atlas.forms-page-names@1": "f17ff7714ad36af40dedc7a2a44b553f",
+  "atlas.forms-page-night@1": "e6cf93ef77762960c7bb879e0ce58d1e",
   "atlas.forms-page-pictures@1": "4a1fce074c09cb0d3b81ae6519d8165f",
   "atlas.forms-page-product@1": "9171bb4917f8f52fdd363a7a038968c9",
   "atlas.forms-page-quote@1": "abc8e1b3249eabcc1e238f9e287d27c6",

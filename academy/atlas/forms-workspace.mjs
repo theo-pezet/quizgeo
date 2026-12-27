@@ -78,6 +78,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   let timer = null;
   let drawing = null;
   let phone = false;
+  let night = false; // the page as a phone in night mode shows it (item.themes)
   let availability = { status: "loading" };
   const drafts = new Map(); // id -> code typed but not confirmed saved
   const view = { id: null, busy: null, message: "", console: [], error: null, run: null, reloaded: false, result: null, resultCode: null, ranCode: null };
@@ -169,7 +170,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (isGitItem(item())) return drawGit();
     const frame = $("pageFrame");
     if (!frame || !isPageItem(item())) return;
-    const html = pagePreview(codeOf(view.id), { address: item().address, share: item().share, offer: item().offer });
+    const html = pagePreview(codeOf(view.id), { address: item().address, share: item().share, offer: item().offer, scheme: item().themes ? (night ? "dark" : "light") : null });
     if (frame.srcdoc !== html) frame.srcdoc = html;
   }
   function drawGit() {
@@ -498,7 +499,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
 <div class="panel atlas-panel-result" id="formsResultsPanel"><h2>Tests</h2><div id="formsResults" role="status">${resultsHtml()}</div></div>
 <div class="panel"><h2>Help</h2><div id="formsHelp">${helpHtml()}</div></div>
 <details class="panel" id="formsHistoryPanel"><summary>History</summary><div id="formsHistory">${historyHtml()}</div><div class="actions">${btn("Start again from the original code", "atlas-forms-start")}</div></details>
-</div><div class="atlas-side"><div class="panel"><h2>${git ? "Terminal" : "Page"}</h2><p class="tiny" id="formsMessage" role="status">${esc(view.message || defaultMessage())}</p>${html ? `<div class="actions"><button type="button" class="btn small" data-action="atlas-forms-width-phone" aria-pressed="${phone}">Phone width</button><button type="button" class="btn small" data-action="atlas-forms-width-full" aria-pressed="${!phone}">Full width</button></div>` : ""}<div id="formsPreview" class="${git ? "git-view" : `forms-preview${html ? " page-preview" : ""}`}"${html ? ` data-phone="${phone}"` : ""}></div><div id="formsOutput">${outputHtml()}</div>${canTakeAway(exercise) ? takeAwayHtml : ""}</div></div></div></div>`;
+</div><div class="atlas-side"><div class="panel"><h2>${git ? "Terminal" : "Page"}</h2><p class="tiny" id="formsMessage" role="status">${esc(view.message || defaultMessage())}</p>${html ? `<div class="actions"><button type="button" class="btn small" data-action="atlas-forms-width-phone" aria-pressed="${phone}">Phone width</button><button type="button" class="btn small" data-action="atlas-forms-width-full" aria-pressed="${!phone}">Full width</button></div>${exercise.themes ? `<div class="actions"><button type="button" class="btn small" data-action="atlas-forms-day" aria-pressed="${!night}">Day</button><button type="button" class="btn small" data-action="atlas-forms-night" aria-pressed="${night}">Night</button></div>` : ""}` : ""}<div id="formsPreview" class="${git ? "git-view" : `forms-preview${html ? " page-preview" : ""}`}"${html ? ` data-phone="${phone}"` : ""}></div><div id="formsOutput">${outputHtml()}</div>${canTakeAway(exercise) ? takeAwayHtml : ""}</div></div></div></div>`;
   }
 
   function mount() {
@@ -581,6 +582,11 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
       phone = name === "width-phone";
       $("formsPreview").dataset.phone = String(phone);
       for (const button of document.querySelectorAll('[data-action^="atlas-forms-width-"]')) button.setAttribute("aria-pressed", String((button.dataset.action === "atlas-forms-width-phone") === phone));
+    }
+    else if (name === "day" || name === "night") {
+      night = name === "night";
+      for (const button of document.querySelectorAll('[data-action="atlas-forms-day"], [data-action="atlas-forms-night"]')) button.setAttribute("aria-pressed", String((button.dataset.action === "atlas-forms-night") === night));
+      drawPage();
     }
     else if (name === "hint") void assist("hint", help(view.id).filter((e) => e.kind === "hint").length + 1);
     else if (name === "solution") void assist("solution", null);

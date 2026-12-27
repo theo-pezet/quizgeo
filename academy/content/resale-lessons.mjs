@@ -14,7 +14,7 @@ export const RESALE_LESSONS = [
     explain: [
       "Your own site is not the only place to sell. A marketplace is a large site that shows the products of many shops. A reseller is a shop that buys your lamps and sells them again. Both already have the customers. Both take a part of the price.",
       "On a marketplace, you stay the seller. You pay a commission on each sale, often a subscription, and sometimes adverts to be seen among the others. Read on what the commission is counted: it is often the price with VAT, and sometimes the delivery too.",
-      "With a reseller, you sell many lamps at once, at a wholesale price. Shops often keep between 30% and 50% of the price without VAT. It pays for their rent, their team, and the lamps that nobody buys. In Europe, you can advise a price to them, but you cannot impose it.",
+      "With a reseller, you sell many lamps at once, at a wholesale price. Shops often keep between 30% and 50% of the price without VAT. It pays for their rent, their team, and the lamps that nobody buys. In the European Union, you can advise a price to them, or give a highest one. You cannot impose a fixed price or a lowest one.",
       "What do you lose besides the money? The customer. On a marketplace, the address belongs to the site, and you may not write to sell again. In a shop, you do not even know who bought. Your second sale starts from zero.",
       "The last question is the hardest. Some of these customers would have come to your own site. Their sale is not new: it only changed place, and it leaves less. Count what the new place adds, and not what it sells.",
     ],

@@ -16,7 +16,7 @@ import { ACCESS_ITEMS, ACCESS_POLICY, ACCESS_SKILLS } from "./access-curriculum.
 import { CASE_ITEMS, CASE_POLICY, CASE_SKILLS } from "./case-curriculum.mjs";
 import { DEBUG_ITEMS, DEBUG_POLICY, DEBUG_SKILLS } from "./debug-curriculum.mjs";
 import { PAGE_ITEMS, PAGE_POLICY, PAGE_SKILLS } from "./page-curriculum.mjs";
-import { readPage } from "./page-engine.mjs";
+import { readPage, readThemes } from "./page-engine.mjs";
 import { GIT_ITEMS, GIT_POLICY, GIT_SKILLS, playGit } from "./git-curriculum.mjs";
 import { FIRST_ITEMS, FIRST_POLICY, FIRST_SKILLS } from "./first-curriculum.mjs";
 import { START_ITEMS, START_POLICY, START_SKILLS } from "./start-curriculum.mjs";
@@ -747,7 +747,7 @@ function readKey(readings, key) {
 }
 
 export function observeRules(item, code) {
-  const work = isGitItem(item) ? playGit(item, code) : readPage(code);
+  const work = isGitItem(item) ? playGit(item, code) : item.themes ? readThemes(code) : readPage(code);
   return item.rules.map((rule) => ({ steps: [[null, rule.read(work).slice(0, FORMS_LIMITS.valueChars)]] }));
 }
 
