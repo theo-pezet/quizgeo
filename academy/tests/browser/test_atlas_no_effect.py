@@ -2,6 +2,7 @@
 line and without it: same picture. With the advice followed, the picture moves."""
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 from phone import open_item_on_phone
 from test_atlas_forms import write
@@ -9,7 +10,7 @@ from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
 from test_atlas_start import check
 
 EXAMPLES = json.loads((Path(__file__).parents[1] / "atlas-no-effect.json").read_text())
-LAMP = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='teal'/><circle cx='40' cy='10' r='9' fill='gold'/></svg>"
+LAMP = "data:image/svg+xml," + quote("<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='teal'/><circle cx='40' cy='10' r='9' fill='gold'/></svg>")
 
 
 def test_a_browser_agrees(browser):
@@ -17,7 +18,7 @@ def test_a_browser_agrees(browser):
     try:
         def draw(html, css):
             p.set_content(f"<!doctype html><style>{css}</style>" + html.replace('"lamp.svg"', f'"{LAMP}"'))
-            p.evaluate("Promise.all([...document.images].map((i) => i.decode()))")
+            assert p.evaluate("[...document.images].every((i) => i.naturalWidth > 0)")
             return p.screenshot(animations="disabled")
 
         for e in EXAMPLES:
