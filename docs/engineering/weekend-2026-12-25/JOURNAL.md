@@ -505,3 +505,4 @@
 - Trois leçons : retours, messages des clients, outils qui ne comptent pas pareil (D-310).
 - Leçon sur les images : droits, prix, images faites par IA (D-311).
 - Mission « The best month ever » (D-312).
+- SQL : comparer des campagnes d'âges différents (D-313).

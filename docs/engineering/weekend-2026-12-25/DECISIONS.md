@@ -2683,3 +2683,11 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Décision.** Une dix-huitième mission, qui réunit les promotions, les retours et les outils : un mois record (+53 %) laisse moins d'argent que le précédent. Quatre étapes, puis une lettre à quelqu'un de fier de son résultat. Le piège central : les retours des dernières semaines ne sont pas encore arrivés.
 
 **Limites.** Chiffres inventés ; les quatre semaines sont supposées se ressembler (dit) ; loyer et salaires laissés de côté (dit). La lettre n'est pas notée automatiquement.
+
+## D-313 — SQL : la campagne qui paraissait la meilleure
+
+**Décision.** `py8.returns` : taux de retour par campagne, en gardant seulement les commandes qui ont eu leurs 30 jours. Sans cette règle, la campagne la plus récente paraît toujours la meilleure. L'exercice fait aussi voir une condition dans `ON` plutôt que dans `WHERE`, et `COUNT(DISTINCT …)`.
+
+**Vérification.** Neuf mauvaises requêtes refusées, une autre bonne écriture acceptée, passage dans le vrai espace de travail.
+
+**Limites.** SQLite seulement : `date(x, '+30 days')` s'écrit autrement ailleurs (non dit dans l'exercice).

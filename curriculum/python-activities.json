@@ -2584,6 +2584,18 @@
    ]
   },
   {
+   "id": "python:py8.returns",
+   "version": 1,
+   "module": "sql-questions",
+   "kind": "program",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.sql-analysis.write",
+    "python.sql-joins.write"
+   ]
+  },
+  {
    "id": "python:py8.audit",
    "version": 1,
    "module": "sql-questions",
@@ -5978,6 +5990,16 @@
   },
   {
    "from": "python:py8.last-visit",
+   "type": "practises",
+   "to": "concept:sql-joins"
+  },
+  {
+   "from": "python:py8.returns",
+   "type": "practises",
+   "to": "concept:sql-analysis"
+  },
+  {
+   "from": "python:py8.returns",
    "type": "practises",
    "to": "concept:sql-joins"
   },

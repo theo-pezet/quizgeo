@@ -77,6 +77,24 @@ const VISIT_TABLES = [
   ["Dates", "at is a text such as 2026-05-06 20:15. Written from the year to the minute, two dates compare like two words: the later one is the larger one."],
 ];
 
+// A fourth file: orders by campaign, and the parcels that came back.
+const BACK = `CREATE TABLE orders (id INTEGER PRIMARY KEY, campaign TEXT, sent TEXT);
+CREATE TABLE returns (order_id INTEGER, back TEXT);
+
+INSERT INTO orders VALUES
+  (1, 'spring', '2026-04-02'), (2, 'spring', '2026-04-05'), (3, 'spring', '2026-04-20'), (4, 'spring', '2026-05-03'),
+  (5, 'rugs', '2026-05-10'), (6, 'rugs', '2026-05-31'), (7, 'rugs', '2026-06-20'), (8, 'rugs', '2026-06-25'), (9, 'rugs', '2026-06-28'),
+  (10, 'garden', '2026-06-10'), (11, 'garden', '2026-06-22'), (12, 'garden', '2026-06-27'), (13, 'letter', '2026-05-12'), (14, 'letter', '2026-05-20'),
+  (15, 'garden', '2026-06-24'), (16, 'garden', '2026-06-29'), (17, 'letter', '2026-05-28');
+
+INSERT INTO returns VALUES
+  (2, '2026-04-18'), (3, '2026-06-15'), (5, '2026-05-22'), (5, '2026-05-24'), (10, '2026-06-24'), (13, '2026-05-30');
+`;
+const BACK_TABLES = [
+  ["The tables", "orders (id, campaign, sent): one row per order. returns (order_id, back): one row per parcel that came back. An order sent in two parcels can have two rows in returns, and an order that was kept has none."],
+  ["Dates", "sent and back are texts such as 2026-04-18, without the hour. date(sent, '+30 days') gives the text of the day 30 days later. Two such texts compare like two days."],
+];
+
 const TABLES = [
   ["The tables", "customers (id, name, city) · products (id, name, category, price, stock) · orders (id, customer_id, placed, status, delivery) · lines (order_id, product_id, quantity, price). One order has one line per product."],
   ["What the columns hold", "Prices are whole euros. lines.price is the price paid that day; products.price is today's price. placed is a text such as 2026-03-31 18:40. status is paid or cancelled. city and stock can be NULL: not known, or made to order."],
@@ -292,8 +310,39 @@ def _other(seed):
 const visitTests = (expected, body) => tests(VISIT_KIT.trim() + "\n\n" + expected.trim(), body);
 const visitOne = (sql) => one(sql).replace("/data/shop.sql", "/data/visits.sql").replaceAll("shop", "log");
 
+const BACK_KIT = `
+def _sent(orders, returns):
+    db = _sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, campaign TEXT, sent TEXT)")
+    db.execute("CREATE TABLE returns (order_id INTEGER, back TEXT)")
+    db.executemany("INSERT INTO orders VALUES (?, ?, ?)", orders)
+    db.executemany("INSERT INTO returns VALUES (?, ?)", returns)
+    return _Row(db=db, orders=list(orders), returns=list(returns))
+
+def _export():
+    db = _sqlite3.connect(":memory:")
+    db.executescript(_Path("/data/returns.sql").read_text())
+    return _sent(db.execute("SELECT * FROM orders").fetchall(), db.execute("SELECT * FROM returns").fetchall())
+
+def _other(seed):
+    """Another spring, different at every test run."""
+    r = _random.Random(seed)
+    first, orders, returns = _date(2026, 3, 1), [], []
+    for i in range(1, 61):
+        sent = first + _days(days=r.randint(0, 121))
+        orders.append((i, r.choice(["spring", "rugs", "garden", "letter", "partners"]), sent.isoformat()))
+        for _ in range(r.choice([0, 0, 0, 1, 1, 2])):
+            back = sent + _days(days=r.choice([5, 12, 29, 30, 31, 45]))
+            if back <= _date(2026, 6, 30):
+                returns.append((i, back.isoformat()))
+    r.shuffle(returns)
+    return _sent(orders, returns)
+`;
+const backTests = (expected, body) => "from datetime import date as _date, timedelta as _days\n" + tests(BACK_KIT.trim() + "\n\n" + expected.trim(), body);
+const backOne = (sql) => one(sql).replace("/data/shop.sql", "/data/returns.sql");
+
 const DEFAULTS = { version: 1, mobile: [], files: FILES };
-const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...(e.files?.["visits.sql"] ? VISIT_TABLES : e.files ? ADS_TABLES : TABLES)] : undefined });
+const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...(e.files?.["visits.sql"] ? VISIT_TABLES : e.files?.["returns.sql"] ? BACK_TABLES : e.files ? ADS_TABLES : TABLES)] : undefined });
 
 const Q = {
   columns: `
@@ -414,6 +463,15 @@ LEFT JOIN orders AS later
   AND julianday(date(later.placed)) - julianday(date(firsts.placed)) <= 60
 GROUP BY firsts.month
 ORDER BY firsts.month`,
+  returned: `
+SELECT campaign,
+       COUNT(DISTINCT orders.id) AS sent,
+       ROUND(100.0 * COUNT(DISTINCT returns.order_id) / COUNT(DISTINCT orders.id), 1) AS came_back
+FROM orders
+LEFT JOIN returns ON returns.order_id = orders.id AND returns.back <= date(orders.sent, '+30 days')
+WHERE orders.sent <= '2026-05-31'
+GROUP BY campaign
+ORDER BY came_back DESC, campaign`,
   lastVisit: `
 WITH ranked AS (
   SELECT sales.id, sales.amount, visits.source,
@@ -1489,6 +1547,82 @@ def test_new_data():
       takeaway: "Before you add up amounts after a JOIN, check that each sale is still there once.",
       skill: "python.sql-analysis.write",
       objectives: { test_after_the_sale: "python.sql-joins.write", test_nothing_is_lost: "python.sql-joins.write" },
+    }),
+    ex({
+      id: "py8.returns",
+      kind: "program",
+      title: "The campaign that looked the best",
+      concepts: ["sql-analysis", "sql-joins"],
+      files: { "returns.sql": BACK },
+      goal: "Compare the return rate of campaigns that did not start on the same day.",
+      instructions: [
+        "Customers have 30 days to send a parcel back. The data stop on 30 June 2026. An order sent on 27 June has no return yet, and this says nothing about it.",
+        "Keep only the orders that have had their 30 days: those sent on 31 May or before. For each campaign, give its name, the number of these orders, and the share of them, in percent with one decimal, that came back at most 30 days after the day when they were sent.",
+        "An order with two parcels back is still one order. A campaign where everything was kept has 0, and it stays in the list. A campaign without any order that is old enough does not appear.",
+        "The highest share first. For the same share, in alphabetical order.",
+      ],
+      starter: backOne("SELECT campaign, COUNT(*) AS sent, ROUND(100.0 * COUNT(returns.order_id) / COUNT(*), 1) AS came_back\nFROM orders\nLEFT JOIN returns ON returns.order_id = orders.id\nGROUP BY campaign\nORDER BY came_back DESC, campaign"),
+      solution: backOne(Q.returned),
+      tests: backTests(`
+def _expected(s):
+    rows = {}
+    for id, campaign, sent in s.orders:
+        if sent > "2026-05-31":
+            continue
+        end = (_date.fromisoformat(sent) + _days(days=30)).isoformat()
+        n, back = rows.get(campaign, (0, 0))
+        rows[campaign] = (n + 1, back + any(o == id and day <= end for o, day in s.returns))
+    return sorted(((c, n, _round(100 * b / n, 1)) for c, (n, b) in rows.items()), key=lambda row: (-row[2], row[0]))`, `
+def test_example():
+    """In the export of the exercise: three campaigns, and garden is too young."""
+    s = _export()
+    _check(QUERY, s, _expected(s), ${cols("campaign", "sent", "came back")})
+
+def test_old_enough():
+    """An order of 31 May counts, one of 1 June does not."""
+    s = _sent([(1, "rugs", "2026-05-31"), (2, "rugs", "2026-06-01"), (3, "garden", "2026-06-01")], [(1, "2026-06-30")])
+    _check(QUERY, s, [("rugs", 1, 100)], ${cols("campaign", "sent", "came back")})
+
+def test_thirty_days():
+    """A return on day 30 counts, one on day 31 does not."""
+    s = _sent([(1, "rugs", "2026-04-01"), (2, "rugs", "2026-04-01")], [(1, "2026-05-01"), (2, "2026-05-02")])
+    _check(QUERY, s, [("rugs", 2, 50)], ${cols("campaign", "sent", "came back")})
+
+def test_two_parcels():
+    """Two parcels of one order came back: one order sent, one order returned."""
+    s = _sent([(1, "rugs", "2026-04-01"), (2, "rugs", "2026-04-01"), (3, "rugs", "2026-04-02")], [(1, "2026-04-10"), (1, "2026-04-12")])
+    _check(QUERY, s, [("rugs", 3, 33.3)], ${cols("campaign", "sent", "came back")})
+
+def test_everything_kept():
+    """A campaign without any return stays in the list, with 0."""
+    s = _sent([(1, "letter", "2026-04-01"), (2, "rugs", "2026-04-01"), (3, "letter", "2026-06-20")], [(2, "2026-04-10")])
+    _check(QUERY, s, [("rugs", 1, 100), ("letter", 1, 0)], ${cols("campaign", "sent", "came back")})
+
+def test_new_data():
+    """Other campaigns, different at every test run."""
+    for i in range(4):
+        s = _other(SEED + i)
+        _check(QUERY, s, _expected(s), ${cols("campaign", "sent", "came back")})`),
+      wrong: [
+        but(Q.returned, ["WHERE orders.sent <= '2026-05-31'\n", ""]),
+        but(Q.returned, ["<= '2026-05-31'", "< '2026-05-31'"]),
+        but(Q.returned, [" AND returns.back <= date(orders.sent, '+30 days')", ""]),
+        but(Q.returned, ["returns.back <= date", "returns.back < date"]),
+        but(Q.returned, ["LEFT JOIN", "JOIN"]),
+        but(Q.returned, ["COUNT(DISTINCT orders.id) AS sent", "COUNT(*) AS sent"]),
+        but(Q.returned, ["COUNT(DISTINCT returns.order_id)", "COUNT(returns.order_id)"]),
+        but(Q.returned, ["orders.id AND returns.back <= date(orders.sent, '+30 days')\nWHERE", "orders.id\nWHERE returns.back <= date(orders.sent, '+30 days') AND"]),
+        but(Q.returned, ["ORDER BY came_back DESC", "ORDER BY sent DESC"]),
+      ].map(backOne),
+      hints: [
+        "Run the start code: garden has the lowest share. When were its orders sent? Add a WHERE on orders.sent.",
+        "The limit of 30 days goes in the ON of the LEFT JOIN: AND returns.back <= date(orders.sent, '+30 days'). In WHERE, it would take away the orders that were kept.",
+        "COUNT(DISTINCT orders.id) counts each order once, even with two parcels back. COUNT(DISTINCT returns.order_id) counts the orders that came back.",
+      ],
+      docs: [["The same time for everybody", "Each order gets the same 30 days, and those that have not had them wait. The same rule is right for a second purchase, a cancelled subscription or an answer to an e-mail."], ["ON or WHERE?", "In a LEFT JOIN, a condition in ON chooses which rows of the right table to attach. In WHERE, it takes whole lines away, with the orders that have no return."]],
+      takeaway: "A young group always looks better. Give the same number of days to each one before you compare.",
+      skill: "python.sql-analysis.write",
+      objectives: { test_everything_kept: "python.sql-joins.write", test_two_parcels: "python.sql-joins.write" },
     }),
     ex({
       id: "py8.audit",
