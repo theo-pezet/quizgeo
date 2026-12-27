@@ -2481,3 +2481,11 @@ Seizième mission, écrite pour mettre la leçon D-286 au service d'une décisio
 **Contrôles.** Chaque chiffre retrouvé par un second calcul à partir des tableaux lus par l'élève. Une garde existante a refusé ma première version : la bonne réponse était trop souvent la plus longue. Réécrite.
 
 **Limites.** Cas inventé. La comparaison suppose que les trois produits auraient suivi la même saison que les autres : c'est dit. Les petits nombres peuvent être de la chance : dit aussi. Le texte de l'élève n'est pas noté par la machine.
+
+## D-290 — Web : la page qui demande un devis
+
+La compétence « page d'arrivée » n'avait qu'un exercice : une compétence prouvée une seule fois ne dit pas grand-chose. `forms-page-quote` la reprend pour des entreprises, avec une idée nouvelle : remplacer « des centaines de clients satisfaits » par un fait que l'on peut vérifier. Comme dans la première, tout est déjà écrit sur la page, au mauvais endroit.
+
+**Contrôles.** Dix-huit erreurs plausibles refusées par le contrôle prévu avec le bon message, une autre bonne page acceptée.
+
+**Limites.** Les règles lisent des mots et des chiffres : une vantardise hors de la liste passe. Entreprise et chiffres inventés. L'exercice dit de demander l'accord d'un client avant de le nommer, il ne peut pas le vérifier.

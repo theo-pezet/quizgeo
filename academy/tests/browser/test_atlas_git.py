@@ -80,7 +80,7 @@ def test_saved_work_help_place_and_passport(jspage):  # noqa: F811
 def test_the_words_of_git_lead_to_the_new_computer(jspage):  # noqa: F811
     p = jspage
     p.set_viewport_size({"width": 1200, "height": 900})
-    for words, found in (("git config", "A new computer"), ("please tell me who you are", "A new computer"), ("divergent branches", "A new computer"), ("hosting", "It worked on my computer")):
+    for words, found in (("git config", "A new computer"), ("please tell me who you are", "A new computer"), ("divergent branches", "A new computer"), ("hosting", "It worked on my computer"), ("lead form", "The page that asks for a quote")):
         p.click("#globalSearchBtn")
         p.fill("#globalSearchInput", words)
         p.locator("#globalSearchResults", has_text=found).wait_for()

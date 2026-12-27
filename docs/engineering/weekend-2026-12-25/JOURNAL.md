@@ -476,3 +476,4 @@
 - PR 199 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `ad7e663`.
 - SQL : changer une base sans rien perdre, trois activités (D-288).
 - Mission « La place de marché veut tous nos produits » (D-289).
+- Web : « The page that asks for a quote » (D-290).
