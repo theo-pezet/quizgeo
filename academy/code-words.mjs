@@ -91,6 +91,8 @@ export const CODE_WORDS = [
     ["Decision tree", "arbre de décision", "A model made of questions, one after the other. You can read it, and it can learn its examples by heart.", "py9.model-tree"],
     ["Random forest", "forêt aléatoire", "Many decision trees, each made with other rows and other clues, that vote.", "py9.model-tree"],
     ["Cross validation", "validation croisée", "Judging a model several times: each part of the data is the exam once, and the rest is used to learn.", "py9.model-folds"],
+    ["AUC", "aire sous la courbe ROC", "How often a model gives a higher score to a case that is true than to one that is not. 1 is perfect, 0.5 is luck.", "py9.model-rank"],
+    ["Lift", "gain par rapport au hasard", "How many times more often something happens here than in general.", "py9.model-together"],
     ["Few-shot", "avec quelques exemples", "A prompt that shows some solved cases before the new one.", "py9.llm-examples"],
     ["Fine-tuning", "ajustement, réentraînement", "Training a model again on many examples of your own. Try examples in the prompt first.", "py9.llm-examples"],
     ["Training", "entraînement", "Changing the numbers inside a model, little by little, to make fewer mistakes on the examples.", "py9.model-one-step"],

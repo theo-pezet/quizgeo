@@ -509,3 +509,4 @@
 - SQL : comparer des campagnes d'âges différents (D-313).
 - Leçons : choisir un prix, publier sans payer (D-314).
 - Vérification des affirmations Python et web : rien de faux trouvé (OWASP 2025, dix redirections de Google). Chapitres longs en groupes, prochaine leçon proposée (D-315).
+- Deux exercices : classer les clients, produits achetés ensemble (D-316). PR 207 fusionnée.

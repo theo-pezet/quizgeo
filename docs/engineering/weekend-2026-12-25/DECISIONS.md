@@ -2709,3 +2709,13 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Décision.** `content/groups.mjs` range les chapitres longs en groupes titrés. Seul l'affichage change : ni les identifiants, ni l'ordre du programme, ni le travail enregistré. Dès qu'un exercice a été fait dans un chapitre, une ligne propose la première leçon non commencée. Un test vérifie que chaque leçon figure une seule fois, jamais avant celle sur laquelle elle s'appuie dans le même chapitre, et qu'un chapitre de plus de neuf leçons a des groupes.
 
 **Limites.** Le tri et les titres sont mon jugement. « Commencée » veut dire une réponse donnée, pas une leçon acquise. Tablette et téléphone simulés.
+
+## D-316 — Un modèle qui classe, et ce qui va vraiment ensemble
+
+**Constat.** Le parcours jugeait un modèle par oui ou non. En entreprise, l'équipe n'a que 200 appels : c'est l'ordre qui compte. « recommendation » et « cross-sell » ne menaient à rien d'utile en Python.
+
+**Décision.** `py9.model-rank` : part des départs atteinte par les premiers appels, puis part des paires bien ordonnées (l'AUC, écrite à la main). `py9.model-together` : le « lift », avec la carte cadeau que tout le monde achète pour piège.
+
+**Contrôles.** Banc de mutation : 88 programmes faussés, 30 survivants, tous dans le code donné ou équivalents. 50 passages au hasard sans échec. Une autre bonne réponse testée pour chacun.
+
+**Limites.** AUC comptée paire par paire : lente au-delà de quelques milliers de clients, non dit dans l'exercice. Données inventées.

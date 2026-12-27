@@ -3485,6 +3485,34 @@
    ]
   },
   {
+   "id": "python:py9.model-rank",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py9.model-together",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.honest-model-evaluation.write"
+   ]
+  },
+  {
    "id": "python:py9.model-trust",
    "version": 1,
    "module": "first-model",
@@ -6740,6 +6768,31 @@
   },
   {
    "from": "python:py9.model-folds",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.model-rank",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.model-rank",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.model-together",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.model-together",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py9.model-together",
    "type": "practises",
    "to": "concept:functions"
   },

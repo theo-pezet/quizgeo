@@ -124,6 +124,8 @@ const NAMES = Object.entries({
   "customer service, customer support, customer care, support, help desk, helpdesk, support ticket, tickets, contact rate, csat, complaint, complaints, chatbot, service client, support client, réclamation, réclamations": "customers write to you",
   "discrepancy, discrepancies, different numbers, numbers do not match, missing conversions, view-through, conversion window, attribution window, source of truth, single source of truth, écart, écarts": "three tools",
   "freemium, free trial, free version, product-led growth, product led growth, plg, activation, activation rate, essai gratuit, version gratuite": "free first",
+  "auc, roc auc, roc_auc_score, lift chart, ranking model, model ranking, lead scoring, scoring, propensity, propensity score, churn score, top decile, decile, prioritise, prioritize, score de propension": "who do we call first",
+  "recommendation, recommendations, recommender, recommender system, recommendation engine, product recommendation, bought together, frequently bought together, market basket, basket analysis, association rules, cross-sell, cross sell, cross-selling, upsell, vente croisée, recommandation, recommandation de produits": "or only popular",
   "decision tree, decision trees, random forest, random forests, gradient boosting, xgboost, arbre de décision, forêt aléatoire, supervised learning, supervised, recursion, recursive": "then another",
   "cross validation, cross-validation, k-fold, kfold, folds, hyperparameter, validation set, validation croisée": "five exams",
   "arrow function, arrow functions, fat arrow": "ask any question to a list",
