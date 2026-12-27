@@ -332,3 +332,15 @@ close.addEventListener("click", () => { ${leave} if (document.activeElement === 
     assert.equal(result.focus, null, leave);
   }
 });
+
+test("a tick box behaves as in a browser: focus first, and a refused click puts it back", async () => {
+  const document = { contract: P.FORMS_ACCESS_CONTRACT, nodes: [{ type: "element", tag: "main", attrs: {}, children: [{ type: "element", tag: "input", attrs: { id: "gift", type: "checkbox", "aria-label": "Gift" }, children: [] }] }] };
+  const play = async (line) => (await runner.evaluateForm({
+    code: `const gift = document.querySelector("#gift");\ngift.addEventListener("click", (event) => { console.log("click " + (document.activeElement === gift) + " " + gift.checked); ${line} });\ngift.addEventListener("input", () => { console.log("input"); });\ngift.addEventListener("change", () => { console.log("change"); });`,
+    document, actions: [{ type: "change", target: "gift", value: true }], observeIds: ["gift"],
+  })).result;
+  const story = (r) => [r.console.map((l) => l.args[0].value).join(), r.steps.at(-1).readings[0].checked];
+  assert.deepEqual(story(await play("")), ["click true true,input,change", true]);
+  assert.deepEqual(story(await play("event.preventDefault();")), ["click true true", false]);
+  assert.deepEqual(story(await play("gift.remove();")), ["click true true", null]);
+});

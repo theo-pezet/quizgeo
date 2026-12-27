@@ -262,8 +262,18 @@ export function createFormsRuntime(tools) {
       dom.setValue(node, value);
     } else {
       if (typeof value !== "boolean") return null;
+      // As in a browser: the box has the focus before its click; a refused click
+      // puts the box back, and a box that left the page says nothing more.
+      dom.op(node.ref, "focus");
       node.checked = value;
-      fire(session, "click", node);
+      if (fire(session, "click", node)) {
+        node.checked = !value;
+        return null;
+      }
+      if (dom.byId(target) !== node) return null;
+      fire(session, "input", node);
+      fire(session, "change", node);
+      return null;
     }
     dom.op(node.ref, "focus");
     fire(session, "input", node);

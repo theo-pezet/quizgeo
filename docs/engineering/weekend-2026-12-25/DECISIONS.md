@@ -2848,17 +2848,19 @@ Au passage : le nom de l'erreur ATLAS était perdu (parenthèse mal placée), sa
 
 **Limites.** Un exercice demandé avant l'ouverture n'existe pas à l'écran à ce moment : non traité.
 
-## D-328 — Relecture complète du Runner web : deux écarts avec un vrai navigateur
+## D-328 — Relecture complète du Runner web : trois écarts avec un vrai navigateur
 
-**Constat.** Le Runner JavaScript a changé souvent depuis QA9, sans jamais être relu d'un bloc. Relecture ligne par ligne du DOM virtuel, du code invité, du moteur, du filtre de syntaxe et du Runner Python. Deux défauts, tous deux absents de QA9 :
+**Constat.** Le Runner JavaScript a changé souvent depuis QA9, sans jamais être relu d'un bloc. Relecture ligne par ligne du DOM virtuel, du code invité, du moteur, du filtre de syntaxe et du Runner Python. Puis des programmes tirés au hasard (écouteurs, focus, éléments retirés, masqués ou désactivés, gestes de l'utilisateur), joués ici et dans un vrai Chromium. Trois défauts :
 
 1. Vider un conteneur par `textContent` enlevait un bouton de la page, mais le bouton gardait le focus et recevait encore les touches. `replaceChildren()` et `remove()` étaient justes. Un apprenant qui perd le focus de cette façon n'était donc pas averti : c'est précisément ce que le Module 10 enseigne.
 2. `localeCompare` avec `{ numeric: true }` transformait un nombre en une seule valeur. À partir de sept chiffres environ, deux numéros de commande voisins étaient jugés égaux.
 
-**Décision.** Le focus part avec l'élément, quelle que soit la façon de le retirer. Un nombre dans un texte se compare par sa longueur, puis chiffre par chiffre.
+3. Case à cocher : le focus arrivait après le clic, et `preventDefault()` sur ce clic était ignoré (présent dans QA9).
 
-**Contrôles.** Un test pour chacun, rouge sans la correction. 200 000 comparaisons de textes avec de longs numéros : aucun écart avec le moteur de Chrome (30 054 avant). 33 tests d'isolation, 438 tests Node, 19 tests navigateur.
+**Décision.** Une case refusée revient à son état. Le focus part avec l'élément, quelle que soit la façon de le retirer. Un nombre dans un texte se compare par sa longueur, puis chiffre par chiffre.
+
+**Contrôles.** Un test pour chacun, rouge sans la correction. 200 000 comparaisons de textes avec de longs numéros : aucun écart avec le moteur de Chrome (30 054 avant). 2 600 programmes au hasard : aucun écart avec Chromium à la fin. 33 tests d'isolation, 437 tests Node ATLAS, tests navigateur des Modules 4 et 10.
 
 **Cherché et non trouvé.** Un contournement du filtre par `<!--` et un texte sur plusieurs lignes : quatre formes essayées, toutes refusées.
 
-**Limites.** Relecture par l'auteur du code. Ce n'est pas un audit indépendant.
+**Limites.** Relecture par l'auteur du code. Ce n'est pas un audit indépendant. La comparaison au hasard porte sur Chromium seul, et laisse de côté deux différences voulues : Tab n'est pas transmis au code, et après un focus perdu, Tab repart du haut de la page. L'outil de comparaison n'est pas dans le dépôt.
