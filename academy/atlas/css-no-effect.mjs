@@ -4,7 +4,8 @@
 // does not grade. A doubt means silence: no solution of the course may get a
 // note (css-no-effect.test.mjs).
 //
-// sheet: { rules, tags, hits(selector) → tags, value(tag, property, width), parent(tag) }
+// sheet: { rules, tags, hits(selector) → tags, value(tag, property, width),
+// from(tag, property, width) → [rule], parent(tag) }
 import { closest } from "./js-help.mjs";
 
 const WIDTHS = [320, 600, 900, 1400];
@@ -41,6 +42,37 @@ function propertyNote(prop, value, el, look) {
   if (["border-width", "border-color"].includes(prop) && !OWN_BORDER.has(el.tag) && ["border", "border-style", "border-top", "border-right", "border-bottom", "border-left"].every((p) => look.all(el, p).every((v) => v === "")))
     return `${prop} draws nothing without a style. Write border: 1px solid, then the colour.`;
   return null;
+}
+
+const written = ({ declarations: d }, prop) => String(d[prop] ?? d[{ background: "background-color", "background-color": "background" }[prop]]).toLowerCase();
+// The rule that wins on every tag of this one, whatever the width, or null.
+function winner(rule, prop, hits, sheet) {
+  let best = null;
+  for (const el of hits)
+    for (const width of WIDTHS) {
+      const [other] = sheet.from(el, prop, width) ?? [];
+      if (!other || other === rule || (best && other !== best) || written(other, prop) === written(rule, prop)) return null;
+      best = other;
+    }
+  return best;
+}
+// ids, then classes and states, then tags: the order in which CSS compares.
+const weight = (selector) => {
+  const count = (pattern) => (selector.match(pattern) ?? []).length;
+  return count(/#[A-Za-z]/g) * 1e6 + count(/\.[A-Za-z]|\[|:[a-z]/g) * 1e3 + count(/(?:^|[ >])[A-Za-z]/g);
+};
+const heaviest = (rule, sheet, hits) => Math.max(...rule.selectors.filter((s) => sheet.hits(s).some((el) => hits.includes(el))).map(weight));
+function beatenNote(rule, prop, other, hits, sheet) {
+  const [mine, its] = [rule, other].map((r) => r.selectors.join(", "));
+  if (mine === its) return `“${mine}” is written twice with ${prop}, and the last one wins. Keep only one.`;
+  // A general rule that gives way to a precise one is good CSS. The surprise is
+  // a rule written later, for a class or an id, that still loses.
+  if (sheet.rules.indexOf(other) > sheet.rules.indexOf(rule) || !rule.selectors.every((s) => /[.#]/.test(s))) return null;
+  const need = heaviest(other, sheet, hits);
+  // The way to the tag, taken from the other rule: proposed only if it wins.
+  const way = other.selectors[0].replace(/(?:^| )[^ ]+$/, ""), longer = rule.selectors.length === 1 && way ? `${way} ${mine}` : "";
+  const wins = longer && weight(longer) >= need && hits.every((el) => sheet.hits(longer).includes(el));
+  return `“${mine}”: “${its}” gives another ${prop} to the same tag. It wins because it is more precise${/#/.test(its) ? ": an id counts more than any class" : ""}. ${wins ? `Write ${longer}` : "Write a more precise selector here"}, or remove ${prop} there.`;
 }
 
 // A selector that touches no tag: what is written, and what the page has.
@@ -83,6 +115,13 @@ function findAll(sheet) {
       else found.push(selectorNote(selector, sheet, names));
     }
     if (!hits.length) continue;
+    // A state (:hover) is not compared: it wins only while it lasts.
+    if (!rule.media && !rule.selectors.some((s) => s.includes(":")))
+      for (const prop of Object.keys(rule.declarations)) {
+        const other = winner(rule, prop, hits, sheet);
+        const note = other && beatenNote(rule, prop, other, hits, sheet);
+        if (note) { found.push([1.5, note]); break; }
+      }
     for (const prop of rule.declarationOrder ?? Object.keys(rule.declarations)) {
       const notes = [...new Set(hits)].map((el) => propertyNote(prop, String(rule.declarations[prop]).toLowerCase(), el, look));
       // One tag where it works is enough. One note for each rule: the others often have the same cause.

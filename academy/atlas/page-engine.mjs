@@ -349,13 +349,13 @@ export function readPage(source, { scheme = null } = {}) {
 
   // The declarations that win on this element. states: "hover", "focus",
   // "focus-visible". A disabled control still reacts to :hover, as in a browser.
-  function style(el, states = [], width = 900) {
+  function winners(el, states, width) {
     const won = {};
     css.rules.forEach((rule, order) => {
       if (!mediaMatchesViewport(rule.media, width)) return;
       const weight = Math.max(-1, ...rule.selectors.map(compile).filter((s) => matches(el, s, s.parts.length - 1, states)).map((s) => s.weight));
       if (weight < 0) return;
-      const set = (prop, value) => { if (!won[prop] || weight >= won[prop].weight) won[prop] = { value, weight, order }; };
+      const set = (prop, value) => { if (!won[prop] || weight >= won[prop].weight) won[prop] = { value, weight, order, rule }; };
       for (const prop of rule.declarationOrder) {
         const value = rule.declarations[prop];
         if (prop === "background") set("background-color", value);
@@ -368,8 +368,9 @@ export function readPage(source, { scheme = null } = {}) {
         } else set(prop, value);
       }
     });
-    return Object.fromEntries(Object.entries(won).map(([prop, { value }]) => [prop, value.toLowerCase()]));
+    return won;
   }
+  const style = (el, states = [], width = 900) => Object.fromEntries(Object.entries(winners(el, states, width)).map(([prop, { value }]) => [prop, value.toLowerCase()]));
   function inherited(el, prop, states, width) {
     for (let node = el; node; node = above(node)) {
       const value = style(node, node === el ? states : [], width)[prop];
@@ -395,10 +396,12 @@ export function readPage(source, { scheme = null } = {}) {
     rules: css.rules, parent: above,
     tags: elements(top).filter((el) => !["head", "title", "meta"].includes(el.tag)),
     hits(selector) { const s = compile(selector); return this.tags.filter((el) => matches(el, s, s.parts.length - 1, ["hover", "focus", "focus-visible"])); },
-    value(el, prop, width) {
+    won(el, prop, width) {
       if (!looks.has(el)) looks.set(el, {});
-      return (looks.get(el)[width] ??= style(el, [], width))[prop];
+      return (looks.get(el)[width] ??= winners(el, [], width))[prop === "background" ? "background-color" : prop];
     },
+    from(el, prop, width) { const won = this.won(el, prop, width); return won && [won.rule]; },
+    value(el, prop, width) { return this.won(el, prop, width)?.value; },
   });
 
   return {

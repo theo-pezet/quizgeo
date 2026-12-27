@@ -41,6 +41,7 @@ function sheetOf(parsed, css) {
     parent: (el) => at(900).parentMap.get(el) ?? null,
     hits: (selector) => tags.filter((el) => at(900).matchesSelector(el, selector.replace(/:(?:hover|focus)/g, ""))),
     value: (el, prop, width) => at(width).value(el, prop),
+    from: (el, prop, width) => { const e = at(width).entries(el)[prop]; return e && [css.rules[Math.floor(e.order / 1000)]]; },
   };
 }
 const startSheet = (work) => (typeof work.starterHtml === "string" ? sheetOf(sanitizeHtml(work.starterHtml).parsed, parseCss(work.starterCss ?? "")) : null);

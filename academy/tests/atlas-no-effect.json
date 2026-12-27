@@ -194,5 +194,40 @@
   "line": "color: teal;",
   "says": "The page has no <table>",
   "right": null
+ },
+ {
+  "html": "<nav class=\"menu\"><a class=\"buy\" href=\"#x\">Buy</a></nav>",
+  "css": ".menu a { color: teal; } .buy { color: crimson; }",
+  "line": "color: crimson;",
+  "says": "Write .menu .buy",
+  "right": ".menu a { color: teal; } .menu .buy { color: crimson; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p></div>",
+  "css": ".card p { color: teal; } .a { color: crimson; }",
+  "line": "color: crimson;",
+  "says": "Write .card .a",
+  "right": ".card p { color: teal; } .card .a { color: crimson; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p></div>",
+  "css": "p.a { color: teal; } .a { color: crimson; }",
+  "line": "color: crimson;",
+  "says": "Write a more precise selector here",
+  "right": "p.a { color: teal; } .card .a { color: crimson; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p></div>",
+  "css": ".a { color: crimson; }\n.a { color: teal; }",
+  "line": "color: crimson;",
+  "says": "written twice",
+  "right": ".a { color: crimson; }"
+ },
+ {
+  "html": "<h1 id=\"top\" class=\"big\">Shop</h1>",
+  "css": "#top { color: teal; }\n.big { color: crimson; }",
+  "line": "color: crimson;",
+  "says": "an id counts more",
+  "right": "#top.big { color: crimson; }"
  }
 ]

@@ -33,6 +33,10 @@ test("CSS that works in another place, state or width is left alone", () => {
     ['<button type="button">Buy</button>', "button:hover { border-color: teal; } button { width: 200px; }"],
     ["<main><p>Open</p></main>", "main { max-width: 400px; margin: 0 auto; }"],
     ["<table><tr><td>1</td></tr></table>", "table { margin: 0 auto; }"],
+    ['<a class="buy" href="#x">Buy</a>', "a { color: teal; } a:hover { color: gold; } .buy { color: crimson; }"],
+    ['<p class="a">1</p><p>2</p>', "p { color: teal; } .a { color: gold; }"],
+    ['<p class="a">1</p>', "p { color: teal; } .a { color: teal; }"],
+    ["<p>1</p>", "p { font-size: 1rem; } @media (min-width: 700px) { p { font-size: 1.2rem; } }"],
     ["<p>Open</p><p><em>now</em></p>", "p, em { width: 200px; }"],
   ]) assert.deepEqual(pageNotes(page(html, css), ""), [], css);
 });
