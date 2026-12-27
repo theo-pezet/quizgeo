@@ -22,8 +22,6 @@
 | Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
 | Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 220) |
 | Suite | Conseils après une faute : JavaScript, SQL, tableur, Git, CSS (D-338 à D-342) : PR 221, CI en cours : PR 221, CI en cours |
-| Leçons ATLAS relues, `py6.export`, réponses négatives, questions sans biais, lecture Python | Fusionnés (PR 86 à 220) |
-| Suite | Tableur : fonctions de texte, leçon « Clean the names in an export » (D-203) : PR 174, CI en cours |
 | Parcours au hasard Firefox et WebKit | Fini : 12 parcours, environ 60 000 actions, téléphone et ordinateur, aucun défaut (fausses alertes : consignes qui emploient « undefined ») |
 | Rapport final | Lundi 28 décembre |
 
