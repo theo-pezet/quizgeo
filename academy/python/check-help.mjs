@@ -81,7 +81,7 @@ const plainNumbers = (text) => text.replace(/\bnp\.(?:float|int|uint)\d+\((-?(?:
 const NAN = "nan is a number that is missing. A calculation met a missing value, or divided 0 by 0.";
 const SHOWN = 4;
 // harness.py: the condition of a silent check, then the value of each side.
-const SPOKEN = /^This must be true: (.+)((?:\n.+ is: .*)*)(?:\nFirst difference: (.+))?$/;
+const SPOKEN = /^This must be true: (.+)((?:\n(?=.+ is: ).*)*)(?:\nFirst difference: (.+))?$/;
 function spokenHtml(esc, [, condition, rest, difference]) {
   const sides = rest.split("\n").filter(Boolean).map((line) => {
     const at = line.indexOf(" is: ");

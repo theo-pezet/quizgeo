@@ -113,7 +113,7 @@ const SLIPS = {
   },
   "missing-last": (t) => {
     for (const { at, head, body } of loops(t)) {
-      const m = /([\w$]+)\s*(<=?)\s*([\w$.]+)\.length\s*(-\s*1)?\s*;/.exec(head);
+      const m = /([\w$]+)\s*(<=?)\s*([\w$.]+)\.length\s*(-\s*1)?\s*;/.exec(head.replace(/\s+/g, " "));
       if (!m) continue;
       if (m[2] === "<" && m[4] && !new RegExp(`\\b${m[1]}\\s*\\+`).test(body)) return [at, `The loop stops too early: the last item of ${m[3]} is never read. Write ${m[1]} < ${m[3]}.length.`];
       if (m[2] === "<=" && !m[4] && /=\s*0\s*;/.test(head)) return [at, `The loop goes one step too far, where ${m[3]} has nothing. The first position is 0, so write ${m[1]} < ${m[3]}.length.`];

@@ -84,7 +84,9 @@ export function themed(css, scheme) {
     const value = depth > THEME_LIMITS.depth ? null : put(names.get(name).value, depth + 1);
     const ok = value !== null && value.length <= THEME_LIMITS.resolvedChars;
     if (!ok) problems.add(`${name} goes round in a circle, or through too many names. Give it a colour.`);
-    if (depth === 0 || ok) resolved.set(name, ok ? value : "");
+    // A failure is kept too: it is already reported, and trying again at each use
+    // would multiply the work at every level.
+    resolved.set(name, ok ? value : "");
     return ok ? value : "";
   };
   // var(--name) or var(--name, value). null: something is not understood.
