@@ -174,6 +174,7 @@
 | 228 | `0072fba` | menu sur un téléphone à l'horizontale (D-360) |
 | 229 | `4b1f6df` | récapitulatif jour par jour |
 | 230 | `12b7091` | derniers chiffres du rapport |
+| 231 | `e74af05` | répétition à blanc du déploiement |
 
 ## C. Développements
 
@@ -321,6 +322,7 @@ Les 361 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | pandas : `df[condition]["price"] = 0` ne change rien, sans explication | pandas modifie une copie | Quatre formes expliquées avec la bonne écriture (D-352) |
 | iPhone : toucher un champ agrandissait toute la page | Champs écrits en moins de 16 px | 16 px au moins sur écran tactile (D-357) ; à confirmer sur un vrai iPhone |
 | Tableur au doigt : toucher le bord d'une case n'insérait rien | Seul le texte de la case réagissait | Toute la case réagit (D-359) |
+| Exemple du test de Fisher : une répartition impossible (x = 1) dans la liste | Relecture des leçons Finance le 27 décembre ; aussi dans QA9 | Corrigé (D-361), PR 232 |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
