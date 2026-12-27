@@ -37,6 +37,7 @@
 //   condition += ("AND" | "OR") "(" condition (sep condition)* ")"
 // Without it, nothing changes: the same formulas are read and refused.
 
+import { elsewhereAdvice, elsewhereSign } from "./elsewhere.mjs";
 import { MAX_TEXT, TABLE_FUNCTIONS, band, criterion, position, sameText } from "./tables.mjs";
 import { TEXT_FUNCTIONS, TEXT_TESTS, numberIn, textCall } from "./texts.mjs";
 import { DATE_FUNCTIONS, dateCall, dateText, isDay } from "./dates.mjs";
@@ -194,6 +195,10 @@ function tableAdvice(body, message, level) {
 }
 function advice(text, { message }, tables = false) {
   const body = text.trim().slice(1);
+  const foreign = /^Unknown function “([A-Z]+)”/.exec(message)?.[1];
+  const asFunction = foreign && new RegExp(`\\b${foreign}\\s*\\(`, "i").test(body);
+  const other = asFunction ? elsewhereAdvice(foreign, tables, tables ? knownIn(tables) : FUNCTIONS) : elsewhereSign(body, message);
+  if (other) return other;
   if (tables) {
     const own = tableAdvice(plainSigns(body), message, tables);
     if (own) return own;

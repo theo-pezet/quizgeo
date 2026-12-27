@@ -491,3 +491,4 @@
 - « Which carrier should we choose? » : deuxième outil d'aide à la décision (D-298).
 - 53 lignes de tutoriels essayées dans le Python de l'atelier : input(), requests, pip, anciennes méthodes pandas ont enfin un conseil juste (D-299).
 - SQL venu d'autres bases : 40 conseils exacts, chaque équivalent exécuté ; quatre écritures trompeuses signalées (D-300).
+- Tableur : 95 formules essayées, conseils pour les fonctions d'Excel et de Google Sheets absentes ici (D-301).

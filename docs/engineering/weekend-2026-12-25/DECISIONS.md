@@ -2574,3 +2574,11 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Décision.** `python/sql-dialects.mjs` nomme la base d'origine et l'écriture à utiliser ici. Chaque équivalent est exécuté par un test. Après un essai raté, la page signale aussi quatre écritures qui passent sans erreur : `= NULL`, `CAST(… AS DATE)` qui ne garde que l'année, les dates 31/01/2026 comparées comme des textes, et `+` pour joindre des textes.
 
 **Limites.** SQLite seulement : les équivalents ne disent rien de la vitesse. `GREATEST` et `MAX(a, b)` traitent NULL différemment selon les bases, ce n'est pas dit. `julianday` donne une différence en jours avec des décimales si l'heure est présente.
+
+## D-301 — Tableur : les fonctions d'Excel et de Google Sheets qui manquent ici
+
+**Constat.** 95 formules essayées. `LET` proposait `LEFT`, `DAYS` proposait `DAY`, et une cinquantaine de vraies fonctions (`SUMPRODUCT`, `FILTER`, `IFS`, `PMT`…) recevaient « fonction inconnue » suivi de 35 noms.
+
+**Décision.** `sheet/elsewhere.mjs` dit quoi écrire ici : les produits un par un, un IF dans l'autre, la soustraction de deux dates. Une formule refusée reste refusée : la grammaire ne change pas. Le test publié du tableur passe sans modification ; un exemple d'un test non publié change de fonction inconnue.
+
+**Limites.** Pas de fonction ajoutée. Excel et Google Sheets non ouverts : la liste vient de ma connaissance.
