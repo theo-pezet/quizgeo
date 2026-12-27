@@ -17,7 +17,7 @@ export function oneSlip(a, b) {
 const near = (word, known) => (word.length < 3 ? null : known.find((k) => k.length > 2 && oneSlip(word.toUpperCase(), k.toUpperCase())) ?? null);
 
 // The texts of the program that hold a query.
-export function queriesIn(source) {
+function queriesIn(source) {
   const out = [];
   for (const m of source.matchAll(/"""([\s\S]*?)"""|'''([\s\S]*?)'''|"((?:[^"\\\n]|\\.)*)"/g)) {
     const text = m[1] ?? m[2] ?? m[3];

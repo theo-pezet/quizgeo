@@ -18,6 +18,9 @@ const SQL_SLIPS = [
   [/\bCAST\s*\(\s*[\w.]+\s+AS\s+DATE(?:TIME)?\s*\)/i, "SQLite has no type for dates: CAST … AS DATE keeps only the first number, the year. Write date(day)."],
   [/(?:BETWEEN|[<>]=?)\s*'\d{1,2}\/\d{1,2}\/\d{4}'/i, "SQLite compares these dates as texts, sign by sign: '31/01/2026' comes after '01/12/2026'. Dates written 2026-01-31 sort well."],
   [/\+\s*'T+'|'T+'\s*\+/, "In SQLite, + adds numbers, and a text counts as 0. To join texts, write ||: city || ' shop'."],
+  [/(?:=|<>|!=)\s*'[^']*'\s+(?:OR|AND)\s+'[^']*'(?!\s*(?:[<>=!]|\|\||(?:NOT\s+)?(?:IN|LIKE|BETWEEN)\b|IS\b))/i, "A text alone after OR is not a condition. Name the column again: status = 'paid' OR status = 'sent'. Or write status IN ('paid', 'sent')."],
+  [/(?:^|[\s(])\d[\d.]*\s*<=?\s*[A-Za-z_][\w.]*\s*<=?\s*\d/, "SQL does not read 10 < price < 30 as a range: it compares the first two, then compares 0 or 1 with 30. Write price > 10 AND price < 30."],
+  [/(?:=|<>|!=)\s*'(?:%(?![sd]')[^'%]+%?|[^'%]*[^'%\d\s]%)'/, "The % sign means “anything” only after LIKE: name LIKE 'L%'. After =, it is an ordinary sign."],
 ];
 
 // One entry per statement: texts are emptied, comments removed, and a statement
@@ -136,6 +139,19 @@ const SLIPS = {
   "always-true": (s) => {
     const m = /^(?:if|elif|while)\b.*(?:==|!=)\s*(?:"+|[\w.]+)\s+or\s+("+|\d+)\s*(?:or\b|:$)/.exec(s.text);
     return m ? [s.line, `Each side of “or” is a full question for Python, and ${m[1][0] === '"' ? "a text" : "a number"} alone counts as true. Write “x in (a, b)”, or repeat the comparison: x == a or x == b.`] : null;
+  },
+  "half-question": (s) => {
+    const m = /^(?:if|elif|while)\s+(?:not\s+)?"+\s+(and|or)\s+"+\s+(?:not\s+)?in\s+([\w.]+)/.exec(s.text);
+    return m ? [s.line, `Each side of “${m[1]}” is a full question for Python, and a text alone counts as true. Repeat it: "a" in ${m[2]} ${m[1]} "b" in ${m[2]}.`] : null;
+  },
+  "kept-default": (s) => {
+    const m = /^(?:async )?def\b.*?(\w+)\s*(?::[^=,]*)?=\s*(\[\]|\{\}|list\(\)|dict\(\)|set\(\))/.exec(s.text);
+    return m ? [s.line, `This default value is made once, and kept from one call to the next: what you add stays there. Write ${m[1]}=None, then in the function: if ${m[1]} is None: ${m[1]} = ${m[2]}.`] : null;
+  },
+  "same-object": (s) => {
+    const m = /^(\w+)\s*=\s*(\w+)\s*=\s*(\[\]|\{\}|list\(\)|dict\(\)|set\(\))$/.exec(s.text);
+    if (m) return [s.line, `${m[1]} and ${m[2]} are two names for the same object: what you add to one is in the other. Create each one on its own line.`];
+    return /\[\s*\[[^\]]*\](?:\s*\*\s*[\w()]+)?\s*\]\s*\*\s*\w/.test(s.text) ? [s.line, "This repeats the same list, not copies: a change in one row shows in all of them. Write [[0] * 3 for _ in range(3)]."] : null;
   },
   "result-lost": (s) => {
     let m = new RegExp(`^([\\w.]+)\\.(${NEW_TEXT}|${NEW_TABLE})\\(.*\\)$`).exec(s.text);

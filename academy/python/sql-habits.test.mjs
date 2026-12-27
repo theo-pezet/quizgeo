@@ -2,12 +2,8 @@
 // writes it is run too: advice that does not work would be worse than none.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readdirSync } from "node:fs";
 import test from "node:test";
-import { sqlAdvice } from "./check-help.mjs";
 import { explain } from "./errors.mjs";
-import { silentSlip } from "./sql-habits.mjs";
-import { queriesIn } from "./sql-slips.mjs";
 
 const SHOP = "CREATE TABLE products (id INTEGER, name TEXT, price REAL, stock INTEGER); CREATE TABLE orders (id INTEGER, city TEXT, status TEXT, amount REAL, day TEXT); CREATE TABLE lines (order_id INTEGER, product_id INTEGER, quantity INTEGER);";
 const RUN = "import json, sqlite3, sys\nout = []\nfor q in json.load(sys.stdin):\n    db = sqlite3.connect(':memory:')\n    db.executescript(sys.argv[1])\n    try:\n        db.execute(q)\n        out.append('')\n    except Exception as e:\n        out.append(str(e))\nprint(json.dumps(out))";
@@ -74,33 +70,4 @@ CASES.forEach(([slip, words], i) =>
   }));
 test("each query written as the advice says works", { skip: real ? false : "needs Python" }, () => {
   assert.deepEqual(messages(CASES.map(([, , right]) => right)).filter(Boolean), []);
-});
-
-const ROWS = "2 rows expected, your query gives 3 rows. Not expected: ('Desk',).";
-for (const [query, words] of [
-  ["SELECT id FROM orders WHERE status = 'paid' OR 'sent'", /IN \('paid', 'sent'\)/],
-  ["SELECT name FROM products WHERE 10 < price < 30", /price > 10 AND price < 30/],
-  ["SELECT name || ' ' + stock FROM products", /\|\|/],
-  ["SELECT name FROM products WHERE name = 'L%'", /only after LIKE/],
-])
-  test(`runs, and means something else: ${query}`, () => assert.match(sqlAdvice(ROWS, program(query)), words));
-
-test("no solution of the course is suspected", async () => {
-  let read = 0;
-  for (const file of readdirSync(new URL("./content/", import.meta.url)).filter((name) => /\.mjs$/.test(name) && !/\.test\./.test(name)))
-    for (const value of Object.values(await import(`./content/${file}`))) {
-      const seen = new Set();
-      const walk = (x) => {
-        if (!x || typeof x !== "object" || seen.has(x)) return;
-        seen.add(x);
-        if (typeof x.solution === "string") {
-          const queries = queriesIn(x.solution);
-          read += queries.length;
-          assert.equal(silentSlip(queries), null, `${x.id}\n${queries.join("\n")}`);
-        }
-        Object.values(x).forEach(walk);
-      };
-      walk(value);
-    }
-  assert.ok(read > 50, `${read} queries read`);
 });

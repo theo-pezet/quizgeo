@@ -224,7 +224,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 342 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 346 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -304,6 +304,8 @@ Les 342 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Tableur : `and`, `==`, `!=`, `=>`, `²` refusés sans dire quoi écrire (QA9 aussi) | Seuls les noms de fonctions étaient expliqués | L'écriture juste est donnée, et calculée dans les tests (D-340) |
 | Git : `git remove` proposait `git remote`, `git undo` et `git save` restaient sans aide (QA9 aussi) | Seule l'orthographe était comparée | La commande qui fait ce travail est donnée (D-341) |
 | CSS : « check the spelling » pour `text-align: middle` ou `display: center`, bien orthographiés (QA9 aussi) | Un seul conseil par défaut pour toutes les valeurs refusées | Le mot juste ou la bonne propriété est donné, et accepté par l'analyseur (D-342) |
+| HTML : `<bold>` proposait `<ol>` ; un commentaire jamais fermé cachait la page sans un mot | Le nom le plus proche était cherché, même sans rapport | La vraie balise est donnée ; le commentaire ouvert est signalé avec sa ligne (D-343) |
+| Modules 0 et 1 : une balise mal fermée ou inventée était signalée sans ligne ni cause | Leur lecteur de HTML, plus ancien, ne faisait que compter ce qu'il retirait | Jusqu'à trois notes, sans changer la notation (D-346) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -316,7 +318,7 @@ Les 342 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 1 327 tests réussis le 27 décembre (après D-340), 0 échec, 0 ignoré.
+- **Node :** 1 408 tests réussis le 27 décembre (après D-346), 0 échec, 0 ignoré.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. Jusqu'au 27 décembre, seuls ATLAS et l'isolation Python passaient dans WebKit ; tout y passe depuis D-333. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).

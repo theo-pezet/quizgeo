@@ -70,27 +70,6 @@ const SHAPES = [
   [/^near "(?:'|\d|\?|:)|^near "\w+": syntax error/, /\bVALUES\s+(?!\()/i, "The values go in brackets: VALUES (2, 'Desk')."],
 ];
 
-// A query that runs, and means something else than it seems. Read only after a
-// check on its rows has failed (check-help.mjs).
-const SILENT = [
-  [/(?:<>|!=|=)\s*''\s+(OR|AND)\s+''(?!\s*(?:<>|!=|[<>=]|\|\||(?:NOT\s+)?(?:IN|LIKE|BETWEEN)\b|IS\b))/i, (m) => `A text alone after ${m[1].toUpperCase()} is not a condition. Name the column again: status = 'paid' OR status = 'sent'. Or write status IN ('paid', 'sent').`],
-  [/(?:^|[\s(])[\d.]+\s*<=?\s*[A-Za-z_][\w.]*\s*<=?\s*[\d.]+/, "SQL does not read 10 < price < 30 as a range: it compares the first two, then compares 0 or 1 with 30. Write price > 10 AND price < 30."],
-  [/''\s*\+(?!\s*\d)|[A-Za-z_]\w*\s*\+\s*''/, "In SQL, + adds numbers. To join texts, write ||: first || ' ' || last."],
-];
-export function silentSlip(queries) {
-  const found = new Set();
-  for (const query of queries) {
-    const text = query.replace(/--.*$/gm, "");
-    const bare = text.replace(/'[^']*'/g, "''");
-    if (/(?:<>|!=|=)\s*'(?:%[^'%]*|[^'%]*[^'%\d\s]%|%[^'%]+%)'/.test(text) && !/\bLIKE\b/i.test(bare)) found.add("The % sign means “anything” only after LIKE: name LIKE 'L%'. After =, it is an ordinary sign.");
-    for (const [shape, advice] of SILENT) {
-      const hit = shape.exec(bare);
-      if (hit) found.add(typeof advice === "function" ? advice(hit) : advice);
-    }
-  }
-  return found.size === 1 ? [...found][0] : null;
-}
-
 // A function of Python or of a spreadsheet, under its name in SQL.
 const FUNCTIONS = {
   AVERAGE: "In SQL, it is AVG(price).", MEAN: "In SQL, it is AVG(price).", COUNTA: "In SQL, it is COUNT(name): it counts the rows where name is not empty.",

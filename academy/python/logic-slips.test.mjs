@@ -25,6 +25,13 @@ const EXAMPLES = [
   { kind: "sql-other-meaning", line: 1, wrong: "sql = \"SELECT id FROM orders WHERE day >= '31/01/2026'\"\n", right: "sql = \"SELECT id FROM orders WHERE day >= '2026-01-31'\"\n" },
   { kind: "sql-other-meaning", line: 1, wrong: "sql = \"SELECT city + ' shop' FROM orders\"\n", right: "sql = \"SELECT city || ' shop', amount + 1, date(day, '+7 days') FROM orders WHERE city <> 'Lyon'\"\n" },
   { kind: "sql-other-meaning", line: 1, wrong: 'db.execute("UPDATE orders SET city = 1 WHERE city <> NULL")\n', right: 'db.execute("UPDATE orders SET city = NULL WHERE id = 1")\n' },
+  { kind: "sql-other-meaning", line: 1, wrong: "sql = \"SELECT id FROM orders WHERE status = 'paid' OR 'sent'\"\n", right: "sql = \"SELECT id FROM orders WHERE status = 'paid' OR status = 'sent' OR 'a' IN (status)\"\n" },
+  { kind: "sql-other-meaning", line: 1, wrong: 'sql = "SELECT name FROM products WHERE 10 < price < 30"\n', right: 'sql = "SELECT name FROM products WHERE 10 < price AND price < 30"\n' },
+  { kind: "sql-other-meaning", line: 1, wrong: "sql = \"SELECT name FROM products WHERE name = 'L%'\"\n", right: "sql = \"SELECT name FROM products WHERE name LIKE 'L%' OR name = '50%' OR strftime('%m', day) = '01'\"\n" },
+  { kind: "half-question", line: 1, wrong: "if 'a' and 'b' in text:\n    print(text)\n", right: "if 'a' in text and 'b' in text:\n    print(text)\n" },
+  { kind: "kept-default", line: 1, wrong: "def add(item, basket=[]):\n    basket.append(item)\n    return basket\n", right: "def add(item, basket=None):\n    if basket is None:\n        basket = []\n    basket.append(item)\n    return basket\n" },
+  { kind: "same-object", line: 1, wrong: "good = bad = []\ngood.append(1)\nprint(bad)\n", right: "good = []\nbad = []\nleft = right = 0\ngood.append(1)\nprint(bad)\n" },
+  { kind: "same-object", line: 1, wrong: "grid = [[0] * 3] * 3\ngrid[0][0] = 1\nprint(grid)\n", right: "grid = [[0] * 3 for _ in range(3)]\ngrid[0][0] = 1\nprint(grid)\n" },
   { kind: "never-runs", line: 3, wrong: "def add(a, b):\n    return a + b\n    print(a)\n", right: "def add(a, b):\n    print(a)\n    return a + b\n" },
   { kind: "name-in-quotes", line: 3, wrong: "def add(a, b):\n    total = a + b\n    return 'total'\n", right: "def add(a, b):\n    total = a + b\n    return total\n" },
 ];

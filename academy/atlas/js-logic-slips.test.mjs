@@ -31,6 +31,14 @@ const EXAMPLES = [
   ["return-then-line", 2, "function add(a, b) {\n  return\n    a + b;\n}", "function add(a, b) {\n  return a + b;\n}"],
   ["never-runs", 3, "function add(a, b) {\n  return a + b;\n  show(a);\n}", "function add(a, b) {\n  show(a);\n  return a + b;\n}"],
   ["name-in-quotes", 3, 'function add(a, b) {\n  const total = a + b;\n  return "total";\n}', "function add(a, b) {\n  const total = a + b;\n  return total;\n}"],
+  ["other-length", 2, "const big = prices.filter(isBig);\nshow(big.size);", "const shirts = [{ size: 38 }];\nshow(shirts.length);"],
+  ["other-length", 2, "const list = [1, 2];\nshow(list.len);", "const list = [1, 2];\nshow(list.length);"],
+  ["negative-position", 1, "show(items[-1]);", "show(items[items.length - 1]);\nshow([-1, 2]);"],
+  ["max-of-array", 2, "const prices = [1, 2];\nshow(Math.max(prices));", "const prices = [1, 2];\nshow(Math.max(...prices));"],
+  ["slash-comment", 1, "const half = total // 2;", "const half = Math.floor(total / 2); // 2\nconst link = \"https://shop.example/2\";"],
+  ["double-comparison", 1, "if (10 < price < 30) { show(1); }", "for (let i = 0; i < n; i++) { if (10 < price && price < 30) { show(1); } }"],
+  ["equals-empty-array", 1, "if (found === []) { show(0); }", "if (found.length === 0) { show(0); }"],
+  ["equals-nan", 1, "if (n === NaN) { show(0); }", "if (isNaN(n)) { show(0); }"],
 ];
 const items = [...ATLAS_JS_MODULE2_WORK_ITEMS, ...ATLAS_JS_DOM_WORK_ITEMS, ...FORMS_ALL_ITEMS].map((i) => ({ id: i.id, starter: i.starterCode ?? i.starter, solution: i.solutionCode ?? i.solution }));
 

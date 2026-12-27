@@ -3997,6 +3997,12 @@ textarea,
   border-radius: 10px;
   overflow-wrap: anywhere;
 }
+.reference-box + p {
+  margin-top: 14px;
+}
+.reference-box + p > .btn {
+  margin-top: 8px;
+}
 
 /* Exercise lists on a phone: the state goes under the text, not beside it. */
 @media (max-width: 600px) {
