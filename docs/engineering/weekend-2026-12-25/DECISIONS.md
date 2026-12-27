@@ -3069,3 +3069,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Sept formes de plus dans `atlas/js-logic-slips.mjs`, avec sa règle : seulement après un contrôle raté, et silence au moindre doute. `.size` n'est signalé que sur un nom rempli par une liste, car une chemise a aussi une taille.
 
 **Contrôle.** Aucune solution du cours n'est soupçonnée, ni aucune des 134 autres bonnes réponses gardées pour les tests. **Limite.** Liste choisie par moi ; absent de QA9.
+
+## D-345 — Trois pièges de Python, et un seul endroit pour les fautes silencieuses
+
+**Constat.** D-339 avait ajouté quatre formes SQL silencieuses dans `check-help.mjs`. Or `logic-slips.mjs` fait déjà ce travail, avec le numéro de la ligne, et connaissait déjà le `+` entre deux textes. Deux mécanismes pour une même chose : mon erreur.
+
+**Décision.** Les trois formes nouvelles vont dans `logic-slips.mjs`, l'ajout de `check-help.mjs` est retiré. Trois pièges de Python s'y ajoutent : `def add(item, basket=[])`, `good = bad = []` ou `[[0] * 3] * 3`, et `if "a" and "b" in text`.
+
+**Contrôle.** Chaque piège joué dans Python et SQLite pour vérifier ce que dit la phrase. Aucune solution du cours n'est soupçonnée. **Limite.** Liste choisie par moi ; absent de QA9.
