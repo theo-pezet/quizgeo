@@ -252,3 +252,19 @@ test("published exercises are frozen: v1 fingerprints", () => {
   const facts = (i) => { const { solution, solutionNote, hints, concept, example, rules, ...frozen } = i; return { ...frozen, start: playGit(i, "").repo, plan: C.buildFormsPlan(i, 0) }; };
   assert.deepEqual(Object.fromEntries(GIT_ITEMS.map((i) => [`${i.id}@${i.version}`, createHash("sha256").update(JSON.stringify(facts(i))).digest("hex").slice(0, 32)])), FINGERPRINTS);
 });
+
+test("a real command that is left out says what to do here", () => {
+  const { setup } = item("branches"), said = (line) => runCommands(setup, line).steps[0];
+  for (const [line, advice, code] of [
+    ["git stash", /commit them on your branch/, 1], ["git rebase main", /use git merge/, 1], ["git reflog", /find a lost commit/, 1], ["git clone x", /already in place/, 1],
+    ["git commit --amend", /make another commit/, 129], ["git push --force", /git pull first/, 129], ["git push -f", /git pull first/, 129], ["git pull --rebase", /it merges/, 129],
+    ["nano prices.txt", /no text editor here/, 127], ["touch a.txt", /echo "text" > file\.txt/, 127], ["cd shop", /top of the project/, 127], ["sudo git status", /never needs it/, 127],
+    ['git commit \u2013m "x"', /dash is too long/, 1],
+  ]) {
+    const step = said(line);
+    assert.equal(step.code, code, line);
+    assert.match(step.output.join(" "), advice, line);
+  }
+  assert.match(said("git stauts").output.join(" "), /Did you mean git status/);
+  assert.match(said("git frob").output.join(" "), /is not a git command\.$/);
+});

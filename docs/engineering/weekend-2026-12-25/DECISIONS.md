@@ -2582,3 +2582,9 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Décision.** `sheet/elsewhere.mjs` dit quoi écrire ici : les produits un par un, un IF dans l'autre, la soustraction de deux dates. Une formule refusée reste refusée : la grammaire ne change pas. Le test publié du tableur passe sans modification ; un exemple d'un test non publié change de fonction inconnue.
 
 **Limites.** Pas de fonction ajoutée. Excel et Google Sheets non ouverts : la liste vient de ma connaissance.
+
+## D-302 — Git et HTML : la même méthode
+
+**Constat.** 128 commandes tapées dans le Git simulé, 53 lignes de HTML et 85 écritures CSS. Le CSS répondait déjà bien. Git disait « commande inconnue » pour `reflog`, et rien d'utile pour `nano`, `touch`, `cd` ou un tiret long copié. HTML demandait de fermer `<link>` et de vérifier l'orthographe de `<video>`.
+
+**Décision.** Git dit ce que fait une vraie commande laissée de côté et quoi écrire ici ; pour `push --force`, il explique que ce que les autres ont envoyé serait effacé. HTML distingue une vraie balise d'ailleurs d'une faute de frappe, et ne demande plus de fermer une balise qui ne se ferme pas. Aucune commande ni balise n'est acceptée en plus ; les codes de sortie comparés au vrai Git ne changent pas.
