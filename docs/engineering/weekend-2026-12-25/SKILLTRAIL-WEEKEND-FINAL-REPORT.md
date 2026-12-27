@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`118f0d6`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`9bea4ec`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -155,6 +155,7 @@
 | 209 | `877c1ca` | Noms de couleurs et version nuit (D-317) |
 | 210 | `dfa437e` | Bilan, travail qui attend, boutique locale, programmes lents (D-318, D-319) |
 | 211 | `118f0d6` | E-mails invisibles, pannes, entrepôt de données, écran d'attente, mission trésorerie (D-320 à D-323) |
+| 212 | `9bea4ec` | Plus de page gelée ni d'exercice muet (D-324, D-325) |
 
 ## C. Développements
 
