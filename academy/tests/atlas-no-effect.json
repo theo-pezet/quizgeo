@@ -1,0 +1,198 @@
+[
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".card { height: 200px; align-items: center; }",
+  "line": "align-items: center;",
+  "says": "align-items only works",
+  "right": ".card { height: 200px; display: flex; align-items: center; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".card { justify-content: space-between; }",
+  "line": "justify-content: space-between;",
+  "says": "justify-content only works",
+  "right": ".card { display: flex; justify-content: space-between; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".card { gap: 40px; }",
+  "line": "gap: 40px;",
+  "says": "gap only works",
+  "right": ".card { display: flex; gap: 40px; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".card { flex-direction: column; }",
+  "line": "flex-direction: column;",
+  "says": "flex-direction only works",
+  "right": ".card { display: flex; flex-direction: column; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".card { grid-template-columns: 1fr 1fr; }",
+  "line": "grid-template-columns: 1fr 1fr;",
+  "says": "grid-template-columns only works",
+  "right": ".card { display: grid; grid-template-columns: 1fr 1fr; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".b { order: -1; }",
+  "line": "order: -1;",
+  "says": "order only works",
+  "right": ".card { display: flex; } .b { order: -1; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".a { flex-grow: 1; }",
+  "line": "flex-grow: 1;",
+  "says": "flex-grow only works",
+  "right": ".card { display: flex; } .a { flex-grow: 1; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".a { align-self: center; }",
+  "line": "align-self: center;",
+  "says": "align-self only works",
+  "right": ".card { display: flex; height: 200px; } .a { align-self: center; }"
+ },
+ {
+  "html": "<p>Our <span class=\"tag\">new</span> lamp</p>",
+  "css": ".tag { background-color: gold; width: 200px; }",
+  "line": "width: 200px;",
+  "says": "part of a line of text",
+  "right": ".tag { background-color: gold; width: 200px; display: inline-block; }"
+ },
+ {
+  "html": "<p>Our <span class=\"tag\">new</span> lamp</p>",
+  "css": ".tag { background-color: gold; height: 60px; }",
+  "line": "height: 60px;",
+  "says": "part of a line of text",
+  "right": ".tag { background-color: gold; height: 60px; display: inline-block; }"
+ },
+ {
+  "html": "<p>Our <span class=\"tag\">new</span> lamp</p>",
+  "css": ".tag { background-color: gold; margin-top: 30px; }",
+  "line": "margin-top: 30px;",
+  "says": "part of a line of text",
+  "right": ".tag { background-color: gold; margin-top: 30px; display: inline-block; }"
+ },
+ {
+  "html": "<p>Our <span class=\"tag\">new</span> lamp</p>",
+  "css": ".tag { background-color: gold; text-align: center; }",
+  "line": "text-align: center;",
+  "says": "part of a line of text",
+  "right": ".tag { background-color: gold; text-align: center; display: block; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".card { background-color: gold; margin: 0 auto; }",
+  "line": "margin: 0 auto;",
+  "says": "takes the whole width",
+  "right": ".card { background-color: gold; margin: 0 auto; max-width: 200px; }"
+ },
+ {
+  "html": "<div class=\"box\"><img class=\"pic\" src=\"lamp.svg\" alt=\"A lamp\" width=\"80\" height=\"80\"></div>",
+  "css": ".pic { margin: 0 auto; }",
+  "line": "margin: 0 auto;",
+  "says": "does not center a picture",
+  "right": ".pic { display: block; margin: 0 auto; }"
+ },
+ {
+  "html": "<div class=\"box\"><img class=\"pic\" src=\"lamp.svg\" alt=\"A lamp\" width=\"80\" height=\"80\"></div>",
+  "css": ".pic { text-align: center; }",
+  "line": "text-align: center;",
+  "says": "Put text-align on the tag around",
+  "right": ".box { text-align: center; }"
+ },
+ {
+  "html": "<div class=\"box\"><img class=\"pic\" src=\"lamp.svg\" alt=\"A lamp\" width=\"80\" height=\"80\"></div>",
+  "css": ".box { height: 200px; object-fit: cover; }",
+  "line": "object-fit: cover;",
+  "says": "object-fit is for a picture",
+  "right": ".box { height: 200px; } .pic { height: 30px; object-fit: cover; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".card { border-width: 4px; }",
+  "line": "border-width: 4px;",
+  "says": "draws nothing without a style",
+  "right": ".card { border: 4px solid teal; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".card { border-color: teal; }",
+  "line": "border-color: teal;",
+  "says": "draws nothing without a style",
+  "right": ".card { border: 1px solid teal; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": "card { background-color: gold; }",
+  "line": "background-color: gold;",
+  "says": "write .card, with a dot",
+  "right": ".card { background-color: gold; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": "#card { background-color: gold; }",
+  "line": "background-color: gold;",
+  "says": "write .card, with a dot",
+  "right": ".card { background-color: gold; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".crad { background-color: gold; }",
+  "line": "background-color: gold;",
+  "says": "Did you mean .card?",
+  "right": ".card { background-color: gold; }"
+ },
+ {
+  "html": "<h1 id=\"top\">Shop</h1>",
+  "css": ".top { color: teal; }",
+  "line": "color: teal;",
+  "says": "write #top",
+  "right": "#top { color: teal; }"
+ },
+ {
+  "html": "<h1 id=\"top\">Shop</h1>",
+  "css": ".h1 { color: teal; }",
+  "line": "color: teal;",
+  "says": "write h1, without a dot",
+  "right": "h1 { color: teal; }"
+ },
+ {
+  "html": "<p class=\"note big\">Open</p>",
+  "css": ".note .big { color: teal; }",
+  "line": "color: teal;",
+  "says": "write .note.big, without the space",
+  "right": ".note.big { color: teal; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".card.a { color: teal; }",
+  "line": "color: teal;",
+  "says": "write .card .a",
+  "right": ".card .a { color: teal; }"
+ },
+ {
+  "html": "<main><section><p>Open</p></section></main>",
+  "css": "main > p { color: teal; }",
+  "line": "color: teal;",
+  "says": "Write main p",
+  "right": "main p { color: teal; }"
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": ".price { color: teal; }",
+  "line": "color: teal;",
+  "says": "Write class=\"price\"",
+  "right": null
+ },
+ {
+  "html": "<div class=\"card\"><p class=\"a\">One</p><p class=\"b\">Two</p></div>",
+  "css": "table { color: teal; }",
+  "line": "color: teal;",
+  "says": "The page has no <table>",
+  "right": null
+ }
+]

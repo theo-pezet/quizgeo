@@ -1,0 +1,59 @@
+// CSS that changes nothing. tests/browser/test_atlas_no_effect.py asks a real
+// browser about the same examples.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import * as content from "./content.mjs";
+import { evaluateAtlasWork } from "./evaluate.mjs";
+import { FORMS_ALL_ITEMS, isPageItem } from "./forms-curriculum.mjs";
+import { pageNotes, readPage, readThemes } from "./page-engine.mjs";
+
+const EXAMPLES = JSON.parse(readFileSync(new URL("../tests/atlas-no-effect.json", import.meta.url), "utf8"));
+const page = (html, css) => `<style>\n${css}\n</style>\n${html}`;
+
+test("each example gets its advice, and the corrected CSS gets none", () => {
+  for (const { html, css, says, right } of EXAMPLES) {
+    const [note = "", more] = pageNotes(page(html, css), "");
+    assert.ok(note.includes(says), `${css}: ${note}`);
+    assert.equal(more, undefined, css);
+    if (right) assert.deepEqual(pageNotes(page(html, right), ""), [], right);
+  }
+});
+
+test("a page with another mistake, or a rule of the start code, gets no note", () => {
+  assert.deepEqual(pageNotes(page("<p>Open", ".note { color: teal; }"), ""), []);
+  assert.deepEqual(pageNotes(page("<p>Open</p>", ".note { color: teal; }"), page("<p>Closed</p>", ".note { color: teal; }")), []);
+});
+
+test("CSS that works in another place, state or width is left alone", () => {
+  for (const [html, css] of [
+    ["<p>Open</p>", "p { gap: 0; margin: 0; order: 0; }"],
+    ['<div class="a"><p>Open</p></div>', ".a { gap: 8px; } @media (min-width: 700px) { .a { display: flex; } }"],
+    ['<div class="a"><a href="#x">Go</a></div>', ".a { display: flex; } .a a { height: 44px; margin-top: 4px; }"],
+    ['<button type="button">Buy</button>', "button:hover { border-color: teal; } button { width: 200px; }"],
+    ["<main><p>Open</p></main>", "main { max-width: 400px; margin: 0 auto; }"],
+    ["<table><tr><td>1</td></tr></table>", "table { margin: 0 auto; }"],
+    ["<p>Open</p><p><em>now</em></p>", "p, em { width: 200px; }"],
+  ]) assert.deepEqual(pageNotes(page(html, css), ""), [], css);
+});
+
+test("no solution of the course gets a note", () => {
+  let read = 0;
+  for (const item of FORMS_ALL_ITEMS.filter(isPageItem)) {
+    read++;
+    assert.deepEqual(pageNotes(item.solution, "", item.themes), [], item.id);
+    assert.equal((item.themes ? readThemes : readPage)(item.solution).problems.length, 0, item.id);
+  }
+  assert.ok(read > 20, String(read));
+});
+
+test("Modules 0 and 1: a note after a failed check, none after a success", () => {
+  let told = 0;
+  for (const work of Object.values(content).flat().filter((x) => typeof x?.solutionHtml === "string" && x.solutionCss)) {
+    const notes = (css) => { const r = evaluateAtlasWork(work, { html: work.solutionHtml, css }); return [r.ok, r.diagnostics.filter((d) => d.code === "css-note").length]; };
+    assert.deepEqual(notes(work.solutionCss), [true, 0], work.id);
+    const [ok, count] = notes(work.solutionCss.replace(/(^|\n)\s*\.([a-z-]+)/, "$1$2"));
+    if (ok) assert.equal(count, 0, work.id); else { assert.ok(count > 0, work.id); told++; }
+  }
+  assert.ok(told >= 7, String(told));
+});
