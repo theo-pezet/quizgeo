@@ -545,3 +545,4 @@
 - Des écritures ajoutées depuis QA9 auraient fermé le site aux iPhone restés à iOS 15 : réécrites et surveillées (D-332).
 - Constat : Finance, missions, passeport et leçons Python n'ont jamais tourné dans WebKit. Essai lancé en CI sur `claude/try-webkit`, branche jetable.
 - PR 217 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `e27abcd`.
+- PR 218 fusionnée, CI verte (21 contrôles). `academy/qa12-ready` avancée à `775b53b`.

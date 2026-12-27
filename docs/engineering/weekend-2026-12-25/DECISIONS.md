@@ -2936,3 +2936,23 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 **À savoir.** La mémoire du navigateur utilisée par Finance est deux fois plus petite dans WebKit. D'après la mesure de capacité faite dans Chrome, l'historique y tiendrait environ 4 000 exercices au lieu de 8 000 (estimation, non mesurée).
 
 **Limites.** Le WebKit de Playwright est proche de Safari, mais ce n'est pas Safari, et aucun iPhone n'a été utilisé. Firefox reste limité à ATLAS et à l'isolation Python. Relu par moi seul.
+
+## D-334 — Sept jours sans visite sur un iPhone, et tout s'efface
+
+**Constat.** Safari supprime ce qu'un site a enregistré après sept jours d'utilisation du navigateur sans visite de ce site ([annonce de WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)). Le moteur est le même pour tous les navigateurs d'iPhone et d'iPad. L'Academy n'en disait rien : une semaine de vacances peut effacer toute la progression. Présent aussi dans QA9.
+
+**Décision.** Sur ces appareils, la page Backup le dit et conseille d'enregistrer un fichier avant une pause. Le rappel de première sauvegarde, sur Today, le dit aussi. Les autres navigateurs ne voient rien de plus.
+
+**Contrôles.** Un test sur neuf navigateurs, un test de page avec et sans iPhone.
+
+**Limites.** C'est un avertissement, pas une protection : la vraie réponse est d'enregistrer la progression sur un serveur, avec un compte. À décider avec Théo, avant une ouverture au public. Je m'appuie sur l'annonce de 2020 et des rapports de bogues. Je n'ai rien vérifié sur un iPhone. Un site ajouté à l'écran d'accueil a son propre compteur ; je ne le conseille pas ici, faute d'essai.
+
+## D-335 — Promenades au hasard dans le moteur de l'iPhone
+
+**Méthode.** Douze promenades de cinq minutes dans WebKit (environ 34 000 clics, saisies et touches) : téléphone et grand écran, progression vide ou riche, date avancée de 40 jours.
+
+**Résultat.** Aucune erreur de script, aucune page sans titre. Un défaut : page « Your projects », le nom d'un long projet choisi dans la liste sortait de sa boîte et élargissait la page de 18 à 59 px. Mesuré sur les 15 choix : 3 en cause. Chromium n'a pas ce défaut. Ma première correction (`overflow: hidden`) n'avait aucun effet ; onze variantes mesurées, `contain: paint` règle le problème dans toutes les listes du site.
+
+**Contrôle.** Un nouveau test choisit chaque modèle sur un écran de téléphone, dans les deux moteurs.
+
+**Limite.** WebKit de Playwright sous Linux : le vrai Safari dessine les listes autrement et n'avait peut-être pas ce défaut.

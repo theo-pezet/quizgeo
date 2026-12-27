@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`e27abcd`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`775b53b`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -161,6 +161,7 @@
 | 215 | `23d2953` | Le Runner web comparé à un vrai navigateur (D-328) |
 | 216 | `be1d3d7` | Aperçu et laboratoires web alignés sur le navigateur (D-329) |
 | 217 | `e27abcd` | Tableur et Git comparés aux vrais outils, iPhone sous iOS 15 (D-330 à D-332) |
+| 218 | `775b53b` | Tout le site testé dans le moteur de l'iPhone (D-333) |
 
 ## C. Développements
 
@@ -220,7 +221,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 333 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 335 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -291,6 +292,8 @@ Les 333 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Module Git : `git diff HEAD~1 -- b.txt` refusé, `git log main..x` inconnu | Seul l'état du dossier était comparé au vrai Git | Les réponses le sont aussi (D-331) |
 | Le site ne se serait plus ouvert sur un iPhone resté à iOS 15 (QA9 n'a pas ces écritures) | Des écritures trop récentes ajoutées depuis QA9 | Réécrites, avec un test qui surveille (D-332) |
 | Moteur de l'iPhone : « Try again » demandait deux appuis | WebKit garde en mémoire l'échec d'un fichier | Le fichier est redemandé avant le rechargement, et toute la CI passe aussi dans WebKit (D-333) |
+| iPhone et Safari : la progression s'efface après sept jours sans visite, sans avertissement (QA9 aussi) | Règle de Safari | Annoncé sur Today et Backup (D-334). Vraie solution : une progression sur serveur, à décider |
+| WebKit : un long choix dans une liste élargissait la page | Le texte sortait de sa boîte | Texte coupé, test sur chaque choix (D-335) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
