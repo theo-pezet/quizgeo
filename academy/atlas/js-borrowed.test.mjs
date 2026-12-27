@@ -33,6 +33,9 @@ const WRONG = [
   ["x = items[1:2]", "items.slice(1, 3)"],
   ['x = "a" in name', 'name.includes("word")'],
   ["x = n <> 3", "!=="],
+  ['x = n ? "a"', "two answers"],
+  ["x = n * 20%", "0.2"],
+  ["x = n * 20%;", "0.2"],
   ["console.log n", "console.log(total)"],
 ];
 const RIGHT = [

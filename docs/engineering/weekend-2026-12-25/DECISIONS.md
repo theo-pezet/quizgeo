@@ -2992,7 +2992,7 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 
 ## D-338 — Les habitudes de Python, de SQL ou du tableur, dans l'atelier JavaScript
 
-**Constat.** L'essai inverse de D-337, avec 125 lignes et les vrais messages du Runner. Le conseil était vague ou faux pour plus de la moitié :
+**Constat.** L'essai inverse de D-337, avec 134 lignes et les vrais messages du Runner, qui en refuse 127. Le conseil était souvent vague, parfois faux. 88 de ces lignes ont maintenant un nouveau conseil :
 
 | Ligne | Avant | Maintenant |
 |---|---|---|
@@ -3006,6 +3006,6 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 
 **Décision.** `atlas/js-borrowed.mjs`, lu avant la recherche du nom le plus proche. Une méthode que l'apprenant a écrite dans son propre objet n'est pas concernée.
 
-**Contrôle.** 25 fautes jouées dans le Runner, et les écritures proposées y sont jouées aussi : elles marchent toutes. Les anciens tests de conseils sont inchangés.
+**Contrôle.** 28 fautes jouées dans le Runner, et les écritures proposées y sont jouées aussi : elles marchent toutes. Les anciens tests de conseils sont inchangés.
 
 **Limites.** Liste choisie par moi. Le Runner n'est pas touché. `n // 2` ne donne aucune erreur, car `//` ouvre un commentaire : rien n'est dit. Le défaut existe dans QA9.

@@ -89,7 +89,7 @@ const METHODS = {
 };
 
 // message and code of the line that failed. Returns "" when nothing here fits.
-export function jsBorrowed(message, bare, source, code = "") {
+export function jsBorrowed(message, bare, source, code = "", line = null) {
   const has = (re) => re.exec(message);
   const own = (table, name) => (Object.hasOwn(table, name) ? table[name] : "");
   let m;
@@ -135,6 +135,9 @@ export function jsBorrowed(message, bare, source, code = "") {
   if (has(/^Unexpected token/) && /["']\s+\.\s+["']|\w\s+\.\s+["']/.test(source)) return "Texts are joined with +, not with a dot.";
   if (has(/^Expected ';' or a line break/) && (m = /^\s*(?:console\s*\.\s*log|print|echo|log)\s+[^\s(=]/.exec(bare))) return "The value goes in parentheses: console.log(total).";
   if (has(/^Expected ';' or a line break/) && /\d\.\d{3},\d/.test(bare)) return "A number has no sign between the thousands, and its decimals use a dot: 1234.50.";
-  if (has(/^(?:Unexpected (?:end|token)|Expected)/) && /\d\s*%\s*(?:[;)]|$)/.test(bare)) return "Here % is not a percentage. For 20%, write 0.2, or divide by 100.";
+  // The Runner may only notice on a later line: read the last line written before it.
+  const written = bare.trim() ? bare : code.split("\n").slice(0, line ? line - 1 : undefined).filter((l) => l.trim()).at(-1) ?? "";
+  if (has(/^Expected ":"/) && !bare.trim() && /\?[^:?.]*;?\s*$/.test(written)) return "A ? needs its two answers, with : between them: total > 50 ? \"free\" : \"paid\".";
+  if (has(/^(?:Unexpected (?:end|token)|Expected)/) && /\d\s*%\s*(?:[;)]|$)/.test(written)) return "Here % is not a percentage. For 20%, write 0.2, or divide by 100.";
   return "";
 }

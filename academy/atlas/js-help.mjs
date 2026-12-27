@@ -94,7 +94,7 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Unexpected character "[–—−]"/)) return "This dash is too long: phones and documents often write it in place of two short ones. Code needs -, and -- to take away 1.";
   if (has(/^Unexpected character "…"/)) return "This is one single character that looks like three dots. Write three dots: ...";
   if (has(/^Unexpected character "[×÷≠≤≥]"/)) return "JavaScript does not know this sign. Write *, /, !==, <= or >=.";
-  const borrowed = jsBorrowed(message, bare, source, code);
+  const borrowed = jsBorrowed(message, bare, source, code, line);
   if (borrowed) return borrowed;
   if (has(/hash syntax/) && /^\s*#/.test(source)) return "A comment starts with //, not with #.";
   if (has(/hash syntax/)) return 'A selector is a text, so it needs quotes: querySelector("#status").';
