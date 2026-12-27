@@ -10,12 +10,13 @@ def test_a_save_does_not_take_the_click(jspage):  # noqa: F811
     button = p.locator('#atlasJsPersistenceViews [data-action^="atlas-js-restore-revision:"]').last
     button.wait_for()
     wait_until(p, "document.querySelector('#atlasJsSavedState').innerText.includes('aved on this device')")
-    p.evaluate("window.drawn = 0; new MutationObserver(() => { window.drawn++; }).observe(document.querySelector('#atlasJsPersistenceViews'), { childList: true })")
-    p.fill("#atlasJsCode", "x")  # scrolls to the code; its save comes a moment later
     button.evaluate("(b) => b.scrollIntoView({ block: 'center', behavior: 'instant' })")
     box = button.bounding_box()
     p.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
     p.mouse.down()
+    p.evaluate("window.drawn = 0; new MutationObserver(() => { window.drawn++; }).observe(document.querySelector('#atlasJsPersistenceViews'), { childList: true })")
+    # The code changes once the button is down: its save ends during the press, however slow the machine.
+    p.evaluate("const c = document.querySelector('#atlasJsCode'); c.value = 'x'; c.dispatchEvent(new Event('input', { bubbles: true }))")
     p.wait_for_timeout(1500)
     assert p.evaluate("window.drawn") == 0
     p.mouse.up()
