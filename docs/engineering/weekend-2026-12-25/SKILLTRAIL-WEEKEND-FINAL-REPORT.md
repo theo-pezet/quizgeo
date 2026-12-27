@@ -226,7 +226,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 356 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 357 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -312,6 +312,7 @@ Les 356 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Un clic sur « Restore » perdu si l'enregistrement se terminait pendant l'appui | La liste était redessinée sous le doigt | Elle attend la fin du clic (D-349) |
 | SQL : `LEFT JOIN` annulé par `WHERE`, division entière, colonne hors du `GROUP BY` : résultat faux sans explication | SQLite ne signale rien | Dix-huit formes expliquées après un contrôle raté, jouées dans SQLite (D-351) |
 | pandas : `df[condition]["price"] = 0` ne change rien, sans explication | pandas modifie une copie | Quatre formes expliquées avec la bonne écriture (D-352) |
+| iPhone : toucher un champ agrandissait toute la page | Champs écrits en moins de 16 px | 16 px au moins sur écran tactile (D-357) ; à confirmer sur un vrai iPhone |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

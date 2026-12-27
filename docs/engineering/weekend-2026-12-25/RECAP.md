@@ -28,7 +28,7 @@
 ## Ce que tu as à faire
 
 1. Créer le tag de QA12, puis approuver le déploiement. Les deux liens sont à la fin de `RELEASES.md`.
-2. Ouvrir QA12 sur ton téléphone pendant une heure. Fermer d'abord les onglets restés sur QA9.
+2. Ouvrir QA12 sur ton téléphone pendant une heure. Sur iPhone, vérifier surtout que la page ne s'agrandit plus quand on touche une case ou un éditeur. Fermer d'abord les onglets restés sur QA9.
 3. Faire essayer « Your first page » (web) et « Your first line » (Python) à quelqu'un qui n'a jamais codé.
 
 ## Ce que tu as à décider
