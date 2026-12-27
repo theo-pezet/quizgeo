@@ -2836,4 +2836,4 @@ Au passage : le nom de l'erreur ATLAS était perdu (parenthèse mal placée), sa
 
 **Contrôles.** Navigateur réel : cinq parcours (Python, ATLAS, ancienne sauvegarde Python, versions plus récentes), texte téléchargé identique, copie présente, nouvel enregistrement possible, 320 px. 1 015 tests Node, 28 tests navigateur.
 
-**Limites.** La copie mise de côté n'entre pas dans la sauvegarde globale : d'où le téléchargement proposé d'abord. Aucun outil ne la répare. Si une vieille sauvegarde Python lisible (avant IndexedDB) existe encore, c'est elle qui revient, et non une page vide. Chromium en local ; Firefox et WebKit selon le découpage de la CI.
+**Limites.** La copie mise de côté n'entre pas dans la sauvegarde globale : d'où le téléchargement proposé d'abord. Aucun outil ne la répare. Si une vieille sauvegarde Python lisible (avant IndexedDB) existe encore, c'est elle qui revient, et non une page vide. Chromium en local ; Firefox et WebKit en CI (`test_atlas_rescue.py`).
