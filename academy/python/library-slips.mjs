@@ -5,7 +5,7 @@ import { oneSlip } from "./sql-slips.mjs";
 
 const NP = "allclose any arange argmax argmin argsort array asarray clip column_stack concatenate corrcoef cumsum diff dot exp full isfinite isnan linspace log log1p maximum mean median minimum ones percentile polyfit prod quantile sqrt std unique var vstack where zeros".split(" ");
 const PD = "DataFrame Series Timedelta Timestamp concat crosstab cut date_range isna merge notna pivot_table qcut read_csv read_html read_json read_sql_query to_datetime to_numeric".split(" ");
-const MODULES = "collections csv datetime json math matplotlib numpy pandas pathlib random re sqlite3 statistics".split(" ");
+const MODULES = "collections csv datetime json math matplotlib numpy pandas pathlib random re scipy sqlite3 statistics".split(" ");
 const TEXT = "capitalize contains endswith extract isdigit len lower lstrip match replace rstrip slice split startswith strip title upper".split(" ");
 const DATE = "date day day_name dayofweek floor hour month normalize quarter strftime to_period tz_convert tz_localize weekday year".split(" ");
 const VALUES = "T columns dtype dtypes index ndim shape size values".split(" ");
@@ -47,6 +47,7 @@ export function librarySlip(type, message, code, source = "") {
   }
 
   if (type === "AttributeError" && (m = /^'(?:Series|Index)' object has no attribute '(str|dt)(\w+)'/.exec(message)) && (m[1] === "str" ? TEXT : DATE).includes(m[2])) return `A dot is missing: .${m[1]}.${m[2]}`;
+  if (type === "AttributeError" && /^'(?:function|method|builtin_function_or_method)' object has no attribute/.test(message)) return "This is the function itself, not its result. The ( ) may be missing where it was called.";
   if (type === "AttributeError" && /^'bool' object has no attribute/.test(message) && (m = /\.([a-z]\w*)\s*(?:==|!=)/.exec(code)) && !VALUES.includes(m[1])) return `The ( ) may be missing after ${m[1]}: without them, the method itself is compared.`;
 
   if (type === "TypeError") {
