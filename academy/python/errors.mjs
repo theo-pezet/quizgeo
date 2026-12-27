@@ -2,6 +2,7 @@
 // learner's code), what, and the usual fix. The full traceback stays visible.
 // Each explanation names the mobile units that teach the error.
 import { workspaceSlip } from "./workspace-slips.mjs";
+import { borrowedName } from "./borrowed-names.mjs";
 import { chartSlip } from "./chart-slips.mjs";
 import { librarySlip } from "./library-slips.mjs";
 import { oneSlip, sqlSlip } from "./sql-slips.mjs";
@@ -309,7 +310,7 @@ function byRule({ type, message }, stderr, source) {
     const text = sqlSlip(message, source);
     if (text) return text;
   }
-  const slip = chartSlip(type, message, code, source) ?? librarySlip(type, message, code, source);
+  const slip = chartSlip(type, message, code, source) ?? librarySlip(type, message, code, source) ?? borrowedName(type, message, code, source);
   if (slip) return slip;
   // losersappend for losers.append
   const glued = type === "NameError" && /^name '\w+?((?:append|items|values|keys|get|split|strip|lower|upper|replace|join|sort|format|startswith|endswith|execute|fetchall|setdefault))' is not defined/.exec(message);

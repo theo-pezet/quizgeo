@@ -2977,3 +2977,15 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Contrôle.** Mêmes conseils avec les versions exactes de l'atelier (matplotlib 3.10.8, SciPy 1.18.0) et avec les dernières. 24 tests.
 
 **Limites.** Fautes choisies par moi, pas relevées chez de vrais apprenants. `stats.t.pff` : la page cite les quatre fonctions possibles, sans choisir. Présent aussi dans QA9.
+
+## D-337 — Les habitudes d'un autre langage
+
+**Constat.** L'Academy enseigne JavaScript, SQL, le tableur et Python. Un apprenant mélange donc. Python 3 ne connaît pas ces noms et propose le plus proche, ou rien : `math.min(…)` donnait « Did you mean sin? », `items.length` donnait « a list has .append() », et `row.length` conseillait `d["length"]`. Même liste d'essais pour 20 sortes de valeurs : environ 3 400 appels.
+
+**Décision.** `python/borrowed-names.mjs` donne l'écriture de Python, avec le nom de la variable de l'apprenant : `len(items)`, `name.upper()`, `"word" in email`, `", ".join(names)`, `sum(prices)`, `min(…), without math`. Environ 320 des appels essayés ont un conseil propre. Les autres gardent l'ancien, souvent parce que le nom n'a pas de sens sur cette valeur.
+
+**Prudence.** `row.count` sans parenthèses reste lu comme une clé. Avec NumPy dans le programme, le conseil sur les tableaux reste. Un objet de l'apprenant n'est pas concerné.
+
+**Contrôle.** 23 tests, plus tous les anciens tests de conseils, inchangés.
+
+**Limites.** Liste choisie par moi. Python 3.13 ici, 3.14 dans l'atelier : les propositions de Python peuvent varier, mais ces conseils passent avant elles.
