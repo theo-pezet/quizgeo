@@ -2729,3 +2729,5 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** 20 erreurs plausibles, chacune expliquée ; 12 essais hostiles ; couleurs comparées à Chromium, de jour et de nuit, sur des feuilles tirées au hasard. Deux tests non publiés ont changé de compte (14 → 16 activités).
 
 **Limites.** Une page très claire de nuit est refusée au-dessus d'un seuil choisi par moi. `light-dark()` refusé. Firefox et WebKit : CI seulement.
+
+**Vérifications jointes (suite de D-309).** Prix imposé à un revendeur : [CMS](https://cms.law/en/deu/legal-updates/10-key-aspects-of-the-revised-eu-competition-law-in-the-field-of-distribution-vber-vgl2), un prix conseillé ou maximum est permis ; la leçon le dit maintenant. Avis payés pour être bons : [CMA](https://assets.publishing.service.gov.uk/media/67eeb64fe9c76fa33048c790/CMA208_-_Fake_reviews_guidance.pdf) et règle américaine de la FTC ; rien trouvé de propre à l'Union européenne. Lu dans des extraits de recherche.
