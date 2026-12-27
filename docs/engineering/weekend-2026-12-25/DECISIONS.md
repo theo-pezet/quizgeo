@@ -2655,3 +2655,15 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Ajout.** La leçon sur l'essai gratuit parle maintenant du droit de changer d'avis (14 jours) et de la [fonction de rétractation en ligne](https://www.hoganlovells.com/en/publications/eu-consumer-protection-law-update-new-mandatory-withdrawal-button-what-online-traders-need-to-know) exigée dans l'Union européenne depuis le 19 juin 2026.
 
 **Limites.** Lu dans des extraits de recherche. La transposition varie selon les pays ; rien trouvé de propre à la France. « Presque toutes les boutiques ont un K sous 1 » n'a pas été vérifié.
+
+## D-310 — Après la vente : retours, messages, et outils qui ne comptent pas pareil
+
+**Constat.** L'école part d'une boutique en ligne, mais ne parlait ni des retours, ni du service client, ni des écarts entre la caisse, l'outil d'analyse et les publicités. Ce sont trois sujets de chaque semaine.
+
+**Décision.** Trois leçons, neuf exercices, dix-huit questions : `cust.returns` (coût réel d'un retour, page à réparer d'abord, retours gratuits ou non), `cust.help` (messages pour 100 commandes, cause à supprimer, assistant IA jugé avec ses mauvaises réponses), `ana.tools` (part vue par l'outil, commandes comptées deux fois, fausse baisse due au bandeau). La recherche de « service client » mène maintenant à la bonne leçon.
+
+**Vérification.** Chaque attendu recalculé autrement ; dans tous les exercices à choix, les deux réponses sortent à peu près aussi souvent.
+
+**Sources.** Remboursement : [Your Europe](https://europa.eu/youreurope/citizens/consumers/shopping/returns) et [article 13 de la directive](https://www.legislation.gov.uk/eudr/2011/83/article/13). Commandes absentes de l'outil : pages de [vendeurs d'outils](https://analyzify.com/hub/ga4-revenue-not-match-Shopify), source faible.
+
+**Limites.** Chiffres inventés, aucun outil d'analyse ouvert. La règle « l'outil publicitaire compte le jour du clic » vient de mes connaissances, sans source lue. Pas de conseil juridique.

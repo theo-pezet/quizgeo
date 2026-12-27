@@ -510,6 +510,26 @@ export const WHY_NOT = {
     ["Launch it", "After 12 months, the amount is still below zero. The shop asked for its money back within a year."],
     ["Not like this", "After 12 months, the amount is above zero: this is what the shop asked for."],
   ],
+  "cust.return-why": [
+    ["the lamp", "The returns of the rug cost more. Compare the euros, and not the number sold."],
+    ["the rug", "Its share is higher, but the returns of the lamp cost more: many more are sold."],
+  ],
+  "cust.return-free": [
+    ["Free returns", "More orders arrive, but the returns take more than these orders bring."],
+    ["Returns paid", "Each return costs less, but too many orders are lost."],
+  ],
+  "cust.help-reasons": [
+    ["The parcel", "More people write about it, but each answer is short. Compare the hours."],
+    ["The broken lamps", "Each one takes a long time, but there are few of them. Compare the hours."],
+  ],
+  "cust.help-bot": [
+    ["costs less", "The invoice is lower. Add what the wrong answers lose: the total is higher than before."],
+    ["costs more", "Even with the wrong answers, the total is lower than before."],
+  ],
+  "ana.tool-drop": [
+    ["The tool sees", "The tool sees the same share of the orders as last month, and the till fell too."],
+    ["The shop sells", "The till is almost the same as last month. Only the tool shows a fall."],
+  ],
   "cust.trial-card": [
     ["E-mail only", "Count those who are still there after three months: the other way has more."],
     ["With the card", "It has more first payments. After three months, the other way has more customers."],

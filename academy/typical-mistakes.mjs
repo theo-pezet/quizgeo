@@ -614,6 +614,49 @@ export const TYPICAL = {
     months: [[want.months - 1, "The first month counts too: add one."], [Math.ceil(once / first), "This takes the first month as the rule. The later months bring less."], [Math.ceil(once / later), "The first month brings more than the others: take it away first."]],
     year: [[first * 12 - once, "This takes the first month as the rule. The eleven others bring less."], [first + 12 * later - once, "This counts 13 months: the first one, and 12 others."], [first + 11 * later, "Take away what was paid once."]],
   }),
+  "cust.return-cost": ({ orders, rate, leaves, out, label }, want) => ({
+    back: [[orders - want.back, "These are the orders that were kept."]],
+    each: [[out + label, "The two parcels are not all: add the working time, and the value lost."]],
+    left: [[(orders - want.back) * leaves, "Take away what the returns cost."], [orders * leaves - want.back * want.each, "An order that came back does not leave anything: count only those that were kept."]],
+    per: [[want.left / (orders - want.back), "This divides by the orders that were kept. The question asks for each order sent."], [leaves, "This is an order that is kept. Some of them come back."]],
+  }),
+  "cust.return-why": ({ soldA, costA, soldB, costB }) => ({
+    costA: [[soldA * costA, "Only the lamps that came back cost this, and not all those sold."]],
+    costB: [[soldB * costB, "Only the rugs that came back cost this, and not all those sold."]],
+  }),
+  "cust.return-free": ({ n1, r1, c1, n2, r2, c2, leaves }, want) => ({
+    kept: [[(n1 * r1) / 100, "These are the orders that came back."]],
+    free: [[want.kept * leaves, "Take away what the returns cost."], [n1 * leaves - ((n1 * r1) / 100) * c1, "An order that came back does not leave anything: count only those that were kept."]],
+    paid: [[(n2 - (n2 * r2) / 100) * leaves, "Take away what the returns cost."], [n2 * leaves - ((n2 * r2) / 100) * c2, "An order that came back does not leave anything: count only those that were kept."]],
+  }),
+  "cust.help-cost": ({ orders, messages, minutes, hour }, want) => ({
+    per: [[messages / orders, "This is for one order. Multiply by 100."], [orders / messages, "This is the number of orders for one message. Turn it round."]],
+    each: [[hour / minutes, "Divide the hour by 60 to have one minute, then multiply by the minutes."], [hour * minutes, "The minutes are a part of an hour: divide by 60."]],
+    order: [[want.each, "This is one message. Most orders bring no message at all."], [(messages * want.each) / 100, "Divide by all the orders."]],
+  }),
+  "cust.help-reasons": ({ parcel, m1, other, broken, m3 }) => ({
+    share: [[parcel / (parcel + other + broken), "This is the share as a number. The field wants a percentage: multiply by 100."]],
+    parcel: [[parcel * m1, "These are minutes. Divide by 60."]],
+    broken: [[broken * m3, "These are minutes. Divide by 60."]],
+  }),
+  "cust.help-bot": ({ messages, person, solved, wrong, worth }, want) => ({
+    pay: [[(messages * (100 - solved) * person) / 100, "The assistant reads every message, and each one costs something: add it."], [messages * 0.1, "Some messages still go to a person: add them."], [(messages * solved * person) / 100, "The people answer the other messages, and not those of the assistant."]],
+    lost: [[(messages * wrong * worth) / 100, "The assistant answers only a part of the messages alone. Take the wrong ones among them."]],
+  }),
+  "ana.tool-gap": ({ orders, phone, seen, shown }, want) => ({
+    site: [[orders, "The orders by phone never went through the site: take them away."], [orders + phone, "The orders by phone are already in the till: take them away."]],
+    share: [[(seen / orders) * 100, "The orders by phone never went through the site: take them away first."], [seen / want.site, "This is the share as a number. The field wants a percentage: multiply by 100."], [100 - want.share, "This is what the tool misses."]],
+    real: [[Math.round(shown * (seen / want.site)), "The real number is larger than the one of the tool: divide by the share."], [shown, "This is what the tool shows. It misses some orders."]],
+  }),
+  "ana.tool-sum": ({ search, social, email, till, spend }) => ({
+    claimed: [[spend / (search + social), "Add the orders of the e-mails too: their cost is in the amount."]],
+    extra: [[till - search - social - email, "The sign is the wrong way round: start with what the tools claim."]],
+  }),
+  "ana.tool-drop": ({ till1, seen1, till2, seen2 }) => ({
+    seen: [[seen2 - seen1, "This is a number of orders. Divide it by the orders of last month."], [((seen2 - seen1) / seen2) * 100, "Divide by the old number, and not by the new one."]],
+    till: [[till2 - till1, "This is a number of orders. Divide it by the orders of last month."]],
+    share: [[(seen1 / till1) * 100, "This is the share of last month."], [seen2 / till2, "This is the share as a number. The field wants a percentage: multiply by 100."]],
+  }),
   "cust.trial-cost": ({ started, customers, cost, worth }, want) => ({
     rate: [[customers / started, "This is the share as a number. The field wants a percentage: multiply by 100."]],
     each: [[cost, "This is one trial. Those who do not pay also cost money: share all the trials among the customers."], [started * cost, "This is the cost of all the trials. Share it among the customers."]],

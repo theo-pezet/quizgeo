@@ -1,0 +1,26 @@
+"""Returns, help, tools that do not agree: the nine exercises on a phone."""
+import pytest
+
+from conftest import act, saved
+from test_lessons import fill_expected, open_lesson
+
+
+@pytest.mark.parametrize("chapter,lesson,words,items", [
+    ("customer", "cust.returns", "is called the return rate", ("cost", "why", "free")),
+    ("customer", "cust.help", "This is often called the contact rate", ("cost", "reasons", "bot")),
+    ("advanced", "ana.tools", "they do not count the same thing", ("gap", "sum", "drop")),
+])
+def test_the_exercises_of_a_lesson_after_the_sale(page, chapter, lesson, words, items):
+    open_lesson(page, chapter, lesson)
+    assert words in page.locator("#main").inner_text()
+    act(page, "l-tab-practice")
+    page.set_viewport_size({"width": 390, "height": 844})
+    for item in items:
+        act(page, f"l-item-{lesson}|{item}")
+        fill_expected(page, f"ex:{lesson}/{item}")
+        assert page.evaluate("document.documentElement.scrollWidth") <= 390, item
+        page.click("#item button.primary")
+        assert "incorrect" not in page.locator("#review").inner_text(), item
+    results = [a for a in saved(page)["attempts"] if a["lessonId"] == lesson]
+    assert len(results) == 3 and all(set(a["results"].values()) == {"correct"} for a in results)
+    assert page.errors == []

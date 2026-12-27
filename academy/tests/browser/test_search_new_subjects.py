@@ -108,9 +108,14 @@ TRADE = {
     "product launch": "Launch a new product",
     "go to market": "Launch a new product",
     "freemium": "Free first: a trial, or a free version",
+    "refund": "The parcels that come back",
+    "taux de retour": "The parcels that come back",
+    "customer support": "When customers write to you",
+    "chatbot": "When customers write to you",
+    "discrepancy": "Three tools, three numbers",
     "essai gratuit": "Free first: a trial, or a free version",
     "north star": "Plan a quarter: goals, order, and what to leave out",
-    "customer service": "What customers say: surveys and the NPS",
+    "customer service": "When customers write to you",
 }
 
 
