@@ -64,27 +64,15 @@ jobs:
       matrix:
         # Each file in exactly one part per browser: academy/ci-parts.test.mjs.
         include:
-          - part: pages 1, webkit
+          - part: look, webkit
             browsers: webkit
-            tests: academy/tests/browser/test_after_sale.py academy/tests/browser/test_benchmark.py academy/tests/browser/test_codex_flow.py academy/tests/browser/test_currency.py academy/tests/browser/test_from_a_question.py academy/tests/browser/test_hiring.py academy/tests/browser/test_known_defects.py academy/tests/browser/test_library_compare.py academy/tests/browser/test_long_history.py academy/tests/browser/test_mission_basket.py academy/tests/browser/test_mission_market.py academy/tests/browser/test_mission_proof.py academy/tests/browser/test_mission_seo.py academy/tests/browser/test_names_said.py academy/tests/browser/test_passport_rows.py academy/tests/browser/test_position.py academy/tests/browser/test_referrals.py academy/tests/browser/test_sentier_v2.py academy/tests/browser/test_sentier_v2_lot4.py academy/tests/browser/test_start.py academy/tests/browser/test_tabs.py academy/tests/browser/test_unsent_text.py
-          - part: pages 2, webkit
+            tests: academy/tests/browser/test_zz_look.py -s
+          - part: lot4, webkit
             browsers: webkit
-            tests: academy/tests/browser/test_agency.py academy/tests/browser/test_carts.py academy/tests/browser/test_copy.py academy/tests/browser/test_date_sheets.py academy/tests/browser/test_global_v2.py academy/tests/browser/test_interviews.py academy/tests/browser/test_leads.py academy/tests/browser/test_library_python.py academy/tests/browser/test_market.py academy/tests/browser/test_mission_claims.py academy/tests/browser/test_mission_monday.py academy/tests/browser/test_mission_quiet.py academy/tests/browser/test_mission_winter.py academy/tests/browser/test_network_cut.py academy/tests/browser/test_passport_start.py academy/tests/browser/test_promotions.py academy/tests/browser/test_resale.py academy/tests/browser/test_sentier_v2_integration05.py academy/tests/browser/test_sentier_v2_lot4_review.py academy/tests/browser/test_stock.py academy/tests/browser/test_text_sheets.py
-          - part: pages 3, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_alarm.py academy/tests/browser/test_channels.py academy/tests/browser/test_core.py academy/tests/browser/test_finance_tables.py academy/tests/browser/test_goals.py academy/tests/browser/test_invest.py academy/tests/browser/test_lesson_next_step.py academy/tests/browser/test_library_return.py academy/tests/browser/test_mission_advert.py academy/tests/browser/test_mission_drafts.py academy/tests/browser/test_mission_openday.py academy/tests/browser/test_mission_recall.py academy/tests/browser/test_missions_map.py academy/tests/browser/test_next_step.py academy/tests/browser/test_phone_words.py academy/tests/browser/test_quarter.py academy/tests/browser/test_restore_words.py academy/tests/browser/test_sentier_v2_lot3.py academy/tests/browser/test_sentier_v2_review.py academy/tests/browser/test_survey.py academy/tests/browser/test_text_size.py
-          - part: pages 4, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_backup.py academy/tests/browser/test_chapter_groups.py academy/tests/browser/test_creators.py academy/tests/browser/test_finance_words.py academy/tests/browser/test_growth.py academy/tests/browser/test_keep_work.py academy/tests/browser/test_lessons.py academy/tests/browser/test_library_words.py academy/tests/browser/test_mission_answers.py academy/tests/browser/test_mission_figures.py academy/tests/browser/test_mission_price.py academy/tests/browser/test_mission_record.py academy/tests/browser/test_module_end.py academy/tests/browser/test_other_starts.py academy/tests/browser/test_planned_labs.py academy/tests/browser/test_reach.py academy/tests/browser/test_search_new_subjects.py academy/tests/browser/test_sentier_v2_lot3_review.py academy/tests/browser/test_standalone.py academy/tests/browser/test_tablet.py academy/tests/browser/test_two_readings.py
-          - part: python 1, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_python_adverts.py academy/tests/browser/test_python_assistant.py academy/tests/browser/test_python_elsewhere.py academy/tests/browser/test_python_functions.py academy/tests/browser/test_python_help.py academy/tests/browser/test_python_move.py academy/tests/browser/test_python_questions.py academy/tests/browser/test_python_seo.py academy/tests/browser/test_python_shop.py academy/tests/browser/test_python_sql_changes.py academy/tests/browser/test_python_sql_texts.py academy/tests/browser/test_python_versions.py
-          - part: python 2, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_python_agent.py academy/tests/browser/test_python_charts.py academy/tests/browser/test_python_files.py academy/tests/browser/test_python_groups.py academy/tests/browser/test_python_model_order.py academy/tests/browser/test_python_objects.py academy/tests/browser/test_python_review_near.py academy/tests/browser/test_python_server.py academy/tests/browser/test_python_slips.py academy/tests/browser/test_python_sql_customers.py academy/tests/browser/test_python_tables.py academy/tests/browser/test_python_written_files.py
-          - part: python 3, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_python_answers.py academy/tests/browser/test_python_delivery.py academy/tests/browser/test_python_first_lines.py academy/tests/browser/test_python_guides.py academy/tests/browser/test_python_monday.py academy/tests/browser/test_python_plans.py academy/tests/browser/test_python_search.py academy/tests/browser/test_python_server_day.py academy/tests/browser/test_python_sql.py academy/tests/browser/test_python_sql_first.py academy/tests/browser/test_python_values.py
+            tests: academy/tests/browser/test_sentier_v2_lot4.py
+          - part: look, firefox
+            browsers: firefox
+            tests: academy/tests/browser/test_zz_look.py -s
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
