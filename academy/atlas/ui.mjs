@@ -8,6 +8,7 @@
 // unchanged without ATLAS, and public activation stays disabled outside the
 // explicit local ?atlas=1 development opt-in.
 
+import { whenReleased } from "../pointer.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { codeText } from "../code-text.mjs";
 import { rescueHtml } from "../rescue.mjs";
@@ -701,8 +702,10 @@ export function createAtlasUI(ctx) {
 
   function updateJsPersistenceViews() {
     if (typeof document === "undefined") return;
-    if (jsWorkspace && typeof jsWorkspace.refreshStorageViews === "function") jsWorkspace.refreshStorageViews();
-    lessons?.refreshStorageViews();
+    whenReleased("atlas-saved-lists", () => {
+      if (jsWorkspace && typeof jsWorkspace.refreshStorageViews === "function") jsWorkspace.refreshStorageViews();
+      lessons?.refreshStorageViews();
+    });
   }
 
   function trackJsWrite(promise, edit = null, { kind = "autosave" } = {}) {

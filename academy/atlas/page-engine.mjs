@@ -7,6 +7,7 @@
 // and shown in an iframe without scripts, network, forms or shared origin.
 import { escapeAttr, escapeText, bodyChildren, cleanText, elements, parseHtml, walk } from "./html.mjs";
 import { colorParts, isFullyTransparentColor, isLengthToken, mediaMatchesViewport, parseCss, sanitizeCss, splitCssValueTokens, validateCssValue } from "./css.mjs";
+import { cssNoEffect } from "./css-no-effect.mjs";
 import { closest } from "./js-help.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
 import { themed } from "./page-themes.mjs";
@@ -348,13 +349,13 @@ export function readPage(source, { scheme = null } = {}) {
 
   // The declarations that win on this element. states: "hover", "focus",
   // "focus-visible". A disabled control still reacts to :hover, as in a browser.
-  function style(el, states = [], width = 900) {
+  function winners(el, states, width) {
     const won = {};
     css.rules.forEach((rule, order) => {
       if (!mediaMatchesViewport(rule.media, width)) return;
       const weight = Math.max(-1, ...rule.selectors.map(compile).filter((s) => matches(el, s, s.parts.length - 1, states)).map((s) => s.weight));
       if (weight < 0) return;
-      const set = (prop, value) => { if (!won[prop] || weight >= won[prop].weight) won[prop] = { value, weight, order }; };
+      const set = (prop, value) => { if (!won[prop] || weight >= won[prop].weight) won[prop] = { value, weight, order, rule }; };
       for (const prop of rule.declarationOrder) {
         const value = rule.declarations[prop];
         if (prop === "background") set("background-color", value);
@@ -367,8 +368,9 @@ export function readPage(source, { scheme = null } = {}) {
         } else set(prop, value);
       }
     });
-    return Object.fromEntries(Object.entries(won).map(([prop, { value }]) => [prop, value.toLowerCase()]));
+    return won;
   }
+  const style = (el, states = [], width = 900) => Object.fromEntries(Object.entries(winners(el, states, width)).map(([prop, { value }]) => [prop, value.toLowerCase()]));
   function inherited(el, prop, states, width) {
     for (let node = el; node; node = above(node)) {
       const value = style(node, node === el ? states : [], width)[prop];
@@ -387,13 +389,46 @@ export function readPage(source, { scheme = null } = {}) {
     lang: top.attrs.lang?.trim() ?? "",
   };
 
+  // For css-no-effect.mjs: which tags a selector fits, in any state, and the
+  // value of a property on a tag.
+  const looks = new Map();
+  const sheet = () => ({
+    rules: css.rules, parent: above,
+    tags: elements(top).filter((el) => !["head", "title", "meta"].includes(el.tag)),
+    hits(selector) { const s = compile(selector); return this.tags.filter((el) => matches(el, s, s.parts.length - 1, ["hover", "focus", "focus-visible"])); },
+    won(el, prop, width) {
+      if (!looks.has(el)) looks.set(el, {});
+      return (looks.get(el)[width] ??= winners(el, [], width))[prop === "background" ? "background-color" : prop];
+    },
+    from(el, prop, width) { const won = this.won(el, prop, width); return won && [won.rule]; },
+    value(el, prop, width) { return this.won(el, prop, width)?.value; },
+  });
+
   return {
-    problems, css, theme, nodes, parent, above, style, inherited, head, data,
+    problems, css, theme, sheet, nodes, parent, above, style, inherited, head, data,
     all: (tag, within = root) => elements(within, tag).filter((el) => el !== within),
     byId: (name) => elements(root).find((el) => el.attrs.id?.trim() === name) ?? null,
     text: (node) => (node ? cleanText(node) : ""),
     inside: (el, tag) => { for (let up = parent(el); up; up = parent(up)) if (up.tag === tag) return up; return null; },
   };
+}
+
+// HTML that is right and goes nowhere.
+function htmlNoEffect(page) {
+  const ids = page.all().map((el) => el.attrs.id?.trim()).filter(Boolean);
+  const none = (id) => { const near = id.length > 2 ? closest(id, ids) : null; return `the page has no id="${id.slice(0, 40)}".${near ? ` Did you mean ${near}?` : " Write this id on the tag to reach."}`; };
+  return [
+    ...page.all("a").map((el) => el.attrs.href === undefined ? `<a> without href is not a link: nobody can click “${page.text(el).slice(0, 30)}”. Write href="…".` : /^#./.test(el.attrs.href.trim()) && el.attrs.href.trim() !== "#top" && !ids.includes(el.attrs.href.trim().slice(1)) ? `The link “${page.text(el).slice(0, 30)}” goes nowhere: ${none(el.attrs.href.trim().slice(1))}` : ""),
+    ...page.all("label").map((el) => el.attrs.for !== undefined && !ids.includes(el.attrs.for.trim()) ? `The label “${page.text(el).slice(0, 30)}” is tied to no field: ${none(el.attrs.for.trim())}` : ""),
+  ].filter(Boolean);
+}
+
+// CSS that is right and changes nothing, once the page has no other mistake.
+export function pageNotes(code, starter, themes = false) {
+  const read = themes ? readThemes : readPage, page = read(code);
+  if (page.problems.length) return [];
+  const start = read(starter), given = htmlNoEffect(start);
+  return [...new Set([...htmlNoEffect(page).filter((text) => !given.includes(text)), ...cssNoEffect(page.sheet(), start.sheet())])].slice(0, 2);
 }
 
 // The same reading for Modules 0 and 1, whose own sanitizer removes a tag and
