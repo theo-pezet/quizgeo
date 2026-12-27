@@ -552,3 +552,4 @@
 - PR 222 fusionnée, CI verte (22 contrôles). `academy/qa12-ready` avancée à `08bfb4c`.
 - PR 223 fusionnée, CI verte (22 contrôles). `academy/qa12-ready` avancée à `1a77996`.
 - PR 224 fusionnée, CI verte (23 contrôles). `academy/qa12-ready` avancée à `9ccd8ce`.
+- PR 225 fusionnée, CI verte (26 contrôles). `academy/qa12-ready` avancée à `8335daf`.
