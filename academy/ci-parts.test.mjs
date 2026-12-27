@@ -7,8 +7,8 @@ import test from "node:test";
 const workflow = readFileSync(new URL("../.github/workflows/academy-tests.yml", import.meta.url), "utf8");
 const files = readdirSync(new URL("./tests/browser/", import.meta.url)).filter((f) => /^test_.*\.py$/.test(f));
 const parts = [...workflow.matchAll(/- part: (.+)\n\s+browsers: (.+)\n\s+tests: (.+)\n/g)].map(([, name, browsers, tests]) => ({ name, browsers: browsers.split(","), tests: tests.split(" ") }));
-// The shell's patterns: * is any text, [a-z] one letter among these.
-const pattern = (glob) => new RegExp("^" + glob.replace(/\./g, "\\.").replace(/\*/g, ".*") + "$");
+// The shell's patterns: * is any text, [a-z] one letter among these, [!t] any but t.
+const pattern = (glob) => new RegExp("^" + glob.replace(/\./g, "\\.").replace(/\*/g, ".*").replaceAll("[!", "[^") + "$");
 const FOLDER = "academy/tests/browser";
 function filesOf({ tests }) {
   const without = tests.filter((x) => x.startsWith("--ignore-glob=")).map((x) => pattern(x.slice(14)));
@@ -20,6 +20,6 @@ test("every browser test file runs in exactly one part, for each browser", () =>
   assert.ok(files.length > 100 && parts.length > 10);
   const runs = (browser, f) => parts.filter((p) => p.browsers.includes(browser) && filesOf(p).includes(f)).map((p) => p.name);
   for (const f of files) assert.equal(runs("chromium", f).length, 1, `${f}: ${runs("chromium", f)}`);
-  for (const f of files.filter((x) => x.startsWith("test_atlas") || x === "test_python.py"))
-    for (const browser of ["firefox", "webkit"]) assert.equal(runs(browser, f).length, 1, `${f}, ${browser}: ${runs(browser, f)}`);
+  for (const f of files) assert.equal(runs("webkit", f).length, 1, `${f}, webkit: ${runs("webkit", f)}`);
+  for (const f of files.filter((x) => x.startsWith("test_atlas") || x === "test_python.py")) assert.equal(runs("firefox", f).length, 1, `${f}, firefox: ${runs("firefox", f)}`);
 });

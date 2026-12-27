@@ -109,6 +109,17 @@ jobs:
           - part: atlas lessons m-z, webkit
             browsers: webkit
             tests: academy/tests/browser/test_atlas_[m-z]*.py
+          # Finance, missions, passport, backup and the Python lessons in the
+          # engine of the iPhone: the owner and many learners read on a phone.
+          - part: pages a-m, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_a[!t]*.py academy/tests/browser/test_[b-m]*.py
+          - part: pages n-z, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_[n-o]*.py academy/tests/browser/test_p[!y]*.py academy/tests/browser/test_[q-z]*.py
+          - part: python lessons, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_python_*.py
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

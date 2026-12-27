@@ -4,6 +4,28 @@
 (function () {
   // Safari before 15.4 (iPhone) and Chrome before 98 have not got these two.
   var old = typeof Object.hasOwn !== "function" || typeof structuredClone !== "function";
+  var missing = [];
+  // Safari remembers for one more reload that a file did not arrive, and does not
+  // ask for it again. Asking for it here, past its memory, makes one press enough.
+  function askAgain(text, again) {
+    if (!missing.length || typeof fetch !== "function") return location.reload();
+    again.disabled = true;
+    Promise.all(
+      missing.map(function (href) {
+        return fetch(href, { cache: "reload" }).then(function (answer) {
+          if (!answer.ok) throw Error(String(answer.status));
+        });
+      }),
+    ).then(
+      function () {
+        location.reload();
+      },
+      function () {
+        again.disabled = false;
+        text.textContent = "The part that is missing still does not arrive. Your saved work is not affected. Check your connection, wait a moment, then try again.";
+      },
+    );
+  }
   function failed(event) {
     if (event && event.error instanceof SyntaxError) old = true;
     var box = document.getElementById("start");
@@ -20,7 +42,7 @@
     again.className = "btn primary";
     again.textContent = "Try again";
     again.addEventListener("click", function () {
-      location.reload();
+      askAgain(text, again);
     });
     box.replaceChildren(title, text, again);
     box.setAttribute("role", "alert");
@@ -31,6 +53,7 @@
     "error",
     function (event) {
       var from = event.target;
+      if (from && from !== window && from.rel === "modulepreload" && missing.indexOf(from.href) < 0) missing.push(from.href);
       // A missing picture or a preload that is retried is not a failed start.
       if (from && from !== window && from.type !== "module") return;
       failed(event);
