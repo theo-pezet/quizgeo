@@ -41,7 +41,7 @@
 ## Ce qui n'est pas prouvé
 
 - **Aucun débutant réel n'a essayé.** Tout a été écrit et relu par moi seul.
-- Tous les tests passent aussi dans WebKit, le moteur de l'iPhone. Mais jamais essayé sur un vrai téléphone, avec un vrai lecteur d'écran, ni derrière Cloudflare.
+- Les tests des pages passent aussi dans WebKit, le moteur de l'iPhone. Les 37 tests qui attaquent l'isolation du JavaScript de l'apprenant y passent aussi. Mais rien n'a été essayé sur un vrai téléphone, avec un vrai lecteur d'écran, ni derrière Cloudflare.
 - Le premier chargement pèse 2,3 Mo, deux fois QA9 : 3 secondes en 4G simulée, 13 en 4G lente. Les visites suivantes sont courtes.
 - Les deux programmes qui exécutent le code des apprenants ont changé. Leurs tests d'isolation passent, mais personne d'autre que moi ne les a relus.
 
