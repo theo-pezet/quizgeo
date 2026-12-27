@@ -41,10 +41,16 @@ def pw():
 
 @pytest.fixture(scope="session")
 def browser(pw):
-    kwargs = {"args": ["--no-sandbox"]}
-    if os.environ.get("CHROME_PATH"):
-        kwargs["executable_path"] = os.environ["CHROME_PATH"]
-    b = pw.chromium.launch(**kwargs)
+    # PY_BROWSERS=webkit runs the same tests in the engine of Safari; Chromium
+    # stays the one used when several are named, or none.
+    named = [b for b in os.environ.get("PY_BROWSERS", "chromium").split(",") if b]
+    name = named[0] if len(named) == 1 else "chromium"
+    kwargs = {}
+    if name == "chromium":
+        kwargs["args"] = ["--no-sandbox"]
+        if os.environ.get("CHROME_PATH"):
+            kwargs["executable_path"] = os.environ["CHROME_PATH"]
+    b = getattr(pw, name).launch(**kwargs)
     yield b
     b.close()
 
