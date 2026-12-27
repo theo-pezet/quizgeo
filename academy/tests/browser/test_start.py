@@ -36,6 +36,9 @@ def test_waiting_is_not_an_empty_page(blank, base_url):
     blank.route("**/atlas/checks.mjs", lambda r: held.append(r))
     blank.goto(base_url, wait_until="commit")
     blank.get_by_text("Loading the Academy…").wait_for()
+    more = blank.get_by_text("The first time takes longer")
+    assert not more.is_visible()
+    more.wait_for()
     for _ in range(50):
         if held:
             break

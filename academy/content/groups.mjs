@@ -15,7 +15,7 @@ export const GROUPS = {
   ],
   customer: [
     ["What a customer is worth", ["cust.basics", "cust.retention", "cust.cohorts", "cust.ltv", "cust.ltv-cac", "cust.subscription"]],
-    ["Bring people back", ["cust.email", "cust.carts", "cust.referrals", "cust.trial"]],
+    ["Bring people back", ["cust.email", "cust.carts", "cust.referrals", "cust.trial", "cust.inbox"]],
     ["After the order", ["cust.returns", "cust.help"]],
   ],
   budgeting: [
@@ -37,7 +37,7 @@ export const GROUPS = {
   executive: [
     ["Answer, decide, report", ["exec.question", "exec.dashboard", "exec.allocation", "exec.risk", "exec.reporting", "exec.decision"]],
     ["Choose a market", ["exec.market", "exec.position", "exec.launch"]],
-    ["Work with people", ["exec.goals", "exec.agency", "exec.benchmark", "exec.hiring", "exec.flow"]],
+    ["Work with people", ["exec.goals", "exec.agency", "exec.benchmark", "exec.hiring", "exec.flow", "exec.incident"]],
   ],
 };
 export const groupsOf = (chapter) => GROUPS[chapter.id] ?? [[null, chapter.lessons]];
