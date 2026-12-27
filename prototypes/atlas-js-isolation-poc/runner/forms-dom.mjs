@@ -108,6 +108,7 @@ export function createFormsDom(document) {
     // Children are replaced as in a real DOM: earlier references stay usable but detached.
     for (const child of node.children) child.parent = null;
     node.children = value ? [{ text: value, parent: node }] : [];
+    if (focused && !attached(focused)) focused = null;
   }
 
   // ---- Version 2: elements made by the learner ----------------------------

@@ -2847,3 +2847,18 @@ Au passage : le nom de l'erreur ATLAS était perdu (parenthèse mal placée), sa
 **Contrôles.** 212 ouvertures précipitées sans erreur ; un test qui retarde l'ouverture d'une seconde et demie, rouge avant, vert après.
 
 **Limites.** Un exercice demandé avant l'ouverture n'existe pas à l'écran à ce moment : non traité.
+
+## D-328 — Relecture complète du Runner web : deux écarts avec un vrai navigateur
+
+**Constat.** Le Runner JavaScript a changé souvent depuis QA9, sans jamais être relu d'un bloc. Relecture ligne par ligne du DOM virtuel, du code invité, du moteur, du filtre de syntaxe et du Runner Python. Deux défauts, tous deux absents de QA9 :
+
+1. Vider un conteneur par `textContent` enlevait un bouton de la page, mais le bouton gardait le focus et recevait encore les touches. `replaceChildren()` et `remove()` étaient justes. Un apprenant qui perd le focus de cette façon n'était donc pas averti : c'est précisément ce que le Module 10 enseigne.
+2. `localeCompare` avec `{ numeric: true }` transformait un nombre en une seule valeur. À partir de sept chiffres environ, deux numéros de commande voisins étaient jugés égaux.
+
+**Décision.** Le focus part avec l'élément, quelle que soit la façon de le retirer. Un nombre dans un texte se compare par sa longueur, puis chiffre par chiffre.
+
+**Contrôles.** Un test pour chacun, rouge sans la correction. 200 000 comparaisons de textes avec de longs numéros : aucun écart avec le moteur de Chrome (30 054 avant). 33 tests d'isolation, 438 tests Node, 19 tests navigateur.
+
+**Cherché et non trouvé.** Un contournement du filtre par `<!--` et un texte sur plusieurs lignes : quatre formes essayées, toutes refusées.
+
+**Limites.** Relecture par l'auteur du code. Ce n'est pas un audit indépendant.

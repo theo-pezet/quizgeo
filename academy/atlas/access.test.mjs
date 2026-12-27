@@ -315,3 +315,20 @@ test("the learner's code cannot reach the bridge through the new names", async (
   const again = await run('const a = document.querySelector("#a");\na.addEventListener("click", () => { a.click(); });', { actions: [click("a")] });
   assert.notEqual(again.result.status, "ok");
 });
+
+// Emptying a container with textContent removes its buttons, as replaceChildren
+// does: the focus goes with them, and the button that left hears no key.
+test("the focus is lost when its element leaves the page, however it leaves", async () => {
+  const el = (tag, attrs, ...children) => ({ type: "element", tag, attrs, children });
+  const words = (text) => ({ type: "text", text });
+  const document = { contract: P.FORMS_ACCESS_CONTRACT, nodes: [el("main", {}, el("p", { id: "said" }, words("-")), el("div", { id: "panel" }, el("button", { id: "close", type: "button" }, words("Close"))))] };
+  for (const leave of ['panel.textContent = "";', "panel.replaceChildren();", "close.remove();"]) {
+    const code = `const panel = document.querySelector("#panel"), close = document.querySelector("#close"), said = document.querySelector("#said");
+close.addEventListener("keydown", (event) => { said.textContent = event.key; });
+close.addEventListener("click", () => { ${leave} if (document.activeElement === null) panel.append("nowhere"); });`;
+    const { result } = await runner.evaluateForm({ code, document, actions: [{ type: "click", target: "close", value: null }, { type: "key", target: null, value: "Escape" }], observeIds: ["said", "panel"] });
+    assert.equal(result.status, "ok", `${leave} ${JSON.stringify(result.error)}`);
+    assert.deepEqual(result.steps.at(-1).readings.map((r) => r.text), ["-", "nowhere"], leave);
+    assert.equal(result.focus, null, leave);
+  }
+});

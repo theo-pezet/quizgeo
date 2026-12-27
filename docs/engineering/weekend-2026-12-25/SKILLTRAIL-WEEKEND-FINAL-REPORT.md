@@ -1,13 +1,13 @@
 # SKILLTRAIL — RAPPORT FINAL DU WEEK-END
 
-> **Brouillon, arrêté au 26 décembre 2026.** Il sera complété jusqu'au lundi 28. Pour une première lecture : `RECAP.md`. Le détail est dans `JOURNAL.md`, les choix dans `DECISIONS.md`, les versions dans `RELEASES.md`.
+> **Arrêté au dimanche 27 décembre 2026.** Dernière mise à jour lundi 28. Pour une première lecture : `RECAP.md`. Le détail est dans `JOURNAL.md`, les choix dans `DECISIONS.md`, les versions dans `RELEASES.md`.
 >
 > Tout a été écrit et relu par la même personne, Claude. Aucune validation humaine indépendante n'a eu lieu.
 
 ## A. Synthèse
 
 - **Demandé :** consolider les PR #57 et #58, les publier, écrire le Module 4 d'ATLAS, puis choisir la suite.
-- **Obtenu :** QA9 est en ligne avec ATLAS jusqu'au Module 4. QA12 est préparée, non publiée : ATLAS du Module 0A (partir de zéro) au Module 12 (Git), dix nouveaux modules Python (premiers pas, SQL, modèles de langage), des leçons de tableur, l'aide aux erreurs, la suite proposée partout, des sauvegardes plus sûres.
+- **Obtenu :** QA9 est en ligne avec ATLAS jusqu'au Module 4. QA12 est préparée, non publiée : ATLAS du Module 0A (partir de zéro) au Module 12 (Git), dix nouveaux modules Python (premiers pas, SQL, modèles de langage), 45 leçons et 16 missions de finance et de marketing, l'aide aux erreurs, la suite proposée partout, des sauvegardes plus sûres. Les chiffres exacts sont dans `RECAP.md`.
 - **État du produit :** les tests automatiques passent sur trois moteurs de navigateur. Personne n'a encore appris avec ces modules : c'est la première limite de tout ce travail.
 - **Reste :** publier QA12, l'essayer sur un vrai téléphone, la faire essayer par un débutant.
 
@@ -208,13 +208,15 @@
 | Mauvaises options Python expliquées (D-161) | 405 raisons : l'apprenant sait pourquoi son choix est faux | Écrites et relues par moi seul |
 | Code et formules visibles dans les textes (D-159, D-160) | Une règle par ligne, une formule par ligne | — |
 | Exercices de lecture Python (D-050) | Solution lisible, questions visibles sur téléphone, réponses conservées | Aucun apprenant réel |
+| Finance et marketing : 45 leçons et 16 missions de plus | Décider avec un chiffre : prix, stock, trésorerie, publicité, recrutement, panne du site… | Entreprise et chiffres inventés ; sources lues en partie dans des extraits de recherche |
+| Un travail illisible a une issue (D-326) | Le télécharger, le mettre de côté, repartir | Aucun outil ne le répare |
 | Téléphone (D-018, D-020, D-023, D-029) | Pages plus courtes, touches de code | Aucun téléphone réel essayé |
 
 Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à côté, des tests unitaires et des tests navigateur.
 
 ## D. Décisions
 
-Les 327 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 328 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -277,6 +279,8 @@ Les 327 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Deux chapitres affichés deux fois dans la liste des formules (jamais publié) | Leçons ajoutées au mauvais endroit de la liste ; trouvé par la CI | Leçons replacées, test rapide ajouté |
 | Page gelée plus de 6 s par certains textes (QA9 aussi) | Quatre expressions régulières trop lentes | Lecture simplifiée et test de durée (D-324) |
 | Travail Python ou ATLAS illisible : plus rien ne s'enregistrait, sans issue (QA9 aussi) | Aucune sortie prévue, et un conseil d'export vide | Télécharger, mettre de côté, repartir (D-326) |
+| Un appui pendant l'ouverture pouvait provoquer une erreur de script (D-327) | Page dessinée avant l'ouverture du travail enregistré | La page attend, puis dessine ce qui est demandé |
+| Un bouton retiré par `textContent` gardait le focus ; longs numéros de commande jugés égaux au tri (jamais publié) | Deux écarts du Runner avec un vrai navigateur | Trouvés à la relecture, corrigés, testés (D-328) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -296,6 +300,8 @@ Les 327 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 - **Passage rejoué le 26 décembre**, avec les règles d'aide D-162 et D-165 et les exercices ajoutés : aucune donnée changée à l'ouverture, brouillons gardés. Après un retour à QA9, un exercice refait seul s'y affiche de nouveau « with help » ; QA12 redonne le bon niveau.
 - **Paquet :** contrôles négatifs et simulation du site hébergé (6 tests).
 - **Robustesse (D-163) :** 607 démarrages avec des données volontairement faussées et 8 183 actions au hasard : aucun plantage, aucune donnée effacée. Chromium seulement.
+- **Robustesse, 27 décembre (D-324 à D-327) :** 673 progressions Finance abîmées ouvertes page par page, 25 000 actions au hasard (nouvel apprenant et progressions riches), 3,3 millions de feuilles de style hostiles, 1 186 expressions régulières contrôlées. Quatre faiblesses trouvées et corrigées, aucune donnée perdue.
+- **Passage QA9 → version actuelle → QA9 → version actuelle rejoué le 27 décembre :** les trois stockages identiques à chaque ouverture.
 - **Accessibilité :** axe-core sur 21 écrans, clair et sombre, sans défaut détecté. Un audit automatique ne remplace pas un lecteur d'écran.
 - **Intermittences :** un échec Chromium sur PR 81 a révélé un vrai défaut (D-035). Sur PR 74, un lot annulé avant le premier test, car l'installation du système dépassait 15 minutes (incident d'infrastructure). Même incident sur PR 84, puis installation allégée (D-041).
 - **NON TESTÉ :** téléphone physique, lecteur d'écran, apprenant réel, usage derrière Cloudflare Access.
@@ -310,7 +316,8 @@ Les 327 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 ## H. Sécurité et intégrité
 
 - Le code de l'apprenant reste isolé, et la CSP n'a pas été assouplie.
-- Le Runner JavaScript a changé deux fois depuis QA9. Pour le Module 5 : contrat `atlas-js-forms@2`, avec plus d'appels et d'écouteurs permis par action. Temps, mémoire, pile et taille de page restent ceux de la version 1, et les anciens modules gardent la version 1. Pour le Module 10 : contrat `atlas-js-forms-access@1` (sept touches nommées, focus, éléments masqués), sans changer les limites (`academy/atlas/ACCESS.md`). À auditer.
+- **Le Runner JavaScript a changé depuis QA9, à auditer avant ou juste après la publication :** contrat `atlas-js-forms@2` pour les listes (Module 5), syntaxe moderne acceptée par le sous-ensemble, contrat `atlas-js-forms-access@1` pour le clavier et le focus (Module 10, `academy/atlas/ACCESS.md`), tri et comparaison de textes comme dans Chrome (D-174), noms manquants refusés avec un conseil (D-295), `{ once: true }` et `console.table` (D-296). Temps, mémoire, pile et taille de page restent ceux de la version 1. Les 33 tests d'isolation bloquent chaque PR (D-176).
+- **Le Runner Python a changé trois fois :** valeurs montrées après un contrôle raté (D-185), fichiers écrits par un projet et nouveau nom de cache (D-273, D-274), conseils pour des lignes d'ordinateur (D-299).
 - Cloudflare Access n'a pas été modifié. Aucun secret lu ni écrit.
 - Épingles de QA7, Personal Alpha et application mobile : non modifiées.
 - Dépense supplémentaire : aucune.
@@ -340,4 +347,5 @@ Les 327 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 1. Publier QA12, puis l'utiliser une heure sur téléphone avant d'ajouter du contenu.
 2. Faire essayer le Module 0A et « Your first line » (Python) par une personne qui n'a jamais codé.
 3. Réunir les trois formats de brouillon d'ATLAS.
-4. Ensuite seulement, choisir le module suivant.
+4. Charger les laboratoires à la demande : le premier chargement a doublé (D-322).
+5. Ensuite seulement, choisir le module suivant.
