@@ -6,7 +6,7 @@ name: Academy tests
 # No build, no deployment, no secrets. Does not touch the mobile app CI.
 on:
   push:
-    branches: ['claude/none']
+    branches: ['academy/**']
     paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
   pull_request:
     paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
@@ -64,12 +64,25 @@ jobs:
       matrix:
         # Each file in exactly one part per browser: academy/ci-parts.test.mjs.
         include:
-          - part: iso firefox
-            browsers: firefox
+          - part: pages
+            browsers: chromium
+            tests: academy/tests/browser --ignore-glob=*/test_atlas*.py --ignore-glob=*/test_python*.py
+          - part: python lessons
+            browsers: chromium
+            tests: academy/tests/browser/test_python_*.py
+          - part: atlas
+            browsers: chromium
+            tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
+          - part: atlas lessons a-l
+            browsers: chromium
+            tests: academy/tests/browser/test_atlas_[a-ikl]*.py
+          - part: atlas lessons m-z
+            browsers: chromium
+            tests: academy/tests/browser/test_atlas_[m-z]*.py
+          # The ATLAS Runner is shipped from this folder: its own isolation tests.
+          - part: atlas runner, isolation
+            browsers: chromium
             tests: prototypes/atlas-js-isolation-poc/tests
-<<<<<<< HEAD
-          - part: iso webkit
-=======
           - part: atlas runner, isolation, firefox and webkit
             browsers: firefox,webkit
             tests: prototypes/atlas-js-isolation-poc/tests
@@ -91,9 +104,26 @@ jobs:
             browsers: firefox
             tests: academy/tests/browser/test_atlas_[m-z]*.py
           - part: atlas, webkit
->>>>>>> claude/friday-268
             browsers: webkit
-            tests: prototypes/atlas-js-isolation-poc/tests
+            tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
+          - part: atlas lessons a-l, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_atlas_[a-ikl]*.py
+          - part: atlas lessons m-z, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_atlas_[m-z]*.py
+          # Finance, missions, passport, backup and the Python lessons in the
+          # engine of the iPhone: many learners read on a phone. One published test
+          # cannot fake a slow store there: test_loading_state.py takes its place.
+          - part: pages a-m, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_a[!t]*.py academy/tests/browser/test_[b-m]*.py
+          - part: pages n-z, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_[n-o]*.py academy/tests/browser/test_p[!y]*.py academy/tests/browser/test_[q-z]*.py --deselect=academy/tests/browser/test_sentier_v2_lot4.py::test_lot4_save_indicator_saved_panel_actions_loading_readonly_and_storage_error
+          - part: python lessons, webkit
+            browsers: webkit
+            tests: academy/tests/browser/test_python_*.py
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
