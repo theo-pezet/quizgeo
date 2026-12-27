@@ -99,6 +99,8 @@ const NAMES = Object.entries({
   "localstorage, local storage, sessionstorage, session storage, web storage, browser storage, setitem, getitem": "in the browser",
   "few shot, few-shot, one shot, zero shot, fine-tuning, fine tuning, finetuning": "not only explain",
   "deployment, deploy, deploying, hosting, host, dns, domain, domain name, certificate, ssl, tls, https, mise en ligne, hébergement, nom de domaine": "goes online",
+  "npm, npm install, package.json, package-lock, node, nodejs, node.js, node_modules, docker, dockerfile, container, github actions, ci, env file, next.js, nextjs, yarn, pnpm, variables d'environnement, conteneur": "not yours",
+  "react, reactjs, react.js, jsx, tsx, typescript, component, components, props, usestate, hooks, composant, composants": "react and typescript",
   "pull request, pull requests, code review, merge request": "work with a team",
   "flex, flexible box, justify-content, align-items": "flexbox",
   "media query, breakpoint, breakpoints, mobile first, mobile-first": "media queries",

@@ -3058,6 +3058,32 @@
    ]
   },
   {
+   "id": "python:py9.srv-project",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.read"
+   ]
+  },
+  {
+   "id": "python:py9.srv-react",
+   "version": 1,
+   "module": "server-first-steps",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-http-1"
+   ],
+   "skills": [
+    "python.web-backends.read"
+   ]
+  },
+  {
    "id": "python:py9.srv-trust",
    "version": 1,
    "module": "server-first-steps",
@@ -6284,6 +6310,16 @@
   },
   {
    "from": "python:py9.srv-online",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-project",
+   "type": "practises",
+   "to": "concept:web-backends"
+  },
+  {
+   "from": "python:py9.srv-react",
    "type": "practises",
    "to": "concept:web-backends"
   },

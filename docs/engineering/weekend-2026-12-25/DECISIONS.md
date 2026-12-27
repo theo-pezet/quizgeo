@@ -2588,3 +2588,13 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Constat.** 128 commandes tapées dans le Git simulé, 53 lignes de HTML et 85 écritures CSS. Le CSS répondait déjà bien. Git disait « commande inconnue » pour `reflog`, et rien d'utile pour `nano`, `touch`, `cd` ou un tiret long copié. HTML demandait de fermer `<link>` et de vérifier l'orthographe de `<video>`.
 
 **Décision.** Git dit ce que fait une vraie commande laissée de côté et quoi écrire ici ; pour `push --force`, il explique que ce que les autres ont envoyé serait effacé. HTML distingue une vraie balise d'ailleurs d'une faute de frappe, et ne demande plus de fermer une balise qui ne se ferme pas. Aucune commande ni balise n'est acceptée en plus ; les codes de sortie comparés au vrai Git ne changent pas.
+
+## D-303 — Lire un projet et une page React/TypeScript
+
+**Constat.** Les assistants répondent le plus souvent en React et TypeScript, avec un `package.json`, un `Dockerfile` et des contrôles GitHub. Rien dans Academy n'aidait à les lire.
+
+**Décision.** Deux exercices de lecture, douze questions, dans « serveur : premiers pas » : `py9.srv-project` (les fichiers autour du code) et `py9.srv-react` (props, état, types, valeur absente, donnée reçue d'un serveur). Une raison par mauvaise réponse, quatre mots au glossaire, recherche. Pas de laboratoire React : ce serait un grand chantier et un nouvel exécuteur.
+
+**Vérification.** La page et ses réponses ont été exécutées une fois avec React 19 et TypeScript 7, hors d'Academy : « pier » donne bien « No lamp found. », le message TS2322 est le vrai, un prix en texte casse `toFixed`.
+
+**Limites.** Lecture seulement. Le module est un module Python, choisi parce qu'il sait poser ces questions. Le Dockerfile et le fichier de contrôles (abrégé) n'ont pas été exécutés.
