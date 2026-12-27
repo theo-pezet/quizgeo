@@ -6,6 +6,8 @@
 // The code is read line by line, without running it. A doubt means silence:
 // no solution of the course may be suspected (logic-slips.test.mjs).
 
+import { sqlTrap } from "./sql-traps.mjs";
+
 const IN_PLACE = "sort|append|extend|reverse|insert";
 const NEW_TEXT = "strip|lstrip|rstrip|lower|upper|title|capitalize|replace|split|removeprefix|removesuffix|zfill";
 const NEW_TABLE = "sort_values|dropna|fillna|rename|drop_duplicates|reset_index|set_index|astype|drop|merge|assign|sort_index";
@@ -189,6 +191,10 @@ const SLIPS = {
       // For the +, each text is replaced by as many T, or by its own signs if it is a number.
       const m = pattern.exec(pattern.source.includes("T+") ? sql.replace(/'([^']*)'/g, (all, inside) => (/^[^\d+-]/.test(inside) ? `'${"T".repeat(inside.length)}'` : `'${"0".repeat(inside.length)}'`)) : sql);
       if (m) return [s.line + sql.slice(0, m.index + m[0].length).split("\n").length - 1, text];
+    }
+    for (const m of sql.matchAll(/("""|\'\'\'|"|')([\s\S]*?)\1/g)) {
+      const trap = /\b(?:SELECT|UPDATE|DELETE)\b/.test(m[2]) ? sqlTrap(m[2]) : null;
+      if (trap) return [s.line + sql.slice(0, m.index + m[1].length + trap[0]).split("\n").length - 1, trap[1]];
     }
     return null;
   },

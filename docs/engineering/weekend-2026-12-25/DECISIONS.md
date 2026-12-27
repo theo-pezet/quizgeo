@@ -3119,3 +3119,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Ces boutons ne sont refaits que si leur contenu change.
 
 **Contrôle.** Un test au clavier, rouge avant, vert après. **Limite.** Chromium seulement pour la mesure ; absent de QA9.
+
+## D-351 — Les pièges de SQL qui ne donnent aucune erreur
+
+**Constat.** Un `WHERE` sur la table de droite annule un `LEFT JOIN`. `COUNT(*)` y compte 1 pour un client sans commande. `COUNT(a) / COUNT(*)` donne 0. Une colonne oubliée dans `GROUP BY` prend une valeur au hasard. SQLite ne dit rien, et ces erreurs arrivent aussi à des professionnels.
+
+**Décision.** `python/sql-traps.mjs` lit la requête après un contrôle raté et reconnaît seize formes, avec la correction à écrire. Silence au moindre doute : par exemple quand le groupe est un identifiant, ou avec `MAX`, car SQLite rend alors la bonne ligne.
+
+**Contrôle.** 19 requêtes jouées dans SQLite : aucune erreur, et un autre résultat une fois corrigées. 15 requêtes justes laissées tranquilles, aucune solution du cours soupçonnée. **Limite.** SQLite seulement ; formes choisies par moi ; absent de QA9.
