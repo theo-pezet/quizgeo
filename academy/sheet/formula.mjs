@@ -197,7 +197,7 @@ function advice(text, { message }, tables = false) {
   const body = text.trim().slice(1);
   const foreign = /^Unknown function “([A-Z]+)”/.exec(message)?.[1];
   const asFunction = foreign && new RegExp(`\\b${foreign}\\s*\\(`, "i").test(body);
-  const other = asFunction ? elsewhereAdvice(foreign, tables, tables ? knownIn(tables) : FUNCTIONS) : elsewhereSign(body, message);
+  const other = asFunction ? elsewhereAdvice(foreign, tables, tables ? knownIn(tables) : FUNCTIONS) : elsewhereSign(body, message, tables);
   if (other) return other;
   if (tables) {
     const own = tableAdvice(plainSigns(body), message, tables);
@@ -364,7 +364,7 @@ function read(text, tables) {
   const tree = joined();
   if (tokens[pos]?.t === ":") throw err("#SYNTAX!", tables ? "A range like B2:B5 only works inside a function such as SUM or SUMIF." : "A range like B2:B5 only works inside SUM, AVERAGE, MIN or MAX.");
   if (tokens[pos]?.t === "cmp") throw err("#SYNTAX!", `A comparison (${tokens[pos].op}) only works as the first part of IF.`);
-  if (/(?:^|[^A-Z\d.])\d+,\d/i.test(text) && tokens[pos]?.t === ",") throw err("#SYNTAX!", "In a formula, decimals use a dot: 1.5, not 1,5.");
+  if (/(?:^|[^A-Z\d.])\d+,\d/i.test(text) && tokens[pos]?.t === ",") throw err("#SYNTAX!", /(?:^|[^A-Z\d.])\d{1,3},\d{3}\.\d/i.test(text) ? "A number has no sign between the thousands, and its decimals use a dot: 1234.5." : "In a formula, decimals use a dot: 1.5, not 1,5.");
   if (pos < tokens.length) throw err("#SYNTAX!", `Unexpected “${tokens[pos].text ?? tokens[pos].v ?? tokens[pos].t}” after the end of the formula.`);
   return tree;
 }

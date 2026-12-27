@@ -2989,3 +2989,65 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Contrôle.** 23 tests, plus tous les anciens tests de conseils, inchangés.
 
 **Limites.** Liste choisie par moi. Python 3.13 ici, 3.14 dans l'atelier : les propositions de Python peuvent varier, mais ces conseils passent avant elles.
+
+## D-338 — Les habitudes de Python, de SQL ou du tableur, dans l'atelier JavaScript
+
+**Constat.** L'essai inverse de D-337, avec 134 lignes et les vrais messages du Runner, qui en refuse 127. Le conseil était souvent vague, parfois faux. 88 de ces lignes ont maintenant un nouveau conseil :
+
+| Ligne | Avant | Maintenant |
+|---|---|---|
+| `items.count(2)` | Did you mean round? | The number of items is items.length… |
+| `items.size()` | Did you mean slice? | items.length, sans parenthèses |
+| `raise Error("x")` | Did you mean false? | throw Error("…") |
+| `from math import sqrt` | Did you mean for? | rien à importer ici |
+| `name.upper()` | « not a function », vérifier l'orthographe | .toUpperCase() |
+| `x = a if n else b` | « Look for a missing + » | total > 50 ? "free" : "paid" |
+| `if (n == 3): x = 1` | aucun conseil | le bloc va entre { } |
+
+**Décision.** `atlas/js-borrowed.mjs`, lu avant la recherche du nom le plus proche. Une méthode que l'apprenant a écrite dans son propre objet n'est pas concernée.
+
+**Contrôle.** 28 fautes jouées dans le Runner, et les écritures proposées y sont jouées aussi : elles marchent toutes. Les anciens tests de conseils sont inchangés.
+
+**Limites.** Liste choisie par moi. Le Runner n'est pas touché. `n // 2` ne donne aucune erreur, car `//` ouvre un commentaire : rien n'est dit. Le défaut existe dans QA9.
+
+## D-339 — Les fautes de requête que SQLite explique mal
+
+**Constat.** 119 requêtes fautives ou inhabituelles, jouées dans SQLite. Les mots des autres bases étaient déjà expliqués. Les fautes de débutant, souvent non : SQLite dit `near ","` ou `incomplete input`, et le conseil restait général.
+
+| Requête | Avant | Maintenant |
+|---|---|---|
+| `WHERE stock = None` | aucune colonne None, un texte va entre guillemets | None vient de Python : IS NULL |
+| `SELECT COUNT DISTINCT name` | SQL s'est arrêté à DISTINCT | COUNT(DISTINCT name) |
+| `WHERE price = MAX(price)` | utiliser HAVING après GROUP BY | (SELECT MAX(price) FROM products) |
+| `SELECT products.name FROM products p` | « products n'est pas dans FROM » | son nom court est p : p.name |
+| `WHERE price > 10 AND` | le texte finit trop tôt | rien ne suit AND |
+
+**Décision.** `python/sql-habits.mjs` lit la forme de la requête. Il se tait si deux causes sont possibles. Quatre fautes silencieuses sont aussi reconnues, seulement après un contrôle raté : `status = 'paid' OR 'sent'`, `10 < price < 30`, `name + ' '`, `= 'L%'`.
+
+**Contrôle.** 46 fautes jouées dans SQLite, et la requête écrite selon chaque conseil y passe. Aucune solution du cours n'est soupçonnée par les règles silencieuses. Anciens tests inchangés.
+
+**Limites.** Liste choisie par moi. SQLite de cette machine, pas exactement celui de l'atelier : si un message change, l'ancien conseil général revient. Le défaut existe dans QA9.
+
+## D-340 — Les signes d'ailleurs dans une formule
+
+**Constat.** 57 formules essayées dans le tableur. Les noms de fonctions français ou étrangers étaient déjà bien expliqués. Une quinzaine de signes ne l'étaient pas : `=IF(B2>2 and B3>2,1,0)` répondait « IF needs three parts », et `==`, `!=`, `=>`, `&&`, `²`, `√` donnaient seulement « Unexpected character ».
+
+**Décision.** Le conseil donne l'écriture à utiliser, selon le niveau de la feuille : deux IF l'un dans l'autre au début, AND(…) ensuite. La grammaire ne change pas : une formule refusée reste refusée.
+
+**Contrôle.** 21 formules, et chaque écriture proposée est calculée par le tableur. Anciens tests inchangés. **Limite.** Liste choisie par moi ; le défaut existe dans QA9.
+
+## D-341 — Le terminal Git répond aux mots que les gens essaient
+
+**Constat.** 129 commandes essayées dans l'atelier Git. La plupart étaient bien expliquées. Il manquait `git save`, `git undo`, `git add everything`, `--one-line`, `HEAD-1`, `del`, `copy`. Et `git remove` proposait `git remote`.
+
+**Décision.** Le message de Git reste, une phrase dit quelle commande fait ce travail. Un nom de branche inconnu reçoit la commande qui la crée. `git reset --hard HEAD~50` dit maintenant, comme le vrai Git, que cette révision est inconnue.
+
+**Contrôle.** 18 nouveaux cas, comparaison avec le vrai Git inchangée et réussie (71 tests). **Limite.** Mots choisis par moi ; le défaut existe dans QA9.
+
+## D-342 — Le CSS bien orthographié, et faux quand même
+
+**Constat.** Environ 160 écritures essayées. Une trentaine recevaient « check the spelling » alors que l'orthographe est bonne : `text-align: middle`, `display: center`, `margin: center`, `padding: 10px, 20px`, `font-weight: 700px`, `align-items: top`. Un sélecteur ou un `@media` mal écrit recevait toujours la même phrase.
+
+**Décision.** `atlas/css-slips.mjs`, lu en dernier : les conseils déjà précis ne changent pas. Il donne le mot juste, ou la propriété qui fait ce travail. Pour `visibility` ou `z-index`, il dit que c'est du CSS valide, mais hors du cours. Rien de refusé n'est accepté, rien d'accepté n'est refusé.
+
+**Contrôle.** 44 écritures fausses, et chaque correction proposée passe dans le même analyseur. Anciens tests inchangés. **Limite.** Liste choisie par moi ; le défaut existe dans QA9.
