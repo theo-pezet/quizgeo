@@ -20,11 +20,11 @@ export function librarySlip(type, message, code, source = "") {
     const name = m[1];
     const glued = /^(np|pd|plt)([A-Za-z]\w{2,})$/.exec(name);
     if (glued && has(glued[1])) return `A dot is missing: ${glued[1]}.${glued[2]}`;
-    const called = new RegExp(`(?<![\\w.])${name}\\s*\\(`).test(code);
+    const called = new RegExp(`(?:^|[^\\w.])${name}\\s*\\(`).test(code);
     if (called && NP.includes(name) && has("np")) return `${name} belongs to NumPy: write np.${name}(…).`;
     if (called && PD.includes(name) && has("pd")) return `${name} belongs to pandas: write pd.${name}(…).`;
     const near = /Did you mean: '(\w+)'/.exec(message)?.[1];
-    const isMine = near && new RegExp(`(?<![\\w."'])${near}\\s*(?:=(?!=)|,|\\)|:|in\\b)`).test(source);
+    const isMine = near && new RegExp(`(?:^|[^\\w."'])${near}\\s*(?:=(?!=)|,|\\)|:|in\\b)`).test(source);
     if (name.length > 2 && !isMine && new RegExp(`\\[\\s*${name}\\s*\\]`).test(code)) return `If ${name} is the name of a column or of a key, write it between quotes: ["${name}"].`;
   }
 

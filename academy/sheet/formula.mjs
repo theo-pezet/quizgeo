@@ -219,8 +219,8 @@ function advice(text, { message }, tables = false) {
   if (/Unexpected character “["'“”]”/.test(message)) return "Formulas of this sheet work with numbers only, without quotes.";
   if (/Unexpected character “\^”/.test(message) || /\*\s*\*/.test(body)) return "There is no power sign here. Multiply the cell by itself: B2*B2.";
   if (/\d\s*\.\.+\s*[A-Z]/i.test(body)) return "Between the first and the last cell, write one colon: B2:B5.";
-  if (/^Unexpected “,”/.test(message) && /(?<![A-Z\d.$])\d+,\d/i.test(body)) return "In a formula, decimals use a dot: 1.5, not 1,5.";
-  if (/(?<![A-Z\d.$])\d{1,3}[ \u00a0\u202f]\d{3}(?!\d)/i.test(body)) return "Write numbers without spaces: 1000, not 1 000.";
+  if (/^Unexpected “,”/.test(message) && /(?:^|[^A-Z\d.$])\d+,\d/i.test(body)) return "In a formula, decimals use a dot: 1.5, not 1,5.";
+  if (/(?:^|[^A-Z\d.$])\d{1,3}[ \u00a0\u202f]\d{3}(?!\d)/i.test(body)) return "Write numbers without spaces: 1000, not 1 000.";
   if (/Unexpected “X(?:\d*|[A-Z]\d+)”/.test(message)) return "To multiply, write * and not x.";
   if (/^\d+[A-Z]\b/i.test(body)) return "A cell starts with its letter: B2, not 2B.";
   const called = /\b(SUM|AVERAGE|MIN|MAX|ROUND|SQRT|IF)\b(?!\s*\()/i.exec(body);
@@ -364,7 +364,7 @@ function read(text, tables) {
   const tree = joined();
   if (tokens[pos]?.t === ":") throw err("#SYNTAX!", tables ? "A range like B2:B5 only works inside a function such as SUM or SUMIF." : "A range like B2:B5 only works inside SUM, AVERAGE, MIN or MAX.");
   if (tokens[pos]?.t === "cmp") throw err("#SYNTAX!", `A comparison (${tokens[pos].op}) only works as the first part of IF.`);
-  if (/(?<![A-Z\d.])\d+,\d/i.test(text) && tokens[pos]?.t === ",") throw err("#SYNTAX!", "In a formula, decimals use a dot: 1.5, not 1,5.");
+  if (/(?:^|[^A-Z\d.])\d+,\d/i.test(text) && tokens[pos]?.t === ",") throw err("#SYNTAX!", "In a formula, decimals use a dot: 1.5, not 1,5.");
   if (pos < tokens.length) throw err("#SYNTAX!", `Unexpected “${tokens[pos].text ?? tokens[pos].v ?? tokens[pos].t}” after the end of the formula.`);
   return tree;
 }
@@ -438,8 +438,18 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
   }
   // In a calculation, a sheet for texts reads "12" as 12, as spreadsheets do.
   const figure = (v) => num(hasTexts(tables) && typeof v === "string" ? (numberIn(v) ?? v) : v);
-  // A cell as a text: an empty one is nothing, not 0.
-  const asText = (x) => (x.type === "ref" && inGrid(x.col, x.row) && [undefined, null, ""].includes(cells[cellName(x.col, x.row)]) ? "" : evalNode(x));
+  const isEmpty = (x) => inGrid(x.col, x.row) && [undefined, null, ""].includes(cells[cellName(x.col, x.row)]);
+  // Like evalNode, but undefined for an empty cell, also when IF, IFERROR or a
+  // lookup hands it over: nothing in a text, 0 in a calculation, equal to both.
+  function read(x) {
+    if (x.type === "ref") return isEmpty(x) ? undefined : evalNode(x);
+    if (tables && x.type === "if") {
+      const yes = holds(x.condition);
+      return isError(yes) ? yes : read(yes ? x.yes : x.no);
+    }
+    return tables && x.type === "call" && TABLE_FUNCTIONS.includes(x.name) ? tableCall(x.name, x.args) : evalNode(x);
+  }
+  const asText = (x) => read(x) ?? "";
   function cellValue(col, row, text) {
     if (!inGrid(col, row)) return err("#REF!", `${text} is outside the sheet shown (columns A–${String.fromCharCode(64 + bounds.cols)}, rows 1–${bounds.rows}).`);
     return valueOf(cellName(col, row));
@@ -458,6 +468,7 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
             if (typeof v === "number") out.push(v); // text in a range is skipped, as in spreadsheets
           }
       } else {
+        if (a.type === "ref" && isEmpty(a)) continue; // AVERAGE(B2,B3): the same rule
         const v = num(evalNode(a));
         if (isError(v)) return v;
         out.push(v);
@@ -533,7 +544,7 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
       if (where.rows > 1 && where.cols > 1) return err("#VALUE!", `XLOOKUP looks in one column: ${where.text} has ${where.cols}.`);
       if (where.rows !== back.rows || where.cols !== back.cols) return err("#VALUE!", `${where.text} and ${back.text} must have the same size.`);
       const i = position(wanted, flat(where));
-      return i < 0 ? (args[3] ? evalNode(args[3]) : missing(wanted)) : (flat(back)[i] ?? 0);
+      return i < 0 ? (args[3] ? read(args[3]) : missing(wanted)) : flat(back)[i];
     }
     const from = table(name, args[1]);
     if (isError(from)) return from;
@@ -546,7 +557,7 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
     const first = Array.from({ length: from.rows }, (_, r) => from.at(r, 0));
     const i = near ? band(wanted, first) : position(wanted, first);
     if (i === null) return err("#N/A", "Without FALSE at the end, VLOOKUP needs a first column sorted from smallest to largest. This one is not.");
-    return i < 0 ? missing(wanted) : (from.at(i, col - 1) ?? 0);
+    return i < 0 ? missing(wanted) : from.at(i, col - 1);
   }
 
   function tableCall(name, args) {
@@ -555,8 +566,8 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
     if (name === "XLOOKUP" || name === "VLOOKUP") return lookup(name, args);
     if (name === "IFERROR") {
       if (args.length !== 2 || args.some((a) => a.type === "range")) return err("#VALUE!", "Write IFERROR(formula, value if it fails).");
-      const v = evalNode(args[0]);
-      return isError(v) && v.code !== "#CIRC!" ? evalNode(args[1]) : v;
+      const v = read(args[0]);
+      return isError(v) && v.code !== "#CIRC!" ? read(args[1]) : v;
     }
     if (name === "ABS") {
       const v = args.length === 1 && args[0].type !== "range" ? num(evalNode(args[0])) : err("#VALUE!", "ABS takes one number.");
@@ -586,12 +597,15 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
       return result;
     }
     if (c.type === "is") {
-      const v = evalNode(c.a);
+      const v = read(c.a);
       return isError(v) && v.code === "#CIRC!" ? v : c.name === "ISERROR" ? isError(v) : typeof v === "number";
     }
-    const [a, b] = [evalNode(c.a), evalNode(c.b)];
+    let [a, b] = [read(c.a), read(c.b)];
     if (isError(a)) return a;
     if (isError(b)) return b;
+    // D5="" and D5=0 are both true for an empty D5.
+    a ??= typeof b === "string" ? "" : 0;
+    b ??= typeof a === "string" ? "" : 0;
     if (c.op === "=" || c.op === "<>") {
       const same = typeof a === "string" && typeof b === "string" ? sameText(a, b) : a === b;
       return c.op === "=" ? same : !same;
@@ -611,12 +625,10 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
           const [a, b] = [asText(n.a), asText(n.b)];
           return isError(a) ? a : isError(b) ? b : `${a}${b}`.slice(0, MAX_LENGTH);
         }
-        case "if": {
-          const yes = holds(n.condition);
-          return isError(yes) ? yes : evalNode(yes ? n.yes : n.no);
-        }
+        case "if":
+          return read(n) ?? 0;
         case "call":
-          if (TABLE_FUNCTIONS.includes(n.name)) return tableCall(n.name, n.args);
+          if (TABLE_FUNCTIONS.includes(n.name)) return read(n) ?? 0;
           if (TEXT_FUNCTIONS.includes(n.name) || DATE_FUNCTIONS.includes(n.name)) {
             const parts = [];
             for (const a of n.args) {
@@ -654,8 +666,10 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
           if (isError(x)) return x;
           if (isError(d)) return d;
           if (!Number.isInteger(d) || d < 0 || d > 10) return err("#VALUE!", "ROUND needs 0 to 10 decimals.");
+          // 8.325 × 100 is 832.4999999999999 for a computer: 15 digits, as
+          // spreadsheets keep, give 832.5 back, and 8.33.
           const f = 10 ** d;
-          return (Math.sign(x) * Math.round(Math.abs(x) * f + Number.EPSILON)) / f;
+          return (Math.sign(x) * Math.round(Number((Math.abs(x) * f).toPrecision(15)))) / f;
         }
         if (n.name === "SQRT") {
           if (n.args.length !== 1 || n.args[0].type === "range") return err("#VALUE!", "SQRT takes one number.");

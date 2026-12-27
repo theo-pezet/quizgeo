@@ -152,7 +152,7 @@ const EVERYDAY = new Set(["Variance", "Marginal", "Scenario", "Power", "Impressi
 const readable = (x) => (typeof x === "string" ? x : Array.isArray(x) ? x.map(readable).join("\n") : x && typeof x === "object" ? Object.values(x).map(readable).join("\n") : "");
 const NAMED = TRADE_WORDS.flatMap((x) => x.words)
   .filter((w) => !EVERYDAY.has(w.word))
-  .map((w) => [w, new RegExp(`(?<![\\w-])${w.word.replace(/[/&]/g, "\\$&")}s?(?![\\w-])`, /[a-z]/.test(w.word) ? "i" : "")]);
+  .map((w) => [w, new RegExp(`(?:^|[^\\w-])${w.word.replace(/[/&]/g, "\\$&")}s?(?![\\w-])`, /[a-z]/.test(w.word) ? "i" : "")]);
 // The words that a lesson or a mission uses and that another lesson teaches, in
 // the order of the page. The model answer and the questions are left out: a word
 // of theirs would say too much.

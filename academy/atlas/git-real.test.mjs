@@ -93,3 +93,39 @@ test("like the real Git: random work", { skip }, () => {
   for (let seed = 1; seed <= 12; seed++) compare(seed % 2 ? TEAM : BASE, randomLines(seed, 14));
   for (let seed = 21; seed <= 32; seed++) compare(seed % 2 ? TEAM : BASE, ["git switch -c x", "git commit -am 'x'", "git switch main", ...randomLines(seed, 14)].map((l) => l.replace(/^git merge (?!-)/, seed % 3 ? "git merge --no-ff " : "git merge --ff-only ").replace(/ -(a?)m '/, " -$1m'")));
 });
+
+// What the reading commands answer, not only the state they leave. Ids, dates,
+// hints and the words after @@ are set aside; the rest is compared line by line.
+const READING = ["git diff", "git diff --staged", "git diff HEAD", "git status", "git status --short", "git log", "git log --oneline", "git log --oneline --all", "git log --oneline -- a.txt", "git log --oneline -- a.txt b.txt", "git log --oneline main..x", "git log --oneline x..", "git log --oneline main..x -- a.txt", "git log --stat --oneline", "git log --name-only --oneline -3", "git show", "git show --stat", "git show HEAD -- b.txt", "git diff main x", "git diff main..x -- a.txt", "git diff x...main", "git diff --stat x...main", "git diff --name-only HEAD~1", "git diff HEAD~1 -- b.txt", "git diff nothing -- b.txt", "git branch"];
+const spoken = (text) => text.replace(/\b[0-9a-f]{7,40}\b/g, "id").replace(/^(index |new file|deleted file|hint:|Author:|Date:|Use '--'|'git <command>|\s*\().*\n?/gm, "").replace(/ of (the shop's server|\/\S+)/g, " of the server").replace(/ \((HEAD|origin|main|x)[^)]*\)/g, "").replace(/^(@@ .*? @@).*/gm, "$1").replace(/^fatal: .*/gm, "fatal").replace(/reverting commit id/, "reverting a commit").split("\n").map((l) => l.trimEnd()).filter(Boolean);
+test("like the real Git: what the reading commands answer", { skip }, () => {
+  for (const [setup, lines] of [
+    [BASE, ["git switch -c x", "echo 'n' > css/n.css", "echo 'k' > new/n.txt", "git add css", "git commit -m 'On x'", "echo 'c' >> a.txt", "git commit -am 'Two files'", "git switch main", "echo 'z' >> b.txt", "echo 'd' > a.txt"]],
+    [BASE, ["git switch -c x", "echo 'c' >> a.txt", "git commit -am 'On x'", "git switch main", "echo 'z' >> b.txt", "git commit -am 'On main'", "git merge x", "git revert --no-edit HEAD~1", "rm css/s.css"]],
+    [BASE, ["git switch -c x", "echo 'c' >> a.txt", "git commit -am 'On x'", "git switch main", "git rm a.txt", "git commit -m 'No more a'", "echo 'n' > n.txt"]],
+    [TEAM, ["git pull", "git switch -c x", "git reset --hard HEAD~1", "echo 'c' >> b.txt", "git add b.txt"]],
+  ]) {
+    const real = realRepository(setup);
+    try {
+      for (const line of lines) real.run(line);
+      for (const line of READING) {
+        const said = runCommands(setup, [...lines, line].join("\n")).steps.at(-1), r = real.run(line);
+        assert.deepEqual({ ok: said.code === 0, said: spoken(said.output.join("\n")) }, { ok: r.code === 0, said: spoken(r.output) }, `${lines.join("\n")}\n> ${line}`);
+      }
+    } finally { real.close(); }
+  }
+  // Work that follows you to another branch, and work taken out of the next commit.
+  const real = realRepository(TEAM);
+  try {
+    const told = [];
+    for (const line of ["git switch -c x", "echo 'c' >> b.txt", "git commit -am 'On x'", "echo 'n' > n.txt", "git add n.txt", "echo 'c' >> a.txt", "git switch main", "git switch main", "git reset", "git add .", "git reset a.txt", "git switch x"]) {
+      told.push(line);
+      const r = real.run(line), said = runCommands(TEAM, told.join("\n")).steps.at(-1);
+      if (/switch \w|reset/.test(line)) assert.deepEqual(spoken(said.output.join("\n")).sort(), spoken(r.output).sort(), told.join("\n"));
+    }
+  } finally { real.close(); }
+  // Two sides of a conflict where one deleted the file.
+  const lines = [...["git switch -c x", "echo 'c' >> a.txt", "git commit -am 'On x'", "git switch main", "git rm a.txt", "git commit -m 'No more a'", "git merge x"]];
+  assert.deepEqual(runCommands(BASE, [...lines, "git status --short"].join("\n")).steps.at(-1).output, ["DU a.txt"]);
+  assert.match(runCommands(BASE, [...lines, "git status"].join("\n")).steps.at(-1).output.join("\n"), /deleted by us: +a\.txt/);
+});

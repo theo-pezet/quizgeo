@@ -3,7 +3,7 @@
 
 import { explainCheck } from "./errors.mjs";
 
-const MISSING = /^This must be true: .*\n[^\n]*(?<=\)) is: None(?:\n|$)|^None$|(?:\bgot|\breturned|→) None$|'NoneType'|NoneType object/;
+const MISSING = /^This must be true: .*\n[^\n]*\) is: None(?:\n|$)|^None$|(?:\bgot|\breturned|→) None$|'NoneType'|NoneType object/;
 
 // True when the check met None where it needed a value from the learner's code.
 // An error inside the learner's own code has its line number instead.

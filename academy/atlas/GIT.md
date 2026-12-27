@@ -27,6 +27,8 @@ Onze activités et un projet. ATLAS enseignait à écrire des pages, jamais à e
 
 `git-real.test.mjs` joue les mêmes commandes dans le vrai Git et compare, après chaque ligne : fichiers, zone d'attente, conflits, branches, messages, contenu de chaque branche, serveur, statut court, réussite ou refus. Il couvre 8 scénarios, les 10 solutions et 12 suites aléatoires fixes. Pendant l'écriture, environ 3 500 suites aléatoires ont été jouées ; elles ont fait corriger une douzaine d'écarts. Dans la dernière série, 718 suites sur 720 donnaient le même résultat.
 
+**Les réponses aussi (D-331).** Depuis le 27 décembre, le test compare aussi le texte de 26 commandes de lecture (`status`, `diff`, `log`, `show`, `branch`) dans quatre scènes, sans les numéros, les dates ni les conseils. Au hasard, hors dépôt : 3 150 lectures, dont 16 différentes (un conflit lu par `diff`, un message d'erreur raccourci). `git log main..x`, `git diff x...main`, `--stat` et `--name-only` sont acceptés.
+
 **Écarts connus :** un `merge` refusé alors que la zone d'attente contient un fichier absent du dossier ; `git add` d'un dossier devenu vide ; `restore --staged` d'un fichier en conflit absent de `HEAD`. Les noms des commits sont calculés autrement (ils restent les mêmes à chaque lecture). Le texte des réponses est proche de l'original, parfois raccourci.
 
 **Hors du cours, annoncé comme tel :** `stash`, `rebase`, `tag`, `clone`, `cherry-pick`, `pull.rebase true`, `--force`, `--amend`.

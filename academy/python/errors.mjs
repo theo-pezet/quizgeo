@@ -271,7 +271,7 @@ function syntaxAdvice(message, code) {
   if (/^(?:invalid syntax|expected ':')/.test(message)) {
     if (/Maybe you meant '=='/.test(message)) return null;
     const first = /^\s*([A-Za-z]+)\b/.exec(bare)?.[1] ?? "";
-    const words = (bare.match(/(?<![\w.])[A-Za-z]+\b(?!\s*[(=.])/g) ?? []).filter((w) => !KEYWORDS.includes(w));
+    const words = (bare.match(/\.?\b[A-Za-z]+\b(?!\s*[(=.])/g) ?? []).filter((w) => w[0] !== "." && !KEYWORDS.includes(w));
     const capital = words.find((w) => KEYWORDS.includes(w.toLowerCase()));
     if (capital) return `Python writes ${capital.toLowerCase()} without a capital.`;
     if (/^\s*\w+\s+\S/.test(bare) && !KEYWORDS.includes(first)) {
@@ -284,8 +284,8 @@ function syntaxAdvice(message, code) {
     if ((m = /^\s*for\s+(\w+)\s+(\w+)\s+in\b/.exec(bare))) return `Two names take a comma between them: for ${m[1]}, ${m[2]} in …`;
     if (/^\s*from\s+[\w.]+\s+(?!import\b)\w+/.test(bare)) return "Write from module import name: the word import is missing or misspelled.";
     if (/[\w)\]]\s+x\s+[\w(]/.test(bare)) return "To multiply, write * and not x.";
-    if ((m = /^\s*(?:return|print\(|\w+\s*=).*?(?<![\w.])([A-Za-z_]\w*)\s+([A-Za-z_]\w*)/.exec(bare)) && !KEYWORDS.includes(m[1]) && !KEYWORDS.includes(m[2])) return `${m[1]} and ${m[2]} follow each other. Add the missing comma, or the sign between them.`;
-    if ((m = /(?<![\w.])([A-Za-z_]\w*)\s+""/.exec(bare)) && !KEYWORDS.includes(m[1]) && !/^print$/.test(m[1])) return `${m[1]} and a text follow each other. Add the missing comma, or the sign between them.`;
+    if ((m = /^\s*(?:return|print\(|\w+\s*=)(?:.*?[^\w.])??\b([A-Za-z_]\w*)\s+([A-Za-z_]\w*)/.exec(bare)) && !KEYWORDS.includes(m[1]) && !KEYWORDS.includes(m[2])) return `${m[1]} and ${m[2]} follow each other. Add the missing comma, or the sign between them.`;
+    if ((m = /(?:^|[^\w.])([A-Za-z_]\w*)\s+""/.exec(bare)) && !KEYWORDS.includes(m[1]) && !/^print$/.test(m[1])) return `${m[1]} and a text follow each other. Add the missing comma, or the sign between them.`;
     const unnamed = bare.replace(/([(,]\s*)\w+\s*=(?!=)/g, "$1"); // round(x, ndigits=2) is not a comparison
     if (!/forgot a comma/.test(message) && /\b(?:if|while|elif|assert|return|not|and|or)\b.*[^=!<>:+\-*/]=(?!=)/.test(unnamed)) return "To compare two values, write == (two signs). One = gives a value to a name.";
   }

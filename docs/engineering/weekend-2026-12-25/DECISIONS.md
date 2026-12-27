@@ -2881,4 +2881,44 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 
 **Contrôles.** 4 500 programmes tous différents, comparés à Chromium : 6 écarts, tous admis (focus relu dans la même instruction qu'un élément désactivé ou masqué ; le navigateur attend l'image suivante). Dix séries de feuilles de style au hasard sans écart. 968 progressions abîmées de plus, dont trois ont montré le point 3. Un test pour chaque correction ; ceux de l'aperçu et des Modules 4 à 12 vérifiés rouges avant.
 
-**Limites.** Comparaisons au hasard dans Chromium seul ; les tests ajoutés passent aussi dans Firefox et WebKit en CI, sauf ceux du dossier du Runner. Il n'y a pas de phase de capture. Un fichier emporté contient maintenant `:where( )`, expliqué par un commentaire. Relu par moi seul.
+**Limites.** Comparaisons au hasard dans Chromium seul ; les tests ajoutés sont aussi joués dans Firefox et WebKit en CI, sauf ceux du dossier du Runner. Il n'y a pas de phase de capture. Un fichier emporté contient maintenant `:where( )`, expliqué par un commentaire. Relu par moi seul.
+
+## D-330 — La feuille de calcul comparée à un vrai tableur, au hasard
+
+**Constat.** Environ 32 500 formules tirées au hasard, avec le générateur corrigé en D-329, calculées ici et dans LibreOffice 24.2. Trois défauts :
+
+1. **Cellule vide** (feuilles avec tableaux, pas encore publiées) : `IF(A3="","à remplir","fait")` répondait toujours « fait ». C'est l'une des formules les plus écrites dans un tableur. Une cellule vide passée par `IFERROR` ou une recherche devenait « 0 » dans un texte.
+2. **Moyenne** (présent dans QA9) : `AVERAGE(B1,B2,B3)` comptait une cellule vide comme 0, alors que `AVERAGE(B1:B3)` la sautait. Même chose pour `MIN` et `MAX`.
+3. **Arrondi** (présent dans QA9) : `ROUND(8.325,2)` donnait 8,32 au lieu de 8,33. Sur les 10 000 montants de 0,005 à 99,995, 572 perdaient un centime.
+
+**Décision.** Une cellule vide est égale à un texte vide et à 0, et reste vide jusqu'au bout du calcul. Seule dans une cellule, elle s'affiche 0, comme dans un tableur. `ROUND` garde 15 chiffres avant d'arrondir.
+
+**Contrôles.** Quatre tests, tous rouges avant la correction. 422 tests Node de Finance et 13 tests navigateur des feuilles. Les réponses attendues des exercices ne changent pas.
+
+**Limites.** Excel et Google Sheets n'ont pas été ouverts. L'outil de tirage n'est pas dans le dépôt. Les refus expliqués (nombre de caractères négatif, critère sans nombre, `ROUND(x,-2)`) restent différents d'un vrai tableur, volontairement. Relu par moi seul.
+
+## D-331 — Ce que Git répond, et pas seulement ce qu'il fait
+
+**Constat.** Le Module 12 était comparé au vrai Git sur l'état du dossier, jamais sur le texte des réponses. En comparant aussi les commandes de lecture, dans un module pas encore publié :
+
+1. `git diff HEAD~1 -- b.txt` était refusé, alors que c'est la forme conseillée partout.
+2. `git log main..x` répondait que la branche n'existait pas ; `git diff x...main`, `--stat` et `--name-only` manquaient.
+3. `git log -- a.txt` ne montrait jamais une fusion, et `git log -- a.txt b.txt` gardait seulement les commits qui touchent les deux fichiers.
+4. `git status` : un dossier nouveau s'écrit sur une ligne (`css/`) ; pendant un `revert`, la page conseillait de finir une fusion ; un fichier supprimé d'un côté était annoncé « modifié des deux côtés ».
+5. `git switch` ne disait pas quels fichiers modifiés vous suivent, ni `git reset` lesquels restent à enregistrer.
+
+**Décision.** Tout est aligné sur le vrai Git. Aucun exercice ne change : ils jugent l'état du dossier, resté identique.
+
+**Contrôles.** Un nouveau test joue 26 lectures dans quatre scènes, et une suite de `switch` et de `reset`, dans les deux Git. 260 suites au hasard sur l'état : un écart, un `restore --staged` sur un fichier en conflit, déjà connu. 769 tests Node, 15 tests navigateur du module.
+
+**Limites.** Un seul Git comparé, celui de ce conteneur. Un `diff` pendant un conflit garde la forme simple. Les messages d'erreur restent parfois plus courts. Relu par moi seul.
+
+## D-332 — Les iPhone qui ne vont pas plus loin qu'iOS 15
+
+**Constat.** Depuis QA9, 22 lignes ajoutées dans 13 fichiers utilisaient des écritures que Safari ne lit qu'à partir de la version 16 ou 16.4 (`(?<!…)`, `toSpliced`, `with`). Dans un module, un seul mot inconnu suffit : rien ne s'ouvre. Un iPhone resté à iOS 15 aurait perdu tout le site avec QA12, y compris la Finance. Le message aurait conseillé de vérifier la connexion. QA9 ne contenait aucune de ces écritures.
+
+**Décision.** Ces lignes sont réécrites avec des mots plus anciens. Le plancher devient Safari 15.4 (mars 2022), et un test relit chaque fichier livré pour le tenir. En dessous, la page dit maintenant que le navigateur est trop ancien.
+
+**Contrôles.** Ancien et nouveau code comparés : 295 000 textes pour la mise en forme et les formules, 60 000 erreurs Python, 32 000 programmes Python, 40 000 requêtes SQL et 40 000 programmes JavaScript abîmés au hasard. Aucun écart. Le test est rouge sur l'ancien code. 863 tests Node, 252 tests Node Python, 7 tests navigateur du démarrage.
+
+**Limites.** Aucun vieil iPhone, ni aucun Safari 15, n'était disponible : le plancher vient des tables de compatibilité que je connais, et la liste des écritures surveillées est la mienne. Le laboratoire Python peut demander un navigateur plus récent ; dans ce cas il le dit et le reste du site s'ouvre.

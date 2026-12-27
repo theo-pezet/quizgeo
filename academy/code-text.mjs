@@ -134,8 +134,12 @@ export function codeParts(text) {
   // cpa(spend, conversions) in the text: then “spend < 0” is code too, and “spend” alone stays a word.
   const known = new Set([...text.matchAll(/\w\(([a-z_]\w*(?:, [a-z_]\w*)*)\)/g)].flatMap((m) => m[1].split(", ")).filter((name) => !SMALL_WORDS.has(name)));
   let plain = 0;
-  const start = /(?<![\p{L}\p{N}_/.:@’#-])(?:#[a-z][\w-]*|[A-Za-z_]\w*|[({"'@]|\.[A-Za-z])|(?<![^\s(“]):[a-z]|<\/?[a-z][^<>\n]*>/gu;
+  // What stands just before is checked by hand: older iPhones cannot read (?<!…).
+  const start = /#[a-z][\w-]*|[A-Za-z_]\w*|[({"'@]|\.[A-Za-z]|:[a-z]|<\/?[a-z][^<>\n]*>/gu;
+  const before = (i) => text.codePointAt(i - 2) > 0xffff ? text.slice(i - 2, i) : text.slice(Math.max(0, i - 1), i);
+  const opens = (sign, last) => sign === "<" || (sign === ":" ? /^[\s(“]?$/.test(last) : !/[\p{L}\p{N}_/.:@’#-]/u.test(last));
   for (let m; (m = start.exec(text)); ) {
+    if (!opens(m[0][0], before(m.index))) { if (!/^[A-Za-z_]/.test(m[0])) start.lastIndex = m.index + 1; continue; }
     const from = m.index, name = /^[#<A-Za-z_]/.test(m[0]) ? named(text, from, m[0]) : null;
     // In a text between quotes or brackets, only what is code on its own.
     const end = statement(text, from) ?? (m[0][0] === "<" ? null : expression(text, from, known)) ?? (name?.isCode ? name.end : null);

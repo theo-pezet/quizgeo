@@ -68,3 +68,13 @@ Asked with `tables: true` and `dates: true`. Such a sheet also has the text func
 ## Compared with a real spreadsheet
 
 On 26 December 2026, 278 formulas were compared with LibreOffice 24.2 (leap years, ends of months, first and last weeks of 14 years): all give the same result. Not part of the CI. Excel was not available.
+
+# Compared again, with formulas drawn at random
+
+On 27 December 2026, about 32,500 formulas drawn at random (all the functions above, nested) were compared with LibreOffice 24.2. Not part of the CI: the drawing tool is not in the repository. Excel was not available. Three gaps were found and corrected, with tests in `like-a-spreadsheet.test.mjs`:
+
+- An empty cell is now equal to `""` and to 0, and stays empty through `IF`, `IFERROR` and a lookup. Before, `IF(A3="",…)` was never true.
+- `AVERAGE(B1,B2,B3)`, `MIN` and `MAX` skip an empty cell given alone, as they did in a range. This one also changes the sheets without `tables`.
+- `ROUND` keeps 15 digits before it rounds: `ROUND(8.325,2)` is 8.33. Before, 572 of the 10,000 amounts from 0.005 to 99.995 lost a cent. Also in the sheets without `tables`.
+
+More differences kept on purpose: `ROUND` with a number of decimals below 0 is refused; `LEFT(A1,2.5)` and a text used as a number of characters follow the messages above, and a missing or negative number is an error with its reason.

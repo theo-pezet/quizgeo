@@ -35,7 +35,7 @@ const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
 // Several questions in a row: one line each. The words do not change, and a
 // question inside quotation marks stays with its sentence.
-export const questionLines = (text) => text.split(/(?<=\?) (?=[A-Z])/).reduce((lines, part) => {
+export const questionLines = (text) => text.replace(/\? (?=[A-Z])/g, "?\0").split("\0").reduce((lines, part) => {
   const last = lines.at(-1);
   const open = last !== undefined && last.split("“").length > last.split("”").length;
   return open ? [...lines.slice(0, -1), `${last} ${part}`] : [...lines, part];

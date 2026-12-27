@@ -89,7 +89,7 @@ export const STEPS = {
   // Version 2: the loss is written “−€16,000”.
   "mission.quarter.cash@2": () => {
     const e = STEPS["mission.quarter.cash@1"]();
-    return { ...e, id: "mission.quarter.cash@2", steps: e.steps.with(2, `Profit: ${eur(P.cash.revenue)} − ${eur(F.variable)} − ${eur(P.cash.ads)} − ${eur(P.cash.fixed)} = ${eur(F.profit)}`) };
+    return { ...e, id: "mission.quarter.cash@2", steps: e.steps.map((s, i) => (i === 2 ? `Profit: ${eur(P.cash.revenue)} − ${eur(F.variable)} − ${eur(P.cash.ads)} − ${eur(P.cash.fixed)} = ${eur(F.profit)}` : s)) };
   },
   // Version 3 (and luck 2): the right answer was the first one in every step of
   // this mission, and the longest.

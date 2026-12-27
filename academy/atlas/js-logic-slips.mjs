@@ -80,7 +80,7 @@ const SLIPS = {
   "misspelled-value": (t, code) => {
     for (const m of t.matchAll(/\.\s*([A-Za-z_$][\w$]*)(?!\s*\(|[\w$])/g)) {
       const near = m[1].length < 5 || REAL.has(m[1]) ? null : closest(m[1], SILENT);
-      if (near && !new RegExp(`(?<![\\w$.])${m[1].replaceAll("$", "\\$")}\\b\\s*:|\\.${m[1].replaceAll("$", "\\$")}\\s*=[^=]|["']${m[1].replaceAll("$", "\\$")}["']`).test(code)) return [m.index, `Did you mean .${near}? JavaScript gives undefined for a name it does not know, without an error.`];
+      if (near && !new RegExp(`(?:^|[^\\w$.])${m[1].replaceAll("$", "\\$")}\\b\\s*:|\\.${m[1].replaceAll("$", "\\$")}\\s*=[^=]|["']${m[1].replaceAll("$", "\\$")}["']`).test(code)) return [m.index, `Did you mean .${near}? JavaScript gives undefined for a name it does not know, without an error.`];
     }
     return null;
   },
@@ -106,8 +106,8 @@ const SLIPS = {
     for (const { at, body, start, end } of loops(t)) {
       const made = [...t.slice(0, at).matchAll(/\blet\s+([\w$]+)\s*=\s*0\s*;/g)].at(-1)?.[1];
       if (!made) continue;
-      const uses = [...body.matchAll(new RegExp(`(?<![\\w$.])${made.replaceAll("$", "\\$")}(?![\\w$])\\s*(=[^=>])?`, "g"))];
-      if (uses.length === 1 && uses[0][1] && new RegExp(`(?<![\\w$.])${made.replaceAll("$", "\\$")}(?![\\w$])`).test(t.slice(end))) return [start + uses[0].index, `${made} takes a new value at each turn, so only the last one is left. To add them up, write ${made} += …`];
+      const uses = [...body.matchAll(new RegExp(`${made.replaceAll("$", "\\$")}(?![\\w$])\\s*(=(?![=>]))?`, "g"))].filter((u) => !/[\w$.]/.test(body[u.index - 1] ?? ""));
+      if (uses.length === 1 && uses[0][1] && new RegExp(`(?:^|[^\\w$.])${made.replaceAll("$", "\\$")}(?![\\w$])`).test(t.slice(end))) return [start + uses[0].index, `${made} takes a new value at each turn, so only the last one is left. To add them up, write ${made} += …`];
     }
     return null;
   },
@@ -141,8 +141,8 @@ const SLIPS = {
     return m ? [m.index + m[0].indexOf(m[1]), `This compares ${m[1]} and forgets the answer. To give it a value, write one = sign.`] : null;
   },
   "equals-plus": (t) => {
-    const m = /(?<![=!<>+*/%-])=\+(?!\+)/.exec(t);
-    return m ? [m.index, "=+ replaces the old value. To add, write +=."] : null;
+    const m = /(^|[^=!<>+*/%-])=\+(?!\+)/.exec(t);
+    return m ? [m.index + m[1].length, "=+ replaces the old value. To add, write +=."] : null;
   },
   "always-true": (t) => {
     const m = /[!=]==?\s*(?:"_*"|[\w$.]+)\s*\|\|\s*("_*"|\d+)\s*(?:\|\||\))/.exec(t);
