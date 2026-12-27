@@ -256,6 +256,7 @@ Les 289 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Un navigateur passé par QA9 aurait gardé l'ancien Runner Python | cache au même nom malgré un fichier modifié | nouveau nom et garde-fou (D-273) |
 | Trois corrections nommaient une réponse par sa place alors que l'ordre est mélangé | Texte écrit d'après l'ordre du fichier | Textes repris, version 4 pour les leçons fusionnées, test qui refuse la formulation (D-280) |
 | Réponses de lecture Python coupées en colonnes sur téléphone (D-284) | le nom de fichier mis en forme devenait un bloc séparé | réponse dans un seul bloc, test ajouté |
+| Dix-huit mots de la recherche ne menaient plus à leur premier sujet (D-288 et avant) | deux lignes de synonymes avec le même mot : la dernière effaçait la première sans rien dire | un mot peut mener à plusieurs sujets, test ajouté |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

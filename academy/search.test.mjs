@@ -52,6 +52,13 @@ test("other names find the same content, and the page says so", () => {
   for (const [typed, found] of Object.entries(SYNONYMS)) assert.ok(typed === searchNormalize(typed) && searchNormalize(found) && typed !== found, typed);
 });
 
+test("a word with two subjects leads to both, and the last one added hides nothing", () => {
+  const entries = ["Ask before you measure: the agreement of the visitor", "A customer asks to be forgotten"].map((title, i) => searchEntry({ kind: "atlas", title }, i));
+  const { results, also } = searchAcademy(entries, "GDPR");
+  assert.equal(results.length, 2);
+  assert.equal(also, "agreement”, “a customer asks to be forgotten");
+});
+
 test("a question in words works, exercises before explanations", () => {
   assert.equal(titles("how to sort a list")[0], "Sort the campaigns");
   assert.ok(titles("sort").indexOf("Sort the campaigns") < titles("sort").indexOf("list.sort() vs sorted()"));

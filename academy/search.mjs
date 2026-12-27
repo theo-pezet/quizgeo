@@ -19,7 +19,7 @@ export const searchCompact = (value) => searchNormalize(value).replace(/ /g, "")
 const SMALL = new Set("a an and are can do does for from how i in is it me my of on or the this to what when where which why with you your".split(" "));
 
 // What people type → what Academy calls it. The second search only adds results.
-export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
+const NAMES = Object.entries({
   "image, images, photo, photos, img": "picture",
   "color, colors": "colour",
   "excel, google sheets, sheets, libreoffice": "spreadsheet",
@@ -102,7 +102,6 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "pull request, pull requests, code review, merge request": "work with a team",
   "flex, flexible box, justify-content, align-items": "flexbox",
   "media query, breakpoint, breakpoints, mobile first, mobile-first": "media queries",
-  "alt text, alt, texte alternatif": "a picture, and its words",
   "contrast, wcag, colour contrast, color contrast": "hover, focus, sold out",
   "async, asynchronous, race condition, race conditions": "too late",
   "referral, referrals, refer a friend, word of mouth, viral, virality, viral coefficient, k-factor, parrainage, ambassador, ambassadors": "customers who bring customers",
@@ -211,7 +210,12 @@ export const SYNONYMS = Object.freeze(Object.fromEntries(Object.entries({
   "écart": "variance",
   "fusion, conflit": "conflict",
   "branche, branches": "branch",
-}).flatMap(([typed, found]) => typed.split(", ").map((word) => [searchNormalize(word), found]))));
+}).flatMap(([typed, found]) => typed.split(", ").map((word) => [searchNormalize(word), found]));
+export const SYNONYMS = Object.freeze(Object.fromEntries(NAMES));
+// One word can lead to two subjects: “hosting” to the move of a site, and to the
+// check before it goes online. Both are looked for: the last line does not hide the first.
+const OTHER_NAMES = new Map();
+for (const [typed, found] of NAMES) OTHER_NAMES.set(typed, [...new Set([...(OTHER_NAMES.get(typed) ?? []), found])]);
 
 export function searchEntry(entry, order = 0) {
   const { lesson = "", ...shown } = entry;
@@ -264,19 +268,21 @@ function search(entries, query) {
 }
 
 const FEW = 5;
-// { results, also }: the entries from best to worst, and the other name that
-// was looked for as well, if any.
+// { results, also }: the entries from best to worst, and the other names that
+// were looked for as well, if any.
 export function searchAcademy(entries, query) {
   const scores = search(entries, query);
   const asked = searchNormalize(query);
   const bare = asked.split(" ").filter((word) => !SMALL.has(word)).join(" ");
-  const other = Object.hasOwn(SYNONYMS, asked) ? SYNONYMS[asked] : Object.hasOwn(SYNONYMS, bare) ? SYNONYMS[bare] : null;
-  let also = null;
-  if (other)
+  const used = [];
+  for (const other of OTHER_NAMES.get(asked) ?? OTHER_NAMES.get(bare) ?? [])
     for (const [entry, score] of search(entries, other)) {
       const mine = score * 0.35;
-      if (mine > (scores.get(entry) ?? 0)) scores.set(entry, mine), (also = other);
+      if (mine <= (scores.get(entry) ?? 0)) continue;
+      scores.set(entry, mine);
+      if (!used.includes(other)) used.push(other);
     }
+  const also = used.length ? used.join("”, “") : null;
   // Last chance: the words of the lessons themselves.
   if (scores.size < FEW && searchCompact(query).length > 2) {
     const phrase = finder(asked);
