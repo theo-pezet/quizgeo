@@ -52,3 +52,19 @@ def test_a_mouse_keeps_the_size_chosen_in_settings(jspage):  # noqa: F811
     if p.evaluate("matchMedia('(hover: none) and (pointer: coarse)').matches"):
         pytest.skip("this browser has a touch screen")
     assert p.evaluate("getComputedStyle(document.querySelector('#atlasJsCode')).fontSize") == "14px"
+
+
+def test_a_finger_on_the_edge_of_a_cell_inserts_its_reference(phone):
+    p = phone
+    open_sheet(p, "fin.sheet-totals", "pivot")
+    cell = p.locator('.sheetcell[name="F2"]')
+    cell.click()
+    box = p.locator('td:has(> [data-action="l-ref-C2"])').bounding_box()
+    assert box["height"] >= 30
+    p.mouse.click(box["x"] + 3, box["y"] + 3)
+    assert cell.input_value() == "=C2"
+    p.mouse.click(box["x"] + box["width"] - 3, box["y"] + box["height"] - 3)
+    assert cell.input_value() == "=C2C2"
+    # The titles to unfold are tall enough too.
+    assert p.evaluate("Math.min(...[...document.querySelectorAll('main summary')].filter((s) => s.getClientRects().length).map((s) => s.getBoundingClientRect().height))") >= 28
+    assert p.errors == []
