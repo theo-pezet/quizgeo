@@ -3009,3 +3009,21 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Contrôle.** 28 fautes jouées dans le Runner, et les écritures proposées y sont jouées aussi : elles marchent toutes. Les anciens tests de conseils sont inchangés.
 
 **Limites.** Liste choisie par moi. Le Runner n'est pas touché. `n // 2` ne donne aucune erreur, car `//` ouvre un commentaire : rien n'est dit. Le défaut existe dans QA9.
+
+## D-339 — Les fautes de requête que SQLite explique mal
+
+**Constat.** 119 requêtes fautives ou inhabituelles, jouées dans SQLite. Les mots des autres bases étaient déjà expliqués. Les fautes de débutant, souvent non : SQLite dit `near ","` ou `incomplete input`, et le conseil restait général.
+
+| Requête | Avant | Maintenant |
+|---|---|---|
+| `WHERE stock = None` | aucune colonne None, un texte va entre guillemets | None vient de Python : IS NULL |
+| `SELECT COUNT DISTINCT name` | SQL s'est arrêté à DISTINCT | COUNT(DISTINCT name) |
+| `WHERE price = MAX(price)` | utiliser HAVING après GROUP BY | (SELECT MAX(price) FROM products) |
+| `SELECT products.name FROM products p` | « products n'est pas dans FROM » | son nom court est p : p.name |
+| `WHERE price > 10 AND` | le texte finit trop tôt | rien ne suit AND |
+
+**Décision.** `python/sql-habits.mjs` lit la forme de la requête. Il se tait si deux causes sont possibles. Quatre fautes silencieuses sont aussi reconnues, seulement après un contrôle raté : `status = 'paid' OR 'sent'`, `10 < price < 30`, `name + ' '`, `= 'L%'`.
+
+**Contrôle.** 46 fautes jouées dans SQLite, et la requête écrite selon chaque conseil y passe. Aucune solution du cours n'est soupçonnée par les règles silencieuses. Anciens tests inchangés.
+
+**Limites.** Liste choisie par moi. SQLite de cette machine, pas exactement celui de l'atelier : si un message change, l'ancien conseil général revient. Le défaut existe dans QA9.

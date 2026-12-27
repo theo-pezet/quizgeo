@@ -2,6 +2,7 @@
 // itself, read in the code that ran, tells which slip it is. Returns null when
 // nothing is certain: the general advice then applies.
 import { dialectSlip } from "./sql-dialects.mjs";
+import { sqlHabit } from "./sql-habits.mjs";
 const WORDS = "SELECT DISTINCT FROM WHERE GROUP ORDER BY HAVING LIMIT JOIN LEFT INNER ON AS AND OR NOT NULL IS IN LIKE BETWEEN CASE WHEN THEN ELSE END WITH UNION ALL DESC ASC OVER PARTITION EXISTS".split(" ");
 const FUNCTIONS = "COUNT SUM AVG MIN MAX ROUND STRFTIME COALESCE LENGTH LOWER UPPER TRIM REPLACE INSTR SUBSTR DATE JULIANDAY LAG ROW_NUMBER RANK".split(" ");
 const STARTS = "SELECT WITH CREATE INSERT UPDATE DELETE DROP PRAGMA BEGIN ALTER EXPLAIN REPLACE".split(" ");
@@ -16,11 +17,11 @@ export function oneSlip(a, b) {
 const near = (word, known) => (word.length < 3 ? null : known.find((k) => k.length > 2 && oneSlip(word.toUpperCase(), k.toUpperCase())) ?? null);
 
 // The texts of the program that hold a query.
-function queriesIn(source) {
+export function queriesIn(source) {
   const out = [];
   for (const m of source.matchAll(/"""([\s\S]*?)"""|'''([\s\S]*?)'''|"((?:[^"\\\n]|\\.)*)"/g)) {
     const text = m[1] ?? m[2] ?? m[3];
-    if (/\b(?:SELECT|FROM|WHERE|JOIN)\b|^\s*(?:SHOW\s+(?:TABLES|COLUMNS)|DESC(?:RIBE)?\s+\w+\s*;?\s*$|USE\s+\w+\s*;?\s*$|TRUNCATE\s|ALTER\s+TABLE|INSERT\s+INTO|\\d)/i.test(text)) out.push(text);
+    if (/\b(?:SELECT|FROM|WHERE|JOIN)\b|^\s*(?:SHOW\s+(?:TABLES|COLUMNS)|DESC(?:RIBE)?\s+\w+\s*;?\s*$|USE\s+\w+\s*;?\s*$|TRUNCATE\s|ALTER\s+TABLE|(?:INSERT|UPDATE|DELETE)\s+\w|\\d)/i.test(text)) out.push(text);
   }
   return out;
 }
@@ -28,7 +29,7 @@ function queriesIn(source) {
 export function sqlSlip(message, source) {
   const queries = source ? queriesIn(source) : [];
   let m = /^near "([^"]+)": syntax error|^no such (?:column|table|function): (?:\w+\.)?(\w+)/.exec(message);
-  const other = dialectSlip(message, queries);
+  const other = dialectSlip(message, queries) ?? sqlHabit(message, queries);
   if (other) return other;
   if (/^a JOIN clause is required before ON/.test(message)) return "The word JOIN is missing before the table that ON speaks about.";
   // WHERE status = "paid", next to COUNT(*) AS paid: double quotes hold a name.
