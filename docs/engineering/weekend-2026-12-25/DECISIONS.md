@@ -3061,3 +3061,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Effet sur la notation.** Un seul cas change : un commentaire ouvert, jamais fermé, et suivi de balises est maintenant un problème. Avant, ces balises disparaissaient déjà de la page.
 
 **Contrôle.** 19 fautes, et chaque correction proposée donne une page sans problème. Anciens tests inchangés. **Limite.** Liste choisie par moi. Les modules 0 et 1, plus anciens, gardent leur message court.
+
+## D-344 — Les habitudes qui tournent sans erreur en JavaScript
+
+**Constat.** `items[-1]`, `items.size`, `Math.max(items)`, `total // 2`, `10 < price < 30`, `found === []` et `n === NaN` ne donnent aucune erreur. Le contrôle échoue, et rien ne dit pourquoi.
+
+**Décision.** Sept formes de plus dans `atlas/js-logic-slips.mjs`, avec sa règle : seulement après un contrôle raté, et silence au moindre doute. `.size` n'est signalé que sur un nom rempli par une liste, car une chemise a aussi une taille.
+
+**Contrôle.** Aucune solution du cours n'est soupçonnée, ni aucune des 134 autres bonnes réponses gardées pour les tests. **Limite.** Liste choisie par moi ; absent de QA9.

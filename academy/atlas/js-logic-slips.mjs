@@ -190,6 +190,40 @@ const SLIPS = {
     }
     return null;
   },
+  // Habits of Python, of SQL or of arithmetic: they run, and mean something else.
+  "other-length": (t, code) => {
+    for (const m of t.matchAll(/([A-Za-z_$][\w$]*)\.(len|size|count)\b(?!\s*[(=:])/g)) {
+      const made = new RegExp(`\\b(?:const|let)\\s+${m[1].replaceAll("$", "\\$")}\\s*=\\s*(?:\\[|[\\w$.]+\\.(?:filter|map|slice|split|concat)\\s*\\()`);
+      if (made.test(t) && !new RegExp(`["']?\\b${m[2]}["']?\\s*:`).test(code)) return [m.index, `The number of items is ${m[1]}.length. JavaScript gives undefined for .${m[2]}, without an error.`];
+    }
+    return null;
+  },
+  "negative-position": (t) => {
+    const m = /([\w$)\]])\s*\[\s*-\s*(\d+)\s*\]/.exec(t);
+    return m ? [m.index, `JavaScript has no position -${m[2]}: it gives undefined. The last item is items[items.length - 1].`] : null;
+  },
+  "max-of-array": (t) => {
+    for (const m of t.matchAll(/\bMath\.(max|min)\s*\(\s*([A-Za-z_$][\w$]*)\s*\)/g))
+      if (new RegExp(`\\b(?:const|let)\\s+${m[2].replaceAll("$", "\\$")}\\s*=\\s*(?:\\[|[\\w$.]+\\.(?:filter|map|slice|split|concat)\\s*\\()|\\bof\\s+${m[2].replaceAll("$", "\\$")}\\b|\\b${m[2].replaceAll("$", "\\$")}\\.(?:length|push|map|filter)\\b`).test(t)) return [m.index, `Math.${m[1]} takes numbers, not an array: with several items, it gives NaN. Write Math.${m[1]}(...${m[2]}), with three dots.`];
+    return null;
+  },
+  "slash-comment": (t, code) => {
+    const m = /[\w$)\]][ \t]*\/\/[ \t]*\d+[ \t]*\)*;?[ \t]*(?=\n|$)/.exec(code);
+    // Hidden after the //, so it is a comment, and not a text such as "https://…".
+    return m && /\/\//.test(m[0]) && /^[\w$)\]]\s*$/.test(t.slice(m.index, m.index + m[0].length)) ? [m.index, "In JavaScript, // starts a comment: nothing after it is read. For a whole number, write Math.floor(a / b)."] : null;
+  },
+  "double-comparison": (t) => {
+    const m = /(?:^|[^\w$.])(?:\d+(?:\.\d+)?|[A-Za-z_$][\w$.]*)\s*<=?\s*([A-Za-z_$][\w$.]*)\s*<=?\s*(?:\d|[A-Za-z_$])/.exec(t);
+    return m ? [m.index, `JavaScript compares two values at a time: the first answer, true or false, is then compared with the last number. Write two questions: 10 < ${m[1]} && ${m[1]} < 30.`] : null;
+  },
+  "equals-empty-array": (t) => {
+    const m = /[!=]==?\s*\[\s*\]/.exec(t);
+    return m ? [m.index, "Two arrays are never equal, even two empty ones. To know if there is nothing inside, write items.length === 0."] : null;
+  },
+  "equals-nan": (t) => {
+    const m = /[!=]==?\s*NaN\b/.exec(t);
+    return m ? [m.index, "Nothing is equal to NaN, not even NaN. Write isNaN(value)."] : null;
+  },
 };
 export const JS_LOGIC_SLIPS = Object.keys(SLIPS);
 
