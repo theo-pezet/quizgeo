@@ -196,6 +196,57 @@ console.log(document.querySelector('#missing') === null);""",
     assert page.poc_errors == []
 
 
+def test_a_click_goes_up_and_each_element_is_one_object(page):
+    st = S.run_code(
+        page,
+        """const button = document.querySelector('#add-button');
+const app = document.querySelector('main');
+function say(event) { console.log(event.currentTarget === app, event.target === button, event.target === app); }
+button.addEventListener('click', say);
+button.addEventListener('click', say);
+app.addEventListener('click', say);
+document.querySelector('#title').addEventListener('click', function () { console.log('never'); });
+document.querySelector('#summary').textContent = null;
+console.log(button === document.querySelector('.btn'));""",
+    )
+    assert st["lastStatus"] == "ok", st["lastResult"]
+    assert S.console_text(st["lastResult"]) == [[("boolean", True)]]
+    assert S.by_id(st, "summary")["text"] == ""
+    click = S.trigger_click(page)
+    assert S.console_text(click["lastResult"]) == [
+        [("boolean", False), ("boolean", True), ("boolean", False)],
+        [("boolean", True), ("boolean", True), ("boolean", False)],
+    ]
+    assert page.poc_errors == []
+
+
+@pytest.mark.parametrize("stop", ["event.stopPropagation();", "event.cancelBubble = true;"])
+def test_a_stopped_click_does_not_reach_the_parents(page, stop):
+    S.run_code(
+        page,
+        """const button = document.querySelector('#add-button');
+button.addEventListener('click', function (event) { %s console.log('one'); });
+button.addEventListener('click', function () { console.log('two'); });
+document.querySelector('#app').addEventListener('click', function () { console.log('parent'); });""" % stop,
+    )
+    click = S.trigger_click(page)
+    assert click["lastStatus"] == "ok", click["lastResult"]
+    assert S.console_text(click["lastResult"]) == [[("string", "one")], [("string", "two")]]
+
+
+def test_learner_code_cannot_replace_what_the_host_reads_after_a_click(page):
+    S.run_code(
+        page,
+        """document.querySelector('#add-button').addEventListener('click', function (event) {
+  try { Object.defineProperty(event, 'cancelBubble', { get: function () { while (true) {} } }); console.log('replaced'); }
+  catch (error) { console.log(error.name); }
+});""",
+    )
+    click = S.trigger_click(page)
+    assert click["lastStatus"] == "ok", click["lastResult"]
+    assert S.console_text(click["lastResult"]) == [[("string", "TypeError")]]
+
+
 def test_served_commit_displayed_and_consistent_across_origins(page, poc_servers):
     import os
 

@@ -2859,8 +2859,26 @@ Au passage : le nom de l'erreur ATLAS était perdu (parenthèse mal placée), sa
 
 **Décision.** Une case refusée revient à son état. Le focus part avec l'élément, quelle que soit la façon de le retirer. Un nombre dans un texte se compare par sa longueur, puis chiffre par chiffre.
 
-**Contrôles.** Un test pour chacun, rouge sans la correction. 200 000 comparaisons de textes avec de longs numéros : aucun écart avec le moteur de Chrome (30 054 avant). 2 600 programmes au hasard : aucun écart avec Chromium à la fin. 33 tests d'isolation, 437 tests Node ATLAS, tests navigateur des Modules 4 et 10.
+**Contrôles.** Un test pour chacun, rouge sans la correction. 200 000 comparaisons de textes avec de longs numéros : aucun écart avec le moteur de Chrome (30 054 avant). Programmes au hasard comparés à Chromium (chiffre corrigé en D-329 : 4 500 différents, 6 écarts admis). 33 tests d'isolation, 437 tests Node ATLAS, tests navigateur des Modules 4 et 10.
 
 **Cherché et non trouvé.** Un contournement du filtre par `<!--` et un texte sur plusieurs lignes : quatre formes essayées, toutes refusées.
 
 **Limites.** Relecture par l'auteur du code. Ce n'est pas un audit indépendant. La comparaison au hasard porte sur Chromium seul, et laisse de côté deux différences voulues : Tab n'est pas transmis au code, et après un focus perdu, Tab repart du haut de la page. L'outil de comparaison n'est pas dans le dépôt.
+
+## D-329 — Un tirage au hasard qui tournait en rond, et ce qu'il cachait
+
+**Constat.** Le générateur de nombres au hasard de deux tests et de plusieurs de mes outils perdait des chiffres et se répétait après 10 466 tirages. Les « 2 600 programmes » annoncés d'abord en D-328 contenaient des répétitions. Générateur corrigé, tout a été rejoué. Défauts trouvés ensuite :
+
+1. **Aperçu des pages HTML et CSS** (présent dans QA9) : le style de base de l'aperçu l'emportait sur `* { … }`. La première ligne de beaucoup de feuilles de style, `* { margin: 0; padding: 0 }`, restait en partie sans effet, alors qu'elle agit dans une vraie page.
+2. **Correcteur des pages :** un fond posé sur `<html>` derrière un `<body>` transparent n'était pas lu, ni `:first-child` sur `<html>`.
+3. **Exercice Finance ouvert :** un graphique abîmé, ou un résultat attendu abîmé, passait encore le contrôle de D-325.
+
+Et dans l'ancien laboratoire JavaScript (Modules 2 et 3, présents dans QA9), quatre différences silencieuses avec un navigateur : `event.target === addButton` était toujours faux ; un clic ne remontait pas vers les parents ; la même fonction donnée deux fois à un bouton partait deux fois (les deux laboratoires) ; `textContent = null` écrivait « null ». Une réponse juste au projet du panier, avec un seul écouteur et `event.target`, était donc refusée.
+
+**Décision.** Le style de base passe sous celui de l'apprenant (`@layer`, `:where()`). Les deux laboratoires suivent le navigateur. `event.cancelBubble`, que le Runner relit après chaque fonction, ne peut pas être remplacé par le code de l'apprenant.
+
+Choix gardé : `textContent = undefined` affiche « undefined » avec son explication. Un navigateur laisse la page vide, ce qui aide moins un débutant.
+
+**Contrôles.** 4 500 programmes tous différents, comparés à Chromium : 6 écarts, tous admis (focus relu dans la même instruction qu'un élément désactivé ou masqué ; le navigateur attend l'image suivante). Dix séries de feuilles de style au hasard sans écart. 968 progressions abîmées de plus, dont trois ont montré le point 3. Un test pour chaque correction ; ceux de l'aperçu et des Modules 4 à 12 vérifiés rouges avant.
+
+**Limites.** Comparaisons au hasard dans Chromium seul ; les tests ajoutés passent aussi dans Firefox et WebKit en CI, sauf ceux du dossier du Runner. Il n'y a pas de phase de capture. Un fichier emporté contient maintenant `:where( )`, expliqué par un commentaire. Relu par moi seul.

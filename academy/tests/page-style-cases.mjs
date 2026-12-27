@@ -10,7 +10,7 @@ import { renderPreviewDocument } from "../atlas/render.mjs";
 import { START_ITEMS } from "../atlas/start-curriculum.mjs";
 
 let seed = 9;
-const pick = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
+const pick = (n) => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return Math.floor((seed / 4294967296) * n); }; // imul: a plain product loses its last bits and soon repeats itself
 const some = (list) => list[pick(list.length)];
 const sheet = (selectors, declarations, media) => Array.from({ length: 1 + pick(7) }, () => {
   const rule = `${some(selectors)} { ${Array.from({ length: 1 + pick(4) }, () => some(declarations)).join("; ")}; }`;

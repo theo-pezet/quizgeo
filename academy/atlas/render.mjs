@@ -8,8 +8,11 @@ import { parseCss, sanitizeCss } from "./css.mjs";
 export const PREVIEW_CSP =
   "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'";
 
-const BASE_PREVIEW_CSS = `html, body { margin: 0; }
-body { padding: 16px; color: #20282b; background: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }`;
+// In a layer: any rule of the learner wins, * too, as over the browser's own style.
+const BASE_PREVIEW_CSS = `@layer preview {
+html, body { margin: 0; }
+body { padding: 16px; color: #20282b; background: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+}`;
 
 // A sandboxed srcdoc document has `about:blank` as its base URL in Chromium,
 // Firefox and WebKit, so a bare `href="#target"` navigates to `about:blank#target`

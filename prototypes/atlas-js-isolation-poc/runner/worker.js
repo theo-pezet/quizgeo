@@ -813,18 +813,22 @@ async function executeEvent(runId, eventId, targetId) {
       };
     }
     if (!exceptionPresent) {
-      const listeners = session.listeners.filter((listener) => listener.id === targetRef && listener.type === "click");
+      const listeners = clickListeners(session, targetRef);
+      let stoppedAt = null; // stopPropagation: the other functions of this element still run
       for (const listener of listeners) {
-        if (step.interruptReason) break;
+        if (step.interruptReason || (stoppedAt !== null && listener.id !== stoppedAt)) break;
         let typeHandle = null;
         let targetHandle = null;
+        let listenerHandle = null;
+        let stoppedHandle = null;
         let currentTargetHandle = null;
         let eventResult = null;
         let callResult = null;
         try {
           typeHandle = context.newString("click");
           targetHandle = context.newString(targetRef);
-          eventResult = context.callFunction(session.createEventHandle, context.undefined, [typeHandle, targetHandle]);
+          listenerHandle = context.newString(listener.id);
+          eventResult = context.callFunction(session.createEventHandle, context.undefined, [typeHandle, targetHandle, listenerHandle]);
           if (eventResult.error) {
             exceptionPresent = true;
             exceptionMeta = inspectThrownHandle(session, eventResult.error);
@@ -838,9 +842,13 @@ async function executeEvent(runId, eventId, targetId) {
             exceptionMeta = inspectThrownHandle(session, callResult.error);
             break;
           }
+          stoppedHandle = context.getProp(eventHandle, "cancelBubble");
+          if (context.eq(stoppedHandle, context.true)) stoppedAt = listener.id;
         } finally {
           disposeHandle(typeHandle);
           disposeHandle(targetHandle);
+          disposeHandle(listenerHandle);
+          disposeHandle(stoppedHandle);
           disposeHandle(currentTargetHandle);
           releaseResult(eventResult);
           releaseResult(callResult);
@@ -910,6 +918,11 @@ async function executeEvent(runId, eventId, targetId) {
   return buildResult(eventId, "event", status, consoleEntries, snapshotHtml, elements, error, { executeMs, totalMs });
 }
 
+// The functions that hear a click: those of the element, then those of its parents.
+function clickListeners(session, targetRef) {
+  return session.dom.path(targetRef).flatMap((ref) => session.listeners.filter((listener) => listener.id === ref && listener.type === "click"));
+}
+
 function runClickListeners(session, targetId) {
   const context = session.context;
   let targetRef = null;
@@ -929,18 +942,22 @@ function runClickListeners(session, targetId) {
       },
     };
   }
-  const listeners = session.listeners.filter((listener) => listener.id === targetRef && listener.type === "click");
+  const listeners = clickListeners(session, targetRef);
+  let stoppedAt = null; // stopPropagation: the other functions of this element still run
   for (const listener of listeners) {
-    if (session.currentStep?.interruptReason) break;
+    if (session.currentStep?.interruptReason || (stoppedAt !== null && listener.id !== stoppedAt)) break;
     let typeHandle = null;
     let targetHandle = null;
+    let listenerHandle = null;
+    let stoppedHandle = null;
     let currentTargetHandle = null;
     let eventResult = null;
     let callResult = null;
     try {
       typeHandle = context.newString("click");
       targetHandle = context.newString(targetRef);
-      eventResult = context.callFunction(session.createEventHandle, context.undefined, [typeHandle, targetHandle]);
+      listenerHandle = context.newString(listener.id);
+      eventResult = context.callFunction(session.createEventHandle, context.undefined, [typeHandle, targetHandle, listenerHandle]);
       if (eventResult.error) {
         return { exceptionPresent: true, exceptionMeta: inspectThrownHandle(session, eventResult.error) };
       }
@@ -950,9 +967,13 @@ function runClickListeners(session, targetId) {
       if (callResult.error) {
         return { exceptionPresent: true, exceptionMeta: inspectThrownHandle(session, callResult.error) };
       }
+      stoppedHandle = context.getProp(eventHandle, "cancelBubble");
+      if (context.eq(stoppedHandle, context.true)) stoppedAt = listener.id;
     } finally {
       disposeHandle(typeHandle);
       disposeHandle(targetHandle);
+      disposeHandle(listenerHandle);
+      disposeHandle(stoppedHandle);
       disposeHandle(currentTargetHandle);
       releaseResult(eventResult);
       releaseResult(callResult);
