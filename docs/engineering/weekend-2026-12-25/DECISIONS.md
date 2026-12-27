@@ -2540,3 +2540,11 @@ Suite de D-295 : j'ai fait exécuter quatre-vingts lignes que l'on trouve partou
 - Conseils faux corrigés : `Date.now()` répondait « Did you mean Math? », `new Set` proposait un objet au lieu de `filter`, `$`, `confirm`, `Intl` et `structuredClone` recevaient « mettez des guillemets ».
 
 **Limites.** Essais faits sur une page de liste seulement. `console.table` écrit une ligne simple, pas un tableau. `document.cookie` reste `undefined`. Les conseils sont relus par moi seul.
+
+## D-297 — Chaque activité JavaScript essayée avec une réponse juste écrite autrement
+
+Vingt-neuf activités (premiers pas, étapes, qualité, serveur, mesure, menu au clavier) n'avaient pas encore cette vérification. J'ai écrit 51 réponses justes, comme les écriraient un développeur pressé, un débutant ou un assistant : aucune n'est refusée à tort. Un test exige maintenant au moins une telle réponse pour chaque activité JavaScript des modules web.
+
+Les écritures refusées ont révélé cinq conseils à reprendre : `??` (l'ancien conseil faisait perdre un vrai 0, je m'y suis pris moi-même), les valeurs par défaut, `const [a] =`, la copie d'objet avec `...`, et le nom `top`, refusé sans explication.
+
+**Limites.** Réponses et conseils écrits par l'auteur des activités. Le périmètre du langage ne change pas : `??`, `switch`, la déstructuration restent refusés, comme le demandent des tests publiés.

@@ -47,7 +47,7 @@ const ELSEWHERE = {
   prompt: "There is no question window here. Read the value of a field of the page.",
   Date: "There is no calendar here: your code must give the same result every day. Use the dates given in the brief: they are texts.",
   Intl: "Intl is not available here: it follows the country of each visitor. For a price, write \"€\" + price.toFixed(2).",
-  structuredClone: "structuredClone is not available here. To copy an array of objects: items.map((item) => ({ ...item })).",
+  structuredClone: "structuredClone is not available here. To copy an array: items.slice(). To copy an object, write its names again: { name: item.name, price: item.price }.",
   encodeURIComponent: "encodeURIComponent is not available here. Use only what the brief gives you.",
   $: "$ comes from another tool, jQuery. Write document.querySelector(\"#id\").",
   True: "Write true, in small letters.",
@@ -175,6 +175,8 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Arrow functions/)) return "Write function (a) { return …; } instead of (a) => ….";
   if (has(/^Template literals/)) return 'Join texts with + instead: "Total: " + total.';
   if (has(/^constructor calls with new/) && /\bthrow\b/.test(bare)) return 'Here, write throw Error("…") without new.';
+  if ((m = has(/^Binding name "([^"]+)"/))) return `The name ${m[1]} is already taken by the browser. Choose another name, such as ${m[1]}Value.`;
+  if (has(/^Spread properties/)) return "An object cannot be copied with ... here. Change one value with product.stock = 3, or write its names again: { name: product.name, stock: 3 }.";
   if (has(/^constructor calls with new/) && /\bnew\s+Set\b/.test(bare)) return "new is not available here. To keep each value once: items.filter((item, i) => items.indexOf(item) === i).";
   if (has(/^constructor calls with new/) && /\bnew\s+(?:Date|Intl)\b/.test(bare)) return ELSEWHERE[/\bnew\s+(Date|Intl)/.exec(bare)[1]];
   if (has(/^constructor calls with new/) && /\bnew\s+FormData\b/.test(bare)) return "FormData is not available here. Read the value of each field: document.querySelector(\"#email\").value.";
@@ -184,10 +186,11 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Expected } to close the \$\{/)) return "Inside `…`, each ${ needs one value and its own }.";
   if (has(/^The arrow =>/)) return "Write => on the same line as the parentheses before it.";
   if (has(/^Regular expression/)) return /\.replace(All)?\(\s*\//.test(code) ? 'Regular expressions do not work here. To change a sign everywhere, write text.replaceAll("a", "b").' : "Regular expressions do not work here. Use text.includes, text.indexOf, text.split or text.startsWith.";
-  if (has(/^Destructuring/)) return "Take each value by its name: const price = product.price;";
-  if (has(/^Default parameter/)) return "A parameter cannot have a default value here. Give the value in the call.";
+  if (has(/^Destructuring/)) return /[=(,]\s*\[|(?:const|let|var)\s*\[/.test(bare) ? "Take each value by its position: const first = list[0];" : "Take each value by its name: const price = product.price;";
   if (has(/^switch /)) return "Write if (…) { … } else if (…) { … } else { … } instead of switch.";
-  if (has(/^(?:Optional chaining|Nullish)/)) return "Test the value yourself, for example: if (product) { … }.";
+  if (has(/^Nullish/)) return "?? is not available here. If 0 or an empty text cannot happen, write || in its place. If they can, test the value first: if (visits === undefined) { … }.";
+  if (has(/^Default parameter/)) return "A parameter cannot have a default value here. Give the value in the call, or test it at the start of the function: if (end === undefined) { end = \"\"; }.";
+  if (has(/^Optional chaining/)) return "Test the value yourself, for example: if (product) { … }.";
   if (has(/^Bitwise operators/)) return "For “and”, write &&. For “or”, write ||.";
   if (has(/^for\.\.\.in|^the in operator/)) return "To go through an array, write for (const item of items).";
   if (has(/^Unsupported selector/) && /getElementById\(\s*["']#/.test(source)) return "getElementById takes the id alone, without #.";

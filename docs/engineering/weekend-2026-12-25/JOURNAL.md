@@ -486,3 +486,4 @@
 - Débogage : « The list of the stock room » (D-294).
 - Runner web : `tagName` existe, et une quarantaine de noms absents le disent (D-295). Défaut présent dans QA9.
 - Runner web : { once: true } fonctionne, console.error écrit, conseils justes pour Date, Set, Intl (D-296).
+- 51 réponses justes écrites autrement sur 29 activités JavaScript, un test les exige désormais partout, cinq conseils corrigés (D-297).
