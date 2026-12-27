@@ -3197,3 +3197,10 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Constat.** Jamais regardé avant ce jour. À 844 × 390, l'accueil, le tableur, un formulaire et une leçon JavaScript se lisent bien, sans débordement ; le menu de gauche défile jusqu'à Settings. Un doute : dans Safari, `100vh` compte la barre du navigateur, et le bas du menu peut rester caché dessous.
 
 **Décision.** Le menu prend la hauteur réellement visible (`100dvh`, lu par Safari depuis la version 15.4 ; l'ancienne valeur reste avant, pour les autres). **Limite.** Effet non observable ici : il faut un vrai iPhone.
+
+## D-361 — Relecture des leçons Finance : une erreur corrigée
+
+- **Pourquoi :** personne d'autre n'a relu ces leçons. J'ai relu les leçons et missions Finance et marketing (explication, exemple, erreurs fréquentes, réponse modèle), et recalculé une partie des exemples et des missions.
+- **Trouvé :** dans « Small samples: Fisher's exact test », l'exemple listait les répartitions « x = 1 … 11 ». La valeur 1 est impossible : 12 conversions et 10 personnes dans le témoin en laissent au moins 2. Le résultat (p = 0,03) était juste, vérifié avec SciPy. L'erreur existe aussi dans QA9. Corrigé, avec la raison. Dans « The normal distribution », « one week day in 44 » devient « one day in 44 ».
+- **Laissé :** « Harbor Pine » sans « & » dans la leçon sur le positionnement et ses exercices. Les exercices fusionnés ne se modifient pas, et le calcul n'en dépend pas.
+- **Limite :** même relecteur que l'auteur. Les règles de droit et des plateformes citées n'ont pas été revérifiées à la source ce jour.

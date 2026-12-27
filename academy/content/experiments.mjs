@@ -236,7 +236,7 @@ export const EXPERIMENT_LESSONS = [
     formula: { name: "Fisher's exact test", text: "P(x) = C(n_T, x) · C(n_C, c − x) ÷ C(N, c)   (x conversions in treatment, c in total)\nTwo-sided p = Σ P(x) over all x with P(x) ≤ P(observed)" },
     example: {
       context: "Control 3 / 10, treatment 9 / 11 (12 conversions among 21 units).",
-      steps: ["List the splits x = 1 … 11 of the 12 conversions with their hypergeometric probabilities", "Sum those no more likely than the observed x = 9", "Two-sided p = 0.03; SciPy's fisher_exact gives the same"],
+      steps: ["List the splits x = 2 … 11 of the 12 conversions with their hypergeometric probabilities (control has only 10 units, so treatment holds at least 2)", "Sum those no more likely than the observed x = 9", "Two-sided p = 0.03; SciPy's fisher_exact gives the same"],
       answer: "p = 0.03: surprising under no difference — with a very wide range of plausible effects.",
     },
     mistakes: [
