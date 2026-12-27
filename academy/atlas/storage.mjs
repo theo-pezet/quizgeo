@@ -331,7 +331,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
       db.close();
     } catch {}
     if (e?.name === "AtlasUnreadableError") {
-      throw Object.assign(Error("Your saved ATLAS work could not be read, so it was left untouched. " + (e?.message ?? e) + " You can still work in memory and export your new draft, but saving is disabled in this tab.", { name: "AtlasUnreadableError", cause: e.cause ?? e }));
+      throw Object.assign(Error("Your saved ATLAS work could not be read, so it was left untouched. " + (e?.message ?? e) + " You can still work in memory and export your new draft, but saving is disabled in this tab."), { name: "AtlasUnreadableError", cause: e.cause ?? e });
     }
     throw describeAtlasStorageError(e, { opening: true });
   }

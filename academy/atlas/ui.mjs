@@ -10,6 +10,7 @@
 
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { codeText } from "../code-text.mjs";
+import { rescueHtml } from "../rescue.mjs";
 import { focusModule, moduleRows } from "../module-path.mjs";
 import { practiseAgain } from "./practise-again.mjs";
 import { FOUNDATION_LESSONS } from "./foundations-lessons.mjs";
@@ -1173,6 +1174,7 @@ export function createAtlasUI(ctx) {
       `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is included in the complete global version 2 backup alongside Finance &amp; Analytics, the Python workspace and preferences, and its evidence is shown in the Skill passport on this device. The global version 1 compatibility export does not include ATLAS. Public activation stays blocked.</div>`) +
       saveStatusHtml() +
       storageNoticeHtml() +
+      (store.error()?.name === "AtlasUnreadableError" ? rescueHtml("atlas") : "") +
       pathHtml() +
       formsWorkspace.homeEntryHtml(["0A"], here) +
       modulesHtml +
