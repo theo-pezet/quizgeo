@@ -56,7 +56,7 @@ export const REVISED = {
 
 export const wording = (text) =>
   text
-    .replace(/(?<![\d.,])1 (percentage point|point|order|conversion)s\b/g, "1 $1")
+    .replace(/(^|[^\d.,])1 (percentage point|point|order|conversion)s\b/g, (_, before, word) => `${before}1 ${word}`)
     .replace(/\bp = 0(?![.\d])/g, "p < 0.0001")
     .replace(/\b(a|A) (?=(?:8\d?|11|18)(?:\.\d+)?%)/g, "$1n ");
 

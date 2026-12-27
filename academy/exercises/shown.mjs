@@ -7,7 +7,7 @@ const n2 = (x) => num(x, 2);
 const pct = (x) => `${n2(x)}%`;
 const signed = (x) => (x < 0 ? `−${n2(-x)}` : n2(x));
 const mean = (xs) => xs.reduce((t, x) => t + x, 0) / xs.length;
-const swap = (i, ...lines) => (steps) => steps.toSpliced(i, 1, ...lines);
+const swap = (i, ...lines) => (steps) => [...steps.slice(0, i), ...lines, ...steps.slice(i + 1)];
 
 // follow: a field that can be calculated from other answers, for progress.mjs.
 // exercise id -> { from: version it starts from, steps: (raw, expected by key, steps) => new steps }
