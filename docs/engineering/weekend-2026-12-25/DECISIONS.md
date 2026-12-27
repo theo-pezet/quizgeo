@@ -2882,3 +2882,17 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 **Contrôles.** 4 500 programmes tous différents, comparés à Chromium : 6 écarts, tous admis (focus relu dans la même instruction qu'un élément désactivé ou masqué ; le navigateur attend l'image suivante). Dix séries de feuilles de style au hasard sans écart. 968 progressions abîmées de plus, dont trois ont montré le point 3. Un test pour chaque correction ; ceux de l'aperçu et des Modules 4 à 12 vérifiés rouges avant.
 
 **Limites.** Comparaisons au hasard dans Chromium seul ; les tests ajoutés passent aussi dans Firefox et WebKit en CI, sauf ceux du dossier du Runner. Il n'y a pas de phase de capture. Un fichier emporté contient maintenant `:where( )`, expliqué par un commentaire. Relu par moi seul.
+
+## D-330 — La feuille de calcul comparée à un vrai tableur, au hasard
+
+**Constat.** Environ 32 500 formules tirées au hasard, avec le générateur corrigé en D-329, calculées ici et dans LibreOffice 24.2. Trois défauts :
+
+1. **Cellule vide** (feuilles avec tableaux, pas encore publiées) : `IF(A3="","à remplir","fait")` répondait toujours « fait ». C'est l'une des formules les plus écrites dans un tableur. Une cellule vide passée par `IFERROR` ou une recherche devenait « 0 » dans un texte.
+2. **Moyenne** (présent dans QA9) : `AVERAGE(B1,B2,B3)` comptait une cellule vide comme 0, alors que `AVERAGE(B1:B3)` la sautait. Même chose pour `MIN` et `MAX`.
+3. **Arrondi** (présent dans QA9) : `ROUND(8.325,2)` donnait 8,32 au lieu de 8,33. Sur les 10 000 montants de 0,005 à 99,995, 572 perdaient un centime.
+
+**Décision.** Une cellule vide est égale à un texte vide et à 0, et reste vide jusqu'au bout du calcul. Seule dans une cellule, elle s'affiche 0, comme dans un tableur. `ROUND` garde 15 chiffres avant d'arrondir.
+
+**Contrôles.** Quatre tests, tous rouges avant la correction. 422 tests Node de Finance et 13 tests navigateur des feuilles. Les réponses attendues des exercices ne changent pas.
+
+**Limites.** Excel et Google Sheets n'ont pas été ouverts. L'outil de tirage n'est pas dans le dépôt. Les refus expliqués (nombre de caractères négatif, critère sans nombre, `ROUND(x,-2)`) restent différents d'un vrai tableur, volontairement. Relu par moi seul.

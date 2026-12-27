@@ -537,3 +537,4 @@
 - PR 215 fusionnée, CI verte (18 contrôles). `academy/qa12-ready` avancée à `23d2953`.
 - Récapitulatif et rapport remis à jour ; relecture du Runner web, puis programmes au hasard comparés à Chromium : trois défauts corrigés (D-328).
 - Générateur de hasard défectueux trouvé dans deux tests et mes outils ; mesures refaites, sept écarts de plus corrigés (D-329). Le chiffre de 2 600 programmes donné pour D-328 était faux : il contenait des répétitions.
+- Passe complète après D-329 : 1 168 tests Node, 0 échec. Feuille de calcul comparée à LibreOffice sur environ 32 500 formules au hasard : trois défauts corrigés (D-330).
