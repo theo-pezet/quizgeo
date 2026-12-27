@@ -1149,7 +1149,7 @@ function settingsPage() {
       <label class="check"><input type="checkbox" id="pyEditorPref"${editor ? " checked" : ""}> Use CodeMirror in Python projects (beta): syntax colours, line numbers, search.</label>
       <p class="tiny muted">The simple editor stays available: untick to go back.</p>
       <div class="field"><label class="lbl" for="settings-code-size">Code size</label><div class="range-row"><input type="range" id="settings-code-size" min="12" max="20" step="1" value="${codeSize}" aria-describedby="settings-code-size-note"><output id="settings-code-size-value" for="settings-code-size">${codeSize}px</output></div></div>
-      <p class="tiny muted" id="settings-code-size-note">For every code editor of Academy.</p>
+      <p class="tiny muted" id="settings-code-size-note">For every code editor of Academy. On a touch screen, never less than 16px: an iPhone would enlarge the whole page at each tap.</p>
       <label class="check"><input type="checkbox" id="settings-code-wrap"${wrap ? " checked" : ""}> Wrap long lines in code editors</label>
       <p class="tiny muted">Only the display changes, never your code. A backup contains your theme and your Python editor choice, not the other settings.</p>
       <p class="tiny" id="settings-pref-status" role="status" aria-live="polite"></p>

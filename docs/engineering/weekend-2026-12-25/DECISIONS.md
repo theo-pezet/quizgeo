@@ -3151,3 +3151,27 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Un contrôle de plus en CI : les mêmes tests dans Firefox et WebKit. `ci-parts.test.mjs` refuse qu'il disparaisse. Rien d'autre ne change.
 
 **Contrôle.** Premier essai sur une branche jetable (`claude/try-isolation`) : 37 réussis sur 37 dans chacun des deux moteurs, aucun sauté. La barrière tenait donc déjà. Une PR complète compte maintenant 23 contrôles. **Limite.** WebKit de Playwright, pas le Safari d'un iPhone.
+
+## D-355 — Le paquet à publier est essayé dans le moteur de l'iPhone
+
+**Constat.** La répétition générale (le vrai paquet, trois adresses séparées, les en-têtes de production) ne tournait que dans Chromium. C'est pourtant ce que recevront les iPhone.
+
+**Décision.** Un contrôle de plus quand le paquet change : les mêmes six tests dans Firefox et WebKit. Le test publié garde ses exigences dans Chromium. Une seule adaptation, pour WebKit : il refuse bien qu'un autre site affiche le Runner, mais son message ne nomme pas l'adresse autorisée.
+
+**Contrôle.** Essai sur branche jetable : 11 réussis sur 12 au premier passage ; le douzième était ce message. JavaScript, formulaires, Python, sauvegarde et rechargement marchent dans les deux moteurs. **Limite.** Une simulation : ni Cloudflare Access, ni un vrai iPhone.
+
+## D-356 — Pandas, NumPy, SciPy et matplotlib dans le moteur de l'iPhone
+
+**Constat.** Ces bibliothèques n'avaient tourné que dans Chromium. Et deux tests du Module 7 et du projet 7 disaient « le contrôle scientifique lance celui-ci », alors qu'il ne les lançait pas : ils n'étaient joués qu'à la main.
+
+**Décision.** Le banc scientifique complet et ces leçons tournent aussi dans Firefox et WebKit, et les deux tests oubliés dans les trois moteurs. `ci-parts.test.mjs` refuse qu'un test compte sur ce contrôle sans y figurer.
+
+**Contrôle.** Essai sur branche jetable : tout passe du premier coup, projets 2 à 7 compris, avec les mêmes chiffres de référence. Dans WebKit, sur la machine de CI : pandas prêt en 3,5 s, un graphique en 2,7 s, SciPy en 4,4 s. **Limite.** Une machine de CI a plus de mémoire qu'un téléphone, et son réseau est local : un vrai iPhone peut être plus lent ou manquer de mémoire.
+
+## D-357 — Toucher un champ n'agrandit plus toute la page sur iPhone
+
+**Constat.** Safari agrandit la page quand on touche un champ écrit en moins de 16 px, et ne la réduit pas ensuite ([explication](https://weblog.west-wind.com/posts/2023/Apr/17/Preventing-iOS-Textbox-Auto-Zooming-and-ViewPort-Sizing)). Mesure au format téléphone : cellules du tableur 13 px, éditeurs de code 14 px, réponses et recherche 15 px. Presque tous les exercices étaient donc touchés, QA9 compris.
+
+**Décision.** Sur un écran tactile, aucun champ sous 16 px. Le zoom de la page n'est pas bloqué : des personnes en ont besoin. À la souris, rien ne change. Le réglage « Code size » le dit : sur un écran tactile, jamais moins de 16.
+
+**Contrôle.** `test_touch_fields.py` ouvre le tableur, trois ateliers et les pages avec un champ ; relu à l'écran. **Limites.** Environ 34 signes de code par ligne sur un téléphone, au lieu de 40. L'agrandissement lui-même n'a pas été vu : il faut un vrai iPhone. Les champs des pages écrites par l'apprenant, dans l'aperçu, gardent sa taille.
