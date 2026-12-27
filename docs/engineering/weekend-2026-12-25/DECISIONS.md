@@ -2946,3 +2946,13 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 **Contrôles.** Un test sur neuf navigateurs, un test de page avec et sans iPhone.
 
 **Limites.** C'est un avertissement, pas une protection : la vraie réponse est d'enregistrer la progression sur un serveur, avec un compte. À décider avec Théo, avant une ouverture au public. Je m'appuie sur l'annonce de 2020 et des rapports de bogues. Je n'ai rien vérifié sur un iPhone. Un site ajouté à l'écran d'accueil a son propre compteur ; je ne le conseille pas ici, faute d'essai.
+
+## D-335 — Promenades au hasard dans le moteur de l'iPhone
+
+**Méthode.** Douze promenades de cinq minutes dans WebKit (environ 34 000 clics, saisies et touches) : téléphone et grand écran, progression vide ou riche, date avancée de 40 jours.
+
+**Résultat.** Aucune erreur de script, aucune page sans titre. Un défaut : page « Your projects », le nom d'un long projet choisi dans la liste sortait de sa boîte et élargissait la page de 18 à 59 px. Mesuré sur les 15 choix : 3 en cause. Chromium n'a pas ce défaut. Ma première correction (`overflow: hidden`) n'avait aucun effet ; onze variantes mesurées, `contain: paint` règle le problème dans toutes les listes du site.
+
+**Contrôle.** Un nouveau test choisit chaque modèle sur un écran de téléphone, dans les deux moteurs.
+
+**Limite.** WebKit de Playwright sous Linux : le vrai Safari dessine les listes autrement et n'avait peut-être pas ce défaut.
