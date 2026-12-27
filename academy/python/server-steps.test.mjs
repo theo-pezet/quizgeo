@@ -57,7 +57,7 @@ test("other right ways of writing pass, and the questions tell the truth", { tim
   if (!py) return;
   const harness = py.globals.get("dict")();
   py.runPython(readFileSync(new URL("../python-runner/harness.py", import.meta.url), "utf8"), { globals: harness });
-  for (const x of SERVER_STEPS.exercises.filter((e) => e.kind !== "questions")) for (const code of OTHERS[x.id.slice(8)]) for (const seed of [1, 7, 12345]) {
+  for (const x of SERVER_STEPS.exercises.filter((e) => e.id.startsWith("py9.srv-") && e.kind !== "questions")) for (const code of OTHERS[x.id.slice(8)]) for (const seed of [1, 7, 12345]) {
     const ns = py.globals.get("dict")();
     await harness.get("run_main")(code, ns);
     const failed = harness.get("run_tests")(ns, x.tests, seed, "").toJs({ dict_converter: Object.fromEntries }).filter((r) => !r.ok);

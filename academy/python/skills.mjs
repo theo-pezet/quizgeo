@@ -79,6 +79,7 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("http-requests", "interpret", "Interpret retryable statuses, pagination loops and response evidence"),
   S("web-apis-and-secrets", "write", "Use injected transports, safe headers and bounded retry policies"),
   S("web-apis-and-secrets", "interpret", "Explain safe API-key handling and secret-free logs"),
+  S("sql-from-python", "read", "Say what an UPDATE or a DELETE changes, and how to undo it"),
   S("sql-from-python", "write", "Create SQLite schemas and query them with parameters"),
   S("sql-from-python", "interpret", "Explain joins, NULL aggregates and parameterised queries"),
   S("sql-queries", "read", "Read one table in SQL: choose columns, keep rows, sort and count"),

@@ -2459,3 +2459,17 @@ Aucune leçon ne parlait de vendre ailleurs que sur son propre site, alors que c
 « 1,8 % de conversion, est-ce bien ? » Le mot « benchmark » n'apparaissait que deux fois, sans explication. Leçon `exec.benchmark`, chapitre 9 : la part de marché (grandir et perdre du terrain à la fois), la comparaison à visiteurs égaux (le total trompe, les groupes disent la vérité), et l'écart à combler en premier, compté en euros. Les deux réponses sortent aussi souvent l'une que l'autre dans chaque exercice à choix.
 
 **Limites.** Chiffres et études inventés. Aucune source réelle de comparaison n'est conseillée. Le troisième exercice compte les retours sur les commandes d'aujourd'hui, et ne chiffre ni le travail à faire ni les retours des commandes ajoutées.
+
+## D-288 — SQL : changer une base sans rien perdre
+
+En relisant la liste complète des 419 activités web et Python, un vrai trou : tout le SQL du cours ne fait que lire. `UPDATE … WHERE`, `DELETE`, `ROLLBACK` n'étaient enseignés nulle part, alors qu'un mot oublié change toute une table. Trois activités dans le module « serveur » :
+
+- `py9.sql-every-price`, lecture : 214 prix changés d'un coup, comment revenir, pourquoi regarder avec `SELECT` d'abord, `= NULL`, une remise passée deux fois, la copie de la base ;
+- `py9.sql-price` : changer un seul prix et garder l'ancien, les deux ou rien, dans une transaction ;
+- `py9.sql-forget` : une cliente demande à être oubliée ; effacer la personne et garder les montants.
+
+**Contrôles.** La fenêtre des questions est rejouée ligne par ligne sur une vraie table de 214 produits, réponses identiques. Seize réponses fausses refusées, quatre autres bonnes écritures acceptées, 60 graines par exercice, dix mutants tués.
+
+**Choix.** Un test déjà publié fixe le module 6 à 15 activités : je ne l'ai pas modifié, les activités sont placées dans un module absent de QA9.
+
+**Limites.** SQLite seulement ; ni verrous ni accès simultanés. Le droit des données est réduit à une règle de bon sens, avec renvoi à un comptable ou un avocat. Les copies et les exports sont cités, pas traités. Les index et la lenteur d'une requête restent absents.
