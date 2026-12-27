@@ -508,3 +508,4 @@
 - Mission « The best month ever » (D-312).
 - SQL : comparer des campagnes d'âges différents (D-313).
 - Leçons : choisir un prix, publier sans payer (D-314).
+- Vérification des affirmations Python et web : rien de faux trouvé (OWASP 2025, dix redirections de Google). Chapitres longs en groupes, prochaine leçon proposée (D-315).

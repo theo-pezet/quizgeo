@@ -2701,3 +2701,11 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Sources.** Prix personnalisé par un programme, à annoncer dans l'Union européenne : [Charles Russell Speechlys](https://www.charlesrussellspeechlys.com/en/insights/expert-insights/commercial/2020/enforcement-and-modernisation-directive-eu-20192161-the-omnibus-directive/). Petite part des abonnés touchée : [Socialinsider](https://www.socialinsider.io/blog/social-media-statistics-2026/), chiffres très variables d'une source à l'autre, donc aucun chiffre donné.
 
 **Limites.** Trois villes supposées semblables (dit). TVA à 20 % seulement. Chiffres inventés.
+
+## D-315 — Les longs chapitres en groupes, et la prochaine leçon
+
+**Constat.** Les ajouts du week-end ont porté le chapitre Acquisition à seize leçons, en une seule liste : sur téléphone, plus de 3 600 px sans un seul repère. Business Finance en compte vingt.
+
+**Décision.** `content/groups.mjs` range les chapitres longs en groupes titrés. Seul l'affichage change : ni les identifiants, ni l'ordre du programme, ni le travail enregistré. Dès qu'un exercice a été fait dans un chapitre, une ligne propose la première leçon non commencée. Un test vérifie que chaque leçon figure une seule fois, jamais avant celle sur laquelle elle s'appuie dans le même chapitre, et qu'un chapitre de plus de neuf leçons a des groupes.
+
+**Limites.** Le tri et les titres sont mon jugement. « Commencée » veut dire une réponse donnée, pas une leçon acquise. Tablette et téléphone simulés.
