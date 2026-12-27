@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`17e85ba`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`6ee2bfc`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -163,6 +163,7 @@
 | 217 | `e27abcd` | Tableur et Git comparés aux vrais outils, iPhone sous iOS 15 (D-330 à D-332) |
 | 218 | `775b53b` | Tout le site testé dans le moteur de l'iPhone (D-333) |
 | 219 | `17e85ba` | Sept jours sur iPhone, listes longues (D-334, D-335) |
+| 220 | `6ee2bfc` | Conseils Python : graphiques, SciPy, habitudes d'un autre langage (D-336, D-337) |
 
 ## C. Développements
 
@@ -222,7 +223,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 337 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 342 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -297,6 +298,11 @@ Les 337 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | WebKit : un long choix dans une liste élargissait la page | Le texte sortait de sa boîte | Texte coupé, test sur chaque choix (D-335) |
 | Graphiques : pour `ax.ylabel(…)`, la page conseillait « clabel » (QA9 aussi) | Proposition de Python répétée sans contrôle | Conseils propres à matplotlib et SciPy (D-336) |
 | Python : `items.length` ou `math.min(…)` recevaient un conseil vague ou faux (QA9 aussi) | Noms d'un autre langage, inconnus de Python | L'écriture de Python est donnée, avec le nom de la variable (D-337) |
+| JavaScript : `items.count()` proposait « round », `raise Error` proposait « false » (QA9 aussi) | Le nom JavaScript le plus proche était cherché en premier | L'écriture de JavaScript est donnée ; chaque écriture proposée est jouée dans le Runner (D-338) |
+| SQL : conseil général, parfois à côté, pour des fautes courantes (`COUNT DISTINCT name`, `= None`, `= MAX(price)`) (QA9 aussi) | SQLite s'arrête un mot trop tard | La forme de la requête donne la cause ; chaque correction proposée est jouée dans SQLite (D-339) |
+| Tableur : `and`, `==`, `!=`, `=>`, `²` refusés sans dire quoi écrire (QA9 aussi) | Seuls les noms de fonctions étaient expliqués | L'écriture juste est donnée, et calculée dans les tests (D-340) |
+| Git : `git remove` proposait `git remote`, `git undo` et `git save` restaient sans aide (QA9 aussi) | Seule l'orthographe était comparée | La commande qui fait ce travail est donnée (D-341) |
+| CSS : « check the spelling » pour `text-align: middle` ou `display: center`, bien orthographiés (QA9 aussi) | Un seul conseil par défaut pour toutes les valeurs refusées | Le mot juste ou la bonne propriété est donné, et accepté par l'analyseur (D-342) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -309,7 +315,7 @@ Les 337 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 
 ## F. Validation
 
-- **Node :** 1 175 tests réussis le 27 décembre (après D-335), 0 échec, 0 ignoré.
+- **Node :** 1 327 tests réussis le 27 décembre (après D-340), 0 échec, 0 ignoré.
 - **Navigateur :** suites en CI sur Chromium, Firefox et WebKit. Chromium seul en local. Jusqu'au 27 décembre, seuls ATLAS et l'isolation Python passaient dans WebKit ; tout y passe depuis D-333. PR 134 : 14 contrôles verts sur 14.
 - **Correcteur :** pour les modules ATLAS, des solutions correctes et des programmes faux sont essayés sur plusieurs tirages.
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python. En Finance, les données sont aussi intactes, mais QA9 cesse d'enregistrer tant qu'un exercice créé après QA9 est ouvert ; un premier essai, le 25 décembre, ne l'avait pas vu. QA9 est figée ; QA12 et les suivantes n'ont plus ce défaut (D-065).
