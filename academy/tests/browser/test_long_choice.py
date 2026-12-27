@@ -9,7 +9,7 @@ def test_every_template_fits_the_screen_of_a_phone(browser, base_url):
     page.goto(base_url)
     page.wait_for_selector("#nav button", state="attached")
     act(page, "mission")
-    act(page, "py-pjshow-campaign-report")
+    page.locator("[data-action^='py-pjshow-']:visible").first.click()
     choice = page.locator("#pyNewTemplate")
     choice.wait_for()
     count = choice.locator("option").count()
