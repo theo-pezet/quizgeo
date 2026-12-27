@@ -806,11 +806,18 @@ const isText = (x) => typeof x === "string";
 const isCell = (x) => isText(x) || Number.isFinite(x);
 const isTable = (t) => isRecord(t) && listOf(t.columns, isText) && listOf(t.rows, (row) => listOf(row, isCell));
 const isSheet = (x) => isRecord(x) && isRecord(x.cells) && listOf(x.variants, (v) => isRecord(v) && isRecord(v.cells) && isRecord(v.expected));
+// The two charts that exercises draw: columns, or lines with a level to reach.
+const areNumbers = (v) => listOf(v, Number.isFinite) && v.length > 0;
+const isChart = (c) =>
+  isRecord(c) && isText(c.title) && listOf(c.labels, isText) &&
+  (c.type === "line"
+    ? listOf(c.series, (x) => isRecord(x) && isText(x.name) && areNumbers(x.values)) && c.series.length > 0 && (c.reference == null || (isRecord(c.reference) && isText(c.reference.name) && Number.isFinite(c.reference.value)))
+    : c.type === undefined && areNumbers(c.values));
 export function showable(shown) {
   return isRecord(shown) && isText(shown.context) && isText(shown.question) && listOf(shown.data, isRecord) &&
-    (shown.chart == null || isRecord(shown.chart)) && (shown.table == null || isTable(shown.table)) && (shown.sheet == null || isSheet(shown.sheet)) &&
+    (shown.chart == null || isChart(shown.chart)) && (shown.table == null || isTable(shown.table)) && (shown.sheet == null || isSheet(shown.sheet)) &&
     shown.fields?.length > 0 && listOf(shown.fields, (f) => isRecord(f) && isText(f.key) && /^[A-Z]\d+$/.test(f.key) === (shown.sheet != null) && isText(f.label) &&
-      (f.type === "choice" ? listOf(f.options, isText) && Number.isInteger(f.expected) && f.expected >= 0 && f.expected < f.options.length : shown.sheet != null || Number.isFinite(f.expected)));
+      (f.type === "choice" ? listOf(f.options, isText) && Number.isInteger(f.expected) && f.expected >= 0 && f.expected < f.options.length : Number.isFinite(f.expected) || (shown.sheet != null && (isText(f.expected) || typeof f.expected === "boolean"))));
 }
 // The open exercise of a slot. Figures that cannot be shown are made again from
 // the frozen generator and case number: the same exercise, with its help.

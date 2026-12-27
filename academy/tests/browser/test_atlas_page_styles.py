@@ -14,7 +14,7 @@ COMPARE = """([want, colours]) => {
   const seen = (e) => { const style = getComputedStyle(e); return Object.fromEntries([...style].map((name) => [name, style.getPropertyValue(name)])); };
   const numbers = (value) => (value.match(/[\\d.]+/g) ?? []).map(Number);
   const far = (a, b) => a.some((x, i) => Math.abs(x - b[i]) > 1.5);
-  // Rules of the page itself, without the two of the preview.
+  // Rules of the page itself, without the layer of the preview.
   const ruled = (e) => [...document.styleSheets].flatMap((s) => [...s.cssRules]).flatMap((r) => (r.media ? (matchMedia(r.media.mediaText).matches ? [...r.cssRules] : []) : [r])).slice(want.base).some((r) => e.matches(r.selectorText));
   all.forEach((e, i) => {
     if (tags[i] === "body") return; // the preview gives it colours and margins of its own
@@ -47,7 +47,22 @@ def test_the_correctors_read_a_page_as_the_browser_does(js_browser):  # noqa: F8
             for case in cases[part]:
                 page.emulate_media(color_scheme=case.get("scheme", "light"))
                 page.set_content(case["html"])
-                found = page.evaluate(COMPARE, [{"tags": case["tags"], "read": case["read"][index], "base": 2}, part == "pages"])
+                found = page.evaluate(COMPARE, [{"tags": case["tags"], "read": case["read"][index], "base": 1}, part == "pages"])
                 gaps += [(case["id"], width, *gap) for gap in found]
         page.close()
     assert gaps == [], (len(gaps), gaps[:8])
+
+
+def test_a_rule_for_everything_wins_over_the_plain_look(js_browser):  # noqa: F811
+    """“* { margin: 0; padding: 0 }” is the first line of many style sheets (D-329)."""
+    made = json.loads(subprocess.run(["node", "--input-type=module", "-e", """
+      import { renderPreviewDocument } from "./atlas/render.mjs"; import { pagePreview } from "./atlas/page-engine.mjs";
+      const css = "* { padding: 0; font-size: 20px; }";
+      console.log(JSON.stringify([renderPreviewDocument({ html: "<main><p>Lamp</p></main>", css }).srcdoc, pagePreview(`<style>${css}</style><main><p>Lamp</p><button>Add</button></main>`)].map((x) => (typeof x === "string" ? x : x.srcdoc))));
+    """], cwd=ACADEMY, capture_output=True, text=True, check=True).stdout)
+    page = js_browser.new_page()
+    for html in made:
+        page.set_content(html)
+        assert page.evaluate("[getComputedStyle(document.body).paddingTop, getComputedStyle(document.body).backgroundColor, ...[...document.querySelectorAll('button')].map((b) => getComputedStyle(b).fontSize)].join()").startswith("0px,rgb(255, 255, 255)")
+    assert page.evaluate("getComputedStyle(document.querySelector('button')).fontSize") == "20px"
+    page.close()

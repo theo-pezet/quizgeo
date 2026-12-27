@@ -176,6 +176,18 @@ function buildDomApi(root, nodes, options) {
     return found;
   }
 
+  // The element and its parents, from the inside out: the way of a click.
+  function path(id) {
+    const list = [];
+    const inside = (node) => {
+      const found = node.id === id || (node.children ?? []).some(inside);
+      if (found && node.kind === "element") list.push(node.id);
+      return found;
+    };
+    inside(root);
+    return list;
+  }
+
   function getText(id) {
     return textContent(nodeById(id));
   }
@@ -239,7 +251,7 @@ function buildDomApi(root, nodes, options) {
     return list;
   }
 
-  return { root, nodeById, query, resolveTarget, getText, setText, classOp, elementList, mode: options.mode };
+  return { root, nodeById, query, resolveTarget, path, getText, setText, classOp, elementList, mode: options.mode };
 }
 
 export function createVirtualDom(document) {

@@ -22,7 +22,7 @@ ${body.trim()}
 ${script}</body>
 </html>
 `;
-const LOOK = "/* The plain look that Academy gives to every page. */\n";
+const LOOK = "/* The plain look that Academy gives to every page. :where( ) lets each of your own rules win. */\n";
 const PLAIN = BASE.replace(/\n:where\(a\[data-outside\]\).*$/m, ""); // a mark of the preview
 const YOURS = "\n\n/* Your CSS. */\n";
 const picture = (name) => decodeURIComponent(SHOP_PICTURES[name].uri.slice(SHOP_PICTURES[name].uri.indexOf(",") + 1));
