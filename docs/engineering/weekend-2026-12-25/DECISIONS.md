@@ -2624,3 +2624,9 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Vérification.** Aucune des fautes glissées une à une dans les fonctions demandées ne passe, après ajout d'un cas (limites essayées dans le désordre). Les fautes restantes touchent le programme donné ou sont équivalentes.
 
 **Limites.** L'arbre compte les erreurs, là où scikit-learn mesure le mélange des groupes (dit). Forêt aléatoire et recherche de réglages seulement nommées. Kubernetes, AWS et « cloud » mènent à la lecture d'un projet : le sujet lui-même n'est pas enseigné.
+
+## D-307 — D'abord le petit modèle
+
+**Décision.** Un exercice de plus dans « un modèle de langage dans votre programme » : `py9.llm-route`. Une réponse déjà donnée, sinon le petit modèle, sinon le grand, sinon une personne ; les deux appels sont payés. C'est la première cause de facture trop haute d'un assistant, et rien n'en parlait.
+
+**Limites.** Modèles simulés, prix inventés. Garder une réponse n'est juste que si elle vaut pour tout le monde : dit dans la documentation de l'exercice, non contrôlé par les tests.

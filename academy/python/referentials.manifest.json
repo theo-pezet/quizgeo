@@ -252,6 +252,7 @@
     "py9.llm-named@1": "b0476351ebe72c986b67610cdd5bc1150bfc377cf48dcfa93889db89db84e9c9",
     "py9.llm-next-word@1": "e258db12bb91010c03456a2815fe0183e0e3be422bb80102a44174ccaf2bdf23",
     "py9.llm-quotes@1": "abdca0ea50c87e677455f329d232237edf927b04e16161a58ead9ce0079fb313",
+    "py9.llm-route@1": "bb63e6c6ee72902176c58422b42a4d1ff252f3c6db126f1c7b7fa2998cdde51b",
     "py9.llm-search@1": "dde09c2c566ff85837f3c47f13d781fe1517c5456acb3609824d599d18b1829b",
     "py9.llm-tokens@1": "14713baa67cc1d628f4b5f18da11258760cf5e8fd2de0f86ddf5b853daaea504",
     "py9.llm-trust@1": "b781cf46cbb59885b6f6740d21c7dda9f9e48e82008f4e63b5a1ec409cba3387",

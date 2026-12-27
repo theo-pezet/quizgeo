@@ -3837,6 +3837,21 @@
    ]
   },
   {
+   "id": "python:py9.llm-route",
+   "version": 1,
+   "module": "language-model-steps",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.language-models-in-code.write",
+    "python.dictionaries.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
    "id": "python:py9.llm-search",
    "version": 1,
    "module": "language-model-steps",
@@ -7000,6 +7015,16 @@
    "from": "python:py9.llm-again",
    "type": "practises",
    "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.llm-route",
+   "type": "practises",
+   "to": "concept:language-models-in-code"
+  },
+  {
+   "from": "python:py9.llm-route",
+   "type": "practises",
+   "to": "concept:conditionals"
   },
   {
    "from": "python:py9.llm-search",

@@ -829,7 +829,7 @@ def test_equal():
     _ask(rows, ["days", "orders"], ("days", 80))
     _ask(rows, ["orders", "days"], ("orders", 7))
     _ask(_rows((1, 0, 0), (2, 0, 1), (3, 0, 0), (4, 0, 1)), ["days"], ("days", 2))
-    _ask(_rows((1, 0, 0), (9, 0, 1), (16, 0, 0), (24, 0, 1)), ["days"], ("days", 9))
+    _ask(_rows((1, 0, 0), (9, 0, 1), (10, 0, 0), (40, 0, 1)), ["days"], ("days", 9))
 
 def test_no_question():
     """No question helps: None."""
