@@ -479,3 +479,4 @@
 - Web : « The page that asks for a quote » (D-290).
 - Recherche : un mot écrit dans deux lignes de synonymes ne menait plus qu'à la dernière (« gdpr », « hosting », « cta »…). Les deux sujets sont maintenant trouvés.
 - SQL : « the report that reads everything » (D-291) ; garde sur les synonymes de la recherche.
+- Mission « The lamp that gets too hot » : rappel de produit et message de crise (D-292).

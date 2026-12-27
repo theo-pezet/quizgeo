@@ -2499,3 +2499,11 @@ La compétence « page d'arrivée » n'avait qu'un exercice : une compétence pr
 **Contrôles.** 60 tirages sans échec, huit mauvaises réponses refusées, deux autres bonnes réponses acceptées. Les mutants survivants ne changent que les données d'exemple. Le même genre de doublon a été cherché dans tout le code : cinq cas aux valeurs identiques, sans effet.
 
 **Limites.** SQLite seulement ; index sur plusieurs colonnes et coût des écritures seulement cités. La durée n'est pas mesurée, seul le plan est lu.
+
+## D-292 — Mission : la lampe qui chauffe trop
+
+Aucune activité ne parlait de crise, alors qu'un directeur marketing en écrit souvent le premier message. Dix-septième mission : quatre messages de clients, un fournisseur qui demande d'attendre, 500 lampes vendues. L'apprenant mesure le problème lui-même (le nombre de plaintes mesure ceux qui écrivent, pas les lampes dangereuses), compare les deux erreurs possibles, compte les réponses lieu par lieu, chiffre le rappel, puis écrit au propriétaire et aux acheteurs. La réponse modèle dit le danger et « débranchez » avant de parler d'argent.
+
+**Contrôles.** Chaque chiffre recalculé dans un test séparé, erreurs habituelles nommées, parcours complet à 390 px. La règle européenne citée (choix entre au moins deux solutions : réparation, remplacement, remboursement ; modèle d'avis de rappel) a été vérifiée par une recherche : règlement (UE) 2023/988, articles 36 et 37, et règlement d'exécution 2024/1435.
+
+**Limites.** Cas et chiffres inventés ; 6 lampes sur 40 est un petit essai, c'est dit. Pas un conseil juridique : l'autorité à prévenir, les délais et le modèle d'avis ne sont pas détaillés. Le texte de l'apprenant n'est pas noté.

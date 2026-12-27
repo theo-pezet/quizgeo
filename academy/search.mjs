@@ -116,6 +116,7 @@ const NAMES = Object.entries({
   "benchmark, benchmarks, benchmarking, market share, industry average, sector average, competitor, competitors, competitive analysis, competition, simpson, simpson's paradox, part de marché, concurrent, concurrence": "compare yourself with the others",
   "brief, creative brief, agency brief, choose an agency, freelance, freelancer, contract, contracts, supplier contract, in-house, outsourcing, negotiation, prestataire": "work with an agency",
   "sql index, create index, slow query, slow queries, query plan, explain query plan, database performance, optimize sql, full table scan": "report that reads everything",
+  "crisis, crisis communication, crisis management, product recall, recall, bad buzz, emergency, rappel de produit, communication de crise": "lamp that gets too hot",
   "update set, sql update, sql delete, delete from, commit, rollback, insert into, update without where": "214 rows changed",
   "gdpr, rgpd, right to be forgotten, right to erasure, delete personal data, personal data, anonymize, anonymise, droit à l'oubli": "a customer asks to be forgotten",
   "request a quote, quote form, lead form, lead generation page, b2b page, social proof, testimonial, testimonials, landing page b2b, devis": "asks for a quote",

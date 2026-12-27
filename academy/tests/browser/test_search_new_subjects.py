@@ -50,6 +50,7 @@ import pytest
     ("brand awareness", "Be known by people who do not buy today"),
     ("sell on amazon", "Sell through somebody else: a marketplace, a reseller"),
     ("industry average", "Compare yourself with the others: benchmarks and market share"),
+    ("crisis communication", "The lamp that gets too hot"),
     ("slow query", "Repair: the report that reads everything"),
     ("rollback", "214 rows changed"),
     ("gdpr", "A customer asks to be forgotten"),
