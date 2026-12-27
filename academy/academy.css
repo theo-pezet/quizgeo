@@ -200,6 +200,11 @@ textarea,
 select {
   font: inherit;
 }
+/* In WebKit, a long chosen option runs out of its box and widens the page. */
+select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 button {
   cursor: pointer;
   color: inherit;
