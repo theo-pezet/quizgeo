@@ -7,6 +7,7 @@
 // "chapter:<id>" and "lesson:<id>", for actions starting with "l-", and
 // for the form "item".
 
+import { groupsOf, nextHere } from "./content/groups.mjs";
 import { offerHtml, unsent } from "./unsent.mjs";
 import { CHAPTERS, lessonById, itemOf, lessonSkills, exerciseFor } from "./content/index.mjs";
 import { beginItem, submitItem, nextItem, slotOf, help, helpOf, note, recommendation } from "./progress.mjs";
@@ -112,20 +113,23 @@ export function createLessonsUI(ctx) {
     const c = CHAPTERS.find((x) => x.id === id);
     if (!c) return overview();
     const n = CHAPTERS.indexOf(c) + 1;
+    const next = nextHere(c, (lid) => attemptsOf(lid).length > 0);
     return (
       `<div class="actions back">${btn("← All chapters", "l-overview")}</div>` +
       heading(`CHAPTER ${n}`, esc(c.title), esc(c.summary)) +
-      (c.lessons.length
-        ? `<div class="section"><div class="rows">${c.lessons
+      (next ? `<div class="section notice"><strong>Next in this chapter:</strong> ${esc(lessonById[next].title)}<div class="actions">${btn("Open the lesson", "l-lesson-" + next, true)}</div></div>` : "") +
+      groupsOf(c)
+        .filter(([, ids]) => ids.length)
+        .map(([title, ids]) => `<div class="section">${title ? `<h2>${esc(title)}</h2>` : ""}<div class="rows">${ids
             .map((lid) => {
               const l = lessonById[lid];
               const pre = l.prerequisites.map((p) => lessonById[p]?.title).filter(Boolean);
               return `<button class="listrow" data-action="l-lesson-${l.id}"><span class="grow"><strong>${esc(l.title)}</strong><small>${esc(l.summary)} ${l.minutes} min${pre.length ? " · Builds on: " + esc(pre.join(", ")) : ""}</small></span><span class="status">${status(l)}</span><span aria-hidden="true">›</span></button>`;
             })
-            .join("")}</div></div>`
-        : "") +
+            .join("")}</div></div>`)
+        .join("") +
       ((c.missions ?? []).length
-        ? `<div class="section"><h2>Professional mission</h2><div class="rows">${c.missions
+        ? `<div class="section"><h2>Professional mission${c.missions.length > 1 ? "s" : ""}</h2><div class="rows">${c.missions
             .map((mid) => {
               const m = lessonById[mid];
               return `<button class="listrow" data-action="l-lesson-${m.id}"><span class="grow"><strong>${esc(m.title)}</strong><small>${esc(m.summary)} About ${m.minutes} min · Builds on: ${esc(m.prerequisites.map((p) => lessonById[p]?.title).filter(Boolean).join(", "))}</small></span><span class="status">${missionStatus(m)}</span><span aria-hidden="true">›</span></button>`;

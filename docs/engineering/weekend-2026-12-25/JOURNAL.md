@@ -508,3 +508,6 @@
 - Mission « The best month ever » (D-312).
 - SQL : comparer des campagnes d'âges différents (D-313).
 - Leçons : choisir un prix, publier sans payer (D-314).
+- PR 207 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `5a935ec`.
+- Vérification des affirmations Python et web : rien de faux trouvé (OWASP 2025, dix redirections de Google). Chapitres longs en groupes, prochaine leçon proposée (D-315).
+- Deux exercices : classer les clients, produits achetés ensemble (D-316). PR 207 fusionnée.
