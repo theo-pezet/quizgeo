@@ -7,6 +7,7 @@
 // Module 1B has no JavaScript: its page is read and drawn here (page-engine.mjs),
 // in an iframe without scripts, and the Runner is not needed. Module 12 has Git
 // commands: git-engine.mjs plays them in memory, and git-view.mjs shows the result.
+import { whenReleased } from "../pointer.mjs";
 import { codeText } from "../code-text.mjs";
 import { moduleRows } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
@@ -338,7 +339,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (mine !== ticket) return;
     view.result.saved = written?.ok ? "saved" : "failed";
     paint();
-    if (view.id === id) refreshHistory();
+    if (view.id === id) whenReleased("forms-history", refreshHistory);
   }
 
   function stop() {

@@ -7,6 +7,7 @@
 // evidence of correct behaviour on the tested cases only; hints and the
 // solution are recorded and shown; documentation and Stop cost nothing.
 
+import { whenReleased } from "../pointer.mjs";
 import { focusHeading, focusModule, moduleRows } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { MODULES, PARTS, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./content/index.mjs";
@@ -972,7 +973,7 @@ export function createPythonUI(ctx) {
     } else {
       el.dataset.state = "saved";
       el.textContent = "Saved on this device";
-      refreshVersions();
+      whenReleased("py-versions", refreshVersions);
     }
   }
   function showInputSaveState(el) {
@@ -1446,7 +1447,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
             savedEl.dataset.state = "saved";
             savedEl.textContent = "Saved on this device";
           }
-          refreshVersions();
+          whenReleased("py-versions", refreshVersions);
         }
         record.state = state;
         return state;

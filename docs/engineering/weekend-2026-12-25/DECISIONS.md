@@ -3103,3 +3103,11 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Décision.** Ces formes sont lues, et la ligne à écrire est donnée. `query` est laissé de côté : c'est aussi un nom courant pour interroger une base.
 
 **Contrôle.** Aucune solution du cours n'est soupçonnée. **Limite.** Absent de QA9.
+
+## D-349 — Un clic ne se perd plus quand un enregistrement se termine
+
+**Constat.** CI de la PR 222, Firefox : un clic sur « Restore » sans effet. Cause : la fin d'un enregistrement redessine la liste des versions ; si le doigt est posé à ce moment, le bouton appuyé n'existe plus au relâchement et le navigateur n'envoie pas de clic. Today et Learn avaient déjà cette protection, pas les listes de versions d'ATLAS ni de Python.
+
+**Décision.** `pointer.mjs` : ces listes attendent que le doigt soit levé et le clic arrivé. Rien d'autre ne change.
+
+**Contrôle.** Un test appuie, laisse l'enregistrement finir, puis relâche : rouge sans la protection dans le module JavaScript, vert avec. **Limite.** Défaut rare, présent dans QA9.
