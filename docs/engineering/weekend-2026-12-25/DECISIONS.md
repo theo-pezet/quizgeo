@@ -2529,3 +2529,14 @@ Le premier laboratoire JavaScript (Modules 2 et 3) avait le même défaut, avec 
 **Menace.** Aucune nouvelle fonction de l'hôte n'est exposée : `tagName` lit la balise d'un élément de la page virtuelle déjà lisible, les autres ne font que lever une erreur. `LIMITS`, l'isolation et les contrats de page sont inchangés.
 
 **Limites.** Un programme qui teste `if (element.closest)` s'arrête désormais avec un message au lieu de continuer. Un test non publié (Module 10) attendait `undefined` pour `hidden` : il attend maintenant le message. `document.body`, `document.title` et les propriétés rares de l'événement ne sont pas traités.
+
+## D-296 — Runner web : quatre-vingts habitudes essayées une par une
+
+Suite de D-295 : j'ai fait exécuter quatre-vingts lignes que l'on trouve partout, et lu chaque réponse.
+
+- `addEventListener(…, { once: true })` était accepté et ignoré : la fonction repartait à chaque clic. Il fonctionne maintenant, et l'essai le prouve avec trois clics.
+- `document.body`, `document.title`, `getElementsByClassName`, `createTextNode`… valaient `undefined` ou donnaient un message vague : message et conseil.
+- `console.error`, `warn`, `info`, `debug`, `table` arrêtaient le programme : ils écrivent comme `log`.
+- Conseils faux corrigés : `Date.now()` répondait « Did you mean Math? », `new Set` proposait un objet au lieu de `filter`, `$`, `confirm`, `Intl` et `structuredClone` recevaient « mettez des guillemets ».
+
+**Limites.** Essais faits sur une page de liste seulement. `console.table` écrit une ligne simple, pas un tableau. `document.cookie` reste `undefined`. Les conseils sont relus par moi seul.

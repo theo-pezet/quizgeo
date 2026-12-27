@@ -202,7 +202,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 295 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 296 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -260,6 +260,7 @@ Les 295 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Réponses de lecture Python coupées en colonnes sur téléphone (D-284) | le nom de fichier mis en forme devenait un bloc séparé | réponse dans un seul bloc, test ajouté |
 | Dix-huit mots de la recherche ne menaient plus à leur premier sujet (D-288 et avant) | deux lignes de synonymes avec le même mot : la dernière effaçait la première sans rien dire | un mot peut mener à plusieurs sujets, test ajouté |
 | Un écouteur pour toute une liste refusé sans explication (présent dans QA9) | `event.target.tagName` et une quarantaine d'autres noms valaient `undefined` dans le Runner | vraie valeur pour `tagName`, message et conseil pour les autres (D-295) |
+| `{ once: true }` accepté et ignoré dans l'atelier web (présent dans QA9) | le troisième argument de `addEventListener` n'était pas lu | la fonction ne part qu'une fois (D-296) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

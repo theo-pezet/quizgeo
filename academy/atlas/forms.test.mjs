@@ -235,6 +235,9 @@ test("what a browser knows is given, or refused with advice: never undefined wit
     assert.equal(r.error?.name, "UnsupportedApiError", name);
     assert.match(r.error.message, new RegExp(`^${name} is not available in this workspace\\. [A-Z].*\\.$`), name);
   }
+  for (const name of ["body", "title", "documentElement", "getElementsByClassName", "createTextNode"]) assert.equal((await once(`console.log(document.${name});`)).error?.name, "UnsupportedApiError", name);
+  const messages = await once('console.error("a"); console.warn("b", 2); console.info("c");');
+  assert.deepEqual(messages.console.map((c) => c.args.map((a) => a.value)), [["a"], ["b", 2], ["c"]]);
   // Read-only, as in a browser, and nothing new can be reached through them.
   assert.equal((await once('document.querySelector("#name").tagName = "SCRIPT";')).status, "error");
 });
@@ -252,6 +255,10 @@ test("gestures follow what a user can do", async () => {
   assert.equal((await run(count, [enter, enter])).steps[2].readings[1].text, "2");
   const off = await run(count + 'document.querySelector("#send").disabled = true;', [enter, { type: "click", target: "send", value: null }]);
   assert.deepEqual(off.steps.map((s) => s.submitted), [null, null, null], "a disabled button blocks click and Enter");
+  // { once: true } was ignored: the function ran at each click.
+  const single = await run('let n = 0;\ndocument.querySelector("#send").addEventListener("click", function (event) { event.preventDefault(); n = n + 1; document.querySelector("#status").textContent = event.type + n + event.currentTarget.id; }, { once: true });', Array(3).fill({ type: "click", target: "send", value: null }));
+  assert.equal(single.steps[1].readings[1].text, "click1send");
+  assert.equal(single.steps.at(-1).readings[1].text, "click1send");
   const lost = await run("", [enter, enter]);
   assert.deepEqual(lost.steps.map((s) => s.submitted), [null, "unprevented"], "the page would be gone");
   const locked = await run('document.querySelector("#message").disabled = true;', [{ type: "input", target: "message", value: "hello" }]);

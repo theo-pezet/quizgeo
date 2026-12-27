@@ -43,6 +43,13 @@ export function namesIn(code) {
 const ELSEWHERE = {
   print: "To show a value, write console.log(…).",
   alert: "There is no alert window here. Write console.log(…), or change the textContent of an element.",
+  confirm: "There is no question window here. Put a button in the page, and listen to its click.",
+  prompt: "There is no question window here. Read the value of a field of the page.",
+  Date: "There is no calendar here: your code must give the same result every day. Use the dates given in the brief: they are texts.",
+  Intl: "Intl is not available here: it follows the country of each visitor. For a price, write \"€\" + price.toFixed(2).",
+  structuredClone: "structuredClone is not available here. To copy an array of objects: items.map((item) => ({ ...item })).",
+  encodeURIComponent: "encodeURIComponent is not available here. Use only what the brief gives you.",
+  $: "$ comes from another tool, jQuery. Write document.querySelector(\"#id\").",
   True: "Write true, in small letters.",
   False: "Write false, in small letters.",
   None: "For “no value”, write null.",
@@ -168,6 +175,10 @@ export function jsHelp(code, { message = "", line = null } = {}, extra = []) {
   if (has(/^Arrow functions/)) return "Write function (a) { return …; } instead of (a) => ….";
   if (has(/^Template literals/)) return 'Join texts with + instead: "Total: " + total.';
   if (has(/^constructor calls with new/) && /\bthrow\b/.test(bare)) return 'Here, write throw Error("…") without new.';
+  if (has(/^constructor calls with new/) && /\bnew\s+Set\b/.test(bare)) return "new is not available here. To keep each value once: items.filter((item, i) => items.indexOf(item) === i).";
+  if (has(/^constructor calls with new/) && /\bnew\s+(?:Date|Intl)\b/.test(bare)) return ELSEWHERE[/\bnew\s+(Date|Intl)/.exec(bare)[1]];
+  if (has(/^constructor calls with new/) && /\bnew\s+FormData\b/.test(bare)) return "FormData is not available here. Read the value of each field: document.querySelector(\"#email\").value.";
+  if (has(/^constructor calls with new/) && /\bnew\s+(?!Map\b)[A-Z]/.test(bare)) return "new is not available here. Use only what the brief gives you.";
   if (has(/^constructor calls with new/)) return "new is not available here. To keep one value per name, use an object: const known = {}; then known[id] = value.";
   if (has(/^Unterminated template/)) return "A text starts with a ` but no ` ends it.";
   if (has(/^Expected } to close the \$\{/)) return "Inside `…`, each ${ needs one value and its own }.";
