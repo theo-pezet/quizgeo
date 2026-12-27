@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`e27abcd`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`775b53b`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -161,6 +161,7 @@
 | 215 | `23d2953` | Le Runner web comparé à un vrai navigateur (D-328) |
 | 216 | `be1d3d7` | Aperçu et laboratoires web alignés sur le navigateur (D-329) |
 | 217 | `e27abcd` | Tableur et Git comparés aux vrais outils, iPhone sous iOS 15 (D-330 à D-332) |
+| 218 | `775b53b` | Tout le site testé dans le moteur de l'iPhone (D-333) |
 
 ## C. Développements
 
