@@ -2935,7 +2935,7 @@ Choix gardé : `textContent = undefined` affiche « undefined » avec son explic
 
 **À savoir.** La mémoire du navigateur utilisée par Finance est deux fois plus petite dans WebKit. D'après la mesure de capacité faite dans Chrome, l'historique y tiendrait environ 4 000 exercices au lieu de 8 000 (estimation, non mesurée).
 
-**Limites.** Le WebKit de Playwright est proche de Safari, mais ce n'est pas Safari, et aucun iPhone n'a été utilisé. Firefox reste limité à ATLAS et à l'isolation Python. Relu par moi seul.
+**Limites.** Le WebKit de Playwright est proche de Safari, mais ce n'est pas Safari, et aucun iPhone n'a été utilisé. En CI, Firefox reste limité à ATLAS et à l'isolation Python ; les autres pages y ont été essayées une fois le 27 décembre : 500 tests passés, aucun échec, 6 non concernés. Relu par moi seul.
 
 ## D-334 — Sept jours sans visite sur un iPhone, et tout s'efface
 
