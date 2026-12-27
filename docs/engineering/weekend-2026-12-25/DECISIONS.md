@@ -2743,3 +2743,13 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** Chaque réponse recalculée autrement dans `content.test.mjs` ; 405 tests Node et 89 tests navigateur.
 
 **Limites.** Chiffres inventés. Bilan réduit à six lignes, sans impôt ni dividendes. « Le travail attend plus qu'il n'avance » et « un rythme moyen est manqué une fois sur deux » sont des ordres de grandeur. Aucun outil de tableau (Jira, Trello) ouvert. Restent sans leçon : HubSpot, Google Tag Manager, délivrabilité des e-mails, Airflow, schéma en étoile.
+
+## D-319 — Un programme juste mais trop lent
+
+**Constat.** Aucun exercice Python ne parlait de vitesse : une boucle dans une boucle est pourtant le défaut le plus courant d'un programme écrit vite, par une personne ou par une IA. « big o » menait à un tri ; « recursion » et « binary search » à rien.
+
+**Décision.** Trois exercices : `py9.fn-fast` (réparer un rapport qui relit la liste des clients pour chaque commande), `py9.fn-half` (recherche dans une liste triée), `py9.fn-tree` (catégories dans des catégories). La vitesse se juge en comptant les lectures, jamais au chronomètre : le résultat ne dépend pas de l'appareil. Compétence ajoutée : `python.advanced-functions.apply`.
+
+**Contrôles.** 44 programmes faussés, 13 survivants, tous dans les données d'exemple. 120 passages au hasard sans échec. Autres bonnes réponses testées (`bisect`, récursion, générateur, pile). Dans le navigateur, une boucle sans fin dans les exemples arrêtait le programme avant les tests : la fiche d'aide l'explique maintenant.
+
+**Limites.** « De la même durée dans un petit et un grand dictionnaire » est une moyenne. Le tri et ses algorithmes ne sont pas écrits à la main. Un élève peut obtenir le bon résultat de `fn-half` avec `bisect` : accepté.

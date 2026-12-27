@@ -1272,6 +1272,48 @@
    ]
   },
   {
+   "id": "python:py9.fn-fast",
+   "version": 1,
+   "module": "functions-further",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.dictionaries.write",
+    "python.advanced-functions.apply"
+   ]
+  },
+  {
+   "id": "python:py9.fn-half",
+   "version": 1,
+   "module": "functions-further",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.advanced-functions.apply",
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py9.fn-tree",
+   "version": 1,
+   "module": "functions-further",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.advanced-functions.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
    "id": "python:py9.fn-read",
    "version": 1,
    "module": "functions-further",
@@ -5075,6 +5117,36 @@
    "from": "python:py9.fn-once",
    "type": "practises",
    "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.fn-fast",
+   "type": "practises",
+   "to": "concept:advanced-functions"
+  },
+  {
+   "from": "python:py9.fn-fast",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py9.fn-half",
+   "type": "practises",
+   "to": "concept:advanced-functions"
+  },
+  {
+   "from": "python:py9.fn-half",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.fn-tree",
+   "type": "practises",
+   "to": "concept:advanced-functions"
+  },
+  {
+   "from": "python:py9.fn-tree",
+   "type": "practises",
+   "to": "concept:dictionaries"
   },
   {
    "from": "python:py9.fn-read",
