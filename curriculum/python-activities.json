@@ -3445,6 +3445,34 @@
    ]
   },
   {
+   "id": "python:py9.model-tree",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py9.model-folds",
+   "version": 1,
+   "module": "first-model",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.honest-model-evaluation.write"
+   ]
+  },
+  {
    "id": "python:py9.model-trust",
    "version": 1,
    "module": "first-model",
@@ -6650,6 +6678,31 @@
   },
   {
    "from": "python:py9.model-groups",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.model-tree",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py9.model-tree",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py9.model-tree",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py9.model-folds",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py9.model-folds",
    "type": "practises",
    "to": "concept:functions"
   },
