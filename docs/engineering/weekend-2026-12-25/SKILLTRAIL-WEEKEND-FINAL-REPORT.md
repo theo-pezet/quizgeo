@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`5e49d79`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`86b8b20`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -144,6 +144,7 @@
 | 198 | `40be472` | Du cours à un vrai ordinateur : Git, dossiers, terminal (D-283, D-284) |
 | 199 | `ad7e663` | Mise en ligne d'un site, revendeurs, comparaison (D-285 à D-287) |
 | 200 | `5e49d79` | Changer une base sans rien perdre, mission « place de marché », recherche réparée (D-288, D-289) |
+| 201 | `86b8b20` | Page de devis, index SQL, mission « lampe qui chauffe » (D-290 à D-292) |
 
 ## C. Développements
 
