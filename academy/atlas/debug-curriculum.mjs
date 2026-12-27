@@ -675,4 +675,75 @@ const monday = {
   },
 };
 
-export const DEBUG_ITEMS = Object.freeze([guilty, trace, shared, twice, cases, version, payments, members, monday].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 11 })));
+// ---- 10. The same skill, on other bugs ----------------------------------------
+
+const stockList = {
+  id: "atlas.forms-debug-stock",
+  kind: "activity",
+  title: "The list of the stock room",
+  summary: "A second page that runs without any error: numbers that are texts, a zero that is ignored, a button that orders something else.",
+  skills: ["web.debug-repair.apply"],
+  document: page("What must be ordered",
+    field("Show products with this number left, or fewer", "limit", { type: "number", value: "10", min: "0" }), plain("show", "Show"),
+    list("products", "Products"), line("sum", "…"), line("message", "", { role: "status" }), line("ordered", "Nothing is ordered yet.", { role: "status" })),
+  given: { room: [["Oak lamp", "12"], ["Oak box", "9"], ["Pine shelf", "31"], ["Blue bowl", "0"]] },
+  harness: ({ room }) => `function stockRoom() { return ${js(room.map(([name, stock]) => ({ name, stock })))}; }`,
+  concept: [
+    "Two complaints can have one cause. A file, a form or an address gives texts, even when they look like numbers. “10” comes before “9” in the order of texts, as 1 comes before 9. And + joins texts: “0” + “9” gives “09”.",
+    "Repair such a cause where the data comes in, once, and not at each place where it hurts. Then the rest of the program can trust its numbers.",
+    "When a line on the screen has a number, ask: a number in which list? After a sort or a filter, the third line is no longer the third product of the file.",
+  ],
+  example: 'const file = [{ name: "Red cup", price: "9" }, { name: "Tea", price: "12" }];\n\nconsole.log("9" < "12", 9 < 12); // false true\nconsole.log(typeof file[0].price); // string\n\nconst clean = file.map(function (row) {\n  return { name: row.name, price: Number(row.price) };\n});\nconsole.log(clean[0].price + clean[1].price); // 21',
+  brief: "The person of the stock room prints this list each morning. “The 12 lamps come before the 9 boxes.” “It says that 091231 products are left.” “I type 0 to see what is sold out, and nothing changes.” “I clicked on Order Oak box, and it ordered lamps.” They are right about four rules. One more is broken, and nobody has seen it.",
+  tasks: [
+    "stockRoom() gives the products of the file, for example { name: \"Oak box\", stock: \"9\" }. When the page opens, the list shows the products with 10 left or fewer. Show does the same with the number typed. With 0, only what is sold out is shown.",
+    "The products with the fewest left come first. A line is Oak box: 9 left, followed by the button Order Oak box.",
+    "Under the list: Left in all: 21, for the products shown.",
+    "The button of a line writes the name of this product: Ordered: Oak box.",
+    "If no product is shown, the message is Nothing to order. If there is at least one, the message is empty.",
+  ],
+  starter: 'const limit = document.querySelector("#limit");\nconst list = document.querySelector("#products");\nconst sum = document.querySelector("#sum");\nconst message = document.querySelector("#message");\nconst ordered = document.querySelector("#ordered");\nconst products = stockRoom();\nlet most = 10;\n\nfunction draw() {\n  const shown = products.filter(function (product) { return product.stock <= most; });\n  shown.sort(function (a, b) { return a.stock < b.stock ? -1 : 1; });\n  let all = 0;\n  list.replaceChildren();\n  shown.forEach(function (product, position) {\n    all = all + product.stock;\n    const line = document.createElement("li");\n    line.textContent = product.name + ": " + product.stock + " left";\n    const button = document.createElement("button");\n    button.textContent = "Order " + product.name;\n    button.addEventListener("click", function () {\n      ordered.textContent = "Ordered: " + products[position].name;\n    });\n    line.append(button);\n    list.append(line);\n  });\n  sum.textContent = "Left in all: " + all;\n  if (shown.length === 0) {\n    message.textContent = "Nothing to order.";\n  }\n}\n\ndocument.querySelector("#show").addEventListener("click", function () {\n  const typed = Number(limit.value);\n  if (typed) {\n    most = typed;\n  }\n  draw();\n});\n\ndraw();\n',
+  solution: 'const limit = document.querySelector("#limit");\nconst list = document.querySelector("#products");\nconst sum = document.querySelector("#sum");\nconst message = document.querySelector("#message");\nconst ordered = document.querySelector("#ordered");\nconst products = stockRoom().map(function (row) {\n  return { name: row.name, stock: Number(row.stock) };\n});\nlet most = 10;\n\nfunction draw() {\n  const shown = products.filter(function (product) { return product.stock <= most; });\n  shown.sort(function (a, b) { return a.stock - b.stock; });\n  let all = 0;\n  list.replaceChildren();\n  shown.forEach(function (product) {\n    all = all + product.stock;\n    const line = document.createElement("li");\n    line.textContent = product.name + ": " + product.stock + " left";\n    const button = document.createElement("button");\n    button.textContent = "Order " + product.name;\n    button.addEventListener("click", function () {\n      ordered.textContent = "Ordered: " + product.name;\n    });\n    line.append(button);\n    list.append(line);\n  });\n  sum.textContent = "Left in all: " + all;\n  message.textContent = shown.length === 0 ? "Nothing to order." : "";\n}\n\ndocument.querySelector("#show").addEventListener("click", function () {\n  most = Number(limit.value);\n  draw();\n});\n\ndraw();\n',
+  solutionNote: "One line repairs two complaints: Number() where the products come in. Zero is a number like the others, but if (typed) treats it as “nothing”. The button used the position on the screen to look in the file. And the bug that nobody reported: once written, Nothing to order. stayed above a full list. A program that writes a message must also know when to take it away.",
+  hints: [
+    "Write console.log(products[0].stock, typeof products[0].stock); and look at the type. Which two complaints does it explain?",
+    "if (typed) is false for 0. And products[position]: the position is counted in shown, not in products.",
+    "For the bug that nobody reported, ask for a list with nothing in it, then for a full one. Read every line of the page.",
+  ],
+  checks: { "fewest-first": "9 comes before 12", "sum-right": "The sum is a number", "zero-counts": "Zero is a number too", "right-product": "The button orders the product of its line", "message-leaves": "The bug that nobody reported" },
+  skillChecks: { "web.debug-repair.apply": ["fewest-first", "sum-right", "zero-counts", "right-product", "message-leaves"] },
+  model: {
+    load(w, { room }) { w.room = room.map(([name, stock]) => [name, Number(stock)]); this.refresh(w, 10); },
+    refresh(w, most) {
+      w.shown = w.room.filter(([, n]) => n <= most).sort((a, b) => a[1] - b[1]);
+      show(w, "products", w.shown.map(([name, n]) => `${name}: ${n} left`));
+      w.sum = `Left in all: ${w.shown.reduce((all, [, n]) => all + n, 0)}`;
+      w.message = w.shown.length ? "" : "Nothing to order.";
+    },
+    on(event, w) {
+      if (event.type === "press") w.ordered = `Ordered: ${w.shown[event.item - 1][0]}`;
+      else if (event.target === "show") this.refresh(w, Number(w["limit.value"]));
+    },
+  },
+  scenarios(r) {
+    const names = ["Oak lamp", "Oak box", "Pine shelf", "Blue bowl"], rows = ["products.items"];
+    const room = (...stocks) => ({ room: stocks.map((n, i) => [names[i], String(n)]) });
+    const ask = (n) => [type("limit", String(n)), click("show")];
+    // Two figures each: there, the order of the texts is the order of the numbers.
+    const a = r.int(20, 29), b = r.int(12, 19), c = r.int(30, 39), few = r.int(3, 9), many = r.int(11, 60);
+    return [
+      { check: "fewest-first", label: "9, 12 and 31 left", see: rows, given: room(12, 9, 31), actions: ask(50) },
+      { check: "fewest-first", label: "Another morning", generated: true, see: rows, given: room(many, 100 + many, few), actions: ask(500) },
+      { check: "sum-right", label: "Three products", see: ["sum"], given: room(12, 9, 31), actions: ask(50) },
+      { check: "sum-right", label: "Other numbers", generated: true, see: ["sum"], given: room(a, b, c), actions: ask(99) },
+      { check: "zero-counts", label: "What is sold out", see: rows, given: room(4, 0, 7), actions: ask(0) },
+      { check: "zero-counts", label: "Zero, then ten, then zero", see: rows, given: room(0, 8, 25), actions: [...ask(0), ...ask(10), ...ask(0)] },
+      { check: "right-product", label: "The first line, after the sort", see: ["ordered"], given: room(31, 12, 25), actions: [...ask(50), press("products", 1, "Order Oak box")] },
+      { check: "right-product", label: "The two lines of a shorter list", generated: true, see: ["ordered"], given: room(c, a, b), actions: [...ask(29), press("products", 1, "Order Pine shelf"), press("products", 2, "Order Oak box")] },
+      { check: "message-leaves", label: "An empty list, then a full one", see: ["message"], given: room(12, 15, 31), actions: [...ask(5), ...ask(50)] },
+      { check: "message-leaves", label: "Full, empty, full", generated: true, see: ["message"], given: room(few, a), actions: [...ask(2), ...ask(few), ...ask(1), ...ask(a)] },
+    ];
+  },
+};
+
+export const DEBUG_ITEMS = Object.freeze([guilty, trace, shared, twice, cases, version, payments, members, monday, stockList].map((item, index) => Object.freeze({ ...item, version: 1, number: index + 1, module: 11 })));

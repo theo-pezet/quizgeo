@@ -482,3 +482,5 @@
 - SQL : « the report that reads everything » (D-291) ; garde sur les synonymes de la recherche.
 - Mission « The lamp that gets too hot » : rappel de produit et message de crise (D-292).
 - Leçon « Hire someone » : coût, choix équitable, rentabilité du poste (D-293).
+- Débogage : « The list of the stock room » (D-294).
+- Runner web : `tagName` existe, et une quarantaine de noms absents le disent (D-295). Défaut présent dans QA9.

@@ -491,6 +491,17 @@ document.querySelector("#member").addEventListener("click", function () {
 });
 document.querySelector("#normal").addEventListener("click", function () { draw(readProducts()); });
 draw(readProducts());`],
+"atlas.forms-debug-stock":[`const $ = (id) => document.getElementById(id);
+const room = stockRoom().map((p) => [p.name, +p.stock]);
+$("products").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") $("ordered").textContent = "Ordered: " + e.target.textContent.slice(6); });
+const draw = (most) => {
+  const few = room.filter((p) => p[1] <= most).sort((a, b) => a[1] - b[1]);
+  $("products").replaceChildren(...few.map((p) => { const li = document.createElement("li"), b = document.createElement("button"); b.textContent = \`Order \${p[0]}\`; li.append(\`\${p[0]}: \${p[1]} left\`, b); return li; }));
+  $("sum").textContent = \`Left in all: \${few.reduce((n, p) => n + p[1], 0)}\`;
+  $("message").textContent = few.length ? "" : "Nothing to order.";
+};
+$("show").addEventListener("click", () => draw(+$("limit").value));
+draw(10);`],
 "atlas.forms-debug-monday":[`const $ = (id) => document.getElementById(id);
 let basket = [], coupon = false;
 function draw() {

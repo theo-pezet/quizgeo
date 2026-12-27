@@ -227,6 +227,18 @@ test("page APIs outside the contract say so instead of failing silently", async 
   assert.equal(text.steps[0].readings[1].text, "<img src=x onerror=alert(1)>", "text stays text");
 });
 
+test("what a browser knows is given, or refused with advice: never undefined without a word", async () => {
+  const known = await once('const f = document.querySelector("#name"); console.log(f.tagName, f.nodeName);');
+  assert.deepEqual(known.console[0].args.map((a) => a.value), ["INPUT", "INPUT"]);
+  for (const name of ["closest", "matches", "dataset", "parentElement", "children", "querySelector", "className", "type", "options", "valueAsNumber", "form", "checkValidity", "click", "cloneNode", "hidden", "hasAttribute", "removeChild", "select"]) {
+    const r = await once(`console.log(document.querySelector("#name").${name});`);
+    assert.equal(r.error?.name, "UnsupportedApiError", name);
+    assert.match(r.error.message, new RegExp(`^${name} is not available in this workspace\\. [A-Z].*\\.$`), name);
+  }
+  // Read-only, as in a browser, and nothing new can be reached through them.
+  assert.equal((await once('document.querySelector("#name").tagName = "SCRIPT";')).status, "error");
+});
+
 test("each evaluation starts from a fresh page and a fresh context", async () => {
   const code = 'const name = document.querySelector("#name");\nconsole.log(name.value === "");\nname.value = "left over";';
   for (let i = 0; i < 3; i++) assert.equal((await once(code)).console[0].args[0].value, true);

@@ -2513,3 +2513,17 @@ Aucune activité ne parlait de crise, alors qu'un directeur marketing en écrit 
 Le recrutement manquait, et la leçon sur l'agence s'arrêtait à « une agence ou une personne ? ». Trois exercices : le coût réel de la première année (charges, mise en route), le choix entre deux personnes avec des poids écrits avant l'entretien, puis le poste paie-t-il avec l'estimation prudente ? Trois réponses possibles au dernier : recruter, essayer d'abord, ne pas recruter.
 
 **Limites.** Chiffres inventés ; les charges varient selon le pays et le salaire, c'est dit. Le mois d'apprentissage compté pour moitié est une convention. « Les études sont d'accord » sur l'entretien structuré est dit sans source dans la leçon. Pas de droit du travail, ni de licenciement. Relu par l'auteur seulement.
+
+## D-294 — Débogage : une deuxième page à réparer
+
+`forms-debug-stock`, deuxième activité de la compétence « réparer un programme à partir des plaintes ». D'autres causes que la première : des textes pris pour des nombres (une cause, deux plaintes), un zéro ignoré, la position d'une liste triée utilisée dans une autre, et un message jamais effacé que personne n'a signalé. Chaque réparation ne fait passer que ses propres contrôles.
+
+## D-295 — Runner web : dire ce qui manque
+
+**Défaut.** En écrivant une autre bonne réponse à D-294, un seul écouteur pour toute la liste, façon très courante, j'ai vu qu'elle échouait sans explication : `event.target.tagName` valait `undefined`. Une quarantaine de noms connus de tous les navigateurs (`closest`, `dataset`, `matches`, `parentElement`, `children`, `type`, `hidden`…) étaient dans le même cas. Un programme juste pouvait donner une page fausse, sans un mot. Le défaut existe dans QA9.
+
+**Correction.** `tagName` et `nodeName` donnent la vraie valeur, en lecture seule. Les autres noms s'arrêtent avec le message habituel et un conseil.
+
+**Menace.** Aucune nouvelle fonction de l'hôte n'est exposée : `tagName` lit la balise d'un élément de la page virtuelle déjà lisible, les autres ne font que lever une erreur. `LIMITS`, l'isolation et les contrats de page sont inchangés.
+
+**Limites.** Un programme qui teste `if (element.closest)` s'arrête désormais avec un message au lieu de continuer. Un test non publié (Module 10) attendait `undefined` pour `hidden` : il attend maintenant le message. `document.body`, `document.title` et les propriétés rares de l'événement ne sont pas traités.

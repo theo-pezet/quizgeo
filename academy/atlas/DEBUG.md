@@ -13,6 +13,7 @@ Huit activités et un projet. Les Modules 2, 4 et 5 font déjà réparer une pag
 | `forms-debug-payments` | Vérifier aussi les lignes justes avant d'accuser | Un point commun qui n'est pas la cause |
 | `forms-debug-members` | Choisir soi-même la méthode | Trois plaintes : zéro pris pour « rien », bouton attaché deux fois, prix modifié dans l'objet partagé |
 | `forms-debug-monday` | Quatre plaintes et un bug que personne n'a signalé | Page sans aucun message d'erreur |
+| `forms-debug-stock` | Deux plaintes, une cause ; puis le bug que personne n'a signalé | Textes pris pour des nombres, zéro ignoré, position d'une liste triée, message jamais effacé (D-294) |
 
 Même contrat de page (`atlas-js-forms@2`), Runner, correcteur et stockage que le Module 5 : rien de nouveau côté sécurité. Politique `atlas-debug-durable@1`.
 

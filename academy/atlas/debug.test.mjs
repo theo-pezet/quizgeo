@@ -33,6 +33,7 @@ const FINGERPRINTS = {
   "atlas.forms-debug-monday@1": "d13ae145f8fc3c3fc22cb80f70923236",
   "atlas.forms-debug-payments@1": "ac07f5278ac120e409f2eee7927cac34",
   "atlas.forms-debug-shared@1": "38f6f870824117c49a02ecf73ed6a9ca",
+  "atlas.forms-debug-stock@1": "a7c678cd31005412996c11d652279800",
   "atlas.forms-debug-trace@1": "efff7ba395b4d482e612d260b9b5c3e4",
   "atlas.forms-debug-twice@1": "10395e9d1746f4f5f82f2680fbcddc02",
   "atlas.forms-debug-version@1": "b326483c12159c1fbc200b2ca8d059ef",
@@ -138,6 +139,14 @@ const MUTANTS = [
   ["monday", "removes the first line", "basket.indexOf(item), 1)", "0, 1)", ["one-line-removed"]],
   ["monday", "delivery for an empty basket", "sum === 0 || ", "", ["empty-basket"]],
   ["monday", "an empty basket can be ordered", "  send.disabled = basket.length === 0;\n", "", ["empty-basket"]],
+  ["stock", "sorts the texts", "stock: Number(row.stock)", "stock: row.stock", ["sum-right"]],
+  ["stock", "adds texts, sorts numbers", "all + product.stock", "all + String(product.stock)", ["sum-right"]],
+  ["stock", "the most first", "a.stock - b.stock", "b.stock - a.stock", ["fewest-first"]],
+  ["stock", "zero means nothing", "most = Number(limit.value);", "most = Number(limit.value) || most;", ["zero-counts"]],
+  ["stock", "fewer, and not as many", "product.stock <= most", "product.stock < most", ["zero-counts"]],
+  ["stock", "orders the first of the list", '"Ordered: " + product.name', '"Ordered: " + shown[0].name', ["right-product"]],
+  ["stock", "adds up the whole room", "sum.textContent", "all = products.reduce(function (n, p) { return n + p.stock; }, 1);\n  sum.textContent", ["sum-right"]],
+  ["stock", "the message stays", '"Nothing to order." : ""', '"Nothing to order." : message.textContent', ["message-leaves"]],
 ];
 test("plausible wrong programs fail the check that targets their mistake", async () => {
   for (const [name, label, from, to, expected] of MUTANTS) {
@@ -174,6 +183,20 @@ test("one repair passes its own check, and leaves the others to find", async () 
   }
 });
 
+test("the stock room: one repair for two complaints, and one for each other", async () => {
+  const exercise = item("stock");
+  const repairs = [
+    [["fewest-first", "sum-right"], "const products = stockRoom();", "const products = stockRoom().map(function (p) { return { name: p.name, stock: Number(p.stock) }; });"],
+    [["zero-counts"], "if (typed) {", "if (true) {"],
+    [["right-product"], "products[position].name", "product.name"],
+    [["message-leaves"], "  if (shown.length === 0) {", '  message.textContent = "";\n  if (shown.length === 0) {'],
+  ];
+  for (const [checks, from, to] of repairs) for (const seed of SEEDS) {
+    assert.ok(exercise.starter.includes(from), from);
+    assert.deepEqual(failed(await grade(exercise, seed, exercise.starter.replace(from, to))), Object.keys(exercise.checks).filter((c) => !checks.includes(c)), `${checks} seed ${seed}`);
+  }
+});
+
 test("three complaints: each repair passes its own check only", async () => {
   const exercise = item("members");
   const repairs = [
@@ -200,7 +223,7 @@ test("payments: one cause at most, and the weeks say what their name promises", 
 });
 
 test("every skill of the module has at least two activities", () => {
-  for (const skill of Object.keys(DEBUG_SKILLS)) if (skill !== "web.debug-repair.apply") assert.ok(DEBUG_ITEMS.filter((i) => i.skills.includes(skill)).length > 1, skill);
+  for (const skill of Object.keys(DEBUG_SKILLS)) assert.ok(DEBUG_ITEMS.filter((i) => i.skills.includes(skill)).length > 1, skill);
 });
 
 test("the journals hold the mistakes they announce", () => {
