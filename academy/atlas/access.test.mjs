@@ -344,3 +344,20 @@ test("a tick box behaves as in a browser: focus first, and a refused click puts 
   assert.deepEqual(story(await play("event.preventDefault();")), ["click true true", false]);
   assert.deepEqual(story(await play("gift.remove();")), ["click true true", null]);
 });
+
+test("the same function given twice to a button runs once, as in a browser", async () => {
+  const document = { contract: P.FORMS_ACCESS_CONTRACT, nodes: [{ type: "element", tag: "main", attrs: {}, children: [{ type: "element", tag: "button", attrs: { id: "add", type: "button" }, children: [{ type: "text", text: "Add" }] }] }] };
+  const code = `const add = document.querySelector("#add"), main = document.querySelector("main");
+function say(event) { console.log(event.type + " " + (event.currentTarget === main)); }
+function once() { console.log("once"); }
+add.addEventListener("click", say);
+add.addEventListener("click", say);
+add.addEventListener("click", once, { once: true });
+add.addEventListener("click", once);
+add.addEventListener("keydown", say);
+main.addEventListener("click", say);`;
+  const click = { type: "click", target: "add", value: null };
+  const { result } = await runner.evaluateForm({ code, document, actions: [click, click, { type: "key", target: null, value: "Escape" }], observeIds: [] });
+  assert.equal(result.status, "ok", JSON.stringify(result.error));
+  assert.deepEqual(result.console.map((l) => l.args[0].value), ["click false", "once", "click true", "click false", "click true", "keydown false"]);
+});

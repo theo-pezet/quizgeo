@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`86f0275`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`23d2953`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -158,6 +158,7 @@
 | 212 | `9bea4ec` | Plus de page gelée ni d'exercice muet (D-324, D-325) |
 | 213 | `1420d0f` | Une issue quand un travail enregistré est illisible (D-326) |
 | 214 | `86f0275` | Un appui trop rapide à l'ouverture n'abîme plus rien (D-327) |
+| 215 | `23d2953` | Le Runner web comparé à un vrai navigateur (D-328) |
 
 ## C. Développements
 
@@ -217,7 +218,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 328 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 329 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -282,6 +283,8 @@ Les 328 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Travail Python ou ATLAS illisible : plus rien ne s'enregistrait, sans issue (QA9 aussi) | Aucune sortie prévue, et un conseil d'export vide | Télécharger, mettre de côté, repartir (D-326) |
 | Un appui pendant l'ouverture pouvait provoquer une erreur de script (D-327) | Page dessinée avant l'ouverture du travail enregistré | La page attend, puis dessine ce qui est demandé |
 | Un bouton retiré par `textContent` gardait le focus ; longs numéros de commande jugés égaux au tri (jamais publié) | Deux écarts du Runner avec un vrai navigateur | Trouvés à la relecture, corrigés, testés (D-328) |
+| `* { margin: 0 }` en partie sans effet dans l'aperçu (QA9 aussi) | Le style de base de l'aperçu passait avant celui de l'apprenant | Il passe après (D-329) |
+| Modules JavaScript 2 et 3 : une réponse juste avec `event.target` refusée (QA9 aussi) | Un nouvel objet à chaque lecture, et un clic qui ne remontait pas | Même comportement qu'un navigateur (D-329) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -317,7 +320,7 @@ Les 328 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 ## H. Sécurité et intégrité
 
 - Le code de l'apprenant reste isolé, et la CSP n'a pas été assouplie.
-- **Le Runner JavaScript a changé depuis QA9, à auditer avant ou juste après la publication :** contrat `atlas-js-forms@2` pour les listes (Module 5), syntaxe moderne acceptée par le sous-ensemble, contrat `atlas-js-forms-access@1` pour le clavier et le focus (Module 10, `academy/atlas/ACCESS.md`), tri et comparaison de textes comme dans Chrome (D-174), noms manquants refusés avec un conseil (D-295), `{ once: true }` et `console.table` (D-296). Temps, mémoire, pile et taille de page restent ceux de la version 1. Les 33 tests d'isolation bloquent chaque PR (D-176).
+- **Le Runner JavaScript a changé depuis QA9, à auditer avant ou juste après la publication :** contrat `atlas-js-forms@2` pour les listes (Module 5), syntaxe moderne acceptée par le sous-ensemble, contrat `atlas-js-forms-access@1` pour le clavier et le focus (Module 10, `academy/atlas/ACCESS.md`), tri et comparaison de textes comme dans Chrome (D-174), noms manquants refusés avec un conseil (D-295), clic qui remonte vers les parents et objets uniques dans les Modules 2 et 3 (D-329), `{ once: true }` et `console.table` (D-296). Temps, mémoire, pile et taille de page restent ceux de la version 1. Les tests d'isolation (37) bloquent chaque PR (D-176).
 - **Le Runner Python a changé trois fois :** valeurs montrées après un contrôle raté (D-185), fichiers écrits par un projet et nouveau nom de cache (D-273, D-274), conseils pour des lignes d'ordinateur (D-299).
 - Cloudflare Access n'a pas été modifié. Aucun secret lu ni écrit.
 - Épingles de QA7, Personal Alpha et application mobile : non modifiées.

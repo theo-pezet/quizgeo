@@ -292,7 +292,8 @@ export function readPage(source, { scheme = null } = {}) {
       const name = t.slice(1);
       if (["disabled", "checked", "required"].includes(name)) return el.attrs[name] !== undefined;
       if (/child/.test(name)) {
-        const line = (parents.get(el)?.children ?? []).filter((c) => c.type === "element" && !["title", "meta"].includes(c.tag));
+        const line = (parents.get(el)?.children ?? [el]) // <html> is alone
+          .filter((c) => c.type === "element" && !["title", "meta"].includes(c.tag));
         const place = line.indexOf(el) + 1;
         return name === "first-child" ? place === 1 : name === "last-child" ? place === line.length : place % 2 === (name.includes("odd") ? 1 : 0);
       }
@@ -390,8 +391,9 @@ const OWN = { button: ["#000000", "#efefef"], a: ["#0000ee", null], input: FIELD
 export function paint(page, el, states = [], width = 900) {
   const color = page.inherited(el, "color", states, width) ?? "#20282b";
   let background = null;
-  for (let node = el; node && node.tag !== "html" && !background; node = page.above(node)) {
-    const value = page.style(node, node === el ? states : [], width)["background-color"] ?? OWN[node.tag]?.[1];
+  // The body is white (BASE): behind it, <html> shows only when the body is made transparent.
+  for (let node = el; node && !background; node = page.above(node)) {
+    const value = page.style(node, node === el ? states : [], width)["background-color"] ?? (node.tag === "body" ? "#ffffff" : OWN[node.tag]?.[1]);
     if (value && !isFullyTransparentColor(value)) background = value;
   }
   return { color, background: background ?? "#ffffff" };
@@ -399,9 +401,10 @@ export function paint(page, el, states = [], width = 900) {
 
 // ---- The preview -----------------------------------------------------------
 
-export const BASE = `html, body { margin: 0; }
-body { padding: 16px; color: #20282b; background: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
-input, select, textarea, button { font: inherit; }
+// In :where(), like the browser's own style: any rule of the learner wins, * too.
+export const BASE = `:where(html, body) { margin: 0; }
+:where(body) { padding: 16px; color: #20282b; background: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+:where(input, select, textarea, button) { font: inherit; }
 :where(a[data-outside]) { color: #0000ee; text-decoration: underline; }`;
 
 function draw(node) {

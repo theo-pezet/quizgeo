@@ -19,7 +19,7 @@ const same = async (expressions) => {
   }
 };
 let seed = 11;
-const pick = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
+const pick = (n) => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return Math.floor((seed / 4294967296) * n); }; // imul: a plain product loses its last bits and soon repeats itself
 
 test("a sort gives the order of Chrome, equal items included", async () => {
   const rules = ["(a, b) => a.p - b.p", "(a, b) => b.p - a.p", "(a, b) => (a.p > b.p ? 1 : -1)", "(a, b) => (a.p < b.p ? -1 : 1)", "(a, b) => (a.p > b.p ? 1 : 0)", "() => 1", "() => -1", "() => undefined", "(a, b) => String(a.p - b.p)"];

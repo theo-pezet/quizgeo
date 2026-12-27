@@ -38,8 +38,12 @@ export const FORMS_GUEST_CODE = String.raw`
     return error;
   }
 
+  // The functions already given to each element: the same one twice counts once.
+  var heard = new WeakMap();
+
   function Element(ref) {
     apply(refSet, refs, [this, ref]);
+    apply(refSet, heard, [this, new WeakMap()]);
     define(this, "classList", { enumerable: true, value: freeze({
       add: function (name) { op(ref, "classAdd", StringOf(name)); },
       remove: function (name) { op(ref, "classRemove", StringOf(name)); },
@@ -79,11 +83,17 @@ export const FORMS_GUEST_CODE = String.raw`
     if (typeof handler !== "function") throw new TypeErr("addEventListener needs a function as its second argument. Pass the function itself, without parentheses.");
     // The third argument was ignored: a function for one click ran at each click.
     var once = arguments.length > 2 && arguments[2] !== null && typeof arguments[2] === "object" && !!arguments[2].once, done = false;
-    listen(refOf(this), StringOf(type), !once ? handler : function (event) {
+    var ref = refOf(this), kind = StringOf(type), given = apply(refGet, heard, [this]);
+    var kinds = apply(refGet, given, [handler]);
+    if (!kinds) apply(refSet, given, [handler, kinds = Object.create(null)]);
+    if (kinds[kind]) return;
+    listen(ref, kind, !once ? handler : function (event) {
       if (done) return;
       done = true;
+      kinds[kind] = false;
       apply(handler, this, [event]);
     });
+    kinds[kind] = true;
   });
   method("focus", function () { op(refOf(this), "focus"); });
   method("getAttribute", function (name) { return op(refOf(this), "getAttribute", StringOf(name)); });

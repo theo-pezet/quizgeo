@@ -263,8 +263,17 @@ export const BOOTSTRAP_CODE = String.raw`
     return Object.freeze(list);
   }
 
+  // One object per element, so that event.target === addButton is true, and the
+  // functions already given to each element: the same one twice counts once.
+  var elements = Object.create(null);
+  var heard = new WeakMap();
+  function elementOf(id) {
+    return elements[id] || (elements[id] = new Element(id));
+  }
+
   function Element(id) {
     elementIds.set(this, id);
+    heard.set(this, new WeakMap());
     classLists.set(this, createClassList(this));
     Object.freeze(this);
   }
@@ -276,7 +285,7 @@ export const BOOTSTRAP_CODE = String.raw`
         return String(host.getText(elementIds.get(this)));
       },
       set: function (value) {
-        host.setText(elementIds.get(this), String(value));
+        host.setText(elementIds.get(this), value === null ? "" : String(value));
       }
     },
     classList: {
@@ -317,7 +326,10 @@ export const BOOTSTRAP_CODE = String.raw`
       if (arguments.length !== 2) {
         throw new TypeError("addEventListener expects a type and a handler function.");
       }
+      var given = typeof handler === "function" ? heard.get(this) : null;
+      if (given && type === "click" && given.get(handler)) return;
       host.addListener(elementIds.get(this), String(type), handler);
+      if (given) given.set(handler, true);
     }
   });
 
@@ -360,7 +372,7 @@ export const BOOTSTRAP_CODE = String.raw`
           throw new TypeError("document.querySelector expects exactly one selector argument.");
         }
         var id = host.query(String(selector));
-        return id === null ? null : new Element(id);
+        return id === null ? null : elementOf(id);
       }
     }
   });
@@ -388,17 +400,28 @@ export const BOOTSTRAP_CODE = String.raw`
   Object.defineProperty(globalThis, "document", { value: documentObject, writable: false, configurable: false, enumerable: true });
   Object.defineProperty(globalThis, "console", { value: consoleObject, writable: false, configurable: false, enumerable: true });
 
-  function createEvent(type, targetId) {
-    var target = new Element(targetId);
+  // A click goes up from the button to its parents, as in a browser: target is
+  // the button, currentTarget is the element that listens.
+  function createEvent(type, targetId, currentId) {
+    var target = elementOf(targetId);
     var defaultPrevented = false;
-    return {
+    var stopped = false;
+    var event = {
       type: type,
       target: target,
-      currentTarget: target,
+      currentTarget: elementOf(currentId),
       get defaultPrevented() { return defaultPrevented; },
       preventDefault: function () { defaultPrevented = true; },
-      stopPropagation: function () {}
+      stopPropagation: function () { stopped = true; }
     };
+    // Read by the host after each function: it cannot be replaced by learner code.
+    Object.defineProperty(event, "cancelBubble", {
+      enumerable: true,
+      configurable: false,
+      get: function () { return stopped; },
+      set: function (value) { if (value) stopped = true; }
+    });
+    return event;
   }
 
   // --- Unhandled Promise rejection tracking (standard Promise facade) ---

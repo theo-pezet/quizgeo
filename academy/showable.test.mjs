@@ -40,3 +40,14 @@ test("good figures are never replaced, even when they are older than the page", 
   p.snapshot.context = "The text that was shown on the day.";
   assert.equal(openedItem(s, slotOf(p.lessonId, p.itemId)).snapshot.context, "The text that was shown on the day.");
 });
+
+test("a damaged chart is made again", () => {
+  for (const [lesson, item, ...harms] of [
+    ["math.data", "chart", (c) => { c.values = null; }, (c) => { c.values[1] = "x"; }, (c) => { c.labels = {}; }, (c) => { c.type = "pie"; }, (c) => { c.title = []; }],
+    ["cust.ltv-cac", "payback", (c) => { c.series = []; }, (c) => { c.series[0].values = {}; }, (c) => { c.series[0] = null; }, (c) => { c.reference = true; }, (c) => { delete c.type; }],
+  ]) for (const [i, harm] of [(c, x) => { x.chart = { a: 1 }; }, ...harms].entries()) {
+    const s = initial(), p = beginItem(s, lesson, item), good = structuredClone(p.snapshot);
+    harm(p.snapshot.chart, p.snapshot);
+    assert.deepEqual(openedItem(s, slotOf(lesson, item)).snapshot, good, `${lesson} ${i}`);
+  }
+});
