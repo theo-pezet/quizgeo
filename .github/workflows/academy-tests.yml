@@ -64,9 +64,24 @@ jobs:
       matrix:
         # Each file in exactly one part per browser: academy/ci-parts.test.mjs.
         include:
-          - part: look
-            browsers: webkit
-            tests: academy/tests/browser/test_long_choice.py academy/tests/browser/test_atlas_js.py
+          - part: ff a-m
+            browsers: firefox
+            tests: "python3 -m pytest academy/tests/browser/test_a[!t]*.py academy/tests/browser/test_[b-m]*.py -v -p no:cacheprovider"
+          - part: ff n-z
+            browsers: firefox
+            tests: "python3 -m pytest academy/tests/browser/test_[n-o]*.py academy/tests/browser/test_p[!y]*.py academy/tests/browser/test_[q-z]*.py -v -p no:cacheprovider"
+          - part: ff python
+            browsers: firefox
+            tests: "python3 -m pytest academy/tests/browser/test_python_*.py -v -p no:cacheprovider"
+          - part: ff walk 1
+            browsers: firefox
+            tests: "gunzip academy/tests/browser/zzwork/*.gz; python3 academy/tests/browser/random_walk.py --browser firefox --seconds 300 --seeds 2201 2202 2203 --work academy/tests/browser/zzwork"
+          - part: ff walk 2
+            browsers: firefox
+            tests: "gunzip academy/tests/browser/zzwork/*.gz; python3 academy/tests/browser/random_walk.py --browser firefox --seconds 300 --seeds 2204 2205 2206 --wide --days 20 --work academy/tests/browser/zzwork"
+          - part: ff walk 3
+            browsers: firefox
+            tests: "python3 academy/tests/browser/random_walk.py --browser firefox --seconds 300 --seeds 2207 2208 2209"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -103,7 +118,7 @@ jobs:
         env:
           PY_BROWSERS: ${{ matrix.browsers }}
           HOME: /root # Firefox refuses a home folder that belongs to someone else
-        run: python3 -m pytest ${{ matrix.tests }} -s -v -p no:cacheprovider
+        run: ${{ matrix.tests }}
 
   # One verdict under the original check name: green only if every part ran and
   # passed. A cancelled or skipped part is not a pass.
