@@ -2473,3 +2473,11 @@ En relisant la liste complète des 419 activités web et Python, un vrai trou : 
 **Choix.** Un test déjà publié fixe le module 6 à 15 activités : je ne l'ai pas modifié, les activités sont placées dans un module absent de QA9.
 
 **Limites.** SQLite seulement ; ni verrous ni accès simultanés. Le droit des données est réduit à une règle de bon sens, avec renvoi à un comptable ou un avocat. Les copies et les exports sont cités, pas traités. Les index et la lenteur d'une requête restent absents.
+
+## D-289 — Mission : la place de marché veut tous nos produits
+
+Seizième mission, écrite pour mettre la leçon D-286 au service d'une décision. « 400 ventes en deux mois ! » : une vente, puis l'essai produit par produit (un produit perd de l'argent sous un bon total), puis les ventes qui ont seulement changé de place, corrigées de la saison grâce aux produits restés hors de l'essai, puis un autre plan avec la commission à ne pas dépasser. La réponse modèle est « non, pas tout », chiffrée, et juste envers l'autre partie.
+
+**Contrôles.** Chaque chiffre retrouvé par un second calcul à partir des tableaux lus par l'élève. Une garde existante a refusé ma première version : la bonne réponse était trop souvent la plus longue. Réécrite.
+
+**Limites.** Cas inventé. La comparaison suppose que les trois produits auraient suivi la même saison que les autres : c'est dit. Les petits nombres peuvent être de la chance : dit aussi. Le texte de l'élève n'est pas noté par la machine.

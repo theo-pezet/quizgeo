@@ -474,3 +474,4 @@
 - Finance : vendre par une place de marché ou un revendeur (D-286) ; passe Node complète sur une copie après D-285 : 1 108 réussis, 0 échec.
 - Finance : se comparer aux autres, part de marché et point de comparaison (D-287).
 - SQL : changer une base sans rien perdre, trois activités (D-288).
+- Mission « La place de marché veut tous nos produits » (D-289).
