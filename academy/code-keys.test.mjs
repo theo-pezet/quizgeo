@@ -23,3 +23,10 @@ test("a new line keeps the indentation, and adds a step after an open brace", ()
   assert.equal(newLineAt("  ab\n    cd", 2), "\n  ");
   assert.equal(newLineAt("\n  ab", 0), "\n");
 });
+
+test("a formula has its own signs, the first ones first", () => {
+  const signs = signsFor("sheet").map((s) => s.sign);
+  assert.equal(signs[0], "=");
+  for (const sign of '()$:,"+-*/<>&') assert.ok(signs.includes(sign), sign);
+  assert.ok(signsFor("sheet").every((s) => s.name) && new Set(signs).size === signs.length);
+});

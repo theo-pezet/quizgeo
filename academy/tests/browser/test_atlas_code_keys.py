@@ -80,3 +80,45 @@ def test_new_line_keeps_the_indentation(js_browser, js_origins):  # noqa: F811
         assert p.errors == []
     finally:
         context.close()
+
+
+def test_a_formula_is_written_with_the_signs(js_browser, js_origins):  # noqa: F811
+    from test_finance_tables import open_item as open_sheet
+    options = {"has_touch": True, "viewport": {"width": 1000, "height": 844}}
+    if js_browser.browser_type.name != "firefox":
+        options["is_mobile"] = True
+    context = js_browser.new_context(**options)
+    p = _make_page(context, js_origins["academy"] + "/")
+    try:
+        open_sheet(p, "fin.sheet-totals", "pivot")
+        p.set_viewport_size({"width": 390, "height": 844})
+        cell = p.locator('.sheetcell[name="F2"]')
+        cell.focus()
+        bar = p.locator("#codeKeys")
+        if not _touch_only(p):
+            assert bar.is_hidden()
+            return
+        bar.wait_for()
+        assert bar.get_by_role("button").all_inner_texts()[:4] == ["←", "→", "=", "("]
+        bar.get_by_role("button", name="Equals", exact=True).tap()
+        cell.press_sequentially("SUM")
+        bar.get_by_role("button", name="Open parenthesis", exact=True).tap()
+        # A reference tapped in the sheet, then the signs again.
+        p.locator('[data-action="l-ref-C2"]').evaluate("(b) => b.click()")
+        for name in ["Colon", "Dollar"]:
+            bar.get_by_role("button", name=name, exact=True).tap()
+        cell.press_sequentially("C")
+        bar.get_by_role("button", name="Dollar", exact=True).tap()
+        cell.press_sequentially("4")
+        bar.get_by_role("button", name="Close parenthesis", exact=True).tap()
+        assert cell.input_value() == "=SUM(C2:$C$4)"
+        assert "=SUM(C2:$C$4)" in p.inner_text("#sheetLine"), "the line above follows"
+        assert p.evaluate("document.querySelector('[data-live=F2]').textContent.trim()") not in ("", "0")
+        assert p.evaluate("document.activeElement.name") == "F2", "the keyboard stays open"
+        assert p.evaluate("document.documentElement.scrollWidth") <= 390
+        # An ordinary answer needs no signs.
+        p.evaluate("document.activeElement.blur()")
+        bar.wait_for(state="hidden")
+        assert p.errors == []
+    finally:
+        context.close()
