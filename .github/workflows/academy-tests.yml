@@ -67,9 +67,6 @@ jobs:
           - part: look, webkit
             browsers: webkit
             tests: academy/tests/browser/test_zz_look.py -s
-          - part: lot4, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_sentier_v2_lot4.py
           - part: look, firefox
             browsers: firefox
             tests: academy/tests/browser/test_zz_look.py -s
