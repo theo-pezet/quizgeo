@@ -460,6 +460,28 @@ export const TYPICAL = {
     november: [[8.05, "Divide by the 900 orders sent, and not by the 702 that were kept."], [12, "This is an order that is kept. Some of them come back."]],
     needed: [[2085, "With 2,085 orders, a little is still missing: round up."], [1131, "December must pay its adverts first: add the €6,000."], [956, "The adverts are paid by the orders, but December must also leave €7,100."], [1092, "One order leaves €6.28 once the returns are paid, and not €12."]],
   }),
+  "mission.winter.usual": () => ({
+    october: [[-3000, "This is the change of the month. Add what was in the bank."], [30000, "Take away what is paid."]],
+    november: [[8000, "Begin with the end of October, and not with 1 October."], [-4000, "This is the change of the month. Add the end of October."]],
+    december: [[21000, "Begin with the end of November, and not with 1 October."], [9000, "This is the change of the month. Add the end of November."]],
+  }),
+  "mission.winter.hotel": () => ({
+    earn: [[12000, "This is what the hotel pays. Take away what the lamps cost."], [6600, "This is what the lamps cost. Take it away from the price."]],
+    november: [[10400, "The hotel pays in February. In November, only the wood is paid."], [11600, "The wood is paid: the money leaves the account."]],
+    december: [[19400, "The hotel pays in February: 10 December + 60 days."], [14000, "The wood of November is still paid."]],
+  }),
+  "mission.winter.adverts": () => ({
+    earn: [[8400, "This is before the adverts. Take away their €6,000."], [4800, "Each lamp also costs a parcel of €10."], [12000, "The lamps must also be made and sent."]],
+    need: [[6000, "The lamps to sell must also be made in November."], [15600, "The parcels are paid in December."]],
+    november: [[-7600, "The 240 lamps must also be made in November."], [-8200, "This is without the hotel. Take both projects."]],
+    december: [[12200, "The parcels must be paid too: €10 for each lamp."], [3200, "This is the end of November plus the sales. December also has its usual receipts and payments."], [16400, "This is without the hotel. Take both projects."]],
+  }),
+  "mission.winter.help": () => ({
+    november: [[-8800, "The supplier also waits until December."], [-8200, "The hotel also pays its deposit in November."], [3800, "The hotel pays half of the €12,000 now, and not all of it."]],
+    borrow: [[2200, "This brings the account to zero. The owner wants €2,000 in it."]],
+    interest: [[378, "This is the interest of a year. Take one month."], [37.8, "This is 9% for a tenth of a year. A month is a twelfth."]],
+    half: [[8000, "Pay the interest of the loan too."], [15768.5, "This is the good case. In the bad one, 120 lamps are not sold."], [6768.5, "The parcels of the lamps not sold are not paid either."]],
+  }),
   "mission.recall.signal": () => ({
     wrote: [[0.33, "This divides by all the lamps. The 4 messages come from batch B: divide by its 500 buyers."], [4, "This is a number of people. Divide it by the 500 buyers of batch B."], [10, "This divides by the 40 tested lamps. The people who wrote are among the 500 buyers."]],
     rate: [[6, "This is a number of lamps. Divide it by the 40 tested."], [7.5, "This counts the tests of batch A too. Keep batch B only."], [1.2, "This divides by the lamps sold. Divide by the 40 tested."]],
@@ -656,6 +678,37 @@ export const TYPICAL = {
     left: [[orders * leaves, "Take away the cost of the posts."], [want.cost - orders * leaves, "The sign is the wrong way round: start with what the orders leave."]],
   }),
   "acq.social-keep": ({ rows }) => Object.fromEntries(["video", "photo", "guide"].map((key, i) => [key, [[rows[i][2] / rows[i][0], "This is for one post. Divide by all the hours."], [rows[i][2] / rows[i][1], "These are the hours of one post. Count the hours of all of them."]]])),
+  "cust.inbox-spam": ({ seen, complaints }) => ({
+    rate: [[complaints / seen, "This is the rate as a number. The field wants a percentage: multiply by 100."], [(1000 * complaints) / seen, "This is the number for 1,000 messages. A percentage is for 100."]],
+    most: [[seen / 100, "This is 1%. 0.1% is ten times less."], [seen / 10000, "This is 0.01%. 0.1% is one in a thousand."]],
+  }),
+  "cust.inbox-where": ({ sizes, clicks }, want) => {
+    const rates = sizes.map((n, k) => (100 * clicks[k]) / n), ill = rates.indexOf(Math.min(...rates));
+    return {
+      all: [[rates.reduce((a, b) => a + b) / 3, "The three services do not have the same size: divide all the clicks by all the messages."]],
+      low: [[Math.max(...rates), "This is the rate where all goes well."]],
+      missing: [[want.missing + clicks[ill], "Take away the clicks that really came."]],
+    };
+  },
+  "cust.inbox-silent": ({ active, silent, goodSpam, badSpam, orders }) => ({
+    before: [[(100 * badSpam) / silent, "This is the silent part alone. Take the whole list."], [(100 * goodSpam) / active + (100 * badSpam) / silent, "Two rates cannot be added: add the complaints, then the messages."]],
+    after: [[(100 * goodSpam) / (active + silent), "If you write only to those who clicked, divide by them only."]],
+    lost: [[orders, "This is the number of orders. Multiply by what one order leaves."]],
+  }),
+  "exec.incident-cost": ({ minutes, hour, back, leaves, ads }) => ({
+    missed: [[minutes * hour, "The orders are counted for one hour: change the minutes into hours."]],
+    lost: [[(minutes / 60) * hour * (back / 100), "These are the customers who came back. Take them away."]],
+    cost: [[(minutes / 60) * hour * (1 - back / 100) * leaves, "The adverts were also paid during the breakdown."], [(minutes / 60) * hour * (1 - back / 100) * leaves + ads, "The adverts are given for one hour: count the time of the breakdown."]],
+  }),
+  "exec.incident-minutes": ({ promise, each }) => ({
+    allowed: [[(100 - promise) * 14.4, "This is for one day. Count the 30 days."], [432 * promise, "These are the minutes when it must work. The question is about the breakdowns."], [7.2 * (100 - promise), "These are hours. Multiply by 60."]],
+    real: [[each.reduce((a, b) => a + b) / 432, "This is the share of the breakdowns. Take it away from 100."]],
+  }),
+  "exec.incident-clock": ({ blind, repair, per, saved }) => ({
+    blind: [[blind + repair, "This is the whole breakdown. Stop when the team learns it."]],
+    repair: [[blind + repair, "This is the whole breakdown. Begin when the team learns it."]],
+    orders: [[saved * per, "The orders are counted for one hour: divide by 60."], [((blind + repair) * per) / 60, "These are all the orders of the breakdown. Count only the minutes saved."]],
+  }),
   "bud.balance": ({ bank, stock, machines, clients, suppliers, loan }) => ({
     own: [[bank + stock + machines, "What customers still have to pay belongs to the shop too."], [bank, "This is the bank account only."]],
     owe: [[suppliers + loan + clients, "What customers still have to pay is owned by the shop, and not owed."], [loan, "The bills of the suppliers must be paid too."]],

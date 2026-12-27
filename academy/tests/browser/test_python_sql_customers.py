@@ -44,6 +44,20 @@ def test_a_question_in_two_steps(page):  # noqa: F811
     assert p.get_by_text("All tests passed on these cases").first.is_visible()
 
 
+def test_a_sale_keeps_the_shelf_of_its_day(page):  # noqa: F811
+    p, ex = page, "py8.star"
+    open_exercise(p, ex)
+    p.set_viewport_size({"width": 390, "height": 844})
+    assert p.evaluate("document.documentElement.scrollWidth") <= 390
+    p.set_viewport_size({"width": 1280, "height": 900})
+    right = solution(p, ex)
+    check(p, ex, right.replace("sales.day <= products.last_day", "sales.day < products.last_day"))
+    assert "All tests passed" not in p.inner_text("#pyTests")
+    check(p, ex, right)
+    assert "('unknown', 40)" in p.inner_text("#pyConsole") and "('Small furniture', 85)" in p.inner_text("#pyConsole")
+    assert p.get_by_text("All tests passed on these cases").first.is_visible()
+
+
 def test_a_young_campaign_is_not_compared(page):  # noqa: F811
     p, ex = page, "py8.returns"
     open_exercise(p, ex)

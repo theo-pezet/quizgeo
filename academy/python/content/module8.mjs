@@ -95,6 +95,25 @@ const BACK_TABLES = [
   ["Dates", "sent and back are texts such as 2026-04-18, without the hour. date(sent, '+30 days') gives the text of the day 30 days later (PostgreSQL writes sent + INTERVAL '30 days'). Two such texts compare like two days."],
 ];
 
+// A fifth file: a small warehouse, one table of facts and one of descriptions that change.
+const STAR = `CREATE TABLE sales (id INTEGER PRIMARY KEY, day TEXT, code TEXT, amount INTEGER);
+CREATE TABLE products (code TEXT, name TEXT, family TEXT, first_day TEXT, last_day TEXT);
+
+INSERT INTO products VALUES
+  ('L1', 'Oak lamp', 'Desk', '2026-01-01', '2026-03-31'), ('L1', 'Oak lamp', 'Bedroom', '2026-04-01', NULL),
+  ('D1', 'Pine desk', 'Desk', '2026-01-01', NULL),
+  ('B1', 'Night table', 'Bedroom', '2026-02-01', '2026-04-30'), ('B1', 'Night table', 'Small furniture', '2026-05-01', NULL);
+
+INSERT INTO sales VALUES
+  (1, '2026-02-10', 'L1', 60), (2, '2026-03-31', 'L1', 60), (3, '2026-04-01', 'L1', 65), (4, '2026-05-06', 'L1', 65),
+  (5, '2026-03-12', 'D1', 180), (6, '2026-05-20', 'D1', 180),
+  (7, '2026-04-30', 'B1', 80), (8, '2026-05-02', 'B1', 85), (9, '2026-05-09', 'R9', 40);
+`;
+const STAR_TABLES = [
+  ["The tables", "sales (id, day, code, amount): one row per sale, in whole euros. products (code, name, family, first_day, last_day): one row for each period of the life of a product. Both days are included. last_day is NULL when the row is still true today."],
+  ["Dates", "The days are texts such as 2026-04-01: the later one is the larger one."],
+];
+
 const TABLES = [
   ["The tables", "customers (id, name, city) · products (id, name, category, price, stock) · orders (id, customer_id, placed, status, delivery) · lines (order_id, product_id, quantity, price). One order has one line per product."],
   ["What the columns hold", "Prices are whole euros. lines.price is the price paid that day; products.price is today's price. placed is a text such as 2026-03-31 18:40. status is paid or cancelled. city and stock can be NULL: not known, or made to order."],
@@ -341,8 +360,40 @@ def _other(seed):
 const backTests = (expected, body) => "from datetime import date as _date, timedelta as _days\n" + tests(BACK_KIT.trim() + "\n\n" + expected.trim(), body);
 const backOne = (sql) => one(sql).replace("/data/shop.sql", "/data/returns.sql");
 
+const STAR_KIT = `
+def _house(sales, products):
+    db = _sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE sales (id INTEGER PRIMARY KEY, day TEXT, code TEXT, amount INTEGER)")
+    db.execute("CREATE TABLE products (code TEXT, name TEXT, family TEXT, first_day TEXT, last_day TEXT)")
+    db.executemany("INSERT INTO sales VALUES (?, ?, ?, ?)", sales)
+    db.executemany("INSERT INTO products VALUES (?, ?, ?, ?, ?)", products)
+    return _Row(db=db, sales=list(sales), products=list(products))
+
+def _export():
+    db = _sqlite3.connect(":memory:")
+    db.executescript(_Path("/data/warehouse.sql").read_text())
+    return _house(db.execute("SELECT * FROM sales").fetchall(), db.execute("SELECT * FROM products").fetchall())
+
+def _other(seed):
+    """Another warehouse, different at every test run."""
+    r = _random.Random(seed)
+    sales, products = [], []
+    for code in ["L1", "D1", "B1", "C4"]:
+        cut = r.sample(range(2, 9), r.choice([0, 1, 2]))
+        starts = [1] + sorted(cut)
+        for n, month in enumerate(starts):
+            end = f"2026-{starts[n + 1] - 1:02d}-28" if n + 1 < len(starts) else None
+            products.append((code, "Product " + code, r.choice(["Desk", "Bedroom", "Garden", "Kitchen"]), f"2026-{month:02d}-01", end))
+    r.shuffle(products)
+    for i in range(1, 50):
+        sales.append((i, f"2026-{r.randint(1, 9):02d}-{r.choice([1, 14, 28]):02d}", r.choice(["L1", "D1", "B1", "C4", "R9"]), r.randint(10, 200)))
+    return _house(sales, products)
+`;
+const starTests = (expected, body) => tests(STAR_KIT.trim() + "\n\n" + expected.trim(), body);
+const starOne = (sql) => one(sql).replace("/data/shop.sql", "/data/warehouse.sql").replaceAll("shop", "house");
+
 const DEFAULTS = { version: 1, mobile: [], files: FILES };
-const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...(e.files?.["visits.sql"] ? VISIT_TABLES : e.files?.["returns.sql"] ? BACK_TABLES : e.files ? ADS_TABLES : TABLES)] : undefined });
+const ex = (e) => ({ ...DEFAULTS, ...e, docs: e.docs ? [...e.docs, ...(e.files?.["visits.sql"] ? VISIT_TABLES : e.files?.["returns.sql"] ? BACK_TABLES : e.files?.["warehouse.sql"] ? STAR_TABLES : e.files ? ADS_TABLES : TABLES)] : undefined });
 
 const Q = {
   columns: `
@@ -463,6 +514,13 @@ LEFT JOIN orders AS later
   AND julianday(date(later.placed)) - julianday(date(firsts.placed)) <= 60
 GROUP BY firsts.month
 ORDER BY firsts.month`,
+  star: `SELECT COALESCE(products.family, 'unknown') AS shelf, SUM(sales.amount) AS revenue
+FROM sales
+LEFT JOIN products ON products.code = sales.code
+  AND sales.day >= products.first_day
+  AND (products.last_day IS NULL OR sales.day <= products.last_day)
+GROUP BY shelf
+ORDER BY revenue DESC, shelf`,
   returned: `
 SELECT campaign,
        COUNT(DISTINCT orders.id) AS sent,
@@ -1623,6 +1681,74 @@ def test_new_data():
       takeaway: "A young group always looks better. Give the same number of days to each one before you compare.",
       skill: "python.sql-analysis.write",
       objectives: { test_everything_kept: "python.sql-joins.write", test_two_parcels: "python.sql-joins.write" },
+    }),
+    ex({
+      id: "py8.star",
+      kind: "program",
+      title: "The lamp that changed shelf",
+      concepts: ["sql-analysis", "sql-joins"],
+      files: { "warehouse.sql": STAR },
+      goal: "Join a table of sales with descriptions that change with time.",
+      instructions: [
+        "Many companies copy their data into a warehouse, arranged as a star schema. In the middle, a large table of facts: the sales. Around it, small tables that describe them: the products, the customers, the days. They are called dimensions.",
+        "On 1 April, the oak lamp moved from the family Desk to the family Bedroom. The old row was kept, with its last day. So a product can have several rows, one for each period.",
+        "For each family, give its name and its revenue, with the family that the product had on the day of the sale. The report of March must not change because somebody moved a lamp in April.",
+        "A sale without any description that day counts under 'unknown'. The highest revenue first, then in alphabetical order.",
+      ],
+      starter: starOne("SELECT products.family AS shelf, SUM(sales.amount) AS revenue\nFROM sales\nJOIN products ON products.code = sales.code\nGROUP BY shelf\nORDER BY revenue DESC, shelf"),
+      solution: starOne(Q.star),
+      tests: starTests(`
+def _expected(s):
+    totals = {}
+    for id, day, code, amount in s.sales:
+        families = [f for c, name, f, first, last in s.products if c == code and first <= day and (last is None or day <= last)]
+        family = families[0] if families else "unknown"
+        totals[family] = totals.get(family, 0) + amount
+    return sorted(totals.items(), key=lambda row: (-row[1], row[0]))`, `
+def test_example():
+    """In the export of the exercise: four lines, and the total of the sales is 815."""
+    s = _export()
+    _check(QUERY, s, _expected(s), ${cols("family", "revenue")})
+
+def test_once_each():
+    """One sale, a product with three periods: the sale is counted once."""
+    s = _house([(1, "2026-05-10", "L1", 60)], [("L1", "Oak lamp", "Desk", "2026-01-01", "2026-03-31"), ("L1", "Oak lamp", "Bedroom", "2026-04-01", "2026-06-30"), ("L1", "Oak lamp", "Garden", "2026-07-01", None)])
+    _check(QUERY, s, [("Bedroom", 60)], ${cols("family", "revenue")})
+
+def test_both_days():
+    """The first and the last day of a period are part of it."""
+    s = _house([(1, "2026-03-31", "L1", 60), (2, "2026-04-01", "L1", 65)], [("L1", "Oak lamp", "Desk", "2026-01-01", "2026-03-31"), ("L1", "Oak lamp", "Bedroom", "2026-04-01", None)])
+    _check(QUERY, s, [("Bedroom", 65), ("Desk", 60)], ${cols("family", "revenue")})
+
+def test_unknown():
+    """A code without description, and a sale before the first period: both under 'unknown'."""
+    s = _house([(1, "2026-05-09", "R9", 40), (2, "2025-12-30", "D1", 180), (3, "2026-05-09", "D1", 180)], [("D1", "Pine desk", "Desk", "2026-01-01", None)])
+    _check(QUERY, s, [("unknown", 220), ("Desk", 180)], ${cols("family", "revenue")})
+
+def test_new_data():
+    """Other products and sales, different at every test run."""
+    for i in range(4):
+        s = _other(SEED + i)
+        _check(QUERY, s, _expected(s), ${cols("family", "revenue")})`),
+      wrong: [
+        but(Q.star, ["\n  AND sales.day >= products.first_day\n  AND (products.last_day IS NULL OR sales.day <= products.last_day)", ""]),
+        but(Q.star, ["\n  AND sales.day >= products.first_day\n  AND (products.last_day IS NULL OR sales.day <= products.last_day)", " AND products.last_day IS NULL"]),
+        but(Q.star, ["(products.last_day IS NULL OR sales.day <= products.last_day)", "sales.day <= products.last_day"]),
+        but(Q.star, ["sales.day >= products.first_day", "sales.day > products.first_day"]),
+        but(Q.star, ["sales.day <= products.last_day", "sales.day < products.last_day"]),
+        but(Q.star, ["LEFT JOIN", "JOIN"]),
+        but(Q.star, ["COALESCE(products.family, 'unknown')", "products.family"]),
+        but(Q.star, ["ORDER BY revenue DESC, shelf", "ORDER BY shelf"]),
+      ].map(starOne),
+      hints: [
+        "Run the start code and add the revenues. The sales are worth 815, and the report says much more: each sale of the lamp meets its two rows.",
+        "Add the period in the ON: sales.day >= products.first_day AND (products.last_day IS NULL OR sales.day <= products.last_day).",
+        "LEFT JOIN keeps the sales without description. COALESCE(products.family, 'unknown') gives them a name.",
+      ],
+      docs: [["Always check the total", "SELECT SUM(amount) FROM sales. If the report by family gives another total, a join has lost or repeated some sales."], ["Then or now?", "“With the shelf of that day” and “with today's shelf” are two good questions, with two answers. For the second one, keep only the rows where last_day IS NULL. Write in the title which one you chose."]],
+      takeaway: "Descriptions change, and facts do not. Keep the old descriptions with their dates, or last year's report will change each morning.",
+      skill: "python.sql-analysis.write",
+      objectives: { test_once_each: "python.sql-joins.write", test_unknown: "python.sql-joins.write" },
     }),
     ex({
       id: "py8.audit",

@@ -2753,3 +2753,55 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** 44 programmes faussés, 13 survivants, tous dans les données d'exemple. 120 passages au hasard sans échec. Autres bonnes réponses testées (`bisect`, récursion, générateur, pile). Dans le navigateur, une boucle sans fin dans les exemples arrêtait le programme avant les tests : la fiche d'aide l'explique maintenant.
 
 **Limites.** « De la même durée dans un petit et un grand dictionnaire » est une moyenne. Le tri et ses algorithmes ne sont pas écrits à la main. Un élève peut obtenir le bon résultat de `fn-half` avec `bisect` : accepté.
+
+## D-320 — Deux pertes silencieuses : l'e-mail non vu, le site en panne
+
+**Constat.** La leçon e-mail comptait ce qui est « arrivé », sans dire que « livré » ne veut pas dire « vu ». Rien ne parlait de SPF, DKIM, DMARC, ni d'une panne.
+
+**Décision.** `cust.inbox` (taux de plaintes, service où le message disparaît, partie muette de la liste) et `exec.incident` (coût d'une panne, sens de « 99,9 % », où le temps s'est perdu). Six exercices.
+
+**Sources.** [Règles de Google](https://support.google.com/a/answer/14229414?hl=en-GB) : trois preuves dès 5 000 messages par jour vers Gmail, moins de 0,1 % de plaintes, jamais 0,3 %, désinscription traitée en 48 h. [Règles de Microsoft](https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730). Lu dans des extraits. Délai de 72 heures : [article 33 du RGPD](https://gdpr-text.com/read/article-33/).
+
+**Contrôles.** Réponses recalculées autrement ; tests Node et 91 tests navigateur, à 390 px compris.
+
+**Limites.** Chiffres inventés ; les réglages du domaine sont expliqués, pas pratiqués ; comparer les services suppose des lecteurs semblables (dit).
+
+## D-321 — Un entrepôt de données où les descriptions changent
+
+**Constat.** « star schema » et « data warehouse » ne menaient qu'au SQL en général. Or l'erreur la plus fréquente d'un rapport d'entreprise y est absente du parcours : le passé qui change parce qu'un produit a changé de famille.
+
+**Décision.** `py8.star` : table de ventes, table de produits avec une ligne par période, chiffre d'affaires selon la famille du jour de la vente, ventes sans description gardées sous « unknown ».
+
+**Contrôles.** Huit mauvaises réponses refusées, une autre bonne réponse acceptée, 40 passages au hasard sans échec, 82 tests navigateur.
+
+**Limites.** SQLite seulement ; périodes supposées sans chevauchement ; dbt, Airflow et les lacs de données restent seulement nommés.
+
+## D-322 — Le premier chargement a doublé : mesuré, annoncé, plafonné
+
+**Mesure.** Chromium en taille de téléphone, processeur ralenti quatre fois, HTTP/2 et brotli comme chez Cloudflare.
+
+| | QA9 | QA12 |
+|---|---|---|
+| Fichiers, poids compressé | 123, 1,05 Mo | 300, 2,32 Mo |
+| Première visite, 4G (10 Mbit/s) | 1,6 s | 2,9 s |
+| Première visite, 4G lente (1,6 Mbit/s) | 6,4 s | 13,4 s |
+| Deuxième visite, 4G | 0,9 s | 1,2 s |
+| Deuxième visite, 4G lente | 1,9 s | 3,2 s |
+
+**Cause.** Le contenu ajouté ce week-end : toutes les leçons arrivent avec la première page.
+
+**Décision.** Ne pas découper avant la publication. Le contenu est lu de façon immédiate par l'accueil, la recherche, le passeport et les sauvegardes : les rendre différés toucherait toutes les pages d'un coup. À la place : au-delà de 2,5 s, l'écran d'attente dit pourquoi c'est long et que la fois suivante sera plus courte ; un test refuse de dépasser 2,4 Mo sans décision.
+
+**À faire après la publication, en premier.** Charger les textes d'ATLAS et de Python à l'ouverture de leur laboratoire (environ 1,2 Mo sur 2,3), en ne gardant au départ que les titres.
+
+**Limites.** Serveur local ; ni Cloudflare, ni vrai téléphone.
+
+## D-323 — Une mission sur la trésorerie
+
+**Constat.** Dix-huit missions, aucune sur le compte en banque. C'est pourtant la première raison pour laquelle un budget marketing rentable est refusé.
+
+**Décision.** `mission.winter`, « Good orders, empty account » : trouver le mois le plus bas, ajouter une commande d'hôtel payée en février, ajouter des publicités de Noël rentables, combler le trou (acompte, délai du fournisseur, petit prêt), essayer le mauvais cas, puis écrire au patron.
+
+**Contrôles.** Chaque chiffre retrouvé dans un second modèle (une liste de mouvements datés) ; 354 tests Node, 12 tests navigateur, à 390 px compris.
+
+**Limites.** Chiffres inventés, hors TVA ; compte vu à la fin du mois seulement (dit) ; taux de 9 % arbitraire ; la lettre n'est pas notée.

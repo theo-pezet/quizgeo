@@ -522,6 +522,28 @@ export const WHY_NOT = {
     ["Yes", "The hours cost more than these orders leave."],
     ["No", "These orders leave more than the hours cost."],
   ],
+  "cust.inbox-spam": [
+    ["Under 0.1%", "The rate is above 0.1%. Compare it with the two limits."],
+    ["Between 0.1% and 0.3%", "The rate is not between the two limits. Look at the place of the decimal point."],
+    ["Above 0.3%", "The rate is under 0.3%. Look at the place of the decimal point."],
+  ],
+  "cust.inbox-where": [
+    ["Gmail", "People click there as much as in another service: they see the message."],
+    ["Outlook", "People click there as much as in another service: they see the message."],
+    ["Yahoo", "People click there as much as in another service: they see the message."],
+  ],
+  "cust.inbox-silent": [
+    ["Stop writing", "The rate is far under the limit, and these people still bring orders. Nothing asks you to lose them."],
+    ["Go on", "The rate of the whole list is above 0.3%. The messages of the good readers are in danger too."],
+  ],
+  "exec.incident-minutes": [
+    ["Yes", "The breakdowns lasted longer than the minutes that the promise allows."],
+    ["No", "The breakdowns together are shorter than the minutes that the promise allows."],
+  ],
+  "exec.incident-clock": [
+    ["An alarm", "The team knew it quickly. The long wait is the repair."],
+    ["A quick way back", "The repair was quick. The long wait is the time when nobody knew."],
+  ],
   "bud.balance": [
     ["does not change", "Money leaves or enters, and nothing of the same value takes its place."],
     ["goes up", "The shop is not richer: what it owns and what it owes move together, or money leaves for good."],
@@ -710,6 +732,22 @@ export const WHY_NOT = {
   "mission.record.december": [
     ["The same offer, with twice", "Each order leaves about €6. Twice the adverts would need even more orders to be paid."],
     ["A larger discount", "One order would leave almost nothing. The number of orders to reach would go up again."],
+  ],
+  "mission.winter.usual": [
+    ["The receipts of December", "This is true, and it is not what the total hides. Even with a perfect guess, the hole of November would not be seen."],
+    ["The rent is not", "The rent is in what the shop pays each month."],
+  ],
+  "mission.winter.hotel": [
+    ["The hotel will", "Nothing shows it. Even a customer who pays on the right day pays after the supplier."],
+    ["The price is", "Each lamp is sold for more than it costs to make."],
+  ],
+  "mission.winter.adverts": [
+    ["The adverts lose", "Count again: each lamp leaves money, and there is some left after the adverts."],
+    ["December is above", "The account must first go through November. Below zero, the bank refuses the payments."],
+  ],
+  "mission.winter.help": [
+    ["Refuse the hotel", "It now pays half in advance. To refuse it would give up €5,400."],
+    ["Do everything", "Without the two calls, the account shows −€14,800. This is not bad luck: it is already written in the table."],
   ],
   "mission.recall.signal": [
     ["Batch A has no", "40 lamps cannot prove this for 700. If one lamp in 13 were too hot, this test would still find none about one time in 25."],

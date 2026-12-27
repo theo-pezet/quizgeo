@@ -805,6 +805,32 @@ const FORMULAS = {
     const [video, photo, guide] = rows.map(([posts, hours, visits]) => visits / posts / hours).map(Math.round);
     return { video, photo, guide, choice: [video, photo, guide].indexOf(Math.max(video, photo, guide)) };
   },
+  "cust.inbox-spam": ({ seen, complaints }) => {
+    const perThousand = complaints / (seen / 1000);
+    return { rate: perThousand / 10, most: seen / 1000, choice: perThousand < 1 ? 0 : perThousand < 3 ? 1 : 2 };
+  },
+  "cust.inbox-where": ({ sizes, clicks }) => {
+    const rate = (k) => clicks[k] / sizes[k], order = [0, 1, 2].sort((a, b) => rate(a) - rate(b)), ill = order[0];
+    assert.equal(rate(order[1]), rate(order[2]), "the two others are the same");
+    return { all: (100 * (clicks[0] + clicks[1] + clicks[2])) / (sizes[0] + sizes[1] + sizes[2]), low: 100 * rate(ill), missing: Math.round(sizes[ill] * (rate(order[1]) - rate(ill))), choice: ill };
+  },
+  "cust.inbox-silent": ({ active, silent, goodSpam, badSpam, orders, leaves }) => {
+    const before = (goodSpam + badSpam) / ((active + silent) / 100);
+    assert.ok(before > 0.3 || before < 0.1, "never close to the limit");
+    return { before, after: goodSpam / (active / 100), lost: orders * leaves, choice: before > 0.3 ? 0 : 1 };
+  },
+  "exec.incident-cost": ({ minutes, hour, back, leaves, ads }) => {
+    const missed = Math.round((minutes * hour) / 60), lost = missed - Math.round((missed * back) / 100);
+    return { missed, lost, cost: lost * leaves + (ads * minutes) / 60 };
+  },
+  "exec.incident-minutes": ({ promise, each }) => {
+    const allowed = 43200 - (43200 * promise) / 100, stopped = each.reduce((a, b) => a + b);
+    return { allowed, real: ((43200 - stopped) / 43200) * 100, choice: stopped <= allowed ? 0 : 1 };
+  },
+  "exec.incident-clock": ({ blind, repair, per, saved }) => {
+    assert.equal(saved, Math.max(blind - 5, repair - 10), "the better action saves the most");
+    return { blind, repair, orders: Math.round((saved / 60) * per), choice: blind - 5 > repair - 10 ? 0 : 1 };
+  },
   "bud.balance": ({ bank, stock, machines, clients, suppliers, loan, event }) => {
     // Each event, written in both lists: [owned, owed].
     const moves = [[-1000 + 1000, 0], [1000, 1000], [1000 - 500, 0], [-1000, 0]][event], change = moves[0] - moves[1];
@@ -1454,6 +1480,8 @@ test("worked examples are arithmetically right", () => {
     "acq.bidding": [[100 / 40, 2.5], [100 / 25, 4], [15000 * 0.4 - 3000, 3000], [21000 * 0.4 - 5000, 3400], [(21000 - 15000) / 2000, 3]],
     "fin.pricing": [[25 * 1.2, 30], [(25 + 15) * 1.2, 48], [60 / 1.2 - 25, 25]],
     "acq.social": [[10 * 3, 30], [30 * 30, 900], [600 / 30, 20], [900 / 40, 22.5], [40 * 25 - 900, 100]],
+    "cust.inbox": [[(50 / 20000) * 100, 0.25], [20000 / 1000, 20], [(20000 / 1000) * 3, 60]],
+    "exec.incident": [[2 * 10, 20], [20 * 0.6, 12], [12 * 20, 240], [2 * 30, 60], [240 + 60, 300]],
     "bud.balance": [[20000 + 5000 - 3000 + 1000, 23000], [23000 - 30000, -7000], [-7000 + 10000, 3000]],
     "exec.flow": [[20 / 4, 5], [8 / 4, 2], [24 / 4, 6], [24 / 2, 12]],
     "acq.local": [[40 * (4.5 - 4), 20], [20 / 0.5, 40], [150 * 0.6, 90]],

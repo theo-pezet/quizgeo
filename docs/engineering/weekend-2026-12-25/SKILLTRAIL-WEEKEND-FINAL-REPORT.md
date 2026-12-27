@@ -211,7 +211,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 319 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 323 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -271,6 +271,7 @@ Les 319 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | Un écouteur pour toute une liste refusé sans explication (présent dans QA9) | `event.target.tagName` et une quarantaine d'autres noms valaient `undefined` dans le Runner | vraie valeur pour `tagName`, message et conseil pour les autres (D-295) |
 | `{ once: true }` accepté et ignoré dans l'atelier web (présent dans QA9) | le troisième argument de `addEventListener` n'était pas lu | la fonction ne part qu'une fois (D-296) |
 | `input()` donnait « I/O error » sans conseil dans l'atelier Python (présent dans QA9) | conseil écrit pour le message d'un autre Python | conseil pour le message réel, essayé dans le vrai atelier (D-299) |
+| Deux chapitres affichés deux fois dans la liste des formules (jamais publié) | Leçons ajoutées au mauvais endroit de la liste ; trouvé par la CI | Leçons replacées, test rapide ajouté |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |
@@ -318,7 +319,7 @@ Les 319 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 3. Les trois formats de brouillon d'ATLAS se ressemblent et doivent être corrigés ensemble, comme pour D-035.
 4. Les captures de téléphone viennent d'un navigateur de bureau à 390 et 320 px.
 5. QA10 à QA12 préparées sans retour d'usage : un défaut visible seulement en ligne apparaîtrait tard.
-6. Premier chargement : 196 fichiers et 1,53 Mo compressés, contre environ 1 Mo lors de D-069 ; environ 10 s en 4G lente simulée. Le navigateur les garde ensuite. Charger un lab seulement quand on l'ouvre demanderait de revoir Today et le passeport : à décider avec une mesure sur Cloudflare.
+6. Premier chargement : 300 fichiers et 2,3 Mo compressés, deux fois QA9 ; 2,9 s en 4G simulée (1,6 s pour QA9), 13 s en 4G lente. La deuxième visite reste courte (1,2 s). Premier chantier conseillé après la publication (D-322).
 
 **Choix les moins certains :** refuser `fetch` et `await` aux apprenants ; la règle des 2 points du Module 8 ; le délai de 7 jours pour refaire un exercice.
 
