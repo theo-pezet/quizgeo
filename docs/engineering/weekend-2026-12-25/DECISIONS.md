@@ -2677,3 +2677,9 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Sources.** Étiquetage : l'article 50 du règlement européen sur l'IA s'applique depuis le 2 août 2026 ([aiactblog](https://www.aiactblog.nl/en/posts/article-50-transparency-deadline-2-august-2026), [Lewis Silkin](https://www.lewissilkin.com/insights/2026/07/24/the-eus-new-ai-labelling-rules-what-every-organisation-needs-to-know-102ne35)). Image de produit trompeuse, avec ou sans étiquette : [Bird & Bird](https://brandwrites.twobirds.com/post/102ng3r/when-marketing-meets-genai-update-what-do-the-final-eu-ai-act-transparency-gui). Droits non présumés cédés en France : [analyse de Philippe Mouron](https://halshs.archives-ouvertes.fr/halshs-02451571v1/file/MOURON%20Philippe%20-%20Cession%20droits%20photographies%20-%20Dalloz%20IP-IT%20-%20HAL.pdf).
 
 **Limites.** Lu dans des extraits de recherche, pas dans les textes officiels. La leçon dit que les règles sont neuves et renvoie vers quelqu'un qui sait. Prix inventés. La protection d'une image faite par IA n'est pas traitée.
+
+## D-312 — Mission « The best month ever »
+
+**Décision.** Une dix-huitième mission, qui réunit les promotions, les retours et les outils : un mois record (+53 %) laisse moins d'argent que le précédent. Quatre étapes, puis une lettre à quelqu'un de fier de son résultat. Le piège central : les retours des dernières semaines ne sont pas encore arrivés.
+
+**Limites.** Chiffres inventés ; les quatre semaines sont supposées se ressembler (dit) ; loyer et salaires laissés de côté (dit). La lettre n'est pas notée automatiquement.

@@ -439,6 +439,27 @@ export const TYPICAL = {
     year: [[20640, "€1,720 is for two months: there are six times two months in a year."], [3440, "This is for four months."]],
     limit: [[10.56, "This is what can be added to the 15% of today."], [44.44, "This leaves out the adverts and the sales that changed place."], [38.89, "This leaves out the sales that changed place."], [29.44, "Add a part of the price, and not of what the lamp leaves."]],
   }),
+  "mission.record.sales": () => ({
+    growth: [[80, "This is the growth of the orders. Each order was also cheaper."], [153, "This is November as a share of October. The growth is what was added."], [34.64, "Divide by October, and not by November."]],
+    october: [[40000, "This is the revenue. Take away the €56 that each order costs."], [28000, "This is what the orders cost. The question asks for what is left."]],
+    november: [[61200, "This is the revenue. Take away the €56 that each order costs."], [21600, "In November, one order leaves €68 − €56 = €12, and not €24."], [18360, "The 15% is taken from the price of €80, and not from the €24 that is left."]],
+  }),
+  "mission.record.returns": () => ({
+    today: [[22, "This is the first week. Add the four weeks, then divide by the 900 orders."], [12.75, "Do not take the average of the four shares: the weeks do not have the same number of orders."], [104, "This is a number of orders. Divide it by the 900."]],
+    back: [[104, "This is until today. Take the share of the first week for the 900 orders."], [90, "This is the share of October. Use the first week of November."]],
+    october: [[10800, "Take away the cost of the 50 returns."], [11300, "An order that comes back leaves nothing: count the 450 that were kept."]],
+    november: [[8424, "Take away the cost of the 198 returns."], [8028, "An order that comes back leaves nothing: count the 702 that were kept."], [8096, "This stops on 4 December. More parcels will come back."]],
+  }),
+  "mission.record.adverts": () => ({
+    extra: [[1040, "This is what the tools claim together. Take the 900 orders of the till away."], [-140, "The sign is the wrong way round: start with what the tools claim."]],
+    october: [[13100, "The adverts are a cost: take them away."], [4100, "October had €3,000 of adverts, and not €6,000."]],
+    november: [[348, "The adverts cost more than the orders left: write a minus sign."], [11652, "The adverts are a cost: take them away."], [2652, "November had €6,000 of adverts, and not €3,000."]],
+  }),
+  "mission.record.december": () => ({
+    october: [[22.44, "Divide by the 500 orders sent, and not by the 450 that were kept."], [24, "This is an order that is kept. Some of them come back."]],
+    november: [[8.05, "Divide by the 900 orders sent, and not by the 702 that were kept."], [12, "This is an order that is kept. Some of them come back."]],
+    needed: [[2085, "With 2,085 orders, a little is still missing: round up."], [1131, "December must pay its adverts first: add the €6,000."], [956, "The adverts are paid by the orders, but December must also leave €7,100."], [1092, "One order leaves €6.28 once the returns are paid, and not €12."]],
+  }),
   "mission.recall.signal": () => ({
     wrote: [[0.33, "This divides by all the lamps. The 4 messages come from batch B: divide by its 500 buyers."], [4, "This is a number of people. Divide it by the 500 buyers of batch B."], [10, "This divides by the 40 tested lamps. The people who wrote are among the 500 buyers."]],
     rate: [[6, "This is a number of lamps. Divide it by the 40 tested."], [7.5, "This counts the tests of batch A too. Keep batch B only."], [1.2, "This divides by the lamps sold. Divide by the 40 tested."]],

@@ -1350,5 +1350,9 @@
  "check.acq.images.room@1": "c8202afdeeb3b523",
  "check.acq.images.reseller@1": "43cd08695ef61cf5",
  "bank.acq.images@1": "6022ff53014a1fd8",
- "bank.acq.images@2": "6022ff53014a1fd8"
+ "bank.acq.images@2": "6022ff53014a1fd8",
+ "mission.record.sales@1": "21f549bdad9d3ca8",
+ "mission.record.returns@1": "36dda14d5ec83ab1",
+ "mission.record.adverts@1": "8337ece908c20522",
+ "mission.record.december@1": "45f6b1fd13c9e4f1"
 }

@@ -660,6 +660,22 @@ export const WHY_NOT = {
     ["The sales that only", "They are taken away already: €720 for the lamps, and €240 for the shelves."],
     ["The subscription", "€110 is taken away for two months."],
   ],
+  "mission.record.sales": [
+    ["It went down by 15%", "The price lost 15%. The costs did not move, so the part that is left lost much more: €24, then €12."],
+    ["It stayed the same", "The costs stayed the same, and the price did not. The €12 of the discount come from what is left."],
+  ],
+  "mission.record.returns": [
+    ["People liked", "Nobody knows yet: people have 30 days, and this week is only some days old."],
+    ["The post has lost", "Nothing says so. These customers opened their parcels a few days ago."],
+  ],
+  "mission.record.adverts": [
+    ["The till must", "The till knows every order that was paid. The money in the bank says the same."],
+    ["The tools have invented", "These orders exist. One person can meet two adverts and an e-mail before one order."],
+  ],
+  "mission.record.december": [
+    ["The same offer, with twice", "Each order leaves about €6. Twice the adverts would need even more orders to be paid."],
+    ["A larger discount", "One order would leave almost nothing. The number of orders to reach would go up again."],
+  ],
   "mission.recall.signal": [
     ["Batch A has no", "40 lamps cannot prove this for 700. If one lamp in 13 were too hot, this test would still find none about one time in 25."],
     ["The test of", "Nothing says so: the same people made the same test on both batches."],
