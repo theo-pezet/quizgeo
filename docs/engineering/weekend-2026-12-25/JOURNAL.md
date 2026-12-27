@@ -513,3 +513,4 @@
 - Deux exercices : classer les clients, produits achetés ensemble (D-316). PR 207 fusionnée.
 - PR 208 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `3720e1d`.
 - Web : couleurs nommées et version nuit (D-317).
+- 170 mots de métier essayés dans la recherche ; trois leçons ajoutées : bilan, travail qui attend, boutique locale (D-318).

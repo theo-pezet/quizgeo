@@ -25,6 +25,7 @@ import * as growth from "./growth.mjs";
 import * as afterSale from "./after-sale.mjs";
 import * as images from "./images.mjs";
 import * as offer from "./offer.mjs";
+import * as running from "./running.mjs";
 import * as agency from "./agency.mjs";
 import * as market from "./market.mjs";
 import * as invest from "./invest.mjs";
@@ -237,6 +238,15 @@ export const EXERCISES = {
   "acq.social-seen@1": offer.socialSeen,
   "acq.social-cost@1": offer.socialCost,
   "acq.social-keep@1": offer.socialKeep,
+  "bud.balance@1": running.balance,
+  "bud.where-cash@1": running.whereCash,
+  "bud.burn-rate@1": running.burnRate,
+  "exec.flow-time@1": running.flowTime,
+  "exec.flow-wait@1": running.flowWait,
+  "exec.flow-date@1": running.flowDate,
+  "acq.local-count@1": running.localCount,
+  "acq.local-stars@1": running.localStars,
+  "acq.local-reach@1": running.localReach,
   "cust.return-cost@1": afterSale.returnCost,
   "cust.return-why@1": afterSale.returnWhy,
   "cust.return-free@1": afterSale.returnFree,

@@ -10,7 +10,7 @@ export const GROUPS = {
   acquisition: [
     ["What a customer costs, and brings", ["acq.funnel", "acq.costs", "acq.cac", "acq.blended", "acq.roas-mer", "acq.first-order", "acq.incrementality"]],
     ["Buy clicks and videos", ["acq.click-value", "acq.creators", "acq.bidding"]],
-    ["Words, pictures and posts", ["acq.copy", "acq.reach", "acq.images", "acq.social"]],
+    ["Be seen without buying each click", ["acq.copy", "acq.reach", "acq.images", "acq.social", "acq.local"]],
     ["Sell to companies, or through others", ["acq.leads", "acq.resale"]],
   ],
   customer: [
@@ -21,7 +21,7 @@ export const GROUPS = {
   budgeting: [
     ["Build a budget, then compare", ["bud.pnl", "bud.operating", "bud.marketing-budget", "bud.revenue-forecast", "bud.cost-forecast", "bud.variance"]],
     ["Choose where the money goes", ["bud.allocation", "bud.marginal", "bud.scenarios", "bud.sensitivity"]],
-    ["Cash, stock and large purchases", ["bud.cash", "bud.stock", "bud.invest", "bud.finance-words"]],
+    ["Cash, stock and large purchases", ["bud.cash", "bud.stock", "bud.invest", "bud.finance-words", "bud.balance"]],
   ],
   statistics: [
     ["Describe a list of figures", ["stat.centre", "stat.quantiles", "stat.spread", "stat.sample", "stat.outliers"]],
@@ -37,7 +37,7 @@ export const GROUPS = {
   executive: [
     ["Answer, decide, report", ["exec.question", "exec.dashboard", "exec.allocation", "exec.risk", "exec.reporting", "exec.decision"]],
     ["Choose a market", ["exec.market", "exec.position", "exec.launch"]],
-    ["Work with people", ["exec.goals", "exec.agency", "exec.benchmark", "exec.hiring"]],
+    ["Work with people", ["exec.goals", "exec.agency", "exec.benchmark", "exec.hiring", "exec.flow"]],
   ],
 };
 export const groupsOf = (chapter) => GROUPS[chapter.id] ?? [[null, chapter.lessons]];

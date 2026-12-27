@@ -13,7 +13,7 @@ def test_a_long_chapter_has_groups_and_a_next_lesson(page, width):
     act(page, "l-chapter-acquisition")
     main = page.locator("main")
     titles = main.locator("h2").all_inner_texts()
-    assert titles == ["What a customer costs, and brings", "Buy clicks and videos", "Words, pictures and posts", "Sell to companies, or through others", "Professional missions"]
+    assert titles == ["What a customer costs, and brings", "Buy clicks and videos", "Be seen without buying each click", "Sell to companies, or through others", "Professional missions"]
     assert "Next in this chapter" not in main.inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     open_lesson(page, "acquisition", "acq.funnel")

@@ -656,6 +656,48 @@ export const TYPICAL = {
     left: [[orders * leaves, "Take away the cost of the posts."], [want.cost - orders * leaves, "The sign is the wrong way round: start with what the orders leave."]],
   }),
   "acq.social-keep": ({ rows }) => Object.fromEntries(["video", "photo", "guide"].map((key, i) => [key, [[rows[i][2] / rows[i][0], "This is for one post. Divide by all the hours."], [rows[i][2] / rows[i][1], "These are the hours of one post. Count the hours of all of them."]]])),
+  "bud.balance": ({ bank, stock, machines, clients, suppliers, loan }) => ({
+    own: [[bank + stock + machines, "What customers still have to pay belongs to the shop too."], [bank, "This is the bank account only."]],
+    owe: [[suppliers + loan + clients, "What customers still have to pay is owned by the shop, and not owed."], [loan, "The bills of the suppliers must be paid too."]],
+    equity: [[bank - suppliers - loan, "Count all that the shop owns, and not only the bank account."]],
+  }),
+  "bud.where-cash": ({ profit, wear, stock, clients, suppliers, machine, loan }, want) => ({
+    activity: [[profit - wear - stock - clients + suppliers, "The depreciation was a cost that nobody paid this year: add it back."], [profit - stock - clients + suppliers, "Add the depreciation back too."], [profit + wear + stock + clients - suppliers, "More stock and more unpaid invoices take money out of the bank. Bills not yet paid leave it there."], [profit + wear - stock - clients - suppliers, "The shop owes more to its suppliers: this money is still in the bank."]],
+    change: [[want.activity - machine, loan ? "The loan also came into the account." : ""], [want.activity + loan, "The machine was paid from this account."], [want.activity, "This is before the machine."]].filter(([, say]) => say),
+  }),
+  "bud.burn-rate": ({ out, in: received, cash, less }) => ({
+    burn: [[out, "This is what the company pays. Take away what it receives."]],
+    runway: [[cash / out, "The company also receives money each month: divide by the net burn."]],
+    longer: [[cash / (out - received + less), "The company spends less: the net burn goes down."], [cash / (out - less), "Divide by the net burn: take away what the company receives too."]],
+  }),
+  "exec.flow-time": ({ done, open, limit, late }) => ({
+    now: [[open * done, "Divide by the tasks finished in a week."], [done / open, "It is the other way round: tasks in progress ÷ tasks finished."]],
+    less: [[done / limit, "It is the other way round: tasks in progress ÷ tasks finished."], [(open - limit) / done, "Count the tasks that are in progress, and not those that are put back."]],
+    more: [[late / done, "The urgent tasks come in addition to the ones already in progress."]],
+  }),
+  "exec.flow-wait": ({ work, wait, save }) => ({
+    all: [[wait.reduce((a, b) => a + b), "This is the waiting only. Add the days of work."], [work.reduce((a, b) => a + b), "This is the work only. Add the waiting."]],
+    share: [[(100 * work.reduce((a, b) => a + b)) / wait.reduce((a, b) => a + b), "Divide by all the days, and not only by the days of waiting."], [(100 * wait.reduce((a, b) => a + b)) / [...work, ...wait].reduce((a, b) => a + b), "This is the share of the days of waiting."]],
+    after: [[[...work, ...wait].reduce((a, b) => a + b) - save - 2, "The wait falls to 2 days: these 2 days are still there."]],
+  }),
+  "exec.flow-date": ({ weeks, left }) => ({
+    usual: [[left / Math.max(...weeks), "This is the best week. Take the average of the eight."], [weeks.reduce((a, b) => a + b) / 8, "This is the pace. Divide the tasks that are left by it."]],
+    bad: [[left / Math.min(...weeks), "This is the slowest week alone. Take the average of the four slowest."], [[...weeks].sort((a, b) => a - b).slice(0, 4).reduce((a, b) => a + b) / 4, "This is the pace. Divide the tasks that are left by it."]],
+  }),
+  "acq.local-count": ({ seen, routes, came, buys, leaves }) => ({
+    share: [[routes / seen, "This is the share as a number. The field wants a percentage: multiply by 100."]],
+    visits: [[routes, "This is the number of people who asked for the way. Some of them did not come."], [(seen * came) / 100, "Only the people who asked for the way are counted here."]],
+    left: [[(routes * came * leaves) / 100, "Not every visitor buys."], [(routes * buys * leaves) / 100, "Begin with the people who really came."]],
+  }),
+  "acq.local-stars": ({ reviews, sum, goal }) => ({
+    needed: [[Math.round(reviews * (goal - sum / reviews)), "These are the missing stars. Each new 5 brings only 5 − the goal."]],
+    angry: [[sum / reviews - 1, "One review does not weigh as much as all the others: add 1 star to the sum, and 1 review to the count."], [sum / (reviews + 1), "The angry review also gives 1 star."]],
+  }),
+  "acq.local-reach": ({ a, b }) => ({
+    click: [[b[0] / b[2], "This is the cost of one visitor. Divide by the clicks."], [a[0] / a[1], "This is the circle of 5 km."]],
+    near: [[a[0] / a[1], "This is the cost of one click. Divide by the people who came."]],
+    wide: [[b[0] / b[1], "This is the cost of one click. Divide by the people who came."]],
+  }),
   "acq.image-cost": ({ day, shot, tool, hours, hour, made }, want) => ({
     photo: [[day / shot, "The right to use the photos is a part of their price: add it."]],
     total: [[tool, "The tool is not the whole cost: add the hours of the team."], [hours * hour, "Add the price of the tool."]],
