@@ -18,11 +18,13 @@ COMPARE = """([want, colours]) => {
   const ruled = (e) => [...document.styleSheets].flatMap((s) => [...s.cssRules]).flatMap((r) => (r.media ? (matchMedia(r.media.mediaText).matches ? [...r.cssRules] : []) : [r])).slice(want.base).some((r) => e.matches(r.selectorText));
   all.forEach((e, i) => {
     if (tags[i] === "body") return; // the preview gives it colours and margins of its own
-    const read = want.read[i], own = colours ? read.own : read, before = seen(e), written = e.getAttribute("style");
+    // WebKit keeps the first size of the root for an option it never draws, until it reads it again.
+    if (tags[i] === "option") e.style.setProperty("--again", "1");
+    const read = want.read[i], own = colours ? read.own : read, written = e.getAttribute("style"), before = seen(e);
     // Written again on the element, what the corrector read must change nothing.
     for (const [name, value] of own) e.style.setProperty(name, value, "important");
     const after = seen(e);
-    if (written === null) e.removeAttribute("style");
+    if (written === null || tags[i] === "option") e.removeAttribute("style");
     for (const name in before) if (before[name] !== after[name]) gaps.push([tags[i], name, before[name], after[name]]);
     if (!colours) { if (ruled(e) !== own.length > 0) gaps.push([tags[i], "a rule is not seen", JSON.stringify(own)]); return; }
     if (["select", "option", "optgroup"].includes(tags[i])) return; // each browser has its own
