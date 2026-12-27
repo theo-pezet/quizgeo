@@ -35,7 +35,7 @@
 
 - **Page Learn :** elle annonce à tout le monde un parcours vers « Marketing director with web and AI skills ». Est-ce la bonne promesse ?
 - **Finance :** deux écritures des montants se croisent, « 5162.5 € » et « €5,162.50 ». Un test publié impose la première. Je propose la seconde.
-- **Progression sur iPhone :** Safari efface les données d'un site après sept jours d'utilisation sans visite. QA12 prévient l'apprenant, mais ne peut pas l'empêcher. La vraie solution est un compte avec une progression sur serveur : à prévoir avant une ouverture au public ?
+- **Progression sur iPhone :** Safari efface les données d'un site après sept jours d'utilisation sans visite. QA12 prévient l'apprenant, mais ne peut pas l'empêcher. La vraie solution est un compte avec une progression sur serveur : à prévoir avant une ouverture au public ? Voir `PROPOSITION-PROGRESSION-SERVEUR.md`.
 - **« Business Finance » :** l'accueil dit encore « Partly available ». Garder ou retirer cette mention ?
 
 ## Ce qui n'est pas prouvé
