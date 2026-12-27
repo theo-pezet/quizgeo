@@ -7,6 +7,7 @@
 // Module 1B has no JavaScript: its page is read and drawn here (page-engine.mjs),
 // in an iframe without scripts, and the Runner is not needed. Module 12 has Git
 // commands: git-engine.mjs plays them in memory, and git-view.mjs shows the result.
+import { whenReleased } from "../pointer.mjs";
 import { codeText } from "../code-text.mjs";
 import { moduleRows } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
@@ -25,6 +26,7 @@ import { gitCommandsHtml, gitViewHtml } from "./git-view.mjs";
 import { SHOP_PICTURES } from "./page-pictures.mjs";
 import { errorHtml, isHidden, jsHelp, namesIn, shopHelp, strangeValue } from "./js-help.mjs";
 import { slipHtml } from "./js-logic-slips.mjs";
+import { pageNotes } from "./page-engine.mjs";
 
 const PAGE = "atlas:forms:";
 const DRAFT_KEY = "skilltrail.atlas.forms.drafts";
@@ -337,7 +339,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (mine !== ticket) return;
     view.result.saved = written?.ok ? "saved" : "failed";
     paint();
-    if (view.id === id) refreshHistory();
+    if (view.id === id) whenReleased("forms-history", refreshHistory);
   }
 
   function stop() {
@@ -413,7 +415,8 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       return `<li data-check="${esc(check.id)}" data-passed="${check.passed}"><strong><span aria-hidden="true">${check.passed ? "✓" : "✗"}</span> ${esc(check.label)}</strong> <span class="tiny">${check.passed ? "Passed" : "Not yet"}</span>${bad ? `<div class="forms-why"><p class="tiny muted">Test: ${esc(bad.label)}</p>${why}</div>` : ""}</li>`;
     }).join("");
     // An error already has its advice. A wrong result has none: look for its cause in the code.
-    const slip = grade.passed || isPageItem(item()) || isGitItem(item()) || grade.results.some((r) => r.failure) ? "" : slipHtml(esc, view.resultCode, item().starter, lineButton);
+    const lost = grade.passed || !isPageItem(item()) ? [] : pageNotes(view.resultCode, item().starter, Boolean(item().themes));
+    const slip = lost.length ? `<div class="notice" id="logicSlip"><strong>Written, but without effect</strong><ul>${lost.map((text) => `<li>${esc(text)}</li>`).join("")}</ul></div>` : grade.passed || isPageItem(item()) || isGitItem(item()) || grade.results.some((r) => r.failure) ? "" : slipHtml(esc, view.resultCode, item().starter, lineButton);
     const next = courseOf(item()).items[item().number];
     const forms = getStore()?.confirmedView().forms;
     const mine = (forms?.attempts ?? []).filter((a) => a.activityId === item().id).slice(-20);

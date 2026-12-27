@@ -3087,3 +3087,27 @@ Une trentaine de fautes ont maintenant un conseil propre (`python/chart-slips.mj
 **Notation inchangée.** Les notes ne comptent pas dans la réussite. Une page qui passait passe toujours, même avec une balise mal fermée ; elle reçoit maintenant la note. C'est un choix : durcir une notation publiée ne se fait pas en silence.
 
 **Contrôle.** Huit fautes testées, avec leur résultat avant et après. Aucune solution et aucun code de départ des 14 exercices ne reçoit de note. **Limite.** Absent de QA9.
+
+## D-347 — Le CSS juste qui ne change rien
+
+**Constat.** `card { … }` sans point, `.crad`, `align-items` sans `display: flex`, `margin: 0 auto` sans largeur : tout est valide, rien ne se passe, et ni le navigateur ni l'Academy ne disaient pourquoi. C'est l'impasse la plus courante en CSS.
+
+**Décision.** `atlas/css-no-effect.mjs` lit la page après un contrôle raté, quand elle n'a pas d'autre faute. Trois familles : la règle ne touche aucune balise, la propriété ne peut rien faire à cet endroit, ou une autre règle gagne. Deux notes au plus. Ce qui est déjà dans le code de départ n'est pas signalé. Vaut pour les modules 0, 1, 0A, 1B et les pages suivantes. Dans les pages des modules 0A, 1B et suivants, la même note dit qu'un lien ou un `label` vise un `id` absent, ou qu'une balise `<a>` n'a pas d'adresse. La notation ne change pas.
+
+**Contrôle.** 33 exemples, soumis à un vrai Chromium : la page a la même image avec et sans la ligne, et une autre image quand le conseil est suivi. Aucune solution du cours ne reçoit de note. **Limite.** Une règle battue n'est signalée que dans deux cas nets : écrite deux fois, ou écrite plus bas pour une classe ou un id. Une règle générale battue par une plus précise est du bon CSS. Absent de QA9.
+
+## D-348 — Une colonne nettoyée, puis oubliée
+
+**Constat.** `df["city"].str.strip()`, `df["price"].fillna(0)` ou `df.drop(columns=["note"])`, seuls sur leur ligne, ne changent rien. Le conseil « keep the result » existait pour `name.strip()`, pas pour une colonne ni pour `drop`.
+
+**Décision.** Ces formes sont lues, et la ligne à écrire est donnée. `query` est laissé de côté : c'est aussi un nom courant pour interroger une base.
+
+**Contrôle.** Aucune solution du cours n'est soupçonnée. **Limite.** Absent de QA9.
+
+## D-349 — Un clic ne se perd plus quand un enregistrement se termine
+
+**Constat.** CI de la PR 222, Firefox : un clic sur « Restore » sans effet. Cause : la fin d'un enregistrement redessine la liste des versions ; si le doigt est posé à ce moment, le bouton appuyé n'existe plus au relâchement et le navigateur n'envoie pas de clic. Today et Learn avaient déjà cette protection, pas les listes de versions d'ATLAS ni de Python.
+
+**Décision.** `pointer.mjs` : ces listes attendent que le doigt soit levé et le clic arrivé. Rien d'autre ne change.
+
+**Contrôle.** Un test appuie, laisse l'enregistrement finir, puis relâche : rouge sans la protection dans le module JavaScript, vert avec. **Limite.** Défaut rare, présent dans QA9.

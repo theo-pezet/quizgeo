@@ -2,10 +2,11 @@
 // the submitted HTML/CSS text and the work item definition: no DOM, no
 // storage, no network, safe to run in Node and in the browser.
 
-import { ATLAS_RENDER_TAGS, sanitizeHtml, removedTotal } from "./html.mjs";
+import { ATLAS_RENDER_TAGS, elements, sanitizeHtml, removedTotal } from "./html.mjs";
 import { parseCss, sanitizeCss, cssRemovedTotal } from "./css.mjs";
 import { checksForWork, createStyleEngine, ATLAS_STATIC_VIEWPORTS } from "./checks.mjs";
 import { atlasWorkItem } from "./content.mjs";
+import { cssNoEffect } from "./css-no-effect.mjs";
 import { sourceNotes } from "./page-engine.mjs";
 
 function describeRemoved(removed) {
@@ -29,6 +30,21 @@ function describeCssRemoved(removed) {
   if (removed.limits) parts.push(`CSS items over the size limit x${removed.limits}`);
   return parts;
 }
+
+// The same page, read by css-no-effect.mjs.
+function sheetOf(parsed, css) {
+  const engines = new Map();
+  const at = (width) => engines.get(width) ?? engines.set(width, createStyleEngine(parsed, css, { viewportWidth: width })).get(width);
+  const tags = elements(parsed.root).filter((el) => !["head", "title", "meta"].includes(el.tag));
+  return {
+    rules: css.rules, tags,
+    parent: (el) => at(900).parentMap.get(el) ?? null,
+    hits: (selector) => tags.filter((el) => at(900).matchesSelector(el, selector.replace(/:(?:hover|focus)/g, ""))),
+    value: (el, prop, width) => at(width).value(el, prop),
+    from: (el, prop, width) => { const e = at(width).entries(el)[prop]; return e && [css.rules[Math.floor(e.order / 1000)]]; },
+  };
+}
+const startSheet = (work) => (typeof work.starterHtml === "string" ? sheetOf(sanitizeHtml(work.starterHtml).parsed, parseCss(work.starterCss ?? "")) : null);
 
 export function evaluateAtlasWork(workOrId, { html = "", css = "" } = {}) {
   const work = typeof workOrId === "string" ? atlasWorkItem(workOrId) : workOrId;
@@ -90,6 +106,9 @@ export function evaluateAtlasWork(workOrId, { html = "", css = "" } = {}) {
     message: safeOk ? "Pass" : "Part of your code was left out. The notes under this list say what, and what to write instead.",
   });
   const passed = checks.filter((c) => c.ok).length;
+  // Right CSS that changes nothing: told when a check fails and nothing else explains it.
+  if (safeOk && passed < checks.length && !diagnostics.length)
+    for (const message of cssNoEffect(sheetOf(safe.parsed, parsedCss), startSheet(work))) diagnostics.push({ code: "css-note", message });
   return {
     ok: passed === checks.length,
     passed,
