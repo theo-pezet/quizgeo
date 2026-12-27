@@ -518,3 +518,4 @@
 - Trois exercices : programme trop lent, recherche dichotomique, récursion (D-319). Passage Node complet sur une copie après D-318 : 1 150 réussis, 0 échec, 0 ignoré. Le conteneur a redémarré ; rien de perdu.
 - Deux leçons : e-mails non vus, panne du site (D-320).
 - SQL : entrepôt en étoile et descriptions datées (D-321).
+- Premier chargement mesuré à nouveau : doublé depuis QA9 (2,9 s en 4G). Écran d'attente plus clair, plafond de poids testé (D-322). Défaut trouvé par la CI de la PR 210 et corrigé : deux chapitres affichés deux fois dans la bibliothèque.

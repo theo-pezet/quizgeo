@@ -2775,3 +2775,23 @@ Même méthode que D-296, dans le vrai Python de l'atelier : 53 lignes venues de
 **Contrôles.** Huit mauvaises réponses refusées, une autre bonne réponse acceptée, 40 passages au hasard sans échec, 82 tests navigateur.
 
 **Limites.** SQLite seulement ; périodes supposées sans chevauchement ; dbt, Airflow et les lacs de données restent seulement nommés.
+
+## D-322 — Le premier chargement a doublé : mesuré, annoncé, plafonné
+
+**Mesure.** Chromium en taille de téléphone, processeur ralenti quatre fois, HTTP/2 et brotli comme chez Cloudflare.
+
+| | QA9 | QA12 |
+|---|---|---|
+| Fichiers, poids compressé | 123, 1,05 Mo | 300, 2,32 Mo |
+| Première visite, 4G (10 Mbit/s) | 1,6 s | 2,9 s |
+| Première visite, 4G lente (1,6 Mbit/s) | 6,4 s | 13,4 s |
+| Deuxième visite, 4G | 0,9 s | 1,2 s |
+| Deuxième visite, 4G lente | 1,9 s | 3,2 s |
+
+**Cause.** Le contenu ajouté ce week-end : toutes les leçons arrivent avec la première page.
+
+**Décision.** Ne pas découper avant la publication. Le contenu est lu de façon immédiate par l'accueil, la recherche, le passeport et les sauvegardes : les rendre différés toucherait toutes les pages d'un coup. À la place : au-delà de 2,5 s, l'écran d'attente dit pourquoi c'est long et que la fois suivante sera plus courte ; un test refuse de dépasser 2,4 Mo sans décision.
+
+**À faire après la publication, en premier.** Charger les textes d'ATLAS et de Python à l'ouverture de leur laboratoire (environ 1,2 Mo sur 2,3), en ne gardant au départ que les titres.
+
+**Limites.** Serveur local ; ni Cloudflare, ni vrai téléphone.
