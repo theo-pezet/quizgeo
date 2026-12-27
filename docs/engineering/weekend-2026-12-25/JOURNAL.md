@@ -525,3 +525,7 @@
 - PR 211 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `118f0d6`.
 - Quatre gels possibles de la page trouvés et corrigés (D-324) ; passe Node complète après D-323 : 1 158 réussis, 0 échec.
 - Une progression abîmée ne bloque plus un exercice (D-325). PR 211 : 19 contrôles sur 19.
+- PR 212 fusionnée, CI verte (19 contrôles). `academy/qa12-ready` avancée à `9bea4ec`.
+- Sortie de secours pour un travail Python ou ATLAS illisible (D-326).
+- Passage QA9 → version actuelle → QA9 → version actuelle rejoué dans un même navigateur (Finance avec la mission D-323 ouverte, ATLAS avec la nuit d'une page, SQL py8.star, Python) : les trois stockages identiques à chaque ouverture. QA9 signale « A saved Finance file could not be read » et n'y touche pas ; la version actuelle rouvre tout. Trois pannes provoquées pendant la mise de côté (D-326) : l'original reste intact.
+- Accessibilité (axe 4) sur 54 écrans ajoutés aujourd'hui, clair, sombre et 390 px : aucun défaut, défaut témoin détecté. Le raccourci du bouton Search est annoncé par `aria-keyshortcuts`. axe signale encore ce bouton (règle expérimentale) : son nom contient pourtant le mot affiché.

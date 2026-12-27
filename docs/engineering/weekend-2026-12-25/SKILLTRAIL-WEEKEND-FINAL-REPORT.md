@@ -15,7 +15,7 @@
 
 - **Dépôt :** `theo-pezet/quizgeo`. **Branche d'intégration :** `academy/checkpoint-qa`.
 - **Départ :** tête de #58, `3d870c9`. **En ligne :** `d247bf7` (QA9).
-- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`118f0d6`).
+- **Versions figées :** `academy/qa10-ready` (`80f9b0b`), `academy/qa11-ready` (`8944d1b`), `academy/qa12-ready` (`9bea4ec`).
 - **Fusions :** toutes par commit de fusion.
 - **Écart au mandat, à auditer :** le 25 décembre vers 23 h 19 (Paris), j'ai fait un push forcé sur ma branche de travail `claude/friday-98`, alors que réécrire l'histoire Git était interdit. Deux commits (`7c65571`, `451845d`) n'étaient plus atteignables ; je les ai rattachés aussitôt par une fusion et un push normal. Aucun contenu perdu, aucune branche commune ou publiée touchée. L'option a été retirée de mon script.
 
@@ -155,6 +155,7 @@
 | 209 | `877c1ca` | Noms de couleurs et version nuit (D-317) |
 | 210 | `dfa437e` | Bilan, travail qui attend, boutique locale, programmes lents (D-318, D-319) |
 | 211 | `118f0d6` | E-mails invisibles, pannes, entrepôt de données, écran d'attente, mission trésorerie (D-320 à D-323) |
+| 212 | `9bea4ec` | Plus de page gelée ni d'exercice muet (D-324, D-325) |
 
 ## C. Développements
 
@@ -212,7 +213,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 325 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 326 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -274,6 +275,7 @@ Les 325 décisions, leurs raisons et les solutions écartées sont dans `DECISIO
 | `input()` donnait « I/O error » sans conseil dans l'atelier Python (présent dans QA9) | conseil écrit pour le message d'un autre Python | conseil pour le message réel, essayé dans le vrai atelier (D-299) |
 | Deux chapitres affichés deux fois dans la liste des formules (jamais publié) | Leçons ajoutées au mauvais endroit de la liste ; trouvé par la CI | Leçons replacées, test rapide ajouté |
 | Page gelée plus de 6 s par certains textes (QA9 aussi) | Quatre expressions régulières trop lentes | Lecture simplifiée et test de durée (D-324) |
+| Travail Python ou ATLAS illisible : plus rien ne s'enregistrait, sans issue (QA9 aussi) | Aucune sortie prévue, et un conseil d'export vide | Télécharger, mettre de côté, repartir (D-326) |
 | « undefined » affiché dans 12 exercices de lecture Python (D-050) | Page prévue pour du code, réutilisée pour des questions | Corrigé ; un test ouvre toutes les pages Python |
 | Réponse négative impossible à saisir sur le clavier numérique d’iPhone (D-046) | Pas de touche moins | Touche « ± », non essayée sur un vrai iPhone |
 | ATLAS : un seul indice classait un exercice « With guidance » pour toujours (D-165) | Aucune règle d'effacement | `atlas-forms-help@1` : nouveau départ et 7 jours. Une solution vue compte toujours |

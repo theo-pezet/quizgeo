@@ -14,6 +14,7 @@ import { FIRST_LINES } from "./content/first-lines.mjs";
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
 import { openIdbStorage } from "./idb.mjs";
+import { rescueHtml } from "../rescue.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
 import { loadDataFiles } from "./datafiles.mjs";
@@ -188,6 +189,7 @@ export function createPythonUI(ctx) {
       heading("PYTHON WORKSPACE", "Write and run real Python", "Python runs in your browser, on this device. It loads only when you open an exercise (a few seconds the first time).") +
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
       (storageNotice ? `<p class="notice" role="status">${esc(storageNotice)}</p>` : "") +
+      (backing && /could not be read/i.test(s.problem() ?? "") ? rescueHtml("python") : "") +
       pathHtml(s) +
       MODULES.map((m, i) => `<div class="section"><div class="sectionhead"><h2>Module ${i} · ${esc(m.title)}</h2></div><p class="muted">${esc(m.summary)}</p><p class="tiny muted">${esc(m.recap)}</p>${moduleRows("py", i, m.exercises.length, rows(m), i === here)}${guideLinks(m.id)}<button type="button" class="link to-modules" data-action="py-goto-top">All modules <span aria-hidden="true">↑</span></button></div>`).join("") +
       `<div class="section"><h2>Reviews</h2><p class="muted">Consolidate a skill with another activity, when you like.</p><div class="actions">${btn("Python reviews", "py-reviews")}</div></div>` +

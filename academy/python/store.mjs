@@ -139,7 +139,7 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
   } catch {
     // Unreadable: never overwrite it. Work in memory; the learner can export.
     readOnly = true;
-    problem = "Your saved Python work could not be read, so nothing will be saved over it. Export it from the Python page before anything else.";
+    problem = "Your saved Python work could not be read, so nothing will be saved over it. Open the Python page to download it, or to start again.";
   }
   function persist() {
     if (readOnly) return false;

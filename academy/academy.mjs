@@ -74,6 +74,7 @@ import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
 import { createAtlasLabDefinition } from "./labs-atlas.mjs";
 import { loadVersion, showVersion } from "./version.mjs";
+import { rescueAction } from "./rescue.mjs";
 import { cardTables } from "./card-tables.mjs";
 
 // Sentier V2 navigation (Lot 2). Visible buttons keep the historical action
@@ -3231,6 +3232,14 @@ document.addEventListener("click", (e) => {
       go("skill", "#importPreview");
       break;
     }
+    case "rescue-download-python":
+    case "rescue-ask-python":
+    case "rescue-aside-python":
+    case "rescue-download-atlas":
+    case "rescue-ask-atlas":
+    case "rescue-aside-atlas":
+      void rescueAction(a, { writable: () => tabWritable, download: downloadText, reload: () => location.reload() });
+      break;
     case "aside-ask":
       $("asideText").hidden = false;
       $("asideText").querySelector("button").focus();
