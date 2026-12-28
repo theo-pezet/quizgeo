@@ -29,7 +29,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PY = sys.executable
-EXPECTED_PRODUCT = "22ce0cf1e4244314b015231836d54748dfad0806"
+EXPECTED_PRODUCT = "42e421644c2c4355c4ed51a7def45840d743d5fe"
 JS_RUNNER = "https://skilltrail-qa-js-runner.fico0012.workers.dev"
 EXPECTED_PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 BASE = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
@@ -262,6 +262,8 @@ try:
     check("QA10 product pin is refused for QA12", verify(), False, "is not the approved QA12 product")
     write_release(dict(original, product="697eaa888eba9358c9feebee1e712c2bc6d748c7"))
     check("QA11 product pin is refused for QA12", verify(), False, "is not the approved QA12 product")
+    write_release(dict(original, product="22ce0cf1e4244314b015231836d54748dfad0806"))
+    check("obsolete QA12 product pin is refused for QA12 final", verify(), False, "is not the approved QA12 product")
     write_release(dict(original, jsRunnerOrigin="https://evil.invalid"))
     check("falsified JavaScript Runner origin is refused", verify(), False, "unexpected origins")
     write_release(dict(original, release="qa4"))

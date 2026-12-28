@@ -37,14 +37,14 @@ CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "p
 PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 # QA7-PKG-001: include exactly these three approved OFL font licences, never all TXT files.
 FONT_LICENSES = {"fonts/JetBrainsMono-OFL.txt", "fonts/Nunito-OFL.txt", "fonts/NunitoSans-OFL.txt"}
-# QA12 approved product (P12: QA11 product + ATLAS Module 7, phone code keys, first lessons and error help).
+# QA12 final approved product (P12 final: QA12 content + independent final fixes: forms evidence provenance v2, number fields, Python Runner worker generations/cache v5, WebKit coverage).
 # The bundle must equal this commit, apart from the deployment tooling listed
 # below; verify-qa.py independently pins the same product and refuses any
 # difference outside the reviewed QA fixes list (empty for QA12: the QA fixes
 # belong to the pinned product itself). The JavaScript Runner is a separate
 # bundle on its own origin; none of its assets may enter the Academy or Python
 # Runner bundles.
-PRODUCT = "22ce0cf1e4244314b015231836d54748dfad0806"
+PRODUCT = "42e421644c2c4355c4ed51a7def45840d743d5fe"
 requested = os.environ.get("QA_PRODUCT_COMMIT")
 if requested and requested != PRODUCT:
     raise SystemExit("QA_PRODUCT_COMMIT override refused: QA12 product is pinned to " + PRODUCT)
