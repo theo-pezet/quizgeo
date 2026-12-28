@@ -52,7 +52,7 @@
    "slug": "worker-that-stays",
    "level": "avance",
    "term": "Worker that stays",
-   "definition": "A service worker answers in place of the network. A new one is installed, then waits: the old one keeps the open pages, even after a reload, until all of them are closed. Forcing it with skipWaiting can mix old pages and new files. Prefer asking the person, then reload.",
+   "definition": "A service worker can answer in place of the network. A new one is installed, then waits: the old one keeps the open pages, even after a reload, until all of them are closed. Forcing it with skipWaiting can mix old pages and new files. Prefer asking the person, then reload.",
    "example": "\"Update\" button: the new worker takes over, the page reloads.",
    "alts": [
     "The script that manages offline access changes only once its pages are closed."
@@ -142,7 +142,7 @@
    "slug": "silence-of-a-small-sample",
    "level": "avance",
    "term": "Silence of a small sample",
-   "definition": "No error on 300 visits does not prove that all is well: a fault that touches 1 visit in 100 would stay hidden about one time in twenty. Decide before starting how many visits you need, how long you wait, and what would make you stop. For a rare action, count the action, not the visits.",
+   "definition": "No error on 300 visits proves little: a fault that touches 1 visit in 100 at random would stay hidden about one time in twenty. Decide before starting how many visits you need, how long you wait, and what would make you stop. For a rare action, count the action, not the visits.",
    "example": "2,000 visits but 6 payments: nothing is known about payment.",
    "alts": [
     "Knowing how many visits are needed before believing that a trial is clean."
@@ -312,14 +312,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A site has a service worker. The new version is online, the person reloads the only tab open. What do they see?",
+   "prompt": "A site has a service worker that answers with the pages it has stored. A new version, with a new worker that does not force its turn, is online and installed. The person reloads the only tab open. What do they see?",
    "choices": [
     "The old one: the new worker is still waiting",
     "The new one: a reload replaces the worker",
     "A mixture: half of each one of the versions",
     "An error: two workers cannot live together"
    ],
-   "explain": "By default, the new worker takes over when no page uses the old one any more, and a reload is not enough. Checked in Chrome. A \"New version\" button can ask it to take over, then reload.",
+   "explain": "By default, the new worker takes over when no page uses the old one any more, and a reload is not enough. A worker that asks the network first could show recent pages, even an old one: look at its strategy.",
    "variants": [
     {
      "prompt": "The new service worker calls skipWaiting() as soon as it is installed. What must you check?",
@@ -574,7 +574,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The new version was tried on 300 visits: no error. Could a fault that hits 1 visit in 100 still be there?",
+   "prompt": "The new version was tried on 300 visits: no error. Could a fault that hits 1 visit in 100, at random, still be there?",
    "choices": [
     "Yes: it would stay hidden about 1 time in 20",
     "No: it would have been seen about three times",

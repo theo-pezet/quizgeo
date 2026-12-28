@@ -543,14 +543,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A block and its movement cover 75% of the screen, over a distance of 25% of its height. What is the score of this movement?",
+   "prompt": "On a phone held upright, a block and its movement cover 75% of the screen, and it moves down by 25% of the height. What is the score of this movement?",
    "choices": [
     "About 0.19, beyond the threshold of 0.1",
     "About 0.25, like the distance covered",
     "About 0.75, like the surface touched",
     "About 1.00, by adding up both of them"
    ],
-   "explain": "0.75 × 0.25 = 0.1875. The surface touched multiplied by the distance. A single movement of this kind is enough to leave the \"good\" zone.",
+   "explain": "0.75 × 0.25 = 0.1875. The surface touched multiplied by the distance, which is divided by the larger side of the screen: here, the height. A single movement of this kind is enough to leave the \"good\" zone.",
    "variants": [
     {
      "prompt": "A tab is left open for 8 hours, with small movements from time to time. How is the CLS calculated?",

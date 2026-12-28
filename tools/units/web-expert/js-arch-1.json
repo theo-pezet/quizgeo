@@ -705,14 +705,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "200 tests each fail by chance 1 time in 100. What is the chance that a complete run is green?",
+   "prompt": "200 tests each fail by chance 1 time in 100, independently of each other. What is the chance that a complete run is green?",
    "choices": [
     "About 13%",
     "About 99%",
     "About 50%",
     "About 1%"
    ],
-   "explain": "0.99 multiplied by itself 200 times. A small irregularity in each test makes the whole useless: people end up no longer looking at the red.",
+   "explain": "0.99 multiplied by itself 200 times. If one shared cause made them all fail together, the result would be different. A small irregularity in each test makes the whole useless: people end up no longer looking at the red.",
    "variants": [
     {
      "prompt": "This test fails from time to time. What do you change?",
@@ -1155,7 +1155,7 @@
    },
    "variants": [
     {
-     "scenario": "Another team has only journeys. Each one fails by chance 2 times in 100, and people start them all again until they are green:",
+     "scenario": "Another team has only journeys. Each one fails by chance 2 times in 100, independently of the others, and people start them all again until they are green:",
      "steps": [
       {
        "prompt": "What is the chance that a run is completely green, without any defect?",

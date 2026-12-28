@@ -182,7 +182,7 @@
    "slug": "day-that-lasts-23-hours",
    "level": "avance",
    "term": "Day that lasts 23 hours",
-   "definition": "When the clocks change, a local day lasts 23 or 25 hours. Adding 24 hours is thus not adding a day. As for 31 January plus one month, nothing says what it means: Date overflows into March. Choose the rule with the business, then calculate in days or months.",
+   "definition": "When the clocks change, a local day often lasts 23 or 25 hours. Adding 24 hours is thus not adding a day. As for 31 January plus one month, nothing says what it means: Date overflows into March. Choose the rule with the business, then calculate in days or months.",
    "example": "Alarm at 9:00, plus 24 hours: 10:00 after the change in spring.",
    "alts": [
     "Counting on the calendar rather than in fixed numbers of hours."

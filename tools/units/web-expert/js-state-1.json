@@ -112,7 +112,7 @@
    "slug": "two-tabs-one-notebook",
    "level": "avance",
    "term": "Two tabs, one notebook",
-   "definition": "Two tabs read the same object in localStorage, each changes one line and writes everything back. The second erases the work of the first, without any error. Read again just before writing, use one key per setting, or entrust the matter to a database with transactions.",
+   "definition": "Two tabs read the same object in localStorage, each changes one line and writes everything back. The second erases the work of the first, without any error. Use one key per setting, or a database with transactions. Reading again just before writing reduces the risk, without removing it.",
    "example": "Dark theme chosen here, large text there: one of them disappears.",
    "alts": [
     "Avoiding that a window rewrites a shared object with its old copy."
@@ -499,7 +499,7 @@
       "A save every second",
       "A longer name for the key"
      ],
-     "explain": "Each tab then only writes what it has changed. For linked data, such as a cart, you must read again just before writing, or use IndexedDB and its transactions."
+     "explain": "Each tab then only writes what it has changed. For linked data, such as a cart, use a lock or the transactions of IndexedDB. Reading again just before writing only reduces the risk: localStorage promises no lock between tabs."
     }
    ]
   },

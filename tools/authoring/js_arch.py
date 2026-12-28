@@ -154,7 +154,7 @@ await expect(
   page.getByText("Paid")
 ).toBeVisible()
 ''',['It still passes, and rightly so','It fails: the classes have changed','It passes, even without the button','It fails: getByRole needs a class'],'It asks for what a person looks for. If the button lost its name, it would fail, and it would be right: a screen reader could not find it either.'))
-q(Q('200 tests each fail by chance 1 time in 100. What is the chance that a complete run is green?',['About 13%','About 99%','About 50%','About 1%'],'0.99 multiplied by itself 200 times. A small irregularity in each test makes the whole useless: people end up no longer looking at the red.'),
+q(Q('200 tests each fail by chance 1 time in 100, independently of each other. What is the chance that a complete run is green?',['About 13%','About 99%','About 50%','About 1%'],'0.99 multiplied by itself 200 times. If one shared cause made them all fail together, the result would be different. A small irregularity in each test makes the whole useless: people end up no longer looking at the red.'),
   JV('This test fails from time to time. What do you change?','''
 await pay.click()
 await sleep(2000)
@@ -276,7 +276,7 @@ last change      cookie banner
   S('How many journeys do you add?',['A few, on what must not break','One for each of the 1,200 tests','One per page and per browser size','None: one breakdown is not a rule'],'Search, cart, payment, login: those that would cost most. They are slower and need more care, so each one must deserve its place.'),
   S('What would have shortened the three hours?',['An alert when orders drop','A test started every night','A second look at the banner','A message on the home page'],'No test foresees everything. Orders falling to zero in the middle of the day should wake someone up within minutes. Tests and monitoring complete each other.')],
  'Count the risks covered, not the tests.','text'),
- JC('Another team has only journeys. Each one fails by chance 2 times in 100, and people start them all again until they are green:','''
+ JC('Another team has only journeys. Each one fails by chance 2 times in 100, independently of the others, and people start them all again until they are green:','''
 journeys                   40
 duration              50 min
 chance of failure      2% each
