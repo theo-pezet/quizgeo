@@ -375,11 +375,20 @@ function refreshTodayData(force = false) {
 // element if it is still there, else the title of the page.
 function renderKeepingFocus() {
   const active = document.activeElement;
+  const activeId = active?.id;
+  const action = active?.dataset?.action;
+  const tag = active?.tagName;
+  const text = ["H1", "H2", "H3", "H4"].includes(tag) ? active.textContent?.trim() : "";
   render();
   if (!active || active === document.body || (active.isConnected && document.activeElement === active)) return;
-  const action = active.dataset?.action;
-  const same = (active.id && document.getElementById(active.id)) || (action && document.querySelector(`#main [data-action="${CSS.escape(action)}"]`));
-  if (same) return same.focus();
+  const same =
+    (activeId && document.getElementById(activeId)) ||
+    (action && document.querySelector(`#main [data-action="${CSS.escape(action)}"]`)) ||
+    (tag && text && [...document.querySelectorAll(`#main ${tag.toLowerCase()}`)].find((el) => el.textContent.trim() === text));
+  if (same) {
+    if (!same.matches("button,input") && !same.hasAttribute("tabindex")) same.tabIndex = -1;
+    return same.focus();
+  }
   const h = document.querySelector("#main h1");
   if (h) {
     h.tabIndex = -1;
