@@ -2,6 +2,7 @@ import {
   SESSION_LENGTH,
   composeFreeSession,
   composeReviewSession,
+  relearnOrder,
   composeUnitSession,
   hasNoImmediateRepeat,
   presentQcm,
@@ -255,5 +256,35 @@ describe('hasNoImmediateRepeat', () => {
     expect(hasNoImmediateRepeat([unit4[0], unit4[0]])).toBe(false);
     expect(hasNoImmediateRepeat([unit4[0], unit4[1]])).toBe(true);
     expect(hasNoImmediateRepeat([])).toBe(true);
+  });
+});
+
+describe('ordre des erreurs reposées', () => {
+  const missed = makeUnit('seo-1', 6);
+  const keys = (list: readonly { key: string }[]) => list.map((e) => e.key);
+
+  it('rattrapage : tout revient, dans un ordre qui change, jamais la question qu’on vient de poser en premier', () => {
+    const last = missed[missed.length - 1].key;
+    const orders = new Set<string>();
+    for (let seed = 1; seed <= 200; seed += 1) {
+      const out = keys(relearnOrder(missed, last, mulberry32(seed)));
+      expect([...out].sort()).toEqual(keys(missed).sort());
+      expect(out[0]).not.toBe(last);
+      orders.add(out.join());
+    }
+    expect(orders.size).toBeGreaterThan(100);
+    expect(relearnOrder([missed[0]], missed[0].key, Math.random)).toEqual([missed[0]]);
+  });
+
+  it('révision : la priorité choisit les questions, le hasard leur ordre', () => {
+    const byKey = new Map(missed.map((e) => [e.key, e]));
+    const queue = missed.map((e, i) => ({ ...emptyQuestionProgress(e.key), seen: 10 - i, inReview: true }));
+    const orders = new Set<string>();
+    for (let seed = 1; seed <= 50; seed += 1) {
+      const out = keys(composeReviewSession(queue, byKey, 4, undefined, mulberry32(seed)));
+      expect([...out].sort()).toEqual(keys(missed.slice(0, 4)).sort());
+      orders.add(out.join());
+    }
+    expect(orders.size).toBeGreaterThan(10);
   });
 });

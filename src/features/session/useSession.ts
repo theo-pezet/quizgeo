@@ -32,6 +32,7 @@ import {
   unitTraits,
   composeFreeSession,
   composeReviewSession,
+  relearnOrder,
   composeUnitSession,
   lessonStrength,
   guidedLeft,
@@ -162,7 +163,7 @@ function compose(spec: SessionSpec, progress: Progress): Exercise[] {
       // Plafond quotidien (voir guided.ts), puis entrelacées par matière (voir learning.ts).
       const today = toDayKey(new Date());
       const left = withLimit(guidedLeft(progress, today).review, spec.limit);
-      return composeReviewSession(reviewQueue(progress, today), EXERCISE_BY_KEY, left, (e) => SUBJECT_OF_UNIT.get(e.unitId) ?? e.unitId);
+      return composeReviewSession(reviewQueue(progress, today), EXERCISE_BY_KEY, left, (e) => SUBJECT_OF_UNIT.get(e.unitId) ?? e.unitId, rng);
     }
     case 'mixed': {
       const today = toDayKey(new Date());
@@ -408,7 +409,7 @@ export function useSession(spec: SessionSpec) {
       const { EXERCISE_BY_KEY } = content();
       retryQueue.current = retryQueue.current.filter((e) => EXERCISE_BY_KEY.has(e.key));
       if (retryQueue.current.length > 0) {
-        const retries: Step[] = retryQueue.current.map((exercise) => ({ exercise, retry: true }));
+        const retries: Step[] = relearnOrder(retryQueue.current, s.steps[s.index]?.exercise?.key, Math.random).map((exercise) => ({ exercise, retry: true }));
         retryQueue.current = [];
         return { ...s, steps: [...s.steps, ...retries], index: nextIndex, phase: 'question', feedback: null, previousFeedback: s.feedback };
       }

@@ -137,19 +137,38 @@ export function composeUnitSession(
  * PLUS COURTE — on ne complète jamais avec des questions au hasard.
  * `groupOf` (la matière d'un exercice) : les questions retenues sont
  * entrelacées par matière (voir learning.ts).
+ * `rng` : la priorité choisit QUELLES questions poser, puis leur ordre est tiré
+ * au sort ; sinon on finit par retenir la suite des réponses.
  */
 export function composeReviewSession(
   queue: readonly QuestionProgress[],
   byKey: ReadonlyMap<string, Exercise>,
   length: number = SESSION_LENGTH,
   groupOf?: (exercise: Exercise) => string,
+  rng?: Rng,
 ): Exercise[] {
-  const picked = [...queue]
+  const chosen = [...queue]
     .sort(compareReview)
     .map((entry) => byKey.get(entry.key))
     .filter((q): q is Exercise => q !== undefined)
     .slice(0, length);
+  const picked = rng ? shuffle(chosen, rng) : chosen;
   return groupOf ? interleaveBy(picked, groupOf) : picked;
+}
+
+/**
+ * Rattrapage : les exercices ratés, dans un ordre tiré au sort (dans l'ordre
+ * des erreurs, on récite la suite des réponses au lieu de les retrouver).
+ * Celui qui vient d'être posé (`justAsked`) ne revient pas aussitôt, sauf s'il
+ * est seul.
+ */
+export function relearnOrder(missed: readonly Exercise[], justAsked: string | undefined, rng: Rng): Exercise[] {
+  const out = shuffle(missed, rng);
+  if (out.length > 1 && out[0].key === justAsked) {
+    const other = 1 + Math.floor(rng() * (out.length - 1));
+    [out[0], out[other]] = [out[other], out[0]];
+  }
+  return out;
 }
 
 /**
