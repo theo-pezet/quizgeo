@@ -75,6 +75,14 @@ export function validateFormsData(data) {
     check(exact(a, ["id", "activityId", "version", "evaluationRef", "seed", "at", "codeRevisionId", "observations"]) && isWork(a.activityId) && Number.isInteger(a.version) && a.version >= 1 &&
       a.evaluationRef === `atlas:${a.activityId}@${a.version}` && isFormsSeed(a.seed) && isDate(a.at) && isId(a.codeRevisionId) &&
       Array.isArray(a.observations) && a.observations.length > 0 && a.observations.length <= FORMS_STORAGE_LIMITS.scenarios && a.observations.every(validObservation), "invalid attempt.");
+    const item = getFormsItem(a.activityId, a.version);
+    if (item) {
+      try {
+        gradeForms(item, a.seed, a.observations);
+      } catch {
+        throw Error("ATLAS forms: invalid attempt.");
+      }
+    }
     unique(a.id);
     check((count[a.activityId] = (count[a.activityId] ?? 0) + 1) <= attemptsPerWork, "too many attempts.");
   }
