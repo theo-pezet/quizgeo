@@ -17,14 +17,14 @@ def blank(context):
 
 
 def test_a_missing_file_is_explained_and_can_be_tried_again(blank, base_url):
-    blank.route("**/atlas/checks.mjs", lambda r: r.abort())
+    blank.route("**/atlas/catalog.mjs", lambda r: r.abort())
     blank.goto(base_url)
     alert = blank.get_by_role("alert").filter(has_text="could not start")
     alert.wait_for()
     assert "Your saved work is not affected" in alert.inner_text()
     assert not blank.locator("#saveIndicator").is_visible(), "no endless Loading…"
     assert blank.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    blank.unroute("**/atlas/checks.mjs")
+    blank.unroute("**/atlas/catalog.mjs")
     blank.get_by_role("button", name="Try again").click()
     blank.wait_for_selector("#today")
     assert blank.locator("#start").count() == 0
@@ -41,7 +41,7 @@ def test_one_press_is_enough_after_a_cut(browser):
             pass
 
         def do_GET(self):
-            if state["broken"] and self.path.endswith("/atlas/checks.mjs"):
+            if state["broken"] and self.path.endswith("/atlas/catalog.mjs"):
                 self.close_connection = True
                 return self.connection.close()
             try:
@@ -90,7 +90,7 @@ def test_words_that_the_browser_cannot_read(blank, base_url):
 
 def test_waiting_is_not_an_empty_page(blank, base_url):
     held = []
-    blank.route("**/atlas/checks.mjs", lambda r: held.append(r))
+    blank.route("**/atlas/catalog.mjs", lambda r: held.append(r))
     blank.goto(base_url, wait_until="commit")
     blank.get_by_text("Loading the Academy…").wait_for()
     more = blank.get_by_text("The first time takes longer")

@@ -68,4 +68,11 @@
   addEventListener("unhandledrejection", function () {
     failed();
   });
+  // Old browsers used to fail only when the first static module called a
+  // missing built-in. The shell now loads most modules later, so say it as
+  // soon as the loading box exists instead of waiting for a module to trip.
+  if (old) {
+    if (document.readyState === "loading") addEventListener("DOMContentLoaded", function () { failed(); });
+    else failed();
+  }
 })();

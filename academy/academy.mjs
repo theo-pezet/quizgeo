@@ -54,6 +54,25 @@ import { createPythonSummary } from "./python/summary.mjs";
 import { createAtlasSummary } from "./atlas/summary.mjs";
 import { readImportJournal, journalMatchesBackup, abandonImportJournal } from "./import-journal.mjs";
 
+// Browsers without these built-ins cannot run the shell's own code. Fail before
+// any work starts so start-guard.js can explain it instead of showing a blank
+// page now that some checks live in modules loaded later.
+if (typeof Object.hasOwn !== "function" || typeof structuredClone !== "function") {
+  throw Error("This browser is too old for the Academy.");
+}
+
+// Lazy laboratory, reference and backup modules. Keeping every call through
+// this helper lets the single-file standalone build rewrite the relative path
+// to an embedded Blob URL; the normal page loads the file relative to this
+// module and adds a cache-busting retry query when needed.
+async function importLazy(specifier, attempt = 0) {
+  const target = String(specifier);
+  if (target.startsWith("blob:") || target.startsWith("data:")) return import(target);
+  const url = new URL(target, import.meta.url);
+  if (attempt) url.searchParams.set("retry", String(attempt));
+  return import(url.href);
+}
+
 // Shell data filled from the catalogues first, then from the full laboratory
 // modules loaded on demand with import(). The shell never imports these labs
 // statically at start-up.
@@ -2207,7 +2226,8 @@ function note() {
   return store.save();
 }
 let importing = null,
-  importResult = "";
+  importResult = "",
+  restoreSessionChoice = false;
 let globalImport = null,
   globalPreviewError = "",
   globalBusy = false,
@@ -2221,7 +2241,7 @@ function importView() {
   const { preview, parsed } = importing;
   const conflicts = preview.conflicts.length + parsed.internalConflicts.length;
   return `<div class="notice"><p><strong>${preview.added} new record${preview.added === 1 ? "" : "s"}</strong> to add${preview.extended ? ` · ${preview.extended} game${preview.extended === 1 ? "" : "s"} continued further in the file` : ""} · ${preview.duplicates} already here${conflicts ? ` · ${conflicts} conflict${conflicts === 1 ? "" : "s"}: your current version will be kept` : ""}${parsed.unreadable.length ? ` · ${parsed.unreadable.length} unreadable part${parsed.unreadable.length === 1 ? "" : "s"} left in the file` : ""}.</p>
- ${parsed.session || Object.keys(parsed.prefs).length ? `<label class="tiny"><input type="checkbox" id="restoreSession"> Also restore where I was: case numbers, open exercises (if none is open here) and theme</label>` : ""}
+ ${parsed.session || Object.keys(parsed.prefs).length ? `<label class="tiny"><input type="checkbox" id="restoreSession"${restoreSessionChoice ? " checked" : ""}> Also restore where I was: case numbers, open exercises (if none is open here) and theme</label>` : ""}
  <div class="actions">${store.blocked() ? "<span class=\"tiny\">Import is unavailable while saving is disabled.</span>" : btn("Import " + (preview.added + (preview.extended ?? 0)), "import-confirm", true)}${btn("Cancel", "import-cancel")}</div></div>`;
 }
 function recovery() {
@@ -2980,6 +3000,10 @@ document.addEventListener("change", async (e) => {
     $("passportLabs")?.classList.toggle("only-practised", !passportAll);
     return;
   }
+  if (e.target.id === "restoreSession") {
+    restoreSessionChoice = e.target.checked;
+    return;
+  }
   if (e.target.id === "settings-reduce-motion") {
     const ok = writeDeviceValue(DEVICE_KEYS.motion, e.target.checked ? "reduced" : null);
     if (!ok) e.target.checked = !e.target.checked;
@@ -3015,6 +3039,7 @@ document.addEventListener("change", async (e) => {
     importing = { error: err.message };
   }
   importResult = "";
+  restoreSessionChoice = false;
   $("importPreview").innerHTML = importView();
   $("importPreview").querySelector("button")?.focus();
 });
@@ -3499,13 +3524,17 @@ document.addEventListener("click", (e) => {
       break;
     case "import-cancel":
       importing = null;
+      restoreSessionChoice = false;
       importResult = "";
       $("importPreview").innerHTML = importView();
       break;
     case "import-confirm": {
       const report = applyImport(state, importing.parsed.records);
       let restored = "";
-      if ($("restoreSession")?.checked) {
+      const restoreSessionOn = document.getElementById("restoreSession")
+        ? document.getElementById("restoreSession").checked
+        : restoreSessionChoice;
+      if (restoreSessionOn) {
         const r = restoreSession(state, importing.parsed.session);
         for (const [k, v] of Object.entries(importing.parsed.prefs))
           if (k === THEME_KEY) applyImportedThemePreference(v === "dark");
@@ -3517,6 +3546,7 @@ document.addEventListener("click", (e) => {
       }
       const ok = store.save();
       importing = null;
+      restoreSessionChoice = false;
       importResult = `<p class="notice">${ok ? `Imported ${report.added} record${report.added === 1 ? "" : "s"}${report.extended ? ` and continued ${report.extended} game${report.extended === 1 ? "" : "s"}` : ""}.${restored}` : "Imported in memory only. Saving is disabled."}${report.conflicts.length ? ` ${report.conflicts.length} conflict${report.conflicts.length === 1 ? "" : "s"} kept your current version.` : ""}</p>`;
       go("skill", "#importPreview");
       break;
@@ -3685,8 +3715,8 @@ function ensureLibraryAssets() {
   if (!libraryAssetsPromise) {
     libraryAssetError = "";
     libraryAssetsPromise = Promise.all([
-      import("./python/reference-catalog.mjs"),
-      import("./atlas/web-notes-catalog.mjs"),
+      importLazy("./python/reference-catalog.mjs"),
+      importLazy("./atlas/web-notes-catalog.mjs"),
     ]).then(([py, web]) => {
       PY_REFERENCE_CATALOG = py.PY_REFERENCE_CATALOG;
       pythonNotes = PY_REFERENCE_CATALOG;
@@ -3705,10 +3735,10 @@ function ensureLibraryAssets() {
 async function ensurePythonContent() {
   if (pythonContentPromise) return pythonContentPromise;
   pythonContentPromise = Promise.all([
-    import("./python/content/index.mjs"),
-    import("./python/content/harbor-pine.mjs"),
-    import("./python/content/projects.mjs"),
-    import("./python/project-brief.mjs"),
+    importLazy("./python/content/index.mjs"),
+    importLazy("./python/content/harbor-pine.mjs"),
+    importLazy("./python/content/projects.mjs"),
+    importLazy("./python/project-brief.mjs"),
   ]).then(([content, harbor, projects, brief]) => {
     PY_MODULES = content.MODULES;
     pyExerciseById = content.exerciseById;
@@ -3726,10 +3756,10 @@ async function ensurePythonContent() {
 async function ensureAtlasSearchContent() {
   if (atlasSearchPromise) return atlasSearchPromise;
   atlasSearchPromise = Promise.all([
-    import("./atlas/content.mjs"),
-    import("./atlas/forms-curriculum.mjs"),
-    import("./atlas/js-curriculum-content.mjs"),
-    import("./atlas/js-dom-curriculum.mjs"),
+    importLazy("./atlas/content.mjs"),
+    importLazy("./atlas/forms-curriculum.mjs"),
+    importLazy("./atlas/js-curriculum-content.mjs"),
+    importLazy("./atlas/js-dom-curriculum.mjs"),
   ]).then(([content, forms, js2, js3]) => {
     ATLAS_MODULES = content.ATLAS_MODULES;
     ATLAS_WORK_ITEMS = content.ATLAS_WORK_ITEMS;
@@ -3754,7 +3784,7 @@ function loadPythonRuntime() {
     pythonRuntimePromise = (async () => {
       const carriedNotice = await pythonSummary.close();
       const attempt = labLoadAttempts.python++;
-      const mod = await import(attempt ? `./python/ui.mjs?retry=${attempt}` : "./python/ui.mjs");
+      const mod = await importLazy("./python/ui.mjs", attempt);
       pythonCtx.initialStorageNotice = carriedNotice ?? null;
       const ui = mod.createPythonUI(pythonCtx);
       pythonCtx.initialStorageNotice = null;
@@ -3777,7 +3807,7 @@ function loadAtlasRuntime() {
     labLoadState.atlas = { status: "loading", error: null };
     atlasRuntimePromise = (async () => {
       const attempt = labLoadAttempts.atlas++;
-      const mod = await import(attempt ? `./atlas/ui.mjs?retry=${attempt}` : "./atlas/ui.mjs");
+      const mod = await importLazy("./atlas/ui.mjs", attempt);
       const ui = mod.createAtlasUI(atlasCtx);
       await ui.whenReady();
       atlasRuntime = ui;
@@ -3795,7 +3825,7 @@ function loadAtlasRuntime() {
 function ensureGlobalBackup() {
   if (globalBackup) return Promise.resolve(globalBackup);
   if (!globalBackupPromise) {
-    globalBackupPromise = import("./global-backup.mjs").then((m) => {
+    globalBackupPromise = importLazy("./global-backup.mjs").then((m) => {
       globalBackup = m;
       globalBackupError = "";
       MAX_GLOBAL_BACKUP_BYTES = m.MAX_GLOBAL_BACKUP_BYTES;
@@ -3962,7 +3992,9 @@ function ensurePassportSections() {
   if (!jobs.length) return Promise.resolve();
   passportLoadPromise = Promise.allSettled(jobs).then(() => {
     passportLoadPromise = null;
-    if (page === "passport") renderKeepingFocus();
+    renderWhenPointerFree(() => {
+      if (page === "passport") renderKeepingFocus();
+    });
   });
   return passportLoadPromise;
 }
