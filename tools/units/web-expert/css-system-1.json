@@ -52,7 +52,7 @@
    "slug": "error-seen-too-late",
    "level": "avance",
    "term": "Error seen too late",
-   "definition": "With var(), the browser accepts the line before knowing the value. If it turns out to be absurd, it is too late to go back to the previous line: the property is inherited, or takes its default. The panel displays nothing red. The fallback of var() only serves if the variable is absent.",
+   "definition": "With var(), the browser accepts the line before knowing the value. If it turns out to be absurd, it is too late to go back to the previous line: the property is inherited, or takes its default. The fallback of var() serves if the variable is absent or refers to itself, not if its type is wrong.",
    "example": "color: var(--gap) gives the color of the parent, not that of the line above.",
    "alts": [
     "A wrong value discovered after the choice of the winning rule, so with no return to the previous one."
@@ -62,7 +62,7 @@
    "slug": "typed-variable",
    "level": "avance",
    "term": "Typed variable",
-   "definition": "@property gives a variable a type, a default value, and says whether it is inherited. It can then be animated, and a wrong value gives the default. Useful for the internal settings of a component, which must not leak into the components placed inside. In all recent browsers since July 2024.",
+   "definition": "@property gives a variable a type, a default value, and says whether it is inherited. It can then be animated, and a wrong value gives that of the parent if it is inherited, otherwise the default. Useful for settings that must not leak into nested components.",
    "example": "syntax: \"<length>\"; inherits: false; initial-value: 0px",
    "alts": [
     "Declaring what a custom property accepts, its starting value and whether children receive it."
@@ -112,8 +112,8 @@
    "slug": "order-announced-once",
    "level": "avance",
    "term": "Order announced once",
-   "definition": "A single line at the beginning states who wins: @layer reset, vendor, base, components, utilities, overrides. A file loaded late no longer changes the result. A layer that is not in the list is added at the end, so it wins: a typing error in a name gives it power.",
-   "example": "@layer utilites { … }: a new layer, stronger than all the others.",
+   "definition": "One line at the start sets priorities: @layer reset, base, components. For ordinary rules, the last layer wins, and rules outside any layer beat them all; !important reverses this order. Within a layer, the order of the rules still counts.",
+   "example": "@layer utilites { … }: a typing error, so a new layer, added last.",
    "alts": [
     "Fixing priorities between groups of styles in one place, before any rule."
    ]
@@ -132,7 +132,7 @@
    "slug": "proof-that-a-style-is-dead",
    "level": "avance",
    "term": "Proof that a style is dead",
-   "definition": "The Coverage tab sees one page, in one state, for one person. An error message, a print style, a class built by a script or stored in the database are absent from it. Combine several clues: search, coverage of many pages, then a test in production. Delete little by little, with a way back.",
+   "definition": "The Coverage tab only sees what happened during one recording. An error message, a print style, a class built by a script or stored in the database are absent from it. Combine several clues: search, coverage of many pages, then a test in production. Delete little by little, with a way back.",
    "example": "\"alert-\" + type: no search will find alert-danger.",
    "alts": [
     "Gathering clues before removing rules, since no single tool sees every state."
@@ -162,7 +162,7 @@
    "slug": "colors-in-pairs",
    "level": "avance",
    "term": "Colors in pairs",
-   "definition": "A color alone is neither readable nor unreadable: a pair is. Define the text that goes with each background, and check the contrast of the pair: at least 4.5 to 1 for ordinary text, 3 to 1 for large text and the outlines of controls. Check every theme and every state, hover included.",
+   "definition": "A color alone is neither readable nor unreadable: a pair is. Define the text of each background, and check the pair: at least 4.5 to 1 for ordinary text, 3 to 1 for large text and for what is needed to recognize an active control or its state. Check every theme and state, hover included.",
    "example": "--action and --on-action: always used together.",
    "alts": [
     "Naming a background together with the text placed on it, and verifying that ratio."
@@ -281,7 +281,7 @@
     "20px",
     "28px"
    ],
-   "explain": "--gap exists, so the 20px are not used. But 8 without a unit is not a length: padding takes its default. The fallback protects from absence, not from error.",
+   "explain": "--gap exists, so the 20px are not used. But 8 without a unit is not a length: padding takes its default. The fallback protects from an absent variable, not from a value of the wrong type.",
    "code": {
     "lang": "css",
     "src": ".a { --gap: 8;\n     padding: var(--gap, 20px) }\n\n<div class=\"a\">Hello</div>"
@@ -350,7 +350,7 @@
    },
    "variants": [
     {
-     "prompt": "The variable now has a type. How much padding does the card have?",
+     "prompt": "The variable now has a type. The text of the root is 16 px. How much padding does the card have?",
      "choices": [
       "16px",
       "20px",
@@ -532,14 +532,14 @@
    "explain": "The threshold is 4.5 for ordinary text. A color is never \"accessible\" by itself. Hence tokens in pairs: a surface, and the text planned for it.",
    "variants": [
     {
-     "prompt": "Action button: white text on blue, 5.2 of contrast. In the dark theme, the blue is lightened, and falls to 2.5. What do you do?",
+     "prompt": "Action button: white text on blue, 5.2 of contrast. The dark theme requires a lighter blue, and the contrast falls to 2.5. What do you do?",
      "choices": [
       "Give the pair a dark text in this theme",
       "Keep white, as the text is in bold",
       "Go back to the light theme for all buttons",
       "Make the text blue, on the same blue"
      ],
-     "explain": "--on-action takes another value at night: a dark text reaches about 7 on this light blue. The component has not changed: it reads the pair."
+     "explain": "--on-action takes another value at night: a dark text can exceed 4.5 on this light blue, to be measured with the exact shade. The component has not changed: it reads the pair."
     }
    ]
   },
@@ -591,7 +591,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A Button component has 4 options that are yes or no. How many appearances must be checked, without counting hover or theme?",
+   "prompt": "A Button component has 4 options that are yes or no. They are independent. How many combinations can be written, without counting hover or theme?",
    "choices": [
     "16",
     "8",
@@ -614,14 +614,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The Coverage tab shows 71% of unused CSS on the home page. What can you say?",
+   "prompt": "The Coverage tab, recorded while the home page loads, shows 71% of unused CSS. What can you say?",
    "choices": [
-    "That page does not use it, today",
+    "It did not serve during this loading",
     "71% of the file can be deleted",
     "The site has 71% too much style",
     "The tool is wrong on a home page"
    ],
-   "explain": "The other pages, error messages, menus and printing are not in the measurement. It can justify splitting the file, not deleting.",
+   "explain": "The other pages, error messages, menus opened later and printing are not in this recording. It can justify splitting the file, not deleting.",
    "variants": [
     {
      "prompt": "Your search finds no .alert-danger in the code. Before deleting it, what do you look at first?",
@@ -647,14 +647,14 @@
    "explain": "Something varies between two photographs: find what. A tolerance of 20% would let a missing button through. A test that is rerun without understanding is no longer believed.",
    "variants": [
     {
-     "prompt": "After a change of shadow, the visual tests report 240 differences. How do you handle them?",
+     "prompt": "After a change of shadow, the visual tests report 240 differences. How do you begin sorting them?",
      "choices": [
       "Group them, look at one of each type",
       "Accept them all, since it was wanted",
       "Refuse the change: 240 is too many",
       "Look at all 240, one after the other"
      ],
-     "explain": "Most come from the same cause. The interesting ones are those that do not look like the others: a text that moved, for example. Accepting everything would hide them."
+     "explain": "Most come from the same cause. The interesting ones are those that do not look like the others: a text that moved, for example. Look at every one that does not fit a group, and a few of each group, before approving."
     }
    ]
   },
@@ -683,7 +683,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "In the shared library, the padding of the button goes from 16 to 12 px. How do you publish it?",
+   "prompt": "A shared library promises stable sizes within a major version. The padding of its button goes from 16 to 12 px. How do you publish it?",
    "choices": [
     "As a break: announced, with a transition",
     "As a correction: it is only 4 pixels",
@@ -824,7 +824,7 @@
       ".card is stronger than .dark here",
       "background does not accept variables"
      ],
-     "feedback": "On :root, --surface became white, and this result is inherited. The card never sees the --bg of .dark."
+     "feedback": "On :root, --surface became white, and this result is inherited. The card does receive the black --bg of .dark, but it uses --surface, already fixed."
     },
     {
      "prompt": "Which repair is the simplest here?",
@@ -951,7 +951,7 @@
        "feedback": "2 to the power of 7. At 30 seconds each, it takes more than an hour to look at them, for a single theme. Nobody does it."
       },
       {
-       "prompt": "How do you reduce this number without removing a need?",
+       "prompt": "The teams confirm that some combinations are never needed. How do you make them impossible to write?",
        "choices": [
         "Exclusive choices in a list: variant, size",
         "A longer page of documentation for each",
@@ -995,14 +995,14 @@
      "feedback": "Account, basket, error, open menu, printing, Arabic version. For each one, a part of these 60% may be essential."
     },
     {
-     "prompt": "What is the maximum gain on the home page?",
+     "prompt": "How much less compressed CSS would the home page download?",
      "choices": [
-      "About 29 KB less to download",
-      "About 48 KB less to download",
-      "About 19 KB less to download",
-      "About 60 KB less to download"
+      "Not known: compress both, and compare",
+      "About 29 KB, since 48 × 60% is 28.8",
+      "About 19 KB, since 48 × 40% is 19.2",
+      "About 24 KB, as compression halves files"
      ],
-     "feedback": "48 × 60%. And you can obtain it without deleting: by loading only what each page needs. Compare with the images of the page before spending three weeks on it."
+     "feedback": "The 60% count uncompressed code, and repeated rules compress much better than others: the gain can be tiny or large. Build the file without them, compress it, compare. It can also be obtained without deleting, by loading only what each page needs. Compare with the images of the page before spending three weeks on it."
     },
     {
      "prompt": "You still want to clean up. How do you begin?",
@@ -1022,17 +1022,17 @@
    },
    "variants": [
     {
-     "scenario": "The cleanup has begun: 300 rules removed in small steps. Three days later, a message from accounting: the PDF invoices are unreadable.",
+     "scenario": "The cleanup has begun: 300 rules removed in small steps. Three days later, a message from accounting: the PDF invoices, made each night by a program, are unreadable. Putting back these two rules repairs a test invoice.",
      "steps": [
       {
        "prompt": "Why did the inventory not find these rules in use?",
        "choices": [
-        "Invoices are made by another program",
+        "It never opened the page of this program",
         "The word invoice is too common a word",
         "float is no longer read by the browsers",
         "The rules were at the end of the file"
        ],
-       "feedback": "A nightly job opens a page that no visitor sees and turns it into a PDF. Styles can have readers other than the site."
+       "feedback": "The nightly job opens an internal page that no visitor sees and turns it into a PDF. Styles can have readers other than the site."
       },
       {
        "prompt": "What do you do first?",
@@ -1066,10 +1066,10 @@
   {
    "kind": "case",
    "title": "Four pixels less",
-   "scenario": "The library goes from version 4.2 to 4.3: the padding of the fields goes from 16 to 12 px, \"for a lighter look\". On Monday, three sites report broken forms.",
+   "scenario": "The library promises stable sizes within version 4. It goes from 4.2 to 4.3: the padding of the fields goes from 16 to 12 px, \"for a lighter look\". On Monday, three sites report broken forms.",
    "steps": [
     {
-     "prompt": "How much too low is the icon of site A now?",
+     "prompt": "The icon was aligned with the text, and nothing else has changed. How much too low is it now?",
      "choices": [
       "4 px",
       "8 px",
@@ -1086,7 +1086,7 @@
       "The library alone: it must never change",
       "Nobody: 4 px are not a real defect"
      ],
-     "feedback": "The site relied on a detail that was not promised. But a default value seen by everyone is part of what people use, and this change was announced as minor."
+     "feedback": "The position 18 of the icon relied on a detail that nobody had promised. But the library had promised stable sizes, and this change was announced as minor."
     },
     {
      "prompt": "How should this change have been published?",
@@ -1153,9 +1153,9 @@
    "scenario": "Tomas proposes to rewrite the whole CSS of the company with a utility framework. \"Everyone uses it, and we will go twice as fast.\"\n\nThe site has 400 components, 6 developers and an autumn full of deadlines.",
    "steps": [
     {
-     "prompt": "How much work does it represent, at least?",
+     "prompt": "According to his estimate, with weeks of 40 hours, how much work is it for one person?",
      "choices": [
-      "400 hours, so about 10 weeks for one",
+      "400 hours, so 10 weeks, without the tests",
       "40 hours, so about one week for one",
       "4,000 hours, so about 2 years for one",
       "400 hours, so about 10 days for one"

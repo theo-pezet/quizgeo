@@ -22,7 +22,7 @@
    "slug": "what-is-really-sent",
    "level": "avance",
    "term": "What is really sent",
-   "definition": "Only the fields with a name, active and within the form leave. An unticked box sends nothing at all, rather than \"no\". A disabled field disappears, a readonly field is sent. The server must therefore distinguish \"refused\", \"absent\" and \"forgotten\", without trusting the display.",
+   "definition": "Only the active fields with a name, within the form or tied to it by the form attribute, leave. An unticked box sends nothing at all, rather than \"no\". A disabled field disappears, a readonly field is sent. For the server, unticked and absent look the same.",
    "example": "Unticked newsletter: the key does not exist in the request.",
    "alts": [
     "Knowing which controls take part in the request and which ones are silently left out."
@@ -52,7 +52,7 @@
    "slug": "error-tied-to-its-field",
    "level": "avance",
    "term": "Error tied to its field",
-   "definition": "Red under a field is only visible. Link the text with aria-describedby, and mark the field with aria-invalid=\"true\": both are announced on arriving in it. Remove them when the error is corrected. Color alone is not enough: add a word or an icon.",
+   "definition": "Red under a field is only visible. Link the text with aria-describedby, and mark the field with aria-invalid=\"true\": screen readers can then announce both on arriving in it. Remove them when the error is corrected. Color alone is not enough: add a word or an icon.",
    "example": "<input aria-invalid=\"true\" aria-describedby=\"email-error\">",
    "alts": [
     "Connecting a message with its input so that it is heard and not only seen."
@@ -92,8 +92,8 @@
    "slug": "digits-that-are-not-numbers",
    "level": "avance",
    "term": "Digits that are not numbers",
-   "definition": "A postcode, a card or a customer number is not counted: it is a text made of digits. As a number, it loses its first zero, accepts \"e\", changes with the mouse wheel in some browsers. Use a text field with inputmode=\"numeric\". Reserve type=\"number\" for real quantities.",
-   "example": "01240 becomes 1240, and the parcel goes elsewhere.",
+   "definition": "A postcode, a card or a customer number is not counted: it is a text made of digits. Read as a number, it loses its first zero; the field accepts \"e\", changes with the mouse wheel in some browsers. Use a text field with inputmode=\"numeric\". Reserve type=\"number\" for real quantities.",
+   "example": "01240 read as a number becomes 1240, and the parcel goes elsewhere.",
    "alts": [
     "Recognizing codes that look like quantities but must keep every character."
    ]
@@ -132,8 +132,8 @@
    "slug": "two-clicks-one-order",
    "level": "avance",
    "term": "Two clicks, one order",
-   "definition": "People click again if nothing moves. Show at once that sending is in progress and ignore the second sending. But this is only a comfort: two tabs, a slow network or a refresh go around it. The real protection is on the server, which must recognize that it is the same request.",
-   "example": "A key created with the form, stored as unique with the order.",
+   "definition": "People click again if nothing moves. Show at once that sending is in progress and ignore the second sending. But this is only a comfort: two tabs, a slow network or a refresh go around it. The real protection is on the server, which must recognize the same order.",
+   "example": "One key per order, the same in all tabs, accepted only once.",
    "alts": [
     "Preventing a repeated request from creating two records."
    ]
@@ -192,7 +192,7 @@
    "slug": "sending-without-a-script",
    "level": "avance",
    "term": "Sending without a script",
-   "definition": "A form with action, method and names works before any script, or if one breaks. The script then adds comfort: live checks, sending without reloading. The other way round, a file blocked by the network makes the button dead. For what matters, start from what the browser can do alone.",
+   "definition": "A form with action, method, names and a submit button, and a server that accepts it, works without any script. The script then adds comfort: live checks, sending without reloading. For what matters, start from what the browser can do alone.",
    "example": "Script not loaded: the order goes through, with a complete reload.",
    "alts": [
     "Building on normal submission first, then improving it with JavaScript."
@@ -219,7 +219,7 @@
     "city=Lyon&vip=1",
     "city=Lyon&vip=1&news="
    ],
-   "explain": "The disabled field stays, and an unticked box sends nothing: not \"no\", not an empty value. The server must know that this absence means \"no\".",
+   "explain": "The disabled field stays, and an unticked box sends nothing: not \"no\", not an empty value. On the server, an absence only means \"not ticked, or not shown\".",
    "code": {
     "lang": "html",
     "src": "<form>\n  <input name=\"city\" value=\"Lyon\">\n  <input name=\"vip\" value=\"1\"\n         disabled>\n  <input name=\"news\" value=\"yes\"\n         type=\"checkbox\">\n</form>"
@@ -243,7 +243,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The email is empty. The script calls requestSubmit(). How many times does the submit event occur?",
+   "prompt": "The email is empty, and go() is called. How many times does the submit event occur?",
    "choices": [
     "0: the check stops it",
     "1: the event comes first",
@@ -253,11 +253,11 @@
    "explain": "requestSubmit() acts like a click on the button: it checks first. As the field is empty, nothing goes any further.",
    "code": {
     "lang": "html",
-    "src": "<form>\n  <input name=\"email\" required>\n</form>\n<script>\n  // form.requestSubmit()\n</script>"
+    "src": "<form>\n  <input name=\"email\" required>\n</form>\n<script>\n  const form = document.forms[0]\n  function go() {\n    form.requestSubmit()\n  }\n</script>"
    },
    "variants": [
     {
-     "prompt": "Same form, but the script calls submit(). How many times does the submit event occur?",
+     "prompt": "The email is empty, and go() is called, with submit() this time. How many times does the submit event occur?",
      "choices": [
       "0, and the form leaves anyway",
       "0, and the form does not leave",
@@ -267,7 +267,7 @@
      "explain": "submit() sends without checking and without the event: your own checks do not run either. Two zeros, two opposite results.",
      "code": {
       "lang": "html",
-      "src": "<form>\n  <input name=\"email\" required>\n</form>\n<script>\n  // form.submit()\n</script>"
+      "src": "<form>\n  <input name=\"email\" required>\n</form>\n<script>\n  const form = document.forms[0]\n  function go() {\n    form.submit()\n  }\n</script>"
      }
     }
    ]
@@ -312,21 +312,21 @@
     "124",
     "NaN"
    ],
-   "explain": "As a number, the first zero has no meaning. A postcode is a text: type=\"text\" and inputmode=\"numeric\" give the digits on a phone, without losing anything.",
+   "explain": "valueAsNumber drops the first zero, which value would have kept. A postcode is a text: type=\"text\" and inputmode=\"numeric\" give the digits on a phone, without losing anything.",
    "code": {
     "lang": "html",
     "src": "<input type=\"number\" id=\"zip\"\n       value=\"01240\">\n<script>\n  // zip.valueAsNumber\n</script>"
    },
    "variants": [
     {
-     "prompt": "Someone pastes a card number with spaces into a number field. What remains in it?",
+     "prompt": "A script puts a card number with a space into a number field. What does card.value then give?",
      "choices": [
       "Nothing: an empty value",
       "4970 1234, with the space",
       "49701234, without the space",
       "4970, up to the space"
      ],
-     "explain": "What is not a number is replaced by an empty value, without a message. In a text field, you would receive the spaces, and could remove them yourself.",
+     "explain": "What is not a number is replaced by an empty value, without a message. Pasting varies with the browser. In a text field, you would receive the spaces, and could remove them yourself.",
      "code": {
       "lang": "html",
       "src": "<input type=\"number\" id=\"card\">\n<script>\n  card.value = \"4970 1234\"\n</script>"
@@ -436,7 +436,7 @@
     "bill=Lyon&ship=",
     "ship=Nice"
    ],
-   "explain": "Disabling a fieldset disables everything in it: no sending, no checking. Practical for a part that no longer applies.",
+   "explain": "Disabling a fieldset disables what is in it, except in its first legend: no sending, no checking. Practical for a part that no longer applies.",
    "code": {
     "lang": "html",
     "src": "<form>\n  <input name=\"bill\" value=\"Lyon\">\n  <fieldset disabled>\n    <input name=\"ship\" value=\"Nice\">\n  </fieldset>\n</form>"
@@ -470,7 +470,7 @@
    "explain": "The second click finds a disabled button. It is good for comfort. But two tabs, or a new attempt after a cut, are not stopped: the server must protect itself.",
    "code": {
     "lang": "html",
-    "src": "<form>\n  <button id=\"pay\">Pay</button>\n</form>\n<script>\n  var sent = 0\n  pay.onclick = () => {\n    sent++\n    pay.disabled = true\n  }\n</script>"
+    "src": "<form>\n  <button type=\"button\" id=\"pay\">\n    Pay</button>\n</form>\n<script>\n  var sent = 0\n  pay.onclick = () => {\n    sent++ // one order is sent\n    pay.disabled = true\n  }\n</script>"
    },
    "variants": [
     {
@@ -520,7 +520,7 @@
    "explain": "The confirmation page then has its own address, read with GET. Refreshing no longer reads anything but the order already made.",
    "variants": [
     {
-     "prompt": "Does this redirection prevent all duplicate orders?",
+     "prompt": "After an order, the server redirects (303) to a confirmation page. Does this prevent all duplicate orders?",
      "choices": [
       "No: two sendings can precede it",
       "Yes: the first page no longer exists",
@@ -556,10 +556,10 @@
   },
   {
    "kind": "qcm",
-   "prompt": "An error is written in red under the field. What does a person who arrives in it with a screen reader hear?",
+   "prompt": "An error is written in red under the field. Nothing else has been added. What does a screen reader know when a person arrives in the field?",
    "choices": [
-    "The label only, if nothing links them",
-    "The label, then the error, by default",
+    "The field, but not its error",
+    "The field and the error next to it",
     "The error only, since it is in red",
     "Nothing at all, until it is corrected"
    ],
@@ -579,7 +579,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A field shows \"Invalid email\" at the third letter typed. What is the best rule?",
+   "prompt": "A field shows \"Invalid email\" at the third letter typed. You want to help before the sending, without interrupting. What rule do you choose?",
    "choices": [
     "Check on leaving, then while correcting",
     "Check at each letter, but in orange",
@@ -625,14 +625,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A bank forbids pasting in the password field, \"for security\". What is the most likely effect?",
+   "prompt": "A bank forbids pasting in the password field, \"for security\". What is the direct effect?",
    "choices": [
-    "Shorter passwords, used elsewhere too",
+    "Long passwords become painful to use",
     "Passwords that nobody can steal any more",
     "A faster login for the regular customers",
     "Fewer calls to support for a lost password"
    ],
-   "explain": "A long password from a manager becomes painful to use. The WCAG 2.2 also ask not to block this help at login.",
+   "explain": "Some people may then choose shorter ones, or reuse them. The WCAG 2.2 also ask for a login without a memory test: allowing paste is the simplest way.",
    "variants": [
     {
      "prompt": "A code received by SMS is asked for in six boxes of one digit. What do you prefer?",
@@ -683,12 +683,12 @@
     {
      "prompt": "Which piece of information can you do without asking?",
      "choices": [
-      "The type of card, given by its number",
+      "The networks of a bank card number",
       "The delivery address of a present",
       "The size chosen for a pair of shoes",
       "The email where the ticket is sent"
      ],
-     "explain": "The first digits indicate the network. The three others cannot be guessed. Each question that a program can answer is one question too many."
+     "explain": "The first digits usually indicate the network, sometimes two: let the person choose in this case. The three others cannot be guessed. Each question that a program can answer is one question too many."
     }
    ]
   },
@@ -701,10 +701,10 @@
     "It is waiting for the script to come back",
     "It has already been sent without a message"
    ],
-   "explain": "With action, method and names, the browser would know how to send on its own. The script would only add comfort. For an order, this difference is worth money.",
+   "explain": "With action, method, names and a submit button, the browser would know how to send on its own. The script would only add comfort. For an order, this difference is worth money.",
    "variants": [
     {
-     "prompt": "You add sending without reloading to a form that already works. What must you give back yourself?",
+     "prompt": "You add sending without reloading to a form that already works. The view changes after sending. What must you give back yourself?",
      "choices": [
       "Progress, errors, focus and address",
       "The names of the fields and their order",
@@ -757,13 +757,13 @@
       "Step 1, with empty fields",
       "A warning, then step 3"
      ],
-     "explain": "Each step has its address, and its answers are kept. If everything lives in a single page without an address, Back makes them lose everything."
+     "explain": "Each step has its entry in the history, often with its address, and its answers are kept. Without these two precautions, Back can make them lose everything."
     }
    ]
   },
   {
    "kind": "qcm",
-   "prompt": "40% of people leave at the field \"Phone\". Can you conclude that this field is the cause?",
+   "prompt": "In 40% of abandoned forms, \"Phone\" is the last field touched. Can you conclude that this field is the cause?",
    "choices": [
     "Not yet: look at what surrounds it",
     "Yes: it is the last field they saw",
@@ -807,17 +807,17 @@
       "A text: \"Please click only once\"",
       "A pause of 10 seconds in the script"
      ],
-     "feedback": "The three others help or ask, in one page only. The database refuses the second record, whatever its origin. The payment service must receive the same key."
+     "feedback": "The three others help or ask, in one page only. If both tabs carry the key of the same order, the database refuses the second record. A key created at each opening of the page would not protect. The payment service must receive the same key."
     },
     {
-     "prompt": "Do you also change the button?",
+     "prompt": "The key is in place. Do you also change the button?",
      "choices": [
       "Yes: \"Payment in progress\", at once",
       "No: the key makes it of no use",
       "Yes, by removing it from the page",
       "No: it would hide the double click"
      ],
-     "feedback": "The key avoids the double payment, not the worry. An immediate sign reduces the clicks, the calls and the doubt."
+     "feedback": "The key avoids the double payment, not the worry. An immediate sign reduces the clicks and the doubt. Another defect of this code: it goes to /thanks even after a refusal. Check the answer, and thank only for a confirmed payment."
     }
    ],
    "explain": "The server guarantees, the page reassures. Both are needed.",
@@ -837,7 +837,7 @@
         "Yes: the code went through catch",
         "No: the payment always goes through"
        ],
-       "feedback": "catch says that there was no usable answer. The server may have charged, then found no one to tell."
+       "feedback": "catch only says that something failed on the way, here the answer after 30 seconds. The server may have charged, then found no one to tell."
       },
       {
        "prompt": "What must the page do before offering anything?",
@@ -847,7 +847,7 @@
         "Empty the cart, so as to avoid errors",
         "Wait for 30 seconds, then say it again"
        ],
-       "feedback": "Either the order exists, and we show it, or it does not, and we can send it again with this key. A new key would make a second order possible."
+       "feedback": "Either the order is paid, and we show it, or it is in progress, and we ask again later, or it does not exist, and we can send it again with this key. A new key would make a second order possible."
       },
       {
        "prompt": "The network has still not returned. What do you write?",
@@ -863,7 +863,7 @@
      "explain": "There are three outcomes: yes, no, and unknown. Forgetting the third is expensive.",
      "code": {
       "lang": "html",
-      "src": "<script>\n  try {\n    await send(order)\n  } catch {\n    show(\"Payment failed. Try again.\")\n  }\n</script>"
+      "src": "<script type=\"module\">\n  // send, order, show: defined before\n  try {\n    await send(order)\n  } catch {\n    show(\"Payment failed. Try again.\")\n  }\n</script>"
      }
     }
    ]
@@ -886,12 +886,12 @@
     {
      "prompt": "What do you change?",
      "choices": [
-      "Accept, then remove the spaces and signs",
+      "Accept, then remove spaces and dots",
       "Write \"without spaces\" above the field",
       "Forbid the space key in this field",
       "Add a second field, for the prefix"
      ],
-     "feedback": "Three lines of code against 18% of refusals. Asking people to do the work of the program has a cost at each order."
+     "feedback": "Three lines of code against 18% of refusals. Keep a + at the start: it announces the country. Asking people to do the work of the program has a cost at each order."
     },
     {
      "prompt": "\"+33 6 12 34 56 78\" also arrives. What do you do?",
@@ -955,7 +955,7 @@
   {
    "kind": "case",
    "title": "Where do they leave?",
-   "scenario": "An insurance quote. Each week:",
+   "scenario": "An insurance quote. The same 2,000 people are followed from page to page:",
    "steps": [
     {
      "prompt": "On which page is the greatest part lost?",
@@ -970,12 +970,12 @@
     {
      "prompt": "The team wants to remove the phone, on page 3. What do you say?",
      "choices": [
-      "The loss takes place before: on page 2",
+      "The big loss comes before page 3 is seen",
       "Good idea: page 3 loses 60% of people",
       "Good idea: nobody likes giving a number",
       "Wait until page 3 loses even more people"
      ],
-     "feedback": "Page 3 only loses 60 people. \"Not reached\" is easily read as \"lost here\". The culprit is among the questions of page 2, or its button."
+     "feedback": "Page 3 only loses 60 people. \"Not reached\" is easily read as \"lost here\". Look at the questions of page 2, its button, and the loading of page 3."
     },
     {
      "prompt": "Page 2 asks for the date of the licence and the number of the last contract. What do you do?",
@@ -985,7 +985,7 @@
       "Write these two questions in bold type",
       "Move page 2 after the price is shown"
      ],
-     "feedback": "Perhaps they go to look for a paper and do not come back. If this is so: \"You can give it later\". The figures gave the place, people will give the reason."
+     "feedback": "Check first that page 3 loads well. Then watch: perhaps they go to look for a paper and do not come back. If this is so: \"You can give it later\". The figures gave the place, people will suggest the reason."
     }
    ],
    "explain": "Reading a table well avoids repairing the wrong page.",
@@ -1018,7 +1018,7 @@
        "feedback": "With so few people, such a gap appears often without any real effect. \"Not proven\" does not mean \"no effect\" either. Decide the duration before starting, and keep to it."
       },
       {
-       "prompt": "The sales team never uses this field. Do you need the end of the trial to remove it?",
+       "prompt": "You ask everywhere: no team and no program uses this field. Do you need the end of the trial to remove it?",
        "choices": [
         "No: without a use, it has no reason to be",
         "Yes: one never removes a field without proof",
@@ -1172,7 +1172,7 @@
        "feedback": "Tomas had the page of 10:05. By saving everything, even what had not been touched, Tomas put back the old value."
       },
       {
-       "prompt": "Which change reduces the most conflicts here?",
+       "prompt": "Both must be able to work at the same time. Which change reduces the most conflicts here?",
        "choices": [
         "Save each part, and not the whole",
         "Save every second, the whole form",
@@ -1182,7 +1182,7 @@
        "feedback": "Budget and summary no longer meet. For the same part, conflicts remain possible: a version number makes it possible to detect them."
       },
       {
-       "prompt": "Two people change the same paragraph. What does the server do?",
+       "prompt": "Two people change the same paragraph, and the server checks a version number. What should it do?",
        "choices": [
         "It refuses the second, and shows both",
         "It keeps the second, without a message",
@@ -1275,7 +1275,7 @@
      "explain": "By preventing the work of the browser, you become responsible for it.",
      "code": {
       "lang": "html",
-      "src": "<script>\n  form.onsubmit = async e => {\n    e.preventDefault()\n    await fetch(form.action, {\n      method: \"POST\",\n      body: new FormData(form) })\n    show(\"Request sent!\")\n  }\n</script>"
+      "src": "<script type=\"module\">\n  // form, show: defined before\n  form.onsubmit = async e => {\n    e.preventDefault()\n    await fetch(form.action, {\n      method: \"POST\",\n      body: new FormData(form) })\n    show(\"Request sent!\")\n  }\n</script>"
      }
     }
    ]

@@ -16,7 +16,7 @@
 
 Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 5 en JavaScript (`js-w4` : `js-deep-1`, `js-perf-1`, `js-state-1`, `js-arch-1` et `js-live-1`, les chapitres 6 à 10).
 
-**La série JavaScript est complète** : plus aucun chapitre prévu à écrire. Relue par ChatGPT le 28 décembre 2026 : 113 remarques vérifiées une par une, 2 écartées. Monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
+**La série JavaScript est complète** : plus aucun chapitre prévu à écrire. Relue par ChatGPT le 28 décembre 2026 : 113 remarques vérifiées une par une, 2 écartées. Les chapitres `css-robust-1`, `css-system-1`, `html-access-1` et `html-forms-1` ont été relus le même jour : 69 remarques vérifiées, toutes retenues, parfois avec une autre rédaction. Une bonne réponse a changé (`css-system-1:x:23`, décision 2 : un pourcentage de code inutilisé ne donne pas le gain compressé). `css-debug-1` n'a pas été relu. `css-system-1` et `html-access-1` n'ont pas de script : corriger leur JSON dans `tools/units/web-expert/`, avec un retrait d'un espace. Monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
 
 | Ordre | Chapitre | La décision à savoir prendre | Sujets principaux | Déjà dans l'app, à ne pas répéter |
 |---|---|---|---|---|

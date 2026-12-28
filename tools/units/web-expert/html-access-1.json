@@ -62,7 +62,7 @@
    "slug": "seen-word-spoken-word",
    "level": "avance",
    "term": "Seen word, spoken word",
-   "definition": "People who control their computer by voice say what they read: \"click Send\". If the hidden name is \"Submit the form\", nothing happens. The name must contain the visible text, preferably at the start. More context can come after it.",
+   "definition": "People who control their computer by voice say what they read: \"click Send\". If the hidden name is \"Submit the form\", the command may fail. The name must contain the visible text, preferably at the start. More context can come after it.",
    "example": "Seen: Delete. Name: \"Delete the lamp\", not \"Remove item\".",
    "alts": [
     "Keeping the visible text of a button inside its announced name."
@@ -102,7 +102,7 @@
    "slug": "button-that-reveals",
    "level": "avance",
    "term": "Button that reveals",
-   "definition": "To show or hide a zone, a button with aria-expanded is enough, followed immediately by the zone in the HTML. The state is on the button, not on the zone. Focus stays where it is: the person decides whether to go in. If the zone does not follow, moving becomes a search.",
+   "definition": "To show or hide a zone, use a real button that opens the zone and updates aria-expanded each time, with the zone right after it in the HTML. <details> does it for simple cases. The state is on the button, not on the zone. Focus stays where it is: the person decides whether to go in.",
    "example": "<button aria-expanded=\"false\">Filters</button>, then the zone.",
    "alts": [
     "The simplest way to open a zone while announcing whether it is open."
@@ -152,7 +152,7 @@
    "slug": "said-without-moving",
    "level": "avance",
    "term": "Said without moving",
-   "definition": "A result that appears elsewhere must be announced without stealing the focus. The zone with role=\"status\" must exist, empty, before the text arrives. Short sentences, not at every letter typed. Reserve role=\"alert\", which interrupts, for what cannot wait.",
+   "definition": "A result that appears elsewhere must be announced without stealing the focus. The zone with role=\"status\" must exist before its text changes. Short sentences, not at every letter typed. Reserve role=\"alert\", which interrupts, for what cannot wait.",
    "example": "\"12 results\", half a second after the last letter.",
    "alts": [
     "Informing people of a change that takes place away from the element they are using."
@@ -182,7 +182,7 @@
    "slug": "hidden-from-whom",
    "level": "avance",
    "term": "Hidden from whom",
-   "definition": "display: none hides from everyone. A text pushed out of view remains read aloud. aria-hidden=\"true\" only removes it from screen readers: a button inside can still be reached with Tab, and becomes a silent stop. inert removes everything except the image. Choose according to the people concerned.",
+   "definition": "display: none hides from everyone. A text pushed out of view remains read aloud. aria-hidden=\"true\" only removes it from screen readers: a button inside can still be reached with Tab, and is then announced badly or not at all. inert removes everything except the image.",
    "example": "A closed panel moved off screen: its links still receive focus.",
    "alts": [
     "Comparing the ways to hide, according to who sees, hears or reaches the element."
@@ -202,7 +202,7 @@
    "slug": "what-a-score-cannot-see",
    "level": "avance",
    "term": "What a score cannot see",
-   "definition": "An automatic tool finds missing names, contrasts, invalid roles. It cannot say whether a name is right, whether focus goes to a logical place, or whether the task can be finished. A perfect score means \"no defect that this tool can see\". Add the keyboard, a screen reader, then disabled people, paid for their time.",
+   "definition": "An automatic tool finds missing names, contrasts, invalid roles. It cannot say whether a name is right, whether focus goes to a logical place, or whether the task works. A perfect score only means that the checks counted in it passed. Add the keyboard, a screen reader, then trials by disabled people.",
    "example": "alt=\"image1\" passes the check. It helps nobody.",
    "alts": [
     "The part of accessibility that only a human trial can judge."
@@ -212,7 +212,7 @@
  "exercises": [
   {
    "kind": "qcm",
-   "prompt": "The script clicks on each of the two elements. What does n equal?",
+   "prompt": "The script then calls click() once on each of the two elements. What does n equal?",
    "choices": [
     "1",
     "0",
@@ -309,7 +309,7 @@
    "choices": [
     "The Delete button",
     "The Cancel button",
-    "The page, and no element",
+    "Only the page itself (body)",
     "The window itself"
    ],
    "explain": "showModal() remembers the active element, and close() gives it back. With a homemade window, you must write it yourself.",
@@ -321,7 +321,7 @@
     {
      "prompt": "This time, the button is removed from the page while the window is open. Which element is active after closing?",
      "choices": [
-      "The page, and no element",
+      "Only the page itself (body)",
       "The Delete button, put back",
       "The Cancel button, still there",
       "The next button of the page"
@@ -371,7 +371,7 @@
    "choices": [
     "OK, in the window",
     "Help, behind the window",
-    "The page, and no element",
+    "Only the page itself (body)",
     "Both at the same time"
    ],
    "explain": "showModal() makes everything else inert: neither the mouse, nor Tab, nor a script goes there. A homemade window must reproduce this with inert on the rest.",
@@ -385,7 +385,7 @@
      "choices": [
       "Help, outside the window",
       "OK, inside the window",
-      "The page, and no element",
+      "Only the page itself (body)",
       "Neither: show() is an error"
      ],
      "explain": "show() opens without blocking: the page remains usable. It suits a panel that accompanies the work, not a decision that must be made first.",
@@ -412,14 +412,14 @@
    },
    "variants": [
     {
-     "prompt": "Same question, with another way of hiding. Which element is active?",
+     "prompt": "This button is placed in a zone with aria-hidden. Which element is active?",
      "choices": [
       "The button, still reachable",
       "The page: the button is hidden",
       "The div which contains it",
       "None: aria-hidden blocks scripts"
      ],
-     "explain": "aria-hidden removes it from what is announced, not from the keyboard. A blind person arrives on something that says nothing. Never put it around an element that can be used.",
+     "explain": "aria-hidden removes it from what is announced, not from the keyboard. A blind person arrives on something that may say nothing, depending on the tools. Never put it around an element that can be used.",
      "code": {
       "lang": "html",
       "src": "<div aria-hidden=\"true\">\n  <button id=\"buy\">Buy</button>\n</div>\n<script>\n  buy.focus()\n</script>"
@@ -458,12 +458,12 @@
    "kind": "qcm",
    "prompt": "The line that has focus is deleted. Which element is active?",
    "choices": [
-    "The page, and no element",
+    "Only the page itself (body)",
     "Button B, which takes its place",
     "The list which contained it",
     "Button A, kept in memory"
    ],
-   "explain": "Focus does not slide to the neighbor. Some browsers keep an idea of the place for the next Tab, but nothing is announced. Move the focus yourself.",
+   "explain": "Focus does not slide to the neighbor. Some browsers keep an idea of the place for the next Tab, but do not count on an announcement. Move the focus yourself.",
    "code": {
     "lang": "html",
     "src": "<ul id=\"list\">\n  <li><button id=\"a\">A</button></li>\n  <li><button id=\"b\">B</button></li>\n</ul>\n<script>\n  a.focus()\n  a.parentElement.remove()\n</script>"
@@ -545,20 +545,20 @@
     {
      "prompt": "In a group of tabs, all have tabindex=\"0\", and the arrows do nothing. What would a person used to screen readers expect?",
      "choices": [
-      "Arrows to change, Tab to go out",
-      "Tab to change, arrows to go out",
+      "Arrows to move, Tab to go out",
+      "Tab to move, arrows to go out",
       "A click only, as with a mouse",
       "A number typed for each of the tabs"
      ],
-     "explain": "role=\"tab\" announces this habit. The selected tab has 0, the others -1. If you do not write the arrows, simple buttons or links are more honest."
+     "explain": "role=\"tab\" announces this habit. The panel opens on arrival, or with Enter or Space, according to your choice. The selected tab has 0, the others -1. If you do not write the arrows, simple buttons or links are more honest."
     }
    ]
   },
   {
    "kind": "qcm",
-   "prompt": "A search updates the results without reloading. What is announced to someone who listens?",
+   "prompt": "A search updates the results without reloading. Nothing has been provided for screen readers. Which announcement can you count on?",
    "choices": [
-    "Nothing, unless you provide for it",
+    "None: it must be provided for",
     "The number of results, by default",
     "The first result, after one second",
     "Each result, from the first to the last"
@@ -589,7 +589,7 @@
    "explain": "A real loading announces the title and starts again from the top. Here, both are up to you or to your router. The h1 needs tabindex=\"-1\".",
    "variants": [
     {
-     "prompt": "In this same application, what does a person expect when they press \"Back\"?",
+     "prompt": "In a shop, a person goes halfway down a long list, opens a product, then presses \"Back\". What do they expect?",
      "choices": [
       "The list, at the place they had left it",
       "The home page, from its very beginning",
@@ -612,14 +612,14 @@
    "explain": "Without an answer, work would be lost, and the decision belongs to the person. The three others inform: they can wait in the page.",
    "variants": [
     {
-     "prompt": "A filter panel opens on the right, and the results change live beside it. Modal or not?",
+     "prompt": "A filter panel opens on the right. People must be able to open a result without closing it. Modal or not?",
      "choices": [
       "Not modal: both are used together",
       "Modal: a panel always blocks the rest",
       "Modal, but only for keyboard users",
       "Not modal, and without any button to close"
      ],
-     "explain": "The value of the panel is to see the results change. Blocking would remove this benefit. On a small screen where it covers everything, the choice can be different."
+     "explain": "A modal window makes the rest inactive: the results could be seen, but not opened. On a small screen where it covers everything, the choice can be different."
     }
    ]
   },
@@ -648,14 +648,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "On a button, you read \"Search\". Its aria-label says \"Launch the query\". A person controls their computer by voice. What happens?",
+   "prompt": "On a button, you read \"Search\". Its aria-label says \"Launch the query\". A person controls their computer by voice. What is the risk?",
    "choices": [
-    "\"Click Search\" probably does nothing",
+    "\"Click Search\" may do nothing",
     "The two sentences work in the same way",
     "The computer reads the hidden name aloud",
     "The button is announced as a text field"
    ],
-   "explain": "The software compares what is said with the name. The visible word must be found in it. The simplest: remove aria-label, the text is already good.",
+   "explain": "Much of this software compares what is said with the name. The visible word must be found in it. The simplest: remove aria-label, the text is already good.",
    "variants": [
     {
      "prompt": "20 products each have a button \"Add\". How do you distinguish them for someone who listens, without breaking voice control?",
@@ -673,12 +673,12 @@
    "kind": "qcm",
    "prompt": "An automatic tool gives 100 out of 100 to your page. What can you say?",
    "choices": [
-    "It found nothing of what it can test",
+    "The checks counted in it have passed",
     "The page can be used by everybody",
     "The page respects all the WCAG rules",
     "A keyboard trial is no longer necessary"
    ],
-   "explain": "It does not know whether names are right, nor whether the order can be completed. The score is the starting line of human checks.",
+   "explain": "Some checks are not even counted in the score. It does not know whether names are right, nor whether the order can be completed. The score is the starting line of human checks.",
    "variants": [
     {
      "prompt": "Which defect will an automatic tool probably miss?",
@@ -688,7 +688,7 @@
       "A light gray text on a white background",
       "A role which does not exist in ARIA"
      ],
-     "explain": "The attribute is present, so the rule is respected. Judging whether it helps requires looking at the photo. The three others can be calculated or compared with a list."
+     "explain": "The attribute is present, so this check passes, even though the text is useless. Judging whether it helps requires looking at the photo. The three others can be calculated or compared with a list."
     }
    ]
   },
@@ -704,7 +704,7 @@
    "explain": "A click replaces the gesture, with a mouse, a keyboard or a voice. A larger handle helps, but the drag is still required.",
    "variants": [
     {
-     "prompt": "Icons of 16 × 16 px are stuck to one another. Which solution keeps the same drawing?",
+     "prompt": "Icons of 16 × 16 px are stuck to one another. How do you make them easier to hit, with the same drawing?",
      "choices": [
       "Add padding: a zone of 24 px or more",
       "Enlarge the page for all of the visitors",
@@ -777,14 +777,14 @@
      "feedback": "A div is not part of the Tab sequence. The links are correct, but nobody can open the list without a mouse."
     },
     {
-     "prompt": "What is the smallest complete correction?",
+     "prompt": "The list must still open and close. What is the smallest complete correction?",
      "choices": [
       "A real button, with aria-expanded",
       "tabindex=\"0\" on the div, and that is all",
       "role=\"button\" on the div, and that is all",
       "The list always open, for everybody"
      ],
-     "feedback": "The button brings focus, Enter and Space. aria-expanded says whether the list is open. With tabindex alone, one can arrive on the div, but the keys do nothing."
+     "feedback": "The button brings focus, Enter and Space, and keeps toggle(). aria-expanded says whether the list is open. With tabindex alone, one can arrive on the div, but the keys do nothing."
     },
     {
      "prompt": "Should Escape close the list?",
@@ -932,7 +932,7 @@
   {
    "kind": "case",
    "title": "One hundred out of one hundred",
-   "scenario": "A public service shows its score: 100 out of 100 for accessibility on an automatic tool. The next day, a blind person writes that they cannot book an appointment.\n\nThe calendar is an image of a grid of clickable divs. Each has aria-label=\"day\".",
+   "scenario": "A public service shows its score: 100 out of 100 for accessibility on an automatic tool. The next day, a blind person writes that they cannot book an appointment.\n\nThe calendar is a grid of 31 buttons. Each has aria-label=\"day\", without the date.",
    "steps": [
     {
      "prompt": "Are the score and the message in contradiction?",
@@ -947,12 +947,12 @@
     {
      "prompt": "What is the first check that you do yourself?",
      "choices": [
-      "Book, without a mouse, from start to end",
+      "Book with a screen reader, start to end",
       "Run the same tool again, on the same page",
       "Count the ARIA attributes of the calendar",
       "Ask three colleagues to look at the page"
      ],
-     "feedback": "Ten minutes are enough to find the blocking point. Then a screen reader, and a call to the person, if they agree: they know their obstacle better than you."
+     "feedback": "Ten minutes are enough to hear \"day\" 31 times. Then the keyboard alone, and a call to the person, if they agree: they know their obstacle better than you."
     },
     {
      "prompt": "What do you offer to this person today?",
@@ -968,7 +968,7 @@
    "explain": "A score measures the code. The task measures the service.",
    "variants": [
     {
-     "scenario": "An audit lists 240 defects. The team has two weeks. Extract:\n\n- 118: the same icon button without a name, on all the pages\n- 60: images of articles with a vague text\n- 41: contrast a little weak in the footer\n- 1: impossible to choose a delivery with the keyboard\n- 20: various",
+     "scenario": "An audit lists 240 defects. The team has two weeks. Extract:\n\n- 118: the same icon button, \"Search\", without a name, on all the pages\n- 60: images of articles with a vague text\n- 41: contrast a little weak in the footer\n- 1: impossible to choose a delivery with the keyboard\n- 20: various, with little effect",
      "steps": [
       {
        "prompt": "Which one do you treat first?",
@@ -976,7 +976,7 @@
         "The delivery: it stops an order",
         "The 118: this is the largest number",
         "The 41: contrast is easily seen",
-        "The 20: they are not yet explained"
+        "The 20: they are quick to correct"
        ],
        "feedback": "A single line in the report, but all those who use a keyboard are blocked. Counting defects does not measure their effect."
       },
@@ -1051,14 +1051,14 @@
      "scenario": "In an email service, deleting shows a message for 3 seconds. Support receives requests: \"I deleted by mistake and could not undo.\"",
      "steps": [
       {
-       "prompt": "With a keyboard, \"Undo\" is 14 presses of Tab away. What do you conclude?",
+       "prompt": "With a keyboard, \"Undo\" is 14 presses of Tab away. Can everyone reach it in time?",
        "choices": [
-        "It is out of reach in 3 seconds",
-        "It is reachable, by typing quickly",
-        "It is reachable, after the 3 seconds",
-        "It is only useful with a mouse"
+        "No: many people will run out of time",
+        "Yes: it is enough to type quickly",
+        "Yes: it stays there after 3 seconds",
+        "No: Tab never reaches a new button"
        ],
-       "feedback": "Nearly 5 presses per second, knowing where to go. The button exists, but not for them."
+       "feedback": "Nearly 5 presses per second, knowing where to go. A few will succeed; the others lose their message."
       },
       {
        "prompt": "What is the most solid solution?",
@@ -1115,7 +1115,7 @@
      "feedback": "A trial of one day on your real case: languages, zoom, phone, prices. A documentation that says \"accessible\" is a promise to be checked."
     },
     {
-     "prompt": "Do you keep the two native fields somewhere?",
+     "prompt": "Library A does not allow typing a date. Do you keep the two native fields somewhere?",
      "choices": [
       "Yes: typing a date can suit people better",
       "No: two ways would confuse the visitors",
@@ -1228,7 +1228,7 @@
         "Icons in red, to be more careful",
         "A message which asks to aim better"
        ],
-       "feedback": "Padding enlarges without changing the drawing. Moving \"delete\" away or into a menu protects from the serious mistake. A confirmation on everything ends up accepted without reading."
+       "feedback": "Give the button at least 24 px each way, with the drawing still at 16. Here the size is fixed: padding alone would change nothing. Moving \"delete\" away or into a menu protects from the serious mistake. A confirmation on everything ends up accepted without reading."
       },
       {
        "prompt": "And for the mistakes that remain?",
