@@ -15,8 +15,13 @@ export const FORMS_STATE_SCHEMA = "skilltrail.atlas.forms";
 export const FORMS_STATE_VERSION = 1;
 export const FORMS_STORAGE_LIMITS = Object.freeze({
   works: 150, revisionsPerWork: 40, attemptsPerWork: 40, assistancePerWork: 200, scenarios: 20, seeKeys: 12, autosaveMergeMs: 120000,
+  // QA12 LOT A: ordinary revisions keep their 40-per-work cap. Proof revisions
+  // of retained attempts (the check revision and the latest start/restore proof
+  // at or before an attempt) are kept in addition, at most two per attempt.
+  maxRevisionsPerWork: 40 + 40 * 2,
 });
 export const FORMS_REVISION_KINDS = Object.freeze(["autosave", "check", "start", "restore"]);
+export const FORMS_HISTORICAL_REEVALUATION_REASON = "forms-evidence-history-incomplete";
 
 const isRecord = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
 const exact = (v, keys) => isRecord(v) && Object.keys(v).length === keys.length && keys.every((k) => Object.hasOwn(v, k));
@@ -58,7 +63,7 @@ export function validateFormsData(data) {
   for (const [work, d] of Object.entries(data.drafts)) check(isWork(work) && exact(d, ["code", "updatedAt"]) && isCode(d.code) && isDate(d.updatedAt), "invalid draft.");
   check(isRecord(data.revisions) && Object.keys(data.revisions).length <= works, "invalid revisions.");
   for (const [work, list] of Object.entries(data.revisions)) {
-    check(isWork(work) && Array.isArray(list) && list.length > 0 && list.length <= revisionsPerWork, "invalid revision list.");
+    check(isWork(work) && Array.isArray(list) && list.length > 0 && list.length <= FORMS_STORAGE_LIMITS.maxRevisionsPerWork, "invalid revision list.");
     list.forEach((r, i) => {
       check(exact(r, ["id", "at", "kind", "code"]) && isDate(r.at) && FORMS_REVISION_KINDS.includes(r.kind) && isCode(r.code) && (i === 0 || list[i - 1].at <= r.at), "invalid revision.");
       unique(r.id);
@@ -81,6 +86,12 @@ export function validateFormsData(data) {
     check((helped[e.activityId] = (helped[e.activityId] ?? 0) + 1) <= assistancePerWork, "too many assistance records.");
   }
   check(Object.keys(count).length <= works && Object.keys(helped).length <= works, "too many exercises.");
+  // Explicit bound: at most 40 ordinary revisions per work; only evidence of
+  // retained attempts (check + help proof) may be kept above that cap.
+  for (const [work, list] of Object.entries(data.revisions)) {
+    const protectedIds = protectedRevisionIds(data, work, list);
+    check(list.filter((r) => !protectedIds.has(r.id)).length <= revisionsPerWork, "invalid revision list.");
+  }
   check(exact(data.preferences, ["lastActivityId"]) && (data.preferences.lastActivityId === null || isWork(data.preferences.lastActivityId)), "invalid preferences.");
   return true;
 }
@@ -104,6 +115,31 @@ const faded = (data, e, at) => e.kind === "hint" && hintEndsAt(e) <= at && start
 export const activeAssistance = (data, activityId, version, at) => data.assistanceEvents.filter((e) => e.activityId === activityId && e.version === version && e.at <= at && !faded(data, e, at));
 const assistanceBefore = (data, attempt) => activeAssistance(data, attempt.activityId, attempt.version, attempt.at);
 
+// Revisions whose loss would silently change a stored verdict or its help
+// level: every check revision referenced by a retained attempt, and the latest
+// start/restore revision at or before each attempt (what startedAgain reads).
+// Ordinary draft revisions keep their own cap and never displace these.
+function protectedRevisionIds(data, activityId, list) {
+  const ids = new Set();
+  const attempts = data.attempts ?? [];
+  for (const attempt of attempts) {
+    if (attempt.activityId !== activityId) continue;
+    if (typeof attempt.codeRevisionId === "string") ids.add(attempt.codeRevisionId);
+    let proof = null;
+    for (const revision of list) {
+      if (revision.at > attempt.at) break;
+      if (MOVES.includes(revision.kind)) proof = revision;
+    }
+    if (proof) ids.add(proof.id);
+  }
+  return ids;
+}
+
+function historyForAttempt(data, attempt) {
+  const revision = (data.revisions?.[attempt.activityId] ?? []).find((r) => r.id === attempt.codeRevisionId);
+  return Boolean(revision && revision.kind === "check");
+}
+
 // The grade of saved facts never changes, and every page asks for all of them.
 // The key holds the facts themselves, so other facts are always graded again.
 const grades = new Map();
@@ -119,7 +155,10 @@ function savedGrade(item, attempt) {
 }
 
 export function formsVerdict(data, attempt) {
-  const base = { id: attempt.id, activityId: attempt.activityId, version: attempt.version, at: attempt.at, known: false, passed: false, passedChecks: 0, totalChecks: 0, credits: {}, grade: null };
+  const base = {
+    id: attempt.id, activityId: attempt.activityId, version: attempt.version, at: attempt.at, known: false, passed: false, passedChecks: 0, totalChecks: 0,
+    credits: {}, grade: null, historyComplete: false, needsReevaluation: false, reevaluationReason: null,
+  };
   const item = getFormsItem(attempt.activityId, attempt.version);
   if (!item) return base;
   let grade;
@@ -129,11 +168,15 @@ export function formsVerdict(data, attempt) {
     return base; // facts that do not fit the frozen exercise prove nothing
   }
   const level = assistanceBefore(data, attempt).length ? "with-help" : "independent";
+  const historyComplete = historyForAttempt(data, attempt);
   return {
     ...base, known: true, grade, passed: grade.passed,
     outcome: grade.passed ? level : "not-yet",
     passedChecks: grade.checks.filter((c) => c.passed).length, totalChecks: grade.checks.length,
     credits: Object.fromEntries(Object.entries(grade.skills).filter(([, ok]) => ok).map(([skill]) => [skill, level])),
+    historyComplete,
+    needsReevaluation: !historyComplete,
+    reevaluationReason: historyComplete ? null : FORMS_HISTORICAL_REEVALUATION_REASON,
   };
 }
 
@@ -166,22 +209,34 @@ function addRevision(data, activityId, revision) {
   if (last && revision.at < last.at) revision.at = last.at; // the clock went back
   if (revision.kind === "autosave" && last?.kind === "autosave" && Date.parse(revision.at) - Date.parse(last.at) < FORMS_STORAGE_LIMITS.autosaveMergeMs) Object.assign(last, { code: revision.code, at: revision.at });
   else list.push(revision);
-  data.revisions[activityId] = trimRevisions(list, FORMS_STORAGE_LIMITS.revisionsPerWork);
+  return list;
 }
 
-// Oldest first, but the latest new starts and restores stay longer: they say
-// whether a hint still counts (up to half of the list).
-function trimRevisions(list, keep) {
-  let excess = list.length - keep;
+// Ordinary revisions keep the historical 40-entry cap and the old policy of
+// protecting recent moves inside that cap. Revisions carrying a retained
+// attempt's proof are never retired by subsequent saves or merges.
+function trimRevisions(data, activityId, list, keep = FORMS_STORAGE_LIMITS.revisionsPerWork) {
+  const protectedIds = protectedRevisionIds(data, activityId, list);
+  const ordinary = list.filter((r) => !protectedIds.has(r.id));
+  const excess = ordinary.length - keep;
   if (excess <= 0) return list;
-  const moves = new Set(list.filter((r) => MOVES.includes(r.kind)).slice(-Math.floor(keep / 2) || list.length));
-  return list.filter((r) => moves.has(r) || excess-- <= 0);
+  const moves = new Set(ordinary.filter((r) => MOVES.includes(r.kind)).map((r) => r.id).slice(-Math.floor(keep / 2) || ordinary.length));
+  let drop = excess;
+  const dropped = new Set();
+  for (const revision of ordinary) {
+    if (drop <= 0) break;
+    if (moves.has(revision.id)) continue;
+    dropped.add(revision.id);
+    drop--;
+  }
+  return list.filter((r) => !dropped.has(r.id));
 }
 
 export function saveFormsDraft(data, { activityId, code, kind = "autosave", at }) {
   known(activityId);
   check(isCode(code), `the code is longer than ${FORMS_LIMITS.codeChars.toLocaleString("en-GB")} characters.`);
-  addRevision(data, activityId, { id: newFormsId("revision"), at, kind, code });
+  const list = addRevision(data, activityId, { id: newFormsId("revision"), at, kind, code });
+  data.revisions[activityId] = trimRevisions(data, activityId, list, FORMS_STORAGE_LIMITS.revisionsPerWork);
   // Same content saved again by itself: not an edit, so the date stays.
   const before = data.drafts[activityId];
   data.drafts[activityId] = { code, updatedAt: kind === "autosave" && before?.code === code ? before.updatedAt : at };
@@ -189,7 +244,8 @@ export function saveFormsDraft(data, { activityId, code, kind = "autosave", at }
 }
 
 // Oldest first, but never the attempts that carry the evidence: a pass is
-// removed only when nothing else is left, and the first ones last.
+// removed only when nothing else is left, and the first ones last. Check
+// revisions that belonged only to removed attempts are retired with them.
 function trimAttempts(data, activityId, keep = FORMS_STORAGE_LIMITS.attemptsPerWork) {
   const mine = data.attempts.filter((a) => a.activityId === activityId);
   const excess = mine.length - keep;
@@ -205,13 +261,24 @@ function trimAttempts(data, activityId, keep = FORMS_STORAGE_LIMITS.attemptsPerW
   }));
   const drop = new Set([...mine].sort((a, b) => rank.get(a) - rank.get(b)).slice(0, excess));
   data.attempts = data.attempts.filter((a) => !drop.has(a));
+  const stillReferenced = new Set(data.attempts.filter((a) => a.activityId === activityId && typeof a.codeRevisionId === "string").map((a) => a.codeRevisionId));
+  const retired = new Set([...drop].map((a) => a.codeRevisionId).filter((id) => typeof id === "string" && !stillReferenced.has(id)));
+  if (retired.size && data.revisions?.[activityId]) {
+    const kept = data.revisions[activityId].filter((r) => !(r.kind === "check" && retired.has(r.id)));
+    if (kept.length) data.revisions[activityId] = kept;
+    else delete data.revisions[activityId];
+  }
   return excess;
 }
 
 // A shorter history when the whole ATLAS document gets large (storage.mjs).
 export function thinFormsHistory(data, keep) {
-  for (const work of Object.keys(data.revisions)) data.revisions[work] = trimRevisions(data.revisions[work], keep);
   for (const work of new Set(data.attempts.map((a) => a.activityId))) trimAttempts(data, work, keep);
+  for (const work of Object.keys(data.revisions)) {
+    const kept = trimRevisions(data, work, data.revisions[work], keep);
+    if (kept.length) data.revisions[work] = kept;
+    else delete data.revisions[work];
+  }
 }
 
 export function saveFormsAttempt(data, { activityId, code, seed, observations, at }) {
@@ -221,12 +288,13 @@ export function saveFormsAttempt(data, { activityId, code, seed, observations, a
   // Help already opened must count even if the device clock went back since.
   const latest = data.assistanceEvents.filter((e) => e.activityId === activityId).reduce((max, e) => (e.at > max ? e.at : max), at);
   const revision = { id: newFormsId("revision"), at, kind: "check", code };
-  addRevision(data, activityId, revision);
+  const list = addRevision(data, activityId, revision);
   data.drafts[activityId] = { code, updatedAt: at };
   data.preferences.lastActivityId = activityId;
   const attempt = { id: newFormsId("attempt"), activityId, version: item.version, evaluationRef: formsEvaluationRef(item), seed, at: latest, codeRevisionId: revision.id, observations: clone(observations) };
   data.attempts.push(attempt);
   trimAttempts(data, activityId);
+  data.revisions[activityId] = trimRevisions(data, activityId, data.revisions[activityId] ?? list, FORMS_STORAGE_LIMITS.revisionsPerWork);
   return attempt.id;
 }
 
@@ -264,14 +332,22 @@ export function mergeFormsData(current, incoming, usedIds = new Set()) {
     for (const r of list) add("revisions", r, target);
     if (!target.length) continue;
     target.sort(byDate);
-    data.revisions[work] = trimRevisions(target, FORMS_STORAGE_LIMITS.revisionsPerWork);
-    report.dropped += target.length - data.revisions[work].length;
+    data.revisions[work] = target;
   }
   for (const a of incoming.attempts) add("attempts", a, data.attempts);
   for (const e of incoming.assistanceEvents) add("assistanceEvents", e, data.assistanceEvents);
   data.attempts.sort(byDate);
   data.assistanceEvents.sort(byDate);
-  for (const work of new Set(data.attempts.map((a) => a.activityId))) report.dropped += trimAttempts(data, work);
+  const beforeRevisions = Object.values(data.revisions).reduce((n, list) => n + list.length, 0);
+  let droppedAttempts = 0;
+  for (const work of new Set(data.attempts.map((a) => a.activityId))) droppedAttempts += trimAttempts(data, work);
+  for (const work of Object.keys(data.revisions)) {
+    const trimmed = trimRevisions(data, work, data.revisions[work], FORMS_STORAGE_LIMITS.revisionsPerWork);
+    if (trimmed.length) data.revisions[work] = trimmed;
+    else delete data.revisions[work];
+  }
+  const afterRevisions = Object.values(data.revisions).reduce((n, list) => n + list.length, 0);
+  report.dropped += droppedAttempts + (beforeRevisions - afterRevisions);
   data.preferences.lastActivityId ??= incoming.preferences.lastActivityId;
   report.totals = Object.fromEntries(["added", "duplicates", "conflicts"].map((k) => [k, KINDS.reduce((n, kind) => n + report[kind][k], 0)]));
   return { data, report };
