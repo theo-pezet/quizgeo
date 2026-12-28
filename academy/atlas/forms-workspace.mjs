@@ -74,6 +74,24 @@ export function selectLine(editor, line) {
 
 export const isFormsPage = (page) => typeof page === "string" && page.startsWith(PAGE) && Boolean(getFormsItem(page.slice(PAGE.length)));
 
+// The visible reevaluation notice only concerns a passed result that still
+// needs a new evaluation. A newer complete pass at the current version settles
+// it; failures alone never show the notice and a later failure never settles it.
+export function reevaluationNoticeReason(forms, activityId, currentVersion = 1) {
+  const passed = (forms?.attempts ?? [])
+    .map((attempt, index) => ({ attempt, index }))
+    .filter(({ attempt }) => attempt.activityId === activityId)
+    .sort((a, b) => (a.attempt.at < b.attempt.at ? -1 : a.attempt.at > b.attempt.at ? 1 : a.index - b.index))
+    .map(({ attempt }) => ({ attempt, verdict: formsVerdict(forms, attempt) }))
+    .filter(({ verdict }) => verdict.known && verdict.passed);
+  let flagged = -1;
+  for (let i = passed.length - 1; i >= 0; i--) if (passed[i].verdict.needsReevaluation) { flagged = i; break; }
+  if (flagged < 0) return null;
+  const settled = passed.slice(flagged + 1).some(({ attempt, verdict }) => attempt.version === currentVersion && !verdict.needsReevaluation);
+  if (settled) return null;
+  return passed[flagged].verdict.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON;
+}
+
 export function createFormsWorkspace({ esc, btn, go, requested, store: getStore, track, statusHtml, statusChanged, moduleEndHtml }) {
   let client = null;
   let preview = null;
@@ -456,10 +474,9 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 
   function reevaluationNotice() {
     const forms = getStore()?.confirmedView().forms;
-    const flagged = (forms?.attempts ?? []).filter((a) => a.activityId === view.id && formsVerdict(forms, a).needsReevaluation);
-    if (!flagged.length) return "";
-    const reason = flagged.map((a) => formsVerdict(forms, a).reevaluationReason).find(Boolean) ?? FORMS_HISTORICAL_REEVALUATION_REASON;
-    return `<p class="notice" id="formsReevaluationNotice" role="status" data-forms-reevaluation="${esc(reason)}">A previous stored result has incomplete evidence provenance. <strong>New evaluation required</strong> to confirm it again (${esc(reason)}). Stored results and assistance are kept.</p>`;
+    const reason = view.id ? reevaluationNoticeReason(forms, view.id, item().version) : null;
+    if (!reason) return "";
+    return `<p class="notice" id="formsReevaluationNotice" role="status" data-forms-reevaluation="${esc(reason)}">A previous result needs a new evaluation. <strong>Do this exercise again</strong> to confirm it. Your saved results are kept.</p>`;
   }
 
   function historyHtml() {
@@ -469,7 +486,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const revisions = [...(forms?.revisions[view.id] ?? [])].reverse();
     const when = (at) => new Date(at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
     if (!attempts.length && !revisions.length) return '<p class="muted">Nothing saved yet for this exercise.</p>';
-    return `${attempts.length ? `<h3>Test results</h3><ul class="forms-list">${attempts.slice(0, 10).map((v) => `<li${v.needsReevaluation ? ` data-forms-reevaluation="${esc(v.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON)}"` : ""}>${esc(when(v.at))}: ${v.known ? `${v.passedChecks} of ${v.totalChecks} checks${v.passed ? `, ${v.outcome === "independent" ? "on your own" : "with guidance"}` : ""}` : "written by another version of this exercise, not counted"}${v.needsReevaluation ? ` <span class="tiny">New evaluation required: proof history incomplete (${esc(v.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON)}).</span>` : ""}</li>`).join("")}</ul>` : ""}${revisions.length ? `<h3>Earlier code</h3><ul class="forms-list">${revisions.slice(0, 12).map((r) => `<li>${esc(when(r.at))} · ${esc(REVISIONS[r.kind])} <button type="button" class="linkish" data-action="atlas-forms-restore-${esc(r.id)}">Restore</button></li>`).join("")}</ul>` : ""}`;
+    return `${attempts.length ? `<h3>Test results</h3><ul class="forms-list">${attempts.slice(0, 10).map((v) => `<li${v.needsReevaluation ? ` data-forms-reevaluation="${esc(v.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON)}"` : ""}>${esc(when(v.at))}: ${v.known ? `${v.passedChecks} of ${v.totalChecks} checks${v.passed ? `, ${v.outcome === "independent" ? "on your own" : "with guidance"}` : ""}` : "written by another version of this exercise, not counted"}${v.needsReevaluation ? ` <span class="tiny">Do this exercise again to confirm this result.</span>` : ""}</li>`).join("")}</ul>` : ""}${revisions.length ? `<h3>Earlier code</h3><ul class="forms-list">${revisions.slice(0, 12).map((r) => `<li>${esc(when(r.at))} · ${esc(REVISIONS[r.kind])} <button type="button" class="linkish" data-action="atlas-forms-restore-${esc(r.id)}">Restore</button></li>`).join("")}</ul>` : ""}`;
   }
 
   function actionsHtml() {
@@ -500,7 +517,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     return `<div class="js-workspace forms-workspace" id="formsWorkspace" data-forms-item="${esc(id)}">
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${activityPlace(course, exercise).join(" of ")}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
-${reevaluationNotice()}
+<div id="formsReevaluationNoticeHost">${reevaluationNotice()}</div>
 <div class="panel" id="formsBrief"><p>${codeText(exercise.brief)}</p><h2>${/^atlas\.forms-page-.*repair$/.test(exercise.id) ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : course === FIRST_COURSE ? "your code" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${codeText(task)}</li>`).join("")}</ol>
 ${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also ${git ? "work" : "build the page"} in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
 <details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${codeText(p)}</p>`).join("")}<h3>Example from another ${git ? "shop" : "page"}</h3>${snippet(exercise.example)}</details>
@@ -546,6 +563,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
   function paint() {
     if (!$("formsWorkspace")) return;
     const focused = document.activeElement?.id;
+    setHtml("formsReevaluationNoticeHost", reevaluationNotice());
     setHtml("formsActions", actionsHtml());
     // Run and Stop take turns being disabled: the focus follows, then comes back.
     if (focused && document.activeElement?.id !== focused) {
