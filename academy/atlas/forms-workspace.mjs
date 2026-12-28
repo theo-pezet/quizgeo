@@ -16,6 +16,7 @@ import {
   FIRST_COURSE, FORMS_COURSES, PAGE_COURSE, START_COURSE, STEPS_COURSE, buildFormsPlan, courseOf, formsPageSource, getFormsItem, gradeForms, isGitItem, isPageItem, isRuleItem, newFormsSeed, observeFormsResult, observeRules, withHarness,
 } from "./forms-curriculum.mjs";
 import { PROJECT_PLANS } from "./project-plans.mjs";
+import { formsDisplayTasks } from "./forms-editorial.mjs";
 import { activeAssistance, FORMS_HISTORICAL_REEVALUATION_REASON, formsEvidence, formsVerdict, hintEndsAt, startedAgain, saveFormsAssistance, saveFormsAttempt, saveFormsDraft } from "./forms-storage.mjs";
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
 import { mountFormsPreview } from "./forms-preview.mjs";
@@ -78,18 +79,39 @@ export const isFormsPage = (page) => typeof page === "string" && page.startsWith
 // needs a new evaluation. A newer complete pass at the current version settles
 // it; failures alone never show the notice and a later failure never settles it.
 export function reevaluationNoticeReason(forms, activityId, currentVersion = 1) {
+  const revisions = Array.isArray(forms?.revisions?.[activityId]) ? forms.revisions[activityId] : [];
+  const revisionById = new Map();
+  revisions.forEach((revision, index) => {
+    if (revision && typeof revision.id === "string") revisionById.set(revision.id, { revision, index });
+  });
   const passed = (forms?.attempts ?? [])
     .map((attempt, index) => ({ attempt, index }))
-    .filter(({ attempt }) => attempt.activityId === activityId)
-    .sort((a, b) => (a.attempt.at < b.attempt.at ? -1 : a.attempt.at > b.attempt.at ? 1 : a.index - b.index))
-    .map(({ attempt }) => ({ attempt, verdict: formsVerdict(forms, attempt) }))
+    .filter(({ attempt }) => attempt && attempt.activityId === activityId)
+    .map(({ attempt, index }) => {
+      const linked = revisionById.get(attempt.codeRevisionId);
+      const revisionAt = linked && typeof linked.revision.at === "string" ? linked.revision.at : null;
+      // A clock set back is clamped on the check revision by addRevision. The
+      // revision's recorded time is therefore the logical time of that check.
+      const logicalAt = revisionAt && revisionAt > attempt.at ? revisionAt : attempt.at;
+      return { attempt, index, logicalAt, revisionIndex: linked ? linked.index : -1, clamped: Boolean(revisionAt && attempt.at < revisionAt) };
+    })
+    .sort((a, b) =>
+      a.logicalAt < b.logicalAt ? -1 : a.logicalAt > b.logicalAt ? 1 :
+      a.revisionIndex !== b.revisionIndex ? a.revisionIndex - b.revisionIndex : a.index - b.index,
+    )
+    .map((row) => ({ ...row, verdict: formsVerdict(forms, row.attempt) }))
     .filter(({ verdict }) => verdict.known && verdict.passed);
   let flagged = -1;
   for (let i = passed.length - 1; i >= 0; i--) if (passed[i].verdict.needsReevaluation) { flagged = i; break; }
   if (flagged < 0) return null;
-  const settled = passed.slice(flagged + 1).some(({ attempt, verdict }) => attempt.version === currentVersion && !verdict.needsReevaluation);
+  const marked = passed[flagged];
+  const settled = passed.slice(flagged + 1).some(({ attempt, verdict, logicalAt, revisionIndex, clamped }) =>
+    attempt.version === currentVersion && !verdict.needsReevaluation &&
+    (logicalAt > marked.logicalAt ||
+      (logicalAt === marked.logicalAt && clamped && revisionIndex > marked.revisionIndex)),
+  );
   if (settled) return null;
-  return passed[flagged].verdict.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON;
+  return marked.verdict.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON;
 }
 
 export function createFormsWorkspace({ esc, btn, go, requested, store: getStore, track, statusHtml, statusChanged, moduleEndHtml }) {
@@ -108,6 +130,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const $ = (id) => document.getElementById(id);
   const item = () => getFormsItem(view.id);
   const data = () => getStore()?.formsData() ?? null;
+  const confirmedDrafts = () => getStore()?.confirmedView()?.forms?.drafts ?? {};
   const codeOf = (id) => drafts.get(id) ?? data()?.drafts[id]?.code ?? getFormsItem(id).starter;
   // Confirmed records only: help that was not saved stays closed.
   // A hint that no longer counts is closed again, and counts if it is reopened.
@@ -137,6 +160,14 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       else sessionStorage.removeItem(DRAFT_KEY);
     } catch {}
   }
+  function unsavedDraftList() {
+    const confirmed = confirmedDrafts();
+    const pending = new Map();
+    for (const [id, code] of readSession()) if (confirmed[id]?.code !== code) pending.set(id, { id, at: null });
+    for (const [id, code] of drafts) if (confirmed[id]?.code !== code) pending.set(id, { id, at: null });
+    return [...pending.values()];
+  }
+
   async function save(id, kind = "autosave") {
     clearTimeout(timer);
     timer = null;
@@ -518,7 +549,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
 <header class="ws-head"><button class="btn small" type="button" data-action="atlas-home">← ATLAS</button><div class="pos"><span class="eyebrow">Module ${course.module} · ${exercise.kind === "project" ? "Project" : `Activity ${activityPlace(course, exercise).join(" of ")}`}</span></div><h1>${esc(exercise.title)}</h1></header>
 ${statusHtml()}
 <div id="formsReevaluationNoticeHost">${reevaluationNotice()}</div>
-<div class="panel" id="formsBrief"><p>${codeText(exercise.brief)}</p><h2>${/^atlas\.forms-page-.*repair$/.test(exercise.id) ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : course === FIRST_COURSE ? "your code" : "the page"} must do`}</h2><ol>${exercise.tasks.map((task) => `<li>${codeText(task)}</li>`).join("")}</ol>
+<div class="panel" id="formsBrief"><p>${codeText(exercise.brief)}</p><h2>${/^atlas\.forms-page-.*repair$/.test(exercise.id) ? "What the customers say" : git ? "What you must do" : `What ${course === STEPS_COURSE ? "your functions" : course === FIRST_COURSE ? "your code" : "the page"} must do`}</h2><ol>${formsDisplayTasks(exercise).map((task) => `<li>${codeText(task)}</li>`).join("")}</ol>
 ${PROJECT_PLANS[id] ? `<details id="formsPlan" open><summary>One way to build it, step by step</summary><p class="tiny muted">Run the tests after each step: the steps that work are ticked here. You can also ${git ? "work" : "build the page"} in your own order.</p><ol class="forms-plan" id="formsPlanSteps">${planHtml()}</ol></details>` : ""}
 <details id="formsLesson"${view.lesson ? " open" : ""}><summary>What you need to know</summary>${exercise.concept.map((p) => `<p>${codeText(p)}</p>`).join("")}<h3>Example from another ${git ? "shop" : "page"}</h3>${snippet(exercise.example)}</details>
 ${course === START_COURSE || exercise.address || exercise.share ? "" : html ? `<details id="pagePictures"><summary>Pictures of the shop</summary><p class="tiny muted">Write only the name of the file in src. Pictures from other sites are not loaded here.</p><ul class="page-pictures">${Object.entries(SHOP_PICTURES).map(([name, p]) => `<li><img src="${esc(p.uri)}" alt="${esc(p.shows)}" width="${p.width}" height="${p.height}"><span><strong>${esc(name)}</strong><br>${p.width} by ${p.height}</span></li>`).join("")}</ul></details>` : git ? `<details id="gitCommands"><summary>Commands of this course</summary>${gitCommandsHtml(esc)}</details>` : `<details><summary>HTML of the page</summary><p class="tiny muted">${course === STEPS_COURSE ? "You do not change this page yourself. The shop’s own code, just below, calls your functions and writes what they give back. The tests give them other data." : ownLines ? `Your code can create li, p, span, strong and button elements, and put them in this page. ${exercise.harness ? "The shop's own code runs after yours; the tests give it other data." : "The tests replace the JSON data with other products."}` : "The HTML is fixed. Your code changes text, values, classes and states. The class “field-error” draws a red border."}</p>${snippet(formsPageSource(exercise.document))}</details>`}
@@ -659,7 +690,8 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     render, click, input, homeEntryHtml, passportHtml, flush, restoreSession, reset,
     crumb: (page) => `ATLAS · ${getFormsItem(page.slice(PAGE.length))?.title ?? "Forms"}`,
     run,
-    unsaved: () => drafts.size,
+    unsaved: () => unsavedDraftList().length,
+    unsavedDrafts: () => unsavedDraftList(),
     keepDraft: writeSession,
     progress() {
       const forms = getStore()?.confirmedView().forms;
@@ -674,7 +706,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
         }),
       }));
     },
-    summary: () => ({ attempts: data()?.attempts.length ?? 0, drafts: Object.keys(data()?.drafts ?? {}).length }),
+    summary: () => ({ attempts: data()?.attempts.length ?? 0, drafts: Object.keys(data()?.drafts ?? {}).length, unsavedDrafts: unsavedDraftList() }),
     // After an import the saved document is the reference again.
     resetFromPersistence() { reset(); view.id = null; },
   };

@@ -3,8 +3,9 @@
 // storage without importing the Python UI or its large exercise content.
 import { openIdbStorage } from "./idb.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
+import { PY_SESSION_DRAFT_KEY, readPythonSessionDraft, pendingPythonSessionDraft, hasUncoveredPythonSessionDraft } from "./session-draft.mjs";
 
-const DRAFT_KEY = "skilltrail.python.draft";
+const PY_RESUME_KEY = "skilltrail.python.resume";
 
 export function createPythonSummary(ctx) {
   let backing = null;
@@ -44,16 +45,23 @@ export function createPythonSummary(ctx) {
           ? "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched."
           : "This browser could not open its database (IndexedDB), so your Python work is saved in the older, smaller storage. Export it regularly.";
     }
-    if (writable) await restoreDraft();
+    if (writable) await restoreResumeDraft();
     return backing.report;
   }
 
-  async function restoreDraft() {
-    let d = null;
+  async function restoreResumeDraft() {
+    let resume = false;
     try {
-      d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
+      resume = sessionStorage.getItem(PY_RESUME_KEY) === "1";
     } catch {}
-    if (!d || typeof d.text !== "string") return;
+    if (!resume) return;
+    const d = readPythonSessionDraft(globalThis.sessionStorage);
+    if (!d) {
+      try {
+        sessionStorage.removeItem(PY_RESUME_KEY);
+      } catch {}
+      return;
+    }
     const s = st();
     let ok = false;
     try {
@@ -68,7 +76,8 @@ export function createPythonSummary(ctx) {
     }
     if (ok) {
       try {
-        sessionStorage.removeItem(DRAFT_KEY);
+        sessionStorage.removeItem(PY_RESUME_KEY);
+        sessionStorage.removeItem(PY_SESSION_DRAFT_KEY);
       } catch {}
       storageNotice = "The code you typed while this tab was read-only was saved.";
     } else storageNotice = "The code you typed while this tab was read-only could not be saved yet. It is still kept in this tab: reload once more to try again.";
@@ -148,13 +157,7 @@ export function createPythonSummary(ctx) {
   }
 
   function pendingSessionDraft() {
-    try {
-      const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
-      if (!d || typeof d.text !== "string") return null;
-      if (d.exercise) return { exercise: String(d.exercise) };
-      if (d.project) return { project: String(d.project), path: typeof d.path === "string" ? d.path : null };
-    } catch {}
-    return null;
+    return pendingPythonSessionDraft(globalThis.sessionStorage, backing ? st() : null);
   }
 
   function saveStatus() {
@@ -168,6 +171,9 @@ export function createPythonSummary(ctx) {
       return { state: "readonly", text: problem ?? "Read-only - saving is paused in this tab." };
     }
     if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem() };
+    if (hasUncoveredPythonSessionDraft(globalThis.sessionStorage, s)) {
+      return { state: "notsaved", text: "Not saved - Python code kept in this tab only has not been saved to storage yet." };
+    }
     return { state: "saved", text: "Saved on this device" };
   }
 

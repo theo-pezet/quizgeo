@@ -53,24 +53,13 @@ import { cardTables } from "./card-tables.mjs";
 import { createPythonSummary } from "./python/summary.mjs";
 import { createAtlasSummary } from "./atlas/summary.mjs";
 import { readImportJournal, journalMatchesBackup, abandonImportJournal } from "./import-journal.mjs";
+import { importLazy } from "./lazy-import.mjs";
 
 // Browsers without these built-ins cannot run the shell's own code. Fail before
 // any work starts so start-guard.js can explain it instead of showing a blank
 // page now that some checks live in modules loaded later.
 if (typeof Object.hasOwn !== "function" || typeof structuredClone !== "function") {
   throw Error("This browser is too old for the Academy.");
-}
-
-// Lazy laboratory, reference and backup modules. Keeping every call through
-// this helper lets the single-file standalone build rewrite the relative path
-// to an embedded Blob URL; the normal page loads the file relative to this
-// module and adds a cache-busting retry query when needed.
-async function importLazy(specifier, attempt = 0) {
-  const target = String(specifier);
-  if (target.startsWith("blob:") || target.startsWith("data:")) return import(target);
-  const url = new URL(target, import.meta.url);
-  if (attempt) url.searchParams.set("retry", String(attempt));
-  return import(url.href);
 }
 
 // Shell data filled from the catalogues first, then from the full laboratory
@@ -129,6 +118,9 @@ let WEB_REFERENCE_CATALOG = null;
 let PY_REFERENCE_CATALOG = null;
 let libraryAssetsPromise = null;
 let libraryAssetError = "";
+let libraryAssetAttempts = 0;
+let searchContentAttempts = 0;
+let globalBackupAttempts = 0;
 const labLoadState = { python: { status: "idle", error: null }, atlas: { status: "idle", error: null } };
 const labFailure = { python: null, atlas: null };
 let activeErrorLab = null;
@@ -473,11 +465,19 @@ function todayUnconfirmed() {
   }
   const html = todayData.atlas?.unsavedHtmlDrafts ?? [];
   const js = todayData.atlas?.unsavedJsDrafts ?? [];
+  const forms = todayData.atlas?.unsavedFormsDrafts ?? [];
+  const assistance = todayData.atlas?.unsavedJsAssistance ?? [];
   if (html.length) {
     items.push({ key: "atlas", section: "ATLAS", text: `${html.length} HTML/CSS on-screen draft${html.length === 1 ? "" : "s"} not confirmed saved to storage yet; kept in this tab.` });
   }
   if (js.length) {
     items.push({ key: "atlas-js", section: "ATLAS JavaScript", text: `${js.length} JavaScript on-screen draft${js.length === 1 ? "" : "s"} not confirmed saved to storage yet; kept in this tab.` });
+  }
+  if (forms.length) {
+    items.push({ key: "atlas-forms", section: "ATLAS Forms", text: `${forms.length} Forms on-screen draft${forms.length === 1 ? "" : "s"} not confirmed saved to storage yet; kept in this tab.` });
+  }
+  if (assistance.length) {
+    items.push({ key: "atlas-js-assistance", section: "ATLAS JavaScript", text: `${assistance.length} unconfirmed JavaScript assistance event${assistance.length === 1 ? "" : "s"} kept in this tab; it is not confirmed saved yet.` });
   }
   return items;
 }
@@ -1356,7 +1356,7 @@ function library() {
   const assetsReady = Boolean(PY_REFERENCE_CATALOG && (!atlasUI || WEB_REFERENCE_CATALOG));
   const tab = libraryTabs().includes(libraryTab) ? libraryTab : "formulas";
   const loadingTab = (tab === "python" || tab === "web") && !assetsReady;
-  const disabled = (key) => (!assetsReady && (key === "python" || key === "web") ? " disabled" : "");
+  const disabled = (key) => (!assetsReady && !libraryAssetError && (key === "python" || key === "web") ? " disabled" : "");
   const panel = loadingTab
     ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-${tab}" class="section" tabindex="0">${libraryAssetError ? `<div class="notice" id="libraryAssetError" role="alert"><p>${esc(libraryAssetError)}</p><div class="actions">${btn("Try again", "retry-library-assets", true)}</div></div>` : `<p class="muted" id="libraryLoading" role="status">Loading the Library explanations…</p>`}</div>`
     : tab === "python"
@@ -3192,6 +3192,7 @@ document.addEventListener("click", (e) => {
   if (a === "retry-global-backup") {
     globalBackupError = "";
     globalBackupPromise = null;
+    globalBackupAttempts++;
     if (page === "backup") render();
     void ensureGlobalBackup().then(() => {
       if (page === "backup") renderKeepingFocus();
@@ -3203,6 +3204,7 @@ document.addEventListener("click", (e) => {
   if (a === "retry-library-assets") {
     libraryAssetError = "";
     libraryAssetsPromise = null;
+    libraryAssetAttempts++;
     render();
     void ensureLibraryAssets().then(libraryAssetsLoaded).catch(() => {
       if (page === "library") render();
@@ -3212,6 +3214,7 @@ document.addEventListener("click", (e) => {
   if (a === "retry-search-load") {
     searchLoadError = "";
     searchBuildPromise = null;
+    searchContentAttempts++;
     renderSearchResults($("globalSearchInput")?.value ?? "");
     void ensureSearchIndex().then(() => {
       if (searchOpen) renderSearchResults($("globalSearchInput")?.value ?? "");
@@ -3521,6 +3524,9 @@ document.addEventListener("click", (e) => {
       // typed here while read-only are kept for the reloaded page, which
       // saves them as new revisions (history keeps every earlier one).
       pythonUI.keepDraft();
+      try {
+        sessionStorage.setItem("skilltrail.python.resume", "1");
+      } catch {}
       atlasUI?.keepDraft?.();
       {
         const guard = atlasUI?.resumeGuard?.();
@@ -3717,15 +3723,15 @@ const atlasCtx = {
   isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
 };
 const pythonSummary = createPythonSummary({ storage: pythonCtx.storage, writable: () => tabWritable });
-const atlasSummary = createAtlasSummary();
+const atlasSummary = createAtlasSummary({ writable: () => tabWritable });
 
 function ensureLibraryAssets() {
   if (WEB_REFERENCE_CATALOG && PY_REFERENCE_CATALOG) return Promise.resolve();
   if (!libraryAssetsPromise) {
     libraryAssetError = "";
     libraryAssetsPromise = Promise.all([
-      importLazy("./python/reference-catalog.mjs"),
-      importLazy("./atlas/web-notes-catalog.mjs"),
+      importLazy("./python/reference-catalog.mjs", libraryAssetAttempts),
+      importLazy("./atlas/web-notes-catalog.mjs", libraryAssetAttempts),
     ]).then(([py, web]) => {
       PY_REFERENCE_CATALOG = py.PY_REFERENCE_CATALOG;
       pythonNotes = PY_REFERENCE_CATALOG;
@@ -3744,10 +3750,10 @@ function ensureLibraryAssets() {
 async function ensurePythonContent() {
   if (pythonContentPromise) return pythonContentPromise;
   pythonContentPromise = Promise.all([
-    importLazy("./python/content/index.mjs"),
-    importLazy("./python/content/harbor-pine.mjs"),
-    importLazy("./python/content/projects.mjs"),
-    importLazy("./python/project-brief.mjs"),
+    importLazy("./python/content/index.mjs", searchContentAttempts),
+    importLazy("./python/content/harbor-pine.mjs", searchContentAttempts),
+    importLazy("./python/content/projects.mjs", searchContentAttempts),
+    importLazy("./python/project-brief.mjs", searchContentAttempts),
   ]).then(([content, harbor, projects, brief]) => {
     PY_MODULES = content.MODULES;
     pyExerciseById = content.exerciseById;
@@ -3765,10 +3771,10 @@ async function ensurePythonContent() {
 async function ensureAtlasSearchContent() {
   if (atlasSearchPromise) return atlasSearchPromise;
   atlasSearchPromise = Promise.all([
-    importLazy("./atlas/content.mjs"),
-    importLazy("./atlas/forms-curriculum.mjs"),
-    importLazy("./atlas/js-curriculum-content.mjs"),
-    importLazy("./atlas/js-dom-curriculum.mjs"),
+    importLazy("./atlas/content.mjs", searchContentAttempts),
+    importLazy("./atlas/forms-curriculum.mjs", searchContentAttempts),
+    importLazy("./atlas/js-curriculum-content.mjs", searchContentAttempts),
+    importLazy("./atlas/js-dom-curriculum.mjs", searchContentAttempts),
   ]).then(([content, forms, js2, js3]) => {
     ATLAS_MODULES = content.ATLAS_MODULES;
     ATLAS_WORK_ITEMS = content.ATLAS_WORK_ITEMS;
@@ -3834,7 +3840,7 @@ function loadAtlasRuntime() {
 function ensureGlobalBackup() {
   if (globalBackup) return Promise.resolve(globalBackup);
   if (!globalBackupPromise) {
-    globalBackupPromise = importLazy("./global-backup.mjs").then((m) => {
+    globalBackupPromise = importLazy("./global-backup.mjs", globalBackupAttempts).then((m) => {
       globalBackup = m;
       globalBackupError = "";
       MAX_GLOBAL_BACKUP_BYTES = m.MAX_GLOBAL_BACKUP_BYTES;
@@ -3908,7 +3914,22 @@ const atlasUI = atlasPreviewEnabled
       exportNativeBackup: async (...a) => (await loadAtlasRuntime()).exportNativeBackup(...a),
       exportCompleteBackup: async (...a) => (await loadAtlasRuntime()).exportCompleteBackup(...a),
       applyNativeBackup: async (backup) => (await loadAtlasRuntime()).applyNativeBackup(backup),
-      saveStatus: () => (atlasRuntime ? atlasRuntime.saveStatus() : todayData.atlasError ? { state: "storage-error", text: "Storage error - " + todayData.atlasError } : { state: "saved", text: "Saved on this device." }),
+      saveStatus: () => {
+        if (atlasRuntime) return atlasRuntime.saveStatus();
+        if (todayData.atlasError) return { state: "storage-error", text: "Storage error - " + todayData.atlasError + " Not saved." };
+        if (!todayData.atlasLoaded) return { state: "loading", text: "Opening your saved ATLAS work." };
+        const summary = todayData.atlas;
+        if (!summary || summary.ready === false || summary.state === "storage-error" || summary.state === "error") {
+          return { state: "storage-error", text: "Storage error - " + (summary?.error ?? "ATLAS saved work could not be checked.") + " Not saved." };
+        }
+        if (!tabWritable || summary.readOnly || summary.state === "readonly") {
+          return { state: "readonly", text: "Read-only - this tab cannot save ATLAS work." };
+        }
+        if (summary.state === "notsaved" || (summary.unsavedCount ?? 0) > 0 || (summary.unsavedFormsDrafts?.length ?? 0) > 0 || (summary.unsavedJsAssistance?.length ?? 0) > 0) {
+          return { state: "notsaved", text: "Not saved - ATLAS work is kept only in this tab until it is saved to storage." };
+        }
+        return { state: "saved", text: "Saved on this device." };
+      },
       storageReport: () => (atlasRuntime ? atlasRuntime.storageReport() : null),
       resumeGuard: () => (atlasRuntime ? atlasRuntime.resumeGuard() : { ok: true }),
       render: (page) => (atlasRuntime ? atlasRuntime.render(page) : null),
@@ -3962,6 +3983,36 @@ function labErrorHtml(lab, error) {
 function loadDeferredRuntime(lab) {
   return lab === "python" ? loadPythonRuntime() : loadAtlasRuntime();
 }
+const LAB_RETRY_KEY = "skilltrail.academy.lab-retry";
+function saveLabRetryIntent(intent) {
+  try {
+    sessionStorage.setItem(LAB_RETRY_KEY, JSON.stringify(intent));
+  } catch {}
+}
+function takeLabRetryIntent() {
+  try {
+    const raw = sessionStorage.getItem(LAB_RETRY_KEY);
+    if (!raw) return null;
+    sessionStorage.removeItem(LAB_RETRY_KEY);
+    const intent = JSON.parse(raw);
+    if (!intent || (intent.lab !== "python" && intent.lab !== "atlas")) return null;
+    return intent;
+  } catch {
+    return null;
+  }
+}
+function applyLabRetryIntent(intent) {
+  if (!intent || (intent.lab === "atlas" && !atlasUI)) return;
+  labLoadState[intent.lab] = { status: "loading", error: null };
+  go(intent.lab === "python" ? "python" : "atlas");
+  void loadDeferredRuntime(intent.lab).then(() => {
+    if (intent.action) registry.click(intent.action);
+    else if (deferredLabForPage(page) === intent.lab) renderKeepingFocus();
+  }).catch(() => {
+    activeErrorLab = intent.lab;
+    renderWhenPointerFree(() => render());
+  });
+}
 function retryDeferredLab(lab) {
   const failure = labFailure[lab];
   labFailure[lab] = null;
@@ -3978,13 +4029,34 @@ function retryDeferredLab(lab) {
     if (failure?.page) page = failure.page;
     else if (page === "lab-load-error") page = lab === "python" ? "python" : "atlas";
     renderKeepingFocus();
-  }).catch(() => {
-    labFailure[lab] = failure;
-    if (page === "lab-load-error" || deferredLabForPage(page) === lab) render();
-    else {
-      page = "lab-load-error";
-      render();
+  }).catch(async () => {
+    const stillOnFailure = () =>
+      page === "lab-load-error" ? activeErrorLab === lab : deferredLabForPage(page) === lab && labLoadState[lab].status === "error";
+    // A failed static dependency stays in this document's module map. When
+    // the entry file is reachable again and the learner is still on this
+    // failure, reload once with a one-shot intent so a fresh module map loads
+    // the lab and returns to the same place.
+    if (stillOnFailure()) {
+      let entry = null;
+      try {
+        entry = new URL(lab === "python" ? "./python/ui.mjs" : "./atlas/ui.mjs", import.meta.url).href;
+      } catch {}
+      let reachable = false;
+      if (entry) {
+        try {
+          const response = await fetch(entry, { cache: "no-store" });
+          reachable = response.ok;
+        } catch {}
+      }
+      if (reachable && stillOnFailure() && typeof location !== "undefined" && typeof location.reload === "function") {
+        saveLabRetryIntent({ lab, action: failure?.action ?? null, page: failure?.page ?? null });
+        location.reload();
+        return;
+      }
     }
+    if (!stillOnFailure()) return;
+    labFailure[lab] = failure;
+    render();
   });
 }
 function loadFailurePage(lab, failure) {
@@ -4375,6 +4447,8 @@ function start(writable) {
   pythonUI.prepare();
   atlasUI?.prepare();
   refreshTodayData(true);
+  const retryIntent = takeLabRetryIntent();
+  if (retryIntent) applyLabRetryIntent(retryIntent);
 }
 // QA-002: a read-only tab waits for the lock. When the other tab closes,
 // this tab gets the lock (so no third tab can take it) and offers to resume

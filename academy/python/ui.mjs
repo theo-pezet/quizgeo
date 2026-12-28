@@ -36,6 +36,7 @@ import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY, QUE
 import { referenceKey } from "./referentials.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 import { layOutTables } from "./console-tables.mjs";
+import { PY_SESSION_DRAFT_KEY, pendingPythonSessionDraft, hasUncoveredPythonSessionDraft } from "./session-draft.mjs";
 
 
 
@@ -106,7 +107,7 @@ export function createPythonUI(ctx) {
   // QA-002: code typed in a read-only tab survives "Resume saving here".
   // Kept in sessionStorage (this tab only, gone when it closes), then saved
   // once the reloaded tab may write. Never overwrites: a new revision.
-  const DRAFT_KEY = "skilltrail.python.draft";
+  const DRAFT_KEY = PY_SESSION_DRAFT_KEY;
   function keepDraft() {
     const el = document.getElementById("pyCode");
     if (!el) return;
@@ -2166,13 +2167,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
   // is real work even before it reaches IndexedDB. The text itself stays in
   // sessionStorage and is not copied into the shell.
   function pendingSessionDraft() {
-    try {
-      const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
-      if (!d || typeof d.text !== "string") return null;
-      if (d.exercise) return { exercise: String(d.exercise) };
-      if (d.project) return { project: String(d.project), path: typeof d.path === "string" ? d.path : null };
-    } catch {}
-    return null;
+    return pendingPythonSessionDraft(globalThis.sessionStorage, backing ? st() : null);
   }
   // Lightweight synchronous status for the global save indicator (no I/O).
   function saveStatus() {
@@ -2191,6 +2186,9 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     if (domState === "saving" || timer || pendingEdit || savingWrites > 0 || backing.writing?.()) return { state: "saving", text: "Saving…" };
     if (domState === "notsaved") return { state: "notsaved", text: el.textContent || "Not saved" };
     if (domState === "readonly") return { state: "readonly", text: el.textContent || "Read-only" };
+    if (hasUncoveredPythonSessionDraft(globalThis.sessionStorage, s)) {
+      return { state: "notsaved", text: "Not saved - Python code kept in this tab only has not been saved to storage yet." };
+    }
     return { state: "saved", text: "Saved on this device" };
   }
   return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, keepDraft, pendingSessionDraft, storageReport: () => backing?.report ?? null, saveStatus, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
