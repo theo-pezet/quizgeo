@@ -891,10 +891,10 @@ def test_lot4_save_indicator_saved_panel_actions_loading_readonly_and_storage_er
     try:
         ctx.add_init_script(
             """(() => {
-              const orig = indexedDB.open.bind(indexedDB);
-              indexedDB.open = function(name, version) {
+              const orig = IDBFactory.prototype.open;
+              IDBFactory.prototype.open = function(name, ...rest) {
                 if (name === 'skilltrail-python') return {};
-                return orig(name, version);
+                return orig.call(this, name, ...rest);
               };
             })();"""
         )

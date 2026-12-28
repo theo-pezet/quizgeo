@@ -1,7 +1,10 @@
-"""Never “Saved” while a store has not opened yet, in every engine.
+"""Never "Saved" while a store has not opened yet, in every engine.
 
-The published test of lot 4 replaces indexedDB.open on the object itself, which
-WebKit ignores: there, CI leaves that one out, and this one takes its place."""
+QA12 INDEPENDENT FINAL FIX 01: the lot 4 test also simulates the slow store
+with IDBFactory.prototype.open, so it now runs in WebKit too instead of being
+replaced there by this loading-only check. This test stays as a focused
+cross-engine guard for the aggregate save indicator."""
+
 
 
 def test_the_save_button_waits_for_every_store(context, base_url):
