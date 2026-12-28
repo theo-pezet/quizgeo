@@ -43,11 +43,12 @@ export const heading = (label, title, desc) =>
 
 // Laboratory rows are rendered from the registry metadata: adding a lab or
 // changing its availability never requires editing the shell markup.
-export const labRows = (labs, all = false) =>
+export const labRows = (labs, all = false, loadingLab = null) =>
   `<div class="rows">${(all ? labs : labs.slice(0, 4))
-    .map(
-      (lab, i) =>
-        `<button class="listrow" data-action="lab-${i}"><span class="labicon">${icon(lab.icon)}</span><span class="grow"><strong>${esc(lab.name)}</strong><small>${esc(lab.description)}</small></span><span class="status">${esc(lab.status === "available" ? "Available" : "Planned")}</span><span aria-hidden="true">›</span></button>`,
+    .map((lab, i) =>
+      lab.id === loadingLab
+        ? `<div class="listrow" role="status" aria-busy="true" data-loading-lab="${esc(lab.id)}"><span class="labicon">${icon(lab.icon)}</span><span class="grow"><strong>${esc(lab.name)}</strong><small>Loading the workspace files…</small></span><span class="status">Loading…</span></div>`
+        : `<button class="listrow" data-action="lab-${i}"><span class="labicon">${icon(lab.icon)}</span><span class="grow"><strong>${esc(lab.name)}</strong><small>${esc(lab.description)}</small></span><span class="status">${esc(lab.status === "available" ? "Available" : "Planned")}</span><span aria-hidden="true">›</span></button>`,
     )
     .join("")}</div>`;
 

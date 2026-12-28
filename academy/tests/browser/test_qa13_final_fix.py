@@ -214,3 +214,37 @@ def test_editorial_split_task_is_rendered(js_browser, js_origins):
         assert page.errors == [], page.errors
     finally:
         ctx.close()
+
+
+def test_learn_python_lab_row_waits_until_runtime_ready(js_browser, js_origins):
+    """QA13 on-demand loading race: while python/ui.mjs is still loading, the
+    Learn page must show a busy row instead of a clickable lab row; once the
+    row appears, opening it renders the real workspace synchronously."""
+    ctx = js_browser.new_context()
+    try:
+        page = _make_page(ctx, js_origins["academy"] + "/")
+        held = []
+        page.route("**/python/ui.mjs", lambda route: held.append(route))
+        act(page, "lab")
+        page.wait_for_selector("#learn")
+        for _ in range(100):
+            if held:
+                break
+            page.wait_for_timeout(20)
+        assert held, "the Python UI file should be requested when Learn shows its lab row"
+        assert page.locator('[data-loading-lab="python"]').count() == 1, "Learn shows a busy Python row while its UI loads"
+        assert page.locator('[data-action^="lab-"]', has_text="Python Workspace").count() == 0, "no clickable Python row before the runtime is ready"
+        held[0].continue_()
+        row = page.locator('[data-action^="lab-"]', has_text="Python Workspace").first
+        row.wait_for(timeout=15000)
+        row.click()
+        assert page.locator("#pyImport").count() == 1, "the full Python workspace opens ready, with no extra wait"
+        assert page.locator('[data-action="py-open-py0.ctr"]').count() == 1
+        assert page.errors == [], page.errors
+    finally:
+        for route in held:
+            try:
+                route.abort()
+            except Exception:
+                pass
+        ctx.close()
