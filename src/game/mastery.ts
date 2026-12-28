@@ -124,11 +124,16 @@ export function allUnitTraits(
   catalog: Catalog,
   today?: DayKey,
 ): Record<string, Traits> {
-  const units = new Set<UnitId>();
-  for (const unit of catalog.units) units.add(unit.id);
-  for (const e of exercises) units.add(e.unitId);
+  // Rangés par unité en un seul passage : relire toute la liste pour chaque
+  // unité coûtait des millions de lectures à chaque réponse.
+  const byUnit = new Map<UnitId, Exercise[]>(catalog.units.map((unit) => [unit.id, []]));
+  for (const e of exercises) {
+    const list = byUnit.get(e.unitId);
+    if (list) list.push(e);
+    else byUnit.set(e.unitId, [e]);
+  }
   const out: Record<string, Traits> = {};
-  for (const unitId of units) out[unitId] = unitTraits(progress, unitId, exercises, today);
+  for (const [unitId, list] of byUnit) out[unitId] = unitTraits(progress, unitId, list, today);
   return out;
 }
 

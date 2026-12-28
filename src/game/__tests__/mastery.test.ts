@@ -391,3 +391,19 @@ describe('currentUnit', () => {
     expect(currentUnit('inconnue', {}, CATALOG)).toBeNull();
   });
 });
+
+describe('allUnitTraits', () => {
+  it('rend aussi les unités absentes du catalogue, et 0 pour une unité sans exercice', () => {
+    const extra = makeUnit('hors-catalogue', 2);
+    const traits = allUnitTraits(withFirstTrait(progressWith({}), 'hors-catalogue'), extra, CATALOG);
+    expect(traits['hors-catalogue']).toBe(1);
+    expect(traits[CATALOG.units[0].id]).toBe(0);
+  });
+
+  it('lit la liste des exercices un nombre fixe de fois, quel que soit le nombre d’unités', () => {
+    let reads = 0;
+    const counted = makeFullBank().map((e) => Object.defineProperty({ ...e }, 'unitId', { get: () => (reads++, e.unitId) }));
+    allUnitTraits(progressWith({}), counted, CATALOG, '2026-12-28');
+    expect(reads).toBeLessThanOrEqual(counted.length * 4);
+  });
+});

@@ -9,6 +9,7 @@ import { useActiveSubjects } from '@/content/useSubjects';
 import { deckStats, toDayKey } from '@/game';
 import { formatDay, useLang, useT } from '@/i18n';
 import { useProgress } from '@/store/progress';
+import { useVisibleProgress } from '@/store/useVisibleProgress';
 import { Button, Card, Screen, Text, fonts, radius, shade, space, useColors } from '@/ui';
 
 export default function DeckScreen() {
@@ -21,7 +22,7 @@ export default function DeckScreen() {
     const ids = new Set(SUBJECTS.map((s) => s.id));
     return ALL_CARDS.filter((c) => ids.has(c.subject));
   }, [ALL_CARDS, SUBJECTS]);
-  const progress = useProgress((s) => s.progress);
+  const progress = useVisibleProgress();
   const tick = useProgress((s) => s.tick);
   useFocusEffect(useCallback(() => tick(), [tick]));
   const [subjectId, setSubjectId] = useState<string | null>(null);

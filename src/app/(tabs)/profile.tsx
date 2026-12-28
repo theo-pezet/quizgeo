@@ -16,6 +16,7 @@ import { ASSISTANTS, ASSISTANT_IDS, assistantId } from '@/lib/assistants';
 import { versionLabel } from '@/lib/appVersion';
 import { buildReport, isFixed } from '@/lib/reports';
 import { useProgress, useSettings } from '@/store/progress';
+import { useVisibleProgress } from '@/store/useVisibleProgress';
 import { useReports } from '@/store/reports';
 import { Button, Card, Icon, ProgressBar, Screen, Text, radius, space, useColors, type IconName } from '@/ui';
 
@@ -30,7 +31,7 @@ export default function ProfileScreen() {
   const chosen = useSettings((s) => s.subjects);
   const setSubjects = useSettings((s) => s.setSubjects);
   const placements = useSettings((s) => s.placements);
-  const progress = useProgress((s) => s.progress);
+  const progress = useVisibleProgress();
   const reset = useProgress((s) => s.reset);
   const setProgress = useProgress((s) => s.setProgress);
   const hapticsOn = useSettings((s) => s.haptics);

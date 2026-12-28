@@ -24,6 +24,7 @@ import {
 } from '@/game';
 import { formatDay, useLang, useT } from '@/i18n';
 import { useProgress, useSettings } from '@/store/progress';
+import { useVisibleProgress } from '@/store/useVisibleProgress';
 import { Button, Card, Crowns, Icon, MonthlyCard, Pop, Pulse, QuestsCard, Screen, Stat, StudyReportCard, Text, Tutorial, ink, palette, radius, shade, space, tint, useColors, useIsDark, type IconName } from '@/ui';
 
 export default function PathScreen() {
@@ -32,7 +33,7 @@ export default function PathScreen() {
   const lang = useLang();
   const { UNITS, EXERCISES, UNIT_BY_ID, EXERCISE_BY_KEY } = useContent();
   const SUBJECTS = useActiveSubjects();
-  const progress = useProgress((s) => s.progress);
+  const progress = useVisibleProgress();
   const setProgress = useProgress((s) => s.setProgress);
   const tick = useProgress((s) => s.tick);
   useFocusEffect(useCallback(() => tick(), [tick]));

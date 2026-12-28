@@ -33,6 +33,7 @@ import {
 } from '@/game';
 import { useT } from '@/i18n';
 import { useProgress } from '@/store/progress';
+import { useVisibleProgress } from '@/store/useVisibleProgress';
 import { Button, Card, Icon, type IconName, ProgressBar, Screen, Text, space, useColors } from '@/ui';
 
 /**
@@ -48,7 +49,7 @@ export default function DailyRoute() {
   const t = useT();
   const { CARD_BY_ID, EXERCISES, EXERCISE_BY_KEY, UNIT_BY_ID, SUBJECT_BY_ID, cardIdsOf, exercisesOfSubject } = useContent();
   const subjects = useActiveSubjects();
-  const progress = useProgress((s) => s.progress);
+  const progress = useVisibleProgress();
   const tick = useProgress((s) => s.tick);
   const now = new Date();
   const today = toDayKey(now);
