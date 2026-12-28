@@ -254,6 +254,7 @@ const isoDate = (v) => (typeof v === "string" && Number.isFinite(Date.parse(v)) 
 // Async Today/Learn refreshes must never swap the DOM between pointerdown and
 // click, which can swallow a navigation click on a slow device.
 let pointerHeld = false;
+let pointerReleaseTimer = null;
 let deferredRefreshRender = null;
 function flushDeferredRefreshRender() {
   if (pointerHeld || !deferredRefreshRender) return;
@@ -261,10 +262,29 @@ function flushDeferredRefreshRender() {
   deferredRefreshRender = null;
   fn();
 }
-document.addEventListener("pointerdown", () => { pointerHeld = true; }, true);
+function renderWhenPointerFree(fn) {
+  if (!pointerHeld) return fn();
+  const pending = deferredRefreshRender;
+  deferredRefreshRender = pending ? () => { pending(); fn(); } : fn;
+}
+document.addEventListener("pointerdown", () => {
+  pointerHeld = true;
+  if (pointerReleaseTimer) {
+    clearTimeout(pointerReleaseTimer);
+    pointerReleaseTimer = null;
+  }
+}, true);
 const releasePointer = () => {
-  pointerHeld = false;
-  if (deferredRefreshRender) setTimeout(flushDeferredRefreshRender, 0);
+  if (!pointerHeld) return;
+  if (pointerReleaseTimer) clearTimeout(pointerReleaseTimer);
+  // Keep the current DOM through the click event and its microtasks: a
+  // deferred laboratory that becomes ready now must not swap the element
+  // under the pointer before the click is delivered.
+  pointerReleaseTimer = setTimeout(() => {
+    pointerReleaseTimer = null;
+    pointerHeld = false;
+    flushDeferredRefreshRender();
+  }, 0);
 };
 document.addEventListener("pointerup", releasePointer, true);
 document.addEventListener("pointercancel", releasePointer, true);
@@ -325,8 +345,7 @@ function refreshTodayData(force = false) {
           if (!["today", "learn", "missions"].includes(page)) return;
           renderKeepingFocus();
         };
-        if (pointerHeld) deferredRefreshRender = apply;
-        else apply();
+        renderWhenPointerFree(apply);
       }
     }
   })();
@@ -1842,12 +1861,16 @@ function render() {
           : `<div class="section panel" id="labLoading" role="status" data-lab="${esc(loadingLab)}"><h1>Opening ${esc(labLabel(loadingLab))}…</h1><p class="muted">Loading the ${esc(labLabel(loadingLab))} files only when you open this laboratory.</p></div>`;
       const target = page;
       void loadDeferredRuntime(loadingLab).then(() => {
-        if (page === target) renderKeepingFocus();
+        renderWhenPointerFree(() => {
+          if (page === target) renderKeepingFocus();
+        });
       }).catch(() => {
-        if (page === target) {
-          activeErrorLab = loadingLab;
-          render();
-        }
+        renderWhenPointerFree(() => {
+          if (page === target) {
+            activeErrorLab = loadingLab;
+            render();
+          }
+        });
       });
     }
     crumb = labLabel(loadingLab);
@@ -3181,14 +3204,25 @@ document.addEventListener("click", (e) => {
       else if (a.startsWith("py-pjopen-")) page = "python:project:" + a.slice("py-pjopen-".length);
       else if (a.startsWith("py-pjshow-")) page = "python:projects";
     }
+    const pendingPage = page;
     render();
     void loadDeferredRuntime(deferredActionLab).then(() => {
-      if (labFailure[deferredActionLab] === failure) labFailure[deferredActionLab] = null;
-      registry.click(a);
+      if (labFailure[deferredActionLab] !== failure) return;
+      labFailure[deferredActionLab] = null;
+      // The learner may have moved to another page while the files loaded:
+      // never run a stale action or pull them back after a later navigation.
+      if (page !== pendingPage) return;
+      renderWhenPointerFree(() => {
+        if (page === pendingPage) registry.click(a);
+      });
     }).catch(() => {
-      activeErrorLab = deferredActionLab;
-      page = "lab-load-error";
-      render();
+      if (labFailure[deferredActionLab] !== failure) return;
+      renderWhenPointerFree(() => {
+        if (page !== pendingPage) return;
+        activeErrorLab = deferredActionLab;
+        page = "lab-load-error";
+        render();
+      });
     });
     return;
   }
