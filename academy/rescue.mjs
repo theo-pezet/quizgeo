@@ -5,7 +5,7 @@
 // a checked copy, and only when the learner asks.
 import { VERSION as PYTHON_VERSION } from "./python/store.mjs";
 import { DB_NAME as PYTHON_DB, LEGACY_KEY } from "./python/idb.mjs";
-import { ATLAS_STATE_VERSION } from "./atlas/contract.mjs";
+import { ATLAS_STATE_VERSION } from "./atlas/version.mjs";
 
 const ATLAS_DB = "skilltrail-atlas"; // atlas/storage.mjs is loaded later, with ATLAS
 export const SAVES = Object.freeze({

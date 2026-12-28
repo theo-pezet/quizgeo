@@ -1,6 +1,6 @@
 // The planned labs have no lab of their own, but part of their work is already
 // taught in the open ones. Titles are checked in already-here.test.mjs.
-import { MODULES } from "./python/content/index.mjs";
+import { PY_MODULE_CATALOG as MODULES } from "./python/content/catalog.mjs";
 
 const item = (title, lab, action) => Object.freeze({ title, lab, action });
 const mission = (id, title) => item(title, "Finance", "l-lesson-" + id);

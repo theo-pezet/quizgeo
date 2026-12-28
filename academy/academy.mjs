@@ -24,46 +24,21 @@ import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mj
 import { openGame, simOf } from "./games.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
 import { offerHtml, unsent } from "./unsent.mjs";
-import { createPythonUI } from "./python/ui.mjs";
-import { createAtlasUI } from "./atlas/ui.mjs";
 import { isAtlasHosted, isAtlasJsWorkspaceRequested, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
 import { itemOf, lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
-import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
+import { PY_MODULE_CATALOG as PY_MODULES_CATALOG, PY_EXERCISE_CATALOG, PY_PARTS_CATALOG, PY_AFTER_FIRST_LINES } from "./python/content/catalog.mjs";
+import { pythonOverviewPreview } from "./python/overview.mjs";
 import { findReference, pythonReference } from "./python/reference.mjs";
-import { webReference } from "./atlas/reference.mjs";
+import { WEB_NOTE_TITLES } from "./atlas/web-note-titles.mjs";
 import { ORDERS, PRODUCTS, SAME_QUESTIONS, TOOLS } from "./content/same-question.mjs";
-import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
-import { ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
-import { ATLAS_JS_DOM_WORK_ITEMS } from "./atlas/js-dom-curriculum.mjs";
+import { ATLAS_MODULE_CATALOG, ATLAS_WORK_ITEM_CATALOG, ATLAS_SKILL_CATALOG, ATLAS_JS_MODULE_CATALOG, ATLAS_FORMS_COURSE_CATALOG } from "./atlas/catalog.mjs";
 import { focusHeading, focusModule } from "./module-path.mjs";
-import { PRACTICE_TEMPLATES } from "./python/content/harbor-pine.mjs";
-import { PROJECT_TEMPLATES } from "./python/content/projects.mjs";
-import { PROJECT_AFTER, PROJECT_GOALS } from "./python/project-brief.mjs";
 import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, forgetsAfterAWeek, keepState, KEEP_TEXT, WEEK_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
 import { searchAcademy, searchEntry, searchNormalize } from "./search.mjs";
 import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved } from "./next-step.mjs";
-import { FORMS_COURSES, getFormsItem, inModuleOrder, isGitItem, isPageItem, modulesToFollow } from "./atlas/forms-curriculum.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
-import {
-  MAX_GLOBAL_BACKUP_BYTES,
-  VERSION_V1,
-  VERSION_V2,
-  buildGlobalBackup,
-  parseGlobalBackup,
-  previewGlobalImport,
-  serializeGlobalBackup,
-  readPreferences,
-  readPreferenceRaw,
-  applyPreferences,
-  readImportJournal,
-  applyGlobalImport,
-  mergeFinanceIntoState,
-  sha256Text,
-  journalMatchesBackup,
-  abandonImportJournal,
-} from "./global-backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
 import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
@@ -71,11 +46,74 @@ import { alreadyHere } from "./already-here.mjs";
 import { DELIVERY_CASE, MONDAY_CASE, OPENDAY_CASE, ADVERT_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
-import { createPythonLabDefinition } from "./labs-python.mjs";
-import { createAtlasLabDefinition } from "./labs-atlas.mjs";
+import { createDeferredPythonLabDefinition, createDeferredAtlasLabDefinition } from "./labs-deferred.mjs";
 import { loadVersion, showVersion } from "./version.mjs";
 import { rescueAction } from "./rescue.mjs";
 import { cardTables } from "./card-tables.mjs";
+import { createPythonSummary } from "./python/summary.mjs";
+import { createAtlasSummary } from "./atlas/summary.mjs";
+import { readImportJournal, journalMatchesBackup, abandonImportJournal } from "./import-journal.mjs";
+
+// Shell data filled from the catalogues first, then from the full laboratory
+// modules loaded on demand with import(). The shell never imports these labs
+// statically at start-up.
+let PY_MODULES = PY_MODULES_CATALOG;
+let pyExerciseById = PY_EXERCISE_CATALOG;
+let PRACTICE_TEMPLATES = {};
+let PROJECT_TEMPLATES = {};
+let PROJECT_AFTER = {};
+let PROJECT_GOALS = {};
+let ATLAS_MODULES = ATLAS_MODULE_CATALOG;
+let ATLAS_WORK_ITEMS = ATLAS_WORK_ITEM_CATALOG;
+let ATLAS_SKILLS = ATLAS_SKILL_CATALOG;
+let ATLAS_JS_MODULE2_WORK_ITEMS = [];
+let ATLAS_JS_DOM_WORK_ITEMS = [];
+let FORMS_COURSES = [];
+let getFormsItem = (id) => ATLAS_FORMS_COURSE_CATALOG.flatMap((course) => course.items).find((item) => item.id === id) ?? null;
+let isGitItem = () => false;
+let isPageItem = () => false;
+const moduleRank = (number) => ({ "0A": -0.5, "1B": 1.5, "1C": 1.6, "2B": 2.5 })[number] ?? number;
+const inModuleOrder = (modules) => [...modules].sort((a, b) => moduleRank(a.number) - moduleRank(b.number));
+const modulesToFollow = (modules) => {
+  const all = inModuleOrder(modules);
+  return all.filter((module, i) => !["0A", "1C"].includes(module.number) || module.items.some((item) => item.passed || item.draftAt || item.attemptAt) || !all.slice(i + 1).some((later) => moduleRank(later.number) >= Math.ceil(moduleRank(module.number)) && later.items.some((item) => item.passed)));
+};
+const atlasWorkItem = (id) => ATLAS_WORK_ITEMS.find((item) => item.id === id) ?? null;
+
+// Global backup module is loaded only when Backup is opened or an action needs it.
+let MAX_GLOBAL_BACKUP_BYTES = 20_000_000;
+let VERSION_V1 = 1;
+let VERSION_V2 = 2;
+let buildGlobalBackup = null;
+let parseGlobalBackup = null;
+let previewGlobalImport = null;
+let serializeGlobalBackup = null;
+let readPreferences = null;
+let readPreferenceRaw = null;
+let applyPreferences = null;
+let applyGlobalImport = null;
+let mergeFinanceIntoState = null;
+let sha256Text = null;
+let globalBackup = null;
+let globalBackupPromise = null;
+let globalBackupError = "";
+
+// Deferred laboratory loading state (module import() on open; visible retry).
+let pythonRuntime = null;
+let atlasRuntime = null;
+let pythonRuntimePromise = null;
+let atlasRuntimePromise = null;
+const labLoadAttempts = { python: 0, atlas: 0 };
+let pythonContentPromise = null;
+let atlasSearchPromise = null;
+let WEB_REFERENCE_CATALOG = null;
+let PY_REFERENCE_CATALOG = null;
+let libraryAssetsPromise = null;
+let libraryAssetError = "";
+const labLoadState = { python: { status: "idle", error: null }, atlas: { status: "idle", error: null } };
+const labFailure = { python: null, atlas: null };
+let activeErrorLab = null;
+let passportLoadPromise = null;
 
 // Sentier V2 navigation (Lot 2). Visible buttons keep the historical action
 // names where existing journeys/tests rely on them (lab, mission, skill, book,
@@ -1075,9 +1113,11 @@ function learnPythonPanel() {
 }
 function learnAtlasPanel() {
   const idx = registry.indexOf("atlas");
-  const lab = registry.get("atlas");
-  const modules = lab?.content?.modules?.() ?? [];
-  const activities = lab?.content?.activities?.() ?? [];
+  const loadNotice = atlasUI && !atlasRuntime && labLoadState.atlas.status === "error"
+    ? `<p class="notice" id="learnAtlasLoadError" role="alert">${esc(labLoadState.atlas.error)} ${btn("Try again", "retry-load-lab-atlas")}</p>`
+    : "";
+  const modules = ATLAS_MODULES;
+  const activities = ATLAS_WORK_ITEMS;
   const summary = todayData.atlas;
   const loaded = todayData.atlasLoaded;
   const passed = new Set((summary?.htmlAttempts ?? []).filter((a) => a?.passed && a?.activityId).map((a) => a.activityId));
@@ -1096,7 +1136,7 @@ function learnAtlasPanel() {
     const meta = !loaded ? (todayData.atlasError ? "Could not be read" : "Opening saved work…") : `${p}/${ids.length} activities passed`;
     return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : number}</span>${trailLink(`learn-module-atlas-${number}`, m.title, cls === "done" ? " (done)" : cls === "now" ? " (current)" : "")}<span class="small muted">${esc(meta)}</span></li>`;
   }).join("");
-  return `<div class="labpanel">
+  return `${loadNotice}<div class="labpanel">
     <div class="card stack"><div class="row"><h2>ATLAS · Web development</h2><span class="chip exp">Experimental</span><span class="spacer"></span><span class="small muted">${loaded ? `${passed.size} activit${passed.size === 1 ? "y" : "ies"} passed` : todayData.atlasError ? "Could not be read" : "Opening saved work…"}</span></div>
       <p class="small muted">HTML and CSS first, then responsive design and JavaScript. Each module ends with a project.</p>
       <ol class="trail">${trail}</ol>
@@ -1215,7 +1255,7 @@ const libraryTabs = () => (atlasUI ? LIBRARY_TABS : LIBRARY_TABS.filter((tab) =>
 let pythonNotes = null;
 const pythonNoteHtml = (e) => `<div class="refnote"><p><strong>${esc(e.title)}</strong> — ${codeText(e.text)}</p><p class="tiny muted">In the activity <button type="button" class="linkish" data-action="py-open-${esc(e.exercise)}">${esc(e.activity)}</button></p></div>`;
 function pythonNotesHtml(query) {
-  pythonNotes ??= pythonReference(PY_MODULES);
+  pythonNotes ??= PY_REFERENCE_CATALOG ?? pythonReference(PY_MODULES);
   const found = findReference(pythonNotes, query);
   const count = `<p class="tiny muted" role="status">${found.length ? `${found.length} explanation${found.length > 1 ? "s" : ""}` : "Nothing found. Try one word, or the name of a function."}</p>`;
   if (query.trim()) return count + found.slice(0, 60).map(pythonNoteHtml).join("") + (found.length > 60 ? '<p class="tiny muted">Only the first 60 are shown: add a word.</p>' : "");
@@ -1225,7 +1265,7 @@ function pythonNotesHtml(query) {
 let webModules = null;
 const webNoteHtml = (n, open) => `<details${open ? " open" : ""}><summary>${esc(n.title)}</summary>${n.paragraphs.map((p) => `<p>${codeText(p)}</p>`).join("")}${n.exampleTitle ? `<p><strong>${esc(n.exampleTitle)}</strong></p>` : ""}${n.code.map((code) => `<pre class="forms-snippet" tabindex="0">${esc(code)}</pre>`).join("")}${n.output ? `<p class="tiny">Console: <code>${esc(n.output)}</code></p>` : ""}${n.note ? `<p>${codeText(n.note)}</p>` : ""}<p class="tiny muted">In the exercise <button type="button" class="linkish" data-action="${esc(n.action)}">${esc(n.title)}</button></p></details>`;
 function webNotesHtml(query) {
-  webModules ??= webReference();
+  webModules ??= WEB_REFERENCE_CATALOG;
   const all = webModules.flatMap((m) => m.notes);
   const found = findReference(all, query);
   const count = `<p class="tiny muted" role="status">${found.length ? `${found.length} lesson${found.length > 1 ? "s" : ""}` : "Nothing found. Try one word, or the name of a tag, a property or a function."}</p>`;
@@ -1250,16 +1290,13 @@ function compareHtml() {
 // The words of the job, then those of the Academy. Reading them is never recorded.
 // A word of the web stays readable without ATLAS: only its link is missing.
 const wordGroups = [...TRADE_WORDS, ...CODE_WORDS];
-let webTitles = null;
 function wordLink(w) {
   const link = (action, title) => `<button type="button" class="linkish" data-action="${esc(action)}">${esc(title)}</button>`;
   if (w.lesson) return `Lesson: ${link("l-lesson-" + w.lesson, lessonById[w.lesson].title)}`;
   if (w.activity.startsWith("py")) return `Activity: ${link("py-open-" + w.activity, pyExerciseById[w.activity].title)}`;
   if (!atlasUI) return "";
-  webModules ??= webReference();
-  webTitles ??= new Map(webModules.flatMap((m) => m.notes).map((n) => [n.action.replace(/^atlas-(?:forms-|lesson-)?open-/, ""), n]));
-  const note = webTitles.get(w.activity);
-  return `Activity: ${link(note.action, note.title)}`;
+  const note = WEB_NOTE_TITLES[w.activity];
+  return note ? `Activity: ${link(note.action, note.title)}` : "";
 }
 const tradeWordRow = (w) => `<tr data-academy-word="${esc(w.word)}"><td><b>${esc(w.word)}</b>${w.long ? `<small>${esc(w.long)}</small>` : ""}</td><td>${esc(w.text)}<small>In French: <span lang="fr">${esc(w.fr)}</span></small><small>${wordLink(w)}</small></td></tr>`;
 const wordTable = (caption, rows) => `<div class="tablewrap"><table class="table wordtable"><caption>${esc(caption)}</caption><thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -1269,25 +1306,43 @@ function tradeWordsHtml(query) {
   return `<p class="tiny muted" role="status">${n ? `${n} word${n > 1 ? "s" : ""}` : "Nothing found. Try the abbreviation, or the French name."}</p>` + found.map((x) => wordTable(x.title, x.words.map(tradeWordRow).join(""))).join("");
 }
 function library() {
+  const assetsReady = Boolean(PY_REFERENCE_CATALOG && (!atlasUI || WEB_REFERENCE_CATALOG));
   const tab = libraryTabs().includes(libraryTab) ? libraryTab : "formulas";
+  const loadingTab = (tab === "python" || tab === "web") && !assetsReady;
+  const disabled = (key) => (!assetsReady && (key === "python" || key === "web") ? " disabled" : "");
+  const panel = loadingTab
+    ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-${tab}" class="section" tabindex="0">${libraryAssetError ? `<div class="notice" id="libraryAssetError" role="alert"><p>${esc(libraryAssetError)}</p><div class="actions">${btn("Try again", "retry-library-assets", true)}</div></div>` : `<p class="muted" id="libraryLoading" role="status">Loading the Library explanations…</p>`}</div>`
+    : tab === "python"
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-python" class="section"><input class="field filter" id="pythonSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the Python explanations" placeholder="Search sorted, groupby, %, LEFT JOIN."><div class="panel" id="pythonNotes">${pythonNotesHtml("")}</div></div>`
+      : tab === "compare"
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-compare" class="section">${compareHtml()}</div>`
+      : tab === "web"
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-web" class="section"><input class="field filter" id="webSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the web lessons" placeholder="Search flex, label, addEventListener."><div class="panel" id="webNotes">${webNotesHtml("")}</div></div>`
+      : tab === "words"
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><h2>Words of the job and of code</h2><input class="field filter" id="wordSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the words" placeholder="Search CAC, marge, commit."><div id="tradeWords">${tradeWordsHtml("")}</div><h2>Words of the Academy</h2>${wordTable("How the Academy works", ACADEMY_WORDS.map(([w, d], wi) => `<tr data-academy-word="${esc(w)}" data-word-index="${wi}"><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join(""))}</div>`
+      : `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-formulas" class="section"><input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even."><div class="panel" id="formulaList">${formulaItems("")}</div></div>`;
   return (
     heading(
       "LIBRARY",
       "Formulas, words and code",
       `Every formula used in the labs, the words of the job and of code, and the explanations of the Python${atlasUI ? " and web" : ""} exercises, in one place.`,
     ) +
-    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-compare" aria-selected="${tab === "compare"}" aria-controls="libpanel" tabindex="${tab === "compare" ? 0 : -1}" data-action="library-tab-compare">Compare</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Words</button><button type="button" role="tab" id="lib-tab-python" aria-selected="${tab === "python"}" aria-controls="libpanel" tabindex="${tab === "python" ? 0 : -1}" data-action="library-tab-python">Python</button>${atlasUI ? `<button type="button" role="tab" id="lib-tab-web" aria-selected="${tab === "web"}" aria-controls="libpanel" tabindex="${tab === "web" ? 0 : -1}" data-action="library-tab-web">Web</button>` : ""}</div>` +
-    (tab === "python"
-      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-python" class="section"><input class="field filter" id="pythonSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the Python explanations" placeholder="Search sorted, groupby, %, LEFT JOIN…"><div class="panel" id="pythonNotes">${pythonNotesHtml("")}</div></div>`
-      : tab === "compare"
-      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-compare" class="section">${compareHtml()}</div>`
-      : tab === "web"
-      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-web" class="section"><input class="field filter" id="webSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the web lessons" placeholder="Search flex, label, addEventListener…"><div class="panel" id="webNotes">${webNotesHtml("")}</div></div>`
-      : tab === "words"
-      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><h2>Words of the job and of code</h2><input class="field filter" id="wordSearch" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search the words" placeholder="Search CAC, marge, commit…"><div id="tradeWords">${tradeWordsHtml("")}</div><h2>Words of the Academy</h2>${wordTable("How the Academy works", ACADEMY_WORDS.map(([w, d], wi) => `<tr data-academy-word="${esc(w)}" data-word-index="${wi}"><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join(""))}</div>`
-      : `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-formulas" class="section"><input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div></div>`)
+    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-compare" aria-selected="${tab === "compare"}" aria-controls="libpanel" tabindex="${tab === "compare" ? 0 : -1}" data-action="library-tab-compare">Compare</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Words</button><button type="button" role="tab" id="lib-tab-python" aria-selected="${tab === "python"}" aria-controls="libpanel" tabindex="${tab === "python" ? 0 : -1}" data-action="library-tab-python"${disabled("python")}>Python</button>${atlasUI ? `<button type="button" role="tab" id="lib-tab-web" aria-selected="${tab === "web"}" aria-controls="libpanel" tabindex="${tab === "web" ? 0 : -1}" data-action="library-tab-web"${disabled("web")}>Web</button>` : ""}</div>` +
+    panel
   );
 }
+function libraryAssetsLoaded() {
+  if (page !== "library") return;
+  if (libraryTab === "python" || libraryTab === "web") {
+    renderKeepingFocus();
+    return;
+  }
+  for (const id of ["lib-tab-python", "lib-tab-web"]) {
+    const button = document.getElementById(id);
+    if (button) button.disabled = false;
+  }
+}
+
 // Lesson formulas, after the acquisition formulas. Opening one records a
 // reference for that lesson's skills, like opening the lesson.
 function lessonFormulaItems(q) {
@@ -1463,18 +1518,23 @@ function buildSearchIndex() {
   return entries;
 }
 
+let searchLoadError = "";
 async function ensureSearchIndex() {
   if (searchIndexReady) return;
   if (!searchBuildPromise) {
     searchBuildPromise = (async () => {
-      if (atlasUI && !todayData.atlasLoaded) {
-        try {
-          await refreshTodayData();
-        } catch {}
+      try {
+        if (atlasUI && !todayData.atlasLoaded) await refreshTodayData();
+        await ensurePythonContent();
+        if (atlasUI) await ensureAtlasSearchContent();
+        searchEntries = buildSearchIndex();
+        searchIndexReady = true;
+        searchLoadError = "";
+      } catch (e) {
+        searchLoadError = "Search files could not be loaded: " + (e?.message ?? e);
+        searchBuildPromise = null;
+        throw e;
       }
-      searchEntries = buildSearchIndex();
-      searchIndexReady = true;
-      searchBuildPromise = null;
     })();
   }
   return searchBuildPromise;
@@ -1494,8 +1554,10 @@ function renderSearchResults(query = $("globalSearchInput")?.value ?? "") {
   if (input) input.removeAttribute("aria-activedescendant");
   results.setAttribute("role", "group"); // a list box without an option is an error for screen readers
   if (!searchIndexReady) {
-    status.textContent = "Preparing the local index…";
-    results.innerHTML = '<p class="search-empty tiny muted" role="status">Reading the published lessons, exercises, formulas and glossary on this device…</p>';
+    status.textContent = searchLoadError ? "Search could not be loaded." : "Preparing the local index.";
+    results.innerHTML = searchLoadError
+      ? `<div class="search-empty" role="alert" id="searchLoadError"><p>${esc(searchLoadError)}</p><div class="actions">${btn("Try again", "retry-search-load", true)}</div></div>`
+      : '<p class="search-empty tiny muted" role="status">Reading the published lessons, exercises, formulas and glossary on this device.</p>';
     return;
   }
   const q = String(query ?? "").trim();
@@ -1555,9 +1617,12 @@ async function openGlobalSearch() {
   searchResults = [];
   searchIndexReady = false;
   searchBuildPromise = null;
+  searchLoadError = "";
   renderSearchResults("");
   input.focus();
-  await ensureSearchIndex();
+  try {
+    await ensureSearchIndex();
+  } catch {}
   if (!searchOpen) return;
   renderSearchResults(input.value);
 }
@@ -1604,6 +1669,9 @@ async function activateSearchResult(index) {
   }
   if (entry.kind === "note") {
     libraryTab = "python";
+    try {
+      await ensureLibraryAssets();
+    } catch {}
     go("library", "#pythonSearch");
     const input = $("pythonSearch");
     input.value = entry.query;
@@ -1634,7 +1702,12 @@ async function activateSearchResult(index) {
     return;
   }
   if (entry.kind === "page") return go(entry.route, "h1");
-  if (entry.kind === "atlas" || entry.kind === "atlas-js") {
+  if (entry.kind === "python" || entry.action?.startsWith("py-")) {
+    try {
+      await pythonUI?.whenReady?.();
+    } catch {}
+  }
+  if (entry.kind === "atlas" || entry.kind === "atlas-js" || entry.action?.startsWith("atlas-")) {
     try {
       await atlasUI?.whenReady?.();
     } catch {}
@@ -1744,12 +1817,40 @@ function render() {
   // A very early tap (theme, menu): start() draws the page asked for, once the
   // saved work is open.
   if (!store) return;
-  const owned = registry.page(page);
+  const loadingLab = deferredLabForPage(page);
+  const labReady = loadingLab ? (loadingLab === "python" ? pythonRuntime : atlasRuntime) : true;
+  const owned = page === "lab-load-error" || (loadingLab && !labReady) ? null : registry.page(page);
   const reviewsPage = page === "review" || page.startsWith("review-item:");
   let html;
   let crumb;
   let activeKey;
-  if (owned) {
+  if (page === "lab-load-error") {
+    const failedLab = activeErrorLab ?? (labLoadState.atlas.status === "error" ? "atlas" : "python");
+    html = labErrorHtml(failedLab, labLoadState[failedLab].error);
+    crumb = labLabel(failedLab);
+    activeKey = "learn";
+  } else if (loadingLab && !labReady) {
+    const state = labLoadState[loadingLab];
+    if (state.status === "error") {
+      activeErrorLab = loadingLab;
+      html = labErrorHtml(loadingLab, state.error);
+    } else {
+      html = loadingLab === "python" && page === "python"
+        ? pythonOverviewPreview({ esc, btn, heading, modules: PY_MODULES, parts: PY_PARTS_CATALOG, afterFirstLines: PY_AFTER_FIRST_LINES })
+        : `<div class="section panel" id="labLoading" role="status" data-lab="${esc(loadingLab)}"><h1>Opening ${esc(labLabel(loadingLab))}…</h1><p class="muted">Loading the ${esc(labLabel(loadingLab))} files only when you open this laboratory.</p></div>`;
+      const target = page;
+      void loadDeferredRuntime(loadingLab).then(() => {
+        if (page === target) renderKeepingFocus();
+      }).catch(() => {
+        if (page === target) {
+          activeErrorLab = loadingLab;
+          render();
+        }
+      });
+    }
+    crumb = labLabel(loadingLab);
+    activeKey = "learn";
+  } else if (owned) {
     html = page === "review" ? owned.html + otherReviewsHtml() : owned.html;
     crumb = owned.crumb;
     activeKey = reviewsPage ? "today" : "learn";
@@ -1758,6 +1859,7 @@ function render() {
     crumb = "Today";
     activeKey = "today";
   } else if (page === "learn") {
+    if (learnTab === "atlas" && atlasUI && !atlasRuntime) ensureLearnAtlas();
     html = learnPage();
     crumb = "Learn";
     activeKey = "learn";
@@ -1769,10 +1871,16 @@ function render() {
     html = passport();
     crumb = "Passport";
     activeKey = "passport";
+    void ensurePassportSections();
   } else if (page === "library") {
     html = library();
     crumb = "Library";
     activeKey = "library";
+    if (!(PY_REFERENCE_CATALOG && (!atlasUI || WEB_REFERENCE_CATALOG)) && !libraryAssetError) {
+      void ensureLibraryAssets().then(libraryAssetsLoaded).catch(() => {
+        if (page === "library") render();
+      });
+    }
   } else if (page === "backup") {
     html = backupPage();
     crumb = "Backup";
@@ -1967,6 +2075,13 @@ function practiceHistory() {
   return (rows.slice(0, HISTORY_SHOWN).join("") || "No completed attempts yet.") + (older.length ? `<details id="olderPractice"><summary>${countText(older.length, "older result")}</summary>${older.join("")}</details>` : "");
 }
 function passport() {
+  const loadProblems = [
+    labLoadState.python.status === "error" ? { lab: "python", error: labLoadState.python.error } : null,
+    atlasUI && labLoadState.atlas.status === "error" ? { lab: "atlas", error: labLoadState.atlas.error } : null,
+  ].filter(Boolean);
+  const loadNotice = loadProblems.length
+    ? `<div class="notice" id="passportLoadError" role="alert"><strong>Some passport sections could not be loaded.</strong>${loadProblems.map((p) => `<p>${esc(p.error)} ${btn("Try again", "retry-load-lab-" + p.lab)}</p>`).join("")}</div>`
+    : "";
   const sections = registry.passportSections().map(({ lab, html }) => {
     const rows = html.match(/data-practised="(?:true|false)"(?! data-group)/g) ?? [];
     return { lab, html: cardTables(html), total: rows.length, practised: rows.filter((r) => r.includes("true")).length };
@@ -1979,6 +2094,7 @@ function passport() {
       "Skill passport",
       "Local practice only. Mobile knowledge is not synced. Results do not certify professional mastery.",
     ) +
+    loadNotice +
     `${sections.some((x) => x.practised) ? "" : `<div class="section" id="passportStart"><p>Your first exercise puts your first skill here. A few minutes are enough.</p>${todayStartCard("h2")}</div>`}<div class="section panel" id="passportSummary"><h2>Your skills</h2><ul class="atlas-path">${summary}</ul><label class="check"><input type="checkbox" id="passportAll"${passportAll ? " checked" : ""}> Also show the skills not practised yet</label></div><div id="passportLabs"${passportAll ? "" : ' class="only-practised"'}>${labs}</div>` +
     ` <div class="section panel" id="financeBackup"><div class="sectionhead"><h2>Finance backup (advanced)</h2>${btn("Export Finance data only", "export")}</div>
  <p class="muted tiny">This Finance-only backup keeps your Finance &amp; Analytics progress, attempts, help, notes, simulator games and theme preference, including Finance saves that could not be read. It does not include Python work. To save everything, use Backup in the navigation. Importing adds what is missing and never replaces what you already have.</p>
@@ -2459,6 +2575,23 @@ function globalPreviewHtml() {
 // Exact rules kept on the page, in a small scrolling box.
 const referenceBox = (label, html) => `<div class="reference-box" role="region" aria-label="${esc(label)}" tabindex="0">${html}</div>`;
 function backupPage() {
+  if (!globalBackup) {
+    if (!globalBackupError && !globalBackupPromise) {
+      void ensureGlobalBackup().then(() => {
+        if (page === "backup") renderKeepingFocus();
+      }).catch(() => {
+        if (page === "backup") render();
+      });
+    }
+    if (globalBackupError) {
+      return heading("DATA & RECOVERY", "Backup & restore", "Save or restore all of your Skilltrail Academy data stored in this browser.") +
+        globalJournalHtml() +
+        `<div class="section panel" id="backupLoadError" role="alert"><p class="notice">${esc(globalBackupError)}</p><p class="tiny muted">Backup files are loaded only when Backup opens. Nothing saved on this device has been changed.</p><div class="actions">${btn("Try again", "retry-global-backup", true)}</div></div>`;
+    }
+    return heading("DATA & RECOVERY", "Backup & restore", "Save or restore all of your Skilltrail Academy data stored in this browser.") +
+      globalJournalHtml() +
+      '<div class="section panel" id="backupLoading" role="status"><p class="muted">Loading backup tools…</p></div>';
+  }
   let status = `<p class="tiny muted" id="backupStatus" role="status"></p>`;
   if (backupStatusText) status = `<p class="notice" id="backupStatus" role="${backupStatusKind === "error" ? "alert" : "status"}">${esc(backupStatusText)}</p>`;
   const presence = backupSectionPresence();
@@ -2502,6 +2635,14 @@ function backupPage() {
 }
 async function exportGlobal({ version = null } = {}) {
   if (globalBusy) return;
+  try {
+    await ensureGlobalBackup();
+  } catch (e) {
+    backupStatusKind = "error";
+    backupStatusText = "Backup tools could not be loaded: " + (e?.message ?? e) + " No backup was produced.";
+    if (page === "backup") render();
+    return;
+  }
   const presence = backupSectionPresence();
   const targetVersion = version ?? (presence.atlas && presence.finance && presence.python ? VERSION_V2 : VERSION_V1);
   if (targetVersion === VERSION_V2 && !presence.atlas) {
@@ -2621,6 +2762,13 @@ async function exportAtlasOnly() {
 async function handleGlobalFile(input) {
   const file = input.files?.[0];
   if (!file || globalBusy) return;
+  try {
+    await ensureGlobalBackup();
+  } catch (e) {
+    globalPreviewError = "Backup tools could not be loaded: " + (e?.message ?? e);
+    if (page === "backup") render();
+    return;
+  }
   globalImport = null;
   globalPreviewError = "";
   globalOutcome = null;
@@ -2691,6 +2839,13 @@ async function handleGlobalFile(input) {
 }
 async function confirmGlobalImport() {
   if (!globalImport || globalBusy) return;
+  try {
+    await ensureGlobalBackup();
+  } catch (e) {
+    globalPreviewError = "Backup tools could not be loaded: " + (e?.message ?? e);
+    render();
+    return;
+  }
   if (!tabWritable) {
     globalPreviewError = "This tab is read-only (another tab is active). Reload it before importing.";
     render();
@@ -2818,6 +2973,13 @@ document.addEventListener("change", async (e) => {
     applyCodeSizeControl(e.target.value);
     return;
   }
+  if (e.target.id === "pyEditorPref") {
+    try {
+      if (e.target.checked) localStorage.setItem("skilltrail.academy.prefs.pyeditor", "codemirror");
+      else localStorage.removeItem("skilltrail.academy.prefs.pyeditor");
+    } catch {}
+    return;
+  }
   if (e.target.id !== "importFile" || !e.target.files[0]) return;
   const file = e.target.files[0];
   try {
@@ -2846,7 +3008,7 @@ document.addEventListener("keydown", (e) => {
   summary?.focus();
 });
 // Arrow-key navigation inside the Sentier tab lists (Learn labs, Library).
-document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", async (e) => {
   const tab = e.target?.closest?.('.labtabs [role="tab"], .libtabs [role="tab"]');
   if (!tab) return;
   if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
@@ -2859,6 +3021,19 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "Home") j = 0;
   else j = tabs.length - 1;
   e.preventDefault();
+  if (tabs[j].disabled) {
+    const targetId = tabs[j].id;
+    try {
+      await ensureLibraryAssets();
+    } catch {}
+    if (page !== "library") return;
+    const target = document.getElementById(targetId);
+    if (target && !target.disabled) {
+      target.click();
+      target.focus();
+    }
+    return;
+  }
   tabs[j].click();
 });
 document.addEventListener("change", (e) => registry.dispatchChange(e.target));
@@ -2950,6 +3125,63 @@ document.addEventListener("click", (e) => {
   }
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
+  if (a.startsWith("retry-load-lab-")) {
+    const lab = a.slice("retry-load-lab-".length);
+    if (lab === "python" || lab === "atlas") void retryDeferredLab(lab);
+    return;
+  }
+  if (a === "retry-global-backup") {
+    globalBackupError = "";
+    globalBackupPromise = null;
+    if (page === "backup") render();
+    void ensureGlobalBackup().then(() => {
+      if (page === "backup") renderKeepingFocus();
+    }).catch(() => {
+      if (page === "backup") render();
+    });
+    return;
+  }
+  if (a === "retry-library-assets") {
+    libraryAssetError = "";
+    libraryAssetsPromise = null;
+    render();
+    void ensureLibraryAssets().then(libraryAssetsLoaded).catch(() => {
+      if (page === "library") render();
+    });
+    return;
+  }
+  if (a === "retry-search-load") {
+    searchLoadError = "";
+    searchBuildPromise = null;
+    renderSearchResults($("globalSearchInput")?.value ?? "");
+    void ensureSearchIndex().then(() => {
+      if (searchOpen) renderSearchResults($("globalSearchInput")?.value ?? "");
+    }).catch(() => {
+      if (searchOpen) renderSearchResults($("globalSearchInput")?.value ?? "");
+    });
+    return;
+  }
+  if (!pythonRuntime && (a === "py-goto-top" || a.startsWith("py-goto-"))) {
+    if (a === "py-goto-top") focusHeading(document.querySelector("#pyPath h3"));
+    else focusModule(a.slice("py-goto-".length));
+    return;
+  }
+  const deferredActionLab = deferredLabForAction(a);
+  if (deferredActionLab && !(deferredActionLab === "python" ? pythonRuntime : atlasRuntime)) {
+    e.preventDefault();
+    const failure = { lab: deferredActionLab, page, action: a, focus: null };
+    labFailure[deferredActionLab] = failure;
+    labLoadState[deferredActionLab] = { status: "loading", error: null };
+    void loadDeferredRuntime(deferredActionLab).then(() => {
+      if (labFailure[deferredActionLab] === failure) labFailure[deferredActionLab] = null;
+      registry.click(a);
+    }).catch(() => {
+      activeErrorLab = deferredActionLab;
+      page = "lab-load-error";
+      render();
+    });
+    return;
+  }
   if (registry.click(a)) return;
   if (a.startsWith("unsent-")) {
     const field = document.querySelector(`#main [data-unsent="${CSS.escape(a.slice("unsent-".length))}"]`);
@@ -2978,6 +3210,7 @@ document.addEventListener("click", (e) => {
     const next = a.slice("learn-tab-".length);
     learnTab = ["finance", "python", "planned"].includes(next) || (next === "atlas" && atlasUI) ? next : "finance";
     render();
+    if (learnTab === "atlas" && atlasUI && !atlasRuntime) ensureLearnAtlas();
     document.getElementById("learn-tab-" + learnTab)?.focus();
     return;
   }
@@ -2992,6 +3225,14 @@ document.addEventListener("click", (e) => {
   }
   if (a.startsWith("library-tab-")) {
     libraryTab = LIBRARY_TABS.find((tab) => a === "library-tab-" + tab) ?? "formulas";
+    if ((libraryTab === "python" || libraryTab === "web") && !(PY_REFERENCE_CATALOG && (!atlasUI || WEB_REFERENCE_CATALOG)) && !libraryAssetError) {
+      render();
+      document.getElementById("lib-tab-" + libraryTab)?.focus();
+      void ensureLibraryAssets().then(libraryAssetsLoaded).catch(() => {
+        if (page === "library") render();
+      });
+      return;
+    }
     render();
     document.getElementById("lib-tab-" + libraryTab)?.focus();
     return;
@@ -3366,9 +3607,7 @@ function applyCodeSizeControl(value) {
   if (page === "settings") settingsPrefStatus(ok ? "" : "This device preference could not be saved in browser storage.");
 }
 let tabWritable = false;
-// The Python workspace keeps its own storage (python/store.mjs); it shares
-// only this tab's lock, so two tabs never write at the same time.
-const pythonUI = createPythonUI({
+const pythonCtx = {
   esc: (x) => esc(x),
   btn: (...a) => btn(...a),
   heading: (...a) => heading(...a),
@@ -3383,7 +3622,182 @@ const pythonUI = createPythonUI({
   writable: () => tabWritable,
   rerender: () => renderKeepingFocus(),
   onNativeExportInitiated: (scope) => recordExportDownload(scope),
-});
+};
+const atlasCtx = {
+  esc: (x) => esc(x),
+  btn: (...a) => btn(...a),
+  heading: (...a) => heading(...a),
+  go: (t, f) => go(t, f),
+  writable: () => tabWritable,
+  rerender: () => renderKeepingFocus(),
+  onNativeExportInitiated: (scope) => recordExportDownload(scope),
+  isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
+};
+const pythonSummary = createPythonSummary({ storage: pythonCtx.storage, writable: () => tabWritable });
+const atlasSummary = createAtlasSummary();
+
+function ensureLibraryAssets() {
+  if (WEB_REFERENCE_CATALOG && PY_REFERENCE_CATALOG) return Promise.resolve();
+  if (!libraryAssetsPromise) {
+    libraryAssetError = "";
+    libraryAssetsPromise = Promise.all([
+      import("./python/reference-catalog.mjs"),
+      import("./atlas/web-notes-catalog.mjs"),
+    ]).then(([py, web]) => {
+      PY_REFERENCE_CATALOG = py.PY_REFERENCE_CATALOG;
+      pythonNotes = PY_REFERENCE_CATALOG;
+      WEB_REFERENCE_CATALOG = web.WEB_REFERENCE_CATALOG;
+      webModules = WEB_REFERENCE_CATALOG;
+      libraryAssetError = "";
+    }).catch((e) => {
+      libraryAssetError = "Library files could not be loaded. Check your connection and try again. (" + (e?.message ?? e) + ")";
+      libraryAssetsPromise = null;
+      throw e;
+    });
+  }
+  return libraryAssetsPromise;
+}
+
+async function ensurePythonContent() {
+  if (pythonContentPromise) return pythonContentPromise;
+  pythonContentPromise = Promise.all([
+    import("./python/content/index.mjs"),
+    import("./python/content/harbor-pine.mjs"),
+    import("./python/content/projects.mjs"),
+    import("./python/project-brief.mjs"),
+  ]).then(([content, harbor, projects, brief]) => {
+    PY_MODULES = content.MODULES;
+    pyExerciseById = content.exerciseById;
+    PRACTICE_TEMPLATES = harbor.PRACTICE_TEMPLATES;
+    PROJECT_TEMPLATES = projects.PROJECT_TEMPLATES;
+    PROJECT_AFTER = brief.PROJECT_AFTER;
+    PROJECT_GOALS = brief.PROJECT_GOALS;
+  }).catch((e) => {
+    pythonContentPromise = null;
+    throw e;
+  });
+  return pythonContentPromise;
+}
+
+async function ensureAtlasSearchContent() {
+  if (atlasSearchPromise) return atlasSearchPromise;
+  atlasSearchPromise = Promise.all([
+    import("./atlas/content.mjs"),
+    import("./atlas/forms-curriculum.mjs"),
+    import("./atlas/js-curriculum-content.mjs"),
+    import("./atlas/js-dom-curriculum.mjs"),
+  ]).then(([content, forms, js2, js3]) => {
+    ATLAS_MODULES = content.ATLAS_MODULES;
+    ATLAS_WORK_ITEMS = content.ATLAS_WORK_ITEMS;
+    ATLAS_SKILLS = content.ATLAS_SKILLS;
+    FORMS_COURSES = forms.FORMS_COURSES;
+    getFormsItem = forms.getFormsItem;
+    isGitItem = forms.isGitItem;
+    isPageItem = forms.isPageItem;
+    ATLAS_JS_MODULE2_WORK_ITEMS = js2.ATLAS_JS_MODULE2_WORK_ITEMS;
+    ATLAS_JS_DOM_WORK_ITEMS = js3.ATLAS_JS_DOM_WORK_ITEMS;
+  }).catch((e) => {
+    atlasSearchPromise = null;
+    throw e;
+  });
+  return atlasSearchPromise;
+}
+
+function loadPythonRuntime() {
+  if (pythonRuntime) return Promise.resolve(pythonRuntime);
+  if (!pythonRuntimePromise) {
+    labLoadState.python = { status: "loading", error: null };
+    pythonRuntimePromise = (async () => {
+      await pythonSummary.close();
+      const attempt = labLoadAttempts.python++;
+      const mod = await import(attempt ? `./python/ui.mjs?retry=${attempt}` : "./python/ui.mjs");
+      const ui = mod.createPythonUI(pythonCtx);
+      await ui.whenReady();
+      pythonRuntime = ui;
+      labLoadState.python = { status: "ready", error: null };
+      return ui;
+    })().catch((e) => {
+      labLoadState.python = { status: "error", error: "Python Workspace files could not be loaded. Check your connection and try again. (" + (e?.message ?? e) + ")" };
+      pythonRuntimePromise = null;
+      throw e;
+    });
+  }
+  return pythonRuntimePromise;
+}
+
+function loadAtlasRuntime() {
+  if (atlasRuntime) return Promise.resolve(atlasRuntime);
+  if (!atlasRuntimePromise) {
+    labLoadState.atlas = { status: "loading", error: null };
+    atlasRuntimePromise = (async () => {
+      const attempt = labLoadAttempts.atlas++;
+      const mod = await import(attempt ? `./atlas/ui.mjs?retry=${attempt}` : "./atlas/ui.mjs");
+      const ui = mod.createAtlasUI(atlasCtx);
+      await ui.whenReady();
+      atlasRuntime = ui;
+      labLoadState.atlas = { status: "ready", error: null };
+      return ui;
+    })().catch((e) => {
+      labLoadState.atlas = { status: "error", error: "ATLAS files could not be loaded. Check your connection and try again. (" + (e?.message ?? e) + ")" };
+      atlasRuntimePromise = null;
+      throw e;
+    });
+  }
+  return atlasRuntimePromise;
+}
+
+function ensureGlobalBackup() {
+  if (globalBackup) return Promise.resolve(globalBackup);
+  if (!globalBackupPromise) {
+    globalBackupPromise = import("./global-backup.mjs").then((m) => {
+      globalBackup = m;
+      globalBackupError = "";
+      MAX_GLOBAL_BACKUP_BYTES = m.MAX_GLOBAL_BACKUP_BYTES;
+      VERSION_V1 = m.VERSION_V1;
+      VERSION_V2 = m.VERSION_V2;
+      buildGlobalBackup = m.buildGlobalBackup;
+      parseGlobalBackup = m.parseGlobalBackup;
+      previewGlobalImport = m.previewGlobalImport;
+      serializeGlobalBackup = m.serializeGlobalBackup;
+      readPreferences = m.readPreferences;
+      readPreferenceRaw = m.readPreferenceRaw;
+      applyPreferences = m.applyPreferences;
+      applyGlobalImport = m.applyGlobalImport;
+      mergeFinanceIntoState = m.mergeFinanceIntoState;
+      sha256Text = m.sha256Text;
+      return m;
+    }).catch((e) => {
+      globalBackupError = "Backup files could not be loaded. Check your connection and try again. (" + (e?.message ?? e) + ")";
+      globalBackupPromise = null;
+      throw e;
+    });
+  }
+  return globalBackupPromise;
+}
+
+const pythonUI = {
+  prepare: () => (pythonRuntime ? pythonRuntime.prepare() : pythonSummary.prepare()),
+  whenReady: () => (pythonRuntime ? pythonRuntime.whenReady() : loadPythonRuntime().then((rt) => rt.whenReady())),
+  todaySummary: () => (pythonRuntime ? pythonRuntime.todaySummary() : pythonSummary.todaySummary()),
+  pendingSessionDraft: () => (pythonRuntime ? pythonRuntime.pendingSessionDraft() : pythonSummary.pendingSessionDraft()),
+  saveStatus: () => (pythonRuntime ? pythonRuntime.saveStatus() : pythonSummary.saveStatus()),
+  flushPending: () => (pythonRuntime ? pythonRuntime.flushPending() : pythonSummary.flushPending()),
+  exportNativeBackup: (...a) => (pythonRuntime ? pythonRuntime.exportNativeBackup(...a) : pythonSummary.exportNativeBackup(...a)),
+  exportCompleteBackup: (...a) => (pythonRuntime ? pythonRuntime.exportCompleteBackup(...a) : pythonSummary.exportCompleteBackup(...a)),
+  dataSnapshot: () => (pythonRuntime ? pythonRuntime.dataSnapshot() : pythonSummary.dataSnapshot()),
+  applyBackupText: (text) => (pythonRuntime ? pythonRuntime.applyBackupText(text) : pythonSummary.applyBackupText(text)),
+  keepDraft: () => pythonRuntime?.keepDraft?.(),
+  storageReport: () => (pythonRuntime ? pythonRuntime.storageReport() : pythonSummary.storageReport()),
+  statusOf: (id) => (pythonRuntime ? pythonRuntime.statusOf(id) : pythonSummary.statusOf(id)),
+  render: (page) => (pythonRuntime ? pythonRuntime.render(page) : null),
+  crumb: (page) => (pythonRuntime ? pythonRuntime.crumb(page) : "Python workspace"),
+  click: (action) => pythonRuntime?.click(action),
+  input: (el) => pythonRuntime?.input(el),
+  change: (el) => pythonRuntime?.change(el),
+  keydown: (event) => pythonRuntime?.keydown(event),
+  passport: () => (pythonRuntime ? pythonRuntime.passport() : ""),
+};
+
 // ATLAS stays a local development prototype: disabled by default, enabled
 // only on a localhost/loopback origin with the explicit ?atlas=1 opt-in.
 // A build without the reviewed hosted descriptor (atlas/hosted.mjs) keeps Web
@@ -3391,23 +3805,124 @@ const pythonUI = createPythonUI({
 // section or evidence. The private QA bundle enables it. See atlas/activation.mjs.
 const atlasPreviewEnabled = isAtlasPreviewEnabled(globalThis.location);
 const atlasUI = atlasPreviewEnabled
-  ? createAtlasUI({
-      esc: (x) => esc(x),
-      btn: (...a) => btn(...a),
-      heading: (...a) => heading(...a),
-      go: (t, f) => go(t, f),
-      writable: () => tabWritable,
-      rerender: () => renderKeepingFocus(),
-      onNativeExportInitiated: (scope) => recordExportDownload(scope),
-      isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
-    })
+  ? {
+      prepare: () => (atlasRuntime ? atlasRuntime.prepare() : atlasSummary.prepare()),
+      whenReady: () => (atlasRuntime ? atlasRuntime.whenReady() : loadAtlasRuntime().then((rt) => rt.whenReady())),
+      todaySummary: async () => {
+        if (atlasRuntime) return atlasRuntime.todaySummary();
+        const summary = await atlasSummary.todaySummary();
+        if (summary?.needsFull) {
+          const rt = await loadAtlasRuntime();
+          return rt.todaySummary();
+        }
+        return summary;
+      },
+      keepDraft: () => atlasRuntime?.keepDraft?.(),
+      flushPendingForGlobal: () => (atlasRuntime ? atlasRuntime.flushPendingForGlobal() : Promise.resolve()),
+      backupSnapshot: async () => (await loadAtlasRuntime()).backupSnapshot(),
+      exportNativeBackup: async (...a) => (await loadAtlasRuntime()).exportNativeBackup(...a),
+      exportCompleteBackup: async (...a) => (await loadAtlasRuntime()).exportCompleteBackup(...a),
+      applyNativeBackup: async (backup) => (await loadAtlasRuntime()).applyNativeBackup(backup),
+      saveStatus: () => (atlasRuntime ? atlasRuntime.saveStatus() : todayData.atlasError ? { state: "storage-error", text: "Storage error - " + todayData.atlasError } : { state: "saved", text: "Saved on this device." }),
+      storageReport: () => (atlasRuntime ? atlasRuntime.storageReport() : null),
+      resumeGuard: () => (atlasRuntime ? atlasRuntime.resumeGuard() : { ok: true }),
+      render: (page) => (atlasRuntime ? atlasRuntime.render(page) : null),
+      crumb: (page) => (atlasRuntime ? atlasRuntime.crumb(page) : "ATLAS"),
+      click: (action) => atlasRuntime?.click(action),
+      input: (el) => atlasRuntime?.input(el),
+      change: (el) => atlasRuntime?.change(el),
+      keydown: (event) => atlasRuntime?.keydown(event),
+      passport: () => (atlasRuntime ? atlasRuntime.passport() : ""),
+      describeSessionSlot: (slot) => {
+        if (atlasRuntime && typeof atlasRuntime._state === "object") {
+          if (slot === "atlas") return "ATLAS";
+          const id = typeof slot === "string" ? slot.replace(/^atlas:(?:work:|forms:|lesson:)?/, "") : "";
+          const item = atlasWorkItem(id);
+          return item ? "ATLAS � " + item.title : null;
+        }
+        return null;
+      },
+    }
   : null;
 const registry = createLabRegistry([
   createFinanceLabDefinition({ lessonsUI, renderWorkspace: () => workspace() }),
-  createPythonLabDefinition({ pythonUI }),
-  ...(atlasUI ? [createAtlasLabDefinition({ atlasUI })] : []),
+  createDeferredPythonLabDefinition({ ui: pythonUI }),
+  ...(atlasUI ? [createDeferredAtlasLabDefinition({ ui: atlasUI })] : []),
   ...PLANNED_LABS.filter((lab) => !(atlasUI && lab.id === "web-development")),
 ]);
+
+function deferredLabForPage(pageName) {
+  if (pageName === "python" || pageName.startsWith("python:")) return "python";
+  if (pageName === "atlas" || pageName.startsWith("atlas:")) return atlasUI ? "atlas" : null;
+  return null;
+}
+function deferredLabForAction(action) {
+  if (action.startsWith("py-")) return "python";
+  if (action.startsWith("atlas-")) return atlasUI ? "atlas" : null;
+  return null;
+}
+function labLabel(lab) {
+  return lab === "python" ? "Python Workspace" : "ATLAS";
+}
+function labErrorHtml(lab, error) {
+  return `<div class="section panel" id="labLoadError" role="alert" data-lab="${esc(lab)}"><h1>${esc(labLabel(lab))} could not be loaded</h1><p class="notice">${esc(error || "A required file could not be loaded. Check your connection and try again.")}</p><p class="tiny muted">The files of this laboratory are loaded only when it opens. Nothing saved on this device has been changed.</p><div class="actions">${btn("Try again", "retry-load-lab-" + lab, true)}</div></div>`;
+}
+function loadDeferredRuntime(lab) {
+  return lab === "python" ? loadPythonRuntime() : loadAtlasRuntime();
+}
+function retryDeferredLab(lab) {
+  const failure = labFailure[lab];
+  labFailure[lab] = null;
+  labLoadState[lab] = { status: "loading", error: null };
+  return loadDeferredRuntime(lab).then(() => {
+    if (failure?.action) {
+      if (failure.page && page !== failure.page) {
+        page = failure.page;
+        render();
+      }
+      registry.click(failure.action);
+      return;
+    }
+    if (failure?.page) page = failure.page;
+    else if (page === "lab-load-error") page = lab === "python" ? "python" : "atlas";
+    renderKeepingFocus();
+  }).catch(() => {
+    labFailure[lab] = failure;
+    if (page === "lab-load-error" || deferredLabForPage(page) === lab) render();
+    else {
+      page = "lab-load-error";
+      render();
+    }
+  });
+}
+function loadFailurePage(lab, failure) {
+  labFailure[lab] = failure ?? labFailure[lab] ?? { lab, page: deferredLabForPage(page) === lab ? page : null, action: null };
+  activeErrorLab = lab;
+  page = "lab-load-error";
+  render();
+}
+function ensurePassportSections() {
+  if (passportLoadPromise) return passportLoadPromise;
+  const jobs = [];
+  if (!pythonRuntime) jobs.push(loadPythonRuntime());
+  if (atlasUI && !atlasRuntime) jobs.push(loadAtlasRuntime());
+  if (!jobs.length) return Promise.resolve();
+  passportLoadPromise = Promise.allSettled(jobs).then(() => {
+    passportLoadPromise = null;
+    if (page === "passport") renderKeepingFocus();
+  });
+  return passportLoadPromise;
+}
+function ensureLearnAtlas() {
+  if (!atlasUI || atlasRuntime) return;
+  if (labLoadState.atlas.status === "loading") return;
+  labLoadState.atlas = { status: "loading", error: null };
+  void loadAtlasRuntime().then(() => {
+    if (page === "learn" && learnTab === "atlas") renderKeepingFocus();
+  }).catch(() => {
+    if (page === "learn" && learnTab === "atlas") renderKeepingFocus();
+  });
+}
 // UX-003: optional, same-origin static metadata generated by packaging; local
 // files or standalone builds fall back honestly without inventing a version.
 loadVersion().then((loaded) => showVersion(document.getElementById("versionBadge"), loaded));
