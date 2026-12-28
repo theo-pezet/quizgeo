@@ -7286,6 +7286,7 @@
 "js-x-answer-first-work-after",
 "js-x-debugger-points-arret-network",
 "js-x-single-page-application",
+"js-x-tab-left-open",
 "js-x-tab-that-tells-the-others",
 "js-x-work-sent-elsewhere"
 ],
@@ -7311,6 +7312,7 @@
 "js-x-a-single-tab-at-work",
 "js-x-code-after-return",
 "js-x-platform-first",
+"js-x-undo-first",
 "js-x-work-sent-elsewhere"
 ],
 "js-x-api-auth": [
@@ -7388,6 +7390,7 @@
 "js-x-async-is-not-free",
 "js-x-consistent-error-format",
 "js-x-error-cause",
+"js-x-errors-far-from-you",
 "js-x-forgotten-await",
 "js-x-off-by-one-error",
 "js-x-promise-then-catch-all",
@@ -7417,6 +7420,7 @@
 "js-x-for-loop",
 "js-x-for-of",
 "js-x-infinite-loop",
+"js-x-reload-without-a-loop",
 "js-x-reset-inside-the-loop",
 "js-x-while-loop",
 "web-x-evenement"
@@ -7457,7 +7461,8 @@
 "js-x-build-step": [
 "js-x-build-time-or-runtime-variable",
 "js-x-reproducible-build",
-"js-x-rounding-that-builds-up"
+"js-x-rounding-that-builds-up",
+"js-x-small-steps-often"
 ],
 "js-x-build-time-or-runtime-variable": [
 "js-x-bracket-access-with-a-variable",
@@ -7540,7 +7545,8 @@
 "js-x-return-on-its-own-line",
 "js-x-return-versus-console-log",
 "js-x-string-methods-return-a-copy",
-"js-x-tofixed-returns-text"
+"js-x-tofixed-returns-text",
+"js-x-undo-first"
 ],
 "js-x-cold-start": [
 "js-x-date-months-start-at-0"
@@ -7568,6 +7574,8 @@
 "js-x-consistent-error-format": [
 "js-x-async-await-gestion-erreur",
 "js-x-error-cause",
+"js-x-errors-far-from-you",
+"js-x-format-with-a-number",
 "js-x-off-by-one-error"
 ],
 "js-x-console-log": [
@@ -7625,6 +7633,12 @@
 "js-x-identifier-that-changes",
 "js-x-sort-changes-the-original"
 ],
+"js-x-data-does-not-go-back": [
+"js-x-fetch-does-not-reject-on-404",
+"js-x-give-the-thread-back",
+"js-x-going-back-without-erasing",
+"js-x-page-that-comes-back"
+],
 "js-x-database-migration-order": [
 "js-x-argument-order",
 "js-x-event-loop-order",
@@ -7635,7 +7649,8 @@
 "web-database"
 ],
 "js-x-date-months-start-at-0": [
-"js-x-cold-start"
+"js-x-cold-start",
+"js-x-switch-with-an-end-date"
 ],
 "js-x-day-read-as-an-instant": [
 "js-x-day-that-lasts-23-hours",
@@ -7650,6 +7665,7 @@
 ],
 "js-x-debugger-points-arret-network": [
 "js-x-a-single-tab-at-work",
+"js-x-tab-left-open",
 "js-x-tab-that-tells-the-others",
 "web-x-console-du-navigateur"
 ],
@@ -7806,14 +7822,23 @@
 "js-x-error-cause": [
 "js-x-async-await-gestion-erreur",
 "js-x-consistent-error-format",
+"js-x-errors-far-from-you",
 "js-x-lab-for-the-cause",
 "js-x-off-by-one-error"
+],
+"js-x-errors-far-from-you": [
+"js-x-async-await-gestion-erreur",
+"js-x-consistent-error-format",
+"js-x-error-cause",
+"js-x-off-by-one-error",
+"js-x-rethrow-what-you-cannot-handle"
 ],
 "js-x-esm-cjs": [
 "js-x-module-shared-by-visitors",
 "js-x-modules-es"
 ],
 "js-x-even-or-odd": [
+"js-x-odd-line-with-a-past",
 "js-x-pause-even-when-ready"
 ],
 "js-x-event-bubbling": [
@@ -7831,6 +7856,7 @@
 "js-x-for-loop",
 "js-x-for-of",
 "js-x-infinite-loop",
+"js-x-reload-without-a-loop",
 "js-x-reset-inside-the-loop",
 "js-x-while-loop",
 "web-x-evenement"
@@ -7848,6 +7874,7 @@
 "js-x-infinite-loop",
 "js-x-middleware-order",
 "js-x-order-of-conditions",
+"js-x-reload-without-a-loop",
 "js-x-reset-inside-the-loop",
 "js-x-top-to-bottom-order",
 "js-x-while-loop",
@@ -7880,7 +7907,15 @@
 "js-x-exit-codes-in-node",
 "js-x-server-function-is-a-door"
 ],
+"js-x-failure-worth-repeating": [
+"js-x-report-worth-reading"
+],
+"js-x-fast-code-slow-proof": [
+"js-x-fast-forward-merge",
+"js-x-slow-visitors-count"
+],
 "js-x-fast-forward-merge": [
+"js-x-fast-code-slow-proof",
 "js-x-git-conflict",
 "js-x-git-merge-rebase",
 "js-x-squash-merge"
@@ -7898,6 +7933,7 @@
 ],
 "js-x-fetch-does-not-reject-on-404": [
 "js-x-404-409-and-422",
+"js-x-data-does-not-go-back",
 "js-x-fetch-avance-post-abort",
 "js-x-fetch-versus-pull",
 "js-x-node-fetch",
@@ -7958,6 +7994,7 @@
 "js-x-event-loop-order",
 "js-x-for-of",
 "js-x-infinite-loop",
+"js-x-reload-without-a-loop",
 "js-x-reset-inside-the-loop",
 "js-x-while-loop"
 ],
@@ -7967,12 +8004,17 @@
 "js-x-event-loop-order",
 "js-x-for-loop",
 "js-x-infinite-loop",
+"js-x-reload-without-a-loop",
 "js-x-reset-inside-the-loop",
 "js-x-while-loop"
 ],
 "js-x-force-push-with-lease": [
 "js-x-clone-commit-push-pull",
+"js-x-force-repairs-nothing",
 "js-x-push"
+],
+"js-x-force-repairs-nothing": [
+"js-x-force-push-with-lease"
 ],
 "js-x-forgotten-await": [
 "js-x-async-await-gestion-erreur",
@@ -7984,6 +8026,9 @@
 "js-x-const-let-portee-de-bloc",
 "js-x-forgotten-await",
 "js-x-let"
+],
+"js-x-format-with-a-number": [
+"js-x-consistent-error-format"
 ],
 "js-x-four-parts-of-the-lcp": [
 "js-x-three-parts-of-a-response"
@@ -8022,7 +8067,8 @@
 "js-x-going-back-without-erasing",
 "js-x-length-has-no-parentheses",
 "js-x-move-without-recalculating",
-"js-x-reduce-without-initial-value"
+"js-x-reduce-without-initial-value",
+"js-x-reload-without-a-loop"
 ],
 "js-x-getters-and-static-methods": [
 "js-x-hosting-types",
@@ -8095,15 +8141,18 @@
 "js-x-working-folder"
 ],
 "js-x-give-the-thread-back": [
+"js-x-data-does-not-go-back",
 "js-x-going-back-without-erasing",
 "js-x-page-that-comes-back"
 ],
 "js-x-going-back-without-erasing": [
+"js-x-data-does-not-go-back",
 "js-x-function-without-parentheses",
 "js-x-give-the-thread-back",
 "js-x-move-without-recalculating",
 "js-x-page-that-comes-back",
-"js-x-reduce-without-initial-value"
+"js-x-reduce-without-initial-value",
+"js-x-reload-without-a-loop"
 ],
 "js-x-health-check": [
 "js-x-empty-text-check",
@@ -8184,6 +8233,7 @@
 "js-x-event-loop-order",
 "js-x-for-loop",
 "js-x-for-of",
+"js-x-reload-without-a-loop",
 "js-x-reset-inside-the-loop",
 "js-x-while-loop"
 ],
@@ -8369,7 +8419,8 @@
 "js-x-move-without-recalculating": [
 "js-x-function-without-parentheses",
 "js-x-going-back-without-erasing",
-"js-x-reduce-without-initial-value"
+"js-x-reduce-without-initial-value",
+"js-x-reload-without-a-loop"
 ],
 "js-x-nan": [
 "js-x-nan-is-not-equal-to-itself"
@@ -8478,6 +8529,9 @@
 "js-x-node-release-lines-lts",
 "js-x-running-typescript-in-node"
 ],
+"js-x-noise-in-the-reports": [
+"js-x-report-worth-reading"
+],
 "js-x-non-null-assertion": [
 "js-x-element-not-found-null",
 "js-x-null-versus-undefined",
@@ -8551,15 +8605,20 @@
 "js-x-typeof-null-is-object",
 "web-x-objet-et-json"
 ],
+"js-x-odd-line-with-a-past": [
+"js-x-even-or-odd"
+],
 "js-x-off-by-one-error": [
 "js-x-arrows-in-one-direction",
 "js-x-async-await-gestion-erreur",
 "js-x-consistent-error-format",
 "js-x-error-cause",
+"js-x-errors-far-from-you",
 "js-x-one-application-or-several",
 "js-x-one-each-or-one-for-all",
 "js-x-one-function-one-job",
 "js-x-one-owner-per-value",
+"js-x-retries-that-finish-it-off",
 "js-x-two-tabs-one-notebook"
 ],
 "js-x-old-now-fresh-next": [
@@ -8630,6 +8689,7 @@
 "js-x-work-sent-elsewhere"
 ],
 "js-x-page-that-comes-back": [
+"js-x-data-does-not-go-back",
 "js-x-give-the-thread-back",
 "js-x-going-back-without-erasing"
 ],
@@ -8662,7 +8722,8 @@
 "js-x-promise-nobody-holds"
 ],
 "js-x-platform-first": [
-"js-x-answer-first-work-after"
+"js-x-answer-first-work-after",
+"js-x-undo-first"
 ],
 "js-x-pop-and-shift": [
 "js-x-map-or-foreach"
@@ -8770,6 +8831,9 @@
 "js-x-random-integer": [
 "js-x-safe-integers-and-bigint"
 ],
+"js-x-rate-by-version": [
+"js-x-version-in-hand"
+],
 "js-x-reachable-therefore-kept": [
 "js-x-connected-is-not-reachable"
 ],
@@ -8796,15 +8860,18 @@
 ],
 "js-x-reading-an-input-value": [
 "js-x-reading-documentation-mdn",
-"js-x-reading-the-line-number"
+"js-x-reading-the-line-number",
+"js-x-report-worth-reading"
 ],
 "js-x-reading-documentation-mdn": [
 "js-x-reading-an-input-value",
-"js-x-reading-the-line-number"
+"js-x-reading-the-line-number",
+"js-x-report-worth-reading"
 ],
 "js-x-reading-the-line-number": [
 "js-x-reading-an-input-value",
-"js-x-reading-documentation-mdn"
+"js-x-reading-documentation-mdn",
+"js-x-report-worth-reading"
 ],
 "js-x-real-time-options": [
 "js-x-build-time-or-runtime-variable"
@@ -8825,11 +8892,33 @@
 "js-x-function-without-parentheses",
 "js-x-going-back-without-erasing",
 "js-x-move-without-recalculating",
-"js-x-reduce"
+"js-x-reduce",
+"js-x-reload-without-a-loop"
 ],
 "js-x-reference-vs-valeur": [
 "js-x-destructuring-et-spread",
 "js-x-fonction-pure-immutabilite"
+],
+"js-x-reload-without-a-loop": [
+"js-x-blocking-the-event-loop",
+"js-x-event-loop",
+"js-x-event-loop-order",
+"js-x-for-loop",
+"js-x-for-of",
+"js-x-function-without-parentheses",
+"js-x-going-back-without-erasing",
+"js-x-infinite-loop",
+"js-x-move-without-recalculating",
+"js-x-reduce-without-initial-value",
+"js-x-reset-inside-the-loop",
+"js-x-while-loop"
+],
+"js-x-report-worth-reading": [
+"js-x-failure-worth-repeating",
+"js-x-noise-in-the-reports",
+"js-x-reading-an-input-value",
+"js-x-reading-documentation-mdn",
+"js-x-reading-the-line-number"
 ],
 "js-x-reproducible-build": [
 "js-x-build-step",
@@ -8845,6 +8934,7 @@
 "js-x-for-loop",
 "js-x-for-of",
 "js-x-infinite-loop",
+"js-x-reload-without-a-loop",
 "js-x-revert-reset",
 "js-x-while-loop"
 ],
@@ -8859,10 +8949,14 @@
 ],
 "js-x-rethrow-what-you-cannot-handle": [
 "js-x-drawing-only-what-is-near",
+"js-x-errors-far-from-you",
 "js-x-states-that-cannot-exist",
 "js-x-test-of-what-is-seen",
 "js-x-what-crosses-the-border",
 "js-x-what-must-be-read-again"
+],
+"js-x-retries-that-finish-it-off": [
+"js-x-off-by-one-error"
 ],
 "js-x-return": [
 "js-x-code-after-return",
@@ -9014,6 +9108,7 @@
 "js-x-exit-door",
 "js-x-local-development-server",
 "js-x-server-and-client-components",
+"js-x-tab-left-open",
 "web-open-source",
 "web-server-side-rendering-ssr"
 ],
@@ -9048,13 +9143,21 @@
 "js-x-declare-before-use",
 "js-x-useful-before-the-script"
 ],
+"js-x-silence-of-a-small-sample": [
+"js-x-small-steps-often"
+],
 "js-x-single-page-application": [
 "js-x-a-single-tab-at-work",
 "js-x-one-application-or-several"
 ],
 "js-x-slow-visitors-count": [
+"js-x-fast-code-slow-proof",
 "js-x-module-shared-by-visitors",
 "js-x-visitors-who-changed"
+],
+"js-x-small-steps-often": [
+"js-x-build-step",
+"js-x-silence-of-a-small-sample"
 ],
 "js-x-some-of-it-worked": [
 "js-x-find-some-every"
@@ -9146,12 +9249,25 @@
 "web-variable"
 ],
 "js-x-switch-and-break": [
-"js-x-break-and-continue"
+"js-x-break-and-continue",
+"js-x-switch-with-an-end-date"
+],
+"js-x-switch-with-an-end-date": [
+"js-x-date-months-start-at-0",
+"js-x-switch-and-break"
+],
+"js-x-tab-left-open": [
+"js-x-a-single-tab-at-work",
+"js-x-debugger-points-arret-network",
+"js-x-server-function-is-a-door",
+"js-x-tab-that-tells-the-others",
+"web-open-source"
 ],
 "js-x-tab-that-tells-the-others": [
 "js-x-a-single-tab-at-work",
 "js-x-debugger-points-arret-network",
-"js-x-same-weight-other-cost"
+"js-x-same-weight-other-cost",
+"js-x-tab-left-open"
 ],
 "js-x-tableau-d-objets": [
 "js-x-acces-aux-proprietes",
@@ -9329,6 +9445,11 @@
 "js-x-undefined": [
 "js-x-null-versus-undefined"
 ],
+"js-x-undo-first": [
+"js-x-answer-first-work-after",
+"js-x-code-after-return",
+"js-x-platform-first"
+],
 "js-x-unhandled-promise-rejection": [
 "js-x-fs-promises",
 "js-x-promise-allsettled-and-race",
@@ -9371,6 +9492,7 @@
 "js-x-old-now-fresh-next"
 ],
 "js-x-version-in-hand": [
+"js-x-rate-by-version",
 "js-x-tracing-by-hand"
 ],
 "js-x-visitors-who-changed": [
@@ -9414,6 +9536,7 @@
 "js-x-for-loop",
 "js-x-for-of",
 "js-x-infinite-loop",
+"js-x-reload-without-a-loop",
 "js-x-reset-inside-the-loop"
 ],
 "js-x-work-sent-elsewhere": [
@@ -29192,7 +29315,8 @@
 ],
 "web-open-source": [
 "js-x-server-function-is-a-door",
-"js-x-source-map"
+"js-x-source-map",
+"js-x-tab-left-open"
 ],
 "web-query-string": [
 "js-x-query-parameter-or-path",

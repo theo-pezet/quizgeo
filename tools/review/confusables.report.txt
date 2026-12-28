@@ -354,9 +354,11 @@ term:affiliate	marketing-affiliate-commission	marketing-affiliate-network
 term:affiliate	marketing-affiliate-commission	marketing-x-affiliate-creators
 term:affiliate	marketing-affiliate-network	marketing-x-affiliate-creators
 term:after	js-x-answer-first-work-after	js-x-code-after-return
+term:after	js-x-code-after-return	js-x-undo-first
 term:after	python-x-after-return	python-x-retry-after
 term:after	python-x-after-return	python-x-try-else
 term:after	python-x-retry-after	python-x-try-else
+term:after,first	js-x-answer-first-work-after	js-x-undo-first
 term:agency	marketing-x-in-house-versus-agency	marketing-x-scorecard
 term:agency	marketing-x-ending-a-contract	marketing-x-in-house-versus-agency
 term:agency	marketing-x-agency-brief	marketing-x-in-house-versus-agency
@@ -1106,7 +1108,10 @@ term:back	marketing-x-prepared-way-back	marketing-x-win-back-timing
 term:back	marketing-x-back-margin-and-front-margin	marketing-x-prepared-way-back
 term:back	js-x-give-the-thread-back	js-x-page-that-comes-back
 term:back	js-x-give-the-thread-back	js-x-going-back-without-erasing
+term:back	js-x-data-does-not-go-back	js-x-give-the-thread-back
 term:back	js-x-going-back-without-erasing	js-x-page-that-comes-back
+term:back	js-x-data-does-not-go-back	js-x-page-that-comes-back
+term:back	js-x-data-does-not-go-back	js-x-going-back-without-erasing
 term:back,win	marketing-customer-win-back-campaign	marketing-x-win-back-timing
 term:background	css-x-background-color	css-x-background-image-and-size
 term:backpropagation	ia-backpropagation	ia-x-backpropagation-revival
@@ -3326,6 +3331,7 @@ term:database	python-x-calculate-in-the-update	python-x-mutual-block
 term:database	secu-x-database-account-rights	secu-x-database-exposed-to-the-internet
 term:dataset	ia-x-golden-dataset	ia-x-one-owner-per-table
 term:date	ia-x-decision-with-review-date	ia-x-fix-with-a-date
+term:date	js-x-date-months-start-at-0	js-x-switch-with-an-end-date
 term:date	python-x-parse-dates	python-x-store-utc
 term:date	python-x-partitioned-files	python-x-store-utc
 term:date	python-x-parse-dates	python-x-partitioned-files
@@ -3507,6 +3513,7 @@ term:document	ia-x-documents-before-the-question	ia-x-summarizing-long-documents
 term:document	ia-x-documents-before-the-question	ia-x-documents-to-prune
 term:document	ia-x-documents-to-prune	ia-x-summarizing-long-documents
 term:does	html-x-file-that-does-not-pass	html-x-message-that-does-not-run-away
+term:does	js-x-data-does-not-go-back	js-x-fetch-does-not-reject-on-404
 term:does,http	secu-x-https-does-not-mean-honest	secu-x-what-https-does-not-hide
 term:doing	marketing-x-cost-of-inaction	marketing-x-handover-by-doing
 term:dom	js-x-no-dom-in-node	web-x-dom
@@ -4044,9 +4051,13 @@ term:error	html-x-error-tied-to-its-field	html-x-error-tolerant-parsing
 term:error	js-x-error-cause	js-x-off-by-one-error
 term:error	js-x-consistent-error-format	js-x-off-by-one-error
 term:error	js-x-async-await-gestion-erreur	js-x-off-by-one-error
+term:error	js-x-errors-far-from-you	js-x-off-by-one-error
 term:error	js-x-consistent-error-format	js-x-error-cause
 term:error	js-x-async-await-gestion-erreur	js-x-error-cause
+term:error	js-x-error-cause	js-x-errors-far-from-you
 term:error	js-x-async-await-gestion-erreur	js-x-consistent-error-format
+term:error	js-x-consistent-error-format	js-x-errors-far-from-you
+term:error	js-x-async-await-gestion-erreur	js-x-errors-far-from-you
 term:error	python-x-gestion-d-erreurs	python-x-timeout-et-erreurs-http
 term:error	python-x-off-by-one	python-x-timeout-et-erreurs-http
 term:error	python-x-error-wrong-line	python-x-timeout-et-erreurs-http
@@ -4294,6 +4305,7 @@ term:fake	marketing-x-fake-brand-control	marketing-x-fake-followers
 term:fake	marketing-x-fake-brand-control	marketing-x-fake-reviews
 term:fallback	ia-x-fallback-model	ia-x-independent-fallback
 term:falsy	js-x-list-of-falsy-values	js-x-truthy-and-falsy-basics
+term:fast	js-x-fast-code-slow-proof	js-x-fast-forward-merge
 term:fastapi	python-x-fastapi	python-x-query-param
 term:feature	marketing-feature-flags	marketing-serp-features
 term:feature	marketing-serp-features	marketing-x-feature-graphic
@@ -4625,6 +4637,7 @@ term:first	ia-x-failure-imagined-first	ia-x-undoable-first
 term:first	ia-x-first-honest-message	ia-x-undoable-first
 term:first	ia-x-failure-imagined-first	ia-x-first-honest-message
 term:first	js-x-answer-first-work-after	js-x-platform-first
+term:first	js-x-platform-first	js-x-undo-first
 term:first	python-x-right-side-first	python-x-size-before-the-tool
 term:first	python-x-right-side-first	python-x-stop-the-harm-first
 term:first	python-x-size-before-the-tool	python-x-stop-the-harm-first
@@ -4717,6 +4730,7 @@ term:font	css-x-font-weight	css-x-variable-font
 term:font	css-x-font-size-fluide-clamp	css-x-font-weight
 term:font	css-x-font-size	css-x-font-weight
 term:font,size	css-x-font-size	css-x-font-size-fluide-clamp
+term:force	js-x-force-push-with-lease	js-x-force-repairs-nothing
 term:forecast	marketing-x-forecast	marketing-x-seo-forecast
 term:forecast	marketing-x-forecast	marketing-x-forecast-track-record
 term:forecast	marketing-x-forecast-track-record	marketing-x-seo-forecast
@@ -4734,6 +4748,7 @@ term:form	html-x-form-in-several-steps	web-x-formulaire
 term:form	html-x-get-versus-post-in-forms	html-x-native-validation
 term:form	html-x-form-in-several-steps	html-x-get-versus-post-in-forms
 term:form	html-x-form-in-several-steps	html-x-native-validation
+term:format	js-x-consistent-error-format	js-x-format-with-a-number
 term:format	python-format	python-x-format-2f
 term:format	python-format	python-x-format-percent
 term:format	python-x-format-2f	python-x-format-percent
@@ -6073,24 +6088,32 @@ term:loop	js-x-blocking-the-event-loop	js-x-while-loop
 term:loop	js-x-for-loop	js-x-while-loop
 term:loop	js-x-for-of	js-x-while-loop
 term:loop	js-x-event-loop	js-x-while-loop
+term:loop	js-x-reload-without-a-loop	js-x-while-loop
 term:loop	js-x-infinite-loop	js-x-reset-inside-the-loop
 term:loop	js-x-event-loop-order	js-x-infinite-loop
 term:loop	js-x-blocking-the-event-loop	js-x-infinite-loop
 term:loop	js-x-for-loop	js-x-infinite-loop
 term:loop	js-x-for-of	js-x-infinite-loop
 term:loop	js-x-event-loop	js-x-infinite-loop
+term:loop	js-x-infinite-loop	js-x-reload-without-a-loop
 term:loop	js-x-event-loop-order	js-x-reset-inside-the-loop
 term:loop	js-x-blocking-the-event-loop	js-x-reset-inside-the-loop
 term:loop	js-x-for-loop	js-x-reset-inside-the-loop
 term:loop	js-x-for-of	js-x-reset-inside-the-loop
 term:loop	js-x-event-loop	js-x-reset-inside-the-loop
+term:loop	js-x-reload-without-a-loop	js-x-reset-inside-the-loop
 term:loop	js-x-event-loop-order	js-x-for-loop
 term:loop	js-x-event-loop-order	js-x-for-of
+term:loop	js-x-event-loop-order	js-x-reload-without-a-loop
 term:loop	js-x-blocking-the-event-loop	js-x-for-loop
 term:loop	js-x-blocking-the-event-loop	js-x-for-of
+term:loop	js-x-blocking-the-event-loop	js-x-reload-without-a-loop
 term:loop	js-x-for-loop	js-x-for-of
 term:loop	js-x-event-loop	js-x-for-loop
+term:loop	js-x-for-loop	js-x-reload-without-a-loop
 term:loop	js-x-event-loop	js-x-for-of
+term:loop	js-x-for-of	js-x-reload-without-a-loop
+term:loop	js-x-event-loop	js-x-reload-without-a-loop
 term:loop	python-for-loop	python-while-loop
 term:loop	python-for-loop	python-x-loop-body
 term:loop	python-for-loop	python-x-reset-in-loop
@@ -6791,6 +6814,7 @@ term:objection	marketing-objection-handling	marketing-x-question-behind
 term:objection	marketing-objection-handling	marketing-x-useful-objection
 term:objection	marketing-x-question-behind	marketing-x-useful-objection
 term:ocean	marketing-blue-ocean-strategy	marketing-red-ocean-strategy
+term:odd	js-x-even-or-odd	js-x-odd-line-with-a-past
 term:off	marketing-x-off-the-record	marketing-x-plain-text-versus-designed-email
 term:off	marketing-x-keyword-tradeoff	marketing-x-plain-text-versus-designed-email
 term:off	marketing-x-explicit-trade-off	marketing-x-plain-text-versus-designed-email
@@ -6800,6 +6824,7 @@ term:off	marketing-x-explicit-trade-off	marketing-x-off-the-record
 term:off	marketing-x-off-the-record	marketing-x-switching-off-the-old-way
 term:off	marketing-x-keyword-tradeoff	marketing-x-switching-off-the-old-way
 term:off	marketing-x-explicit-trade-off	marketing-x-switching-off-the-old-way
+term:off	js-x-off-by-one-error	js-x-retries-that-finish-it-off
 term:off,trade	marketing-x-explicit-trade-off	marketing-x-keyword-tradeoff
 term:offer	marketing-x-making-the-first-offer	marketing-x-paid-rank-promise
 term:offer	marketing-x-paid-rank-promise	marketing-x-several-equivalent-offers
@@ -6911,6 +6936,8 @@ term:open	marketing-open-rate	marketing-x-click-to-open-rate
 term:open	ia-open-source-ai	ia-x-modele-ferme-vs-poids-ouverts
 term:open	ia-open-source-ai	ia-x-open-weights-licence
 term:open	js-x-server-function-is-a-door	web-open-source
+term:open	js-x-tab-left-open	web-open-source
+term:open	js-x-server-function-is-a-door	js-x-tab-left-open
 term:open	python-open	python-with-open-as-f
 term:open	python-open	python-x-transaction-left-open
 term:open	python-with-open-as-f	python-x-transaction-left-open
@@ -8243,7 +8270,10 @@ term:read	python-x-pandas-read-sql	python-x-read-fewer-columns
 term:read,write	js-x-read-above-write-here	js-x-read-then-write
 term:reading	js-x-reading-documentation-mdn	js-x-reading-the-line-number
 term:reading	js-x-reading-an-input-value	js-x-reading-the-line-number
+term:reading	js-x-reading-the-line-number	js-x-report-worth-reading
 term:reading	js-x-reading-an-input-value	js-x-reading-documentation-mdn
+term:reading	js-x-reading-documentation-mdn	js-x-report-worth-reading
+term:reading	js-x-reading-an-input-value	js-x-report-worth-reading
 term:reading	python-x-read-lines-loop	python-x-tolerant-reading
 term:real	marketing-real-time-marketing	marketing-x-real-options
 term:real	marketing-real-time-marketing	marketing-x-cost-of-a-concession
@@ -8349,6 +8379,7 @@ term:report	marketing-x-false-alarm-count	marketing-x-social-media-reporting
 term:report	marketing-x-profile-performance	marketing-x-review-report
 term:report	marketing-x-false-alarm-count	marketing-x-review-report
 term:report	marketing-x-false-alarm-count	marketing-x-profile-performance
+term:report	js-x-noise-in-the-reports	js-x-report-worth-reading
 term:repr	python-x-repr-hidden	python-x-str-et-repr
 term:reputation	marketing-sender-reputation	marketing-x-site-reputation-policy
 term:request	marketing-x-review-request-link	marketing-x-rfp
@@ -9628,8 +9659,10 @@ term:skill	ia-x-forgotten-skills	ia-x-skills-by-role
 term:sla	marketing-sla	marketing-x-sla-marketing-sales
 term:slice	marketing-x-marginal-contribution	marketing-x-win-rate-by-slice
 term:slicing	python-x-slicing	python-x-slicing-text
+term:slow	js-x-fast-code-slow-proof	js-x-slow-visitors-count
 term:slow	secu-x-slow-hash	secu-x-slow-regex-redos
 term:small	ia-small-language-model-slm	ia-x-small-diffs
+term:small	js-x-silence-of-a-small-sample	js-x-small-steps-often
 term:smallest	css-x-smallest-and-ideal-width	css-x-smallest-failing-example
 term:snippet	marketing-featured-snippet	marketing-x-snippet-controls
 term:snippet	marketing-featured-snippet	marketing-x-nosnippet-and-ai-answers
@@ -9715,6 +9748,7 @@ term:step	marketing-x-call-to-action-in-one-line	marketing-x-reversible-first
 term:step	ia-x-right-tool-per-step	ia-x-side-by-side-steps
 term:step	ia-x-autonomy-earned-in-steps	ia-x-right-tool-per-step
 term:step	ia-x-autonomy-earned-in-steps	ia-x-side-by-side-steps
+term:step	js-x-build-step	js-x-small-steps-often
 term:step	python-x-optimizer-step	python-x-range-step
 term:stop	marketing-x-pre-committed-stop-rule	marketing-x-stop-list
 term:stop	ia-x-stop-reason	ia-x-stop-rule-in-advance
@@ -9911,6 +9945,7 @@ term:supplier	ia-x-supplier-after-signing	ia-x-supplier-dependence
 term:support	secu-x-end-of-support	secu-x-fake-support-call
 term:survey	marketing-x-price-range-survey	marketing-x-survey-bias
 term:swap	css-x-flex-direction-swaps-the-axes	css-x-font-display-swap
+term:switch	js-x-switch-and-break	js-x-switch-with-an-end-date
 term:switching	marketing-x-switching-costs	marketing-x-switching-off-the-old-way
 term:synthetic	ia-synthetic-data	ia-x-persona-synthetique
 term:synthetic	ia-synthetic-data	ia-x-synthetic-media
@@ -9953,7 +9988,10 @@ term:tab	html-x-single-tab-stop	html-x-tab-title
 term:tab	html-x-ordre-de-tabulation	html-x-single-tab-stop
 term:tab	js-x-debugger-points-arret-network	js-x-tab-that-tells-the-others
 term:tab	js-x-a-single-tab-at-work	js-x-debugger-points-arret-network
+term:tab	js-x-debugger-points-arret-network	js-x-tab-left-open
 term:tab	js-x-a-single-tab-at-work	js-x-tab-that-tells-the-others
+term:tab	js-x-tab-left-open	js-x-tab-that-tells-the-others
+term:tab	js-x-a-single-tab-at-work	js-x-tab-left-open
 term:table	html-x-table-headers-and-scope	html-x-table-structure
 term:tactic	marketing-x-pressure-tactics	marketing-x-strategy-versus-tactics
 term:tag	marketing-canonical-tag	marketing-hreflang-tag
@@ -10723,6 +10761,7 @@ term:version	ia-x-frozen-model-version	ia-x-model-retirement
 term:version	ia-x-pinned-model-version	ia-x-versions-that-go-together
 term:version	ia-x-frozen-model-version	ia-x-pinned-model-version
 term:version	ia-x-frozen-model-version	ia-x-versions-that-go-together
+term:version	js-x-rate-by-version	js-x-version-in-hand
 term:version	python-x-compare-working	python-x-python-version
 term:version	python-x-python-support	python-x-python-version
 term:version	python-x-python-version	python-x-version-number
@@ -11171,9 +11210,13 @@ term:without	html-x-login-without-a-memory-test	html-x-sending-without-a-script
 term:without	js-x-function-without-parentheses	js-x-reduce-without-initial-value
 term:without	js-x-function-without-parentheses	js-x-move-without-recalculating
 term:without	js-x-function-without-parentheses	js-x-going-back-without-erasing
+term:without	js-x-function-without-parentheses	js-x-reload-without-a-loop
 term:without	js-x-move-without-recalculating	js-x-reduce-without-initial-value
 term:without	js-x-going-back-without-erasing	js-x-reduce-without-initial-value
+term:without	js-x-reduce-without-initial-value	js-x-reload-without-a-loop
 term:without	js-x-going-back-without-erasing	js-x-move-without-recalculating
+term:without	js-x-move-without-recalculating	js-x-reload-without-a-loop
+term:without	js-x-going-back-without-erasing	js-x-reload-without-a-loop
 term:without	python-x-split-no-arg	python-x-update-no-where
 term:without	python-x-index-without-blocking	python-x-split-no-arg
 term:without	python-x-blameless-review	python-x-split-no-arg
@@ -11190,6 +11233,7 @@ term:work	js-x-a-single-tab-at-work	js-x-answer-first-work-after
 term:work	python-x-compare-working	python-x-repeated-work
 term:workflow	ia-agentic-workflow	ia-x-workflow-vs-agent
 term:working	js-x-git-three-areas	js-x-working-folder
+term:worth	js-x-failure-worth-repeating	js-x-report-worth-reading
 term:wrap	css-x-flex-wrap	css-x-text-wrap-balance
 term:write	python-write	python-x-copy-on-write
 term:write	python-write	python-x-quand-creer-une-classe
@@ -11240,6 +11284,7 @@ term:you	ia-x-assets-you-keep	ia-x-people-you-can-sway
 term:you	ia-x-assets-you-keep	ia-x-decision-you-can-contest
 term:you	ia-x-people-you-can-sway	ia-x-responsibility-stays
 term:you	ia-x-decision-you-can-contest	ia-x-responsibility-stays
+term:you	js-x-errors-far-from-you	js-x-rethrow-what-you-cannot-handle
 term:your	ia-x-role-under-the-law	ia-x-trial-on-own-cases
 term:your	python-x-check-assumptions	python-x-your-vs-library-code
 term:zone	marketing-x-safe-zones	marketing-x-zone-of-agreement
