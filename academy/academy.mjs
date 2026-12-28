@@ -1837,7 +1837,9 @@ function render() {
     } else {
       html = loadingLab === "python" && page === "python"
         ? pythonOverviewPreview({ esc, btn, heading, modules: PY_MODULES, parts: PY_PARTS_CATALOG, afterFirstLines: PY_AFTER_FIRST_LINES })
-        : `<div class="section panel" id="labLoading" role="status" data-lab="${esc(loadingLab)}"><h1>Opening ${esc(labLabel(loadingLab))}…</h1><p class="muted">Loading the ${esc(labLabel(loadingLab))} files only when you open this laboratory.</p></div>`;
+        : loadingLab === "python"
+          ? deferredPythonLoadingHtml(page)
+          : `<div class="section panel" id="labLoading" role="status" data-lab="${esc(loadingLab)}"><h1>Opening ${esc(labLabel(loadingLab))}…</h1><p class="muted">Loading the ${esc(labLabel(loadingLab))} files only when you open this laboratory.</p></div>`;
       const target = page;
       void loadDeferredRuntime(loadingLab).then(() => {
         if (page === target) renderKeepingFocus();
@@ -3172,6 +3174,14 @@ document.addEventListener("click", (e) => {
     const failure = { lab: deferredActionLab, page, action: a, focus: null };
     labFailure[deferredActionLab] = failure;
     labLoadState[deferredActionLab] = { status: "loading", error: null };
+    if (deferredActionLab === "python") {
+      if (a.startsWith("py-open-")) page = "python:" + a.slice("py-open-".length);
+      else if (a === "py-projects") page = "python:projects";
+      else if (a === "py-reviews") page = "python:reviews";
+      else if (a.startsWith("py-pjopen-")) page = "python:project:" + a.slice("py-pjopen-".length);
+      else if (a.startsWith("py-pjshow-")) page = "python:projects";
+    }
+    render();
     void loadDeferredRuntime(deferredActionLab).then(() => {
       if (labFailure[deferredActionLab] === failure) labFailure[deferredActionLab] = null;
       registry.click(a);
@@ -3708,10 +3718,12 @@ function loadPythonRuntime() {
   if (!pythonRuntimePromise) {
     labLoadState.python = { status: "loading", error: null };
     pythonRuntimePromise = (async () => {
-      await pythonSummary.close();
+      const carriedNotice = await pythonSummary.close();
       const attempt = labLoadAttempts.python++;
       const mod = await import(attempt ? `./python/ui.mjs?retry=${attempt}` : "./python/ui.mjs");
+      pythonCtx.initialStorageNotice = carriedNotice ?? null;
       const ui = mod.createPythonUI(pythonCtx);
+      pythonCtx.initialStorageNotice = null;
       await ui.whenReady();
       pythonRuntime = ui;
       labLoadState.python = { status: "ready", error: null };
@@ -3863,6 +3875,13 @@ function deferredLabForAction(action) {
 }
 function labLabel(lab) {
   return lab === "python" ? "Python Workspace" : "ATLAS";
+}
+function deferredPythonLoadingHtml(pageName) {
+  if (pageName === "python:projects") {
+    return heading("PYTHON PROJECTS", "Loading projects…", "Several files, one entry point, your own tests.") +
+      `<div class="section panel" id="labLoading" role="status"><p class="muted">Loading Python projects…</p><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .html, .md), at most 12 files. Archives that point outside the project, contain links, or unpack to more than 2 MB are refused.</p></div>`;
+  }
+  return `<div class="section panel" id="labLoading" role="status" data-lab="python"><p class="tag" id="pyStatus" role="status" data-runs="0">Loading Python workspace.</p><p class="muted">Loading the Python Workspace files only when you open this laboratory.</p></div>`;
 }
 function labErrorHtml(lab, error) {
   return `<div class="section panel" id="labLoadError" role="alert" data-lab="${esc(lab)}"><h1>${esc(labLabel(lab))} could not be loaded</h1><p class="notice">${esc(error || "A required file could not be loaded. Check your connection and try again.")}</p><p class="tiny muted">The files of this laboratory are loaded only when it opens. Nothing saved on this device has been changed.</p><div class="actions">${btn("Try again", "retry-load-lab-" + lab, true)}</div></div>`;

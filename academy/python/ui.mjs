@@ -64,7 +64,7 @@ export function createPythonUI(ctx) {
   // load; localStorage when IndexedDB cannot be opened. Until it is open
   // the Python pages show a short "opening" line.
   let backing = null; // { storage, report, notice }
-  let storageNotice = null;
+  let storageNotice = ctx.initialStorageNotice ?? null;
   let preparing = null;
   function prepare() {
     preparing ??= initStorage();

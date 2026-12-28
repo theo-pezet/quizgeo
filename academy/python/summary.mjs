@@ -44,7 +44,34 @@ export function createPythonSummary(ctx) {
           ? "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched."
           : "This browser could not open its database (IndexedDB), so your Python work is saved in the older, smaller storage. Export it regularly.";
     }
+    if (writable) await restoreDraft();
     return backing.report;
+  }
+
+  async function restoreDraft() {
+    let d = null;
+    try {
+      d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
+    } catch {}
+    if (!d || typeof d.text !== "string") return;
+    const s = st();
+    let ok = false;
+    try {
+      if (d.project && typeof d.path === "string") ok = s.saveProjectFile(d.project, d.path, d.text, "import").ok;
+      else if (typeof d.exercise === "string") ok = s.code(d.exercise) === d.text || s.save(d.exercise, d.text, "import");
+      if (ok && backing?.flush) {
+        await backing.flush();
+        ok = !backing.error?.();
+      }
+    } catch {
+      ok = false;
+    }
+    if (ok) {
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch {}
+      storageNotice = "The code you typed while this tab was read-only was saved.";
+    } else storageNotice = "The code you typed while this tab was read-only could not be saved yet. It is still kept in this tab: reload once more to try again.";
   }
 
   async function flushPending() {
@@ -154,10 +181,12 @@ export function createPythonSummary(ctx) {
     try {
       backing?.close?.();
     } catch {}
+    const notice = storageNotice;
     backing = null;
     store = null;
     preparing = null;
     storageNotice = null;
+    return notice;
   }
 
   return {
