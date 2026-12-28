@@ -24,6 +24,7 @@ function corruptData(overrides = {}) {
       at,
       codeRevisionId: revision.id,
       observations: [{ steps: [[null, "incomplete"]] }],
+      assistance: { policy: S.FORMS_HELP_POLICY_REF, level: "independent", eventIds: [], moveId: null, source: "captured" },
       ...overrides,
     }],
     assistanceEvents: [],

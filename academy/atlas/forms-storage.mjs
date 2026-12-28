@@ -1,10 +1,14 @@
 // ATLAS Module 4 persistence: the optional `forms` section of the ATLAS
-// document (skilltrail.atlas.forms v1). Pure functions only.
+// document (skilltrail.atlas.forms v2). Version 1 remains readable through an
+// explicit in-memory migration; version 2 freezes the applicable assistance
+// provenance on every attempt so later saves or merges never change a
+// historical verdict.
 //
 // The section is created by the first Module 4 save, so documents without it
 // stay byte-identical. An attempt stores facts: the exercise, its seed and what
-// the page showed. Verdict, skills and assistance are always computed from
-// those facts, so a stored or imported record cannot claim a result.
+// the page showed. Verdict, skills and assistance are computed from those facts
+// and the captured assistance provenance, so a stored or imported record cannot
+// claim a result.
 import {
   FORMS_COURSE, FORMS_LEARNER_FAILURES,
   formsEvaluationRef, getFormsItem, gradeForms, isFormsSeed,
@@ -12,7 +16,10 @@ import {
 import { FORMS_LIMITS } from "./forms-protocol.mjs";
 
 export const FORMS_STATE_SCHEMA = "skilltrail.atlas.forms";
-export const FORMS_STATE_VERSION = 1;
+export const FORMS_STATE_VERSION = 2;
+export const FORMS_STATE_VERSION_V1 = 1;
+export const FORMS_HELP_POLICY = Object.freeze({ id: "atlas-forms-help", version: 1, hintDays: 7 });
+export const FORMS_HELP_POLICY_REF = `${FORMS_HELP_POLICY.id}@${FORMS_HELP_POLICY.version}`;
 export const FORMS_STORAGE_LIMITS = Object.freeze({
   works: 150, revisionsPerWork: 40, attemptsPerWork: 40, assistancePerWork: 200, scenarios: 20, seeKeys: 12, autosaveMergeMs: 120000,
   // QA12 LOT A: ordinary revisions keep their 40-per-work cap. Proof revisions
@@ -22,6 +29,9 @@ export const FORMS_STORAGE_LIMITS = Object.freeze({
 });
 export const FORMS_REVISION_KINDS = Object.freeze(["autosave", "check", "start", "restore"]);
 export const FORMS_HISTORICAL_REEVALUATION_REASON = "forms-evidence-history-incomplete";
+export const FORMS_ASSISTANCE_REEVALUATION_REASON = "forms-assistance-provenance-unverified";
+const FORMS_ASSISTANCE_SOURCES = Object.freeze(["captured", "legacy-v1", "legacy-v1-clean"]);
+const FORMS_ASSISTANCE_LEVELS = Object.freeze(["independent", "with-help"]);
 
 const isRecord = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
 const exact = (v, keys) => isRecord(v) && Object.keys(v).length === keys.length && keys.every((k) => Object.hasOwn(v, k));
@@ -49,12 +59,26 @@ function validObservation(o) {
     Array.isArray(s) && s.length >= 1 && s.length <= FORMS_STORAGE_LIMITS.seeKeys + 1 && s.every((v) => v === null || typeof v === "boolean" || (typeof v === "string" && v.length <= FORMS_LIMITS.valueChars)));
 }
 
-// Structure only. Records of an exercise version this page does not know are
-// kept as they are; they simply never credit anything (see formsVerdict).
+function validAssistanceRecord(a) {
+  if (!exact(a, ["policy", "level", "eventIds", "moveId", "source"])) return false;
+  if (a.policy !== FORMS_HELP_POLICY_REF || !FORMS_ASSISTANCE_LEVELS.includes(a.level) || !FORMS_ASSISTANCE_SOURCES.includes(a.source)) return false;
+  if (!Array.isArray(a.eventIds) || a.eventIds.length > FORMS_STORAGE_LIMITS.assistancePerWork || !a.eventIds.every(isId) || new Set(a.eventIds).size !== a.eventIds.length) return false;
+  if (!(a.moveId === null || isId(a.moveId))) return false;
+  if (a.source === "legacy-v1-clean" && (a.level !== "independent" || a.eventIds.length !== 0 || a.moveId !== null)) return false;
+  if (a.source === "legacy-v1" && (a.level !== "with-help" || a.eventIds.length === 0)) return false;
+  if (a.source === "captured" && ((a.level === "with-help") !== (a.eventIds.length > 0))) return false;
+  return true;
+}
+
+// Current schema v2 is strict. Schema v1 is still accepted by this structural
+// validator for historical documents and backups; migrateFormsData converts it
+// explicitly before normal persistence/merge (see contract.mjs). Records of an
+// exercise version this page does not know are kept as they are and never
+// credit anything (see formsVerdict).
 export function validateFormsData(data) {
   check(isRecord(data) && data.schema === FORMS_STATE_SCHEMA, "unexpected section schema.");
   if (Number.isInteger(data.version) && data.version > FORMS_STATE_VERSION) throw Object.assign(Error(`ATLAS forms: version ${data.version} was written by a newer page and was left untouched.`), { name: "AtlasNewerVersionError" });
-  check(data.version === FORMS_STATE_VERSION, "unsupported section version.");
+  check(data.version === FORMS_STATE_VERSION || data.version === FORMS_STATE_VERSION_V1, "unsupported section version.");
   check(exact(data, ["schema", "version", "drafts", "revisions", "attempts", "assistanceEvents", "preferences"]), "unexpected section shape.");
   const { works, revisionsPerWork, attemptsPerWork, assistancePerWork } = FORMS_STORAGE_LIMITS;
   const ids = new Set();
@@ -72,7 +96,11 @@ export function validateFormsData(data) {
   const count = {};
   check(Array.isArray(data.attempts) && Array.isArray(data.assistanceEvents), "invalid history.");
   for (const a of data.attempts) {
-    check(exact(a, ["id", "activityId", "version", "evaluationRef", "seed", "at", "codeRevisionId", "observations"]) && isWork(a.activityId) && Number.isInteger(a.version) && a.version >= 1 &&
+    const baseKeys = ["id", "activityId", "version", "evaluationRef", "seed", "at", "codeRevisionId", "observations"];
+    const shapeOk = data.version === FORMS_STATE_VERSION
+      ? exact(a, [...baseKeys, "assistance"]) && validAssistanceRecord(a.assistance)
+      : exact(a, baseKeys);
+    check(shapeOk && isWork(a.activityId) && Number.isInteger(a.version) && a.version >= 1 &&
       a.evaluationRef === `atlas:${a.activityId}@${a.version}` && isFormsSeed(a.seed) && isDate(a.at) && isId(a.codeRevisionId) &&
       Array.isArray(a.observations) && a.observations.length > 0 && a.observations.length <= FORMS_STORAGE_LIMITS.scenarios && a.observations.every(validObservation), "invalid attempt.");
     const item = getFormsItem(a.activityId, a.version);
@@ -104,15 +132,62 @@ export function validateFormsData(data) {
   return true;
 }
 
+// Explicit schema v1 -> v2 migration. A v1 attempt never captured which
+// assistance events applied at its date, and later v1 merges could have added
+// revisions/events retroactively. We therefore do not pretend to know that
+// provenance: a v1 attempt with no assistance event at or before its date is
+// safely independent (legacy-v1-clean); any v1 attempt with a potentially
+// applicable event is frozen conservatively as with-help and marked for a new
+// evaluation. Student facts (observations, revisions, events, drafts) are kept
+// intact. Nothing is invented, and no legacy attempt is promoted to autonomous.
+function legacyAssistanceFor(data, attempt) {
+  if (!isRecord(attempt) || typeof attempt.activityId !== "string" || !Number.isInteger(attempt.version) || typeof attempt.at !== "string") {
+    return { policy: FORMS_HELP_POLICY_REF, level: "with-help", eventIds: [], moveId: null, source: "legacy-v1" };
+  }
+  const events = (Array.isArray(data.assistanceEvents) ? data.assistanceEvents : []).filter((e) =>
+    isRecord(e) && e.activityId === attempt.activityId && e.version === attempt.version && isDate(e.at) && e.at <= attempt.at);
+  if (!events.length) return { policy: FORMS_HELP_POLICY_REF, level: "independent", eventIds: [], moveId: null, source: "legacy-v1-clean" };
+  const revisions = data.revisions?.[attempt.activityId];
+  let moveId = null;
+  if (Array.isArray(revisions)) for (const revision of revisions) {
+    if (!isRecord(revision) || !isDate(revision.at)) continue;
+    if (revision.at > attempt.at) break;
+    if (MOVES.includes(revision.kind) && typeof revision.id === "string") moveId = revision.id;
+  }
+  return {
+    policy: FORMS_HELP_POLICY_REF,
+    level: "with-help",
+    eventIds: [...new Set(events.map((e) => e.id).filter((id) => typeof id === "string" && isId(id)))],
+    moveId,
+    source: "legacy-v1",
+  };
+}
+
+export function migrateFormsData(data) {
+  if (!isRecord(data) || data.schema !== FORMS_STATE_SCHEMA) return data;
+  if (Number.isInteger(data.version) && data.version > FORMS_STATE_VERSION) {
+    throw Object.assign(Error(`ATLAS forms: version ${data.version} was written by a newer page and was left untouched.`), { name: "AtlasNewerVersionError" });
+  }
+  if (data.version !== FORMS_STATE_VERSION_V1) return data;
+  const upgraded = clone(data);
+  upgraded.version = FORMS_STATE_VERSION;
+  if (Array.isArray(upgraded.attempts)) {
+    upgraded.attempts = upgraded.attempts.map((attempt) => isRecord(attempt) && !Object.hasOwn(attempt, "assistance")
+      ? { ...clone(attempt), assistance: legacyAssistanceFor(data, attempt) }
+      : attempt);
+  }
+  return upgraded;
+}
+
 export const formsRecordIds = (data) => (data ? [...Object.values(data.revisions).flat(), ...data.attempts, ...data.assistanceEvents].map((r) => r.id) : []);
 
 // ---- Facts to verdicts --------------------------------------------------
 
 // Help policy atlas-forms-help@1 (D-165), the rule of python@2: a hint stops
+// Help policy atlas-forms-help@1 (D-165), the rule of python@2: a hint stops
 // counting once the learner went back to the start code after it AND
 // `hintDays` have passed. A seen solution always counts. Going back to earlier
 // code brings the hint back. Without the saved proof of a new start, help counts.
-export const FORMS_HELP_POLICY = Object.freeze({ id: "atlas-forms-help", version: 1, hintDays: 7 });
 const MOVES = ["start", "restore"];
 export const hintEndsAt = (e) => new Date(Date.parse(e.at) + FORMS_HELP_POLICY.hintDays * 86_400_000).toISOString();
 export const startedAgain = (data, e, at) => {
@@ -121,24 +196,48 @@ export const startedAgain = (data, e, at) => {
 };
 const faded = (data, e, at) => e.kind === "hint" && hintEndsAt(e) <= at && startedAgain(data, e, at);
 export const activeAssistance = (data, activityId, version, at) => data.assistanceEvents.filter((e) => e.activityId === activityId && e.version === version && e.at <= at && !faded(data, e, at));
-const assistanceBefore = (data, attempt) => activeAssistance(data, attempt.activityId, attempt.version, attempt.at);
+
+function latestMoveAt(data, activityId, at) {
+  let proof = null;
+  for (const revision of data.revisions?.[activityId] ?? []) {
+    if (!isRecord(revision) || !isDate(revision.at)) continue;
+    if (revision.at > at) break;
+    if (MOVES.includes(revision.kind)) proof = revision;
+  }
+  return proof;
+}
+
+// Provenance captured at the exact moment an attempt is saved: the active
+// assistance event ids and the latest move proof used by the policy. Later
+// saves or merges may add events/revisions, but never rewrite this snapshot.
+function capturedAssistance(data, activityId, version, at) {
+  const applicable = activeAssistance(data, activityId, version, at);
+  const move = latestMoveAt(data, activityId, at);
+  return {
+    policy: FORMS_HELP_POLICY_REF,
+    level: applicable.length ? "with-help" : "independent",
+    eventIds: applicable.map((e) => e.id),
+    moveId: move?.id ?? null,
+    source: "captured",
+  };
+}
 
 // Revisions whose loss would silently change a stored verdict or its help
-// level: every check revision referenced by a retained attempt, and the latest
-// start/restore revision at or before each attempt (what startedAgain reads).
-// Ordinary draft revisions keep their own cap and never displace these.
+// level: every check revision referenced by a retained attempt, and the move
+// proof captured for that attempt (or, for old records, the latest move at or
+// before it). Ordinary draft revisions keep their own cap and never displace these.
 function protectedRevisionIds(data, activityId, list) {
   const ids = new Set();
   const attempts = data.attempts ?? [];
   for (const attempt of attempts) {
     if (attempt.activityId !== activityId) continue;
     if (typeof attempt.codeRevisionId === "string") ids.add(attempt.codeRevisionId);
-    let proof = null;
-    for (const revision of list) {
-      if (revision.at > attempt.at) break;
-      if (MOVES.includes(revision.kind)) proof = revision;
+    if (isRecord(attempt.assistance)) {
+      if (typeof attempt.assistance.moveId === "string") ids.add(attempt.assistance.moveId);
+    } else {
+      const proof = latestMoveAt(data, activityId, attempt.at);
+      if (proof) ids.add(proof.id);
     }
-    if (proof) ids.add(proof.id);
   }
   return ids;
 }
@@ -146,6 +245,26 @@ function protectedRevisionIds(data, activityId, list) {
 function historyForAttempt(data, attempt) {
   const revision = (data.revisions?.[attempt.activityId] ?? []).find((r) => r.id === attempt.codeRevisionId);
   return Boolean(revision && revision.kind === "check");
+}
+
+// Resolve the frozen assistance provenance of an attempt. A v2 captured record
+// is complete when its event ids and move proof are still present. A migrated
+// v1 record with potential help can never be verified: it stays with-help and
+// asks for a new evaluation. Missing facts make provenance incomplete rather
+// than inventing a level; incomplete provenance never credits independent.
+function provenanceForAttempt(data, attempt) {
+  const stored = isRecord(attempt.assistance) ? attempt.assistance : null;
+  if (!stored) {
+    const legacy = legacyAssistanceFor(data, attempt);
+    return { level: legacy.level, complete: legacy.source === "legacy-v1-clean", source: legacy.source };
+  }
+  const levelOk = FORMS_ASSISTANCE_LEVELS.includes(stored.level);
+  const sourceOk = FORMS_ASSISTANCE_SOURCES.includes(stored.source);
+  const eventsPresent = Array.isArray(stored.eventIds) && stored.eventIds.every((id) =>
+    typeof id === "string" && (data.assistanceEvents ?? []).some((e) => e.id === id && e.activityId === attempt.activityId && e.version === attempt.version));
+  const movePresent = stored.moveId === null || (typeof stored.moveId === "string" && (data.revisions?.[attempt.activityId] ?? []).some((r) => r.id === stored.moveId && MOVES.includes(r.kind)));
+  const complete = Boolean(sourceOk && levelOk && stored.source !== "legacy-v1" && eventsPresent && movePresent);
+  return { level: complete ? stored.level : "with-help", complete, source: sourceOk ? stored.source : "unknown" };
 }
 
 // The grade of saved facts never changes, and every page asks for all of them.
@@ -165,7 +284,8 @@ function savedGrade(item, attempt) {
 export function formsVerdict(data, attempt) {
   const base = {
     id: attempt.id, activityId: attempt.activityId, version: attempt.version, at: attempt.at, known: false, passed: false, passedChecks: 0, totalChecks: 0,
-    credits: {}, grade: null, historyComplete: false, needsReevaluation: false, reevaluationReason: null,
+    credits: {}, grade: null, historyComplete: false, assistanceComplete: false, assistanceSource: null,
+    needsReevaluation: false, reevaluationReason: null,
   };
   const item = getFormsItem(attempt.activityId, attempt.version);
   if (!item) return base;
@@ -175,16 +295,20 @@ export function formsVerdict(data, attempt) {
   } catch {
     return base; // facts that do not fit the frozen exercise prove nothing
   }
-  const level = assistanceBefore(data, attempt).length ? "with-help" : "independent";
+  const provenance = provenanceForAttempt(data, attempt);
+  const level = provenance.level;
   const historyComplete = historyForAttempt(data, attempt);
+  const needsReevaluation = !historyComplete || !provenance.complete;
   return {
     ...base, known: true, grade, passed: grade.passed,
     outcome: grade.passed ? level : "not-yet",
     passedChecks: grade.checks.filter((c) => c.passed).length, totalChecks: grade.checks.length,
     credits: Object.fromEntries(Object.entries(grade.skills).filter(([, ok]) => ok).map(([skill]) => [skill, level])),
     historyComplete,
-    needsReevaluation: !historyComplete,
-    reevaluationReason: historyComplete ? null : FORMS_HISTORICAL_REEVALUATION_REASON,
+    assistanceComplete: provenance.complete,
+    assistanceSource: provenance.source,
+    needsReevaluation,
+    reevaluationReason: !historyComplete ? FORMS_HISTORICAL_REEVALUATION_REASON : !provenance.complete ? FORMS_ASSISTANCE_REEVALUATION_REASON : null,
   };
 }
 
@@ -299,7 +423,10 @@ export function saveFormsAttempt(data, { activityId, code, seed, observations, a
   const list = addRevision(data, activityId, revision);
   data.drafts[activityId] = { code, updatedAt: at };
   data.preferences.lastActivityId = activityId;
-  const attempt = { id: newFormsId("attempt"), activityId, version: item.version, evaluationRef: formsEvaluationRef(item), seed, at: latest, codeRevisionId: revision.id, observations: clone(observations) };
+  const attempt = {
+    id: newFormsId("attempt"), activityId, version: item.version, evaluationRef: formsEvaluationRef(item), seed, at: latest, codeRevisionId: revision.id, observations: clone(observations),
+    assistance: capturedAssistance(data, activityId, item.version, latest),
+  };
   data.attempts.push(attempt);
   trimAttempts(data, activityId);
   data.revisions[activityId] = trimRevisions(data, activityId, data.revisions[activityId] ?? list, FORMS_STORAGE_LIMITS.revisionsPerWork);
@@ -322,7 +449,9 @@ const KINDS = ["drafts", "revisions", "attempts", "assistanceEvents"];
 // are skipped, and a conflict always keeps what is already on this device.
 export function mergeFormsData(current, incoming, usedIds = new Set()) {
   const report = { ...Object.fromEntries(KINDS.map((k) => [k, { added: 0, duplicates: 0, conflicts: 0 }])), dropped: 0, conflicts: [], totals: null };
-  const data = current ? clone(current) : createFormsData();
+  const currentForms = current ? migrateFormsData(current) : null;
+  const source = migrateFormsData(incoming);
+  const data = currentForms ? clone(currentForms) : createFormsData();
   const mine = new Map([...Object.values(data.revisions).flat(), ...data.attempts, ...data.assistanceEvents].map((r) => [r.id, r]));
   const add = (kind, record, target) => {
     const existing = mine.get(record.id);
@@ -330,20 +459,20 @@ export function mergeFormsData(current, incoming, usedIds = new Set()) {
     else if (existing || usedIds.has(record.id)) { report[kind].conflicts++; report.conflicts.push({ kind: `forms ${kind}`, id: record.id }); }
     else { report[kind].added++; usedIds.add(record.id); target.push(clone(record)); }
   };
-  for (const [work, draft] of Object.entries(incoming.drafts)) {
+  for (const [work, draft] of Object.entries(source.drafts)) {
     if (!Object.hasOwn(data.drafts, work)) { data.drafts[work] = clone(draft); report.drafts.added++; }
     else if (canonical(data.drafts[work]) === canonical(draft)) report.drafts.duplicates++;
     else { report.drafts.conflicts++; report.conflicts.push({ kind: "forms draft", id: work }); }
   }
-  for (const [work, list] of Object.entries(incoming.revisions)) {
+  for (const [work, list] of Object.entries(source.revisions)) {
     const target = [...(data.revisions[work] ?? [])];
     for (const r of list) add("revisions", r, target);
     if (!target.length) continue;
     target.sort(byDate);
     data.revisions[work] = target;
   }
-  for (const a of incoming.attempts) add("attempts", a, data.attempts);
-  for (const e of incoming.assistanceEvents) add("assistanceEvents", e, data.assistanceEvents);
+  for (const a of source.attempts) add("attempts", a, data.attempts);
+  for (const e of source.assistanceEvents) add("assistanceEvents", e, data.assistanceEvents);
   data.attempts.sort(byDate);
   data.assistanceEvents.sort(byDate);
   const beforeRevisions = Object.values(data.revisions).reduce((n, list) => n + list.length, 0);
@@ -356,7 +485,7 @@ export function mergeFormsData(current, incoming, usedIds = new Set()) {
   }
   const afterRevisions = Object.values(data.revisions).reduce((n, list) => n + list.length, 0);
   report.dropped += droppedAttempts + (beforeRevisions - afterRevisions);
-  data.preferences.lastActivityId ??= incoming.preferences.lastActivityId;
+  data.preferences.lastActivityId ??= source.preferences.lastActivityId;
   report.totals = Object.fromEntries(["added", "duplicates", "conflicts"].map((k) => [k, KINDS.reduce((n, kind) => n + report[kind][k], 0)]));
   return { data, report };
 }

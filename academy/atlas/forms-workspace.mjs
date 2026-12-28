@@ -458,7 +458,8 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     const forms = getStore()?.confirmedView().forms;
     const flagged = (forms?.attempts ?? []).filter((a) => a.activityId === view.id && formsVerdict(forms, a).needsReevaluation);
     if (!flagged.length) return "";
-    return `<p class="notice" id="formsReevaluationNotice" role="status" data-forms-reevaluation="${esc(FORMS_HISTORICAL_REEVALUATION_REASON)}">A previous stored result has lost its check revision. <strong>New evaluation required</strong> to confirm it again (${esc(FORMS_HISTORICAL_REEVALUATION_REASON)}). Stored results and assistance are kept.</p>`;
+    const reason = flagged.map((a) => formsVerdict(forms, a).reevaluationReason).find(Boolean) ?? FORMS_HISTORICAL_REEVALUATION_REASON;
+    return `<p class="notice" id="formsReevaluationNotice" role="status" data-forms-reevaluation="${esc(reason)}">A previous stored result has incomplete evidence provenance. <strong>New evaluation required</strong> to confirm it again (${esc(reason)}). Stored results and assistance are kept.</p>`;
   }
 
   function historyHtml() {
