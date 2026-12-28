@@ -9,7 +9,8 @@ import test from "node:test";
 const read = (p) => readFileSync(new URL(`../python-runner/${p}`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 // One line for each name. A published line never changes: take a new name.
 const KNOWN = {
-  "skilltrail-python-runner-314.0.8-v4": "85bf6c34b3ff1447648fe310b1f09d76", // not published yet: this line may still change
+  "skilltrail-python-runner-314.0.8-v4": "85bf6c34b3ff1447648fe310b1f09d76", // QA12 candidate before the QA12 INDEPENDENT FINAL FIX 01 lifecycle fix; never hosted
+  "skilltrail-python-runner-314.0.8-v5": "3529bdf1bd7a1a2dbe26c58c9ca40b10", // QA12 INDEPENDENT FINAL FIX 01: runner lifecycle recovery
 };
 
 test("a cached runner file that changes takes a new cache name", () => {

@@ -20,12 +20,14 @@ export const LIMITS = Object.freeze({
 
 const { hostOrigins, packages = [] } = await (await fetch("config.json", { cache: "no-store" })).json();
 let host = null; // the origin that said hello first; fixed afterwards
+let active = null; // current worker generation: { worker, ready, resolveReady, settled, loaded, cancelled }
 let worker = null;
 let workerReady = null;
 let current = null;
 let sentReady = false;
 let initFailure = null; // set when Python could not be loaded at all
-let initFailures = 0;
+let initFailures = 0; // consecutive failed initializations
+let generation = 0;
 const sab = typeof SharedArrayBuffer === "function" && self.crossOriginIsolated ? new SharedArrayBuffer(4) : null;
 const interrupt = sab ? new Int32Array(sab) : null;
 
@@ -36,60 +38,126 @@ const send = (msg) => host && parent.postMessage({ v: 1, ...msg }, host);
 // background after each run, so this is usually instant). Plain runs reuse
 // the active interpreter after a partial reset done in the worker.
 let workerUsed = false;
-let spare = null; // { worker, ready }
+let spare = null; // generation entry
+
+function settleEntry(entry, value) {
+  if (!entry.settled) {
+    entry.settled = true;
+    entry.resolveReady(value);
+  }
+}
+
+function cancelEntry(entry, value = { cancelled: true }) {
+  if (!entry || entry.cancelled) return;
+  entry.cancelled = true;
+  settleEntry(entry, value);
+  try { entry.worker.terminate(); } catch {}
+}
 
 function spawn() {
+  const entry = { generation: ++generation, worker: null, ready: null, resolveReady: null, settled: false, loaded: false, cancelled: false };
+  entry.ready = new Promise((resolve) => (entry.resolveReady = resolve));
   const w = new Worker("worker.mjs", { type: "module" });
-  let resolveReady;
-  const ready = new Promise((r) => (resolveReady = r));
-  let loaded = false;
-  ready.then(() => (loaded = true));
-  w.onmessage = (e) => (e.data?.type === "loaded" ? resolveReady(e.data) : e.data?.type === "initFailed" ? w.onerror({ message: String(e.data.message ?? "").slice(0, 120) }) : w === worker && onWorker(e.data));
-  w.onerror = (e) => {
-    e?.preventDefault?.();
-    if (w !== worker) {
+  entry.worker = w;
+  const failInit = (message) => {
+    if (entry.cancelled) return;
+    const text = String(message ?? "").slice(0, 120);
+    if (entry !== active) {
       // A spare that failed: forget it; the next fresh start will say why.
-      if (spare?.worker === w) spare = null;
+      if (spare === entry) spare = null;
+      cancelEntry(entry);
       return;
     }
-    if (!loaded) {
+    initFailures++;
+    if (initFailures >= 2) {
       // Python never loaded (missing files, blocked download, old browser):
       // say so instead of restarting forever.
-      initFailures++;
-      if (initFailures >= 2) {
-        initFailure = "Python could not be loaded in this browser" + (e?.message ? ` (${String(e.message).slice(0, 120)})` : "") + ".";
-        w.terminate();
-        resolveReady({ failed: true }); // releases a hello waiting for this worker
-        return send({ type: "failed", reason: initFailure });
-      }
-      return startWorker();
+      initFailure = "Python could not be loaded in this browser" + (text ? ` (${text})` : "") + ".";
+      entry.cancelled = true;
+      settleEntry(entry, { failed: true });
+      try { w.terminate(); } catch {}
+      active = null;
+      worker = null;
+      workerReady = entry.ready;
+      return send({ type: "failed", reason: initFailure });
+    }
+    // Wake every waiter on this generation, then replace it with the next one.
+    settleEntry(entry, { failed: true });
+    startWorker();
+  };
+  w.onmessage = (e) => {
+    if (entry.cancelled) return;
+    const data = e?.data;
+    if (data?.type === "loaded") {
+      entry.loaded = true;
+      initFailures = 0;
+      settleEntry(entry, data);
+      return;
+    }
+    if (data?.type === "initFailed") {
+      failInit(data.message);
+      return;
+    }
+    if (entry !== active) return; // late or spare generation: never reports a result
+    onWorker(data);
+  };
+  w.onerror = (e) => {
+    e?.preventDefault?.();
+    if (entry.cancelled) return;
+    if (!entry.loaded) {
+      failInit(e?.message);
+      return;
+    }
+    if (entry !== active) {
+      if (spare === entry) spare = null;
+      cancelEntry(entry);
+      return;
     }
     if (current) finish("stopped", { message: "Python stopped unexpectedly (often: not enough memory). It was restarted; your code is still in the editor." });
     startWorker().then(() => send({ type: "restarted" }));
   };
   w.postMessage({ type: "init", interrupt: sab, packages });
-  return { worker: w, ready };
+  return entry;
 }
 
 function startWorker() {
-  worker?.terminate();
-  const s = spawn();
-  worker = s.worker;
-  workerReady = s.ready;
+  if (active) cancelEntry(active);
+  const entry = spawn();
+  active = entry;
+  worker = entry.worker;
+  workerReady = entry.ready;
   workerUsed = false;
-  return workerReady;
+  return entry.ready;
+}
+
+// Wait for the current generation only. A replaced generation resolves its
+// waiters with a cancelled/failed marker so this loop can follow its successor.
+async function waitForReady() {
+  for (;;) {
+    if (initFailure) return { failed: true };
+    const entry = active;
+    if (!entry) return { failed: true };
+    const loaded = await entry.ready;
+    if (initFailure) return { failed: true };
+    if (entry !== active || entry.cancelled) continue;
+    if (loaded?.failed) continue;
+    return loaded;
+  }
 }
 
 function useFreshWorker() {
-  if (!workerUsed) return workerReady;
-  worker?.terminate();
+  if (!workerUsed) return waitForReady();
+  if (active) cancelEntry(active);
   if (spare) {
-    ({ worker, ready: workerReady } = spare);
+    active = spare;
     spare = null;
+    worker = active.worker;
+    workerReady = active.ready;
     workerUsed = false;
-    return workerReady;
+    return waitForReady();
   }
-  return startWorker();
+  startWorker();
+  return waitForReady();
 }
 
 function prepareSpare() {
@@ -135,6 +203,13 @@ function finish(type, extra = {}) {
 function stop(reason) {
   if (!current) return;
   const run = current;
+  if (!run.started) {
+    // Stopping during initialization never waits for the old worker (which may
+    // be loading Pyodide slowly or never finish): replace it immediately.
+    finish("stopped", { message: reason, restarted: true });
+    startWorker().then(() => send({ type: "restarted" }));
+    return;
+  }
   if (interrupt) Atomics.store(interrupt, 0, 2); // SIGINT → KeyboardInterrupt
   clearTimeout(run.kill);
   run.kill = setTimeout(async () => {
@@ -216,25 +291,35 @@ addEventListener("message", async (e) => {
     host = e.origin;
     sentReady = true;
     send({ type: "starting" }); // the page is up; Python may still be loading
-    // A worker that failed to load is replaced (startWorker): wait for the
-    // current one, not the promise of a worker that no longer exists.
-    let loaded;
-    for (let p = null; p !== workerReady; ) loaded = await (p = workerReady);
-    if (initFailure) return send({ type: "failed", reason: initFailure });
+    // Follow the active generation: a failed worker is replaced by startWorker,
+    // and the replacement's loaded promise is the one that releases the waiting handshake.
+    const loaded = await waitForReady();
+    if (initFailure || !loaded || loaded.failed) {
+      if (!initFailure) send({ type: "failed", reason: "Python could not be loaded in this browser." });
+      return;
+    }
     return send({ type: "ready", pyodide: loaded.version, loadMs: Math.round(loaded.ms), isolated: self.crossOriginIsolated === true, interrupt: !!interrupt });
   }
   if (!host) return;
   if (m.type === "stop") return stop("Stopped.");
   if (current) return send({ type: "rejected", reason: "busy", id: m.id });
-  current = { id: m.id, chars: 0, figures: 0, project: Boolean(m.project), written: false };
-  if (m.tests || m.project?.runTests) await useFreshWorker();
-  else await workerReady;
+  if (initFailure) return send({ type: "failed", reason: initFailure });
+  const run = { id: m.id, chars: 0, figures: 0, project: Boolean(m.project), written: false, started: false };
+  current = run;
+  const loaded = await ((m.tests || m.project?.runTests) ? useFreshWorker() : waitForReady());
+  if (current !== run) return; // stopped or replaced while waiting for initialization
+  if (initFailure || !loaded || loaded.failed || !active) {
+    if (current === run) current = null;
+    if (initFailure) send({ type: "failed", reason: initFailure });
+    return;
+  }
   workerUsed = true;
   if (interrupt) Atomics.store(interrupt, 0, 0);
-  current.timer = setTimeout(() => stop(`Time limit reached (${m.timeoutMs / 1000} s).`), m.timeoutMs);
-  worker.postMessage({
+  run.started = true;
+  run.timer = setTimeout(() => stop(`Time limit reached (${m.timeoutMs / 1000} s).`), m.timeoutMs);
+  active.worker.postMessage({
     type: "run",
-    id: m.id,
+    id: run.id,
     code: m.code,
     files: m.files.map((f) => ({ name: f.name, bytes: f.bytes.slice(0) })), // copies: the worker never shares the host's buffers
     tests: m.tests ? { code: m.tests.code, seed: m.tests.seed } : null,

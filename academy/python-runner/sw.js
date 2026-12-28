@@ -12,7 +12,11 @@
 // v4: failed checks say what the code gave (harness.py), and the files that a
 // project writes are sent back. python/runner-cache.test.mjs asks for a new name
 // when a cached file changes.
-const CACHE = "skilltrail-python-runner-314.0.8-v4";
+// v5 (QA12 INDEPENDENT FINAL FIX 01, D-273): runner.mjs fixes worker-generation
+// recovery after a failed initialization (first failure replaced, handshake
+// follows the active generation, Stop during initialization). A new cache name
+// ensures a QA9 profile (v3) or QA12 rehearsal profile (v4) fetches this runner.
+const CACHE = "skilltrail-python-runner-314.0.8-v5";
 const CORE = ["./", "runner.mjs", "worker.mjs", "harness.py", "pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"];
 const CORE_PATHS = CORE.map((p) => new URL(p, self.registration.scope).pathname);
 
