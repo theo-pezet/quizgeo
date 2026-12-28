@@ -169,10 +169,15 @@ export function migrateFormsData(data) {
     throw Object.assign(Error(`ATLAS forms: version ${data.version} was written by a newer page and was left untouched.`), { name: "AtlasNewerVersionError" });
   }
   if (data.version !== FORMS_STATE_VERSION_V1) return data;
+  // LOT A: a document declared v1 must satisfy the full historical v1 schema
+  // before any transformation. In particular an attempt carrying the reserved
+  // v2 `assistance` field is refused here instead of being treated as captured
+  // provenance while the version is bumped to v2.
+  validateFormsData(data);
   const upgraded = clone(data);
   upgraded.version = FORMS_STATE_VERSION;
   if (Array.isArray(upgraded.attempts)) {
-    upgraded.attempts = upgraded.attempts.map((attempt) => isRecord(attempt) && !Object.hasOwn(attempt, "assistance")
+    upgraded.attempts = upgraded.attempts.map((attempt) => isRecord(attempt)
       ? { ...clone(attempt), assistance: legacyAssistanceFor(data, attempt) }
       : attempt);
   }

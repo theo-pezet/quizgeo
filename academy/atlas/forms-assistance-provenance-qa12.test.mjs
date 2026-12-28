@@ -1,13 +1,32 @@
 // QA12 EVIDENCE PROVENANCE FINAL FIX 01 - historical assistance provenance.
 // Three independent reproductions: clock rollback, merge promotion, merge degradation.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createNodeFormsRunner } from "../tests/forms-node-runtime.mjs";
+import { exportBundle } from "../backup.mjs";
+import { key as FIN_KEY, prefKeys } from "../progress.mjs";
+import { openPythonStore, exportBackup } from "../python/store.mjs";
+import { buildGlobalBackup, parseGlobalBackup } from "../global-backup.mjs";
 import * as C from "./forms-curriculum.mjs";
 import * as S from "./forms-storage.mjs";
 import {
-  createAtlasState, exportAtlasBackup, mergeAtlasBackup, migrateAtlasStateDocument, parseAtlasBackup, validateAtlasState,
+  createAtlasState, exportAtlasBackup, mergeAtlasBackup, migrateAtlasStateDocument, parseAtlasBackup, previewAtlasMerge, validateAtlasState,
 } from "./contract.mjs";
+
+const FINANCE_FIXTURE = JSON.parse(readFileSync(new URL("../tests/fixtures/recovery/finance-state-v3.json", import.meta.url), "utf8"));
+const PYTHON_FIXTURE = JSON.parse(readFileSync(new URL("../tests/fixtures/recovery/python-workspace-v2.json", import.meta.url), "utf8"));
+function nativeFinance() {
+  const raw = { [FIN_KEY]: JSON.stringify(FINANCE_FIXTURE.state), [prefKeys[0]]: FINANCE_FIXTURE.preferences.theme };
+  return exportBundle(raw, FINANCE_FIXTURE.state, day(11));
+}
+function nativePython() {
+  const m = new Map();
+  const storage = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
+  const store = openPythonStore(storage);
+  store.replace(structuredClone(PYTHON_FIXTURE.data));
+  return exportBackup(store, day(11));
+}
 
 const runner = await createNodeFormsRunner();
 const item = C.getFormsItem("atlas.forms-reading");
@@ -24,6 +43,18 @@ const move = (data, kind, n) => S.saveFormsDraft(data, { activityId: item.id, co
 const pass = (data, n) => S.saveFormsAttempt(data, { activityId: item.id, code: item.solution, seed, observations, at: day(n) });
 const verdictOf = (data, id) => S.formsVerdict(data, data.attempts.find((a) => a.id === id));
 const statusOf = (data) => S.formsEvidence(data).skills["web.forms-read.apply"].status;
+
+function v1HelpedWithHint() {
+  const check = { id: "atlas-forms-revision-v1-hint", at: day(10), kind: "check", code: item.solution };
+  return {
+    schema: "skilltrail.atlas.forms", version: 1, drafts: {},
+    revisions: { [item.id]: [check] },
+    attempts: [{ id: "atlas-forms-attempt-v1-hint", activityId: item.id, version: 1, evaluationRef: `atlas:${item.id}@1`, seed, at: day(10), codeRevisionId: check.id, observations }],
+    assistanceEvents: [{ id: "atlas-forms-help-v1-hint", activityId: item.id, version: 1, at: day(1), kind: "hint", index: 1 }],
+    preferences: { lastActivityId: null },
+  };
+}
+const forgedAssistance = () => ({ policy: S.FORMS_HELP_POLICY_REF, level: "independent", eventIds: [], moveId: null, source: "captured" });
 
 test("P1: a restore saved after the attempt with a clock set back never degrades the autonomous proof", () => {
   const data = S.createFormsData();
@@ -197,4 +228,47 @@ test("P7: v2 validation refuses malformed provenance but keeps historical missin
   assert.equal(verdict.needsReevaluation, true);
   assert.equal(verdict.historyComplete, false);
   assert.equal(verdict.assistanceComplete, true);
+});
+
+test("P8: a v1 document with the reserved v2 assistance field is refused before migration/write (native backup)", () => {
+  const forged = v1HelpedWithHint();
+  forged.attempts[0].assistance = forgedAssistance();
+  assert.throws(() => S.validateFormsData(forged), /invalid attempt/, "raw v1 validation must already reject the extra field");
+  assert.throws(() => S.migrateFormsData(forged), /invalid attempt/);
+  assert.throws(() => migrateAtlasStateDocument({ ...createAtlasState(), forms: forged }), /invalid attempt/);
+  const backup = { format: "skilltrail.atlas.backup", version: 2, exportedAt: day(11), data: { ...createAtlasState(), forms: forged } };
+  assert.throws(() => parseAtlasBackup(JSON.parse(JSON.stringify(backup))), /invalid attempt/);
+  assert.throws(() => previewAtlasMerge(createAtlasState(), JSON.parse(JSON.stringify(backup))), /invalid attempt/);
+  assert.equal(forged.version, 1, "the rejected document is never rewritten");
+  // The same historical v1 backup without the forged field remains accepted and conservative.
+  const valid = v1HelpedWithHint();
+  const parsed = parseAtlasBackup(JSON.parse(JSON.stringify({ ...backup, data: { ...createAtlasState(), forms: valid } })));
+  assert.equal(parsed.data.forms.version, 2);
+  assert.equal(parsed.data.forms.attempts[0].assistance.source, "legacy-v1");
+  assert.equal(S.formsVerdict(parsed.data.forms, parsed.data.forms.attempts[0]).outcome, "with-help");
+});
+
+test("P9: a global v2 backup containing the forged v1 attempt is refused before any write", () => {
+  const validAtlas = exportAtlasBackup({ ...createAtlasState(), forms: S.createFormsData() }, day(11));
+  const env = buildGlobalBackup({
+    finance: nativeFinance(), python: nativePython(), atlas: validAtlas,
+    preferences: { theme: "dark", pythonEditor: "codemirror" }, exportedAt: day(11),
+  });
+  const forged = v1HelpedWithHint();
+  forged.attempts[0].assistance = forgedAssistance();
+  env.sections.atlas.data.forms = forged;
+  const raw = JSON.stringify(env);
+  assert.throws(() => parseGlobalBackup(raw), /Invalid ATLAS section: ATLAS forms: invalid attempt/);
+  assert.equal(env.sections.atlas.data.forms.version, 1, "parsing refusal leaves the input untouched");
+  // A genuine v1 historical section still parses and migrates conservatively.
+  const genuine = buildGlobalBackup({
+    finance: nativeFinance(), python: nativePython(),
+    atlas: exportAtlasBackup({ ...createAtlasState(), forms: S.createFormsData() }, day(11)),
+    preferences: { theme: "dark", pythonEditor: "codemirror" }, exportedAt: day(11),
+  });
+  genuine.sections.atlas.data.forms = v1HelpedWithHint();
+  const parsed = parseGlobalBackup(JSON.stringify(genuine));
+  assert.equal(parsed.atlas.data.forms.version, 2);
+  assert.equal(parsed.atlas.data.forms.attempts[0].assistance.source, "legacy-v1");
+  assert.equal(S.formsVerdict(parsed.atlas.data.forms, parsed.atlas.data.forms.attempts[0]).outcome, "with-help");
 });
