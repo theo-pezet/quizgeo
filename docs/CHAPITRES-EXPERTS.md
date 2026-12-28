@@ -12,11 +12,11 @@
 - Dire franchement ce qui n'a pas été vérifié. Ne pas étendre Academy (le SaaS, branches `academy/*`) pour suivre l'app.
 - Le dépôt est public : rien de personnel, aucun secret.
 
-## Où on en est (24 décembre 2026)
+## Où on en est (28 décembre 2026)
 
-Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 4 en JavaScript (`js-w4` : `js-deep-1`, `js-perf-1`, `js-state-1` et `js-arch-1`, les chapitres 6 à 9).
+Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 5 en JavaScript (`js-w4` : `js-deep-1`, `js-perf-1`, `js-state-1`, `js-arch-1` et `js-live-1`, les chapitres 6 à 10).
 
-**Écrit, pas encore publié : le chapitre 10** (`js-live-1`). La série JavaScript est alors complète. Monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
+**La série JavaScript est complète** : plus aucun chapitre prévu à écrire. Monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
 
 | Ordre | Chapitre | La décision à savoir prendre | Sujets principaux | Déjà dans l'app, à ne pas répéter |
 |---|---|---|---|---|
