@@ -22,7 +22,7 @@
    "slug": "states-that-cannot-exist",
    "level": "avance",
    "term": "States that cannot exist",
-   "definition": "Three yes-or-no variables, loading, failed, ready, make eight combinations, of which most have no meaning. Use a single status with a short list of values, and keep apart what may accompany it, such as the last known data. What cannot be written does not have to be repaired.",
+   "definition": "Three independent yes-or-no variables, loading, failed, ready, make eight combinations: for a screen with three states, five are absurd. Use a single status with a short list of values, and keep apart what may accompany it, such as the last known data.",
    "example": "loading and failed both true: what should be displayed?",
    "alts": [
     "Describing a screen with one status rather than a handful of switches."
@@ -72,7 +72,7 @@
    "slug": "going-back-without-erasing",
    "level": "avance",
    "term": "Going back without erasing",
-   "definition": "When an anticipated change is refused, putting back a photo of the previous state also erases what happened since. Cancel only the refused action: remove it from the list of pending changes, then recalculate the display from the latest known data. Say what was refused.",
+   "definition": "When an anticipated change is refused, putting back a photo of the previous state also erases what happened since. Cancel only the refused action: remove it from the pending changes, then recalculate from the latest data, without counting an action twice. Say what was refused.",
    "example": "Like refused: 12 becomes 11, not the 10 from the start.",
    "alts": [
     "Withdrawing one refused change while keeping the others made since."
@@ -102,7 +102,7 @@
    "slug": "tab-that-tells-the-others",
    "level": "avance",
    "term": "Tab that tells the others",
-   "definition": "Each tab has its own memory. A storage event warns the other tabs of the site when localStorage changes, but not the one that wrote. BroadcastChannel sends any message to the others. A message can be missed: on returning to a tab, check again rather than trusting it.",
+   "definition": "Each tab has its own memory. A storage event warns the other tabs of the site when a value of localStorage changes, but not the one that wrote. BroadcastChannel sends messages to the others. A message can be missed: on returning to a tab, check again rather than trusting it.",
    "example": "Logout in one tab: the others clear the screen too.",
    "alts": [
     "Letting several windows of the same site know that something has changed."
@@ -162,7 +162,7 @@
    "slug": "failure-worth-repeating",
    "level": "avance",
    "term": "Failure worth repeating",
-   "definition": "Try again when the cause can pass: cut, overload, 503, 429 after the delay requested. A refusal such as 400, 403 or 422 will give the same answer. Repeat in one place only: three layers that each try three times make 27 requests. And only if doing it twice does no harm.",
+   "definition": "Try again when the cause can pass: cut, overload, 503, 429 after the delay requested. A refusal such as 400, 403 or 422 will not change by itself. Repeat in one place only: three layers that each try three times make 27 requests. And only if doing it twice does no harm.",
    "example": "422 \"date missing\": correct it, do not send it again.",
    "alts": [
     "Distinguishing temporary breakdowns from refusals that will not change."
@@ -182,7 +182,7 @@
    "slug": "storage-that-can-refuse",
    "level": "avance",
    "term": "Storage that can refuse",
-   "definition": "localStorage can be full, blocked by a setting, or emptied by the person or the browser. It only keeps text: a date comes back as text, undefined disappears. Surround the writing with a try, check what you read, and never make it the only copy of important work.",
+   "definition": "localStorage can be full, blocked by a setting, or emptied by the person or the browser. It only keeps text: after a passage through JSON, a date is a text, and a field worth undefined has disappeared. Surround the writing with a try, check what you read, and keep important work elsewhere too.",
    "example": "QuotaExceededError: say so, and do not display \"Saved\".",
    "alts": [
     "Expecting local saving to fail, to be erased or to change the data."
@@ -192,7 +192,7 @@
    "slug": "last-moment-to-save",
    "level": "avance",
    "term": "Last moment to save",
-   "definition": "On a phone, people change application, then the system closes the page without a word. beforeunload often does not arrive. The last signal you can count on is visibilitychange, when the page becomes hidden. Better still: save at each pause, so that this moment has little left to do.",
+   "definition": "On a phone, people change application, then the system closes the page without a word. beforeunload often does not arrive. The last reliable signal is visibilitychange, when the page becomes hidden, but a save can fail even there. Better still: save at each pause and regularly.",
    "example": "Call received, browser closed: the text is still there.",
    "alts": [
     "Saving regularly and when the page leaves the screen, before it is too late."
@@ -243,9 +243,9 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A screen uses three yes-or-no variables: loading, failed, ready. How many combinations can the code produce?",
+   "prompt": "A screen is in one of three states, but the code uses three independent yes-or-no variables: loading, failed, ready. How many combinations can they form?",
    "choices": [
-    "8, most of them without meaning",
+    "8, of which only 3 have a meaning",
     "3, one for each of the variables",
     "6, as each one has two values",
     "4, by counting the empty screen"
@@ -253,7 +253,7 @@
    "explain": "2 × 2 × 2. Each forgotten combination is a possible strange screen. A single status with \"loading\", \"failed\" or \"ready\" leaves only the cases that you have planned.",
    "variants": [
     {
-     "prompt": "Refreshing a list fails, but the old list is still in memory. What do you display?",
+     "prompt": "Refreshing a list of articles fails because of the network, but the old list is still in memory. What do you display?",
      "choices": [
       "The old list, and a clear warning",
       "A full page error, without the list",
@@ -276,7 +276,7 @@
    "explain": "What is stored in one browser stays there. In the address, the filters survive refreshing, sharing and the Back button.",
    "variants": [
     {
-     "prompt": "Each letter typed in the search adds an entry to the history. What does the Back button do?",
+     "prompt": "Each letter typed at the end of a search adds an entry to the history, and the field follows the address. What does the Back button do?",
      "choices": [
       "It removes one letter at a time",
       "It goes back to the page before",
@@ -289,7 +289,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "wait(ms) plays the network. What is displayed in the end?",
+   "prompt": "wait(ms) waits for exactly ms milliseconds. What is shown worth in the end?",
    "choices": [
     "par",
     "paris",
@@ -303,7 +303,7 @@
    },
    "variants": [
     {
-     "prompt": "Each search has a number. wait(ms) plays the network. What is displayed in the end?",
+     "prompt": "Each search has a number. wait(ms) waits for exactly ms milliseconds. What is shown worth in the end?",
      "choices": [
       "paris",
       "par",
@@ -424,7 +424,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A project is renamed. The title changes, the side menu keeps the old name. What was forgotten?",
+   "prompt": "A project is renamed, and the server confirms it. The title changes, the side menu keeps the old name. What was forgotten?",
    "choices": [
     "Finding every copy of this name",
     "Sending the new name to the server",
@@ -461,14 +461,14 @@
    },
    "variants": [
     {
-     "prompt": "Two tabs show the same page, with this code. The first one writes in localStorage. Which one is warned?",
+     "prompt": "Two tabs show the same page, with this code. The first one changes a value in localStorage. Which one is warned?",
      "choices": [
       "The second one only",
       "The first one only",
       "Both of the tabs",
       "Neither of the two"
      ],
-     "explain": "The one that writes already knows. Test with two real tabs: with a single one, you would believe that the code does not work.",
+     "explain": "The one that writes already knows. Writing the same value again would warn nobody. Test with two real tabs: with a single one, you would believe that the code does not work.",
      "code": {
       "lang": "js",
       "src": "addEventListener(\"storage\",\n  e => apply(e.newValue))"
@@ -505,7 +505,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "Two tabs ask for the same lock, one after the other. wait(40) waits for 40 ms. What is printed?",
+   "prompt": "Two parts of a page ask for the same lock, one after the other. wait(40) waits for 40 ms. What is printed?",
    "choices": [
     "1 in, 1 out, 2 in",
     "1 in, 2 in, 1 out",
@@ -526,7 +526,7 @@
       "no, 1 in, 1 out",
       "1 in, 2 in, 1 out"
      ],
-     "explain": "With ifAvailable, a busy lock gives null at once. Practical when the work is useless twice: another tab is already doing it.",
+     "explain": "With ifAvailable, a busy lock gives null instead of a wait. Practical when the work is useless twice: another tab is already doing it.",
      "code": {
       "lang": "js",
       "src": "navigator.locks.request(\"sync2\",\n  async () => {\n    console.log(\"1 in\")\n    await wait(40)\n    console.log(\"1 out\")\n  })\nnavigator.locks.request(\"sync2\",\n  { ifAvailable: true },\n  l => console.log(l ? \"2 in\" : \"no\"))"
@@ -536,7 +536,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "You send a change with If-Match and the server answers 412. What does this mean?",
+   "prompt": "You send a change with If-Match and the server answers 412. The document still exists. What is the usual meaning?",
    "choices": [
     "The data has changed since your reading",
     "The data that you send is badly written",
@@ -548,7 +548,7 @@
     {
      "prompt": "After a 412, a colleague proposes sending again without If-Match, \"because it works\". What do you say?",
      "choices": [
-      "It would erase the work of someone else",
+      "It could erase the work of someone else",
       "It is the method provided by the standard",
       "It is slower, but gives the same result",
       "It only works with small quantities"
@@ -605,14 +605,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "Which failure is worth trying again without the person doing anything?",
+   "prompt": "A page reads a list. Which failure is worth trying again without the person doing anything?",
    "choices": [
     "503, after the delay requested",
     "422, with the same missing date",
     "403, with the same account",
     "400, with the same content"
    ],
-   "explain": "Overload can pass. The three others are refusals: the same request will receive the same answer. Something must be corrected first.",
+   "explain": "Overload can pass. The three others are refusals: as long as nothing changes, the same request will receive the same answer. For a writing, check first that doing it twice does no harm.",
    "variants": [
     {
      "prompt": "The page tries 3 times, the gateway tries 3 times each time, the service 3 times as well. How many attempts reach the database at worst?",
@@ -655,7 +655,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "20 million characters are saved. What does this print?",
+   "prompt": "Storage is allowed, and 20 million characters exceed its limit. What does this print?",
    "choices": [
     "QuotaExceededError",
     "Saved",
@@ -709,7 +709,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A page writes \"Saved\" as soon as Enter is pressed. The network is cut. What is the problem?",
+   "prompt": "In an application, \"Saved\" means that the server has the text. The page writes it as soon as Enter is pressed, and the network is cut. What is the problem?",
    "choices": [
     "The person leaves, reassured by mistake",
     "The message is displayed too quickly to read",
@@ -721,7 +721,7 @@
     {
      "prompt": "A text is saved on the device but not yet on the server. What does the page say?",
      "choices": [
-      "\"Saved on this device, not yet sent\"",
+      "\"Saved on this device only for now\"",
       "\"Saved\": the detail would cause worry",
       "\"Error\": the server has not answered",
       "Nothing, until the server has answered"
@@ -749,7 +749,7 @@
       "Removing the login page from the cache",
       "Asking for the name of the next person"
      ],
-     "explain": "The session was closed, the local copies were not. Link each piece of data to an account, and erase it on logout, after offering to send what is still waiting."
+     "explain": "The session was closed, the local copies were not. Link each piece of data to an account, and erase it on logout, after dealing with what is still waiting: once the session is closed, it can no longer be sent."
     }
    ]
   },
@@ -765,7 +765,7 @@
    "explain": "By dint of answering yes, people no longer read. Undoing corrects the mistake once it has been seen. Keep the question for what really cannot be recovered.",
    "variants": [
     {
-     "prompt": "The page waits 10 seconds before sending a deletion, to allow an undo. The tab is closed after 3 seconds. What happens?",
+     "prompt": "The page waits 10 seconds before sending a deletion, to allow an undo. Nothing else keeps a trace of it. The tab is closed after 3 seconds. What happens?",
      "choices": [
       "The deletion is never sent",
       "The deletion is sent on closing",
@@ -779,7 +779,7 @@
   {
    "kind": "case",
    "title": "The search that goes backwards",
-   "scenario": "A site for renting flats. Someone types \"par\" then \"paris\". The first answer takes 900 ms, the second 200 ms.",
+   "scenario": "A site for renting flats. Two requests leave: \"par\", then \"paris\" 100 ms later. The first answer takes 900 ms, the second 200 ms.",
    "steps": [
     {
      "prompt": "What does the person see in the end?",
@@ -789,10 +789,10 @@
       "A mixture of both lists",
       "The list, without results"
      ],
-     "feedback": "\"paris\" is displayed after 200 ms, then the answer for \"par\" replaces it. The field says one thing, the list says another."
+     "feedback": "\"paris\" is displayed first, then the answer for \"par\" replaces it. The field says one thing, the list says another."
     },
     {
-     "prompt": "A colleague adds a pause of 300 ms before each request. Is that enough?",
+     "prompt": "A colleague waits for 300 ms without typing before sending a request. Is that enough?",
      "choices": [
       "No: two answers can still cross",
       "Yes: the requests are now spaced out",
@@ -809,7 +809,7 @@
       "Ask the server to reply in the right order",
       "Keep the longest list of the two received"
      ],
-     "feedback": "Compare the text asked for with the present text, or number the requests. Cancelling the previous one also saves work, on condition that you handle the cancellation."
+     "feedback": "Number the requests, and only display the answer to the last one. Comparing texts is not quite enough: people may come back to the same text. Cancelling the previous one also saves work, on condition that you handle the cancellation."
     }
    ],
    "explain": "It is not the order of the answers that counts, but the question they answer.",
@@ -839,7 +839,7 @@
         "Display the message in a paler shade of red",
         "Cancel only after three letters are typed"
        ],
-       "feedback": "If the signal of this request is aborted, leave without a message. Without any catch, a real failure would stay invisible for the person."
+       "feedback": "Keep the controller of each request in its own constant: c already names the next one. If the signal of this request is aborted, leave without a message. Without any catch, a real failure would stay invisible for the person."
       },
       {
        "prompt": "The network really fails. The old results are on the screen. What do you do?",
@@ -876,14 +876,14 @@
      "feedback": "The second tab had read the cart when it was empty. It adds the hat to its own copy and writes everything back, over the shoes."
     },
     {
-     "prompt": "What is the smallest correction?",
+     "prompt": "These clicks never fall at the same instant. What is the smallest correction?",
      "choices": [
       "Read the storage again inside add",
       "Forbid the opening of a second tab",
       "Save the cart again every second",
       "Replace localStorage with a cookie"
      ],
-     "feedback": "Reading, adding and writing then follow one another without a wait. It makes the loss very unlikely; a lock or a transaction would give a firmer guarantee."
+     "feedback": "Reading, adding and writing then follow one another. Two tabs working at the same instant could still collide: for a real guarantee, use a lock or a transaction."
     },
     {
      "prompt": "The customer continues on their phone, and finds an empty cart. What must change?",
@@ -903,7 +903,7 @@
    },
    "variants": [
     {
-     "scenario": "A mailbox open in three tabs. The person logs out in one of them. So that the others clear the screen:",
+     "scenario": "A mailbox open in three tabs. The person logs out in one of them, and the server has already closed the session. So that the others clear the screen:",
      "steps": [
       {
        "prompt": "Which tabs call clear() after the click?",
@@ -928,12 +928,12 @@
       {
        "prompt": "One of the tabs contained a reply not yet sent. What does clear() do with it?",
        "choices": [
-        "Keep it as a draft, tied to the account",
+        "Offer to keep it, tied to the account",
         "Send it at once, so as to lose nothing",
         "Leave it on the screen, for the next one",
         "Erase it, as security comes before all"
        ],
-       "feedback": "Sending it would be deciding in place of the person. Draft on the server if the session still allows it, before closing it. Leaving it displayed would show it to the next user."
+       "feedback": "Sending it would be deciding in place of the person. The best is to save drafts on the server before closing the session. On a shared computer, warn, then erase the local copy. Leaving it displayed would show it to the next user."
       }
      ],
      "explain": "Warning the other tabs is a comfort. Closing the session on the server is the protection.",
@@ -957,17 +957,17 @@
       "Somebody else removed their like just then",
       "The browser counted the click a second time"
      ],
-     "feedback": "The refresh was read before the like was recorded. It is correct for the server, and replaces what the page had anticipated."
+     "feedback": "Its figure was read at 0.9 s, before the like. It is correct for the server, and replaces what the page had anticipated."
     },
     {
-     "prompt": "How do you avoid this jump?",
+     "prompt": "How do you avoid this jump, while still answering the click at once?",
      "choices": [
       "Add the pending like to each refresh",
       "Stop the refreshing of the page for good",
       "Show the like after 1.5 s, not at once",
       "Hide the counter until the page is closed"
      ],
-     "feedback": "Displayed value: latest one from the server, plus the actions still waiting. When the like is confirmed, it leaves the waiting list. Take care not to count it twice at that moment."
+     "feedback": "Displayed value: latest one from the server, plus the actions still waiting. Give each action an identifier: as soon as the figure of the server includes the like, it leaves the waiting list. Otherwise it would be counted twice."
     },
     {
      "prompt": "The team wants to do the same everywhere. For which action do you refuse?",
@@ -983,7 +983,7 @@
    "explain": "Anticipate the display, not the truth: keep the two apart.",
    "code": {
     "lang": "text",
-    "src": "0.0 s   10    page loaded\n1.0 s   11    click on Like\n1.2 s   10    automatic refresh\n1.5 s   11    answer to the like"
+    "src": "0.0 s   10    page loaded\n1.0 s   11    click on Like\n1.2 s   10    refresh (read at 0.9 s)\n1.5 s   11    answer to the like"
    },
    "variants": [
     {
@@ -1041,10 +1041,10 @@
       "The reports did not have a number",
       "The time of saving was missing"
      ],
-     "feedback": "Awa thought that the reports were at the office. \"On this tablet, not yet sent: 2\" would have led to a stop near a network before going home."
+     "feedback": "Awa thought that the reports were at the office. \"On this tablet only: 2\" would have led to a stop near a network before going home."
     },
     {
-     "prompt": "Another day, on return of the network: report 1 goes through, report 2 is refused (422), report 3 is waiting. What do you do?",
+     "prompt": "Another day, on return of the network: report 1 goes through, report 2 is refused (422), report 3, which does not depend on it, is waiting. What do you do?",
      "choices": [
       "Put 2 aside, visibly, and send 3",
       "Send 2 again until it goes through",
@@ -1061,7 +1061,7 @@
       "The number of the previous report plus 1",
       "The name of the street of the building"
      ],
-     "feedback": "crypto.randomUUID() gives an identifier with practically no risk of duplicates. The server keeps it, and recognizes the report if it is sent twice."
+     "feedback": "crypto.randomUUID() gives an identifier with practically no risk of duplicates. If the server keeps it and checks it, it can recognize a report sent twice."
     }
    ],
    "explain": "Offline, three questions: where is the work, in what order does it leave, what happens to refusals?",
@@ -1091,7 +1091,7 @@
         "Keep the comment, and drop the pressure",
         "Create a second report for this boiler"
        ],
-       "feedback": "The two changes do not touch each other. The page reads version 5 again, adds the comment, and sends with If-Match: 5. If someone was faster again, it starts over."
+       "feedback": "The two changes do not touch each other. The page reads version 5 again, adds the comment, and sends with If-Match: \"5\". If someone was faster again, it starts over."
       },
       {
        "prompt": "Next time, both have changed the pressure: 1.2 and 2.1. Who decides?",
@@ -1107,7 +1107,7 @@
      "explain": "The server detects the conflict, the program merges what it can, people settle the rest.",
      "code": {
       "lang": "text",
-      "src": "9:00   Awa reads version 4\n9:10   Tomas reads version 4\n9:20   Tomas saves: version 5\n9:40   Awa saves, If-Match: 4"
+      "src": "9:00   Awa reads version 4\n9:10   Tomas reads version 4\n9:20   Tomas saves: version 5\n9:40   Awa saves, If-Match: \"4\""
      }
     }
    ]
@@ -1115,7 +1115,7 @@
   {
    "kind": "case",
    "title": "Half a dashboard",
-   "scenario": "The home page of a bank loads three sources. The adverts have broken down.",
+   "scenario": "The home page of a bank loads three sources. The adverts have broken down: getAds() fails.",
    "steps": [
     {
      "prompt": "What do customers see?",
@@ -1135,7 +1135,7 @@
       "Load the adverts before the rest",
       "Try Promise.all again ten times"
      ],
-     "feedback": "Promise.allSettled, or a try per block: each one displays its result or its own error. The page reflects what has really arrived."
+     "feedback": "A try and a deadline per block: each one displays its result or its own error as soon as it is known. Promise.allSettled also works, but waits for the slowest."
     },
     {
      "prompt": "This time, the balance does not arrive. What do you write in its place?",
@@ -1178,7 +1178,7 @@
        "feedback": "One layer that repeats, a growing delay with some randomness, and respect for Retry-After if the server gives it. A shorter deadline would create still more attempts."
       },
       {
-       "prompt": "What does the page display in the meantime?",
+       "prompt": "The page still has recent figures. What does it display in the meantime?",
        "choices": [
         "The latest figures, with their time",
         "The latest figures, as if they were new",
@@ -1219,7 +1219,7 @@
       "Every ten minutes, exactly on time",
       "When the person thinks of doing it"
      ],
-     "feedback": "After about a second without typing, then at visibilitychange when the page becomes hidden. The most that can be lost is one sentence, not one hour."
+     "feedback": "After about a second without typing, regularly during long typing, then at visibilitychange when the page becomes hidden. A little text can still be lost, not one hour. Say so if a save fails."
     },
     {
      "prompt": "The editor is also used in a library. What do you add?",
@@ -1269,7 +1269,7 @@
         "All of them, as long as there is room",
         "One per month, on a date that is fixed"
        ],
-       "feedback": "For example one per minute for an hour, one per hour for a day, one per day after that. State the rule to people: these are also texts that they may want to erase for good."
+       "feedback": "For example one per minute for an hour, one per hour for a day, one per day for a year, then nothing older. State the rule to people: these are also texts that they may want to erase for good."
       }
      ],
      "explain": "Saving protects against breakdowns. Versions protect against mistakes.",

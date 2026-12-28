@@ -1,22 +1,22 @@
 from jslib import *
 card('queue-emptied-in-full','Queue emptied in full','The browser takes one task, then runs every promise callback waiting, including those added meanwhile, before the next task or the next display. A chain that feeds itself without end therefore freezes the page like an endless loop. To let clicks through, start a new task.','A then that starts itself again: no click, no display, and no error.','Running all the waiting promise callbacks before anything else gets its turn.')
 card('pause-even-when-ready','Pause even when ready','await sets the rest of the function aside, even if the value is already there, and the caller goes on. What comes before the first await runs at once, what comes after runs later. Adding or removing an await thus changes an order on which other code may silently rely.','await 5: the next line still waits for the current code to end.','Setting the rest of a function aside although its value needs no waiting.')
-card('world-changed-meanwhile','World changed meanwhile','Between two lines without await, no other code touches your variables. Across an await, it can. What you read before is then an old copy: read again afterwards, or calculate in one go. A single thread does not prevent two operations from mixing.','total += await price(): two calls together, one amount lost.','Distrusting a value read earlier, because other code ran during the wait.')
+card('world-changed-meanwhile','World changed meanwhile','Between two lines without await, no waiting task can cut in; only the functions you call yourself can change things. Across an await, others run. What you read before may be old: read again, or calculate in one go. A single thread does not prevent two operations from mixing.','total += await price(): two calls together, one amount lost.','Distrusting a value read earlier, because other code ran during the wait.')
 card('delay-as-a-minimum','Delay as a minimum','The number given to setTimeout means "not before", not "exactly at". The current code, the tasks in front and hidden tabs add to it. After several nested calls, browsers impose at least 4 ms. To know how much time has passed, subtract two times instead of counting ticks.','A clock that adds 1 per tick runs slow in a hidden tab.','Treating a timer as the earliest moment and not as an appointment.')
 card('click-made-by-a-script','Click made by a script','element.click() runs the listeners at once, inside your code: promises wait until it has ended. With the finger of a visitor, the stack is empty after each listener, and promises pass between two of them. A test can therefore see an order that no visitor will see.','b.click(): 1, 2, promise. By hand: 1, promise, 2.','Triggering listeners from code, in an order that differs from the real one.')
-card('promise-nobody-holds','Promise nobody holds','A promise neither awaited nor returned goes off alone. The caller thinks the work is done, the try around it does not see its error, and a test passes before the end. Return it, await it, or give it its own catch. forEach ignores all those created in its function.','list.forEach(async ...), then "All saved": nothing is saved yet.','Losing the end and the errors of work that was started without being awaited.')
+card('promise-nobody-holds','Promise nobody holds','A promise neither awaited nor returned goes off alone. The caller thinks the work is done, the try around it does not see its error, and a test passes before the end. Return it, await it, or give it its own catch. forEach ignores all those created in its function.','list.forEach(async ...), then "All saved": the saves may not be over.','Losing the end and the errors of work that was started without being awaited.')
 card('read-above-write-here','Read above, write here','Reading a property climbs through the prototypes until it is found. Assigning normally creates it on the object itself, and hides the one above. But push on an inherited array changes the array of everybody. This is how a setting leaks from one object to its neighbours.','a.tags.push("x") touches the parent, a.tags = ["x"] does not.','Knowing that lookups go up to the parent while assignments stay on the object.')
 card('one-each-or-one-for-all','One each or one for all','A method written in a class exists once, on the prototype. A field is created again for each object, even when it holds an arrow function. The arrow keeps its this, but takes memory per object, and hides a method of the same name written in a child class.','10,000 rows with 5 arrow fields: 50,000 functions.','Choosing between a shared method and a function copied into every object.')
-card('constructor-that-calls-too-early','Constructor that calls too early','The parent constructor runs before the fields of the child exist. If it calls a method that the child has redefined, this method finds undefined, and what it writes can then be overwritten by the fields. A constructor stores values; the work starts in a separate call.','init() fills in value, then the field value = "" erases it.','Using a child method before the object has finished being built.')
-card('type-that-crosses-a-frame','Type that crosses a frame','instanceof looks for a prototype, it does not judge the nature of a value. An array from an iframe has other prototypes, so instanceof Array says no. Two copies of a library give the same surprise. Array.isArray recognizes arrays from everywhere; for your own data, check the shape.','[] from an iframe: instanceof Array is false.','Recognizing a value that was built by another window or another copy.')
+card('constructor-that-calls-too-early','Constructor that calls too early','The parent constructor runs before the fields of the child exist. If it calls a method that the child has redefined, this method finds undefined, or an error for a private field, and what it writes can then be overwritten. A constructor stores values; the work starts in a separate call.','init() fills in value, then the field value = "" erases it.','Using a child method before the object has finished being built.')
+card('type-that-crosses-a-frame','Type that crosses a frame','By default, instanceof looks for a prototype, it does not judge the nature of a value. An array from an iframe has other prototypes, so instanceof Array says no. Two copies of a library give the same surprise. Array.isArray recognizes arrays from everywhere; for your own data, check the shape.','[] from an iframe: instanceof Array is false.','Recognizing a value that was built by another window or another copy.')
 card('reachable-therefore-kept','Reachable, therefore kept','An object is not freed because you have finished with it, but once no path leads to it any more: global variables, running code, active timers, listeners. Two objects that point to each other can leave together. To free something, find the path that remains and cut it.','history = [big], then big = null: the array still holds it.','Understanding that memory depends on the remaining paths and not on usefulness.')
-card('listener-that-holds-on','Listener that holds on','A listener keeps alive what its function uses. On window, which lasts as long as the page, it holds back a closed panel and its data. Remove it on closing, with the same function, or give the same AbortController signal to all the listeners of the panel and abort once.','addEventListener("resize", f, { signal }), then abort().','Detaching what was attached to the page when a part of the screen closes.')
+card('listener-that-holds-on','Listener that holds on','A listener keeps alive what its function uses. On window, which lasts as long as the page, it holds back a closed panel and its data. Remove it on closing, with the same function and the same capture option, or give the same AbortController signal to all the listeners of the panel and abort once.','addEventListener("resize", f, { signal }), then abort().','Detaching what was attached to the page when a part of the screen closes.')
 card('cache-that-never-forgets','Cache that never forgets','A Map keeps each entry until someone removes it. Used as a cache without a limit, it grows as long as the page lives. Give it a maximum size or an age. If the key is an object that belongs to others, a WeakMap lets the entry leave with it, but cannot be listed or counted.','20,000 searches kept in a tab that stays open all day.','Setting a limit on the results kept to avoid calculating them again.')
 card('leak-or-normal-use','Leak or normal use','Memory that rises proves nothing: cleaning takes place when the browser decides. Repeat the same action, force the cleaning in DevTools, and look at the floor. If it rises each time, compare two heap snapshots and read what retains the additional objects.','10 openings, cleaning, +20 MB; 10 more, cleaning, +20 MB again.','Comparing the memory left after cleaning before accusing the code.')
-card('identifier-that-changes','Identifier that changes','Beyond 9,007,199,254,740,991, a number no longer represents each integer. An id of 19 digits written as a number in JSON is rounded on reading, without any error. The server must send it as text. What is compared but never calculated has no reason to be a number.','The order ending in 993 is read as 992, which may exist.','Keeping long references as text so that they survive being read.')
+card('identifier-that-changes','Identifier that changes','Beyond 9,007,199,254,740,991, a number no longer represents each integer. An id of 19 digits written as a number in JSON may be rounded on reading, without any error. The safest is for the server to send it as text. What is compared but never calculated has no reason to be a number.','The order ending in 993 is read as 992, which may exist.','Keeping long references as text so that they survive being read.')
 card('rounding-that-builds-up','Rounding that builds up','A decimal calculation can round at each step, and the gaps add up. Count money in whole cents, decide when to round, and who receives the last cent. For measurements, compare with a margin suited to their size and not with ===. toFixed changes the display, not the calculation.','100 euros shared between 3: 33.33 each, and one cent to assign.','Controlling where small calculation gaps appear and who bears them.')
 card('day-read-as-an-instant','Day read as an instant','new Date("2027-03-14") means midnight in UTC. With a time but no zone, the text means local time. In New York, the first one displays 13 March. A birthday or an arrival is a day, not an instant: keep the text, or a Temporal.PlainDate in recent browsers.','Arrival typed on the 14th, displayed on the 13th in New York.','Avoiding a time zone for something that is only a square on the calendar.')
-card('day-that-lasts-23-hours','Day that lasts 23 hours','When the clocks change, a local day often lasts 23 or 25 hours. Adding 24 hours is thus not adding a day. As for 31 January plus one month, nothing says what it means: Date overflows into March. Choose the rule with the business, then calculate in days or months.','Alarm at 9:00, plus 24 hours: 10:00 after the change in spring.','Counting on the calendar rather than in fixed numbers of hours.')
+card('day-that-lasts-23-hours','Day that lasts 23 hours','When the clocks change by an hour, a local day lasts 23 or 25 hours; a few places shift by less. Adding 24 hours is thus not adding a day. And 31 January plus one month? Date overflows into March. Choose the rule with the business, then calculate in days or months.','Alarm at 9:00, plus 24 hours: 10:00 after the change in spring.','Counting on the calendar rather than in fixed numbers of hours.')
 card('values-on-demand','Values on demand','A generator calculates each value when it is asked for. It avoids a large array and allows an endless series, but a single pass uses it up: a second loop finds nothing. Leaving a loop early closes it and runs its finally. To read it twice, create it again.','[...g].length is 2, then [...g].length is 0.','Producing a series step by step, for one reader and one pass.')
 card('work-sent-elsewhere','Work sent elsewhere','A worker calculates without blocking the page, but does not see its variables. Messages are copied: functions are refused, class methods are lost. An ArrayBuffer can be transferred without a copy, and the sender then loses it. A short task can cost more to send than to do.','3 seconds of calculation: worth it. 1 ms on 40 MB: probably not.','Moving a long calculation off the page while weighing the cost of messages.')
 
@@ -47,7 +47,7 @@ function again() {
 }
 again()
 ''',['end: the chain blocks the timer','T: its 10 ms are over well before','T: timers go in front of promises','end: a timer waits for 200 ms or more'],'For 200 ms, each promise adds another one to the queue, which is never empty. The timer, the clicks and the display wait. Without the end condition, the page would stay frozen.',want='end, T',wait=400),
-  J('Each step goes through setTimeout. What is printed first?','''
+  J('Each step goes through setTimeout, in a visible tab that nothing else slows down. What is normally printed first?','''
 const end = Date.now() + 200
 setTimeout(() => console.log("T"), 10)
 function again() {
@@ -99,7 +99,7 @@ q(J('How long after the start is T printed, approximately?','''
 setTimeout(() => console.log("T"), 50)
 const end = Date.now() + 200
 while (Date.now() < end) {}
-''',['200 ms: once the loop is over','50 ms: in the middle of the loop','250 ms: the loop, then the delay','Never: the loop cancels the timer'],'The delay runs during the loop, but the callback needs the thread to be free. It starts as soon as the loop gives it back, late but without a second wait.',want='late',pre='var t0=performance.now();console.log=()=>{var d=performance.now()-t0;OUT.push(d>=195&&d<240?"late":String(d))}',wait=150),
+''',['200 ms: once the loop is over','50 ms: in the middle of the loop','250 ms: the loop, then the delay','Never: the loop cancels the timer'],'The delay runs during the loop, but the callback needs the thread to be free. It can start once the loop gives it back, or a little later if other work is waiting, but without a second full delay.',want='late',pre='var t0=performance.now();console.log=()=>{var d=performance.now()-t0;OUT.push(d>=195&&d<240?"late":String(d))}',wait=150),
   Q('A stopwatch adds 1 at each setInterval of 1,000 ms. After an hour in a hidden tab, it is late. What do you change?',['Display now minus the starting time','Ask for a tick every 100 ms instead','Add the missing seconds each minute','Replace setInterval with setTimeout'],'Browsers slow down timers in hidden tabs, and a tick can always be late. The difference between two times remains right, whatever the number of ticks.'))
 CL='''
 <button id="b">Go</button>
@@ -136,7 +136,7 @@ async function start() {
 start().then(
   v => console.log(v),
   e => console.log(e.message))
-''',['no network','old data','undefined','nothing at all'],'return load() hands over the promise and leaves the try before it fails. With return await load(), the catch would have seen the error and given the old data.'))
+''',['no network','old data','undefined','nothing at all'],'load() gives a promise that is already rejected, but returning it throws nothing inside the try. With return await load(), the catch would have seen the error and given the old data.'))
 q(J('a and b share the same parent. What does this print?','''
 const base = { tags: [], size: 1 }
 const a = Object.create(base)
@@ -201,7 +201,7 @@ const o = Object.create(
 console.log(
   o instanceof Array,
   Array.isArray(o))
-''',['true false','true true','false true','false false'],'instanceof only looks at the prototypes, and lets itself be fooled in both directions. It does not answer the question "is this really an array?".'))
+''',['true false','true true','false true','false false'],'Here instanceof only looks at the prototypes, and lets itself be fooled in both directions. It does not answer the question "is this really an array?".'))
 q(JV('Can the browser free these two objects?','''
 let a = { name: "A" }
 let b = { name: "B" }
@@ -210,7 +210,7 @@ b.friend = a
 a = null
 b = null
 ''',['Yes: no path leads to them any more','No: each one still holds the other','No: a loop blocks the cleaning','Yes, but only when the tab closes'],'What counts is the path from the page, not the links between them. Some old engines counted the links and got this case wrong; current ones do not.'),
-  JV('Can the browser free the large object?','''
+  JV('The page goes on using history after this code. Can the browser free the large object?','''
 let big = { data: "50 MB of rows" }
 const history = [big]
 big = null
@@ -237,11 +237,11 @@ cache.set("red shoes", [12, 40])
 console.log(cache.has("red shoes"))
 ''',['An error: text cannot be a key','true: the search has been kept','false: the entry has already left','undefined: a WeakMap hides its keys'],'A WeakMap follows the life of its key, and a text does not have one: the same text can be written again at any time. It suits keys that are objects, such as elements of the page.',want='Uncaught TypeError'))
 q(Q('A page goes from 80 to 140 MB in five minutes of use. What do you conclude?',['Nothing yet: cleaning may come later','A leak: the memory has nearly doubled','A leak: a page must remain stable','Nothing: 140 MB is always acceptable'],'The browser cleans when it judges it useful. Force the cleaning, repeat the same action, and look at whether the floor rises.'),
-  Q('You open and close the same panel 10 times, then force the cleaning: +20 MB. Again 10 times: +20 MB. What do you conclude?',['Each opening leaves something behind','The browser has forgotten to clean','The panel needs 20 MB to be displayed','The first opening fills a cache'],'A cache filled once would rise only the first time. Here the floor follows the number of openings. Compare two heap snapshots to see what is retained, and by whom.'))
+  Q('You open and close the same panel 10 times, then force the cleaning: +20 MB. Again 10 times: +20 MB. What do you conclude?',['These openings leave memory behind','The browser has forgotten to clean','The panel needs 20 MB to be displayed','The first opening fills a cache'],'A cache filled once would rise only the first time. Here the floor goes on rising with the openings, even if not every single one is to blame. Compare two heap snapshots to see what is retained, and by whom.'))
 q(J('What does this print?','''
 const t = '{"id": 9007199254740993}'
 console.log(JSON.parse(t).id)
-''',['9007199254740992','9007199254740993','9007199254740990','An error: id too large'],'This integer has no exact number, so the nearest possible one is taken, silently. The only sure repair is a text in the JSON: "id": "9007199254740993".'),
+''',['9007199254740992','9007199254740993','9007199254740990','An error: id too large'],'This integer has no exact number, so the nearest possible one is taken, silently. The simplest repair that works everywhere is a text in the JSON: "id": "9007199254740993".'),
   J('What does this print?','''
 const n = 9007199254740992
 console.log(n + 1 === n, n + 2 === n)
@@ -335,7 +335,7 @@ buy("Ana")
 buy("Tom")
 ''',[
   S('What is the result?',['Both have paid, and stock is -1','Ana has paid, and Tom is refused','Both have paid, and stock is 0','Nobody has paid, and stock is 1'],'Tom passes the test while Ana is paying: stock is still 1. Then each one removes a seat.'),
-  S('A colleague says: "One thread, so no conflict is possible." What do you answer?',['await lets the other purchase through','Node has in fact one thread per visitor','The conflict comes from the bank alone','It is true: the figure is a display error'],'One thread guarantees that no other JavaScript cuts in between two lines without await. The test and the subtraction are separated by one.'),
+  S('A colleague says: "One thread, so no conflict is possible." What do you answer?',['await lets the other purchase through','Node has in fact one thread per visitor','The conflict comes from the bank alone','It is true: the figure is a display error'],'One thread guarantees that no other purchase cuts in between two lines without await. The test and the subtraction are separated by one.'),
   S('What is the best correction on this server?',['Take the seat before the await','Test the stock again after the await','Add a pause before the first test','Write stock-- instead of stock - 1'],'Testing and reserving in one go closes the gap. Testing again afterwards would leave a person who has paid without a seat. If the payment fails, the seat must be given back.')],
  'Look for each await between a check and the action that depends on it.'),
  JC('The office now takes the seat before the payment. Ana\'s card is refused: pay throws an error.','''
@@ -347,9 +347,9 @@ async function buy(who) {
   return "sold"
 }
 ''',[
-  S('What does Tom receive, one minute later?',['"full", for a seat that nobody has','"sold", since the seat is free again','"full", because Ana has the seat','An error, the same one as Ana'],'The seat was taken, then the error left the function before anything gave it back. A success story was planned, not a failure.'),
+  S('The error of Ana is caught higher up, and the server goes on. What does Tom receive, one minute later?',['"full", for a seat that nobody has','"sold", since the seat is free again','"full", because Ana has the seat','An error, the same one as Ana'],'The seat was taken, then the error left the function before anything gave it back. A success story was planned, not a failure.'),
   S('Where do you give the seat back?',['In a catch, then throw the error again','In a finally, so in every single case','Before the await, just to be safe','In a timer, one hour after the error'],'A finally would also give it back after a successful payment. Throwing the error again lets the page announce the refusal. An answer that never came needs separate treatment.'),
-  S('Tomorrow there will be 3 servers, each with this code. Is that enough?',['No: the database must reserve the seat','Yes: each server has a single thread','Yes, if all three start together','No: the three need the same clock'],'Three variables named stock make three different truths. An update such as "remove 1 if stock is above 0", done by the database, decides for everyone.')],
+  S('Tomorrow there will be 3 servers, each with this code. Is that enough?',['No: a shared place must reserve the seat','Yes: each server has a single thread','Yes, if all three start together','No: the three need the same clock'],'Three variables named stock make three different truths. An update such as "remove 1 if stock is above 0", done in one go by a shared database, decides for everyone.')],
  'Reserve in one go, give back on failure, and in the place that everybody shares.'))
 js('stock A',X[-1]['code']['src'],'-1 2',pre='var P=0;async function pay(){P++;await null}',expr='stock+" "+P')
 js('stock B',X[-1]['variants'][0]['code']['src'],'refused, full',pre='async function pay(){await null;throw Error("refused")}',post='buy("Ana").catch(e=>console.log(e.message)).then(()=>buy("Tom")).then(v=>console.log(v))')
@@ -362,9 +362,9 @@ after 10 openings         85 MB
 after 20 openings        110 MB
 after 30 openings        135 MB
 ''',[
-  S('How much does each opening leave behind?',['2.5 MB','25 MB','4.5 MB','0.4 MB'],'(135 - 60) / 30. The rise is regular, and it survives the cleaning: this looks very much like a leak.'),
+  S('How much memory stays per opening, on average?',['2.5 MB','25 MB','4.5 MB','0.4 MB'],'(135 - 60) / 30. The rise is regular, and it survives the cleaning: this looks very much like a leak.'),
   S('What is the next thing to look at?',['What retains the extra objects','The total size of the scripts','The time that a cleaning takes','The number of rows in the database'],'Two heap snapshots, before and after ten openings, show the extra objects. For each one, DevTools gives the path which keeps it alive.'),
-  S('The path goes through a resize listener on window. What do you do?',['Remove it when the panel closes','Reload the page every two hours','Set the panel to null on closing','Move the listener into the panel file'],'The panel can be reached from window through its listener. Setting your own variable to null would not cut that path.')],
+  S('The path goes from window to a resize listener, which holds the panel itself. What do you do?',['Remove it when the panel closes','Reload the page every two hours','Set the panel to null on closing','Move the listener into the panel file'],'The panel can be reached from window through its listener. Setting your own variable to null would not cut that path.')],
  'Repeat, clean, compare, then cut the path that remains.','text'),
  JC('Another page. A colleague announces a leak, with these figures:','''
 at the start              60 MB
@@ -384,10 +384,10 @@ const d = new Date(typed)
 console.log(d.getDate())
 ''',[
   S('Where does the gap come from?',['The text is read as midnight in UTC','The clocks change on 14 March there','getDate() counts the days from zero','The server is in the wrong country'],'At midnight in UTC, it is 19:00 or 20:00 the day before in New York. The change of time is a coincidence here: the gap exists in January too.'),
-  S('In what form do you keep an arrival?',['A day, without a time or a zone','An instant in UTC, at midnight','An instant in UTC, at noon','A number of days since 1970'],'"The 14th" is the 14th at the hotel, wherever the customer is. The text 2027-03-14 says it exactly, as does a Temporal.PlainDate.'),
+  S('In what form do you keep an arrival?',['A day, without a time or a zone','An instant in UTC, at midnight','An instant in UTC, at noon','An instant, at midnight for the customer'],'"The 14th" is the 14th at the hotel, wherever the customer is. The text 2027-03-14 says it exactly, as does a Temporal.PlainDate.'),
   S('A colleague adds 12 hours, "to be in the middle of the day". What do you say?',['It fails further east: New Zealand','It is right for all countries','It fails in Paris, but only in winter','It works, but not on phones'],'Noon in UTC is already the next day from UTC+12 onwards, so in New Zealand. The repair moves the defect to people who will be less often heard.')],
  'A day on the calendar is not an instant. Treating it as one makes it move.'),
- JC('A course takes place every Monday at 9:00 in Paris. In winter, "08:00 in UTC" was saved. Clocks go forward on 28 March 2027. On Monday 29:','''
+ JC('A course takes place every Monday at 9:00 in Paris, with no end date. In winter, "08:00 in UTC" was saved. Clocks go forward on 28 March 2027. On Monday 29:','''
 const t = "2027-03-29T08:00Z"
 const d = new Date(t)
 console.log(d.toLocaleTimeString(
@@ -397,7 +397,7 @@ console.log(d.toLocaleTimeString(
   S('What time does the calendar display?',['10:00:00','09:00:00','08:00:00','11:00:00'],'In summer, Paris is two hours ahead of UTC. The instant has not moved, the time on the wall has: a pupil who trusts it arrives one hour late.'),
   S('What had to be saved for this course?',['Monday, 9:00, Europe/Paris','08:00 in UTC, and the city','Monday, 9:00, and "+01:00"','The instant of each course, in UTC'],'The rule is a time on the wall in a place. "+01:00" is only valid in winter. The name of the zone allows each instant to be calculated, even if the law changes.'),
   S('And for a payment received yesterday at 9:00?',['Its instant, in UTC','Its day, without a time','Its time, without a zone','Its weekday, and its zone'],'The past no longer changes: an instant describes it without ambiguity. It can be displayed afterwards in the zone of the reader.')],
- 'Past event: an instant. Future appointment: a local time and a place. Birthday: a day.'))
+ 'Past event: an instant. Appointment that follows the local clock: a local time and a place. Birthday: a day.'))
 js('hotel A',X[-1]['code']['src'],'13')
 js('hotel Auckland','','14, 15, 13',pre='for(const [t,z] of [["2027-03-14T12:00Z","America/New_York"],["2027-03-14T12:00Z","Pacific/Auckland"],["2027-01-14","America/New_York"]])console.log(new Date(t).toLocaleDateString("en-GB",{timeZone:z,day:"numeric"}))')
 js('cours B',X[-1]['variants'][0]['code']['src'],'10:00:00')
@@ -410,7 +410,7 @@ console.log(JSON.parse(a).id ===
   JSON.parse(b).id)
 ''',[
   S('What does this code print?',['true: both give the same number','false: the last digit is different','false: they are two separate objects','An error: these ids are too long'],'The first one has no exact number and is rounded to the second. There is no message: the file is simply wrong.'),
-  S('Where do you correct first?',['In the JSON: ids sent as text','In the page: === replaced with ==','In the page: Math.round on each id','In the page: BigInt(id) after reading'],'After JSON.parse, the last digit is already lost: neither BigInt nor a rounding will bring it back. If the service refuses, the original text must be read before the conversion.'),
+  S('Where do you correct first?',['In the JSON: ids sent as text','In the page: === replaced with ==','In the page: Math.round on each id','In the page: BigInt(id) after reading'],'After JSON.parse, the last digit is already lost: neither BigInt nor a rounding will bring it back. If the service refuses, recent browsers let the second argument of JSON.parse read the original digits, in context.source.'),
   S('And the parcels already saved?',['Compare them again with the service','Leave them: the error is very small','Add 1 to all of the saved ids','Delete all of the ids that are even'],'A rounded id can be that of another real parcel: nothing distinguishes it in your database. Only the source, reread as text, allows them to be sorted out.')],
  'An id is a name written with digits. We do not calculate with names.'),
  JC('An invoice displays 1.05, but the check "amount expected" refuses it.','''
@@ -444,7 +444,7 @@ copy to the worker        60 ms
 filter                     1 ms
 copy of the result         2 ms
 ''',[
-  S('What do you do with this filter?',['Run it in the page: 1 ms','Give it a second worker','Send it twice as often','Copy the 40 MB in advance'],'63 ms instead of 1, and the copy also occupies the page. A worker is worthwhile when the calculation largely exceeds the transport.'),
+  S('This filter runs once, and also takes 1 ms in the page. What do you do with it?',['Run it in the page: 1 ms','Give it a second worker','Send it twice as often','Copy the 40 MB in advance'],'63 ms instead of 1, and the copy also occupies the page. A worker is worthwhile when the calculation largely exceeds the transport, or when one copy serves many calculations.'),
   S('Another calculation takes 2 seconds on an ArrayBuffer of 40 MB. How do you send it?',['By transferring it, without a copy','By converting it into JSON text first','By sending it number by number','By putting it in a global variable'],'The calculation deserves a worker, and the buffer changes owner instead of being copied. JSON would add two conversions, and a worker does not see the variables of the page.'),
   S('Just after the transfer, the page draws from this buffer, and the drawing is empty. Why?',['The page no longer owns this memory','The worker has filled it with zeros','A transfer takes at least 2 seconds','The buffer can only be read once'],'Its size is now 0 on the page side. Wait for the worker to transfer it back, or keep a copy of the part needed for the drawing.')],
  'Before sending work elsewhere, count the journey there and back.','text'))
@@ -460,7 +460,7 @@ async function saveAll(list) {
   return "all saved"
 }
 ''',[
-  S('What does the code that calls saveAll receive?',['"all saved", before the refusal','The error of "b", in its catch','"all saved", after three attempts','Nothing: the function stays blocked'],'forEach starts the saves and holds no promise. The refusal arrives later, in the console, without anyone being able to link it to the import.'),
+  S('The code writes await saveAll(list), and each save takes a moment. What does it receive?',['"all saved", without waiting','The error of "b", in its catch','"all saved", after three attempts','Nothing: the function stays blocked'],'forEach starts the saves and ignores their promises. The refusal arrives apart, in the console, without anyone being able to link it to the import.'),
   S('Which line makes the function wait and fail properly?',['await Promise.all(list.map(save))','await list.forEach(save)','list.map(async x => await save(x))','try { list.forEach(save) } catch {}'],'map gives the promises, Promise.all waits for them, await transmits the error. forEach returns undefined: waiting for it waits for nothing. This applies if save only uses its first argument.'),
   S('With Promise.all, "b" fails among 100 rows. What do you know about the others?',['Nothing: they continue without you','All of them have been cancelled','All of them have been saved','Those before "b" have been saved'],'Promise.all gives up waiting at the first error, but stops nothing. To say which rows went through, use Promise.allSettled and display the result of each one.')],
  'Whoever starts a promise must decide who waits for it and who hears its error.'),

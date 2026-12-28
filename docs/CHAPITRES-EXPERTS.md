@@ -16,7 +16,7 @@
 
 Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 5 en JavaScript (`js-w4` : `js-deep-1`, `js-perf-1`, `js-state-1`, `js-arch-1` et `js-live-1`, les chapitres 6 à 10).
 
-**La série JavaScript est complète** : plus aucun chapitre prévu à écrire. Monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
+**La série JavaScript est complète** : plus aucun chapitre prévu à écrire. Relue par ChatGPT le 28 décembre 2026 : 113 remarques vérifiées une par une, 2 écartées. Monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
 
 | Ordre | Chapitre | La décision à savoir prendre | Sujets principaux | Déjà dans l'app, à ne pas répéter |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ Les chapitres 7 et 9 dépassent JavaScript : leur texte le dit. React et Next.js
 - Bonne réponse en premier dans la source (l'app mélange). Elle fait au plus 1,25 fois la plus longue mauvaise, et la part affichée « plus longue » reste sous 0,30. Mauvaises réponses plausibles.
 - Chaque version a sa propre explication, et son énoncé se comprend seul : l'app peut montrer la version B sans la A. Un cas a du code dans toutes ses versions, ou dans aucune. Lignes de code de 38 caractères au plus. Pas de tableau dans un cas : l'app ne les affiche pas.
 - Pas de tiret long, de points de suspension ni d'accent grave dans la prose. Pas de lettre accentuée : un test y voit du français.
-- Éviter « always », « impossible », « costs nothing ». Distinguer ce que la norme garantit de ce qu'un navigateur montre. Donner les conditions d'une formule.
+- Éviter « always », « impossible », « costs nothing ». Distinguer ce que la norme garantit de ce qu'un navigateur montre. Donner les conditions d'une formule. Écrire dans l'énoncé la condition qui rend la réponse certaine : c'était le défaut le plus fréquent relevé à la relecture.
 - Sources officielles consultées avant d'écrire, citées dans le compte rendu avec leur lien.
 - **Toute réponse sur du code est mesurée** : exécutée, sur le code affiché, dans Chrome et Firefox (ou Node pour du JavaScript sans page). Une réponse non mesurée est signalée.
 

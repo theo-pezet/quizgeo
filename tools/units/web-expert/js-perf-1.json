@@ -42,7 +42,7 @@
    "slug": "four-parts-of-the-lcp",
    "level": "avance",
    "term": "Four parts of the LCP",
-   "definition": "Waiting for the server, delay before the image is requested, download, delay before it is drawn: the four add up to the LCP. Work on the largest one. Beware: shortening one can lengthen another, if the image then waits for a script or a style sheet before being drawn.",
+   "definition": "Waiting for the first byte (network and server), delay before the image is requested, download, delay before it is drawn: the four add up to the LCP. Work on the largest one. Beware: shortening one can lengthen another, if the image then waits for a script or a style sheet before being drawn.",
    "example": "0.4 + 1.9 + 0.5 + 0.2 s: compressing the image only touches 0.5.",
    "alts": [
     "Cutting the wait for the main content into stages to find the dominant one."
@@ -62,7 +62,7 @@
    "slug": "everything-is-urgent",
    "level": "avance",
    "term": "Everything is urgent",
-   "definition": "Priorities share out a limited connection. Ten files preloaded compete with the one that matters. Reserve preload and fetchpriority=\"high\" for one or two resources that you have seen arrive late, then measure. A font preloaded without crossorigin is downloaded twice.",
+   "definition": "Priorities share out a limited connection. Ten files preloaded compete with the one that matters. Reserve preload and fetchpriority=\"high\" for one or two resources that you have seen arrive late, then measure. A font preloaded without crossorigin may be downloaded twice.",
    "example": "6 fonts preloaded: the main image arrives after them.",
    "alts": [
     "Keeping early requests for the rare files that really come too late."
@@ -72,7 +72,7 @@
    "slug": "pixels-nobody-sees",
    "level": "avance",
    "term": "Pixels nobody sees",
-   "definition": "A photo has two weights: the file, which travels, and the decoded image, about 4 bytes per pixel in memory. A better format reduces the first one only. Displaying 4,000 × 3,000 pixels in a box of 400 costs on both sides: give several sizes and let the browser choose.",
+   "definition": "A photo has two weights: the file, which travels, and the decoded image, often 4 bytes per pixel in memory. A better format reduces the first one only. Displaying 4,000 × 3,000 pixels in a box of 400 costs on both sides: give several sizes and let the browser choose.",
    "example": "4,000 × 3,000 × 4 bytes: 48 MB, even for a file of 300 KB.",
    "alts": [
     "Matching picture dimensions with their place on the screen, beyond the file format."
@@ -112,7 +112,7 @@
    "slug": "read-then-write",
    "level": "avance",
    "term": "Read, then write",
-   "definition": "Asking for a size just after changing a style forces the browser to calculate the layout at once. In a loop that alternates the two, it starts again at each turn. Read all the sizes first, then write all the changes: one calculation is enough. The code does the same thing, in another order.",
+   "definition": "Asking for a size just after changing a style can force the browser to calculate the layout at once. In a loop that alternates the two, it starts again at each turn. Read all the sizes, then write all the changes: one calculation is enough, if no size depends on another.",
    "example": "500 boxes, alternating: 500 layouts. Grouped: one or two.",
    "alts": [
     "Grouping measurements before changes to avoid repeated layout calculations."
@@ -132,7 +132,7 @@
    "slug": "place-for-latecomers",
    "level": "avance",
    "term": "Place for latecomers",
-   "definition": "Advert, banner, image, message: what arrives late pushes what is being read, and the finger lands on the wrong button. Reserve its probable height, or lay it over the page. A movement in the half second after a click is not counted in the CLS; one that arrives later is.",
+   "definition": "Advert, banner, image, message: what arrives late pushes what is being read, and the finger lands on the wrong button. Reserve its probable height, or lay it over the page. A jump in the half second after a click is not counted in the CLS; a visible one that arrives later can be.",
    "example": "min-height: 250px for the advert, even if it stays empty.",
    "alts": [
     "Reserving room for content that is not there yet so that nothing jumps."
@@ -142,7 +142,7 @@
    "slug": "same-weight-other-cost",
    "level": "avance",
    "term": "Same weight, other cost",
-   "definition": "200 KB of image and 200 KB of JavaScript travel alike. But the code must then be read, compiled and run, on the same thread as the clicks, and on a modest phone several times more slowly than on yours. Compressing it shortens the journey, not the work on arrival.",
+   "definition": "200 KB of image and 200 KB of JavaScript travel alike. But the code must then be read, compiled and run. It runs on the thread of the clicks, and on a modest phone several times more slowly than on yours. Compressing it shortens the journey, not the work on arrival.",
    "example": "60 KB compressed on the network, 250 KB of code to process.",
    "alts": [
     "Counting the work that a file asks of the phone after its download."
@@ -162,7 +162,7 @@
    "slug": "async-is-not-free",
    "level": "avance",
    "term": "async is not free",
-   "definition": "async and defer prevent an external script from blocking the reading of the page. They do not reduce the work it does afterwards, on the thread of the clicks. To know its real cost, block it and compare. Then ask who uses it, and whether it can wait for a click.",
+   "definition": "async and defer let the page be read while an external script downloads. async runs it as soon as it is ready, defer after the reading. Neither reduces its work on the thread of the clicks. Block it to know its cost, then ask who uses it.",
    "example": "Chat widget: 300 ms of work per visit, opened by 1 visitor in 100.",
    "alts": [
     "Measuring the work done by a supplier script and not only the way it loads."
@@ -172,7 +172,7 @@
    "slug": "old-now-fresh-next",
    "level": "avance",
    "term": "Old now, fresh next",
-   "definition": "stale-while-revalidate lets a cache serve an expired copy at once, while it asks for a new one in the background. The next visitor benefits from it. Fine for a list of articles, dangerous for a balance or a stock. Not all browsers apply it: check the cache concerned.",
+   "definition": "stale-while-revalidate lets a cache serve an expired copy at once, while it asks for a new one in the background. Once it has arrived, the next visitors benefit from it. Fine for a list of articles, dangerous for a balance or a stock. Not all browsers apply it: check the cache concerned.",
    "example": "max-age=60, stale-while-revalidate=300",
    "alts": [
     "Accepting a slightly outdated copy to avoid a wait, where the content allows it."
@@ -202,7 +202,7 @@
    "slug": "when-to-stop",
    "level": "avance",
    "term": "When to stop",
-   "definition": "Set the target before starting: which page, which visitors, which figure. Once it is reached for the slowest quarter too, the next hour is often worth more elsewhere. Protect the result: a limit on the size of the code, checked at each change, and an alert on the figures of visitors.",
+   "definition": "Set the target before starting: which page, which visitors, which figure. Once three visits out of four reach it, look at the slowest ones; the next hour is often worth more elsewhere. Protect the result: a limit on the size of the code, checked at each change, and an alert on the figures of visitors.",
    "example": "Target 2.5 s, 1.9 obtained: watch, and move on to something else.",
    "alts": [
     "Deciding in advance what is enough, then guarding it against slow decline."
@@ -212,14 +212,14 @@
  "exercises": [
   {
    "kind": "qcm",
-   "prompt": "Eight visits, in seconds: 1, 1, 1, 2, 2, 3, 9, 13. The average is 4. What does the 75th percentile say here?",
+   "prompt": "Eight visits, in seconds: 1, 1, 1, 2, 2, 3, 9, 13. The average is 4. We take as 75th percentile the first time that 75% of visits do not exceed. What does it say here?",
    "choices": [
-    "3 s: six visits out of eight do as well",
+    "3 s: six visits out of eight stay within it",
     "4 s: it is another name for the average",
     "9 s: one looks at the seventh visit",
     "13 s: one keeps the slowest visit"
    ],
-   "explain": "6 out of 8 is 75%, and the sixth visit takes 3 seconds. The average is pulled up by two visits, which deserve their own investigation. Tools may calculate slightly differently on such small lists.",
+   "explain": "6 out of 8 is 75%, and the sixth visit takes 3 seconds. The average is pulled up by two visits, which deserve their own investigation. Other tools use another formula, which gives another figure on such small lists.",
    "variants": [
     {
      "prompt": "The 75th percentile is 2.3 s: \"good\". Which question remains?",
@@ -229,7 +229,7 @@
       "How can we get to zero seconds?",
       "Which visits must we remove?"
      ],
-     "explain": "One visit in four is slower, sometimes by a lot. If they are all on the same phones or in the same country, it is a problem with a face, and not bad luck."
+     "explain": "Up to one visit in four is slower, sometimes by a lot. If they are all on the same phones or in the same country, it is a problem with a face, and not bad luck."
     }
    ]
   },
@@ -247,18 +247,18 @@
     {
      "prompt": "Phones have gone from 4.0 to 3.8 s, computers from 2.0 to 1.9. Yet the total average rises. Is this possible?",
      "choices": [
-      "Yes: phones are now more numerous",
+      "Yes: phones weigh more in the mix",
       "No: one of the three figures is wrong",
       "Yes: averages rise during each week",
       "No: a total follows all of its parts"
      ],
-     "explain": "With more slow visits in the mixture, the total goes up although everybody has gained. Present the groups, then the total."
+     "explain": "With more slow visits in the mixture, the total goes up although each group has gained. Present the groups, then the total."
     }
    ]
   },
   {
    "kind": "qcm",
-   "prompt": "The simulated test gives 98 out of 100. Visitors have a poor response to clicks. Who do you believe?",
+   "prompt": "The simulated test, which only loads the page, gives 98 out of 100. Visitors have a poor response to clicks. Who do you believe?",
    "choices": [
     "Visitors: the test did not click",
     "The test: it is more repeatable",
@@ -288,10 +288,10 @@
     "A server that responds in 0.2 s",
     "A simpler style for the drawing"
    ],
-   "explain": "1.9 seconds out of 3 pass before the image is even requested. A lighter format would gain a few tenths at best.",
+   "explain": "The first byte is there after 0.4 s, and another 1.9 s pass before the image is even requested. A lighter format would gain a few tenths at best.",
    "variants": [
     {
-     "prompt": "The main image is now twice as light. The download is 0.4 s shorter, but the LCP does not move. What is the likely explanation?",
+     "prompt": "The main image is now twice as light. The download is 0.4 s shorter, decoding takes the same time, but the LCP does not move. What is the likely explanation?",
      "choices": [
       "The image was waiting to be drawn anyway",
       "The LCP does not take images into account",
@@ -321,7 +321,7 @@
       "Add loading=\"lazy\" to this image",
       "Turn the five images into one file"
      ],
-     "explain": "It is then requested at the same time as the script, not after it. The script takes over the existing image. With lazy, it would wait even longer."
+     "explain": "It is then discovered while the HTML is read, without waiting for the script. The script takes over the existing image. With lazy, it would wait even longer."
     }
    ]
   },
@@ -354,17 +354,17 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A photo of 4,000 × 3,000 pixels goes from 3 MB to 300 KB with a new format. How much memory does it take once decoded?",
+   "prompt": "A photo of 4,000 × 3,000 pixels goes from 3 MB to 300 KB with a new format. How much memory does it take once decoded in full, at 4 bytes per pixel?",
    "choices": [
     "About 48 MB, as before",
     "About 300 KB, like the file",
     "About 4.8 MB, ten times less",
     "About 3 MB, like the old file"
    ],
-   "explain": "4,000 × 3,000 × 4 bytes. The format shortens the journey; only fewer pixels reduce the decoded image. Browsers have their own savings, but the order of size remains.",
+   "explain": "4,000 × 3,000 × 4 bytes. The format shortens the journey, not the decoded image: for that, send fewer pixels. Browsers have their own savings, so the real figure may be lower.",
    "variants": [
     {
-     "prompt": "A thumbnail of 200 × 150 pixels, on a screen with 2 pixels per point. Which file is large enough?",
+     "prompt": "A thumbnail of 200 × 150 pixels, on a screen with 2 pixels per point. Which is the smallest file that stays sharp?",
      "choices": [
       "400 × 300 pixels",
       "200 × 150 pixels",
@@ -387,7 +387,7 @@
    "explain": "Your function was waiting for its turn. Another long task was running: often startup code or an external script. The profile shows its name.",
    "variants": [
     {
-     "prompt": "A click: 5 ms before the function, 20 inside, 400 for the display. What do you suspect?",
+     "prompt": "A click: 5 ms before the function, 20 inside, 400 of layout and drawing of a list. What do you suspect?",
      "choices": [
       "Thousands of elements changed at once",
       "An external script during the loading",
@@ -454,9 +454,9 @@
   },
   {
    "kind": "qcm",
-   "prompt": "500 boxes. Why is this loop slow?",
+   "prompt": "500 boxes, whose widths do not depend on each other. Why is this loop slow?",
    "choices": [
-    "Each reading forces a new layout",
+    "Each change makes the next reading costly",
     "offsetWidth reads the file on the disk",
     "A style can only be changed by a class",
     "for...of is slower than for on a list"
@@ -468,7 +468,7 @@
    },
    "variants": [
     {
-     "prompt": "500 boxes: all the widths are read, then all are written. What is the benefit?",
+     "prompt": "500 boxes, in an array, whose widths do not depend on each other: all are read, then all are written. What is the benefit?",
      "choices": [
       "A single layout serves all the readings",
       "None: there are two loops instead of one",
@@ -485,7 +485,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The page has no margin. Where is the top of the text, in pixels, after this script?",
+   "prompt": "The page has no margin. Where is the top edge of the paragraph, in pixels, after this script?",
    "choices": [
     "50: transform moves only the menu",
     "70: the menu pushes the text",
@@ -499,7 +499,7 @@
    },
    "variants": [
     {
-     "prompt": "The page has no margin, and the menu grows. Where is the top of the text now, in pixels?",
+     "prompt": "The page has no margin, and the menu grows. Where is the top edge of the paragraph now, in pixels?",
      "choices": [
       "70: the menu pushes the text",
       "50: the text has its own place",
@@ -537,13 +537,13 @@
       "No: filters are never counted",
       "Yes, but it counts for a half"
      ],
-     "explain": "The 500 ms after a click are set aside, because the person has asked for a change. If the results arrive 2 seconds later and push the page, the movement counts."
+     "explain": "The 500 ms after a click are set aside, because the person has asked for a change. If the results arrive 2 seconds later and push what is visible, the movement can count."
     }
    ]
   },
   {
    "kind": "qcm",
-   "prompt": "On a phone held upright, a block and its movement cover 75% of the screen, and it moves down by 25% of the height. What is the score of this movement?",
+   "prompt": "On a phone held upright, without any action by the person, a block and its movement cover 75% of the screen, and it moves down by 25% of the height. What is the score of this movement?",
    "choices": [
     "About 0.19, beyond the threshold of 0.1",
     "About 0.25, like the distance covered",
@@ -573,7 +573,7 @@
     "It cannot be compressed by a server",
     "It is downloaded again at each click"
    ],
-   "explain": "And this work occupies the thread that should respond to clicks. Decoding an image also costs, but browsers can generally do it elsewhere.",
+   "explain": "The browser prepares part of it in the background, but running it occupies the thread that should respond to clicks. Decoding an image also costs, but browsers can generally do it elsewhere.",
    "variants": [
     {
      "prompt": "A script of 250 KB arrives compressed at 60 KB. How much code does the phone have to process?",
@@ -619,10 +619,10 @@
     "async only works for your own domain",
     "The chat waits for a click from a visitor"
    ],
-   "explain": "async deals with the loading. The execution takes place where the clicks are handled. Block this domain in DevTools and measure again: you will have its real cost.",
+   "explain": "async frees the download, and lets the script run as soon as it is ready. The execution takes place where the clicks are handled. Block this domain in DevTools and measure again: you will have its real cost.",
    "variants": [
     {
-     "prompt": "A chat slows down every page and is opened by 1 visitor in 100. What do you propose?",
+     "prompt": "A chat slows down every page and is opened by 1 visitor in 100. The chat can wait. How do you spare the 99 others?",
      "choices": [
       "A light button, the chat after a click",
       "The chat first, and the page a little later",
@@ -642,16 +642,16 @@
     "An error: it has expired",
     "Nothing until 5 minutes"
    ],
-   "explain": "Between 60 and 360 seconds, the cache serves the old copy and asks for a new one in the background. The following visitor will have the new one.",
+   "explain": "Between 60 and 360 seconds, the cache serves the old copy and asks for a new one in the background. Once it has arrived, the following visitors will have it.",
    "code": {
     "lang": "text",
     "src": "Cache-Control: max-age=60,\n  stale-while-revalidate=300"
    },
    "variants": [
     {
-     "prompt": "A shared cache applies this header, and nobody has visited for 10 minutes. What does the next visitor receive?",
+     "prompt": "A shared cache applies this header, and its copy is 10 minutes old. The server works. What does the next visitor receive?",
      "choices": [
-      "A new one, after a wait",
+      "A checked copy, after a wait",
       "The old copy, at once",
       "The old copy, then an error",
       "Two copies, to be compared"
@@ -689,21 +689,21 @@
   },
   {
    "kind": "qcm",
-   "prompt": "This block is far below the screen, and its content measures 900 pixels. What height does it occupy for the moment?",
+   "prompt": "This block is far below the screen, so the browser is skipping its content of 900 pixels. What height does it occupy for the moment?",
    "choices": [
     "500 pixels: the estimate",
     "900 pixels: the content",
     "0 pixels: it is hidden",
     "4,000 pixels: the page"
    ],
-   "explain": "As long as the block is far away, its content is not laid out and the estimate stands in for it. On approaching, it takes 900: a good estimate avoids a jump of the scrollbar.",
+   "explain": "As long as the content is skipped, it is not laid out and the estimate stands in for it. On approaching, it takes 900: a good estimate avoids a jump of the scrollbar.",
    "code": {
     "lang": "html",
     "src": "<style>\n  .far { content-visibility: auto;\n    contain-intrinsic-size: 500px }\n</style>\n<div style=\"height:4000px\"></div>\n<div class=\"far\" id=\"far\">\n  <div style=\"height:900px\"></div>\n</div>"
    },
    "variants": [
     {
-     "prompt": "This block is far below the screen, without an estimated size. What height does it occupy for the moment?",
+     "prompt": "This block is far below the screen, so the browser is skipping its content. No size is estimated. What height does it occupy for the moment?",
      "choices": [
       "0 pixels: nothing represents it",
       "900 pixels: the content counts",
@@ -755,12 +755,12 @@
     {
      "prompt": "Your computer opens the page in 0.8 s. What does this say about visitors?",
      "choices": [
-      "Little: powerful machine, full cache",
+      "Little: one device, one network, once",
       "A lot: the code is the same for all",
       "A lot: 0.8 s is the best measurement we have",
       "Nothing: a page is slower at night"
      ],
-     "explain": "Slow down the processor and the network in DevTools, and empty the cache. Better still, borrow a modest phone. Your setup is probably one of the best that the site will meet."
+     "explain": "Slow down the processor and the network in DevTools, and empty the cache. Better still, borrow a modest phone. If you develop on a recent machine, your setup is better than that of many visitors."
     }
    ]
   },
@@ -770,7 +770,7 @@
    "scenario": "A travel shop. The main image appears after 3 seconds. The profile divides this time up:",
    "steps": [
     {
-     "prompt": "Marketing proposes a lighter format. What is the most that this could gain?",
+     "prompt": "Marketing proposes a lighter format. If only the download changes, what is the most that this could gain?",
      "choices": [
       "0.5 s, and probably less",
       "1.9 s, if it is very light",
@@ -830,7 +830,7 @@
        "feedback": "If the LCP falls without it, the cause is found. It is the quickest trial, and it does not require modifying the site."
       },
       {
-       "prompt": "Without the tool: 1.0 s. The team needs its tests. What do you propose?",
+       "prompt": "Without the tool: 1.0 s. The team needs its tests, and no longer wants to hide the page. What do you propose?",
        "choices": [
         "Choose the version on the server",
         "Hide the page for a shorter time",
@@ -901,7 +901,7 @@
         "40 ms",
         "15 ms"
        ],
-       "feedback": "The three add up. Beyond 200 ms, the response is no longer considered good."
+       "feedback": "The three add up. The threshold for a good response is 200 ms; the page itself is judged on many clicks, not on one."
       },
       {
        "prompt": "Where is the problem?",
@@ -935,13 +935,13 @@
   {
    "kind": "case",
    "title": "The figures that contradict each other",
-   "scenario": "Average loading time, before and after a campaign on phones:",
+   "scenario": "Average loading time. A release and a campaign on phones started on the same day:",
    "steps": [
     {
-     "prompt": "The manager reads the last line: \"The site has slowed down.\" What do you answer?",
+     "prompt": "The manager reads the last line: \"The site has slowed down on all devices.\" What do you answer?",
      "choices": [
       "Each group has gained time",
-      "It has: 3.4 is more than 3.0",
+      "Yes: 3.4 is more than 3.0",
       "The last line is miscalculated",
       "Campaigns slow down servers"
      ],
@@ -975,7 +975,7 @@
    },
    "variants": [
     {
-     "scenario": "An online bank. The simulated test and the visitors do not agree:",
+     "scenario": "An online bank. The simulated test only loads the home page. The two figures of visitors cover the same week:",
      "steps": [
       {
        "prompt": "How do you reconcile these figures?",
@@ -1024,9 +1024,9 @@
     {
      "prompt": "What does this test show?",
      "choices": [
-      "The chat costs about 140 ms per click",
+      "With the chat, the median click is 140 ms slower",
       "The chat has no effect: both work",
-      "The phone is too old for this shop",
+      "The phone is much too old for a shop like this",
       "The chat doubles the sales of the shop"
      ],
      "feedback": "Same device, same page, a single difference. With the usual reservation: it is this phone and this action, not all visitors."
@@ -1079,7 +1079,7 @@
         "A longer promotion, to be more certain",
         "A survey: \"Do you find us faster?\""
        ],
-       "feedback": "Half of the visitors with the old version, half with the new one, the same promotion for all. Last year had its own promotions and its own visitors."
+       "feedback": "Half of the visitors with the old version, half with the new one, the same promotion for all. This measures the whole change, chat on click included, and not speed alone. Last year had its own promotions and its own visitors."
       },
       {
        "prompt": "What can you write honestly today?",
@@ -1143,7 +1143,7 @@
    },
    "variants": [
     {
-     "scenario": "To speed up the \"My account\" page, someone changed a header. Since then, Lea has seen the name and the orders of Tom.",
+     "scenario": "To speed up the \"My account\" page, someone changed a header. Since then, Lea has seen the name and the orders of Tom. The CDN log shows that her page came from its cache.",
      "steps": [
       {
        "prompt": "What happened?",
@@ -1163,7 +1163,7 @@
         "Measure how much speed was gained",
         "Warn visitors that a delay is possible"
        ],
-       "feedback": "Stop the leak: no new copy, and no old one served. Then find out who saw what: it is a leak of personal data, and the person in charge of them must be informed at once."
+       "feedback": "Stop the leak: no new copy, and no old one served by the CDN. Browsers may keep theirs for ten minutes. Then find out who saw what: it is a leak of personal data, and the person in charge of them must be informed at once."
       },
       {
        "prompt": "How do you make this page faster without this risk?",
@@ -1187,7 +1187,7 @@
   {
    "kind": "case",
    "title": "Enough is enough",
-   "scenario": "A museum. Target set in January: 2.5 s, 200 ms and 0.1 for three visits out of four. In June:",
+   "scenario": "A museum. Target set in January: 2.5 s, 200 ms and 0.1 for three visits out of four. In June, calculated in the same way:",
    "steps": [
     {
      "prompt": "The developer proposes three more weeks to go down to 1.6 s. What do you say?",
@@ -1232,12 +1232,12 @@
       {
        "prompt": "The author says: \"It is only 96 KB.\" What do you answer?",
        "choices": [
-        "It is more than half of the current code",
+        "It adds 56% to the code of this page",
         "It is little: photos are a lot heavier",
         "It is acceptable, because the text is useful",
         "It is nothing with a good connection"
        ],
-       "feedback": "96 out of 172 is 56% more to process, on every article, for three words. Photos do not occupy the thread of the clicks in the same way."
+       "feedback": "From 172 to 268 KB is 56% more to process, on every article, for three words. Photos do not occupy the thread of the clicks in the same way."
       },
       {
        "prompt": "Which solution do you look at first?",

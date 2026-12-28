@@ -32,8 +32,8 @@
    "slug": "border-of-the-browser",
    "level": "avance",
    "term": "Border of the browser",
-   "definition": "With React Server Components, \"use client\" marks an entry point: this file and all that it imports go to the browser. Place it low, on the button and not on the page. A server component received as children stays on the server, even inside a client component.",
-   "example": "\"use client\" on the layout: the whole site follows.",
+   "definition": "With React Server Components, \"use client\" marks an entry point: this file and the imports that it uses go to the browser. Place it low, on the button and not on the page. A server component received as children stays on the server, even inside a client component.",
+   "example": "\"use client\" on the layout: all that it imports follows.",
    "alts": [
     "Placing the marker as low as possible so that less code is sent."
    ]
@@ -42,10 +42,10 @@
    "slug": "what-crosses-the-border",
    "level": "avance",
    "term": "What crosses the border",
-   "definition": "What the server passes to a client component is written in the page, even if nothing displays it. Passing the whole user also sends the email and the internal notes. Give only the necessary fields, from a function that chooses them, and look at the real response in the network tab.",
+   "definition": "What the server passes to a client component is written in the response, even if nothing displays it. Passing the whole user also sends the email and the internal notes. Give only the necessary fields, from a function that chooses them, and look at the real response in the network tab.",
    "example": "<Card name={user.name} /> rather than user={user}.",
    "alts": [
-    "Sending only the necessary fields, because the rest can be read by anyone."
+    "Sending only the necessary fields, because the rest can be read by whoever receives the page."
    ]
   },
   {
@@ -73,7 +73,7 @@
    "level": "avance",
    "term": "Platform first",
    "definition": "Browsers have learned to do a lot: dialog, popover, date fields, language formats, deep copies. The native version weighs nothing, follows the standards and stays up to date. Look at it first, with its limits: appearance, old browsers, special needs. A library must bring what is missing.",
-   "example": "<dialog>: focus kept inside, Escape to close, 0 KB.",
+   "example": "<dialog> with showModal(): page behind inactive, Escape to close, 0 KB.",
    "alts": [
     "Checking what the browser already offers before installing something."
    ]
@@ -92,7 +92,7 @@
    "slug": "exit-door",
    "level": "avance",
    "term": "Exit door",
-   "definition": "A supplier or a library called from sixty files holds the project. Surround it with a module of your own that speaks your language: pay(order), not the vocabulary of the supplier. On the day you leave, a single place changes. Keep this for what may well be replaced.",
+   "definition": "A supplier or a library called from sixty files holds the project. Surround it with a module of your own that speaks your language: pay(order), not the vocabulary of the supplier. On the day you leave, most of the work is in one place. Keep this for what may well be replaced.",
    "example": "payments.js is the only file that knows the supplier.",
    "alts": [
     "Isolating an external service behind a file that belongs to you."
@@ -142,7 +142,7 @@
    "slug": "module-shared-by-visitors",
    "level": "avance",
    "term": "Module shared by visitors",
-   "definition": "A module is evaluated once, then shared by all those who import it. In the browser, a variable in it belongs to one person. On a server, it belongs to all visitors of this process at the same time. Nothing personal there: pass the user as a parameter, or use a context tied to the request.",
+   "definition": "A module is generally evaluated once, then shared by all those who import it. In a page, its variable serves one person. On a server, it serves all the visitors handled by the same instance. Nothing personal there: pass the user as a parameter, or use a context tied to the request.",
    "example": "let user at the top of a server file: Ana sees \"Hello Tom\".",
    "alts": [
     "Avoiding personal data in a variable that the server keeps between requests."
@@ -162,10 +162,10 @@
    "slug": "one-application-or-several",
    "level": "avance",
    "term": "One application or several",
-   "definition": "Cutting a site into applications deployed separately solves a problem of teams, not of code. In exchange: several versions of the same tools, a common style to maintain, journeys that cross borders. Try clear borders in a single project first. Separate when waiting costs more.",
+   "definition": "Cutting a site into applications deployed separately mostly helps teams that hinder each other, or a part that must be isolated. In exchange: several versions of the same tools, a common style to maintain, journeys that cross borders. Try clear borders in a single project first.",
    "example": "4 people, 6 applications: more borders than people.",
    "alts": [
-    "Separating deployments only when the organization of teams requires it."
+    "Separating deployments only for a precise need, such as teams that block each other."
    ]
   },
   {
@@ -212,7 +212,7 @@
  "exercises": [
   {
    "kind": "qcm",
-   "prompt": "A product page is the same for everybody and changes twice a day. How do you produce it?",
+   "prompt": "A product page is the same for everybody, changes twice a day and is read thousands of times. How do you avoid doing the same work each time?",
    "choices": [
     "In advance, and again at each change",
     "On the server, again at each request",
@@ -235,7 +235,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The description of a product never changes, the stock changes every minute. What do you do?",
+   "prompt": "The description of a product never changes, the stock changes every minute and may appear a little after the rest. How do you reuse the most work?",
    "choices": [
     "Page in advance, stock asked for apart",
     "Whole page calculated at each request",
@@ -258,7 +258,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A page from the server is visible after 1 second, and active after 4. Someone taps on the menu at 2 seconds. What is likely?",
+   "prompt": "A page from the server is visible after 1 second, and active after 4. Someone taps at 2 seconds on the menu, which only opens with JavaScript. What is likely?",
    "choices": [
     "Nothing visible, or a late response",
     "The menu opens, but without a style",
@@ -291,7 +291,7 @@
    "explain": "The directive marks an entrance, and what this file imports follows. A large library imported here goes with it. Checked with React 19 and Next.js 16.",
    "code": {
     "lang": "js",
-    "src": "\"use client\"\nimport { format } from \"./dates\"\nexport function Card({ user }) {\n  // uses format and a state\n}"
+    "src": "\"use client\"\nimport { format } from \"./dates\"\nexport function Card({ user }) {\n  return format(user.date)\n}"
    },
    "variants": [
     {
@@ -312,7 +312,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "Card is a client component that only displays the name. What can a visitor find in the page received?",
+   "prompt": "This runs on the server. Card is a client component that only displays the name. What can a visitor find in the page received?",
    "choices": [
     "The name and the note",
     "The name, as it is displayed",
@@ -339,7 +339,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The button that calls this function is only displayed to administrators. Who can run it?",
+   "prompt": "The button that calls this function is only displayed to administrators. Nothing else checks the access. Who can trigger it?",
    "choices": [
     "Whoever can send the right request",
     "Administrators, as they see the button",
@@ -355,12 +355,12 @@
     {
      "prompt": "In a server function that changes an order, the login is checked. What else must be checked?",
      "choices": [
-      "That this order belongs to this person",
+      "That this person may change this order",
       "That the page was opened with a mouse",
       "That the button was visible on the screen",
       "That the order was displayed recently"
      ],
-     "explain": "Being logged in does not give rights over all the orders. Changing the number in the request is the simplest attack of all. Check the values received as well."
+     "explain": "Being logged in does not give rights over all the orders: a customer has theirs, an employee may have others. Changing the number in the request is the simplest attack of all. Check the values received as well."
     }
    ]
   },
@@ -376,7 +376,7 @@
    "explain": "The person reads, looks and can buy. Reserve the space for the reviews so that the page does not jump, and provide for the case where they do not arrive.",
    "variants": [
     {
-     "prompt": "The page is sent in pieces. After the first one, the server discovers that the product does not exist. What status does the browser receive?",
+     "prompt": "The page is sent in pieces, with a normal status. After the first piece, the server discovers that the product does not exist. What status has the browser received?",
      "choices": [
       "200: it left with the first piece",
       "404: the server corrects the status",
@@ -396,7 +396,7 @@
     "Yes, but only with the keyboard",
     "No, unless the button is larger"
    ],
-   "explain": "showModal() sets the rest of the page aside, places the focus in the dialog and handles Escape. Rewriting this correctly takes a long time. With show(), none of this happens.",
+   "explain": "showModal() sets the rest of the page aside, places the focus in the dialog and handles Escape. Rewriting this correctly takes a long time. With show(), the focus also moves in, but the page behind stays active.",
    "code": {
     "lang": "html",
     "src": "<button id=\"back\">Behind</button>\n<dialog id=\"box\">\n  <button>OK</button>\n</dialog>\n<script>\n  box.showModal()\n  back.focus()\n</script>"
@@ -460,7 +460,7 @@
       "A second supplier called in the 60 files",
       "A comment above each of the 60 calls"
      ],
-     "explain": "The files are moved one by one to this module, without changing supplier. The change will then take place in a single file. Doing both at the same time would mix up two sources of errors."
+     "explain": "The files are moved one by one to this module, without changing supplier. Most of the change will then take place in a single file, unless the new supplier works in another way. Doing both at the same time would mix up two sources of errors."
     }
    ]
   },
@@ -566,7 +566,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "This server handles two visitors at the same moment. What does it print?",
+   "prompt": "This server handles two visitors at the same moment. load() works, and does not touch user. What does it print?",
    "choices": [
     "Hello Tom, Hello Tom",
     "Hello Ana, Hello Tom",
@@ -580,7 +580,7 @@
    },
    "variants": [
     {
-     "prompt": "one.js and two.js each import box and add 1 to n. What is n worth then?",
+     "prompt": "one.js and two.js each import box and add 1 to n. They load the same instance of box. What is n worth then?",
      "choices": [
       "2: they share the same object",
       "1: each of them has its own copy",
@@ -611,14 +611,14 @@
    },
    "variants": [
     {
-     "prompt": "The same kind of code, with strict and noUncheckedIndexedAccess. What happens?",
+     "prompt": "The same kind of code, with strict and noUncheckedIndexedAccess. What does the type check say?",
      "choices": [
-      "It is refused: first may be undefined",
-      "It compiles, then fails when it runs",
-      "It compiles, and displays an empty line",
-      "It is refused: a list cannot be empty"
+      "An error: first may be undefined",
+      "Nothing, and it then fails when it runs",
+      "Nothing, and it displays an empty line",
+      "An error: a list cannot be empty"
      ],
-     "explain": "The type becomes string or undefined, and the code must handle the second case. Turned on from the start, this option costs little; on an old project, proceed by folder.",
+     "explain": "The type becomes string or undefined, and the code must handle the second case. By default, TypeScript still writes the JavaScript: let the check block the release. Turned on from the start, this option costs little; on an old project, proceed by folder.",
      "code": {
       "lang": "typescript",
       "src": "const list: string[] = []\nconst first = list[0]\nconsole.log(first.toUpperCase())"
@@ -628,14 +628,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "Four developers want to cut their site into six applications deployed separately. What do you ask?",
+   "prompt": "Four developers want to cut their site into six applications deployed separately. What do you ask first?",
    "choices": [
-    "Who is waiting for whom today?",
+    "What must be separate, and why?",
     "Which framework for each of the six?",
     "Why not eight, to be more flexible?",
     "What will the six be called?"
    ],
-   "explain": "This cutting serves teams that hinder each other. With four people, it adds versions, links and a common style to maintain, without removing any waiting.",
+   "explain": "Teams that hinder each other, or a part to be isolated, can justify it. Without such a need, four people inherit versions, links and a common style to maintain.",
    "variants": [
     {
      "prompt": "Two teams block each other at each release, in the same project. What do you try before separating it?",
@@ -674,7 +674,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The page is redesigned, without any change to the service. This test fails. Why?",
+   "prompt": "The page is redesigned: .btn-2 and .r3 no longer exist. Customers can still pay, but this test fails. Why?",
    "choices": [
     "It describes the code, not the service",
     "It waits for too short a time",
@@ -695,7 +695,7 @@
       "It passes, even without the button",
       "It fails: getByRole needs a class"
      ],
-     "explain": "It asks for what a person looks for. If the button lost its name, it would fail, and it would be right: a screen reader could not find it either.",
+     "explain": "It asks for what a person looks for. If the button lost its name, it would fail, and it would be right: a screen reader would announce a button without saying what it does.",
      "code": {
       "lang": "js",
       "src": "await page.getByRole(\"button\",\n  { name: \"Pay\" }).click()\nawait expect(\n  page.getByText(\"Paid\")\n).toBeVisible()"
@@ -749,7 +749,7 @@
       "Ask it never to have a breakdown",
       "Start the tests at a quieter time"
      ],
-     "explain": "Your tests must judge your code. A small separate check, which does not block releases, tells you whether the supplier still answers as expected."
+     "explain": "Your tests must judge your code. A small separate check tells you whether the supplier still answers as expected. A passing breakdown need not block a release; a change that breaks payment must."
     }
    ]
   },
@@ -866,7 +866,7 @@
    "scenario": "A site in production. Ana writes: \"At the top of the page, I read: Hello Tom.\" Nobody can reproduce it in development.",
    "steps": [
     {
-     "prompt": "Why did it never happen in development?",
+     "prompt": "After start(), each page waits for other data, then calls current(). Why did it never happen in development?",
      "choices": [
       "There was only one visitor at a time",
       "The development server has no memory",
@@ -896,14 +896,14 @@
      "feedback": "If current() is also used to look for orders, Ana can see or change those of Tom. Treat it as a leak: correct at once, then look for what was served."
     }
    ],
-   "explain": "On a server, a variable outside a function belongs to everybody.",
+   "explain": "On a server, a variable outside a function may be shared by several visitors.",
    "code": {
     "lang": "js",
     "src": "// session.js, on the server\nlet user = null\nexport async function start(req) {\n  user = await findUser(req)\n}\nexport const current = () => user"
    },
    "variants": [
     {
-     "scenario": "A component displays the name of a member. A security researcher writes: \"I can read your internal notes about members.\"",
+     "scenario": "A component displays the name of a member. db.user(id) also returns the internal notes. A security researcher writes: \"I can read your internal notes about members.\"",
      "steps": [
       {
        "prompt": "Where did they find the notes?",
@@ -936,7 +936,7 @@
        "feedback": "getPublicUser() chooses the fields, and pages no longer touch the database directly. A test that looks for a forbidden word in the real response completes the protection."
       }
      ],
-     "explain": "What the page receives is public, displayed or not.",
+     "explain": "What the page receives can be read by its visitor, displayed or not.",
      "code": {
       "lang": "js",
       "src": "export default async function Page() {\n  const user = await db.user(id)\n  return <Card user={user} />\n}\n// Card: \"use client\"\n// it displays user.name"
@@ -987,7 +987,7 @@
    },
    "variants": [
     {
-     "scenario": "A security alert concerns a package of the project. The inventory:",
+     "scenario": "A security alert concerns a package of the project. Its author has announced that it is no longer maintained. The inventory:",
      "steps": [
       {
        "prompt": "The flaw is in a function that you do not use. What do you do?",
@@ -997,7 +997,7 @@
         "Switch off the site until it is corrected",
         "Wait for the next version of the package"
        ],
-       "feedback": "The urgency drops if the flaw really cannot be reached. But nobody has maintained this package for three years: there will be no correction, neither for this flaw nor for the next one."
+       "feedback": "The urgency drops if the flaw really cannot be reached. But nobody maintains this package any more: do not count on a correction, neither for this flaw nor for the next one."
       },
       {
        "prompt": "How do you get out of it?",
@@ -1031,7 +1031,7 @@
   {
    "kind": "case",
    "title": "Where the border passes",
-   "scenario": "Next.js 16 application. After adding a menu that opens, the home page has gone from 120 to 640 KB of script. The change:",
+   "scenario": "Next.js 16 application. After adding a menu that opens to the layout, which also shows an editor, the home page has gone from 120 to 640 KB of script. The change:",
    "steps": [
     {
      "prompt": "Why such an increase?",
@@ -1041,7 +1041,7 @@
       "The menu was drawn in high definition",
       "React is now loaded a second time"
      ],
-     "feedback": "The directive placed on the frame of the site carries its imports along, including the editor, which the home page never opens."
+     "feedback": "The directive placed on the frame of the site carries along the imports that it uses, including the editor, which the home page never opens."
     },
     {
      "prompt": "Where do you place \"use client\"?",
@@ -1051,7 +1051,7 @@
       "In the main page, instead of the frame",
       "In no file: the menu would work alone"
      ],
-     "feedback": "The state only serves the menu. The frame becomes a server component again, and only the menu leaves for the browser."
+     "feedback": "The state only serves the menu. The frame becomes a server component again, and the menu leaves for the browser. The editor, interactive, has its own directive."
     },
     {
      "prompt": "And the editor, used by 2% of visitors?",
@@ -1199,17 +1199,17 @@
   {
    "kind": "case",
    "title": "Two teams, one project",
-   "scenario": "Two teams share a project and complain that they are waiting for each other. Someone proposes separating it into two applications. The last 100 changes:",
+   "scenario": "Two teams share a project and complain that they are waiting for each other. A change to \"shared\" must be reread by both teams, the others by one. Someone proposes separating it into two applications. The last 100 changes:",
    "steps": [
     {
-     "prompt": "Where does most of the waiting come from?",
+     "prompt": "Where should you look first for the waiting?",
      "choices": [
-      "From the folder \"shared\"",
-      "From the 70 changes of one team",
-      "From the 5 that touch both",
-      "From the size of the project"
+      "In the folder \"shared\"",
+      "In the 70 changes of one team",
+      "In the 5 that touch both",
+      "In the size of the project"
      ],
-     "feedback": "Each change in it concerns everybody, and must be reread by both teams. The rest is already well separated."
+     "feedback": "Each change in it needs both teams. These figures count changes, not days: measure the waiting time to be sure."
     },
     {
      "prompt": "Would separating into two applications settle these 25 changes?",
@@ -1219,7 +1219,7 @@
       "Yes: the two teams would no longer talk",
       "No: there would be 25 more of them a month"
      ],
-     "feedback": "It would become a package with versions, to be published and updated on each side. The waiting changes form, and copies begin to diverge."
+     "feedback": "It would become a package with versions, still reread by both teams, to be published and updated on each side. The waiting changes form, and copies begin to diverge."
     },
     {
      "prompt": "What do you do first?",
@@ -1269,7 +1269,7 @@
         "Only for the new screens of next year",
         "By deleting Form, to see what breaks"
        ],
-       "feedback": "Payment suffers the most: it leaves first, with its tests. Form empties little by little, and disappears when nobody uses it any more. At each step, everything works."
+       "feedback": "The changes asked for by payment broke the most screens: it leaves first, with its tests. Form empties little by little, and disappears when nobody uses it any more. At each step, everything works."
       }
      ],
      "explain": "A good common part is one that we rarely need to change.",

@@ -102,7 +102,7 @@
    "slug": "rate-by-version",
    "level": "avance",
    "term": "Rate by version",
-   "definition": "Twice as many errors may mean twice as many visitors. Divide by the visits, then separate by version of the code. If only the new one goes up, you have a suspect. If all go up together, look elsewhere: supplier, network, advertising campaign. Compare the same hours and similar devices.",
+   "definition": "Twice as many errors may mean twice as many visitors. Divide the visits touched by all the visits, then separate by version of the code. If only the new one goes up, you have a suspect. If all go up, look elsewhere: supplier, network, campaign. Compare the same hours and similar devices.",
    "example": "Version 41: 0.3%. Version 42: 2.1%. Same hour, same phones.",
    "alts": [
     "Dividing failures by visits, separately for each release, before accusing."
@@ -112,7 +112,7 @@
    "slug": "report-worth-reading",
    "level": "avance",
    "term": "Report worth reading",
-   "definition": "An error alone says little. Add the version of the code, the page, the last action, the browser, whether the person was online. Leave out what they typed, addresses and tokens. Send it with sendBeacon when the page goes away. And limit the number: a loop must not send a million.",
+   "definition": "An error alone says little. Add the version of the code, the type of page, the last action, the browser. Leave out what was typed, identifiers and tokens, even in the address. Send it early: sendBeacon helps on leaving, without a guarantee. And limit the number.",
    "example": "v42, /cart, click on Pay, offline: true.",
    "alts": [
     "Adding the circumstances to a failure, without any personal information."
@@ -122,7 +122,7 @@
    "slug": "undo-first",
    "level": "avance",
    "term": "Undo first, understand after",
-   "definition": "When a release hurts visitors, going back stops the damage while you look for the cause. Correcting in a hurry adds a second change that nobody has tested. Two exceptions: the old version cannot read the new data, or the fault does not come from the release.",
+   "definition": "When a release hurts visitors, going back stops the damage while you look for the cause. Correcting in a hurry adds a second change that nobody has tested. Not if the old version cannot read the new data or talk to the other services, or if the fault comes from elsewhere.",
    "example": "Payment broken at 2:05 pm, previous version back at 2:09 pm.",
    "alts": [
     "Stopping the harm by returning to the earlier state, then searching calmly."
@@ -142,7 +142,7 @@
    "slug": "silence-of-a-small-sample",
    "level": "avance",
    "term": "Silence of a small sample",
-   "definition": "No error on 300 visits proves little: a fault that touches 1 visit in 100 at random would stay hidden about one time in twenty. Decide before starting how many visits you need, how long you wait, and what would make you stop. For a rare action, count the action, not the visits.",
+   "definition": "No error on 300 visits proves little: a fault that touches each visit 1 time in 100, independently, would stay hidden about one time in twenty. Decide before starting how many visits you need, how long you wait, and what would make you stop. For a rare action, count the action, not the visits.",
    "example": "2,000 visits but 6 payments: nothing is known about payment.",
    "alts": [
     "Knowing how many visits are needed before believing that a trial is clean."
@@ -163,7 +163,7 @@
    "level": "avance",
    "term": "Retries that finish it off",
    "definition": "The server is weak, every page tries again at once, and the server falls for good. Space the attempts out, 1, 2, then 4 seconds, add a little chance so that all do not return together, and stop after a few. Respect Retry-After. Repeat a payment only if the server can recognize it.",
-   "example": "10,000 pages, 3 attempts each: 30,000 extra requests.",
+   "example": "10,000 pages, 3 new attempts each: up to 30,000 extra requests.",
    "alts": [
     "Spacing out new attempts so as not to crush a service in difficulty."
    ]
@@ -172,7 +172,7 @@
    "slug": "force-repairs-nothing",
    "level": "avance",
    "term": "Force repairs nothing",
-   "definition": "A red alert on a package, a command with --force, and the screen turns green. npm may have installed another major version, with other rules. Read what will change, look at whether the flaw can be reached in your use, update separately, then run the tests. Green means \"no known flaw\".",
+   "definition": "A red alert, a command with --force, and the screen turns green. npm may have installed another major version, with other rules. Read what will change, look at whether the flaw can be reached in your use, update separately, then run the tests. Green only means \"nothing above the chosen level\".",
    "example": "npm audit fix --force: a tool jumps from version 4 to 6.",
    "alts": [
     "Reading what an automatic correction changes instead of accepting it blindly."
@@ -212,7 +212,7 @@
  "exercises": [
   {
    "kind": "qcm",
-   "prompt": "The new version was published at 2 pm. At 3 pm, some errors still come from the old one. What do you conclude?",
+   "prompt": "The new version was published at 2 pm. At 3 pm, some errors still come from the old one. What is the most likely explanation?",
    "choices": [
     "It is expected: some tabs are still open",
     "The publication failed for part of the files",
@@ -242,7 +242,7 @@
     "Their browser does not know how to read modules",
     "Their connection is too slow for the new cart"
    ],
-   "explain": "The name contains a code that changes with each version. The page opened before the release asks for its own piece, which the server no longer has. Keep the old files for some time.",
+   "explain": "The name contains a code that changes with the content. A page opened before the release asks for its own piece, which the server may have deleted. Check that, then keep the old files for some time.",
    "code": {
     "lang": "text",
     "src": "TypeError: Failed to fetch\ndynamically imported module:\n/assets/cart-a1b2.js"
@@ -262,20 +262,20 @@
   },
   {
    "kind": "qcm",
-   "prompt": "How long may a browser keep index.html, which names the files of the version?",
+   "prompt": "Which rule do you give for index.html, which names the files of the version?",
    "choices": [
-    "It may keep it, but must ask before reusing it",
-    "One year, like the files with a code in the name",
-    "One day, so that visitors save some loading time",
-    "As long as it wants, without any instruction"
+    "Keep it, but ask the server before reusing it",
+    "Keep it for a year, like the files with a code",
+    "Keep it for a day, so that visitors save time",
+    "No rule: each browser will decide for itself"
    ],
    "explain": "With no-cache, the page is checked at each opening, and a short answer is enough if nothing has changed. The files with a code in their name can stay for a year, as a new version has a new name.",
    "variants": [
     {
-     "prompt": "The server gives no Cache-Control at all for index.html. What can happen?",
+     "prompt": "The server gives neither Cache-Control nor Expires for index.html. What is the risk?",
      "choices": [
       "A browser may reuse an old copy for a while",
-      "The browser asks again for it at each opening",
+      "None: a browser must then ask at each opening",
       "The page is refused, for lack of instruction",
       "The page is kept for exactly one full year"
      ],
@@ -312,14 +312,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A site has a service worker that answers with the pages it has stored. A new version, with a new worker that does not force its turn, is online and installed. The person reloads the only tab open. What do they see?",
+   "prompt": "A site has a service worker. A new one is installed and waiting, without forcing its turn. The person reloads the only tab open. Which worker handles the page?",
    "choices": [
     "The old one: the new worker is still waiting",
     "The new one: a reload replaces the worker",
-    "A mixture: half of each one of the versions",
-    "An error: two workers cannot live together"
+    "Both of them: each one handles half of the files",
+    "Neither: two workers cannot live together"
    ],
-   "explain": "By default, the new worker takes over when no page uses the old one any more, and a reload is not enough. A worker that asks the network first could show recent pages, even an old one: look at its strategy.",
+   "explain": "By default, the new worker takes over when no page uses the old one any more, and a reload is not enough. What the person sees depends on the old worker: an old page if it answers from its store, a recent one if it asks the network first.",
    "variants": [
     {
      "prompt": "The new service worker calls skipWaiting() as soon as it is installed. What must you check?",
@@ -396,7 +396,7 @@
     "0",
     "It stops at the first"
    ],
-   "explain": "A forgotten promise does not trigger error, but unhandledrejection. Many modern failures come from async functions: listen to both, or half of the breakdowns stay invisible.",
+   "explain": "A forgotten promise does not trigger error, but unhandledrejection. Listen to both, or a whole family of breakdowns stays invisible.",
    "code": {
     "lang": "js",
     "src": "let seen = 0\naddEventListener(\"error\",\n  () => seen++)\nsetTimeout(() => {\n  throw new Error(\"A\") }, 0)\nPromise.reject(new Error(\"B\"))\nsetTimeout(() =>\n  console.log(seen), 40)"
@@ -420,7 +420,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The server has renamed name to fullName. What does the page show?",
+   "prompt": "The server has renamed name to fullName. What does this code print?",
    "choices": [
     "Hello Guest",
     "Hello Ana",
@@ -434,14 +434,14 @@
    },
    "variants": [
     {
-     "prompt": "The request for orders fails. What does the customer see?",
+     "prompt": "The request for orders fails. What does this code print?",
      "choices": [
       "0 orders",
       "server down",
       "undefined orders",
       "Nothing, the page stops"
      ],
-     "explain": "\"No orders\" and \"we do not know\" are two different things. The customer thinks that the purchase was lost, and calls. Show the failure, and report it.",
+     "explain": "\"No orders\" and \"we do not know\" are two different things. If the page shows this, the customer thinks that the purchase was lost, and calls. Show the failure, and report it.",
      "code": {
       "lang": "js",
       "src": "async function orders() {\n  try {\n    throw new Error(\"server down\")\n  } catch { return [] }\n}\norders().then(l => console.log(\n  l.length + \" orders\"))"
@@ -484,18 +484,18 @@
    "explain": "110 / 5,000 = 2.2% and 120 / 40,000 = 0.3%. Before concluding, check that the visitors are alike: the same hours, the same devices, the same pages.",
    "code": {
     "lang": "text",
-    "src": "          visits   errors\nv41       40,000      120\nv42        5,000      110"
+    "src": "          visits   with an error\nv41       40,000             120\nv42        5,000             110"
    },
    "variants": [
     {
      "prompt": "Errors have doubled since yesterday. What do these figures suggest?",
      "choices": [
-      "A cause outside the code of these versions",
+      "A cause that both of the versions share",
       "A fault in v42, which should be withdrawn",
       "A fault in v41, which should be withdrawn",
       "Nothing: the two versions remain equal"
      ],
-     "explain": "Both have gone up together, although one of them has not changed. Look at what they share: server, supplier, network, visitors of another kind. Going back would change nothing.",
+     "explain": "Both have gone up together, although one of them has not changed. Look at what they share: server, supplier, network, visitors, or old code that a new input upsets. Nothing says that going back would help.",
      "code": {
       "lang": "text",
       "src": "            v41     v42\nyesterday   0.4%    0.4%\ntoday       0.8%    0.8%"
@@ -512,7 +512,7 @@
     "The full content of the form in progress",
     "A picture of the screen at each second"
    ],
-   "explain": "With these three, you can often reproduce it. The rest is personal data: useless for the correction, and a danger if the reports leak.",
+   "explain": "With these three, you can often reproduce it. Remove identifiers from the address of the page. The rest is personal data, a danger if the reports leak.",
    "variants": [
     {
      "prompt": "A failure takes place in a loop, 60 times per second, at 2,000 visitors. What should have been planned?",
@@ -545,7 +545,7 @@
       "Which line of the last release is responsible",
       "Whether customers have changed their bank card"
      ],
-     "explain": "A day without trouble makes the release less suspect. Expired certificate, setting, supplier, full disk: going back would cost time and settle nothing."
+     "explain": "A day without trouble makes the release less suspect. Expired certificate, setting, supplier, full disk: look there first. A fault of the release that appears late remains possible."
     }
    ]
   },
@@ -574,14 +574,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The new version was tried on 300 visits: no error. Could a fault that hits 1 visit in 100, at random, still be there?",
+   "prompt": "The new version was tried on 300 visits: no error. Could a fault that hits each visit 1 time in 100, independently, still be there?",
    "choices": [
     "Yes: it would stay hidden about 1 time in 20",
     "No: it would have been seen about three times",
     "No: 300 visits are enough for any kind of fault",
     "Yes, but only if all the visitors are robots"
    ],
-   "explain": "0.99 multiplied by itself 300 times gives about 5%. Three expected errors do not mean three certain ones. A quick rule: with none in n visits, the true rate can still reach about 3 / n.",
+   "explain": "0.99 multiplied by itself 300 times gives about 5%. Three expected errors do not mean three certain ones. A quick rule: with none in n visits, rates up to about 3 / n remain plausible, at a confidence of 95%.",
    "variants": [
     {
      "prompt": "The new payment page is given to 5% of visitors. After one hour: 2,000 visits, 6 payments, no failure. What do you decide?",
@@ -607,14 +607,14 @@
    "explain": "2 multiplied by itself 6 times. Nobody tests 64 sites. Remove each switch as soon as its launch is finished.",
    "variants": [
     {
-     "prompt": "The new cart has been open to 100% of visitors for two months, behind a switch. What do you do?",
+     "prompt": "The new cart has been open to 100% of visitors for two months, behind a switch meant for its launch. Nobody tests the old cart any more. What do you do?",
      "choices": [
       "Remove the switch, and the old cart with it",
       "Keep the switch, in case the old one is needed",
       "Turn the switch off one day a week, to test it",
       "Rename the switch, since the cart is not new"
      ],
-     "explain": "After two months without maintenance, the old cart probably no longer works. The switch only offers a way back that nobody has tried, and one more path to read."
+     "explain": "The old cart may no longer work: the switch only offers a way back that nobody has tried, and one more path to read. An emergency switch, kept on purpose, must be tested regularly."
     }
    ]
   },
@@ -630,7 +630,7 @@
    "explain": "1 + 2 + 4. Doubling leaves the server time to recover. A small random gap prevents thousands of pages from coming back at the same instant.",
    "variants": [
     {
-     "prompt": "The server answers 503 with Retry-After: 120. What does a well-behaved page do?",
+     "prompt": "A page reads a list, and the server answers 503 with Retry-After: 120. What does a well-behaved page do?",
      "choices": [
       "It waits for two minutes before trying again",
       "It tries again at once, up to 120 times",
@@ -653,14 +653,14 @@
    "explain": "--force accepts versions outside what you had allowed, sometimes with other rules. Check too whether the flaw concerns your use: a tool that only serves on your computer is not exposed to visitors.",
    "variants": [
     {
-     "prompt": "A new version of a package came out one hour ago, without any security correction. When do you install it?",
+     "prompt": "A new version of a package came out one hour ago, without any security correction. Nothing is urgent. When do you put it in production?",
      "choices": [
-      "After a few days, if nobody reports a problem",
+      "After a few days, once read and tested",
       "At once, in order to be ahead of the others",
       "At once, but only on the site in production",
       "Never: the version in use works well enough"
      ],
-     "explain": "Stolen accounts sometimes publish trapped versions, often discovered within hours or days. Waiting protects you at a low price. For the correction of a flaw that is being used, the calculation is the opposite."
+     "explain": "Stolen accounts sometimes publish trapped versions, often discovered within hours or days. Waiting reduces the risk at a low price, without replacing a check. For the correction of a flaw that is being used, the calculation is the opposite."
     }
    ]
   },
@@ -716,7 +716,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "An AI wrote this check for a stock form. The tester types 0. What is displayed?",
+   "prompt": "An AI wrote this check for a stock form, which passes it a number. The tester tries 0. What does the console show?",
    "choices": [
     "Missing",
     "Saved: 0",
@@ -732,12 +732,12 @@
     {
      "prompt": "An AI writes a function, then its tests. All are green. What do you know?",
      "choices": [
-      "The code does what the AI had understood",
+      "The code passes these tests, nothing more",
       "The code does what the customer has asked for",
       "The code has no fault in the usual cases",
       "The tests are useless and must be deleted"
      ],
-     "explain": "If it misread the rule, the function and the tests contain the same mistake. Write a few examples yourself, from the request and not from the code."
+     "explain": "If it misread the rule, the function and the tests can contain the same mistake, and a test can check nothing useful. Write a few examples yourself, from the request and not from the code."
     }
    ]
   },
@@ -770,7 +770,7 @@
    "scenario": "A shop publishes at 2 pm. At 2:10 pm, customers write: \"I click on Cart, nothing happens.\" The team, who opened the site after 2 pm, sees no problem. The reports:",
    "steps": [
     {
-     "prompt": "Who has this problem?",
+     "prompt": "Who mostly has this problem?",
      "choices": [
       "People whose page was open before 2 pm",
       "People who arrived after 2 pm on a phone",
@@ -787,7 +787,7 @@
       "Publish version 43, with a new cart in it",
       "Remove version 42, as it causes the errors"
      ],
-     "feedback": "The open pages find their piece again at once. The two versions have different names of files: they live side by side without any trouble."
+     "feedback": "The pages find their piece again at the next try: offer one, or a reload that keeps the cart. The two versions have different names of files: they live side by side without any trouble."
     },
     {
      "prompt": "How do you prevent it at the next release?",
@@ -812,7 +812,7 @@
       {
        "prompt": "Why do they still have the old version in a new tab?",
        "choices": [
-        "Their browser reuses index.html for a day",
+        "Their browser may reuse index.html for a day",
         "Their browser reuses app-b2.js for a year",
         "Their tab was opened before the release",
         "Their server has not received the release"
@@ -832,12 +832,12 @@
       {
        "prompt": "Can you reach the browsers that already have the old page?",
        "choices": [
-        "Not really: it expires within 24 hours",
+        "Not really: they may reuse it for 24 hours",
         "Yes, by publishing the page a second time",
         "Yes, by deleting the old files from the server",
         "Yes, by changing the duration on the server"
        ],
-       "feedback": "They do not ask the server anything before the end of the duration. Deleting the old files would break their page. The server must check the prices on ordering, whatever the page shows."
+       "feedback": "They need not ask the server anything before the end of the duration, and a tab already open can stay old for longer. Deleting the old files would break their page. The server must check the prices on ordering, whatever the page shows."
       }
      ],
      "explain": "The same complaint as in the first story, another cause: look at the durations and the versions.",
@@ -896,7 +896,7 @@
       {
        "prompt": "What would going back to version 17 do?",
        "choices": [
-        "It would break the 4,100 new bookings",
+        "It would make 4,100 bookings unreadable",
         "It would cancel the refusals without harm",
         "It would convert the new bookings back",
         "It would only take a little more time"
@@ -911,7 +911,7 @@
         "Leave everything as it is until the evening",
         "Delete the 4,100 bookings, then go back to 17"
        ],
-       "feedback": "The switch withdraws the suspect page without touching the format. Check immediately that refusals go down: if they do not, the page was not the cause."
+       "feedback": "The switch withdraws the suspect page without touching the format. Check that it has reached visitors, then that refusals go down. If they do not, look for another cause."
       },
       {
        "prompt": "What should have been done before releasing?",
@@ -921,13 +921,13 @@
         "A test of version 17 on an older phone",
         "A release on Friday, with fewer visitors"
        ],
-       "feedback": "First read both, later write the new one. Each step can then be cancelled without losing anything."
+       "feedback": "First read both, and save them without losing a field; write the new one later. Each step can then be cancelled."
       }
      ],
      "explain": "Going back is a promise to be checked before leaving, not on the day of the fire.",
      "code": {
       "lang": "text",
-      "src": "bookings refused   v17 0.2%   v18 3%\nnew format         4,100 bookings\nv17 reads it       no\nnew page           behind a switch"
+      "src": "bookings refused   v17 0.2%   v18 3%\nnew format         4,100 bookings\nv17 reads it       no\nv18, old page      reads, saves both\nnew page           behind a switch"
      }
     }
    ]
@@ -935,7 +935,7 @@
   {
    "kind": "case",
    "title": "One percent of visitors",
-   "scenario": "A new payment page is opened to 1% of visitors. After one hour:",
+   "scenario": "A new payment page is opened to 1% of visitors. After one hour, with at most one payment attempt per visit:",
    "steps": [
     {
      "prompt": "\"No failure: we can open it to all.\" What do you answer?",
@@ -965,13 +965,13 @@
       "The number of lines of code on each page",
       "The opinion of the team about both pages"
      ],
-     "feedback": "A button that nobody finds causes no failure at all. Here it is 5% for both, but with 10 payments this equality does not prove much either."
+     "feedback": "A button that nobody finds causes no failure at all. Here it is about 5% for both, but 10 payments do not prove much either."
     }
    ],
    "explain": "A small trial protects visitors. It does not yet prove anything.",
    "code": {
     "lang": "text",
-    "src": "            visits  payments  failures\nold page    19,800       990         5\nnew page       200        10         0"
+    "src": "            visits  attempts  failures\nold page    19,800       990         5\nnew page       200        10         0"
    },
    "variants": [
     {
@@ -1005,7 +1005,7 @@
         "Open it to all: the page has been proved",
         "Give the old page to computers for ever"
        ],
-       "feedback": "1.4 and 1.5 are too close to say. Drawing at random makes the groups alike: the difference will then come from the page."
+       "feedback": "1.4 and 1.5 are too close to say. Drawing at random, at the same time, makes the groups comparable. Chance still creates small gaps: with enough payments, a clear one will point to the page."
       }
      ],
      "explain": "Compare people who are alike, or you will be comparing people.",
@@ -1079,7 +1079,7 @@
         "Write twice in a row, to be the last",
         "Forbid customers to open two tabs"
        ],
-       "feedback": "cart2 is not touched by the old tab. The new code starts from the old key if cart2 does not exist yet, then never again."
+       "feedback": "cart2 is not touched by the old tab. The new code starts from the old key if cart2 does not exist yet. What the old tab adds later stays apart."
       },
       {
        "prompt": "And yesterday's tab, which knows nothing of all this?",
@@ -1089,7 +1089,7 @@
         "It will be closed by the browser at midnight",
         "It must be blocked by an error message"
        ],
-       "feedback": "Its code will not change any more: it is today's code that has to be careful. If the cart really matters, it is kept by the server, which can refuse an old version."
+       "feedback": "Its code will not change any more: it is today's code that has to be careful. Propose a reload there. If the cart really matters, it is kept by the server, which can merge, or refuse an old version."
       }
      ],
      "explain": "Old code goes on writing. Plan for it when you change a format.",
@@ -1156,7 +1156,7 @@
        "feedback": "The arguments against large rewrites do not apply here: 400 lines, a real reason, and 1,200 examples to compare with."
       },
       {
-       "prompt": "How do you know that the new one is right?",
+       "prompt": "How do you check that the new one does the same work?",
        "choices": [
         "It gives the same 1,200 labels",
         "It has far fewer lines of code",
@@ -1207,7 +1207,7 @@
       "The quantity of each article",
       "The code that gives the discount"
      ],
-     "feedback": "The three tests do not mention it either: written by the same AI, they have the same gap. It is by rereading the request, not the code, that we see it."
+     "feedback": "The discount applies to the whole cart. The three tests did not see it: either they forget gift cards, or they expect the wrong total. It is by rereading the request that we see it."
     },
     {
      "prompt": "What do you do with this proposal?",
