@@ -26,6 +26,13 @@ test("every browser test file runs in exactly one part, for each browser", () =>
   for (const f of files.filter((x) => x.startsWith("test_atlas") || x === "test_python.py")) assert.equal(runs("firefox", f).length, 1, `${f}, firefox: ${runs("firefox", f)}`);
 });
 
+test("no browser test is deselected from a CI part", () => {
+  // QA12 INDEPENDENT FINAL FIX 01: the WebKit part used to deselect the lot 4
+  // slow-store / read-only / storage-error test and only run test_loading_state.py.
+  // Every test of every file now runs in each engine it is assigned to.
+  assert.equal(workflow.includes("--deselect"), false, "a browser test is deselected in the CI workflow");
+});
+
 // These tests skip in the parts above for want of pandas, NumPy or matplotlib.
 // Two of them named the scientific workflow, which did not run them.
 test("a test that leaves the work to the scientific workflow is run there, in each engine", () => {

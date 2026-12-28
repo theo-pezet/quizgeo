@@ -381,7 +381,7 @@ test("the section is optional: documents without it do not change", () => {
   const forms = S.createFormsData();
   attempt(forms, passing, 1);
   assert.equal(validateAtlasState({ ...doc, forms }), true);
-  assert.throws(() => validateAtlasState({ ...doc, forms: { ...forms, version: 2 } }), { name: "AtlasNewerVersionError" });
+  assert.throws(() => validateAtlasState({ ...doc, forms: { ...forms, version: S.FORMS_STATE_VERSION + 1 } }), { name: "AtlasNewerVersionError" });
   assert.throws(() => validateAtlasState({ ...doc, forms: { ...forms, extra: 1 } }));
 });
 

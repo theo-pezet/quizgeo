@@ -77,6 +77,11 @@ const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const HTML_ID_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
 const CLASS_RE = /^[A-Za-z_][A-Za-z0-9_-]{0,63}$/;
 const NUMBER_RE = /^-?\d{1,12}(\.\d{1,6})?$/;
+// HTML valid floating-point number (WHATWG 2.3.4.3): decimal only, one optional
+// leading minus, a real digit on each side of a decimal point when present,
+// and an optional decimal exponent. Binary/octal/hex prefixes, leading plus,
+// and trailing or bare dots are refused.
+const FLOAT_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/;
 const CONTROL_CHARS_RE = /[\u0000-\u001f\u007f]/;
 const REF_RE = /^_[nc][1-9]\d{0,6}$/;
 
@@ -99,7 +104,7 @@ export const isFormsClass = (v) => typeof v === "string" && CLASS_RE.test(v);
 export function sanitizeFormValue(type, raw) {
   let value = String(raw).replace(/[\r\n]/g, "").slice(0, FORMS_LIMITS.valueChars);
   if (type === "email") value = value.trim();
-  if (type === "number" && !(value.trim() === value && value !== "" && Number.isFinite(Number(value)) && !/^[+]|^0x|^\.$|\.$/i.test(value))) value = "";
+  if (type === "number" && !(FLOAT_RE.test(value) && Number.isFinite(Number(value)))) value = "";
   return value;
 }
 

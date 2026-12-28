@@ -122,7 +122,9 @@ test("plans and grades kept in memory never hide a changed record", async () => 
   assert.equal(S.formsVerdict(forms, { ...good, observations: facts.slice(1) }).known, false, "facts that do not fit are still refused");
   assert.equal(S.formsVerdict(forms, { ...good, observations: empty }).passed, false);
   S.saveFormsAssistance(forms, { activityId: item.id, kind: "hint", index: 1, at: iso(0) });
-  assert.equal(S.formsVerdict(forms, good).outcome, "with-help", "help is read again each time");
+  assert.equal(S.formsVerdict(forms, good).outcome, "independent", "a later hint never rewrites a historical attempt");
+  const nextId = S.saveFormsAttempt(forms, { activityId: item.id, code: item.solution, seed: 4, observations: facts, at: iso(2) });
+  assert.equal(S.formsVerdict(forms, forms.attempts.find((a) => a.id === nextId)).outcome, "with-help", "the known assistance applies to a new attempt");
 });
 
 test("every ATLAS exercise checked many times: the whole document can still be exported", async () => {

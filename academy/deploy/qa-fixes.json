@@ -1,4 +1,4 @@
 {
-  "comment": "QA12 packaging: the approved product P12 pinned by build-qa.py and verify-qa.py is 22ce0cf1e4244314b015231836d54748dfad0806 (QA11 product 697eaa888eba9358c9feebee1e712c2bc6d748c7 + ATLAS Module 7, phone code keys, first lessons and error help). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA12 final packaging: the approved product P12 final pinned by build-qa.py and verify-qa.py is 42e421644c2c4355c4ed51a7def45840d743d5fe (QA12 content plus QA12 independent final fixes: forms evidence provenance v2, number-field sanitization, Python Runner worker-generation recovery with cache v5, restored WebKit save-indicator coverage). The obsolete QA12 pin 22ce0cf1e4244314b015231836d54748dfad0806 is refused. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }

@@ -33,7 +33,7 @@ import {
   getAtlasJsDomItem,
   getAtlasJsDomReferential,
 } from "./js-dom-curriculum.mjs";
-import { formsRecordIds, mergeFormsData, thinFormsHistory, validateFormsData } from "./forms-storage.mjs";
+import { formsRecordIds, mergeFormsData, migrateFormsData, thinFormsHistory, validateFormsData } from "./forms-storage.mjs";
 
 export const ATLAS_STATE_SCHEMA = "skilltrail.atlas";
 export const ATLAS_STATE_VERSION = 2;
@@ -430,12 +430,12 @@ export function migrateAtlasStateDocument(doc) {
     throw Object.assign(Error("ATLAS state: unsupported version " + doc.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
   }
   if (doc.version === ATLAS_STATE_VERSION) {
-    if (!isRecord(doc.javascript)) return doc;
-    if (doc.javascript.version === JS_STATE_VERSION) return doc;
-    const js = migrateAtlasJsData(doc.javascript);
-    if (js === doc.javascript) return doc;
+    const js = isRecord(doc.javascript) ? (doc.javascript.version === JS_STATE_VERSION ? doc.javascript : migrateAtlasJsData(doc.javascript)) : doc.javascript;
+    const forms = isRecord(doc.forms) ? migrateFormsData(doc.forms) : doc.forms;
+    if (js === doc.javascript && forms === doc.forms) return doc;
     const upgraded = cloneAtlasState(doc);
-    upgraded.javascript = js;
+    if (doc.javascript !== undefined) upgraded.javascript = js;
+    if (doc.forms !== undefined) upgraded.forms = forms;
     return upgraded;
   }
   if (doc.version === ATLAS_STATE_VERSION_V1) {

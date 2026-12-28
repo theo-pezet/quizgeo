@@ -66,6 +66,13 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 - Test results are escaped.
 - Images must pass a base64 check.
 
+## Worker generations and recovery (QA12 INDEPENDENT FINAL FIX 01)
+
+- Each `spawn()` is one worker generation. Only the active generation may send run results (`stdout`, `stderr`, `tests`, `figures`, `written`, `packages`, `done`, `error`); messages and errors from a replaced, stopped or spare generation are ignored.
+- If the active worker fails before `loaded`, its waiting `ready` promise is settled as failed and it is terminated; the first such failure is replaced by a new generation and the waiting `hello` handshake follows the active generation, so a successful second `loaded` produces `ready`. Two consecutive failed initializations produce `failed` and no `ready`; the counter resets after a successful `loaded`.
+- `stop` received while a run is waiting for initialization does not wait for that worker: the run receives `stopped {id, message, restarted:true}`, the generation is terminated and replaced, `restarted` is sent once the replacement is ready, and the cancelled run is never posted to the replacement. A new `run` after recovery executes on the new generation.
+- No message type, origin check, CSP or sandbox rule changes. The Runner service worker cache name advances with these cached files (D-273): `skilltrail-python-runner-314.0.8-v5`. A QA9 profile (cache v3) and a QA12 rehearsal profile (cache v4) discard the old cache on activation and fetch the fixed `runner.mjs`.
+
 ## Loading the runner page
 
 - Academy opens the runner at `/` (never `/index.html`: the hosted runner redirects it to `/`).
