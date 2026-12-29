@@ -24,6 +24,15 @@ import { parseBackup, previewImport, restoreSession, applyImport } from "./backu
 import { openPythonStore, mergeBackup, LIMITS as PY_LIMITS, KEY as PY_KEY } from "./python/store.mjs";
 import { ATLAS_BACKUP_FORMAT, ATLAS_BACKUP_VERSION, ATLAS_BACKUP_VERSION_V1, parseAtlasBackup, previewAtlasImportOutcome } from "./atlas/contract.mjs";
 import { ATLAS_LIMITS } from "./atlas/limits.mjs";
+import {
+  V1_SECTIONS, V2_SECTIONS, IMPORT_JOURNAL_KEY, JOURNAL_FORMAT, JOURNAL_VERSION, JOURNAL_VERSION_V2,
+  readImportJournal, journalMatchesBackup, writeImportJournal, clearImportJournal, abandonImportJournal,
+} from "./import-journal.mjs";
+
+export {
+  V1_SECTIONS, V2_SECTIONS, IMPORT_JOURNAL_KEY, JOURNAL_FORMAT, JOURNAL_VERSION, JOURNAL_VERSION_V2,
+  readImportJournal, journalMatchesBackup, writeImportJournal, clearImportJournal, abandonImportJournal,
+} from "./import-journal.mjs";
 
 export const FORMAT = "skilltrail.academy.global-backup";
 // Kept as the legacy/default version for callers that do not supply ATLAS.
@@ -31,13 +40,7 @@ export const VERSION = 1;
 export const VERSION_V1 = 1;
 export const VERSION_V2 = 2;
 export const SUPPORTED_VERSIONS = Object.freeze([1, 2]);
-export const V1_SECTIONS = Object.freeze(["finance", "python", "preferences"]);
-export const V2_SECTIONS = Object.freeze(["finance", "python", "atlas", "preferences"]);
 export const MAX_GLOBAL_BACKUP_BYTES = 20_000_000;
-export const IMPORT_JOURNAL_KEY = "skilltrail.academy.global-import.journal";
-export const JOURNAL_FORMAT = "skilltrail.academy.global-import-journal";
-export const JOURNAL_VERSION = 1;
-export const JOURNAL_VERSION_V2 = 2;
 export const MAX_FINANCE_SECTION_CHARS = 5_000_000;
 export const MAX_PREFERENCES = 20;
 export const MAX_PREFERENCE_VALUE_CHARS = 100;
@@ -53,7 +56,6 @@ const isDate = (t) => typeof t === "string" && Number.isFinite(Date.parse(t));
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const utf8Bytes = (text) => new TextEncoder().encode(String(text ?? "")).length;
 const SHA256_RE = /^[a-f0-9]{64}$/;
-const JOURNAL_STATES = ["pending", "running", "done", "failed"];
 
 // Canonical serialization used by the global backup download. Size checks use
 // real UTF-8 bytes of this final text, including JSON indentation.
@@ -612,73 +614,6 @@ export function mergeFinanceIntoState(state, records, session, { merge = applyIm
 // ---------- Import journal and orchestration ----------
 function journalSectionsForVersion(version) {
   return version === VERSION_V2 ? V2_SECTIONS : V1_SECTIONS;
-}
-
-function validJournalSections(sections, version) {
-  if (!isRecord(sections)) return false;
-  const names = journalSectionsForVersion(version);
-  if (version === VERSION_V2) {
-    const keys = Object.keys(sections);
-    if (keys.length !== names.length || names.some((n) => !has(sections, n))) return false;
-  }
-  for (const name of names) if (!JOURNAL_STATES.includes(sections[name])) return false;
-  return true;
-}
-
-export function readImportJournal(storage) {
-  try {
-    const raw = storage?.getItem(IMPORT_JOURNAL_KEY);
-    if (!raw) return null;
-    const j = JSON.parse(raw);
-    if (!isRecord(j) || j.format !== JOURNAL_FORMAT || ![JOURNAL_VERSION, JOURNAL_VERSION_V2].includes(j.version)) return null;
-    if (j.backupSha256 !== undefined && j.backupSha256 !== null && (typeof j.backupSha256 !== "string" || !SHA256_RE.test(j.backupSha256))) return null;
-    if (!isRecord(j.sections)) return null;
-    if (j.version === JOURNAL_VERSION_V2) {
-      if (!validJournalSections(j.sections, VERSION_V2)) return null;
-      if (j.backupVersion !== undefined && j.backupVersion !== VERSION_V2) return null;
-    } else {
-      for (const name of V1_SECTIONS) if (!JOURNAL_STATES.includes(j.sections[name])) return null;
-    }
-    return j;
-  } catch {
-    return null;
-  }
-}
-
-// True only when the journal names the same selected file content. Older
-// journals without a fingerprint never match automatically.
-export function journalMatchesBackup(journal, backupSha256) {
-  return Boolean(journal?.backupSha256 && backupSha256 && journal.backupSha256 === backupSha256);
-}
-
-export function writeImportJournal(storage, journal) {
-  let text;
-  try {
-    if (!storage) throw Error("storage unavailable");
-    if (!isRecord(journal) || journal.format !== JOURNAL_FORMAT || ![JOURNAL_VERSION, JOURNAL_VERSION_V2].includes(journal.version)) throw Error("invalid journal format or version");
-    if (!validJournalSections(journal.sections, journal.version === JOURNAL_VERSION_V2 ? VERSION_V2 : VERSION_V1)) throw Error("invalid journal sections");
-    if (journal.backupSha256 !== undefined && journal.backupSha256 !== null && (typeof journal.backupSha256 !== "string" || !SHA256_RE.test(journal.backupSha256))) throw Error("invalid backup fingerprint");
-    text = JSON.stringify(journal);
-    storage.setItem(IMPORT_JOURNAL_KEY, text);
-    if (storage.getItem(IMPORT_JOURNAL_KEY) !== text) throw Error("write was not confirmed");
-  } catch (e) {
-    throw Error("Could not write the import recovery journal (" + (e?.message ?? e) + ").");
-  }
-}
-
-export function clearImportJournal(storage) {
-  try {
-    storage?.removeItem?.(IMPORT_JOURNAL_KEY);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-// Explicit user action: forget the recovery notice only. Imported data are
-// never touched.
-export function abandonImportJournal(storage) {
-  return clearImportJournal(storage);
 }
 
 // Sequential, journaled per-section import. There is no cross-engine atomicity:

@@ -1,0 +1,162 @@
+{
+ "format": "skilltrail.atlas.backup",
+ "version": 2,
+ "exportedAt": "2027-01-12T10:00:00.000Z",
+ "data": {
+  "schema": "skilltrail.atlas",
+  "version": 2,
+  "attempts": [],
+  "helpEvents": [],
+  "drafts": {},
+  "revisions": {},
+  "javascript": {
+   "schema": "skilltrail.atlas.javascript",
+   "version": 2,
+   "drafts": {},
+   "revisions": {},
+   "attempts": [],
+   "assistanceEvents": [],
+   "preferences": {
+    "lastActivityId": null,
+    "lastScope": "module2"
+   },
+   "module3": {
+    "schema": "skilltrail.atlas.javascript.module3",
+    "version": 1,
+    "drafts": {},
+    "revisions": {},
+    "attempts": [],
+    "assistanceEvents": [],
+    "preferences": {
+     "lastActivityId": null
+    }
+   }
+  },
+  "forms": {
+   "schema": "skilltrail.atlas.forms",
+   "version": 1,
+   "drafts": {
+    "atlas.forms-reading": {
+     "code": "const form = document.querySelector(\"#signup\");\nconst nameField = document.querySelector(\"#name\");\nconst emailField = document.querySelector(\"#email\");\nconst confirmation = document.querySelector(\"#confirmation\");\n\n// Listen for the submit event here.\n",
+     "updatedAt": "2027-01-10T10:00:00.000Z"
+    }
+   },
+   "revisions": {
+    "atlas.forms-reading": [
+     {
+      "id": "atlas-forms-revision-cadee4d5-2f42-4ac7-9df8-3684c9a99db0",
+      "at": "2027-01-10T10:00:00.000Z",
+      "kind": "check",
+      "code": "const form = document.querySelector(\"#signup\");\nconst nameField = document.querySelector(\"#name\");\nconst emailField = document.querySelector(\"#email\");\nconst confirmation = document.querySelector(\"#confirmation\");\n\n// Listen for the submit event here.\n"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "id": "atlas-forms-attempt-971c86bf-a55c-4710-83b0-3a427e88cbe0",
+     "activityId": "atlas.forms-reading",
+     "version": 1,
+     "evaluationRef": "atlas:atlas.forms-reading@1",
+     "seed": 42,
+     "at": "2027-01-10T10:00:00.000Z",
+     "codeRevisionId": "atlas-forms-revision-cadee4d5-2f42-4ac7-9df8-3684c9a99db0",
+     "observations": [
+      {
+       "steps": [
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         "unprevented",
+         "Nothing sent yet."
+        ]
+       ]
+      },
+      {
+       "steps": [
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         "unprevented",
+         "Nothing sent yet."
+        ]
+       ]
+      },
+      {
+       "steps": [
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         "unprevented",
+         "Nothing sent yet."
+        ]
+       ]
+      },
+      {
+       "steps": [
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         null,
+         "Nothing sent yet."
+        ],
+        [
+         "unprevented",
+         "Nothing sent yet."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "assistanceEvents": [
+    {
+     "id": "atlas-forms-help-1961e647-7964-46a5-b2b2-4ef350542008",
+     "activityId": "atlas.forms-reading",
+     "version": 1,
+     "at": "2027-01-01T10:00:00.000Z",
+     "kind": "hint",
+     "index": 1
+    }
+   ],
+   "preferences": {
+    "lastActivityId": "atlas.forms-reading"
+   }
+  }
+ }
+}

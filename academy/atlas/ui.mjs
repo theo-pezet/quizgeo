@@ -566,8 +566,11 @@ export function createAtlasUI(ctx) {
       return { state: "storage-error", text: "Storage error — " + lastWriteError.message + " Not saved." };
     }
     if (saving || formsWorkspace?.unsaved()) return { state: "saving", text: "Saving…" };
-    if (uncoveredUnsavedDrafts().length || uncoveredUnsavedJsDrafts().length) {
-      return { state: "storage-error", text: "Storage error — your newest on-screen draft is not saved in the validated ATLAS native format. Not saved." };
+    if (uncoveredUnsavedDrafts().length || uncoveredUnsavedJsDrafts().length || formsWorkspace?.unsaved()) {
+      return { state: "storage-error", text: "Storage error - your newest on-screen draft is not saved in the validated ATLAS native format. Not saved." };
+    }
+    if (pendingJsAssistanceEvents().some((event) => !confirmedJsAssistanceIds().has(event.id))) {
+      return { state: "storage-error", text: "Storage error - unconfirmed JavaScript assistance is kept in this tab and is not saved yet. Not saved." };
     }
     return { state: "saved", text: "Saved on this device." };
   }
@@ -2026,8 +2029,12 @@ export function createAtlasUI(ctx) {
     const countRevisions = (map) => Object.values(map).reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0);
     const unsavedHtmlDrafts = [...collectUnsavedCandidates().entries()].map(([id, d]) => ({ id, at: typeof d?.at === "string" ? d.at : null }));
     const unsavedJsDrafts = [...collectUnsavedJsCandidates().entries()].map(([id, d]) => ({ id, at: typeof d?.at === "string" ? d.at : null }));
-    const unsavedCount = unsavedHtmlDrafts.length + unsavedJsDrafts.length;
     const formsSummary = formsWorkspace.summary();
+    const unsavedFormsDrafts = (formsSummary.unsavedDrafts ?? []).map((d) => ({ id: d.id, at: null }));
+    const unsavedJsAssistance = pendingJsAssistanceEvents()
+      .filter((event) => !confirmedJsAssistanceIds().has(event.id))
+      .map((event) => ({ id: event.id, at: typeof event.at === "string" ? event.at : null }));
+    const unsavedCount = unsavedHtmlDrafts.length + unsavedJsDrafts.length + unsavedFormsDrafts.length + unsavedJsAssistance.length;
     const module3 = js?.module3 ?? {};
     const jsHasData = Boolean(Object.keys(module3.drafts ?? {}).length || module3.attempts?.length || Object.keys(jsDrafts).length || jsAttempts.length || jsAssistance.length || countRevisions(jsRevisions));
     return {
@@ -2070,6 +2077,8 @@ export function createAtlasUI(ctx) {
       checkedCount: attempts.length + jsAttempts.length + (module3.attempts?.length ?? 0) + formsSummary.attempts,
       unsavedHtmlDrafts,
       unsavedJsDrafts,
+      unsavedFormsDrafts,
+      unsavedJsAssistance,
       unsavedCount,
     };
   }

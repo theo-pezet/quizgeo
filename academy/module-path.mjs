@@ -2,7 +2,12 @@
 export function focusModule(number) {
   const heading = [...document.querySelectorAll("#main h2")].find((h) => new RegExp(`^Module ${number}\\b`).test(h.textContent));
   const rows = heading?.closest(".section")?.querySelector(".modulerows");
-  if (rows) rows.open = true;
+  if (rows) {
+    rows.open = true;
+    // The browser sends the toggle event one task later; remember the choice
+    // now so a refresh before that task keeps the module open.
+    if (rows.id) chosen.set(rows.id, true);
+  }
   return focusHeading(heading);
 }
 export function focusHeading(heading) {

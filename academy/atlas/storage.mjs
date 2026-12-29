@@ -11,6 +11,14 @@
 
 import { ATLAS_LIMITS } from "./limits.mjs";
 import {
+  ATLAS_DB_NAME,
+  ATLAS_DB_VERSION,
+  ATLAS_STORE_NAME,
+  ATLAS_STATE_KEY,
+  ATLAS_META_KEY,
+  validateAtlasStoredEnvelope,
+} from "./storage-envelope.mjs";
+import {
   ATLAS_STATE_SCHEMA,
   ATLAS_STATE_VERSION,
   ATLAS_BACKUP_FORMAT,
@@ -38,11 +46,7 @@ import {
 import { atlasWorkItem } from "./content.mjs";
 import { createFormsData } from "./forms-storage.mjs";
 
-export const ATLAS_DB_NAME = "skilltrail-atlas";
-export const ATLAS_DB_VERSION = 1;
-export const ATLAS_STORE_NAME = "kv";
-export const ATLAS_STATE_KEY = "state";
-export const ATLAS_META_KEY = "meta";
+export { ATLAS_DB_NAME, ATLAS_DB_VERSION, ATLAS_STORE_NAME, ATLAS_STATE_KEY, ATLAS_META_KEY };
 export const ATLAS_NATIVE_FORMAT = ATLAS_BACKUP_FORMAT;
 export const ATLAS_NATIVE_VERSION = ATLAS_BACKUP_VERSION;
 
@@ -300,18 +304,8 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
   try {
     stateRec = (await requestPromise(db.transaction(ATLAS_STORE_NAME, "readonly").objectStore(ATLAS_STORE_NAME).get(ATLAS_STATE_KEY))) ?? null;
     meta = (await requestPromise(db.transaction(ATLAS_STORE_NAME, "readonly").objectStore(ATLAS_STORE_NAME).get(ATLAS_META_KEY))) ?? null;
-    if (meta) {
-      if (meta.schema !== ATLAS_STATE_SCHEMA) throw Object.assign(Error("ATLAS storage metadata has an unexpected schema."), { name: "AtlasUnreadableError" });
-      if (!Number.isInteger(meta.version) || meta.version < 1) throw Object.assign(Error("ATLAS storage metadata has an invalid version."), { name: "AtlasUnreadableError" });
-      if (meta.version > ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS state: unsupported version " + meta.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
-      if (meta.version < 1 || ![1, ATLAS_STATE_VERSION].includes(meta.version)) throw Object.assign(Error("ATLAS storage uses an older format without a registered migration."), { name: "AtlasUnreadableError" });
-      if (stateRec && Number.isInteger(meta.rev) && meta.rev !== stateRec.rev) throw Object.assign(Error("ATLAS storage metadata does not match the saved document."), { name: "AtlasUnreadableError" });
-      if (!stateRec && Number.isInteger(meta.rev) && meta.rev > 0) throw Object.assign(Error("ATLAS storage metadata points to a missing saved document."), { name: "AtlasUnreadableError" });
-    }
+    validateAtlasStoredEnvelope({ stateRec, meta });
     if (stateRec) {
-      if (typeof stateRec !== "object" || typeof stateRec.text !== "string" || !Number.isInteger(stateRec.rev) || stateRec.rev < 1) {
-        throw Object.assign(Error("The saved ATLAS document is unreadable."), { name: "AtlasUnreadableError" });
-      }
       try {
         const parsedDoc = JSON.parse(stateRec.text);
         if (!parsedDoc || typeof parsedDoc !== "object" || Array.isArray(parsedDoc)) throw Error("ATLAS state: expected an object.");

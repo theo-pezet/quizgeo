@@ -1,4 +1,4 @@
 {
-  "comment": "QA12 final packaging: the approved product P12 final pinned by build-qa.py and verify-qa.py is 42e421644c2c4355c4ed51a7def45840d743d5fe (QA12 content plus QA12 independent final fixes: forms evidence provenance v2, number-field sanitization, Python Runner worker-generation recovery with cache v5, restored WebKit save-indicator coverage). The obsolete QA12 pin 22ce0cf1e4244314b015231836d54748dfad0806 is refused. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA13 packaging: the approved product P13 pinned by build-qa.py and verify-qa.py is 2e028c37c2c6caad61d943e3ea38b29be6f95bfa (QA13 product accepted after review 02 and retry 03: on-demand loading and the QA13 review fixes are included). The QA12 final pin 42e421644c2c4355c4ed51a7def45840d743d5fe is refused. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }

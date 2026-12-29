@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.argv[2] ?? join(root, "dist", "skilltrail-academy.html");
-const IMPORT = /(\bfrom\s*|\bimport\s*)"(\.{1,2}\/[^"]+\.mjs)"/g;
+const IMPORT = /(\bfrom\s*|\bimport\s*|\bimportLazy\(\s*)"(\.{1,2}\/[^"]+\.mjs)"/g;
 
 const sources = {},
   deps = {};
