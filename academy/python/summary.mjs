@@ -1,7 +1,7 @@
 // Lightweight Python storage facade used before the Python workspace module is
 // opened. It keeps Today, the save indicator and backups reading the same
 // storage without importing the Python UI or its large exercise content.
-import { openIdbStorage } from "./idb.mjs";
+import { openIdbStorage, classifyLocalFallback, fallbackNotice, rememberPrimaryConfirmed, storageHealth } from "./idb.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
 import { PY_SESSION_DRAFT_KEY, readPythonSessionDraft, pendingPythonSessionDraft, hasUncoveredPythonSessionDraft } from "./session-draft.mjs";
 
@@ -42,7 +42,16 @@ export function createPythonSummary(ctx) {
     while (activeOps > 0) await new Promise((resolve) => idleWaiters.push(resolve));
   }
 
-  const storeFor = (sess) => (sess.store ??= openPythonStore(sess.backing.storage, { writable: ctx.writable() }));
+  const storeFor = (sess) => {
+    if (sess.store) return sess.store;
+    const canWrite = ctx.writable() && sess.backing.writable !== false;
+    const store = openPythonStore(sess.backing.storage, { writable: canWrite });
+    if (sess.backing.writable === false && sess.backing.report?.fallbackProblem && !/could not be read/i.test(store.problem() ?? "")) {
+      store.fail(sess.backing.report.fallbackProblem);
+    }
+    sess.store = store;
+    return store;
+  };
   // Synchronous status reads may use the last confirmed session while the
   // runtime is opening, but never fabricate a fresh empty document after a
   // successful session has existed.
@@ -75,6 +84,7 @@ export function createPythonSummary(ctx) {
     let sess;
     try {
       const b = await openIdbStorage({ legacy: ctx.storage(), validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
+      rememberPrimaryConfirmed(ctx.storage());
       sess = { backing: b, store: null };
       b.onError((e) => {
         sess.store?.fail(e);
@@ -90,12 +100,24 @@ export function createPythonSummary(ctx) {
         }
       }
     } catch (e) {
-      const fallback = { storage: ctx.storage(), report: { mode: "localstorage", reason: String(e?.message ?? e) } };
+      const storage = ctx.storage();
+      const info = classifyLocalFallback({ storage, error: e, rememberedPrimary: Boolean(lastConfirmed) });
+      const fallback = {
+        storage,
+        writable: info.writable,
+        report: {
+          mode: "localstorage",
+          reason: String(e?.message ?? e),
+          fallbackKind: info.kind,
+          fallbackWritable: info.writable,
+          fallbackProblem: info.problem,
+        },
+      };
       sess = { backing: fallback, store: null };
       storageNotice =
         e?.name === "LegacyUnreadable"
           ? "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched."
-          : "This browser could not open its database (IndexedDB), so your Python work is saved in the older, smaller storage. Export it regularly.";
+          : fallbackNotice(info.kind);
     }
     if (writable) await restoreResumeDraft(sess);
     return sess;
@@ -153,6 +175,10 @@ export function createPythonSummary(ctx) {
 
   async function exportCompleteBackup(at = new Date().toISOString()) {
     const sess = await openSession();
+    const health = storageHealth(sess.backing, storeFor(sess));
+    if (!health.primaryAvailable || health.completeness !== "complete") {
+      throw Error("Python storage is not confirmed complete (" + (health.reason || "IndexedDB is unavailable") + "). A complete global version 2 backup was not produced.");
+    }
     if (!ctx.writable() || storeFor(sess).readOnly()) {
       throw Error("Python saving is disabled in this tab (read-only or another tab active). A complete global version 2 backup requires the active writable tab; no complete backup was produced.");
     }
@@ -180,7 +206,20 @@ export function createPythonSummary(ctx) {
     const unreadable = Boolean(problem && (!readOnly || /could not be read/i.test(problem)));
     const fallback = sess.backing?.report?.mode === "localstorage" ? storageNotice || sess.backing.report.reason || "Python primary storage could not be opened." : null;
     const error = unreadable ? problem : sess.backing?.error?.()?.message ?? fallback;
-    return { data: structuredClone(s.data), readOnly, problem, error, storageNotice: storageNotice ?? null };
+    const health = storageHealth(sess.backing, s);
+    return {
+      data: structuredClone(s.data),
+      readOnly,
+      problem,
+      error,
+      storageNotice: storageNotice ?? null,
+      primaryAvailable: health.primaryAvailable,
+      completeness: health.completeness,
+      completeBackupPossible: health.completeBackupPossible,
+      fallback: health.fallback,
+      fallbackKind: health.fallbackKind,
+      storage: health,
+    };
   }
 
   async function applyBackupText(text) {
@@ -214,20 +253,48 @@ export function createPythonSummary(ctx) {
   }
 
   function saveStatus() {
-    if (!session) return { state: "loading", text: "Opening your saved Python work." };
+    if (!session) {
+      return { state: "loading", text: "Opening your saved Python work.", primaryAvailable: null, completeness: "loading", completeBackupPossible: false, fallback: false, fallbackKind: null, fallbackWriteConfirmed: false };
+    }
     const s = storeFor(session);
+    const health = storageHealth(session.backing, s);
+    const fields = {
+      primaryAvailable: health.primaryAvailable,
+      completeness: health.completeness,
+      completeBackupPossible: health.completeBackupPossible,
+      fallback: health.fallback,
+      fallbackKind: health.fallbackKind,
+      fallbackWriteConfirmed: false,
+    };
     const err = session.backing?.error?.();
-    if (err) return { state: "notsaved", text: "Not saved: " + (err.message ?? err) };
+    if (health.fallback) {
+      if (err) return { state: "notsaved", text: "Not saved: " + (err.message ?? err), ...fields };
+      if (health.unreadable) return { state: "storage-error", text: "Storage error: " + (s.problem() ?? "Python storage could not be read."), ...fields };
+      if (health.fallbackKind === "archive") {
+        return { state: "storage-error", text: "Storage error: IndexedDB is unavailable. The older local copy is shown for recovery only and is not confirmed complete.", ...fields };
+      }
+      if (s.readOnly()) return { state: "readonly", text: s.problem() ?? "Read-only - saving is paused in this tab.", ...fields };
+      if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem(), ...fields };
+      return {
+        state: "storage-error",
+        text: health.fallbackKind === "legacy"
+          ? "Storage error: IndexedDB is unavailable. Your work is saved in the older local storage only, not confirmed complete."
+          : "Storage error: IndexedDB is unavailable. Python progress is not confirmed complete.",
+        ...fields,
+        fallbackWriteConfirmed: health.fallbackWriteConfirmed,
+      };
+    }
+    if (err) return { state: "notsaved", text: "Not saved: " + (err.message ?? err), ...fields };
     if (s.readOnly()) {
       const problem = s.problem();
-      if (problem && /could not be read/i.test(problem)) return { state: "storage-error", text: "Storage error: " + problem };
-      return { state: "readonly", text: problem ?? "Read-only - saving is paused in this tab." };
+      if (problem && /could not be read/i.test(problem)) return { state: "storage-error", text: "Storage error: " + problem, ...fields };
+      return { state: "readonly", text: problem ?? "Read-only - saving is paused in this tab.", ...fields };
     }
-    if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem() };
+    if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem(), ...fields };
     if (hasUncoveredPythonSessionDraft(globalThis.sessionStorage, s)) {
-      return { state: "notsaved", text: "Not saved - Python code kept in this tab only has not been saved to storage yet." };
+      return { state: "notsaved", text: "Not saved - Python code kept in this tab only has not been saved to storage yet.", ...fields };
     }
-    return { state: "saved", text: "Saved on this device" };
+    return { state: "saved", text: "Saved on this device", ...fields };
   }
 
   async function close() {
@@ -267,7 +334,12 @@ export function createPythonSummary(ctx) {
     applyBackupText: track(applyBackupText),
     pendingSessionDraft,
     saveStatus,
-    storageReport: () => (session ? { ...(session.backing.report ?? {}), error: session.backing.error?.()?.message ?? null } : null),
+    storageReport: () => {
+      if (!session) return null;
+      const s = storeFor(session);
+      return { ...(session.backing.report ?? {}), error: session.backing.error?.()?.message ?? null, ...storageHealth(session.backing, s) };
+    },
+    storageHealth: () => (session ? storageHealth(session.backing, storeFor(session)) : { mode: null, primaryAvailable: null, completeness: "loading", completeBackupPossible: false, fallback: false }),
     rescueHtml: (which) => null,
     statusOf: (id) => status(syncStore(), id),
     close,

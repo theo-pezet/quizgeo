@@ -25,6 +25,142 @@ export const DB_NAME = "skilltrail-python";
 export const LEGACY_KEY = "skilltrail.python.v1";
 export const MARKER_KEY = "skilltrail.python.migration";
 
+// QA13.1-LIVE-003: storage evidence used when IndexedDB cannot be opened.
+// The marker proves a verified migration; the WeakSet remembers a primary
+// storage confirmed earlier in this page session (for example before the
+// summary-to-runtime handover) even when no migration marker exists.
+const confirmedPrimaryStorages = new WeakSet();
+export function rememberPrimaryConfirmed(storage) {
+  try {
+    if (storage && (typeof storage === "object" || typeof storage === "function")) confirmedPrimaryStorages.add(storage);
+  } catch {}
+}
+export function wasPrimaryConfirmed(storage) {
+  try {
+    return Boolean(storage && (typeof storage === "object" || typeof storage === "function") && confirmedPrimaryStorages.has(storage));
+  } catch {
+    return false;
+  }
+}
+export function readMigrationMarker(storage) {
+  try {
+    const raw = storage?.getItem?.(MARKER_KEY);
+    if (!raw) return null;
+    const marker = JSON.parse(raw);
+    return marker && marker.to === "indexeddb" ? marker : null;
+  } catch {
+    return null;
+  }
+}
+
+const unreadableProblem = (problem) => typeof problem === "string" && /could not be read/i.test(problem);
+
+// Classifies the localStorage fallback after openIdbStorage failed.
+// - archive: IndexedDB was known/used before (marker or confirmed session) or
+//   a read of an opened database failed: the old copy is recovery-only.
+// - legacy: no evidence of prior IndexedDB use and a legacy document exists:
+//   the real legacy profile keeps working and can still be migrated later.
+// - empty: no primary evidence and no legacy document: old-browser fallback
+//   can still be used to work, but completeness is unknown.
+export function classifyLocalFallback({ storage, error, rememberedPrimary = false } = {}) {
+  if (error?.name === "LegacyUnreadable") {
+    return {
+      kind: "archive",
+      writable: false,
+      problem: "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched.",
+      reason: String(error?.message ?? error),
+    };
+  }
+  const marker = readMigrationMarker(storage);
+  const primaryKnown = Boolean(marker || rememberedPrimary || wasPrimaryConfirmed(storage) || error?.indexedDbReadFailed);
+  let raw = null;
+  try {
+    raw = storage?.getItem?.(LEGACY_KEY) ?? null;
+  } catch {}
+  if (primaryKnown) {
+    return {
+      kind: "archive",
+      writable: false,
+      problem: raw != null
+        ? "IndexedDB is unavailable. The older local copy is shown for recovery only; it may be out of date and is not saved over."
+        : "IndexedDB is unavailable and your Python work could not be read from its main storage. Nothing has been erased.",
+      reason: String(error?.message ?? error ?? "IndexedDB is unavailable"),
+    };
+  }
+  if (raw != null) {
+    return {
+      kind: "legacy",
+      writable: true,
+      problem: null,
+      reason: String(error?.message ?? error ?? "IndexedDB is unavailable"),
+    };
+  }
+  return {
+    kind: "empty",
+    writable: true,
+    problem: null,
+    reason: String(error?.message ?? error ?? "IndexedDB is unavailable"),
+  };
+}
+
+export function fallbackNotice(kind) {
+  if (kind === "archive") {
+    return "IndexedDB is unavailable. An older local copy is shown for recovery only; it may be out of date, is not saved over, and a complete backup cannot be produced until IndexedDB is available again.";
+  }
+  if (kind === "legacy") {
+    return "IndexedDB is unavailable. Your Python work is read from the older local storage; it is saved there, but it cannot be confirmed complete and a complete backup cannot be produced while IndexedDB stays unavailable.";
+  }
+  return "IndexedDB is unavailable. This tab is using the older local storage; Python progress read here is not confirmed complete and a complete backup cannot be produced while IndexedDB stays unavailable.";
+}
+
+export function storageHealth(backing, store) {
+  const report = backing?.report ?? {};
+  const mode = report.mode ?? "";
+  const problem = typeof store?.problem === "function" ? store.problem() ?? null : null;
+  const unreadable = unreadableProblem(problem);
+  const readOnly = Boolean(store?.readOnly?.());
+  if (mode === "indexeddb" || mode === "localstorage-readonly") {
+    const error = backing?.error?.() ?? null;
+    return {
+      mode,
+      fallback: false,
+      primary: "indexeddb",
+      primaryAvailable: true,
+      completeness: unreadable ? "unreadable" : "complete",
+      completeBackupPossible: !unreadable && !readOnly && !problem && !error,
+      fallbackKind: null,
+      fallbackWritable: false,
+      fallbackWriteConfirmed: false,
+      readOnly,
+      unreadable,
+      reason: null,
+      primaryError: error?.message ?? (error ? String(error) : null),
+    };
+  }
+  const kind = report.fallbackKind ?? "archive";
+  const rawReason = report.reason ? String(report.reason) : "";
+  const reason = report.primaryReason
+    ? String(report.primaryReason)
+    : rawReason
+      ? "IndexedDB is unavailable (" + rawReason + ")"
+      : "IndexedDB is unavailable";
+  return {
+    mode: mode || "localstorage",
+    fallback: true,
+    primary: "unavailable",
+    primaryAvailable: false,
+    completeness: unreadable ? "unreadable" : "unknown",
+    completeBackupPossible: false,
+    fallbackKind: kind,
+    fallbackWritable: Boolean(report.fallbackWritable) && !readOnly && !unreadable,
+    fallbackWriteConfirmed: Boolean(report.fallbackWritable) && !readOnly && !unreadable,
+    readOnly,
+    unreadable,
+    reason,
+    primaryError: reason,
+  };
+}
+
 const req = (r) => new Promise((ok, ko) => ((r.onsuccess = () => ok(r.result)), (r.onerror = () => ko(r.error))));
 const done = (tx) => new Promise((ok, ko) => ((tx.oncomplete = () => ok()), (tx.onabort = tx.onerror = () => ko(tx.error ?? Error("transaction aborted")))));
 
@@ -48,13 +184,29 @@ function openDb(idb) {
 // nothing in IndexedDB yet it reads the format-1 save as it is.
 export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, legacy = globalThis.localStorage, validate, migrate = true, now = () => new Date().toISOString() } = {}) {
   if (!idb) throw Error("IndexedDB is not available");
-  const db = await openDb(idb);
+  let db;
+  try {
+    db = await openDb(idb);
+  } catch (e) {
+    if (e && typeof e === "object") e.indexedDbOpenFailed = true;
+    throw e;
+  }
   const get = async (key) => {
     const tx = db.transaction("kv", "readonly");
     return req(tx.objectStore("kv").get(key));
   };
-  let state = await get("state"); // { text, rev }
-  let meta = (await get("meta")) ?? null;
+  let state;
+  let meta;
+  try {
+    state = await get("state"); // { text, rev }
+    meta = (await get("meta")) ?? null;
+  } catch (e) {
+    try {
+      db.close();
+    } catch {}
+    if (e && typeof e === "object") e.indexedDbReadFailed = true;
+    throw e;
+  }
   const report = { mode: "indexeddb", migrated: false, verified: !!meta?.verified, legacyChanged: false, legacyText: null };
   let legacyText = null;
   try {
