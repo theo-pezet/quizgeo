@@ -1,7 +1,8 @@
 // Lightweight Python storage facade used before the Python workspace module is
 // opened. It keeps Today, the save indicator and backups reading the same
 // storage without importing the Python UI or its large exercise content.
-import { openIdbStorage, classifyLocalFallback, fallbackNotice, rememberPrimaryConfirmed, storageHealth } from "./idb.mjs";
+import { openIdbStorage, classifyLocalFallback, fallbackNotice, rememberPrimaryConfirmed, storageHealth, createFallbackStorage } from "./idb.mjs";
+import { reconcileOnOpen } from "./reconcile.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
 import { PY_SESSION_DRAFT_KEY, readPythonSessionDraft, pendingPythonSessionDraft, hasUncoveredPythonSessionDraft } from "./session-draft.mjs";
 
@@ -83,25 +84,31 @@ export function createPythonSummary(ctx) {
     const writable = ctx.writable();
     let sess;
     try {
-      const b = await openIdbStorage({ legacy: ctx.storage(), validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
-      rememberPrimaryConfirmed(ctx.storage());
+      const legacy = ctx.storage();
+      const b = await openIdbStorage({ legacy, validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
+      rememberPrimaryConfirmed(legacy);
       sess = { backing: b, store: null };
       b.onError((e) => {
         sess.store?.fail(e);
       });
-      if (b.report.legacyChanged && writable) {
-        try {
-          const r = mergeBackup(storeFor(sess), JSON.stringify({ format: BACKUP_FORMAT, version: 2, data: JSON.parse(b.report.legacyText) }));
-          await b.flush();
-          if (!b.error()) await b.acceptLegacy(b.report.legacyText);
-          storageNotice = "Work saved by an older version of this page was added to your Python work." + (r.conflicts.length ? ` ${r.conflicts.length} item(s) differed: the version already here was kept.` : "");
-        } catch (e) {
-          storageNotice = "Work saved by an older version of this page could not be added (" + (e?.message ?? e) + "). It is kept as it was.";
-        }
+      const rec = await reconcileOnOpen({ store: storeFor(sess), backing: b, report: b.report, legacy, writable });
+      if (rec.handled && rec.ok) {
+        b.report.fallbackWork = false;
+        b.report.legacyChanged = false;
+        b.report.unresolvedLegacy = false;
+        b.report.legacyReason = null;
+        if (rec.notice) storageNotice = rec.notice;
+      } else if (rec.unresolved) {
+        b.report.unresolvedLegacy = true;
+        b.report.legacyReason = rec.notice || b.report.legacyReason || "An older local Python copy is not reconciled.";
+        storageNotice = rec.notice || b.report.legacyReason;
+      } else if (rec.notice) {
+        storageNotice = rec.notice;
       }
     } catch (e) {
-      const storage = ctx.storage();
-      const info = classifyLocalFallback({ storage, error: e, rememberedPrimary: Boolean(lastConfirmed) });
+      const rawStorage = ctx.storage();
+      const info = classifyLocalFallback({ storage: rawStorage, error: e, rememberedPrimary: Boolean(lastConfirmed) });
+      const storage = info.writable ? createFallbackStorage(rawStorage) : rawStorage;
       const fallback = {
         storage,
         writable: info.writable,
@@ -117,12 +124,11 @@ export function createPythonSummary(ctx) {
       storageNotice =
         e?.name === "LegacyUnreadable"
           ? "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched."
-          : fallbackNotice(info.kind);
+          : fallbackNotice(info.kind, info);
     }
     if (writable) await restoreResumeDraft(sess);
     return sess;
   }
-
   async function restoreResumeDraft(sess) {
     let resume = false;
     try {
@@ -205,8 +211,8 @@ export function createPythonSummary(ctx) {
     const readOnly = Boolean(s.readOnly());
     const unreadable = Boolean(problem && (!readOnly || /could not be read/i.test(problem)));
     const fallback = sess.backing?.report?.mode === "localstorage" ? storageNotice || sess.backing.report.reason || "Python primary storage could not be opened." : null;
-    const error = unreadable ? problem : sess.backing?.error?.()?.message ?? fallback;
     const health = storageHealth(sess.backing, s);
+    const error = unreadable ? problem : sess.backing?.error?.()?.message ?? fallback ?? (health.completeness === "unresolved" ? health.reason || "An older local Python copy is not reconciled." : null);
     return {
       data: structuredClone(s.data),
       readOnly,
@@ -279,7 +285,9 @@ export function createPythonSummary(ctx) {
         state: "storage-error",
         text: health.fallbackKind === "legacy"
           ? "Storage error: IndexedDB is unavailable. Your work is saved in the older local storage only, not confirmed complete."
-          : "Storage error: IndexedDB is unavailable. Python progress is not confirmed complete.",
+          : health.fallbackKind === "fallback"
+            ? "Storage error: IndexedDB is unavailable. Work saved in older local storage is waiting to be reconciled and is not confirmed complete."
+            : "Storage error: IndexedDB is unavailable. Python progress is not confirmed complete.",
         ...fields,
         fallbackWriteConfirmed: health.fallbackWriteConfirmed,
       };
@@ -291,6 +299,7 @@ export function createPythonSummary(ctx) {
       return { state: "readonly", text: problem ?? "Read-only - saving is paused in this tab.", ...fields };
     }
     if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem(), ...fields };
+    if (health.completeness === "unresolved") return { state: "storage-error", text: "Storage error: " + (health.reason || "An older local Python copy is not reconciled."), ...fields };
     if (hasUncoveredPythonSessionDraft(globalThis.sessionStorage, s)) {
       return { state: "notsaved", text: "Not saved - Python code kept in this tab only has not been saved to storage yet.", ...fields };
     }

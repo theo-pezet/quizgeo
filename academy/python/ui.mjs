@@ -14,7 +14,8 @@ import { MODULES, PARTS, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from
 import { FIRST_LINES } from "./content/first-lines.mjs";
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
-import { openIdbStorage, classifyLocalFallback, fallbackNotice, rememberPrimaryConfirmed, storageHealth } from "./idb.mjs";
+import { openIdbStorage, classifyLocalFallback, fallbackNotice, rememberPrimaryConfirmed, storageHealth, createFallbackStorage } from "./idb.mjs";
+import { reconcileOnOpen } from "./reconcile.mjs";
 import { rescueHtml } from "../rescue.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
@@ -74,28 +75,32 @@ export function createPythonUI(ctx) {
   async function initStorage() {
     const writable = ctx.writable();
     try {
-      const b = await openIdbStorage({ legacy: ctx.storage(), validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
-      rememberPrimaryConfirmed(ctx.storage());
+      const legacy = ctx.storage();
+      const b = await openIdbStorage({ legacy, validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
+      rememberPrimaryConfirmed(legacy);
       backing = b;
       b.onError((e) => {
         store?.fail(e);
         setStatus(e.message);
       });
-      if (b.report.legacyChanged && writable) {
-        // An older Academy tab saved format 1 after the migration: merge it
-        // in with the import rules (nothing already here is overwritten).
-        try {
-          const r = mergeBackup(st(), JSON.stringify({ format: BACKUP_FORMAT, version: 2, data: JSON.parse(b.report.legacyText) }));
-          await b.flush();
-          if (!b.error()) await b.acceptLegacy(b.report.legacyText);
-          storageNotice = "Work saved by an older version of this page was added to your Python work." + (r.conflicts.length ? ` ${r.conflicts.length} item(s) differed: the version already here was kept.` : "");
-        } catch (e) {
-          storageNotice = "Work saved by an older version of this page could not be added (" + (e?.message ?? e) + "). It is kept as it was.";
-        }
+      const rec = await reconcileOnOpen({ store: st(), backing, report: b.report, legacy, writable });
+      if (rec.handled && rec.ok) {
+        b.report.fallbackWork = false;
+        b.report.legacyChanged = false;
+        b.report.unresolvedLegacy = false;
+        b.report.legacyReason = null;
+        if (rec.notice) storageNotice = rec.notice;
+      } else if (rec.unresolved) {
+        b.report.unresolvedLegacy = true;
+        b.report.legacyReason = rec.notice || b.report.legacyReason || "An older local Python copy is not reconciled.";
+        storageNotice = rec.notice || b.report.legacyReason;
+      } else if (rec.notice) {
+        storageNotice = rec.notice;
       }
     } catch (e) {
-      const storage = ctx.storage();
-      const info = classifyLocalFallback({ storage, error: e });
+      const rawStorage = ctx.storage();
+      const info = classifyLocalFallback({ storage: rawStorage, error: e });
+      const storage = info.writable ? createFallbackStorage(rawStorage) : rawStorage;
       backing = {
         storage,
         writable: info.writable,
@@ -110,13 +115,12 @@ export function createPythonUI(ctx) {
       storageNotice =
         e?.name === "LegacyUnreadable"
           ? "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched."
-          : fallbackNotice(info.kind);
+          : fallbackNotice(info.kind, info);
     }
     if (writable) await restoreDraft();
     ctx.rerender?.();
     return backing.report;
   }
-
   // QA-002: code typed in a read-only tab survives "Resume saving here".
   // Kept in sessionStorage (this tab only, gone when it closes), then saved
   // once the reloaded tab may write. Never overwrites: a new revision.
@@ -166,8 +170,16 @@ export function createPythonUI(ctx) {
     return store;
   }
   const st = () => (backing ? storeForBacking() : openPythonStore(ctx.storage(), { writable: false }));
-  const storedSavedState = () => (backing?.report?.mode === "localstorage" ? "storage-error" : "saved");
-  const storedSavedText = () => (backing?.report?.mode === "localstorage" ? "Saved in older storage only (not a complete backup)" : "Saved on this device");
+  const storedSavedState = () => {
+    const health = backing ? storageHealth(backing, st()) : null;
+    if (health?.completeness === "unresolved") return "storage-error";
+    return backing?.report?.mode === "localstorage" ? "storage-error" : "saved";
+  };
+  const storedSavedText = () => {
+    const health = backing ? storageHealth(backing, st()) : null;
+    if (health?.completeness === "unresolved") return "Saved here, but an older local copy is not reconciled";
+    return backing?.report?.mode === "localstorage" ? "Saved in older storage only (not a complete backup)" : "Saved on this device";
+  };
   const currentHealth = () => (backing ? storageHealth(backing, st()) : { mode: null, primaryAvailable: null, completeness: "loading", completeBackupPossible: false, fallback: false });
 
   client.on((ev) => {
@@ -1116,8 +1128,8 @@ export function createPythonUI(ctx) {
     const readOnly = Boolean(s.readOnly());
     const unreadable = Boolean(problem && (!readOnly || /could not be read/i.test(problem)));
     const fallback = backing?.report?.mode === "localstorage" ? storageNotice || backing.report.reason || "Python primary storage could not be opened." : null;
-    const error = unreadable ? problem : backing?.error?.()?.message ?? fallback;
     const health = storageHealth(backing, s);
+    const error = unreadable ? problem : backing?.error?.()?.message ?? fallback ?? (health.completeness === "unresolved" ? health.reason || "An older local Python copy is not reconciled." : null);
     return {
       data: structuredClone(s.data),
       readOnly,
@@ -2182,8 +2194,8 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
       .join("");
     const review = s.review("utm-url-cleaner");
     const hp = currentHealth();
-    const storageWarning = hp.primaryAvailable === false || hp.completeness === "unreadable"
-      ? `<p class="notice" id="pyPassportStorageNotice" role="alert">${hp.completeness === "unreadable" ? "Your saved Python work could not be read, so it is not shown as empty; nothing will be saved over it." : "IndexedDB is unavailable, so Python progress shown here is not confirmed complete; it is not treated as empty."}</p>`
+    const storageWarning = hp.primaryAvailable === false || hp.completeness === "unreadable" || hp.completeness === "unresolved"
+      ? `<p class="notice" id="pyPassportStorageNotice" role="alert">${hp.completeness === "unreadable" ? "Your saved Python work could not be read, so it is not shown as empty; nothing will be saved over it." : hp.completeness === "unresolved" ? "An older local Python copy is not reconciled with your saved work; both copies are kept and a complete backup is not claimed until this is resolved." : "IndexedDB is unavailable, so Python progress shown here is not confirmed complete; it is not treated as empty."}</p>`
       : "";
     return `<div class="section panel" id="pyPassport"><h2>Python</h2>${storageWarning}${unresolvedNotice(ev)}<p class="muted tiny">Each row is a skill and what was shown: reading, writing, debugging, building tests. A passing test shows only the skill it was written for, on the cases it checks — not every notion the program uses. Running a program is not evidence. “Retained” needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart: passing the same program again on new data checks that it generalises, not that you remember. Local tests can be bypassed: this is a practice record, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Evidence</th><th>Proofs</th><th>To go further</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="tiny">Project · UTM and URL cleaner: ${review ? `review grid ${review.checked.length}/7 (self-assessed, not scored)` : "not reviewed yet"}.</p>
@@ -2254,7 +2266,9 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
         state: "storage-error",
         text: health.fallbackKind === "legacy"
           ? "Storage error: IndexedDB is unavailable. Your work is saved in the older local storage only, not confirmed complete."
-          : "Storage error: IndexedDB is unavailable. Python progress is not confirmed complete.",
+          : health.fallbackKind === "fallback"
+            ? "Storage error: IndexedDB is unavailable. Work saved in older local storage is waiting to be reconciled and is not confirmed complete."
+            : "Storage error: IndexedDB is unavailable. Python progress is not confirmed complete.",
         ...fields,
         fallbackWriteConfirmed: health.fallbackWriteConfirmed,
       };
@@ -2266,6 +2280,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
       return { state: "readonly", text: problem ?? "Read-only — saving is paused in this tab.", ...fields };
     }
     if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem(), ...fields };
+    if (health.completeness === "unresolved") return { state: "storage-error", text: "Storage error: " + (health.reason || "An older local Python copy is not reconciled."), ...fields };
     const el = document.getElementById("pySaved");
     const domState = el?.dataset.state;
     if (domState === "saving" || timer || pendingEdit || savingWrites > 0 || backing.writing?.()) return { state: "saving", text: "Saving…", ...fields };

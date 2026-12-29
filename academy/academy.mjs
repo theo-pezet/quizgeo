@@ -2148,7 +2148,7 @@ function passport() {
     ? `<div class="notice" id="passportLoadError" role="alert"><strong>Some passport sections could not be loaded.</strong>${loadProblems.map((p) => `<p>${esc(p.error)} ${btn("Try again", "retry-load-lab-" + p.lab)}</p>`).join("")}</div>`
     : "";
   const pyPassportStatus = pythonSaveStatus();
-  const pyPassportStorageIssue = pyPassportStatus.primaryAvailable === false || pyPassportStatus.completeness === "unknown" || pyPassportStatus.completeness === "unreadable";
+  const pyPassportStorageIssue = pyPassportStatus.primaryAvailable === false || pyPassportStatus.completeness === "unknown" || pyPassportStatus.completeness === "unreadable" || pyPassportStatus.completeness === "unresolved";
   const pythonStorageNotice = pyPassportStorageIssue
     ? `<p class="notice" id="passportPythonStorageNotice" role="status"><strong>Python workspace progress is not confirmed complete:</strong> ${esc(pyPassportStatus.text || "Python storage is unavailable.")} It is not shown as an empty or never-started profile.</p>`
     : "";
@@ -2689,7 +2689,7 @@ function backupPage() {
   <li><strong>Preferences</strong> — available (localStorage): supported theme and Python editor preferences.</li>
   </ul>`;
   const pyBackupStatus = pythonSaveStatus();
-  const pythonStorageCaveat = pyBackupStatus.primaryAvailable === false
+  const pythonStorageCaveat = pyBackupStatus.primaryAvailable === false || pyBackupStatus.completeness === "unresolved" || pyBackupStatus.state === "storage-error"
     ? `<p class="notice" id="pythonBackupCaveat" role="status"><strong>Python storage is degraded:</strong> ${esc(pyBackupStatus.text || "IndexedDB is unavailable.")} A complete global version 2 backup cannot be produced until Python storage is confirmed complete. Native Python and global version 1 compatibility exports remain available and will be recorded as not confirmed complete.</p>`
     : "";
   const primaryButtons = atlasAvailable

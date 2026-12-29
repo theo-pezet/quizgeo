@@ -181,6 +181,10 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
     fail(e) {
       problem = e?.message || "Saving failed.";
     },
+    // Roll back the in-memory copy after a failed reconciliation without writing.
+    restore(next) {
+      data = structuredClone(next);
+    },
     get data() {
       return data;
     },

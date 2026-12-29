@@ -280,12 +280,19 @@ def test_stale_legacy_copy_is_recovery_only_and_never_rewrites_indexeddb(js_brow
         assert len(json.loads(original_text)["attempts"]) == 4 and len(json.loads(original_text)["projects"]) == 3
         page.reload(wait_until="domcontentloaded")
         wait_today(page)
-        wait_saved(page, "saved")
+        wait_saved(page, "storage-error")
+        assert page.locator("#todayIssues li[data-today-issue='python:error']").count() == 1
         open_learn_python(page)
         wait_learn_progress(page)
         after = read_idb(page)
         assert after["state"]["text"] == original_text, "returning IndexedDB is not rewritten or merged from the obsolete legacy copy"
         assert page.evaluate("(k) => localStorage.getItem(k)", LEGACY_KEY) == old, "the obsolete legacy archive is still untouched"
+        open_backup(page)
+        downloads = []
+        page.on("download", lambda d: downloads.append(d))
+        act(page, "global-export")
+        wait_until(page, "document.getElementById('backupStatus')?.innerText.includes('Global export failed')", timeout=15000)
+        assert downloads == [] and "No complete global backup was produced" in page.inner_text("#backupStatus")
         assert page.errors == []
     finally:
         ctx.close()
