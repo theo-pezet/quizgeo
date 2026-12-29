@@ -234,9 +234,13 @@ def test_learn_python_lab_row_waits_until_runtime_ready(js_browser, js_origins):
         assert held, "the Python UI file should be requested when Learn shows its lab row"
         assert page.locator('[data-loading-lab="python"]').count() == 1, "Learn shows a busy Python row while its UI loads"
         assert page.locator('[data-action^="lab-"]', has_text="Python Workspace").count() == 0, "no clickable Python row before the runtime is ready"
+        page.locator("#all-labs [data-action^='lab-']", has_text="SEO & GEO").click()
+        page.wait_for_selector("#labNote:not([hidden])")
+        assert "SEO & GEO is planned." in page.inner_text("#labNote")
         held[0].continue_()
         row = page.locator('[data-action^="lab-"]', has_text="Python Workspace").first
         row.wait_for(timeout=15000)
+        assert "SEO & GEO is planned." in page.inner_text("#labNote"), "showing the ready row must not redraw the Learn page"
         row.click()
         assert page.locator("#pyImport").count() == 1, "the full Python workspace opens ready, with no extra wait"
         assert page.locator('[data-action="py-open-py0.ctr"]').count() == 1
