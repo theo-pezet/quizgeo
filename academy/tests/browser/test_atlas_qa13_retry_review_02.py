@@ -504,4 +504,3 @@ def test_initial_load_failure_after_navigation_does_not_hijack_page(js_browser, 
         assert page.errors == [], page.errors
     finally:
         ctx.close()
-
