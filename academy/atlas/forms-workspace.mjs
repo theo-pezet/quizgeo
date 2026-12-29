@@ -81,37 +81,46 @@ export const isFormsPage = (page) => typeof page === "string" && page.startsWith
 export function reevaluationNoticeReason(forms, activityId, currentVersion = 1) {
   const revisions = Array.isArray(forms?.revisions?.[activityId]) ? forms.revisions[activityId] : [];
   const revisionById = new Map();
-  revisions.forEach((revision, index) => {
-    if (revision && typeof revision.id === "string") revisionById.set(revision.id, { revision, index });
-  });
+  for (const revision of revisions) {
+    if (revision && typeof revision.id === "string") revisionById.set(revision.id, revision);
+  }
   const passed = (forms?.attempts ?? [])
-    .map((attempt, index) => ({ attempt, index }))
-    .filter(({ attempt }) => attempt && attempt.activityId === activityId)
-    .map(({ attempt, index }) => {
-      const linked = revisionById.get(attempt.codeRevisionId);
-      const revisionAt = linked && typeof linked.revision.at === "string" ? linked.revision.at : null;
+    .filter((attempt) => attempt && attempt.activityId === activityId)
+    .map((attempt) => {
+      const revision = revisionById.get(attempt.codeRevisionId) ?? null;
+      const revisionAt = revision && typeof revision.at === "string" ? revision.at : null;
       // A clock set back is clamped on the check revision by addRevision. The
       // revision's recorded time is therefore the logical time of that check.
       const logicalAt = revisionAt && revisionAt > attempt.at ? revisionAt : attempt.at;
-      return { attempt, index, logicalAt, revisionIndex: linked ? linked.index : -1, clamped: Boolean(revisionAt && attempt.at < revisionAt) };
+      return { attempt, revision, logicalAt, clamped: Boolean(revisionAt && attempt.at < revisionAt), verdict: formsVerdict(forms, attempt) };
     })
-    .sort((a, b) =>
-      a.logicalAt < b.logicalAt ? -1 : a.logicalAt > b.logicalAt ? 1 :
-      a.revisionIndex !== b.revisionIndex ? a.revisionIndex - b.revisionIndex : a.index - b.index,
-    )
-    .map((row) => ({ ...row, verdict: formsVerdict(forms, row.attempt) }))
     .filter(({ verdict }) => verdict.known && verdict.passed);
-  let flagged = -1;
-  for (let i = passed.length - 1; i >= 0; i--) if (passed[i].verdict.needsReevaluation) { flagged = i; break; }
-  if (flagged < 0) return null;
-  const marked = passed[flagged];
-  const settled = passed.slice(flagged + 1).some(({ attempt, verdict, logicalAt, revisionIndex, clamped }) =>
-    attempt.version === currentVersion && !verdict.needsReevaluation &&
-    (logicalAt > marked.logicalAt ||
-      (logicalAt === marked.logicalAt && clamped && revisionIndex > marked.revisionIndex)),
-  );
-  if (settled) return null;
-  return marked.verdict.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON;
+  const flagged = passed.filter(({ verdict }) => verdict.needsReevaluation);
+  if (!flagged.length) return null;
+  const clean = passed.filter(({ attempt, verdict }) => attempt.version === currentVersion && !verdict.needsReevaluation);
+  // Array positions are not chronology: mergeFormsData may order equal-date
+  // revisions differently for A+B and B+A. A clean pass settles a flagged one
+  // only with a strictly later logical time, or, at the same logical time, when
+  // its clamped check can only have been clamped by the flagged proof's own
+  // check revision (the only other revision at that date). Anything else -
+  // independent histories merged at an equal date, missing evidence, other
+  // same-date revisions - keeps the notice.
+  const settles = (newer, older) => {
+    if (newer.logicalAt > older.logicalAt) return true;
+    if (newer.logicalAt !== older.logicalAt || !newer.clamped) return false;
+    if (!newer.revision || !older.revision || newer.revision.id === older.revision.id) return false;
+    const atDate = revisions.filter((revision) => revision && revision.at === newer.logicalAt);
+    return atDate.length === 2 && atDate.includes(newer.revision) && atDate.includes(older.revision);
+  };
+  const unsettled = flagged.filter((older) => !clean.some((newer) => settles(newer, older)));
+  if (!unsettled.length) return null;
+  unsettled.sort((a, b) => {
+    if (a.logicalAt !== b.logicalAt) return a.logicalAt < b.logicalAt ? 1 : -1;
+    const ra = a.verdict.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON;
+    const rb = b.verdict.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON;
+    return ra < rb ? -1 : ra > rb ? 1 : 0;
+  });
+  return unsettled[0].verdict.reevaluationReason ?? FORMS_HISTORICAL_REEVALUATION_REASON;
 }
 
 export function createFormsWorkspace({ esc, btn, go, requested, store: getStore, track, statusHtml, statusChanged, moduleEndHtml }) {
