@@ -2195,7 +2195,12 @@ function go(target, focus = "h1") {
   rememberWorkLocation();
   navEpoch++;
   target = PAGE_ALIASES[target] ?? target;
-  if (target !== "lab-load-error") labRetryNotice = null;
+  if (target !== "lab-load-error") {
+    labRetryNotice = null;
+    // A later visit to a lab is a new request, even if its module still fails.
+    labFailure.python = null;
+    labFailure.atlas = null;
+  }
   if (savePanelOpen) setSavePanelOpen(false);
   // Leaving a workspace screen flushes its bounded pending draft first, so
   // changing screen never drops typed work and Today reads the latest facts.
@@ -4285,8 +4290,8 @@ function pythonWorkRiskReasons() {
   if (pythonUI?.pendingSessionDraft?.()) reasons.push("Python code kept only in this tab is not confirmed saved.");
   if (pythonRuntime) {
     try {
-      const status = pythonRuntime.saveStatus?.();
-      if (status && ["saving", "notsaved", "storage-error", "readonly"].includes(status.state)) reasons.push("Python workspace changes are not confirmed saved (" + (status.text || status.state) + ").");
+      const status = interpretEngineSaveStatus(pythonRuntime.saveStatus?.(), "Python workspace");
+      if (status.state !== "saved") reasons.push("Python workspace changes are not confirmed saved (" + (status.text || status.state) + ").");
     } catch {
       reasons.push("Python workspace saving status could not be confirmed.");
     }
@@ -4297,8 +4302,8 @@ function atlasWorkRiskReasons() {
   const reasons = [];
   if (atlasRuntime) {
     try {
-      const status = atlasRuntime.saveStatus?.();
-      if (status && ["saving", "notsaved", "storage-error", "readonly"].includes(status.state)) reasons.push("ATLAS changes are not confirmed saved (" + (status.text || status.state) + ").");
+      const status = interpretEngineSaveStatus(atlasRuntime.saveStatus?.(), "ATLAS");
+      if (status.state !== "saved") reasons.push("ATLAS changes are not confirmed saved (" + (status.text || status.state) + ").");
       const guard = atlasRuntime.resumeGuard?.();
       if (guard && !guard.ok) reasons.push("An ATLAS assistance event is kept only in this tab.");
     } catch {

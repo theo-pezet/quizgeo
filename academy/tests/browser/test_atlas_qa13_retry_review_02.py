@@ -504,3 +504,71 @@ def test_initial_load_failure_after_navigation_does_not_hijack_page(js_browser, 
         assert page.errors == [], page.errors
     finally:
         ctx.close()
+
+
+@pytest.mark.parametrize("reject_draft", [False, True])
+def test_readonly_atlas_draft_blocks_python_reload(js_browser, js_origins, reject_draft):
+    # Use the same context to hold the write lock in the first tab. Even if
+    # a big draft cannot fit, a much smaller resume marker could still fit.
+    spec = LABS["python"]
+    ctx, writer = _fresh(js_browser, js_origins, blocks=[spec["static"]])
+    try:
+        if reject_draft:
+            ctx.add_init_script("""(() => {
+              const set = Storage.prototype.setItem;
+              Storage.prototype.setItem = function(key, value) {
+                if (this === sessionStorage && key === "skilltrail.atlas.draft") {
+                  window.__draftRefused = true;
+                  throw new DOMException("Full", "QuotaExceededError");
+                }
+                return set.call(this, key, value);
+              };
+            })()""")
+        page = _make_page(ctx, writer.url)
+        assert "Another tab" in page.inner_text("#warning")
+        page.evaluate("window.__qaNoReload = 'kept'")
+        act(page, "lab")
+        page.locator('[data-action^="lab-"]', has_text="ATLAS").first.click()
+        page.wait_for_selector(LABS["atlas"]["lab_ready"])
+        act(page, "atlas-open-atlas.html-document")
+        page.wait_for_selector('#atlasSaveStatus[data-save-state="read-only"]')
+        draft = "<h1>Keep this draft</h1>" + "x" * 850
+        page.fill("#atlasHtml", draft)
+        assert page.input_value("#atlasHtml") == draft
+        if reject_draft:
+            assert page.evaluate("window.__draftRefused === true")
+            assert page.evaluate("sessionStorage.getItem('skilltrail.atlas.draft')") is None
+        _trigger_lab_error_from_learn(page, "python")
+        ctx.unroute(spec["static"])
+        _arm_static_failure(ctx, page, spec["static"])
+        _retry_button(page, "python").click()
+        page.wait_for_selector("#labRetryKeptWork")
+        assert page.evaluate("window.__qaNoReload") == "kept"
+        assert page.evaluate("sessionStorage.getItem('skilltrail.academy.lab-retry')") is None
+        act(page, "retry-keep-work")
+        page.wait_for_selector("#atlasHtml")
+        assert page.input_value("#atlasHtml") == draft
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+@pytest.mark.parametrize("lab", LAB_IDS)
+def test_retry_lab_home_does_not_replay_abandoned_exercise(js_browser, js_origins, lab):
+    spec = LABS[lab]
+    pattern = spec["entry"] + "*"
+    ctx, page = _fresh(js_browser, js_origins, blocks=[pattern])
+    try:
+        act(page, spec["action"])
+        page.wait_for_selector("#labLoadError")
+        page.locator('#nav [data-nav="settings"]').first.click()
+        wait_until(page, "document.querySelector('#main h1')?.textContent.trim() === 'Settings'")
+        _trigger_lab_error_from_learn(page, lab)
+        ctx.unroute(pattern)
+        _retry_button(page, lab).click()
+        page.wait_for_selector(spec["lab_ready"], state="attached")
+        assert page.locator(spec["exercise_ready"]).count() == 0
+        assert page.evaluate("window.__qaNoReload") == "kept"
+        assert page.errors == []
+    finally:
+        ctx.close()
