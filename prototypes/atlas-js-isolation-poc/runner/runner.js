@@ -173,6 +173,14 @@ function startWorker() {
       }
       return;
     }
+    if (data.type === "worker-execution-start") {
+      if (Object.keys(data).length !== 3 || data.v !== PROTOCOL_VERSION || data.type !== "worker-execution-start" || typeof data.id !== "string") return;
+      const current = active;
+      if (!current || current.id !== data.id || current.watchdogReset) return;
+      current.watchdogReset = true;
+      armWatchdog(current);
+      return;
+    }
     if (data.type === "result") {
       handleWorkerResult(data, generation);
     }
@@ -224,6 +232,24 @@ function clearActiveTimer(current) {
     clearTimeout(current.timer);
     current.timer = null;
   }
+}
+
+// The Worker tells us when trusted technical setup has finished and learner
+// execution really begins. From that point the learner gets the normal
+// execution + watchdog budget; technical setup has its own bounded window
+// before this notification.
+function armWatchdog(current) {
+  clearActiveTimer(current);
+  current.timer = setTimeout(() => {
+    if (!active || active !== current) return;
+    terminateWorkerOnly();
+    const elapsed = nowMs() - current.startedAt;
+    active = null;
+    endSessions();
+    const result = makeResult(current.id, current.kind, "timeout", normalizeLimitError("WorkerWatchdogError", `Worker did not answer within ${LIMITS.timeoutMs + LIMITS.watchdogGraceMs} ms and was terminated.`), current.startedAt, { executeMs: 0, totalMs: elapsed });
+    forwardResult(result);
+    restartWorker();
+  }, LIMITS.timeoutMs + LIMITS.watchdogGraceMs);
 }
 
 function forwardResult(result) {
@@ -316,25 +342,18 @@ function dispatchToWorker(command, kind, id, request = null) {
     startedAt: nowMs(),
     timer: null,
     workerGen: null,
+    watchdogReset: false,
   };
   if (controlPort) controlPort.postMessage({ v: PROTOCOL_VERSION, type: "started", id, kind });
   ensureWorkerReady()
     .then((ready) => {
       if (!active || active.id !== id || active.kind !== kind) return;
-      active.workerGen = ready.generation;
-      active.timer = setTimeout(() => {
-        const current = active;
-        if (!current || current.id !== id || current.kind !== kind) return;
-        // External watchdog: this page thread stayed responsive while the
-        // Worker was busy, so it can terminate it and report a clear result.
-        terminateWorkerOnly();
-        const elapsed = nowMs() - current.startedAt;
-        active = null;
-        endSessions();
-        const result = makeResult(id, kind, "timeout", normalizeLimitError("WorkerWatchdogError", `Worker did not answer within ${LIMITS.timeoutMs + LIMITS.watchdogGraceMs} ms and was terminated.`), current.startedAt, { executeMs: 0, totalMs: elapsed });
-        forwardResult(result);
-        restartWorker();
-      }, LIMITS.timeoutMs + LIMITS.watchdogGraceMs);
+      const current = active;
+      current.workerGen = ready.generation;
+      // First window covers queueing + trusted technical setup. The Worker
+      // resets it once, on worker-execution-start, without extending either
+      // phase beyond timeoutMs + watchdogGraceMs.
+      armWatchdog(current);
       ready.worker.postMessage(command);
     })
     .catch((error) => {

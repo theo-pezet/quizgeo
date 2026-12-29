@@ -199,15 +199,35 @@ function classifyFailure(meta, step) {
   return "error";
 }
 
-function newStepState() {
+function newStepState(deadline = Date.now() + LIMITS.timeoutMs) {
   return {
-    deadline: Date.now() + LIMITS.timeoutMs,
+    deadline,
     interruptReason: null,
     hostCalls: 0,
     domOps: 0,
     consoleEntries: [],
     consoleChars: 0,
   };
+}
+
+// Technical initialization (QuickJS runtime/context, trusted bootstrap,
+// lockdown) is not learner execution. Give it no learner deadline, then start
+// the learner's budget only when their code is about to run.
+function beginLearnerStep(step) {
+  step.deadline = Date.now() + LIMITS.timeoutMs;
+  step.interruptReason = null;
+  step.hostCalls = 0;
+  step.domOps = 0;
+  step.consoleEntries = [];
+  step.consoleChars = 0;
+}
+
+// Internal Runner-page/Worker notification (never forwarded to the Academy):
+// lets the page restart its watchdog when learner execution really starts.
+function notifyExecutionStart(id) {
+  try {
+    self.postMessage({ v: PROTOCOL_VERSION, type: "worker-execution-start", id });
+  } catch {}
 }
 
 function guardStep(session) {
@@ -612,7 +632,7 @@ function snapshotOverflowError() {
 async function executeRun(id, code, document) {
   disposeActiveSession();
   const t0 = performance.now();
-  const step = newStepState();
+  const step = newStepState(Number.POSITIVE_INFINITY);
   let session = null;
   let snapshotHtml = null;
   let elements = null;
@@ -685,6 +705,8 @@ async function executeRun(id, code, document) {
       throw hostError("RunnerError", "Bootstrap did not provide the trusted execution helpers.");
     }
 
+    notifyExecutionStart(id);
+    beginLearnerStep(step);
     const execStart = performance.now();
     let exceptionPresent = false;
     let exceptionMeta = null;
@@ -1009,7 +1031,7 @@ async function executeEvaluation(id, code, entry, args, clicks, observeIds, docu
     );
   }
   const validation = normalizeValidation(checked);
-  const step = newStepState();
+  const step = newStepState(Number.POSITIVE_INFINITY);
   let session = null;
   let status = "ok";
   let error = null;
@@ -1113,6 +1135,8 @@ async function executeEvaluation(id, code, entry, args, clicks, observeIds, docu
       throw hostError("RunnerError", "Evaluation wrapper did not preserve the validated source verbatim.");
     }
 
+    notifyExecutionStart(id);
+    beginLearnerStep(step);
     const execStart = performance.now();
     let exceptionPresent = false;
     let exceptionMeta = null;
@@ -1249,6 +1273,7 @@ const forms = createFormsRuntime({
   normalizeError,
   limitError,
   normalizeValidation,
+  onExecutionStart: notifyExecutionStart,
 });
 
 self.addEventListener("message", async (event) => {

@@ -8,29 +8,80 @@ import { PY_SESSION_DRAFT_KEY, readPythonSessionDraft, pendingPythonSessionDraft
 const PY_RESUME_KEY = "skilltrail.python.resume";
 
 export function createPythonSummary(ctx) {
-  let backing = null;
-  let store = null;
-  let storageNotice = null;
+  // A session is one opened storage view. close() closes its database, but
+  // callers that already acquired that session keep the confirmed in-memory
+  // store: a transition to the full Python UI must never turn an in-flight
+  // read into an empty fallback document.
+  let session = null;
   let preparing = null;
+  let lastConfirmed = null;
+  let storageNotice = null;
+  let activeOps = 0;
+  const idleWaiters = [];
 
-  const st = () => (backing ? (store ??= openPythonStore(backing.storage, { writable: ctx.writable() })) : openPythonStore(ctx.storage(), { writable: false }));
+  function finishOp() {
+    activeOps -= 1;
+    if (activeOps === 0) {
+      const waiters = idleWaiters.splice(0);
+      for (const wake of waiters) wake();
+    }
+  }
 
-  function prepare() {
-    preparing ??= initStorage();
+  function track(fn) {
+    return async (...args) => {
+      activeOps += 1;
+      try {
+        return await fn(...args);
+      } finally {
+        finishOp();
+      }
+    };
+  }
+
+  async function waitIdle() {
+    while (activeOps > 0) await new Promise((resolve) => idleWaiters.push(resolve));
+  }
+
+  const storeFor = (sess) => (sess.store ??= openPythonStore(sess.backing.storage, { writable: ctx.writable() }));
+  // Synchronous status reads may use the last confirmed session while the
+  // runtime is opening, but never fabricate a fresh empty document after a
+  // successful session has existed.
+  const syncStore = () => (session ? storeFor(session) : lastConfirmed ? storeFor(lastConfirmed) : openPythonStore(ctx.storage(), { writable: false }));
+
+  function openSession() {
+    if (session) return Promise.resolve(session);
+    if (!preparing) {
+      preparing = initStorage().then(
+        (sess) => {
+          session = sess;
+          return sess;
+        },
+        (error) => {
+          preparing = null;
+          throw error;
+        },
+      );
+    }
     return preparing;
+  }
+
+  async function prepare() {
+    const sess = await openSession();
+    return sess.backing.report;
   }
 
   async function initStorage() {
     const writable = ctx.writable();
+    let sess;
     try {
       const b = await openIdbStorage({ legacy: ctx.storage(), validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
-      backing = b;
+      sess = { backing: b, store: null };
       b.onError((e) => {
-        store?.fail(e);
+        sess.store?.fail(e);
       });
       if (b.report.legacyChanged && writable) {
         try {
-          const r = mergeBackup(st(), JSON.stringify({ format: BACKUP_FORMAT, version: 2, data: JSON.parse(b.report.legacyText) }));
+          const r = mergeBackup(storeFor(sess), JSON.stringify({ format: BACKUP_FORMAT, version: 2, data: JSON.parse(b.report.legacyText) }));
           await b.flush();
           if (!b.error()) await b.acceptLegacy(b.report.legacyText);
           storageNotice = "Work saved by an older version of this page was added to your Python work." + (r.conflicts.length ? ` ${r.conflicts.length} item(s) differed: the version already here was kept.` : "");
@@ -39,17 +90,18 @@ export function createPythonSummary(ctx) {
         }
       }
     } catch (e) {
-      backing = { storage: ctx.storage(), report: { mode: "localstorage", reason: String(e?.message ?? e) } };
+      const fallback = { storage: ctx.storage(), report: { mode: "localstorage", reason: String(e?.message ?? e) } };
+      sess = { backing: fallback, store: null };
       storageNotice =
         e?.name === "LegacyUnreadable"
           ? "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched."
           : "This browser could not open its database (IndexedDB), so your Python work is saved in the older, smaller storage. Export it regularly.";
     }
-    if (writable) await restoreResumeDraft();
-    return backing.report;
+    if (writable) await restoreResumeDraft(sess);
+    return sess;
   }
 
-  async function restoreResumeDraft() {
+  async function restoreResumeDraft(sess) {
     let resume = false;
     try {
       resume = sessionStorage.getItem(PY_RESUME_KEY) === "1";
@@ -62,14 +114,14 @@ export function createPythonSummary(ctx) {
       } catch {}
       return;
     }
-    const s = st();
+    const s = storeFor(sess);
     let ok = false;
     try {
       if (d.project && typeof d.path === "string") ok = s.saveProjectFile(d.project, d.path, d.text, "import").ok;
       else if (typeof d.exercise === "string") ok = s.code(d.exercise) === d.text || s.save(d.exercise, d.text, "import");
-      if (ok && backing?.flush) {
-        await backing.flush();
-        ok = !backing.error?.();
+      if (ok && sess.backing?.flush) {
+        await sess.backing.flush();
+        ok = !sess.backing.error?.();
       }
     } catch {
       ok = false;
@@ -84,10 +136,10 @@ export function createPythonSummary(ctx) {
   }
 
   async function flushPending() {
-    await prepare();
-    await backing?.flush?.();
-    if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
-    const s = st();
+    const sess = await openSession();
+    await sess.backing?.flush?.();
+    if (sess.backing?.error?.()) throw Error(sess.backing.error().message ?? String(sess.backing.error()));
+    const s = storeFor(sess);
     if (s.readOnly() && /could not be read/i.test(s.problem() ?? "")) throw Error(s.problem());
     if (s.problem() && !s.readOnly()) throw Error(s.problem());
     return true;
@@ -95,55 +147,56 @@ export function createPythonSummary(ctx) {
 
   async function exportNativeBackup(at = new Date().toISOString()) {
     await flushPending();
-    return structuredClone(exportBackup(st(), at));
+    const sess = await openSession();
+    return structuredClone(exportBackup(storeFor(sess), at));
   }
 
   async function exportCompleteBackup(at = new Date().toISOString()) {
-    await prepare();
-    if (!ctx.writable() || st().readOnly()) {
+    const sess = await openSession();
+    if (!ctx.writable() || storeFor(sess).readOnly()) {
       throw Error("Python saving is disabled in this tab (read-only or another tab active). A complete global version 2 backup requires the active writable tab; no complete backup was produced.");
     }
     await flushPending();
-    const s = st();
-    if (!ctx.writable() || s.readOnly() || s.problem() || backing?.error?.()) {
-      const why = backing?.error?.()?.message ?? s.problem() ?? "a pending Python draft or save is not confirmed";
+    const s = storeFor(sess);
+    if (!ctx.writable() || s.readOnly() || s.problem() || sess.backing?.error?.()) {
+      const why = sess.backing?.error?.()?.message ?? s.problem() ?? "a pending Python draft or save is not confirmed";
       throw Error("Python storage is not in a confirmed state (" + why + "). A complete global version 2 backup was not produced.");
     }
     return structuredClone(exportBackup(s, at));
   }
 
   async function dataSnapshot() {
-    await prepare();
-    const s = st();
+    const sess = await openSession();
+    const s = storeFor(sess);
     if (s.readOnly() && /could not be read/i.test(s.problem() ?? "")) throw Error(s.problem());
     return structuredClone(s.data);
   }
 
   async function todaySummary() {
-    await prepare();
-    const s = st();
+    const sess = await openSession();
+    const s = storeFor(sess);
     const problem = s.problem() ?? null;
     const readOnly = Boolean(s.readOnly());
     const unreadable = Boolean(problem && (!readOnly || /could not be read/i.test(problem)));
-    const fallback = backing?.report?.mode === "localstorage" ? storageNotice || backing.report.reason || "Python primary storage could not be opened." : null;
-    const error = unreadable ? problem : backing?.error?.()?.message ?? fallback;
+    const fallback = sess.backing?.report?.mode === "localstorage" ? storageNotice || sess.backing.report.reason || "Python primary storage could not be opened." : null;
+    const error = unreadable ? problem : sess.backing?.error?.()?.message ?? fallback;
     return { data: structuredClone(s.data), readOnly, problem, error, storageNotice: storageNotice ?? null };
   }
 
   async function applyBackupText(text) {
-    await prepare();
-    const s = st();
+    const sess = await openSession();
+    const s = storeFor(sess);
     if (!ctx.writable() || s.readOnly()) throw Error("Python saving is disabled in this tab (read-only or another tab active).");
-    await backing?.flush?.();
-    if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
+    await sess.backing?.flush?.();
+    if (sess.backing?.error?.()) throw Error(sess.backing.error().message ?? String(sess.backing.error()));
     if (s.problem() && !s.readOnly()) throw Error(s.problem());
     const before = structuredClone(s.data);
     let mutated = false;
     try {
       const report = mergeBackup(s, text);
       mutated = true;
-      await backing?.flush?.();
-      if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
+      await sess.backing?.flush?.();
+      if (sess.backing?.error?.()) throw Error(sess.backing.error().message ?? String(sess.backing.error()));
       if (s.problem()) throw Error(s.problem());
       return report;
     } catch (e) {
@@ -157,13 +210,13 @@ export function createPythonSummary(ctx) {
   }
 
   function pendingSessionDraft() {
-    return pendingPythonSessionDraft(globalThis.sessionStorage, backing ? st() : null);
+    return pendingPythonSessionDraft(globalThis.sessionStorage, session ? storeFor(session) : lastConfirmed ? storeFor(lastConfirmed) : null);
   }
 
   function saveStatus() {
-    if (!backing) return { state: "loading", text: "Opening your saved Python work." };
-    const s = st();
-    const err = backing.error?.();
+    if (!session) return { state: "loading", text: "Opening your saved Python work." };
+    const s = storeFor(session);
+    const err = session.backing?.error?.();
     if (err) return { state: "notsaved", text: "Not saved: " + (err.message ?? err) };
     if (s.readOnly()) {
       const problem = s.problem();
@@ -178,37 +231,45 @@ export function createPythonSummary(ctx) {
   }
 
   async function close() {
+    await waitIdle();
+    const pendingPrepare = preparing;
+    let sess = null;
     try {
-      await preparing;
+      sess = session ?? (pendingPrepare ? await pendingPrepare : null);
     } catch {}
-    try {
-      await backing?.flush?.();
-    } catch {}
-    try {
-      backing?.close?.();
-    } catch {}
+    sess ??= session;
+    await waitIdle();
+    if (sess) {
+      try {
+        await sess.backing?.flush?.();
+      } catch {}
+      await waitIdle();
+      try {
+        sess.backing?.close?.();
+      } catch {}
+      lastConfirmed = sess;
+    }
     const notice = storageNotice;
-    backing = null;
-    store = null;
-    preparing = null;
+    if (session === sess) session = null;
+    if (preparing === pendingPrepare) preparing = null;
     storageNotice = null;
     return notice;
   }
 
   return {
-    prepare,
-    whenReady: () => prepare(),
-    flushPending,
-    exportNativeBackup,
-    exportCompleteBackup,
-    dataSnapshot,
-    todaySummary,
-    applyBackupText,
+    prepare: track(prepare),
+    whenReady: track(prepare),
+    flushPending: track(flushPending),
+    exportNativeBackup: track(exportNativeBackup),
+    exportCompleteBackup: track(exportCompleteBackup),
+    dataSnapshot: track(dataSnapshot),
+    todaySummary: track(todaySummary),
+    applyBackupText: track(applyBackupText),
     pendingSessionDraft,
     saveStatus,
-    storageReport: () => (backing ? { ...(backing.report ?? {}), error: backing.error?.()?.message ?? null } : null),
+    storageReport: () => (session ? { ...(session.backing.report ?? {}), error: session.backing.error?.()?.message ?? null } : null),
     rescueHtml: (which) => null,
-    statusOf: (id) => status(st(), id),
+    statusOf: (id) => status(syncStore(), id),
     close,
   };
 }

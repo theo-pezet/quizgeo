@@ -7,7 +7,7 @@ import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./
 import { codeText } from "../code-text.mjs";
 import { moduleRows } from "../module-path.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
-import { friendlyJsError } from "./js-diagnostics.mjs";
+import { friendlyJsError, jsFailureClass, jsFailureText, technicalJsError } from "./js-diagnostics.mjs";
 import { errorFrom, errorHtml, jsHelp, strangeValue } from "./js-help.mjs";
 import { slipHtml } from "./js-logic-slips.mjs";
 import { buildAtlasJsDocument } from "./js-document.mjs";
@@ -148,16 +148,23 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     if (!started) { stopWith(JS_ENGINE_TEXT.notStarted); return null; }
     return mine;
   }
-  const lostAnswer = () => stopWith("The JavaScript engine did not answer correctly and was restarted. Nothing was recorded. Try again.");
+  const lostAnswer = (answer) => stopWith(answer?.type === "watchdog_timeout"
+    ? "The JavaScript engine did not answer in time and was restarted. Nothing was recorded. Try again."
+    : "The JavaScript engine did not answer correctly and was restarted. Nothing was recorded. Try again.");
   function showFailure(result, code) {
     view.run = null;
-    if (result.status === "stopped") return stopWith("Stopped.");
-    if (result.status === "out_of_scope") {
+    const kind = jsFailureClass(result);
+    if (kind === "stopped") return stopWith("Stopped.");
+    if (kind === "not-run") {
       view.error = { name: result.validation.code === "syntax-error" ? "Syntax error" : "Not supported here", message: result.validation.message, line: result.validation.line, help: jsHelp(code, result.validation) };
       return stopWith("Your code was not run.");
     }
+    if (kind === "runner-error" || kind === "runner-timeout" || kind === "not-evaluated") {
+      view.error = { name: "JavaScript engine error", message: technicalJsError(result.error) || "The isolated JavaScript engine reported an internal error.", line: null, help: "" };
+      return stopWith(jsFailureText(result));
+    }
     view.error = { name: result.error?.name ?? "Error", message: RUN_FAILURES[result.status] ?? friendlyJsError(result.error), line: result.error?.line, help: jsHelp(code, result.error ?? {}) };
-    return stopWith("Your code stopped on an error.");
+    return stopWith(jsFailureText(result));
   }
 
   async function run() {
@@ -169,7 +176,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     if (mine === null) return;
     const answer = await (scenario ? client.evaluate({ code, entry: scenario.entry, args: scenario.args }) : client.run({ code, document: ATLAS_JS_DOM_DOCUMENT }));
     if (mine !== ticket) return;
-    if (answer.type !== "result") return lostAnswer();
+    if (answer.type !== "result") return lostAnswer(answer);
     const { result } = answer;
     view.console = result.console;
     if (result.status !== "ok") { preview?.show(ATLAS_JS_DOM_DOCUMENT); return showFailure(result, code); }
@@ -193,7 +200,7 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     view.busy = "click";
     const answer = await client.event({ runId: view.run, targetId: target });
     if (mine !== ticket) return;
-    if (answer.type !== "result") { view.run = null; return lostAnswer(); }
+    if (answer.type !== "result") { view.run = null; return lostAnswer(answer); }
     view.console = [...view.console, ...answer.result.console].slice(-100);
     if (answer.result.status !== "ok") return showFailure(answer.result, view.ranCode);
     showPage(answer.result);
@@ -218,13 +225,17 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
         ...(module.id === "module3" ? { document: s.document ?? plan.document } : {}),
       });
       if (mine !== ticket) return;
-      if (answer.type !== "result") return lostAnswer();
+      if (answer.type !== "result") return lostAnswer(answer);
       const graded = module.grade(plan.item, s, answer.result ? answer : null);
       if (graded.status === "not-evaluated") {
         // Nothing to grade: say why, and keep the history to real test runs.
-        if (answer.result.status === "ok") return lostAnswer();
+        if (answer.result.status === "ok") return lostAnswer(answer);
+        const kind = jsFailureClass(answer.result);
         showFailure(answer.result, code);
-        return stopWith(answer.result.status === "stopped" ? "Tests stopped. Nothing was recorded." : "Tests stopped: your code could not be tested. Nothing was recorded.");
+        if (kind === "stopped") return stopWith("Tests stopped. Nothing was recorded.");
+        if (kind === "runner-error" || kind === "runner-timeout" || kind === "not-evaluated") return stopWith("Tests not evaluated: " + jsFailureText(answer.result));
+        if (kind === "program-timeout") return stopWith("Tests stopped: your code did not finish within 1 second. Nothing was recorded.");
+        return stopWith("Tests stopped: your code could not be tested. Nothing was recorded.");
       }
       results.push(graded);
     }

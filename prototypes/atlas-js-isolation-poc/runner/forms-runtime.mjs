@@ -15,7 +15,8 @@ export function createFormsRuntime(tools) {
   const { LIMITS, intrinsics, lockdownCode, validateSource, describeConsoleArg, classifyFailure, normalizeError, limitError, normalizeValidation } = tools;
   let active = null;
 
-  const newStep = () => ({ deadline: Date.now() + LIMITS.timeoutMs, interruptReason: null, listeners: 0, hostCalls: 0, domOps: 0, consoleEntries: [], consoleChars: 0 });
+  const newStep = (deadline = Date.now() + LIMITS.timeoutMs) => ({ deadline, interruptReason: null, listeners: 0, hostCalls: 0, domOps: 0, consoleEntries: [], consoleChars: 0 });
+  const notifyExecutionStart = (id) => { try { tools.onExecutionStart?.(id); } catch {} };
 
   function release(result) {
     try { result?.dispose?.(); } catch {}
@@ -106,7 +107,7 @@ export function createFormsRuntime(tools) {
 
   function open(quickjs, id, document) {
     const runtime = quickjs.newRuntime();
-    const session = { id, runtime, context: null, dom: createFormsDom(document), listeners: [], dispatchHandle: null, describeHandle: null, forgetHandle: null, step: newStep(), inspectUntil: 0 };
+    const session = { id, runtime, context: null, dom: createFormsDom(document), listeners: [], dispatchHandle: null, describeHandle: null, forgetHandle: null, step: newStep(Number.POSITIVE_INFINITY), inspectUntil: 0 };
     try {
       runtime.setMemoryLimit(LIMITS.memoryLimitBytes);
       runtime.setMaxStackSize(LIMITS.maxStackBytes);
@@ -320,6 +321,7 @@ export function createFormsRuntime(tools) {
     let runStarted = started;
     try {
       session = open(quickjs, request.id, request.document);
+      notifyExecutionStart(request.id);
       session.step = newStep();
       runStarted = performance.now();
       const { context, dom } = session;
@@ -349,8 +351,10 @@ export function createFormsRuntime(tools) {
     if (!session || session.id !== request.runId) {
       return result(request, started, 0, { status: "error", error: { name: "NoActiveSessionError", message: "This page is no longer running. Run your code again.", line: null, column: null } });
     }
-    session.step = newStep();
+    session.step = newStep(Number.POSITIVE_INFINITY);
     forgetOld(session);
+    notifyExecutionStart(request.id);
+    session.step = newStep();
     try {
       const submitted = perform(session, request.action);
       const done = result(request, started, performance.now() - started, { steps: [{ submitted, readings: [] }], document: snapshot(session), focus: session.dom.focus(), console: session.step.consoleEntries });

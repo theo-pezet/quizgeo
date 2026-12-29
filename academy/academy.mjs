@@ -3897,17 +3897,37 @@ function ensureGlobalBackup() {
   return globalBackupPromise;
 }
 
+// QA13.1-LIVE-001: while python/ui.mjs is opening, its storage is handed over
+// from pythonSummary. Data reads and exports must never observe the summary
+// after it was closed for that handover: wait for the runtime that is already
+// loading, then read the same confirmed storage. A failed load leaves the
+// summary in charge (it safely reopens the confirmed document).
+async function withPythonRuntimeOrSummary(method, args, fallback) {
+  if (pythonRuntime) return pythonRuntime[method](...args);
+  if (pythonRuntimePromise) {
+    try {
+      const runtime = await pythonRuntimePromise;
+      if (runtime) return runtime[method](...args);
+    } catch {}
+    if (pythonRuntime) return pythonRuntime[method](...args);
+  }
+  return fallback();
+}
 const pythonUI = {
-  prepare: () => (pythonRuntime ? pythonRuntime.prepare() : pythonSummary.prepare()),
-  whenReady: () => (pythonRuntime ? pythonRuntime.whenReady() : loadPythonRuntime().then((rt) => rt.whenReady())),
-  todaySummary: () => (pythonRuntime ? pythonRuntime.todaySummary() : pythonSummary.todaySummary()),
+  prepare: () => withPythonRuntimeOrSummary("prepare", [], () => pythonSummary.prepare()),
+  whenReady: () => (pythonRuntime ? pythonRuntime.whenReady() : (pythonRuntimePromise ?? loadPythonRuntime()).then((rt) => rt.whenReady())),
+  todaySummary: () => withPythonRuntimeOrSummary("todaySummary", [], () => pythonSummary.todaySummary()),
   pendingSessionDraft: () => (pythonRuntime ? pythonRuntime.pendingSessionDraft() : pythonSummary.pendingSessionDraft()),
-  saveStatus: () => (pythonRuntime ? pythonRuntime.saveStatus() : pythonSummary.saveStatus()),
-  flushPending: () => (pythonRuntime ? pythonRuntime.flushPending() : pythonSummary.flushPending()),
-  exportNativeBackup: (...a) => (pythonRuntime ? pythonRuntime.exportNativeBackup(...a) : pythonSummary.exportNativeBackup(...a)),
-  exportCompleteBackup: (...a) => (pythonRuntime ? pythonRuntime.exportCompleteBackup(...a) : pythonSummary.exportCompleteBackup(...a)),
-  dataSnapshot: () => (pythonRuntime ? pythonRuntime.dataSnapshot() : pythonSummary.dataSnapshot()),
-  applyBackupText: (text) => (pythonRuntime ? pythonRuntime.applyBackupText(text) : pythonSummary.applyBackupText(text)),
+  saveStatus: () => {
+    if (pythonRuntime) return pythonRuntime.saveStatus();
+    if (pythonRuntimePromise) return { state: "loading", text: "Opening your saved Python work." };
+    return pythonSummary.saveStatus();
+  },
+  flushPending: () => withPythonRuntimeOrSummary("flushPending", [], () => pythonSummary.flushPending()),
+  exportNativeBackup: (...a) => withPythonRuntimeOrSummary("exportNativeBackup", a, () => pythonSummary.exportNativeBackup(...a)),
+  exportCompleteBackup: (...a) => withPythonRuntimeOrSummary("exportCompleteBackup", a, () => pythonSummary.exportCompleteBackup(...a)),
+  dataSnapshot: () => withPythonRuntimeOrSummary("dataSnapshot", [], () => pythonSummary.dataSnapshot()),
+  applyBackupText: (text) => withPythonRuntimeOrSummary("applyBackupText", [text], () => pythonSummary.applyBackupText(text)),
   keepDraft: () => pythonRuntime?.keepDraft?.(),
   storageReport: () => (pythonRuntime ? pythonRuntime.storageReport() : pythonSummary.storageReport()),
   statusOf: (id) => (pythonRuntime ? pythonRuntime.statusOf(id) : pythonSummary.statusOf(id)),
