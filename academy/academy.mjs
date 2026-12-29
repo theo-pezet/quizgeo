@@ -115,6 +115,10 @@ const labLoadAttempts = { python: 0, atlas: 0 };
 let pythonContentPromise = null;
 let atlasSearchPromise = null;
 let learnPythonPreload = "idle";
+let navEpoch = 0;
+let labRetryEpoch = 0;
+let labRetryNotice = null;
+let lastWorkLocation = null;
 let WEB_REFERENCE_CATALOG = null;
 let PY_REFERENCE_CATALOG = null;
 let libraryAssetsPromise = null;
@@ -1893,13 +1897,14 @@ function render() {
           ? deferredPythonLoadingHtml(page)
           : `<div class="section panel" id="labLoading" role="status" data-lab="${esc(loadingLab)}"><h1>Opening ${esc(labLabel(loadingLab))}…</h1><p class="muted">Loading the ${esc(labLabel(loadingLab))} files only when you open this laboratory.</p></div>`;
       const target = page;
+      const loadEpoch = navEpoch;
       void loadDeferredRuntime(loadingLab).then(() => {
         renderWhenPointerFree(() => {
-          if (page === target) renderKeepingFocus();
+          if (page === target && navEpoch === loadEpoch) renderKeepingFocus();
         });
       }).catch(() => {
         renderWhenPointerFree(() => {
-          if (page === target) {
+          if (page === target && navEpoch === loadEpoch) {
             activeErrorLab = loadingLab;
             render();
           }
@@ -2187,7 +2192,10 @@ const lessonsUI = createLessonsUI({
 const PAGE_ALIASES = { home: "today", skill: "passport", book: "library", mission: "missions", route: "learn", lab: "learn" };
 function go(target, focus = "h1") {
   const from = page;
+  rememberWorkLocation();
+  navEpoch++;
   target = PAGE_ALIASES[target] ?? target;
+  if (target !== "lab-load-error") labRetryNotice = null;
   if (savePanelOpen) setSavePanelOpen(false);
   // Leaving a workspace screen flushes its bounded pending draft first, so
   // changing screen never drops typed work and Today reads the latest facts.
@@ -3190,9 +3198,20 @@ document.addEventListener("click", (e) => {
   }
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
+  rememberWorkLocation();
   if (a.startsWith("retry-load-lab-")) {
     const lab = a.slice("retry-load-lab-".length);
     if (lab === "python" || lab === "atlas") void retryDeferredLab(lab);
+    return;
+  }
+  if (a === "retry-keep-work") {
+    const saved = labRetryNotice?.workLocation ?? lastWorkLocation;
+    labRetryNotice = null;
+    if (saved && ["learn", "train", "pro"].includes(saved.mode)) {
+      mode = saved.mode;
+      session = ["learn", "train", "pro"].indexOf(saved.mode);
+    }
+    go(saved?.page ?? "learn");
     return;
   }
   if (a === "retry-global-backup") {
@@ -3248,20 +3267,21 @@ document.addEventListener("click", (e) => {
       else if (a.startsWith("py-pjshow-")) page = "python:projects";
     }
     const pendingPage = page;
+    const loadEpoch = navEpoch;
     render();
     void loadDeferredRuntime(deferredActionLab).then(() => {
-      if (labFailure[deferredActionLab] !== failure) return;
+      if (labFailure[deferredActionLab] !== failure || navEpoch !== loadEpoch) return;
       labFailure[deferredActionLab] = null;
       // The learner may have moved to another page while the files loaded:
       // never run a stale action or pull them back after a later navigation.
       if (page !== pendingPage) return;
       renderWhenPointerFree(() => {
-        if (page === pendingPage) registry.click(a);
+        if (page === pendingPage && navEpoch === loadEpoch) registry.click(a);
       });
     }).catch(() => {
-      if (labFailure[deferredActionLab] !== failure) return;
+      if (labFailure[deferredActionLab] !== failure || navEpoch !== loadEpoch) return;
       renderWhenPointerFree(() => {
-        if (page !== pendingPage) return;
+        if (page !== pendingPage || navEpoch !== loadEpoch) return;
         activeErrorLab = deferredActionLab;
         page = "lab-load-error";
         render();
@@ -3983,23 +4003,51 @@ function deferredPythonLoadingHtml(pageName) {
   }
   return `<div class="section panel" id="labLoading" role="status" data-lab="python"><p class="tag" id="pyStatus" role="status" data-runs="0">Loading Python workspace.</p><p class="muted">Loading the Python Workspace files only when you open this laboratory.</p></div>`;
 }
+function labRetryNoticeHtml(lab) {
+  const notice = labRetryNotice;
+  if (!notice || notice.lab !== lab) return "";
+  if (notice.kind === "storage") {
+    return `<div class="notice" id="labRetryStorageError" role="alert"><p><strong>Automatic reload is unavailable.</strong> The marker for resuming this laboratory could not be saved or read back in this tab, so nothing was reloaded. Your saved work is unchanged. Try again, or reload the page yourself when ready.</p></div>`;
+  }
+  const reasons = (notice.reasons ?? []).map((reason) => `<li>${esc(reason)}</li>`).join("");
+  return `<div class="notice" id="labRetryKeptWork" role="status"><p><strong>Automatic reload was paused to keep your unsaved work.</strong> Reloading now could lose work that is not confirmed saved:</p><ul>${reasons}</ul><p>Nothing was reloaded and nothing was submitted automatically. Return to your work to save or submit it, then try again.</p><div class="actions">${btn("Return to my work", "retry-keep-work", true)}</div></div>`;
+}
 function labErrorHtml(lab, error) {
-  return `<div class="section panel" id="labLoadError" role="alert" data-lab="${esc(lab)}"><h1>${esc(labLabel(lab))} could not be loaded</h1><p class="notice">${esc(error || "A required file could not be loaded. Check your connection and try again.")}</p><p class="tiny muted">The files of this laboratory are loaded only when it opens. Nothing saved on this device has been changed.</p><div class="actions">${btn("Try again", "retry-load-lab-" + lab, true)}</div></div>`;
+  return `<div class="section panel" id="labLoadError" role="alert" data-lab="${esc(lab)}"><h1>${esc(labLabel(lab))} could not be loaded</h1><p class="notice">${esc(error || "A required file could not be loaded. Check your connection and try again.")}</p><p class="tiny muted">The files of this laboratory are loaded only when it opens. Nothing saved on this device has been changed.</p>${labRetryNoticeHtml(lab)}<div class="actions">${btn("Try again", "retry-load-lab-" + lab, true)}</div></div>`;
 }
 function loadDeferredRuntime(lab) {
   return lab === "python" ? loadPythonRuntime() : loadAtlasRuntime();
 }
 const LAB_RETRY_KEY = "skilltrail.academy.lab-retry";
-function saveLabRetryIntent(intent) {
+function clearLabRetryIntent() {
   try {
-    sessionStorage.setItem(LAB_RETRY_KEY, JSON.stringify(intent));
+    sessionStorage.removeItem(LAB_RETRY_KEY);
   } catch {}
+}
+function saveLabRetryIntent(intent) {
+  let text;
+  try {
+    text = JSON.stringify(intent);
+  } catch {
+    return { ok: false, error: "The resume marker could not be written." };
+  }
+  try {
+    sessionStorage.setItem(LAB_RETRY_KEY, text);
+    if (sessionStorage.getItem(LAB_RETRY_KEY) !== text) {
+      clearLabRetryIntent();
+      return { ok: false, error: "The resume marker could not be read back." };
+    }
+    return { ok: true };
+  } catch {
+    clearLabRetryIntent();
+    return { ok: false, error: "The browser refused to keep the resume marker." };
+  }
 }
 function takeLabRetryIntent() {
   try {
     const raw = sessionStorage.getItem(LAB_RETRY_KEY);
     if (!raw) return null;
-    sessionStorage.removeItem(LAB_RETRY_KEY);
+    clearLabRetryIntent();
     const intent = JSON.parse(raw);
     if (!intent || (intent.lab !== "python" && intent.lab !== "atlas")) return null;
     return intent;
@@ -4011,19 +4059,33 @@ function applyLabRetryIntent(intent) {
   if (!intent || (intent.lab === "atlas" && !atlasUI)) return;
   labLoadState[intent.lab] = { status: "loading", error: null };
   go(intent.lab === "python" ? "python" : "atlas");
+  const epoch = navEpoch;
+  const op = ++labRetryEpoch;
+  const target = page;
   void loadDeferredRuntime(intent.lab).then(() => {
+    // A later navigation or newer request invalidates this intent; the
+    // technical module load itself is left to finish.
+    if (navEpoch !== epoch || labRetryEpoch !== op || page !== target) return;
     if (intent.action) registry.click(intent.action);
-    else if (deferredLabForPage(page) === intent.lab) renderKeepingFocus();
+    else renderKeepingFocus();
   }).catch(() => {
+    if (navEpoch !== epoch || labRetryEpoch !== op) return;
     activeErrorLab = intent.lab;
-    renderWhenPointerFree(() => render());
+    renderWhenPointerFree(() => {
+      if (navEpoch === epoch && labRetryEpoch === op) render();
+    });
   });
 }
 function retryDeferredLab(lab) {
   const failure = labFailure[lab];
-  labFailure[lab] = null;
+  const epoch = navEpoch;
+  const op = ++labRetryEpoch;
+  const current = () => navEpoch === epoch && labRetryEpoch === op;
   labLoadState[lab] = { status: "loading", error: null };
   return loadDeferredRuntime(lab).then(() => {
+    if (!current()) return;
+    labFailure[lab] = null;
+    if (labRetryNotice?.lab === lab) labRetryNotice = null;
     if (failure?.action) {
       if (failure.page && page !== failure.page) {
         page = failure.page;
@@ -4036,12 +4098,14 @@ function retryDeferredLab(lab) {
     else if (page === "lab-load-error") page = lab === "python" ? "python" : "atlas";
     renderKeepingFocus();
   }).catch(async () => {
+    if (!current()) return;
     const stillOnFailure = () =>
       page === "lab-load-error" ? activeErrorLab === lab : deferredLabForPage(page) === lab && labLoadState[lab].status === "error";
     // A failed static dependency stays in this document's module map. When
     // the entry file is reachable again and the learner is still on this
     // failure, reload once with a one-shot intent so a fresh module map loads
-    // the lab and returns to the same place.
+    // the lab and returns to the same place - never when unconfirmed work would
+    // be lost, never without a verified marker, and never for a stale request.
     if (stillOnFailure()) {
       let entry = null;
       try {
@@ -4054,14 +4118,37 @@ function retryDeferredLab(lab) {
           reachable = response.ok;
         } catch {}
       }
-      if (reachable && stillOnFailure() && typeof location !== "undefined" && typeof location.reload === "function") {
-        saveLabRetryIntent({ lab, action: failure?.action ?? null, page: failure?.page ?? null });
+      if (!current() || !stillOnFailure()) return;
+      if (reachable && typeof location !== "undefined" && typeof location.reload === "function") {
+        const reasons = workAtRiskReasons();
+        if (reasons.length) {
+          labRetryNotice = { lab, kind: "work", reasons, workLocation: lastWorkLocation ? { ...lastWorkLocation } : null };
+          renderKeepingFocus();
+          return;
+        }
+        const stored = saveLabRetryIntent({ lab, action: failure?.action ?? null, page: failure?.page ?? null });
+        if (!stored.ok) {
+          labRetryNotice = { lab, kind: "storage", reasons: [stored.error] };
+          renderKeepingFocus();
+          return;
+        }
+        // Last-moment check: work may have appeared during the async probe.
+        const lateReasons = workAtRiskReasons();
+        if (lateReasons.length) {
+          clearLabRetryIntent();
+          labRetryNotice = { lab, kind: "work", reasons: lateReasons, workLocation: lastWorkLocation ? { ...lastWorkLocation } : null };
+          renderKeepingFocus();
+          return;
+        }
+        if (!current() || !stillOnFailure()) {
+          clearLabRetryIntent();
+          return;
+        }
         location.reload();
         return;
       }
     }
-    if (!stillOnFailure()) return;
-    labFailure[lab] = failure;
+    if (!current() || !stillOnFailure()) return;
     render();
   });
 }
@@ -4189,6 +4276,56 @@ function financeHasUnsavedDrafts() {
     if (lessonsUI?.hasUnsavedDrafts?.()) return true;
   } catch {}
   return false;
+}
+function isFinanceWorkPage(pageName) {
+  return pageName === "workspace" || pageName === "finance" || pageName === "review" || pageName.startsWith("lesson:") || pageName.startsWith("chapter:") || pageName.startsWith("review-item:");
+}
+function pythonWorkRiskReasons() {
+  const reasons = [];
+  if (pythonUI?.pendingSessionDraft?.()) reasons.push("Python code kept only in this tab is not confirmed saved.");
+  if (pythonRuntime) {
+    try {
+      const status = pythonRuntime.saveStatus?.();
+      if (status && ["saving", "notsaved", "storage-error", "readonly"].includes(status.state)) reasons.push("Python workspace changes are not confirmed saved (" + (status.text || status.state) + ").");
+    } catch {
+      reasons.push("Python workspace saving status could not be confirmed.");
+    }
+  }
+  return reasons;
+}
+function atlasWorkRiskReasons() {
+  const reasons = [];
+  if (atlasRuntime) {
+    try {
+      const status = atlasRuntime.saveStatus?.();
+      if (status && ["saving", "notsaved", "storage-error", "readonly"].includes(status.state)) reasons.push("ATLAS changes are not confirmed saved (" + (status.text || status.state) + ").");
+      const guard = atlasRuntime.resumeGuard?.();
+      if (guard && !guard.ok) reasons.push("An ATLAS assistance event is kept only in this tab.");
+    } catch {
+      reasons.push("ATLAS saving status could not be confirmed.");
+    }
+  } else if (todayData.atlas && ((todayData.atlas.unsavedCount ?? 0) > 0 || (todayData.atlas.unsavedFormsDrafts?.length ?? 0) > 0 || (todayData.atlas.unsavedJsAssistance?.length ?? 0) > 0)) {
+    reasons.push("ATLAS drafts or assistance are kept only in this tab and are not confirmed saved.");
+  }
+  return reasons;
+}
+// Anything that an automatic reload could lose and that the user did not
+// confirm saved yet. Checked just before the reload fallback of a failed lab
+// load; a lab failure alone is never treated as permission to reload.
+function workAtRiskReasons() {
+  const reasons = [];
+  if (financeHasUnsavedDrafts()) reasons.push("Finance answers, spreadsheet cells or lesson drafts are kept only in this tab and are not confirmed saved.");
+  if (importing) reasons.push("A Finance import file is selected or being imported.");
+  if (globalImport || globalBusy) reasons.push("A global backup import or export is waiting for confirmation or in progress.");
+  reasons.push(...pythonWorkRiskReasons(), ...atlasWorkRiskReasons());
+  return reasons;
+}
+function rememberWorkLocation() {
+  if (!page || page === "learn" || page === "lab-load-error") return;
+  if (isFinanceWorkPage(page) && financeHasUnsavedDrafts()) lastWorkLocation = { page, mode };
+  else if ((page === "backup" || page === "passport") && (importing || globalImport || globalBusy)) lastWorkLocation = { page, mode };
+  else if (page.startsWith("python") && pythonWorkRiskReasons().length) lastWorkLocation = { page, mode };
+  else if (page.startsWith("atlas") && atlasWorkRiskReasons().length) lastWorkLocation = { page, mode };
 }
 function financeSaveStatus() {
   if (!store) return { state: "loading", text: "Opening your saved Finance work…" };
