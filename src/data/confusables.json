@@ -27971,18 +27971,52 @@
 ],
 "secu-x-3-2-1-backup-rule": [
 "secu-x-backup",
-"secu-x-offline-or-immutable-backup"
+"secu-x-offline-or-immutable-backup",
+"secu-x-rule-that-can-be-rewritten"
+],
+"secu-x-a-robot-pays-a-price": [
+"secu-x-price-of-a-request",
+"secu-x-robot-with-the-keys",
+"secu-x-server-knows-the-price"
 ],
 "secu-x-accepted-with-a-name": [
 "secu-x-reading-a-domain-name",
 "secu-x-table-and-column-names"
+],
+"secu-x-accounts-joined-by-email": [
+"secu-x-database-account-rights",
+"secu-x-domain-account-protection",
+"secu-x-email-account-comes-first",
+"secu-x-maintainer-account-takeover",
+"secu-x-two-accounts-to-test"
+],
+"secu-x-address-that-changes": [
+"secu-x-cloud-metadata-address",
+"secu-x-get-must-not-change-data",
+"secu-x-proof-tied-to-the-address",
+"secu-x-silent-change-of-address"
 ],
 "secu-x-administration-page-exposure": [
 "secu-x-hidden-context-exposure",
 "secu-x-staging-site-exposure"
 ],
 "secu-x-after-a-mistake": [
+"secu-x-after-the-bad-package",
+"secu-x-after-the-login",
 "secu-x-insider-by-mistake"
+],
+"secu-x-after-the-bad-package": [
+"secu-x-after-a-mistake",
+"secu-x-after-the-login",
+"secu-x-package-without-a-parent",
+"secu-x-self-spreading-package-worm"
+],
+"secu-x-after-the-login": [
+"secu-x-after-a-mistake",
+"secu-x-after-the-bad-package",
+"secu-x-generic-login-error",
+"secu-x-mfa",
+"secu-x-recovery-is-a-login"
 ],
 "secu-x-agent-goal-hijack": [
 "secu-x-agent-identity",
@@ -28008,6 +28042,29 @@
 "secu-x-allowlist-validation": [
 "secu-x-validation-is-not-escaping"
 ],
+"secu-x-another-domain-for-files": [
+"secu-x-another-spelling",
+"secu-x-cookie-scope-domain-path",
+"secu-x-domain-account-protection",
+"secu-x-lookalike-domain",
+"secu-x-reading-a-domain-name",
+"secu-x-verify-by-another-channel"
+],
+"secu-x-another-spelling": [
+"secu-x-another-domain-for-files",
+"secu-x-verify-by-another-channel"
+],
+"secu-x-answer-by-degrees": [
+"secu-x-four-answers-to-a-risk"
+],
+"secu-x-app-keeps-no-secret": [
+"secu-x-authenticator-app-totp",
+"secu-x-secret",
+"secu-x-secret-in-an-old-layer",
+"secu-x-secret-scanning",
+"secu-x-secrets-in-logs",
+"secu-x-secrets-manager"
+],
 "secu-x-argument-injection": [
 "secu-x-blind-sql-injection",
 "secu-x-command-injection",
@@ -28020,6 +28077,15 @@
 "secu-x-sql-injection",
 "secu-x-template-injection",
 "secu-x-union-based-injection"
+],
+"secu-x-assistant-in-the-workshop": [
+"secu-x-assistant-that-orders",
+"secu-x-stranger-in-the-workshop"
+],
+"secu-x-assistant-that-orders": [
+"secu-x-assistant-in-the-workshop",
+"secu-x-second-order-injection",
+"secu-x-title-that-gives-orders"
 ],
 "secu-x-attack-surface": [
 "secu-x-timing-attack"
@@ -28037,6 +28103,9 @@
 "secu-x-software-or-data-integrity-failures",
 "secu-x-software-supply-chain-failures",
 "secu-x-step-up-authentication"
+],
+"secu-x-authenticator-app-totp": [
+"secu-x-app-keeps-no-secret"
 ],
 "secu-x-authn-authz": [
 "secu-x-authentication-failures",
@@ -28065,6 +28134,7 @@
 "secu-x-csrf-token",
 "secu-x-json-web-token-jwt",
 "secu-x-refresh-token",
+"secu-x-rights-frozen-in-a-token",
 "secu-x-session-or-token",
 "secu-x-token-expiry",
 "secu-x-token-revocation",
@@ -28084,11 +28154,29 @@
 "secu-x-template-injection",
 "secu-x-union-based-injection"
 ],
+"secu-x-box-without-a-key": [
+"secu-x-copied-or-locked-key",
+"secu-x-key-management",
+"secu-x-key-rotation",
+"secu-x-link-that-is-a-key",
+"secu-x-package-without-a-parent",
+"secu-x-post-quantum-key-exchange",
+"secu-x-public-and-private-key",
+"secu-x-publishing-without-review",
+"secu-x-refuse-without-revealing",
+"secu-x-score-without-context",
+"secu-x-ticket-rather-than-key"
+],
 "secu-x-broken-access-control": [
 "secu-x-function-level-access",
 "secu-x-md5-and-sha-1-are-broken",
 "secu-x-role-based-access-control",
 "secu-x-vector-store-access-control"
+],
+"secu-x-brothers-of-the-same-site": [
+"secu-x-same-door-for-the-machine",
+"secu-x-same-origin-policy",
+"secu-x-same-request-twice"
 ],
 "secu-x-browser-extensions": [
 "secu-x-extension-and-content-type-lie"
@@ -28097,17 +28185,32 @@
 "secu-x-chain-of-small-flaws",
 "secu-x-flaws-in-ai-written-code"
 ],
+"secu-x-can-it-be-reached": [
+"secu-x-rule-that-can-be-rewritten",
+"secu-x-table-of-who-can-what",
+"secu-x-what-xss-can-do"
+],
 "secu-x-centralized-tamper-proof-logs": [
 "secu-x-proof-that-it-holds",
+"secu-x-proof-tied-to-the-address",
 "secu-x-secrets-in-logs"
 ],
 "secu-x-certificate-authority": [
+"secu-x-certificate-of-origin",
 "secu-x-certificate-warning",
 "secu-x-tls-certificate",
 "secu-x-urgency-and-authority"
 ],
+"secu-x-certificate-of-origin": [
+"secu-x-certificate-authority",
+"secu-x-certificate-warning",
+"secu-x-origin-and-sec-fetch-headers",
+"secu-x-same-origin-policy",
+"secu-x-tls-certificate"
+],
 "secu-x-certificate-warning": [
 "secu-x-certificate-authority",
+"secu-x-certificate-of-origin",
 "secu-x-tls-certificate"
 ],
 "secu-x-chain-of-small-flaws": [
@@ -28116,11 +28219,24 @@
 "secu-x-software-supply-chain-failures",
 "secu-x-supply-chain"
 ],
-"secu-x-check-on-every-request": [
+"secu-x-cheapest-way-in": [
+"secu-x-header-lost-on-the-way"
+],
+"secu-x-check-and-write-together": [
+"secu-x-check-on-every-request",
 "secu-x-leaked-password-check",
 "secu-x-ownership-check",
 "secu-x-redirect-uri-check",
+"secu-x-webhook-signature-check"
+],
+"secu-x-check-on-every-request": [
+"secu-x-check-and-write-together",
+"secu-x-leaked-password-check",
+"secu-x-ownership-check",
+"secu-x-price-of-a-request",
+"secu-x-redirect-uri-check",
 "secu-x-request-size-limits",
+"secu-x-same-request-twice",
 "secu-x-server-side-request-forgery-ssrf",
 "secu-x-webhook-signature-check"
 ],
@@ -28139,6 +28255,9 @@
 "secu-x-cia-triad": [
 "secu-x-software-or-data-integrity-failures"
 ],
+"secu-x-close-the-others": [
+"secu-x-copy-kept-for-others"
+],
 "secu-x-cloud-identity-and-permissions-iam": [
 "secu-x-agent-identity",
 "secu-x-ai-guardrails-are-not-permissions",
@@ -28146,7 +28265,10 @@
 "secu-x-legal-hacking-needs-permission"
 ],
 "secu-x-cloud-metadata-address": [
-"secu-x-cloud-identity-and-permissions-iam"
+"secu-x-address-that-changes",
+"secu-x-cloud-identity-and-permissions-iam",
+"secu-x-proof-tied-to-the-address",
+"secu-x-silent-change-of-address"
 ],
 "secu-x-command-injection": [
 "secu-x-argument-injection",
@@ -28161,6 +28283,12 @@
 "secu-x-template-injection",
 "secu-x-union-based-injection"
 ],
+"secu-x-condition-on-the-ticket": [
+"secu-x-exceptional-conditions",
+"secu-x-race-condition",
+"secu-x-ticket-rather-than-key",
+"secu-x-who-issued-this-ticket"
+],
 "secu-x-containment-first": [
 "secu-x-email-account-comes-first",
 "secu-x-motive-first"
@@ -28170,6 +28298,7 @@
 "secu-x-host-cookie-prefix"
 ],
 "secu-x-cookie-scope-domain-path": [
+"secu-x-another-domain-for-files",
 "secu-x-cookie",
 "secu-x-domain-account-protection",
 "secu-x-host-cookie-prefix",
@@ -28183,12 +28312,33 @@
 "secu-x-threat-vulnerability-risk",
 "secu-x-vulnerability"
 ],
+"secu-x-copied-or-locked-key": [
+"secu-x-box-without-a-key",
+"secu-x-key-management",
+"secu-x-key-rotation",
+"secu-x-link-that-is-a-key",
+"secu-x-post-quantum-key-exchange",
+"secu-x-public-and-private-key",
+"secu-x-ticket-rather-than-key"
+],
+"secu-x-copy-kept-for-others": [
+"secu-x-close-the-others"
+],
 "secu-x-cors": [
 "secu-x-cors-misconfiguration"
 ],
 "secu-x-cors-misconfiguration": [
 "secu-x-cors",
 "secu-x-security-misconfiguration"
+],
+"secu-x-count-what-goes-out": [
+"secu-x-read-what-you-approve",
+"secu-x-table-of-who-can-what",
+"secu-x-ways-out-remain",
+"secu-x-what-https-does-not-hide",
+"secu-x-what-is-online",
+"secu-x-what-not-to-log",
+"secu-x-what-xss-can-do"
 ],
 "secu-x-credential-stuffing": [
 "secu-x-default-credentials",
@@ -28221,7 +28371,8 @@
 ],
 "secu-x-csp-report-only": [
 "secu-x-csp",
-"secu-x-csp-nonce"
+"secu-x-csp-nonce",
+"secu-x-reports-to-be-sorted"
 ],
 "secu-x-csrf": [
 "secu-x-csrf-token"
@@ -28231,6 +28382,7 @@
 "secu-x-csrf",
 "secu-x-json-web-token-jwt",
 "secu-x-refresh-token",
+"secu-x-rights-frozen-in-a-token",
 "secu-x-session-or-token",
 "secu-x-token-expiry",
 "secu-x-token-revocation",
@@ -28244,10 +28396,17 @@
 "secu-x-owasp-top10"
 ],
 "secu-x-database-account-rights": [
+"secu-x-accounts-joined-by-email",
 "secu-x-database-exposed-to-the-internet",
 "secu-x-domain-account-protection",
 "secu-x-email-account-comes-first",
-"secu-x-maintainer-account-takeover"
+"secu-x-maintainer-account-takeover",
+"secu-x-right-on-each-field",
+"secu-x-right-that-depends-on-state",
+"secu-x-rights-frozen-in-a-token",
+"secu-x-rights-step-by-step",
+"secu-x-service-that-lends-its-rights",
+"secu-x-two-accounts-to-test"
 ],
 "secu-x-database-exposed-to-the-internet": [
 "secu-x-database-account-rights"
@@ -28255,6 +28414,9 @@
 "secu-x-ddos-protection": [
 "secu-x-domain-account-protection",
 "secu-x-hidden-button-is-not-protection"
+],
+"secu-x-debug-mode-in-production": [
+"secu-x-two-for-production"
 ],
 "secu-x-default-credentials": [
 "secu-x-credential-stuffing",
@@ -28273,6 +28435,7 @@
 "secu-x-vulnerable-dependency-audit"
 ],
 "secu-x-did-we-do-enough": [
+"secu-x-job-title-is-not-enough",
 "secu-x-unguessable-ids-are-not-enough"
 ],
 "secu-x-digital-signature": [
@@ -28289,6 +28452,8 @@
 "secu-x-xss"
 ],
 "secu-x-domain-account-protection": [
+"secu-x-accounts-joined-by-email",
+"secu-x-another-domain-for-files",
 "secu-x-cookie-scope-domain-path",
 "secu-x-database-account-rights",
 "secu-x-ddos-protection",
@@ -28296,17 +28461,27 @@
 "secu-x-hidden-button-is-not-protection",
 "secu-x-lookalike-domain",
 "secu-x-maintainer-account-takeover",
-"secu-x-reading-a-domain-name"
+"secu-x-reading-a-domain-name",
+"secu-x-two-accounts-to-test"
 ],
 "secu-x-drawing-before-list": [
 "secu-x-waiting-before-updating"
 ],
 "secu-x-email-account-comes-first": [
+"secu-x-accounts-joined-by-email",
 "secu-x-containment-first",
 "secu-x-database-account-rights",
 "secu-x-domain-account-protection",
 "secu-x-maintainer-account-takeover",
-"secu-x-motive-first"
+"secu-x-motive-first",
+"secu-x-two-accounts-to-test"
+],
+"secu-x-emergency-door-left-open": [
+"secu-x-export-as-a-back-door",
+"secu-x-open-channel",
+"secu-x-open-ports",
+"secu-x-open-redirect",
+"secu-x-same-door-for-the-machine"
 ],
 "secu-x-encoding-encryption-hashing": [
 "secu-x-authenticated-encryption-aes-gcm",
@@ -28324,7 +28499,8 @@
 "secu-x-end-of-support": [
 "secu-x-end-to-end-encryption",
 "secu-x-fake-support-call",
-"secu-x-keys-in-the-front-end"
+"secu-x-keys-in-the-front-end",
+"secu-x-support-in-your-place"
 ],
 "secu-x-end-to-end-encryption": [
 "secu-x-authenticated-encryption-aes-gcm",
@@ -28337,12 +28513,14 @@
 "secu-x-error-messages-leak": [
 "secu-x-generic-login-error",
 "secu-x-message-authentication-code-hmac",
-"secu-x-verbose-error-page"
+"secu-x-verbose-error-page",
+"secu-x-yesterdays-true-message"
 ],
 "secu-x-escaping-depends-on-context": [
 "secu-x-framework-auto-escaping",
 "secu-x-hidden-context-exposure",
 "secu-x-output-escaping",
+"secu-x-right-that-depends-on-state",
 "secu-x-score-without-context",
 "secu-x-validation-is-not-escaping"
 ],
@@ -28350,13 +28528,22 @@
 "secu-x-preserve-the-evidence"
 ],
 "secu-x-exceptional-conditions": [
+"secu-x-condition-on-the-ticket",
 "secu-x-race-condition"
+],
+"secu-x-export-as-a-back-door": [
+"secu-x-emergency-door-left-open",
+"secu-x-same-door-for-the-machine"
 ],
 "secu-x-extension-and-content-type-lie": [
 "secu-x-browser-extensions"
 ],
 "secu-x-fake-support-call": [
-"secu-x-end-of-support"
+"secu-x-end-of-support",
+"secu-x-support-in-your-place"
+],
+"secu-x-file-behind-the-page": [
+"secu-x-task-with-nobody-behind"
 ],
 "secu-x-file-upload-risks": [
 "secu-x-four-answers-to-a-risk",
@@ -28372,7 +28559,16 @@
 "secu-x-chain-of-small-flaws",
 "secu-x-written-assumption"
 ],
+"secu-x-forgotten-lines": [
+"secu-x-forgotten-version",
+"secu-x-parent-checked-child-forgotten"
+],
+"secu-x-forgotten-version": [
+"secu-x-forgotten-lines",
+"secu-x-parent-checked-child-forgotten"
+],
 "secu-x-four-answers-to-a-risk": [
+"secu-x-answer-by-degrees",
 "secu-x-file-upload-risks",
 "secu-x-install-script-risk",
 "secu-x-threat-vulnerability-risk"
@@ -28382,6 +28578,9 @@
 "secu-x-output-escaping",
 "secu-x-validation-is-not-escaping"
 ],
+"secu-x-frozen-file": [
+"secu-x-rights-frozen-in-a-token"
+],
 "secu-x-function-level-access": [
 "secu-x-broken-access-control",
 "secu-x-role-based-access-control",
@@ -28389,12 +28588,30 @@
 "secu-x-vector-store-access-control"
 ],
 "secu-x-generic-login-error": [
+"secu-x-after-the-login",
 "secu-x-error-messages-leak",
 "secu-x-mfa",
+"secu-x-recovery-is-a-login",
 "secu-x-verbose-error-page"
+],
+"secu-x-get-must-not-change-data": [
+"secu-x-address-that-changes",
+"secu-x-silent-change-of-address",
+"secu-x-steps-that-get-skipped"
+],
+"secu-x-harvest-drop-by-drop": [
+"secu-x-harvest-now-decrypt-later"
+],
+"secu-x-harvest-now-decrypt-later": [
+"secu-x-harvest-drop-by-drop"
 ],
 "secu-x-hash-function": [
 "secu-x-slow-hash"
+],
+"secu-x-header-lost-on-the-way": [
+"secu-x-cheapest-way-in",
+"secu-x-origin-and-sec-fetch-headers",
+"secu-x-security-headers"
 ],
 "secu-x-hidden-button-is-not-protection": [
 "secu-x-ddos-protection",
@@ -28409,7 +28626,13 @@
 "secu-x-staging-site-exposure"
 ],
 "secu-x-honest-feature-misused": [
+"secu-x-honest-people-blocked",
 "secu-x-https-does-not-mean-honest"
+],
+"secu-x-honest-people-blocked": [
+"secu-x-honest-feature-misused",
+"secu-x-https-does-not-mean-honest",
+"secu-x-telling-the-people-affected"
 ],
 "secu-x-host-cookie-prefix": [
 "secu-x-cookie",
@@ -28425,6 +28648,7 @@
 ],
 "secu-x-https-does-not-mean-honest": [
 "secu-x-honest-feature-misused",
+"secu-x-honest-people-blocked",
 "secu-x-https",
 "secu-x-what-https-does-not-hide"
 ],
@@ -28470,29 +28694,48 @@
 "secu-x-third-party-scripts",
 "secu-x-threat-vulnerability-risk"
 ],
+"secu-x-javascript-links": [
+"secu-x-link-that-is-a-key",
+"secu-x-links-still-carry"
+],
+"secu-x-job-title-is-not-enough": [
+"secu-x-did-we-do-enough",
+"secu-x-title-that-gives-orders",
+"secu-x-unguessable-ids-are-not-enough"
+],
 "secu-x-json-web-token-jwt": [
 "secu-x-bearer-token",
 "secu-x-csrf-token",
 "secu-x-refresh-token",
+"secu-x-rights-frozen-in-a-token",
 "secu-x-session-or-token",
 "secu-x-token-expiry",
 "secu-x-token-revocation",
 "secu-x-where-to-store-a-token"
 ],
 "secu-x-key-management": [
+"secu-x-box-without-a-key",
+"secu-x-copied-or-locked-key",
 "secu-x-key-rotation",
+"secu-x-link-that-is-a-key",
 "secu-x-post-quantum-key-exchange",
-"secu-x-public-and-private-key"
+"secu-x-public-and-private-key",
+"secu-x-ticket-rather-than-key"
 ],
 "secu-x-key-rotation": [
+"secu-x-box-without-a-key",
+"secu-x-copied-or-locked-key",
 "secu-x-key-management",
+"secu-x-link-that-is-a-key",
 "secu-x-post-quantum-key-exchange",
-"secu-x-public-and-private-key"
+"secu-x-public-and-private-key",
+"secu-x-ticket-rather-than-key"
 ],
 "secu-x-keys-in-the-front-end": [
 "secu-x-end-of-support",
 "secu-x-end-to-end-encryption",
 "secu-x-restricted-api-keys",
+"secu-x-robot-with-the-keys",
 "secu-x-ssh-keys"
 ],
 "secu-x-known-exploited-vulnerability": [
@@ -28501,6 +28744,7 @@
 "secu-x-vulnerability"
 ],
 "secu-x-leaked-password-check": [
+"secu-x-check-and-write-together",
 "secu-x-check-on-every-request",
 "secu-x-no-forced-password-expiry",
 "secu-x-ownership-check",
@@ -28515,6 +28759,25 @@
 "secu-x-ai-guardrails-are-not-permissions",
 "secu-x-cloud-identity-and-permissions-iam"
 ],
+"secu-x-limit-in-the-query": [
+"secu-x-parameterized-query",
+"secu-x-request-size-limits"
+],
+"secu-x-link-that-is-a-key": [
+"secu-x-box-without-a-key",
+"secu-x-copied-or-locked-key",
+"secu-x-javascript-links",
+"secu-x-key-management",
+"secu-x-key-rotation",
+"secu-x-links-still-carry",
+"secu-x-post-quantum-key-exchange",
+"secu-x-public-and-private-key",
+"secu-x-ticket-rather-than-key"
+],
+"secu-x-links-still-carry": [
+"secu-x-javascript-links",
+"secu-x-link-that-is-a-key"
+],
 "secu-x-llm-app-risks": [
 "secu-x-cwe-top-25",
 "secu-x-owasp-asvs",
@@ -28522,20 +28785,33 @@
 "secu-x-web-application-firewall-waf"
 ],
 "secu-x-lookalike-domain": [
+"secu-x-another-domain-for-files",
 "secu-x-cookie-scope-domain-path",
 "secu-x-domain-account-protection",
 "secu-x-reading-a-domain-name"
 ],
 "secu-x-maintainer-account-takeover": [
+"secu-x-accounts-joined-by-email",
 "secu-x-database-account-rights",
 "secu-x-domain-account-protection",
 "secu-x-email-account-comes-first",
-"secu-x-subdomain-takeover"
+"secu-x-subdomain-takeover",
+"secu-x-two-accounts-to-test"
+],
+"secu-x-many-in-one": [
+"secu-x-one-place-to-decide",
+"secu-x-try-the-stricter-one"
+],
+"secu-x-mark-rather-than-list": [
+"secu-x-more-than-data",
+"secu-x-ticket-rather-than-key"
 ],
 "secu-x-mcp-server-trust": [
 "secu-x-never-trust-client",
+"secu-x-server-knows-the-price",
 "secu-x-server-side-request-forgery-ssrf",
 "secu-x-trust-boundary",
+"secu-x-trust-that-is-passed-on",
 "secu-x-zero-trust"
 ],
 "secu-x-md5-and-sha-1-are-broken": [
@@ -28545,26 +28821,37 @@
 "secu-x-authentication-failures",
 "secu-x-authn-authz",
 "secu-x-error-messages-leak",
-"secu-x-step-up-authentication"
+"secu-x-step-up-authentication",
+"secu-x-yesterdays-true-message"
 ],
 "secu-x-mfa": [
+"secu-x-after-the-login",
 "secu-x-generic-login-error",
-"secu-x-mfa-fatigue"
+"secu-x-mfa-fatigue",
+"secu-x-recovery-is-a-login",
+"secu-x-two-accounts-to-test",
+"secu-x-two-for-production"
 ],
 "secu-x-mfa-fatigue": [
 "secu-x-mfa"
+],
+"secu-x-more-than-data": [
+"secu-x-mark-rather-than-list",
+"secu-x-ticket-rather-than-key"
 ],
 "secu-x-motive-first": [
 "secu-x-containment-first",
 "secu-x-email-account-comes-first"
 ],
 "secu-x-never-invent-your-own-crypto": [
-"secu-x-never-trust-client"
+"secu-x-never-trust-client",
+"secu-x-support-in-your-place"
 ],
 "secu-x-never-trust-client": [
 "secu-x-mcp-server-trust",
 "secu-x-never-invent-your-own-crypto",
 "secu-x-trust-boundary",
+"secu-x-trust-that-is-passed-on",
 "secu-x-zero-trust"
 ],
 "secu-x-no-complete-fix-for-prompt-injection": [
@@ -28607,6 +28894,10 @@
 "secu-x-template-injection",
 "secu-x-union-based-injection"
 ],
+"secu-x-number-served-twice": [
+"secu-x-renewal-used-twice",
+"secu-x-same-request-twice"
+],
 "secu-x-oauth-2-0": [
 "secu-x-oauth-consent-phishing"
 ],
@@ -28619,14 +28910,31 @@
 "secu-x-3-2-1-backup-rule",
 "secu-x-backup"
 ],
+"secu-x-one-place-to-decide": [
+"secu-x-many-in-one",
+"secu-x-support-in-your-place",
+"secu-x-try-the-stricter-one"
+],
+"secu-x-open-channel": [
+"secu-x-emergency-door-left-open",
+"secu-x-open-ports",
+"secu-x-open-redirect",
+"secu-x-verify-by-another-channel"
+],
 "secu-x-open-ports": [
+"secu-x-emergency-door-left-open",
+"secu-x-open-channel",
 "secu-x-open-redirect"
 ],
 "secu-x-open-redirect": [
+"secu-x-emergency-door-left-open",
+"secu-x-open-channel",
 "secu-x-open-ports",
 "secu-x-redirect-uri-check"
 ],
 "secu-x-origin-and-sec-fetch-headers": [
+"secu-x-certificate-of-origin",
+"secu-x-header-lost-on-the-way",
 "secu-x-same-origin-policy",
 "secu-x-security-headers"
 ],
@@ -28649,10 +28957,31 @@
 "secu-x-owasp-asvs"
 ],
 "secu-x-ownership-check": [
+"secu-x-check-and-write-together",
 "secu-x-check-on-every-request",
 "secu-x-leaked-password-check",
 "secu-x-redirect-uri-check",
 "secu-x-webhook-signature-check"
+],
+"secu-x-package-without-a-parent": [
+"secu-x-after-the-bad-package",
+"secu-x-box-without-a-key",
+"secu-x-parent-checked-child-forgotten",
+"secu-x-publishing-without-review",
+"secu-x-refuse-without-revealing",
+"secu-x-score-without-context",
+"secu-x-self-spreading-package-worm"
+],
+"secu-x-parameterized-query": [
+"secu-x-limit-in-the-query"
+],
+"secu-x-parent-checked-child-forgotten": [
+"secu-x-forgotten-lines",
+"secu-x-forgotten-version",
+"secu-x-package-without-a-parent"
+],
+"secu-x-partner-is-a-stranger": [
+"secu-x-stranger-in-the-workshop"
 ],
 "secu-x-password-hashing": [
 "secu-x-encoding-encryption-hashing",
@@ -28685,12 +29014,24 @@
 "secu-x-spear-phishing"
 ],
 "secu-x-post-quantum-key-exchange": [
+"secu-x-box-without-a-key",
+"secu-x-copied-or-locked-key",
 "secu-x-key-management",
 "secu-x-key-rotation",
-"secu-x-public-and-private-key"
+"secu-x-link-that-is-a-key",
+"secu-x-public-and-private-key",
+"secu-x-ticket-rather-than-key"
 ],
 "secu-x-preserve-the-evidence": [
 "secu-x-evidence-of-use"
+],
+"secu-x-price-of-a-request": [
+"secu-x-a-robot-pays-a-price",
+"secu-x-check-on-every-request",
+"secu-x-request-size-limits",
+"secu-x-same-request-twice",
+"secu-x-server-knows-the-price",
+"secu-x-server-side-request-forgery-ssrf"
 ],
 "secu-x-prompt-injection": [
 "secu-x-argument-injection",
@@ -28707,19 +29048,39 @@
 "secu-x-union-based-injection"
 ],
 "secu-x-proof-that-it-holds": [
-"secu-x-centralized-tamper-proof-logs"
+"secu-x-centralized-tamper-proof-logs",
+"secu-x-proof-tied-to-the-address"
+],
+"secu-x-proof-tied-to-the-address": [
+"secu-x-address-that-changes",
+"secu-x-centralized-tamper-proof-logs",
+"secu-x-cloud-metadata-address",
+"secu-x-proof-that-it-holds",
+"secu-x-silent-change-of-address"
 ],
 "secu-x-public-and-private-key": [
+"secu-x-box-without-a-key",
+"secu-x-copied-or-locked-key",
 "secu-x-key-management",
 "secu-x-key-rotation",
+"secu-x-link-that-is-a-key",
 "secu-x-post-quantum-key-exchange",
-"secu-x-public-storage-bucket"
+"secu-x-public-storage-bucket",
+"secu-x-ticket-rather-than-key"
 ],
 "secu-x-public-storage-bucket": [
 "secu-x-public-and-private-key",
 "secu-x-safe-upload-storage"
 ],
+"secu-x-publishing-without-review": [
+"secu-x-box-without-a-key",
+"secu-x-package-without-a-parent",
+"secu-x-refuse-without-revealing",
+"secu-x-score-without-context",
+"secu-x-security-code-review"
+],
 "secu-x-race-condition": [
+"secu-x-condition-on-the-ticket",
 "secu-x-exceptional-conditions"
 ],
 "secu-x-raw-sql-inside-an-orm": [
@@ -28728,20 +29089,40 @@
 "secu-x-sql-injection",
 "secu-x-supplier-in-the-walls"
 ],
+"secu-x-read-what-you-approve": [
+"secu-x-count-what-goes-out",
+"secu-x-table-of-who-can-what",
+"secu-x-to-whom-do-you-speak",
+"secu-x-what-https-does-not-hide",
+"secu-x-what-is-online",
+"secu-x-what-not-to-log",
+"secu-x-what-xss-can-do"
+],
 "secu-x-reading-a-domain-name": [
 "secu-x-accepted-with-a-name",
+"secu-x-another-domain-for-files",
 "secu-x-cookie-scope-domain-path",
 "secu-x-domain-account-protection",
 "secu-x-lookalike-domain",
 "secu-x-table-and-column-names"
 ],
 "secu-x-recovery-codes": [
+"secu-x-recovery-is-a-login",
+"secu-x-recovery-time-and-recovery-point"
+],
+"secu-x-recovery-is-a-login": [
+"secu-x-after-the-login",
+"secu-x-generic-login-error",
+"secu-x-mfa",
+"secu-x-recovery-codes",
 "secu-x-recovery-time-and-recovery-point"
 ],
 "secu-x-recovery-time-and-recovery-point": [
-"secu-x-recovery-codes"
+"secu-x-recovery-codes",
+"secu-x-recovery-is-a-login"
 ],
 "secu-x-redirect-uri-check": [
+"secu-x-check-and-write-together",
 "secu-x-check-on-every-request",
 "secu-x-leaked-password-check",
 "secu-x-open-redirect",
@@ -28759,17 +29140,82 @@
 "secu-x-bearer-token",
 "secu-x-csrf-token",
 "secu-x-json-web-token-jwt",
+"secu-x-rights-frozen-in-a-token",
 "secu-x-session-or-token",
 "secu-x-token-expiry",
 "secu-x-token-revocation",
 "secu-x-where-to-store-a-token"
 ],
+"secu-x-refuse-without-revealing": [
+"secu-x-box-without-a-key",
+"secu-x-package-without-a-parent",
+"secu-x-publishing-without-review",
+"secu-x-score-without-context"
+],
+"secu-x-renewal-used-twice": [
+"secu-x-number-served-twice",
+"secu-x-same-request-twice"
+],
+"secu-x-reports-to-be-sorted": [
+"secu-x-csp-report-only"
+],
 "secu-x-request-size-limits": [
 "secu-x-check-on-every-request",
+"secu-x-limit-in-the-query",
+"secu-x-price-of-a-request",
+"secu-x-same-request-twice",
 "secu-x-server-side-request-forgery-ssrf"
 ],
 "secu-x-restricted-api-keys": [
 "secu-x-keys-in-the-front-end",
+"secu-x-robot-with-the-keys",
+"secu-x-ssh-keys"
+],
+"secu-x-right-on-each-field": [
+"secu-x-database-account-rights",
+"secu-x-right-that-depends-on-state",
+"secu-x-rights-frozen-in-a-token",
+"secu-x-rights-step-by-step",
+"secu-x-service-that-lends-its-rights"
+],
+"secu-x-right-that-depends-on-state": [
+"secu-x-database-account-rights",
+"secu-x-escaping-depends-on-context",
+"secu-x-right-on-each-field",
+"secu-x-rights-frozen-in-a-token",
+"secu-x-rights-step-by-step",
+"secu-x-service-that-lends-its-rights",
+"secu-x-state-parameter"
+],
+"secu-x-rights-frozen-in-a-token": [
+"secu-x-bearer-token",
+"secu-x-csrf-token",
+"secu-x-database-account-rights",
+"secu-x-frozen-file",
+"secu-x-json-web-token-jwt",
+"secu-x-refresh-token",
+"secu-x-right-on-each-field",
+"secu-x-right-that-depends-on-state",
+"secu-x-rights-step-by-step",
+"secu-x-service-that-lends-its-rights",
+"secu-x-session-or-token",
+"secu-x-token-expiry",
+"secu-x-token-revocation",
+"secu-x-where-to-store-a-token"
+],
+"secu-x-rights-step-by-step": [
+"secu-x-database-account-rights",
+"secu-x-right-on-each-field",
+"secu-x-right-that-depends-on-state",
+"secu-x-rights-frozen-in-a-token",
+"secu-x-service-that-lends-its-rights",
+"secu-x-step-up-authentication",
+"secu-x-steps-that-get-skipped"
+],
+"secu-x-robot-with-the-keys": [
+"secu-x-a-robot-pays-a-price",
+"secu-x-keys-in-the-front-end",
+"secu-x-restricted-api-keys",
 "secu-x-ssh-keys"
 ],
 "secu-x-role-based-access-control": [
@@ -28792,6 +29238,12 @@
 "secu-x-security-txt",
 "secu-x-security-update"
 ],
+"secu-x-rule-that-can-be-rewritten": [
+"secu-x-3-2-1-backup-rule",
+"secu-x-can-it-be-reached",
+"secu-x-table-of-who-can-what",
+"secu-x-what-xss-can-do"
+],
 "secu-x-safe-password-reset": [
 "secu-x-leaked-password-check",
 "secu-x-no-forced-password-expiry",
@@ -28805,9 +29257,31 @@
 "secu-x-public-storage-bucket",
 "secu-x-safe-password-reset"
 ],
+"secu-x-same-door-for-the-machine": [
+"secu-x-brothers-of-the-same-site",
+"secu-x-emergency-door-left-open",
+"secu-x-export-as-a-back-door",
+"secu-x-same-origin-policy",
+"secu-x-same-request-twice"
+],
 "secu-x-same-origin-policy": [
+"secu-x-brothers-of-the-same-site",
+"secu-x-certificate-of-origin",
 "secu-x-csp",
-"secu-x-origin-and-sec-fetch-headers"
+"secu-x-origin-and-sec-fetch-headers",
+"secu-x-same-door-for-the-machine",
+"secu-x-same-request-twice"
+],
+"secu-x-same-request-twice": [
+"secu-x-brothers-of-the-same-site",
+"secu-x-check-on-every-request",
+"secu-x-number-served-twice",
+"secu-x-price-of-a-request",
+"secu-x-renewal-used-twice",
+"secu-x-request-size-limits",
+"secu-x-same-door-for-the-machine",
+"secu-x-same-origin-policy",
+"secu-x-server-side-request-forgery-ssrf"
 ],
 "secu-x-samesite": [
 "secu-x-httponly",
@@ -28817,12 +29291,20 @@
 "secu-x-cookie-scope-domain-path"
 ],
 "secu-x-score-without-context": [
+"secu-x-box-without-a-key",
 "secu-x-cvss-score",
 "secu-x-escaping-depends-on-context",
-"secu-x-hidden-context-exposure"
+"secu-x-hidden-context-exposure",
+"secu-x-package-without-a-parent",
+"secu-x-publishing-without-review",
+"secu-x-refuse-without-revealing"
+],
+"secu-x-second-net": [
+"secu-x-second-order-injection"
 ],
 "secu-x-second-order-injection": [
 "secu-x-argument-injection",
+"secu-x-assistant-that-orders",
 "secu-x-blind-sql-injection",
 "secu-x-command-injection",
 "secu-x-indirect-prompt-injection",
@@ -28830,30 +29312,47 @@
 "secu-x-no-complete-fix-for-prompt-injection",
 "secu-x-nosql-injection",
 "secu-x-prompt-injection",
+"secu-x-second-net",
 "secu-x-sql-injection",
 "secu-x-template-injection",
+"secu-x-title-that-gives-orders",
 "secu-x-union-based-injection"
 ],
 "secu-x-secret": [
+"secu-x-app-keeps-no-secret",
+"secu-x-secret-in-an-old-layer",
+"secu-x-secret-scanning",
+"secu-x-secrets-in-logs",
+"secu-x-secrets-manager"
+],
+"secu-x-secret-in-an-old-layer": [
+"secu-x-app-keeps-no-secret",
+"secu-x-secret",
 "secu-x-secret-scanning",
 "secu-x-secrets-in-logs",
 "secu-x-secrets-manager"
 ],
 "secu-x-secret-scanning": [
+"secu-x-app-keeps-no-secret",
 "secu-x-automated-scanning",
 "secu-x-secret",
+"secu-x-secret-in-an-old-layer",
 "secu-x-secrets-in-logs",
 "secu-x-secrets-manager"
 ],
 "secu-x-secrets-in-logs": [
+"secu-x-app-keeps-no-secret",
 "secu-x-centralized-tamper-proof-logs",
 "secu-x-secret",
+"secu-x-secret-in-an-old-layer",
 "secu-x-secret-scanning",
 "secu-x-secrets-manager"
 ],
 "secu-x-secrets-manager": [
+"secu-x-app-keeps-no-secret",
 "secu-x-password-manager",
 "secu-x-secret",
+"secu-x-secret-in-an-old-layer",
 "secu-x-secret-scanning",
 "secu-x-secrets-in-logs"
 ],
@@ -28897,6 +29396,7 @@
 "secu-x-security-code-review": [
 "secu-x-ci-cd-pipeline-security",
 "secu-x-csp",
+"secu-x-publishing-without-review",
 "secu-x-row-level-security",
 "secu-x-security-checklist",
 "secu-x-security-headers",
@@ -28909,6 +29409,7 @@
 "secu-x-security-headers": [
 "secu-x-ci-cd-pipeline-security",
 "secu-x-csp",
+"secu-x-header-lost-on-the-way",
 "secu-x-origin-and-sec-fetch-headers",
 "secu-x-row-level-security",
 "secu-x-security-checklist",
@@ -28982,15 +29483,35 @@
 "secu-x-security-through-obscurity",
 "secu-x-security-txt"
 ],
+"secu-x-self-spreading-package-worm": [
+"secu-x-after-the-bad-package",
+"secu-x-package-without-a-parent"
+],
 "secu-x-sensitive-data-in-prompts": [
 "secu-x-indirect-prompt-injection",
 "secu-x-no-complete-fix-for-prompt-injection",
 "secu-x-prompt-injection"
 ],
+"secu-x-server-knows-the-price": [
+"secu-x-a-robot-pays-a-price",
+"secu-x-mcp-server-trust",
+"secu-x-price-of-a-request",
+"secu-x-server-side-request-forgery-ssrf"
+],
 "secu-x-server-side-request-forgery-ssrf": [
 "secu-x-check-on-every-request",
 "secu-x-mcp-server-trust",
-"secu-x-request-size-limits"
+"secu-x-price-of-a-request",
+"secu-x-request-size-limits",
+"secu-x-same-request-twice",
+"secu-x-server-knows-the-price"
+],
+"secu-x-service-that-lends-its-rights": [
+"secu-x-database-account-rights",
+"secu-x-right-on-each-field",
+"secu-x-right-that-depends-on-state",
+"secu-x-rights-frozen-in-a-token",
+"secu-x-rights-step-by-step"
 ],
 "secu-x-session": [
 "secu-x-session-expiry-and-logout",
@@ -29027,6 +29548,7 @@
 "secu-x-csrf-token",
 "secu-x-json-web-token-jwt",
 "secu-x-refresh-token",
+"secu-x-rights-frozen-in-a-token",
 "secu-x-session",
 "secu-x-session-expiry-and-logout",
 "secu-x-session-fixation",
@@ -29043,11 +29565,27 @@
 "secu-x-session-id-randomness",
 "secu-x-session-or-token"
 ],
+"secu-x-signed-as-received": [
+"secu-x-signed-is-not-encrypted"
+],
+"secu-x-signed-is-not-encrypted": [
+"secu-x-signed-as-received"
+],
 "secu-x-signs-of-a-compromise": [
 "secu-x-single-sign-on-sso"
 ],
+"secu-x-silent-change-of-address": [
+"secu-x-address-that-changes",
+"secu-x-cloud-metadata-address",
+"secu-x-get-must-not-change-data",
+"secu-x-proof-tied-to-the-address"
+],
+"secu-x-single-exit": [
+"secu-x-single-sign-on-sso"
+],
 "secu-x-single-sign-on-sso": [
-"secu-x-signs-of-a-compromise"
+"secu-x-signs-of-a-compromise",
+"secu-x-single-exit"
 ],
 "secu-x-six-questions-per-arrow": [
 "secu-x-security-questions"
@@ -29100,16 +29638,27 @@
 ],
 "secu-x-ssh-keys": [
 "secu-x-keys-in-the-front-end",
-"secu-x-restricted-api-keys"
+"secu-x-restricted-api-keys",
+"secu-x-robot-with-the-keys"
 ],
 "secu-x-staging-site-exposure": [
 "secu-x-administration-page-exposure",
 "secu-x-hidden-context-exposure"
 ],
+"secu-x-state-parameter": [
+"secu-x-right-that-depends-on-state"
+],
 "secu-x-step-up-authentication": [
 "secu-x-authentication-failures",
 "secu-x-authn-authz",
-"secu-x-message-authentication-code-hmac"
+"secu-x-message-authentication-code-hmac",
+"secu-x-rights-step-by-step",
+"secu-x-steps-that-get-skipped"
+],
+"secu-x-steps-that-get-skipped": [
+"secu-x-get-must-not-change-data",
+"secu-x-rights-step-by-step",
+"secu-x-step-up-authentication"
 ],
 "secu-x-stored-xss": [
 "secu-x-dom-based-xss",
@@ -29117,6 +29666,10 @@
 "secu-x-svg-and-file-xss",
 "secu-x-what-xss-can-do",
 "secu-x-xss"
+],
+"secu-x-stranger-in-the-workshop": [
+"secu-x-assistant-in-the-workshop",
+"secu-x-partner-is-a-stranger"
 ],
 "secu-x-subdomain-takeover": [
 "secu-x-maintainer-account-takeover"
@@ -29129,6 +29682,12 @@
 "secu-x-software-bill-of-materials-sbom",
 "secu-x-software-or-data-integrity-failures",
 "secu-x-software-supply-chain-failures"
+],
+"secu-x-support-in-your-place": [
+"secu-x-end-of-support",
+"secu-x-fake-support-call",
+"secu-x-never-invent-your-own-crypto",
+"secu-x-one-place-to-decide"
 ],
 "secu-x-svg-and-file-xss": [
 "secu-x-dom-based-xss",
@@ -29145,7 +29704,27 @@
 ],
 "secu-x-table-and-column-names": [
 "secu-x-accepted-with-a-name",
-"secu-x-reading-a-domain-name"
+"secu-x-reading-a-domain-name",
+"secu-x-table-of-who-can-what"
+],
+"secu-x-table-of-who-can-what": [
+"secu-x-can-it-be-reached",
+"secu-x-count-what-goes-out",
+"secu-x-read-what-you-approve",
+"secu-x-rule-that-can-be-rewritten",
+"secu-x-table-and-column-names",
+"secu-x-what-https-does-not-hide",
+"secu-x-what-is-online",
+"secu-x-what-not-to-log",
+"secu-x-what-xss-can-do",
+"secu-x-who-is-speaking",
+"secu-x-who-issued-this-ticket"
+],
+"secu-x-task-with-nobody-behind": [
+"secu-x-file-behind-the-page"
+],
+"secu-x-telling-the-people-affected": [
+"secu-x-honest-people-blocked"
 ],
 "secu-x-template-injection": [
 "secu-x-argument-injection",
@@ -29185,16 +29764,38 @@
 "secu-x-threat-model",
 "secu-x-vulnerability"
 ],
+"secu-x-ticket-rather-than-key": [
+"secu-x-box-without-a-key",
+"secu-x-condition-on-the-ticket",
+"secu-x-copied-or-locked-key",
+"secu-x-key-management",
+"secu-x-key-rotation",
+"secu-x-link-that-is-a-key",
+"secu-x-mark-rather-than-list",
+"secu-x-more-than-data",
+"secu-x-post-quantum-key-exchange",
+"secu-x-public-and-private-key",
+"secu-x-who-issued-this-ticket"
+],
 "secu-x-timing-attack": [
 "secu-x-attack-surface"
 ],
+"secu-x-title-that-gives-orders": [
+"secu-x-assistant-that-orders",
+"secu-x-job-title-is-not-enough",
+"secu-x-second-order-injection"
+],
 "secu-x-tls-certificate": [
 "secu-x-certificate-authority",
+"secu-x-certificate-of-origin",
 "secu-x-certificate-warning",
 "secu-x-tls-handshake"
 ],
 "secu-x-tls-handshake": [
 "secu-x-tls-certificate"
+],
+"secu-x-to-whom-do-you-speak": [
+"secu-x-read-what-you-approve"
 ],
 "secu-x-token-expiry": [
 "secu-x-bearer-token",
@@ -29202,6 +29803,7 @@
 "secu-x-json-web-token-jwt",
 "secu-x-no-forced-password-expiry",
 "secu-x-refresh-token",
+"secu-x-rights-frozen-in-a-token",
 "secu-x-session-expiry-and-logout",
 "secu-x-session-or-token",
 "secu-x-token-revocation",
@@ -29212,6 +29814,7 @@
 "secu-x-csrf-token",
 "secu-x-json-web-token-jwt",
 "secu-x-refresh-token",
+"secu-x-rights-frozen-in-a-token",
 "secu-x-session-or-token",
 "secu-x-token-expiry",
 "secu-x-where-to-store-a-token"
@@ -29223,10 +29826,36 @@
 "secu-x-trust-boundary": [
 "secu-x-mcp-server-trust",
 "secu-x-never-trust-client",
+"secu-x-trust-that-is-passed-on",
 "secu-x-zero-trust"
 ],
+"secu-x-trust-that-is-passed-on": [
+"secu-x-mcp-server-trust",
+"secu-x-never-trust-client",
+"secu-x-trust-boundary",
+"secu-x-zero-trust"
+],
+"secu-x-try-the-stricter-one": [
+"secu-x-many-in-one",
+"secu-x-one-place-to-decide"
+],
+"secu-x-two-accounts-to-test": [
+"secu-x-accounts-joined-by-email",
+"secu-x-database-account-rights",
+"secu-x-domain-account-protection",
+"secu-x-email-account-comes-first",
+"secu-x-maintainer-account-takeover",
+"secu-x-mfa",
+"secu-x-two-for-production"
+],
+"secu-x-two-for-production": [
+"secu-x-debug-mode-in-production",
+"secu-x-mfa",
+"secu-x-two-accounts-to-test"
+],
 "secu-x-unguessable-ids-are-not-enough": [
-"secu-x-did-we-do-enough"
+"secu-x-did-we-do-enough",
+"secu-x-job-title-is-not-enough"
 ],
 "secu-x-union-based-injection": [
 "secu-x-argument-injection",
@@ -29266,6 +29895,9 @@
 "secu-x-generic-login-error"
 ],
 "secu-x-verify-by-another-channel": [
+"secu-x-another-domain-for-files",
+"secu-x-another-spelling",
+"secu-x-open-channel",
 "secu-x-verify-the-signature"
 ],
 "secu-x-verify-the-signature": [
@@ -29285,6 +29917,9 @@
 "secu-x-waiting-before-updating": [
 "secu-x-drawing-before-list"
 ],
+"secu-x-ways-out-remain": [
+"secu-x-count-what-goes-out"
+],
 "secu-x-web-application-firewall-waf": [
 "secu-x-firewall",
 "secu-x-llm-app-risks"
@@ -29293,6 +29928,7 @@
 "secu-x-avoid-the-shell"
 ],
 "secu-x-webhook-signature-check": [
+"secu-x-check-and-write-together",
 "secu-x-check-on-every-request",
 "secu-x-digital-signature",
 "secu-x-leaked-password-check",
@@ -29301,21 +29937,43 @@
 "secu-x-verify-the-signature"
 ],
 "secu-x-what-https-does-not-hide": [
+"secu-x-count-what-goes-out",
 "secu-x-https",
 "secu-x-https-does-not-mean-honest",
+"secu-x-read-what-you-approve",
+"secu-x-table-of-who-can-what",
+"secu-x-what-is-online",
+"secu-x-what-not-to-log",
+"secu-x-what-xss-can-do"
+],
+"secu-x-what-is-online": [
+"secu-x-count-what-goes-out",
+"secu-x-read-what-you-approve",
+"secu-x-table-of-who-can-what",
+"secu-x-what-https-does-not-hide",
 "secu-x-what-not-to-log",
 "secu-x-what-xss-can-do"
 ],
 "secu-x-what-not-to-log": [
+"secu-x-count-what-goes-out",
+"secu-x-read-what-you-approve",
+"secu-x-table-of-who-can-what",
 "secu-x-what-https-does-not-hide",
+"secu-x-what-is-online",
 "secu-x-what-xss-can-do"
 ],
 "secu-x-what-xss-can-do": [
+"secu-x-can-it-be-reached",
+"secu-x-count-what-goes-out",
 "secu-x-dom-based-xss",
+"secu-x-read-what-you-approve",
 "secu-x-reflected-xss",
+"secu-x-rule-that-can-be-rewritten",
 "secu-x-stored-xss",
 "secu-x-svg-and-file-xss",
+"secu-x-table-of-who-can-what",
 "secu-x-what-https-does-not-hide",
+"secu-x-what-is-online",
 "secu-x-what-not-to-log",
 "secu-x-xss"
 ],
@@ -29324,10 +29982,21 @@
 "secu-x-csrf-token",
 "secu-x-json-web-token-jwt",
 "secu-x-refresh-token",
+"secu-x-rights-frozen-in-a-token",
 "secu-x-session-or-token",
 "secu-x-token-expiry",
 "secu-x-token-revocation",
 "secu-x-vector-store-access-control"
+],
+"secu-x-who-is-speaking": [
+"secu-x-table-of-who-can-what",
+"secu-x-who-issued-this-ticket"
+],
+"secu-x-who-issued-this-ticket": [
+"secu-x-condition-on-the-ticket",
+"secu-x-table-of-who-can-what",
+"secu-x-ticket-rather-than-key",
+"secu-x-who-is-speaking"
 ],
 "secu-x-why-quotes-are-not-the-fix": [
 "secu-x-no-complete-fix-for-prompt-injection"
@@ -29342,10 +30011,15 @@
 "secu-x-svg-and-file-xss",
 "secu-x-what-xss-can-do"
 ],
+"secu-x-yesterdays-true-message": [
+"secu-x-error-messages-leak",
+"secu-x-message-authentication-code-hmac"
+],
 "secu-x-zero-trust": [
 "secu-x-mcp-server-trust",
 "secu-x-never-trust-client",
-"secu-x-trust-boundary"
+"secu-x-trust-boundary",
+"secu-x-trust-that-is-passed-on"
 ],
 "web-404-vs-301": [
 "js-x-301-versus-302",

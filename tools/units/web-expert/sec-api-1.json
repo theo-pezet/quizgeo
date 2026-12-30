@@ -1,0 +1,1246 @@
+{
+ "unit": {
+  "id": "sec-api-1",
+  "subjectId": "secu",
+  "topic": "secu-pro",
+  "world": "secu-w4",
+  "title": "APIs and business logic",
+  "description": "Expert level: valid requests that are not normal, mass copying, double payments, repeated messages, server calls to the inside, old versions and AI assistants as customers"
+ },
+ "cards": [
+  {
+   "slug": "valid-but-not-normal",
+   "level": "avance",
+   "term": "Valid but not normal",
+   "definition": "Each request is well formed, authorized, accepted, and yet the whole makes no sense: 9,000 files read in one night by an employee who opens 40 a day. Technical checks look at one request. You also need to know what is usual for this account, this hour, this function, and react to the gap.",
+   "example": "A town hall account that consults 300 communes.",
+   "alts": [
+    "Requests that are each correct, but whose quantity or sequence has no honest explanation."
+   ]
+  },
+  {
+   "slug": "harvest-drop-by-drop",
+   "level": "avance",
+   "term": "Harvest drop by drop",
+   "definition": "To copy a whole base without triggering a limit, one goes slowly, from many accounts, for weeks. The limit per minute sees nothing. Add up per account and per organization over a day and a month, look at who covers the whole list in order, and ask which use needs so many different files.",
+   "example": "2 files a minute: 2,880 a day, 86,400 a month.",
+   "alts": [
+    "Copying everything slowly, in order to remain under the instantaneous limits."
+   ]
+  },
+  {
+   "slug": "count-what-goes-out",
+   "level": "avance",
+   "term": "Count what goes out",
+   "definition": "Ten requests can bring out ten lines or ten million, depending on the size of the page asked for. Limit the lines per answer on the server, whatever the request demands, and count the lines given to each account. It is the quantity of data which leaks, not the number of calls.",
+   "example": "?limit=100000 accepted: one call, the whole customer file.",
+   "alts": [
+    "Measuring the quantity of data delivered rather than the number of calls."
+   ]
+  },
+  {
+   "slug": "price-of-a-request",
+   "level": "avance",
+   "term": "Price of a request",
+   "definition": "Two requests do not cost the same: one reads a line, the other sorts a million, sends an SMS or calls an AI billed by use. Give each one a price in points, and each account a budget. A cheap account can then no longer cause an expensive bill, or occupy the whole server.",
+   "example": "Reading: 1 point. Export: 500. SMS: 50.",
+   "alts": [
+    "Weighing each operation by what it consumes, and giving a budget to each account."
+   ]
+  },
+  {
+   "slug": "many-in-one",
+   "level": "avance",
+   "term": "Many in one",
+   "definition": "A single call may contain a hundred operations: a batch, or a GraphQL query that repeats the same field under a hundred names. The limit \"5 tries per minute\" counts one. Count the operations inside, limit depth and number, and forbid grouping for codes and logins.",
+   "example": "One request, 100 codes tried: a1, a2, a3 and so on.",
+   "alts": [
+    "Grouping operations in a single call to escape a counter of calls."
+   ]
+  },
+  {
+   "slug": "same-request-twice",
+   "level": "avance",
+   "term": "Same request twice",
+   "definition": "The network drops after the payment: did it go through? The app tries again, and the customer pays twice. The app attaches a unique key to the intention; the server remembers the key with its result, and gives the same answer again without paying once more. The key belongs to one account and one content.",
+   "example": "Key 7f3a already seen: answer kept, no new debit.",
+   "alts": [
+    "A unique mark that allows a call to be repeated without repeating its effect."
+   ]
+  },
+  {
+   "slug": "check-and-write-together",
+   "level": "avance",
+   "term": "Check and write together",
+   "definition": "Read the stock, then write it, in two steps: between the two, another request does the same, and the last ticket is sold twice. Make the condition and the change a single operation of the database, which says whether it succeeded. A check in the page or in the memory of one server is not enough.",
+   "example": "update stock set n = n - 1 where id = 7 and n > 0",
+   "alts": [
+    "A condition verified by the very operation that makes the change."
+   ]
+  },
+  {
+   "slug": "server-knows-the-price",
+   "level": "avance",
+   "term": "Server knows the price",
+   "definition": "The app sends what the customer wants, not what it is worth. Price, discount, delivery cost and total are calculated again on the server from its own data. If the app also sends the total, use it only to compare, and to tell the customer that the price has changed.",
+   "example": "Received: product 12, quantity 2. Price read in the database.",
+   "alts": [
+    "Amounts are recalculated from your own data, never taken from the request."
+   ]
+  },
+  {
+   "slug": "steps-that-get-skipped",
+   "level": "avance",
+   "term": "Steps that get skipped",
+   "definition": "The page leads from the cart to the payment, then to the confirmation. Whoever writes the requests goes straight to the last one. Each step must check on the server that the previous one really took place, for this order, with these amounts. The order of the screens protects nothing.",
+   "example": "POST /orders/81/confirm without any payment.",
+   "alts": [
+    "Calling the end of a process directly without having gone through the middle."
+   ]
+  },
+  {
+   "slug": "discounts-that-pile-up",
+   "level": "avance",
+   "term": "Discounts that pile up",
+   "definition": "Each rule is right on its own: a code, a loyalty voucher, a refund, free delivery. Together they give a negative total, or a refund greater than the payment. Write what combines with what, set a floor, and test the mixtures: apply, cancel, apply again, refund a part, then the whole.",
+   "example": "100 paid with a 20 voucher, 120 refunded.",
+   "alts": [
+    "Advantages each acceptable, whose combination makes the shop lose money."
+   ]
+  },
+  {
+   "slug": "yesterdays-true-message",
+   "level": "avance",
+   "term": "Yesterday's true message",
+   "definition": "A notice from a payment service, correctly signed, can be copied and sent again the next day: the signature is still right. Check the signed date, refuse what is too old, and remember the identifiers already handled. Without that, a single real payment validates several times.",
+   "example": "Signed at 10:00, received again at 18:00: refused.",
+   "alts": [
+    "Presenting again an authentic notification in order to trigger its effect a second time."
+   ]
+  },
+  {
+   "slug": "signed-as-received",
+   "level": "avance",
+   "term": "Signed as received",
+   "definition": "A signature covers the exact characters received. If your framework first turns the text into an object, then back into text, a space or an order changes, and the check fails. Some then switch it off. Keep the raw body, check it, and only then read it.",
+   "example": "{\"a\": 1} and {\"a\":1}: same meaning, two signatures.",
+   "alts": [
+    "Verifying the raw text of a message before any transformation."
+   ]
+  },
+  {
+   "slug": "another-spelling",
+   "level": "avance",
+   "term": "Another spelling",
+   "definition": "The same address can be written in several ways: in figures, in hexadecimal, shortened, in IPv6, or by a name that leads to it. A filter that looks for \"127.0.0.1\" in the text misses them. Let the network library translate, then compare the final numeric address with the forbidden ranges.",
+   "example": "http://2130706433/ is 127.0.0.1.",
+   "alts": [
+    "Writing a forbidden address differently so that a text filter does not see it."
+   ]
+  },
+  {
+   "slug": "address-that-changes",
+   "level": "avance",
+   "term": "Address that changes",
+   "definition": "You check the address given, it is public; then you call it, and it now leads to your internal network: the name was changed between the two, or the site redirects. Check the address really used at the moment of connection, call that very one, and do not follow redirects without a new check.",
+   "example": "Check: 203.0.113.9. Call, a second later: 10.0.0.5.",
+   "alts": [
+    "A destination that was right when checked, and different when used."
+   ]
+  },
+  {
+   "slug": "single-exit",
+   "level": "avance",
+   "term": "Single exit",
+   "definition": "Rather than hoping that each program checks its addresses, make outside calls go through one guarded exit that knows the authorized destinations, and forbid the rest at network level. A mistake in the code then has little effect. It also makes a record of who contacted what.",
+   "example": "The image service can reach two domains, and nothing internal.",
+   "alts": [
+    "One controlled way out of the servers, which refuses unknown destinations."
+   ]
+  },
+  {
+   "slug": "forgotten-version",
+   "level": "avance",
+   "term": "Forgotten version",
+   "definition": "Version 3 checks rights; version 1 is still running for an old app, without the corrections. Attackers try /v1, /beta and /internal. Keep the list of what is open, with an owner and an end date, measure who still uses it, and correct all living versions, not only the latest.",
+   "example": "/v3 refuses, /v1 answers with everything.",
+   "alts": [
+    "An old entry which is still in service, without the protections of the new one."
+   ]
+  },
+  {
+   "slug": "partner-is-a-stranger",
+   "level": "avance",
+   "term": "Partner is a stranger",
+   "definition": "We check the form of the customer, then trust the answer of a partner entirely. If it is hacked or mistaken, its text, its amounts, its addresses enter your home. Check form, size and plausibility, escape before displaying, set a time limit, and decide what you do when it does not answer.",
+   "example": "The weather service returns a name containing HTML.",
+   "alts": [
+    "Treating data from another company with the same caution as a form."
+   ]
+  },
+  {
+   "slug": "opened-in-quarantine",
+   "level": "avance",
+   "term": "Opened in quarantine",
+   "definition": "Reading an image or a document from a stranger means running complex code on hostile data. Do it on a separate machine, without secrets, without network, with limits of time and memory, then keep only a new file made from it. If the reader is attacked, it finds nothing.",
+   "example": "The photo is remade in a box that knows no password.",
+   "alts": [
+    "Processing received files in an isolated place that has nothing to lose."
+   ]
+  },
+  {
+   "slug": "app-keeps-no-secret",
+   "level": "avance",
+   "term": "App keeps no secret",
+   "definition": "A key placed in a mobile app or a page is readable by whoever has the app. It says at best \"this comes from a copy of our app\", and even that can be imitated. Rights must come from the person who is logged in. Keep the real keys on your server, and limit what the public key can do.",
+   "example": "Key found in ten minutes in the installed file.",
+   "alts": [
+    "Whatever is delivered to the public can be read, including the keys inside it."
+   ]
+  },
+  {
+   "slug": "assistant-that-orders",
+   "level": "avance",
+   "term": "Assistant that orders",
+   "definition": "More and more requests come from AI assistants acting for a person. Give them their own access, distinct from the person's, with limited rights, a ceiling, and an end. Serious acts go back to the person. In your records, the two must be told apart: who wanted, who did.",
+   "example": "Assistant of Ana: reads orders, buys up to 50 euros.",
+   "alts": [
+    "Giving a program that acts for somebody a separate, limited access."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Usual: 40 files a day per employee. What do you think of this?",
+   "choices": [
+    "Probably a copy of the base, to be checked",
+    "Nothing, since each request was authorized",
+    "A fault: the night should have been refused",
+    "Proof that Paul is selling the information"
+   ],
+   "explain": "Each reading is permitted, the whole is not normal. The account may have been stolen: suspend it, contact Paul by another way, look at the files read. Accuse nobody for the moment.",
+   "code": {
+    "lang": "text",
+    "src": "account  hour   files  results\npaul     02-05  9,200  all allowed\npaul     09-17     38  all allowed"
+   },
+   "variants": [
+    {
+     "prompt": "An API checks the form, the login and the right on each request. Which attack does it still let through?",
+     "choices": [
+      "An abuse made up of authorized requests",
+      "A request without any login information",
+      "A request for the file of another account",
+      "A request whose form is not the right one"
+     ],
+     "explain": "The other three are precisely what it checks. The abuse of volume or sequence is seen by looking at many requests together."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Limit: 60 requests per minute. A script makes 2 per minute, each one bringing back a different file. How many files does it have after 30 days?",
+   "choices": [
+    "86,400",
+    "2,880",
+    "3,600",
+    "1,440"
+   ],
+   "explain": "2 x 60 x 24 x 30. It never approaches the limit. A ceiling per day and per month, set according to real needs, would have stopped it.",
+   "variants": [
+    {
+     "prompt": "Which sign best distinguishes a slow copy from an ordinary use?",
+     "choices": [
+      "It covers the files in order, without coming back",
+      "It takes place with a very recent browser",
+      "It sometimes makes a mistake of address",
+      "It is made by an account that has a name"
+     ],
+     "explain": "A person goes back, searches, opens the same customers. A copy goes through everything once. The sign is a reason to look, not a condemnation: an audit may do the same."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The number of lines asked for comes from the address. What does this code print?",
+   "choices": [
+    "100",
+    "50000",
+    "100000",
+    "0"
+   ],
+   "explain": "The server sets the ceiling, whatever is requested. Without this line, a single request would bring out the 50,000 customers.",
+   "code": {
+    "lang": "js",
+    "src": "const base = Array(50000).fill(0)\nconst list = limit =>\n  base.slice(0,\n    Math.min(limit, 100))\nconsole.log(list(100000).length)"
+   },
+   "variants": [
+    {
+     "prompt": "Two accounts, the same limit of 100 calls per day. Which one should be looked at?",
+     "choices": [
+      "B: few calls, but the entire base",
+      "A: it is almost at the daily limit",
+      "Both: they are too close to 100",
+      "Neither: both are under the limit"
+     ],
+     "explain": "The limit counts calls, and B needs only twelve. Count the lines delivered, and limit the size of a page.",
+     "code": {
+      "lang": "text",
+      "src": "account  calls  lines returned\nA           96             410\nB           12       1,180,000"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A form sends an SMS code on each request, without a limit. No data leaks. What is the risk?",
+   "choices": [
+    "A bill, by thousands of paid messages",
+    "None, since no information is going out",
+    "A slower page for the honest visitors only",
+    "A theft of the SMS already sent to people"
+   ],
+   "explain": "A script asks for codes for numbers that sometimes earn the attacker a share. Limit per number, per account, per country and per day, and put an alarm on the spending.",
+   "variants": [
+    {
+     "prompt": "An AI assistant is open to all on your site, billed by use. Which protection do you put first?",
+     "choices": [
+      "A budget per visitor, and a total ceiling",
+      "A sentence that asks people to be reasonable",
+      "A more powerful model, which answers quickly",
+      "A longer answer, so as to have fewer questions"
+     ],
+     "explain": "Someone will use it as a free service, or to harm you. The total ceiling protects the bill even when the limit per visitor is bypassed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The login allows 5 calls per minute. One call contains 100 attempts. How many codes are tested?",
+   "choices": [
+    "500",
+    "5",
+    "800",
+    "100"
+   ],
+   "explain": "Five calls pass, with 100 tries each. Count the operations, not the envelopes, and refuse grouping for codes.",
+   "code": {
+    "lang": "js",
+    "src": "const batch = Array.from(\n  { length: 100 }, (_, i) => i)\nlet calls = 0, tested = 0\nfunction api(codes) {\n  if (++calls > 5) return\n  for (const c of codes) tested++\n}\nfor (let k = 0; k < 8; k++)\n  api(batch)\nconsole.log(tested)"
+   },
+   "variants": [
+    {
+     "prompt": "This GraphQL query is a single call. What does it try to do?",
+     "choices": [
+      "Test several codes with a single call",
+      "Open the session of three customers",
+      "Repeat a call lost on the network",
+      "Read the list of all valid codes"
+     ],
+     "explain": "The names a, b and c allow the same field to be repeated. With a thousand names, a thousand tries. Limit the number per query, or take the login out of it.",
+     "code": {
+      "lang": "text",
+      "src": "{ a: login(code: \"0001\") { ok }\n  b: login(code: \"0002\") { ok }\n  c: login(code: \"0003\") { ok } }"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The app sends the same payment again after a cut. What does this code print?",
+   "choices": [
+    "40",
+    "80",
+    "0",
+    "ok"
+   ],
+   "explain": "The second call finds the key and gives the kept answer. On a real server, the key is recorded in the same operation as the payment, otherwise two simultaneous calls would pass.",
+   "code": {
+    "lang": "js",
+    "src": "const done = {}\nlet paid = 0\nfunction pay(key, amount) {\n  if (done[key]) return done[key]\n  paid += amount\n  return done[key] = \"ok\"\n}\npay(\"7f3a\", 40)\npay(\"7f3a\", 40)\nconsole.log(paid)"
+   },
+   "variants": [
+    {
+     "prompt": "Who should create the key that avoids a double payment, and when?",
+     "choices": [
+      "The app, once per intention to pay",
+      "The app, anew for each network attempt",
+      "The server, when the payment has succeeded",
+      "The bank, on the following working day"
+     ],
+     "explain": "A new key per attempt would make each one a new payment. The key belongs to the click of the customer, and is kept as long as we do not have the answer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two buyers, one ticket. What does this code print?",
+   "choices": [
+    "2 -1",
+    "1 0",
+    "2 0",
+    "1 -1"
+   ],
+   "explain": "Both see one ticket, wait, then take it. The check and the withdrawal must be a single operation of the database.",
+   "code": {
+    "lang": "js",
+    "src": "let stock = 1, sold = 0\nconst wait = () =>\n  new Promise(r => setTimeout(r, 5))\nasync function buy() {\n  if (stock > 0) {\n    await wait()\n    stock--\n    sold++\n  }\n}\nPromise.all([buy(), buy()]).then(\n  () => console.log(sold, stock))"
+   },
+   "variants": [
+    {
+     "prompt": "The database runs: update stock set n = n - 1 where id = 7 and n > 0. Two requests arrive together, with n = 1. What does the usual relational database do?",
+     "choices": [
+      "One changes the row, the other changes none",
+      "Both of them change the row, n becomes -1",
+      "Both of them fail, and n stays equal to 1",
+      "One waits until the next day to be executed"
+     ],
+     "explain": "The two writings on the same row follow each other, and the second one finds n = 0. The code must then read the number of rows changed, and tell the second buyer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The app sends the unit price. What does this order cost?",
+   "choices": [
+    "160",
+    "162",
+    "80",
+    "2"
+   ],
+   "explain": "The price received is ignored, that of the database is used. With order.price, the customer would have paid 2.",
+   "code": {
+    "lang": "js",
+    "src": "const products = { 12: 80 }\nconst order = {\n  id: 12, qty: 2, price: 1 }\nconst total =\n  products[order.id] * order.qty\nconsole.log(total)"
+   },
+   "variants": [
+    {
+     "prompt": "The app sends the total displayed, and the server finds another. What does it do?",
+     "choices": [
+      "Refuse, and show the right total",
+      "Accept the total sent by the app",
+      "Take the average of both the totals",
+      "Accept the lowest, as a gesture"
+     ],
+     "explain": "It is perhaps an attack, more often a price changed since the page was opened. The customer must agree to the true amount before paying."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is missing on the server?",
+   "choices": [
+    "Checking that the order has been paid",
+    "Checking that the customer has a name",
+    "Checking that the page is encrypted",
+    "Checking that number 81 does exist"
+   ],
+   "explain": "The screens followed one another, not the server. Confirming requires the state \"paid\", set by the payment service itself.",
+   "code": {
+    "lang": "text",
+    "src": "POST /orders/81/confirm\nstate of the order: \"in the cart\"\nanswer: 200, parcel in preparation"
+   },
+   "variants": [
+    {
+     "prompt": "Registration in three steps: email, code, then password. Someone calls step 3 directly, with the email of another person. What must the server verify?",
+     "choices": [
+      "That this email passed step 2, recently",
+      "That the password has at least one capital",
+      "That step 3 was displayed on the screen",
+      "That the email is written in lower case"
+     ],
+     "explain": "Otherwise the account is created with an address that was never proved. The passage of each step is recorded on the server, tied to this session."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two discounts are applied. What does this code print?",
+   "choices": [
+    "-5",
+    "0",
+    "30",
+    "15"
+   ],
+   "explain": "Each code is valid, their sum exceeds the cart. Depending on the rest, the order would be free, or would give rise to a refund. Set a floor at 0, and decide whether they can be combined.",
+   "code": {
+    "lang": "js",
+    "src": "let total = 30\nconst codes = [20, 15]\nfor (const c of codes) total -= c\nconsole.log(total)"
+   },
+   "variants": [
+    {
+     "prompt": "An order of 100 was paid 80, with a voucher of 20. The customer returns everything. How much money do you give back at most?",
+     "choices": [
+      "80, and the voucher as your rule provides",
+      "100, since it is the value of the goods",
+      "120, the goods and the voucher together",
+      "20, because the voucher has been used up"
+     ],
+     "explain": "Never more money than was received. Also test the partial returns: their sum must not exceed 80 either."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The signature of both notices is right. What do you do with the second one?",
+   "choices": [
+    "Not handle it: evt_5 is already done",
+    "Handle it: its signature is a right one",
+    "Handle it, but for half of the amount",
+    "Block the payment service from now on"
+   ],
+   "explain": "It may be a copy sent by an attacker, or a harmless repeat by the service. In both cases, one payment has one effect.",
+   "code": {
+    "lang": "text",
+    "src": "10:00  id evt_5  signed at 10:00\n       \"order 81 paid\"\n18:00  id evt_5  signed at 10:00\n       \"order 81 paid\""
+   },
+   "variants": [
+    {
+     "prompt": "Why should the date be inside the signed part of the notice?",
+     "choices": [
+      "Otherwise an attacker can write a fresh one",
+      "Otherwise the notice would weigh much more",
+      "So that the customer can read it on their bill",
+      "So that the server can sort them by the hour"
+     ],
+     "explain": "A date outside the signature is changed without breaking it. Inside, it is authentic: you can refuse what is more than a few minutes old."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The text received is turned into an object, then into text again. What does this code print?",
+   "choices": [
+    "false",
+    "true",
+    "undefined",
+    "An error"
+   ],
+   "explain": "JSON.stringify removes the spaces, and the signature covers the characters. Keep the raw body, check it, then read it.",
+   "code": {
+    "lang": "js",
+    "src": "const c = require(\"crypto\")\nconst sign = t => c.createHmac(\n  \"sha256\", \"key\").update(t)\n  .digest(\"hex\")\nconst raw = '{\"id\": 7, \"ok\": true}'\nconst again = JSON.stringify(\n  JSON.parse(raw))\nconsole.log(\n  sign(raw) === sign(again))"
+   },
+   "variants": [
+    {
+     "prompt": "The check of the signatures fails for one notice in ten. A colleague proposes to switch it off. What do you look at first?",
+     "choices": [
+      "Whether the raw body is really checked",
+      "Whether the notices arrive in the evening",
+      "Whether the secret should be made shorter",
+      "Whether customers complain about refusals"
+     ],
+     "explain": "Accents, spaces or the order of the fields change when the text is rebuilt. Without a check, anyone could declare an order paid."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "choices": [
+    "127.0.0.1 127.0.0.1",
+    "2130706433 0x7f.1",
+    "127.0.0.1 0x7f.1",
+    "An error on the first one"
+   ],
+   "explain": "Two spellings of the local machine. A filter that searches the text for \"127.0.0.1\" does not see them before the translation.",
+   "code": {
+    "lang": "js",
+    "src": "const h = u => new URL(u).hostname\nconsole.log(\n  h(\"http://2130706433/\"),\n  h(\"http://0x7f.1/\"))"
+   },
+   "variants": [
+    {
+     "prompt": "A filter refuses addresses that contain \"localhost\" or \"127.\". What does it print?",
+     "choices": [
+      "true false false",
+      "true true true",
+      "true true false",
+      "false false false"
+     ],
+     "explain": "::1 is the local machine in IPv6, and the number too. Compare the final numeric address with the reserved ranges, instead of searching for words.",
+     "code": {
+      "lang": "js",
+      "src": "const bad = u =>\n  /localhost|127\\./.test(u)\nconsole.log(\n  bad(\"http://127.0.0.1/\"),\n  bad(\"http://[::1]/\"),\n  bad(\"http://2130706433/\"))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The server checks, then calls. What happened?",
+   "choices": [
+    "The name changed between the two",
+    "The check was too slow to finish",
+    "The image was moved by its author",
+    "The server used another language"
+   ],
+   "explain": "The owner of the name decides where it leads, second by second. Resolve once, check this address, and connect to that very one.",
+   "code": {
+    "lang": "text",
+    "src": "check  img.example -> 203.0.113.9\n       public: accepted\ncall   img.example -> 10.0.0.5"
+   },
+   "variants": [
+    {
+     "prompt": "The address given is public and allowed. The site answers: \"302, go to http://10.0.0.5/\". What do you do?",
+     "choices": [
+      "Not follow it without checking it again",
+      "Follow it, as the first one was allowed",
+      "Follow it, but only during the first call",
+      "Follow it, if the answer comes in HTTPS"
+     ],
+     "explain": "The redirect is written by the outside site: it is a new address from a stranger. The simplest thing is often to refuse any redirect."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A function must fetch images from any site. Which measure holds even if its code is mistaken?",
+   "choices": [
+    "A network that prevents it going inside",
+    "A comment recalling the rule in the code",
+    "A longer list of the forbidden words",
+    "A message shown to the person who asks"
+   ],
+   "explain": "The machine that fetches images can reach the Internet, but neither the database nor the internal addresses. The mistake of a line then opens little.",
+   "variants": [
+    {
+     "prompt": "Your servers only need to contact three partners. How do you write the exit rule?",
+     "choices": [
+      "These three allowed, everything else refused",
+      "The known bad sites refused, the rest allowed",
+      "Everything allowed, with a monthly reading",
+      "Everything refused, partners included"
+     ],
+     "explain": "The list of permitted destinations is short and known. That of dangers has no end. The refusals also become a good alarm: who tried to go out?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What do you do first?",
+   "choices": [
+    "Close /v1, or put the checks there",
+    "Improve /v3, as it is the most used",
+    "Rewrite /v2 in order to reach /v3",
+    "Nothing, as 35 calls are negligible"
+   ],
+   "explain": "35 calls suffice to read everything. See who makes them: an old partner, or somebody curious. Close or correct, and write down an owner.",
+   "code": {
+    "lang": "text",
+    "src": "        rights   calls    owner\n        checked  per day\n/v3     yes      410,000  Ines\n/v2     yes        9,000  Ines\n/v1     no            35  nobody"
+   },
+   "variants": [
+    {
+     "prompt": "How do you find the forgotten addresses of your API?",
+     "choices": [
+      "Compare the logs with the official list",
+      "Read the documentation of the latest version",
+      "Ask customers for the addresses they know",
+      "Wait for an attacker to point them out"
+     ],
+     "explain": "The logs show what really answers, the documentation what is thought to be open. The gap between the two is the work to be done."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A partner sends the name of a city. How does your page behave?",
+   "choices": [
+    "0",
+    "1",
+    "Lyon",
+    "undefined"
+   ],
+   "explain": "The text of the partner is displayed as it is, without becoming HTML. If it had been hacked, its code would not run in your home.",
+   "code": {
+    "lang": "html",
+    "src": "<p id=\"p\"></p>\n<script>\n  const answer = {\n    city: \"<b>Lyon</b>\" }\n  p.textContent = answer.city\n  console.log(p.children.length)\n</script>"
+   },
+   "variants": [
+    {
+     "prompt": "The partner that says \"customer solvent or not\" no longer answers. What does your code do for a sale on credit of 5,000 euros?",
+     "choices": [
+      "Hold the sale, and say why",
+      "Accept it, so as not to lose it",
+      "Accept it, if it was a Monday",
+      "Refuse this customer for good"
+     ],
+     "explain": "Without an answer, we do not know. Accepting would mean that an attacker only has to make the partner fail. For a purchase of 5 euros, another choice is defensible: decide it beforehand."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Users send photos, which your server resizes. Where do you do this work?",
+   "choices": [
+    "On an isolated machine, without secrets",
+    "On the server that holds the database",
+    "In the page of administration, by hand",
+    "On the server of payments, at night"
+   ],
+   "explain": "Image readers have flaws, regularly. If one is exploited, the attacker finds an empty box, without a network and without a key.",
+   "variants": [
+    {
+     "prompt": "Why create a new image from the one received, rather than keep the original?",
+     "choices": [
+      "What was hidden in the file is mostly lost",
+      "The new image is always of a better quality",
+      "The original belongs to the person who sent it",
+      "The browser refuses to display an original"
+     ],
+     "explain": "Comments, position of the phone, content added at the end: the new file contains mainly the pixels. The work itself is to be done in isolation, as it reads the original."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A key with every right on the SMS service is placed in the mobile app. \"The code is compiled, nobody will see it.\" What do you answer?",
+   "choices": [
+    "The app is in their hands: the key too",
+    "True, if the app is also well protected",
+    "True, if the key is longer than usual",
+    "The key is hidden, unless it is a tablet"
+   ],
+   "explain": "Reading the file or the network exchanges is enough. The app must ask your server, which knows the person, applies the limits, then uses the key.",
+   "variants": [
+    {
+     "prompt": "Your API receives the public key of the app and nothing else. What do you know about the sender?",
+     "choices": [
+      "Almost nothing: anybody can copy it",
+      "That it is a customer who has paid",
+      "That it is the official app for certain",
+      "That it is a person and not a robot"
+     ],
+     "explain": "The key helps to sort and to cut a version. It identifies neither a person nor a machine. Rights come from the login."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Ana authorizes an AI assistant to order for her. Which access do you give it?",
+   "choices": [
+    "Its own, limited in amount and in time",
+    "The password of Ana, changed afterwards",
+    "The open session of Ana, without a limit",
+    "An administrator access, as it is precise"
+   ],
+   "explain": "We can then withdraw it without touching the account of Ana, set a ceiling, and see in the records what came from the assistant.",
+   "variants": [
+    {
+     "prompt": "An assistant places an unusual order, after having read a web page that contained instructions. What limits the damage the most?",
+     "choices": [
+      "A confirmation by Ana above a ceiling",
+      "A sentence asking it to ignore the pages",
+      "A second assistant, with the same rights",
+      "A quicker assistant, with a better memory"
+     ],
+     "explain": "The instructions hidden in a page may pass. The ceiling and the agreement of the person do not depend on the good will of the model. Show her the amount and the recipient."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Everything was authorized",
+   "scenario": "An invented case. A public register can be consulted by 12,000 agents of towns. On Monday, the figures of one account:",
+   "steps": [
+    {
+     "prompt": "What do you see?",
+     "choices": [
+      "An authorized account copies the register",
+      "An agent who is late with her weekend work",
+      "A breakdown of the search in the register",
+      "An attack that has failed, without any error"
+     ],
+     "feedback": "No error, because every reading was permitted. The number, the hour and the 4,100 towns have no ordinary explanation."
+    },
+    {
+     "prompt": "What do you do first?",
+     "choices": [
+      "Suspend the account, and keep the logs",
+      "Send a message to the agent, and wait",
+      "Close the register to the 12,000 agents",
+      "Delete the files that have been consulted"
+     ],
+     "feedback": "The agent is probably a victim: her password may have been stolen. Suspending one account is quick and can be undone. The logs will tell what left."
+    },
+    {
+     "prompt": "Which rule would have stopped it early?",
+     "choices": [
+      "Hers alone by default, and a daily ceiling",
+      "A longer password for each of the agents",
+      "A limit of 1,000 files a minute per account",
+      "A closing of the register on the Saturday"
+     ],
+     "feedback": "She needs one town. 61,000 files in five hours is about 200 a minute: the limit of 1,000 would not have seen anything. A ceiling near real use would."
+    }
+   ],
+   "explain": "The question is not only \"may they?\", but also \"why so many?\".",
+   "code": {
+    "lang": "text",
+    "src": "account     agent of a small town\nusual       30 files a day\nSaturday    61,000 files, from 1 to 6\ntowns seen  4,100 (hers: 1)\nerrors      none"
+   },
+   "variants": [
+    {
+     "scenario": "The same register, another alert:",
+     "steps": [
+      {
+       "prompt": "What do you think of it?",
+       "choices": [
+        "Unusual, with a plausible explanation",
+        "A theft: 9,000 is much more than 200",
+        "Nothing to look at: she is an auditor",
+        "A fault in the counter of the auditors"
+       ],
+       "feedback": "The 80 towns correspond to the mission. It is worth a check all the same: a call to her office takes two minutes."
+      },
+      {
+       "prompt": "Do you suspend the account?",
+       "choices": [
+        "Not before the call, but it is watched",
+        "Yes, as in the case of the small town",
+        "Yes, for the time of the whole audit",
+        "No, and her alerts are switched off"
+       ],
+       "feedback": "The clues point to an honest use. Suspending would stop a legitimate job. Switching off the alerts would make her account the ideal target."
+      },
+      {
+       "prompt": "What do you put in place for the next audits?",
+       "choices": [
+        "A raised ceiling, for 80 towns, with an end",
+        "A permanent access without limit for audits",
+        "A copy of the register, sent by email to her",
+        "A list of colleagues allowed to lend accounts"
+       ],
+       "feedback": "The exception is announced, limited to its subject and to its dates. What goes beyond it raises the alarm again."
+      }
+     ],
+     "explain": "The same alert, another context, another decision.",
+     "code": {
+      "lang": "text",
+      "src": "account     auditor, national office\nusual       200 files a day\nTuesday     9,000 files, from 9 to 17\ntowns seen  80\nmission     signed, 80 towns"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One ticket for two",
+   "scenario": "A concert sells its last places. The code of the server:",
+   "steps": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "Ana,Bob",
+      "Ana",
+      "Bob",
+      "Nothing at all"
+     ],
+     "feedback": "Both pass the check before the first one has finished. At the opening of a sale, thousands of requests arrive in the same second."
+    },
+    {
+     "prompt": "Which correction do you choose?",
+     "choices": [
+      "One operation in the database: if n > 0",
+      "A second check, just after the first one",
+      "A shorter wait, of 1 ms instead of 5 ms",
+      "A button that is disabled after the click"
+     ],
+     "feedback": "The database makes the condition and the withdrawal inseparable, whatever the number of servers. The other three only make the fault rarer."
+    },
+    {
+     "prompt": "How do you check it?",
+     "choices": [
+      "Send 50 purchases together for one place",
+      "Buy one ticket slowly, then another one",
+      "Read the code again with two colleagues",
+      "Wait for the next sale, and count tickets"
+     ],
+     "feedback": "Exactly one must succeed, and the other 49 receive a clear refusal. Repeat the test several times: a fault of order does not appear each time."
+    }
+   ],
+   "explain": "Between \"there is one left\" and \"I take it\", nobody must be able to slip in.",
+   "code": {
+    "lang": "js",
+    "src": "let left = 1\nconst tickets = []\nconst save = () =>\n  new Promise(r => setTimeout(r, 5))\nasync function buy(who) {\n  if (left < 1) return\n  await save()\n  left = left - 1\n  tickets.push(who)\n}\nPromise.all([buy(\"Ana\"), buy(\"Bob\")])\n  .then(() => console.log(\n    tickets.join()))"
+   },
+   "variants": [
+    {
+     "scenario": "A wallet allows 100 euros to be transferred. The customer sends two requests at once. The code after a correction:",
+     "steps": [
+      {
+       "prompt": "What does this code print?",
+       "choices": [
+        "A 0",
+        "A,B -100",
+        "A,B 0",
+        "B 100"
+       ],
+       "feedback": "Here the check and the withdrawal are done without a pause between them: in JavaScript, nothing slips in. The second one is refused."
+      },
+      {
+       "prompt": "The site goes from one to three servers, each with this variable. Is it still right?",
+       "choices": [
+        "No: each server has its own balance",
+        "Yes: the function has not been changed",
+        "Yes: three servers make it three times safer",
+        "No: JavaScript refuses to run three times"
+       ],
+       "feedback": "The guarantee was valid within one program. With several, the shared place is the database: the condition must be there."
+      },
+      {
+       "prompt": "The transfer to A then fails at the bank. What do you do?",
+       "choices": [
+        "Give the 100 back, once, with a trace",
+        "Try again without end, until it passes",
+        "Leave the balance at 0, and say nothing",
+        "Send the 100 euros to B in replacement"
+       ],
+       "feedback": "Record the state: withdrawn, sent, failed, given back. And the same key for each attempt, so as never to pay twice."
+      }
+     ],
+     "explain": "A guarantee is valid for a place: know which one.",
+     "code": {
+      "lang": "js",
+      "src": "let balance = 100\nconst sent = []\nfunction withdraw(n) {\n  if (balance < n) return false\n  balance -= n\n  return true\n}\nasync function transfer(to) {\n  if (!withdraw(100)) return\n  sent.push(to)\n}\nPromise.all([transfer(\"A\"),\n  transfer(\"B\")]).then(() =>\n    console.log(sent.join(), balance))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The preview that looks inside",
+   "scenario": "A tool displays a preview of a link given by the user. The server fetches the page. The filter:",
+   "steps": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "true false",
+      "false false",
+      "true true",
+      "false true"
+     ],
+     "feedback": "0x7f.1 is translated into 127.0.0.1, then refused: reading the translated address was a good idea. But 169.254.169.254, where many clouds give information about the machine, was forgotten."
+    },
+    {
+     "prompt": "A user gives http://inside.evil.example/, a name that leads to 10.0.0.5. What happens?",
+     "choices": [
+      "The filter lets it pass: it reads a name",
+      "The filter refuses it, thanks to the \"10.\"",
+      "The name is refused, as it is in English",
+      "The server asks the user for an explanation"
+     ],
+     "feedback": "The filter looks at the name, not at the numeric address behind. You must resolve the name, check the address, then connect to this one."
+    },
+    {
+     "prompt": "Which solution do you choose for the long term?",
+     "choices": [
+      "An isolated machine, public addresses only",
+      "A filter with a few more conditions added",
+      "A message that reminds users of the rules",
+      "A preview reserved for links in https only"
+     ],
+     "feedback": "The network of this machine cannot go inside, even if the code is wrong. The check of the final address and the refusal of redirects come in addition."
+    }
+   ],
+   "explain": "Filter the real destination, and cut the way to the inside.",
+   "code": {
+    "lang": "js",
+    "src": "const ok = u => {\n  const h = new URL(u).hostname\n  return h !== \"localhost\" &&\n    !h.startsWith(\"10.\") &&\n    !h.startsWith(\"127.\")\n}\nconsole.log(\n  ok(\"http://169.254.169.254/\"),\n  ok(\"http://0x7f.1/\"))"
+   },
+   "variants": [
+    {
+     "scenario": "Another tool only calls partners. The filter:",
+     "steps": [
+      {
+       "prompt": "What does this code print?",
+       "choices": [
+        "false",
+        "true",
+        "An error",
+        "undefined"
+       ],
+       "feedback": "What comes before the @ is a user name: the real machine is evil.test. The library reads it correctly, where a search in the text would have been fooled."
+      },
+      {
+       "prompt": "Is this filter better than the previous one?",
+       "choices": [
+        "Yes: it says what is allowed, by the exact name",
+        "No: it knows only one partner, which is too few",
+        "No: it ought to list the forbidden sites as well",
+        "Yes, but only because it is a little shorter"
+       ],
+       "feedback": "When the list of destinations is known, it is the best path. A new partner is added on purpose, after thinking."
+      },
+      {
+       "prompt": "The partner answers with a redirect to http://10.0.0.5/. What must happen?",
+       "choices": [
+        "Nothing: redirects are not followed",
+        "The call goes on, as the partner is safe",
+        "The call goes on, but without the password",
+        "The partner is removed from the list for ever"
+       ],
+       "feedback": "The filter checked the first address only. The partner may be hacked, or have an open redirect. Refuse, note it, and ask them."
+      }
+     ],
+     "explain": "A short list of permitted names is worth more than a long list of dangers.",
+     "code": {
+      "lang": "js",
+      "src": "const partners =\n  [\"pay.example\"]\nconst ok = u => {\n  const x = new URL(u)\n  return x.protocol === \"https:\"\n    && partners.includes(x.hostname)\n}\nconsole.log(ok(\n  \"https://pay.example@evil.test\"))"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Paid, or not?",
+   "scenario": "A shop sends the parcel when it receives \"payment ok\" at /notice. The logs of the day:",
+   "steps": [
+    {
+     "prompt": "What happened?",
+     "choices": [
+      "The same notice was handled two times",
+      "The customer paid for the order twice",
+      "The signature was imitated at 15:40",
+      "The bank forgot to count a payment"
+     ],
+     "feedback": "The signature is right in both cases: it is the same message. Repeat by the payment service, or copy by somebody: the result is the same."
+    },
+    {
+     "prompt": "Which correction do you make?",
+     "choices": [
+      "One notice, one effect: note its identifier",
+      "Refuse all the notices after 15 o'clock",
+      "Ask the customer to confirm by an email",
+      "Send the parcel only on the second notice"
+     ],
+     "feedback": "The identifier is recorded in the same operation as the change of state. The second time, answer \"received\" and do nothing."
+    },
+    {
+     "prompt": "Should a repeated notice receive an error?",
+     "choices": [
+      "No: a normal answer, else it comes back",
+      "Yes: the sender must know its mistake",
+      "Yes: an error stops the attackers cold",
+      "No: no answer at all, to save the time"
+     ],
+     "feedback": "Payment services repeat until they receive a success. A known notice is not a fault: we confirm that it was received."
+    }
+   ],
+   "explain": "A true message can arrive twice. Its effect must take place once.",
+   "code": {
+    "lang": "text",
+    "src": "10:02  order 81  signature right\n10:02  -> parcel 1\n15:40  order 81  signature right\n15:40  -> parcel 2\namount paid at the bank: once"
+   },
+   "variants": [
+    {
+     "scenario": "Another shop. The page of thanks triggers the parcel. The logs:",
+     "steps": [
+      {
+       "prompt": "What happened?",
+       "choices": [
+        "The customer called the last page directly",
+        "The notice of the bank was lost on its way",
+        "The parcel left before the end of payment",
+        "The bank refused the card of the customer"
+       ],
+       "feedback": "No payment exists. The page of thanks is an address like any other: whoever knows it can call it."
+      },
+      {
+       "prompt": "What must trigger the parcel?",
+       "choices": [
+        "The signed notice, or a check at the bank",
+        "The page of thanks, if it is well hidden",
+        "The page of thanks, with a random number",
+        "A click by the customer on \"I have paid\""
+       ],
+       "feedback": "The proof goes from server to server. The page displayed to the customer is only information."
+      },
+      {
+       "prompt": "The notice sometimes takes two minutes. What does the page of thanks display?",
+       "choices": [
+        "Payment being checked, a message will follow",
+        "Order confirmed, so that the customer is happy",
+        "Payment refused, please start again at once",
+        "A blank page, as long as the notice is missing"
+       ],
+       "feedback": "Say what we know. A false refusal would make them pay twice, and a false confirmation would send unpaid parcels."
+      }
+     ],
+     "explain": "What the browser says is a wish. What the bank says is a fact.",
+     "code": {
+      "lang": "text",
+      "src": "POST /thanks?order=90   customer\n  -> parcel sent\nPOST /notice order 90   nothing\nbank: no payment for order 90"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The version nobody closes",
+   "scenario": "A researcher writes: \"/v1/users gives me every email address.\" The team is surprised:",
+   "steps": [
+    {
+     "prompt": "Which line is the most worrying?",
+     "choices": [
+      "1,100 calls from a single address",
+      "40 calls that come from the old app",
+      "The date of 2021 in the first line",
+      "The word \"closed\", put in quotes"
+     ],
+     "feedback": "The old app remains quiet. One address has been reading in series: perhaps the researcher, perhaps somebody else. Compare the dates with their message."
+    },
+    {
+     "prompt": "What do you do within the hour?",
+     "choices": [
+      "Close /v1, and keep all of its logs",
+      "Correct /v3, which is the most used",
+      "Thank the researcher, and close the file",
+      "Write a new documentation for the /v1"
+     ],
+     "feedback": "40 calls from an app abandoned since 2023 are not worth the customer file. The logs will tell how many addresses left, and since when."
+    },
+    {
+     "prompt": "Why did nobody see that it was still open?",
+     "choices": [
+      "No list, no owner, no measure of use",
+      "The address /v1 is too short to be seen",
+      "The old app had been very well written",
+      "The logs do not record the old versions"
+     ],
+     "feedback": "Someone believed they had closed it, nobody checked. A list of what answers, compared with the logs each month, would have shown it."
+    }
+   ],
+   "explain": "\"Closed\" is a fact to be checked, not a memory.",
+   "code": {
+    "lang": "text",
+    "src": "/v1  2021  old app, \"closed\" in 2023\ncalls yesterday    1,140\n old app              40\n one address       1,100\nrights checked     no"
+   },
+   "variants": [
+    {
+     "scenario": "A mobile app is replaced by a new one. The old one uses /v1. The figures after six months:",
+     "steps": [
+      {
+       "prompt": "Must /v1 be closed today, as an emergency?",
+       "choices": [
+        "No: fix a date, and warn those who remain",
+        "Yes: an old version is dangerous by nature",
+        "Yes: 2,400 calls are not worth the trouble",
+        "No: a version must never be closed at all"
+       ],
+       "feedback": "The rights are checked and no flaw is known. It is no reason to keep it for ever: each open version asks to be maintained."
+      },
+      {
+       "prompt": "Who are the 2,400?",
+       "choices": [
+        "To be looked at before setting the date",
+        "Robots, because people have all changed",
+        "Lost customers, who can be forgotten",
+        "Colleagues who are testing the old app"
+       ],
+       "feedback": "Old phones, a partner, a script: the answer changes the message and the delay. The logs often say the version of the app."
+      },
+      {
+       "prompt": "A flaw is discovered in the shared code. What do you correct?",
+       "choices": [
+        "All the versions that still answer",
+        "The most recent version, and no other",
+        "The version that has the most calls",
+        "None, since /v1 is going to be closed"
+       ],
+       "feedback": "As long as /v1 answers, it is attackable. If correcting it is too expensive, it is a good reason to bring its closing forward."
+      }
+     ],
+     "explain": "An open version is a maintained version, until its last day.",
+     "code": {
+      "lang": "text",
+      "src": "day       calls to /v1\nmonth 1        210,000\nmonth 3         31,000\nmonth 6          2,400\nrights checked  yes\nknown flaw      none"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Who sent this code?",
+   "scenario": "A mobile app sends a code by SMS to confirm a number. The bill for the month:",
+   "steps": [
+    {
+     "prompt": "What is happening?",
+     "choices": [
+      "A script requests codes to paid numbers",
+      "Many foreign customers are arriving at once",
+      "The supplier has multiplied its price by 40",
+      "The customers mistype the code they receive"
+     ],
+     "feedback": "Nobody types the codes: they interest nobody. The sending itself brings money, to whoever shares the income of these numbers."
+    },
+    {
+     "prompt": "The app key is changed. Does it stop?",
+     "choices": [
+      "For a time: the new key is just as readable",
+      "Yes: the attackers no longer have any access",
+      "Yes, if the key is twice as long as before",
+      "No: a key is never checked by any server"
+     ],
+     "feedback": "The new key will be in the new app. It delays, and also cuts the honest people who have not updated."
+    },
+    {
+     "prompt": "What do you put in place?",
+     "choices": [
+      "Limits by number, country, day and cost",
+      "A more complicated code, with 12 figures",
+      "A message asking people not to abuse it",
+      "A code sent twice, so that it is received"
+     ],
+     "feedback": "Open only the countries where you have customers, set a ceiling of spending with an alarm, and replace the SMS where another proof is possible."
+    }
+   ],
+   "explain": "A function that costs money is a target, even without any data.",
+   "code": {
+    "lang": "text",
+    "src": "usual             310 euros\nthis month     14,800 euros\nnumbers       97% abroad, same range\ncodes typed   0.4%\napp version   key \"app-2024\""
+   },
+   "variants": [
+    {
+     "scenario": "A site offers an AI assistant to its customers. The bill for the month:",
+     "steps": [
+      {
+       "prompt": "What is happening?",
+       "choices": [
+        "Three accounts use it as a free service",
+        "The assistant is asking itself questions",
+        "The site has become famous in one month",
+        "A flaw gives access to the entire server"
+       ],
+       "feedback": "Nothing is forced: the assistant answers all that is asked. Long texts are billed to you."
+      },
+      {
+       "prompt": "Which limit do you set first?",
+       "choices": [
+        "A daily budget for each account",
+        "A ban on the word \"book\" in questions",
+        "A login limited to the working days",
+        "A shorter text on the welcome page"
+       ],
+       "feedback": "Three accounts then become three small bills. The words change, the budget holds. Add a total ceiling, in case accounts are created in series."
+      },
+      {
+       "prompt": "How do you set the amount of the budget?",
+       "choices": [
+        "From real use: well above most customers",
+        "At the lowest level, so as to spend nothing",
+        "At the level of the three biggest accounts",
+        "At random, then corrected after complaints"
+       ],
+       "feedback": "Look at what 99% of honest customers consume, and leave a margin. A limit that nobody honest meets needs no explanation."
+      }
+     ],
+     "explain": "Without a budget per person, it is the most greedy who sets your bill.",
+     "code": {
+      "lang": "text",
+      "src": "usual             400 euros\nthis month      9,200 euros\naccounts        71% from 3 accounts\nquestions       \"translate this book\"\nflaw            none"
+     }
+    }
+   ]
+  }
+ ]
+}
