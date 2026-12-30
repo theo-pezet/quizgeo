@@ -1187,6 +1187,7 @@ term:before	python-x-and-before-or	python-x-evidence-before-opinion
 term:before	python-x-feedback-time	python-x-modules-before-services
 term:before	python-x-evidence-before-opinion	python-x-modules-before-services
 term:before	python-x-evidence-before-opinion	python-x-feedback-time
+term:before	secu-x-drawing-before-list	secu-x-waiting-before-updating
 term:behavior	marketing-x-score-to-behavior-link	marketing-x-stated-versus-observed-behavior
 term:behavior	marketing-x-observable-new-behavior	marketing-x-stated-versus-observed-behavior
 term:behavior	marketing-x-observable-new-behavior	marketing-x-score-to-behavior-link
@@ -2290,6 +2291,8 @@ term:chain	js-x-else-if-chain	js-x-redirect-chain
 term:chain	js-x-prototype-chain	js-x-supply-chain-attack
 term:chain	js-x-prototype-chain	js-x-redirect-chain
 term:chain	js-x-redirect-chain	js-x-supply-chain-attack
+term:chain	secu-x-chain-of-small-flaws	secu-x-software-supply-chain-failures
+term:chain	secu-x-chain-of-small-flaws	secu-x-supply-chain
 term:chain,software,supply	secu-x-software-supply-chain-failures	secu-x-supply-chain
 term:chained	python-x-chained-comparison	python-x-chained-traceback
 term:chaining	js-x-chainage-methodes	js-x-optional-chaining-et-nullish
@@ -2813,6 +2816,8 @@ term:context	ia-x-context-engineering	ia-x-fix-the-context-first
 term:context	ia-x-context-rot	ia-x-fix-the-context-first
 term:context	css-x-formatting-context	css-x-stacking-context
 term:context	secu-x-escaping-depends-on-context	secu-x-hidden-context-exposure
+term:context	secu-x-escaping-depends-on-context	secu-x-score-without-context
+term:context	secu-x-hidden-context-exposure	secu-x-score-without-context
 term:context,long	ia-x-long-context-models	ia-x-rag-vs-long-context
 term:contextual	marketing-contextual-advertising	marketing-contextual-keyword-targeting
 term:continue	python-x-continue-py	python-x-fail-or-continue
@@ -3972,6 +3977,7 @@ term:engagement	marketing-cpe	marketing-x-re-engagement
 term:engagement	marketing-x-habit-and-engagement-loops	marketing-x-re-engagement
 term:engagement,per	marketing-cpe	marketing-engagement-rate-per-reach
 term:enhanced	marketing-enhanced-measurement	marketing-x-enhanced-cpc-retirement
+term:enough	secu-x-did-we-do-enough	secu-x-unguessable-ids-are-not-enough
 term:entry	marketing-category-entry-points	marketing-x-entry-barriers
 term:entry	marketing-category-entry-points	marketing-x-entry-mode
 term:entry	marketing-category-entry-points	marketing-x-media-entry-ticket
@@ -4224,6 +4230,7 @@ term:event,loop	js-x-event-loop	js-x-event-loop-order
 term:evergreen	marketing-evergreen-content	marketing-evergreen-funnel
 term:everything	js-x-everything-in-env-is-text	js-x-everything-is-urgent
 term:evidence	marketing-x-evidence-based-journey	marketing-x-evidence-hierarchy
+term:evidence	secu-x-evidence-of-use	secu-x-preserve-the-evidence
 term:example	ia-x-example-selection	ia-x-few-perfect-examples
 term:example	ia-x-example-selection	ia-x-useful-next-example
 term:example	ia-x-example-selection	ia-x-machine-made-examples
@@ -4645,6 +4652,8 @@ term:first	css-x-first-last-and-nth-child	css-x-mobile-first
 term:first	css-x-first-last-and-nth-child	css-x-tailwind-utility-first
 term:first	css-x-mobile-first	css-x-tailwind-utility-first
 term:first	secu-x-containment-first	secu-x-email-account-comes-first
+term:first	secu-x-email-account-comes-first	secu-x-motive-first
+term:first	secu-x-containment-first	secu-x-motive-first
 term:first,fix	ia-x-fix-the-context-first	ia-x-simpler-fix-first
 term:first,party	ia-first-party-data	marketing-first-party-cookies
 term:first,party	ia-first-party-data	marketing-first-party-data-strategy
@@ -4675,6 +4684,8 @@ term:flag	secu-x-httponly	secu-x-secure-flag
 term:flag	secu-x-httponly	secu-x-samesite
 term:flag	secu-x-samesite	secu-x-secure-flag
 term:flaw	secu-x-business-logic-flaw	secu-x-flaws-in-ai-written-code
+term:flaw	secu-x-business-logic-flaw	secu-x-chain-of-small-flaws
+term:flaw	secu-x-chain-of-small-flaws	secu-x-flaws-in-ai-written-code
 term:flex	css-x-flex-1	css-x-flex-direction-swaps-the-axes
 term:flex	css-x-flex-direction-swaps-the-axes	css-x-flex-wrap
 term:flex	css-x-flex-direction-swaps-the-axes	css-x-flex-item-overflow-min-width-0
@@ -5017,6 +5028,7 @@ term:hint	python-x-did-you-mean	python-x-type-hints
 term:hire	marketing-x-full-cost-of-hire	marketing-x-hire-buy-train
 term:hold	js-x-listener-that-holds-on	js-x-promise-nobody-holds
 term:home	marketing-x-landing-page-versus-home-page	marketing-x-out-of-home-advertising
+term:honest	secu-x-honest-feature-misused	secu-x-https-does-not-mean-honest
 term:hook	marketing-x-hook-3-secondes	marketing-x-hooks-and-payoff
 term:horizontal	marketing-horizontal-integration	marketing-x-vertical-and-horizontal-formats
 term:house	marketing-x-in-house-versus-agency	marketing-x-message-house
@@ -5393,6 +5405,7 @@ term:inside	python-x-local-variable	python-x-no-call-inside
 term:inside	python-x-return-in-finally	python-x-test-the-behavior
 term:inside	python-x-no-call-inside	python-x-return-in-finally
 term:inside	python-x-no-call-inside	python-x-test-the-behavior
+term:inside	secu-x-raw-sql-inside-an-orm	secu-x-supplier-in-the-walls
 term:inside,loop	python-x-if-in-loop	python-x-reset-in-loop
 term:inside,return	python-x-return-in-finally	python-x-return-in-if
 term:install	marketing-x-app-install-campaigns	marketing-x-retention-after-install
@@ -6550,6 +6563,7 @@ term:missing	js-x-missing-argument	js-x-missing-return-in-map
 term:missing	python-x-missing-arg	python-x-missing-colon
 term:missing	css-x-missing-pieces	css-x-missing-semicolon
 term:mistake	marketing-x-fear-of-mistake	marketing-x-roi-mistakes
+term:mistake	secu-x-after-a-mistake	secu-x-insider-by-mistake
 term:mix	marketing-marketing-mix	marketing-media-mix-modeling-mmm
 term:mix	marketing-media-mix-modeling-mmm	marketing-x-seven-ps
 term:mix	marketing-media-mix-modeling-mmm	marketing-x-mix-coherence
@@ -6670,6 +6684,8 @@ term:name	python-x-import-vs-package	python-x-meaningful-names
 term:name	python-x-import-vs-package	python-x-private-convention
 term:name	css-x-class-names	css-x-name-that-survives
 term:name	secu-x-reading-a-domain-name	secu-x-table-and-column-names
+term:name	secu-x-accepted-with-a-name	secu-x-reading-a-domain-name
+term:name	secu-x-accepted-with-a-name	secu-x-table-and-column-names
 term:name,variable	js-x-meaningful-variable-names	js-x-valid-variable-names
 term:named	python-x-named-group	python-x-shadow-module
 term:naming	marketing-x-naming	marketing-x-utm-naming-rules
@@ -8067,6 +8083,7 @@ term:proof	marketing-x-phone-consent-proof	marketing-x-proof-does-not-travel
 term:proof	marketing-x-similar-social-proof	marketing-x-stable-core-adapted-proof
 term:proof	marketing-x-proof-does-not-travel	marketing-x-similar-social-proof
 term:proof	marketing-x-proof-does-not-travel	marketing-x-stable-core-adapted-proof
+term:proof	secu-x-centralized-tamper-proof-logs	secu-x-proof-that-it-holds
 term:propertie	js-x-shorthand-properties	js-x-ts-optional
 term:propertie	css-x-inherited-properties	css-x-logical-properties
 term:propertie	css-x-inherited-properties	css-x-sass-vs-custom-properties
@@ -8117,6 +8134,7 @@ term:question	marketing-x-leading-and-double-questions	marketing-x-research-ques
 term:question	marketing-x-question-behind	marketing-x-research-question
 term:question	marketing-x-leading-and-double-questions	marketing-x-question-behind
 term:question	ia-x-ask-me-questions-first	ia-x-documents-before-the-question
+term:question	secu-x-security-questions	secu-x-six-questions-per-arrow
 term:queue	js-x-queue-emptied-in-full	js-x-queue-on-the-device
 term:quote	js-x-apostrophe-inside-quotes	js-x-quotes-in-javascript
 term:quote	js-x-quotes-in-javascript	js-x-quotes-or-variable
@@ -8819,7 +8837,10 @@ term:risk	ia-x-risk-that-remains	ia-x-supply-chain-risk
 term:risk	ia-x-risk-that-remains	ia-x-value-feasibility-risk
 term:risk	secu-x-file-upload-risks	secu-x-threat-vulnerability-risk
 term:risk	secu-x-install-script-risk	secu-x-threat-vulnerability-risk
+term:risk	secu-x-four-answers-to-a-risk	secu-x-threat-vulnerability-risk
 term:risk	secu-x-file-upload-risks	secu-x-install-script-risk
+term:risk	secu-x-file-upload-risks	secu-x-four-answers-to-a-risk
+term:risk	secu-x-four-answers-to-a-risk	secu-x-install-script-risk
 term:roas	marketing-incremental-roas	marketing-roas
 term:roas	marketing-roas	marketing-x-roas-versus-profit
 term:roas	marketing-roas	marketing-x-break-even-roas
@@ -9161,6 +9182,7 @@ term:score	marketing-x-nps	marketing-x-score-to-behavior-link
 term:score	marketing-x-same-score-different-mix	marketing-x-score-pressure
 term:score	marketing-x-same-score-different-mix	marketing-x-score-to-behavior-link
 term:score	marketing-x-score-pressure	marketing-x-score-to-behavior-link
+term:score	secu-x-cvss-score	secu-x-score-without-context
 term:scoring	marketing-lead-scoring	marketing-x-fit-intent-scoring
 term:scoring	marketing-x-fit-intent-scoring	marketing-x-scoring-explicite-implicite
 term:scraping	python-x-personal-data-scraping	python-x-scraping-responsable
@@ -10512,7 +10534,10 @@ term:trigger	marketing-x-trigger-event	marketing-x-trigger-review
 term:true	python-x-always-true-condition	python-x-true-false
 term:trust	secu-x-mcp-server-trust	secu-x-zero-trust
 term:trust	secu-x-never-trust-client	secu-x-zero-trust
+term:trust	secu-x-trust-boundary	secu-x-zero-trust
 term:trust	secu-x-mcp-server-trust	secu-x-never-trust-client
+term:trust	secu-x-mcp-server-trust	secu-x-trust-boundary
+term:trust	secu-x-never-trust-client	secu-x-trust-boundary
 term:truthy	js-x-empty-array-is-truthy	js-x-truthy-and-falsy-basics
 term:try	python-try-except	python-x-small-try
 term:try	python-try-except	python-x-try-else
@@ -11247,6 +11272,7 @@ term:write	python-x-quand-creer-une-classe	python-x-write-then-rename
 term:write	python-x-build-or-library	python-x-write-then-rename
 term:writing	marketing-x-one-reader	marketing-x-writing-for-ai-only
 term:written	marketing-x-ai-written-copy	marketing-x-written-contract
+term:written	secu-x-flaws-in-ai-written-code	secu-x-written-assumption
 term:wrong	python-x-error-wrong-line	python-x-wrong-arg-count
 term:wrong	python-x-error-wrong-line	python-x-wrong-cwd
 term:wrong	python-x-error-wrong-line	python-x-wrong-env

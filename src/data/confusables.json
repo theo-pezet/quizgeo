@@ -27973,9 +27973,16 @@
 "secu-x-backup",
 "secu-x-offline-or-immutable-backup"
 ],
+"secu-x-accepted-with-a-name": [
+"secu-x-reading-a-domain-name",
+"secu-x-table-and-column-names"
+],
 "secu-x-administration-page-exposure": [
 "secu-x-hidden-context-exposure",
 "secu-x-staging-site-exposure"
+],
+"secu-x-after-a-mistake": [
+"secu-x-insider-by-mistake"
 ],
 "secu-x-agent-goal-hijack": [
 "secu-x-agent-identity",
@@ -28087,9 +28094,11 @@
 "secu-x-extension-and-content-type-lie"
 ],
 "secu-x-business-logic-flaw": [
+"secu-x-chain-of-small-flaws",
 "secu-x-flaws-in-ai-written-code"
 ],
 "secu-x-centralized-tamper-proof-logs": [
+"secu-x-proof-that-it-holds",
 "secu-x-secrets-in-logs"
 ],
 "secu-x-certificate-authority": [
@@ -28100,6 +28109,12 @@
 "secu-x-certificate-warning": [
 "secu-x-certificate-authority",
 "secu-x-tls-certificate"
+],
+"secu-x-chain-of-small-flaws": [
+"secu-x-business-logic-flaw",
+"secu-x-flaws-in-ai-written-code",
+"secu-x-software-supply-chain-failures",
+"secu-x-supply-chain"
 ],
 "secu-x-check-on-every-request": [
 "secu-x-leaked-password-check",
@@ -28147,7 +28162,8 @@
 "secu-x-union-based-injection"
 ],
 "secu-x-containment-first": [
-"secu-x-email-account-comes-first"
+"secu-x-email-account-comes-first",
+"secu-x-motive-first"
 ],
 "secu-x-cookie": [
 "secu-x-cookie-scope-domain-path",
@@ -28220,6 +28236,9 @@
 "secu-x-token-revocation",
 "secu-x-where-to-store-a-token"
 ],
+"secu-x-cvss-score": [
+"secu-x-score-without-context"
+],
 "secu-x-cwe-top-25": [
 "secu-x-llm-app-risks",
 "secu-x-owasp-top10"
@@ -28253,6 +28272,9 @@
 "secu-x-transitive-dependency",
 "secu-x-vulnerable-dependency-audit"
 ],
+"secu-x-did-we-do-enough": [
+"secu-x-unguessable-ids-are-not-enough"
+],
 "secu-x-digital-signature": [
 "secu-x-verify-the-signature",
 "secu-x-webhook-signature-check"
@@ -28276,11 +28298,15 @@
 "secu-x-maintainer-account-takeover",
 "secu-x-reading-a-domain-name"
 ],
+"secu-x-drawing-before-list": [
+"secu-x-waiting-before-updating"
+],
 "secu-x-email-account-comes-first": [
 "secu-x-containment-first",
 "secu-x-database-account-rights",
 "secu-x-domain-account-protection",
-"secu-x-maintainer-account-takeover"
+"secu-x-maintainer-account-takeover",
+"secu-x-motive-first"
 ],
 "secu-x-encoding-encryption-hashing": [
 "secu-x-authenticated-encryption-aes-gcm",
@@ -28317,7 +28343,11 @@
 "secu-x-framework-auto-escaping",
 "secu-x-hidden-context-exposure",
 "secu-x-output-escaping",
+"secu-x-score-without-context",
 "secu-x-validation-is-not-escaping"
+],
+"secu-x-evidence-of-use": [
+"secu-x-preserve-the-evidence"
 ],
 "secu-x-exceptional-conditions": [
 "secu-x-race-condition"
@@ -28329,6 +28359,7 @@
 "secu-x-end-of-support"
 ],
 "secu-x-file-upload-risks": [
+"secu-x-four-answers-to-a-risk",
 "secu-x-install-script-risk",
 "secu-x-safe-upload-storage",
 "secu-x-threat-vulnerability-risk"
@@ -28337,7 +28368,14 @@
 "secu-x-web-application-firewall-waf"
 ],
 "secu-x-flaws-in-ai-written-code": [
-"secu-x-business-logic-flaw"
+"secu-x-business-logic-flaw",
+"secu-x-chain-of-small-flaws",
+"secu-x-written-assumption"
+],
+"secu-x-four-answers-to-a-risk": [
+"secu-x-file-upload-risks",
+"secu-x-install-script-risk",
+"secu-x-threat-vulnerability-risk"
 ],
 "secu-x-framework-auto-escaping": [
 "secu-x-escaping-depends-on-context",
@@ -28367,7 +28405,11 @@
 "secu-x-administration-page-exposure",
 "secu-x-escaping-depends-on-context",
 "secu-x-hidden-button-is-not-protection",
+"secu-x-score-without-context",
 "secu-x-staging-site-exposure"
+],
+"secu-x-honest-feature-misused": [
+"secu-x-https-does-not-mean-honest"
 ],
 "secu-x-host-cookie-prefix": [
 "secu-x-cookie",
@@ -28382,6 +28424,7 @@
 "secu-x-what-https-does-not-hide"
 ],
 "secu-x-https-does-not-mean-honest": [
+"secu-x-honest-feature-misused",
 "secu-x-https",
 "secu-x-what-https-does-not-hide"
 ],
@@ -28418,8 +28461,12 @@
 "secu-x-insecure-design": [
 "secu-x-insecure-deserialization"
 ],
+"secu-x-insider-by-mistake": [
+"secu-x-after-a-mistake"
+],
 "secu-x-install-script-risk": [
 "secu-x-file-upload-risks",
+"secu-x-four-answers-to-a-risk",
 "secu-x-third-party-scripts",
 "secu-x-threat-vulnerability-risk"
 ],
@@ -28488,6 +28535,7 @@
 "secu-x-mcp-server-trust": [
 "secu-x-never-trust-client",
 "secu-x-server-side-request-forgery-ssrf",
+"secu-x-trust-boundary",
 "secu-x-zero-trust"
 ],
 "secu-x-md5-and-sha-1-are-broken": [
@@ -28506,12 +28554,17 @@
 "secu-x-mfa-fatigue": [
 "secu-x-mfa"
 ],
+"secu-x-motive-first": [
+"secu-x-containment-first",
+"secu-x-email-account-comes-first"
+],
 "secu-x-never-invent-your-own-crypto": [
 "secu-x-never-trust-client"
 ],
 "secu-x-never-trust-client": [
 "secu-x-mcp-server-trust",
 "secu-x-never-invent-your-own-crypto",
+"secu-x-trust-boundary",
 "secu-x-zero-trust"
 ],
 "secu-x-no-complete-fix-for-prompt-injection": [
@@ -28636,6 +28689,9 @@
 "secu-x-key-rotation",
 "secu-x-public-and-private-key"
 ],
+"secu-x-preserve-the-evidence": [
+"secu-x-evidence-of-use"
+],
 "secu-x-prompt-injection": [
 "secu-x-argument-injection",
 "secu-x-blind-sql-injection",
@@ -28649,6 +28705,9 @@
 "secu-x-sql-injection",
 "secu-x-template-injection",
 "secu-x-union-based-injection"
+],
+"secu-x-proof-that-it-holds": [
+"secu-x-centralized-tamper-proof-logs"
 ],
 "secu-x-public-and-private-key": [
 "secu-x-key-management",
@@ -28666,9 +28725,11 @@
 "secu-x-raw-sql-inside-an-orm": [
 "secu-x-blind-sql-injection",
 "secu-x-orm",
-"secu-x-sql-injection"
+"secu-x-sql-injection",
+"secu-x-supplier-in-the-walls"
 ],
 "secu-x-reading-a-domain-name": [
+"secu-x-accepted-with-a-name",
 "secu-x-cookie-scope-domain-path",
 "secu-x-domain-account-protection",
 "secu-x-lookalike-domain",
@@ -28754,6 +28815,11 @@
 ],
 "secu-x-scopes": [
 "secu-x-cookie-scope-domain-path"
+],
+"secu-x-score-without-context": [
+"secu-x-cvss-score",
+"secu-x-escaping-depends-on-context",
+"secu-x-hidden-context-exposure"
 ],
 "secu-x-second-order-injection": [
 "secu-x-argument-injection",
@@ -28876,7 +28942,8 @@
 "secu-x-security-misconfiguration",
 "secu-x-security-through-obscurity",
 "secu-x-security-txt",
-"secu-x-security-update"
+"secu-x-security-update",
+"secu-x-six-questions-per-arrow"
 ],
 "secu-x-security-through-obscurity": [
 "secu-x-ci-cd-pipeline-security",
@@ -28982,6 +29049,9 @@
 "secu-x-single-sign-on-sso": [
 "secu-x-signs-of-a-compromise"
 ],
+"secu-x-six-questions-per-arrow": [
+"secu-x-security-questions"
+],
 "secu-x-slow-hash": [
 "secu-x-hash-function",
 "secu-x-slow-regex-redos"
@@ -29004,6 +29074,7 @@
 ],
 "secu-x-software-supply-chain-failures": [
 "secu-x-authentication-failures",
+"secu-x-chain-of-small-flaws",
 "secu-x-cryptographic-failures",
 "secu-x-software-bill-of-materials-sbom",
 "secu-x-software-or-data-integrity-failures",
@@ -29050,7 +29121,11 @@
 "secu-x-subdomain-takeover": [
 "secu-x-maintainer-account-takeover"
 ],
+"secu-x-supplier-in-the-walls": [
+"secu-x-raw-sql-inside-an-orm"
+],
 "secu-x-supply-chain": [
+"secu-x-chain-of-small-flaws",
 "secu-x-software-bill-of-materials-sbom",
 "secu-x-software-or-data-integrity-failures",
 "secu-x-software-supply-chain-failures"
@@ -29069,6 +29144,7 @@
 "secu-x-end-to-end-encryption"
 ],
 "secu-x-table-and-column-names": [
+"secu-x-accepted-with-a-name",
 "secu-x-reading-a-domain-name"
 ],
 "secu-x-template-injection": [
@@ -29102,6 +29178,7 @@
 "secu-x-threat-vulnerability-risk": [
 "secu-x-coordinated-vulnerability-disclosure",
 "secu-x-file-upload-risks",
+"secu-x-four-answers-to-a-risk",
 "secu-x-install-script-risk",
 "secu-x-known-exploited-vulnerability",
 "secu-x-threat-actor",
@@ -29142,6 +29219,14 @@
 "secu-x-transitive-dependency": [
 "secu-x-dependency-updates",
 "secu-x-vulnerable-dependency-audit"
+],
+"secu-x-trust-boundary": [
+"secu-x-mcp-server-trust",
+"secu-x-never-trust-client",
+"secu-x-zero-trust"
+],
+"secu-x-unguessable-ids-are-not-enough": [
+"secu-x-did-we-do-enough"
 ],
 "secu-x-union-based-injection": [
 "secu-x-argument-injection",
@@ -29197,6 +29282,9 @@
 "secu-x-dependency-updates",
 "secu-x-transitive-dependency"
 ],
+"secu-x-waiting-before-updating": [
+"secu-x-drawing-before-list"
+],
 "secu-x-web-application-firewall-waf": [
 "secu-x-firewall",
 "secu-x-llm-app-risks"
@@ -29244,6 +29332,9 @@
 "secu-x-why-quotes-are-not-the-fix": [
 "secu-x-no-complete-fix-for-prompt-injection"
 ],
+"secu-x-written-assumption": [
+"secu-x-flaws-in-ai-written-code"
+],
 "secu-x-xss": [
 "secu-x-dom-based-xss",
 "secu-x-reflected-xss",
@@ -29253,7 +29344,8 @@
 ],
 "secu-x-zero-trust": [
 "secu-x-mcp-server-trust",
-"secu-x-never-trust-client"
+"secu-x-never-trust-client",
+"secu-x-trust-boundary"
 ],
 "web-404-vs-301": [
 "js-x-301-versus-302",

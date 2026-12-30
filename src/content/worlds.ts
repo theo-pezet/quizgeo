@@ -142,6 +142,8 @@ const BASE_WORLDS: World[] = [
   w('secu', 1, '🔐', '#475569', 'The basics', 'Scams, HTTPS, passwords, sessions', []),
   w('secu', 2, '🕷️', '#B91C1C', 'Classic attacks', 'Injection, XSS, access control, files', []),
   w('secu', 3, '🧯', '#0F766E', 'Protecting a project', 'Encryption, secrets, cloud, OWASP, AI, incidents', []),
+  // Les chapitres experts : juger une attaque, choisir une défense, prouver qu'elle tient.
+  w('secu', 4, '🎯', '#6D28D9', 'Expert security', 'Think like an attacker, and decide what to protect first', []),
 ];
 
 // Les unités rédigées en JSON rejoignent le monde qu'elles déclarent, à la suite.
