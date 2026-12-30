@@ -14,36 +14,30 @@
 
 | Objet | Référence |
 |---|---|
-| En ligne (QA privée) : QA13 | `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, aussi la tête de `academy/checkpoint-qa` au 30 décembre |
-| Produit épinglé par QA13 | `2e028c37c2c6caad61d943e3ea38b29be6f95bfa` |
-| Retour arrière historique : QA12 finale | `9c8712bebd2b0b10d6e916447c031af67fb2a813` |
-| QA13.1, avant les deux derniers lots | `c6ad9da37413d1ed38c47552374f43d541667f64` |
-| QA13.1, provenance (LIVE-005) | `5118ae5f831b2e158b24bb94971fe8c470eabfec` |
-| **QA13.1, candidat à relire (LIVE-006)** | `e5a0f2f90c287aea0d4e878424bc2af9925cd383`, branche `academy/qa13-python-storage-provenance-fix-01`, CI 20/20 |
-| Mobile (`main`) | `49feebd64c5d05c6631214e4619bb0eb91815af4` |
+| En ligne (QA privée) : QA13.1, depuis le 30 décembre | `0fdd7ffe1e84135409d037b543372358bff9131b`, tête de `academy/checkpoint-qa`, tag `academy-qa/deploy-2026-12-30-qa13-1`, 43 contrôles externes sur 43 |
+| Produit épinglé par QA13.1 | `e5a0f2f90c287aea0d4e878424bc2af9925cd383` |
+| Retour arrière : QA13 | `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, tag `academy-qa/deploy-2026-12-29-qa13` |
+| **QA13.2, préparée, pas fusionnée** | [PR 238](https://github.com/theo-pezet/quizgeo/pull/238), branche `academy/qa13-2-packaging`, produit `6fd70a12b467ec5134c2e9ace54eaeb3ff1403fd` |
+| Résultat visible, seul (contenu dans la PR 238) | [PR 237](https://github.com/theo-pezet/quizgeo/pull/237), branche `academy/result-in-view` |
 
-## 3. Prochaine action : relire QA13.1
+## 3. Prochaine action : QA13.2
 
-Comparer `f212475b` à `e5a0f2f9`, **en entier**. Vérifier d'abord que la branche n'a pas avancé et demander à Théo le rapport d'OpenCode.
+1. Lire les contrôles de la PR 238. Tous doivent être verts.
+2. Théo télécharge une sauvegarde, puis fusionne la PR 238. Elle contient la PR 237.
+3. Avec son accord, créer le tag `academy-qa/deploy-AAAA-MM-JJ-qa13-2` sur le commit de fusion. Lui seul approuve le déploiement.
 
-Déjà vérifié par Claude (Node, IndexedDB simulé) :
+Contenu de QA13.2 :
 
-- QA13 en ligne : le travail Python fait pendant une panne d'IndexedDB n'est plus visible au retour, alors que la page affiche « Saved on this device ». Il reste dans `localStorage`. Code d'origine : `python/idb.mjs`, écrit par Claude en décembre.
-- `c6ad9da3` : récupère ce travail, mais fusionne une copie modifiée (cas A et B) et peut bloquer la sauvegarde complète sans sortie.
-- `5118ae5f` : A et B corrigés ; 39 tests de stockage passent. **Régression** : sur un navigateur sans IndexedDB, une copie QA13 en format 2 sans marqueur devient non modifiable. Une coupure entre le marqueur et le texte crée un faux conflit.
-- CI de `5118ae5f` : une erreur Playwright à la fermeture (`Browser.close: Response has been disposed`), 431 tests réussis dans ce job.
+- Le résultat vient à l'écran après « Run » (Python et ATLAS).
+- Passeport : date de la dernière pratique, essai raté distinct de « jamais travaillé », liste « Work on these again » pour les trois labs.
+- Essai mobile–Academy : la leçon `acq.roas-mer` nomme son unité mobile. Rien n'est synchronisé.
 
-`e5a0f2f9` est censé corriger la régression et le faux conflit, et ajouter les boutons « Add this work », « Keep it aside » et « Continue with this copy ». **Son code n'a pas encore été relu.** À contrôler :
+Limites connues, non bloquantes :
 
-1. Navigateur sans IndexedDB, travail QA13 : l'enregistrement marche, sur plusieurs ouvertures.
-2. Coupure entre marqueur et texte, y compris à la première écriture.
-3. Cas A, B et témoin ; profil QA13 après une panne, avec et sans historique de migration.
-4. Après chaque bouton : la sauvegarde complète redevient possible et le reste après rechargement ; rien n'est effacé ; la question revient si la copie change encore.
-5. Double clic, onglet en lecture seule, disque plein, échec pendant « Add this work ».
-6. LIVE-001 et 002 : résumé et éditeur Python, délai de démarrage du moteur JavaScript. Le Runner JavaScript change depuis QA13 (3 fichiers).
-7. Lancer la suite de tests, pas seulement ceux du lot.
-
-**Une version n'est bloquée que pour :** perte de données, fausse réussite, sécurité, ou parcours principal cassé. Le reste va dans une liste.
+- Python sur ordinateur : après une erreur, il faut remonter pour modifier le code. Sur téléphone, « Update page » n'amène pas à l'aperçu.
+- Audit des premières minutes, points 4 et 5 (aide masquée sur téléphone après une erreur, champ de réponse sous le bord) : plausibles, à observer avec de vrais débutants.
+- Pendant une panne de stockage, un message peut dire « read-only » alors que l'écriture marche. Si le texte de l'ancienne copie disparaît seul, la sauvegarde complète reste bloquée sans bouton.
+- Sous Windows, 5 tests Node échouent aussi sans ces changements (conseils d'erreur Python, SQL, stabilité). Ils passent dans la CI. Le test du paquet y est très lent : se fier à la CI.
 
 ## 4. Mettre en ligne
 
@@ -55,11 +49,11 @@ Déjà vérifié par Claude (Node, IndexedDB simulé) :
 
 ## 5. Programme, dans l'ordre
 
-1. Finir et livrer QA13.1.
-2. Premières minutes d'un débutant (« Your first page », « Your first line ») : refaire les parcours sur ordinateur et en taille téléphone, corriger ce qui bloque. Puis trois vrais débutants, trouvés par Théo.
-3. Sauvegarde en ligne : un plan écrit à 0 €, avec les choix à faire. Aucune construction sans accord. Point de départ : `docs/engineering/weekend-2026-12-25/PROPOSITION-PROGRESSION-SERVEUR.md`.
-4. Lien mobile–Academy : un essai sur une seule compétence, le ROAS. Le mobile est lu, jamais modifié.
-5. Passeport : preuves datées, « non évalué » différent de « mauvais », puis une liste « à retravailler maintenant ».
+1. QA13.1 : livrée le 30 décembre.
+2. Premières minutes d'un débutant : le défaut principal est corrigé dans QA13.2. **Reste : trois vrais débutants, trouvés par Théo.**
+3. Sauvegarde en ligne : plan écrit, `docs/engineering/PLAN-SAUVEGARDE-EN-LIGNE.md`. Aucune construction sans les décisions de Théo.
+4. Lien mobile–Academy : l'essai ROAS est dans QA13.2. Décider ensuite de l'étendre ou de l'enlever. Le mobile est lu, jamais modifié.
+5. Passeport : première version dans QA13.2.
 6. Radar (théorie et pratique) et vidéos YouTube choisies : en dernier. Aucun crédit pour un visionnage.
 
 Pas de nouvelle vague de contenu avant d'avoir observé des apprenants. Domaines prévus ensuite : SEO/GEO, Paid Acquisition, Marketing Strategy, AI Engineering, CMO Leadership.
@@ -72,15 +66,16 @@ Pas de nouvelle vague de contenu avant d'avoir observé des apprenants. Domaines
 - Un seul développeur à la fois sur un même lot. Une auto-relecture n'est pas un contrôle indépendant : le dire.
 - Pousser le travail régulièrement : la machine cloud peut être effacée.
 
-## 7. Travail autonome pendant l'absence de Théo — proposé, pas encore accepté
+## 7. Travail autonome pendant l'absence de Théo
 
-Cadre proposé : Claude développe, teste et fusionne dans `academy/checkpoint-qa` quand tout est vert ; aucun déploiement ; un point court par jour ; un réveil horaire, supprimé au retour. **Demander à Théo son accord et ses dates avant de commencer.** OpenCode ne travaille pas sur Academy pendant ce temps.
+Accepté par Théo du 30 décembre 2026 au 2 janvier 2027 : Claude avance seul (code, tests, branches, PR). Sans lui : aucune fusion, aucun tag, aucun déploiement, aucune dépense, ni Cloudflare, ni mobile.
 
 ## 8. Questions ouvertes pour Théo
 
 - Quel premier public viser ?
 - La promesse affichée dans Learn, la présentation des montants en euros, le libellé « Partly available » : trois choix laissés en attente depuis le week-end du 25 décembre (voir `RECAP.md`).
-- Progression enregistrée sur un serveur : oui ou non, et sous quelles conditions ?
+- Progression enregistrée sur un serveur : trois décisions, à la fin de `PLAN-SAUVEGARDE-EN-LIGNE.md`.
+- Essai ROAS : étendre « Seen on mobile » à d'autres leçons, ou l'enlever ?
 
 ## 9. Outils
 
