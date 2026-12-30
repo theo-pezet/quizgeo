@@ -123,6 +123,16 @@ export default function PathScreen() {
     maybeScroll();
   };
 
+  // Bouton retour Android : ferme d'abord la feuille ouverte au lieu de quitter l'app.
+  useEffect(() => {
+    if (!picked) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setPicked(null);
+      return true;
+    });
+    return () => sub.remove();
+  }, [picked]);
+
   if (settingsHydrated && !onboardingDone) return <Redirect href="/onboarding" />;
   // Tant que les réglages ne sont pas lus, on ne sait pas s'il faut l'intro : rien plutôt qu'un flash.
   if (!settingsHydrated) return null;
@@ -144,16 +154,6 @@ export default function PathScreen() {
   const showTutorial = onboardingDone && !tutorialDone;
   // Les panneaux vont dans la couche superposée, ancrée en bas de l'écran,
   // jamais dans le contenu qui défile (sinon ils s'ouvrent hors de vue).
-  // Bouton retour Android : ferme d'abord la feuille ouverte au lieu de quitter l'app.
-  useEffect(() => {
-    if (!picked) return;
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      setPicked(null);
-      return true;
-    });
-    return () => sub.remove();
-  }, [picked]);
-
   const overlay = picked && !showTutorial ? sheet(picked) : null;
 
   function sheet(picked: Unit) {

@@ -73,6 +73,12 @@ export const palette: Record<'light' | 'dark', Colors> = {
   },
 };
 
+/** Coloration du code (voir src/lib/highlight.ts), lisible sur `surfaceAlt`. */
+export const codeColors = {
+  light: { comment: '#686276', string: '#17683F', number: '#9A4300', keyword: '#8A2B8F', name: '#1F55A5' },
+  dark: { comment: '#A6A3B5', string: '#7FDBA6', number: '#FFB37A', keyword: '#E2A0F0', name: '#8FC1FF' },
+} as const;
+
 export function useColors(): Colors {
   return useColorScheme() === 'dark' ? palette.dark : palette.light;
 }

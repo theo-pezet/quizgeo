@@ -11,6 +11,7 @@
 - Ne jamais écrire, dans l'app ou les documents, que réussir un chapitre vaut des années d'expérience. Un quiz réussi n'est pas une compétence démontrée.
 - Dire franchement ce qui n'a pas été vérifié. Ne pas étendre Academy (le SaaS, branches `academy/*`) pour suivre l'app.
 - Le dépôt est public : rien de personnel, aucun secret.
+- Une progression de plus de 500 000 caractères est rangée en morceaux (`src/lib/bigStorage.ts`) : les versions de l'app antérieures au 30 décembre 2026 ne savent pas la relire et repartiraient de zéro. Pour annuler une mise à jour, garder ce fichier.
 
 ## Où on en est (28 décembre 2026)
 
@@ -28,7 +29,22 @@ Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Pyt
 
 Les chapitres 7 et 9 dépassent JavaScript : leur texte le dit. React et Next.js changent vite : nommer la version quand une réponse en dépend. La sécurité est rappelée dans les chapitres 8 et 10.
 
-**Ensuite, seulement si le propriétaire le demande :** relectures de ChatGPT à appliquer, images et coloration du code dans les cas, sécurité experte, badge d'expert en tout dernier.
+**Série en cours : la sécurité Web experte**, validée par le propriétaire le 30 décembre 2026 comme priorité du contenu. Nouveau monde `secu-w4`, thème `secu-pro`. Plan proposé, à écrire un chapitre à la fois, dans cet ordre :
+
+| Ordre | Unité | La décision à savoir prendre | Sujets principaux | Déjà dans l'app, à ne pas répéter |
+|---|---|---|---|---|
+| 1 | `sec-threat-1` Penser comme un attaquant | Où ce site va-t-il casser, et que protéger en premier ? | Modèle de menaces, frontières de confiance, chemins d'attaque, abus de fonctions normales, priorités, risque accepté | Définitions du risque, moindre privilège, surface d'attaque |
+| 2 | `sec-access-1` Droits d'accès en profondeur | Qui peut vraiment lire cette donnée ? | Droits par objet et par champ, clients séparés, exports, tâches de fond, liens de partage, cache, tests des droits | IDOR, rôles, CSRF, CORS |
+| 3 | `sec-login-1` Comptes attaqués | Bloquer, ralentir, ou laisser passer ? | Mots de passe volés, robots, récupération de compte, sessions volées, passkeys, erreurs OAuth, reconfirmation | Hachage, MFA, définitions de JWT et PKCE |
+| 4 | `sec-browser-1` Le navigateur comme défense | Cette protection arrête-t-elle l'attaque, ou la cache-t-elle ? | CSP réelle et son déploiement, Trusted Types, isolation, cookies, `postMessage`, scripts extérieurs | XSS, nonces, attributs de cookie |
+| 5 | `sec-api-1` API et logique métier | Cette requête est valide, mais est-elle normale ? | Extraction en masse, limites par compte, doubles paiements, webhooks, SSRF, GraphQL, envois de fichiers | Injection, SSRF et course critique au niveau de base |
+| 6 | `sec-supply-1` Code, dépendances et déploiement | Peut-on faire confiance à ce qui part en ligne ? | Droits du pipeline, secrets, provenance, paquet piégé, tri des alertes, code écrit par une IA | SBOM, scripts d'installation, clés limitées |
+| 7 | `sec-cloud-1` Hébergement, disponibilité et pannes | Attaque, panne ou succès ? | DDoS par couche, CDN et serveur d'origine, droits du cloud, sous-domaines abandonnés, coûts, sauvegardes attaquées | Ports, WAF, stockage public |
+| 8 | `sec-detect-1` Détecter et répondre | Couper maintenant, ou observer encore ? | Journaux utiles, extraction de données, faux positifs, preuves, confinement, communication, autorités, retour en service | Plan de réponse, 72 heures du RGPD, 3-2-1 |
+
+Contenu défensif : on apprend à repérer, corriger et tester **ses propres** sites ou ceux qu'on a l'autorisation écrite de tester. Pas de mode d'emploi contre un site réel. Tout code vulnérable s'exécute en local, avec sa correction mesurée. Sources : OWASP (Top 10, ASVS, API Security, Cheat Sheets, Testing Guide), MDN, normes, ANSSI et CNIL. Un incident réel n'est cité qu'avec une source officielle et une date ; sinon, le cas est inventé et le dit.
+
+**Ensuite, seulement si le propriétaire le demande :** relectures de ChatGPT à appliquer, images dans les cas, badge d'expert en tout dernier.
 
 ## Le format d'un chapitre
 

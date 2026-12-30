@@ -144,7 +144,9 @@ describe('CaseView', () => {
     act(() => {
       tree = create(<CaseView exercise={{ ...caseEx, code: { lang: 'python', src } }} onAnswer={jest.fn()} locked={false} />);
     });
-    expect(tree.root.findAll((n) => n.props.children === src).length).toBeGreaterThan(0);
+    // Le code est en plusieurs morceaux colorés : bout à bout, ils le redonnent.
+    const read = (n: ReactTestInstance | string): string => (typeof n === 'string' ? n : n.children.map(read).join(''));
+    expect(tree.root.findAll((n) => read(n) === src).length).toBeGreaterThan(0);
   });
 
   it('une mauvaise décision rend le cas faux', () => {
