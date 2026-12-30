@@ -1,9 +1,9 @@
 # curriculum/ — common map between the mobile app and Academy (proposal v0)
 
-**Status: preparation only.** Nothing reads these files yet. The skill registry has not moved here, and the mobile app is not changed. Before any migration, the real mobile content will be mapped and reviewed (Théo, ChatGPT).
+**Status: preparation only.** Only tests and tools read these files. The skill registry has not moved here, and the mobile app is not changed. Before any migration, the real mobile content will be mapped and reviewed (Théo, ChatGPT).
 
 - `schema.json`: JSON Schema of the map. It holds ids and typed links (`teaches`, `practises`, `applies`, `requires`), never content.
-- `examples/roas.json`: two concepts to illustrate the shape. They are not reviewed.
+- `examples/roas.json`: two concepts to illustrate the shape. They are not reviewed. The ROAS link is also a trial: the Academy lesson `acq.roas-mer` names its mobile unit ("Seen on mobile"). Nothing is synced and the mobile app is only read.
 
 ## Statuses (per concept)
 

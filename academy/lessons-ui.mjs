@@ -151,6 +151,7 @@ export function createLessonsUI(ctx) {
     return (
       `<div class="actions back">${btn("← " + esc(c.title), "l-chapter-" + c.id)}</div>` +
       heading(esc(c.title.toUpperCase()), esc(l.title), esc(l.summary)) +
+      (l.mobile ? `<p class="tiny muted" id="seenOnMobile">Seen on mobile: <span class="tag">${esc(l.mobile.title)}</span></p>` : "") +
       `<div class="tabs" role="group" aria-label="Lesson part">${[
         ["learn", "Learn · no calculation"],
         ["practice", "Practice"],
