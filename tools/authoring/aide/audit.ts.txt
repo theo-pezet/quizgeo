@@ -1,0 +1,24 @@
+// Grosse progression simulée. Copier dans src/game/__tests__/zzaudit.test.ts, lancer avec OUTF=<dossier>/audit.txt npx jest zzaudit --coverage=false, puis supprimer la copie.
+import { CATALOG, contentFor } from '@/content';
+import { emptyProgress, applyAnswerAction, applyCardReview, applyTick, planReminders, allUnitTraits, unitReadiness, toDayKey, DEFAULT_REMINDER_PREFS, migrateProgress } from '@/game';
+const fs=require('fs');const Q:any={},K:any={};
+test('audit',()=>{
+ const out:string[]=[];const base=contentFor('en' as any) as any;const EXERCISES=base.EXERCISES as any[],CARDS=base.CARDS as any[];
+ out.push(`exercices ${EXERCISES.length} cartes ${CARDS.length} unités ${CATALOG.units.length}`);
+ const act={...emptyProgress(),streak:{...emptyProgress().streak,current:5,lastActiveDay:'2026-12-20'}} as any;
+ const R=(d:Date)=>planReminders(act,d,DEFAULT_REMINDER_PREFS).map((r:any)=>r.id+' '+toDayKey(r.at)).join(', ');
+ out.push('joué le 20, app fermée : '+R(new Date(2026,11,20,13)));
+ out.push('ouverte le 21 sans jouer : '+R(new Date(2026,11,21,13)));
+ let q:any=applyTick(emptyProgress(),new Date(2026,8,1,12));
+ for(let k=0;k<2;k++){ EXERCISES.forEach((e:any,i:number)=>{ const n=new Date(2026,8,1+k*20+Math.floor(i/EXERCISES.length*18),12);
+   const r=applyAnswerAction({...q,questions:Q[e.key]?{[e.key]:Q[e.key]}:{}},{question:e,correct:(i+k)%5!==0,mode:'unit',chrono:false,now:n,creditedThisSession:false,skipTest:false,retry:false,confident:false,studySeconds:20,subjectId:'js'} as any).progress; Q[e.key]=r.questions[e.key]; q=r; });
+  CARDS.forEach((c:any,i:number)=>{ const r=applyCardReview({...q,cards:K[c.id]?{[c.id]:K[c.id]}:{},questions:{}},{cardId:c.id,grade:i%7?'good':'again',now:new Date(2026,8,19+k*20,12),face:'term',studySeconds:10,subjectId:c.subject} as any).progress; K[c.id]=r.cards[c.id]; q=r; }); }
+ q={...q,questions:Q,cards:K};
+ const s=JSON.stringify({state:{progress:q},version:15});
+ out.push('taille '+(s.length/1e6).toFixed(2)+' Mo ; '+Object.entries(q).map(([k,v])=>[k,JSON.stringify(v)?.length??0] as const).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x.join(' ')).join(' | '));
+ out.push('questions '+Object.keys(Q).length+' ; cartes '+Object.keys(K).length+' ; exemples '+JSON.stringify(Object.values(Q)[0])+' '+JSON.stringify(Object.values(K)[0]));
+ const T=(n:string,f:()=>unknown)=>{f();const t=performance.now();for(let i=0;i<5;i++)f();out.push(n+' '+((performance.now()-t)/5).toFixed(1)+' ms');};
+ const today='2026-12-30';
+ T('allUnitTraits',()=>allUnitTraits(q,EXERCISES,CATALOG,today));T('unitReadiness',()=>unitReadiness(q,EXERCISES,today));T('écriture JSON',()=>JSON.stringify(q));T('lecture+migration',()=>migrateProgress(JSON.parse(JSON.stringify(q))));
+ fs.writeFileSync(process.env.OUTF,out.join('\n')+'\n');fs.writeFileSync(process.env.OUTF+'.json',s);
+},170000);
