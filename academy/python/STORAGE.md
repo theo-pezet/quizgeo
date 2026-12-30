@@ -43,7 +43,24 @@ Run once per browser, by the tab holding the write lock (`python/idb.mjs`):
 4. **Idempotent:** with a document in IndexedDB, nothing is migrated again.
 5. **An older Academy tab that still writes format 1** after the migration: its change is detected (the hash differs), merged with the import rules (nothing already in IndexedDB is overwritten; differences are reported), and the recorded hash is updated.
 6. **A tab without the lock** never migrates: with nothing in IndexedDB yet, it reads the format-1 save read-only.
-7. **IndexedDB unavailable** (old browser, blocked storage): the workspace keeps working in `localStorage` (format 2 there), with a notice to export regularly.
+7. **IndexedDB unavailable** (old browser, blocked storage): with no fallback marker and no trace that IndexedDB was ever used, a valid format-1 or format-2 local copy stays editable (the first write records a v2 pending marker); an unreadable local copy is never overwritten. If IndexedDB was already used, an unresolved older copy is kept read-only and the learner is told to try again later. The Backup page offers `Continue with this copy` only when IndexedDB has never been used, after proposing a download.
+
+## Fallback provenance and uncertain-copy exit (QA13-LIVE-005/006)
+
+`localStorage` also holds technical markers, separate from the Python document and backups:
+
+- `skilltrail.python.fallback`: `{ version: 2, state: "pending" | "reconciled" | "conflict" | "aside", textHash, previousHash?, expectedHash?, foundHash?, reason?, since, updatedAt, writes, reconciledAt?, source? }`.
+- `skilltrail.python.primary`: `{ version: 1, at }`, written once IndexedDB has been used in a writable tab.
+
+Every confirmed fallback write records the exact SHA-256 of the new text (`textHash`) and of the text present before the write (`previousHash`) before writing the local document; SHA-256 is synchronous and does not depend on `crypto.subtle`. A cut between the two writes leaves the previous text, which is accepted through `previousHash`; a cut before the first fallback text writes no document and creates no conflict. Any other text, a missing/invalid/incomplete proof, an old pending marker without a fingerprint, or a change after reconciliation is a divergence: it is never merged automatically, it is marked `conflict` persistently, and a new outage or fallback write cannot turn it back into `pending`.
+
+When IndexedDB works and an older local copy is unresolved (diverged fallback, modified format-2 copy without a marker, unreadable copy, old marker without sufficient proof), the Backup page explains in simple English what the copy adds (exercises, attempts, projects) and offers:
+
+- **Add this work**: `mergeBackup` with the existing additive rules (nothing overwritten, saved head kept, revisions kept in history). Resolution is recorded as `reconciled` with the snapshot fingerprint only after the IndexedDB write is confirmed and the copy is verified unchanged. A conflicting record id or a failed write leaves the copy unresolved and preserved.
+- **Keep it aside**: writes marker state `aside` with the copy fingerprint, performs no merge, leaves `skilltrail.python.v1` byte-identical and downloadable from Backup, and makes complete backups possible again. If the copy changes later, the question returns. An unreadable copy offers only download and Keep it aside; a read-only tab shows an explanation with no active buttons.
+- **Download this copy**: downloads the exact local text without changing anything.
+
+After Add or Keep it aside, complete global v2 export works again (including after reload). A format-1 change from an older tab next to a verified migration still follows rule 5 (automatic additive merge). A format-2 change without a marker next to IndexedDB is never merged automatically and uses the same Backup choices.
 
 Format-1 documents (in `localStorage`, in backups) are read and upgraded in memory (version 1 → 2, `projects: {}`); nothing else changes.
 

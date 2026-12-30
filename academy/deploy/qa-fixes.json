@@ -1,4 +1,4 @@
 {
-  "comment": "QA13 packaging: the approved product P13 pinned by build-qa.py and verify-qa.py is 2e028c37c2c6caad61d943e3ea38b29be6f95bfa (QA13 product accepted after review 02 and retry 03: on-demand loading and the QA13 review fixes are included). The QA12 final pin 42e421644c2c4355c4ed51a7def45840d743d5fe is refused. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA13.1 packaging: the approved product P13.1 pinned by build-qa.py and verify-qa.py is e5a0f2f90c287aea0d4e878424bc2af9925cd383 (QA13 plus QA13-LIVE-001 to 006). The deployed QA13 pin 2e028c37c2c6caad61d943e3ea38b29be6f95bfa is refused. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }

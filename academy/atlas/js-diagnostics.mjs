@@ -35,3 +35,41 @@ export function technicalJsError(error) {
   if (Number.isInteger(error.line)) text += " (line " + error.line + (Number.isInteger(error.column) ? ", column " + error.column : "") + ")";
   return text;
 }
+
+// QA13.1-LIVE-002: distinguish a failure caused by the learner's program from
+// an internal engine failure, a technical timeout, a user Stop, a source that
+// was not run, or a result that was not evaluated. Technical failures must
+// never be presented as the learner's fault.
+export function jsFailureClass(result) {
+  const status = typeof result?.status === "string" ? result.status : "";
+  const errorName = typeof result?.error?.name === "string" ? result.error.name : "";
+  if (status === "ok") return "ok";
+  if (status === "error") return "program-error";
+  if (status === "timeout") return errorName === "TimeoutError" ? "program-timeout" : "runner-timeout";
+  if (status === "runner_error") return "runner-error";
+  if (status === "stopped") return "stopped";
+  if (status === "out_of_scope") return "not-run";
+  if (["memory", "stack", "output_limit", "microtask_limit", "dom_limit"].includes(status)) return "program-limit";
+  return "not-evaluated";
+}
+
+const JS_FAILURE_TEXT = Object.freeze({
+  "ok": "",
+  "program-error": "Your code stopped on an error.",
+  "program-timeout": "Your code did not finish within 1 second.",
+  "program-limit": "Your code reached an execution limit and stopped.",
+  "runner-error": "The JavaScript engine hit an internal error. Nothing was recorded; your code was not judged.",
+  "runner-timeout": "The JavaScript engine did not answer in time and was restarted. Nothing was recorded.",
+  "stopped": "Stopped.",
+  "not-run": "Your code was not run.",
+  "not-evaluated": "The result was not evaluated. Nothing was recorded.",
+});
+
+export function jsFailureText(result) {
+  return JS_FAILURE_TEXT[jsFailureClass(result)] ?? JS_FAILURE_TEXT["not-evaluated"];
+}
+
+export function isTechnicalJsFailure(result) {
+  const kind = jsFailureClass(result);
+  return kind === "runner-error" || kind === "runner-timeout" || kind === "not-evaluated";
+}

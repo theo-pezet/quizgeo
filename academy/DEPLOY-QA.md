@@ -192,12 +192,18 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **QA12 final fixes included in the product:** `forms` evidence provenance schema v2 (frozen assistance level per attempt, explicit v1 migration; legacy uncertain attempts are `with-help` + new evaluation required), HTML-valid number-field sanitization, Python Runner worker-generation recovery with Service Worker cache `skilltrail-python-runner-314.0.8-v5` (QA9 v3 profiles refresh), and restored WebKit save-indicator coverage. The former QA12 pin `22ce0cf1e4244314b015231836d54748dfad0806` and old QA12 publication links are obsolete.
 - **Rollback to QA9:** roll back Academy, Python Runner and JavaScript Runner together to the QA9 Worker versions. QA9 keeps all device data intact: it does not rewrite or destroy `forms` v2 or other newer records. Because QA9 does not understand ATLAS `forms` v2, it refuses the ATLAS section with its documented newer-version message and leaves it untouched until the updated QA12 final is restored (keep the original backup file; v1 backups remain readable by QA9). Check that the QA9 Python Runner cache `v3` is served after rollback; a first load can briefly keep the newer cache until the Service Worker refreshes.
 
-## QA13 (prepared, not deployed)
+## QA13 (deployed 2026-12-29)
 
 - **Product P13** `2e028c37c2c6caad61d943e3ea38b29be6f95bfa`: QA13 accepted after review 02 and retry 03, including on-demand loading of Python, ATLAS and backup/search modules, lab retry intents that keep unsaved work, read-only ATLAS drafts that block an automatic Python reload, deterministic Python lab opening, and a Forms reevaluation notice stable across merge order. Same three Workers, same CSP and same limits.
 - **It replaces QA12 final:** publish only the latest one. From QA12 final, the deployment goes straight to QA13.
 - **Runners unchanged in source:** the Python Runner and JavaScript Runner executable files are identical to QA12 final. Only the SHA-bound generated configuration (`servedSha` in `academy/atlas/js-runner-origin.json`, `runner/config.json` and `js-runner/config.json`) changes with the packaging commit. The Python Runner Service Worker cache remains `skilltrail-python-runner-314.0.8-v5` (D-273: no cached Python file changed).
 - **Rollback to QA12 final:** roll back the three Workers to the QA12 final versions together (or rebuild the reproducible QA12 final commit `9c8712bebd2b0b10d6e916447c031af67fb2a813`, tag `academy-qa/deploy-2026-12-28-qa12-final`). QA12 final reads the same storage schemas and rejects nothing that QA13 writes; keep an original backup file before any rollback.
+
+## QA13.1 (prepared, not deployed)
+
+- **Product P13.1** `e5a0f2f90c287aea0d4e878424bc2af9925cd383`: QA13 plus QA13-LIVE-001 to 006. Python work saved while IndexedDB is unavailable is found again when it returns; an older copy of uncertain origin is never merged or overwritten without the learner's choice on the Backup page (`Add this work`, `Keep it aside`, `Download this copy`; `Continue with this copy` where IndexedDB was never used).
+- **JavaScript Runner changed:** `runner.js`, `worker.js` and `forms-runtime.mjs` no longer count the engine's start in the learner's one second. Deploy the three Workers together. The Python Runner is unchanged; its cache stays `skilltrail-python-runner-314.0.8-v5`.
+- **Rollback to QA13:** roll back the three Workers together (or rebuild `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, tag `academy-qa/deploy-2026-12-29-qa13`). The Python document format is unchanged and QA13 ignores the new markers, but QA13 does not show work left in the older local copy: keep a backup file before any rollback.
 
 ## Known anomalies
 

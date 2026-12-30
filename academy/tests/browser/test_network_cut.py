@@ -33,7 +33,9 @@ def test_atlas_without_an_answer_says_what_to_do_and_recovers(js_browser, js_ori
     p.click("#formsRun")
     message = p.get_by_text("The JavaScript engine did not start")
     message.wait_for(timeout=25000)
-    assert "Check your connection, then try again. Your code is saved" in message.inner_text()
+    shown = message.inner_text()
+    assert "Your code was not sent to the engine. Check your connection, then try again." in shown
+    assert "saved" not in shown.lower(), shown
     context.unroute(js_origins["jsRunner"] + "/**")
     p.click("#formsRun")
     p.wait_for_selector("#formsPreview[data-live=true]")

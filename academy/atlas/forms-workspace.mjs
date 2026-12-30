@@ -26,6 +26,7 @@ import { playGit } from "./git-curriculum.mjs";
 import { gitCommandsHtml, gitViewHtml } from "./git-view.mjs";
 import { SHOP_PICTURES } from "./page-pictures.mjs";
 import { errorHtml, isHidden, jsHelp, namesIn, shopHelp, strangeValue } from "./js-help.mjs";
+import { jsFailureClass, jsFailureText, technicalJsError } from "./js-diagnostics.mjs";
 import { slipHtml } from "./js-logic-slips.mjs";
 import { pageNotes } from "./page-engine.mjs";
 
@@ -283,6 +284,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   // A command that did not produce a usable result, in the learner's words.
   function transportMessage(answer) {
     if (["unknown-message-type", "invalid-document"].includes(answer.reason)) return "The JavaScript engine is older than this page and cannot run this exercise yet. Reload the page; if this stays, the engine needs its update.";
+    if (answer.type === "watchdog_timeout" || answer.reason === "runner-error") return "The JavaScript engine did not answer in time or hit an internal error and was restarted. Nothing was recorded. Try again.";
     return "The JavaScript engine did not answer correctly and was restarted. Nothing was recorded. Try again.";
   }
 
@@ -321,9 +323,23 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const helpFor = (code, problem) => (problem?.line > code.split("\n").length ? shopHelp(problem.message) : problem?.line ? jsHelp(code, problem, namesIn(item().harness?.(item().given) ?? "").filter((name) => !name.startsWith("shop"))) : "");
   function failed(result) {
     view.run = null;
-    view.error = result.status === "out_of_scope" ? scopeMessage(result.validation) : result.status === "stopped" ? null : { ...result.error, line: ownLine(result.error.line), message: RUN_FAILURES[result.status] ?? result.error.message };
-    if (view.error) view.error.help = helpFor(view.busy === "test" ? codeOf(view.id) : (view.ranCode ?? codeOf(view.id)), result.status === "out_of_scope" ? result.validation : result.error);
-    stopWith(result.status === "stopped" ? "Stopped." : result.status === "out_of_scope" ? "Your code was not run." : "Your code stopped on an error. The page no longer reacts.");
+    const kind = jsFailureClass(result);
+    if (kind === "stopped") {
+      view.error = null;
+      return stopWith("Stopped.");
+    }
+    if (kind === "not-run") {
+      view.error = scopeMessage(result.validation);
+      if (view.error) view.error.help = helpFor(view.busy === "test" ? codeOf(view.id) : (view.ranCode ?? codeOf(view.id)), result.validation);
+      return stopWith("Your code was not run.");
+    }
+    if (kind === "runner-error" || kind === "runner-timeout" || kind === "not-evaluated") {
+      view.error = { name: "JavaScript engine error", message: technicalJsError(result.error) || "The isolated JavaScript engine reported an internal error.", line: null, help: "" };
+      return stopWith(jsFailureText(result));
+    }
+    view.error = { ...result.error, line: ownLine(result.error?.line), message: RUN_FAILURES[result.status] ?? result.error?.message ?? "Execution failed." };
+    view.error.help = helpFor(view.busy === "test" ? codeOf(view.id) : (view.ranCode ?? codeOf(view.id)), result.error);
+    stopWith(jsFailureText(result) + " The page no longer reacts.");
   }
 
   // Gestures from the preview, one at a time. Typing quickly keeps only the
@@ -376,13 +392,17 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
       if (mine !== ticket) return;
       if (answer.type !== "result") return stopWith(transportMessage(answer));
       const { result } = answer;
-      if (result.status === "out_of_scope") return failed(result);
-      if (result.status === "stopped") return stopWith("Tests stopped. Nothing was recorded.");
-      if (result.status === "runner_error") return stopWith(transportMessage({ reason: "runner-error" }));
-      if (result.status === "timeout") {
+      const failure = jsFailureClass(result);
+      if (failure === "not-run") return failed(result);
+      if (failure === "stopped") return stopWith("Tests stopped. Nothing was recorded.");
+      if (failure === "runner-error" || failure === "runner-timeout" || failure === "not-evaluated") {
+        failed(result);
+        return stopWith("Tests not evaluated: " + jsFailureText(result));
+      }
+      if (failure === "program-timeout") {
         // Every remaining scenario would most likely wait for the limit too.
         failed(result);
-        return stopWith("Tests stopped: your code did not finish. Nothing was recorded.");
+        return stopWith("Tests stopped: your code did not finish within 1 second. Nothing was recorded.");
       }
       observations.push(observeFormsResult(scenario, result));
     }

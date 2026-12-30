@@ -1151,12 +1151,13 @@ function learnPythonPanel() {
     const p = ids.filter((id) => passed.has(id)).length;
     const t = ids.filter((id) => tried.has(id) || codeIds.has(id)).length;
     const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet && (t > 0 || i === 0) ? ((nowSet = true), "now") : "";
-    const meta = !loaded ? (todayData.pythonError ? "Could not be read" : "Opening saved work…") : `${t}/${ids.length} tried · ${p} passed`;
+    const meta = !loaded ? (todayData.pythonError ? "Could not be read" : "Opening saved work…") : todayData.pythonError && !t && !p ? "Could not be read" : `${t}/${ids.length} tried · ${p} passed`;
     return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span>${trailLink(`learn-module-python-${i}`, m.title, cls === "done" ? " (done)" : cls === "now" ? " (current)" : "")}<span class="small muted">${esc(meta)}</span></li>`;
   }).join("");
   return `<div class="labpanel">
-    <div class="card stack"><div class="row"><h2>Python Workspace</h2><span class="spacer"></span><span class="small muted">${loaded ? (tried.size || projects || codeIds.size ? `${passed.size} passed · ${projects} project${projects === 1 ? "" : "s"}` : "Not started") : todayData.pythonError ? "Could not be read" : "Opening saved work…"}</span></div>
+    <div class="card stack"><div class="row"><h2>Python Workspace</h2><span class="spacer"></span><span class="small muted">${loaded ? (tried.size || projects || codeIds.size ? `${passed.size} passed · ${projects} project${projects === 1 ? "" : "s"}${todayData.pythonError ? " (not confirmed complete)" : ""}` : todayData.pythonError ? "Progress unavailable" : "Not started") : todayData.pythonError ? "Could not be read" : "Opening saved work…"}</span></div>
       <p class="small muted">Write and run real Python in your browser, on marketing and finance tasks. Real Python runs on this device; some scientific modules need extra packages.</p>
+      ${todayData.pythonError ? `<p class="notice" id="learnPythonStorageNotice" role="status">${esc(todayData.pythonError)} Python progress is not confirmed complete; it is not treated as empty.</p>` : ""}
       <ol class="trail">${trail}</ol>
       <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">${tried.size || codeIds.size || projects ? "Continue Python Workspace →" : "Open Python Workspace →"}</button></div>
     </div>
@@ -2146,6 +2147,11 @@ function passport() {
   const loadNotice = loadProblems.length
     ? `<div class="notice" id="passportLoadError" role="alert"><strong>Some passport sections could not be loaded.</strong>${loadProblems.map((p) => `<p>${esc(p.error)} ${btn("Try again", "retry-load-lab-" + p.lab)}</p>`).join("")}</div>`
     : "";
+  const pyPassportStatus = pythonSaveStatus();
+  const pyPassportStorageIssue = pyPassportStatus.primaryAvailable === false || pyPassportStatus.completeness === "unknown" || pyPassportStatus.completeness === "unreadable" || pyPassportStatus.completeness === "unresolved";
+  const pythonStorageNotice = pyPassportStorageIssue
+    ? `<p class="notice" id="passportPythonStorageNotice" role="status"><strong>Python workspace progress is not confirmed complete:</strong> ${esc(pyPassportStatus.text || "Python storage is unavailable.")} It is not shown as an empty or never-started profile.</p>`
+    : "";
   const sections = registry.passportSections().map(({ lab, html }) => {
     const rows = html.match(/data-practised="(?:true|false)"(?! data-group)/g) ?? [];
     return { lab, html: cardTables(html), total: rows.length, practised: rows.filter((r) => r.includes("true")).length };
@@ -2159,7 +2165,8 @@ function passport() {
       "Local practice only. Mobile knowledge is not synced. Results do not certify professional mastery.",
     ) +
     loadNotice +
-    `${sections.some((x) => x.practised) ? "" : `<div class="section" id="passportStart"><p>Your first exercise puts your first skill here. A few minutes are enough.</p>${todayStartCard("h2")}</div>`}<div class="section panel" id="passportSummary"><h2>Your skills</h2><ul class="atlas-path">${summary}</ul><label class="check"><input type="checkbox" id="passportAll"${passportAll ? " checked" : ""}> Also show the skills not practised yet</label></div><div id="passportLabs"${passportAll ? "" : ' class="only-practised"'}>${labs}</div>` +
+    pythonStorageNotice +
+    `${sections.some((x) => x.practised) || pyPassportStorageIssue ? "" : `<div class="section" id="passportStart"><p>Your first exercise puts your first skill here. A few minutes are enough.</p>${todayStartCard("h2")}</div>`}<div class="section panel" id="passportSummary"><h2>Your skills</h2><ul class="atlas-path">${summary}</ul><label class="check"><input type="checkbox" id="passportAll"${passportAll ? " checked" : ""}> Also show the skills not practised yet</label></div><div id="passportLabs"${passportAll ? "" : ' class="only-practised"'}>${labs}</div>` +
     ` <div class="section panel" id="financeBackup"><div class="sectionhead"><h2>Finance backup (advanced)</h2>${btn("Export Finance data only", "export")}</div>
  <p class="muted tiny">This Finance-only backup keeps your Finance &amp; Analytics progress, attempts, help, notes, simulator games and theme preference, including Finance saves that could not be read. It does not include Python work. To save everything, use Backup in the navigation. Importing adds what is missing and never replaces what you already have.</p>
  <label class="tiny">Restore or merge a Finance backup <input type="file" id="importFile" accept=".json,application/json"></label>
@@ -2380,7 +2387,13 @@ function exportScopeCaveats(scope) {
   }
   if (hasPython) {
     const ps = pythonSaveStatus();
-    if (ps.state !== "saved") caveats.push("Python workspace is not confirmed saved (" + ps.text + "); current unconfirmed Python changes may not be in the file.");
+    if (ps.state !== "saved") {
+      caveats.push(ps.primaryAvailable === false
+        ? "Python workspace is not confirmed complete (" + ps.text + "); this export cannot be presented as a complete backup of Python progress."
+        : "Python workspace is not confirmed saved (" + ps.text + "); current unconfirmed Python changes may not be in the file.");
+    } else if (ps.completeBackupPossible === false || (ps.completeness !== undefined && ps.completeness !== "complete")) {
+      caveats.push("Python workspace completeness could not be confirmed; this export cannot be presented as a complete backup of Python progress.");
+    }
   }
   if (hasAtlas) {
     const as = atlasSaveStatus();
@@ -2647,6 +2660,32 @@ function globalPreviewHtml() {
 }
 // Exact rules kept on the page, in a small scrolling box.
 const referenceBox = (label, html) => `<div class="reference-box" role="region" aria-label="${esc(label)}" tabindex="0">${html}</div>`;
+function pythonCopyStatus() {
+  try {
+    return pythonUI.copyStatus?.() ?? null;
+  } catch {
+    return null;
+  }
+}
+function pythonCopyPanelHtml() {
+  const s = pythonCopyStatus();
+  if (!s) return "";
+  const buttons = [];
+  if (!globalBusy) {
+    if (s.canDownload) buttons.push(btn(s.downloadLabel || "Download this copy", "python-copy-download"));
+    if (s.canAdd) buttons.push(btn("Add this work", "python-copy-add", true));
+    if (s.canKeep) buttons.push(btn("Keep it aside", "python-copy-aside"));
+    if (s.canContinue) buttons.push(btn("Continue with this copy", "python-copy-continue", true));
+  } else {
+    buttons.push('<span class="tag">Working.</span>');
+  }
+  return `<div class="section panel" id="pythonCopyPanel" data-copy-state="${esc(s.kind)}">
+    <h2>${esc(s.title || "Older Python copy")}</h2>
+    <p>${esc(s.message || "")}</p>
+    ${s.readOnly ? '<p class="tiny muted">No action is available in this tab. Nothing has been changed.</p>' : ""}
+    ${buttons.length ? `<div class="actions">${buttons.join("")}</div>` : ""}
+  </div>`;
+}
 function backupPage() {
   if (!globalBackup) {
     if (!globalBackupError && !globalBackupPromise) {
@@ -2675,6 +2714,10 @@ function backupPage() {
   <li><strong>ATLAS</strong> — ${atlasAvailable ? `available (dedicated IndexedDB${isAtlasHosted() ? "" : ", local development opt-in <code>?atlas=1</code>"}): HTML/CSS drafts, revision history, attempts, help events, evaluation references and project, plus saved JavaScript Module 2 drafts, code revisions, evaluated attempts and assistance history. Saved JavaScript data is preserved and included in native ATLAS v2 and global version 2 backups even when the JavaScript editor is unavailable.` : "<strong>unavailable in this normal mode</strong>: ATLAS is disabled and exposed only with the local development opt-in <code>?atlas=1</code> on loopback. A complete global version 2 backup cannot be produced here; the version 1 compatibility export excludes ATLAS explicitly."}</li>
   <li><strong>Preferences</strong> — available (localStorage): supported theme and Python editor preferences.</li>
   </ul>`;
+  const pyBackupStatus = pythonSaveStatus();
+  const pythonStorageCaveat = pyBackupStatus.primaryAvailable === false || pyBackupStatus.completeness === "unresolved" || pyBackupStatus.state === "storage-error"
+    ? `<p class="notice" id="pythonBackupCaveat" role="status"><strong>Python storage is degraded:</strong> ${esc(pyBackupStatus.text || "IndexedDB is unavailable.")} A complete global version 2 backup cannot be produced until Python storage is confirmed complete. Native Python and global version 1 compatibility exports remain available and will be recorded as not confirmed complete.</p>`
+    : "";
   const primaryButtons = atlasAvailable
     ? btn("Export all my Skilltrail data (global v2)", "global-export", true)
     : btn("Export all my Skilltrail data (global v1 compatibility — ATLAS unavailable)", "global-export", true);
@@ -2683,8 +2726,10 @@ function backupPage() {
     globalOutcomeHtml() +
     globalJournalHtml() +
     status +
+    pythonCopyPanelHtml() +
     `<div class="section panel card" id="exportPanel"><h2>Save a copy of your work</h2>
   <p>Your work is in this browser only. If you clear its data or lose this device, it is gone. Save a file from time to time and keep it somewhere else.</p>
+  ${pythonStorageCaveat}
   <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : primaryButtons}</div>
   ${forgetsAfterAWeek() ? `<p class="notice" id="weekNotice">${WEEK_TEXT}</p>` : ""}
   <div class="section" id="keepWork" role="status" tabindex="-1"></div>
@@ -2705,6 +2750,59 @@ function backupPage() {
   <p class="tiny muted" id="globalV2LimitsNote"><strong>Global version 2 (complete) limits:</strong> the global file is limited to ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} UTF-8 bytes of the final indented JSON; Finance, Python and ATLAS sections each have a strict limit of 5,000,000 UTF-8 bytes (ATLAS measured on its canonical indented native backup). If a section exceeds a version 2 limit, no data is truncated: the version 2 export is refused with an explicit message, and the global version 1 compatibility export and native Finance, Python and ATLAS exports remain available.</p>
   <p class="tiny muted">Finance (localStorage), Python (IndexedDB), ATLAS (dedicated IndexedDB) and preferences are separate browser stores and engines: an import is applied section by section with a small SHA-256-bound recovery journal, not as one cross-engine transaction. If an import fails or the page closes early, select the same backup again to finish; already imported records are skipped. Global version 1 backups and journals remain readable and importable.</p>`)}</div>`
   );
+}
+async function handlePythonCopyAction(action) {
+  if (globalBusy) return;
+  if (action === "python-copy-download") {
+    try {
+      const text = pythonUI.localCopyText();
+      if (text == null) throw Error("No older Python copy is available to download.");
+      downloadText("skilltrail-python-local-copy.txt", text);
+      backupStatusKind = "status";
+      backupStatusText = "Downloaded the older Python copy exactly as it is kept on this device.";
+    } catch (e) {
+      backupStatusKind = "error";
+      backupStatusText = "Python copy download failed: " + (e?.message ?? e) + " No file was produced.";
+    }
+    if (page === "backup") renderKeepingFocus();
+    return;
+  }
+  globalBusy = true;
+  globalOutcome = null;
+  backupStatusKind = "status";
+  backupStatusText = action === "python-copy-add"
+    ? "Adding the older Python copy to your saved work..."
+    : action === "python-copy-aside"
+      ? "Keeping the older Python copy aside..."
+      : "Preparing to continue with this copy...";
+  if (page === "backup") render();
+  let reload = false;
+  try {
+    const result = action === "python-copy-add"
+      ? await pythonUI.addLocalCopy()
+      : action === "python-copy-aside"
+        ? await pythonUI.keepLocalCopyAside()
+        : await pythonUI.continueWithLocalCopy();
+    if (result?.needsReload) {
+      reload = true;
+    } else {
+      backupStatusKind = "success";
+      backupStatusText = result?.message || "Done.";
+    }
+    refreshTodayData(true);
+  } catch (e) {
+    backupStatusKind = "error";
+    backupStatusText = (action === "python-copy-add"
+      ? "Add this work failed: "
+      : action === "python-copy-aside"
+        ? "Keep it aside failed: "
+        : "Continue failed: ") + (e?.message ?? e);
+    refreshTodayData(true);
+  } finally {
+    globalBusy = false;
+    if (reload) location.reload();
+    else if (page === "backup") renderKeepingFocus();
+  }
 }
 async function exportGlobal({ version = null } = {}) {
   if (globalBusy) return;
@@ -3513,6 +3611,11 @@ document.addEventListener("click", (e) => {
     }
     case "global-export-python":
       return void exportPythonOnly();
+    case "python-copy-download":
+    case "python-copy-add":
+    case "python-copy-aside":
+    case "python-copy-continue":
+      return void handlePythonCopyAction(a);
     case "global-import-cancel":
       globalImport = null;
       globalPreviewError = "";
@@ -3897,19 +4000,45 @@ function ensureGlobalBackup() {
   return globalBackupPromise;
 }
 
+// QA13.1-LIVE-001: while python/ui.mjs is opening, its storage is handed over
+// from pythonSummary. Data reads and exports must never observe the summary
+// after it was closed for that handover: wait for the runtime that is already
+// loading, then read the same confirmed storage. A failed load leaves the
+// summary in charge (it safely reopens the confirmed document).
+async function withPythonRuntimeOrSummary(method, args, fallback) {
+  if (pythonRuntime) return pythonRuntime[method](...args);
+  if (pythonRuntimePromise) {
+    try {
+      const runtime = await pythonRuntimePromise;
+      if (runtime) return runtime[method](...args);
+    } catch {}
+    if (pythonRuntime) return pythonRuntime[method](...args);
+  }
+  return fallback();
+}
 const pythonUI = {
-  prepare: () => (pythonRuntime ? pythonRuntime.prepare() : pythonSummary.prepare()),
-  whenReady: () => (pythonRuntime ? pythonRuntime.whenReady() : loadPythonRuntime().then((rt) => rt.whenReady())),
-  todaySummary: () => (pythonRuntime ? pythonRuntime.todaySummary() : pythonSummary.todaySummary()),
+  prepare: () => withPythonRuntimeOrSummary("prepare", [], () => pythonSummary.prepare()),
+  whenReady: () => (pythonRuntime ? pythonRuntime.whenReady() : (pythonRuntimePromise ?? loadPythonRuntime()).then((rt) => rt.whenReady())),
+  todaySummary: () => withPythonRuntimeOrSummary("todaySummary", [], () => pythonSummary.todaySummary()),
   pendingSessionDraft: () => (pythonRuntime ? pythonRuntime.pendingSessionDraft() : pythonSummary.pendingSessionDraft()),
-  saveStatus: () => (pythonRuntime ? pythonRuntime.saveStatus() : pythonSummary.saveStatus()),
-  flushPending: () => (pythonRuntime ? pythonRuntime.flushPending() : pythonSummary.flushPending()),
-  exportNativeBackup: (...a) => (pythonRuntime ? pythonRuntime.exportNativeBackup(...a) : pythonSummary.exportNativeBackup(...a)),
-  exportCompleteBackup: (...a) => (pythonRuntime ? pythonRuntime.exportCompleteBackup(...a) : pythonSummary.exportCompleteBackup(...a)),
-  dataSnapshot: () => (pythonRuntime ? pythonRuntime.dataSnapshot() : pythonSummary.dataSnapshot()),
-  applyBackupText: (text) => (pythonRuntime ? pythonRuntime.applyBackupText(text) : pythonSummary.applyBackupText(text)),
+  saveStatus: () => {
+    if (pythonRuntime) return pythonRuntime.saveStatus();
+    if (pythonRuntimePromise) return { state: "loading", text: "Opening your saved Python work." };
+    return pythonSummary.saveStatus();
+  },
+  flushPending: () => withPythonRuntimeOrSummary("flushPending", [], () => pythonSummary.flushPending()),
+  exportNativeBackup: (...a) => withPythonRuntimeOrSummary("exportNativeBackup", a, () => pythonSummary.exportNativeBackup(...a)),
+  exportCompleteBackup: (...a) => withPythonRuntimeOrSummary("exportCompleteBackup", a, () => pythonSummary.exportCompleteBackup(...a)),
+  dataSnapshot: () => withPythonRuntimeOrSummary("dataSnapshot", [], () => pythonSummary.dataSnapshot()),
+  applyBackupText: (text) => withPythonRuntimeOrSummary("applyBackupText", [text], () => pythonSummary.applyBackupText(text)),
+  addLocalCopy: (...a) => withPythonRuntimeOrSummary("addLocalCopy", a, () => pythonSummary.addLocalCopy(...a)),
+  keepLocalCopyAside: (...a) => withPythonRuntimeOrSummary("keepLocalCopyAside", a, () => pythonSummary.keepLocalCopyAside(...a)),
+  continueWithLocalCopy: (...a) => withPythonRuntimeOrSummary("continueWithLocalCopy", a, () => pythonSummary.continueWithLocalCopy(...a)),
+  copyStatus: () => (pythonRuntime ? pythonRuntime.copyStatus?.() ?? null : pythonSummary.copyStatus()),
+  localCopyText: () => (pythonRuntime ? pythonRuntime.localCopyText?.() ?? null : pythonSummary.localCopyText()),
   keepDraft: () => pythonRuntime?.keepDraft?.(),
   storageReport: () => (pythonRuntime ? pythonRuntime.storageReport() : pythonSummary.storageReport()),
+  storageHealth: () => (pythonRuntime ? pythonRuntime.storageHealth() : pythonSummary.storageHealth()),
   statusOf: (id) => (pythonRuntime ? pythonRuntime.statusOf(id) : pythonSummary.statusOf(id)),
   render: (page) => (pythonRuntime ? pythonRuntime.render(page) : null),
   crumb: (page) => (pythonRuntime ? pythonRuntime.crumb(page) : "Python workspace"),
@@ -4267,7 +4396,11 @@ export function interpretEngineSaveStatus(status, label = "Engine") {
   const state = normalizeSaveState(status?.state);
   if (!state) return { state: "notsaved", text: `Not saved — ${label} saving status could not be confirmed.` };
   const text = typeof status?.text === "string" && status.text ? status.text : ENGINE_SAVE_TEXT[state];
-  return { state, text };
+  const out = { state, text };
+  for (const key of ["primaryAvailable", "completeness", "completeBackupPossible", "fallback", "fallbackKind", "fallbackWriteConfirmed"]) {
+    if (status && status[key] !== undefined) out[key] = status[key];
+  }
+  return out;
 }
 function financeHasUnsavedDrafts() {
   if (!state) return false;
@@ -4620,7 +4753,15 @@ function start(writable) {
       `<p class="tiny">${differ} record${differ === 1 ? "" : "s"} from an older save differ${differ === 1 ? "s" : ""} from the version already saved here. The saved version was kept; the older save is unchanged. ${btn("Export backup", "export")}</p>`,
     );
   render();
-  pythonUI.prepare();
+  const pythonPrepare = pythonUI.prepare();
+  if (pythonPrepare?.then) {
+    pythonPrepare.then(() => {
+      scheduleSaveIndicatorUpdate();
+      if (page === "backup") renderKeepingFocus();
+    }).catch(() => {
+      if (page === "backup") renderKeepingFocus();
+    });
+  }
   atlasUI?.prepare();
   refreshTodayData(true);
   const retryIntent = takeLabRetryIntent();

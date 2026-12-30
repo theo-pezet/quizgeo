@@ -14,7 +14,9 @@ import { MODULES, PARTS, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from
 import { FIRST_LINES } from "./content/first-lines.mjs";
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
-import { openIdbStorage } from "./idb.mjs";
+import { openIdbStorage, classifyLocalFallback, fallbackNotice, rememberPrimaryConfirmed, storageHealth, createFallbackStorage } from "./idb.mjs";
+import { reconcileOnOpen } from "./reconcile.mjs";
+import { addLocalCopyAction, continueWithLocalCopyAction, copyStatus as copyStatusOf, keepLocalCopyAsideAction, readLocalCopy } from "./copy-recovery.mjs";
 import { rescueHtml } from "../rescue.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
@@ -67,6 +69,7 @@ export function createPythonUI(ctx) {
   let backing = null; // { storage, report, notice }
   let storageNotice = ctx.initialStorageNotice ?? null;
   let preparing = null;
+  let copyActionPromise = null;
   function prepare() {
     preparing ??= initStorage();
     return preparing;
@@ -74,36 +77,56 @@ export function createPythonUI(ctx) {
   async function initStorage() {
     const writable = ctx.writable();
     try {
-      const b = await openIdbStorage({ legacy: ctx.storage(), validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
+      const legacy = ctx.storage();
+      const b = await openIdbStorage({ legacy, validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
+      rememberPrimaryConfirmed(legacy);
       backing = b;
       b.onError((e) => {
         store?.fail(e);
         setStatus(e.message);
       });
-      if (b.report.legacyChanged && writable) {
-        // An older Academy tab saved format 1 after the migration: merge it
-        // in with the import rules (nothing already here is overwritten).
-        try {
-          const r = mergeBackup(st(), JSON.stringify({ format: BACKUP_FORMAT, version: 2, data: JSON.parse(b.report.legacyText) }));
-          await b.flush();
-          if (!b.error()) await b.acceptLegacy(b.report.legacyText);
-          storageNotice = "Work saved by an older version of this page was added to your Python work." + (r.conflicts.length ? ` ${r.conflicts.length} item(s) differed: the version already here was kept.` : "");
-        } catch (e) {
-          storageNotice = "Work saved by an older version of this page could not be added (" + (e?.message ?? e) + "). It is kept as it was.";
-        }
+      const rec = await reconcileOnOpen({ store: st(), backing, report: b.report, legacy, writable });
+      if (rec.handled && rec.ok) {
+        b.report.fallbackWork = false;
+        b.report.legacyChanged = false;
+        b.report.unresolvedLegacy = false;
+        b.report.legacyReason = null;
+        if (rec.notice) storageNotice = rec.notice;
+      } else if (rec.unresolved) {
+        b.report.unresolvedLegacy = true;
+        b.report.legacyReason = rec.notice || b.report.legacyReason || "An older local Python copy is not reconciled.";
+        storageNotice = rec.notice || b.report.legacyReason;
+      } else if (rec.notice) {
+        storageNotice = rec.notice;
       }
     } catch (e) {
-      backing = { storage: ctx.storage(), report: { mode: "localstorage", reason: String(e?.message ?? e) } };
+      const rawStorage = ctx.storage();
+      const info = classifyLocalFallback({ storage: rawStorage, error: e, validate: (t) => validateDoc(JSON.parse(t)) });
+      const storage = info.writable ? createFallbackStorage(rawStorage) : rawStorage;
+      backing = {
+        storage,
+        writable: info.writable,
+        report: {
+          mode: "localstorage",
+          reason: String(e?.message ?? e),
+          fallbackKind: info.kind,
+          fallbackWritable: info.writable,
+          fallbackProblem: info.problem,
+          fallbackState: info.fallbackState ?? null,
+          fallbackDivergence: info.divergence ?? null,
+          idbUsed: Boolean(info.idbUsed),
+          fallbackErrorName: e?.name ?? null,
+        },
+      };
       storageNotice =
         e?.name === "LegacyUnreadable"
           ? "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched."
-          : "This browser could not open its database (IndexedDB), so your Python work is saved in the older, smaller storage. Export it regularly.";
+          : fallbackNotice(info.kind, info);
     }
     if (writable) await restoreDraft();
     ctx.rerender?.();
     return backing.report;
   }
-
   // QA-002: code typed in a read-only tab survives "Resume saving here".
   // Kept in sessionStorage (this tab only, gone when it closes), then saved
   // once the reloaded tab may write. Never overwrites: a new revision.
@@ -143,7 +166,27 @@ export function createPythonUI(ctx) {
     } else storageNotice = "The code you typed while this tab was read-only could not be saved yet. It is still kept in this tab: reload once more to try again.";
   }
   // Before the database is open: a read-only look (never cached).
-  const st = () => (backing ? (store ??= openPythonStore(backing.storage, { writable: ctx.writable() })) : openPythonStore(ctx.storage(), { writable: false }));
+  function storeForBacking() {
+    if (store) return store;
+    const canWrite = ctx.writable() && backing.writable !== false;
+    store = openPythonStore(backing.storage, { writable: canWrite });
+    if (backing.writable === false && backing.report?.fallbackProblem && !/could not be read/i.test(store.problem() ?? "")) {
+      store.fail(backing.report.fallbackProblem);
+    }
+    return store;
+  }
+  const st = () => (backing ? storeForBacking() : openPythonStore(ctx.storage(), { writable: false }));
+  const storedSavedState = () => {
+    const health = backing ? storageHealth(backing, st()) : null;
+    if (health?.completeness === "unresolved") return "storage-error";
+    return backing?.report?.mode === "localstorage" ? "storage-error" : "saved";
+  };
+  const storedSavedText = () => {
+    const health = backing ? storageHealth(backing, st()) : null;
+    if (health?.completeness === "unresolved") return "Saved here, but an older local copy is not reconciled";
+    return backing?.report?.mode === "localstorage" ? "Saved in older storage only (not a complete backup)" : "Saved on this device";
+  };
+  const currentHealth = () => (backing ? storageHealth(backing, st()) : { mode: null, primaryAvailable: null, completeness: "loading", completeBackupPossible: false, fallback: false });
 
   client.on((ev) => {
     if (ev.type === "restarted") setStatus("Python restarted (your code is still in the editor).");
@@ -394,8 +437,8 @@ export function createPythonUI(ctx) {
     const stt = status(s, ex.id);
     const failed = s.readOnly() ? null : s.problem() ?? backing?.error?.()?.message;
     const saving = showSavingAgain();
-    const saveText = saving ? "Saving…" : s.readOnly() ? "Not saved in this tab" : failed ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : s.code(ex.id) !== undefined ? "Saved on this device" : "";
-    const saveState = saving ? "saving" : s.readOnly() ? "readonly" : failed ? "notsaved" : s.code(ex.id) !== undefined ? "saved" : "";
+    const saveText = saving ? "Saving…" : s.readOnly() ? "Not saved in this tab" : failed ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : s.code(ex.id) !== undefined ? storedSavedText() : "";
+    const saveState = saving ? "saving" : s.readOnly() ? "readonly" : failed ? "notsaved" : s.code(ex.id) !== undefined ? storedSavedState() : "";
     const phase = currentRunPhase();
     const isQuestions = ex.kind === "questions";
     // On a phone, another exercise opens on what to do, not on an empty console.
@@ -972,8 +1015,8 @@ export function createPythonUI(ctx) {
       el.dataset.state = "notsaved";
       el.textContent = "Not saved: " + (e.message ?? e);
     } else {
-      el.dataset.state = "saved";
-      el.textContent = "Saved on this device";
+      el.dataset.state = storedSavedState();
+      el.textContent = storedSavedText();
       whenReleased("py-versions", refreshVersions);
     }
   }
@@ -1061,6 +1104,10 @@ export function createPythonUI(ctx) {
   }
   async function exportCompleteBackup(at = new Date().toISOString()) {
     await prepare();
+    const health = currentHealth();
+    if (!health.primaryAvailable || health.completeness !== "complete") {
+      throw Error("Python storage is not confirmed complete (" + (health.reason || "IndexedDB is unavailable") + "). A complete global version 2 backup was not produced.");
+    }
     if (!ctx.writable() || st().readOnly()) {
       throw Error("Python saving is disabled in this tab (read-only or another tab active). A complete global version 2 backup requires the active writable tab; no complete backup was produced.");
     }
@@ -1087,8 +1134,21 @@ export function createPythonUI(ctx) {
     const readOnly = Boolean(s.readOnly());
     const unreadable = Boolean(problem && (!readOnly || /could not be read/i.test(problem)));
     const fallback = backing?.report?.mode === "localstorage" ? storageNotice || backing.report.reason || "Python primary storage could not be opened." : null;
-    const error = unreadable ? problem : backing?.error?.()?.message ?? fallback;
-    return { data: structuredClone(s.data), readOnly, problem, error, storageNotice: storageNotice ?? null };
+    const health = storageHealth(backing, s);
+    const error = unreadable ? problem : backing?.error?.()?.message ?? fallback ?? (health.completeness === "unresolved" ? health.reason || "An older local Python copy is not reconciled." : null);
+    return {
+      data: structuredClone(s.data),
+      readOnly,
+      problem,
+      error,
+      storageNotice: storageNotice ?? null,
+      primaryAvailable: health.primaryAvailable,
+      completeness: health.completeness,
+      completeBackupPossible: health.completeBackupPossible,
+      fallback: health.fallback,
+      fallbackKind: health.fallbackKind,
+      storage: health,
+    };
   }
   async function applyBackupText(text) {
     await prepare();
@@ -1312,7 +1372,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   <p class="tiny muted">Your test files (test_*.py, tests/…) run with Skilltrail's small test runner: test_ functions and assert, no pytest fixtures. The export runs with pytest on your computer.</p>
  </section>
  <section class="ws-main pyeditor" aria-label="Code">
-  <div class="between"><span class="pyfile">${esc(pj.path)}</span><span class="tiny muted" id="pySaved" role="status" data-state="${s.readOnly() ? "readonly" : failed ? "notsaved" : saving ? "saving" : "saved"}">${esc((failed && pj.message !== NOT_REPLACED ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : pj.message) || (s.readOnly() ? "Not saved in this tab" : saving ? "Saving…" : "Saved on this device"))}</span></div>
+  <div class="between"><span class="pyfile">${esc(pj.path)}</span><span class="tiny muted" id="pySaved" role="status" data-state="${s.readOnly() ? "readonly" : failed ? "notsaved" : saving ? "saving" : storedSavedState()}">${esc((failed && pj.message !== NOT_REPLACED ? "Not saved: " + failed.replace(/^Not saved:?\s*/i, "") : pj.message) || (s.readOnly() ? "Not saved in this tab" : saving ? "Saving…" : storedSavedText()))}</span></div>
   <textarea id="pyCode" data-project="${esc(p.id)}" data-path="${esc(pj.path)}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" aria-label="${esc(pj.path)}" aria-describedby="pyKeys">${esc(headOf(f))}</textarea>
   <p class="tiny muted" id="pyKeys">Tab indents · Shift+Tab unindents · Run ${esc(p.entry)} with Ctrl/⌘+Enter or the Run button · Esc then Tab leaves the editor</p>
   <div class="actions">
@@ -1977,6 +2037,10 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
         return exportNativeBackup()
           .then((b) => {
             download(`skilltrail-python-${b.exportedAt.slice(0, 10)}.json`, new Blob([JSON.stringify(b, null, 1)], { type: "application/json" }));
+            if (backing?.report?.mode === "localstorage") {
+              storageNotice = "Python recovery backup downloaded from older local storage. It is not a confirmed complete backup and may be out of date.";
+              ctx.rerender?.();
+            }
             ctx.onNativeExportInitiated?.("pythonNative");
           })
           .catch((e) => {
@@ -2135,7 +2199,11 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
       })
       .join("");
     const review = s.review("utm-url-cleaner");
-    return `<div class="section panel" id="pyPassport"><h2>Python</h2>${unresolvedNotice(ev)}<p class="muted tiny">Each row is a skill and what was shown: reading, writing, debugging, building tests. A passing test shows only the skill it was written for, on the cases it checks — not every notion the program uses. Running a program is not evidence. “Retained” needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart: passing the same program again on new data checks that it generalises, not that you remember. Local tests can be bypassed: this is a practice record, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Evidence</th><th>Proofs</th><th>To go further</th></tr></thead><tbody>${rows}</tbody></table></div>
+    const hp = currentHealth();
+    const storageWarning = hp.primaryAvailable === false || hp.completeness === "unreadable" || hp.completeness === "unresolved"
+      ? `<p class="notice" id="pyPassportStorageNotice" role="alert">${hp.completeness === "unreadable" ? "Your saved Python work could not be read, so it is not shown as empty; nothing will be saved over it." : hp.completeness === "unresolved" ? "An older local Python copy is not reconciled with your saved work; both copies are kept and a complete backup is not claimed until this is resolved." : "IndexedDB is unavailable, so Python progress shown here is not confirmed complete; it is not treated as empty."}</p>`
+      : "";
+    return `<div class="section panel" id="pyPassport"><h2>Python</h2>${storageWarning}${unresolvedNotice(ev)}<p class="muted tiny">Each row is a skill and what was shown: reading, writing, debugging, building tests. A passing test shows only the skill it was written for, on the cases it checks — not every notion the program uses. Running a program is not evidence. “Retained” needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart: passing the same program again on new data checks that it generalises, not that you remember. Local tests can be bypassed: this is a practice record, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Evidence</th><th>Proofs</th><th>To go further</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="tiny">Project · UTM and URL cleaner: ${review ? `review grid ${review.checked.length}/7 (self-assessed, not scored)` : "not reviewed yet"}.</p>
 <p class="muted tiny">Python evidence policy v${PY_POLICY.version}, questions v${QUESTION_POLICY.version}: right answers given less than ${QUESTION_POLICY.correctionDays} days after reading their correction count “with help”. ${btn("Open the Python workspace", "py-home")}</p></div>`;
   }
@@ -2169,27 +2237,135 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
   function pendingSessionDraft() {
     return pendingPythonSessionDraft(globalThis.sessionStorage, backing ? st() : null);
   }
+  function serializedCopyAction(fn) {
+    if (copyActionPromise) return copyActionPromise;
+    const pending = (async () => {
+      try {
+        return await fn();
+      } finally {
+        if (copyActionPromise === pending) copyActionPromise = null;
+      }
+    })();
+    copyActionPromise = pending;
+    return pending;
+  }
+
+  function copyStatus() {
+    if (!backing) return null;
+    const s = st();
+    return copyStatusOf({
+      report: backing.report,
+      legacy: ctx.storage(),
+      savedData: s.data,
+      writable: ctx.writable(),
+      storeReadOnly: s.readOnly(),
+    });
+  }
+
+  async function addLocalCopy(now = () => new Date().toISOString()) {
+    return serializedCopyAction(async () => {
+      await prepare();
+      const result = await addLocalCopyAction({
+        store: st(),
+        backing,
+        legacy: ctx.storage(),
+        report: backing.report,
+        writable: ctx.writable(),
+        now,
+      });
+      storageNotice = result.message;
+      return result;
+    });
+  }
+
+  async function keepLocalCopyAside(now = () => new Date().toISOString()) {
+    return serializedCopyAction(async () => {
+      await prepare();
+      const result = await keepLocalCopyAsideAction({
+        backing,
+        legacy: ctx.storage(),
+        report: backing.report,
+        writable: ctx.writable(),
+        now,
+      });
+      storageNotice = result.message;
+      return result;
+    });
+  }
+
+  async function continueWithLocalCopy(now = () => new Date().toISOString()) {
+    return serializedCopyAction(async () => {
+      await prepare();
+      const result = continueWithLocalCopyAction({
+        legacy: ctx.storage(),
+        report: backing.report,
+        writable: ctx.writable(),
+        now,
+      });
+      storageNotice = result.message;
+      return result;
+    });
+  }
+
   // Lightweight synchronous status for the global save indicator (no I/O).
   function saveStatus() {
-    if (!backing) return { state: "loading", text: "Opening your saved Python work…" };
+    if (!backing) {
+      return { state: "loading", text: "Opening your saved Python work…", primaryAvailable: null, completeness: "loading", completeBackupPossible: false, fallback: false, fallbackKind: null, fallbackWriteConfirmed: false };
+    }
     const s = st();
+    const health = storageHealth(backing, s);
+    const fields = {
+      primaryAvailable: health.primaryAvailable,
+      completeness: health.completeness,
+      completeBackupPossible: health.completeBackupPossible,
+      fallback: health.fallback,
+      fallbackKind: health.fallbackKind,
+      fallbackWriteConfirmed: false,
+    };
     const err = backing.error?.();
-    if (err) return { state: "notsaved", text: "Not saved: " + (err.message ?? err) };
+    if (health.fallback) {
+      if (err) return { state: "notsaved", text: "Not saved: " + (err.message ?? err), ...fields };
+      if (health.unreadable) return { state: "storage-error", text: "Storage error: " + (s.problem() ?? "Python storage could not be read."), ...fields };
+      if (health.fallbackKind === "archive") {
+        return { state: "storage-error", text: "Storage error: IndexedDB is unavailable. The older local copy is shown for recovery only and is not confirmed complete.", ...fields };
+      }
+      if (s.readOnly()) return { state: "readonly", text: s.problem() ?? "Read-only \u2014 saving is paused in this tab.", ...fields };
+      const el = document.getElementById("pySaved");
+      const domState = el?.dataset.state;
+      if (domState === "saving" || timer || pendingEdit || savingWrites > 0 || backing.writing?.()) return { state: "saving", text: "Saving…", ...fields };
+      if (domState === "notsaved") return { state: "notsaved", text: el.textContent || "Not saved", ...fields };
+      if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem(), ...fields };
+      if (hasUncoveredPythonSessionDraft(globalThis.sessionStorage, s)) {
+        return { state: "notsaved", text: "Not saved - Python code kept in this tab only has not been saved to storage yet.", ...fields };
+      }
+      return {
+        state: "storage-error",
+        text: health.fallbackKind === "legacy"
+          ? "Storage error: IndexedDB is unavailable. Your work is saved in the older local storage only, not confirmed complete."
+          : health.fallbackKind === "fallback"
+            ? "Storage error: IndexedDB is unavailable. Work saved in older local storage is waiting to be reconciled and is not confirmed complete."
+            : "Storage error: IndexedDB is unavailable. Python progress is not confirmed complete.",
+        ...fields,
+        fallbackWriteConfirmed: health.fallbackWriteConfirmed,
+      };
+    }
+    if (err) return { state: "notsaved", text: "Not saved: " + (err.message ?? err), ...fields };
     if (s.readOnly()) {
       const problem = s.problem();
-      if (problem && /could not be read/i.test(problem)) return { state: "storage-error", text: "Storage error: " + problem };
-      return { state: "readonly", text: problem ?? "Read-only — saving is paused in this tab." };
+      if (problem && /could not be read/i.test(problem)) return { state: "storage-error", text: "Storage error: " + problem, ...fields };
+      return { state: "readonly", text: problem ?? "Read-only — saving is paused in this tab.", ...fields };
     }
-    if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem() };
+    if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem(), ...fields };
+    if (health.completeness === "unresolved") return { state: "storage-error", text: "Storage error: " + (health.reason || "An older local Python copy is not reconciled."), ...fields };
     const el = document.getElementById("pySaved");
     const domState = el?.dataset.state;
-    if (domState === "saving" || timer || pendingEdit || savingWrites > 0 || backing.writing?.()) return { state: "saving", text: "Saving…" };
-    if (domState === "notsaved") return { state: "notsaved", text: el.textContent || "Not saved" };
-    if (domState === "readonly") return { state: "readonly", text: el.textContent || "Read-only" };
+    if (domState === "saving" || timer || pendingEdit || savingWrites > 0 || backing.writing?.()) return { state: "saving", text: "Saving…", ...fields };
+    if (domState === "notsaved") return { state: "notsaved", text: el.textContent || "Not saved", ...fields };
+    if (domState === "readonly") return { state: "readonly", text: el.textContent || "Read-only", ...fields };
     if (hasUncoveredPythonSessionDraft(globalThis.sessionStorage, s)) {
-      return { state: "notsaved", text: "Not saved - Python code kept in this tab only has not been saved to storage yet." };
+      return { state: "notsaved", text: "Not saved - Python code kept in this tab only has not been saved to storage yet.", ...fields };
     }
-    return { state: "saved", text: "Saved on this device" };
+    return { state: "saved", text: "Saved on this device", ...fields };
   }
-  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, keepDraft, pendingSessionDraft, storageReport: () => backing?.report ?? null, saveStatus, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, addLocalCopy, keepLocalCopyAside, continueWithLocalCopy, copyStatus, localCopyText: () => readLocalCopy(ctx.storage()), keepDraft, pendingSessionDraft, storageReport: () => (backing ? { ...(backing.report ?? {}), ...currentHealth() } : null), storageHealth: () => currentHealth(), saveStatus, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }
