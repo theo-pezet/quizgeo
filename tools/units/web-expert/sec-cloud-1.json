@@ -1,0 +1,1246 @@
+{
+ "unit": {
+  "id": "sec-cloud-1",
+  "subjectId": "secu",
+  "topic": "secu-pro",
+  "world": "secu-w4",
+  "title": "Hosting, outages and backups",
+  "description": "Expert level: floods by layer, servers reachable behind their shield, cloud rights, runaway bills, stolen names, certificates, attacked backups and suppliers that fail"
+ },
+ "cards": [
+  {
+   "slug": "which-floor-is-full",
+   "level": "avance",
+   "term": "Which floor is full?",
+   "definition": "A flood can fill the line with data, use up the connections of a machine, or ask for pages which are heavy to compute. The first is stopped upstream, at the host or the shield. The last looks like ordinary visits, and is dealt with near the application. Find the floor before choosing the remedy.",
+   "example": "Line at 5%, processor at 100%: it is not the line.",
+   "alts": [
+    "Saturation of the network, the connections or the application: three different remedies."
+   ]
+  },
+  {
+   "slug": "door-behind-the-shield",
+   "level": "avance",
+   "term": "Door behind the shield",
+   "definition": "A shield in front of the site is useless if the server also answers anyone who knows its own address. This address leaks: old DNS records, emails sent by the server, a forgotten subdomain. Refuse any visit that does not come through the shield, and change the address if it was known before.",
+   "example": "The site is protected, http://203.0.113.9 answers too.",
+   "alts": [
+    "A server that can be reached directly, without going through its protection."
+   ]
+  },
+  {
+   "slug": "shield-shared-with-others",
+   "level": "avance",
+   "term": "Shield shared with others",
+   "definition": "Accepting only the addresses of your protection service is a good start. But all its customers share them: an attacker can open an account there and aim at your server. Add a proof specific to you: a certificate, or a tunnel that your server opens itself, with no door open to the outside.",
+   "example": "Allowed address, but another customer: refused without proof.",
+   "alts": [
+    "The addresses of a protection service do not prove that the visit comes from your own account."
+   ]
+  },
+  {
+   "slug": "cheap-for-them-dear-for-you",
+   "level": "avance",
+   "term": "Cheap for them, dear for you",
+   "definition": "A search without a filter, a PDF, a page that is never in the cache: one line for the visitor, two seconds of calculation for you. Fifty visitors a second are enough to bring down a site which holds 10,000 on its home page. Look for these pages, limit them separately, and prepare their answer.",
+   "example": "/search?q=a costs 400 times the home page.",
+   "alts": [
+    "A page that a tiny request obliges the server to compute at length."
+   ]
+  },
+  {
+   "slug": "page-kept-for-the-wrong-one",
+   "level": "avance",
+   "term": "Page kept for the wrong one",
+   "definition": "A shared cache gives the next visitor what it kept for the previous one. If it keeps the page \"My account\", everyone sees that of Ana. Mark personal answers \"no-store\" or \"private\", decide by a rule of the server and not by the end of the address, and test with two accounts.",
+   "example": "Bob opens /account and reads the address of Ana.",
+   "alts": [
+    "A personal answer stored by a shared cache, then given to somebody else."
+   ]
+  },
+  {
+   "slug": "right-that-gives-rights",
+   "level": "avance",
+   "term": "Right that gives rights",
+   "definition": "In a cloud, some modest-looking rights open everything: attaching a role to a machine, changing a policy, creating a key for somebody else. Whoever has them gives themselves the rest. Look for these rights first, reserve them for a few people, and set a ceiling that they cannot exceed.",
+   "example": "\"Only\" allowed to start machines, with the role of their choice.",
+   "alts": [
+    "A permission that allows its holder to obtain all the others."
+   ]
+  },
+  {
+   "slug": "unused-for-90-days",
+   "level": "avance",
+   "term": "Unused for 90 days",
+   "definition": "A right that nobody uses serves only the thief. The records of the cloud say what each account really does: remove the rest, in stages, beginning by observing what would be refused. Beware of rare jobs: the restoration, the annual closing, the emergency. Ask before cutting.",
+   "example": "412 rights given, 9 used in three months.",
+   "alts": [
+    "Reducing permissions to what the records show, without forgetting rare tasks."
+   ]
+  },
+  {
+   "slug": "walls-between-accounts",
+   "level": "avance",
+   "term": "Walls between accounts",
+   "definition": "If everything lives in the same cloud account, a stolen key of a test reaches the shop, and its backups. Separate production, tests and backups in different accounts, with different administrators. A mistake or a theft then stops at a wall, and the bill says who spends what.",
+   "example": "Key of the test stolen: nothing of production is visible.",
+   "alts": [
+    "Separating environments so that an intrusion in one does not open the others."
+   ]
+  },
+  {
+   "slug": "copy-left-in-public",
+   "level": "avance",
+   "term": "Copy left in public",
+   "definition": "The database is well closed, and a copy of its disk, made to help a colleague, is shared with the whole world. Copies, images of machines and exports have their own sharing settings. List them, forbid public sharing for the whole account, and give each copy an owner and an end date.",
+   "example": "Database: private. Snapshot of 3 May: public.",
+   "alts": [
+    "A duplicate whose rights are wider than those of the original."
+   ]
+  },
+  {
+   "slug": "alert-is-not-a-cap",
+   "level": "avance",
+   "term": "Alert is not a cap",
+   "definition": "A budget alert sends a message; at most clouds, it does not stop anything, and the figures arrive late. Between the message and your waking up, the expense continues. For what can run away, set real limits: number of machines, calls per day, automatic stop of what is not vital.",
+   "example": "Alert at 100 euros at 2 am. Bill at 9 am: 2,300.",
+   "alts": [
+    "A notice of expenditure warns, but does not prevent the expense from continuing."
+   ]
+  },
+  {
+   "slug": "machines-nobody-ordered",
+   "level": "avance",
+   "term": "Machines nobody ordered",
+   "definition": "Forty powerful machines in a region where you have nothing: somebody is computing at your expense with a stolen key. The bill is often the first alarm. Cut the key before the machines, otherwise they come back, look in all the regions, and search for what else the key created.",
+   "example": "Region never used, 40 machines, since Saturday.",
+   "alts": [
+    "Resources started by a thief to calculate at the expense of the victim."
+   ]
+  },
+  {
+   "slug": "name-worth-more",
+   "level": "avance",
+   "term": "The name is worth more",
+   "definition": "Whoever controls your domain name receives your emails, obtains certificates for your site, and moves your visitors elsewhere, without touching your servers. Protect the account at the seller of names better than all the rest: second factor resistant to copying, transfer lock, several people warned, automatic renewal.",
+   "example": "Site intact, but the name leads to another server.",
+   "alts": [
+    "Control of the domain gives control of the site, the emails and the certificates."
+   ]
+  },
+  {
+   "slug": "dates-that-cut",
+   "level": "avance",
+   "term": "Dates that cut",
+   "definition": "A certificate, a domain name, a key, a card that pays the hosting: each has an end date, and the site stops that day without any attacker. Public certificates now last 200 days at most, 100 in March 2027, 47 in March 2029. Renew by machine, and watch the date from outside.",
+   "example": "Renewal failed in silence for 30 days: site refused on Sunday.",
+   "alts": [
+    "A breakdown caused by an expiry that nobody was watching."
+   ]
+  },
+  {
+   "slug": "backup-they-delete-first",
+   "level": "avance",
+   "term": "Backup they delete first",
+   "definition": "Before encrypting, attackers look for the copies, with the rights of the administrator that they have stolen. A copy reachable with the same account disappears with the rest. One at least must be out of reach: another account, another password, no deletion possible before a date.",
+   "example": "Admin stolen: site and backups erased in one night.",
+   "alts": [
+    "Copies must resist even whoever has the rights of the administrator."
+   ]
+  },
+  {
+   "slug": "copy-with-the-intruder",
+   "level": "avance",
+   "term": "Copy with the intruder",
+   "definition": "The intruder entered on 2 March, and was seen on the 20th. The copy of the 19th restores the site, and them with it. Look for the date of entry, rebuild the programs from a healthy source, bring back only the data, and check it. Keeping copies over a long period leaves a choice.",
+   "example": "Backup of the 19th: contains the hidden file of the 2nd.",
+   "alts": [
+    "Restoring a backup made after the entry also restores the hidden access."
+   ]
+  },
+  {
+   "slug": "restore-by-the-clock",
+   "level": "avance",
+   "term": "Restore by the clock",
+   "definition": "\"We have backups\" is an assumption until the day you try. Restore for real, in an empty place, with the notes alone, and time it: opening the copy, finding its key, starting everything, checking the orders. The key of the encrypted copy must not be only on the server that has burnt.",
+   "example": "Planned: 2 hours. Tried: 11, of which 6 to find the key.",
+   "alts": [
+    "A complete rehearsal, timed, to know whether and when we really come back."
+   ]
+  },
+  {
+   "slug": "hidden-common-point",
+   "level": "avance",
+   "term": "Hidden common point",
+   "definition": "Two servers, two cities, and the same DNS, the same login service, the same payment card. When the common point falls, both stop. Follow what each one needs in order to start, down to the tools you use to repair. The page that informs customers must live elsewhere.",
+   "example": "Both sites up, nobody can log in.",
+   "alts": [
+    "A dependency shared by elements that were believed to be independent."
+   ]
+  },
+  {
+   "slug": "retry-storm",
+   "level": "avance",
+   "term": "Retry storm",
+   "definition": "The service slows down, and each app tries again at once, three times: the load triples at the worst moment, and a small breakdown becomes a big one. Wait longer after each failure, with a share of chance so that everyone does not come back together, and give up after a few tries.",
+   "example": "1,000 requests a second become 4,000.",
+   "alts": [
+    "Repeated attempts that multiply the load of a service in difficulty."
+   ]
+  },
+  {
+   "slug": "lose-a-little",
+   "level": "avance",
+   "term": "Lose a little",
+   "definition": "When strength is lacking, give up what is secondary to save the essential: no more recommendations, an approximate stock, a queue, but one can still pay. Decide the order calmly, with a switch for each function, and try them. Security is not one of the things that are switched off.",
+   "example": "Reviews hidden, search simplified, payment intact.",
+   "alts": [
+    "Deliberately cutting secondary functions in order to keep the essential ones."
+   ]
+  },
+  {
+   "slug": "attack-breakdown-or-success",
+   "level": "avance",
+   "term": "Attack, breakdown or success?",
+   "definition": "Traffic multiplied by thirty: a flood, a television report, or a loop in your own app? Look at what they do: people arrive from an article, read several pages, buy. Robots repeat one address. A loop comes from your version of yesterday. Blocking everything would drive away the customers of the year.",
+   "example": "30 times more visits, and 25 times more orders: a success.",
+   "alts": [
+    "Reading the behaviour of the traffic before deciding whether to block it."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "The site no longer answers. Where is the problem?",
+   "choices": [
+    "At the application: searches are too heavy",
+    "At the network: the line is full of data",
+    "At the DNS: the name is no longer found",
+    "At the certificate: its date has gone by"
+   ],
+   "explain": "The line is almost empty. A few heavy requests occupy the processor. Limit and prepare the search, a bigger line would change nothing.",
+   "code": {
+    "lang": "text",
+    "src": "line         4% used\nconnections  normal\nprocessor    100%\ntop address  /search?q=a   96%"
+   },
+   "variants": [
+    {
+     "prompt": "Your line to the Internet is 1 Gbps. A flood of 40 Gbps arrives. Which rule on your own server can stop it?",
+     "choices": [
+      "None: the line is full before the server",
+      "The one that refuses the known addresses",
+      "The one that limits the visits per minute",
+      "The one that asks for a password at once"
+     ],
+     "explain": "The sorting has to take place upstream, where there is room: at the host or at a protection service. On the server, it is already too late."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What did the shield forget?",
+   "choices": [
+    "The server also answers without it",
+    "The name of the shop is too short",
+    "The DNS of 2024 has been deleted",
+    "The shop needs a second shield"
+   ],
+   "explain": "The attacker aims at the address, and the shield sees nothing. Accept only what comes through it, then change this address, which is already known.",
+   "code": {
+    "lang": "text",
+    "src": "https://shop.example    shield: ok\nhttp://203.0.113.9      the shop, too\n203.0.113.9  found in a DNS record\n             of 2024"
+   },
+   "variants": [
+    {
+     "prompt": "You put a shield in front of a server whose address has been public for years. What do you also do?",
+     "choices": [
+      "Change the address, and close direct access",
+      "Nothing: the shield hides the past addresses",
+      "Publish the new address, to be transparent",
+      "Remove HTTPS between shield and server"
+     ],
+     "explain": "The histories of the DNS keep the old addresses. Closing direct access is the essential; the new address avoids the floods aimed at the old one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your server accepts only the addresses of your protection service, shared by all its customers. What can an attacker still do?",
+   "choices": [
+    "Go through their own account at this service",
+    "Nothing at all: the addresses are the right ones",
+    "Guess the password of the protection service",
+    "Read the traffic of all the other customers"
+   ],
+   "explain": "Their visit comes from an allowed address, with their own settings, which protect nothing. A certificate specific to your account, or an outgoing tunnel, closes this path.",
+   "variants": [
+    {
+     "prompt": "With a tunnel, the server itself opens the connection to the protection service. What does this change?",
+     "choices": [
+      "No door needs to be open to the Internet",
+      "The server no longer needs to be updated",
+      "Visitors no longer need a secure address",
+      "The site can no longer be slowed by floods"
+     ],
+     "explain": "There is nothing to aim at from outside. The faults of the application remain, and the shield still has to sort the visits."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "One server computes for 2 seconds in all. How many requests of each kind does it take to occupy it?",
+   "choices": [
+    "2000 5",
+    "5 2000",
+    "400 1",
+    "2 800"
+   ],
+   "explain": "Five searches weigh as much as two thousand home pages. A single limit \"requests per minute\" does not see the difference: limit the search separately.",
+   "code": {
+    "lang": "js",
+    "src": "const budget = 2000   // ms\nconst home = 1\nconst search = 400\nconsole.log(budget / home,\n  budget / search)"
+   },
+   "variants": [
+    {
+     "prompt": "A PDF report takes 8 seconds of calculation, and changes once a day. What is the best protection?",
+     "choices": [
+      "Make it once, then serve the ready copy",
+      "Limit it to a thousand requests a minute",
+      "Ask each visitor to wait for 8 seconds",
+      "Move the link to the bottom of the page"
+     ],
+     "explain": "What is prepared costs almost nothing any more, whatever the number of visits. The limit remains useful for what cannot be prepared."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two people, a shared cache. What happened?",
+   "choices": [
+    "Bob received the page of Ana",
+    "Bob received an empty page",
+    "Ana was logged out by Bob",
+    "The cache refused the visit of Bob"
+   ],
+   "explain": "The cache knows the address, not the person. Personal answers must carry no-store (or private), and the rule must be set by the server.",
+   "code": {
+    "lang": "text",
+    "src": "10:00  Ana  /account  computed\n       cache: kept for 10 minutes\n10:03  Bob  /account  from the cache"
+   },
+   "variants": [
+    {
+     "prompt": "Your shared cache keeps everything that ends with \".css\". The server answers /account/x.css with the page \"My account\". What is the danger?",
+     "choices": [
+      "The personal page is kept, then given to all",
+      "The page is displayed without its usual colors",
+      "The style file is downloaded two times over",
+      "The visitor has to log in again on each page"
+     ],
+     "explain": "An attacker sends this link to Ana, then opens it. Keep according to what the server declares, and refuse the addresses that do not exist."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which of these rights opens everything?",
+   "choices": [
+    "C: one gives oneself the admin role",
+    "B: a machine costs money each hour",
+    "A: statistics reveal the visitors",
+    "D: the list helps to attack a machine"
+   ],
+   "explain": "The machine receives the admin role, and whoever controls the machine uses it. The right to pass on a role must be limited to a list of roles.",
+   "code": {
+    "lang": "text",
+    "src": "A  read the statistics\nB  start a machine\nC  start a machine and give it\n   any role, \"administrator\" too\nD  read the list of machines"
+   },
+   "variants": [
+    {
+     "prompt": "Tom can change the access policies, \"but not use the data\". What do you think of it?",
+     "choices": [
+      "He can give himself the data whenever he likes",
+      "It is a good separation, nothing more is needed",
+      "He cannot, as the policy does not mention him",
+      "It is dangerous only if he forgets his password"
+     ],
+     "explain": "Whoever writes the rules grants themselves what they want. Set a ceiling imposed from above, and an alert on any change of policy."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An account uses 9 of its 412 rights in three months. Before removing the 403 others, what do you check?",
+   "choices": [
+    "The rare tasks: closing, restoring, emergency",
+    "That the 403 have a name which is easy to read",
+    "That the account has at least one administrator",
+    "That the 9 rights are used every single day"
+   ],
+   "explain": "Three months do not show a yearly task. Cut in stages, look at the refusals, and know how to give a right back quickly.",
+   "variants": [
+    {
+     "prompt": "What do you remove first?",
+     "choices": [
+      "\"delete base\" for the site",
+      "\"write base\" for the restoration",
+      "\"read orders\" for the site",
+      "Nothing: each one has a reason"
+     ],
+     "explain": "The site has never needed to delete the database: only a thief would. The restoration is rare by nature: keep it, protected and tried.",
+     "code": {
+      "lang": "text",
+      "src": "account     right         last use\nsite        read orders   today\nsite        delete base   never\nrestore     write base    11 months"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Tests and production are in the same cloud account. The key of a trainee, meant for the tests, is stolen. What is the best lasting correction?",
+   "choices": [
+    "Two accounts, with a wall between them",
+    "A longer key for each of the trainees",
+    "A colour by environment in the console",
+    "A rule that forbids testing on Fridays"
+   ],
+   "explain": "In one account, a badly written right crosses over from one to the other. With two, it takes an explicit permission to pass.",
+   "variants": [
+    {
+     "prompt": "Why put the backups in a separate account, with other administrators?",
+     "choices": [
+      "A stolen admin account does not reach them",
+      "They are read more quickly from another one",
+      "The law forbids having them in the same one",
+      "They then take up much less room on the disk"
+     ],
+     "explain": "Whoever takes the shop does not take its copies. The same wall also protects against a wrong command by an honest person."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Who can read the customers?",
+   "choices": [
+    "Everybody, by the snapshot or the link",
+    "Nobody, since the database is private",
+    "Only the administrators of the shop",
+    "Only those who know the password of it"
+   ],
+   "explain": "Each copy has its own settings. The snapshot can be found by robots which look for them. Close both, then look for who has already copied.",
+   "code": {
+    "lang": "text",
+    "src": "database \"shop\"       private\nsnapshot 3 May        public\nexport customers.csv  link, no end"
+   },
+   "variants": [
+    {
+     "prompt": "How do you prevent somebody from making a copy public by mistake?",
+     "choices": [
+      "A ban set for the whole cloud account",
+      "A reminder at each meeting of the team",
+      "A name that begins with \"private\" on it",
+      "A check of the copies, once every year"
+     ],
+     "explain": "The ban makes the error refused at the time, for everybody. The regular check completes it, for what existed before."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A budget alert is set at 100 euros. At 2 am, a loop begins to spend. What does the alert do by itself, at most clouds?",
+   "choices": [
+    "It sends a message, and spending goes on",
+    "It stops all the machines at 100 euros",
+    "It refuses the invoice beyond 100 euros",
+    "It limits the spending to 100 euros a day"
+   ],
+   "explain": "Google Cloud, for example, writes that a budget does not automatically cap the use. Some services offer a separate cap: check what it stops, and what it leaves running.",
+   "variants": [
+    {
+     "prompt": "The bill grows by 330 euros an hour from 2 am. The alert is read at 9. How much has gone?",
+     "choices": [
+      "2310",
+      "330",
+      "100",
+      "2970"
+     ],
+     "explain": "Seven hours, from 2 to 9. A limit on the number of machines would have acted at 2 o'clock, without waking anybody up.",
+     "code": {
+      "lang": "js",
+      "src": "const perHour = 330\nlet total = 0\nfor (let h = 2; h < 9; h++)\n  total += perHour\nconsole.log(total)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "This morning, on the bill. What do you do first?",
+   "choices": [
+    "Cut the key \"ci-old\", then the machines",
+    "Cut the 40 machines, and look at the key later",
+    "Ask Sydney whether it is one of their projects",
+    "Wait for the end of the month to compare"
+   ],
+   "explain": "As long as the key works, the machines can be restarted. Note what they were for the enquiry, and look for what else this key has created.",
+   "code": {
+    "lang": "text",
+    "src": "region    machines  since\nParis            3  2023\nSydney          40  Saturday\nkey used  \"ci-old\""
+   },
+   "variants": [
+    {
+     "prompt": "The 40 machines of a thief are deleted, the stolen key is cut. What do you still look for?",
+     "choices": [
+      "The accounts and keys that it had created",
+      "The name of the person who had stolen it",
+      "The reason why Sydney had been chosen",
+      "The real price of a machine in Sydney"
+     ],
+     "explain": "A thief prepares a second entrance: a user, a key, a task that starts again. The records of the cloud say everything that \"ci-old\" did."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An attacker takes over your account at the seller of domain names. Your servers are intact. What can they do?",
+   "choices": [
+    "Move the visitors and emails to their home",
+    "Nothing, since the servers are well closed",
+    "Read the database directly on the servers",
+    "Only change the price of the domain name"
+   ],
+   "explain": "They change where the name leads, then can obtain a valid certificate for it. And by receiving your emails, they reset other passwords.",
+   "variants": [
+    {
+     "prompt": "Which protection fits the account that manages the domain name?",
+     "choices": [
+      "A security key, a lock, several contacts",
+      "The same password as the site, to find it",
+      "A shared account, with a code sent by SMS",
+      "An access reserved for the trainee on duty"
+     ],
+     "explain": "The lock slows a transfer, the key resists fake pages, and several contacts see the warnings, even if one of them has left."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Since 15 March 2026, how long may a public certificate for a website last at most?",
+   "choices": [
+    "200 days",
+    "398 days",
+    "90 days",
+    "47 days"
+   ],
+   "explain": "This rule of the CA/Browser Forum goes to 100 days on 15 March 2027, then to 47 days on 15 March 2029. Renewing by hand is becoming untenable.",
+   "variants": [
+    {
+     "prompt": "On which day does somebody have to be warned?",
+     "choices": [
+      "From the first failures, in early June",
+      "On 30 June, as it is then really serious",
+      "On 1 July, when the visitors complain",
+      "Never, as the renewal is an automatic one"
+     ],
+     "explain": "The machine tries early in order to leave time to repair. Watch the result: \"fewer than 20 days left\", measured on the site itself, from outside.",
+     "code": {
+      "lang": "text",
+      "src": "certificate ends        30 June\nautomatic renewal       from 31 May\n31 May to 9 June        failed\nwarning received        none"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which of these copies resists an attacker who has the rights of the administrator of your cloud?",
+   "choices": [
+    "One in another account, locked until a date",
+    "One in the same account, in a hidden folder",
+    "One on the same disk, under another name",
+    "One synchronized each minute with the site"
+   ],
+   "explain": "The other three can be deleted with the stolen rights, or follow the destruction. The lock must apply to administrators too.",
+   "variants": [
+    {
+     "prompt": "The files are synchronized in real time to a second cloud. An attacker encrypts the originals. What about the second cloud?",
+     "choices": [
+      "It receives the encrypted files in their turn",
+      "It keeps the good ones, as it is another one",
+      "It detects the attack, and stops by itself",
+      "It deletes the attacker from both the clouds"
+     ],
+     "explain": "Synchronizing copies the damage too. A backup keeps previous versions, out of reach of the account that writes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which copy for the programs of the site?",
+   "choices": [
+    "None after the 2nd: rebuild them clean",
+    "That of the 19th: it is the most recent",
+    "That of the 10th: it is halfway between",
+    "That of the 19th, without its log files"
+   ],
+   "explain": "Copies of the 10th and 19th contain what the intruder hid. Reinstall the programs from the verified code, then bring back the recent data, after checking it.",
+   "code": {
+    "lang": "text",
+    "src": " 2 March  the intruder enters\n20 March  they are discovered\ncopies    1 March, 10, 19 March"
+   },
+   "variants": [
+    {
+     "prompt": "You restore only the data of the 19th, on programs which are new. What must still be checked in it?",
+     "choices": [
+      "Accounts, rights and texts added by the intruder",
+      "Nothing: data can never contain an access point",
+      "The size of the files, which must be the same",
+      "The language of the messages of the customers"
+     ],
+     "explain": "An administrator account created on 5 March is a line in the database. Look for what appeared or changed since the entry."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The encrypted backup is perfect. Its key was only on the server that has just burnt. What do you have?",
+   "choices": [
+    "Nothing usable: the key burnt with it",
+    "A backup that is readable, but more slowly",
+    "A backup that the supplier can open for you",
+    "Half of the data, the other half is lost"
+   ],
+   "explain": "Good encryption cannot be opened without its key. Keep it in another place, with a second person who knows how to find it.",
+   "variants": [
+    {
+     "prompt": "A restoration was rehearsed. What do you correct first?",
+     "choices": [
+      "The search for the key: more than half",
+      "The copy, by buying some faster disks",
+      "The start, by removing the last tests",
+      "The check, by no longer doing it at all"
+     ],
+     "explain": "6 hours out of 11, and it costs a line in the notes. Then correct the promise: even with the key at hand, it takes about 5 hours.",
+     "code": {
+      "lang": "text",
+      "src": "find the key       6 h\ncopy the data      2 h\nstart the site     1 h\ncheck the orders   2 h\npromised to the manager: 2 h"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two sites, two cities. What stops both?",
+   "choices": [
+    "A breakdown of the service X",
+    "A power cut in the city of Paris",
+    "A fault on the database of Oslo",
+    "A fire at the building in Paris"
+   ],
+   "explain": "The rest is separate. Ask yourself what we do without X: keep the open sessions, a second service, or accept it knowingly.",
+   "code": {
+    "lang": "text",
+    "src": "          Paris      Oslo\nserver    own        own\ndatabase  own        own\nlogin     service X  service X"
+   },
+   "variants": [
+    {
+     "prompt": "Where do you put the page that says \"we have a breakdown\"?",
+     "choices": [
+      "At another supplier, under another name",
+      "On the same server, in a folder of its own",
+      "In the customer area, after having logged in",
+      "In the same cloud, in a different region"
+     ],
+     "explain": "If the cloud, the login or your DNS falls, this page must still be readable. Another domain, elsewhere, managed with separate access."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A service refuses everything. Each app tries once, then 3 more times. How many requests arrive for 1,000 customers?",
+   "choices": [
+    "4000",
+    "3000",
+    "1000",
+    "1003"
+   ],
+   "explain": "One try plus three: the load is multiplied by four, on a service which was already down. Space out, add chance, and stop after a few failures.",
+   "code": {
+    "lang": "js",
+    "src": "let received = 0\nfunction call(retries) {\n  received++\n  if (retries > 0)\n    call(retries - 1)\n}\nfor (let i = 0; i < 1000; i++)\n  call(3)\nconsole.log(received)"
+   },
+   "variants": [
+    {
+     "prompt": "The wait doubles after each failure. What does this code print?",
+     "choices": [
+      "1,2,4,8,10",
+      "1,2,4,8,16",
+      "2,4,6,8,10",
+      "0,2,4,8,10"
+     ],
+     "explain": "1, 2, 4, 8, then the ceiling of 10 instead of 16. Add a random part to each wait, so that all the apps do not come back in the same second.",
+     "code": {
+      "lang": "js",
+      "src": "const waits = []\nfor (let n = 0; n < 5; n++)\n  waits.push(Math.min(2 ** n, 10))\nconsole.log(waits.join())"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The shop is overloaded. Which function do you cut first?",
+   "choices": [
+    "The recommendations at the bottom of pages",
+    "The check of the rights on the orders",
+    "The payment, which uses many resources",
+    "The recording of the logins and refusals"
+   ],
+   "explain": "Nobody comes for the recommendations. Cutting the rights or the logs would open the door at the precise moment when somebody is perhaps pushing.",
+   "variants": [
+    {
+     "prompt": "The service that checks the payments for fraud no longer answers. Which rule could have been decided calmly?",
+     "choices": [
+      "Small orders pass, large ones are held",
+      "Everything passes, so as not to lose sales",
+      "The code decides at random for each order",
+      "The service is deleted, as it breaks down"
+     ],
+     "explain": "The threshold depends on what you can lose. Written in advance, with a limit in number, it avoids a decision in a panic. An attacker may have caused this silence."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is happening?",
+   "choices": [
+    "A success: add strength, block nothing",
+    "A flood: block all of the new visitors",
+    "A loop in the app: go back to yesterday",
+    "A theft of the accounts: close the login"
+   ],
+   "explain": "They read and they buy. Add machines, lighten the pages, make a queue if needed. Keep an eye open: a real attack may hide in the crowd.",
+   "code": {
+    "lang": "text",
+    "src": "visits      x 30 since 20:10\ncoming from an article + a TV site\npages read  5 per person\norders      x 25"
+   },
+   "variants": [
+    {
+     "prompt": "And here?",
+     "choices": [
+      "A loop in version 5.2 of the app",
+      "An attack that imitates your app",
+      "A success of the new version 5.2",
+      "A flood which fills the network"
+     ],
+     "explain": "It begins two minutes after the publication, and hits one address. Serve /config from a cache, correct the app, and stop the distribution of 5.2. Check that the versions seen are really 5.2.",
+     "code": {
+      "lang": "text",
+      "src": "visits      x 30 since 14:02\ncoming from your own mobile app\naddress     /config, every second\n14:00       app version 5.2 published"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Down on Black Friday",
+   "scenario": "9:14 pm, the shop no longer answers. The dashboard:",
+   "steps": [
+    {
+     "prompt": "What is it?",
+     "choices": [
+      "Heavy searches repeated by robots",
+      "A success of the Black Friday sales",
+      "A flood that fills up the whole line",
+      "A breakdown of the payment service"
+     ],
+     "feedback": "93% of the visits ask for the same heavy page, with random letters that avoid the cache. Customers look for words, not letters."
+    },
+    {
+     "prompt": "What do you do in the first minutes?",
+     "choices": [
+      "Limit the search, and keep the rest open",
+      "Close the shop until tomorrow morning",
+      "Buy a line which is ten times as large",
+      "Restart the server every five minutes"
+     ],
+     "feedback": "The rest of the shop can live again at once: categories, cart, payment. The line is almost empty, and a restart would last ten seconds."
+    },
+    {
+     "prompt": "And next week, what do you change?",
+     "choices": [
+      "A lighter search, with its own limit",
+      "A search that is reserved for employees",
+      "A secret address for the search page",
+      "A bigger server, and the same search"
+     ],
+     "feedback": "At least three letters, a limited time of calculation, answers in the cache, a separate limit. With a bigger server, the attacker only sends a little more."
+    }
+   ],
+   "explain": "Find the page that costs, and not only the visitor who asks.",
+   "code": {
+    "lang": "text",
+    "src": "line        6% used\nprocessor   100%\nvisits      420 per second\n /search    390  one letter, random\n the rest    30  normal\norders      0 for 6 minutes"
+   },
+   "variants": [
+    {
+     "scenario": "9:14 pm, another shop. The dashboard:",
+     "steps": [
+      {
+       "prompt": "What is it?",
+       "choices": [
+        "A real crowd, and a site too small",
+        "An attack that imitates real people",
+        "A flood which fills up the entire line",
+        "A theft of the accounts of customers"
+       ],
+       "feedback": "Varied pages, a known origin, and people who were buying until the errors. Nothing here looks like a robot."
+      },
+      {
+       "prompt": "What do you do in the first minutes?",
+       "choices": [
+        "Add machines, cut what is secondary",
+        "Block all the visitors from the video",
+        "Close the shop, to look for the attacker",
+        "Limit each visitor to one page a minute"
+       ],
+       "feedback": "Recommendations and reviews cut, home page served from the cache, a queue if it is not enough. Blocking would drive away the customers of the year."
+      },
+      {
+       "prompt": "What do you check in the logs all the same?",
+       "choices": [
+        "That no attack is hiding in the crowd",
+        "That each visitor has watched the video",
+        "That the line will exceed 100% at midnight",
+        "That the orders were all of the same price"
+       ],
+       "feedback": "Failed logins, tested cards, a series of refusals: a crowd is a good moment to be discreet. A look at these counters is enough."
+      }
+     ],
+     "explain": "The same symptom, the opposite decision: look at what the visitors do.",
+     "code": {
+      "lang": "text",
+      "src": "line        31% used\nprocessor   100%\nvisits      900 per second\n products   varied, 6 per person\n coming from a video seen 2 M times\norders      x 12, then errors"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The shield is green",
+   "scenario": "The shop has a protection service. It displays \"no attack\", and yet the server is falling:",
+   "steps": [
+    {
+     "prompt": "What is happening?",
+     "choices": [
+      "The attack goes straight to the server",
+      "The shield is counting visits wrongly",
+      "The shield itself attacks the server",
+      "The server counts each visit 150 times"
+     ],
+     "feedback": "5,960 visits a second do not pass through the shield. The old record gave the address of the server to everybody."
+    },
+    {
+     "prompt": "What do you do first?",
+     "choices": [
+      "Accept only what comes by the shield",
+      "Delete the record \"old\" and then wait",
+      "Increase the level of the shield to high",
+      "Buy a second shield, from someone else"
+     ],
+     "feedback": "Refuse the rest, upstream of the server if possible: in the firewall of the host. The attacker already knows the address, deleting the record comes afterwards."
+    },
+    {
+     "prompt": "The line of the server is now full, despite the refusal. What next?",
+     "choices": [
+      "A new address, known only to the shield",
+      "The same address, with a shorter record",
+      "A bigger processor for refusing quicker",
+      "A message to the visitors to be patient"
+     ],
+     "feedback": "The refused visits still arrive at the line. A new address leaves the flood aimed at the old one. Ask the host to cut it."
+    }
+   ],
+   "explain": "A shield protects only those who stand behind it.",
+   "code": {
+    "lang": "text",
+    "src": "seen by the shield      40 visits/s\nseen by the server   6,000 visits/s\nsource, for the server  not the shield\nserver address       in a DNS record,\n                     name \"old\""
+   },
+   "variants": [
+    {
+     "scenario": "Another site. The server accepts only the addresses of the protection service, and yet:",
+     "steps": [
+      {
+       "prompt": "How did the visit get through?",
+       "choices": [
+        "By another customer of the same service",
+        "By guessing the password of our account",
+        "By a fault in the numbering of customers",
+        "By a visitor who imitated our settings"
+       ],
+       "feedback": "The attacker opened an account, and aimed at our server. The addresses are shared, our settings do not apply to their account."
+      },
+      {
+       "prompt": "Which proof do you add?",
+       "choices": [
+        "A certificate specific to our account",
+        "A longer list of the addresses allowed",
+        "A secret name for the page of /admin",
+        "A slower answer to unknown visitors"
+       ],
+       "feedback": "The server demands a certificate that only our configuration presents. A tunnel opened by the server gives a similar result."
+      },
+      {
+       "prompt": "Was the list of addresses useless?",
+       "choices": [
+        "No: it already stops the direct visits",
+        "Yes: it should be removed straight away",
+        "Yes: it slows down each of our visitors",
+        "No: it is enough if we keep it secret"
+       ],
+       "feedback": "It removes most of the noise of the Internet. The certificate answers another question: \"for whom does this visit come?\" Keep both."
+      }
+     ],
+     "explain": "\"Comes from the right place\" does not mean \"comes for us\".",
+     "code": {
+      "lang": "text",
+      "src": "attack page   /admin\nsource        address of the service\naccount       \"cust-8812\" (not ours)\nour settings  /admin blocked"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The bill of Monday",
+   "scenario": "Monday, 8:30. The manager forwards an email: \"Budget exceeded, 380%.\" The console:",
+   "steps": [
+    {
+     "prompt": "What do you think of it?",
+     "choices": [
+      "A stolen key is used to compute for others",
+      "A success on the website in South America",
+      "An error of the bill, which will be corrected",
+      "A move of the site, decided by the host"
+     ],
+     "feedback": "A key of 2023, a region never used, a Saturday evening. The aim is generally to calculate for free."
+    },
+    {
+     "prompt": "In what order do you act?",
+     "choices": [
+      "Note, cut the key, stop the machines",
+      "Stop the machines, then cut the key later",
+      "Contest the bill, then look at the machines",
+      "Delete the machines and forget the key"
+     ],
+     "feedback": "A capture of the state and of the records takes a minute. The key goes first: it could restart everything. Contact the host as well, who knows these cases."
+    },
+    {
+     "prompt": "What would have limited the bill, without waking anybody?",
+     "choices": [
+      "A maximum of machines, and closed regions",
+      "An alert at 50%, in addition to the 100% one",
+      "An email sent to three persons, and not one",
+      "A console with the total written in larger type"
+     ],
+     "feedback": "The alert left at 4:10 on Sunday, and nobody read it. A limit acts by itself. The regions which are not used can be forbidden."
+    }
+   ],
+   "explain": "An alert needs somebody awake. A limit does not.",
+   "code": {
+    "lang": "text",
+    "src": "Paris     6 machines   as usual\nSao Paulo 55 machines  since Sat 23:40\ncreated by  key \"deploy-2023\"\nbudget alert sent  Sun 04:10"
+   },
+   "variants": [
+    {
+     "scenario": "Monday, 8:30, another company: \"Budget exceeded, 380%.\" The console:",
+     "steps": [
+      {
+       "prompt": "What do you think of it?",
+       "choices": [
+        "A file downloaded in a loop is billed to you",
+        "A stolen key has created hidden machines",
+        "The catalog has met with a great success",
+        "The six machines have become more expensive"
+       ],
+       "feedback": "One address, one file, thousands of times. It can be a badly written program as much as an ill intention: the remedy is the same."
+      },
+      {
+       "prompt": "What do you do first?",
+       "choices": [
+        "Limit this address, and serve from a cache",
+        "Delete the six machines which are in Paris",
+        "Remove the catalog from the site for good",
+        "Change all the keys of the cloud at once"
+       ],
+       "feedback": "The limit stops the expense, the cache reduces that of all the others. Look at how your host charges outgoing data: this varies greatly."
+      },
+      {
+       "prompt": "And for the longer term?",
+       "choices": [
+        "A lighter file, and a cap on the traffic",
+        "A price to pay for reading the catalog",
+        "A larger budget, so as to have no alert",
+        "A catalog of 180 MB cut into two halves"
+       ],
+       "feedback": "180 MB for a catalog is mostly images that are too heavy. Raising the budget only removes the message."
+      }
+     ],
+     "explain": "Two identical emails, two causes: open the detail before cutting.",
+     "code": {
+      "lang": "text",
+      "src": "Paris     6 machines   as usual\ntraffic   x 9 since Friday\n file     catalog.pdf, 180 MB\n asked by one address, a loop\nkey       nothing unusual"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "No more backups",
+   "scenario": "Friday, 6 am. The files are encrypted, a message demands money. The state of the copies:",
+   "steps": [
+    {
+     "prompt": "Which copy do you count on?",
+     "choices": [
+      "C: the stolen account could not reach it",
+      "A: the daily copy is the most recent one",
+      "B: it is at another supplier, therefore safe",
+      "None: a copy 5 days old has no more value"
+     ],
+     "feedback": "A was deleted with the stolen rights, B copied the damage. C has 5 days of delay, but it exists."
+    },
+    {
+     "prompt": "Do you restore C immediately on the same servers?",
+     "choices": [
+      "No: in a clean place, after the entry is found",
+      "Yes: each lost hour costs money to the shop",
+      "Yes, but only after having paid the attacker",
+      "No: we must wait for the next weekly copy"
+     ],
+     "feedback": "The intruder still has \"admin\". On the same servers, they would begin again. A clean place, new access, then the data."
+    },
+    {
+     "prompt": "How do you find part of the 5 lost days?",
+     "choices": [
+      "With the payment service, emails and logs",
+      "With the copy A, by asking for it politely",
+      "With the copy B, by renaming all its files",
+      "They cannot be found in any way whatever"
+     ],
+     "feedback": "The payment service knows the paid orders, the emails sent contain the details. Think of it beforehand: these sources are part of the plan."
+    }
+   ],
+   "explain": "The copy that counts is the one the attacker could not touch.",
+   "code": {
+    "lang": "text",
+    "src": "A  daily, same cloud account\n   deleted at 03:12 by \"admin\"\nB  synced folder, second cloud\n   encrypted since 03:40\nC  weekly, other account, locked\n   Sunday, 5 days old"
+   },
+   "variants": [
+    {
+     "scenario": "The same Friday, another company. The copy is intact, encrypted, locked. The restoration begins:",
+     "steps": [
+      {
+       "prompt": "What is blocking?",
+       "choices": [
+        "The key depends on what is broken",
+        "The copy was encrypted by the attacker",
+        "The password of the manager is wrong",
+        "The lock on the copy ends next week"
+       ],
+       "feedback": "To open the copy, one needs the server that the copy must repair. The circle can only be seen by rehearsing."
+      },
+      {
+       "prompt": "What gets you out of it today?",
+       "choices": [
+        "An emergency access kept offline, if it exists",
+        "A new key, invented for the existing copy",
+        "A request to the attacker for their own key",
+        "A longer wait, until the server is repaired"
+       ],
+       "feedback": "An envelope in a safe, an administrator who has an independent access. Without this, the copy remains closed: a new key does not open an old lock."
+      },
+      {
+       "prompt": "What do you change for the next time?",
+       "choices": [
+        "The key in two places, and a yearly rehearsal",
+        "A copy without encryption, simpler to open",
+        "A key written in the name of the copy itself",
+        "A second server which holds the same manager"
+       ],
+       "feedback": "One place at least must depend neither on the server nor on the company account. An unencrypted copy would solve this problem by creating a worse one."
+      }
+     ],
+     "explain": "Rehearse with everything switched off: that is how the circles appear.",
+     "code": {
+      "lang": "text",
+      "src": "06:30  copy found\n06:40  \"key required\"\nkey    in the password manager\nmanager login: by the company account\ncompany account: server encrypted"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The address no longer answers",
+   "scenario": "Sunday, 7 am. Customers write: \"Your site is dangerous.\" In the browser:",
+   "steps": [
+    {
+     "prompt": "What is it?",
+     "choices": [
+      "An expired certificate, not an attack",
+      "A stolen certificate, used by a thief",
+      "A hacked server, which must be cut off",
+      "A fault in the browser of the customers"
+     ],
+     "feedback": "The server is well. The browser refuses because the date has gone by. Remain attentive to the cause of the 34 failures."
+    },
+    {
+     "prompt": "What do you tell the customers?",
+     "choices": [
+      "Do not pass the warning, we are repairing",
+      "Click on \"Continue\", there is no danger",
+      "Use another browser, it will work there",
+      "Nothing at all, it will be over by itself"
+     ],
+     "feedback": "Teaching people to pass the warnings would prepare the next trap. Say what is happening, and when it will be repaired."
+    },
+    {
+     "prompt": "Renewed at 8 am. What do you still change?",
+     "choices": [
+      "An alert on the days left, seen from outside",
+      "A certificate of ten years, to have peace",
+      "A reminder in the diary of the oldest person",
+      "A renewal by hand, on the first of the month"
+     ],
+     "feedback": "34 failures in silence: it was the watching that was missing. Ten years no longer exist for public sites: 200 days at most in 2026."
+    }
+   ],
+   "explain": "What renews by itself must complain when it cannot.",
+   "code": {
+    "lang": "text",
+    "src": "\"Your connection is not private\"\ncertificate   ended today at 00:00\nserver        running normally\nrenewal log   failed 34 times\n              since 29 May"
+   },
+   "variants": [
+    {
+     "scenario": "Sunday, 7 am, another company. Customers write: \"Your site has changed.\" The checks:",
+     "steps": [
+      {
+       "prompt": "What is it?",
+       "choices": [
+        "The domain name was turned away",
+        "The certificate has just expired",
+        "The server was replaced by a copy",
+        "The customers typed a wrong address"
+       ],
+       "feedback": "Somebody got into the account at the seller of names, changed the destination, then obtained a valid certificate, as they control the name."
+      },
+      {
+       "prompt": "Whom do you contact first?",
+       "choices": [
+        "The seller of names, by the emergency line",
+        "The supplier of the server, which is running",
+        "The browser makers, to refuse the page",
+        "The customers, to ask them for a capture"
+       ],
+       "feedback": "Only they can lock and give back the control. Prepare proofs of ownership beforehand. Warn the customers at the same time, by a channel that does not depend on this name."
+      },
+      {
+       "prompt": "The name is given back at 10 am. What remains to be done?",
+       "choices": [
+        "Emails and sessions received since 02:11",
+        "Nothing, because the site is back online",
+        "A new logo, to mark the difference well",
+        "A new server, since it had no visitors"
+       ],
+       "feedback": "During eight hours, their server received the emails, passwords and cookies of visitors. Close the sessions, replace what passed, have the certificate of 02:30 revoked."
+      }
+     ],
+     "explain": "The server was perfect. It was the name that had been stolen.",
+     "code": {
+      "lang": "text",
+      "src": "server        running, no visitors\nname leads to 198.51.100.77 (unknown)\ncertificate   valid, issued at 02:30\nseller of names  login at 02:11\n                 from a new device"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The supplier is down",
+   "scenario": "10:20. Your payment supplier slows down. At 10:26, your entire site is down. The figures:",
+   "steps": [
+    {
+     "prompt": "Why does the whole site fall?",
+     "choices": [
+      "All the workers are waiting for the payment",
+      "The payment supplier has attacked the site",
+      "The site has received too many new visitors",
+      "The home page also needs the card number"
+     ],
+     "feedback": "Each worker waits 20 seconds, then tries again. None is left to display a simple page. The slowness of others has become your breakdown."
+    },
+    {
+     "prompt": "What do you do now?",
+     "choices": [
+      "Suspend the payment calls, say so on the site",
+      "Increase the retries, so that some succeed",
+      "Increase the wait to 60 seconds for each one",
+      "Restart the site every time it becomes full"
+     ],
+     "feedback": "The rest of the site comes back at once: catalog, carts, accounts. The customers keep their cart, and read \"payment back soon\"."
+    },
+    {
+     "prompt": "What do you build so that it does not happen again?",
+     "choices": [
+      "A short time limit, and a switch that cuts",
+      "A second site, linked to the same supplier",
+      "A promise by the supplier not to slow down",
+      "A page that hides the breakdown from people"
+     ],
+     "feedback": "After 2 or 3 seconds, give up; after a few failures, stop calling for a while; and reserve a share of workers for the rest. The second site would wait in the same way."
+    }
+   ],
+   "explain": "A slow supplier is worse than an absent one: limit the wait.",
+   "code": {
+    "lang": "text",
+    "src": "          10:15   10:22    10:26\npayment    0.3 s    20 s     30 s\nretries    0        3        3\ncalls/s    50       200      200\nworkers    12/100   100/100  100/100"
+   },
+   "variants": [
+    {
+     "scenario": "11:00. Your cloud has a breakdown in one region. Your plan: \"the second region takes over.\" The reality:",
+     "steps": [
+      {
+       "prompt": "Why does the plan not work?",
+       "choices": [
+        "The means to switch are in the broken region",
+        "The database of region 2 is several days late",
+        "The machines of region 2 were never bought",
+        "The second region is much too far from here"
+       ],
+       "feedback": "Everything is ready, except the button and the notes. The common point was in the tools of repair."
+      },
+      {
+       "prompt": "What do you do now?",
+       "choices": [
+        "Use the emergency access, if one was planned",
+        "Rebuild the site elsewhere, starting from zero",
+        "Delete region 1, so as to force the switching",
+        "Publish the password, so that others can try"
+       ],
+       "feedback": "Otherwise, inform the customers and follow the return of the supplier: rebuilding in a hurry often takes longer than the breakdown, and leaves holes."
+      },
+      {
+       "prompt": "How do you make sure for the next time?",
+       "choices": [
+        "Switch for real, with region 1 cut off",
+        "Read the plan again, all together, in a room",
+        "Add a third region, which nobody will test",
+        "Ask the supplier for a written explanation"
+       ],
+       "feedback": "The exercise shows what the plan forgets. Begin on a quiet day, warn, and keep the notes in two places, on paper if necessary."
+      }
+     ],
+     "explain": "The plan is worth what was tried, with the rest switched off.",
+     "code": {
+      "lang": "text",
+      "src": "region 2    machines ready\ndatabase    copy up to date\nswitching   button in the console\nconsole     login service: region 1\nnotes       wiki, hosted in region 1"
+     }
+    }
+   ]
+  }
+ ]
+}
