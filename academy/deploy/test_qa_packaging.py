@@ -1,4 +1,4 @@
-"""Negative tests for QA13 packaging guards (local, no network, no secret).
+"""Negative tests for QA13.1 packaging guards (local, no network, no secret).
 
 Runs build-qa.py and verify-qa.py in a temporary detached Git worktree of the
 current commit, with the ignored generated Pyodide dependencies copied in.
@@ -7,10 +7,10 @@ files excluded, source SHA falsification, unauthorized committed product
 change hidden by a forged release.json productDiff, pin/qaFixes/packages
 falsification, unauthorized QA_PRODUCT_COMMIT override, version.json presence
 and exact correspondence with release.json, compatibility with ignored
-generated dependencies, and QA5-PKG-001 (preserved for QA13) bundle integrity attacks with
+generated dependencies, and QA5-PKG-001 (preserved for QA13.1) bundle integrity attacks with
 recomputed manifests (tampered/deleted/added Academy file, altered CSP,
 altered Runner script, altered wheel, inconsistent generated files, duplicate
-manifest entries, symlink and non-empty qa-fixes.json), QA13 experimental
+manifest entries, symlink and non-empty qa-fixes.json), QA13.1 experimental
 boundaries (ATLAS-HOST-01: generated activation files name only the approved
 origins, JavaScript Runner bundle rebuilt from its allowlist, no QuickJS/
 prototype/dev artifact in the Academy or Python Runner bundle), and QA7-PKG-001 font licences (three approved OFL TXT
@@ -29,7 +29,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PY = sys.executable
-EXPECTED_PRODUCT = "2e028c37c2c6caad61d943e3ea38b29be6f95bfa"
+EXPECTED_PRODUCT = "e5a0f2f90c287aea0d4e878424bc2af9925cd383"
 JS_RUNNER = "https://skilltrail-qa-js-runner.fico0012.workers.dev"
 EXPECTED_PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 BASE = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
@@ -113,12 +113,12 @@ try:
     b = build()
     check("clean build succeeds with ignored generated dependencies", b, True)
     rel = release()
-    assert rel["release"] == "qa13" and rel["product"] == EXPECTED_PRODUCT and rel["source"] == BASE, rel
+    assert rel["release"] == "qa13-1" and rel["product"] == EXPECTED_PRODUCT and rel["source"] == BASE, rel
     assert rel["productDiff"] == [] and rel["qaFixes"] == [], rel
     expected_version = {
         "schema": "skilltrail.academy.version",
         "version": 1,
-        "release": "qa13",
+        "release": "qa13-1",
         "source": BASE,
         "product": EXPECTED_PRODUCT,
         "pyodide": "314.0.8",
@@ -165,7 +165,7 @@ try:
 
     # 3. Uncommitted tracked product changes are refused (unstaged and staged).
     target = WORK / "academy" / "academy.mjs"
-    target.write_text(target.read_text(encoding="utf-8") + "\n/* DIRTY_QA13_PROBE */\n", encoding="utf-8")
+    target.write_text(target.read_text(encoding="utf-8") + "\n/* DIRTY_QA13.1_PROBE */\n", encoding="utf-8")
     clean_dist()
     check("dirty tracked product change refused by build", build(), False, "uncommitted changes")
     assert not (WORK / "qa-dist").exists(), "refused build must not leave qa-dist"
@@ -211,9 +211,9 @@ try:
     reset_state()
 
     # 7. An unauthorized committed product change cannot be hidden by forging release.json.
-    target.write_text(target.read_text(encoding="utf-8") + "\n/* UNAUTHORIZED_COMMIT_QA13_PROBE */\n", encoding="utf-8")
+    target.write_text(target.read_text(encoding="utf-8") + "\n/* UNAUTHORIZED_COMMIT_QA13.1_PROBE */\n", encoding="utf-8")
     git("add", "academy/academy.mjs")
-    commit = git("-c", "user.name=QA13 Packaging Test", "-c", "user.email=qa13-test@example.invalid", "commit", "-m", "probe: unauthorized product change")
+    commit = git("-c", "user.name=QA13.1 Packaging Test", "-c", "user.email=qa13-test@example.invalid", "commit", "-m", "probe: unauthorized product change")
     if commit.returncode != 0:
         raise AssertionError("could not create temporary probe commit: " + output(commit))
     clean_dist()
@@ -230,7 +230,7 @@ try:
     extra_txt = WORK / "academy" / "fonts" / "NOT-APPROVED.txt"
     extra_txt.write_text("not an approved font licence\n", encoding="utf-8")
     git("add", "academy/fonts/NOT-APPROVED.txt")
-    commit = git("-c", "user.name=QA13 Packaging Test", "-c", "user.email=qa13-test@example.invalid", "commit", "-m", "probe: unapproved TXT file")
+    commit = git("-c", "user.name=QA13.1 Packaging Test", "-c", "user.email=qa13-test@example.invalid", "commit", "-m", "probe: unapproved TXT file")
     if commit.returncode != 0:
         raise AssertionError("could not create temporary TXT probe commit: " + output(commit))
     clean_dist()
@@ -247,25 +247,27 @@ try:
     original = release()
     forged = dict(original, product="41c82ca4bae89a8b859d54a702d9b963eb6674f0")
     write_release(forged)
-    check("falsified product pin is refused", verify(), False, "is not the approved QA13 product")
+    check("falsified product pin is refused", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, product="08452ac9f57e4e140230a4354863c99c8d38eee1"))
-    check("deployed QA5 product pin is refused for QA13", verify(), False, "is not the approved QA13 product")
+    check("deployed QA5 product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, product="855d41b5b82263d1eaf2f795fadee6c4d7813ae5"))
-    check("deployed QA6 product pin is refused for QA13", verify(), False, "is not the approved QA13 product")
+    check("deployed QA6 product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, product="2c0485a9c939d772fee549236d3d8edc46cb5a4a"))
-    check("deployed QA7 product pin is refused for QA13", verify(), False, "is not the approved QA13 product")
+    check("deployed QA7 product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, product="4036c4ce20ed7f1e250c42691ab392e851ef34da"))
-    check("QA8 product pin is refused for QA13", verify(), False, "is not the approved QA13 product")
+    check("QA8 product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, product="478d2dc2bad8dc6f53c68db2d86b2a2d9bac0f61"))
-    check("deployed QA9 product pin is refused for QA13", verify(), False, "is not the approved QA13 product")
+    check("deployed QA9 product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, product="18b8ff41169da9f5c3806012233d61935dfef5d7"))
-    check("QA10 product pin is refused for QA13", verify(), False, "is not the approved QA13 product")
+    check("QA10 product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, product="697eaa888eba9358c9feebee1e712c2bc6d748c7"))
-    check("QA11 product pin is refused for QA13", verify(), False, "is not the approved QA13 product")
+    check("QA11 product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, product="42e421644c2c4355c4ed51a7def45840d743d5fe"))
-    check("QA12 final product pin is refused for QA13", verify(), False, "is not the approved QA13 product")
+    check("QA12 final product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
+    write_release(dict(original, product="2e028c37c2c6caad61d943e3ea38b29be6f95bfa"))
+    check("deployed QA13 product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, product="22ce0cf1e4244314b015231836d54748dfad0806"))
-    check("obsolete QA12 product pin is refused for QA13", verify(), False, "is not the approved QA13 product")
+    check("obsolete QA12 product pin is refused for QA13.1", verify(), False, "is not the approved QA13.1 product")
     write_release(dict(original, jsRunnerOrigin="https://evil.invalid"))
     check("falsified JavaScript Runner origin is refused", verify(), False, "unexpected origins")
     write_release(dict(original, release="qa4"))
@@ -277,7 +279,7 @@ try:
     write_release(original)
     check("restored release.json verifies", verify(), True)
 
-    # 9. QA5-PKG-001 (preserved for QA13): even when the manifest is recomputed to look internally
+    # 9. QA5-PKG-001 (preserved for QA13.1): even when the manifest is recomputed to look internally
     # consistent, every file is checked against approved P8 blobs, approved
     # templates, expected generated values and Pyodide integrity references.
     def update_manifest(name, rel, add=False, remove=False):
@@ -307,7 +309,7 @@ try:
     # 9a. Tampered product file with a recomputed manifest.
     target = WORK / "qa-dist" / "academy" / "academy.mjs"
     orig_product = target.read_bytes()
-    target.write_bytes(orig_product + b"\n/* QA5-PKG-001 TAMPER (QA13) */\n")
+    target.write_bytes(orig_product + b"\n/* QA5-PKG-001 TAMPER (QA13.1) */\n")
     update_manifest("academy", "academy.mjs")
     check("tampered product file is refused with recomputed manifest", verify(), False, "differs from the approved expected")
     target.write_bytes(orig_product)
@@ -320,7 +322,7 @@ try:
     target.write_bytes(orig_product)
     academy_manifest.write_bytes(orig_academy_manifest)
 
-    # 9b2. QA13 on-demand modules: a missing or altered lazily loaded module is
+    # 9b2. QA13.1 on-demand modules: a missing or altered lazily loaded module is
     # refused even when the manifest is recomputed to match the tampered bundle.
     lazy_missing = WORK / "qa-dist" / "academy" / "python" / "ui.mjs"
     orig_lazy_missing = lazy_missing.read_bytes()
@@ -332,7 +334,7 @@ try:
 
     lazy_altered = WORK / "qa-dist" / "academy" / "global-backup.mjs"
     orig_lazy_altered = lazy_altered.read_bytes()
-    lazy_altered.write_bytes(orig_lazy_altered + b"\n/* QA13 on-demand module tamper */\n")
+    lazy_altered.write_bytes(orig_lazy_altered + b"\n/* QA13.1 on-demand module tamper */\n")
     update_manifest("academy", "global-backup.mjs")
     check("altered lazily loaded backup module is refused with recomputed manifest", verify(), False, "differs from the approved expected")
     lazy_altered.write_bytes(orig_lazy_altered)
@@ -377,7 +379,7 @@ try:
     # 9e. Altered Runner script with a recomputed manifest.
     runner_file = WORK / "qa-dist" / "runner" / "runner.mjs"
     orig_runner_file = runner_file.read_bytes()
-    runner_file.write_bytes(orig_runner_file + b"\n// QA5-PKG-001 RUNNER TAMPER (QA13)\n")
+    runner_file.write_bytes(orig_runner_file + b"\n// QA5-PKG-001 RUNNER TAMPER (QA13.1)\n")
     update_manifest("runner", "runner.mjs")
     check("altered Runner file is refused with recomputed manifest", verify(), False, "differs from the approved expected")
     runner_file.write_bytes(orig_runner_file)
@@ -389,7 +391,7 @@ try:
     wheel_rel = wheel_entry["path"]
     wheel_path = WORK / "qa-dist" / "runner" / wheel_rel
     orig_wheel = wheel_path.read_bytes()
-    wheel_path.write_bytes(orig_wheel + b"\x00QA5-PKG-001-QA13")
+    wheel_path.write_bytes(orig_wheel + b"\x00QA5-PKG-001-QA13.1")
     update_manifest("runner", wheel_rel)
     check("altered Pyodide wheel is refused with recomputed manifest", verify(), False, "differs from the approved expected")
     wheel_path.write_bytes(orig_wheel)
@@ -456,11 +458,11 @@ try:
     check("duplicate manifest entries are refused", verify(), False, "duplicate manifest entry")
     academy_manifest.write_bytes(orig_academy_manifest)
 
-    # 9i. Non-empty qa-fixes.json is refused for QA13 and preserved requirement.
+    # 9i. Non-empty qa-fixes.json is refused for QA13.1 and preserved requirement.
     fixes_file = WORK / "academy" / "deploy" / "qa-fixes.json"
     orig_fixes = fixes_file.read_bytes()
     fixes_file.write_text(json.dumps({"comment": "probe", "fixes": [{"id": "FAKE", "files": ["academy/academy.mjs"]}]}, indent=2) + "\n", encoding="utf-8")
-    check("non-empty qa-fixes.json is refused for QA13", verify(), False, "must remain empty for QA13")
+    check("non-empty qa-fixes.json is refused for QA13.1", verify(), False, "must remain empty for QA13.1")
     fixes_file.write_bytes(orig_fixes)
 
     # 9i2. Experimental JavaScript Runner/QuickJS artifacts are refused in either bundle.
@@ -520,7 +522,7 @@ try:
     runner_manifest.write_bytes(orig_runner_manifest)
     check("authentic bundle still verifies after integrity tests", verify(), True, "product " + EXPECTED_PRODUCT + " + fixes []")
 
-    print("ALL QA13 PACKAGING NEGATIVE TESTS PASSED")
+    print("ALL QA13.1 PACKAGING NEGATIVE TESTS PASSED")
 finally:
     clean_dist()
     subprocess.run(["git", "worktree", "remove", "--force", str(WORK)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
