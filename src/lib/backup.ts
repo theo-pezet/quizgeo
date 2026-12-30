@@ -10,6 +10,7 @@ import type { Progress } from '@/game';
 import { useProgress, useSettings } from '@/store/progress';
 import { useReports } from '@/store/reports';
 
+import { allowWrites, entries } from './bigStorage';
 import { hashString } from './random';
 
 const APP = 'skilltrail-backup';
@@ -63,11 +64,19 @@ export function readBackup(text: string): Backup | 'invalid' | 'newer' {
 export async function restoreBackup({ data }: Backup): Promise<void> {
   // La permission de notifier appartient à l'appareil, pas à la sauvegarde.
   const settings = { ...data.settings, state: { ...data.settings.state, reminders: useSettings.getState().reminders } };
+  // Rien d'autre ne s'écrit pendant ce temps ; la relecture rouvre les écritures.
+  const before = allowWrites(false);
   // Une seule écriture : si elle échoue, rien n'a changé.
-  await AsyncStorage.multiSet([
-    ['progress.v1', JSON.stringify(data.progress)],
+  const write = AsyncStorage.multiSet([
+    ...entries('progress.v1', JSON.stringify(data.progress)),
     ['settings.v1', JSON.stringify(settings)],
     ['reports.v1', JSON.stringify(data.reports)],
   ]);
+  try {
+    await write;
+  } catch (error) {
+    allowWrites(before);
+    throw error;
+  }
   await Promise.all([useProgress.persist.rehydrate(), useSettings.persist.rehydrate(), useReports.persist.rehydrate()]);
 }

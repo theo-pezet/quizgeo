@@ -60,8 +60,9 @@ export function planReminders(progress: Progress, now: Date, prefs: ReminderPref
   const today = toDayKey(now);
 
   // Relances : 3, 7 et 14 jours après la dernière session, seulement celles à venir.
+  // Programmées dès la fin de la session : après, l'app ne se rouvre peut-être plus.
   const lapses: Reminder[] = [];
-  if (prefs.streak && progress.streak.lastActiveDay && !isActiveToday(progress.streak, today)) {
+  if (prefs.streak && progress.streak.lastActiveDay) {
     for (const days of LAPSE_DAYS) {
       const at = dayAt(addDays(progress.streak.lastActiveDay, days), prefs.streakHour);
       if (at.getTime() <= now.getTime()) continue;

@@ -7,8 +7,9 @@ import { useContent } from '@/content/useContent';
 import { useActiveSubjects } from '@/content/useSubjects';
 import { BADGES, MAX_FREEZES, MONTHLY_TARGET, SHOP, STUDY_GOAL_CHOICES, allUnitTraits, boostMinutesLeft, buyBoost, buyFreeze, deckStats, displayedStreak, lastWeekMinutes, setStudyGoal, isActiveToday, levelProgress, reviewQueueSize, streakIsAtRisk, toDayKey } from '@/game';
 import { formatDay, monthLabel, useLang, useT, type Key } from '@/i18n';
-import { makeBackup, readBackup, restoreBackup } from '@/lib/backup';
-import { openFile, saveFile } from '@/lib/backupFile';
+import { pickAndRestore } from '@/features/backup/pickAndRestore';
+import { makeBackup } from '@/lib/backup';
+import { saveFile } from '@/lib/backupFile';
 import { confirm } from '@/lib/confirm';
 import { requestReminderPermission } from '@/lib/notifications';
 import { claudeUrl } from '@/lib/askClaude';
@@ -75,25 +76,7 @@ export default function ProfileScreen() {
       setBackupNote(t('profile.backup.saveFailed'));
     }
   };
-  const loadBackup = async () => {
-    const failed = () => setBackupNote(t('profile.backup.restoreFailed'));
-    try {
-      const text = await openFile();
-      if (text === null) return;
-      const backup = readBackup(text);
-      if (typeof backup === 'string') {
-        setBackupNote(t(`profile.backup.${backup}`));
-        return;
-      }
-      const { xp } = backup.data.progress.state.progress;
-      const date = formatDay(toDayKey(new Date(backup.at)), uiLang);
-      confirm(t('profile.backup.confirm.title'), t('profile.backup.confirm.body', { date, xp, current: useProgress.getState().progress.xp }), () => {
-        restoreBackup(backup).then(() => setBackupNote(t('profile.backup.restored')), failed);
-      });
-    } catch {
-      failed();
-    }
-  };
+  const loadBackup = () => pickAndRestore(setBackupNote);
   // Au retour sur l'onglet : nouvelle journée, énergie, boost à jour. Puis
   // toutes les 30 s tant qu'il reste affiché (minutes de boost, énergie).
   const [, setClock] = useState(0);

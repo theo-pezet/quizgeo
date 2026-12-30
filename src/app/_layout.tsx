@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { AppState, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { UnreadableProgress } from '@/features/backup/UnreadableProgress';
 import { useReminderSync } from '@/features/reminders/useReminderSync';
 import { useT } from '@/i18n';
 import { useProgress, useSettings } from '@/store/progress';
@@ -43,6 +44,7 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({ Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold, Nunito_900Black });
   const settingsHydrated = useSettings((s) => s.hydrated);
   const progressHydrated = useProgress((s) => s.hydrated);
+  const unreadable = useProgress((s) => s.unreadable);
   const colors = scheme === 'dark' ? palette.dark : palette.light;
   // Tant que rien n'est prêt, l'écran de démarrage reste affiché : pas de
   // parcours vide ni de barre d'onglets avant la redirection vers l'onboarding.
@@ -53,6 +55,14 @@ export default function RootLayout() {
     if (ready) void SplashScreen.hideAsync()?.catch(() => undefined);
   }, [ready]);
   if (!ready) return null;
+  if (unreadable) {
+    return (
+      <SafeAreaProvider>
+        <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+        <UnreadableProgress />
+      </SafeAreaProvider>
+    );
+  }
   return (
     <SafeAreaProvider>
       <ReminderSync />

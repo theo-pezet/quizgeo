@@ -12,10 +12,13 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { applyTick, emptyProgress, migratePersistedProgress, migrateProgress, setStudyGoal, type Progress } from '@/game';
 import type { AssistantId } from '@/lib/assistants';
+import { allowWrites, bigStorage } from '@/lib/bigStorage';
 
 interface ProgressStore {
   progress: Progress;
   hydrated: boolean;
+  /** La progression enregistrée n'a pas pu être relue : rien n'est écrit tant que l'utilisateur n'a pas choisi (voir UnreadableProgress). */
+  unreadable: boolean;
   setProgress: (progress: Progress) => void;
   /** Remet l'état au présent (quêtes du jour, temps d'étude). */
   tick: () => void;
@@ -24,14 +27,17 @@ interface ProgressStore {
    * quotidien choisi (un réglage), et efface les résultats des tests de niveau.
    */
   reset: () => void;
+  /** Après une lecture impossible : repartir de zéro, en remplaçant l'ancienne progression. */
+  startOver: () => void;
   markHydrated: () => void;
 }
 
 export const useProgress = create<ProgressStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       progress: emptyProgress(),
       hydrated: false,
+      unreadable: false,
       setProgress: (progress) => set({ progress }),
       tick: () => set((state) => ({ progress: applyTick(state.progress, new Date()) })),
       reset: () => {
@@ -39,6 +45,11 @@ export const useProgress = create<ProgressStore>()(
           progress: applyTick(setStudyGoal(emptyProgress(), state.progress.study.goalMinutes), new Date()),
         }));
         useSettings.getState().clearPlacements();
+      },
+      startOver: () => {
+        allowWrites(true);
+        set({ unreadable: false });
+        get().reset();
       },
       markHydrated: () => set({ hydrated: true }),
     }),
@@ -53,7 +64,7 @@ export const useProgress = create<ProgressStore>()(
       // v14 : couronnes 4 et 5 au rappel espacé (voir keepCrownsV14).
       // v15 : sujets marketing ajoutés, cartes en double fusionnées.
       version: 15,
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: createJSONStorage(() => bigStorage),
       partialize: (state) => ({ progress: state.progress }),
       // Appelé par zustand seulement quand la version stockée diffère : les
       // transformations datées, une seule fois.
@@ -70,8 +81,11 @@ export const useProgress = create<ProgressStore>()(
         return { ...current, progress: migrateProgress(raw) };
       },
       // Quoi qu'il arrive (lecture impossible, état illisible), l'app doit
-      // démarrer : `hydrated` passe toujours à true.
+      // démarrer : `hydrated` passe toujours à true. Mais une progression
+      // illisible n'est jamais écrasée : les écritures restent fermées.
       onRehydrateStorage: () => (_state, error) => {
+        allowWrites(error === undefined);
+        useProgress.setState({ unreadable: error !== undefined });
         try {
           if (error === undefined) useProgress.getState().tick();
         } catch {

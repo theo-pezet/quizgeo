@@ -55,15 +55,24 @@ describe('planReminders — relances', () => {
     expect(seven?.title).toContain('7');
   });
 
-  it('ne relance pas sans historique, ni quand la journée est déjà active, ni si les rappels de série sont coupés', () => {
+  it('ne relance pas sans historique, ni si les rappels de série sont coupés', () => {
     const fresh = progressWith();
     expect(planReminders(fresh, at('2026-09-15', 10), DEFAULT_REMINDER_PREFS).some((r) => r.id.startsWith('lapse'))).toBe(false);
-    const active = progressWith();
-    active.streak = { ...active.streak, current: 1, lastActiveDay: '2026-09-15' };
-    expect(planReminders(active, at('2026-09-15', 10), DEFAULT_REMINDER_PREFS).some((r) => r.id.startsWith('lapse'))).toBe(false);
     const off = progressWith();
     off.streak = { ...off.streak, current: 1, lastActiveDay: '2026-09-10' };
     expect(planReminders(off, at('2026-09-15', 10), { ...DEFAULT_REMINDER_PREFS, streak: false }).some((r) => r.id.startsWith('lapse'))).toBe(false);
+  });
+
+  it('programme les relances dès la fin d’une session : l’app ne se rouvrira peut-être pas', () => {
+    const p = progressWith();
+    p.streak = { ...p.streak, current: 1, lastActiveDay: '2026-09-15' };
+    const plan = planReminders(p, at('2026-09-15', 10), DEFAULT_REMINDER_PREFS).map((r) => [r.id, r.at]);
+    expect(plan).toEqual([
+      ['streak', at('2026-09-16', 19)],
+      ['lapse-3', at('2026-09-18', 19)],
+      ['lapse-7', at('2026-09-22', 19)],
+      ['lapse-14', at('2026-09-29', 19)],
+    ]);
   });
 
   it('n’annonce pas « en jeu » une série déjà perdue', () => {
