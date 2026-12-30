@@ -90,7 +90,7 @@ async function buy() {
 Promise.all([buy(), buy()]).then(
   () => console.log(sold, stock))
 ''',['2 -1','1 0','2 0','1 -1'],'Both see one ticket, wait, then take it. The check and the withdrawal must be a single operation of the database.'),
-  Q('The database runs: update stock set n = n - 1 where id = 7 and n > 0. Two requests arrive together, with n = 1. What does the usual relational database do?',['One changes the row, the other changes none','Both of them change the row, n becomes -1','Both of them fail, and n stays equal to 1','One waits until the next day to be executed'],'The two writings on the same row follow each other, and the second one finds n = 0. The code must then read the number of rows changed, and tell the second buyer.'))
+  Q('The database runs: update stock set n = n - 1 where id = 7 and n > 0. Two requests arrive together, with n = 1. What does a usual relational database do, with its default settings?',['One changes the row, the other changes none','Both of them change the row, n becomes -1','Both of them fail, and n stays equal to 1','One waits until the next day to be executed'],'The two writings on the same row follow each other, and the second one finds n = 0. The code must then read the number of rows changed, and tell the second buyer.'))
 q(J('The app sends the unit price. What does this order cost?','''
 const products = { 12: 80 }
 const order = {

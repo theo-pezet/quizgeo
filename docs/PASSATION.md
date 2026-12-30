@@ -14,7 +14,7 @@
    npm ci
    ```
 2. Lancer `bash tools/authoring/check.sh` : `types`, `contenu`, `reste` et `web` doivent afficher 0.
-3. Reprendre à la partie 3 : rien n'attend d'être publié.
+3. Reprendre à la partie 3 : 8 chapitres de sécurité attendent d'être publiés.
 
 ## 2. Où on en est
 
@@ -38,15 +38,13 @@ Contrôlé : 573 + 59 tests réussis, `src/game` à 100 %, 15 pages ouvertes en 
 
 ## 3. La suite, déjà validée
 
-**Priorité : la sécurité Web experte.** Le propriétaire veut développer cette compétence au maximum. La série de 8 chapitres est validée dans son principe ; le plan détaillé, dans `docs/CHAPITRES-EXPERTS.md`, lui a été présenté et il ne l'a pas encore commenté.
+**La sécurité Web experte est écrite, pas publiée.** Les 8 chapitres (`sec-threat-1` à `sec-detect-1`, monde `secu-w4`) sont sur `contenu/qualite-questions`. Détail et faits datés à revoir : `docs/CHAPITRES-EXPERTS.md`.
 
-Pour le premier chapitre, `sec-threat-1` :
-- ajouter le monde `secu-w4` dans `src/content/worlds.ts` (lignes 142 à 144 pour les trois premiers), sur le modèle de `js-w4`, avec le thème `secu-pro` ;
-- lire les 16 unités de sécurité existantes (`sec-start-1`, `sec-1` à `sec-8`, `sec-auth-1`, `sec-files-1`, `sec-crypto-1`, `sec-infra-1`, `sec-ai-1`, `sec-ops-1`, `sec-case-1`) et `ia-agentsec-1`, pour ne pas répéter ;
-- partir de `tools/authoring/js_live.py` comme modèle de script ;
-- un chapitre à la fois, puis relecture par ChatGPT si le propriétaire le demande.
+Reste à faire :
+- publier, quand le propriétaire écrit « Publie » pour ce travail (partie 6) ;
+- s'il le demande, faire relire les 8 chapitres par ChatGPT, puis vérifier chaque remarque.
 
-L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données, d'après la presse) peut inspirer un cas : repérer une extraction en masse. Le chiffre de 35 millions de propriétaires n'est pas confirmé. impots.gouv.fr n'était pas annoncé comme touché ; sa fermeture du 31 décembre au 4 janvier était une maintenance prévue.
+L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données, d'après la presse) a inspiré un cas inventé de `sec-api-1` (extraction en masse), qui ne la nomme pas. Le chiffre de 35 millions de propriétaires n'est pas confirmé. impots.gouv.fr n'était pas annoncé comme touché ; sa fermeture du 31 décembre au 4 janvier était une maintenance prévue.
 
 **Idées proposées, pas demandées** : bannière « mise à jour prête », rappel de sauvegarde régulier, mise à jour des dépendances (`npm audit` : 22 alertes, surtout des outils de construction), page « introuvable » aux couleurs de l'app, effets de bord dans le `setState` de `useSession.next`, sessions de cartes commencées avant minuit (`startedAt` non transmis).
 

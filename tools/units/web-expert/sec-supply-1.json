@@ -256,7 +256,7 @@
       "Make the repository private, and change nothing",
       "Send the keys by message to those who propose"
      ],
-     "explain": "The event is pull_request_target. An exception is possible, file by file, if no code from the proposal is run there. The best thing is to separate: tests without a secret, then a step which only reads the result."
+     "explain": "The event is pull_request_target. A policy can allow it again, but no code from the proposal should be run there. The best thing is to separate: tests without a secret, then a step which only reads the result."
     }
    ]
   },

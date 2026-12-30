@@ -13,9 +13,9 @@
 - Le dépôt est public : rien de personnel, aucun secret.
 - Une progression de plus de 500 000 caractères est rangée en morceaux (`src/lib/bigStorage.ts`) : les versions de l'app antérieures au 30 décembre 2026 ne savent pas la relire et repartiraient de zéro. Pour annuler une mise à jour, garder ce fichier.
 
-## Où on en est (28 décembre 2026)
+## Où on en est (30 décembre 2026)
 
-Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 5 en JavaScript (`js-w4` : `js-deep-1`, `js-perf-1`, `js-state-1`, `js-arch-1` et `js-live-1`, les chapitres 6 à 10).
+Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Python, 3 en CSS (`css-w4`), 2 en HTML (`html-w3`), 5 en JavaScript (`js-w4` : `js-deep-1`, `js-perf-1`, `js-state-1`, `js-arch-1` et `js-live-1`, les chapitres 6 à 10). Écrits, pas publiés : 8 en sécurité (`secu-w4`).
 
 **La série JavaScript est complète** : plus aucun chapitre prévu à écrire. Relue par ChatGPT le 28 décembre 2026 : 113 remarques vérifiées une par une, 2 écartées. Les chapitres `css-robust-1`, `css-system-1`, `html-access-1` et `html-forms-1` ont été relus le même jour : 69 remarques vérifiées, toutes retenues, parfois avec une autre rédaction. Une bonne réponse a changé (`css-system-1:x:23`, décision 2 : un pourcentage de code inutilisé ne donne pas le gain compressé). `css-debug-1` a été relu le 29 décembre 2026 : 27 remarques vérifiées, toutes retenues. Pour une carte `flex: 1` avec `border-box` et un padding, la norme donne une largeur que Chrome et Firefox ne donnent pas (227 et 280 px) : le cas 27 A utilise donc `content-box`. `css-debug-1`, `css-system-1` et `html-access-1` n'ont pas de script : corriger leur JSON dans `tools/units/web-expert/`, avec un retrait d'un espace. Monde « Expert JavaScript » (`js-w4`), sujet `js`, thème `js-pro`.
 
@@ -29,7 +29,11 @@ Publiés : 11 chapitres experts en marketing et leur pilote, 10 en IA, 10 en Pyt
 
 Les chapitres 7 et 9 dépassent JavaScript : leur texte le dit. React et Next.js changent vite : nommer la version quand une réponse en dépend. La sécurité est rappelée dans les chapitres 8 et 10.
 
-**Série en cours : la sécurité Web experte**, validée par le propriétaire le 30 décembre 2026 comme priorité du contenu. Nouveau monde `secu-w4`, thème `secu-pro`. Plan proposé, à écrire un chapitre à la fois, dans cet ordre :
+**Série écrite, pas encore publiée : la sécurité Web experte** (30 décembre 2026). Les 8 chapitres sont sur la branche de travail, monde `secu-w4`, thème `secu-pro`. Pas encore relus par ChatGPT. Un script par chapitre (`tools/authoring/sec_threat.py`, `sec_access.py`, `sec_login.py`, `sec_browser.py`, `sec_api.py`, `sec_supply.py`, `sec_cloud.py`, `sec_detect.py`), avec ses sources en tête, et l'outil commun `seclib.py`. Les réponses sur du code sont mesurées dans Chrome et Firefox, ou dans Node ; celles sur des journaux, des tableaux ou des réglages ne se mesurent pas : elles reposent sur les sources et le raisonnement.
+
+**Faits datés à revoir** : certificats publics de 200 jours au plus (100 le 15 mars 2027, 47 le 15 mars 2029, `sec-cloud-1`) ; npm 12 et `pull_request_target` bloqué par défaut dans les dépôts publics depuis le 2 décembre 2026 (`sec-supply-1`) ; `setHTML` absent de certains navigateurs (`sec-browser-1`) ; sessions liées à l'appareil dans Chrome sous Windows (`sec-login-1`) ; 72 heures du RGPD, qu'une proposition européenne veut porter à 96, et délais du règlement CRA (`sec-detect-1`).
+
+Ce que couvre chaque chapitre :
 
 | Ordre | Unité | La décision à savoir prendre | Sujets principaux | Déjà dans l'app, à ne pas répéter |
 |---|---|---|---|---|

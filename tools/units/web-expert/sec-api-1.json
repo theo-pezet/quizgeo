@@ -388,7 +388,7 @@
    },
    "variants": [
     {
-     "prompt": "The database runs: update stock set n = n - 1 where id = 7 and n > 0. Two requests arrive together, with n = 1. What does the usual relational database do?",
+     "prompt": "The database runs: update stock set n = n - 1 where id = 7 and n > 0. Two requests arrive together, with n = 1. What does a usual relational database do, with its default settings?",
      "choices": [
       "One changes the row, the other changes none",
       "Both of them change the row, n becomes -1",

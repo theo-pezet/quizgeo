@@ -1249,7 +1249,7 @@
         "Yes, if it is in the first line of it",
         "No, but only in the recent emails"
        ],
-       "feedback": "An empty sandbox attribute removes scripts, forms and the origin. It is the right starting point: only what is needed is given back."
+       "feedback": "Without allow-scripts, the frame runs none, and forms and the origin are removed too. Only the opening of links was given back: what is needed, and nothing more."
       },
       {
        "prompt": "What does the sender learn, all the same?",
@@ -1257,7 +1257,7 @@
         "That the email was opened, by the images",
         "The content of the other emails received",
         "The password of the mailbox of the reader",
-        "Nothing, thanks to the empty sandbox"
+        "Nothing, thanks to the sandbox set"
        ],
        "feedback": "The image is requested from their server, with the time and the network address. Many services load images themselves, or on request. The box does not deal with this subject."
       },
@@ -1275,7 +1275,7 @@
      "explain": "A box stops code. It stops neither tracking nor lies.",
      "code": {
       "lang": "text",
-      "src": "frame     sandbox=\"\" (nothing allowed)\nimages    loaded from their site\nlinks     open in a new window"
+      "src": "frame     sandbox=\"allow-popups\"\nimages    loaded from their site\nlinks     open in a new window"
      }
     }
    ]
