@@ -37,7 +37,7 @@ import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, forgetsAfterAWeek, keepState, KEEP_TEXT, WEEK_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
 import { searchAcademy, searchEntry, searchNormalize } from "./search.mjs";
-import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved, toRework } from "./next-step.mjs";
+import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved, toRework, itemDone } from "./next-step.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
@@ -2145,7 +2145,7 @@ function reworkList() {
   const { python, atlas } = todayData;
   const finance = (Array.isArray(state?.attempts) ? state.attempts : []).map((a) => {
     const lesson = lessonById[a.lessonId];
-    if (a.mode === "exercise") return lesson && itemOf(a.lessonId, a.itemId) && { key: `${a.lessonId}|${a.itemId}`, lab: "Finance & Analytics", title: [lesson.title, itemOf(a.lessonId, a.itemId).title].filter(Boolean).join(" · "), action: `l-item-${a.lessonId}|${a.itemId}`, at: a.at, ok: solved(a) };
+    if (a.mode === "exercise") return lesson && itemOf(a.lessonId, a.itemId) && { key: `${a.lessonId}|${itemDone(a.itemId)}`, lab: "Finance & Analytics", title: [lesson.title, itemOf(a.lessonId, a.itemId).title].filter(Boolean).join(" · "), action: `l-item-${a.lessonId}|${itemDone(a.itemId)}`, at: a.at, ok: solved(a) };
     return ["train", "pro"].includes(a.mode) && { key: a.mode, lab: "Finance & Analytics", title: `Customer acquisition cost · ${a.mode === "train" ? "Training" : "Deep work"}`, action: "mode-" + a.mode, at: a.at, ok: solved(a) };
   });
   const py = (Array.isArray(python?.attempts) ? python.attempts : []).map((a) => pyExerciseById[a?.exerciseId] && { key: "py:" + a.exerciseId, lab: "Python", title: pyExerciseById[a.exerciseId].title, action: "py-open-" + a.exerciseId, at: a.at, ok: Boolean(a.ok) });
