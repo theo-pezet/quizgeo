@@ -723,7 +723,7 @@
    },
    "variants": [
     {
-     "prompt": "And here?",
+     "prompt": "A shop is suddenly very busy. What is happening?",
      "choices": [
       "A loop in version 5.2 of the app",
       "An attack that imitates your app",
@@ -814,7 +814,7 @@
        "feedback": "Failed logins, tested cards, a series of refusals: a crowd is a good moment to be discreet. A look at these counters is enough."
       }
      ],
-     "explain": "The same symptom, the opposite decision: look at what the visitors do.",
+     "explain": "A site that falls does not say why: look at what the visitors do.",
      "code": {
       "lang": "text",
       "src": "line        31% used\nprocessor   100%\nvisits      900 per second\n products   varied, 6 per person\n coming from a video seen 2 M times\norders      x 12, then errors"
@@ -982,7 +982,7 @@
        "feedback": "180 MB for a catalog is mostly images that are too heavy. Raising the budget only removes the message."
       }
      ],
-     "explain": "Two identical emails, two causes: open the detail before cutting.",
+     "explain": "\"Budget exceeded\" does not say why: open the detail before cutting.",
      "code": {
       "lang": "text",
       "src": "Paris     6 machines   as usual\ntraffic   x 9 since Friday\n file     catalog.pdf, 180 MB\n asked by one address, a loop\nkey       nothing unusual"
@@ -1033,7 +1033,7 @@
    },
    "variants": [
     {
-     "scenario": "The same Friday, another company. The copy is intact, encrypted, locked. The restoration begins:",
+     "scenario": "Friday, 6 am. An attacker has encrypted the files of a company. One backup is intact, encrypted by the company itself, locked. The restoration begins:",
      "steps": [
       {
        "prompt": "What is blocking?",

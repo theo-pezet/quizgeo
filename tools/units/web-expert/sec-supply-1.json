@@ -784,7 +784,7 @@
    },
    "variants": [
     {
-     "scenario": "Another public project. At 3:12, the same kind of proposal. The chain:",
+     "scenario": "A public project. At 3:12, a stranger proposes \"fix typo\". The chain starts by itself:",
      "steps": [
       {
        "prompt": "The 9 lines send all the variables to a stranger. What is lost?",
@@ -868,7 +868,7 @@
    },
    "variants": [
     {
-     "scenario": "The same Tuesday, another company:",
+     "scenario": "On Tuesday, a very common package was trapped for three hours. The situation of a company:",
      "steps": [
       {
        "prompt": "The site now uses 5.1.8, which is healthy. Is it finished?",

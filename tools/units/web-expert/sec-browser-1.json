@@ -515,7 +515,7 @@
    },
    "variants": [
     {
-     "prompt": "And this one, which looks at the end. What does it print?",
+     "prompt": "This check wants to accept example.com and its subdomains. What does it print?",
      "choices": [
       "true true",
       "false true",

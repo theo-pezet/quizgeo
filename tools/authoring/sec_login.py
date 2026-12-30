@@ -123,7 +123,7 @@ q(Q('A puzzle "I am not a robot" is placed on the login page. What can we reason
 q(Q('Which event deserves a message to the owner of the account?',['A second factor has just been withdrawn','The person has just read their own order','The person logged in as they do every day','The page was displayed in another language'],'It is rare and serious, and the owner can say "not me". If each login gives a message, nobody reads the one that counts.'),
   Q('In an alert "new device", which button helps without imitating a trap?',['Go to your account from the app or the site','Type your password here to cancel the login','Answer this message with your present code','Download the attached tool to clean the PC'],'The alert must not teach people to type a password after a link received. Say where to go, and which session to close.'))
 q(Q('1,000,000 logins, of which 1,000 attacks. The detector spots 95% of the attacks and wrongly accuses 1% of the others. Among those accused, what share are attacks?',['About 9%','About 95%','About 50%','About 99%'],'950 attacks found, 9,990 honest people accused: 950 / 10,940 is about 8.7%. The rarity of attacks makes the difference, not the quality of the tool.'),
-  Q('The same detector: about nine out of ten accused people are honest. What do you do with an accusation?',['Ask for one more proof, without closing','Close the account at once, out of caution','Ignore it, as it is wrong most of the time','Publish the list of the people it accuses'],'The accusation is worth something: the risk there is nearly ninety times the average. A second proof sorts them out: the honest pass, most of the thieves do not.'))
+  Q('A detector accuses some logins. One in ten of them is an attack, against one in a thousand among all logins. What do you do with an accusation?',['Ask for one more proof, without closing','Close the account at once, out of caution','Ignore it, as it is wrong most of the time','Publish the list of the people it accuses'],'The accusation is worth something: the risk there is a hundred times the average. A second proof sorts them out: the honest pass, most of the thieves do not.'))
 ok(950/(950+9990),.0868,.0002);ok((950/10940)/(1000/1e6),86.8,.1)
 q(Q('Which password rule follows the NIST guide published in 2025?',['Refuse those that are known to have leaked','Impose a capital, a figure and a symbol','Impose a new password every three months','Forbid pasting from a password manager'],'It asks for a comparison with a list of common or leaked passwords, and rejects imposed mixtures and regular changes without a reason. Managers must be allowed.'),
   Q('According to the same NIST guide, what minimum length must a service require for a password used alone, without a second factor?',['15 characters','8 characters','6 characters','12 characters'],'15 when it is the only proof, and at least 8 when it is only one part of a login with several factors. It is an American guide: other references, such as the CNIL in France, set their own rules.'))
@@ -150,7 +150,7 @@ owners              the 3 directors
   S('What is different here?',['Three people are targeted, not a list','The passwords come from another website','The attack is weaker, with 3 accounts','The shop is attacked by its customers'],'13,000 tries on each account: somebody chose them. No success is seen, but it is worth looking at their mailboxes and at their other accesses.'),
   S('The accounts are locked. Who is bothered?',['The directors, on a Monday morning','The attacker, who has to start again','Nobody: locking is a good protection','The customers, who cannot order now'],'The lock stopped guessing, and also those who work. Perhaps it was the aim. A passkey would make this guessing useless.'),
   S('What do you propose for these three accounts?',['Passkeys, without a password to guess','A password changed on every Monday','Account names that nobody can know','An unlocking by simple phone call'],'If no password is accepted, 40,000 tries lead nowhere. A discreet name helps a little. Unlocking by phone would open another door.')],
- 'The same number of failures can tell two different stories.'))
+ 'Look at how many accounts are aimed at, not only at the number of failures.'))
 
 case('The strongest door and the other one',
  TC('A site for savings has just added passkeys. The entrances to an account:','''
@@ -249,16 +249,16 @@ attacks among them           400
   S('The supplier proposes: "block the 10,400". What do you answer?',['No: 10,000 honest customers would suffer','Yes: 80% of attacks would be stopped at once','No: a tool that errs is of no use at all','Yes, but only on weekdays, not on Sundays'],'25 honest people blocked for each thief. But the tool concentrates the risk very well: it deserves a softer reaction.'),
   S('Which reaction do you propose?',['A second proof before transfers, for them','A letter to each of the 10,400 customers','A longer wait on the page for everybody','A list of the accused sent to the police'],'10,400 people get one more step, only if they send money. Then measure: thefts avoided, transfers abandoned, calls to support.')],
  'A good detector tells where to look, not whom to condemn.'),
- TC('The same bank tests another rule: "new phone, new recipient, more than 5,000 euros, within the hour". In one month:','''
+ TC('An online bank tests a rule for one month, without acting: "new phone, new recipient, more than 5,000 euros, within the hour". The figures:','''
 transfers              200,000
 real frauds                 90
 caught by the rule         120
 frauds among them           60
 ''',[
-  S('Among those caught, what share are frauds?',['50%','67%','30%','6%'],'60 / 120. One in two: much better than the previous rule. It finds 60 frauds out of 90, about 67%, and lets 30 pass.'),
-  S('May the transfer be held this time?',['Yes, a few hours, with a call to check','No: one half of the people are honest','Yes, for ever, and the account is closed','No: a rule must never touch the money'],'60 honest people wait a little, 60 thefts of more than 5,000 euros are stopped. Holding is not refusing, and the person knows why.'),
+  S('Among those caught, what share are frauds?',['50%','67%','30%','6%'],'60 / 120. One in two is high for so rare a fraud. It finds 60 frauds out of 90, about 67%, and lets 30 pass.'),
+  S('May the transfer be held?',['Yes, a few hours, with a call to check','No: one half of the people are honest','Yes, for ever, and the account is closed','No: a rule must never touch the money'],'60 honest people wait a little, 60 thefts of more than 5,000 euros are stopped. Holding is not refusing, and the person knows why.'),
   S('What do you watch in the following months?',['Frauds that pass just under the rule','The number of new phones on the market','The total number of transfers per month','The number of rules written by the team'],'If the thieves learn the threshold, they will send 4,900. Keep some rules secret, vary them, and look at the 30 that pass.')],
- 'The same doubt may justify more when the accusation is more often right.'))
+ 'The more often an accusation is right, the more it can justify.'))
 ok(400/10400,.0385,.0005);ok(10000/400,25)
 
 case('The account given back',

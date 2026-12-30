@@ -150,7 +150,7 @@ coming from an article + a TV site
 pages read  5 per person
 orders      x 25
 ''',['A success: add strength, block nothing','A flood: block all of the new visitors','A loop in the app: go back to yesterday','A theft of the accounts: close the login'],'They read and they buy. Add machines, lighten the pages, make a queue if needed. Keep an eye open: a real attack may hide in the crowd.'),
-  TX('And here?','''
+  TX('A shop is suddenly very busy. What is happening?','''
 visits      x 30 since 14:02
 coming from your own mobile app
 address     /config, every second
@@ -181,7 +181,7 @@ orders      x 12, then errors
   S('What is it?',['A real crowd, and a site too small','An attack that imitates real people','A flood which fills up the entire line','A theft of the accounts of customers'],'Varied pages, a known origin, and people who were buying until the errors. Nothing here looks like a robot.'),
   S('What do you do in the first minutes?',['Add machines, cut what is secondary','Block all the visitors from the video','Close the shop, to look for the attacker','Limit each visitor to one page a minute'],'Recommendations and reviews cut, home page served from the cache, a queue if it is not enough. Blocking would drive away the customers of the year.'),
   S('What do you check in the logs all the same?',['That no attack is hiding in the crowd','That each visitor has watched the video','That the line will exceed 100% at midnight','That the orders were all of the same price'],'Failed logins, tested cards, a series of refusals: a crowd is a good moment to be discreet. A look at these counters is enough.')],
- 'The same symptom, the opposite decision: look at what the visitors do.'))
+ 'A site that falls does not say why: look at what the visitors do.'))
 ok(390/420*100,93,.5)
 
 case('The shield is green',
@@ -228,7 +228,7 @@ key       nothing unusual
   S('What do you think of it?',['A file downloaded in a loop is billed to you','A stolen key has created hidden machines','The catalog has met with a great success','The six machines have become more expensive'],'One address, one file, thousands of times. It can be a badly written program as much as an ill intention: the remedy is the same.'),
   S('What do you do first?',['Limit this address, and serve from a cache','Delete the six machines which are in Paris','Remove the catalog from the site for good','Change all the keys of the cloud at once'],'The limit stops the expense, the cache reduces that of all the others. Look at how your host charges outgoing data: this varies greatly.'),
   S('And for the longer term?',['A lighter file, and a cap on the traffic','A price to pay for reading the catalog','A larger budget, so as to have no alert','A catalog of 180 MB cut into two halves'],'180 MB for a catalog is mostly images that are too heavy. Raising the budget only removes the message.')],
- 'Two identical emails, two causes: open the detail before cutting.'))
+ '"Budget exceeded" does not say why: open the detail before cutting.'))
 
 case('No more backups',
  TC('Friday, 6 am. The files are encrypted, a message demands money. The state of the copies:','''
@@ -243,7 +243,7 @@ C  weekly, other account, locked
   S('Do you restore C immediately on the same servers?',['No: in a clean place, after the entry is found','Yes: each lost hour costs money to the shop','Yes, but only after having paid the attacker','No: we must wait for the next weekly copy'],'The intruder still has "admin". On the same servers, they would begin again. A clean place, new access, then the data.'),
   S('How do you find part of the 5 lost days?',['With the payment service, emails and logs','With the copy A, by asking for it politely','With the copy B, by renaming all its files','They cannot be found in any way whatever'],'The payment service knows the paid orders, the emails sent contain the details. Think of it beforehand: these sources are part of the plan.')],
  'The copy that counts is the one the attacker could not touch.'),
- TC('The same Friday, another company. The copy is intact, encrypted, locked. The restoration begins:','''
+ TC('Friday, 6 am. An attacker has encrypted the files of a company. One backup is intact, encrypted by the company itself, locked. The restoration begins:','''
 06:30  copy found
 06:40  "key required"
 key    in the password manager

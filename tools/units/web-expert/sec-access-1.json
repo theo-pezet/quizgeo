@@ -876,7 +876,7 @@
    },
    "variants": [
     {
-     "scenario": "Another tool, same principle. A customer writes: \"I saw the logo of another company for a moment.\" The facts:",
+     "scenario": "An online tool serves many companies. A customer writes: \"I saw the logo of another company for a moment.\" The facts:",
      "steps": [
       {
        "prompt": "Where does the mix-up come from?",
@@ -1128,7 +1128,7 @@
    },
    "variants": [
     {
-     "scenario": "A colleague proposes this table of tests for the same function. One line is red:",
+     "scenario": "A manager approves the expenses of their team. A colleague proposes this table of tests. One line is red:",
      "steps": [
       {
        "prompt": "What does the red line reveal?",

@@ -160,7 +160,7 @@ Marc's diary: "closing, night work"
   S('What do you see?',['Probably Marc, to be confirmed with him','An intruder, because of the 14 refusals','An intruder, because of the export at 2 am','A fault: 14 refusals are not possible'],'Usual device and place, work announced. The refusals may be a forgotten password, or someone else trying: look at where they came from.'),
   S('The 14 refusals come from another country. What do you conclude?',['Someone tried, apart from Marc','Marc was abroad for six minutes','Marc and the thief are accomplices','The place is a mistake: ignore it'],'Two stories crossed that night. Marc worked, and a stranger tested his account. They did not get in, as far as we see.'),
   S('What do you do?',['Check with Marc, and strengthen his login','Block Marc until the closing has finished','Delete the 14 lines, which mean nothing','Forbid any work at night for accountants'],'A second factor resistant to copying, a change of password if it has been used elsewhere, and an eye on other accounts: were they tried too?')],
- 'The same export at 2 am: it is the rest which decides.'))
+ 'An export at 2 am proves nothing by itself: it is the rest which decides.'))
 
 case('The detector that cries wolf',
  TC('A new tool "with AI" reports hostile logins. After one week:','''
@@ -175,7 +175,7 @@ time per alert  4 minutes
   S('How long would it take to read them all?',['About 470 hours: nobody will do it','About 47 hours: more than a full week','About 7 hours: a single day of work','About 70 hours: two people for a week'],'7,020 x 4 minutes. In practice they will be closed without being read, true ones included.'),
   S('What do you do with this tool?',['Cross it with other signs, then measure','Block each account which it points out','Remove it: 0.3% proves it is of no use','Believe it: it is an AI, it sees better'],'"New device + alert + export" would perhaps leave ten per week. Blocking 7,000 honest people would be an attack against yourself. It found 20 of 25: the signal exists.')],
  'Ask for the number of alerts per day, not for the percentage of the brochure.'),
- TC('Another team, another setting. After one week:','''
+ TC('A tool reports hostile logins, with a very cautious setting. After one week:','''
 logins        700,000
 alerts              4
  true               4

@@ -224,7 +224,7 @@ without it       no more sales
   S('Do you switch the payment off?',['Not at first: the loss would be greater','Yes: a known flaw must never stay online','Yes: a first name is a very secret thing','No: a supplier is responsible for its flaws'],'A first name of a stranger is personal data, so it matters, but the company lives from its sales. Look first for a way to hide the defect.'),
   S('Which measure do you look for?',['Hide the first name on our own page','Ask customers to give a false name','Display a message that apologizes','Pay the supplier to answer in 2 months'],'If our page displays what the supplier sends, we can stop displaying it. Check that the name is no longer sent to the browser either, since a hidden text remains readable.'),
   S('What can change this decision?',['The flaw shows more than we believed','A visitor finds that the page is slow','The supplier changes its logo and name','Sales go up during the following month'],'If addresses or cards appear, the balance reverses. A decision on a risk is valid for the facts known on that day.')],
- 'The same three months can be acceptable or not: it is the facts that decide.'))
+ 'Living with a flaw for three months can be right or wrong: it is the facts that decide.'))
 
 case('The new assistant',
  TC('A company connects an AI assistant to its support mailbox. The arrows of the drawing:','''
@@ -244,6 +244,6 @@ assistant  -> no other access
   S('A visitor makes it say anything at all. Which data can leak?',['None that is private: it has no access','The customer file, through a clever phrase','The passwords, if the visitor insists a lot','The emails of the team, read by the model'],'What it cannot reach, it cannot reveal. That is the strength of rights over instructions. Its own settings can still come out, so put no secret there.'),
   S('Which dangers remain?',['Wrong answers, and the bill for its use','The theft of the orders of other visitors','The deletion of all the public help pages','The sending of false emails to customers'],'It can invent a refund rule, or be used by a robot day and night. Limit the use per visitor, and show the official page next to the answer.'),
   S('Next month, it will be able to cancel orders. What do you do?',['Redraw: a new right, so new paths','Nothing: the assistant stays the same','Change its name, to warn the visitors','Wait for a first complaint, then look'],'The model of today was reassuring because it could do nothing. Before opening this right: whose order, confirmed by whom, and with which limit?')],
- 'The same assistant is harmless or dangerous depending on its arrows.'))
+ 'An assistant is harmless or dangerous depending on its arrows.'))
 if __name__=='__main__':
     fin('sec-threat-1','Thinking like an attacker','Expert level: borders of trust, chains of small flaws, misuse of normal functions, order of priorities, accepted risks and proof that a defense holds')

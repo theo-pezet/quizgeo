@@ -220,7 +220,7 @@ query  sum of sales by month
   S('What do you do first, at 22:45?',['Withdraw the page, then see who saw it','Correct the query, and say nothing at all','Wait for a second customer to report it','Close the access of the 200 companies'],'The page is new, withdrawing it costs little. The logs then tell which companies were exposed, and to whom.'),
   S('Which change prevents the next omission?',['The database itself filters by company','A message reminds the team to be careful','The page of statistics is written again','Each company receives a longer password'],'Rules per row, or a layer that refuses any query without a company: the omission gives zero rows, not all of them. Attention alone does not last for 200 pages.')],
  'With shared tables, a single forgotten condition is enough.'),
- TC('Another tool, same principle. A customer writes: "I saw the logo of another company for a moment." The facts:','''
+ TC('An online tool serves many companies. A customer writes: "I saw the logo of another company for a moment." The facts:','''
 logo address   /logo
 answer         Cache-Control: public
 CDN            keeps /logo 1 hour
@@ -287,7 +287,7 @@ all green
   S('Which test do you add first?',['A manager approves for another team: no','A manager approves two expenses in a row','An employee sees a list without expenses','A manager approves with another browser'],'It is the center of the rule: "their team". Then: an employee approves, a stranger tries, a former manager tries.'),
   S('And a case that is easily forgotten?',['The manager approves their own expense','The manager approves in the late evening','The employee has a very long first name','The total shows two figures after the dot'],'They are a manager, and a member of the team. The code will say yes if nobody has said no. It is a question for the company, to be asked before coding.')],
  'A rule is worth what its refusals are worth.'),
- TC('A colleague proposes this table of tests for the same function. One line is red:','''
+ TC('A manager approves the expenses of their team. A colleague proposes this table of tests. One line is red:','''
 who               action    want  got
 employee          approve   403   403
 other manager     approve   403   403

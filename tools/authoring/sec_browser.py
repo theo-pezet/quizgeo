@@ -125,7 +125,7 @@ const good = o =>
 console.log(good(
   "https://shop.example.evil.test"))
 ''',['true','false','undefined','An error'],'The address begins well and ends elsewhere. Compare the whole origin, with ===. The same trap exists with includes, or with a pattern without an end.'),
-  J('And this one, which looks at the end. What does it print?','''
+  J('This check wants to accept example.com and its subdomains. What does it print?','''
 const good = o =>
   new URL(o).hostname
     .endsWith("example.com")

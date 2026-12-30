@@ -135,7 +135,7 @@ result: all green
   S('The 9 lines send the variables to an unknown address. What do you do?',['Replace both keys, then see their use','Refuse the proposal, and close the case','Delete the nine lines, then accept the rest','Make the project private during one week'],'The keys are known since 3:12. Replace, then look at what was published or opened with them during the night.'),
   S('What do you change in the chain?',['No secret for the code of strangers','No proposal accepted during the night','No test for the changes of the README','No proposal under ten lines of code'],'Their tests may run, with reading only. Publishing starts after acceptance, in another step. Also ask for an agreement before the first execution for a new contributor.')],
  'Green says that the tests pass. It does not say what they did.'),
- TC('Another public project. At 3:12, the same kind of proposal. The chain:','''
+ TC('A public project. At 3:12, a stranger proposes "fix typo". The chain starts by itself:','''
 files changed
   README.md         +1  -1
   test/setup.js     +9  -0
@@ -161,7 +161,7 @@ Lea's laptop    npm update at 12:20
   S('And the laptop of Lea?',['Concerned: npm update could take 5.1.7','Not concerned: the lock file protects her','Concerned only if she started the website','Not concerned: 12:20 is the time of lunch'],'npm update looks for the highest version allowed, at the wrong time. Look at the installed version, then act as if the keys of this laptop were known.'),
   S('Which setting would have spared Lea?',['A delay of some days for new versions','A faster laptop, to finish before 11:00','A package.json which says "^5.0.0"','A lock file which is deleted each night'],'min-release-age, in days, in the settings of the project. Three hours later, the trapped version no longer existed.')],
  'The same project, two machines, two different answers.'),
- TC('The same Tuesday, another company:','''
+ TC('On Tuesday, a very common package was trapped for three hours. The situation of a company:','''
 bad version     5.1.7, 11:00 to 14:00
 chain           npm install, no lock
 delivery        Tuesday, 13:05

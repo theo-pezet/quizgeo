@@ -1114,7 +1114,7 @@
        "feedback": "If addresses or cards appear, the balance reverses. A decision on a risk is valid for the facts known on that day."
       }
      ],
-     "explain": "The same three months can be acceptable or not: it is the facts that decide.",
+     "explain": "Living with a flaw for three months can be right or wrong: it is the facts that decide.",
      "code": {
       "lang": "text",
       "src": "who can use it   everybody\nwhat it allows   see the first name on\n                 the previous order\nwithout it       no more sales"
@@ -1198,7 +1198,7 @@
        "feedback": "The model of today was reassuring because it could do nothing. Before opening this right: whose order, confirmed by whom, and with which limit?"
       }
      ],
-     "explain": "The same assistant is harmless or dangerous depending on its arrows.",
+     "explain": "An assistant is harmless or dangerous depending on its arrows.",
      "code": {
       "lang": "text",
       "src": "visitors   -> assistant\nassistant  -> public help pages (read)\nassistant  -> no other access"

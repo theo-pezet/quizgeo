@@ -15,7 +15,7 @@
    "definition": "Each request is well formed, authorized, accepted, and yet the whole makes no sense: 9,000 files read in one night by an employee who opens 40 a day. Technical checks look at one request. You also need to know what is usual for this account, this hour, this function, and react to the gap.",
    "example": "A town hall account that consults 300 communes.",
    "alts": [
-    "Requests that are each correct, but whose quantity or sequence has no honest explanation."
+    "Requests that are each correct, but whose quantity or sequence calls for an explanation."
    ]
   },
   {
@@ -42,7 +42,7 @@
    "slug": "price-of-a-request",
    "level": "avance",
    "term": "Price of a request",
-   "definition": "Two requests do not cost the same: one reads a line, the other sorts a million, sends an SMS or calls an AI billed by use. Give each one a price in points, and each account a budget. A cheap account can then no longer cause an expensive bill, or occupy the whole server.",
+   "definition": "Two requests do not cost the same: one reads a line, the other sorts a million, sends an SMS or calls an AI billed by use. Give each one a price in points, and each account a budget. Also limit what one request may cost, and how many run at once, otherwise a whole budget spent in a second still fills the server.",
    "example": "Reading: 1 point. Export: 500. SMS: 50.",
    "alts": [
     "Weighing each operation by what it consumes, and giving a budget to each account."
@@ -122,10 +122,10 @@
    "slug": "signed-as-received",
    "level": "avance",
    "term": "Signed as received",
-   "definition": "A signature covers the exact characters received. If your framework first turns the text into an object, then back into text, a space or an order changes, and the check fails. Some then switch it off. Keep the raw body, check it, and only then read it.",
+   "definition": "A signature covers exact characters. If your framework first turns the text into an object, then back into text, a space or an order changes, and the check fails. Look at what your supplier signs: often the raw body, sometimes a list of fields. If it is the body, keep it as received, check it, and only then read it.",
    "example": "{\"a\": 1} and {\"a\":1}: same meaning, two signatures.",
    "alts": [
-    "Verifying the raw text of a message before any transformation."
+    "Checking exactly what the sender signed, before any transformation."
    ]
   },
   {
@@ -143,7 +143,7 @@
    "level": "avance",
    "term": "Address that changes",
    "definition": "You check the address given, it is public; then you call it, and it now leads to your internal network: the name was changed between the two, or the site redirects. Check the address really used at the moment of connection, call that very one, and do not follow redirects without a new check.",
-   "example": "Check: 203.0.113.9. Call, a second later: 10.0.0.5.",
+   "example": "Check: a public address. Call, a second later: 10.0.0.5.",
    "alts": [
     "A destination that was right when checked, and different when used."
    ]
@@ -269,7 +269,7 @@
     "100000",
     "0"
    ],
-   "explain": "The server sets the ceiling, whatever is requested. Without this line, a single request would bring out the 50,000 customers.",
+   "explain": "The server lowers the request to 100. Also check that the limit is a positive integer: here, -1 would give 49,999 lines.",
    "code": {
     "lang": "js",
     "src": "const base = Array(50000).fill(0)\nconst list = limit =>\n  base.slice(0,\n    Math.min(limit, 100))\nconsole.log(list(100000).length)"
@@ -278,7 +278,7 @@
     {
      "prompt": "Two accounts, the same limit of 100 calls per day. Which one should be looked at?",
      "choices": [
-      "B: few calls, but the entire base",
+      "B: few calls, but over a million lines",
       "A: it is almost at the daily limit",
       "Both: they are too close to 100",
       "Neither: both are under the limit"
@@ -316,7 +316,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The login allows 5 calls per minute. One call contains 100 attempts. How many codes are tested?",
+   "prompt": "The login allows 5 calls per minute. One call contains 100 attempts. How many tries does the code count, repeats included?",
    "choices": [
     "500",
     "5",
@@ -354,7 +354,7 @@
     "0",
     "ok"
    ],
-   "explain": "The second call finds the key and gives the kept answer. On a real server, the key is recorded in the same operation as the payment, otherwise two simultaneous calls would pass.",
+   "explain": "The second call finds the key and gives the kept answer. On a real server, reserve the key in the database before paying, and send it to the payment service too. Otherwise two simultaneous calls could both pay.",
    "code": {
     "lang": "js",
     "src": "const done = {}\nlet paid = 0\nfunction pay(key, amount) {\n  if (done[key]) return done[key]\n  paid += amount\n  return done[key] = \"ok\"\n}\npay(\"7f3a\", 40)\npay(\"7f3a\", 40)\nconsole.log(paid)"
@@ -368,7 +368,7 @@
       "The server, when the payment has succeeded",
       "The bank, on the following working day"
      ],
-     "explain": "A new key per attempt would make each one a new payment. The key belongs to the click of the customer, and is kept as long as we do not have the answer."
+     "explain": "A new key per attempt would make each one a new payment. The key belongs to the purchase, even if the customer clicks twice. If the answer never comes, ask for the state of the payment before starting again."
     }
    ]
   },
@@ -388,14 +388,14 @@
    },
    "variants": [
     {
-     "prompt": "The database runs: update stock set n = n - 1 where id = 7 and n > 0. Two requests arrive together, with n = 1. What does a usual relational database do, with its default settings?",
+     "prompt": "The database runs: update stock set n = n - 1 where id = 7 and n > 0. Two requests arrive together, with n = 1, and both are completed. What does PostgreSQL do, with its default settings?",
      "choices": [
       "One changes the row, the other changes none",
       "Both of them change the row, n becomes -1",
       "Both of them fail, and n stays equal to 1",
       "One waits until the next day to be executed"
      ],
-     "explain": "The two writings on the same row follow each other, and the second one finds n = 0. The code must then read the number of rows changed, and tell the second buyer."
+     "explain": "The second writing waits for the first, checks the condition again, and finds n = 0. Other databases may return an error instead: plan for it. The code must then read the number of rows changed, and tell the second buyer."
     }
    ]
   },
@@ -428,7 +428,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "What is missing on the server?",
+   "prompt": "This shop only prepares orders which are paid. What is missing on the server?",
    "choices": [
     "Checking that the order has been paid",
     "Checking that the customer has a name",
@@ -444,7 +444,7 @@
     {
      "prompt": "Registration in three steps: email, code, then password. Someone calls step 3 directly, with the email of another person. What must the server verify?",
      "choices": [
-      "That this email passed step 2, recently",
+      "That this session proved this email, recently",
       "That the password has at least one capital",
       "That step 3 was displayed on the screen",
       "That the email is written in lower case"
@@ -492,7 +492,7 @@
    "explain": "It may be a copy sent by an attacker, or a harmless repeat by the service. In both cases, one payment has one effect.",
    "code": {
     "lang": "text",
-    "src": "10:00  id evt_5  signed at 10:00\n       \"order 81 paid\"\n18:00  id evt_5  signed at 10:00\n       \"order 81 paid\""
+    "src": "10:00  id evt_5  signed at 10:00\n       \"order 81 paid\", handled\n18:00  id evt_5  signed at 10:00\n       \"order 81 paid\""
    },
    "variants": [
     {
@@ -509,7 +509,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The text received is turned into an object, then into text again. What does this code print?",
+   "prompt": "This CommonJS file runs in Node.js. The text received is turned into an object, then into text again. What does this code print?",
    "choices": [
     "false",
     "true",
@@ -523,7 +523,7 @@
    },
    "variants": [
     {
-     "prompt": "The check of the signatures fails for one notice in ten. A colleague proposes to switch it off. What do you look at first?",
+     "prompt": "A service signs the raw body of its notices. Your check fails for one in ten. A colleague proposes to switch it off. What do you look at first?",
      "choices": [
       "Whether the raw body is really checked",
       "Whether the notices arrive in the evening",
@@ -569,15 +569,15 @@
    "kind": "qcm",
    "prompt": "The server checks, then calls. What happened?",
    "choices": [
-    "The name changed between the two",
+    "The name now leads to another address",
     "The check was too slow to finish",
     "The image was moved by its author",
     "The server used another language"
    ],
-   "explain": "The owner of the name decides where it leads, second by second. Resolve once, check this address, and connect to that very one.",
+   "explain": "Whoever manages the name can change where it leads at any time. Resolve once, check this address, and connect to that very one.",
    "code": {
     "lang": "text",
-    "src": "check  img.example -> 203.0.113.9\n       public: accepted\ncall   img.example -> 10.0.0.5"
+    "src": "check  img.example -> public address\n       accepted\ncall   img.example -> 10.0.0.5"
    },
    "variants": [
     {
@@ -624,7 +624,7 @@
     "Rewrite /v2 in order to reach /v3",
     "Nothing, as 35 calls are negligible"
    ],
-   "explain": "35 calls suffice to read everything. See who makes them: an old partner, or somebody curious. Close or correct, and write down an owner.",
+   "explain": "Few calls can be enough to take a lot of data. See who makes them: an old partner, or somebody curious. Close or correct, and write down an owner.",
    "code": {
     "lang": "text",
     "src": "        rights   calls    owner\n        checked  per day\n/v3     yes      410,000  Ines\n/v2     yes        9,000  Ines\n/v1     no            35  nobody"
@@ -633,12 +633,12 @@
     {
      "prompt": "How do you find the forgotten addresses of your API?",
      "choices": [
-      "Compare the logs with the official list",
+      "Compare code, logs and the official list",
       "Read the documentation of the latest version",
       "Ask customers for the addresses they know",
       "Wait for an attacker to point them out"
      ],
-     "explain": "The logs show what really answers, the documentation what is thought to be open. The gap between the two is the work to be done."
+     "explain": "The code and the settings show what is in service, the logs what is called, the list what is thought to be open. An old address that nobody calls leaves no line in the logs."
     }
    ]
   },
@@ -681,7 +681,7 @@
    "explain": "Image readers have flaws, regularly. If one is exploited, the attacker finds an empty box, without a network and without a key.",
    "variants": [
     {
-     "prompt": "Why create a new image from the one received, rather than keep the original?",
+     "prompt": "A tool rebuilds each photo from its pixels, and is set not to copy the metadata. Why keep this new image, rather than the original?",
      "choices": [
       "What was hidden in the file is mostly lost",
       "The new image is always of a better quality",
@@ -701,7 +701,7 @@
     "True, if the key is longer than usual",
     "The key is hidden, unless it is a tablet"
    ],
-   "explain": "Reading the file or the network exchanges is enough. The app must ask your server, which knows the person, applies the limits, then uses the key.",
+   "explain": "Whoever owns the phone can read the file, and often the exchanges of their own app. The app must ask your server, which knows the person, applies the limits, then uses the key.",
    "variants": [
     {
      "prompt": "Your API receives the public key of the app and nothing else. What do you know about the sender?",
@@ -764,14 +764,14 @@
      "feedback": "The agent is probably a victim: her password may have been stolen. Suspending one account is quick and can be undone. The logs will tell what left."
     },
     {
-     "prompt": "Which rule would have stopped it early?",
+     "prompt": "Which rule would have stopped it early, without hindering the other agents?",
      "choices": [
       "Hers alone by default, and a daily ceiling",
       "A longer password for each of the agents",
       "A limit of 1,000 files a minute per account",
       "A closing of the register on the Saturday"
      ],
-     "feedback": "She needs one town. 61,000 files in five hours is about 200 a minute: the limit of 1,000 would not have seen anything. A ceiling near real use would."
+     "feedback": "She needs one town. 61,000 files in five hours is about 200 a minute on average: a limit of 1,000 would probably have seen nothing. A ceiling near real use would have stopped it, and the others can still work on Saturday."
     }
    ],
    "explain": "The question is not only \"may they?\", but also \"why so many?\".",
@@ -781,7 +781,7 @@
    },
    "variants": [
     {
-     "scenario": "The same register, another alert:",
+     "scenario": "An invented case. A public register can be consulted by towns and auditors. An alert about one account:",
      "steps": [
       {
        "prompt": "What do you think of it?",
@@ -791,13 +791,13 @@
         "Nothing to look at: she is an auditor",
         "A fault in the counter of the auditors"
        ],
-       "feedback": "The 80 towns correspond to the mission. It is worth a check all the same: a call to her office takes two minutes."
+       "feedback": "The 80 towns are those of the mission. It is worth a check all the same: a call to her office takes two minutes."
       },
       {
        "prompt": "Do you suspend the account?",
        "choices": [
         "Not before the call, but it is watched",
-        "Yes, as in the case of the small town",
+        "Yes, because of the volume, at once",
         "Yes, for the time of the whole audit",
         "No, and her alerts are switched off"
        ],
@@ -814,10 +814,10 @@
        "feedback": "The exception is announced, limited to its subject and to its dates. What goes beyond it raises the alarm again."
       }
      ],
-     "explain": "The same alert, another context, another decision.",
+     "explain": "An unusual figure calls for a question before a sanction.",
      "code": {
       "lang": "text",
-      "src": "account     auditor, national office\nusual       200 files a day\nTuesday     9,000 files, from 9 to 17\ntowns seen  80\nmission     signed, 80 towns"
+      "src": "account     auditor, national office\nusual       200 files a day\nTuesday     9,000 files, from 9 to 17\ntowns seen  80, all in her mission\nmission     signed"
      }
     }
    ]
@@ -840,12 +840,12 @@
     {
      "prompt": "Which correction do you choose?",
      "choices": [
-      "One operation in the database: if n > 0",
+      "One operation in the database: if left > 0",
       "A second check, just after the first one",
       "A shorter wait, of 1 ms instead of 5 ms",
       "A button that is disabled after the click"
      ],
-     "feedback": "The database makes the condition and the withdrawal inseparable, whatever the number of servers. The other three only make the fault rarer."
+     "feedback": "The database makes the condition and the withdrawal inseparable, whatever the number of servers. The others leave the fault: two buyers can still pass the checks before either of them has finished, from two different devices."
     },
     {
      "prompt": "How do you check it?",
@@ -861,7 +861,7 @@
    "explain": "Between \"there is one left\" and \"I take it\", nobody must be able to slip in.",
    "code": {
     "lang": "js",
-    "src": "let left = 1\nconst tickets = []\nconst save = () =>\n  new Promise(r => setTimeout(r, 5))\nasync function buy(who) {\n  if (left < 1) return\n  await save()\n  left = left - 1\n  tickets.push(who)\n}\nPromise.all([buy(\"Ana\"), buy(\"Bob\")])\n  .then(() => console.log(\n    tickets.join()))"
+    "src": "let left = 1\nconst tickets = []\nconst save = () =>\n  new Promise(r => setTimeout(r, 5))\nasync function buy(who) {\n  if (left < 1) return\n  await save()\n  left = left - 1\n  tickets.push(who)\n}\nPromise.all([buy(\"Ana\"), buy(\"Bob\")])\n  .then(() => console.log(\n    tickets.sort().join()))"
    },
    "variants": [
     {
@@ -888,14 +888,14 @@
        "feedback": "The guarantee was valid within one program. With several, the shared place is the database: the condition must be there."
       },
       {
-       "prompt": "The transfer to A then fails at the bank. What do you do?",
+       "prompt": "The bank then confirms that the transfer to A was refused. What do you do?",
        "choices": [
         "Give the 100 back, once, with a trace",
         "Try again without end, until it passes",
         "Leave the balance at 0, and say nothing",
         "Send the 100 euros to B in replacement"
        ],
-       "feedback": "Record the state: withdrawn, sent, failed, given back. And the same key for each attempt, so as never to pay twice."
+       "feedback": "Without a clear answer from the bank, ask it first: the money may have left. Record the state: withdrawn, sent, refused, given back. And the same key for each attempt, so as never to pay twice."
       }
      ],
      "explain": "A guarantee is valid for a place: know which one.",
@@ -962,7 +962,7 @@
        "feedback": "What comes before the @ is a user name: the real machine is evil.test. The library reads it correctly, where a search in the text would have been fooled."
       },
       {
-       "prompt": "Is this filter better than the previous one?",
+       "prompt": "Is this filter better than a list of forbidden names?",
        "choices": [
         "Yes: it says what is allowed, by the exact name",
         "No: it knows only one partner, which is too few",
@@ -972,14 +972,14 @@
        "feedback": "When the list of destinations is known, it is the best path. A new partner is added on purpose, after thinking."
       },
       {
-       "prompt": "The partner answers with a redirect to http://10.0.0.5/. What must happen?",
+       "prompt": "The partner answers with a redirect to http://10.0.0.5/. What must your program do?",
        "choices": [
-        "Nothing: redirects are not followed",
-        "The call goes on, as the partner is safe",
-        "The call goes on, but without the password",
-        "The partner is removed from the list for ever"
+        "Stop there: this address is not allowed",
+        "Follow it, since the partner is a safe one",
+        "Follow it, but without sending a password",
+        "Remove the partner from the list for ever"
        ],
-       "feedback": "The filter checked the first address only. The partner may be hacked, or have an open redirect. Refuse, note it, and ask them."
+       "feedback": "The filter checked the first address only, and many tools follow redirects by themselves: switch this off. The partner may be hacked, or have an open redirect. Refuse, note it, and ask them."
       }
      ],
      "explain": "A short list of permitted names is worth more than a long list of dangers.",
@@ -1003,17 +1003,17 @@
       "The signature was imitated at 15:40",
       "The bank forgot to count a payment"
      ],
-     "feedback": "The signature is right in both cases: it is the same message. Repeat by the payment service, or copy by somebody: the result is the same."
+     "feedback": "The identifier evt_5 is the same: it is the same notice. Repeat by the payment service, or copy by somebody: the result is the same."
     },
     {
      "prompt": "Which correction do you make?",
      "choices": [
-      "One notice, one effect: note its identifier",
+      "Note the notice and the order as handled",
       "Refuse all the notices after 15 o'clock",
       "Ask the customer to confirm by an email",
       "Send the parcel only on the second notice"
      ],
-     "feedback": "The identifier is recorded in the same operation as the change of state. The second time, answer \"received\" and do nothing."
+     "feedback": "Both, in the same operation as the change of state. The identifier stops repeats of one notice; the state of the order stops a second parcel if two different notices concern the same payment."
     },
     {
      "prompt": "Should a repeated notice receive an error?",
@@ -1023,13 +1023,13 @@
       "Yes: an error stops the attackers cold",
       "No: no answer at all, to save the time"
      ],
-     "feedback": "Payment services repeat until they receive a success. A known notice is not a fault: we confirm that it was received."
+     "feedback": "Many payment services repeat for hours or days if they do not receive a success. A known notice, correctly signed, is not a fault: we confirm that it was received."
     }
    ],
    "explain": "A true message can arrive twice. Its effect must take place once.",
    "code": {
     "lang": "text",
-    "src": "10:02  order 81  signature right\n10:02  -> parcel 1\n15:40  order 81  signature right\n15:40  -> parcel 2\namount paid at the bank: once"
+    "src": "10:02  evt_5 order 81 signature right\n10:02  -> parcel 1\n15:40  evt_5 order 81 signature right\n15:40  -> parcel 2\namount paid at the bank: once"
    },
    "variants": [
     {
@@ -1038,22 +1038,22 @@
       {
        "prompt": "What happened?",
        "choices": [
-        "The customer called the last page directly",
+        "The last page was called without a payment",
         "The notice of the bank was lost on its way",
-        "The parcel left before the end of payment",
+        "The bank confirmed before the parcel left",
         "The bank refused the card of the customer"
        ],
-       "feedback": "No payment exists. The page of thanks is an address like any other: whoever knows it can call it."
+       "feedback": "No payment was even tried. The page of thanks is an address like any other: whoever knows it can call it."
       },
       {
        "prompt": "What must trigger the parcel?",
        "choices": [
-        "The signed notice, or a check at the bank",
+        "A signed notice that says paid, or the bank",
         "The page of thanks, if it is well hidden",
         "The page of thanks, with a random number",
         "A click by the customer on \"I have paid\""
        ],
-       "feedback": "The proof goes from server to server. The page displayed to the customer is only information."
+       "feedback": "The proof goes from server to server, for this order, with the right amount and currency. A signed notice can also announce a failure. The page displayed to the customer is only information."
       },
       {
        "prompt": "The notice sometimes takes two minutes. What does the page of thanks display?",
@@ -1069,7 +1069,7 @@
      "explain": "What the browser says is a wish. What the bank says is a fact.",
      "code": {
       "lang": "text",
-      "src": "POST /thanks?order=90   customer\n  -> parcel sent\nPOST /notice order 90   nothing\nbank: no payment for order 90"
+      "src": "POST /thanks?order=90   customer\n  -> parcel sent\nPOST /notice order 90   nothing\nbank: no payment tried for order 90"
      }
     }
    ]
@@ -1097,17 +1097,17 @@
       "Thank the researcher, and close the file",
       "Write a new documentation for the /v1"
      ],
-     "feedback": "40 calls from an app abandoned since 2023 are not worth the customer file. The logs will tell how many addresses left, and since when."
+     "feedback": "40 calls from an app abandoned since 2023 are not worth the customer file. The logs will help to estimate since when and how much, without always saying which addresses left."
     },
     {
-     "prompt": "Why did nobody see that it was still open?",
+     "prompt": "What would have shown that it was still open?",
      "choices": [
-      "No list, no owner, no measure of use",
-      "The address /v1 is too short to be seen",
-      "The old app had been very well written",
-      "The logs do not record the old versions"
+      "A list of versions, compared with the logs",
+      "A longer address for each of the versions",
+      "A new message to the users of the old app",
+      "A second closing date, written in the plan"
      ],
-     "feedback": "Someone believed they had closed it, nobody checked. A list of what answers, compared with the logs each month, would have shown it."
+     "feedback": "It was believed to be closed, and it was still being called. A closing is checked: call the address, look at the logs, and give each version an owner."
     }
    ],
    "explain": "\"Closed\" is a fact to be checked, not a memory.",
@@ -1166,12 +1166,12 @@
     {
      "prompt": "What is happening?",
      "choices": [
-      "A script requests codes to paid numbers",
+      "Probably a script, to numbers that pay",
       "Many foreign customers are arriving at once",
       "The supplier has multiplied its price by 40",
       "The customers mistype the code they receive"
      ],
-     "feedback": "Nobody types the codes: they interest nobody. The sending itself brings money, to whoever shares the income of these numbers."
+     "feedback": "Almost nobody types the codes, and the numbers follow each other. It looks like a known fraud: the sending itself brings money to whoever shares the income of these numbers. To be confirmed with the supplier."
     },
     {
      "prompt": "The app key is changed. Does it stop?",

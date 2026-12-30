@@ -802,7 +802,7 @@
        "feedback": "A second factor resistant to copying, a change of password if it has been used elsewhere, and an eye on other accounts: were they tried too?"
       }
      ],
-     "explain": "The same export at 2 am: it is the rest which decides.",
+     "explain": "An export at 2 am proves nothing by itself: it is the rest which decides.",
      "code": {
       "lang": "text",
       "src": "01:52  login      refused, x 14\n01:58  login      accepted, usual\n                  device and place\n02:03  export     640 supplier files\n02:40  logout\nMarc's diary: \"closing, night work\""
@@ -853,7 +853,7 @@
    },
    "variants": [
     {
-     "scenario": "Another team, another setting. After one week:",
+     "scenario": "A tool reports hostile logins, with a very cautious setting. After one week:",
      "steps": [
       {
        "prompt": "Is this detector good?",
