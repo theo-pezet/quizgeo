@@ -1,9 +1,40 @@
-// QA13.1-LIVE-004: reconciliation of fallback work written while IndexedDB was
-// unavailable. It uses the existing validation/merge rules (never overwrite,
-// current saved head stays first, incoming revisions stay in history) and only
-// confirms successful reconciliation after the IndexedDB queue reported success.
-import { sha256, writeFallbackMarker } from "./idb.mjs";
+// QA13.1-LIVE-004 / QA13-LIVE-005: reconciliation of fallback work written
+// while IndexedDB was unavailable. It uses the existing validation/merge rules
+// (never overwrite, current saved head stays first, incoming revisions stay in
+// history), verifies the recorded content fingerprint before and during
+// reconciliation, and only confirms success after the IndexedDB queue reported
+// success. Any divergence or missing provenance is kept unresolved.
+import { LEGACY_KEY, fallbackMarkerProof, markFallbackConflict, readFallbackMarker, sha256Sync, writeFallbackMarker, FALLBACK_MARKER_VERSION } from "./idb.mjs";
 import { BACKUP_FORMAT, mergeBackup } from "./store.mjs";
+
+const readLocal = (legacy) => {
+  try {
+    return legacy?.getItem?.(LEGACY_KEY) ?? null;
+  } catch {
+    return null;
+  }
+};
+
+const hashOrNull = (text) => {
+  if (text == null) return null;
+  try {
+    return sha256Sync(text);
+  } catch {
+    return null;
+  }
+};
+
+const hasVerifiedPendingMarker = (marker, text, expectedHash) =>
+  Boolean(
+    marker &&
+      marker.version === FALLBACK_MARKER_VERSION &&
+      marker.state === "pending" &&
+      typeof marker.textHash === "string" &&
+      typeof expectedHash === "string" &&
+      marker.textHash === expectedHash &&
+      text != null &&
+      hashOrNull(text) === expectedHash,
+  );
 
 export async function reconcileOnOpen({ store, backing, report, legacy, writable, now = () => new Date().toISOString() }) {
   const fallback = Boolean(report?.fallbackWork);
@@ -23,6 +54,32 @@ export async function reconcileOnOpen({ store, backing, report, legacy, writable
         : "An older local Python copy differs from saved work and is waiting to be reconciled by the active writable tab; nothing was changed here.",
     };
   }
+  const fallbackExpectedHash = fallback ? (typeof report?.fallbackExpectedHash === "string" ? report.fallbackExpectedHash : null) : null;
+  if (fallback) {
+    const currentText = readLocal(legacy);
+    const currentHash = hashOrNull(currentText);
+    const currentMarker = readFallbackMarker(legacy);
+    const verified = hasVerifiedPendingMarker(currentMarker, currentText, fallbackExpectedHash) && currentText === incomingText;
+    if (!verified) {
+      if (!(currentMarker && currentMarker.state === "conflict")) {
+        markFallbackConflict(legacy, {
+          previous: currentMarker,
+          expectedHash: fallbackExpectedHash ?? currentMarker?.textHash ?? null,
+          foundHash: currentHash,
+          reason: currentText !== incomingText || (currentMarker?.textHash && currentHash !== currentMarker.textHash)
+            ? "changed-before-reconcile"
+            : "marker-changed-before-reconcile",
+          now,
+        });
+      }
+      return {
+        handled: true,
+        ok: false,
+        unresolved: true,
+        notice: "The local Python copy no longer matches the fingerprint recorded for the fallback work, or its marker changed before reconciliation. Both copies are kept; nothing uncertain was merged and a complete backup remains unavailable.",
+      };
+    }
+  }
   const before = structuredClone(store.data);
   let merged;
   try {
@@ -32,6 +89,9 @@ export async function reconcileOnOpen({ store, backing, report, legacy, writable
     try {
       store.restore?.(before);
     } catch {}
+    if (fallback) {
+      markFallbackConflict(legacy, { expectedHash: fallbackExpectedHash, foundHash: hashOrNull(incomingText), reason: "invalid-fallback-document", now });
+    }
     return {
       handled: true,
       ok: false,
@@ -67,9 +127,38 @@ export async function reconcileOnOpen({ store, backing, report, legacy, writable
     return true;
   });
   if (fallback) {
-    const textHash = await sha256(incomingText);
+    const afterText = readLocal(legacy);
+    const afterHash = hashOrNull(afterText);
+    const afterMarker = readFallbackMarker(legacy);
+    if (!hasVerifiedPendingMarker(afterMarker, afterText, fallbackExpectedHash) || afterText !== incomingText || afterHash !== fallbackExpectedHash) {
+      markFallbackConflict(legacy, {
+        previous: afterMarker,
+        expectedHash: fallbackExpectedHash,
+        foundHash: afterHash,
+        reason: "changed-during-reconcile",
+        now,
+      });
+      return {
+        handled: true,
+        ok: false,
+        unresolved: true,
+        conflicts,
+        notice: "The local Python copy or its fallback marker changed while reconciliation was running. The verified snapshot was saved, but the newer local copy is kept unchanged and not merged; a complete backup remains unavailable until this is resolved.",
+      };
+    }
     if (blocking.length) {
-      writeFallbackMarker(legacy, { state: "conflict", updatedAt: now(), textHash, conflicts: blocking.length });
+      writeFallbackMarker(legacy, {
+        version: FALLBACK_MARKER_VERSION,
+        state: "conflict",
+        textHash: afterHash,
+        expectedHash: fallbackExpectedHash,
+        foundHash: afterHash,
+        reason: "merge-conflict",
+        conflicts: blocking.length,
+        updatedAt: now(),
+        ...(afterMarker.since ? { since: afterMarker.since } : {}),
+        ...(afterMarker.writes ? { writes: afterMarker.writes } : {}),
+      });
       return {
         handled: true,
         ok: false,
@@ -78,7 +167,50 @@ export async function reconcileOnOpen({ store, backing, report, legacy, writable
         notice: "Some work saved during the storage outage conflicted with your saved Python work and was not merged. Both copies are kept; the older local copy is unchanged. A complete backup remains unavailable until this is resolved.",
       };
     }
-    writeFallbackMarker(legacy, { state: "reconciled", updatedAt: now(), reconciledAt: now(), textHash, conflicts: conflicts.length });
+    const marked = writeFallbackMarker(legacy, {
+      version: FALLBACK_MARKER_VERSION,
+      state: "reconciled",
+      textHash: afterHash,
+      since: afterMarker.since,
+      writes: afterMarker.writes,
+      updatedAt: now(),
+      reconciledAt: now(),
+      conflicts: conflicts.length,
+    });
+    if (!marked) {
+      return {
+        handled: true,
+        ok: false,
+        unresolved: true,
+        conflicts,
+        notice: "Work was reconciled into saved work, but the reconciliation marker could not be confirmed. The local copy is kept and a complete backup remains unavailable until the marker can be updated.",
+      };
+    }
+    const confirmedText = readLocal(legacy);
+    const confirmedMarker = readFallbackMarker(legacy);
+    const confirmedProof = confirmedMarker ? fallbackMarkerProof(confirmedMarker, confirmedText) : null;
+    if (
+      !confirmedProof ||
+      confirmedProof.status !== "reconciled" ||
+      confirmedProof.actualHash !== fallbackExpectedHash ||
+      confirmedText !== incomingText
+    ) {
+      const confirmedHash = hashOrNull(confirmedText);
+      markFallbackConflict(legacy, {
+        previous: confirmedMarker,
+        expectedHash: fallbackExpectedHash,
+        foundHash: confirmedHash,
+        reason: "changed-during-reconcile",
+        now,
+      });
+      return {
+        handled: true,
+        ok: false,
+        unresolved: true,
+        conflicts,
+        notice: "The local Python copy or its fallback marker changed while reconciliation was finishing. The verified snapshot was saved, but the newer local copy is kept unchanged and not merged; a complete backup remains unavailable until this is resolved.",
+      };
+    }
     return {
       handled: true,
       ok: true,

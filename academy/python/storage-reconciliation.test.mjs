@@ -552,9 +552,11 @@ test("QA13-LIVE-004: interrupted reconciliation (IDB written, marker still pendi
     const first = createPythonSummary(summaryCtx(storageView(backing)));
     const ok = await first.todaySummary();
     assert.equal(ok.data.attempts.length, 2);
-    // Simulate a crash after IndexedDB commit but before the marker was updated.
+    // Simulate a crash after IndexedDB commit but before the marker was updated:
+    // the previous pending marker still carried the verified fingerprint of the local copy.
     const marker = JSON.parse(backing.getItem("skilltrail.python.fallback"));
-    backing.setItem("skilltrail.python.fallback", JSON.stringify({ ...marker, state: "pending", textHash: undefined }));
+    const { reconciledAt, conflicts, ...pendingMarker } = marker;
+    backing.setItem("skilltrail.python.fallback", JSON.stringify({ ...pendingMarker, state: "pending" }));
     const stateAfterOk = idb.dbs.get("skilltrail-python").data.get("state").text;
     const retry = createPythonSummary(summaryCtx(storageView(backing)));
     const result = await retry.todaySummary();
