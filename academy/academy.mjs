@@ -2660,6 +2660,32 @@ function globalPreviewHtml() {
 }
 // Exact rules kept on the page, in a small scrolling box.
 const referenceBox = (label, html) => `<div class="reference-box" role="region" aria-label="${esc(label)}" tabindex="0">${html}</div>`;
+function pythonCopyStatus() {
+  try {
+    return pythonUI.copyStatus?.() ?? null;
+  } catch {
+    return null;
+  }
+}
+function pythonCopyPanelHtml() {
+  const s = pythonCopyStatus();
+  if (!s) return "";
+  const buttons = [];
+  if (!globalBusy) {
+    if (s.canDownload) buttons.push(btn(s.downloadLabel || "Download this copy", "python-copy-download"));
+    if (s.canAdd) buttons.push(btn("Add this work", "python-copy-add", true));
+    if (s.canKeep) buttons.push(btn("Keep it aside", "python-copy-aside"));
+    if (s.canContinue) buttons.push(btn("Continue with this copy", "python-copy-continue", true));
+  } else {
+    buttons.push('<span class="tag">Working.</span>');
+  }
+  return `<div class="section panel" id="pythonCopyPanel" data-copy-state="${esc(s.kind)}">
+    <h2>${esc(s.title || "Older Python copy")}</h2>
+    <p>${esc(s.message || "")}</p>
+    ${s.readOnly ? '<p class="tiny muted">No action is available in this tab. Nothing has been changed.</p>' : ""}
+    ${buttons.length ? `<div class="actions">${buttons.join("")}</div>` : ""}
+  </div>`;
+}
 function backupPage() {
   if (!globalBackup) {
     if (!globalBackupError && !globalBackupPromise) {
@@ -2700,6 +2726,7 @@ function backupPage() {
     globalOutcomeHtml() +
     globalJournalHtml() +
     status +
+    pythonCopyPanelHtml() +
     `<div class="section panel card" id="exportPanel"><h2>Save a copy of your work</h2>
   <p>Your work is in this browser only. If you clear its data or lose this device, it is gone. Save a file from time to time and keep it somewhere else.</p>
   ${pythonStorageCaveat}
@@ -2723,6 +2750,59 @@ function backupPage() {
   <p class="tiny muted" id="globalV2LimitsNote"><strong>Global version 2 (complete) limits:</strong> the global file is limited to ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} UTF-8 bytes of the final indented JSON; Finance, Python and ATLAS sections each have a strict limit of 5,000,000 UTF-8 bytes (ATLAS measured on its canonical indented native backup). If a section exceeds a version 2 limit, no data is truncated: the version 2 export is refused with an explicit message, and the global version 1 compatibility export and native Finance, Python and ATLAS exports remain available.</p>
   <p class="tiny muted">Finance (localStorage), Python (IndexedDB), ATLAS (dedicated IndexedDB) and preferences are separate browser stores and engines: an import is applied section by section with a small SHA-256-bound recovery journal, not as one cross-engine transaction. If an import fails or the page closes early, select the same backup again to finish; already imported records are skipped. Global version 1 backups and journals remain readable and importable.</p>`)}</div>`
   );
+}
+async function handlePythonCopyAction(action) {
+  if (globalBusy) return;
+  if (action === "python-copy-download") {
+    try {
+      const text = pythonUI.localCopyText();
+      if (text == null) throw Error("No older Python copy is available to download.");
+      downloadText("skilltrail-python-local-copy.txt", text);
+      backupStatusKind = "status";
+      backupStatusText = "Downloaded the older Python copy exactly as it is kept on this device.";
+    } catch (e) {
+      backupStatusKind = "error";
+      backupStatusText = "Python copy download failed: " + (e?.message ?? e) + " No file was produced.";
+    }
+    if (page === "backup") renderKeepingFocus();
+    return;
+  }
+  globalBusy = true;
+  globalOutcome = null;
+  backupStatusKind = "status";
+  backupStatusText = action === "python-copy-add"
+    ? "Adding the older Python copy to your saved work..."
+    : action === "python-copy-aside"
+      ? "Keeping the older Python copy aside..."
+      : "Preparing to continue with this copy...";
+  if (page === "backup") render();
+  let reload = false;
+  try {
+    const result = action === "python-copy-add"
+      ? await pythonUI.addLocalCopy()
+      : action === "python-copy-aside"
+        ? await pythonUI.keepLocalCopyAside()
+        : await pythonUI.continueWithLocalCopy();
+    if (result?.needsReload) {
+      reload = true;
+    } else {
+      backupStatusKind = "success";
+      backupStatusText = result?.message || "Done.";
+    }
+    refreshTodayData(true);
+  } catch (e) {
+    backupStatusKind = "error";
+    backupStatusText = (action === "python-copy-add"
+      ? "Add this work failed: "
+      : action === "python-copy-aside"
+        ? "Keep it aside failed: "
+        : "Continue failed: ") + (e?.message ?? e);
+    refreshTodayData(true);
+  } finally {
+    globalBusy = false;
+    if (reload) location.reload();
+    else if (page === "backup") renderKeepingFocus();
+  }
 }
 async function exportGlobal({ version = null } = {}) {
   if (globalBusy) return;
@@ -3531,6 +3611,11 @@ document.addEventListener("click", (e) => {
     }
     case "global-export-python":
       return void exportPythonOnly();
+    case "python-copy-download":
+    case "python-copy-add":
+    case "python-copy-aside":
+    case "python-copy-continue":
+      return void handlePythonCopyAction(a);
     case "global-import-cancel":
       globalImport = null;
       globalPreviewError = "";
@@ -3946,6 +4031,11 @@ const pythonUI = {
   exportCompleteBackup: (...a) => withPythonRuntimeOrSummary("exportCompleteBackup", a, () => pythonSummary.exportCompleteBackup(...a)),
   dataSnapshot: () => withPythonRuntimeOrSummary("dataSnapshot", [], () => pythonSummary.dataSnapshot()),
   applyBackupText: (text) => withPythonRuntimeOrSummary("applyBackupText", [text], () => pythonSummary.applyBackupText(text)),
+  addLocalCopy: (...a) => withPythonRuntimeOrSummary("addLocalCopy", a, () => pythonSummary.addLocalCopy(...a)),
+  keepLocalCopyAside: (...a) => withPythonRuntimeOrSummary("keepLocalCopyAside", a, () => pythonSummary.keepLocalCopyAside(...a)),
+  continueWithLocalCopy: (...a) => withPythonRuntimeOrSummary("continueWithLocalCopy", a, () => pythonSummary.continueWithLocalCopy(...a)),
+  copyStatus: () => (pythonRuntime ? pythonRuntime.copyStatus?.() ?? null : pythonSummary.copyStatus()),
+  localCopyText: () => (pythonRuntime ? pythonRuntime.localCopyText?.() ?? null : pythonSummary.localCopyText()),
   keepDraft: () => pythonRuntime?.keepDraft?.(),
   storageReport: () => (pythonRuntime ? pythonRuntime.storageReport() : pythonSummary.storageReport()),
   storageHealth: () => (pythonRuntime ? pythonRuntime.storageHealth() : pythonSummary.storageHealth()),
@@ -4663,7 +4753,15 @@ function start(writable) {
       `<p class="tiny">${differ} record${differ === 1 ? "" : "s"} from an older save differ${differ === 1 ? "s" : ""} from the version already saved here. The saved version was kept; the older save is unchanged. ${btn("Export backup", "export")}</p>`,
     );
   render();
-  pythonUI.prepare();
+  const pythonPrepare = pythonUI.prepare();
+  if (pythonPrepare?.then) {
+    pythonPrepare.then(() => {
+      scheduleSaveIndicatorUpdate();
+      if (page === "backup") renderKeepingFocus();
+    }).catch(() => {
+      if (page === "backup") renderKeepingFocus();
+    });
+  }
   atlasUI?.prepare();
   refreshTodayData(true);
   const retryIntent = takeLabRetryIntent();

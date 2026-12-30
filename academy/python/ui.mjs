@@ -16,6 +16,7 @@ import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./conten
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
 import { openIdbStorage, classifyLocalFallback, fallbackNotice, rememberPrimaryConfirmed, storageHealth, createFallbackStorage } from "./idb.mjs";
 import { reconcileOnOpen } from "./reconcile.mjs";
+import { addLocalCopyAction, continueWithLocalCopyAction, copyStatus as copyStatusOf, keepLocalCopyAsideAction, readLocalCopy } from "./copy-recovery.mjs";
 import { rescueHtml } from "../rescue.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
@@ -68,6 +69,7 @@ export function createPythonUI(ctx) {
   let backing = null; // { storage, report, notice }
   let storageNotice = ctx.initialStorageNotice ?? null;
   let preparing = null;
+  let copyActionPromise = null;
   function prepare() {
     preparing ??= initStorage();
     return preparing;
@@ -99,7 +101,7 @@ export function createPythonUI(ctx) {
       }
     } catch (e) {
       const rawStorage = ctx.storage();
-      const info = classifyLocalFallback({ storage: rawStorage, error: e });
+      const info = classifyLocalFallback({ storage: rawStorage, error: e, validate: (t) => validateDoc(JSON.parse(t)) });
       const storage = info.writable ? createFallbackStorage(rawStorage) : rawStorage;
       backing = {
         storage,
@@ -110,6 +112,10 @@ export function createPythonUI(ctx) {
           fallbackKind: info.kind,
           fallbackWritable: info.writable,
           fallbackProblem: info.problem,
+          fallbackState: info.fallbackState ?? null,
+          fallbackDivergence: info.divergence ?? null,
+          idbUsed: Boolean(info.idbUsed),
+          fallbackErrorName: e?.name ?? null,
         },
       };
       storageNotice =
@@ -2231,6 +2237,76 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
   function pendingSessionDraft() {
     return pendingPythonSessionDraft(globalThis.sessionStorage, backing ? st() : null);
   }
+  function serializedCopyAction(fn) {
+    if (copyActionPromise) return copyActionPromise;
+    const pending = (async () => {
+      try {
+        return await fn();
+      } finally {
+        if (copyActionPromise === pending) copyActionPromise = null;
+      }
+    })();
+    copyActionPromise = pending;
+    return pending;
+  }
+
+  function copyStatus() {
+    if (!backing) return null;
+    const s = st();
+    return copyStatusOf({
+      report: backing.report,
+      legacy: ctx.storage(),
+      savedData: s.data,
+      writable: ctx.writable(),
+      storeReadOnly: s.readOnly(),
+    });
+  }
+
+  async function addLocalCopy(now = () => new Date().toISOString()) {
+    return serializedCopyAction(async () => {
+      await prepare();
+      const result = await addLocalCopyAction({
+        store: st(),
+        backing,
+        legacy: ctx.storage(),
+        report: backing.report,
+        writable: ctx.writable(),
+        now,
+      });
+      storageNotice = result.message;
+      return result;
+    });
+  }
+
+  async function keepLocalCopyAside(now = () => new Date().toISOString()) {
+    return serializedCopyAction(async () => {
+      await prepare();
+      const result = await keepLocalCopyAsideAction({
+        backing,
+        legacy: ctx.storage(),
+        report: backing.report,
+        writable: ctx.writable(),
+        now,
+      });
+      storageNotice = result.message;
+      return result;
+    });
+  }
+
+  async function continueWithLocalCopy(now = () => new Date().toISOString()) {
+    return serializedCopyAction(async () => {
+      await prepare();
+      const result = continueWithLocalCopyAction({
+        legacy: ctx.storage(),
+        report: backing.report,
+        writable: ctx.writable(),
+        now,
+      });
+      storageNotice = result.message;
+      return result;
+    });
+  }
+
   // Lightweight synchronous status for the global save indicator (no I/O).
   function saveStatus() {
     if (!backing) {
@@ -2291,5 +2367,5 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     }
     return { state: "saved", text: "Saved on this device", ...fields };
   }
-  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, keepDraft, pendingSessionDraft, storageReport: () => (backing ? { ...(backing.report ?? {}), ...currentHealth() } : null), storageHealth: () => currentHealth(), saveStatus, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, addLocalCopy, keepLocalCopyAside, continueWithLocalCopy, copyStatus, localCopyText: () => readLocalCopy(ctx.storage()), keepDraft, pendingSessionDraft, storageReport: () => (backing ? { ...(backing.report ?? {}), ...currentHealth() } : null), storageHealth: () => currentHealth(), saveStatus, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }

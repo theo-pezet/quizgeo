@@ -432,27 +432,47 @@ test("QA13-LIVE-005 compatibility: old pending markers without proof are never a
 });
 
 test("QA13-LIVE-005 robustness: interrupted marker/document writes and quota failures never create a false provenance match", async () => {
-  // Interruption between the marker update and the document write: marker has
-  // the fingerprint of a new text, the document still holds the old text.
+  // QA13-LIVE-006: an interrupted write keeps the previous text's fingerprint
+  // too, so the old document is accepted instead of becoming a false conflict.
   const old = docWith({ exercises: { "py0.pacing": exercise("print('old-local')") } });
   const newText = JSON.stringify(docWith({ exercises: { "py0.pacing": exercise("print('intended-new-local')") } }));
   const oldText = JSON.stringify(old);
   const alpha = docWith({ exercises: { "py0.ctr": exercise("print('saved-alpha')") } });
   const idb = seededIdb(alpha);
+  const pendingMarker = (textHash, previousHash = undefined) => JSON.stringify({
+    version: 2, state: "pending", since: "2027-03-01T10:00:00.000Z", updatedAt: "2027-03-01T10:01:00.000Z", writes: 1,
+    textHash, ...(previousHash === undefined ? {} : { previousHash }),
+  });
   const interrupted = memory({
     [LEGACY_KEY]: oldText,
-    [FALLBACK_KEY]: JSON.stringify({ version: 2, state: "pending", since: "2027-03-01T10:00:00.000Z", updatedAt: "2027-03-01T10:01:00.000Z", writes: 1, textHash: sha256Sync(newText) }),
+    [FALLBACK_KEY]: pendingMarker(sha256Sync(newText), sha256Sync(oldText)),
   });
   await withGlobals({ indexedDB: idb }, async () => {
     const summary = createPythonSummary(summaryCtx(storageView(interrupted)));
     const result = await summary.todaySummary();
-    assert.equal(codeOf(result.data, "py0.pacing"), undefined, "the old document is not merged with the new marker fingerprint");
-    assert.equal(result.completeness, "unresolved");
+    assert.equal(codeOf(result.data, "py0.pacing"), "print('old-local')", "the previous document matches previousHash and is accepted");
+    assert.equal(result.completeness, "complete");
     assert.equal(interrupted.getItem(LEGACY_KEY), oldText);
     const marker = JSON.parse(interrupted.getItem(FALLBACK_KEY));
+    assert.equal(marker.state, "reconciled");
+    assert.equal(marker.textHash, sha256Sync(oldText));
+  });
+
+  // Any third text matches neither accepted fingerprint: real divergence.
+  const other = docWith({ exercises: { "py0.pacing": exercise("print('other-local-edit')") } });
+  const otherText = JSON.stringify(other);
+  const idbOther = seededIdb(alpha);
+  const diverged = memory({ [LEGACY_KEY]: otherText, [FALLBACK_KEY]: pendingMarker(sha256Sync(newText), sha256Sync(oldText)) });
+  await withGlobals({ indexedDB: idbOther }, async () => {
+    const summary = createPythonSummary(summaryCtx(storageView(diverged)));
+    const result = await summary.todaySummary();
+    assert.equal(codeOf(result.data, "py0.pacing"), undefined, "a third text is not merged");
+    assert.equal(result.completeness, "unresolved");
+    assert.equal(diverged.getItem(LEGACY_KEY), otherText);
+    const marker = JSON.parse(diverged.getItem(FALLBACK_KEY));
     assert.equal(marker.state, "conflict");
     assert.equal(marker.expectedHash, sha256Sync(newText));
-    assert.equal(marker.foundHash, sha256Sync(oldText));
+    assert.equal(marker.foundHash, sha256Sync(otherText));
   });
 
   // Quota failure on the document write restores the previous marker.
@@ -503,6 +523,7 @@ test("QA13-LIVE-005 robustness: interrupted marker/document writes and quota fai
   assert.equal(okMarker.version, FALLBACK_MARKER_VERSION);
   assert.equal(okMarker.state, "pending");
   assert.equal(okMarker.textHash, sha256Sync(newText));
+  assert.equal(okMarker.previousHash, sha256Sync(oldText));
   assert.equal(okStorage.getItem(LEGACY_KEY), newText);
 });
 
@@ -568,7 +589,10 @@ test("QA13-LIVE-005 provenance: SHA-256 fingerprints stay available without cryp
   }
 });
 
-test("QA13-LIVE-005 missing marker: an unmarked format-2 local copy is read-only and not rewritten while IndexedDB is unavailable", async () => {
+test("QA13-LIVE-006 point 1: a valid unmarked format-2 copy stays editable while IndexedDB is unavailable if it has never been used", async () => {
+  // QA13 f212475b working through an outage wrote a format-2 document without
+  // a fallback marker. With no trace of IndexedDB use it must keep working; its
+  // first write records a v2 pending marker with both fingerprints.
   const beta = docWith({ exercises: { "py0.pacing": exercise("print('unmarked-format-two')") } });
   const betaText = JSON.stringify(beta);
   const idb = fakeIndexedDB();
@@ -579,13 +603,15 @@ test("QA13-LIVE-005 missing marker: an unmarked format-2 local copy is read-only
     await ui.prepare();
     const result = await ui.todaySummary();
     assert.equal(result.primaryAvailable, false);
-    assert.equal(result.readOnly, true);
-    assert.ok(result.error);
+    assert.equal(result.readOnly, false, "a valid unmarked format-2 copy with no IndexedDB trace stays editable");
+    assert.equal(codeOf(result.data, "py0.pacing"), "print('unmarked-format-two')");
     assert.equal(ui.saveStatus().completeBackupPossible, false);
     assert.notEqual(ui.saveStatus().state, "saved");
-    await assert.rejects(ui.applyBackupText(backup(docWith({ exercises: { "py0.ctr": exercise("print('must not write')") } }))), /read-only/i);
-    assert.equal(backing.getItem(LEGACY_KEY), betaText);
-    assert.equal(backing.getItem(FALLBACK_KEY), null, "reading never fabricates a provenance marker");
+    await ui.applyBackupText(backup(docWith({ exercises: { "py0.ctr": exercise("print('new-offline-work')") } })));
+    assert.equal(backing.getItem(FALLBACK_KEY), JSON.stringify({ version: 2, state: "pending", since: JSON.parse(backing.getItem(FALLBACK_KEY)).since, updatedAt: JSON.parse(backing.getItem(FALLBACK_KEY)).updatedAt, writes: 1, textHash: sha256Sync(backing.getItem(LEGACY_KEY)), previousHash: sha256Sync(betaText) }));
+    assert.equal(codeOf(JSON.parse(backing.getItem(LEGACY_KEY)), "py0.ctr"), "print('new-offline-work')");
+    assert.equal(codeOf(JSON.parse(backing.getItem(LEGACY_KEY)), "py0.pacing"), "print('unmarked-format-two')");
+    assert.equal(ui.copyStatus().kind, "offline-continue");
   });
 });
 

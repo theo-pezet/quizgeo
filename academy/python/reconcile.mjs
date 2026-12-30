@@ -24,17 +24,16 @@ const hashOrNull = (text) => {
   }
 };
 
-const hasVerifiedPendingMarker = (marker, text, expectedHash) =>
-  Boolean(
-    marker &&
-      marker.version === FALLBACK_MARKER_VERSION &&
-      marker.state === "pending" &&
-      typeof marker.textHash === "string" &&
-      typeof expectedHash === "string" &&
-      marker.textHash === expectedHash &&
-      text != null &&
+const hasVerifiedPendingMarker = (marker, text, expectedHash) => {
+  if (!text || typeof expectedHash !== "string") return false;
+  const proof = marker ? fallbackMarkerProof(marker, text) : null;
+  return Boolean(
+    proof &&
+      proof.status === "pending" &&
+      proof.expectedHash === expectedHash &&
       hashOrNull(text) === expectedHash,
   );
+};
 
 export async function reconcileOnOpen({ store, backing, report, legacy, writable, now = () => new Date().toISOString() }) {
   const fallback = Boolean(report?.fallbackWork);

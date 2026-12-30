@@ -100,6 +100,7 @@ export function fallbackMarkerProof(marker, contentText) {
     }
   }
   const textHash = typeof marker.textHash === "string" && SHA256_HEX.test(marker.textHash) ? marker.textHash : null;
+  const previousHash = typeof marker.previousHash === "string" && SHA256_HEX.test(marker.previousHash) ? marker.previousHash : null;
   if (state === "conflict") {
     return {
       status: "conflict",
@@ -115,10 +116,19 @@ export function fallbackMarkerProof(marker, contentText) {
     if (marker.version !== FALLBACK_MARKER_VERSION || !textHash) {
       return { status: "uncertain", reason: "older or incomplete pending fallback marker has no usable content fingerprint", expectedHash: textHash, actualHash };
     }
-    if (contentText != null && actualHash === textHash) return { status: "pending", expectedHash: textHash, actualHash };
+    if (contentText == null) {
+      // A first write cut between the marker and the document leaves no older
+      // text and no conflict. If there was a previous document, its absence is
+      // a real divergence.
+      if (!previousHash) return { status: "empty", reason: "the first fallback write was interrupted before the text was written", expectedHash: textHash, actualHash: null };
+      return { status: "diverged", reason: "the local copy recorded by the fallback marker is missing", expectedHash: previousHash, actualHash: null };
+    }
+    if (actualHash === textHash || (previousHash && actualHash === previousHash)) {
+      return { status: "pending", expectedHash: actualHash, actualHash, matched: actualHash === textHash ? "text" : "previous" };
+    }
     return {
       status: "diverged",
-      reason: contentText == null ? "the local copy recorded by the fallback marker is missing" : "the local copy no longer matches the fingerprint recorded for the pending fallback work",
+      reason: "the local copy no longer matches either fingerprint recorded for the pending fallback work",
       expectedHash: textHash,
       actualHash,
     };
@@ -131,6 +141,18 @@ export function fallbackMarkerProof(marker, contentText) {
     return {
       status: "diverged",
       reason: contentText == null ? "the reconciled local copy is missing" : "the local copy changed after reconciliation without a matching fingerprint",
+      expectedHash: textHash,
+      actualHash,
+    };
+  }
+  if (state === "aside") {
+    if (!textHash) {
+      return { status: "uncertain", reason: "kept-aside fallback marker has no usable content fingerprint", expectedHash: null, actualHash };
+    }
+    if (contentText != null && actualHash === textHash) return { status: "aside", expectedHash: textHash, actualHash };
+    return {
+      status: "diverged",
+      reason: contentText == null ? "the kept-aside local copy is missing" : "the kept-aside local copy changed without a matching fingerprint",
       expectedHash: textHash,
       actualHash,
     };
@@ -151,6 +173,7 @@ export function markFallbackConflict(storage, { previous = null, expectedHash = 
     updatedAt: now(),
     ...(marker?.since ? { since: marker.since } : {}),
     ...(marker?.writes ? { writes: marker.writes } : {}),
+    ...(typeof marker?.previousHash === "string" ? { previousHash: marker.previousHash } : {}),
   };
   writeFallbackMarker(storage, next);
   return next;
@@ -205,22 +228,25 @@ export function createFallbackStorage(storage, { now = () => new Date().toISOStr
       const previous = readFallbackMarker(storage);
       if (previous) {
         const proof = fallbackMarkerProof(previous, previousDoc);
-        if (proof.status !== "pending" && proof.status !== "reconciled") {
+        if (!["pending", "reconciled", "empty"].includes(proof.status)) {
           throw Object.assign(Error("The older local Python copy has an unresolved provenance conflict and cannot be overwritten."), { name: "ConflictError" });
         }
       }
       let hash;
+      let previousHash = null;
       try {
         hash = sha256Sync(text);
+        if (previousDoc != null) previousHash = sha256Sync(previousDoc);
       } catch {
         throw Object.assign(Error("Could not fingerprint the fallback work; it was not saved."), { name: "QuotaExceededError" });
       }
       const at = now();
       const next = previous && previous.version === FALLBACK_MARKER_VERSION && previous.state === "pending"
-        ? { version: FALLBACK_MARKER_VERSION, state: "pending", since: previous.since ?? at, updatedAt: at, writes: (Number(previous.writes) || 0) + 1, textHash: hash }
-        : { version: FALLBACK_MARKER_VERSION, state: "pending", since: at, updatedAt: at, writes: 1, textHash: hash };
-      // Record the exact fingerprint before writing the document. An interruption
-      // between the two leaves a mismatch, which is detected conservatively.
+        ? { version: FALLBACK_MARKER_VERSION, state: "pending", since: previous.since ?? at, updatedAt: at, writes: (Number(previous.writes) || 0) + 1, textHash: hash, previousHash }
+        : { version: FALLBACK_MARKER_VERSION, state: "pending", since: at, updatedAt: at, writes: 1, textHash: hash, previousHash };
+      // Record the new and previous exact fingerprints before writing the
+      // document. An interruption between the two leaves the previous text,
+      // which is accepted by previousHash without a false conflict.
       if (!writeFallbackMarker(storage, next)) throw Object.assign(Error("Could not record fallback provenance; the work was not saved."), { name: "QuotaExceededError" });
       try {
         storage.setItem(key, text);
@@ -245,13 +271,14 @@ const unreadableProblem = (problem) => typeof problem === "string" && /could not
 //   the real legacy profile keeps working and can still be migrated later.
 // - empty: no primary evidence and no legacy document: old-browser fallback
 //   can still be used to work, but completeness is unknown.
-export function classifyLocalFallback({ storage, error, rememberedPrimary = false } = {}) {
+export function classifyLocalFallback({ storage, error, rememberedPrimary = false, validate = null } = {}) {
   if (error?.name === "LegacyUnreadable") {
     return {
       kind: "archive",
       writable: false,
       problem: "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched.",
       reason: String(error?.message ?? error),
+      idbUsed: true,
     };
   }
   const fallbackMarker = readFallbackMarker(storage);
@@ -260,6 +287,10 @@ export function classifyLocalFallback({ storage, error, rememberedPrimary = fals
     raw = storage?.getItem?.(LEGACY_KEY) ?? null;
   } catch {}
   const baseReason = String(error?.message ?? error ?? "IndexedDB is unavailable");
+  const migrationMarker = readMigrationMarker(storage);
+  const primaryMarker = readPrimaryMarker(storage);
+  const remembered = Boolean(rememberedPrimary || wasPrimaryConfirmed(storage) || error?.indexedDbReadFailed);
+  const idbUsed = Boolean(migrationMarker || remembered || primaryMarker);
   if (fallbackMarker) {
     const proof = fallbackMarkerProof(fallbackMarker, raw);
     if (proof.status === "pending") {
@@ -269,6 +300,7 @@ export function classifyLocalFallback({ storage, error, rememberedPrimary = fals
         problem: null,
         reason: baseReason,
         fallbackState: "pending",
+        idbUsed,
         notice: "IndexedDB is unavailable. Work saved in the older local storage is waiting to be reconciled when IndexedDB returns; it is not confirmed complete and a complete backup cannot be produced while IndexedDB is unavailable.",
       };
     }
@@ -279,7 +311,30 @@ export function classifyLocalFallback({ storage, error, rememberedPrimary = fals
         problem: null,
         reason: baseReason,
         fallbackState: "reconciled",
+        idbUsed,
         notice: "IndexedDB is unavailable. This tab is using the older local storage copy; new work saved there will be reconciled when IndexedDB returns, and a complete backup cannot be produced while IndexedDB is unavailable.",
+      };
+    }
+    if (proof.status === "empty") {
+      return {
+        kind: "empty",
+        writable: true,
+        problem: null,
+        reason: baseReason,
+        fallbackState: "empty",
+        idbUsed,
+        notice: "IndexedDB is unavailable. No local text was written before the interruption, so new work can be saved in older local storage and reconciled when IndexedDB returns.",
+      };
+    }
+    if (proof.status === "aside") {
+      return {
+        kind: "archive",
+        writable: false,
+        problem: "IndexedDB is unavailable. The older local Python copy is kept aside and is not saved over.",
+        reason: baseReason,
+        fallbackState: "aside",
+        idbUsed,
+        notice: "IndexedDB is unavailable. The older local Python copy is kept aside and read-only; it is not saved over and a complete backup cannot be produced while IndexedDB is unavailable.",
       };
     }
     const divergenceProblem = proof.status === "diverged"
@@ -294,12 +349,10 @@ export function classifyLocalFallback({ storage, error, rememberedPrimary = fals
       reason: baseReason,
       fallbackState: proof.status,
       divergence: { expectedHash: proof.expectedHash ?? null, foundHash: proof.actualHash ?? null, reason: proof.reason ?? null },
+      idbUsed,
       notice: "IndexedDB is unavailable. The older local Python copy does not match its recorded provenance or cannot be proven; it is kept unchanged for recovery and is not saved over. Both copies are kept and a complete backup cannot be produced while this is unresolved.",
     };
   }
-  const migrationMarker = readMigrationMarker(storage);
-  const primaryMarker = readPrimaryMarker(storage);
-  const remembered = Boolean(rememberedPrimary || wasPrimaryConfirmed(storage) || error?.indexedDbReadFailed);
   if (migrationMarker || remembered || (primaryMarker && raw != null)) {
     return {
       kind: "archive",
@@ -308,27 +361,47 @@ export function classifyLocalFallback({ storage, error, rememberedPrimary = fals
         ? "IndexedDB is unavailable. The older local copy is shown for recovery only; it may be out of date and is not saved over."
         : "IndexedDB is unavailable and your Python work could not be read from its main storage. Nothing has been erased.",
       reason: baseReason,
+      idbUsed,
     };
   }
   if (raw != null) {
-    // Historical format-1 legacy profiles stay writable. A format-2 local
-    // document with no provenance marker cannot be distinguished from an old
-    // or uncertain fallback copy, so it is read-only until its source is verified.
-    let format1 = false;
+    // A valid format-1 or format-2 local copy without a fallback marker and
+    // without any trace that IndexedDB was already used stays editable. Its
+    // first write records a v2 pending marker. An unreadable copy is never
+    // overwritten.
+    let readable = false;
     try {
-      const parsed = JSON.parse(raw);
-      format1 = Boolean(parsed && parsed.schema === "skilltrail.python" && parsed.version === 1);
+      if (typeof validate === "function") {
+        validate(raw);
+        readable = true;
+      } else {
+        const parsed = JSON.parse(raw);
+        const isRecord = (x) => Boolean(x && typeof x === "object" && !Array.isArray(x));
+        readable = Boolean(
+          isRecord(parsed) &&
+            parsed.schema === "skilltrail.python" &&
+            [1, 2].includes(parsed.version) &&
+            isRecord(parsed.exercises) &&
+            Array.isArray(parsed.attempts) &&
+            Array.isArray(parsed.help) &&
+            (parsed.projects === undefined || isRecord(parsed.projects)),
+        );
+      }
     } catch {}
-    if (format1) return { kind: "legacy", writable: true, problem: null, reason: baseReason };
+    if (readable) {
+      return { kind: "legacy", writable: true, problem: null, reason: baseReason, fallbackState: "legacy", idbUsed: false };
+    }
     return {
       kind: "archive",
       writable: false,
-      problem: "IndexedDB is unavailable. The older local Python copy has no provenance marker; it is kept unchanged for recovery and is not saved over.",
+      problem: "IndexedDB is unavailable. The older local Python copy cannot be read; it is kept unchanged for recovery and is not saved over.",
       reason: baseReason,
-      notice: "IndexedDB is unavailable. The older local Python copy has no provenance marker, so it is kept unchanged for recovery and is not saved over. Both copies are kept and a complete backup cannot be produced while this is unresolved.",
+      fallbackState: "unreadable",
+      idbUsed: false,
+      notice: "IndexedDB is unavailable. The older local Python copy cannot be read, so it is kept unchanged for recovery and is not saved over. A complete backup cannot be produced while this is unresolved.",
     };
   }
-  return { kind: "empty", writable: true, problem: null, reason: baseReason };
+  return { kind: "empty", writable: true, problem: null, reason: baseReason, fallbackState: "empty", idbUsed: false };
 }
 
 export function fallbackNotice(kind, info = null) {
@@ -522,6 +595,7 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
     fallbackExpectedHash: null,
     fallbackActualHash: null,
     fallbackReconciled: false,
+    fallbackAside: false,
     unresolvedLegacy: false,
     legacyReason: null,
     fallbackMarker: null,
@@ -552,7 +626,8 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
   if (!state && legacyText != null && !migrate) {
     const reportReadOnly = { ...report, mode: "localstorage-readonly" };
     if (fallbackMarker) reportReadOnly.fallbackMarker = { version: fallbackMarker.version ?? null, state: fallbackMarker.state };
-    if (fallbackMarker && fallbackProof && fallbackProof.status !== "reconciled") {
+    if (fallbackMarker && fallbackProof?.status === "aside") reportReadOnly.fallbackAside = true;
+    if (fallbackMarker && fallbackProof && !["reconciled", "aside", "empty"].includes(fallbackProof.status)) {
       reportReadOnly.unresolvedLegacy = true;
       reportReadOnly.legacyReason = fallbackProof.status === "pending"
         ? "Work saved during a storage outage is waiting to be reconciled by the active writable tab; it is not merged here and a complete backup remains unavailable meanwhile."
@@ -627,6 +702,10 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
       report.fallbackActualHash = proof.actualHash;
     } else if (proof.status === "reconciled") {
       report.fallbackReconciled = true;
+    } else if (proof.status === "aside") {
+      report.fallbackAside = true;
+    } else if (proof.status === "empty") {
+      // A cut before the first fallback text wrote no copy and is not a conflict.
     } else {
       report.unresolvedLegacy = true;
       report.legacyReason = proof.status === "diverged"

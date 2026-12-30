@@ -3,6 +3,7 @@
 // storage without importing the Python UI or its large exercise content.
 import { openIdbStorage, classifyLocalFallback, fallbackNotice, rememberPrimaryConfirmed, storageHealth, createFallbackStorage } from "./idb.mjs";
 import { reconcileOnOpen } from "./reconcile.mjs";
+import { addLocalCopyAction, continueWithLocalCopyAction, copyStatus as copyStatusOf, keepLocalCopyAsideAction, readLocalCopy } from "./copy-recovery.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
 import { PY_SESSION_DRAFT_KEY, readPythonSessionDraft, pendingPythonSessionDraft, hasUncoveredPythonSessionDraft } from "./session-draft.mjs";
 
@@ -17,6 +18,7 @@ export function createPythonSummary(ctx) {
   let preparing = null;
   let lastConfirmed = null;
   let storageNotice = null;
+  let copyActionPromise = null;
   let activeOps = 0;
   const idleWaiters = [];
 
@@ -107,7 +109,7 @@ export function createPythonSummary(ctx) {
       }
     } catch (e) {
       const rawStorage = ctx.storage();
-      const info = classifyLocalFallback({ storage: rawStorage, error: e, rememberedPrimary: Boolean(lastConfirmed) });
+      const info = classifyLocalFallback({ storage: rawStorage, error: e, rememberedPrimary: Boolean(lastConfirmed), validate: (t) => validateDoc(JSON.parse(t)) });
       const storage = info.writable ? createFallbackStorage(rawStorage) : rawStorage;
       const fallback = {
         storage,
@@ -118,6 +120,10 @@ export function createPythonSummary(ctx) {
           fallbackKind: info.kind,
           fallbackWritable: info.writable,
           fallbackProblem: info.problem,
+          fallbackState: info.fallbackState ?? null,
+          fallbackDivergence: info.divergence ?? null,
+          idbUsed: Boolean(info.idbUsed),
+          fallbackErrorName: e?.name ?? null,
         },
       };
       sess = { backing: fallback, store: null };
@@ -306,6 +312,77 @@ export function createPythonSummary(ctx) {
     return { state: "saved", text: "Saved on this device", ...fields };
   }
 
+  function serializedCopyAction(fn) {
+    if (copyActionPromise) return copyActionPromise;
+    const pending = (async () => {
+      try {
+        return await fn();
+      } finally {
+        if (copyActionPromise === pending) copyActionPromise = null;
+      }
+    })();
+    copyActionPromise = pending;
+    return pending;
+  }
+
+  function copyStatus() {
+    if (!session) return null;
+    const s = storeFor(session);
+    return copyStatusOf({
+      report: session.backing.report,
+      legacy: ctx.storage(),
+      savedData: s.data,
+      writable: ctx.writable(),
+      storeReadOnly: s.readOnly(),
+    });
+  }
+
+  async function addLocalCopy(now = () => new Date().toISOString()) {
+    return serializedCopyAction(async () => {
+      const sess = await openSession();
+      const s = storeFor(sess);
+      const result = await addLocalCopyAction({
+        store: s,
+        backing: sess.backing,
+        legacy: ctx.storage(),
+        report: sess.backing.report,
+        writable: ctx.writable(),
+        now,
+      });
+      storageNotice = result.message;
+      return result;
+    });
+  }
+
+  async function keepLocalCopyAside(now = () => new Date().toISOString()) {
+    return serializedCopyAction(async () => {
+      const sess = await openSession();
+      const result = await keepLocalCopyAsideAction({
+        backing: sess.backing,
+        legacy: ctx.storage(),
+        report: sess.backing.report,
+        writable: ctx.writable(),
+        now,
+      });
+      storageNotice = result.message;
+      return result;
+    });
+  }
+
+  async function continueWithLocalCopy(now = () => new Date().toISOString()) {
+    return serializedCopyAction(async () => {
+      const sess = await openSession();
+      const result = continueWithLocalCopyAction({
+        legacy: ctx.storage(),
+        report: sess.backing.report,
+        writable: ctx.writable(),
+        now,
+      });
+      storageNotice = result.message;
+      return result;
+    });
+  }
+
   async function close() {
     await waitIdle();
     const pendingPrepare = preparing;
@@ -341,6 +418,11 @@ export function createPythonSummary(ctx) {
     dataSnapshot: track(dataSnapshot),
     todaySummary: track(todaySummary),
     applyBackupText: track(applyBackupText),
+    addLocalCopy: track(addLocalCopy),
+    keepLocalCopyAside: track(keepLocalCopyAside),
+    continueWithLocalCopy: track(continueWithLocalCopy),
+    copyStatus,
+    localCopyText: () => readLocalCopy(ctx.storage()),
     pendingSessionDraft,
     saveStatus,
     storageReport: () => {
