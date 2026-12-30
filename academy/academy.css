@@ -2975,6 +2975,12 @@ ol.trail button.t:hover {
   max-height: 360px;
   overflow: auto;
 }
+/* Brought into view after a run, above the navigation bar of a phone. */
+.pyresults,
+#formsMessage,
+#formsResultsPanel {
+  scroll-margin: 12px 0 80px;
+}
 .pyws .ws-head {
   grid-area: head;
 }

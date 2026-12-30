@@ -272,6 +272,8 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     view.busy = null;
     view.message = message;
     paint();
+    // Without a message, the news is the verdict.
+    $(message ? "formsMessage" : "formsResultsPanel")?.scrollIntoView?.({ block: "nearest" });
   }
   // Lines after the learner's code belong to the shop's code (Module 6).
   const ownLine = (line) => (line && line <= codeOf(view.id).split("\n").length ? line : null);

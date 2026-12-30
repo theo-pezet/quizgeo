@@ -553,7 +553,10 @@ export function createPythonUI(ctx) {
     if (pending.length) flushOut();
     layOutTables(document.getElementById("pyConsole"));
     const el = document.getElementById("pyStatus");
-    if (el) el.dataset.runs = String(++runsFinished);
+    if (!el) return;
+    el.dataset.runs = String(++runsFinished);
+    // Next frame: the focus going back to Run would scroll the page to the button.
+    globalThis.requestAnimationFrame?.(() => el.closest(".pyresults")?.scrollIntoView({ block: "nearest" }));
   }
 
   async function ensureRunner() {

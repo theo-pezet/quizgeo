@@ -1,0 +1,62 @@
+"""After Run or Check my answer, the learner sees what happened without having to scroll for it."""
+import pytest
+
+from conftest import act
+from test_python import origins, page, pybrowser, wait_until  # noqa: F401
+from test_python_first_lines import open_python
+
+WHOLE = "(e) => { const b = e.getBoundingClientRect(); return b.height > 0 && b.top >= 0 && b.bottom <= innerHeight; }"
+
+
+def seen(p, selector):
+    # A verdict under the navigation bar of a phone is not seen either.
+    wait_until(p, f"""(() => {{ const e = document.querySelector("{selector}"); if (!e || !({WHOLE})(e)) return false;
+      const b = e.getBoundingClientRect(), top = document.elementFromPoint(b.left + b.width / 2, b.bottom - 2);
+      return e.contains(top); }})()""", 5000)
+
+
+def first_line(p, size):
+    p.set_viewport_size(size)
+    open_python(p)
+    p.locator("#pyPath").get_by_role("button", name="Start").click()
+    p.locator("#pyTitle", has_text="Your first line").wait_for()
+    p.wait_for_selector("#pyRun:not([disabled])", state="attached", timeout=60000)
+
+
+def runs(p):
+    return int(p.get_attribute("#pyStatus", "data-runs"))
+
+
+def finish(p, before):
+    wait_until(p, f"Number(document.getElementById('pyStatus').dataset.runs) > {before}", 60000)
+
+
+@pytest.mark.parametrize("size", [{"width": 1280, "height": 800}, {"width": 390, "height": 844}])
+def test_the_error_then_the_verdict_are_seen(page, size):  # noqa: F811
+    p = page
+    first_line(p, size)
+    phone = size["width"] <= 900
+    for code, button, target in [
+        ("print(Harbor & Pine is open)", "#pyRun", "#pyExplain"),
+        ('print("Harbor & Pine is open")', "#pyCheck", "#pyResult"),
+    ]:
+        if phone:
+            act(p, "py-pane-main")
+        p.fill("#pyCode", code)
+        p.evaluate("scrollTo(0, 0)")
+        before = runs(p)
+        p.click(button)
+        finish(p, before)
+        seen(p, target)
+    assert p.locator("#pyResult[data-result=pass]").count() == 1
+    assert p.errors == []
+
+
+def test_a_result_already_seen_does_not_move_the_page(page):  # noqa: F811
+    p = page
+    first_line(p, {"width": 1280, "height": 1600})
+    before, at = runs(p), p.evaluate("scrollY")
+    p.click("#pyRun")
+    finish(p, before)
+    seen(p, "#pyConsole")
+    assert p.evaluate("scrollY") == at
