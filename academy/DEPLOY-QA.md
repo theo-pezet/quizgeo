@@ -199,11 +199,17 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Runners unchanged in source:** the Python Runner and JavaScript Runner executable files are identical to QA12 final. Only the SHA-bound generated configuration (`servedSha` in `academy/atlas/js-runner-origin.json`, `runner/config.json` and `js-runner/config.json`) changes with the packaging commit. The Python Runner Service Worker cache remains `skilltrail-python-runner-314.0.8-v5` (D-273: no cached Python file changed).
 - **Rollback to QA12 final:** roll back the three Workers to the QA12 final versions together (or rebuild the reproducible QA12 final commit `9c8712bebd2b0b10d6e916447c031af67fb2a813`, tag `academy-qa/deploy-2026-12-28-qa12-final`). QA12 final reads the same storage schemas and rejects nothing that QA13 writes; keep an original backup file before any rollback.
 
-## QA13.1 (prepared, not deployed)
+## QA13.1 (deployed 2026-12-30)
 
 - **Product P13.1** `e5a0f2f90c287aea0d4e878424bc2af9925cd383`: QA13 plus QA13-LIVE-001 to 006. Python work saved while IndexedDB is unavailable is found again when it returns; an older copy of uncertain origin is never merged or overwritten without the learner's choice on the Backup page (`Add this work`, `Keep it aside`, `Download this copy`; `Continue with this copy` where IndexedDB was never used).
 - **JavaScript Runner changed:** `runner.js`, `worker.js` and `forms-runtime.mjs` no longer count the engine's start in the learner's one second. Deploy the three Workers together. The Python Runner is unchanged; its cache stays `skilltrail-python-runner-314.0.8-v5`.
 - **Rollback to QA13:** roll back the three Workers together (or rebuild `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, tag `academy-qa/deploy-2026-12-29-qa13`). The Python document format is unchanged and QA13 ignores the new markers, but QA13 does not show work left in the older local copy: keep a backup file before any rollback.
+
+## QA13.2 (prepared, not deployed)
+
+- **Product P13.2** `6fd70a12b467ec5134c2e9ace54eaeb3ff1403fd`: QA13.1 plus three changes. The result comes into view after a run (Python and ATLAS). The passport dates each practised skill, tells a failed try from "never tried" and lists the exercises to work on again. The ROAS lesson names its mobile unit (trial, nothing is synced).
+- **Runners unchanged in source:** only the SHA-bound generated configuration changes. Deploy the three Workers together.
+- **Rollback to QA13.1:** roll back the three Workers together (or rebuild `0fdd7ffe1e84135409d037b543372358bff9131b`, tag `academy-qa/deploy-2026-12-30-qa13-1`). No stored data changes: QA13.2 computes the new views from what QA13.1 already saves.
 
 ## Known anomalies
 

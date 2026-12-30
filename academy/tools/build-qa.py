@@ -1,4 +1,4 @@
-"""Build three static QA13.1 bundles (Academy, Python Runner, JavaScript Runner). No network, credentials or deployment here."""
+"""Build three static QA13.2 bundles (Academy, Python Runner, JavaScript Runner). No network, credentials or deployment here."""
 import hashlib
 import json
 import os
@@ -11,7 +11,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ACADEMY = ROOT / "academy"
 OUT = ROOT / "qa-dist"
-RELEASE = "qa13-1"
+RELEASE = "qa13-2"
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
 JS_RUNNER = "https://skilltrail-qa-js-runner.fico0012.workers.dev"
@@ -37,17 +37,17 @@ CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "p
 PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 # QA7-PKG-001: include exactly these three approved OFL font licences, never all TXT files.
 FONT_LICENSES = {"fonts/JetBrainsMono-OFL.txt", "fonts/Nunito-OFL.txt", "fonts/NunitoSans-OFL.txt"}
-# QA13.1 approved product (P13.1: QA13 as deployed plus QA13-LIVE-001 to 006: Python work kept through an IndexedDB outage, JavaScript engine start time).
+# QA13.2 approved product (P13.2: QA13.1 as deployed plus the result brought into view, the dated passport with its list to work on again, and the mobile unit named on the ROAS lesson).
 # The bundle must equal this commit, apart from the deployment tooling listed
 # below; verify-qa.py independently pins the same product and refuses any
-# difference outside the reviewed QA fixes list (empty for QA13.1: the QA fixes
+# difference outside the reviewed QA fixes list (empty for QA13.2: the QA fixes
 # belong to the pinned product itself). The JavaScript Runner is a separate
 # bundle on its own origin; none of its assets may enter the Academy or Python
 # Runner bundles.
-PRODUCT = "e5a0f2f90c287aea0d4e878424bc2af9925cd383"
+PRODUCT = "6fd70a12b467ec5134c2e9ace54eaeb3ff1403fd"
 requested = os.environ.get("QA_PRODUCT_COMMIT")
 if requested and requested != PRODUCT:
-    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA13.1 product is pinned to " + PRODUCT)
+    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA13.2 product is pinned to " + PRODUCT)
 TOOLING = [":(exclude)academy/tools/build-qa.py", ":(exclude)academy/tools/verify-qa.py", ":(exclude)academy/tools/check-qa-live.py", ":(exclude)academy/deploy", ":(exclude)academy/DEPLOY-QA.md"]
 
 
@@ -131,14 +131,14 @@ def require_experimental_hosted_boundaries(app, runner):
     """Keep JavaScript Runner/prototype assets out of the other two bundles."""
     config_path = app / "atlas" / "js-runner-origin.json"
     if not config_path.is_file():
-        raise SystemExit("QA13.1 packaging: academy/atlas/js-runner-origin.json missing from the hosted Academy bundle")
+        raise SystemExit("QA13.2 packaging: academy/atlas/js-runner-origin.json missing from the hosted Academy bundle")
     try:
         config = json.loads(config_path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise SystemExit(f"QA13.1 packaging: academy/atlas/js-runner-origin.json unreadable: {exc}")
+        raise SystemExit(f"QA13.2 packaging: academy/atlas/js-runner-origin.json unreadable: {exc}")
     if config.get("runnerOrigin") != JS_RUNNER:
         raise SystemExit(
-            "QA13.1 packaging: hosted Academy bundle must point academy/atlas/js-runner-origin.json at the approved JavaScript Runner origin only."
+            "QA13.2 packaging: hosted Academy bundle must point academy/atlas/js-runner-origin.json at the approved JavaScript Runner origin only."
         )
     for root, label in ((app, "academy"), (runner, "runner")):
         for path in sorted(root.rglob("*")):
@@ -160,7 +160,7 @@ def require_experimental_hosted_boundaries(app, runner):
             if label == "runner" and lower.endswith(".wasm") and rel != "pyodide/pyodide.asm.wasm":
                 forbidden = True
             if forbidden:
-                raise SystemExit(f"QA13.1 packaging: development/experimental-runner artifact refused in {label} bundle: {rel}")
+                raise SystemExit(f"QA13.2 packaging: development/experimental-runner artifact refused in {label} bundle: {rel}")
 
 
 def main():
@@ -207,7 +207,7 @@ def main():
         copy_committed(f"{JS_SOURCE}/{name}", js_runner / rel)
     vendored = git_text("ls-files", "--", f"{JS_SOURCE}/{JS_VENDOR}").splitlines()
     if not any(name.endswith("/emscripten-module.wasm") for name in vendored):
-        raise SystemExit("QA13.1 packaging: vendored QuickJS engine missing")
+        raise SystemExit("QA13.2 packaging: vendored QuickJS engine missing")
     for name in vendored:
         copy_committed(name, js_runner / name.removeprefix(JS_SOURCE + "/runner/"))
     write(js_runner / "config.json", {"hostOrigin": HOST, "servedSha": source})
