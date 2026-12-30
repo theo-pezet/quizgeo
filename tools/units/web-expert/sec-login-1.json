@@ -1148,7 +1148,7 @@
   {
    "kind": "case",
    "title": "The account given back",
-   "scenario": "A customer has recovered her stolen account with a new password. The next day, it starts again. The state of the account:",
+   "scenario": "The account of a customer was stolen on Tuesday. She recovers it with a new password. The next day, it starts again. The state of the account:",
    "steps": [
     {
      "prompt": "Why does it start again?",

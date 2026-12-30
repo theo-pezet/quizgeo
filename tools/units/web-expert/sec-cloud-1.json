@@ -42,7 +42,7 @@
    "slug": "cheap-for-them-dear-for-you",
    "level": "avance",
    "term": "Cheap for them, dear for you",
-   "definition": "A search without a filter, a PDF, a page that is never in the cache: one line for the visitor, two seconds of calculation for you. Fifty visitors a second are enough to bring down a site which holds 10,000 on its home page. Look for these pages, limit them separately, and prepare their answer.",
+   "definition": "A search without a filter, a PDF, a page that is never in the cache: one line for the visitor, two seconds of calculation for you. Fifty visitors a second can bring down a site which holds 10,000 on its home page. Look for these pages, limit them separately, and prepare their answer.",
    "example": "/search?q=a costs 400 times the home page.",
    "alts": [
     "A page that a tiny request obliges the server to compute at length."
@@ -62,17 +62,17 @@
    "slug": "right-that-gives-rights",
    "level": "avance",
    "term": "Right that gives rights",
-   "definition": "In a cloud, some modest-looking rights open everything: attaching a role to a machine, changing a policy, creating a key for somebody else. Whoever has them gives themselves the rest. Look for these rights first, reserve them for a few people, and set a ceiling that they cannot exceed.",
+   "definition": "In a cloud, some modest-looking rights can open everything: attaching a role to a machine, changing a policy, creating a key for somebody else. Whoever has them can give themselves the rest. Look for these rights first, reserve them for a few people, and set a ceiling that they cannot exceed.",
    "example": "\"Only\" allowed to start machines, with the role of their choice.",
    "alts": [
-    "A permission that allows its holder to obtain all the others."
+    "A permission that allows its holder to obtain many others."
    ]
   },
   {
    "slug": "unused-for-90-days",
    "level": "avance",
    "term": "Unused for 90 days",
-   "definition": "A right that nobody uses serves only the thief. The records of the cloud say what each account really does: remove the rest, in stages, beginning by observing what would be refused. Beware of rare jobs: the restoration, the annual closing, the emergency. Ask before cutting.",
+   "definition": "A right that nobody uses serves only the thief. The records of the cloud show much of what each account does: remove the rest, in stages, beginning by observing what would be refused. Beware of rare jobs: the restoration, the annual closing, the emergency. Ask before cutting.",
    "example": "412 rights given, 9 used in three months.",
    "alts": [
     "Reducing permissions to what the records show, without forgetting rare tasks."
@@ -82,7 +82,7 @@
    "slug": "walls-between-accounts",
    "level": "avance",
    "term": "Walls between accounts",
-   "definition": "If everything lives in the same cloud account, a stolen key of a test reaches the shop, and its backups. Separate production, tests and backups in different accounts, with different administrators. A mistake or a theft then stops at a wall, and the bill says who spends what.",
+   "definition": "If everything lives in the same cloud account, a stolen key of a test may reach the shop, and its backups. Separate production, tests and backups in different accounts, with different administrators. A mistake or a theft then meets a wall, and the bill says who spends what.",
    "example": "Key of the test stolen: nothing of production is visible.",
    "alts": [
     "Separating environments so that an intrusion in one does not open the others."
@@ -182,7 +182,7 @@
    "slug": "retry-storm",
    "level": "avance",
    "term": "Retry storm",
-   "definition": "The service slows down, and each app tries again at once, three times: the load triples at the worst moment, and a small breakdown becomes a big one. Wait longer after each failure, with a share of chance so that everyone does not come back together, and give up after a few tries.",
+   "definition": "The service slows down, and each app tries again at once, three times: the load is multiplied by four at the worst moment, and a small breakdown becomes a big one. Wait longer after each failure, with a share of chance so that everyone does not come back together, and give up after a few tries.",
    "example": "1,000 requests a second become 4,000.",
    "alts": [
     "Repeated attempts that multiply the load of a service in difficulty."
@@ -222,7 +222,7 @@
    "explain": "The line is almost empty. A few heavy requests occupy the processor. Limit and prepare the search, a bigger line would change nothing.",
    "code": {
     "lang": "text",
-    "src": "line         4% used\nconnections  normal\nprocessor    100%\ntop address  /search?q=a   96%"
+    "src": "line         4% used\nconnections  normal\nprocessor    100%\ntime spent   /search?q=a   96%"
    },
    "variants": [
     {
@@ -303,7 +303,7 @@
    },
    "variants": [
     {
-     "prompt": "A PDF report takes 8 seconds of calculation, and changes once a day. What is the best protection?",
+     "prompt": "A PDF report, the same for everybody, takes 8 seconds of calculation, and changes once a day. What is the best protection?",
      "choices": [
       "Make it once, then serve the ready copy",
       "Limit it to a thousand requests a minute",
@@ -357,7 +357,7 @@
    },
    "variants": [
     {
-     "prompt": "Tom can change the access policies, \"but not use the data\". What do you think of it?",
+     "prompt": "Tom may not read the data, but he can change all the access policies, his own included. What do you think of it?",
      "choices": [
       "He can give himself the data whenever he likes",
       "It is a good separation, nothing more is needed",
@@ -397,7 +397,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "Tests and production are in the same cloud account. The key of a trainee, meant for the tests, is stolen. What is the best lasting correction?",
+   "prompt": "Tests and production are in the same cloud account. The key of a trainee, meant for the tests, is stolen. Once it is cut, what is the best lasting correction?",
    "choices": [
     "Two accounts, with a wall between them",
     "A longer key for each of the trainees",
@@ -422,12 +422,12 @@
    "kind": "qcm",
    "prompt": "Who can read the customers?",
    "choices": [
-    "Everybody, by the snapshot or the link",
+    "Everybody: the snapshot is public",
     "Nobody, since the database is private",
     "Only the administrators of the shop",
     "Only those who know the password of it"
    ],
-   "explain": "Each copy has its own settings. The snapshot can be found by robots which look for them. Close both, then look for who has already copied.",
+   "explain": "Each copy has its own settings. The snapshot can be found by robots which look for them, and the file opens for anyone who has the link. Close both, then look for who has already copied.",
    "code": {
     "lang": "text",
     "src": "database \"shop\"       private\nsnapshot 3 May        public\nexport customers.csv  link, no end"
@@ -464,7 +464,7 @@
       "100",
       "2970"
      ],
-     "explain": "Seven hours, from 2 to 9. A limit on the number of machines would have acted at 2 o'clock, without waking anybody up.",
+     "explain": "Seven hours, from 2 to 9. A limit set in advance could have stopped it much sooner, without waking anybody up.",
      "code": {
       "lang": "js",
       "src": "const perHour = 330\nlet total = 0\nfor (let h = 2; h < 9; h++)\n  total += perHour\nconsole.log(total)"
@@ -484,7 +484,7 @@
    "explain": "As long as the key works, the machines can be restarted. Note what they were for the enquiry, and look for what else this key has created.",
    "code": {
     "lang": "text",
-    "src": "region    machines  since\nParis            3  2023\nSydney          40  Saturday\nkey used  \"ci-old\""
+    "src": "region    machines  since\nParis            3  2023\nSydney          40  Saturday\nkey used  \"ci-old\"\nordered by the team: no"
    },
    "variants": [
     {
@@ -495,7 +495,7 @@
       "The reason why Sydney had been chosen",
       "The real price of a machine in Sydney"
      ],
-     "explain": "A thief prepares a second entrance: a user, a key, a task that starts again. The records of the cloud say everything that \"ci-old\" did."
+     "explain": "A thief prepares a second entrance: a user, a key, a task that starts again. The records of the cloud help to find what \"ci-old\" did, even if some do not note everything."
     }
    ]
   },
@@ -541,7 +541,7 @@
       "On 1 July, when the visitors complain",
       "Never, as the renewal is an automatic one"
      ],
-     "explain": "The machine tries early in order to leave time to repair. Watch the result: \"fewer than 20 days left\", measured on the site itself, from outside.",
+     "explain": "The machine tries early in order to leave time to repair. Watch the result: \"fewer than 25 days left\", measured on the site itself, from outside.",
      "code": {
       "lang": "text",
       "src": "certificate ends        30 June\nautomatic renewal       from 31 May\n31 May to 9 June        failed\nwarning received        none"
@@ -561,7 +561,7 @@
    "explain": "The other three can be deleted with the stolen rights, or follow the destruction. The lock must apply to administrators too.",
    "variants": [
     {
-     "prompt": "The files are synchronized in real time to a second cloud. An attacker encrypts the originals. What about the second cloud?",
+     "prompt": "The files are synchronized in real time to a second cloud, which keeps no old versions. An attacker encrypts the originals. What about the second cloud?",
      "choices": [
       "It receives the encrypted files in their turn",
       "It keeps the good ones, as it is another one",
@@ -709,7 +709,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "What is happening?",
+   "prompt": "What is the most likely?",
    "choices": [
     "A success: add strength, block nothing",
     "A flood: block all of the new visitors",
@@ -723,17 +723,17 @@
    },
    "variants": [
     {
-     "prompt": "A shop is suddenly very busy. What is happening?",
+     "prompt": "A shop is suddenly very busy. What is the most likely cause?",
      "choices": [
       "A loop in version 5.2 of the app",
       "An attack that imitates your app",
       "A success of the new version 5.2",
       "A flood which fills the network"
      ],
-     "explain": "It begins two minutes after the publication, and hits one address. Serve /config from a cache, correct the app, and stop the distribution of 5.2. Check that the versions seen are really 5.2.",
+     "explain": "It begins two minutes after the publication, and hits one address. Serve /config from a cache, correct the app, and stop the distribution of 5.2. Check all the same that nobody is imitating the app.",
      "code": {
       "lang": "text",
-      "src": "visits      x 30 since 14:02\ncoming from your own mobile app\naddress     /config, every second\n14:00       app version 5.2 published"
+      "src": "visits      x 30 since 14:02\ncoming from your app, version 5.2\naddress     /config, every second\n14:00       app version 5.2 published"
      }
     }
    ]
@@ -744,7 +744,7 @@
    "scenario": "9:14 pm, the shop no longer answers. The dashboard:",
    "steps": [
     {
-     "prompt": "What is it?",
+     "prompt": "What is the most likely?",
      "choices": [
       "Heavy searches repeated by robots",
       "A success of the Black Friday sales",
@@ -761,7 +761,7 @@
       "Buy a line which is ten times as large",
       "Restart the server every five minutes"
      ],
-     "feedback": "The rest of the shop can live again at once: categories, cart, payment. The line is almost empty, and a restart would last ten seconds."
+     "feedback": "The rest of the shop can live again at once: categories, cart, payment. The line is almost empty, and a restart would only help for a moment."
     },
     {
      "prompt": "And next week, what do you change?",
@@ -835,7 +835,7 @@
       "The shield itself attacks the server",
       "The server counts each visit 150 times"
      ],
-     "feedback": "5,960 visits a second do not pass through the shield. The old record gave the address of the server to everybody."
+     "feedback": "5,960 visits a second do not pass through the shield. The old record shows the address of the server to anyone who looks."
     },
     {
      "prompt": "What do you do first?",
@@ -885,7 +885,7 @@
         "A secret name for the page of /admin",
         "A slower answer to unknown visitors"
        ],
-       "feedback": "The server demands a certificate that only our configuration presents. A tunnel opened by the server gives a similar result."
+       "feedback": "The server demands a certificate that only our configuration presents. A tunnel opened by the server gives a similar result. And /admin must have its own login in any case."
       },
       {
        "prompt": "Was the list of addresses useless?",
@@ -919,7 +919,7 @@
       "An error of the bill, which will be corrected",
       "A move of the site, decided by the host"
      ],
-     "feedback": "A key of 2023, a region never used, a Saturday evening. The aim is generally to calculate for free."
+     "feedback": "A key of 2023, a region never used, a Saturday evening. The aim is generally to calculate for free. Ask the team, but without waiting for the answers."
     },
     {
      "prompt": "In what order do you act?",
@@ -1147,7 +1147,7 @@
         "A new logo, to mark the difference well",
         "A new server, since it had no visitors"
        ],
-       "feedback": "During eight hours, their server received the emails, passwords and cookies of visitors. Close the sessions, replace what passed, have the certificate of 02:30 revoked."
+       "feedback": "During eight hours, their server may have received emails, passwords and cookies of visitors. Close the sessions, replace what passed, have the certificate of 02:30 revoked."
       }
      ],
      "explain": "The server was perfect. It was the name that had been stolen.",

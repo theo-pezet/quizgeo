@@ -204,7 +204,7 @@ console.log(invoice(
 ''',[
   S('Bob sends id 7 and user "ana". What does it print?',['90','refused','undefined','bob'],'The code compares the owner with what the request claims. Bob only has to write the name of Ana.'),
   S('What should be compared?',['The owner, and the user of the session','The owner, and the number of the invoice','The user sent, and the user of the session','The total, and the amount that was paid'],'The session is kept by the server. If the user sent is of no use, stop reading it: what is ignored cannot deceive anybody.'),
-  S('Which test would have caught it?',['Bob asks for the invoice of Ana: refused','Ana asks for her own invoice: accepted','Nobody is logged in: the login is shown','Bob asks for an invoice that is his own'],'But with the parameters that an attacker would write, not those of the page. The three other tests pass with the faulty code.')],
+  S('Which test would have caught it?',['Bob asks, writing the name of Ana: refused','Ana asks for her own invoice: accepted','Nobody is logged in: the login is shown','Bob asks for an invoice that is his own'],'The test must send the parameters that an attacker would write, not those of the page. The three other tests pass with the faulty code.')],
  'The identity comes from the session, never from the request.'))
 js('facture A',X[-1]['code']['src'],'90');js('facture B',X[-1]['variants'][0]['code']['src'],'90')
 
@@ -216,7 +216,7 @@ case('One tool, two hundred companies',
 query  sum of sales by month
        (no company in the condition)
 ''',[
-  S('What happened?',['The figures add up all the companies','An attacker has copied the database','Two customers use the same password','The statistics are one month late'],'The condition on the company was forgotten on a new query. Nobody attacked anything: the page simply added everything up.'),
+  S('What happened?',['The figures add up all the companies','An attacker has copied the database','Two customers use the same password','The statistics are one month late'],'The condition on the company was forgotten on a new query. Nothing here points to an attack: the page simply added everything up.'),
   S('What do you do first, at 22:45?',['Withdraw the page, then see who saw it','Correct the query, and say nothing at all','Wait for a second customer to report it','Close the access of the 200 companies'],'The page is new, withdrawing it costs little. The logs then tell which companies were exposed, and to whom.'),
   S('Which change prevents the next omission?',['The database itself filters by company','A message reminds the team to be careful','The page of statistics is written again','Each company receives a longer password'],'Rules per row, or a layer that refuses any query without a company: the omission gives zero rows, not all of them. Attention alone does not last for 200 pages.')],
  'With shared tables, a single forgotten condition is enough.'),
@@ -271,7 +271,7 @@ expiry      15 days
 login       none
 found by    a search engine (3 albums)
 ''',[
-  S('How can a search engine know a random address?',['Someone published the link on a page','The engine tried all the combinations','The engine reads the emails of parents','32 characters are too few for security'],'A public message or a page that lists links is enough. The robot follows links, it does not guess 32 characters.'),
+  S('How did the search engine most probably find a random address?',['Someone published the link on a page','The engine tried all the combinations','The engine reads the emails of parents','32 characters are too few for security'],'A public message or a page that lists links is enough. The robot follows links, it does not guess 32 characters.'),
   S('What do you do at once?',['Cancel the links, and create new ones','Ask the parents to delete their messages','Wait 15 days, until the links have expired','Add ten characters to the next addresses'],'Cancelling acts now, for everybody. Then ask the engine to remove the results: a removed page can remain visible for a while.'),
   S('These are photos of children. What do you change afterwards?',['A login for the parents of the class','A reminder at the bottom of each page','Links of 64 characters, valid for a day','Smaller photos, so as to see less of them'],'The link alone does not say who is looking. For children, access is tied to known people. A "noindex" instruction also helps, but protects nothing by itself.')],
  'A random address resists guessing, not publication.'))

@@ -262,7 +262,7 @@ frauds among them           60
 ok(400/10400,.0385,.0005);ok(10000/400,25)
 
 case('The account given back',
- TC('A customer has recovered her stolen account with a new password. The next day, it starts again. The state of the account:','''
+ TC('The account of a customer was stolen on Tuesday. She recovers it with a new password. The next day, it starts again. The state of the account:','''
 password          changed yesterday
 sessions          4 (2 unknown)
 passkeys          2 (1 added Tuesday)

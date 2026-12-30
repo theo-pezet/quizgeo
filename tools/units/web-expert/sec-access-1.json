@@ -817,12 +817,12 @@
       {
        "prompt": "Which test would have caught it?",
        "choices": [
-        "Bob asks for the invoice of Ana: refused",
+        "Bob asks, writing the name of Ana: refused",
         "Ana asks for her own invoice: accepted",
         "Nobody is logged in: the login is shown",
         "Bob asks for an invoice that is his own"
        ],
-       "feedback": "But with the parameters that an attacker would write, not those of the page. The three other tests pass with the faulty code."
+       "feedback": "The test must send the parameters that an attacker would write, not those of the page. The three other tests pass with the faulty code."
       }
      ],
      "explain": "The identity comes from the session, never from the request.",
@@ -846,7 +846,7 @@
       "Two customers use the same password",
       "The statistics are one month late"
      ],
-     "feedback": "The condition on the company was forgotten on a new query. Nobody attacked anything: the page simply added everything up."
+     "feedback": "The condition on the company was forgotten on a new query. Nothing here points to an attack: the page simply added everything up."
     },
     {
      "prompt": "What do you do first, at 22:45?",
@@ -1047,7 +1047,7 @@
      "scenario": "A site for parents shares photos of a school trip by link. The settings:",
      "steps": [
       {
-       "prompt": "How can a search engine know a random address?",
+       "prompt": "How did the search engine most probably find a random address?",
        "choices": [
         "Someone published the link on a page",
         "The engine tried all the combinations",

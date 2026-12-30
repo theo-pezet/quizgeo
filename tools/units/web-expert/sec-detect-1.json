@@ -42,7 +42,7 @@
    "slug": "clocks-that-agree",
    "level": "avance",
    "term": "Clocks that agree",
-   "definition": "One server is seven minutes fast, another writes the time of Paris, a third that of London: the story is told in the wrong order. Set all the clocks by the network, record in universal time with the offset, and note any gap found. The order of events decides who is the cause.",
+   "definition": "One server is seven minutes fast, another writes the time of Paris, a third that of London: the story is told in the wrong order. Set all the clocks by the network, record in universal time with the offset, and note any gap found. The order of events helps to find the cause.",
    "example": "10:05 in Paris in winter = 09:05 in universal time.",
    "alts": [
     "Recording the time in the same way everywhere, to put the facts in the right order."
@@ -55,7 +55,7 @@
    "definition": "A server which has sent nothing since 2 o'clock is not a calm server. The breakdown, the full disk, or the intruder who switches off the recording give the same silence. Watch the arrival of the logs themselves: so many lines an hour, and an alert when the flow drops.",
    "example": "Usual: 4,000 lines an hour. Since 02:10: 0.",
    "alts": [
-    "The sudden absence of traces is itself an alert."
+    "The sudden absence of traces is itself a reason to look."
    ]
   },
   {
@@ -92,7 +92,7 @@
    "slug": "bait-nobody-touches",
    "level": "avance",
    "term": "Bait nobody touches",
-   "definition": "Place a false key, a false file \"passwords\", a false administrator account, which serve nothing and that nobody has a reason to use. If someone touches it, it is a curious colleague or an intruder: few false alarms. Note the bait in a safe place, and give it no real right.",
+   "definition": "Place a false key, a false file \"passwords\", a false administrator account, which serve nothing and that nobody has a reason to use. If someone touches it, it is most often a curious colleague or an intruder: few false alarms. Note the bait in a safe place, and give it no real right.",
    "example": "Key \"aws-backup-old\", used at 4:12 from an unknown address.",
    "alts": [
     "A false resource whose slightest use reveals an indiscretion or an intrusion."
@@ -432,14 +432,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A false key, placed in a private file, has just been used. What does it tell you?",
+   "prompt": "A false key, placed only in one private file, has just been used. What does it tell you?",
    "choices": [
-    "Someone read this file, and tried the key",
+    "This file was read, and the key was tried",
     "The real keys were all used in the same way",
     "The false key gave the attacker full access",
     "A visitor to the site mistyped an address"
    ],
-   "explain": "The key opens nothing, but its use proves the reading. Look at who had access to this file, and replace the real keys which were beside it.",
+   "explain": "The key opens nothing, but its use shows that a person or a program read the file. Look at who had access to this file, and replace the real keys which were beside it.",
    "variants": [
     {
      "prompt": "Which bait is badly made?",
@@ -492,7 +492,7 @@
    "explain": "The file is the first known trace, not the entry. Look for how it arrived: perhaps before the 10th, where you no longer have anything.",
    "code": {
     "lang": "text",
-    "src": "logs available   from 10 March\n12 March   strange file created\n20 March   alert"
+    "src": "logs available   from 10 March\n12 March   file of the intruder\n20 March   alert"
    },
    "variants": [
     {
@@ -692,7 +692,7 @@
    "explain": "The GDPR allows a notification in stages. The period runs from when you become aware of the breach. If the risk is high, the people themselves must also be told, without undue delay.",
    "variants": [
     {
-     "prompt": "You sell software in the EU. A flaw in it is being used in attacks. Since 11 September 2026, within how long do you send the first warning required by the Cyber Resilience Act?",
+     "prompt": "You make software sold in the EU and covered by the Cyber Resilience Act. A flaw in it is being used in attacks. Since 11 September 2026, within how long do you send the first warning?",
      "choices": [
       "24 hours",
       "72 hours",
@@ -732,7 +732,7 @@
    "scenario": "Monday, 7 am. The report of the night for the account of Lea, accountant:",
    "steps": [
     {
-     "prompt": "What do you see?",
+     "prompt": "What is the most likely?",
      "choices": [
       "An intruder with the right access of Lea",
       "Lea, who is catching up on some late work",
@@ -843,7 +843,7 @@
       "Remove it: 0.3% proves it is of no use",
       "Believe it: it is an AI, it sees better"
      ],
-     "feedback": "\"New device + alert + export\" would perhaps leave ten per week. Blocking 7,000 honest people would be an attack against yourself. It found 20 of 25: the signal exists."
+     "feedback": "\"New device + alert + export\" would perhaps leave ten per week. Blocking 7,000 honest people would be an attack against yourself. It found 20 of the 25 known ones: the signal exists."
     }
    ],
    "explain": "Ask for the number of alerts per day, not for the percentage of the brochure.",
@@ -863,7 +863,7 @@
         "It is useless: only 4 alerts in a week",
         "It is too sensitive: it should be calmed"
        ],
-       "feedback": "4 out of 25 found, that is 16%. \"Never wrong\" often means \"speaks only when it is obvious\"."
+       "feedback": "4 found out of 25 known, that is 16%. \"Never wrong\" often means \"speaks only when it is obvious\"."
       },
       {
        "prompt": "What do you change?",
@@ -927,7 +927,7 @@
       "Cut the two accounts tomorrow",
       "Lower the speed of the base"
      ],
-     "feedback": "It was the sign agreed upon. We cut with the list that we have, even incomplete, then continue to search. Nine days give a lot to look at again."
+     "feedback": "This is the kind of sign to be fixed in advance. We cut with the list that we have, even incomplete, then continue to search. Nine days give a lot to look at again."
     }
    ],
    "explain": "We observe with one hand on the switch.",
@@ -1011,13 +1011,13 @@
       "No: the authority will inform them itself",
       "Yes, but only those who ask the question"
      ],
-     "feedback": "Medicines reveal an illness. In the EU, a high risk requires telling the people, without undue delay, in addition to the authority. Tell them what to do: beware of calls about their treatment."
+     "feedback": "Medicines can reveal an illness. In the EU, a high risk requires telling the people, without undue delay, in addition to the authority. Tell them what to do: beware of calls about their treatment."
     }
    ],
    "explain": "Say what is known, what it means for them, what they can do.",
    "code": {
     "lang": "text",
-    "src": "proved   a support account read\n         2,300 orders, 3 to 5 May\ndata     name, address, medicines\ncards    not in these orders\nunknown  copied or not"
+    "src": "proved   a stolen support account\n         read 2,300 orders in May\ndata     name, address, medicines\ncards    not in these orders\nunknown  copied or not"
    },
    "variants": [
     {
@@ -1065,7 +1065,7 @@
   {
    "kind": "case",
    "title": "Five clocks",
-   "scenario": "A company in the EU sells software for doctors. Monday, 9 am, it is certain: a flaw in it is used to read files of patients that it hosts.",
+   "scenario": "A company in the EU sells a health diary, as an app, to the public. Monday, 9 am, it is certain: a flaw in the app is used to read the files of users, that the company hosts.",
    "steps": [
     {
      "prompt": "Which first notice has the shortest legal period?",
@@ -1078,30 +1078,30 @@
      "feedback": "The Cyber Resilience Act has required it since 11 September 2026 for products with digital elements in its scope. Check with a lawyer whether yours is one: some medical devices follow other rules."
     },
     {
-     "prompt": "On Tuesday, you do not know how many patients are affected. What do you send to A?",
+     "prompt": "On Tuesday, you do not know how many users are affected. What do you send to A?",
      "choices": [
       "A first notice, to be completed later",
       "Nothing: a file must be a complete one",
       "A number at random, corrected later on",
       "A copy of the message sent for the CRA"
      ],
-     "feedback": "The 72 hours run, and a notification in stages is planned for. If the doctors decide on the use of the data, it is they who notify: warn them without delay."
+     "feedback": "The 72 hours run, and a notification in stages is planned for. If you hosted this data for a hospital that decides on its use, the hospital would notify: you would warn it without delay."
     },
     {
-     "prompt": "Why warn the doctors quickly?",
+     "prompt": "Why warn the users quickly?",
      "choices": [
-      "They have their own duties and patients",
+      "They can protect themselves, and must know",
       "They will pay for the correction faster",
       "They can correct the software themselves",
       "They must be told after everybody else"
      ],
-     "feedback": "Their own clock may start with your message. Tell them what is known, what to do now, and when you will write again."
+     "feedback": "Health data read by a stranger: the risk is probably high, and the GDPR then requires telling the people without undue delay. Tell them what is known, what to do now, and when you will write again."
     }
    ],
    "explain": "Several recipients, several periods: the table is made before the crisis.",
    "code": {
     "lang": "text",
-    "src": "A  data protection authority\nB  report of the attacked flaw (CRA)\nC  doctors, its customers\nD  insurance: contract says 48 h\nE  its next public newsletter"
+    "src": "A  data protection authority\nB  report of the attacked flaw (CRA)\nC  users of the app\nD  insurance: contract says 48 h\nE  its next public newsletter"
    },
    "variants": [
     {
@@ -1209,7 +1209,7 @@
         "It is a fault: nobody comes back after ten days",
         "It is nothing: remove this alert from the list"
        ],
-       "feedback": "They come back to try the handle. The refusals show that the correction holds. Look at the other doors at the same hours."
+       "feedback": "They come back to try the handle. The refusals suggest that the correction holds. Look at the other doors at the same hours."
       },
       {
        "prompt": "Day 30. What do you keep of this story?",

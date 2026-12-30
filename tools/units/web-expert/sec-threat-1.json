@@ -32,7 +32,7 @@
    "slug": "chain-of-small-flaws",
    "level": "avance",
    "term": "Chain of small flaws",
-   "definition": "An attack is often several steps, each one harmless in appearance: a visible email, a weak reset, an account with too many rights. Judged one by one, all are minor. Put end to end, they lead to everything. Look for paths from the outside to what matters, not only for isolated defects.",
+   "definition": "An attack is often several steps, each one harmless in appearance: a visible email, a weak reset, an account with too many rights. Judged one by one, all are minor. Put end to end, they can lead to everything. Look for paths from the outside to what matters, not only for isolated defects.",
    "example": "Public list of staff, then a reset by phone, then the admin area.",
    "alts": [
     "Several minor weaknesses which, put end to end, lead to something serious."
@@ -458,7 +458,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "One key gives access to the files of all 300 customers. It leaks. With one key per customer, what changes?",
+   "prompt": "One key gives access to the files of all 300 customers. It leaks. With one key per customer, what changes when one of them leaks?",
    "choices": [
     "One leak exposes one customer, not 300",
     "The key cannot leak at all any more",
@@ -1091,7 +1091,7 @@
         "Yes: a first name is a very secret thing",
         "No: a supplier is responsible for its flaws"
        ],
-       "feedback": "A first name of a stranger is personal data, so it matters, but the company lives from its sales. Look first for a way to hide the defect."
+       "feedback": "A first name of a stranger is personal data, so it matters, but the company lives from its sales. Look at once for a way to hide the defect, and note this leak of personal data in the register."
       },
       {
        "prompt": "Which measure do you look for?",

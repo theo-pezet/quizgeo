@@ -12,7 +12,7 @@
    "slug": "second-net",
    "level": "avance",
    "term": "Second net",
-   "definition": "A content policy in the browser does not remove the flaw from your page: it prevents, in many cases, the injected script from running. An old browser, a mistake in the policy, an attack without a script, and the flaw is there again. Correct the page first, then add the policy, and never the other way round.",
+   "definition": "A content policy in the browser does not remove the flaw from your page: it prevents, in many cases, the injected script from running. An old browser, a mistake in the policy, an attack without a script, and the flaw is there again. Correct the page, add the policy as well, and never let one replace the other.",
    "example": "The policy blocked the attack: good. Now repair the comment field.",
    "alts": [
     "A browser protection which limits the effects of a flaw without repairing it."
@@ -601,7 +601,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A tag manager is installed on every page. The password of a marketing colleague is stolen. What can the thief do?",
+   "prompt": "A tag manager is installed on every page. The password of a colleague who may publish in it is stolen, and no second factor is asked. What can the thief do?",
    "choices": [
     "Add a script to all your pages at once",
     "Read the audience figures, and no more",
@@ -647,7 +647,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "blog.example.com is hacked. It sends a POST request to shop.example.com. The session cookie of the shop is SameSite=Lax. Is it sent?",
+   "prompt": "blog.example.com is hacked. One of its pages sends a form by POST to shop.example.com, both in HTTPS. The session cookie of the shop is SameSite=Lax. Is it sent?",
    "choices": [
     "Yes: both of them are the same site",
     "No: they are two different origins",
@@ -1051,7 +1051,7 @@
       "Wait for the answer of the marketing service",
       "Delete it with its history, for cleanliness"
      ],
-     "feedback": "Withdrawing is without danger: a survey can wait. The copy and the history will be used to understand. Warning customers comes when you know what it does."
+     "feedback": "Withdrawing costs little: a survey can wait. The copy and the history will be used to understand. Warning customers comes when you know what it does."
     },
     {
      "prompt": "It is a harmless survey, added by a colleague. What do you change?",
@@ -1076,12 +1076,12 @@
       {
        "prompt": "Which visitors may have been affected?",
        "choices": [
-        "Those of the home page, from 2:00 to 5:00",
+        "Those of the home page, from 2:00 onwards",
         "Those of the product pages, all night long",
         "Those of the payment page, as it is always",
         "All of them, since it is the same supplier"
        ],
-       "feedback": "latest.js is without a fingerprint: the altered file was executed. On the product pages, a different file would have been refused."
+       "feedback": "latest.js is without a fingerprint: the altered file was executed. It stopped at 5:00 at the supplier, but a cache may have kept it for longer: check its duration. On the product pages, a different file would have been refused."
       },
       {
        "prompt": "What can the altered file have done on the home page?",

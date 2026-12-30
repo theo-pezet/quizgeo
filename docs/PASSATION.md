@@ -42,7 +42,7 @@ Contrôlé : 573 + 59 tests réussis, `src/game` à 100 %, 15 pages ouvertes en 
 
 Reste à faire :
 - publier, quand le propriétaire écrit « Publie » pour ce travail (partie 6) ;
-- s'il le demande, faire relire les 8 chapitres par ChatGPT, puis vérifier chaque remarque.
+- la relecture des 8 chapitres est faite (5 et 6 par ChatGPT, les 6 autres par Claude seul) ; il reste à publier, seulement quand il écrit « Publie ».
 
 L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données, d'après la presse) a inspiré un cas inventé de `sec-api-1` (extraction en masse), qui ne la nomme pas. Le chiffre de 35 millions de propriétaires n'est pas confirmé. impots.gouv.fr n'était pas annoncé comme touché ; sa fermeture du 31 décembre au 4 janvier était une maintenance prévue.
 
@@ -57,7 +57,7 @@ L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données,
 - Son but : apprendre le plus vite possible, pas que ce soit facile.
 - Ses mots habituels : « Écris le chapitre N », « Publie », « Prépare la relecture », « Pas maintenant ».
 - « Publie » vaut pour le travail en cours, pas pour les suivants.
-- Il fait relire par ChatGPT. **Vérifier chaque remarque** avant de l'appliquer, sans changer l'ordre, le nombre ni les clés des questions.
+- Il n'a plus d'abonnement ChatGPT depuis le 30 décembre 2026. Si une relecture extérieure arrive, **vérifier chaque remarque** avant de l'appliquer, sans changer l'ordre, le nombre ni les clés des questions.
 - Dire franchement ce qui n'a pas été vérifié. Pas de pull request sans demande.
 - Le dépôt est **public** : aucun nom, e-mail, secret ni information personnelle dans les fichiers.
 
