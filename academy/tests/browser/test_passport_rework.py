@@ -36,3 +36,24 @@ def test_a_wrong_answer_leads_back_to_its_exercise_until_it_is_right(page):
     p.locator("#passportSummary").wait_for()
     assert p.locator("#passportRework").count() == 0
     assert p.errors == []
+
+
+def test_an_old_quick_check_leads_to_the_quick_check_of_today(page):
+    """Older versions named one question ("check-<id>"); passing the quick check settles it."""
+    p = page
+    p.evaluate("""async () => {
+        const { load, beginItem, submitItem, slotOf } = await import("./progress.mjs");
+        const { lessonById } = await import("./content/index.mjs");
+        const check = lessonById["math.ratios"].checks[0];
+        const s = load({}).state;
+        beginItem(s, "math.ratios", "check-" + check.id);
+        const slot = slotOf("math.ratios", "check-" + check.id);
+        const right = s.pending[slot].snapshot.fields[0].expected;
+        submitItem(s, slot, { choice: String(right ? 0 : 1) });
+        localStorage.setItem("skilltrail.academy.finance.v3", JSON.stringify(s));
+    }""")
+    p.reload()
+    p.locator('#nav [data-nav="passport"]').click()
+    again = p.locator("#passportRework button")
+    again.wait_for()
+    assert again.get_attribute("data-action") == "l-item-math.ratios|check"
