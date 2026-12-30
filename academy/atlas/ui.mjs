@@ -44,6 +44,7 @@ import { takeAway, takeAwayHtml } from "./take-away.mjs";
 import { newAtlasJsId, createAtlasJsAttemptFromSummary } from "./js-storage.mjs";
 import { getAtlasJsCurriculumItem } from "./js-curriculum-content.mjs";
 import { getAtlasJsDomItem } from "./js-dom-curriculum.mjs";
+import { withLastPractised } from "../ui-kit.mjs";
 
 let idCounter = 0;
 function newId(prefix) {
@@ -1939,7 +1940,7 @@ export function createAtlasUI(ctx) {
           notYet: 0,
           retention: { label: ATLAS_EVIDENCE_POLICY.retentionLabel },
         };
-        return `<tr data-practised="${entry.status !== "none" || entry.notYet > 0}" data-atlas-skill="${esc(id)}" data-atlas-evidence="${esc(entry.status)}"><td><strong>${esc(label)}</strong><br><span class="tiny muted"><code>${esc(id)}</code></span></td><td><span class="tag" data-atlas-status="${esc(entry.status)}">${esc(entry.label)}</span></td><td>${entry.independent}</td><td>${entry.withHelp}</td><td>${entry.notYet}</td><td class="tiny">${esc(entry.retention.label)}</td></tr>`;
+        return `<tr data-practised="${entry.status !== "none" || entry.notYet > 0}" data-atlas-skill="${esc(id)}" data-atlas-evidence="${esc(entry.status)}"><td><strong>${esc(label)}</strong><br><span class="tiny muted"><code>${esc(id)}</code></span></td><td>${withLastPractised(`<span class="tag" data-atlas-status="${esc(entry.status)}">${esc(entry.label)}</span>`, entry.lastAttemptAt)}</td><td>${entry.independent}</td><td>${entry.withHelp}</td><td>${entry.notYet}</td><td class="tiny">${esc(entry.retention.label)}</td></tr>`;
       })
       .join("");
     const projectIds = new Set(ATLAS_PROJECTS.map((project) => project.id));

@@ -39,6 +39,7 @@ import { referenceKey } from "./referentials.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 import { layOutTables } from "./console-tables.mjs";
 import { PY_SESSION_DRAFT_KEY, pendingPythonSessionDraft, hasUncoveredPythonSessionDraft } from "./session-draft.mjs";
+import { withLastPractised } from "../ui-kit.mjs";
 
 
 
@@ -2198,7 +2199,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
         const e = ev[id];
         const next = nextActivity(id, ev, near.exercises);
         const nextText = next ? (next.ready ? `Next: ${next.exercise.title}` : `From ${new Date(next.availableFrom).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}: ${next.exercise.title}`) + (near.known(next.exercise.id) ? "" : " (in a module not started yet)") : "";
-        return `<tr data-practised="${e.status !== "none"}"><td>${esc(sk.label)}<br><span class="tiny muted">${esc(FACETS[sk.facet])}</span></td><td>${esc(STATUS_LABELS[e.status])}</td><td>${e.proofs.length}${e.generalisations ? ` <span class="tiny muted">(+${e.generalisations} on new data)</span>` : ""}</td><td class="tiny">${esc(nextText)}</td></tr>`;
+        return `<tr data-practised="${e.lastAt !== null}"><td>${esc(sk.label)}<br><span class="tiny muted">${esc(FACETS[sk.facet])}</span></td><td>${withLastPractised(e.status === "none" && e.lastAt ? "Tried, not shown yet" : esc(STATUS_LABELS[e.status]), e.lastAt)}</td><td>${e.proofs.length}${e.generalisations ? ` <span class="tiny muted">(+${e.generalisations} on new data)</span>` : ""}</td><td class="tiny">${esc(nextText)}</td></tr>`;
       })
       .join("");
     const review = s.review("utm-url-cleaner");

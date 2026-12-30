@@ -28,6 +28,7 @@ import { cardTables } from "./card-tables.mjs";
 import { levelOf, showSpaces } from "./sheet/texts.mjs";
 import { dateText, isDay } from "./sheet/dates.mjs";
 import { formulaLines, formulaText } from "./sheet/formula-text.mjs";
+import { withLastPractised } from "./ui-kit.mjs";
 import { signKey } from "./answer-sign.mjs";
 import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, practisedLessons, solved as isSolved } from "./next-step.mjs";
 
@@ -1390,7 +1391,7 @@ export function createLessonsUI(ctx) {
           .filter(([, k]) => !listed.has(k) && listed.add(k))
           .map(([lid, k]) => {
             const e = skillEvidence(st(), k);
-            return `<tr data-practised="${e.attempts > 0}"><th>${esc(REGISTRY[k].label)}<br><small class="muted">${esc(lessonById[lid].title)} · ${REGISTRY[k].facet}</small></th><td>${e.label}</td><td>${e.attempts ? e.correct + "/" + e.attempts : "—"}</td><td>${e.independent || "—"}</td></tr>`;
+            return `<tr data-practised="${e.attempts > 0}"><th>${esc(REGISTRY[k].label)}<br><small class="muted">${esc(lessonById[lid].title)} · ${REGISTRY[k].facet}</small></th><td>${withLastPractised(e.label, e.lastAt)}</td><td>${e.attempts ? e.correct + "/" + e.attempts : "—"}</td><td>${e.independent || "—"}</td></tr>`;
           })
           .join("");
         return `<tr data-practised="${rows.includes('data-practised="true"')}" data-group><th colspan="4" class="grouphead">${esc(c.title)}</th></tr>${rows}`;

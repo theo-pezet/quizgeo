@@ -124,6 +124,7 @@ export function skillEvidence(state, skill, policy = POLICY) {
   const level = best === 4 && isDurable(forRetention, policy.durable) ? 5 : best;
   return {
     skill,
+    lastAt: rows.map((r) => r.attempt.at).sort().at(-1) ?? null,
     attempts: rows.length,
     correct: rows.filter((r) => r.attempt.results[skill] === "correct").length,
     independent: independent.length,

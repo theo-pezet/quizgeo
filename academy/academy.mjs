@@ -37,11 +37,11 @@ import { installCodeKeys } from "./code-keys.mjs";
 import { askToKeep, firstBackupDue, forgetsAfterAWeek, keepState, KEEP_TEXT, WEEK_TEXT } from "./keep-work.mjs";
 import { openTabLock } from "./tab-lock.mjs";
 import { searchAcademy, searchEntry, searchNormalize } from "./search.mjs";
-import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved } from "./next-step.mjs";
+import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, solved, toRework } from "./next-step.mjs";
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
-import { btn, esc, heading, labRowButton, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
+import { btn, esc, heading, labRowButton, labRows, longDate, navHtml, tabbarHtml } from "./ui-kit.mjs";
 import { alreadyHere } from "./already-here.mjs";
 import { DELIVERY_CASE, MONDAY_CASE, OPENDAY_CASE, ADVERT_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
@@ -359,9 +359,9 @@ function refreshTodayData(force = false) {
     if (seq === todayRefreshSeq) {
       todayRefresh = null;
       const changed = JSON.stringify(todayData) !== before;
-      if (changed && ["today", "learn", "missions"].includes(page)) {
+      if (changed && ["today", "learn", "missions", "passport"].includes(page)) {
         const apply = () => {
-          if (!["today", "learn", "missions"].includes(page)) return;
+          if (!["today", "learn", "missions", "passport"].includes(page)) return;
           renderKeepingFocus();
         };
         renderWhenPointerFree(apply);
@@ -2139,6 +2139,27 @@ function practiceHistory() {
   const older = rows.slice(HISTORY_SHOWN);
   return (rows.slice(0, HISTORY_SHOWN).join("") || "No completed attempts yet.") + (older.length ? `<details id="olderPractice"><summary>${countText(older.length, "older result")}</summary>${older.join("")}</details>` : "");
 }
+// Three labs, one list. Same rule as Today: no JavaScript exercise is offered
+// while its engine is not available.
+function reworkList() {
+  const { python, atlas } = todayData;
+  const finance = (Array.isArray(state?.attempts) ? state.attempts : []).map((a) => {
+    const lesson = lessonById[a.lessonId];
+    if (a.mode === "exercise") return lesson && itemOf(a.lessonId, a.itemId) && { key: `${a.lessonId}|${a.itemId}`, lab: "Finance & Analytics", title: [lesson.title, itemOf(a.lessonId, a.itemId).title].filter(Boolean).join(" · "), action: `l-item-${a.lessonId}|${a.itemId}`, at: a.at, ok: solved(a) };
+    return ["train", "pro"].includes(a.mode) && { key: a.mode, lab: "Finance & Analytics", title: `Customer acquisition cost · ${a.mode === "train" ? "Training" : "Deep work"}`, action: "mode-" + a.mode, at: a.at, ok: solved(a) };
+  });
+  const py = (Array.isArray(python?.attempts) ? python.attempts : []).map((a) => pyExerciseById[a?.exerciseId] && { key: "py:" + a.exerciseId, lab: "Python", title: pyExerciseById[a.exerciseId].title, action: "py-open-" + a.exerciseId, at: a.at, ok: Boolean(a.ok) });
+  const html = (atlas?.htmlAttempts ?? []).map((a) => atlasWorkItem(a.activityId) && { key: "atlas:" + a.activityId, lab: "ATLAS · Web development", title: atlasWorkItem(a.activityId).title, action: "atlas-open-" + a.activityId, at: a.at, ok: a.passed });
+  const js = (atlas?.jsAvailable === true ? atlas.jsModules ?? [] : []).flatMap((m) => m.items).map((i) => ({ key: "atlas:" + i.id, lab: "ATLAS · Web development", title: i.title, action: i.action, at: i.attemptAt, ok: i.lastPassed }));
+  return toRework([...finance, ...py, ...html, ...js].filter((r) => r && isoDate(r.at)));
+}
+const REWORK_SHOWN = 5;
+function reworkHtml() {
+  const rows = reworkList().map((r) => `<button class="listrow" type="button" data-action="${esc(r.action)}"><span class="grow"><strong>${esc(r.title)}</strong><small>${esc(r.lab)} · ${longDate(r.at)}</small></span></button>`);
+  if (!rows.length) return "";
+  const older = rows.slice(REWORK_SHOWN);
+  return `<div class="section" id="passportRework"><h2>Work on these again</h2><p class="muted tiny">Your latest result on these exercises is not complete yet. An exercise leaves the list when you pass it.</p><div class="rows">${rows.slice(0, REWORK_SHOWN).join("")}</div>${older.length ? `<details><summary>${countText(older.length, "older exercise")}</summary><div class="rows">${older.join("")}</div></details>` : ""}</div>`;
+}
 function passport() {
   const loadProblems = [
     labLoadState.python.status === "error" ? { lab: "python", error: labLoadState.python.error } : null,
@@ -2166,7 +2187,7 @@ function passport() {
     ) +
     loadNotice +
     pythonStorageNotice +
-    `${sections.some((x) => x.practised) || pyPassportStorageIssue ? "" : `<div class="section" id="passportStart"><p>Your first exercise puts your first skill here. A few minutes are enough.</p>${todayStartCard("h2")}</div>`}<div class="section panel" id="passportSummary"><h2>Your skills</h2><ul class="atlas-path">${summary}</ul><label class="check"><input type="checkbox" id="passportAll"${passportAll ? " checked" : ""}> Also show the skills not practised yet</label></div><div id="passportLabs"${passportAll ? "" : ' class="only-practised"'}>${labs}</div>` +
+    `${sections.some((x) => x.practised) || pyPassportStorageIssue ? "" : `<div class="section" id="passportStart"><p>Your first exercise puts your first skill here. A few minutes are enough.</p>${todayStartCard("h2")}</div>`}<div class="section panel" id="passportSummary"><h2>Your skills</h2><ul class="atlas-path">${summary}</ul><label class="check"><input type="checkbox" id="passportAll"${passportAll ? " checked" : ""}> Also show the skills not practised yet</label></div>${reworkHtml()}<div id="passportLabs"${passportAll ? "" : ' class="only-practised"'}>${labs}</div>` +
     ` <div class="section panel" id="financeBackup"><div class="sectionhead"><h2>Finance backup (advanced)</h2>${btn("Export Finance data only", "export")}</div>
  <p class="muted tiny">This Finance-only backup keeps your Finance &amp; Analytics progress, attempts, help, notes, simulator games and theme preference, including Finance saves that could not be read. It does not include Python work. To save everything, use Backup in the navigation. Importing adds what is missing and never replaces what you already have.</p>
  <label class="tiny">Restore or merge a Finance backup <input type="file" id="importFile" accept=".json,application/json"></label>
@@ -2226,7 +2247,7 @@ function go(target, focus = "h1") {
   }
   page = target;
   render();
-  if (["today", "learn", "missions"].includes(target)) {
+  if (["today", "learn", "missions", "passport"].includes(target)) {
     if (pendingFlush.length) Promise.allSettled(pendingFlush).then(() => refreshTodayData(true));
     else refreshTodayData(true);
   }

@@ -31,6 +31,14 @@ export function nextFinanceStep(attempts, last, { chapters, lessonById }) {
   return { title: exercise?.title ?? "Quick check", action: `l-item-${id}` };
 }
 
+// What to work on again: the exercises whose latest result is not complete,
+// the newest first. A later success takes an exercise off the list.
+export function toRework(results) {
+  const latest = new Map();
+  for (const r of results) if (!latest.has(r.key) || Date.parse(r.at) >= Date.parse(latest.get(r.key).at)) latest.set(r.key, r);
+  return [...latest.values()].filter((r) => !r.ok).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+}
+
 export const solved = (attempt) => {
   const results = Object.values(attempt?.results ?? {});
   return results.length > 0 && results.every((r) => r === "correct");
