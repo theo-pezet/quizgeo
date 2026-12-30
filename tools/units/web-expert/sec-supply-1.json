@@ -12,7 +12,7 @@
    "slug": "robot-with-the-keys",
    "level": "avance",
    "term": "Robot with the keys",
-   "definition": "The program that tests and publishes your code can change the site, read the secrets, sometimes delete everything. It is worth as much as an administrator, but nobody watches it as such. List what it can do, separate testing from publishing, and give the keys of production only to the last step.",
+   "definition": "The program that tests and publishes your code can change the site, read the secrets, sometimes delete everything. It is worth as much as an administrator, but nobody watches it as such. List what it can do, separate testing from publishing, on two machines, and give the keys of production only to the second.",
    "example": "Tests: no secret. Publishing: one key, after approval.",
    "alts": [
     "The automatic chain that tests and publishes is worth as much as an administrator."
@@ -22,7 +22,7 @@
    "slug": "stranger-in-the-workshop",
    "level": "avance",
    "term": "Stranger in the workshop",
-   "definition": "On a public project, anyone can propose a change. If your chain runs this code while holding your secrets, the proposal can take them, without ever being accepted. Run the code of strangers without a secret and with reading rights only. The steps that need a key start after a human review.",
+   "definition": "On a public project, anyone can propose a change. If your chain runs this code while holding your secrets, the proposal can take them, without ever being accepted. Run the code of strangers without a secret and with reading rights only. Publishing starts after a human review, on another machine.",
    "example": "A proposal changes the tests so that they print the keys.",
    "alts": [
     "Running a proposed change from outside while the secrets are within reach."
@@ -52,7 +52,7 @@
    "slug": "rights-step-by-step",
    "level": "avance",
    "term": "Rights step by step",
-   "definition": "The chain receives a temporary token for each execution. By default, give it only reading, then add a right to the single step that needs it: writing a page, publishing a package. If an outside tool goes wrong in the tests, it can read, not publish in your name.",
+   "definition": "The chain receives a temporary token for each job. By default, give it only reading, then add a right to the single job that needs it, away from the tests: writing a page, publishing a package. If an outside tool goes wrong in the tests, it can read, not publish in your name.",
    "example": "permissions: contents: read, at the top of the file.",
    "alts": [
     "Reading for all by default, writing only where it is indispensable."
@@ -62,10 +62,10 @@
    "slug": "ticket-rather-than-key",
    "level": "avance",
    "term": "Ticket rather than key",
-   "definition": "A key kept for years in the settings of the chain ends up leaking. With a ticket exchange (OIDC), the chain proves who it is at the time of publishing and receives an access of a few minutes. Nothing remains to be stolen afterwards. npm, and the large clouds, accept this method.",
+   "definition": "A key kept for years in the settings of the chain ends up leaking. With a ticket exchange (OIDC), the chain proves who it is at the time of publishing and receives a temporary access, whose length depends on the service. No lasting key remains to be stolen. npm, and the large clouds, accept this method.",
    "example": "Published by the authorized file, without any stored token.",
    "alts": [
-    "An access of a few minutes, obtained by proving who one is, instead of a stored secret."
+    "A temporary access, obtained by proving who one is, instead of a stored secret."
    ]
   },
   {
@@ -82,7 +82,7 @@
    "slug": "poisoned-memory",
    "level": "avance",
    "term": "Poisoned memory",
-   "definition": "To go faster, chains share a memory of files between executions. If an unreliable step can write there, the publishing step will take its file and execute it with the keys. Separate the memories, do not restore any for the final step, or build again from zero.",
+   "definition": "To go faster, chains share a memory of files between executions. If an unreliable step can write there, and the publishing step reads it, a hostile file may be executed with the keys. Separate the memories, or do not restore any for the final build.",
    "example": "The tests of a stranger leave a file, publishing uses it.",
    "alts": [
     "A shared cache through which an unreliable step contaminates the one that publishes."
@@ -92,7 +92,7 @@
    "slug": "build-once",
    "level": "avance",
    "term": "Build once",
-   "definition": "If you test one build and then rebuild for production, what goes online has never been tested: a package may have changed in between. Build once, note the fingerprint, test that object, then publish the same one. Settings change between the environments, the object does not.",
+   "definition": "If you test one build and then rebuild for production, what goes online may differ from what you tested: a package may have changed in between. Build once, note the fingerprint, test that object, then publish the same one. Settings change between the environments, the object does not.",
    "example": "Fingerprint 9ab1 tested on Monday, 9ab1 online on Tuesday.",
    "alts": [
     "Putting into service exactly the object that was tested, without making it again."
@@ -102,7 +102,7 @@
    "slug": "certificate-of-origin",
    "level": "avance",
    "term": "Certificate of origin",
-   "definition": "A proof of provenance says from which code and by which chain a package was made. It reveals a package sent by hand by a thief. It does not say that the code is good: if the chain itself was hijacked, or the malicious code accepted, the certificate is authentic. Check it, and keep the other precautions.",
+   "definition": "A proof of provenance says from which code and by which chain a package was made. If it suddenly disappears, investigate: the package may have been sent by hand. It does not say that the code is good: if the chain was hijacked, or malicious code accepted, the certificate is authentic.",
    "example": "Certified: made by this project, from this commit.",
    "alts": [
     "A verifiable document on how a package was made, which does not judge its content."
@@ -112,8 +112,8 @@
    "slug": "can-it-be-reached",
    "level": "avance",
    "term": "Can it be reached?",
-   "definition": "A tool announces 90 flaws in your dependencies. For each one: is the code loaded in production, is the faulty function called, can data from outside get there? The answer sorts out urgent from calm. Write down why you set one aside, because a later change can make it reachable.",
-   "example": "Flaw in a test tool: calm. In the reader of uploaded files: today.",
+   "definition": "A tool announces 90 flaws in your dependencies. For each one: where does it run (site, chain, computers of the team), is the faulty function called, can data from outside get there? The answer sorts out urgent from calm. Write down why you set one aside: a later change can make it reachable.",
+   "example": "Function never called: calm. In the reader of uploaded files: today.",
    "alts": [
     "Sorting the alerts according to whether an attacker can really get to the faulty code."
    ]
@@ -132,7 +132,7 @@
    "slug": "after-the-bad-package",
    "level": "avance",
    "term": "After the bad package",
-   "definition": "A trapped package was installed: removing it is not enough. It ran with your rights, and may have read everything within reach: keys, tokens, files. Note where and when it ran, replace the secrets from a healthy machine, look at what was published with them, then rebuild the machine.",
+   "definition": "A trapped package was installed: removing it is not enough. If its code ran, or if you are in doubt, it had your rights and may have read keys, tokens, files. Note where and when, replace the secrets from a healthy machine, look at what was published with them, then rebuild the machine.",
    "example": "Installed at 11:00, keys replaced at 11:40, from another computer.",
    "alts": [
     "Considering as known all the secrets that a malicious installation could read."
@@ -142,7 +142,7 @@
    "slug": "package-without-a-parent",
    "level": "avance",
    "term": "Package without a parent",
-   "definition": "A package can work very well and have nobody left to correct it, or have just been given to an unknown person. Look at the date of the last correction, the number of people, the answer to security messages. For a small function, copying twenty lines is sometimes better than a dependency.",
+   "definition": "A package can work very well and have nobody left to correct it, or have just been given to an unknown person. Look at the date of the last correction, the number of people, the answer to security messages. For a small function, copying twenty lines, if the licence allows it, is sometimes better than a dependency.",
    "example": "Last answer in 2022, sold to a stranger in May.",
    "alts": [
     "Looking at who still takes care of an external component before relying on it."
@@ -172,7 +172,7 @@
    "slug": "secret-in-an-old-layer",
    "level": "avance",
    "term": "Secret in an old layer",
-   "definition": "A container image is made of layers, all kept. A password copied in step 2 and deleted in step 5 is still in layer 2. In the same way, an archive of the build, a map of the sources, or a variable intended for the browser can carry it out. Look inside what you deliver, not only at the code.",
+   "definition": "The layers of a published image are all kept. A password copied into one, then deleted by the next, is still in the first. In the same way, an archive of the build, a map of the sources, or a variable intended for the browser can carry it out. Look inside what you deliver, not only at the code.",
    "example": "Deleted in the image, found again in three seconds.",
    "alts": [
     "What has been erased at a later step can remain in the delivered object."
@@ -219,7 +219,7 @@
     "Give a result to the team",
     "Fail when there is an error"
    ],
-   "explain": "The tests run a lot of outside code. If a single package is trapped, it takes the three keys. Only the last step needs some, and not all.",
+   "explain": "The tests run a lot of outside code. If a single package is trapped, it takes the three keys. Only publishing needs some, not all, and on a separate machine: steps that share one also share what was changed there.",
    "code": {
     "lang": "text",
     "src": "step      secrets available\ntests     DB_PROD, NPM, CLOUD\nbuild     DB_PROD, NPM, CLOUD\npublish   DB_PROD, NPM, CLOUD"
@@ -256,20 +256,20 @@
       "Make the repository private, and change nothing",
       "Send the keys by message to those who propose"
      ],
-     "explain": "The event is pull_request_target. A policy can allow it again, but no code from the proposal should be run there. The best thing is to separate: tests without a secret, then a step which only reads the result."
+     "explain": "The event is pull_request_target. A policy can allow it again, but no code from the proposal should be run there. The best thing is to separate: tests without a secret, then a separate job, on another machine, which reads their result as doubtful data."
     }
    ]
   },
   {
    "kind": "qcm",
-   "prompt": "The chain builds a command with the title of a ticket. What is executed?",
+   "prompt": "The chain builds a command with the title of a ticket. What line does this code print?",
    "choices": [
     "echo \"a\"; ls; \"\"",
     "echo \"a ls\"",
     "echo \"title\"",
     "An error on the quotes"
    ],
-   "explain": "The quote in the title closes the text, and ls becomes a separate order. With the rights of the chain, the order could send the keys.",
+   "explain": "Here, the line is only displayed. If a shell runs it, the quote in the title closes the text, and ls becomes a separate order, with the rights of the chain.",
    "code": {
     "lang": "js",
     "src": "const title = 'a\"; ls; \"'\nconst line =\n  'echo \"' + title + '\"'\nconsole.log(line)"
@@ -283,10 +283,10 @@
       "Shorten the title to twenty characters",
       "Write the title in capital letters first"
      ],
-     "explain": "The shell then receives the title as data: echo \"$TITLE\". Simple quotes can be closed in the same way by the title.",
+     "explain": "Put it in TITLE, under \"env\", then write echo \"$TITLE\": the shell receives it as data. Simple quotes can be closed in the same way by the title.",
      "code": {
       "lang": "text",
-      "src": "run: |\n  echo \"${{ issue.title }}\""
+      "src": "run: |\n  echo \"${{github.event.issue.title}}\""
      }
     }
    ]
@@ -318,15 +318,15 @@
    "kind": "qcm",
    "prompt": "The token of the chain has these rights. What do you change?",
    "choices": [
-    "Reading for all, writing for the docs only",
+    "Reading for all, writing for the docs job",
     "Nothing: the token expires after the work",
     "Write-all, but only during working hours",
     "A longer token, so that nobody guesses it"
    ],
-   "explain": "During the few minutes of its life, the token can change the code and the versions. A trapped package in the tests is enough.",
+   "explain": "During the few minutes of its life, the token can change the code and the versions. A trapped package in the tests is enough. Rights are set for a whole job: give the docs their own.",
    "code": {
     "lang": "text",
-    "src": "permissions: write-all\nsteps: tests, build, page of docs"
+    "src": "permissions: write-all\njobs: tests, build, page of docs"
    },
    "variants": [
     {
@@ -343,7 +343,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "You publish an npm package with a token stored for two years in the chain. What does a \"trusted publisher\" replace it with?",
+   "prompt": "You publish an npm package with a token stored in the chain. What does a \"trusted publisher\" replace it with?",
    "choices": [
     "A short access, tied to this publishing file",
     "A longer token, replaced once in every year",
@@ -380,7 +380,7 @@
    },
    "variants": [
     {
-     "prompt": "How do you check that the condition on the ticket is right?",
+     "prompt": "The right project obtains its access to the cloud. How do you check that the condition is not too wide?",
      "choices": [
       "Ask for one from another project: refused",
       "Ask for one from the right project: accepted",
@@ -393,24 +393,24 @@
   },
   {
    "kind": "qcm",
-   "prompt": "The step that tests the proposals of strangers and the step that publishes share the same cache of files. What is the danger?",
+   "prompt": "The tests of strangers can write in a cache. The step that publishes takes its tools from that same cache. What is the danger?",
    "choices": [
     "A file left by the first runs in the second",
     "The cache fills up, and the tests slow down",
     "The published files are too old by one day",
     "The strangers read the public code of the site"
    ],
-   "explain": "The publishing step has the keys and trusts what it finds. Separate the caches, or give none to publishing.",
+   "explain": "The publishing step has the keys and trusts what it finds. Separate the caches, or give none to publishing. Some platforms already separate them in part: check what yours shares.",
    "variants": [
     {
-     "prompt": "To be safe, the publishing step rebuilds everything without a cache. What does this cost, and what does it bring?",
+     "prompt": "The final build is made without a cache, with all the versions frozen, then tested and published. What does this cost, and what does it bring?",
      "choices": [
-      "A few minutes, against a hidden path closed",
+      "Some time, against a hidden path closed",
       "Nothing, as the cache was never of any use",
       "More risks, since the files are more recent",
       "A key more, to be stored inside the settings"
      ],
-     "explain": "We exchange speed for certainty at the only place where the keys are. The tests can go on using their cache."
+     "explain": "We exchange speed for certainty, on the very object that goes online. The ordinary tests can go on using their cache."
     }
    ]
   },
@@ -418,12 +418,12 @@
    "kind": "qcm",
    "prompt": "What is wrong here?",
    "choices": [
-    "What is online was never tested",
+    "What is online is not what was approved",
     "The fingerprint is too short to be read",
     "The build of Monday was too early",
     "A build must not be made on Tuesday"
    ],
-   "explain": "The rebuild took other versions or another setting. Keep the object of Monday, and publish that one.",
+   "explain": "The fingerprints differ, without saying why: another version, another setting, or a simple date in the file. Keep the object of Monday, and publish that one.",
    "code": {
     "lang": "text",
     "src": "Mon  build -> 9ab1  tested, approved\nTue  build -> 77e0  put online"
@@ -473,10 +473,10 @@
     "C: the function may be called one day",
     "All three together, or none of them"
    ],
-   "explain": "B is the only one that an attacker can reach now. C then A are to be updated at the normal rhythm, with the reason noted.",
+   "explain": "B is the only one that receives the data of strangers. C and A are to be updated at the normal rhythm, with the reason noted.",
    "code": {
     "lang": "text",
-    "src": "A  9.8  test tool, never online\nB  7.4  reads the photos sent by users\nC  8.8  function that we never call"
+    "src": "A  9.8  test tool, only our own data\nB  7.4  reads the photos sent by users\nC  8.8  function that we never call"
    },
    "variants": [
     {
@@ -566,7 +566,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "A useful package of 15 lines has had no maintainer since 2022. It has no known flaw. What do you propose?",
+   "prompt": "A useful package of 15 lines, whose licence allows copying, has had no maintainer since 2022. It has no known flaw. What do you propose?",
    "choices": [
     "Copy the 15 lines, with their licence",
     "Leave it: nothing was ever reported",
@@ -599,7 +599,7 @@
    "explain": "The exception is known, reserved for a few, leaves a trace, and is read on Monday. Lending an account would remove any meaning from the two signatures.",
    "variants": [
     {
-     "prompt": "Two approvals are required. The account of Tom is stolen. What does the thief still need?",
+     "prompt": "Each change needs the approval of a person other than its author. The account of Tom is stolen. What does the thief still need?",
      "choices": [
       "The agreement of someone else on the team",
       "The password of Tom, a second time",
@@ -614,12 +614,12 @@
    "kind": "qcm",
    "prompt": "This change is proposed. What do you see?",
    "choices": [
-    "It removes checks along with the menu",
+    "It also takes 12 lines out of the checks",
     "It adds four lines, which is too many",
     "It should also change the style files",
     "It is small, so it needs no reading"
    ],
-   "explain": "Twelve lines of checks disappear in a \"change of the menu\". An oversight or not, this file deserves its own reviewer and an alert.",
+   "explain": "Twelve lines disappear in a \"change of the menu\". Read them: a comment, or a control removed? Oversight or not, this file deserves its own reviewer and an alert.",
    "code": {
     "lang": "text",
     "src": "files changed\n  src/menu.js       +4  -1\n  .ci/checks.yml    +0  -12"
@@ -639,14 +639,14 @@
   },
   {
    "kind": "qcm",
-   "prompt": "This image is published. Can the password be found?",
+   "prompt": "These lines make the published image. The .env file contains a password. Can it be found?",
    "choices": [
-    "Yes: layer 1 still contains it",
+    "Yes: line 1 left it in a layer",
     "No: line 3 has deleted the file",
     "No: the image is a single file",
     "Yes, but only during the build"
    ],
-   "explain": "Each line that changes files adds a layer, and all are delivered. Never copy it: use the mechanism of secrets of the build, and replace this password.",
+   "explain": "In the stage that is published, each line that changes files adds a layer, and all are delivered. Never copy it: use the mechanism of secrets of the build, and replace this password.",
    "code": {
     "lang": "text",
     "src": "1  COPY .env /app/.env\n2  RUN npm run build\n3  RUN rm /app/.env"
@@ -700,17 +700,17 @@
     "The labels, as they can contain mistakes",
     "Nothing, if its instructions are precise"
    ],
-   "explain": "The tickets are written by strangers, and one of them will contain an order. Without commands or key, the worst is a wrong label.",
+   "explain": "The tickets are written by strangers, and one of them will contain an order. Without commands or key, the worst is a wrong label, provided that no label starts a sensitive action.",
    "variants": [
     {
-     "prompt": "The assistant proposes a label for each ticket. How do you use its answer without risk?",
+     "prompt": "The assistant proposes a label for each ticket. How do you use its answer safely?",
      "choices": [
       "Accept it only if it is in the known list",
       "Paste it in a command that adds the label",
       "Accept it if it is written without a mistake",
       "Let it add the label with an admin account"
      ],
-     "explain": "Its answer is a text influenced by a stranger. A comparison with \"bug, question, idea\" leaves no place for anything else."
+     "explain": "Its answer is a text influenced by a stranger. A comparison with \"bug, question, idea\" leaves no place for anything else. Check too that none of these labels starts a sensitive action."
     }
    ]
   },
@@ -774,13 +774,13 @@
       "No test for the changes of the README",
       "No proposal under ten lines of code"
      ],
-     "feedback": "Their tests may run, with reading only. Publishing starts after acceptance, in another step. Also ask for an agreement before the first execution for a new contributor."
+     "feedback": "Their tests may run, with reading only. Publishing starts after acceptance, in a separate job, on a clean machine. Also ask for an agreement before the first execution for a new contributor."
     }
    ],
    "explain": "Green says that the tests pass. It does not say what they did.",
    "code": {
     "lang": "text",
-    "src": "files changed\n  README.md         +1  -1\n  test/setup.js     +9  -0\nchain\n  runs the tests of the proposal\n  secrets: CLOUD, NPM\nresult: all green"
+    "src": "files changed\n  README.md         +1  -1\n  test/setup.js     +9  -0\nchain\n  runs test/setup.js, then the tests\n  secrets: CLOUD, NPM\nresult: all green"
    },
    "variants": [
     {
@@ -789,12 +789,12 @@
       {
        "prompt": "The 9 lines send all the variables to a stranger. What is lost?",
        "choices": [
-        "Nothing precious: it found no secret",
+        "None of our keys: it had none within reach",
         "Both keys, as in any other project",
         "The private code of all the company",
         "The rights to publish the next version"
        ],
-       "feedback": "The hostile code did run, and found nothing. The project is public, so its code is not a secret. The construction did its work."
+       "feedback": "The hostile code did run, but had no key and no right to write. The project is public, so its code is not a secret. Check all the same what the machine could reach: internal network, shared cache."
       },
       {
        "prompt": "What do you do about the proposal?",
@@ -814,13 +814,13 @@
         "No: the machine ought to be kept for a month",
         "Yes, and it can now receive the cloud key"
        ],
-       "feedback": "Running the code of strangers is the purpose of the tests. The safety holds in one line, \"no secret\": protect that line against a later change."
+       "feedback": "Running the code of strangers is the purpose of the tests. The safety holds in four points: no secret, a token for reading, a machine destroyed, nothing shared with publishing. Protect them against a later change."
       }
      ],
      "explain": "We do not prevent a stranger from trying. We leave nothing on the table.",
      "code": {
       "lang": "text",
-      "src": "files changed\n  README.md         +1  -1\n  test/setup.js     +9  -0\nchain\n  runs the tests of the proposal\n  secrets: none, token: read only\n  machine: destroyed afterwards"
+      "src": "files changed\n  README.md         +1  -1\n  test/setup.js     +9  -0\nchain\n  runs test/setup.js, then the tests\n  secrets: none, token: read only\n  machine: destroyed afterwards"
      }
     }
    ]
@@ -843,12 +843,12 @@
     {
      "prompt": "And the laptop of Lea?",
      "choices": [
-      "Concerned: npm update could take 5.1.7",
+      "Perhaps: npm update could take 5.1.7",
       "Not concerned: the lock file protects her",
       "Concerned only if she started the website",
       "Not concerned: 12:20 is the time of lunch"
      ],
-     "feedback": "npm update looks for the highest version allowed, at the wrong time. Look at the installed version, then act as if the keys of this laptop were known."
+     "feedback": "npm update looks for the highest version allowed, at the wrong time. Look at which version was installed, and whether its code ran. If it did, or if in doubt, act as if the keys of this laptop were known."
     },
     {
      "prompt": "Which setting would have spared Lea?",
@@ -878,7 +878,7 @@
         "Yes: the site was only exposed one night",
         "No: we must also wait for version 5.1.9"
        ],
-       "feedback": "The chain took the version of the moment. The trapped code ran with the keys of the cloud and of the database, then perhaps in production until Wednesday."
+       "feedback": "Without a lock, the chain took the version of the moment, and the log shows it. The trapped code ran with the keys of the cloud and of the database, then perhaps in production until Wednesday."
       },
       {
        "prompt": "In what order do you act?",
@@ -888,7 +888,7 @@
         "Warn the author of the package, then wait",
         "Write the lock file first, then look at keys"
        ],
-       "feedback": "The keys first: as long as they are valid, the rest does not hold. The logs of the cloud since Tuesday 13:05 say whether they served."
+       "feedback": "The keys first: as long as they are valid, the rest does not hold. The logs of the cloud and of the database since Tuesday 13:05 help to see whether they served. An absence of lines proves nothing: some accesses are not recorded."
       },
       {
        "prompt": "What do you change so that it does not happen again?",
@@ -904,7 +904,7 @@
      "explain": "A healthy version today does not erase what ran yesterday.",
      "code": {
       "lang": "text",
-      "src": "bad version     5.1.7, 11:00 to 14:00\nchain           npm install, no lock\ndelivery        Tuesday, 13:05\nsecrets         cloud, database\nnow             Wednesday, 5.1.8"
+      "src": "bad version     5.1.7, 11:00 to 14:00\nchain           npm install, no lock\ndelivery        Tuesday, 13:05\nlog of 13:05    5.1.7 loaded and run\nwithin reach    cloud, database keys\nnow             Wednesday, 5.1.8"
      }
     }
    ]
@@ -932,7 +932,7 @@
       "A: the tests are the foundation",
       "B, by hiding the 70 of the list"
      ],
-     "feedback": "\"Only our own data\" must be verified for the 7. For the 70, look at a few: is the function really never called?"
+     "feedback": "\"Only our own data\" must be verified, for the 7 then for the 12 of A. For the 70, look at a few: is the function really never called?"
     },
     {
      "prompt": "The manager asks: \"How many remain?\" What do you answer?",
@@ -942,13 +942,13 @@
       "None, since the only important one is corrected",
       "The tool will say it better than we do tomorrow"
      ],
-     "feedback": "The number frightens or reassures wrongly. Say: one urgent is done, 7 this week, the others at the usual rhythm, with the reason."
+     "feedback": "The number frightens or reassures wrongly. Say: one urgent is done, 7 are being checked, the others follow the usual rhythm, each with its reason and its date."
     }
    ],
    "explain": "Sorting is not ignoring: each line has its reason and its date.",
    "code": {
     "lang": "text",
-    "src": "A  12  test tools only\nB  70  production, function not called\nC   7  production, called, but only\n       with our own data\nD   1  production, reads files of\n       customers, attacks seen"
+    "src": "A  12  test tools, only our own data\nB  70  production, function not called\nC   7  production, called, but only\n       with our own data\nD   1  production, reads files of\n       customers, attacks seen"
    },
    "variants": [
     {
@@ -967,12 +967,12 @@
       {
        "prompt": "What do you do first?",
        "choices": [
-        "Scan /site and /api today",
+        "Scan both folders, with all rules",
         "Read the 41 rules one by one",
         "Congratulate the whole team",
         "Change the tool for another"
        ],
-       "feedback": "Ten minutes give a true picture. The 41 rules come next, with a question for each: why, and until when?"
+       "feedback": "A new scan, with nothing hidden, gives a picture of today. The 41 rules come next, with a question for each: why, and until when?"
       },
       {
        "prompt": "How do you prevent such a silence from settling?",
@@ -1001,12 +1001,12 @@
     {
      "prompt": "What happened?",
      "choices": [
-      "A forgotten token was used by a thief",
+      "A forgotten token was used, not the chain",
       "The chain published by itself at 02:47",
       "The customer changed the package at home",
       "npm corrected your package in the night"
      ],
-     "feedback": "An access of 2024, on an old computer, never withdrawn. The missing provenance confirms that it did not come from your chain."
+     "feedback": "The token was still valid, and nobody remembered it. Who used it is not known yet: look at the logs of the registry and of the chain. The missing provenance points the same way, but would not be enough alone."
     },
     {
      "prompt": "What do you do first?",
@@ -1029,10 +1029,10 @@
      "feedback": "Their keys may have been read, as in your own home. Precise facts allow them to act. \"Small incident\" would leave them exposed."
     }
    ],
-   "explain": "An access forgotten for two years is still an access.",
+   "explain": "A forgotten access still opens, until it expires or is cancelled.",
    "code": {
     "lang": "text",
-    "src": "3.2.0  by the chain, with provenance\n3.2.1  token \"old-laptop\", 02:47,\n       without provenance\ntoken  created 2024, never used since"
+    "src": "3.2.0  by the chain, with provenance\n3.2.1  token \"old-laptop\", 02:47,\n       without provenance\ntoken  created 60 days ago,\n       valid 90 days, never used"
    },
    "variants": [
     {
@@ -1059,14 +1059,14 @@
        "feedback": "Ask Tom, by a channel other than his account. The change on \"main\" without a second person was possible: it is the real hole."
       },
       {
-       "prompt": "Tom did not write it. What do you change afterwards?",
+       "prompt": "Tom did not write it. Version 4.0.3 is withdrawn, and his accesses are closed. What do you change next?",
        "choices": [
         "No code on \"main\" without a second person",
         "No more certificate, as it was of no use",
         "No more holidays without closing accounts",
         "No delivery after 10 pm in the evenings"
        ],
-       "feedback": "The rule is set in the tool, for all, administrators included. Then: sessions and keys of Tom, what c81e does, and who installed 4.0.3."
+       "feedback": "The rule is set in the tool, for all, administrators included. Look also for who really sent c81e, as the name of an author can be written by anybody, for what it does, and for who installed 4.0.3."
       }
      ],
      "explain": "The certificate describes the path. It does not judge the traveler.",
@@ -1110,7 +1110,7 @@
       "Commands, but only during the daytime",
       "The same rights, with a better model"
      ],
-     "feedback": "The label is applied by an ordinary program, which refuses anything not in the list. The worst case becomes a badly sorted ticket."
+     "feedback": "The label is applied by an ordinary program, which refuses anything not in the list. The worst case becomes a badly sorted ticket, provided that no label starts a sensitive action."
     }
    ],
    "explain": "Do not ask it to be careful: make sure that it can do no harm.",
@@ -1143,7 +1143,7 @@
        "feedback": "Nobody reads 1,200 lines seriously. A proposal of 60 lines, with a test that fails before and passes after, can be judged."
       },
       {
-       "prompt": "A customer pastes an email into an employee ticket. What changes?",
+       "prompt": "An employee pastes the email of a customer into a ticket. What changes?",
        "choices": [
         "Text from a stranger enters the assistant",
         "Nothing: the ticket belongs to an employee",
@@ -1164,23 +1164,23 @@
   {
    "kind": "case",
    "title": "Found in the image",
-   "scenario": "A customer who received your container image writes: \"I found a password in it.\" The build file:",
+   "scenario": "A customer who received your container image writes: \"I found your .env in it, with a password.\" The build file:",
    "steps": [
     {
      "prompt": "How did they find it?",
      "choices": [
-      "In layer 2, where everything was copied",
-      "In layer 4, which contains the deleted files",
+      "In the layer of line 3, which copied all",
+      "In the layer of line 5, with deleted files",
       "In the base image, prepared by its author",
       "In the memory of the server of the customer"
      ],
-     "feedback": "Line 4 adds a layer that hides the files, it does not remove them from layer 2. The customer opened that one."
+     "feedback": "Line 5 adds a layer that hides the files, it does not remove them from the layer of line 3. The customer opened that one."
     },
     {
      "prompt": "What do you do first?",
      "choices": [
       "Replace the password, and see its use",
-      "Publish a new image, with five lines",
+      "Publish a new image, with one more line",
       "Ask the customer to delete the image",
       "Rename the image, so it is not found"
      ],
@@ -1192,7 +1192,7 @@
       "Copy only what is useful, in two stages",
       "Add a second line that deletes the files",
       "Encrypt the .env, with the key beside it",
-      "Move line 4 to the very end of the file"
+      "Move line 5 to just before the build line"
      ],
      "feedback": "A first stage builds, the second one receives only the result. A list of files to be ignored prevents .env and .git from entering at all."
     }
@@ -1200,7 +1200,7 @@
    "explain": "Do not clean up afterwards: do not let it in.",
    "code": {
     "lang": "text",
-    "src": "1  FROM node\n2  COPY . /app\n3  RUN npm ci && npm run build\n4  RUN rm -rf /app/.env /app/.git"
+    "src": "1  FROM node\n2  WORKDIR /app\n3  COPY . .\n4  RUN npm ci && npm run build\n5  RUN rm -rf .env .git"
    },
    "variants": [
     {
@@ -1217,14 +1217,14 @@
        "feedback": "The public key is made for the browser. The secret one allows refunds, or reading payments. It should never leave the server."
       },
       {
-       "prompt": "How long has it been known?",
+       "prompt": "Since when do you treat this key as known?",
        "choices": [
         "Since the first delivery that contains it",
         "Since the visitor sent us their message",
         "Since this morning, when we opened the file",
         "Nobody knows it, as nobody has used it"
        ],
-       "feedback": "Robots go through public files looking for such keys. Cancel it now, then look at the operations from the date of that delivery."
+       "feedback": "Nobody can say when it was first read, and robots go through public files looking for such keys. Cancel it now, then look at the operations from the date of that delivery."
       },
       {
        "prompt": "How do you prevent it from coming back?",
