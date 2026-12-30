@@ -14,15 +14,15 @@
    npm ci
    ```
 2. Lancer `bash tools/authoring/check.sh` : `types`, `contenu`, `reste` et `web` doivent afficher 0.
-3. Demander au propriétaire : « Je publie les corrections ? » (voir partie 2).
+3. Reprendre à la partie 3 : rien n'attend d'être publié.
 
 ## 2. Où on en est
 
-- **En ligne** : `main`, commit `49feebd`. Site et téléphone à jour jusque-là.
-- **Terminé, sauvegardé, PAS publié** : deux commits de code sur `contenu/qualite-questions` (`3fa9f7a`, `575e236`), puis cette passation. Le propriétaire a répondu « non » à la publication le 30 décembre, car il voulait d'abord passer en local. **Redemander avant de publier.**
+- **En ligne** : `main`, commit `2128bfe`, publié le 30 décembre 2026. Site, CI et mise à jour à distance réussis.
+- **Sur le téléphone du propriétaire** : mise à jour installée, il confirme que tout va bien et que sa progression est là.
 - APK installé : 1.7.27. Il ne change pas : les nouveautés arrivent par mise à jour à distance.
 
-### Ce que contiennent les deux commits
+### Ce que contient cette mise à jour (`3fa9f7a`, `575e236`)
 
 | Sujet | Avant | Maintenant | Fichiers |
 |---|---|---|---|
@@ -32,7 +32,7 @@
 | Code des questions | Une seule couleur, tableaux coupés sur petit écran | Coloré en clair et en sombre, taille ajustée à l'écran | `src/lib/highlight.ts`, `src/lib/code.ts`, `src/ui/CodeBlock.tsx` |
 | Accueil | Un `useEffect` après des `return` (défaut dormant) | Remonté avant | `src/app/(tabs)/index.tsx` |
 
-Contrôlé : 573 + 59 tests réussis, `src/game` à 100 %, 15 pages ouvertes en trois profils sans plantage, écran de secours essayé dans Chrome. **Pas contrôlé : un vrai téléphone Android.** Avant d'installer la mise à jour, le propriétaire doit faire une sauvegarde : Profile, Backup, Save to a file.
+Contrôlé : 573 + 59 tests réussis, `src/game` à 100 %, 15 pages ouvertes en trois profils sans plantage, écran de secours essayé dans Chrome. **Pas contrôlé sur un vrai téléphone : une progression de plus de 2 Mo.** Avant une mise à jour qui touche au stockage, faire une sauvegarde : Profile, Backup, Save to a file.
 
 **Attention** : les versions antérieures ne savent pas relire une progression en morceaux. Pour annuler une mise à jour, garder `bigStorage.ts`.
 
@@ -65,7 +65,9 @@ L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données,
 
 ## 5. Ce qui change en local
 
-Écrit et testé sous Linux (Node 22, Python 3.13). `csslib.py` et `integrate.sh` prévoient Windows, mais **ce qui suit n'a pas été essayé en local pendant cette session** :
+Essayé sous Windows le 30 décembre 2026 (Node 22, Python 3.12) : `npm ci` et `check.sh` dans Git Bash, les quatre contrôles à 0. `gh` n'y est pas installé : `git push` fonctionne, et le propriétaire lance lui-même « Mise à jour à distance » dans l'onglet Actions.
+
+Le reste est écrit et testé sous Linux (Node 22, Python 3.13). `csslib.py` et `integrate.sh` prévoient Windows, mais **ce qui suit n'a pas été essayé en local pendant cette session** :
 - Windows : lancer les scripts `.sh` dans Git Bash, avec `export PYTHONUTF8=1`. `python3` peut s'appeler `python`.
 - `setup.sh` est fait pour Linux dans le cloud. En local, `npm ci` suffit, avec Chrome et Firefox installés normalement.
 - Playwright n'est pas dans `package.json`. Les scripts `aide/*.cjs` et la fonction `real` de `jslib.py` (vrai clic) en ont besoin. L'installer en dehors du projet, sans modifier `package.json`.
@@ -105,6 +107,6 @@ Un nouveau module natif, une permission ou un changement de `app.config.ts` dema
 
 ## 8. Non vérifié à ce jour
 
-- Safari, les lecteurs d'écran, un vrai téléphone Android (stockage au-delà de 2 Mo, sauvegarde et restauration).
+- Safari, les lecteurs d'écran, et, sur un vrai téléphone Android, le stockage au-delà de 2 Mo et la restauration d'une sauvegarde.
 - Les textes corrigés après les relectures de ChatGPT n'ont pas été relus une seconde fois.
 - Les parties 1 à 3 de la première réponse de ChatGPT n'ont jamais été reçues.
