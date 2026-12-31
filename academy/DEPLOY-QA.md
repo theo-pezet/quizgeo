@@ -207,7 +207,7 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 
 ## QA13.2 (prepared, not deployed)
 
-- **Product P13.2** `6fd70a12b467ec5134c2e9ace54eaeb3ff1403fd`: QA13.1 plus three changes. The result comes into view after a run (Python and ATLAS). The passport dates each practised skill, tells a failed try from "never tried" and lists the exercises to work on again. The ROAS lesson names its mobile unit (trial, nothing is synced).
+- **Product P13.2** `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1`: QA13.1 plus these changes. The result comes into view after a run (Python and ATLAS). The passport dates each practised skill, tells a failed try from "never tried" and lists the exercises to work on again. The history of an ATLAS exercise stays open when the page is drawn again. The ROAS lesson names its mobile unit (trial, nothing is synced).
 - **Runners unchanged in source:** only the SHA-bound generated configuration changes. Deploy the three Workers together.
 - **Rollback to QA13.1:** roll back the three Workers together (or rebuild `0fdd7ffe1e84135409d037b543372358bff9131b`, tag `academy-qa/deploy-2026-12-30-qa13-1`). No stored data changes: QA13.2 computes the new views from what QA13.1 already saves.
 
