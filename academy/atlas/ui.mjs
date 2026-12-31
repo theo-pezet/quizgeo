@@ -1319,6 +1319,8 @@ export function createAtlasUI(ctx) {
     const draftBand = store.getDraft(id);
     const staleBand = Boolean(latestBand && draftBand && (ui.stale[id] || Date.parse(draftBand.updatedAt) > Date.parse(latestBand.at)));
     const bandOutcome = !latestBand ? "none" : staleBand ? "stale" : latestBand.outcome || (latestBand.passed ? "passed" : "failed");
+    // Beside the title on a computer, under the editors on a phone.
+    const workActions = btn("Update preview", "atlas-preview") + btn("Check my work", "atlas-check", true);
     return (
       `<div class="ws atlas-ws" id="atlasWorkspace" data-pane="main">
        <header class="ws-head">
@@ -1326,7 +1328,7 @@ export function createAtlasUI(ctx) {
         <div class="pos"><span class="eyebrow">Module ${module.number} · ${item.kind === "project" ? "Project" : `Activity ${module.activityIds.indexOf(id) + 1} of ${module.activityIds.length}`}</span></div>
         <h1>${esc(item.title)}</h1>
         <span class="spacer"></span>
-        <div class="acts ws-acts" role="group" aria-label="Workspace actions">${btn("Update preview", "atlas-preview")}${btn("Check my work", "atlas-check", true)}</div>
+        <div class="acts ws-acts" role="group" aria-label="Workspace actions">${workActions}</div>
        </header>
        <section class="ws-brief atlas-brief" aria-label="Brief, help and solution">
         ${saveStatusHtml()}
@@ -1341,6 +1343,7 @@ export function createAtlasUI(ctx) {
           <div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your code</h2></div>${ui.codeNote ? `<p class="notice" id="atlasCodeNote" role="status" tabindex="-1">${esc(ui.codeNote)}</p>` : ""}
            <label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>
            <label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>
+           <div class="actions phone-acts" role="group" aria-label="Workspace actions">${workActions}</div>
            <p class="tiny muted" id="atlasEditorHelp">The page shows HTML and CSS only. It refuses scripts, forms, images and links to other sites, and in CSS: url(), @import, calc() and repeat().</p>
            ${versionsHtml(item)}</div>
          </div>

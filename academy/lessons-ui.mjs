@@ -8,7 +8,7 @@
 // for the form "item".
 
 import { groupsOf, nextHere } from "./content/groups.mjs";
-import { offerHtml, unsent } from "./unsent.mjs";
+import { answers, offerHtml, unsent } from "./unsent.mjs";
 import { CHAPTERS, lessonById, itemOf, lessonSkills, exerciseFor } from "./content/index.mjs";
 import { beginItem, openedItem, submitItem, nextItem, slotOf, help, helpOf, note, recommendation } from "./progress.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
@@ -997,6 +997,8 @@ export function createLessonsUI(ctx) {
     if (r) return correction(l, itemId, r, isCheck, slot);
     const p = openedItem(st(), slot) ?? beginItem(st(), l.id, itemId);
     ctx.save();
+    const typed = drafts[slot] ?? answers.of(slot, p.id);
+    if (typed) drafts[slot] = typed;
     const shown = p.snapshot;
     const support = helpOf(st(), p.id).map((e) => e.label);
     const hints = isCheck ? [] : (exercise(p)?.hints ?? []);
@@ -1270,6 +1272,7 @@ export function createLessonsUI(ctx) {
     }
     delete errors[slot];
     delete drafts[slot];
+    answers.sent(slot);
     results[slot] = r;
     ctx.save();
     ctx.go(currentPage, "#review");
@@ -1317,6 +1320,7 @@ export function createLessonsUI(ctx) {
     const slot = form.dataset.slot;
     drafts[slot] ??= {};
     drafts[slot][el.name] = el.value;
+    answers.keep(slot, st().pending[slot]?.id, drafts[slot]);
     if (form.dataset.sheet !== undefined) {
       const p = st().pending[slot];
       if (!p) return;

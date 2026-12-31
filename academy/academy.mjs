@@ -356,6 +356,7 @@ function refreshTodayData(force = false) {
       );
     }
     await Promise.allSettled(jobs);
+    scheduleSaveIndicatorUpdate(); // a store may have opened behind a page that is not drawn again
     if (seq === todayRefreshSeq) {
       todayRefresh = null;
       const changed = JSON.stringify(todayData) !== before;

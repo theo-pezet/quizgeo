@@ -3332,6 +3332,7 @@ button.sheetref:focus-visible {
   overflow: auto;
   padding-right: 2px;
 }
+.phone-acts { display: none; }
 @media (max-width: 1100px) {
   .ws.atlas-ws { grid-template-columns: 270px minmax(0, 1fr); }
 }
@@ -3354,11 +3355,12 @@ button.sheetref:focus-visible {
     grid-area: main;
     padding: 10px;
   }
+  .ws.atlas-ws .ws-head .ws-acts { display: none; }
+  .phone-acts { display: flex; }
   .js-workspace .atlas-side { max-height: none; overflow: visible; }
 }
 @media (max-width: 767px) {
-  .ws.atlas-ws .ws-head .ws-acts { width: 100%; }
-  .ws.atlas-ws .ws-head .ws-acts .btn { flex: 1 1 auto; }
+  .phone-acts .btn { flex: 1 1 auto; }
   .ws.atlas-ws .ws-brief.atlas-brief,
   .ws.atlas-ws .ws-main.atlas-maincol { padding: 10px; }
 }

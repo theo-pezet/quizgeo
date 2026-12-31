@@ -61,3 +61,12 @@ def test_budget_decision_can_be_brought_back(i05_browser, i05_origins):  # noqa:
         assert page.errors == []
     finally:
         ctx.close()
+
+
+def test_the_save_status_does_not_stay_on_loading(i05_browser, i05_origins):  # noqa: F811
+    ctx, page = _page(i05_browser, i05_origins)
+    try:
+        _open_qbr_recommend(page)  # straight to a Finance page, before the other labs are open
+        wait_until(page, SAVED % "saved", 5000)
+    finally:
+        ctx.close()
