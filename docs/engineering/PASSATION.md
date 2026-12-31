@@ -1,6 +1,6 @@
 # Skilltrail — passation technique
 
-État au 30 décembre 2026. À lire en premier par toute nouvelle session. Ce fichier donne l'état et les règles ; en cas d'écart, le dépôt et les consignes les plus récentes de Théo font foi. À mettre à jour après chaque étape importante.
+État au 31 décembre 2026. À lire en premier par toute nouvelle session. Ce fichier donne l'état et les règles ; en cas d'écart, le dépôt et les consignes les plus récentes de Théo font foi. À mettre à jour après chaque étape importante.
 
 ## 1. Qui fait quoi
 
@@ -18,11 +18,12 @@
 | Produit épinglé par QA13.1 | `e5a0f2f90c287aea0d4e878424bc2af9925cd383` |
 | Retour arrière : QA13 | `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, tag `academy-qa/deploy-2026-12-29-qa13` |
 | **QA13.2, préparée, pas fusionnée** | [PR 238](https://github.com/theo-pezet/quizgeo/pull/238), branche `academy/qa13-2-packaging`, produit `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1` |
+| **Lot suivant, hors QA13.2** | [PR 239](https://github.com/theo-pezet/quizgeo/pull/239), branche `academy/known-limits`, tête `fad7dc7e4b6659abc6f795283c3d9a3aab62f088` |
 | Résultat visible, seul (contenu dans la PR 238) | [PR 237](https://github.com/theo-pezet/quizgeo/pull/237), branche `academy/result-in-view` |
 
 ## 3. Prochaine action : QA13.2
 
-1. Lire les contrôles de la PR 238. Tous doivent être verts.
+1. PR 238 : tous les contrôles étaient verts le 31 décembre. Les relire avant la fusion.
 2. Théo télécharge une sauvegarde, puis fusionne la PR 238. Elle contient la PR 237.
 3. Avec son accord, créer le tag `academy-qa/deploy-AAAA-MM-JJ-qa13-2` sur le commit de fusion. Lui seul approuve le déploiement.
 
@@ -35,10 +36,10 @@ Contenu de QA13.2 :
 
 Limites connues, non bloquantes :
 
-- Python sur ordinateur : après une erreur, il faut remonter pour modifier le code. Sur téléphone, « Update page » n'amène pas à l'aperçu.
-- Audit des premières minutes, points 4 et 5 (aide masquée sur téléphone après une erreur, champ de réponse sous le bord) : plausibles, à observer avec de vrais débutants.
-- Pendant une panne de stockage, un message peut dire « read-only » alors que l'écriture marche. Si le texte de l'ancienne copie disparaît seul, la sauvegarde complète reste bloquée sans bouton.
-- Sous Windows, 5 tests Node échouent aussi sans ces changements (conseils d'erreur Python, SQL, stabilité). Ils passent dans la CI. Le test du paquet y est très lent : se fier à la CI.
+- Python sur ordinateur : après une erreur, il faut remonter pour modifier le code.
+- Audit des premières minutes, point 5 : dans Practice, le champ de réponse est sous le bord de l'écran. À observer avec de vrais débutants avant de toucher à la mise en page.
+- Corrigés dans la PR 239, pas dans QA13.2 : aperçu hors de l'écran après « Update page » sur téléphone, aide loin de l'erreur sur téléphone, reprise d'une page HTML sans moteur JavaScript, faux message « read-only » pendant une panne, sauvegarde bloquée quand l'ancienne copie a disparu.
+- Sous Windows, 5 tests Node Python (conseils d'erreur, SQL, stabilité) et 13 tests `git-real` échouent aussi sans ces changements. Ils passent dans la CI. Le test du paquet y est très lent : se fier à la CI.
 
 ## 4. Mettre en ligne
 
