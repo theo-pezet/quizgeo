@@ -833,13 +833,15 @@ function pythonCandidates() {
   return out;
 }
 
+// Without its engine, only the web modules that run no JavaScript are offered.
+const readyJsModules = (s) => (s?.jsModules ?? []).filter((m) => s.jsAvailable === true || m.noEngine);
 function atlasCandidates() {
   const out = [];
   const s = todayData.atlas;
   if (!s) return out;
   const ordered = [
     ...ATLAS_MODULES.map((m, number) => ({ number, items: ATLAS_WORK_ITEMS.filter((w) => w.moduleId === m.id).map((w) => ({ id: w.id, title: w.title, action: "atlas-open-" + w.id, passed: (s.htmlAttempts ?? []).some((a) => a?.passed && a.activityId === w.id) })) })),
-    ...(s.jsAvailable === true ? s.jsModules ?? [] : []),
+    ...readyJsModules(s),
   ];
   const steps = modulesToFollow(ordered).flatMap((m) => m.items);
   const nextOf = (id, ok) => {
@@ -898,28 +900,26 @@ function atlasCandidates() {
   // JavaScript candidates exist only when the JavaScript modules are truly
   // available (requested gate AND ready Runner configuration). Preserved JS
   // records stay in storage/backups and are reported honestly by todayPage.
-  if (s.jsAvailable === true) {
-    for (const module of s.jsModules ?? []) {
-      for (const item of module.items) {
-        const draftAt = isoDate(item.draftAt);
-        const attemptAt = isoDate(item.attemptAt);
-        if (!draftAt && !attemptAt) continue;
-        const edited = Boolean(draftAt && (!attemptAt || Date.parse(draftAt) > Date.parse(attemptAt)));
-        out.push({
-          rank: edited ? 0 : 1,
-          at: edited ? draftAt : attemptAt,
-          labOrder: 2,
-          key: "atlas-js:" + item.id,
-          lab: `ATLAS · Module ${module.number}`,
-          title: item.title,
-          detail: edited
-            ? `Saved Module ${module.number} JavaScript draft — ${attemptAt ? "edited since the last tests, not tested yet" : "not tested yet"}.`
-            : `Last tests saved on this device · ${item.lastPassed ? "passed" : "not yet complete"}.`,
-          action: item.action,
-          cta: "Resume →",
-          next: nextOf(item.id, !edited && item.lastPassed),
-        });
-      }
+  for (const module of readyJsModules(s)) {
+    for (const item of module.items) {
+      const draftAt = isoDate(item.draftAt);
+      const attemptAt = isoDate(item.attemptAt);
+      if (!draftAt && !attemptAt) continue;
+      const edited = Boolean(draftAt && (!attemptAt || Date.parse(draftAt) > Date.parse(attemptAt)));
+      out.push({
+        rank: edited ? 0 : 1,
+        at: edited ? draftAt : attemptAt,
+        labOrder: 2,
+        key: "atlas-js:" + item.id,
+        lab: `ATLAS · Module ${module.number}`,
+        title: item.title,
+        detail: edited
+          ? `Saved Module ${module.number} JavaScript draft — ${attemptAt ? "edited since the last tests, not tested yet" : "not tested yet"}.`
+          : `Last tests saved on this device · ${item.lastPassed ? "passed" : "not yet complete"}.`,
+        action: item.action,
+        cta: "Resume →",
+        next: nextOf(item.id, !edited && item.lastPassed),
+      });
     }
   }
   return out;
@@ -2150,7 +2150,7 @@ function reworkList() {
   });
   const py = (Array.isArray(python?.attempts) ? python.attempts : []).map((a) => pyExerciseById[a?.exerciseId] && { key: "py:" + a.exerciseId, lab: "Python", title: pyExerciseById[a.exerciseId].title, action: "py-open-" + a.exerciseId, at: a.at, ok: Boolean(a.ok) });
   const html = (atlas?.htmlAttempts ?? []).map((a) => atlasWorkItem(a.activityId) && { key: "atlas:" + a.activityId, lab: "ATLAS · Web development", title: atlasWorkItem(a.activityId).title, action: "atlas-open-" + a.activityId, at: a.at, ok: a.passed });
-  const js = (atlas?.jsAvailable === true ? atlas.jsModules ?? [] : []).flatMap((m) => m.items).map((i) => ({ key: "atlas:" + i.id, lab: "ATLAS · Web development", title: i.title, action: i.action, at: i.attemptAt, ok: i.lastPassed }));
+  const js = readyJsModules(atlas).flatMap((m) => m.items).map((i) => ({ key: "atlas:" + i.id, lab: "ATLAS · Web development", title: i.title, action: i.action, at: i.attemptAt, ok: i.lastPassed }));
   return toRework([...finance, ...py, ...html, ...js].filter((r) => r && isoDate(r.at)));
 }
 const REWORK_SHOWN = 5;

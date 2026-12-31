@@ -2913,6 +2913,9 @@ ol.trail button.t:hover {
 .ws-outcols > div {
   min-width: 0;
 }
+#pyGoHelp {
+  display: none;
+}
 .ws-outcols .pyconsole {
   max-height: 220px;
   min-height: 110px;
@@ -3200,6 +3203,11 @@ button.sheetref:focus-visible {
   }
   .ws-outcols {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* The help is in another panel: offered here once something went wrong. */
+  .pyresults:has(#pyExplain:not(:empty), #pyResult.partial) #pyGoHelp {
+    display: block;
+    justify-self: start;
   }
   .atlas-ws .atlas-work,
   .atlas-work {

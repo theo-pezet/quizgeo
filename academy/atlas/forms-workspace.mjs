@@ -728,7 +728,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     progress() {
       const forms = getStore()?.confirmedView().forms;
       return !requested ? [] : FORMS_COURSES.map((course) => [course, evidenceNow(course)]).map(([course, evidence]) => ({
-        number: course.module, title: course.title,
+        number: course.module, title: course.title, noEngine: course.items.every(isRuleItem),
         items: course.items.map((exercise) => {
           const last = evidence.verdicts.filter((v) => v.activityId === exercise.id).at(-1);
           return {

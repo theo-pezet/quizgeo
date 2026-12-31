@@ -60,3 +60,26 @@ def test_a_result_already_seen_does_not_move_the_page(page):  # noqa: F811
     finish(p, before)
     seen(p, "#pyConsole")
     assert p.evaluate("scrollY") == at
+
+
+def test_on_a_phone_help_is_one_tap_away_from_an_error(page):  # noqa: F811
+    p = page
+    first_line(p, {"width": 390, "height": 844})
+    act(p, "py-pane-main")
+    p.fill("#pyCode", 'print("Harbor & Pine is open")')
+    before = runs(p)
+    p.click("#pyRun")
+    finish(p, before)
+    assert not p.locator("#pyGoHelp").is_visible(), "nothing went wrong: no offer"
+    for button, code in [("#pyRun", "print(Harbor & Pine is open)"), ("#pyCheck", 'print("Hello")')]:
+        act(p, "py-pane-main")
+        p.fill("#pyCode", code)
+        before = runs(p)
+        p.click(button)
+        finish(p, before)
+        p.click("#pyGoHelp")
+        seen(p, "[data-action^='py-hint-']")
+        assert p.evaluate("document.activeElement.textContent") == "Help"
+    p.set_viewport_size({"width": 1280, "height": 800})
+    assert not p.locator("#pyGoHelp").is_visible(), "on a computer, the help is already beside the code"
+    assert p.errors == []
