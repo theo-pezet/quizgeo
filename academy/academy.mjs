@@ -2777,6 +2777,18 @@ function backupPage() {
   <p class="tiny muted">Finance (localStorage), Python (IndexedDB), ATLAS (dedicated IndexedDB) and preferences are separate browser stores and engines: an import is applied section by section with a small SHA-256-bound recovery journal, not as one cross-engine transaction. If an import fails or the page closes early, select the same backup again to finish; already imported records are skipped. Global version 1 backups and journals remain readable and importable.</p>`)}</div>`
   );
 }
+// What a button did is said at the top of the page; the button may be far below.
+function showBackupNews() {
+  if (page !== "backup") return;
+  render();
+  // Between a preview and its import, only a failure leaves the import button.
+  if (globalImport && backupStatusKind !== "error") return;
+  const el = $("globalOutcome") ?? $("backupStatus");
+  if (!el?.textContent) return;
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+  if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+}
 async function handlePythonCopyAction(action) {
   if (globalBusy) return;
   if (action === "python-copy-download") {
@@ -2905,7 +2917,7 @@ async function exportGlobal({ version = null } = {}) {
     backupStatusText = "Global export failed: " + (e?.message ?? e) + " No complete global backup was produced.";
   } finally {
     globalBusy = false;
-    if (page === "backup") render();
+    showBackupNews();
   }
 }
 async function exportPythonOnly() {
@@ -2929,7 +2941,7 @@ async function exportPythonOnly() {
     backupStatusText = "Python export failed: " + (e?.message ?? e) + " No Python backup was produced.";
   } finally {
     globalBusy = false;
-    if (page === "backup") render();
+    showBackupNews();
   }
 }
 async function exportAtlasOnly() {
@@ -2953,7 +2965,7 @@ async function exportAtlasOnly() {
     backupStatusText = "ATLAS export failed: " + (e?.message ?? e) + " No ATLAS backup was produced.";
   } finally {
     globalBusy = false;
-    if (page === "backup") render();
+    showBackupNews();
   }
 }
 async function handleGlobalFile(input) {
@@ -3139,8 +3151,7 @@ async function confirmGlobalImport() {
   } else {
     globalOutcome = { kind: "error", title: result.partial ? "Global import incomplete — review the section results." : "Global import failed — no success was saved.", lines };
   }
-  render();
-  $("globalOutcome")?.querySelector("p")?.focus?.();
+  showBackupNews();
 }
 document.addEventListener("change", async (e) => {
   if (e.target.id === "globalImportFile") {
@@ -3638,7 +3649,7 @@ document.addEventListener("click", (e) => {
         backupStatusKind = "error";
         backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
       }
-      if (page === "backup") render();
+      showBackupNews();
       break;
     }
     case "global-export-python":
