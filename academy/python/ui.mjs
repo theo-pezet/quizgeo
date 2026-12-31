@@ -1757,7 +1757,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     }
     pj.message = "";
     pyPane = "brief";
-    return ctx.go("python:project:" + name, "#pyCode");
+    return ctx.go("python:project:" + name, "#pyTitle");
   }
 
   // A summary takes the focus by itself: no tabindex, it must stay on the way of the Tab key.

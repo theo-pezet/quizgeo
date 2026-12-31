@@ -83,3 +83,19 @@ def test_on_a_phone_help_is_one_tap_away_from_an_error(page):  # noqa: F811
     p.set_viewport_size({"width": 1280, "height": 800})
     assert not p.locator("#pyGoHelp").is_visible(), "on a computer, the help is already beside the code"
     assert p.errors == []
+
+
+def test_a_new_project_opens_on_its_brief_on_a_phone(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    act(page, "py-projects")
+    page.fill("#pyNewName", "search")
+    page.select_option("#pyNewTemplate", "harbor-pine-search")
+    act(page, "py-pjnew")
+    page.wait_for_selector("#pyTodo")
+    page.wait_for_timeout(300)
+    assert page.evaluate("document.activeElement.id") == "pyTitle"
+    title = page.locator("#pyTitle").bounding_box()
+    assert 0 <= title["y"] <= 400
+    assert page.errors == []

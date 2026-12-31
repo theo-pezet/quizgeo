@@ -89,3 +89,9 @@ test("the messages of NumPy get advice too", () => {
     ["AttributeError: 'numpy.ndarray' object has no attribute 'append'", /list first/],
   ]) assert.match(explain(message)?.fix ?? "", advice, message);
 });
+
+test("the function a project leaves to write is named as such, not as a fault", () => {
+  const said = explain('Traceback (most recent call last):\n  File "/project/search/report.py", line 11, in is_brand\n    raise NotImplementedError\nNotImplementedError\n');
+  assert.match(said.what ?? JSON.stringify(said), /still to write/);
+  assert.match(said.fix, /Replace the line raise NotImplementedError/);
+});

@@ -23,7 +23,7 @@ import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { openGame, simOf } from "./games.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
-import { offerHtml, unsent } from "./unsent.mjs";
+import { answers, offerHtml, unsent } from "./unsent.mjs";
 import { isAtlasHosted, isAtlasJsWorkspaceRequested, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
 import { itemOf, lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
 import { PY_MODULE_CATALOG as PY_MODULES_CATALOG, PY_EXERCISE_CATALOG, PY_PARTS_CATALOG, PY_AFTER_FIRST_LINES } from "./python/content/catalog.mjs";
@@ -2074,6 +2074,7 @@ function practice(train) {
   const d = scenario(state, mode),
     r = results[mode],
     p = state.pending[mode];
+  drafts[mode] = { ...(p && answers.of(mode, p.id)), ...drafts[mode] };
   const rows = [
     ["Net revenue", d.revenue],
     ["Cost of goods sold", d.cogs],
@@ -3247,7 +3248,11 @@ document.addEventListener("input", (e) => {
   if (t.id === "wordSearch" && $("tradeWords")) $("tradeWords").innerHTML = tradeWordsHtml(t.value);
   if (t.id === "webSearch" && $("webNotes")) $("webNotes").innerHTML = webNotesHtml(t.value);
   if (t.id === "search" && $("formulaList")) $("formulaList").innerHTML = formulaItems(t.value);
-  if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
+  if (t.form?.id === "answers") {
+    drafts[mode][t.name] = t.value;
+    const { note: _, ...figures } = drafts[mode]; // the recommendation has its own copy
+    answers.keep(mode, state.pending[mode]?.id, figures);
+  }
   if (t.id === "decision") {
     drafts.pro.note = t.value;
     unsent.keep(t.dataset.unsent, t.value);
@@ -3287,6 +3292,7 @@ document.addEventListener("submit", (e) => {
     return;
   }
   results[mode] = submit(state, mode, values);
+  answers.sent(mode);
   const saved = mode === "pro" && drafts.pro.note !== undefined ? note() : store.save();
   if (saved) drafts[mode] = {};
   go("workspace", "#review");
@@ -3575,6 +3581,7 @@ document.addEventListener("click", (e) => {
         return;
       }
       drafts[mode] = {};
+      answers.sent(mode);
       delete results[mode];
       setMode(mode);
       break;
