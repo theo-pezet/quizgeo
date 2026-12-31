@@ -17,7 +17,7 @@
 | En ligne (QA privée) : QA13.1, depuis le 30 décembre | `0fdd7ffe1e84135409d037b543372358bff9131b`, tête de `academy/checkpoint-qa`, tag `academy-qa/deploy-2026-12-30-qa13-1`, 43 contrôles externes sur 43 |
 | Produit épinglé par QA13.1 | `e5a0f2f90c287aea0d4e878424bc2af9925cd383` |
 | Retour arrière : QA13 | `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, tag `academy-qa/deploy-2026-12-29-qa13` |
-| **QA13.2, préparée, pas fusionnée** | [PR 238](https://github.com/theo-pezet/quizgeo/pull/238), branche `academy/qa13-2-packaging`, produit `6fd70a12b467ec5134c2e9ace54eaeb3ff1403fd` |
+| **QA13.2, préparée, pas fusionnée** | [PR 238](https://github.com/theo-pezet/quizgeo/pull/238), branche `academy/qa13-2-packaging`, produit `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1` |
 | Résultat visible, seul (contenu dans la PR 238) | [PR 237](https://github.com/theo-pezet/quizgeo/pull/237), branche `academy/result-in-view` |
 
 ## 3. Prochaine action : QA13.2
@@ -30,6 +30,7 @@ Contenu de QA13.2 :
 
 - Le résultat vient à l'écran après « Run » (Python et ATLAS).
 - Passeport : date de la dernière pratique, essai raté distinct de « jamais travaillé », liste « Work on these again » pour les trois labs.
+- L'historique d'un exercice ATLAS ne se referme plus quand la page est redessinée.
 - Essai mobile–Academy : la leçon `acq.roas-mer` nomme son unité mobile. Rien n'est synchronisé.
 
 Limites connues, non bloquantes :
