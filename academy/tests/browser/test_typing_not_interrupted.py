@@ -2,6 +2,8 @@
 import pytest
 
 from conftest import act
+from phone import unfold_and_click
+from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
 from test_lessons import open_lesson
 
 
@@ -35,3 +37,29 @@ def test_an_answer_is_typed_while_python_loads(context, base_url, item):
     page.wait_for_timeout(1500)
     page.keyboard.type("34")
     assert field.input_value() == "1234"
+
+
+def test_a_web_page_is_written_while_python_loads(jspage):  # noqa: F811
+    page = jspage
+    held, late = [], []
+    page.route("**/python/ui.mjs*", lambda r: r.continue_() if late else held.append(r))
+    url = page.url
+    page.goto("about:blank")
+    page.goto(url, wait_until="commit")
+    page.wait_for_selector("#nav button")
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="ATLAS").first.click()
+    page.wait_for_selector("#atlasPath")
+    unfold_and_click(page, "atlas-open-atlas.html-document")
+    code = page.locator("#atlasHtml")
+    code.fill("<p>a</p><p>b</p>")
+    code.evaluate("(t) => t.setSelectionRange(4, 4)")
+    page.wait_for_timeout(1000)
+    assert held, "Python was asked for in the background"
+    late.append(1)
+    with page.expect_response("**/python/ui.mjs*"):
+        for r in held:
+            r.continue_()
+    page.wait_for_timeout(1500)
+    page.keyboard.type("XY")
+    assert code.input_value() == "<p>aXY</p><p>b</p>"
