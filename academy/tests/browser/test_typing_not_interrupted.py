@@ -63,3 +63,29 @@ def test_a_web_page_is_written_while_python_loads(jspage):  # noqa: F811
     page.wait_for_timeout(1500)
     page.keyboard.type("XY")
     assert code.input_value() == "<p>aXY</p><p>b</p>"
+
+
+def test_a_click_is_not_lost_when_the_web_lab_finishes_loading_under_it(jspage):  # noqa: F811
+    page = jspage
+    held, late = [], []
+    page.route("**/atlas/ui.mjs*", lambda r: r.continue_() if late else held.append(r))
+    url = page.url
+    page.goto("about:blank")
+    page.goto(url, wait_until="commit")
+    page.wait_for_selector("#nav button")
+    act(page, "lab")
+    act(page, "learn-tab-atlas")
+    page.wait_for_timeout(1000)
+    assert held, "the web lab is loading"
+    button = page.locator("#learn-labpanel .btn.primary")
+    button.scroll_into_view_if_needed()
+    box = button.bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    late.append(1)
+    with page.expect_response("**/atlas/ui.mjs*"):
+        for r in held:
+            r.continue_()
+    page.wait_for_timeout(1500)
+    page.mouse.up()
+    page.locator(".atlas-row").first.wait_for()

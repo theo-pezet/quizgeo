@@ -3876,7 +3876,9 @@ let tabWritable = false;
 // Python and ATLAS open their storage in the background: the page of another lab shows
 // nothing of theirs, and drawing it again would interrupt what is being typed there.
 const labRerender = (otherLab) => () => {
-  if (!isFinanceWorkPage(page) && !page.startsWith(otherLab)) renderKeepingFocus();
+  renderWhenPointerFree(() => {
+    if (!isFinanceWorkPage(page) && !page.startsWith(otherLab)) renderKeepingFocus();
+  });
 };
 const pythonCtx = {
   esc: (x) => esc(x),
@@ -4358,11 +4360,10 @@ function ensureLearnAtlas() {
   if (!atlasUI || atlasRuntime) return;
   if (labLoadState.atlas.status === "loading") return;
   labLoadState.atlas = { status: "loading", error: null };
-  void loadAtlasRuntime().then(() => {
-    if (page === "learn" && learnTab === "atlas") renderKeepingFocus();
-  }).catch(() => {
+  const redraw = () => renderWhenPointerFree(() => {
     if (page === "learn" && learnTab === "atlas") renderKeepingFocus();
   });
+  void loadAtlasRuntime().then(redraw, redraw);
 }
 // The Learn page offers the Python Workspace row. Opening it must never show
 // an empty or half-loaded workspace: start loading the runtime as soon as the
