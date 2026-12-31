@@ -2695,7 +2695,7 @@ function pythonCopyPanelHtml() {
   if (!globalBusy) {
     if (s.canDownload) buttons.push(btn(s.downloadLabel || "Download this copy", "python-copy-download"));
     if (s.canAdd) buttons.push(btn("Add this work", "python-copy-add", true));
-    if (s.canKeep) buttons.push(btn("Keep it aside", "python-copy-aside"));
+    if (s.canKeep) buttons.push(btn(s.keepLabel || "Keep it aside", "python-copy-aside"));
     if (s.canContinue) buttons.push(btn("Continue with this copy", "python-copy-continue", true));
   } else {
     buttons.push('<span class="tag">Working.</span>');
@@ -2794,7 +2794,7 @@ async function handlePythonCopyAction(action) {
   backupStatusText = action === "python-copy-add"
     ? "Adding the older Python copy to your saved work..."
     : action === "python-copy-aside"
-      ? "Keeping the older Python copy aside..."
+      ? "Updating the older Python copy..."
       : "Preparing to continue with this copy...";
   if (page === "backup") render();
   let reload = false;
@@ -2816,7 +2816,7 @@ async function handlePythonCopyAction(action) {
     backupStatusText = (action === "python-copy-add"
       ? "Add this work failed: "
       : action === "python-copy-aside"
-        ? "Keep it aside failed: "
+        ? "The older Python copy was not updated: "
         : "Continue failed: ") + (e?.message ?? e);
     refreshTodayData(true);
   } finally {

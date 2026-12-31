@@ -58,6 +58,7 @@ When IndexedDB works and an older local copy is unresolved (diverged fallback, m
 
 - **Add this work**: `mergeBackup` with the existing additive rules (nothing overwritten, saved head kept, revisions kept in history). Resolution is recorded as `reconciled` with the snapshot fingerprint only after the IndexedDB write is confirmed and the copy is verified unchanged. A conflicting record id or a failed write leaves the copy unresolved and preserved.
 - **Keep it aside**: writes marker state `aside` with the copy fingerprint, performs no merge, leaves `skilltrail.python.v1` byte-identical and downloadable from Backup, and makes complete backups possible again. If the copy changes later, the question returns. An unreadable copy offers only download and Keep it aside; a read-only tab shows an explanation with no active buttons.
+- **Continue without it**: offered only when a copy was recorded and its text is no longer on this device. Removes the fallback marker and nothing else, and makes complete backups possible again. A copy that comes back is asked about again.
 - **Download this copy**: downloads the exact local text without changing anything.
 
 After Add or Keep it aside, complete global v2 export works again (including after reload). A format-1 change from an older tab next to a verified migration still follows rule 5 (automatic additive merge). A format-2 change without a marker next to IndexedDB is never merged automatically and uses the same Backup choices.

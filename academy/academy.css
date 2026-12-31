@@ -2978,6 +2978,7 @@ ol.trail button.t:hover {
 /* Brought into view after a run, above the navigation bar of a phone. */
 .pyresults,
 #formsMessage,
+#formsPreview,
 #formsResultsPanel {
   scroll-margin: 12px 0 80px;
 }

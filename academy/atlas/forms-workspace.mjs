@@ -294,7 +294,8 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (view.busy) return;
     if (isRuleItem(item())) {
       void save(view.id);
-      return drawPage();
+      drawPage();
+      return $("formsPreview")?.scrollIntoView?.({ block: "nearest" });
     }
     const mine = ++ticket;
     const code = codeOf(view.id);

@@ -49,3 +49,15 @@ def test_on_a_phone_code_that_cannot_run_says_so_in_view(jspage):  # noqa: F811
     wait_until(p, "document.getElementById('formsStop').disabled && !document.getElementById('formsTest').disabled")
     seen(p, "#formsMessage")
     assert p.errors == []
+
+
+@pytest.mark.parametrize("name", ["start-title", "git-branches"])
+def test_on_a_phone_the_updated_page_is_seen(jspage, name):  # noqa: F811
+    p = jspage
+    p.set_viewport_size(PHONE)
+    open_item_on_phone(p, name)
+    button_low(p)
+    p.click("#formsRun")
+    wait_until(p, """(() => { const b = document.getElementById("formsPreview").getBoundingClientRect();
+      return b.height > 0 && b.top < innerHeight - 80 - Math.min(b.height, 200) && b.bottom > 200; })()""", 5000)
+    assert p.errors == []
