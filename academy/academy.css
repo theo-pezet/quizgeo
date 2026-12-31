@@ -2980,9 +2980,15 @@ ol.trail button.t:hover {
 }
 /* Brought into view after a run, above the navigation bar of a phone. */
 .pyresults,
+#formsError,
 #formsMessage,
 #formsPreview,
-#formsResultsPanel {
+#formsResultsPanel,
+#lessonError,
+#lessonMessage,
+#lessonOutput,
+#lessonPreview,
+#lessonResultsPanel {
   scroll-margin: 12px 0 80px;
 }
 .pyws .ws-head {
