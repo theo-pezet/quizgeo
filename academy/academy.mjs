@@ -2258,6 +2258,8 @@ function go(target, focus = "h1") {
   if (el) {
     if (!el.matches("button,input")) el.tabIndex = -1;
     el.focus();
+    // Taller than the screen, it is read from its first line.
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
   }
   // WebKit does not always scroll to a focused title.
   if (focus === "h1" || el?.matches("h1")) window.scrollTo(0, 0);
