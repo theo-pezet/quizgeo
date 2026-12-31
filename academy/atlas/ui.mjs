@@ -650,7 +650,10 @@ export function createAtlasUI(ctx) {
     const kinds = { check: "checked", start: "original code", restore: "restored", import: "imported" };
     const rows = revisions.slice(0, 10).map((r) => `<li>${esc(when(r.at))}${kinds[r.kind] ? `, ${kinds[r.kind]}` : ""} ${same(r) ? '<span class="tiny muted">on screen</span>' : `<button type="button" class="linkish" data-action="atlas-version-${esc(r.id)}">Restore</button>`}</li>`).join("");
     const off = writable() && store.canWrite() ? "" : " disabled";
-    return `<details class="pydocs" id="atlasVersions"${ui.versionsOpen ? " open" : ""}><summary id="atlasRevisionSummary">History: ${revisions.length} saved version${revisions.length === 1 ? "" : "s"}.</summary>${rows ? `<ul class="forms-list">${rows}</ul>` : ""}<div class="actions"><button type="button" class="btn" data-action="atlas-start"${off}>Start again from the original code</button></div></details>`;
+    // Drawing the page again never closes what the learner opened.
+    const shown = document.getElementById("atlasVersions");
+    const open = shown?.dataset.work === item.id ? shown.open : ui.versionsOpen;
+    return `<details class="pydocs" id="atlasVersions" data-work="${esc(item.id)}"${open ? " open" : ""}><summary id="atlasRevisionSummary">History: ${revisions.length} saved version${revisions.length === 1 ? "" : "s"}.</summary>${rows ? `<ul class="forms-list">${rows}</ul>` : ""}<div class="actions"><button type="button" class="btn" data-action="atlas-start"${off}>Start again from the original code</button></div></details>`;
   }
   // Puts another version in the editors, only once the current one is saved.
   async function replaceDraft(id, next, kind, note) {
@@ -1940,7 +1943,7 @@ export function createAtlasUI(ctx) {
           notYet: 0,
           retention: { label: ATLAS_EVIDENCE_POLICY.retentionLabel },
         };
-        return `<tr data-practised="${entry.status !== "none" || entry.notYet > 0}" data-atlas-skill="${esc(id)}" data-atlas-evidence="${esc(entry.status)}"><td><strong>${esc(label)}</strong><br><span class="tiny muted"><code>${esc(id)}</code></span></td><td>${withLastPractised(`<span class="tag" data-atlas-status="${esc(entry.status)}">${esc(entry.label)}</span>`, entry.lastAttemptAt)}</td><td>${entry.independent}</td><td>${entry.withHelp}</td><td>${entry.notYet}</td><td class="tiny">${esc(entry.retention.label)}</td></tr>`;
+        return `<tr data-practised="${entry.status !== "none" || entry.notYet > 0}" data-atlas-skill="${esc(id)}" data-atlas-evidence="${esc(entry.status)}"><td>${withLastPractised(`<strong>${esc(label)}</strong><br><span class="tiny muted"><code>${esc(id)}</code></span>`, entry.lastAttemptAt)}</td><td><span class="tag" data-atlas-status="${esc(entry.status)}">${esc(entry.label)}</span></td><td>${entry.independent}</td><td>${entry.withHelp}</td><td>${entry.notYet}</td><td class="tiny">${esc(entry.retention.label)}</td></tr>`;
       })
       .join("");
     const projectIds = new Set(ATLAS_PROJECTS.map((project) => project.id));

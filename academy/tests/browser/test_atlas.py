@@ -463,6 +463,7 @@ def test_atlas_skill_passport_evidence_partial_project_history_and_reload(apage)
     heading_row = skill_row("web.html-headings.apply")
     heading_cells = [c.strip() for c in heading_row.locator("td").all_inner_texts()]
     assert heading_cells[1] == "Solved on your own"
+    assert "Last practised" in heading_cells[0]
     assert heading_cells[2:5] == ["1", "0", "1"]
     projects = p.locator("#atlasPassportProjectsTable tbody tr")
     assert projects.count() == 2
