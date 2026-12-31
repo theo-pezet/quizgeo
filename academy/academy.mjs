@@ -3873,6 +3873,11 @@ function applyCodeSizeControl(value) {
   if (page === "settings") settingsPrefStatus(ok ? "" : "This device preference could not be saved in browser storage.");
 }
 let tabWritable = false;
+// Python and ATLAS open their storage in the background: a Finance page shows nothing
+// of theirs, and drawing it again would interrupt the answer being typed.
+const labRerender = () => {
+  if (!isFinanceWorkPage(page)) renderKeepingFocus();
+};
 const pythonCtx = {
   esc: (x) => esc(x),
   btn: (...a) => btn(...a),
@@ -3886,7 +3891,7 @@ const pythonCtx = {
     }
   },
   writable: () => tabWritable,
-  rerender: () => renderKeepingFocus(),
+  rerender: labRerender,
   onNativeExportInitiated: (scope) => recordExportDownload(scope),
 };
 const atlasCtx = {
@@ -3895,7 +3900,7 @@ const atlasCtx = {
   heading: (...a) => heading(...a),
   go: (t, f) => go(t, f),
   writable: () => tabWritable,
-  rerender: () => renderKeepingFocus(),
+  rerender: labRerender,
   onNativeExportInitiated: (scope) => recordExportDownload(scope),
   isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
 };
