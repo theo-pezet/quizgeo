@@ -18,7 +18,7 @@
 | Produit épinglé par QA13.1 | `e5a0f2f90c287aea0d4e878424bc2af9925cd383` |
 | Retour arrière : QA13 | `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, tag `academy-qa/deploy-2026-12-29-qa13` |
 | **QA13.2, préparée, pas fusionnée** | [PR 238](https://github.com/theo-pezet/quizgeo/pull/238), branche `academy/qa13-2-packaging`, produit `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1` |
-| **Lot suivant, hors QA13.2** | [PR 239](https://github.com/theo-pezet/quizgeo/pull/239), branche `academy/known-limits`, tête `5ec1c41c` |
+| **Lot suivant, hors QA13.2** | [PR 239](https://github.com/theo-pezet/quizgeo/pull/239), branche `academy/known-limits` (prendre la tête de la branche) |
 | Résultat visible, seul (contenu dans la PR 238) | [PR 237](https://github.com/theo-pezet/quizgeo/pull/237), branche `academy/result-in-view` |
 
 ## 3. Prochaine action : QA13.2
@@ -38,7 +38,7 @@ Limites connues, non bloquantes :
 
 - Python sur ordinateur : après une erreur, il faut remonter pour modifier le code.
 - Audit des premières minutes, point 5 : dans Practice, le champ de réponse est sous le bord de l'écran. À observer avec de vrais débutants avant de toucher à la mise en page.
-- Corrigés dans la PR 239, pas dans QA13.2 (la liste complète est dans la PR). Les plus graves : un labo qui finissait de charger interrompait la réponse en cours de frappe (présent aussi en ligne) ; une réponse Finance tapée était perdue si la page se rechargeait ; après une restauration sur téléphone, le résultat restait hors de l'écran ; la sauvegarde complète restait bloquée quand l'ancienne copie Python avait disparu ; le témoin d'enregistrement restait sur « Loading… ».
+- Corrigés dans la PR 239, pas dans QA13.2 (la liste complète est dans la PR). Les plus graves : un labo qui finissait de charger interrompait la réponse ou le code en cours de frappe (présent aussi en ligne) ; une réponse Finance tapée était perdue si la page se rechargeait ; après une restauration sur téléphone, le résultat restait hors de l'écran ; la sauvegarde complète restait bloquée quand l'ancienne copie Python avait disparu ; le témoin d'enregistrement restait sur « Loading… ».
 - Sous Windows, 5 tests Node Python (conseils d'erreur, SQL, stabilité) et 13 tests `git-real` échouent aussi sans ces changements. Ils passent dans la CI. Le test du paquet y est très lent : se fier à la CI.
 
 ## 4. Mettre en ligne
