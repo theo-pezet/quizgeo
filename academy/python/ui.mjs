@@ -1918,9 +1918,8 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
   async function importProject(fileName, bytes) {
     const s = st();
     try {
-      const { files, root, skipped } = await unzipProject(bytes);
-      delete files["skilltrail-project.json"];
-      let entry = files["main.py"] !== undefined ? "main.py" : Object.keys(files).find((p) => p.endsWith(".py") && !/(^|\/)test_/.test(p) && !p.startsWith("tests/"));
+      const { files, root, skipped, entry: chosen } = await unzipProject(bytes);
+      const entry = chosen ?? (files["main.py"] !== undefined ? "main.py" : Object.keys(files).find((p) => p.endsWith(".py") && !/(^|\/)test_/.test(p) && !p.startsWith("tests/")));
       if (!entry) throw Error("No .py file to run in this archive.");
       let name = slug(root || fileName.replace(/\.zip$/i, "")) || "imported";
       for (let i = 2; s.project(name); i++) name = slug(root || "imported").slice(0, 36) + "-" + i;

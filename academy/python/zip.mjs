@@ -19,7 +19,7 @@ export function zip(files, date = new Date()) {
   const central = [];
   let offset = 0;
   for (const [name, content] of files) {
-    if (!/^[A-Za-z0-9_./-]{1,100}$/.test(name) || name.includes("..") || name.startsWith("/")) throw Error("bad file name " + name);
+    if (!/^[A-Za-z0-9_./-]{1,200}$/.test(name) || name.split("/").includes("..") || name.startsWith("/")) throw Error("bad file name " + name);
     const n = enc.encode(name);
     const data = typeof content === "string" ? enc.encode(content) : content;
     const crc = crc32(data);

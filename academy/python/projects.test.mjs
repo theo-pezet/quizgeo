@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { deflateRawSync } from "node:zlib";
-import { checkPath, PROJECT_LIMITS } from "./projects.mjs";
+import { checkPath, newProject, runFiles, PROJECT_LIMITS } from "./projects.mjs";
 import { openPythonStore, exportBackup, mergeBackup } from "./store.mjs";
 import { unzipProject, UNZIP_LIMITS } from "./unzip.mjs";
 import { zip, crc32 } from "./zip.mjs";
@@ -86,6 +86,25 @@ test("zip import: our own export round-trips; compressed archives from other too
   const o = await unzipProject(other);
   assert.equal(o.files["main.py"], "x = 1\n".repeat(500));
   assert.equal(o.skipped.length, 3);
+});
+
+test("every project the workspace accepts can be exported and imported again", async () => {
+  const at = "2027-01-01T10:00:00.000Z";
+  const manifest = (entry) => ["my_report/skilltrail-project.json", JSON.stringify({ format: "skilltrail.python.project", version: 2, project: "my-report", entry })];
+  const pack = (p, entry = p.entry) => zip([...runFiles(p).map((f) => ["my_report/" + f.path, f.text]), manifest(entry)]);
+  // Names: two dots in a row, and the longest path allowed.
+  const long = `${"a".repeat(57)}/${"b".repeat(57)}.md`;
+  const named = newProject("my-report", "main.py", { "main.py": "print(1)\n", "data/week..1.csv": "a\n", [long]: "x\n" }, at);
+  assert.deepEqual(Object.keys((await unzipProject(pack(named))).files).sort(), Object.keys(named.files).sort());
+  // As many files as a project may hold: the description in our export is not one of them.
+  const full = newProject("my-report", "main.py", Object.fromEntries([["main.py", "print(1)\n"], ...Array.from({ length: PROJECT_LIMITS.files - 1 }, (_, i) => [`part_${i}.py`, "x = 1\n"])]), at);
+  assert.equal(Object.keys((await unzipProject(pack(full))).files).length, PROJECT_LIMITS.files);
+  // The file to run is the one that was chosen; a wrong one is ignored.
+  const chosen = newProject("my-report", "report.py", { "main.py": "x = 1\n", "report.py": "print(1)\n", "test_a.py": "" }, at);
+  const back = await unzipProject(pack(chosen));
+  assert.equal(back.entry, "report.py");
+  assert.equal(back.files["skilltrail-project.json"], undefined);
+  for (const wrong of ["../x.py", "test_a.py", "absent.py", "__proto__", 3]) assert.equal((await unzipProject(pack(chosen, wrong))).entry, null);
 });
 
 test("zip import refuses: traversal, absolute paths, links, collisions, bombs, lies about sizes, encryption, non-text", async () => {

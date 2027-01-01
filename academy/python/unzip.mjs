@@ -9,7 +9,8 @@
 // once letter case is ignored, files that are not valid UTF-8 text, and
 // paths the project rules refuse (python/projects.mjs checkPath).
 //
-// Returns { files: { path: text }, skipped: [names], root } or throws an
+// Returns { files: { path: text }, skipped: [names], root, entry } (entry: the
+// file to run named by one of our own exports, else null) or throws an
 // Error whose message can be shown as is.
 
 import { checkPath, PROJECT_LIMITS, typeOf } from "./projects.mjs";
@@ -21,6 +22,17 @@ export const UNZIP_LIMITS = Object.freeze({
   totalBytes: PROJECT_LIMITS.totalChars,
   ratio: 200, // uncompressed / compressed, per file, above 64 KB
 });
+
+// Added to our exports next to the files of the project: read, never counted or kept.
+const MANIFEST = "skilltrail-project.json";
+function entryIn(text, files) {
+  try {
+    const { entry } = JSON.parse(text);
+    return typeof entry === "string" && Object.hasOwn(files, entry) && typeOf(entry) === "python" ? entry : null;
+  } catch {
+    return null;
+  }
+}
 
 const IGNORED = (name) => /(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db|__pycache__|\.ipynb_checkpoints)(\/|$)/.test(name) || /\.pyc$/.test(name);
 
@@ -85,6 +97,7 @@ export async function unzipProject(buffer) {
   const tops = new Set(kept.map((e) => (e.name.includes("/") ? e.name.split("/")[0] : "")));
   const root = tops.size === 1 && !tops.has("") ? [...tops][0] : "";
   const files = {};
+  let manifest = null;
   const lower = new Set();
   let total = 0;
   for (const e of kept) {
@@ -93,7 +106,7 @@ export async function unzipProject(buffer) {
     if (bad) throw Error(`Refused: “${path.slice(0, 80)}”: ${bad}.`);
     if (lower.has(path.toLowerCase())) throw Error(`Refused: two files are named “${path}” (letter case aside).`);
     lower.add(path.toLowerCase());
-    if (Object.keys(files).length >= UNZIP_LIMITS.files) throw Error(`At most ${UNZIP_LIMITS.files} files per project.`);
+    if (path !== MANIFEST && Object.keys(files).length >= UNZIP_LIMITS.files) throw Error(`At most ${UNZIP_LIMITS.files} files per project.`);
     const cap = typeOf(path) === "data" ? PROJECT_LIMITS.dataChars : PROJECT_LIMITS.fileChars;
     if (e.usize > cap) throw Error(`“${path}” is too large (${e.usize} bytes).`);
     if (e.usize > 65536 && e.csize > 0 && e.usize / e.csize > UNZIP_LIMITS.ratio) throw Error(`“${path}” is suspiciously compressed: refused.`);
@@ -106,13 +119,15 @@ export async function unzipProject(buffer) {
     total += data.length;
     if (total > UNZIP_LIMITS.totalBytes) throw Error("This project is too large once unpacked.");
     try {
-      files[path] = dec.decode(data);
+      const text = dec.decode(data);
+      if (path === MANIFEST) manifest = text;
+      else files[path] = text;
     } catch {
       throw Error(`“${path}” is not UTF-8 text.`);
     }
   }
   if (!Object.keys(files).length) throw Error("No project file found in this archive.");
-  return { files, skipped, root };
+  return { files, skipped, root, entry: manifest === null ? null : entryIn(manifest, files) };
 }
 
 // Inflates with the browser's own decompressor and stops past `cap` bytes,
