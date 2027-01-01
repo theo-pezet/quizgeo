@@ -272,8 +272,8 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     view.busy = null;
     view.message = message;
     paint();
-    // Without a message, the news is the verdict.
-    $(message ? "formsMessage" : "formsResultsPanel")?.scrollIntoView?.({ block: "nearest" });
+    // The news: what went wrong, else the page, the message or the verdict.
+    ($("formsError") ?? $(view.run ? "formsPreview" : message ? "formsMessage" : "formsResultsPanel"))?.scrollIntoView?.({ block: "nearest" });
   }
   // Lines after the learner's code belong to the shop's code (Module 6).
   const ownLine = (line) => (line && line <= codeOf(view.id).split("\n").length ? line : null);
@@ -294,7 +294,8 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
     if (view.busy) return;
     if (isRuleItem(item())) {
       void save(view.id);
-      return drawPage();
+      drawPage();
+      return $("formsPreview")?.scrollIntoView?.({ block: "nearest" });
     }
     const mine = ++ticket;
     const code = codeOf(view.id);
@@ -727,7 +728,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     progress() {
       const forms = getStore()?.confirmedView().forms;
       return !requested ? [] : FORMS_COURSES.map((course) => [course, evidenceNow(course)]).map(([course, evidence]) => ({
-        number: course.module, title: course.title,
+        number: course.module, title: course.title, noEngine: course.items.every(isRuleItem),
         items: course.items.map((exercise) => {
           const last = evidence.verdicts.filter((v) => v.activityId === exercise.id).at(-1);
           return {

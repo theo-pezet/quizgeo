@@ -47,7 +47,7 @@ jobs:
           retention-days: 30
 
   # The browser suite takes longer than one 15-minute job. Its parts run side by
-  # side. "pages" is everything the named parts do not take. The two ATLAS parts
+  # side. "pages" is everything the named parts do not take, in two halves. The two ATLAS parts
   # complete each other (j*, then every other name), so a new test file always runs.
   browser:
     name: browser (${{ matrix.part }})
@@ -64,9 +64,12 @@ jobs:
       matrix:
         # Each file in exactly one part per browser: academy/ci-parts.test.mjs.
         include:
-          - part: pages
+          - part: pages a-m
             browsers: chromium
-            tests: academy/tests/browser --ignore-glob=*/test_atlas*.py --ignore-glob=*/test_python*.py
+            tests: academy/tests/browser/test_a[!t]*.py academy/tests/browser/test_[b-m]*.py
+          - part: pages n-z
+            browsers: chromium
+            tests: academy/tests/browser/test_[n-o]*.py academy/tests/browser/test_p[!y]*.py academy/tests/browser/test_[q-z]*.py
           - part: python lessons
             browsers: chromium
             tests: academy/tests/browser/test_python_*.py
