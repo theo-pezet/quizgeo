@@ -3881,8 +3881,8 @@ function applyCodeSizeControl(value) {
 let tabWritable = false;
 // Python and ATLAS open their storage in the background: the page of another lab shows
 // nothing of theirs, and drawing it again would interrupt what is being typed there.
-// A lab answers a click on its own pages at once. What ends in the background (a save, a
-// storage that opens) waits for the click in progress, which would be lost with its button.
+// A lab answers a click on its own pages at once. What ends in the background (a run, a
+// save that fails) waits for the click in progress, which would be lost with its button.
 const labRerender = (lab, otherLab) => () => {
   if (page.startsWith(lab) && !clickAwaited) return renderKeepingFocus();
   renderWhenPointerFree(() => {

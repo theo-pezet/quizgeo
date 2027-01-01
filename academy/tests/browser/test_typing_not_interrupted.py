@@ -91,18 +91,23 @@ def test_a_click_is_not_lost_when_the_web_lab_finishes_loading_under_it(jspage):
     page.locator(".atlas-row").first.wait_for()
 
 
-def test_run_is_not_lost_when_the_page_is_drawn_again_under_the_finger(jspage):  # noqa: F811
+def test_back_is_not_lost_when_a_run_ends_under_the_finger(jspage):  # noqa: F811
     page = jspage
     open_js_workspace(page)
     wait_until(page, "!document.getElementById('atlasJsRun')?.disabled")
-    page.fill("#atlasJsCode", "console.log('kept click');")
-    run = page.locator("#atlasJsRun")
-    run.scroll_into_view_if_needed()
-    box = run.bounding_box()
-    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-    page.mouse.down()
-    # What a save that ends in the background does: the lab draws its page again.
-    page.evaluate("document.querySelector('[data-action=\"atlas-js-reset\"], #atlasJsReset').click()")
+    # An endless program: the runner stops it by itself after a few seconds.
+    page.fill("#atlasJsCode", "while (true) { }")
+    page.click("#atlasJsRun")
+    wait_until(page, "!!document.getElementById('atlasJsRunning')")
+    back = page.locator('#main [data-action="atlas-home"]').first
+    back.scroll_into_view_if_needed()
     page.wait_for_timeout(300)
+    box = back.bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    assert page.evaluate("([x, y]) => document.elementFromPoint(x, y)?.dataset.action", [x, y]) == "atlas-home"
+    page.mouse.move(x, y)
+    page.mouse.down()
+    assert page.locator("#atlasJsRunning").count() == 1, "pressed before the run ended"
+    page.wait_for_timeout(6000)
     page.mouse.up()
-    wait_until(page, "document.getElementById('atlasJsResultSummary')?.dataset.resultStatus === 'ok'", timeout=8000)
+    wait_until(page, "!document.getElementById('atlasJsRun')", timeout=8000)
