@@ -22,13 +22,16 @@
 ## 3. Prochaine action : préparer la PR 241
 
 1. QA13.3 est en ligne. Théo vérifie sur son appareil (les contrôles externes ne passent pas la connexion). Elle corrige des frappes et des clics perdus.
-2. Ensuite, la PR 241. CI verte (46 sur 46). Contenu :
+2. Ensuite, la PR 241, à empaqueter dimanche 3 janvier en QA13.4 (accord de Théo pour la préparation, pas pour la fusion). Lire la CI de sa tête. Contenu :
    - base de données du navigateur coupée : rouverte une fois, le travail est réécrit (Python, ATLAS) ; plus de fausse alerte « changed in another tab » pendant la frappe ;
    - sur ordinateur, le résultat est sous le code et un bouton mène à la ligne de l'erreur ;
    - le chargement de pandas et le redémarrage de Python ne comptent plus dans le temps de l'apprenant ;
    - lecteur d'écran : les cases d'un tableur disent leur valeur, les curseurs leur nom.
+   - import d'un travail Python ou d'un projet : « Imported » n'est dit qu'une fois l'enregistrement confirmé (perte possible, présente en ligne) ;
+   - page traduite par le navigateur : code, sorties et tableurs laissés tels quels ;
+   - bibliothèque : la recherche et la formule ouverte ne disparaissent plus quand Python finit de charger.
    - Le Runner Python change : cache `…-v6`, à noter dans `DEPLOY-QA.md` au moment du paquet.
-3. Contrôles faits le 1er janvier sans défaut à corriger : verrou entre onglets, retour arrière du navigateur, place du clavier après une action, première ouverture (environ 1,1 Mo compressé, près de 6 s à 1,6 Mbit/s).
+3. Contrôles faits le 1er janvier sans défaut à corriger : verrou entre onglets, retour arrière du navigateur, place du clavier après une action, première ouverture (environ 1,1 Mo compressé, près de 6 s à 1,6 Mbit/s), stockage qui refuse tout (aucun écran ne prétend avoir enregistré), écritures trop récentes pour iOS 15.
 
 Contenu de QA13.2 (toujours présent) :
 
