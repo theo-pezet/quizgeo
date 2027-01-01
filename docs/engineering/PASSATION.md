@@ -26,8 +26,8 @@
 | Lot | Contenu | État |
 |---|---|---|
 | QA13.4 | [PR 241](https://github.com/theo-pezet/quizgeo/pull/241), paquet [PR 242](https://github.com/theo-pezet/quizgeo/pull/242) | prêt, CI verte |
-| QA14 | Accessibilité et finitions : [PR 243](https://github.com/theo-pezet/quizgeo/pull/243) (46 sur 46), paquet [PR 245](https://github.com/theo-pezet/quizgeo/pull/245) | prêt, CI du paquet à lire |
-| QA15 | Usage long : [PR 244](https://github.com/theo-pezet/quizgeo/pull/244), paquet [PR 246](https://github.com/theo-pezet/quizgeo/pull/246) | poussé, CI à lire |
+| QA14 | Accessibilité et finitions : [PR 243](https://github.com/theo-pezet/quizgeo/pull/243) (46 sur 46), paquet [PR 245](https://github.com/theo-pezet/quizgeo/pull/245) | prêt, CI verte (48 sur 48) |
+| QA15 | Usage long : [PR 244](https://github.com/theo-pezet/quizgeo/pull/244), paquet [PR 246](https://github.com/theo-pezet/quizgeo/pull/246) | prêt, mais un test WebKit instable (voir plus bas) |
 | QA16 | Suite des audits : [PR 247](https://github.com/theo-pezet/quizgeo/pull/247), branche `academy/qa16-audits`. Pas de paquet avant la fin du lot | en cours |
 
 **Lundi, le plus simple :** fusionner seulement la PR 246 (elle contient QA13.4, QA14 et QA15), un tag, une mise en ligne. Fermer puis rouvrir les onglets Safari déjà ouverts.
@@ -42,7 +42,22 @@ Contrôlé sans défaut : agrandissement à 400 %, texte à 200 %, contrastes fo
 
 À décider, non changé : trois fautes d'accord dans des corrigés calculés (« 1 people » `bud.cost-forecast`, « 1 weeks » `exec.flow-time`, « 1 hours » `exec.incident-cost`) ; plus de 5 Mo de Python écrits en moins de 30 jours : sauvegarde complète toujours refusée.
 
-Suite du week-end : lire la CI (`ci.sh` dans les outils, avec les SHA), corriger les vrais échecs, puis continuer QA16 sur `academy/qa16-audits`. Un contrôle « test » en échec avec « browser: cancelled » n'est pas un échec : un envoi plus récent a annulé le précédent. Ne plus rien ajouter à QA15, sauf échec de la CI : le paquet épingle sa tête. `repin.py` (outils) fait l'épinglage ; dossiers des paquets : `qa14pkg` et `qa15pkg` dans les outils. Déjà audité : balises piégées à l'import, horloge fausse, compte très rempli (Firefox, WebKit). Pistes restantes : projets Python (usage long, zip), module formulaires et JavaScript d'ATLAS avec un gros historique, réserve de Finance pleine dans Safari (vers 2,5 millions de caractères).
+Suite du week-end : lire la CI (`ci.sh` dans les outils, avec les SHA), corriger les vrais échecs, puis continuer QA16 sur `academy/qa16-audits`. Un contrôle « test » en échec avec « browser: cancelled » n'est pas un échec : un envoi plus récent a annulé le précédent. Ne plus rien ajouter à QA15, sauf échec de la CI : le paquet épingle sa tête. `repin.py` (outils) fait l'épinglage ; dossiers des paquets : `qa14pkg` et `qa15pkg` dans les outils. Déjà audité : balises piégées à l'import, horloge fausse, compte très rempli (Firefox, WebKit). Les pistes notées le 1er janvier (projets Python, zip, formulaires et JavaScript d'ATLAS, réserve de Finance pleine) ont été regardées dans la nuit du 1er au 2 : voir ci-dessous.
+
+**QA16, fait dans la nuit du 1er au 2 janvier :**
+
+- projet Python exporté en .zip : deux points de suite dans un nom (`week..1.csv`) ou un chemin long faisaient échouer l'export sans message ; un projet de 30 fichiers ne pouvait pas être réimporté ; le fichier d'entrée choisi était oublié ;
+- « Run » sur un code inchangé gardait une copie entière à chaque fois : les vieilles versions disparaissaient (30 par fichier, 40 par exercice) et un gros CSV rendait la sauvegarde impossible. Il reste une seule version, à la date du dernier passage ;
+- les vieilles versions d'un fichier supprimé d'un projet ne bloquent plus la sauvegarde complète ;
+- formulaires d'ATLAS : chaque enregistrement recorrigeait tout l'historique (0,6 s avec 1 150 essais sur cet ordinateur, 0,05 s maintenant).
+
+Contrôlé sans défaut : historique JavaScript d'ATLAS rempli, réserve de Finance pleine (Chromium et WebKit : l'erreur est affichée et l'export contient le dernier essai), règles de noms entre projets et lanceur Python.
+
+**Test WebKit instable, cause non trouvée.** `test_global_v2_partial_failures_per_engine_recover_after_reload` a échoué une fois dans la PR 244 et une fois dans la PR 246 : la page Backup ne s'est pas ouverte en 20 s. Les mêmes commits (`b827d483`, `f57510b7`) sont verts dans leur autre passage de CI. Pas reproduit ici : 110 séries de rechargements rapides, 16 séries avec données, 2 passages du test. Depuis QA16, un nouvel échec dira ce que la page affichait. Les PR 244 et 246 restent donc rouges : rien n'a été relancé. Lundi, relancer le contrôle en échec de la PR 246 avant de la fusionner ; s'il échoue encore, chercher la cause d'abord.
+
+Autre échec corrigé (test seulement) : `test_a_laboratory_opens_after_an_update` lisait la page pendant son rechargement.
+
+Pistes restantes : gros fichiers supprimés récents (toujours comptés dans la sauvegarde complète) ; fichier de projet très accentué proche de 2 Mo (la limite du zip compte des octets, celle du projet des caractères).
 
 Un paquet par lot, chacun posé sur le précédent. Une seule session à la fois : verrou `git rev-parse --git-path skilltrail-autonomie.lock` dans le dossier `academy-result-in-view`. Une tâche planifiée relance le travail chaque heure quand l'ordinateur est allumé.
 
