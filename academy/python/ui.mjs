@@ -39,7 +39,7 @@ import { referenceKey } from "./referentials.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 import { layOutTables } from "./console-tables.mjs";
 import { PY_SESSION_DRAFT_KEY, pendingPythonSessionDraft, hasUncoveredPythonSessionDraft } from "./session-draft.mjs";
-import { withLastPractised } from "../ui-kit.mjs";
+import { longDate, longTime, withLastPractised } from "../ui-kit.mjs";
 
 
 
@@ -1017,7 +1017,7 @@ export function createPythonUI(ctx) {
       ? `<ul class="forms-list">${list.map((r) => `<li>${esc(when(r.at))}, ${lines(r.code.trim().split("\n").length)}${VERSION_KINDS[r.kind] ? ", " + VERSION_KINDS[r.kind] : ""} ${r.code === onScreen ? '<span class="tiny muted">on screen</span>' : `<button type="button" class="linkish" data-action="py-version-${esc(r.id)}">Put back</button>`}</li>`).join("")}</ul><p class="tiny muted">Putting a version back adds it on top: nothing is erased.</p>`
       : '<p class="tiny muted">Nothing saved yet.</p>';
   }
-  const projectVersionsHtml = (f) => `${[...f.revisions].reverse().slice(0, 12).map((r) => `<p class="between"><span class="tiny">${esc(r.at.slice(0, 16).replace("T", " "))} · ${esc(r.kind)}${r.id === f.head ? " · current" : ""}</span>${r.id === f.head ? "" : btn("Put back", "py-pjrev-" + r.id)}</p>`).join("")}<p class="tiny muted">Putting a version back adds it on top: nothing is erased.</p>`;
+  const projectVersionsHtml = (f) => `${[...f.revisions].reverse().slice(0, 12).map((r) => `<p class="between"><span class="tiny">${longTime(r.at)} · ${esc(r.kind)}${r.id === f.head ? " · current" : ""}</span>${r.id === f.head ? "" : btn("Put back", "py-pjrev-" + r.id)}</p>`).join("")}<p class="tiny muted">Putting a version back adds it on top: nothing is erased.</p>`;
   // The list follows each save; it never moves under the learner's focus.
   function refreshVersions() {
     const box = document.getElementById("pyVersionList");
@@ -1244,7 +1244,7 @@ export function createPythonUI(ctx) {
         const plan = reviewPlan(id, ev, near.exercises, Date.now(), PY_POLICY, seen);
         const pick = plan.candidates[0];
         return `<div class="section"><h2>${esc(sk.label)}</h2>
-<p class="tiny"><span class="tag">${esc(STATUS_LABELS[e.status])}</span> First success: ${esc(e.firstSuccess ? `${exerciseById[e.firstSuccess.exerciseId]?.title ?? e.firstSuccess.exerciseId} (${e.firstSuccess.at.slice(0, 10)}, ${e.firstSuccess.level === "independent" ? "on your own" : "with help"})` : "—")} · On new data: ${e.generalisations} · Reviews passed: ${e.reviews} · Activities for this skill: ${plan.activities}</p>
+<p class="tiny"><span class="tag">${esc(STATUS_LABELS[e.status])}</span> First success: ${esc(e.firstSuccess ? `${exerciseById[e.firstSuccess.exerciseId]?.title ?? e.firstSuccess.exerciseId} (${longDate(e.firstSuccess.at)}, ${e.firstSuccess.level === "independent" ? "on your own" : "with help"})` : "—")} · On new data: ${e.generalisations} · Reviews passed: ${e.reviews} · Activities for this skill: ${plan.activities}</p>
 <p class="muted">${esc(plan.message)}</p>
 ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-" + pick.id + "|" + id)}</div>${near.known(pick.id) ? "" : `<p class="tiny muted">It is in “${esc(moduleOf(pick.id)?.title ?? "")}”, a module you have not started: it may use ideas you have not seen yet.</p>`}` : ""}</div>`;
       })
@@ -1403,7 +1403,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   <h2>Files</h2>
   <div class="rows pyfiles" role="list">${paths.map((x) => `<div role="listitem" class="between"><button class="linkish${x === pj.path ? " current" : ""}" data-action="py-pjfile-${esc(x)}" aria-current="${x === pj.path}">${esc(x)}</button><span class="tiny muted">${x === p.entry ? "entry point" : esc(p.files[x].type)}</span></div>`).join("")}</div>
   <div class="actions"><label class="tiny">New file <input id="pyNewFile" maxlength="120" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="cleaner.py, data/x.csv, tests/test_x.py"></label>${btn("Add", "py-pjadd")}</div>
-  ${p.deleted?.length ? `<details class="pydocs"><summary>Deleted files (${p.deleted.length})</summary>${p.deleted.map((d, i) => `<p class="between"><span>${esc(d.path)} <span class="tiny muted">${esc(d.at.slice(0, 16).replace("T", " "))}</span></span>${btn("Restore", "py-pjrestore-" + i)}</p>`).join("")}</details>` : ""}
+  ${p.deleted?.length ? `<details class="pydocs"><summary>Deleted files (${p.deleted.length})</summary>${p.deleted.map((d, i) => `<p class="between"><span>${esc(d.path)} <span class="tiny muted">${longTime(d.at)}</span></span>${btn("Restore", "py-pjrestore-" + i)}</p>`).join("")}</details>` : ""}
   <details class="pydocs"><summary>History of ${esc(pj.path)}</summary><div id="pyVersionList">${projectVersionsHtml(f)}</div></details>
   <p class="tiny muted">Your test files (test_*.py, tests/…) run with Skilltrail's small test runner: test_ functions and assert, no pytest fixtures. The export runs with pytest on your computer.</p>
  </section>

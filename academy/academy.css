@@ -148,6 +148,7 @@ h2 {
   font-weight: 800;
   margin: 0 0 12px;
 }
+h2.h3,
 h3 {
   font-size: var(--size-m);
   font-weight: 800;
@@ -954,6 +955,7 @@ details {
 summary {
   cursor: pointer;
   font-weight: 700;
+  padding-block: 1px; /* 24 px tall at least, to be clicked */
 }
 details p {
   margin: 10px 0 0;

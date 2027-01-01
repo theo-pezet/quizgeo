@@ -18,6 +18,7 @@
 // - Retention: independent successes on at least two DIFFERENT activities,
 //   at least retentionDays apart. A new seed on old code is not retention.
 
+import { longDate } from "../ui-kit.mjs";
 import { objectivesOf, PYTHON_SKILLS } from "./skills.mjs";
 import { REFERENTIALS, referenceKey, resolveReference } from "./referentials.mjs";
 
@@ -146,7 +147,7 @@ export function reviewPlan(skill, ev, exercises, now = Date.now(), policy = PY_P
           : e?.status === "retained"
             ? "Already retained. A review keeps it fresh; it is optional."
             : countsFrom && Date.parse(countsFrom) > now
-              ? `A review now is fine practice; it counts towards retention from ${countsFrom.slice(0, 10)} (${policy.retentionDays} days after your last success on your own).`
+              ? `A review now is fine practice; it counts towards retention from ${longDate(countsFrom)} (${policy.retentionDays} days after your last success on your own).`
               : "A different activity, on your own, a while after the first: this is what shows retention.",
     countsFrom,
   };

@@ -10,6 +10,7 @@
 import { whenReleased } from "../pointer.mjs";
 import { codeText } from "../code-text.mjs";
 import { moduleRows } from "../module-path.mjs";
+import { longDate } from "../ui-kit.mjs";
 import { codeStuckText, missesInARow } from "../next-step.mjs";
 import { createAtlasJsClient, JS_ENGINE_TEXT, loadAtlasJsRunnerConfig } from "./js-client.mjs";
 import {
@@ -714,7 +715,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
   function coursePassportHtml(course) {
     const evidence = evidenceNow(course);
     if (!evidence.verdicts.length) return "";
-    const rows = Object.values(evidence.skills).map((s) => `<tr data-practised="${s.attempts > 0}" data-forms-skill="${esc(s.id)}" data-forms-evidence="${s.status}"><td><strong>${esc(s.label)}</strong></td><td><span class="tag">${SKILL_LABELS[s.status]}</span></td><td>${s.attempts}</td><td>${s.lastEvidenceAt ? esc(s.lastEvidenceAt.slice(0, 10)) : "–"}</td></tr>`).join("");
+    const rows = Object.values(evidence.skills).map((s) => `<tr data-practised="${s.attempts > 0}" data-forms-skill="${esc(s.id)}" data-forms-evidence="${s.status}"><td><strong>${esc(s.label)}</strong></td><td><span class="tag">${SKILL_LABELS[s.status]}</span></td><td>${s.attempts}</td><td>${s.lastEvidenceAt ? longDate(s.lastEvidenceAt) : "–"}</td></tr>`).join("");
     return `<div class="section panel" id="${{ 4: "formsPassport", 5: "listsPassport", 6: "qualityPassport", 7: "serverPassport", 8: "measurePassport" }[course.module] ?? `module${course.module}Passport`}"><h2>ATLAS · ${esc(course.title)}</h2><p class="muted tiny">A skill counts when one saved test run passes every check linked to it. It is “on your own” if no help had been opened on that exercise. A hint stops counting after 7 days, once you start again from the original code; a solution you have seen always counts. These are practice records kept on this device, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">Test runs</th><th scope="col">Last shown</th></tr></thead><tbody>${rows}</tbody></table></div>${evidence.unrecognised ? `<p class="notice">${evidence.unrecognised} saved result${evidence.unrecognised === 1 ? "" : "s"} from another version of these exercises: kept, not counted.</p>` : ""}</div>`;
   }
 
