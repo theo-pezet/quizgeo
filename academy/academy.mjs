@@ -273,6 +273,7 @@ const isoDate = (v) => (typeof v === "string" && Number.isFinite(Date.parse(v)) 
 // Async Today/Learn refreshes must never swap the DOM between pointerdown and
 // click, which can swallow a navigation click on a slow device.
 let pointerHeld = false;
+let clickAwaited = false; // pressed, and the click not delivered yet
 let pointerReleaseTimer = null;
 let deferredRefreshRender = null;
 function flushDeferredRefreshRender() {
@@ -288,6 +289,7 @@ function renderWhenPointerFree(fn) {
 }
 document.addEventListener("pointerdown", () => {
   pointerHeld = true;
+  clickAwaited = true;
   if (pointerReleaseTimer) {
     clearTimeout(pointerReleaseTimer);
     pointerReleaseTimer = null;
@@ -302,11 +304,15 @@ const releasePointer = () => {
   pointerReleaseTimer = setTimeout(() => {
     pointerReleaseTimer = null;
     pointerHeld = false;
+    clickAwaited = false;
     flushDeferredRefreshRender();
   }, 0);
 };
 document.addEventListener("pointerup", releasePointer, true);
 document.addEventListener("pointercancel", releasePointer, true);
+document.addEventListener("click", (e) => {
+  if (e.isTrusted) clickAwaited = false;
+}, true);
 
 // Load real data for Today/Learn from the existing stores (read only). Until a
 // source has been read, its `*Loaded` flag is false: an unread store is never
@@ -3875,9 +3881,10 @@ function applyCodeSizeControl(value) {
 let tabWritable = false;
 // Python and ATLAS open their storage in the background: the page of another lab shows
 // nothing of theirs, and drawing it again would interrupt what is being typed there.
-// On its own pages a lab answers at once; elsewhere it waits for the click in progress.
+// A lab answers a click on its own pages at once. What ends in the background (a save, a
+// storage that opens) waits for the click in progress, which would be lost with its button.
 const labRerender = (lab, otherLab) => () => {
-  if (page.startsWith(lab)) return renderKeepingFocus();
+  if (page.startsWith(lab) && !clickAwaited) return renderKeepingFocus();
   renderWhenPointerFree(() => {
     if (!isFinanceWorkPage(page) && !page.startsWith(otherLab)) renderKeepingFocus();
   });

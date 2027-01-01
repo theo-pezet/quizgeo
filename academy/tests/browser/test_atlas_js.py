@@ -2511,7 +2511,8 @@ def wait_js_db(p, predicate, timeout=15000):
         except Exception as exc:
             last = exc
         time.sleep(0.05)
-    raise AssertionError(f"timed out waiting for JavaScript database state; last={last!r}")
+    shown = p.evaluate("[document.getElementById('atlasSaveStatus')?.dataset.saveState, document.getElementById('atlasSaveStatus')?.innerText]")
+    raise AssertionError(f"timed out waiting for JavaScript database state; the page says {shown}; last={last!r}")
 
 
 def js_doc_of(state):
