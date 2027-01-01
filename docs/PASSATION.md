@@ -1,6 +1,6 @@
 # Passation : l'app SkillTrail (quizgeo)
 
-État au 30 décembre 2026. Pour la prochaine conversation, **en local, sur l'ordinateur du propriétaire**. Lire ce fichier, puis `docs/CHAPITRES-EXPERTS.md` en entier (règles, format des chapitres, outils). `docs/GUIDE-DEV.txt` explique la construction de l'app.
+État au 1er janvier 2027. Pour la prochaine conversation, en local ou dans le cloud : commencer par `git fetch`, car les deux ont servi et `main` a pu avancer. Lire ce fichier, puis `docs/CHAPITRES-EXPERTS.md` en entier (règles, format des chapitres, outils). `docs/GUIDE-DEV.txt` explique la construction de l'app.
 
 ## 1. À faire en premier
 
@@ -14,15 +14,15 @@
    npm ci
    ```
 2. Lancer `bash tools/authoring/check.sh` : `types`, `contenu`, `reste` et `web` doivent afficher 0.
-3. Reprendre à la partie 3 : 8 chapitres de sécurité attendent d'être publiés.
+3. Reprendre à la partie 3.
 
 ## 2. Où on en est
 
-- **En ligne** : `main`, commit `2128bfe`, publié le 30 décembre 2026. Site, CI et mise à jour à distance réussis.
-- **Sur le téléphone du propriétaire** : mise à jour installée, il confirme que tout va bien et que sa progression est là.
+- **En ligne** : `main`, commit `78153a0` (8 chapitres de sécurité). Mise à jour à distance envoyée le 1er janvier 2027, réussie. Site et CI réussis.
+- **Sur le téléphone du propriétaire** : mise à jour précédente (`2128bfe`) installée, il confirme que tout va bien et que sa progression est là.
 - APK installé : 1.7.27. Il ne change pas : les nouveautés arrivent par mise à jour à distance.
 
-### Ce que contient cette mise à jour (`3fa9f7a`, `575e236`)
+### Ce que contenait la mise à jour du 30 décembre (`3fa9f7a`, `575e236`)
 
 | Sujet | Avant | Maintenant | Fichiers |
 |---|---|---|---|
@@ -38,11 +38,9 @@ Contrôlé : 573 + 59 tests réussis, `src/game` à 100 %, 15 pages ouvertes en 
 
 ## 3. La suite, déjà validée
 
-**La sécurité Web experte est écrite, pas publiée.** Les 8 chapitres (`sec-threat-1` à `sec-detect-1`, monde `secu-w4`) sont sur `contenu/qualite-questions`. Détail et faits datés à revoir : `docs/CHAPITRES-EXPERTS.md`.
+**La sécurité Web experte est écrite et publiée.** Les 8 chapitres (`sec-threat-1` à `sec-detect-1`, monde `secu-w4`) sont sur `main`. Détail et faits datés à revoir : `docs/CHAPITRES-EXPERTS.md`.
 
-Reste à faire :
-- publier, quand le propriétaire écrit « Publie » pour ce travail (partie 6) ;
-- la relecture des 8 chapitres est faite (5 et 6 par ChatGPT, les 6 autres par Claude seul) ; il reste à publier, seulement quand il écrit « Publie ».
+Relecture : 5 et 6 par ChatGPT, les 6 autres par Claude seul. Aucun prochain chapitre n'est décidé : demander au propriétaire.
 
 L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données, d'après la presse) a inspiré un cas inventé de `sec-api-1` (extraction en masse), qui ne la nomme pas. Le chiffre de 35 millions de propriétaires n'est pas confirmé. impots.gouv.fr n'était pas annoncé comme touché ; sa fermeture du 31 décembre au 4 janvier était une maintenance prévue.
 
@@ -53,7 +51,6 @@ L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données,
 ## 4. Travailler avec le propriétaire
 
 - Français simple, tutoiement, messages courts, **une question à la fois**. Pas de jargon sans explication.
-- Il veut travailler **en local**, pas dans le cloud.
 - Son but : apprendre le plus vite possible, pas que ce soit facile.
 - Ses mots habituels : « Écris le chapitre N », « Publie », « Prépare la relecture », « Pas maintenant ».
 - « Publie » vaut pour le travail en cours, pas pour les suivants.
