@@ -69,5 +69,5 @@ def test_a_laboratory_opens_after_an_update(page, site):
     wait_until(page, "!!document.getElementById('labLoadError')", 20000)
     said = page.inner_text("#labLoadError .notice")
     page.locator("#labLoadError [data-action='retry-load-lab-python']").click()
-    wait_until(page, "!!document.getElementById('pyImport')", 20000)  # the title is already there while it loads
+    page.wait_for_selector("#pyImport", state="attached", timeout=20000)  # through the reload; the title is already there while it loads
     assert "The Academy was updated while this page was open" in said, said
