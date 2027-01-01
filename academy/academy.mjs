@@ -4772,6 +4772,13 @@ window.addEventListener("pageshow", () => scheduleSaveIndicatorUpdate());
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) scheduleSaveIndicatorUpdate();
 });
+// Chrome offers to translate the page to a learner who reads another language:
+// "print" must not become "imprimer" in an example, an output or a sheet.
+const leaveCodeAlone = () => {
+  for (const e of document.querySelectorAll("pre, code, kbd, samp, table.sheet, .cm-editor")) if (e.getAttribute("translate") !== "no") e.setAttribute("translate", "no");
+};
+new MutationObserver(leaveCodeAlone).observe(document.body, { childList: true, subtree: true });
+leaveCodeAlone();
 const saveStateObserver = new MutationObserver(() => scheduleSaveIndicatorUpdate());
 for (const id of ["main", "warning", "recovery"]) {
   const el = $(id);

@@ -1184,7 +1184,9 @@ export function createPythonUI(ctx) {
       storage: health,
     };
   }
-  async function applyBackupText(text) {
+  const applyBackupText = (text) => savedOrUndone((s) => mergeBackup(s, text));
+  // A large write, announced only once the browser has it on disk.
+  async function savedOrUndone(write) {
     await prepare();
     const s = st();
     if (!ctx.writable() || s.readOnly()) throw Error("Python saving is disabled in this tab (read-only or another tab active).");
@@ -1195,7 +1197,7 @@ export function createPythonUI(ctx) {
     const before = structuredClone(s.data);
     let mutated = false;
     try {
-      const report = mergeBackup(s, text);
+      const report = write(s);
       mutated = true;
       await backing?.flush?.();
       if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
@@ -1922,7 +1924,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
       if (!entry) throw Error("No .py file to run in this archive.");
       let name = slug(root || fileName.replace(/\.zip$/i, "")) || "imported";
       for (let i = 2; s.project(name); i++) name = slug(root || "imported").slice(0, 36) + "-" + i;
-      s.startProject(name, entry, files);
+      await savedOrUndone(() => s.startProject(name, entry, files));
       pj.message = `Imported as ${name}: ${Object.keys(files).length} files${skipped.length ? `, ${skipped.length} system files skipped` : ""}. Entry point: ${entry}.`;
       return ctx.go("python:project:" + name, "#pyTitle");
     } catch (e) {
@@ -2159,12 +2161,15 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
       return importProject(f.name, bytes);
     }
     if (el.id !== "pyImport" || !el.files?.[0]) return;
-    const out = document.getElementById("pyImportResult");
+    const say = (text) => {
+      const out = document.getElementById("pyImportResult"); // the page may be drawn again meanwhile
+      if (out) out.textContent = text;
+    };
     try {
-      const r = mergeBackup(st(), await el.files[0].text());
-      out.textContent = `Imported: ${r.revisions} code version${r.revisions === 1 ? "" : "s"}, ${r.attempts} test run${r.attempts === 1 ? "" : "s"}, ${r.help} help record${r.help === 1 ? "" : "s"}; ${r.duplicates} already here.${r.conflicts.length ? ` ${r.conflicts.length} conflict${r.conflicts.length === 1 ? "" : "s"}: your current version was kept, the other one is in the history.` : ""}`;
+      const r = await applyBackupText(await el.files[0].text());
+      say(`Imported: ${r.revisions} code version${r.revisions === 1 ? "" : "s"}, ${r.attempts} test run${r.attempts === 1 ? "" : "s"}, ${r.help} help record${r.help === 1 ? "" : "s"}; ${r.duplicates} already here.${r.conflicts.length ? ` ${r.conflicts.length} conflict${r.conflicts.length === 1 ? "" : "s"}: your current version was kept, the other one is in the history.` : ""}`);
     } catch (e) {
-      out.textContent = "Nothing imported: " + e.message;
+      say("Nothing imported: " + e.message);
     }
     el.value = "";
   }
