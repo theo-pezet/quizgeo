@@ -1,4 +1,4 @@
-"""On a slow connection, pandas takes longer to arrive than the time a program may run."""
+"""Neither the arrival nor the start of pandas counts in the time a program may run."""
 import functools
 import time
 
@@ -29,9 +29,13 @@ def origins():
 @pytest.mark.skipif("pandas" not in serve_python.packages_present(), reason="pandas not fetched in this copy; the scientific workflow runs this test")
 def test_pandas_has_the_time_to_arrive(page):  # noqa: F811
     open_exercise(page)
-    page.fill("#pyCode", "import pandas as pd\nprint(pd.Series([1, 2]).sum())")
+    page.fill("#pyCode", "import time\nt = time.perf_counter()\nimport pandas as pd\nprint(pd.Series([1, 2]).sum(), time.perf_counter() - t < 0.5)")
     act(page, "py-run-py0.ctr")
     wait_until(page, "document.getElementById('pyStatus').textContent.startsWith('Loading pandas')", 10000)
-    wait_until(page, "document.getElementById('pyConsole').textContent.trim() === '3'", 60000)
+    seen = "['pyConsole', 'pyStatus', 'pyResult', 'pyExplain'].map((id) => document.getElementById(id).textContent)"
+    try:
+        wait_until(page, "document.getElementById('pyConsole').textContent.trim() === '3 True'", 60000)
+    except AssertionError:
+        raise AssertionError(f"the page shows {page.evaluate(seen)}")
     assert page.inner_text("#pyExplain") == ""
     assert page.errors == []

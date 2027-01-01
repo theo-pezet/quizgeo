@@ -48,7 +48,7 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 | `failed {reason}` | Python could not be loaded (the worker failed twice) |
 | `stdout` / `stderr {id, text}` | Output, in blocks of at most 16,000 characters, 100,000 per run in total, then a truncation note |
 | `tests {id, results:[{name, doc, ok, message, file?}], own}` | At most 50 results, each text field capped; `own: true` for a project's own test files (`file` names the test file) |
-| `loading {id, names}` | Added with the runner cache `…-v6`, at most once per run: packages are on their way. Their time (180 s at most) is not the learner's: `timeoutMs` starts again at `packages` |
+| `loading {id, names}` | Added with the runner cache `…-v6`, at most once per run: packages are on their way, then started (what the program imports from them). Their time (180 s at most) is not the learner's: `timeoutMs` starts again at `packages` |
 | `packages {id, names, ms}` | Scientific packages loaded for this run (tranche 4), and how long it took |
 | `figure {id, png}` | Base64 PNG of at most 1.5 MB, 3 per run. Displayed as `<img src="data:image/png;base64,…">`, never as HTML or SVG |
 | `written {id, files:[{path, size, text}], more}` | Added with the runner cache `…-v4`, once, after a successful run of a project's program (never its tests): the files created or changed under `/project`. At most 12 files, 200,000 characters each and 500,000 in total; `text` is `null` for a file that is too long or is not UTF-8 text; `more` counts the files left out. Same path rules as a project, any extension. Links, hidden files and `__pycache__` are left out |
