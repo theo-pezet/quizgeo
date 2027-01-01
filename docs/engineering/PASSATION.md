@@ -14,18 +14,15 @@
 
 | Objet | Référence |
 |---|---|
-| En ligne (QA privée) : QA13.1, depuis le 30 décembre | `0fdd7ffe1e84135409d037b543372358bff9131b`, tag `academy-qa/deploy-2026-12-30-qa13-1`, 43 contrôles externes sur 43 |
-| Produit épinglé par QA13.1 | `e5a0f2f90c287aea0d4e878424bc2af9925cd383` |
-| Retour arrière : QA13 | `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, tag `academy-qa/deploy-2026-12-29-qa13` |
-| **QA13.2, fusionnée le 1er janvier, pas en ligne** | `77a321bcf456a1c958d10b328a8b9ad1dc254003`, tête de `academy/checkpoint-qa` ([PR 238](https://github.com/theo-pezet/quizgeo/pull/238)), produit `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1` |
-| **Lot suivant, hors QA13.2** | [PR 239](https://github.com/theo-pezet/quizgeo/pull/239), branche `academy/known-limits` (prendre la tête de la branche) |
+| En ligne (QA privée) : QA13.2, depuis le 1er janvier | `77a321bcf456a1c958d10b328a8b9ad1dc254003`, tête de `academy/checkpoint-qa`, tag `academy-qa/deploy-2027-01-01-qa13-2`, 43 contrôles externes sur 43 |
+| Produit épinglé par QA13.2 | `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1` |
+| Retour arrière : QA13.1 | `0fdd7ffe1e84135409d037b543372358bff9131b`, tag `academy-qa/deploy-2026-12-30-qa13-1` |
+| **Lot suivant** | [PR 239](https://github.com/theo-pezet/quizgeo/pull/239), branche `academy/known-limits` (prendre la tête de la branche) |
 
-## 3. Prochaine action : QA13.2
+## 3. Prochaine action : lot de la PR 239
 
-1. Fait le 1er janvier : PR 238 fusionnée avec l'accord de Théo, 46 contrôles sur 46 verts. La PR 237 est fusionnée avec elle.
-2. Théo télécharge une sauvegarde depuis la page Backup.
-3. Avec son accord, créer le tag `academy-qa/deploy-AAAA-MM-JJ-qa13-2` sur `77a321bcf456a1c958d10b328a8b9ad1dc254003`. Lui seul approuve le déploiement.
-4. Vérifier la version en ligne, puis préparer le lot de la PR 239.
+1. QA13.2 est en ligne depuis le 1er janvier. Théo vérifie encore sur son appareil (les contrôles externes ne passent pas la connexion).
+2. Avec son accord, préparer la version suivante avec la PR 239 (voir la partie 4). Elle corrige des frappes et des clics perdus, présents en ligne.
 
 Contenu de QA13.2 :
 
@@ -46,13 +43,13 @@ Limites connues, non bloquantes :
 
 1. Paquet : une nouvelle branche épingle le nouveau produit dans `academy/tools/build-qa.py` et `verify-qa.py`, avec `fixes: []`. Lire `academy/DEPLOY-QA.md`.
 2. PR vers `academy/checkpoint-qa`, tous les contrôles verts, puis fusion. Le commit à taguer **doit** être un ancêtre de cette branche, sinon le déploiement s'arrête.
-3. Donner à Théo le lien de création de version, tag `academy-qa/deploy-AAAA-MM-JJ-nom`, puis le lien du workflow `academy-qa-deploy.yml`. **Lui seul** crée le tag et approuve.
+3. Donner à Théo le lien de création de version, tag `academy-qa/deploy-AAAA-MM-JJ-nom`, puis le lien du workflow `academy-qa-deploy.yml`. Claude peut aussi pousser le tag, seulement sur un oui explicite. **Théo seul** approuve.
 4. Lire le journal : tous les contrôles externes doivent être bons. Ils ne vont pas derrière la connexion ; Théo vérifie sur son appareil.
 5. Avant : lui demander de télécharger une sauvegarde.
 
 ## 5. Programme, dans l'ordre
 
-1. QA13.1 : livrée le 30 décembre.
+1. QA13.1 livrée le 30 décembre, QA13.2 le 1er janvier.
 2. Premières minutes d'un débutant : le défaut principal est corrigé dans QA13.2. **Reste : trois vrais débutants, trouvés par Théo.**
 3. Sauvegarde en ligne : plan écrit, `docs/engineering/PLAN-SAUVEGARDE-EN-LIGNE.md`. Aucune construction sans les décisions de Théo.
 4. Lien mobile–Academy : l'essai ROAS est dans QA13.2. Décider ensuite de l'étendre ou de l'enlever. Le mobile est lu, jamais modifié.
@@ -83,7 +80,7 @@ Terminé : Théo est revenu le 1er janvier 2027. Du 30 décembre à son retour, 
 ## 9. Outils
 
 - Plugins souhaités par Théo dans le cloud : Ponytail (coût et code plus court), Graphify (carte du code), éventuellement agent-skills. Ils s'ajoutent à son compte sur claude.ai/customize/plugins et se chargent au démarrage d'une session. Ceux de son ordinateur ne suivent pas.
-- La session ne peut pas créer de tag ni supprimer de branche distante. Le GraphQL de GitHub est indisponible : utiliser `gh api repos/...`.
+- Sur l'ordinateur de Théo, la session peut pousser un tag (fait pour QA13.2) ; une session cloud ne le pouvait pas. Ne pas supprimer de branche distante sans accord. Le GraphQL de GitHub est indisponible : utiliser `gh api repos/...`.
 
 ## 10. Où lire la suite
 
