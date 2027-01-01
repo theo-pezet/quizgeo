@@ -93,6 +93,7 @@ let MAX_GLOBAL_BACKUP_BYTES = 20_000_000;
 let VERSION_V1 = 1;
 let VERSION_V2 = 2;
 let buildGlobalBackup = null;
+let pythonWithinLimit = null;
 let parseGlobalBackup = null;
 let previewGlobalImport = null;
 let serializeGlobalBackup = null;
@@ -2876,6 +2877,7 @@ async function exportGlobal({ version = null } = {}) {
       ? "Preparing global version 2 backup: waiting for Finance, Python and ATLAS saves to finish…"
       : "Preparing global version 1 compatibility backup: waiting for Python saves to finish…";
   if (page === "backup") render();
+  let olderVersions = 0;
   try {
     const at = new Date().toISOString();
     if (targetVersion === VERSION_V2) {
@@ -2887,7 +2889,8 @@ async function exportGlobal({ version = null } = {}) {
       }
       if (!store.save()) throw Error("Finance data could not be saved and confirmed in browser storage. No complete global version 2 backup was produced.");
       const finance = exportBundle(store.raw(), state, at);
-      const python = await pythonUI.exportCompleteBackup(at);
+      const { python, setAside } = pythonWithinLimit(await pythonUI.exportCompleteBackup(at), VERSION_V2);
+      olderVersions = setAside;
       const atlas = await atlasUI.exportCompleteBackup(at);
       const preferences = readPreferences(prefStorage());
       const envelope = buildGlobalBackup({ version: VERSION_V2, finance, python, atlas: atlas.backup, preferences, exportedAt: at });
@@ -2903,7 +2906,8 @@ async function exportGlobal({ version = null } = {}) {
         backupStatusText = `Global version 2 backup download started (${at.slice(0, 10)}), but it was not a confirmed complete backup of current work: ${assessment.caveats.join(" ")} The file is still a valid global version 2 download for the confirmed data it contains.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
       }
     } else {
-      const python = await pythonUI.exportNativeBackup(at);
+      const { python, setAside } = pythonWithinLimit(await pythonUI.exportNativeBackup(at), VERSION_V1);
+      olderVersions = setAside;
       const finance = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
       const envelope = buildGlobalBackup({ version: VERSION_V1, finance, python, preferences: readPreferences(prefStorage()), exportedAt: at });
       const text = serializeGlobalBackup(envelope);
@@ -2918,6 +2922,7 @@ async function exportGlobal({ version = null } = {}) {
         backupStatusText = `Global version 1 compatibility backup download started (${at.slice(0, 10)}), but it was not a confirmed complete backup of current work: ${assessment.caveats.join(" ")} The file remains a valid QA6-compatible download and excludes ATLAS.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
       }
     }
+    if (olderVersions) backupStatusText += ` To keep the file within its limit, ${olderVersions.toLocaleString("en-GB")} older version${olderVersions === 1 ? "" : "s"} of your Python code stay${olderVersions === 1 ? "s" : ""} on this device only. Your current code and your results are all in the file; the Python backup has every version.`;
   } catch (e) {
     backupStatusKind = "error";
     backupStatusText = "Global export failed: " + (e?.message ?? e) + " No complete global backup was produced.";
@@ -4040,6 +4045,7 @@ function ensureGlobalBackup() {
       VERSION_V1 = m.VERSION_V1;
       VERSION_V2 = m.VERSION_V2;
       buildGlobalBackup = m.buildGlobalBackup;
+      pythonWithinLimit = m.pythonWithinLimit;
       parseGlobalBackup = m.parseGlobalBackup;
       previewGlobalImport = m.previewGlobalImport;
       serializeGlobalBackup = m.serializeGlobalBackup;
