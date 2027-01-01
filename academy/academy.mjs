@@ -3875,7 +3875,9 @@ function applyCodeSizeControl(value) {
 let tabWritable = false;
 // Python and ATLAS open their storage in the background: the page of another lab shows
 // nothing of theirs, and drawing it again would interrupt what is being typed there.
-const labRerender = (otherLab) => () => {
+// On its own pages a lab answers at once; elsewhere it waits for the click in progress.
+const labRerender = (lab, otherLab) => () => {
+  if (page.startsWith(lab)) return renderKeepingFocus();
   renderWhenPointerFree(() => {
     if (!isFinanceWorkPage(page) && !page.startsWith(otherLab)) renderKeepingFocus();
   });
@@ -3893,7 +3895,7 @@ const pythonCtx = {
     }
   },
   writable: () => tabWritable,
-  rerender: labRerender("atlas"),
+  rerender: labRerender("python", "atlas"),
   onNativeExportInitiated: (scope) => recordExportDownload(scope),
 };
 const atlasCtx = {
@@ -3902,7 +3904,7 @@ const atlasCtx = {
   heading: (...a) => heading(...a),
   go: (t, f) => go(t, f),
   writable: () => tabWritable,
-  rerender: labRerender("python"),
+  rerender: labRerender("atlas", "python"),
   onNativeExportInitiated: (scope) => recordExportDownload(scope),
   isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
 };
