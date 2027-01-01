@@ -2511,7 +2511,8 @@ def wait_js_db(p, predicate, timeout=15000):
         except Exception as exc:
             last = exc
         time.sleep(0.05)
-    raise AssertionError(f"timed out waiting for JavaScript database state; last={last!r}")
+    shown = p.evaluate("[document.getElementById('atlasSaveStatus')?.dataset.saveState, document.getElementById('atlasSaveStatus')?.innerText]")
+    raise AssertionError(f"timed out waiting for JavaScript database state; the page says {shown}; last={last!r}")
 
 
 def js_doc_of(state):
@@ -5108,6 +5109,8 @@ def test_dom_review01_dom001_scope_isolation_with_persistent_module3_and_module2
     # Saved Module 2 draft, revision and evaluated attempt with real storage.
     jspage.click("#atlasJsLoadActivityStarter")
     wait_until(jspage, "document.getElementById('atlasJsCode')?.value.includes('productPriceLabel')")
+    # Typing before this save ends replaces it, on purpose: the newer code wins.
+    wait_js_db(jspage, lambda s: any(r["kind"] == "start" for r in js_section(s).get("revisions", {}).get("atlas.js-variables-types", [])))
     snap = run_curriculum_tests(jspage, code=M2_CODE, activity="atlas.js-variables-types")
     assert snap["status"] == "passed" and snap["outcome"] == "independent"
     wait_until(jspage, "document.getElementById('atlasJsCurriculumSaveNotice')?.innerText.includes('Saved on this device')")

@@ -127,6 +127,8 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     view.busy = null;
     view.message = message;
     paint();
+    // The news: what went wrong, else what the code gave, else the verdict.
+    ($("lessonError") ?? $("lessonOutput") ?? $(view.run ? "lessonPreview" : message ? "lessonMessage" : "lessonResultsPanel"))?.scrollIntoView?.({ block: "nearest" });
   }
   async function begin(kind, message) {
     const mine = ++ticket;
@@ -204,7 +206,8 @@ export function createLessons({ esc, btn, go, requested, persistence, statusHtml
     view.console = [...view.console, ...answer.result.console].slice(-100);
     if (answer.result.status !== "ok") return showFailure(answer.result, view.ranCode);
     showPage(answer.result);
-    stopWith(view.message);
+    view.busy = null;
+    paint();
   }
 
   async function test() {

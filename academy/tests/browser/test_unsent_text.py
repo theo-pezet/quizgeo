@@ -61,3 +61,29 @@ def test_budget_decision_can_be_brought_back(i05_browser, i05_origins):  # noqa:
         assert page.errors == []
     finally:
         ctx.close()
+
+
+def test_the_save_status_does_not_stay_on_loading(i05_browser, i05_origins):  # noqa: F811
+    ctx, page = _page(i05_browser, i05_origins)
+    try:
+        _open_qbr_recommend(page)  # straight to a Finance page, before the other labs are open
+        wait_until(page, SAVED % "saved", 5000)
+    finally:
+        ctx.close()
+
+
+def test_the_figures_of_a_case_are_still_there_after_a_reload(i05_browser, i05_origins):  # noqa: F811
+    ctx, page = _page(i05_browser, i05_origins)
+    try:
+        _open_deep_work(page)
+        page.locator("#answers input").nth(0).fill("12.50")
+        page.locator("#answers input").nth(3).fill("4")
+        _reload(page)
+        page.locator("#today-resume .btn.primary").click()
+        page.wait_for_selector("#answers")
+        assert [page.locator("#answers input").nth(i).input_value() for i in (0, 1, 3)] == ["12.50", "", "4"]
+        act(page, "next")  # another case has other figures
+        assert page.locator("#answers input").nth(0).input_value() == ""
+        assert page.errors == []
+    finally:
+        ctx.close()

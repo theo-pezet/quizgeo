@@ -23,7 +23,7 @@ import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { openGame, simOf } from "./games.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
-import { offerHtml, unsent } from "./unsent.mjs";
+import { answers, offerHtml, unsent } from "./unsent.mjs";
 import { isAtlasHosted, isAtlasJsWorkspaceRequested, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
 import { itemOf, lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
 import { PY_MODULE_CATALOG as PY_MODULES_CATALOG, PY_EXERCISE_CATALOG, PY_PARTS_CATALOG, PY_AFTER_FIRST_LINES } from "./python/content/catalog.mjs";
@@ -273,6 +273,7 @@ const isoDate = (v) => (typeof v === "string" && Number.isFinite(Date.parse(v)) 
 // Async Today/Learn refreshes must never swap the DOM between pointerdown and
 // click, which can swallow a navigation click on a slow device.
 let pointerHeld = false;
+let clickAwaited = false; // pressed, and the click not delivered yet
 let pointerReleaseTimer = null;
 let deferredRefreshRender = null;
 function flushDeferredRefreshRender() {
@@ -288,6 +289,7 @@ function renderWhenPointerFree(fn) {
 }
 document.addEventListener("pointerdown", () => {
   pointerHeld = true;
+  clickAwaited = true;
   if (pointerReleaseTimer) {
     clearTimeout(pointerReleaseTimer);
     pointerReleaseTimer = null;
@@ -302,11 +304,15 @@ const releasePointer = () => {
   pointerReleaseTimer = setTimeout(() => {
     pointerReleaseTimer = null;
     pointerHeld = false;
+    clickAwaited = false;
     flushDeferredRefreshRender();
   }, 0);
 };
 document.addEventListener("pointerup", releasePointer, true);
 document.addEventListener("pointercancel", releasePointer, true);
+document.addEventListener("click", (e) => {
+  if (e.isTrusted) clickAwaited = false;
+}, true);
 
 // Load real data for Today/Learn from the existing stores (read only). Until a
 // source has been read, its `*Loaded` flag is false: an unread store is never
@@ -356,6 +362,7 @@ function refreshTodayData(force = false) {
       );
     }
     await Promise.allSettled(jobs);
+    scheduleSaveIndicatorUpdate(); // a store may have opened behind a page that is not drawn again
     if (seq === todayRefreshSeq) {
       todayRefresh = null;
       const changed = JSON.stringify(todayData) !== before;
@@ -833,13 +840,15 @@ function pythonCandidates() {
   return out;
 }
 
+// Without its engine, only the web modules that run no JavaScript are offered.
+const readyJsModules = (s) => (s?.jsModules ?? []).filter((m) => s.jsAvailable === true || m.noEngine);
 function atlasCandidates() {
   const out = [];
   const s = todayData.atlas;
   if (!s) return out;
   const ordered = [
     ...ATLAS_MODULES.map((m, number) => ({ number, items: ATLAS_WORK_ITEMS.filter((w) => w.moduleId === m.id).map((w) => ({ id: w.id, title: w.title, action: "atlas-open-" + w.id, passed: (s.htmlAttempts ?? []).some((a) => a?.passed && a.activityId === w.id) })) })),
-    ...(s.jsAvailable === true ? s.jsModules ?? [] : []),
+    ...readyJsModules(s),
   ];
   const steps = modulesToFollow(ordered).flatMap((m) => m.items);
   const nextOf = (id, ok) => {
@@ -898,28 +907,26 @@ function atlasCandidates() {
   // JavaScript candidates exist only when the JavaScript modules are truly
   // available (requested gate AND ready Runner configuration). Preserved JS
   // records stay in storage/backups and are reported honestly by todayPage.
-  if (s.jsAvailable === true) {
-    for (const module of s.jsModules ?? []) {
-      for (const item of module.items) {
-        const draftAt = isoDate(item.draftAt);
-        const attemptAt = isoDate(item.attemptAt);
-        if (!draftAt && !attemptAt) continue;
-        const edited = Boolean(draftAt && (!attemptAt || Date.parse(draftAt) > Date.parse(attemptAt)));
-        out.push({
-          rank: edited ? 0 : 1,
-          at: edited ? draftAt : attemptAt,
-          labOrder: 2,
-          key: "atlas-js:" + item.id,
-          lab: `ATLAS · Module ${module.number}`,
-          title: item.title,
-          detail: edited
-            ? `Saved Module ${module.number} JavaScript draft — ${attemptAt ? "edited since the last tests, not tested yet" : "not tested yet"}.`
-            : `Last tests saved on this device · ${item.lastPassed ? "passed" : "not yet complete"}.`,
-          action: item.action,
-          cta: "Resume →",
-          next: nextOf(item.id, !edited && item.lastPassed),
-        });
-      }
+  for (const module of readyJsModules(s)) {
+    for (const item of module.items) {
+      const draftAt = isoDate(item.draftAt);
+      const attemptAt = isoDate(item.attemptAt);
+      if (!draftAt && !attemptAt) continue;
+      const edited = Boolean(draftAt && (!attemptAt || Date.parse(draftAt) > Date.parse(attemptAt)));
+      out.push({
+        rank: edited ? 0 : 1,
+        at: edited ? draftAt : attemptAt,
+        labOrder: 2,
+        key: "atlas-js:" + item.id,
+        lab: `ATLAS · Module ${module.number}`,
+        title: item.title,
+        detail: edited
+          ? `Saved Module ${module.number} JavaScript draft — ${attemptAt ? "edited since the last tests, not tested yet" : "not tested yet"}.`
+          : `Last tests saved on this device · ${item.lastPassed ? "passed" : "not yet complete"}.`,
+        action: item.action,
+        cta: "Resume →",
+        next: nextOf(item.id, !edited && item.lastPassed),
+      });
     }
   }
   return out;
@@ -2073,6 +2080,7 @@ function practice(train) {
   const d = scenario(state, mode),
     r = results[mode],
     p = state.pending[mode];
+  drafts[mode] = { ...(p && answers.of(mode, p.id)), ...drafts[mode] };
   const rows = [
     ["Net revenue", d.revenue],
     ["Cost of goods sold", d.cogs],
@@ -2150,7 +2158,7 @@ function reworkList() {
   });
   const py = (Array.isArray(python?.attempts) ? python.attempts : []).map((a) => pyExerciseById[a?.exerciseId] && { key: "py:" + a.exerciseId, lab: "Python", title: pyExerciseById[a.exerciseId].title, action: "py-open-" + a.exerciseId, at: a.at, ok: Boolean(a.ok) });
   const html = (atlas?.htmlAttempts ?? []).map((a) => atlasWorkItem(a.activityId) && { key: "atlas:" + a.activityId, lab: "ATLAS · Web development", title: atlasWorkItem(a.activityId).title, action: "atlas-open-" + a.activityId, at: a.at, ok: a.passed });
-  const js = (atlas?.jsAvailable === true ? atlas.jsModules ?? [] : []).flatMap((m) => m.items).map((i) => ({ key: "atlas:" + i.id, lab: "ATLAS · Web development", title: i.title, action: i.action, at: i.attemptAt, ok: i.lastPassed }));
+  const js = readyJsModules(atlas).flatMap((m) => m.items).map((i) => ({ key: "atlas:" + i.id, lab: "ATLAS · Web development", title: i.title, action: i.action, at: i.attemptAt, ok: i.lastPassed }));
   return toRework([...finance, ...py, ...html, ...js].filter((r) => r && isoDate(r.at)));
 }
 const REWORK_SHOWN = 5;
@@ -2256,8 +2264,11 @@ function go(target, focus = "h1") {
   if (el) {
     if (!el.matches("button,input")) el.tabIndex = -1;
     el.focus();
+    // Taller than the screen, it is read from its first line.
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
   }
-  if (focus === "h1") window.scrollTo(0, 0);
+  // WebKit does not always scroll to a focused title.
+  if (focus === "h1" || el?.matches("h1")) window.scrollTo(0, 0);
 }
 // The Light lesson reveals the method step by step: step 0 is context only,
 // step 1 shows the formula (a reference), steps 2–3 solve an example
@@ -2695,7 +2706,7 @@ function pythonCopyPanelHtml() {
   if (!globalBusy) {
     if (s.canDownload) buttons.push(btn(s.downloadLabel || "Download this copy", "python-copy-download"));
     if (s.canAdd) buttons.push(btn("Add this work", "python-copy-add", true));
-    if (s.canKeep) buttons.push(btn("Keep it aside", "python-copy-aside"));
+    if (s.canKeep) buttons.push(btn(s.keepLabel || "Keep it aside", "python-copy-aside"));
     if (s.canContinue) buttons.push(btn("Continue with this copy", "python-copy-continue", true));
   } else {
     buttons.push('<span class="tag">Working.</span>');
@@ -2772,6 +2783,18 @@ function backupPage() {
   <p class="tiny muted">Finance (localStorage), Python (IndexedDB), ATLAS (dedicated IndexedDB) and preferences are separate browser stores and engines: an import is applied section by section with a small SHA-256-bound recovery journal, not as one cross-engine transaction. If an import fails or the page closes early, select the same backup again to finish; already imported records are skipped. Global version 1 backups and journals remain readable and importable.</p>`)}</div>`
   );
 }
+// What a button did is said at the top of the page; the button may be far below.
+function showBackupNews() {
+  if (page !== "backup") return;
+  render();
+  // Between a preview and its import, only a failure leaves the import button.
+  if (globalImport && backupStatusKind !== "error") return;
+  const el = $("globalOutcome") ?? $("backupStatus");
+  if (!el?.textContent) return;
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+  if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+}
 async function handlePythonCopyAction(action) {
   if (globalBusy) return;
   if (action === "python-copy-download") {
@@ -2794,7 +2817,7 @@ async function handlePythonCopyAction(action) {
   backupStatusText = action === "python-copy-add"
     ? "Adding the older Python copy to your saved work..."
     : action === "python-copy-aside"
-      ? "Keeping the older Python copy aside..."
+      ? "Updating the older Python copy..."
       : "Preparing to continue with this copy...";
   if (page === "backup") render();
   let reload = false;
@@ -2816,7 +2839,7 @@ async function handlePythonCopyAction(action) {
     backupStatusText = (action === "python-copy-add"
       ? "Add this work failed: "
       : action === "python-copy-aside"
-        ? "Keep it aside failed: "
+        ? "The older Python copy was not updated: "
         : "Continue failed: ") + (e?.message ?? e);
     refreshTodayData(true);
   } finally {
@@ -2900,7 +2923,7 @@ async function exportGlobal({ version = null } = {}) {
     backupStatusText = "Global export failed: " + (e?.message ?? e) + " No complete global backup was produced.";
   } finally {
     globalBusy = false;
-    if (page === "backup") render();
+    showBackupNews();
   }
 }
 async function exportPythonOnly() {
@@ -2924,7 +2947,7 @@ async function exportPythonOnly() {
     backupStatusText = "Python export failed: " + (e?.message ?? e) + " No Python backup was produced.";
   } finally {
     globalBusy = false;
-    if (page === "backup") render();
+    showBackupNews();
   }
 }
 async function exportAtlasOnly() {
@@ -2948,7 +2971,7 @@ async function exportAtlasOnly() {
     backupStatusText = "ATLAS export failed: " + (e?.message ?? e) + " No ATLAS backup was produced.";
   } finally {
     globalBusy = false;
-    if (page === "backup") render();
+    showBackupNews();
   }
 }
 async function handleGlobalFile(input) {
@@ -3134,8 +3157,7 @@ async function confirmGlobalImport() {
   } else {
     globalOutcome = { kind: "error", title: result.partial ? "Global import incomplete — review the section results." : "Global import failed — no success was saved.", lines };
   }
-  render();
-  $("globalOutcome")?.querySelector("p")?.focus?.();
+  showBackupNews();
 }
 document.addEventListener("change", async (e) => {
   if (e.target.id === "globalImportFile") {
@@ -3246,7 +3268,11 @@ document.addEventListener("input", (e) => {
   if (t.id === "wordSearch" && $("tradeWords")) $("tradeWords").innerHTML = tradeWordsHtml(t.value);
   if (t.id === "webSearch" && $("webNotes")) $("webNotes").innerHTML = webNotesHtml(t.value);
   if (t.id === "search" && $("formulaList")) $("formulaList").innerHTML = formulaItems(t.value);
-  if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
+  if (t.form?.id === "answers") {
+    drafts[mode][t.name] = t.value;
+    const { note: _, ...figures } = drafts[mode]; // the recommendation has its own copy
+    answers.keep(mode, state.pending[mode]?.id, figures);
+  }
   if (t.id === "decision") {
     drafts.pro.note = t.value;
     unsent.keep(t.dataset.unsent, t.value);
@@ -3286,6 +3312,7 @@ document.addEventListener("submit", (e) => {
     return;
   }
   results[mode] = submit(state, mode, values);
+  answers.sent(mode);
   const saved = mode === "pro" && drafts.pro.note !== undefined ? note() : store.save();
   if (saved) drafts[mode] = {};
   go("workspace", "#review");
@@ -3574,6 +3601,7 @@ document.addEventListener("click", (e) => {
         return;
       }
       drafts[mode] = {};
+      answers.sent(mode);
       delete results[mode];
       setMode(mode);
       break;
@@ -3627,7 +3655,7 @@ document.addEventListener("click", (e) => {
         backupStatusKind = "error";
         backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
       }
-      if (page === "backup") render();
+      showBackupNews();
       break;
     }
     case "global-export-python":
@@ -3851,6 +3879,16 @@ function applyCodeSizeControl(value) {
   if (page === "settings") settingsPrefStatus(ok ? "" : "This device preference could not be saved in browser storage.");
 }
 let tabWritable = false;
+// Python and ATLAS open their storage in the background: the page of another lab shows
+// nothing of theirs, and drawing it again would interrupt what is being typed there.
+// A lab answers a click on its own pages at once. What ends in the background (a run, a
+// save that fails) waits for the click in progress, which would be lost with its button.
+const labRerender = (lab, otherLab) => () => {
+  if (page.startsWith(lab) && !clickAwaited) return renderKeepingFocus();
+  renderWhenPointerFree(() => {
+    if (!isFinanceWorkPage(page) && !page.startsWith(otherLab)) renderKeepingFocus();
+  });
+};
 const pythonCtx = {
   esc: (x) => esc(x),
   btn: (...a) => btn(...a),
@@ -3864,7 +3902,7 @@ const pythonCtx = {
     }
   },
   writable: () => tabWritable,
-  rerender: () => renderKeepingFocus(),
+  rerender: labRerender("python", "atlas"),
   onNativeExportInitiated: (scope) => recordExportDownload(scope),
 };
 const atlasCtx = {
@@ -3873,7 +3911,7 @@ const atlasCtx = {
   heading: (...a) => heading(...a),
   go: (t, f) => go(t, f),
   writable: () => tabWritable,
-  rerender: () => renderKeepingFocus(),
+  rerender: labRerender("atlas", "python"),
   onNativeExportInitiated: (scope) => recordExportDownload(scope),
   isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
 };
@@ -4331,11 +4369,10 @@ function ensureLearnAtlas() {
   if (!atlasUI || atlasRuntime) return;
   if (labLoadState.atlas.status === "loading") return;
   labLoadState.atlas = { status: "loading", error: null };
-  void loadAtlasRuntime().then(() => {
-    if (page === "learn" && learnTab === "atlas") renderKeepingFocus();
-  }).catch(() => {
+  const redraw = () => renderWhenPointerFree(() => {
     if (page === "learn" && learnTab === "atlas") renderKeepingFocus();
   });
+  void loadAtlasRuntime().then(redraw, redraw);
 }
 // The Learn page offers the Python Workspace row. Opening it must never show
 // an empty or half-loaded workspace: start loading the runtime as soon as the

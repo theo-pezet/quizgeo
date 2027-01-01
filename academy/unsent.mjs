@@ -48,6 +48,37 @@ export function createUnsent(storage = () => globalThis.sessionStorage) {
   };
 }
 export const unsent = createUnsent();
+
+// Answers typed in an exercise but not checked. They are put back by
+// themselves: nothing saved competes with them. `of` is the open case; its
+// answers never go to another one, which has other figures.
+const ANSWERS_KEY = "skilltrail.academy.finance.answers.v1";
+export function createAnswers(storage = () => globalThis.sessionStorage) {
+  let kept = {};
+  try {
+    const saved = JSON.parse(storage().getItem(ANSWERS_KEY) ?? "{}");
+    const text = (v) => v && typeof v === "object" && !Array.isArray(v) && Object.values(v).every((x) => typeof x === "string");
+    kept = Object.fromEntries(Object.entries(saved ?? {}).filter(([, a]) => typeof a?.of === "string" && text(a.values)));
+  } catch {}
+  const write = () => {
+    try {
+      if (Object.keys(kept).length) storage().setItem(ANSWERS_KEY, JSON.stringify(kept));
+      else storage().removeItem(ANSWERS_KEY);
+    } catch {} // the answers are still on screen
+  };
+  return {
+    keep(slot, of, values) {
+      kept[slot] = { of, values: { ...values } };
+      write();
+    },
+    of: (slot, of) => (kept[slot]?.of === of ? { ...kept[slot].values } : undefined),
+    sent(slot) {
+      delete kept[slot];
+      write();
+    },
+  };
+}
+export const answers = createAnswers();
 export const wordCount = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0);
 export function offerHtml(id, savedText) {
   const text = unsent.offer(id, savedText);

@@ -4,6 +4,7 @@
 // the local copy untouched and downloadable; Continue is only for a browser
 // that has never used IndexedDB for Python.
 import {
+  FALLBACK_KEY,
   FALLBACK_MARKER_VERSION,
   LEGACY_KEY,
   fallbackMarkerProof,
@@ -114,6 +115,21 @@ export function copyStatus({ report, legacy, savedData, writable = true, storeRe
   }
 
   if (offline && !legacyUnreadable) {
+    if (report?.idbUsed && report.fallbackWritable && writable && !storeReadOnly) {
+      return {
+        kind: "offline-saving",
+        title: "Python is saved in this browser's older storage for now",
+        message: "IndexedDB is unavailable right now. You can keep working: new Python work is saved in the older storage of this browser, and is added to your saved work when IndexedDB returns. A complete backup is not possible until then.",
+        readable: shape.readable,
+        counts: shape.counts,
+        canDownload: raw != null,
+        downloadLabel: "Download this copy",
+        canAdd: false,
+        canKeep: false,
+        canContinue: false,
+        readOnly: false,
+      };
+    }
     if (report?.idbUsed) {
       return {
         kind: "offline-blocked",
@@ -200,12 +216,13 @@ export function copyStatus({ report, legacy, savedData, writable = true, storeRe
     return {
       kind: "unresolved-missing",
       title: "Older Python copy not found",
-      message: "An older Python copy was recorded, but its text is no longer on this device. Saved Python work is unchanged and can still be exported.",
+      message: "An older Python copy was recorded, but its text is no longer on this device, so it cannot be added. Your saved Python work is unchanged. \"Continue without it\" makes complete backups possible again.",
       readable: false,
       counts: null,
       canDownload: false,
       canAdd: false,
-      canKeep: false,
+      canKeep: true,
+      keepLabel: "Continue without it",
       canContinue: false,
       readOnly: false,
     };
@@ -364,7 +381,18 @@ export async function keepLocalCopyAsideAction({ backing, legacy, report, writab
     if (backing?.error?.()) throw Error(backing.error()?.message ?? String(backing.error()));
   }
   const text = readLocalCopy(legacy);
-  if (text == null) throw Error("The older Python copy is no longer on this device, so there is nothing to keep aside.");
+  if (text == null) {
+    // Nothing is left to protect but the marker. A copy that comes back without it is asked about again.
+    legacy.removeItem(FALLBACK_KEY);
+    if (readFallbackMarker(legacy)) throw Error("The record of the missing copy could not be cleared. Nothing was changed.");
+    clearResolvedReport(report, null);
+    report.fallbackMarker = null;
+    return {
+      ok: true,
+      needsReload: false,
+      message: "The older Python copy is no longer on this device, so nothing was kept aside. Your saved work is unchanged. Complete backups are available again.",
+    };
+  }
   const hash = sha256Sync(text);
   const previous = readFallbackMarker(legacy);
   const at = now();

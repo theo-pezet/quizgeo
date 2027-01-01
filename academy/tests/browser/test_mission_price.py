@@ -32,3 +32,18 @@ def test_the_usual_mistakes_are_named(page):
     text = page.locator("#review").inner_text()
     for said in ("write a minus sign", "The north is smaller", "still holds the season", "The south lost 8% too"):
         assert said in text, text
+
+
+def test_a_long_correction_starts_with_its_verdict_on_a_phone(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    act(page, "mission")
+    act(page, "l-lesson-mission.price")
+    act(page, "l-item-mission.price|trial")
+    for key, value in (("south", "8"), ("alone", "226"), ("effect", "-17.2")):
+        page.fill(f'#item input[name="{key}"]', value)
+    page.locator("#item input[type=radio]").nth(0).check()
+    page.click("#item button.primary")
+    verdict = page.locator("#review h2").bounding_box()
+    assert "0/4 correct" in page.locator("#review h2").inner_text()
+    assert 0 <= verdict["y"] <= 400
+    assert page.locator("#review").bounding_box()["height"] > 844, "this case is about a correction taller than the screen"
