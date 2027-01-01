@@ -1,4 +1,4 @@
 {
-  "comment": "QA13.3 packaging: the approved product P13.3 pinned by build-qa.py and verify-qa.py is 8031f2eeb15154c0c5efd050f90c2887235afea1 (QA13.2 plus the fixes of pull request 239). The deployed QA13.2 pin 0c5627d002b8baf6a0a993d94e8ae0e985bf06f1 is refused. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA13.4 packaging: the approved product P13.4 pinned by build-qa.py and verify-qa.py is 0565cd58ea147a3d9337375928b47f7f75d08856 (QA13.3 plus the fixes of pull request 241). The deployed QA13.3 pin 8031f2eeb15154c0c5efd050f90c2887235afea1 is refused. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }
