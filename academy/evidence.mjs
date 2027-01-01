@@ -49,6 +49,19 @@ export const POLICY = Object.freeze({
 
 const DAY = 86400000;
 
+// The helps of each attempt, and under null those seen with no exercise open.
+// The list only grows: what was read stays, and only the new ones are added.
+const indexes = new WeakMap();
+export function helpsByAttempt(events) {
+  let index = indexes.get(events);
+  if (!index || index.read > events.length) indexes.set(events, (index = { read: 0, of: new Map() }));
+  for (; index.read < events.length; index.read++) {
+    const e = events[index.read], id = e.attemptId;
+    (index.of.get(id) ?? index.of.set(id, []).get(id)).push(e);
+  }
+  return index.of;
+}
+
 // Level reached by one attempt on one skill, or null if the attempt did
 // not evaluate that skill. A wrong answer is level 0: the learner saw the
 // correction.
@@ -58,12 +71,14 @@ export function attemptLevel(attempt, events, skill, policy = POLICY) {
   let level = 4;
   const start = Date.parse(attempt.startedAt ?? attempt.at);
   const window = policy.exposureWindowMinutes * 60000;
-  for (const e of events) {
-    if (!e.skills.includes(skill)) continue;
-    const mine = e.attemptId === attempt.id;
+  const helps = helpsByAttempt(events);
+  const counts = (e) => {
+    if (e.skills.includes(skill)) level = Math.min(level, policy.ceiling[e.type] ?? 1);
+  };
+  (helps.get(attempt.id) ?? []).forEach(counts);
+  for (const e of helps.get(null) ?? []) {
     const t = Date.parse(e.at);
-    const justBefore = e.attemptId === null && t <= start && start - t <= window;
-    if (mine || justBefore) level = Math.min(level, policy.ceiling[e.type] ?? 1);
+    if (t <= start && start - t <= window) counts(e);
   }
   return level;
 }
