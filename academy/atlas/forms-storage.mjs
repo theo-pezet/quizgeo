@@ -106,7 +106,7 @@ export function validateFormsData(data) {
     const item = getFormsItem(a.activityId, a.version);
     if (item) {
       try {
-        gradeForms(item, a.seed, a.observations);
+        savedGrade(item, a); // already read at the last save, most often
       } catch {
         throw Error("ATLAS forms: invalid attempt.");
       }
@@ -280,7 +280,7 @@ function savedGrade(item, attempt) {
   let grade = grades.get(key);
   if (!grade) {
     grade = gradeForms(item, attempt.seed, attempt.observations);
-    if (grades.size >= 1000) grades.clear();
+    if (grades.size >= 3000) grades.clear(); // more than a saved history holds: it would be graded again each time
     grades.set(key, grade);
   }
   return grade;

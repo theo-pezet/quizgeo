@@ -89,3 +89,31 @@ test("a normal history is left alone; a large one keeps the newest versions", ()
   assert.equal(makeRoom(state), true);
   assert.deepEqual(state.revisions[id].map((r) => r.id), Array.from({ length: ATLAS_LIMITS.historyWhenLarge }, (_, i) => `r${30 + i}`));
 });
+
+test("a long history is not graded again at each save", async () => {
+  const runner = await createNodeFormsRunner();
+  const data = S.createFormsData();
+  let n = 0;
+  // The quickest exercises to run, as often as each may be kept.
+  const cost = (item) => (C.isRuleItem(item) ? 0 : C.buildFormsPlan(item, 1).length);
+  for (const item of [...C.FORMS_ALL_ITEMS].sort((a, b) => cost(a) - cost(b)).slice(0, 26)) {
+    for (let seed = 1; seed <= 40; seed++) {
+      let seen = [];
+      if (C.isRuleItem(item)) seen = C.observeRules(item, item.solution);
+      else for (const s of C.buildFormsPlan(item, seed)) seen.push(C.observeFormsResult(s, (await runner.evaluateForm({ code: C.withHarness(item.solution, s.append), document: s.document ?? item.document, actions: s.actions, observeIds: s.observeIds })).result));
+      S.saveFormsAttempt(data, { activityId: item.id, code: item.solution, seed, observations: seen, at: new Date(T + ++n * 60000).toISOString() });
+    }
+  }
+  assert.ok(data.attempts.length > 1000, String(data.attempts.length));
+  S.validateFormsData(data);
+  // Each save checks the whole document. What it reads of the exercises, when nothing has changed:
+  const from = Object.fromEntries;
+  let plans = 0;
+  Object.fromEntries = (...a) => { plans++; return from(...a); };
+  try { S.validateFormsData(structuredClone(data)); } finally { Object.fromEntries = from; }
+  assert.ok(plans < 200, String(plans));
+  // Facts that do not fit are refused all the same.
+  const wrong = structuredClone(data);
+  wrong.attempts.at(-1).observations.pop();
+  assert.throws(() => S.validateFormsData(wrong), /invalid attempt/);
+});
