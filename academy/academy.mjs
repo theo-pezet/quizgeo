@@ -41,7 +41,7 @@ import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, so
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
-import { btn, esc, heading, labRowButton, labRows, longDate, navHtml, tabbarHtml } from "./ui-kit.mjs";
+import { btn, esc, heading, labRowButton, labRows, longDate, longTime, navHtml, tabbarHtml } from "./ui-kit.mjs";
 import { alreadyHere } from "./already-here.mjs";
 import { DELIVERY_CASE, MONDAY_CASE, OPENDAY_CASE, ADVERT_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
@@ -2142,7 +2142,7 @@ function practiceHistory() {
     .reverse()
     .map(
       (a) =>
-         `<p>${esc(a.at.slice(0, 10))} · ${a.mode === "exercise" ? esc(lessonById[a.lessonId]?.title ?? a.lessonId) : a.legacy && a.legacy.mode === null ? "Finance v1" : a.mode === "train" ? "CAC · Training" : "CAC · Deep work"} · ${esc((a.mode === "exercise" && itemOf(a.lessonId, a.itemId)?.title) || a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
+         `<p>${longDate(a.at)} · ${a.mode === "exercise" ? esc(lessonById[a.lessonId]?.title ?? a.lessonId) : a.legacy && a.legacy.mode === null ? "Finance v1" : a.mode === "train" ? "CAC · Training" : "CAC · Deep work"} · ${esc((a.mode === "exercise" && itemOf(a.lessonId, a.itemId)?.title) || a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
     );
   const older = rows.slice(HISTORY_SHOWN);
   return (rows.slice(0, HISTORY_SHOWN).join("") || "No completed attempts yet.") + (older.length ? `<details id="olderPractice"><summary>${countText(older.length, "older result")}</summary>${older.join("")}</details>` : "");
@@ -2608,7 +2608,7 @@ function globalJournalHtml() {
     : tabWritable
       ? `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}</div>`
       : '<p class="tiny">This tab is read-only (another tab is active): the recovery notice cannot be abandoned here. Reload this tab after the active tab closes.</p>';
-  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong>${esc(versionLabel)} Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
+  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong>${esc(versionLabel)} Started ${journal.startedAt ? esc(longTime(journal.startedAt)) : "earlier"}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
 }
 function globalOutcomeHtml() {
   if (!globalOutcome) return "";
@@ -2672,7 +2672,7 @@ function globalPreviewHtml() {
       : "Sections present: Finance &amp; Analytics, Python workspace, Preferences (version 1 compatibility; no ATLAS section).";
   const duplicatesTotal = f.duplicates + py.duplicates + pr.duplicates.length + (at ? at.duplicates : 0);
   return `<div id="globalPreviewBox" role="status" data-preview-state="confirm">
-  <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(String(parsed.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
+  <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(longDate(parsed.exportedAt))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
   ${globalPreviewSummary(preview)}
   ${resuming ? '<p class="tiny"><strong>Resuming the interrupted import:</strong> this is the same backup file (SHA-256 fingerprint matches). Records already imported are skipped as duplicates.</p>' : ""}
   ${referenceBox("Exact counts", `<p class="tiny">${sectionScope}</p>
@@ -4779,6 +4779,12 @@ const leaveCodeAlone = () => {
 };
 new MutationObserver(leaveCodeAlone).observe(document.body, { childList: true, subtree: true });
 leaveCodeAlone();
+// Safari does not stop on a zone that only scrolls: the end of a long line of code was out of reach of the keyboard.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  for (const zone of document.querySelectorAll("#main :is(pre, .tablewrap, .atlas-preview-shell):not([tabindex])"))
+    if ((zone.scrollWidth > zone.clientWidth + 2 || zone.scrollHeight > zone.clientHeight + 2) && /auto|scroll/.test(getComputedStyle(zone).overflow) && !zone.querySelector("a[href], button, input, select, textarea")) zone.tabIndex = 0;
+}, true);
 const saveStateObserver = new MutationObserver(() => scheduleSaveIndicatorUpdate());
 for (const id of ["main", "warning", "recovery"]) {
   const el = $(id);

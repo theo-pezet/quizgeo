@@ -28,7 +28,7 @@ import { cardTables } from "./card-tables.mjs";
 import { levelOf, showSpaces } from "./sheet/texts.mjs";
 import { dateText, isDay } from "./sheet/dates.mjs";
 import { formulaLines, formulaText } from "./sheet/formula-text.mjs";
-import { withLastPractised } from "./ui-kit.mjs";
+import { longDate, withLastPractised } from "./ui-kit.mjs";
 import { signKey } from "./answer-sign.mjs";
 import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, practisedLessons, solved as isSolved } from "./next-step.mjs";
 
@@ -330,7 +330,7 @@ export function createLessonsUI(ctx) {
     const decided = game.months
       .map((x) => `<li><strong>Month ${x.month}:</strong> ${Q.CHANNELS.map((ch) => `${ch} ${eur0(x.budgets[ch])}`).join(" · ")}${x.justification ? `<br><span class="tiny muted">${esc(x.justification)}</span>` : ""}</li>`)
       .join("");
-    const head = `${msg}<p class="tag">${esc(m.title.replace(/^Mission: /, ""))} · game started ${esc(game.startedAt.slice(0, 10))}${past ? ` · ${past} earlier game${past === 1 ? "" : "s"} kept` : ""}</p>`;
+    const head = `${msg}<p class="tag">${esc(m.title.replace(/^Mission: /, ""))} · game started ${longDate(game.startedAt)}${past ? ` · ${past} earlier game${past === 1 ? "" : "s"} kept` : ""}</p>`;
     if (state.month < Q.MONTHS) {
       const mo = state.month + 1;
       const typed = quarterRefused[m.id];
@@ -456,7 +456,7 @@ export function createLessonsUI(ctx) {
     return `<div class="workspace"><div class="lesson">
  <div class="tabs" role="group" aria-label="Exercise">${l.exercises.map((e) => `<button class="${e.id === current ? "active" : ""}" aria-pressed="${e.id === current}" data-action="l-item-${l.id}|${e.id}">Level ${e.level}</button>`).join("")}</div>
  ${item(l, current)}
- </div><aside><div class="panel"><h3>Progression</h3><ol class="steps plain">${list}</ol>
+ </div><aside><div class="panel"><h2 class="h3">Progression</h2><ol class="steps plain">${list}</ol>
  <p class="muted tiny">Each level adds a step. Hints are always available; the passport records what you solved with support and on your own.</p>
  <div class="actions">${btn("Formula library", "book")}${btn("Review the lesson", "l-tab-learn")}</div>${calculator()}</div></aside></div>`;
   }
