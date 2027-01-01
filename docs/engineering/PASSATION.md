@@ -14,18 +14,18 @@
 
 | Objet | Référence |
 |---|---|
-| En ligne (QA privée) : QA13.1, depuis le 30 décembre | `0fdd7ffe1e84135409d037b543372358bff9131b`, tête de `academy/checkpoint-qa`, tag `academy-qa/deploy-2026-12-30-qa13-1`, 43 contrôles externes sur 43 |
+| En ligne (QA privée) : QA13.1, depuis le 30 décembre | `0fdd7ffe1e84135409d037b543372358bff9131b`, tag `academy-qa/deploy-2026-12-30-qa13-1`, 43 contrôles externes sur 43 |
 | Produit épinglé par QA13.1 | `e5a0f2f90c287aea0d4e878424bc2af9925cd383` |
 | Retour arrière : QA13 | `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, tag `academy-qa/deploy-2026-12-29-qa13` |
-| **QA13.2, préparée, pas fusionnée** | [PR 238](https://github.com/theo-pezet/quizgeo/pull/238), branche `academy/qa13-2-packaging`, produit `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1` |
+| **QA13.2, fusionnée le 1er janvier, pas en ligne** | `77a321bcf456a1c958d10b328a8b9ad1dc254003`, tête de `academy/checkpoint-qa` ([PR 238](https://github.com/theo-pezet/quizgeo/pull/238)), produit `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1` |
 | **Lot suivant, hors QA13.2** | [PR 239](https://github.com/theo-pezet/quizgeo/pull/239), branche `academy/known-limits` (prendre la tête de la branche) |
-| Résultat visible, seul (contenu dans la PR 238) | [PR 237](https://github.com/theo-pezet/quizgeo/pull/237), branche `academy/result-in-view` |
 
 ## 3. Prochaine action : QA13.2
 
-1. PR 238 : tous les contrôles étaient verts le 31 décembre. Les relire avant la fusion.
-2. Théo télécharge une sauvegarde, puis fusionne la PR 238. Elle contient la PR 237.
-3. Avec son accord, créer le tag `academy-qa/deploy-AAAA-MM-JJ-qa13-2` sur le commit de fusion. Lui seul approuve le déploiement.
+1. Fait le 1er janvier : PR 238 fusionnée avec l'accord de Théo, 46 contrôles sur 46 verts. La PR 237 est fusionnée avec elle.
+2. Théo télécharge une sauvegarde depuis la page Backup.
+3. Avec son accord, créer le tag `academy-qa/deploy-AAAA-MM-JJ-qa13-2` sur `77a321bcf456a1c958d10b328a8b9ad1dc254003`. Lui seul approuve le déploiement.
+4. Vérifier la version en ligne, puis préparer le lot de la PR 239.
 
 Contenu de QA13.2 :
 
@@ -39,7 +39,7 @@ Limites connues, non bloquantes :
 - Python sur ordinateur : après une erreur, il faut remonter pour modifier le code.
 - Audit des premières minutes, point 5 : dans Practice, le champ de réponse est sous le bord de l'écran. À observer avec de vrais débutants avant de toucher à la mise en page.
 - Corrigés dans la PR 239, pas dans QA13.2 (la liste complète est dans la PR). Les plus graves : un labo qui finissait de charger interrompait la réponse ou le code en cours de frappe (présent aussi en ligne) ; une réponse Finance tapée était perdue si la page se rechargeait ; après une restauration sur téléphone, le résultat restait hors de l'écran ; la sauvegarde complète restait bloquée quand l'ancienne copie Python avait disparu ; le témoin d'enregistrement restait sur « Loading… ».
-- PR 239 : la CI de `1e902c14` est entièrement verte (46 sur 46). Un commit de test le suit : lire la CI de la tête avant la fusion. Clic perdu corrigé : dans le laboratoire JavaScript d'ATLAS, la fin d'une exécution redessinait la page pendant l'appui sur un bouton (même code en ligne et dans QA13.2). Une sauvegarde réussie ne redessine pas cette page, et Python n'est pas concerné. À surveiller : `test_dom_module3_assistance_stale_stop…` a échoué deux fois dans la CI sous WebKit le 31 décembre (base de données disparue), jamais ici en 40 passages. Cause non prouvée ; un nouvel échec dira aussi ce que la page affichait.
+- PR 239 : la CI de la tête `8031f2ee` est entièrement verte (46 sur 46). Clic perdu corrigé : dans le laboratoire JavaScript d'ATLAS, la fin d'une exécution redessinait la page pendant l'appui sur un bouton (même code en ligne et dans QA13.2). Une sauvegarde réussie ne redessine pas cette page, et Python n'est pas concerné. À surveiller : `test_dom_module3_assistance_stale_stop…` a échoué deux fois dans la CI sous WebKit le 31 décembre (base de données disparue), jamais ici en 40 passages. Cause non prouvée ; un nouvel échec dira aussi ce que la page affichait.
 - Sous Windows, 5 tests Node Python (conseils d'erreur, SQL, stabilité) et 13 tests `git-real` échouent aussi sans ces changements. Ils passent dans la CI. Le test du paquet y est très lent : se fier à la CI.
 
 ## 4. Mettre en ligne
@@ -71,7 +71,7 @@ Pas de nouvelle vague de contenu avant d'avoir observé des apprenants. Domaines
 
 ## 7. Travail autonome pendant l'absence de Théo
 
-Accepté par Théo du 30 décembre 2026 au 2 janvier 2027 : Claude avance seul (code, tests, branches, PR). Sans lui : aucune fusion, aucun tag, aucun déploiement, aucune dépense, ni Cloudflare, ni mobile.
+Terminé : Théo est revenu le 1er janvier 2027. Du 30 décembre à son retour, Claude avançait seul (code, tests, branches, PR), sans fusion, tag, déploiement ni dépense, et sans toucher à Cloudflare ni au mobile.
 
 ## 8. Questions ouvertes pour Théo
 
