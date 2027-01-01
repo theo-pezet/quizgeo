@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createUnsent } from "./unsent.mjs";
+import { createAnswers, createUnsent } from "./unsent.mjs";
 
 function tab() {
   const data = new Map();
@@ -46,4 +46,31 @@ test("damaged or refused storage is harmless", () => {
   const refused = createUnsent(() => { throw Error("refused"); });
   refused.keep("m", "x");
   refused.saved("m");
+});
+
+test("answers typed in an exercise come back after a reload, for the same case only", () => {
+  const t = tab();
+  const first = createAnswers(() => t);
+  first.keep("a|1", "case-1", { x: "=B2*2", y: "" });
+  first.keep("b|1", "case-9", { z: "0,3" });
+  const second = createAnswers(() => t);
+  assert.deepEqual(second.of("a|1", "case-1"), { x: "=B2*2", y: "" });
+  assert.equal(second.of("a|1", "case-2"), undefined, "another case has other figures");
+  second.sent("a|1");
+  assert.equal(createAnswers(() => t).of("a|1", "case-1"), undefined);
+  assert.deepEqual(createAnswers(() => t).of("b|1", "case-9"), { z: "0,3" });
+  second.sent("b|1");
+  assert.equal(t.data.size, 0);
+});
+
+test("damaged or refused answers are harmless", () => {
+  for (const raw of ["{", "null", "[]", '{"a":5}', '{"a":{"of":"c","values":[1]}}', '{"a":{"of":"c","values":{"x":5}}}']) {
+    const t = tab();
+    t.setItem("skilltrail.academy.finance.answers.v1", raw);
+    assert.equal(createAnswers(() => t).of("a", "c"), undefined, raw);
+  }
+  const refused = createAnswers(() => { throw Error("refused"); });
+  refused.keep("a", "c", { x: "1" });
+  assert.deepEqual(refused.of("a", "c"), { x: "1" }, "still known until the page closes");
+  refused.sent("a");
 });

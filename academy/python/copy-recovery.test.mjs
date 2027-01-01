@@ -638,3 +638,57 @@ test("QA13-LIVE-006 quota full: first fallback write refused at marker or docume
     assert.equal(storage.getItem(FALLBACK_KEY), initialMarker);
   }
 });
+
+test("an older copy whose text is gone does not block complete backups for ever", async () => {
+  const idb = seededIdb(docWith({ exercises: { "py0.ctr": exercise("print('saved-native')") } }));
+  const backing = memory({ [LEGACY_KEY]: JSON.stringify(docWith({ exercises: { "py0.pacing": exercise("print('gone')") } })) });
+  await withGlobals({ indexedDB: idb }, async () => {
+    const first = createPythonSummary(summaryCtx(storageView(backing)));
+    await first.todaySummary();
+    await first.close();
+    backing.removeItem(LEGACY_KEY);
+
+    const summary = createPythonSummary(summaryCtx(storageView(backing)));
+    assert.equal((await summary.todaySummary()).completeness, "unresolved");
+    const status = summary.copyStatus();
+    assert.equal(status.kind, "unresolved-missing");
+    assert.doesNotMatch(status.message, /can still be exported/);
+    assert.equal(status.canKeep, true);
+    assert.equal(status.keepLabel, "Continue without it");
+    const saved = idbText(idb);
+    const result = await summary.keepLocalCopyAside();
+    assert.match(result.message, /no longer on this device/);
+    assert.equal(summary.copyStatus(), null);
+    assert.equal(idbText(idb), saved, "saved work is untouched");
+    assert.equal(codeOf((await summary.exportCompleteBackup()).data, "py0.ctr"), "print('saved-native')");
+    await summary.close();
+
+    const reloaded = createPythonSummary(summaryCtx(storageView(backing)));
+    assert.equal((await reloaded.todaySummary()).completeness, "complete");
+    assert.equal(reloaded.copyStatus(), null);
+    await reloaded.close();
+
+    // If a copy comes back, it is asked about again.
+    backing.setItem(LEGACY_KEY, JSON.stringify(docWith({ exercises: { "py0.pacing": exercise("print('back')") } })));
+    const again = createPythonSummary(summaryCtx(storageView(backing)));
+    assert.equal((await again.todaySummary()).completeness, "unresolved");
+    assert.equal(again.copyStatus().kind, "unresolved");
+  });
+});
+
+test("during an outage, a Python copy that can be written is not called read-only", async () => {
+  const text = JSON.stringify(docWith({ exercises: { "py0.pacing": exercise("print('outage')") } }));
+  const idb = fakeIndexedDB();
+  idb.state.failOpen = true;
+  const backing = memory({ [LEGACY_KEY]: text, [FALLBACK_KEY]: markerPending(text), [PRIMARY_KEY]: JSON.stringify({ version: 1, at: "2027-04-01T10:00:00.000Z" }) });
+  await withGlobals({ indexedDB: idb }, async () => {
+    const summary = createPythonSummary(summaryCtx(storageView(backing)));
+    assert.equal((await summary.todaySummary()).readOnly, false);
+    const status = summary.copyStatus();
+    assert.equal(status.kind, "offline-saving");
+    assert.doesNotMatch(status.title + status.message, /read-only/i);
+    assert.equal(status.canDownload, true);
+    await summary.applyBackupText(backup(docWith({ exercises: { "py0.ctr": exercise("print('written')") } })));
+    assert.equal(codeOf(JSON.parse(backing.getItem(LEGACY_KEY)), "py0.ctr"), "print('written')");
+  });
+});

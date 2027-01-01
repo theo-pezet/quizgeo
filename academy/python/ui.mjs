@@ -464,7 +464,7 @@ export function createPythonUI(ctx) {
   ${ex.summit?.length ? `<p class="tiny muted">In the Finance Lab: ${ex.summit.map((l) => `<span class="tag">${esc(lessonById[l]?.title ?? l)}</span>`).join(" ")}</p>` : ""}
   ${planHtml(ex)}
   <details class="pydocs" id="pyDocs"${v.docs && !reviewing[ex.id] ? " open" : ""}><summary>Documentation (free to use)</summary>${ex.docs.map(([t, d]) => `<p><strong>${esc(t)}</strong> — ${codeText(d)}</p>`).join("")}</details>
-  <h2>Help</h2>
+  <h2 id="pyHelpTitle">Help</h2>
   <ol class="pyhints">${ex.hints.slice(0, v.hints).map((h) => `<li>${codeText(h)}</li>`).join("")}</ol>
   ${v.hints < 3 ? btn(["I need a hint", "Another hint", "Last hint"][v.hints], "py-hint-" + ex.id) : ""}
   ${isQuestions ? "" : `<details class="pydocs"><summary>See the tests</summary><p class="tiny muted">Tests marked “new data” draw different values at every test run.</p><pre class="pycode">${esc(ex.tests)}</pre></details>`}
@@ -488,6 +488,7 @@ export function createPythonUI(ctx) {
   </div>
   <div class="ws-outcols">
    <div${isQuestions ? " hidden" : ""}><div id="pyExplain" aria-live="polite"></div><h2>Console</h2><pre id="pyConsole" class="pyconsole" tabindex="0" role="region" aria-label="Program output"></pre><div id="pyFigures"></div></div>
+   <button id="pyGoHelp" class="btn" type="button" data-action="py-gohelp">I need help</button>
    <div><h2>Checks</h2><ul id="pyTests" class="pytests"><li class="muted">${esc(stt.label)}. ${isQuestions ? "Your answers are checked together, once every question has one." : "A test run checks your code on the examples and on new data."}</li></ul></div>
   </div>
   ${ex.export ? projectGrid(ex) : ""}
@@ -1756,7 +1757,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     }
     pj.message = "";
     pyPane = "brief";
-    return ctx.go("python:project:" + name, "#pyCode");
+    return ctx.go("python:project:" + name, "#pyTitle");
   }
 
   // A summary takes the focus by itself: no tabindex, it must stay on the way of the Tab key.
@@ -1958,6 +1959,9 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
         return ctx.go("python:" + ex.id, "#pyTitle");
       case "pane":
         return setPyPane(arg, false);
+      case "gohelp":
+        setPyPane("brief");
+        return focusHeading(document.getElementById("pyHelpTitle"));
       case "run":
         return ex && execute(ex, false);
       case "test":

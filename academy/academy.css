@@ -2913,6 +2913,9 @@ ol.trail button.t:hover {
 .ws-outcols > div {
   min-width: 0;
 }
+#pyGoHelp {
+  display: none;
+}
 .ws-outcols .pyconsole {
   max-height: 220px;
   min-height: 110px;
@@ -2977,8 +2980,15 @@ ol.trail button.t:hover {
 }
 /* Brought into view after a run, above the navigation bar of a phone. */
 .pyresults,
+#formsError,
 #formsMessage,
-#formsResultsPanel {
+#formsPreview,
+#formsResultsPanel,
+#lessonError,
+#lessonMessage,
+#lessonOutput,
+#lessonPreview,
+#lessonResultsPanel {
   scroll-margin: 12px 0 80px;
 }
 .pyws .ws-head {
@@ -3200,6 +3210,11 @@ button.sheetref:focus-visible {
   .ws-outcols {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* The help is in another panel: offered here once something went wrong. */
+  .pyresults:has(#pyExplain:not(:empty), #pyResult.partial) #pyGoHelp {
+    display: block;
+    justify-self: start;
+  }
   .atlas-ws .atlas-work,
   .atlas-work {
     grid-template-columns: minmax(0, 1fr);
@@ -3317,6 +3332,7 @@ button.sheetref:focus-visible {
   overflow: auto;
   padding-right: 2px;
 }
+.phone-acts { display: none; }
 @media (max-width: 1100px) {
   .ws.atlas-ws { grid-template-columns: 270px minmax(0, 1fr); }
 }
@@ -3339,11 +3355,12 @@ button.sheetref:focus-visible {
     grid-area: main;
     padding: 10px;
   }
+  .ws.atlas-ws .ws-head .ws-acts { display: none; }
+  .phone-acts { display: flex; }
   .js-workspace .atlas-side { max-height: none; overflow: visible; }
 }
 @media (max-width: 767px) {
-  .ws.atlas-ws .ws-head .ws-acts { width: 100%; }
-  .ws.atlas-ws .ws-head .ws-acts .btn { flex: 1 1 auto; }
+  .phone-acts .btn { flex: 1 1 auto; }
   .ws.atlas-ws .ws-brief.atlas-brief,
   .ws.atlas-ws .ws-main.atlas-maincol { padding: 10px; }
 }

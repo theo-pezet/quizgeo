@@ -330,3 +330,32 @@ def test_no_indexeddb_start_to_finish_including_continue_with_this_copy_3engines
         assert [e for e in page.errors if e != "Load failed"] == [], page.errors
     finally:
         ctx.close()
+
+
+def test_a_copy_that_disappeared_does_not_block_the_complete_backup(js_browser, js_origins, tmp_path):
+    ctx = js_browser.new_context(accept_downloads=True)
+    try:
+        page = _make_page(ctx, js_origins["academy"] + URL_PATH)
+        wait_today(page)
+        saved = synthetic_python_doc()
+        seed_python_profile(page, saved, json.dumps(extra_local_doc(saved)))
+        page.reload(wait_until="domcontentloaded")
+        wait_today(page)
+        wait_saved(page, "storage-error")
+        page.evaluate("(k) => localStorage.removeItem(k)", LEGACY_KEY)
+        page.reload(wait_until="domcontentloaded")
+        wait_today(page)
+        open_backup(page)
+        wait_panel_state(page, "unresolved-missing")
+        button = page.locator('#pythonCopyPanel [data-action="python-copy-aside"]')
+        assert button.inner_text() == "Continue without it"
+        button.click()
+        wait_until(page, "!document.getElementById('pythonCopyPanel')", timeout=15000)
+        document = complete_export(page, tmp_path, "without-copy.json")
+        assert "browser-extra-attempt" not in json.dumps(document)
+        page.reload(wait_until="domcontentloaded")
+        wait_today(page)
+        wait_saved(page, "saved")
+        assert page.errors == []
+    finally:
+        ctx.close()

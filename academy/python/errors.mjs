@@ -22,6 +22,7 @@ const E = {
   FileNotFoundError: ["The file does not exist at this path.", "Files of the exercise are in /data (for example /data/urls.csv). Check the name and extension.", ["py-err-3", "py-13"]],
   ModuleNotFoundError: ["This module cannot be imported here.", "Check its spelling. The workspace offers Python's own modules, and only the packages an exercise uses: others cannot be installed.", ["py-err-3"]],
   AssertionError: ["An assert in your code failed.", "The condition after assert was False: print the values it checks.", ["py-pratiques-1", "py-test-1"]],
+  NotImplementedError: ["Python reached a function that is still to write: this is where the work starts, not a fault.", "Open the file where it stopped and write the body of that function. Replace the line raise NotImplementedError with your code.", ["py-err-1"]],
   MemoryError: ["The program used too much memory.", "Look for a list that grows without end.", ["py-err-2"]],
   KeyboardInterrupt: ["The program was stopped (Stop button or time limit).", "If it was not on purpose, look for a loop whose condition never becomes False.", ["py-start-4"]],
 };
