@@ -401,7 +401,7 @@
    "choices": [
     "Two accounts, with a wall between them",
     "A longer key for each of the trainees",
-    "A colour by environment in the console",
+    "A color by environment in the console",
     "A rule that forbids testing on Fridays"
    ],
    "explain": "In one account, a badly written right crosses over from one to the other. With two, it takes an explicit permission to pass.",
@@ -751,7 +751,7 @@
       "A flood that fills up the whole line",
       "A breakdown of the payment service"
      ],
-     "feedback": "93% of the visits ask for the same heavy page, with random letters that avoid the cache. Customers look for words, not letters."
+     "feedback": "93% of the visits ask for the same heavy page, with a single letter: the widest search there is. Customers look for words, not letters."
     },
     {
      "prompt": "What do you do in the first minutes?",

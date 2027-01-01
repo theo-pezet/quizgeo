@@ -69,7 +69,7 @@ site        read orders   today
 site        delete base   never
 restore     write base    11 months
 ''',['"delete base" for the site','"write base" for the restoration','"read orders" for the site','Nothing: each one has a reason'],'The site has never needed to delete the database: only a thief would. The restoration is rare by nature: keep it, protected and tried.'))
-q(Q('Tests and production are in the same cloud account. The key of a trainee, meant for the tests, is stolen. Once it is cut, what is the best lasting correction?',['Two accounts, with a wall between them','A longer key for each of the trainees','A colour by environment in the console','A rule that forbids testing on Fridays'],'In one account, a badly written right crosses over from one to the other. With two, it takes an explicit permission to pass.'),
+q(Q('Tests and production are in the same cloud account. The key of a trainee, meant for the tests, is stolen. Once it is cut, what is the best lasting correction?',['Two accounts, with a wall between them','A longer key for each of the trainees','A color by environment in the console','A rule that forbids testing on Fridays'],'In one account, a badly written right crosses over from one to the other. With two, it takes an explicit permission to pass.'),
   Q('Why put the backups in a separate account, with other administrators?',['A stolen admin account does not reach them','They are read more quickly from another one','The law forbids having them in the same one','They then take up much less room on the disk'],'Whoever takes the shop does not take its copies. The same wall also protects against a wrong command by an honest person.'))
 q(TX('Who can read the customers?','''
 database "shop"       private
@@ -167,7 +167,7 @@ visits      420 per second
  the rest    30  normal
 orders      0 for 6 minutes
 ''',[
-  S('What is the most likely?',['Heavy searches repeated by robots','A success of the Black Friday sales','A flood that fills up the whole line','A breakdown of the payment service'],'93% of the visits ask for the same heavy page, with random letters that avoid the cache. Customers look for words, not letters.'),
+  S('What is the most likely?',['Heavy searches repeated by robots','A success of the Black Friday sales','A flood that fills up the whole line','A breakdown of the payment service'],'93% of the visits ask for the same heavy page, with a single letter: the widest search there is. Customers look for words, not letters.'),
   S('What do you do in the first minutes?',['Limit the search, and keep the rest open','Close the shop until tomorrow morning','Buy a line which is ten times as large','Restart the server every five minutes'],'The rest of the shop can live again at once: categories, cart, payment. The line is almost empty, and a restart would only help for a moment.'),
   S('And next week, what do you change?',['A lighter search, with its own limit','A search that is reserved for employees','A secret address for the search page','A bigger server, and the same search'],'At least three letters, a limited time of calculation, answers in the cache, a separate limit. With a bigger server, the attacker only sends a little more.')],
  'Find the page that costs, and not only the visitor who asks.'),

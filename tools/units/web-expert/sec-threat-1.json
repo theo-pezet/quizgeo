@@ -933,7 +933,7 @@
         "Leave it, as it is not installed today",
         "Raise its score to 10, to be careful"
        ],
-       "feedback": "What does not run is not attacked, but a file left behind can be used one day. A minute to check, a minute to delete."
+       "feedback": "A tool that is not installed exposes little, but a file left in a public folder can sometimes be called directly. A minute to check, a minute to delete."
       },
       {
        "prompt": "And number 3?",

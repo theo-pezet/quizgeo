@@ -668,7 +668,7 @@
    "explain": "It is rare and serious, and the owner can say \"not me\". If each login gives a message, nobody reads the one that counts.",
    "variants": [
     {
-     "prompt": "In an alert \"new device\", which button helps without imitating a trap?",
+     "prompt": "In an alert \"new device\", which sentence helps without imitating a trap?",
      "choices": [
       "Go to your account from the app or the site",
       "Type your password here to cancel the login",
@@ -783,7 +783,7 @@
       {
        "prompt": "The accounts are locked. Who is bothered?",
        "choices": [
-        "The directors, on a Monday morning",
+        "The directors, who can no longer work",
         "The attacker, who has to start again",
         "Nobody: locking is a good protection",
         "The customers, who cannot order now"

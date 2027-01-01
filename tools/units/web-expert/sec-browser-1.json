@@ -707,7 +707,7 @@
    },
    "variants": [
     {
-     "prompt": "Somebody adds this so that the errors disappear. What does the page print?",
+     "prompt": "The browser supports Trusted Types. Somebody adds this so that the errors disappear. What does the page print?",
      "choices": [
       "1",
       "TypeError",
@@ -1235,7 +1235,7 @@
    "explain": "Give a small counter to speak through, not the key of the house.",
    "code": {
     "lang": "text",
-    "src": "A  frame from the same site\n   sandbox=\"allow-scripts\n            allow-same-origin\"\nB  frame from pupils-files.example\n   sandbox=\"allow-scripts\""
+    "src": "A  frame from the same origin\n   sandbox=\"allow-scripts\n            allow-same-origin\"\nB  frame from pupils-files.example\n   sandbox=\"allow-scripts\""
    },
    "variants": [
     {
@@ -1249,7 +1249,7 @@
         "Yes, if it is in the first line of it",
         "No, but only in the recent emails"
        ],
-       "feedback": "Without allow-scripts, the frame runs none, and forms and the origin are removed too. Only the opening of links was given back: what is needed, and nothing more."
+       "feedback": "Without allow-scripts, the frame runs none, and forms and the origin are removed too. Only the opening of links was given back. The new window stays in the box too, so many sites work badly there, unless allow-popups-to-escape-sandbox is added."
       },
       {
        "prompt": "What does the sender learn, all the same?",

@@ -177,7 +177,7 @@ case('The report with 212 lines',
         through the company network
 ''',[
   S('Which one do you treat first?',['1: open to all, and attacked already','2: it has the highest score of the four','4: the admin page is the most precious','3: cookies concern all of the visitors'],'Reachable, used in real attacks, with a correction ready, on the page that handles payments: everything points the same way.'),
-  S('What do you do about number 2?',['Check that nothing loads it, then delete','Correct it before the one on payments','Leave it, as it is not installed today','Raise its score to 10, to be careful'],'What does not run is not attacked, but a file left behind can be used one day. A minute to check, a minute to delete.'),
+  S('What do you do about number 2?',['Check that nothing loads it, then delete','Correct it before the one on payments','Leave it, as it is not installed today','Raise its score to 10, to be careful'],'A tool that is not installed exposes little, but a file left in a public folder can sometimes be called directly. A minute to check, a minute to delete.'),
   S('And number 3?',['Low: this cookie gives access to nothing','High: every cookie identifies somebody','High: 4.3 is above the average of zero','None: SameSite does not exist any more'],'The cookie holds a language. The same defect on the session cookie would be another matter. The context decides, once again.')],
  'The same score can be an emergency on one site and nothing on another.'))
 

@@ -162,7 +162,7 @@ q(CSPJ('The browser supports Trusted Types. What does this page print?',TT+'''  
   }
 </script>
 ''',['TypeError','written','hi','SyntaxError'],'An ordinary text no longer enters innerHTML: it must pass through a gate declared by you. Every forgotten place shows itself, instead of waiting for an attacker.'),
-  CSPJ('Somebody adds this so that the errors disappear. What does the page print?',TT+'''  trustedTypes.createPolicy(
+  CSPJ('The browser supports Trusted Types. Somebody adds this so that the errors disappear. What does the page print?',TT+'''  trustedTypes.createPolicy(
     "default", {
       createHTML: s => s })
   p.innerHTML =
@@ -325,7 +325,7 @@ Cookie: (session of the customer)
 
 case('Harmless in its box?',
  TC('A school site displays exercises written in HTML by pupils. Two proposals:','''
-A  frame from the same site
+A  frame from the same origin
    sandbox="allow-scripts
             allow-same-origin"
 B  frame from pupils-files.example
@@ -340,7 +340,7 @@ frame     sandbox="allow-popups"
 images    loaded from their site
 links     open in a new window
 ''',[
-  S('Can a script in an email run?',['No: nothing gives scripts back','Yes: an email is a page like others','Yes, if it is in the first line of it','No, but only in the recent emails'],'Without allow-scripts, the frame runs none, and forms and the origin are removed too. Only the opening of links was given back: what is needed, and nothing more.'),
+  S('Can a script in an email run?',['No: nothing gives scripts back','Yes: an email is a page like others','Yes, if it is in the first line of it','No, but only in the recent emails'],'Without allow-scripts, the frame runs none, and forms and the origin are removed too. Only the opening of links was given back. The new window stays in the box too, so many sites work badly there, unless allow-popups-to-escape-sandbox is added.'),
   S('What does the sender learn, all the same?',['That the email was opened, by the images','The content of the other emails received','The password of the mailbox of the reader','Nothing, thanks to the sandbox set'],'The image is requested from their server, with the time and the network address. Many services load images themselves, or on request. The box does not deal with this subject.'),
   S('And the links?',['They may lead to a false page, so show them','They are without danger, thanks to sandbox','They can run a script in the messaging site','They must be deleted from all of the emails'],'The box protects the site, not the judgment of the reader. Show the true address, and send no information about the page of origin.')],
  'A box stops code. It stops neither tracking nor lies.'))
