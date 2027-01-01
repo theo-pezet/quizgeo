@@ -26,10 +26,12 @@
 | Lot | Contenu | État |
 |---|---|---|
 | QA13.4 | PR 241, paquet [PR 242](https://github.com/theo-pezet/quizgeo/pull/242) | paquet poussé, CI à lire |
-| QA14 | Accessibilité et finitions : titres dans l'ordre, zones défilantes au clavier, noms et contrastes, dates à l'heure locale. Branche `academy/qa14-access`, posée sur `academy/solidity-1` | commencé |
+| QA14 | Accessibilité et finitions : titres dans l'ordre, zones défilantes au clavier, noms et contrastes, dates à l'heure locale. Branche `academy/qa14-access`, posée sur `academy/solidity-1` | PR ouverte sur la branche ; corrigés : dates, clavier dans Safari, titres, cibles. Reste : agrandissement à 200 et 400 %, contrastes forcés, annonces au lecteur d'écran, puis le paquet |
 | QA15 | Justesse des exercices existants : solutions, réponses voisines refusées ou acceptées à tort, messages d'erreur. Un exercice publié ne change que par une nouvelle version ; aucun nouveau contenu | à faire |
 
 Un paquet par lot, chacun posé sur le précédent. Une seule session à la fois : verrou `git rev-parse --git-path skilltrail-autonomie.lock` dans le dossier `academy-result-in-view`. Une tâche planifiée relance le travail chaque heure quand l'ordinateur est allumé.
+
+**Outils de test sur l'ordinateur de Théo.** Le dossier temporaire a été vidé en partie le 1er janvier à 21 h (cause non trouvée). Les outils sont maintenant dans `C:/Users/fico0/Documents/Projet par défaut/academy-test-tools` (ne pas utiliser l'ancien dossier `Temp`). Depuis `academy/tests/browser` : `bash "$T/t.sh" chromium|webkit|firefox fichier…` (`LIMIT=290` pour une suite longue). Une ou deux suites à la fois, quelques fichiers chacune : un délai dépassé coupe la suite sans rien afficher.
 
 ### La PR 241 en détail
 
