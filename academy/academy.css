@@ -2978,6 +2978,48 @@ ol.trail button.t:hover {
   max-height: 360px;
   overflow: auto;
 }
+/* On a computer, the results follow the code, and Run stays at hand: the line
+   to correct is still on screen beside its error. */
+@supports (field-sizing: content) {
+  @media (min-width: 901px) {
+    .pyws {
+      grid-template-rows: auto auto auto minmax(180px, 1fr);
+      overflow: clip;
+    }
+    .pyws .ws-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    .pyws .ws-main #pyCode {
+      field-sizing: content;
+      flex: none;
+      min-height: 150px;
+      max-height: 60vh;
+    }
+    .pyws > .pyeditor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      align-content: start;
+      min-height: 0;
+    }
+    .pyws > .pyeditor > :not(#pyKeys, .actions) {
+      grid-column: 1 / -1;
+    }
+    .pyws > .pyeditor > .actions,
+    .pyws > .pyeditor > #pyKeys {
+      margin: 0;
+    }
+    .pyws > .pyresults {
+      max-height: none;
+      overflow: visible;
+    }
+    .pyws > section :is(#pyCode, #pyResult, #pyExplain > *, #pyConsole) {
+      scroll-margin: 76px 0 12px;
+    }
+  }
+}
 /* Brought into view after a run, above the navigation bar of a phone. */
 .pyresults,
 #formsError,

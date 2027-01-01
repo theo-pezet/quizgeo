@@ -99,3 +99,60 @@ def test_a_new_project_opens_on_its_brief_on_a_phone(page):
     title = page.locator("#pyTitle").bounding_box()
     assert 0 <= title["y"] <= 400
     assert page.errors == []
+
+
+WRONG = "clicks = 50\nimpressions = 2000\nprint(clicks / impresions)\n"
+
+
+def test_on_a_computer_the_code_stays_beside_its_error(page, pybrowser):  # noqa: F811
+    p = page
+    first_line(p, {"width": 1366, "height": 768})
+    if not p.evaluate("CSS.supports('field-sizing', 'content')"):
+        pytest.skip(f"{pybrowser.kind}: this engine cannot fit the editor to the code")
+    p.fill("#pyCode", WRONG)
+    before = runs(p)
+    p.click("#pyRun")
+    finish(p, before)
+    for target in ("#pyExplain", "#pyRun"):
+        seen(p, target)
+    # The three lines of code, under the bar that keeps Run at hand.
+    code, bar = (p.locator(s).bounding_box() for s in ("#pyCode", ".ws-head"))
+    assert code["y"] >= bar["y"] + bar["height"] - 1, (code, bar)
+    assert p.errors == []
+
+
+@pytest.mark.parametrize("size", [{"width": 1366, "height": 768}, {"width": 390, "height": 844}])
+def test_an_error_leads_to_its_line(page, size):  # noqa: F811
+    p = page
+    first_line(p, size)
+    if size["width"] <= 900:
+        act(p, "py-pane-main")
+    p.fill("#pyCode", "x = 1\n" * 60 + WRONG)
+    before = runs(p)
+    p.click("#pyRun")
+    finish(p, before)
+    p.get_by_role("button", name="Go to line 63").click()
+    chosen = p.evaluate("(() => { const e = document.activeElement; return [e.id, e.value.slice(e.selectionStart, e.selectionEnd), e.scrollTop > 0]; })()")
+    assert chosen == ["pyCode", "print(clicks / impresions)", True]
+    seen(p, "#pyCode")
+    assert p.errors == []
+
+
+def test_a_project_error_opens_the_file_where_it_stopped(page):  # noqa: F811
+    page.set_viewport_size({"width": 1366, "height": 768})
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    act(page, "py-projects")
+    page.fill("#pyNewName", "search")
+    page.select_option("#pyNewTemplate", "harbor-pine-search")
+    act(page, "py-pjnew")
+    page.wait_for_selector("#pyRun:not([disabled])", timeout=60000)
+    before = runs(page)
+    page.click("#pyRun")
+    finish(page, before)
+    page.get_by_role("button", name="Open search/report.py at line").click()
+    assert page.get_attribute("#pyCode", "data-path") == "search/report.py"
+    line = page.evaluate("(() => { const e = document.activeElement; return e.value.slice(e.selectionStart, e.selectionEnd); })()")
+    assert "raise NotImplementedError" in line
+    assert "still to write" in page.inner_text("#pyExplain"), "the advice stays beside the file"
+    assert page.errors == []

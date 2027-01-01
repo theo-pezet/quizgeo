@@ -95,3 +95,12 @@ test("the function a project leaves to write is named as such, not as a fault", 
   assert.match(said.what ?? JSON.stringify(said), /still to write/);
   assert.match(said.fix, /Replace the line raise NotImplementedError/);
 });
+
+test("the error names the learner's own file and line, never a library's", () => {
+  const at = (stderr) => explain(stderr).at;
+  const trace = (...frames) => `Traceback (most recent call last):\n${frames.map(([f, l]) => `  File "${f}", line ${l}, in f\n    code\n`).join("")}ValueError: bad\n`;
+  assert.deepEqual(at(trace(["main.py", 3])), { file: "main.py", line: 3 });
+  assert.deepEqual(at(trace(["/project/main.py", 8], ["/project/search/report.py", 11])), { file: "search/report.py", line: 11 });
+  assert.deepEqual(at(trace(["/project/main.py", 8], ["/lib/python3.14/csv.py", 120])), { file: "main.py", line: 8 });
+  assert.equal(at("ValueError: bad\n"), null);
+});

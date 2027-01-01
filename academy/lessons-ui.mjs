@@ -816,7 +816,7 @@ export function createLessonsUI(ctx) {
     const seed = (demoSeed[l.id] ??= 1);
     return `<h2>${esc(d.title)}</h2>
  <p class="muted tiny">${esc(d.note)}</p>
- <form id="demo" class="demo" data-lesson="${esc(l.id)}">${d.fields.map((f) => `<label><span>${esc(f.label)} <output data-for="${f.key}">${esc(f.show(v[f.key]))}</output></span><input type="range" name="${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v[f.key]}"></label>`).join("")}</form>
+ <form id="demo" class="demo" data-lesson="${esc(l.id)}">${d.fields.map((f) => `<label><span>${esc(f.label)} <output data-for="${f.key}">${esc(f.show(v[f.key]))}</output></span><input type="range" name="${f.key}" aria-label="${esc(f.label)}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v[f.key]}"></label>`).join("")}</form>
  ${d.seeded ? `<div class="actions">${btn("Draw again", "l-redraw-" + l.id)}<span class="tiny muted">Simulation ${seed}</span></div>` : ""}
  <div id="demoOut" aria-live="polite">${d.output(v, seed)}</div>`;
   }
@@ -889,7 +889,7 @@ export function createLessonsUI(ctx) {
           html += `<td class="answer"><input class="sheetcell" data-keys="sheet" size="7" name="${name}" data-cell="${name}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Type here" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name], sheet.formats?.[name])}</span></td>`;
         } else {
           const v = sheet.cells[name];
-          html += `<td class="${typeof v === "number" ? "num" : "label"}"><button type="button" class="sheetref" data-action="l-ref-${name}" aria-label="Insert cell reference ${name}" title="Insert ${name} at the cursor">${esc(cellText(v, sheet.formats?.[name]))}</button></td>`;
+          html += `<td class="${typeof v === "number" ? "num" : "label"}"><button type="button" class="sheetref" data-action="l-ref-${name}" aria-label="${name}: ${esc(cellText(v, sheet.formats?.[name])) || "empty"}, insert this reference" title="Insert ${name} at the cursor">${esc(cellText(v, sheet.formats?.[name]))}</button></td>`;
         }
       }
       html += "</tr>";
