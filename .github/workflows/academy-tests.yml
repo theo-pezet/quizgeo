@@ -1,182 +1,37 @@
 name: Academy tests
-
-# Academy only: unit tests (Node) and browser tests (Playwright, Chromium).
-# Also runs when the mobile content files that curriculum/ maps change, so a
-# renamed or removed mobile unit or card shows up as a failing map check.
-# No build, no deployment, no secrets. Does not touch the mobile app CI.
+# Throwaway branch, never to be merged: how often does Backup stay closed under WebKit?
 on:
   push:
-    branches: ['academy/**']
-    paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
-  pull_request:
-    paths: ['academy/**', 'curriculum/**', 'prototypes/atlas-js-isolation-poc/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
-  workflow_dispatch:
-
+    branches: ['academy/diag-backup-webkit']
 permissions:
   contents: read
-
-concurrency:
-  group: academy-tests-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  unit:
+  repeat:
+    name: repeat ${{ matrix.ref }} ${{ matrix.n }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Fetch the Python runtime (Pyodide, npm)
-        run: academy/python-runner/fetch-pyodide.sh
-      - name: Unit tests
-        run: node --test "academy/**/*.test.mjs" "prototypes/atlas-js-isolation-poc/tests/*.test.mjs"
-      # Mobile and Academy evolve independently: drift is reported (warnings
-      # and notices on the run page), never a failure of a mobile commit.
-      - name: Curriculum drift (report only)
-        continue-on-error: true
-        run: node academy/tools/curriculum-drift.mjs --github
-      - name: Build the single-file preview
-        run: node academy/tools/build-standalone.mjs academy/dist/skilltrail-academy.html
-      # Downloadable from the run page for 30 days. Not a deployment.
-      - uses: actions/upload-artifact@v4
-        with:
-          name: skilltrail-academy-preview
-          path: academy/dist/skilltrail-academy.html
-          retention-days: 30
-
-  # The browser suite takes longer than one 15-minute job. Its parts run side by
-  # side. "pages" is everything the named parts do not take, in two halves. The two ATLAS parts
-  # complete each other (j*, then every other name), so a new test file always runs.
-  browser:
-    name: browser (${{ matrix.part }})
-    runs-on: ubuntu-latest
-    # The official image of the Playwright version in academy/tests/requirements.txt,
-    # with its browsers and their system packages: nothing comes from the Ubuntu
-    # mirrors, which have stopped whole runs. Change both versions together.
+    timeout-minutes: 20
     container:
       image: mcr.microsoft.com/playwright/python:v1.63.0-noble@sha256:72bd171a9ffc2b4b59532aaa6210e21014d07093120dc25528870c0b840da1f0
       options: --ipc=host
-    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        # Each file in exactly one part per browser: academy/ci-parts.test.mjs.
-        include:
-          - part: pages a-m
-            browsers: chromium
-            tests: academy/tests/browser/test_a[!t]*.py academy/tests/browser/test_[b-m]*.py
-          - part: pages n-z
-            browsers: chromium
-            tests: academy/tests/browser/test_[n-o]*.py academy/tests/browser/test_p[!y]*.py academy/tests/browser/test_[q-z]*.py
-          - part: python lessons
-            browsers: chromium
-            tests: academy/tests/browser/test_python_*.py
-          - part: atlas
-            browsers: chromium
-            tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
-          - part: atlas lessons a-l
-            browsers: chromium
-            tests: academy/tests/browser/test_atlas_[a-ikl]*.py
-          - part: atlas lessons m-z
-            browsers: chromium
-            tests: academy/tests/browser/test_atlas_[m-z]*.py
-          # The ATLAS Runner is shipped from this folder: its own isolation tests.
-          - part: atlas runner, isolation
-            browsers: chromium
-            tests: prototypes/atlas-js-isolation-poc/tests
-          - part: atlas runner, isolation, firefox and webkit
-            browsers: firefox,webkit
-            tests: prototypes/atlas-js-isolation-poc/tests
-          - part: python
-            browsers: chromium
-            tests: academy/tests/browser/test_python.py
-          # Isolation again in Firefox and WebKit (Playwright's WebKit build:
-          # close to Safari's engine, but not Safari itself).
-          - part: python, firefox and webkit
-            browsers: firefox,webkit
-            tests: academy/tests/browser/test_python.py
-          - part: atlas, firefox
-            browsers: firefox
-            tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
-          - part: atlas lessons a-l, firefox
-            browsers: firefox
-            tests: academy/tests/browser/test_atlas_[a-ikl]*.py
-          - part: atlas lessons m-z, firefox
-            browsers: firefox
-            tests: academy/tests/browser/test_atlas_[m-z]*.py
-          - part: atlas, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_atlas.py academy/tests/browser/test_atlas_j*.py
-          - part: atlas lessons a-l, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_atlas_[a-ikl]*.py
-          - part: atlas lessons m-z, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_atlas_[m-z]*.py
-          # Finance, missions, passport, backup and the Python lessons in the
-          # engine of the iPhone: many learners read on a phone. Every test runs,
-          # including the slow-store / read-only / storage-error scenario.
-          - part: pages a-m, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_a[!t]*.py academy/tests/browser/test_[b-m]*.py
-          - part: pages n-z, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_[n-o]*.py academy/tests/browser/test_p[!y]*.py academy/tests/browser/test_[q-z]*.py
-          - part: python lessons, webkit
-            browsers: webkit
-            tests: academy/tests/browser/test_python_*.py
+        ref: [0862ec50fcfe908d630eeee1a6841e231b54c365, b827d483b47ef81554838f823b8821d9b821123f]
+        n: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - name: Fetch the Python runtime (Pyodide, npm)
-        run: academy/python-runner/fetch-pyodide.sh
-      # The image's own Python (3.12): the runner's builds are for another Ubuntu.
-      - name: Install the test tools
-        run: python3 -m pip install --break-system-packages -r academy/tests/requirements.txt
-      # The tests skip a browser that does not start. Here that is a failure.
-      - name: Every browser of this part starts
+          path: diag
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: tree
+      - run: python3 -m pip install --break-system-packages -r tree/academy/tests/requirements.txt
+      - name: Repeat
         env:
-          PY_BROWSERS: ${{ matrix.browsers }}
-          HOME: /root
+          PY_BROWSERS: webkit
         run: |
-          python3 - <<'PY'
-          import os
-          from playwright.sync_api import sync_playwright
-          with sync_playwright() as p:
-              for name in sorted({"chromium", *os.environ["PY_BROWSERS"].split(",")}):
-                  browser = getattr(p, name).launch()
-                  print(name, browser.version)
-                  browser.close()
-          PY
-      # In the container the checkout belongs to another user, and git refuses to
-      # read it. One isolation test compares the served commit with git's.
-      - name: Let git read this checkout
-        env:
-          HOME: /root
-        run: git config --global --add safe.directory "$PWD"
-      - name: Browser tests
-        timeout-minutes: 15
-        env:
-          PY_BROWSERS: ${{ matrix.browsers }}
-          HOME: /root # Firefox refuses a home folder that belongs to someone else
-        run: python3 -m pytest ${{ matrix.tests }} -v -p no:cacheprovider
-
-  # One verdict under the original check name: green only if every part ran and
-  # passed. A cancelled or skipped part is not a pass.
-  test:
-    if: always()
-    needs: [unit, browser]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Every part must have succeeded
-        env:
-          UNIT: ${{ needs.unit.result }}
-          BROWSER: ${{ needs.browser.result }}
-        run: |
-          echo "unit: $UNIT, browser: $BROWSER"
-          test "$UNIT" = success && test "$BROWSER" = success
+          cp diag/academy/tests/browser/test_global_v2.py tree/academy/tests/browser/test_global_v2.py
+          cd tree
+          for i in 1 2 3 4 5 6; do python3 -m pytest academy/tests/browser/test_global_v2.py -q -p no:cacheprovider --tb=short || echo "RUN $i FAILED" | tee -a ../failed.txt; done
+          test ! -s ../failed.txt
