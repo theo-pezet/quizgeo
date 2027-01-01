@@ -17,12 +17,19 @@
 | En ligne (QA privée) : QA13.2, depuis le 1er janvier | `77a321bcf456a1c958d10b328a8b9ad1dc254003`, tête de `academy/checkpoint-qa`, tag `academy-qa/deploy-2027-01-01-qa13-2`, 43 contrôles externes sur 43 |
 | Produit épinglé par QA13.2 | `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1` |
 | Retour arrière : QA13.1 | `0fdd7ffe1e84135409d037b543372358bff9131b`, tag `academy-qa/deploy-2026-12-30-qa13-1` |
-| **Lot suivant** | [PR 239](https://github.com/theo-pezet/quizgeo/pull/239), branche `academy/known-limits` (prendre la tête de la branche) |
+| **QA13.3, prête** | [PR 240](https://github.com/theo-pezet/quizgeo/pull/240), paquet de la PR 239, produit `8031f2eeb15154c0c5efd050f90c2887235afea1`, 48 contrôles sur 48 |
+| Lot d'après | [PR 241](https://github.com/theo-pezet/quizgeo/pull/241), branche `academy/solidity-1`, posée sur la PR 239 |
 
-## 3. Prochaine action : lot de la PR 239
+## 3. Prochaine action : QA13.3
 
-1. QA13.2 est en ligne depuis le 1er janvier. Théo vérifie encore sur son appareil (les contrôles externes ne passent pas la connexion).
-2. Avec son accord, préparer la version suivante avec la PR 239 (voir la partie 4). Elle corrige des frappes et des clics perdus, présents en ligne.
+1. Théo valide la fusion de la PR 240, télécharge une sauvegarde, puis tag `academy-qa/deploy-2027-01-JJ-qa13-3` et approbation (partie 4). Elle corrige des frappes et des clics perdus, présents en ligne.
+2. Ensuite, la PR 241. Lire sa CI avant tout. Contenu :
+   - base de données du navigateur coupée : rouverte une fois, le travail est réécrit (Python, ATLAS) ; plus de fausse alerte « changed in another tab » pendant la frappe ;
+   - sur ordinateur, le résultat est sous le code et un bouton mène à la ligne de l'erreur ;
+   - le chargement de pandas et le redémarrage de Python ne comptent plus dans le temps de l'apprenant ;
+   - lecteur d'écran : les cases d'un tableur disent leur valeur, les curseurs leur nom.
+   - Le Runner Python change : cache `…-v6`, à noter dans `DEPLOY-QA.md` au moment du paquet.
+3. Contrôles faits le 1er janvier sans défaut à corriger : verrou entre onglets, retour arrière du navigateur, place du clavier après une action, première ouverture (environ 1,1 Mo compressé, près de 6 s à 1,6 Mbit/s).
 
 Contenu de QA13.2 :
 
@@ -33,7 +40,7 @@ Contenu de QA13.2 :
 
 Limites connues, non bloquantes :
 
-- Python sur ordinateur : après une erreur, il faut remonter pour modifier le code.
+- Python sur ordinateur : après une erreur, il faut remonter pour modifier le code (corrigé dans la PR 241).
 - Audit des premières minutes, point 5 : dans Practice, le champ de réponse est sous le bord de l'écran. À observer avec de vrais débutants avant de toucher à la mise en page.
 - Corrigés dans la PR 239, pas dans QA13.2 (la liste complète est dans la PR). Les plus graves : un labo qui finissait de charger interrompait la réponse ou le code en cours de frappe (présent aussi en ligne) ; une réponse Finance tapée était perdue si la page se rechargeait ; après une restauration sur téléphone, le résultat restait hors de l'écran ; la sauvegarde complète restait bloquée quand l'ancienne copie Python avait disparu ; le témoin d'enregistrement restait sur « Loading… ».
 - PR 239 : la CI de la tête `8031f2ee` est entièrement verte (46 sur 46). Clic perdu corrigé : dans le laboratoire JavaScript d'ATLAS, la fin d'une exécution redessinait la page pendant l'appui sur un bouton (même code en ligne et dans QA13.2). Une sauvegarde réussie ne redessine pas cette page, et Python n'est pas concerné. À surveiller : `test_dom_module3_assistance_stale_stop…` a échoué deux fois dans la CI sous WebKit le 31 décembre (base de données disparue), jamais ici en 40 passages. Cause non prouvée ; un nouvel échec dira aussi ce que la page affichait.
@@ -68,7 +75,7 @@ Pas de nouvelle vague de contenu avant d'avoir observé des apprenants. Domaines
 
 ## 7. Travail autonome pendant l'absence de Théo
 
-Terminé : Théo est revenu le 1er janvier 2027. Du 30 décembre à son retour, Claude avançait seul (code, tests, branches, PR), sans fusion, tag, déploiement ni dépense, et sans toucher à Cloudflare ni au mobile.
+En cours du vendredi 1er au dimanche 3 janvier 2027 : Théo demande un travail continu, sans question, quand l'ordinateur est allumé. Mêmes limites que du 30 décembre au 1er janvier : Claude avançait seul (code, tests, branches, PR), sans fusion, tag, déploiement ni dépense, et sans toucher à Cloudflare ni au mobile.
 
 ## 8. Questions ouvertes pour Théo
 
