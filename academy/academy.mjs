@@ -3886,7 +3886,7 @@ let tabWritable = false;
 const labRerender = (lab, otherLab) => () => {
   if (page.startsWith(lab) && !clickAwaited) return renderKeepingFocus();
   renderWhenPointerFree(() => {
-    if (!isFinanceWorkPage(page) && !page.startsWith(otherLab)) renderKeepingFocus();
+    if (!isFinanceWorkPage(page) && page !== "library" && !page.startsWith(otherLab)) renderKeepingFocus();
   });
 };
 const pythonCtx = {
