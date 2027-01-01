@@ -230,6 +230,13 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Safari pages left open during the deployment:** close the tab and open the Academy again. Python and ATLAS may refuse to open in the old page.
 - **Rollback:** roll back the three Workers together to the version deployed before (QA13.4, or QA13.3 if QA13.4 was not deployed: rebuild `d047b7758613e66748b0331cd7e58f25c3d1184f`, tag `academy-qa/deploy-2027-01-01-qa13-3`). The saved formats and the backup format are unchanged.
 
+## QA15 (prepared, not deployed)
+
+- **Product P15** `b827d483b47ef81554838f823b8821d9b821123f`: QA14 plus the fixes of pull request 244. A laboratory opens after an update even in a Safari page left open. After months of Python practice, the whole backup is possible again: the oldest versions of the code stay on the device only, and the page says so. Today and the Passport stay usable with thousands of results.
+- **Runners unchanged in source since QA13.4:** coming from QA13.3, the Python Runner changes as said for QA13.4. Deploy the three Workers together.
+- **Safari pages left open during this deployment:** close the tab and open the Academy again. The repair works from the next deployment on.
+- **Rollback:** roll back the three Workers together to the version deployed before (from QA13.3: rebuild `d047b7758613e66748b0331cd7e58f25c3d1184f`, tag `academy-qa/deploy-2027-01-01-qa13-3`). The saved formats and the backup format are unchanged.
+
 ## Known anomalies
 
 - **CP-014** (open/monitored): the browser test `test_project_workspace` failed once in three full local runs of `academy/tests/browser/test_python.py` (Chromium, 2026-12-16), then passed alone and in two further full runs; CI passed. Cause not established (no assertion text kept). QA5 repeated targeted passes are in `QA5-RELEASE-GATE-REPORT.md`; ten consecutive executions and the full final matrix are in `FORGE-FINAL-GATE-01-REPORT.md`. If it happens again, keep the full pytest output.
