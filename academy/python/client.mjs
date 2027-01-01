@@ -85,6 +85,8 @@ export function createClient() {
             .map((f) => ({ path: f.path, size: Number(f.size) || 0, text: typeof f.text === "string" && f.text.length <= HOST_LIMITS.written.chars ? f.text : null })),
           more: Math.max(0, Math.min(999, Math.trunc(Number(m.more)) || 0)),
         };
+    } else if (m.type === "started") {
+      run.watch();
     } else if (m.type === "loading") {
       if (run.loading) return;
       run.loading = true;
@@ -113,6 +115,7 @@ export function createClient() {
     clearTimeout(startTimer);
     teardown();
     readyWaiters.splice(0).forEach((r) => r({ error: reason }));
+    current?.giveUp();
     emit({ type: "failed", reason });
   }
   function teardown() {
@@ -181,20 +184,20 @@ export function createClient() {
         current = { id, resolve, project: Boolean(project), out: [], tests: null, figures: [], chars: 0, onOutput, t0: performance.now() };
         // If the runner itself stops answering (its process crashed), give
         // up on this run and rebuild the runner on the next start().
-        const giveUp = () => {
+        const giveUp = (current.giveUp = () => {
           if (current?.id !== id) return;
           const run = current;
           current = null;
           teardown();
           emit({ type: "lost" });
           resolve({ type: "stopped", error: null, message: "The Python runner stopped answering while running your code. It will be restarted at the next run; your code is still in the editor.", out: run.out, tests: null, figures: [], ms: 0, wallMs: performance.now() - run.t0 });
-        };
+        });
         current.watch = (more = 0) => {
           clearTimeout(run.watchdog);
           run.watchdog = setTimeout(giveUp, timeoutMs + more + 15000);
         };
         const run = current;
-        run.watch();
+        run.watch(HOST_LIMITS.startMs); // a fresh Python may have to start first
         frame.contentWindow.postMessage({ v: 1, type: "run", id, code, files, tests, timeoutMs, argv, ...(project ? { project } : {}) }, origin);
       });
     },

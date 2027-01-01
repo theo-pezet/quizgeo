@@ -335,6 +335,7 @@ addEventListener("message", async (e) => {
   workerUsed = true;
   if (interrupt) Atomics.store(interrupt, 0, 0);
   run.started = true;
+  send({ type: "started", id: run.id });
   run.startTimer = () => {
     clearTimeout(run.timer);
     run.timer = setTimeout(() => stop(`Time limit reached (${m.timeoutMs / 1000} s).`), m.timeoutMs);
