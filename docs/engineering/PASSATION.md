@@ -25,9 +25,23 @@
 
 | Lot | Contenu | État |
 |---|---|---|
-| QA13.4 | PR 241, paquet [PR 242](https://github.com/theo-pezet/quizgeo/pull/242) | paquet poussé, CI à lire |
-| QA14 | Accessibilité et finitions : titres dans l'ordre, zones défilantes au clavier, noms et contrastes, dates à l'heure locale. Branche `academy/qa14-access`, posée sur `academy/solidity-1` | PR ouverte sur la branche ; corrigés : dates, clavier dans Safari, titres, cibles. Reste : agrandissement à 200 et 400 %, contrastes forcés, annonces au lecteur d'écran, puis le paquet |
-| QA15 | Justesse des exercices existants : solutions, réponses voisines refusées ou acceptées à tort, messages d'erreur. Un exercice publié ne change que par une nouvelle version ; aucun nouveau contenu | à faire |
+| QA13.4 | [PR 241](https://github.com/theo-pezet/quizgeo/pull/241), paquet [PR 242](https://github.com/theo-pezet/quizgeo/pull/242) | prêt, CI verte |
+| QA14 | Accessibilité et finitions : [PR 243](https://github.com/theo-pezet/quizgeo/pull/243) (46 sur 46), paquet [PR 245](https://github.com/theo-pezet/quizgeo/pull/245) | prêt, CI du paquet à lire |
+| QA15 | Usage long : [PR 244](https://github.com/theo-pezet/quizgeo/pull/244), paquet [PR 246](https://github.com/theo-pezet/quizgeo/pull/246) | poussé, CI à lire |
+
+**Lundi, le plus simple :** fusionner seulement la PR 246 (elle contient QA13.4, QA14 et QA15), un tag, une mise en ligne. Fermer puis rouvrir les onglets Safari déjà ouverts.
+
+QA15 devait vérifier la justesse des exercices. L'audit n'a rien trouvé de bloquant (45 600 tirages calculés, 524 réécritures de 205 solutions Python), le lot est donc devenu « usage long » :
+
+- labo qui s'ouvre après une mise à jour, même dans un onglet Safari resté ouvert (`lazy-import.mjs`) ;
+- sauvegarde complète possible après des mois de Python (`pythonWithinLimit` : les plus vieilles versions restent sur l'appareil, l'écran le dit ; rien n'est effacé) ;
+- Today et passeport utilisables avec des milliers de résultats.
+
+Contrôlé sans défaut : agrandissement à 400 %, texte à 200 %, contrastes forcés, annonces, réseau coupé, imports Python abîmés ou piégés, travail de la version en ligne ouvert par la nouvelle puis retour (Chromium ; pas terminé sous WebKit), limites de Finance et d'ATLAS (elles raccourcissent déjà leur historique).
+
+À décider, non changé : trois fautes d'accord dans des corrigés calculés (« 1 people » `bud.cost-forecast`, « 1 weeks » `exec.flow-time`, « 1 hours » `exec.incident-cost`) ; plus de 5 Mo de Python écrits en moins de 30 jours : sauvegarde complète toujours refusée.
+
+Suite du week-end : lire la CI de 244, 245 et 246, corriger les vrais échecs, puis continuer les audits sur une branche QA16 posée sur `academy/qa15-long-use`. Ne plus rien ajouter à QA15, sauf échec de la CI : le paquet épingle sa tête. `repin.py` (outils) fait l'épinglage.
 
 Un paquet par lot, chacun posé sur le précédent. Une seule session à la fois : verrou `git rev-parse --git-path skilltrail-autonomie.lock` dans le dossier `academy-result-in-view`. Une tâche planifiée relance le travail chaque heure quand l'ordinateur est allumé.
 
