@@ -11,6 +11,7 @@ const read = (p) => readFileSync(new URL(`../python-runner/${p}`, import.meta.ur
 const KNOWN = {
   "skilltrail-python-runner-314.0.8-v4": "85bf6c34b3ff1447648fe310b1f09d76", // QA12 candidate before the QA12 INDEPENDENT FINAL FIX 01 lifecycle fix; never hosted
   "skilltrail-python-runner-314.0.8-v5": "3529bdf1bd7a1a2dbe26c58c9ca40b10", // QA12 INDEPENDENT FINAL FIX 01: runner lifecycle recovery
+  "skilltrail-python-runner-314.0.8-v6": "c04a63133b04ccc3d369de184c5f4895", // starting Python or pandas is not the learner's time
 };
 
 test("a cached runner file that changes takes a new cache name", () => {

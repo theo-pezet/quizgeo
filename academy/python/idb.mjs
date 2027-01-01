@@ -546,6 +546,9 @@ export async function sha256(text) {
   return sha256Sync(text);
 }
 
+// The browser can cut an open database: Safari does it to a tab left in the background.
+const CUT = ["InvalidStateError", "UnknownError", "AbortError"];
+
 function openDb(idb) {
   return new Promise((ok, ko) => {
     const r = idb.open(DB_NAME, 1);
@@ -746,7 +749,22 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
   let queue = Promise.resolve();
   let writing = 0; // writes the database has not confirmed yet
   let error = null;
+  let closed = false;
   const listeners = new Set();
+  async function write(text, expected, { again = false } = {}) {
+    const tx = db.transaction("kv", "readwrite");
+    const store = tx.objectStore("kv");
+    const current = await req(store.get("state"));
+    // The first try was kept, only its confirmation was lost.
+    if (again && current?.rev === expected + 1 && current.text === text) return;
+    if ((current?.rev ?? 0) !== expected) {
+      tx.abort();
+      if (!current) throw Object.assign(Error("your saved work is no longer in this browser. What is on screen is not saved: export it before you reload."), { name: "SavedWorkGoneError" });
+      throw Object.assign(Error("Your Python work changed in another tab. Saving is paused here; reload the page."), { name: "ConflictError" });
+    }
+    store.put({ text, rev: expected + 1 }, "state");
+    await done(tx);
+  }
   const storage = {
     getItem: (key) => (key === LEGACY_KEY ? cache : null),
     setItem(key, text) {
@@ -758,16 +776,11 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
       queue = queue.then(async () => {
         try {
           if (error) return;
-          const tx = db.transaction("kv", "readwrite");
-          const store = tx.objectStore("kv");
-          const current = await req(store.get("state"));
-          if ((current?.rev ?? 0) !== expected) {
-            tx.abort();
-            throw Object.assign(Error("Your Python work changed in another tab. Saving is paused here; reload the page."), { name: "ConflictError" });
-          }
-          store.put({ text, rev: expected + 1 }, "state");
-          await done(tx);
-          rev = expected + 1;
+          await write(text, expected).catch(async (e) => {
+            if (closed || !CUT.includes(e?.name)) throw e;
+            db = await openDb(idb);
+            await write(text, expected, { again: true });
+          });
           if (migrate) markPrimarySeen(legacy, now());
         } catch (e) {
           error = e.name === "QuotaExceededError" ? Object.assign(Error("This browser has no room left to save your Python work. Export it, then free some space."), { name: e.name }) : e.name === "ConflictError" ? e : Object.assign(Error("Saving failed: " + (e.message || e.name)), { name: e.name });
@@ -786,5 +799,5 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
     tx.objectStore("kv").put(meta, "meta");
     await done(tx);
   }
-  return { storage, report, flush: () => queue, writing: () => writing > 0, onError: (f) => listeners.add(f), error: () => error, acceptLegacy, close: () => db.close(), meta: () => meta };
+  return { storage, report, flush: () => queue, writing: () => writing > 0, onError: (f) => listeners.add(f), error: () => error, acceptLegacy, close: () => ((closed = true), db.close()), meta: () => meta };
 }

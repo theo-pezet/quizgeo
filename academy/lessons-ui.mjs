@@ -28,7 +28,7 @@ import { cardTables } from "./card-tables.mjs";
 import { levelOf, showSpaces } from "./sheet/texts.mjs";
 import { dateText, isDay } from "./sheet/dates.mjs";
 import { formulaLines, formulaText } from "./sheet/formula-text.mjs";
-import { withLastPractised } from "./ui-kit.mjs";
+import { longDate, withLastPractised } from "./ui-kit.mjs";
 import { signKey } from "./answer-sign.mjs";
 import { FINANCE_MISSES, itemDone, lessonItems, missesInARow, missingBasis, nextFinanceStep, practisedLessons, solved as isSolved } from "./next-step.mjs";
 
@@ -330,7 +330,7 @@ export function createLessonsUI(ctx) {
     const decided = game.months
       .map((x) => `<li><strong>Month ${x.month}:</strong> ${Q.CHANNELS.map((ch) => `${ch} ${eur0(x.budgets[ch])}`).join(" · ")}${x.justification ? `<br><span class="tiny muted">${esc(x.justification)}</span>` : ""}</li>`)
       .join("");
-    const head = `${msg}<p class="tag">${esc(m.title.replace(/^Mission: /, ""))} · game started ${esc(game.startedAt.slice(0, 10))}${past ? ` · ${past} earlier game${past === 1 ? "" : "s"} kept` : ""}</p>`;
+    const head = `${msg}<p class="tag">${esc(m.title.replace(/^Mission: /, ""))} · game started ${longDate(game.startedAt)}${past ? ` · ${past} earlier game${past === 1 ? "" : "s"} kept` : ""}</p>`;
     if (state.month < Q.MONTHS) {
       const mo = state.month + 1;
       const typed = quarterRefused[m.id];
@@ -456,7 +456,7 @@ export function createLessonsUI(ctx) {
     return `<div class="workspace"><div class="lesson">
  <div class="tabs" role="group" aria-label="Exercise">${l.exercises.map((e) => `<button class="${e.id === current ? "active" : ""}" aria-pressed="${e.id === current}" data-action="l-item-${l.id}|${e.id}">Level ${e.level}</button>`).join("")}</div>
  ${item(l, current)}
- </div><aside><div class="panel"><h3>Progression</h3><ol class="steps plain">${list}</ol>
+ </div><aside><div class="panel"><h2 class="h3">Progression</h2><ol class="steps plain">${list}</ol>
  <p class="muted tiny">Each level adds a step. Hints are always available; the passport records what you solved with support and on your own.</p>
  <div class="actions">${btn("Formula library", "book")}${btn("Review the lesson", "l-tab-learn")}</div>${calculator()}</div></aside></div>`;
   }
@@ -816,7 +816,7 @@ export function createLessonsUI(ctx) {
     const seed = (demoSeed[l.id] ??= 1);
     return `<h2>${esc(d.title)}</h2>
  <p class="muted tiny">${esc(d.note)}</p>
- <form id="demo" class="demo" data-lesson="${esc(l.id)}">${d.fields.map((f) => `<label><span>${esc(f.label)} <output data-for="${f.key}">${esc(f.show(v[f.key]))}</output></span><input type="range" name="${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v[f.key]}"></label>`).join("")}</form>
+ <form id="demo" class="demo" data-lesson="${esc(l.id)}">${d.fields.map((f) => `<label><span>${esc(f.label)} <output data-for="${f.key}">${esc(f.show(v[f.key]))}</output></span><input type="range" name="${f.key}" aria-label="${esc(f.label)}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v[f.key]}"></label>`).join("")}</form>
  ${d.seeded ? `<div class="actions">${btn("Draw again", "l-redraw-" + l.id)}<span class="tiny muted">Simulation ${seed}</span></div>` : ""}
  <div id="demoOut" aria-live="polite">${d.output(v, seed)}</div>`;
   }
@@ -889,7 +889,7 @@ export function createLessonsUI(ctx) {
           html += `<td class="answer"><input class="sheetcell" data-keys="sheet" size="7" name="${name}" data-cell="${name}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Type here" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name], sheet.formats?.[name])}</span></td>`;
         } else {
           const v = sheet.cells[name];
-          html += `<td class="${typeof v === "number" ? "num" : "label"}"><button type="button" class="sheetref" data-action="l-ref-${name}" aria-label="Insert cell reference ${name}" title="Insert ${name} at the cursor">${esc(cellText(v, sheet.formats?.[name]))}</button></td>`;
+          html += `<td class="${typeof v === "number" ? "num" : "label"}"><button type="button" class="sheetref" data-action="l-ref-${name}" aria-label="${name}: ${esc(cellText(v, sheet.formats?.[name])) || "empty"}, insert this reference" title="Insert ${name} at the cursor">${esc(cellText(v, sheet.formats?.[name]))}</button></td>`;
         }
       }
       html += "</tr>";

@@ -58,3 +58,10 @@ test("C4: a crash after load still recovers, drops late results from the dead ge
   assert.equal(r.newOutput, 1);
   assert.ok(r.r2Done);
 });
+
+test("the time spent loading pandas is not the learner's: their limit starts after it, once", () => {
+  const r = scenario("packages-then-loop");
+  assert.ok(r.whileLoading.includes("loading") && !r.whileLoading.includes("stopped"), JSON.stringify(r));
+  assert.match(r.stopped?.message ?? "", /Time limit reached \(0\.1 s\)/, JSON.stringify(r));
+  assert.equal(r.types.filter((t) => t === "loading").length, 1);
+});

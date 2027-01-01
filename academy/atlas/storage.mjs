@@ -134,12 +134,19 @@ function openAtlasDb(idb) {
   });
 }
 
-async function writeTransaction(db, text, expectedRev, metaPrev, now) {
+// The browser can cut an open database: Safari does it to a tab left in the background.
+const CUT = ["InvalidStateError", "UnknownError", "AbortError"];
+
+async function writeTransaction(db, text, expectedRev, metaPrev, now, { again = false } = {}) {
   const tx = db.transaction(ATLAS_STORE_NAME, "readwrite");
   const finished = transactionDone(tx);
   try {
     const store = tx.objectStore(ATLAS_STORE_NAME);
     const current = await requestPromise(store.get(ATLAS_STATE_KEY));
+    // The first try was kept, only its confirmation was lost.
+    if (again && current?.rev === expectedRev + 1 && current.text === text) {
+      return { meta: (await requestPromise(store.get(ATLAS_META_KEY))) ?? metaPrev, rev: current.rev };
+    }
     if ((current?.rev ?? 0) !== expectedRev) {
       try {
         tx.abort();
@@ -147,6 +154,7 @@ async function writeTransaction(db, text, expectedRev, metaPrev, now) {
       try {
         await finished;
       } catch {}
+      if (!current) throw Object.assign(Error("your saved work is no longer in this browser"), { name: "SavedWorkGoneError" });
       throw Object.assign(Error("ATLAS storage revision changed"), { name: "ConflictError" });
     }
     const writeRev = expectedRev + 1;
@@ -297,7 +305,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
   if (!idb) {
     throw Object.assign(Error("IndexedDB is not available in this browser, so ATLAS cannot save on this device. Export your work before closing the tab."), { name: "AtlasStorageUnavailableError" });
   }
-  const db = await openAtlasDb(idb);
+  let db = await openAtlasDb(idb);
   let stateRec = null;
   let meta = null;
   let doc;
@@ -375,7 +383,12 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
     const operation = chain.then(async () => {
       if (failure) return { ok: false, error: failure };
       try {
-        const result = await writeTransaction(db, text, expected, meta, now());
+        const at = now();
+        const result = await writeTransaction(db, text, expected, meta, at).catch(async (e) => {
+          if (closed || !CUT.includes(e?.name)) throw e;
+          db = await openAtlasDb(idb);
+          return writeTransaction(db, text, expected, meta, at, { again: true });
+        });
         meta = result.meta;
         storedRev = result.rev;
         if (optimistic) confirmedDoc = cloneAtlasState(next);

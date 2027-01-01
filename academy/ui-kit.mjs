@@ -24,6 +24,7 @@ export const icons = {
 };
 
 export const longDate = (at) => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+export const longTime = (at) => new Date(at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
 // One element: on a phone each child of a cell takes its own place in the card.
 export const withLastPractised = (html, at) => (at ? `<span>${html}<br><span class="tiny muted">Last practised ${longDate(at)}</span></span>` : html);
 
