@@ -57,3 +57,15 @@ test("the older versions of project files follow the same rule", () => {
   assert.ok(JSON.stringify(python).length <= 5_000_000);
   assert.ok(setAside > 0 && left.includes("f-0") && left.includes("f-29"));
 });
+
+test("so do the older versions of a file deleted from a project", () => {
+  const full = native({ count: 1 });
+  const revisions = (name) => Array.from({ length: 30 }, (_, i) => ({ id: `${name}-${i}`, at: day(i * 5), kind: i ? "run" : "start", content: "y".repeat(name === "old" ? 190_000 : 10) }));
+  const file = (name) => ({ type: "python", head: `${name}-29`, revisions: revisions(name) });
+  full.data.projects = { demo: { id: "demo", title: "Demo", entry: "main.py", files: { "main.py": file("main") }, deleted: [{ path: "old.py", at: day(146), file: file("old") }], createdAt: day(0), updatedAt: day(146) } };
+  const { python, setAside } = pythonWithinLimit(full, 2);
+  const left = python.data.projects.demo.deleted[0].file.revisions.map((r) => r.id);
+  assert.ok(JSON.stringify(python).length <= 5_000_000);
+  assert.ok(setAside > 0 && left.includes("old-0") && left.includes("old-29"));
+  parseGlobalBackup(serializeGlobalBackup(buildGlobalBackup({ version: 2, python, ...parts() })));
+});
