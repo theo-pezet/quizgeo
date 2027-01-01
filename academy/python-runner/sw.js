@@ -16,7 +16,9 @@
 // recovery after a failed initialization (first failure replaced, handshake
 // follows the active generation, Stop during initialization). A new cache name
 // ensures a QA9 profile (v3) or QA12 rehearsal profile (v4) fetches this runner.
-const CACHE = "skilltrail-python-runner-314.0.8-v5";
+// v6: runner.mjs and worker.mjs no longer count the arrival of pandas, NumPy or
+// matplotlib in the time of the learner's program.
+const CACHE = "skilltrail-python-runner-314.0.8-v6";
 const CORE = ["./", "runner.mjs", "worker.mjs", "harness.py", "pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"];
 const CORE_PATHS = CORE.map((p) => new URL(p, self.registration.scope).pathname);
 

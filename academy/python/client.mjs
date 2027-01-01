@@ -3,7 +3,7 @@
 // the Finance Lab), checks the origin and the source of every message, and
 // matches replies to the current request id: anything stale is dropped.
 
-export const HOST_LIMITS = Object.freeze({ outputChars: 120_000, pngBase64Chars: 1_500_000, figures: 3, testResults: 50, written: { files: 12, chars: 200_000 }, startMs: 60_000 });
+export const HOST_LIMITS = Object.freeze({ outputChars: 120_000, pngBase64Chars: 1_500_000, figures: 3, testResults: 50, written: { files: 12, chars: 200_000 }, startMs: 60_000, packagesMs: 180_000 });
 
 let configPromise = null;
 // The runner's address, null when this copy has none, or OFFLINE when the
@@ -85,7 +85,13 @@ export function createClient() {
             .map((f) => ({ path: f.path, size: Number(f.size) || 0, text: typeof f.text === "string" && f.text.length <= HOST_LIMITS.written.chars ? f.text : null })),
           more: Math.max(0, Math.min(999, Math.trunc(Number(m.more)) || 0)),
         };
+    } else if (m.type === "loading") {
+      if (run.loading) return;
+      run.loading = true;
+      run.watch(HOST_LIMITS.packagesMs);
+      run.onOutput?.("status", `Loading ${Array.isArray(m.names) ? m.names.slice(0, 10).map((x) => String(x).slice(0, 40)).join(", ") : "packages"}… (longer the first time)`);
     } else if (m.type === "packages") {
+      run.watch();
       run.packages = { names: Array.isArray(m.names) ? m.names.slice(0, 10).map(String) : [], ms: Number(m.ms) || 0 };
       run.onOutput?.("status", `Loaded ${run.packages.names.join(", ")} in ${(run.packages.ms / 1000).toFixed(1)} s`);
     } else if (m.type === "tests") {
@@ -175,14 +181,20 @@ export function createClient() {
         current = { id, resolve, project: Boolean(project), out: [], tests: null, figures: [], chars: 0, onOutput, t0: performance.now() };
         // If the runner itself stops answering (its process crashed), give
         // up on this run and rebuild the runner on the next start().
-        current.watchdog = setTimeout(() => {
+        const giveUp = () => {
           if (current?.id !== id) return;
           const run = current;
           current = null;
           teardown();
           emit({ type: "lost" });
           resolve({ type: "stopped", error: null, message: "The Python runner stopped answering while running your code. It will be restarted at the next run; your code is still in the editor.", out: run.out, tests: null, figures: [], ms: 0, wallMs: performance.now() - run.t0 });
-        }, timeoutMs + 15000);
+        };
+        current.watch = (more = 0) => {
+          clearTimeout(run.watchdog);
+          run.watchdog = setTimeout(giveUp, timeoutMs + more + 15000);
+        };
+        const run = current;
+        run.watch();
         frame.contentWindow.postMessage({ v: 1, type: "run", id, code, files, tests, timeoutMs, argv, ...(project ? { project } : {}) }, origin);
       });
     },

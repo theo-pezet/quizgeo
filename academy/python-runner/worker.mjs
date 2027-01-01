@@ -135,6 +135,8 @@ self.onmessage = async (e) => {
     if (PACKAGES.includes("tzdata") && imports.some((n) => n === "zoneinfo" || n === "pandas") && !needed.includes("tzdata")) needed.push("tzdata");
     if (needed.length) {
       const p0 = performance.now();
+      const missing = needed.filter((n) => !py.loadedPackages[n.toLowerCase()]);
+      if (missing.length) post({ type: "loading", id, names: missing });
       try {
         await py.loadPackage(needed.map((n) => n.toLowerCase()), { messageCallback: () => {}, errorCallback: () => {} });
       } catch (err) {
