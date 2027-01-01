@@ -14,16 +14,16 @@
 
 | Objet | Référence |
 |---|---|
-| En ligne (QA privée) : QA13.2, depuis le 1er janvier | `77a321bcf456a1c958d10b328a8b9ad1dc254003`, tête de `academy/checkpoint-qa`, tag `academy-qa/deploy-2027-01-01-qa13-2`, 43 contrôles externes sur 43 |
+| En ligne (QA privée) : QA13.2, depuis le 1er janvier | `77a321bcf456a1c958d10b328a8b9ad1dc254003`, tag `academy-qa/deploy-2027-01-01-qa13-2`, 43 contrôles externes sur 43 |
 | Produit épinglé par QA13.2 | `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1` |
 | Retour arrière : QA13.1 | `0fdd7ffe1e84135409d037b543372358bff9131b`, tag `academy-qa/deploy-2026-12-30-qa13-1` |
-| **QA13.3, prête** | [PR 240](https://github.com/theo-pezet/quizgeo/pull/240), paquet de la PR 239, produit `8031f2eeb15154c0c5efd050f90c2887235afea1`, 48 contrôles sur 48 |
+| **QA13.3, fusionnée, pas encore en ligne** | `d047b7758613e66748b0331cd7e58f25c3d1184f`, tête de `academy/checkpoint-qa` ; [PR 240](https://github.com/theo-pezet/quizgeo/pull/240), paquet de la PR 239, produit `8031f2eeb15154c0c5efd050f90c2887235afea1`, 48 contrôles sur 48 |
 | Lot d'après | [PR 241](https://github.com/theo-pezet/quizgeo/pull/241), branche `academy/solidity-1`, posée sur la PR 239 |
 
 ## 3. Prochaine action : QA13.3
 
-1. Théo valide la fusion de la PR 240, télécharge une sauvegarde, puis tag `academy-qa/deploy-2027-01-JJ-qa13-3` et approbation (partie 4). Elle corrige des frappes et des clics perdus, présents en ligne.
-2. Ensuite, la PR 241. Lire sa CI avant tout. Contenu :
+1. La PR 240 est fusionnée avec l'accord de Théo. Reste : il télécharge une sauvegarde, puis tag `academy-qa/deploy-2027-01-JJ-qa13-3` sur `d047b775` (sur son oui) et son approbation (partie 4). Elle corrige des frappes et des clics perdus, présents en ligne.
+2. Ensuite, la PR 241. CI verte (46 sur 46). Contenu :
    - base de données du navigateur coupée : rouverte une fois, le travail est réécrit (Python, ATLAS) ; plus de fausse alerte « changed in another tab » pendant la frappe ;
    - sur ordinateur, le résultat est sous le code et un bouton mène à la ligne de l'erreur ;
    - le chargement de pandas et le redémarrage de Python ne comptent plus dans le temps de l'apprenant ;
