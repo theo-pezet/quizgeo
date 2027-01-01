@@ -205,11 +205,17 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **JavaScript Runner changed:** `runner.js`, `worker.js` and `forms-runtime.mjs` no longer count the engine's start in the learner's one second. Deploy the three Workers together. The Python Runner is unchanged; its cache stays `skilltrail-python-runner-314.0.8-v5`.
 - **Rollback to QA13:** roll back the three Workers together (or rebuild `f212475bdbf1cc5524bc4b7a26f6ad73b1480ea0`, tag `academy-qa/deploy-2026-12-29-qa13`). The Python document format is unchanged and QA13 ignores the new markers, but QA13 does not show work left in the older local copy: keep a backup file before any rollback.
 
-## QA13.2 (prepared, not deployed)
+## QA13.2 (deployed 2027-01-01)
 
 - **Product P13.2** `0c5627d002b8baf6a0a993d94e8ae0e985bf06f1`: QA13.1 plus these changes. The result comes into view after a run (Python and ATLAS). The passport dates each practised skill, tells a failed try from "never tried" and lists the exercises to work on again. The history of an ATLAS exercise stays open when the page is drawn again. The ROAS lesson names its mobile unit (trial, nothing is synced).
 - **Runners unchanged in source:** only the SHA-bound generated configuration changes. Deploy the three Workers together.
 - **Rollback to QA13.1:** roll back the three Workers together (or rebuild `0fdd7ffe1e84135409d037b543372358bff9131b`, tag `academy-qa/deploy-2026-12-30-qa13-1`). No stored data changes: QA13.2 computes the new views from what QA13.1 already saves.
+
+## QA13.3 (prepared, not deployed)
+
+- **Product P13.3** `8031f2eeb15154c0c5efd050f90c2887235afea1`: QA13.2 plus the fixes of pull request 239. A lab that finishes loading, or a program that ends, no longer takes the cursor or the click of the learner. A typed Finance answer comes back after a reload of the tab. A missing older Python copy no longer blocks the full backup. On a phone, results, corrections and errors come into view.
+- **Runners unchanged in source:** only the SHA-bound generated configuration changes. Deploy the three Workers together.
+- **Rollback to QA13.2:** roll back the three Workers together (or rebuild `77a321bcf456a1c958d10b328a8b9ad1dc254003`, tag `academy-qa/deploy-2027-01-01-qa13-2`). The saved formats and the backup format are unchanged; the unsent Finance answers stay in the tab and QA13.2 ignores them.
 
 ## Known anomalies
 

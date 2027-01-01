@@ -1,4 +1,4 @@
 {
-  "comment": "QA13.2 packaging: the approved product P13.2 pinned by build-qa.py and verify-qa.py is 0c5627d002b8baf6a0a993d94e8ae0e985bf06f1 (QA13.1 plus the result brought into view, the dated passport and the ROAS trial). The deployed QA13.1 pin e5a0f2f90c287aea0d4e878424bc2af9925cd383 is refused. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA13.3 packaging: the approved product P13.3 pinned by build-qa.py and verify-qa.py is 8031f2eeb15154c0c5efd050f90c2887235afea1 (QA13.2 plus the fixes of pull request 239). The deployed QA13.2 pin 0c5627d002b8baf6a0a993d94e8ae0e985bf06f1 is refused. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }
