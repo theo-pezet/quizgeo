@@ -48,3 +48,22 @@ def test_a_version_of_the_code_is_dated_by_the_clock_of_the_learner(pybrowser, o
     shown = p.evaluate("import('/ui-kit.mjs').then((m) => m.longTime('2027-01-01T23:30:00.000Z'))")
     assert shown.startswith("2 Jan 2027") and shown.endswith("08:30"), shown
     context.close()
+
+
+def test_the_bar_at_the_bottom_never_hides_the_button_in_use(page):
+    page.set_viewport_size({"width": 390, "height": 600})
+    act(page, "lab")
+    act(page, "lab-0")
+    page.evaluate("document.querySelector('#main h1').focus()")
+    hidden, stops = [], 0
+    for _ in range(40):
+        page.keyboard.press("Tab")
+        page.wait_for_timeout(100)  # WebKit scrolls at its next drawing
+        place = page.evaluate("""() => { const e = document.activeElement, r = e.getBoundingClientRect(), bar = document.getElementById('tabbar').getBoundingClientRect();
+          return e.closest('#main') && r.height < 400 ? [e.innerText.slice(0, 40), Math.round(r.bottom - bar.top)] : null; }""")
+        if place:
+            stops += 1
+            if place[1] > 0:
+                hidden.append(place)
+    assert stops > 8
+    assert hidden == []
