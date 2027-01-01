@@ -281,3 +281,13 @@ test("CP-005: the py5.periods v1 proof is kept and a new v2 attempt is evaluated
   assert.deepEqual(ev["python.dates-and-times.write"].proofs.map((p) => [p.version, p.reference]), [[1, "py5.periods@1"], [2, "py5.periods@2"]]);
   assert.equal(ev.unresolved.length, 0);
 });
+
+test("a failed try is not the same as never tried: its date is kept, nothing is shown", () => {
+  const d = data();
+  attempt(d, "py0.ctr", day(0), ["test_printed"], ["test_ctr_value"]);
+  attempt(d, "py0.ctr", day(2), [], ALL_CTR);
+  const ev = pythonEvidence(d, exerciseById);
+  assert.equal(ev["python.arithmetic-operators.write"].status, "none");
+  assert.equal(ev["python.arithmetic-operators.write"].lastAt, day(2));
+  assert.equal(pythonEvidence(data(), exerciseById)["python.arithmetic-operators.write"].lastAt, null);
+});

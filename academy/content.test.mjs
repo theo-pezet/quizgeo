@@ -1735,6 +1735,8 @@ test("curriculum example: every academy, skill and mobile id it names exists (da
   const mobileKeys = JSON.parse(readFileSync(new URL("../src/content/__tests__/keys-v1.2.json", import.meta.url))); // read-only
   const concepts = new Set(map.concepts.map((c) => c.id));
   for (const c of map.concepts) for (const k of c.skills ?? []) assert.ok(skills[k], "skill " + k);
+  for (const l of Object.values(lessonById).filter((x) => x.mobile))
+    assert.ok(map.links.some((k) => k.from.startsWith(`mobile:${l.mobile.unit}:`)), l.id + ": its mobile unit is in the map");
   for (const l of map.links) {
     const [kind, ref] = [l.from.slice(0, l.from.indexOf(":")), l.from.slice(l.from.indexOf(":") + 1)];
     if (kind === "academy") {

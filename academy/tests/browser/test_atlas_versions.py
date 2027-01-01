@@ -112,3 +112,18 @@ def test_a_change_that_is_undone_is_not_work_in_progress(jspage):  # noqa: F811
     p.keyboard.type(" ")
     p.wait_for_timeout(700)
     assert drafts()["updatedAt"] > tested["updatedAt"]
+
+
+def test_the_history_stays_open_when_the_page_is_drawn_again(jspage):  # noqa: F811
+    p = jspage
+    open_work(p)
+    p.click("#atlasVersions summary")
+    p.evaluate("document.getElementById('atlasVersions').dataset.probe = 'before'")
+    p.locator("[data-action='atlas-hint']").first.click()
+    p.wait_for_function("!document.getElementById('atlasVersions').dataset.probe")
+    assert p.locator("#atlasVersions").evaluate("(el) => el.open")
+    p.click("#atlasVersions summary")
+    p.evaluate("document.getElementById('atlasVersions').dataset.probe = 'before'")
+    p.locator("[data-action='atlas-hint']").first.click()
+    p.wait_for_function("!document.getElementById('atlasVersions').dataset.probe")
+    assert not p.locator("#atlasVersions").evaluate("(el) => el.open"), "closed by the learner: it stays closed"

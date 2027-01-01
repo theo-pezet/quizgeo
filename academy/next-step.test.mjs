@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { codeStuckText, dailyPick, lessonItems, missesInARow, missingBasis, nextAfter, nextFinanceStep, paceOffers, solved } from "./next-step.mjs";
+import { codeStuckText, dailyPick, lessonItems, missesInARow, missingBasis, nextAfter, nextFinanceStep, paceOffers, solved, toRework } from "./next-step.mjs";
 import { attemptLabel } from "./evidence.mjs";
 import { CHAPTERS, itemOf, lessonById } from "./content/index.mjs";
 
@@ -88,4 +88,11 @@ test("Deep work: the mission the learner is ready for, or has started", () => {
   assert.equal(deep(CHAPTERS[0].lessons.find((id) => !used.has(id))), `l-lesson-${missions[0]}`, "nothing prepared: the order of the programme");
   for (const id of missions) assert.equal(deep(...lessonById[id].prerequisites), `l-lesson-${id}`, id);
   assert.equal(deep(...lessonById["mission.drafts"].prerequisites, "mission.quiet"), "l-lesson-mission.quiet", "a started mission first");
+});
+
+test("to work on again: only the exercises whose latest result is not complete, the newest first", () => {
+  const r = (key, day, ok) => ({ key, at: `2026-12-${day}T10:00:00.000Z`, ok });
+  const list = [r("a", "03", false), r("a", "01", true), r("b", "04", true), r("b", "02", false), r("c", "05", false)];
+  assert.deepEqual(toRework(list).map((x) => x.key), ["c", "a"]);
+  assert.deepEqual(toRework([]), []);
 });

@@ -128,6 +128,7 @@ export const ACQUISITION_LESSONS = [
     id: "acq.roas-mer",
     chapter: "acquisition",
     title: "ROAS and MER",
+    mobile: { unit: "mkt-paid-1", title: "Ads: the basics" }, // trial on one skill: curriculum/examples/roas.json
     minutes: 12,
     summary: "Revenue per euro of ads, campaign by campaign and for the whole business.",
     prerequisites: ["acq.blended"],

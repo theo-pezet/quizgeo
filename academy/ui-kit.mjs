@@ -23,6 +23,10 @@ export const icons = {
   more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
 };
 
+export const longDate = (at) => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+// One element: on a phone each child of a cell takes its own place in the card.
+export const withLastPractised = (html, at) => (at ? `<span>${html}<br><span class="tiny muted">Last practised ${longDate(at)}</span></span>` : html);
+
 export const icon = (k) =>
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   icons[k] +

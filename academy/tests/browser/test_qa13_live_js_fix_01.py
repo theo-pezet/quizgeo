@@ -6,6 +6,13 @@ from test_atlas_js import _make_page, js_browser, js_origins, open_atlas, open_j
 from test_atlas_lessons import js_data, open_lesson
 
 
+def close(context):
+    # The engine starts again after an error and asks for its files: closing in
+    # the middle of a route.fetch() makes the next close of the browser fail.
+    context.unroute_all(behavior="wait")
+    context.close()
+
+
 def modify_worker(context, transform):
     def handler(route):
         response = route.fetch()
@@ -69,7 +76,7 @@ def test_slow_technical_setup_does_not_consume_learner_budget_lesson(js_browser,
         assert elapsed >= 1.0, "the synthetic technical delay was actually applied"
         assert page.errors == []
     finally:
-        ctx.close()
+        close(ctx)
 
 
 def test_slow_technical_setup_does_not_consume_learner_budget_workspace(js_browser, js_origins):
@@ -87,7 +94,7 @@ def test_slow_technical_setup_does_not_consume_learner_budget_workspace(js_brows
         assert elapsed >= 1.0, "the synthetic technical delay was actually applied"
         assert page.errors == []
     finally:
-        ctx.close()
+        close(ctx)
 
 
 def test_controlled_worker_start_failure_recovers_without_learner_fault(js_browser, js_origins):
@@ -111,7 +118,7 @@ def test_controlled_worker_start_failure_recovers_without_learner_fault(js_brows
         assert page.locator("#lessonError").count() == 0
         assert page.errors == []
     finally:
-        ctx.close()
+        close(ctx)
 
 
 def test_internal_engine_error_is_not_reported_as_learner_program_error(js_browser, js_origins):
@@ -136,7 +143,7 @@ def test_internal_engine_error_is_not_reported_as_learner_program_error(js_brows
         assert page.locator("#lessonResultSaved").count() == 0
         assert page.errors == []
     finally:
-        ctx.close()
+        close(ctx)
 
 
 def test_forms_internal_engine_error_is_not_reported_as_learner_program_error(js_browser, js_origins):
@@ -165,4 +172,4 @@ def test_forms_internal_engine_error_is_not_reported_as_learner_program_error(js
         assert page.locator("#formsResultSaved").count() == 0
         assert page.errors == []
     finally:
-        ctx.close()
+        close(ctx)
