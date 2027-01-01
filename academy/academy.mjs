@@ -2925,7 +2925,7 @@ async function exportGlobal({ version = null } = {}) {
     if (olderVersions) backupStatusText += ` To keep the file within its limit, ${olderVersions.toLocaleString("en-GB")} older version${olderVersions === 1 ? "" : "s"} of your Python code stay${olderVersions === 1 ? "s" : ""} on this device only. Your current code and your results are all in the file; the Python backup has every version.`;
   } catch (e) {
     backupStatusKind = "error";
-    backupStatusText = "Global export failed: " + (e?.message ?? e) + " No complete global backup was produced.";
+    backupStatusText = "Global export failed: " + (e?.message ?? e) + " No complete global backup was produced. You can still save each part on its own, under “Save one part only”.";
   } finally {
     globalBusy = false;
     showBackupNews();
