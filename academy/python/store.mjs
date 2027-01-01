@@ -12,7 +12,7 @@
 
 import { freshCorrection } from "./evidence.mjs";
 import { uuid, canonical } from "../ids.mjs";
-import { validateProject, newProject, saveFile, deleteFile, restoreDeleted, setEntry, restoreRevision } from "./projects.mjs";
+import { validateProject, newProject, saveFile, deleteFile, restoreDeleted, setEntry, restoreRevision, sameRun } from "./projects.mjs";
 import { isReferenceKey, referenceKey } from "./referentials.mjs";
 
 export const KEY = "skilltrail.python.v1";
@@ -212,6 +212,7 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
         head.at = at;
       } else {
         const r = { id: uuid(), at, kind, code };
+        if (sameRun(head, code, kind)) e.revisions.splice(e.revisions.indexOf(head), 1);
         e.revisions.push(r);
         e.head = r.id;
         // Cap the history.
