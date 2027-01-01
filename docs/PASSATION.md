@@ -18,7 +18,7 @@
 
 ## 2. Où on en est
 
-- **En ligne** : `main`, commit `78153a0` (8 chapitres de sécurité). Mise à jour à distance envoyée le 1er janvier 2027, réussie. Site et CI réussis.
+- **En ligne** : `main`, commit `1757daf` (8 chapitres de sécurité, relus). Mise à jour à distance envoyée le 1er janvier 2027, réussie. Site et CI réussis.
 - **Sur le téléphone du propriétaire** : mise à jour précédente (`2128bfe`) installée, il confirme que tout va bien et que sa progression est là.
 - APK installé : 1.7.27. Il ne change pas : les nouveautés arrivent par mise à jour à distance.
 
@@ -40,7 +40,7 @@ Contrôlé : 573 + 59 tests réussis, `src/game` à 100 %, 15 pages ouvertes en 
 
 **La sécurité Web experte est écrite et publiée.** Les 8 chapitres (`sec-threat-1` à `sec-detect-1`, monde `secu-w4`) sont sur `main`. Détail et faits datés à revoir : `docs/CHAPITRES-EXPERTS.md`.
 
-Relecture : 5 et 6 par ChatGPT, les 6 autres deux fois par Claude. Les 8 corrections de la seconde relecture sont sur `contenu/qualite-questions` et attendent « Publie ». Aucun prochain chapitre n'est décidé : demander au propriétaire.
+Relecture : 5 et 6 par ChatGPT, les 6 autres deux fois par Claude. Les 8 corrections de la seconde relecture sont publiées. Aucun prochain chapitre n'est décidé : demander au propriétaire.
 
 L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données, d'après la presse) a inspiré un cas inventé de `sec-api-1` (extraction en masse), qui ne la nomme pas. Le chiffre de 35 millions de propriétaires n'est pas confirmé. impots.gouv.fr n'était pas annoncé comme touché ; sa fermeture du 31 décembre au 4 janvier était une maintenance prévue.
 
