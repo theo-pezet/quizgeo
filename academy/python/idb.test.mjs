@@ -161,3 +161,122 @@ test("another tab's write and a full disk stop saving with a clear message", asy
   assert.match(sf.problem(), /no room left/);
   assert.equal(sf.code("py0.ctr"), "y", "the code stays in memory, on screen");
 });
+
+// The same database behind connections the browser can cut, as Safari does to a
+// tab left in the background. `mute` commits a write and loses its confirmation.
+function cuttable(idb) {
+  const lost = () => Object.assign(Error("Connection to Indexed Database server lost."), { name: "UnknownError" });
+  const all = [];
+  const self = {
+    all,
+    mute: false,
+    cut: () => all.forEach((c) => (c.gone = true)),
+    open(...args) {
+      let c;
+      return new Proxy(idb.open(...args), {
+        get(r, k) {
+          if (k !== "result" || !r.result) return r[k];
+          const db = r.result;
+          if (!c) all.push((c = {
+            gone: false,
+            objectStoreNames: db.objectStoreNames,
+            createObjectStore: (n) => db.createObjectStore(n),
+            close: () => (c.gone = true),
+            transaction(...a) {
+              if (c.gone) throw Object.assign(Error("The database connection is closing."), { name: "InvalidStateError" });
+              const tx = db.transaction(...a);
+              if (!self.mute || a[1] !== "readwrite") return tx;
+              self.mute = false;
+              return new Proxy(tx, {
+                get: (t, n) => (n === "error" ? lost() : t[n]),
+                set: (t, n, f) => ((t[n] = n === "oncomplete" ? () => t.onabort() : f), true),
+              });
+            },
+          }));
+          return c;
+        },
+        set: (r, k, v) => ((r[k] = v), true),
+      });
+    },
+  };
+  return self;
+}
+
+test("a connection cut by the browser: the next write opens the database again", async () => {
+  const idb = cuttable(fakeIndexedDB());
+  const s = await openIdbStorage({ indexedDB: idb, legacy: memory(), validate: () => {} });
+  s.storage.setItem(LEGACY_KEY, "one");
+  await s.flush();
+  idb.cut();
+  s.storage.setItem(LEGACY_KEY, "two");
+  s.storage.setItem(LEGACY_KEY, "three");
+  await s.flush();
+  assert.equal(s.error(), null);
+  assert.equal(idb.all.length, 2, "opened again once");
+  const again = await openIdbStorage({ indexedDB: idb, legacy: memory(), validate: () => {} });
+  assert.equal(again.storage.getItem(LEGACY_KEY), "three");
+});
+
+test("a write kept whose confirmation was lost is not taken for another tab's work", async () => {
+  const idb = cuttable(fakeIndexedDB());
+  const s = await openIdbStorage({ indexedDB: idb, legacy: memory(), validate: () => {} });
+  idb.mute = true;
+  s.storage.setItem(LEGACY_KEY, "one");
+  s.storage.setItem(LEGACY_KEY, "two");
+  await s.flush();
+  assert.equal(s.error(), null);
+  const again = await openIdbStorage({ indexedDB: idb, legacy: memory(), validate: () => {} });
+  assert.equal(again.storage.getItem(LEGACY_KEY), "two");
+});
+
+test("after a cut, another tab's work is never overwritten, and a closed storage stays closed", async () => {
+  const idb = cuttable(fakeIndexedDB());
+  const open = () => openIdbStorage({ indexedDB: idb, legacy: memory(), validate: () => {} });
+  const mine = await open();
+  mine.storage.setItem(LEGACY_KEY, "mine");
+  await mine.flush();
+  const other = await open();
+  other.storage.setItem(LEGACY_KEY, "other");
+  await other.flush();
+  idb.cut();
+  mine.storage.setItem(LEGACY_KEY, "mine again");
+  await mine.flush();
+  assert.equal(mine.error()?.name, "ConflictError");
+  const third = await open();
+  assert.equal(third.storage.getItem(LEGACY_KEY), "other");
+  const connections = idb.all.length;
+  third.close();
+  third.storage.setItem(LEGACY_KEY, "too late");
+  await third.flush();
+  assert.ok(third.error());
+  assert.equal(idb.all.length, connections);
+});
+
+test("saved work erased by the browser: the page says to export, not to reload", async () => {
+  const raw = fakeIndexedDB();
+  const idb = cuttable(raw);
+  const s = await openIdbStorage({ indexedDB: idb, legacy: memory(), validate: () => {} });
+  s.storage.setItem(LEGACY_KEY, "one");
+  await s.flush();
+  raw.dbs.clear();
+  idb.cut();
+  s.storage.setItem(LEGACY_KEY, "two");
+  await s.flush();
+  assert.notEqual(s.error()?.name, "ConflictError");
+  assert.match(s.error().message, /no longer in this browser.*[Ee]xport/);
+});
+
+test("typing between two saves that end one after the other is not taken for another tab", async () => {
+  const idb = fakeIndexedDB();
+  const s = await openIdbStorage({ indexedDB: idb, legacy: memory(), validate: () => {} });
+  s.storage.setItem(LEGACY_KEY, "one");
+  s.storage.setItem(LEGACY_KEY, "two");
+  const kept = () => [...idb.dbs.values()][0].data.get("state")?.text;
+  while (kept() !== "one") await new Promise((r) => setTimeout(r));
+  await new Promise((r) => setTimeout(r));
+  assert.equal(kept(), "one", "the second save is still under way");
+  s.storage.setItem(LEGACY_KEY, "three");
+  await s.flush();
+  assert.equal(s.error(), null);
+  assert.equal(kept(), "three");
+});

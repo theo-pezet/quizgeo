@@ -558,7 +558,13 @@ export function createPythonUI(ctx) {
     if (!el) return;
     el.dataset.runs = String(++runsFinished);
     // Next frame: the focus going back to Run would scroll the page to the button.
-    globalThis.requestAnimationFrame?.(() => el.closest(".pyresults")?.scrollIntoView({ block: "nearest" }));
+    globalThis.requestAnimationFrame?.(() => {
+      const panel = el.closest(".pyresults");
+      if (!panel) return;
+      // A phone shows the panel alone. On a computer it follows the code: move as little as possible.
+      const parts = getComputedStyle(panel).overflowY === "visible" && innerWidth > 900 ? [panel.querySelector("#pyExplain > *") ?? panel.querySelector("#pyConsole"), panel.querySelector("#pyResult:not([hidden])")] : [panel];
+      for (const part of parts) part?.scrollIntoView({ block: "nearest" });
+    });
   }
 
   async function ensureRunner() {
@@ -855,7 +861,30 @@ export function createPythonUI(ctx) {
   function showExplain(x) {
     const el = document.getElementById("pyExplain");
     if (!el || !x) return;
-    el.innerHTML = `<div class="pyexplain"><p><strong>${esc(x.type)}${x.line ? ` · line ${x.line}` : ""}</strong> — ${esc(x.what)}</p><p>${esc(x.fix)}</p>${x.mobile.length ? `<p class="tiny muted">On mobile: ${x.mobile.map((u) => esc(MOBILE_TITLES[u] ?? u)).join(", ")}</p>` : ""}</div>`;
+    const code = document.getElementById("pyCode");
+    const files = code?.dataset.project ? st().project(code.dataset.project)?.files : code?.dataset.exercise && { "main.py": 1 };
+    const at = x.at && files?.[x.at.file] && !code.hidden ? x.at : null;
+    const named = at && code.dataset.project;
+    el.innerHTML = `<div class="pyexplain"><p><strong>${esc(x.type)}${named ? ` · ${esc(at.file)}, line ${at.line}` : x.line ? ` · line ${x.line}` : ""}</strong> — ${esc(x.what)}</p><p>${esc(x.fix)}</p>${at ? `<p>${btn(named ? `Open ${at.file} at line ${at.line}` : `Go to line ${at.line}`, `py-line-${at.line}-${at.file}`)}</p>` : ""}${x.mobile.length ? `<p class="tiny muted">On mobile: ${x.mobile.map((u) => esc(MOBILE_TITLES[u] ?? u)).join(", ")}</p>` : ""}</div>`;
+  }
+
+  function goToLine(n, file) {
+    let code = document.getElementById("pyCode");
+    if (code?.dataset.project && code.dataset.path !== file) {
+      // The page is drawn again with the other file: the error stays beside it.
+      const error = document.getElementById("pyExplain").innerHTML;
+      projectClick("pjfile", file);
+      document.getElementById("pyExplain").innerHTML = error;
+      code = document.getElementById("pyCode");
+    }
+    if (!code) return;
+    setPyPane("main");
+    const lines = code.value.split("\n"), before = lines.slice(0, n - 1);
+    const start = before.reduce((at, line) => at + line.length + 1, 0);
+    code.focus();
+    code.setSelectionRange(start, start + (lines[n - 1]?.length ?? 0));
+    code.scrollTop = (before.length / lines.length) * code.scrollHeight - code.clientHeight / 3;
+    code.scrollIntoView({ block: "nearest" });
   }
 
   // SNT-WS-001: assistance of a SPECIFIC attempt, using the same policy
@@ -1155,7 +1184,9 @@ export function createPythonUI(ctx) {
       storage: health,
     };
   }
-  async function applyBackupText(text) {
+  const applyBackupText = (text) => savedOrUndone((s) => mergeBackup(s, text));
+  // A large write, announced only once the browser has it on disk.
+  async function savedOrUndone(write) {
     await prepare();
     const s = st();
     if (!ctx.writable() || s.readOnly()) throw Error("Python saving is disabled in this tab (read-only or another tab active).");
@@ -1166,7 +1197,7 @@ export function createPythonUI(ctx) {
     const before = structuredClone(s.data);
     let mutated = false;
     try {
-      const report = mergeBackup(s, text);
+      const report = write(s);
       mutated = true;
       await backing?.flush?.();
       if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
@@ -1893,7 +1924,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
       if (!entry) throw Error("No .py file to run in this archive.");
       let name = slug(root || fileName.replace(/\.zip$/i, "")) || "imported";
       for (let i = 2; s.project(name); i++) name = slug(root || "imported").slice(0, 36) + "-" + i;
-      s.startProject(name, entry, files);
+      await savedOrUndone(() => s.startProject(name, entry, files));
       pj.message = `Imported as ${name}: ${Object.keys(files).length} files${skipped.length ? `, ${skipped.length} system files skipped` : ""}. Entry point: ${entry}.`;
       return ctx.go("python:project:" + name, "#pyTitle");
     } catch (e) {
@@ -1959,6 +1990,8 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
         return ctx.go("python:" + ex.id, "#pyTitle");
       case "pane":
         return setPyPane(arg, false);
+      case "line":
+        return goToLine(Number(rest[0]), rest.slice(1).join("-"));
       case "gohelp":
         setPyPane("brief");
         return focusHeading(document.getElementById("pyHelpTitle"));
@@ -2128,12 +2161,15 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
       return importProject(f.name, bytes);
     }
     if (el.id !== "pyImport" || !el.files?.[0]) return;
-    const out = document.getElementById("pyImportResult");
+    const say = (text) => {
+      const out = document.getElementById("pyImportResult"); // the page may be drawn again meanwhile
+      if (out) out.textContent = text;
+    };
     try {
-      const r = mergeBackup(st(), await el.files[0].text());
-      out.textContent = `Imported: ${r.revisions} code version${r.revisions === 1 ? "" : "s"}, ${r.attempts} test run${r.attempts === 1 ? "" : "s"}, ${r.help} help record${r.help === 1 ? "" : "s"}; ${r.duplicates} already here.${r.conflicts.length ? ` ${r.conflicts.length} conflict${r.conflicts.length === 1 ? "" : "s"}: your current version was kept, the other one is in the history.` : ""}`;
+      const r = await applyBackupText(await el.files[0].text());
+      say(`Imported: ${r.revisions} code version${r.revisions === 1 ? "" : "s"}, ${r.attempts} test run${r.attempts === 1 ? "" : "s"}, ${r.help} help record${r.help === 1 ? "" : "s"}; ${r.duplicates} already here.${r.conflicts.length ? ` ${r.conflicts.length} conflict${r.conflicts.length === 1 ? "" : "s"}: your current version was kept, the other one is in the history.` : ""}`);
     } catch (e) {
-      out.textContent = "Nothing imported: " + e.message;
+      say("Nothing imported: " + e.message);
     }
     el.value = "";
   }

@@ -50,5 +50,5 @@ test("a test that leaves the work to the scientific workflow is run there, in ea
       for (const run of commands) assert.ok(run.split(" ").some((x) => x.endsWith(f) || (name && x.endsWith(`${f}::${name}`))), `${f} ${name}`);
     }
   }
-  assert.equal(seen, 4);
+  assert.equal(seen, 5);
 });

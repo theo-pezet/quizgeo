@@ -196,6 +196,28 @@ def run_tests(learner_ns, tests_src, seed, output):
     return results
 
 
+def preload(sources, packages):
+    """Import what the program will import from these packages: starting pandas
+    takes seconds on a phone, and that is not the learner's time. An import that
+    fails is left to the program, which reports it."""
+    import ast, importlib
+    for source in sources:
+        try:
+            nodes = list(ast.walk(ast.parse(source)))
+        except (SyntaxError, ValueError):
+            continue
+        names = [a.name for n in nodes if isinstance(n, ast.Import) for a in n.names]
+        for n in nodes:
+            if isinstance(n, ast.ImportFrom) and n.module and not n.level:
+                names += [n.module, *(f"{n.module}.{a.name}" for a in n.names)]
+        for name in names:
+            if name.split(".")[0] in packages:
+                try:
+                    importlib.import_module(name)
+                except Exception:
+                    pass
+
+
 async def run_main(code, ns, filename="main.py"):
     """Run the learner's program (top-level await allowed). Returns the exit
     code: sys.exit(0) or no exit is 0; other exceptions propagate."""
