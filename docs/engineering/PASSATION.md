@@ -1,6 +1,6 @@
 # Skilltrail — passation technique
 
-État au 31 décembre 2026. À lire en premier par toute nouvelle session. Ce fichier donne l'état et les règles ; en cas d'écart, le dépôt et les consignes les plus récentes de Théo font foi. À mettre à jour après chaque étape importante.
+État au 1er janvier 2027. À lire en premier par toute nouvelle session. Ce fichier donne l'état et les règles ; en cas d'écart, le dépôt et les consignes les plus récentes de Théo font foi. À mettre à jour après chaque étape importante.
 
 ## 1. Qui fait quoi
 
@@ -39,6 +39,7 @@ Limites connues, non bloquantes :
 - Python sur ordinateur : après une erreur, il faut remonter pour modifier le code.
 - Audit des premières minutes, point 5 : dans Practice, le champ de réponse est sous le bord de l'écran. À observer avec de vrais débutants avant de toucher à la mise en page.
 - Corrigés dans la PR 239, pas dans QA13.2 (la liste complète est dans la PR). Les plus graves : un labo qui finissait de charger interrompait la réponse ou le code en cours de frappe (présent aussi en ligne) ; une réponse Finance tapée était perdue si la page se rechargeait ; après une restauration sur téléphone, le résultat restait hors de l'écran ; la sauvegarde complète restait bloquée quand l'ancienne copie Python avait disparu ; le témoin d'enregistrement restait sur « Loading… ».
+- PR 239 : `8929904e` a une série CI complète verte ; le commit suivant ne change qu'un test. Lire la CI de la tête avant la fusion. À surveiller : `test_dom_module3_assistance_stale_stop…` a échoué deux fois dans la CI sous WebKit (base de données disparue), jamais ici en 40 passages. Cause non prouvée.
 - Sous Windows, 5 tests Node Python (conseils d'erreur, SQL, stabilité) et 13 tests `git-real` échouent aussi sans ces changements. Ils passent dans la CI. Le test du paquet y est très lent : se fier à la CI.
 
 ## 4. Mettre en ligne
