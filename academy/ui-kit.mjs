@@ -23,8 +23,13 @@ export const icons = {
   more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
 };
 
-export const longDate = (at) => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-export const longTime = (at) => new Date(at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+// One formatter for all the lines: making one takes longer than the line itself.
+const dateWriter = (options) => {
+  let writer;
+  return (at) => (Number.isNaN(Date.parse(at)) ? "Invalid Date" : (writer ??= new Intl.DateTimeFormat("en-GB", options)).format(new Date(at)));
+};
+export const longDate = dateWriter({ day: "numeric", month: "short", year: "numeric" });
+export const longTime = dateWriter({ dateStyle: "medium", timeStyle: "short" });
 // One element: on a phone each child of a cell takes its own place in the card.
 export const withLastPractised = (html, at) => (at ? `<span>${html}<br><span class="tiny muted">Last practised ${longDate(at)}</span></span>` : html);
 

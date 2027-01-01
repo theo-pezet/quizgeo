@@ -18,6 +18,7 @@ import { generateCase, grade, parseAnswer } from "./finance-engine.mjs";
 import { generateCase2 } from "./sim/finance2.mjs";
 import { splitSign } from "./answer-sign.mjs";
 import { uuid, hash, canonical } from "./ids.mjs";
+import { helpsByAttempt } from "./evidence.mjs";
 import { checkGames, mergeGames } from "./games.mjs";
 import { metricSkill, registryVersion } from "./skills.mjs";
 import { GENERATORS as CONTENT_GENERATORS, exerciseFor, itemOf } from "./content/index.mjs";
@@ -632,7 +633,7 @@ export function help(s, type, skills, label, extra) {
   return modes;
 }
 
-export const helpOf = (s, attemptId) => s.helpEvents.filter((e) => e.attemptId === attemptId);
+export const helpOf = (s, attemptId) => [...(helpsByAttempt(s.helpEvents).get(attemptId) ?? [])];
 
 export const score = (a) => Object.values(a.results).filter((r) => r === "correct").length;
 
