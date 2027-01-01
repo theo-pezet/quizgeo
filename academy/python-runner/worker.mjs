@@ -135,8 +135,12 @@ self.onmessage = async (e) => {
     if (PACKAGES.includes("tzdata") && imports.some((n) => n === "zoneinfo" || n === "pandas") && !needed.includes("tzdata")) needed.push("tzdata");
     if (needed.length) {
       const p0 = performance.now();
+      post({ type: "loading", id, names: needed });
       try {
         await py.loadPackage(needed.map((n) => n.toLowerCase()), { messageCallback: () => {}, errorCallback: () => {} });
+        // A project file with the name of a package is the learner's: it runs in their time.
+        const own = (n) => m.project?.files.some((f) => f.path === n + ".py" || f.path.startsWith(n + "/"));
+        harness.get("preload")(py.toPy(sources), py.toPy(needed.filter((n) => !own(n))));
       } catch (err) {
         post({ type: "stderr", id, text: `ModuleNotFoundError: ${needed.join(", ")} could not be loaded here (${String(err.message ?? err).split("\n")[0].slice(0, 160)}).\n` });
         return post({ type: "error", id, error: "ModuleNotFoundError", ms: performance.now() - t0 });

@@ -111,3 +111,28 @@ def test_back_is_not_lost_when_a_run_ends_under_the_finger(jspage):  # noqa: F81
     page.wait_for_timeout(6000)
     page.mouse.up()
     wait_until(page, "!document.getElementById('atlasJsRun')", timeout=8000)
+
+
+def test_an_opened_formula_stays_open_while_python_loads(context, base_url):
+    page = context.new_page()
+    page.set_default_timeout(15000)
+    held, late = [], []
+    page.route("**/python/ui.mjs*", lambda r: r.continue_() if late else held.append(r))
+    page.goto(base_url, wait_until="commit")
+    page.wait_for_selector("#nav button")
+    open_lesson(page, "acquisition", "acq.cac")
+    act(page, "book")
+    page.fill("#search", "cac")
+    page.locator('#formulaList details[data-index="0"] > summary').click()
+    for _ in range(50):
+        if held:
+            break
+        page.wait_for_timeout(100)
+    assert held, "Python was asked for in the background"
+    late.append(1)
+    with page.expect_response("**/python/ui.mjs*"):
+        for r in held:
+            r.continue_()
+    page.wait_for_timeout(1500)
+    assert page.input_value("#search") == "cac"
+    assert page.locator('#formulaList details[data-index="0"]').get_attribute("open") is not None
