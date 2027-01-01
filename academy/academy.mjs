@@ -41,7 +41,7 @@ import { dailyPick, nextAfter, nextFinanceStep, paceOffers, practisedLessons, so
 import { exportBundle, MAX_IMPORT_BYTES, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 import { installSignKeys } from "./answer-sign.mjs";
-import { btn, esc, heading, labRowButton, labRows, longDate, navHtml, tabbarHtml } from "./ui-kit.mjs";
+import { btn, esc, heading, labRowButton, labRows, longDate, longTime, navHtml, tabbarHtml } from "./ui-kit.mjs";
 import { alreadyHere } from "./already-here.mjs";
 import { DELIVERY_CASE, MONDAY_CASE, OPENDAY_CASE, ADVERT_CASE, SEARCH_CASE, journeySteps } from "./journey.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
@@ -93,6 +93,7 @@ let MAX_GLOBAL_BACKUP_BYTES = 20_000_000;
 let VERSION_V1 = 1;
 let VERSION_V2 = 2;
 let buildGlobalBackup = null;
+let pythonWithinLimit = null;
 let parseGlobalBackup = null;
 let previewGlobalImport = null;
 let serializeGlobalBackup = null;
@@ -2142,7 +2143,7 @@ function practiceHistory() {
     .reverse()
     .map(
       (a) =>
-         `<p>${esc(a.at.slice(0, 10))} · ${a.mode === "exercise" ? esc(lessonById[a.lessonId]?.title ?? a.lessonId) : a.legacy && a.legacy.mode === null ? "Finance v1" : a.mode === "train" ? "CAC · Training" : "CAC · Deep work"} · ${esc((a.mode === "exercise" && itemOf(a.lessonId, a.itemId)?.title) || a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
+         `<p>${longDate(a.at)} · ${a.mode === "exercise" ? esc(lessonById[a.lessonId]?.title ?? a.lessonId) : a.legacy && a.legacy.mode === null ? "Finance v1" : a.mode === "train" ? "CAC · Training" : "CAC · Deep work"} · ${esc((a.mode === "exercise" && itemOf(a.lessonId, a.itemId)?.title) || a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
     );
   const older = rows.slice(HISTORY_SHOWN);
   return (rows.slice(0, HISTORY_SHOWN).join("") || "No completed attempts yet.") + (older.length ? `<details id="olderPractice"><summary>${countText(older.length, "older result")}</summary>${older.join("")}</details>` : "");
@@ -2608,7 +2609,7 @@ function globalJournalHtml() {
     : tabWritable
       ? `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}</div>`
       : '<p class="tiny">This tab is read-only (another tab is active): the recovery notice cannot be abandoned here. Reload this tab after the active tab closes.</p>';
-  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong>${esc(versionLabel)} Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
+  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong>${esc(versionLabel)} Started ${journal.startedAt ? esc(longTime(journal.startedAt)) : "earlier"}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
 }
 function globalOutcomeHtml() {
   if (!globalOutcome) return "";
@@ -2672,7 +2673,7 @@ function globalPreviewHtml() {
       : "Sections present: Finance &amp; Analytics, Python workspace, Preferences (version 1 compatibility; no ATLAS section).";
   const duplicatesTotal = f.duplicates + py.duplicates + pr.duplicates.length + (at ? at.duplicates : 0);
   return `<div id="globalPreviewBox" role="status" data-preview-state="confirm">
-  <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(String(parsed.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
+  <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(longDate(parsed.exportedAt))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
   ${globalPreviewSummary(preview)}
   ${resuming ? '<p class="tiny"><strong>Resuming the interrupted import:</strong> this is the same backup file (SHA-256 fingerprint matches). Records already imported are skipped as duplicates.</p>' : ""}
   ${referenceBox("Exact counts", `<p class="tiny">${sectionScope}</p>
@@ -2876,6 +2877,7 @@ async function exportGlobal({ version = null } = {}) {
       ? "Preparing global version 2 backup: waiting for Finance, Python and ATLAS saves to finish…"
       : "Preparing global version 1 compatibility backup: waiting for Python saves to finish…";
   if (page === "backup") render();
+  let olderVersions = 0;
   try {
     const at = new Date().toISOString();
     if (targetVersion === VERSION_V2) {
@@ -2887,7 +2889,8 @@ async function exportGlobal({ version = null } = {}) {
       }
       if (!store.save()) throw Error("Finance data could not be saved and confirmed in browser storage. No complete global version 2 backup was produced.");
       const finance = exportBundle(store.raw(), state, at);
-      const python = await pythonUI.exportCompleteBackup(at);
+      const { python, setAside } = pythonWithinLimit(await pythonUI.exportCompleteBackup(at), VERSION_V2);
+      olderVersions = setAside;
       const atlas = await atlasUI.exportCompleteBackup(at);
       const preferences = readPreferences(prefStorage());
       const envelope = buildGlobalBackup({ version: VERSION_V2, finance, python, atlas: atlas.backup, preferences, exportedAt: at });
@@ -2903,7 +2906,8 @@ async function exportGlobal({ version = null } = {}) {
         backupStatusText = `Global version 2 backup download started (${at.slice(0, 10)}), but it was not a confirmed complete backup of current work: ${assessment.caveats.join(" ")} The file is still a valid global version 2 download for the confirmed data it contains.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
       }
     } else {
-      const python = await pythonUI.exportNativeBackup(at);
+      const { python, setAside } = pythonWithinLimit(await pythonUI.exportNativeBackup(at), VERSION_V1);
+      olderVersions = setAside;
       const finance = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
       const envelope = buildGlobalBackup({ version: VERSION_V1, finance, python, preferences: readPreferences(prefStorage()), exportedAt: at });
       const text = serializeGlobalBackup(envelope);
@@ -2918,6 +2922,7 @@ async function exportGlobal({ version = null } = {}) {
         backupStatusText = `Global version 1 compatibility backup download started (${at.slice(0, 10)}), but it was not a confirmed complete backup of current work: ${assessment.caveats.join(" ")} The file remains a valid QA6-compatible download and excludes ATLAS.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
       }
     }
+    if (olderVersions) backupStatusText += ` To keep the file within its limit, ${olderVersions.toLocaleString("en-GB")} older version${olderVersions === 1 ? "" : "s"} of your Python code stay${olderVersions === 1 ? "s" : ""} on this device only. Your current code and your results are all in the file; the Python backup has every version.`;
   } catch (e) {
     backupStatusKind = "error";
     backupStatusText = "Global export failed: " + (e?.message ?? e) + " No complete global backup was produced.";
@@ -3886,7 +3891,7 @@ let tabWritable = false;
 const labRerender = (lab, otherLab) => () => {
   if (page.startsWith(lab) && !clickAwaited) return renderKeepingFocus();
   renderWhenPointerFree(() => {
-    if (!isFinanceWorkPage(page) && !page.startsWith(otherLab)) renderKeepingFocus();
+    if (!isFinanceWorkPage(page) && page !== "library" && !page.startsWith(otherLab)) renderKeepingFocus();
   });
 };
 const pythonCtx = {
@@ -4040,6 +4045,7 @@ function ensureGlobalBackup() {
       VERSION_V1 = m.VERSION_V1;
       VERSION_V2 = m.VERSION_V2;
       buildGlobalBackup = m.buildGlobalBackup;
+      pythonWithinLimit = m.pythonWithinLimit;
       parseGlobalBackup = m.parseGlobalBackup;
       previewGlobalImport = m.previewGlobalImport;
       serializeGlobalBackup = m.serializeGlobalBackup;
@@ -4772,6 +4778,19 @@ window.addEventListener("pageshow", () => scheduleSaveIndicatorUpdate());
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) scheduleSaveIndicatorUpdate();
 });
+// Chrome offers to translate the page to a learner who reads another language:
+// "print" must not become "imprimer" in an example, an output or a sheet.
+const leaveCodeAlone = () => {
+  for (const e of document.querySelectorAll("pre, code, kbd, samp, table.sheet, .cm-editor")) if (e.getAttribute("translate") !== "no") e.setAttribute("translate", "no");
+};
+new MutationObserver(leaveCodeAlone).observe(document.body, { childList: true, subtree: true });
+leaveCodeAlone();
+// Safari does not stop on a zone that only scrolls: the end of a long line of code was out of reach of the keyboard.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  for (const zone of document.querySelectorAll("#main :is(pre, .tablewrap, .atlas-preview-shell):not([tabindex])"))
+    if ((zone.scrollWidth > zone.clientWidth + 2 || zone.scrollHeight > zone.clientHeight + 2) && /auto|scroll/.test(getComputedStyle(zone).overflow) && !zone.querySelector("a[href], button, input, select, textarea")) zone.tabIndex = 0;
+}, true);
 const saveStateObserver = new MutationObserver(() => scheduleSaveIndicatorUpdate());
 for (const id of ["main", "warning", "recovery"]) {
   const el = $(id);

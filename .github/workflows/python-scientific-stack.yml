@@ -66,7 +66,7 @@ jobs:
           node --test academy/content/same-question.test.mjs
       # What the general CI skips for want of these libraries.
       - name: The scientific lessons in the workspace
-        run: python3 -m pytest -q -rs -p no:cacheprovider academy/tests/browser/test_python_charts.py academy/tests/browser/test_python_elsewhere.py academy/tests/browser/test_python.py::test_module7_exercise_runs_in_runner academy/tests/browser/test_python.py::test_churn_model_project_runs_in_runner
+        run: python3 -m pytest -q -rs -p no:cacheprovider academy/tests/browser/test_python_charts.py academy/tests/browser/test_python_elsewhere.py academy/tests/browser/test_python_slow_packages.py academy/tests/browser/test_python.py::test_module7_exercise_runs_in_runner academy/tests/browser/test_python.py::test_churn_model_project_runs_in_runner
 
   # The same libraries in the engines of Firefox and of the iPhone (Playwright's
   # WebKit: close to Safari, but not Safari). Same image as academy-tests.yml.
@@ -99,4 +99,4 @@ jobs:
       - name: The scientific lessons in the workspace
         env:
           PY_BROWSERS: ${{ matrix.browser }}
-        run: python3 -m pytest -q -rs -p no:cacheprovider academy/tests/browser/test_python_charts.py academy/tests/browser/test_python_elsewhere.py academy/tests/browser/test_python.py::test_module7_exercise_runs_in_runner academy/tests/browser/test_python.py::test_churn_model_project_runs_in_runner
+        run: python3 -m pytest -q -rs -p no:cacheprovider academy/tests/browser/test_python_charts.py academy/tests/browser/test_python_elsewhere.py academy/tests/browser/test_python_slow_packages.py academy/tests/browser/test_python.py::test_module7_exercise_runs_in_runner academy/tests/browser/test_python.py::test_churn_model_project_runs_in_runner

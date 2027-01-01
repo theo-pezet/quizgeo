@@ -148,6 +148,7 @@ h2 {
   font-weight: 800;
   margin: 0 0 12px;
 }
+h2.h3,
 h3 {
   font-size: var(--size-m);
   font-weight: 800;
@@ -954,6 +955,7 @@ details {
 summary {
   cursor: pointer;
   font-weight: 700;
+  padding-block: 1px; /* 24 px tall at least, to be clicked */
 }
 details p {
   margin: 10px 0 0;
@@ -2674,6 +2676,10 @@ ol.trail button.t:hover {
   .labpanel {
     grid-template-columns: 1fr;
   }
+  /* What takes the focus or is brought into view stops above the bar. */
+  html {
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
   .tabbar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -2978,7 +2984,49 @@ ol.trail button.t:hover {
   max-height: 360px;
   overflow: auto;
 }
-/* Brought into view after a run, above the navigation bar of a phone. */
+/* On a computer, the results follow the code, and Run stays at hand: the line
+   to correct is still on screen beside its error. */
+@supports (field-sizing: content) {
+  @media (min-width: 901px) {
+    .pyws {
+      grid-template-rows: auto auto auto minmax(180px, 1fr);
+      overflow: clip;
+    }
+    .pyws .ws-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    .pyws .ws-main #pyCode {
+      field-sizing: content;
+      flex: none;
+      min-height: 150px;
+      max-height: 60vh;
+    }
+    .pyws > .pyeditor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      align-content: start;
+      min-height: 0;
+    }
+    .pyws > .pyeditor > :not(#pyKeys, .actions) {
+      grid-column: 1 / -1;
+    }
+    .pyws > .pyeditor > .actions,
+    .pyws > .pyeditor > #pyKeys {
+      margin: 0;
+    }
+    .pyws > .pyresults {
+      max-height: none;
+      overflow: visible;
+    }
+    .pyws > section :is(#pyCode, #pyResult, #pyExplain > *, #pyConsole) {
+      scroll-margin: 76px 0 12px;
+    }
+  }
+}
+/* Brought into view after a run. */
 .pyresults,
 #formsError,
 #formsMessage,
@@ -2989,7 +3037,7 @@ ol.trail button.t:hover {
 #lessonOutput,
 #lessonPreview,
 #lessonResultsPanel {
-  scroll-margin: 12px 0 80px;
+  scroll-margin: 12px 0;
 }
 .pyws .ws-head {
   grid-area: head;

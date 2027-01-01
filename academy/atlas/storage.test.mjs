@@ -1139,3 +1139,96 @@ test("JSPERSIST DOM storage: Module 3 records persist in module3, migrate from J
   assert.equal(memory.confirmedSnapshot().javascript.module3.attempts.length, 0);
   assert.equal(validateAtlasStateStructure({ ...createAtlasState(), javascript: createAtlasJsData() }), true);
 });
+
+// The same database behind connections the browser can cut, as Safari does to a
+// tab left in the background. `mute` commits a write and loses its confirmation.
+function cuttable(idb) {
+  const lost = () => Object.assign(Error("Connection to Indexed Database server lost."), { name: "UnknownError" });
+  const all = [];
+  const self = {
+    all,
+    mute: false,
+    cut: () => all.forEach((c) => (c.gone = true)),
+    open(...args) {
+      let c;
+      return new Proxy(idb.open(...args), {
+        get(r, k) {
+          if (k !== "result" || !r.result) return r[k];
+          const db = r.result;
+          if (!c) all.push((c = {
+            gone: false,
+            objectStoreNames: db.objectStoreNames,
+            createObjectStore: (n) => db.createObjectStore(n),
+            close: () => (c.gone = true),
+            transaction(...a) {
+              if (c.gone) throw Object.assign(Error("The database connection is closing."), { name: "InvalidStateError" });
+              const tx = db.transaction(...a);
+              if (!self.mute || a[1] !== "readwrite") return tx;
+              self.mute = false;
+              return new Proxy(tx, {
+                get: (t, n) => (n === "error" ? lost() : t[n]),
+                set: (t, n, f) => ((t[n] = n === "oncomplete" ? () => t.onabort() : f), true),
+              });
+            },
+          }));
+          return c;
+        },
+        set: (r, k, v) => ((r[k] = v), true),
+      });
+    },
+  };
+  return self;
+}
+
+const typed = (n) => ["atlas.html-document", "<p>" + n + "</p>", ""];
+const openCuttable = async (raw = fakeIndexedDB()) => {
+  const idb = cuttable(raw);
+  return { raw, idb, open: () => openAtlasStore({ indexedDB: idb }) };
+};
+
+test("a connection cut by the browser: the next ATLAS write opens the database again", async () => {
+  const { idb, open } = await openCuttable();
+  const store = await open();
+  assert.equal((await store.saveDraft(...typed(1))).ok, true);
+  idb.cut();
+  const both = await Promise.all([store.saveDraft(...typed(2)), store.saveDraft(...typed(3))]);
+  assert.deepEqual(both.map((r) => r.ok), [true, true]);
+  assert.equal(idb.all.length, 2, "opened again once");
+  assert.equal((await open()).getDraft("atlas.html-document").html, "<p>3</p>");
+});
+
+test("an ATLAS write kept whose confirmation was lost is not taken for another tab's work", async () => {
+  const { idb, open } = await openCuttable();
+  const store = await open();
+  idb.mute = true;
+  assert.equal((await store.saveDraft(...typed(1))).ok, true);
+  assert.equal((await store.saveDraft(...typed(2))).ok, true);
+});
+
+test("after a cut, ATLAS never overwrites another tab's work, and a closed store stays closed", async () => {
+  const { idb, open } = await openCuttable();
+  const mine = await open();
+  await mine.saveDraft(...typed("mine"));
+  const other = await open();
+  await other.saveDraft(...typed("other"));
+  idb.cut();
+  assert.equal((await mine.saveDraft(...typed("mine again"))).error.name, "ConflictError");
+  const third = await open();
+  assert.equal(third.getDraft("atlas.html-document").html, "<p>other</p>");
+  const connections = idb.all.length;
+  third.close();
+  assert.equal((await third.saveDraft(...typed("too late"))).ok, false);
+  assert.equal(idb.all.length, connections);
+});
+
+test("ATLAS work erased by the browser: the page says to export, not that another tab changed it", async () => {
+  const { raw, idb, open } = await openCuttable();
+  const store = await open();
+  await store.saveDraft(...typed(1));
+  raw.dbs.clear();
+  idb.cut();
+  const { ok, error } = await store.saveDraft(...typed(2));
+  assert.equal(ok, false);
+  assert.notEqual(error.name, "ConflictError");
+  assert.match(error.message, /no longer in this browser.*export/);
+});

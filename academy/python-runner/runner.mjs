@@ -15,6 +15,7 @@ export const LIMITS = Object.freeze({
   project: { files: 30, fileChars: 200_000, dataChars: 2_000_000, totalChars: 5_000_000 },
   figureBase64Chars: 1_500_000,
   written: { files: 12, chars: 200_000, totalChars: 500_000 }, // files a project wrote, shown as text
+  packagesMs: 180_000, // for pandas and the like to arrive, on a slow connection
   graceMs: 1500, // after an interrupt request, before terminate()
 });
 
@@ -165,6 +166,8 @@ function prepareSpare() {
   spare = spawn();
 }
 
+const namesOf = (m) => (Array.isArray(m.names) ? m.names : []).slice(0, 10).map((x) => String(x).slice(0, 40));
+
 function onWorker(m) {
   if (!m || !current || m.id !== current.id) return; // stale or forged
   if (m.type === "stdout" || m.type === "stderr") {
@@ -181,8 +184,24 @@ function onWorker(m) {
     if (current.written || !current.project) return; // once, for a project
     current.written = true;
     send({ type: "written", id: m.id, ...checkWritten(m) });
+  } else if (m.type === "loading") {
+    // Once per run: the learner's time starts when the packages are there.
+    if (current.loading) return;
+    current.loading = true;
+    const names = namesOf(m);
+    clearTimeout(current.timer);
+    current.timer = setTimeout(() => {
+      send({ type: "stderr", id: m.id, text: `ModuleNotFoundError: ${names.join(", ")} could not be loaded here (the connection is too slow or was cut).\n` });
+      finish("error", { error: "ModuleNotFoundError", ms: LIMITS.packagesMs });
+      startWorker().then(() => send({ type: "restarted" }));
+    }, LIMITS.packagesMs);
+    send({ type: "loading", id: m.id, names });
   } else if (m.type === "packages") {
-    send({ type: "packages", id: m.id, names: (Array.isArray(m.names) ? m.names : []).slice(0, 10).map((x) => String(x).slice(0, 40)), ms: Number(m.ms) || 0 });
+    if (current.loading === true) {
+      current.loading = "done";
+      current.startTimer();
+    }
+    send({ type: "packages", id: m.id, names: namesOf(m), ms: Number(m.ms) || 0 });
   } else if (m.type === "tests") {
     const results = Array.isArray(m.results) ? m.results.slice(0, 50).map((r) => ({ name: String(r.name).slice(0, 80), doc: String(r.doc).slice(0, 300), ok: r.ok === true, message: String(r.message).slice(0, 600), ...(typeof r.file === "string" ? { file: r.file.slice(0, 120) } : {}) })) : [];
     send({ type: "tests", id: m.id, results, own: m.own === true });
@@ -316,7 +335,12 @@ addEventListener("message", async (e) => {
   workerUsed = true;
   if (interrupt) Atomics.store(interrupt, 0, 0);
   run.started = true;
-  run.timer = setTimeout(() => stop(`Time limit reached (${m.timeoutMs / 1000} s).`), m.timeoutMs);
+  send({ type: "started", id: run.id });
+  run.startTimer = () => {
+    clearTimeout(run.timer);
+    run.timer = setTimeout(() => stop(`Time limit reached (${m.timeoutMs / 1000} s).`), m.timeoutMs);
+  };
+  run.startTimer();
   active.worker.postMessage({
     type: "run",
     id: run.id,

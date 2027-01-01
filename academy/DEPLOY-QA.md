@@ -211,11 +211,31 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Runners unchanged in source:** only the SHA-bound generated configuration changes. Deploy the three Workers together.
 - **Rollback to QA13.1:** roll back the three Workers together (or rebuild `0fdd7ffe1e84135409d037b543372358bff9131b`, tag `academy-qa/deploy-2026-12-30-qa13-1`). No stored data changes: QA13.2 computes the new views from what QA13.1 already saves.
 
-## QA13.3 (prepared, not deployed)
+## QA13.3 (deployed 2027-01-01)
 
 - **Product P13.3** `8031f2eeb15154c0c5efd050f90c2887235afea1`: QA13.2 plus the fixes of pull request 239. A lab that finishes loading, or a program that ends, no longer takes the cursor or the click of the learner. A typed Finance answer comes back after a reload of the tab. A missing older Python copy no longer blocks the full backup. On a phone, results, corrections and errors come into view.
 - **Runners unchanged in source:** only the SHA-bound generated configuration changes. Deploy the three Workers together.
 - **Rollback to QA13.2:** roll back the three Workers together (or rebuild `77a321bcf456a1c958d10b328a8b9ad1dc254003`, tag `academy-qa/deploy-2027-01-01-qa13-2`). The saved formats and the backup format are unchanged; the unsent Finance answers stay in the tab and QA13.2 ignores them.
+
+## QA13.4 (prepared, not deployed)
+
+- **Product P13.4** `0565cd58ea147a3d9337375928b47f7f75d08856`: QA13.3 plus the fixes of pull request 241. An import of Python work or of a project says "Imported" only once the browser confirmed the save. A cut database is reopened instead of being reported as another tab. The Python result is shown beside the code, with a button to the line of the error. Code, outputs and sheets are left alone by a page translator. The library keeps its search and its open formula while Python loads. Spreadsheet cells and sliders have names for screen readers.
+- **Python Runner changed:** `runner.mjs`, `worker.mjs` and `harness.py` no longer count the start of Python or the arrival of pandas in the learner's time. Its cache becomes `skilltrail-python-runner-314.0.8-v6`. The JavaScript Runner is unchanged in source. Deploy the three Workers together.
+- **Rollback to QA13.3:** roll back the three Workers together (or rebuild `d047b7758613e66748b0331cd7e58f25c3d1184f`, tag `academy-qa/deploy-2027-01-01-qa13-3`). The saved formats and the backup format are unchanged.
+
+## QA14 (prepared, not deployed)
+
+- **Product P14** `0862ec50fcfe908d630eeee1a6841e231b54c365`: QA13.4 plus the fixes of pull request 243. Dates and times of the code history, of the attempts and of the Passport follow the learner's clock. Long lines of code can be read with the keyboard in Safari. Headings of Practice are in order, and areas to open are at least 24 px high. On a phone, the bottom bar no longer hides what the keyboard reaches or the end of a result.
+- **Runners unchanged in source since QA13.4:** coming from QA13.3, the Python Runner changes as said above. Deploy the three Workers together.
+- **Safari pages left open during the deployment:** close the tab and open the Academy again. Python and ATLAS may refuse to open in the old page.
+- **Rollback:** roll back the three Workers together to the version deployed before (QA13.4, or QA13.3 if QA13.4 was not deployed: rebuild `d047b7758613e66748b0331cd7e58f25c3d1184f`, tag `academy-qa/deploy-2027-01-01-qa13-3`). The saved formats and the backup format are unchanged.
+
+## QA15 (prepared, not deployed)
+
+- **Product P15** `b827d483b47ef81554838f823b8821d9b821123f`: QA14 plus the fixes of pull request 244. A laboratory opens after an update even in a Safari page left open. After months of Python practice, the whole backup is possible again: the oldest versions of the code stay on the device only, and the page says so. Today and the Passport stay usable with thousands of results.
+- **Runners unchanged in source since QA13.4:** coming from QA13.3, the Python Runner changes as said for QA13.4. Deploy the three Workers together.
+- **Safari pages left open during this deployment:** close the tab and open the Academy again. The repair works from the next deployment on.
+- **Rollback:** roll back the three Workers together to the version deployed before (from QA13.3: rebuild `d047b7758613e66748b0331cd7e58f25c3d1184f`, tag `academy-qa/deploy-2027-01-01-qa13-3`). The saved formats and the backup format are unchanged.
 
 ## Known anomalies
 
