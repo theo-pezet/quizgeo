@@ -396,6 +396,9 @@ export function explain(stderr, source = "") {
   if (!last) return null;
   const mainLines = [...stderr.matchAll(/File "main\.py", line (\d+)/g)].map((m) => Number(m[1]));
   const line = mainLines.length ? mainLines.at(-1) : null;
+  // Where it stopped in the learner's own files: a library's path starts with another "/".
+  const own = [...stderr.matchAll(/File "(?:\/project\/)?([^"/<][^"]*)", line (\d+)/g)].at(-1);
+  const at = own ? { file: own[1], line: Number(own[2]) } : null;
   const known = E[last.type];
   let detail = known?.[1] ?? "Read the last line of the traceback: it names the error and the line.";
   // A few frequent, specific cases.
@@ -409,7 +412,7 @@ export function explain(stderr, source = "") {
   }
   if (last.type === "ValueError" && /invalid literal for int\(\)/.test(last.message)) detail = "int() received text that is not a whole number (for example '12.5' or ' 12'). Use float() for decimals, and .strip() for spaces.";
   detail = byRule(last, stderr, source) ?? precise(last, stderr) ?? detail;
-  return { type: last.type, message: last.message, line, what: known?.[0] ?? WHAT[last.type] ?? `Python raised ${last.type}.`, fix: detail, mobile: known?.[2] ?? [] };
+  return { type: last.type, message: last.message, line, at, what: known?.[0] ?? WHAT[last.type] ?? `Python raised ${last.type}.`, fix: detail, mobile: known?.[2] ?? [] };
 }
 
 // The advice for a check that failed on a Python error, or null. The message is

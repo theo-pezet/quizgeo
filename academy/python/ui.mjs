@@ -558,7 +558,13 @@ export function createPythonUI(ctx) {
     if (!el) return;
     el.dataset.runs = String(++runsFinished);
     // Next frame: the focus going back to Run would scroll the page to the button.
-    globalThis.requestAnimationFrame?.(() => el.closest(".pyresults")?.scrollIntoView({ block: "nearest" }));
+    globalThis.requestAnimationFrame?.(() => {
+      const panel = el.closest(".pyresults");
+      if (!panel) return;
+      // A phone shows the panel alone. On a computer it follows the code: move as little as possible.
+      const parts = getComputedStyle(panel).overflowY === "visible" && innerWidth > 900 ? [panel.querySelector("#pyExplain > *") ?? panel.querySelector("#pyConsole"), panel.querySelector("#pyResult:not([hidden])")] : [panel];
+      for (const part of parts) part?.scrollIntoView({ block: "nearest" });
+    });
   }
 
   async function ensureRunner() {
@@ -855,7 +861,30 @@ export function createPythonUI(ctx) {
   function showExplain(x) {
     const el = document.getElementById("pyExplain");
     if (!el || !x) return;
-    el.innerHTML = `<div class="pyexplain"><p><strong>${esc(x.type)}${x.line ? ` · line ${x.line}` : ""}</strong> — ${esc(x.what)}</p><p>${esc(x.fix)}</p>${x.mobile.length ? `<p class="tiny muted">On mobile: ${x.mobile.map((u) => esc(MOBILE_TITLES[u] ?? u)).join(", ")}</p>` : ""}</div>`;
+    const code = document.getElementById("pyCode");
+    const files = code?.dataset.project ? st().project(code.dataset.project)?.files : code?.dataset.exercise && { "main.py": 1 };
+    const at = x.at && files?.[x.at.file] && !code.hidden ? x.at : null;
+    const named = at && code.dataset.project;
+    el.innerHTML = `<div class="pyexplain"><p><strong>${esc(x.type)}${named ? ` · ${esc(at.file)}, line ${at.line}` : x.line ? ` · line ${x.line}` : ""}</strong> — ${esc(x.what)}</p><p>${esc(x.fix)}</p>${at ? `<p>${btn(named ? `Open ${at.file} at line ${at.line}` : `Go to line ${at.line}`, `py-line-${at.line}-${at.file}`)}</p>` : ""}${x.mobile.length ? `<p class="tiny muted">On mobile: ${x.mobile.map((u) => esc(MOBILE_TITLES[u] ?? u)).join(", ")}</p>` : ""}</div>`;
+  }
+
+  function goToLine(n, file) {
+    let code = document.getElementById("pyCode");
+    if (code?.dataset.project && code.dataset.path !== file) {
+      // The page is drawn again with the other file: the error stays beside it.
+      const error = document.getElementById("pyExplain").innerHTML;
+      projectClick("pjfile", file);
+      document.getElementById("pyExplain").innerHTML = error;
+      code = document.getElementById("pyCode");
+    }
+    if (!code) return;
+    setPyPane("main");
+    const lines = code.value.split("\n"), before = lines.slice(0, n - 1);
+    const start = before.reduce((at, line) => at + line.length + 1, 0);
+    code.focus();
+    code.setSelectionRange(start, start + (lines[n - 1]?.length ?? 0));
+    code.scrollTop = (before.length / lines.length) * code.scrollHeight - code.clientHeight / 3;
+    code.scrollIntoView({ block: "nearest" });
   }
 
   // SNT-WS-001: assistance of a SPECIFIC attempt, using the same policy
@@ -1959,6 +1988,8 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
         return ctx.go("python:" + ex.id, "#pyTitle");
       case "pane":
         return setPyPane(arg, false);
+      case "line":
+        return goToLine(Number(rest[0]), rest.slice(1).join("-"));
       case "gohelp":
         setPyPane("brief");
         return focusHeading(document.getElementById("pyHelpTitle"));
