@@ -2641,12 +2641,12 @@ const keptText = (verb, dropped) => {
 };
 function globalPreviewSummary(preview) {
   const { finance, python, atlas } = preview;
-  const counts = { Finance: finance.added, Python: python.revisions + python.attempts + python.help, ATLAS: atlas?.added ?? 0 };
+  const counts = { Finance: finance.added, Python: python.revisions + python.attempts + python.help, ATLAS: atlas?.added ?? 0, Settings: preview.preferences.added.length };
   const added = preview.totals.added
     ? `This file adds ${countText(preview.totals.added, "item")} to this device${perLab(counts) ? ` (${perLab(counts)})` : ""}.`
     : "Everything in this file is already on this device.";
   const different = preview.conflicts.length ? ` ${countText(preview.conflicts.length, "item")} differ${preview.conflicts.length === 1 ? "s" : ""} from yours: your current version stays.` : "";
-  return `<p id="globalPreviewSummary"><strong>${added}</strong> ${preview.totals.added ? "An item is a saved version, a result or a hint opened. " : ""}${keptText("have", (atlas?.dropped ?? 0) + (python.dropped ?? 0))}${different}</p>`;
+  return `<p id="globalPreviewSummary"><strong>${added}</strong> ${preview.totals.added ? "An item is a saved version, a result, a hint opened or a setting. " : ""}${keptText("have", (atlas?.dropped ?? 0) + (python.dropped ?? 0))}${different}</p>`;
 }
 function globalPreviewHtml() {
   if (journalConflict) return journalConflictHtml();
@@ -3155,7 +3155,7 @@ async function confirmGlobalImport() {
   if (result.journal) lines.push("Recovery notice kept: select the same backup file again to finish; already imported records are skipped and existing data is never overwritten.");
   if (result.journalError) lines.push("Recovery journal warning: " + result.journalError);
   if (result.ok) {
-    const counts = { Finance: r.finance?.added ?? 0, Python: (r.python?.revisions ?? 0) + (r.python?.attempts ?? 0) + (r.python?.help ?? 0), ATLAS: r.atlas?.added ?? 0 };
+    const counts = { Finance: r.finance?.added ?? 0, Python: (r.python?.revisions ?? 0) + (r.python?.attempts ?? 0) + (r.python?.help ?? 0), ATLAS: r.atlas?.added ?? 0, Settings: r.preferences?.applied?.length ?? 0 };
     const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
     const lead = `${total ? `${countText(total, "item")} from the file ${total === 1 ? "is" : "are"} now on this device (${perLab(counts)}).` : "Your work was already on this device."} ${keptText("had", (r.atlas?.dropped ?? 0) + (r.python?.dropped ?? 0))}`;
     globalOutcome = { kind: "success", title: "Global import complete.", lead, lines };

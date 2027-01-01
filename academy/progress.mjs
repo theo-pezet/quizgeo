@@ -117,6 +117,7 @@ function checkPending(m, p) {
     !isSlot(m) ||
     (isItemSlot(m) && (p?.mode !== "exercise" || !strings(p.skills) || !isRecord(p.skillOf) || !isRecord(p.snapshot))) ||
     !isRecord(p) ||
+    (!isItemSlot(m) && p.mode !== undefined && p.mode !== m) ||
     typeof p.id !== "string" ||
     typeof p.caseId !== "string" ||
     !Number.isInteger(p.hint) ||
