@@ -223,6 +223,13 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Python Runner changed:** `runner.mjs`, `worker.mjs` and `harness.py` no longer count the start of Python or the arrival of pandas in the learner's time. Its cache becomes `skilltrail-python-runner-314.0.8-v6`. The JavaScript Runner is unchanged in source. Deploy the three Workers together.
 - **Rollback to QA13.3:** roll back the three Workers together (or rebuild `d047b7758613e66748b0331cd7e58f25c3d1184f`, tag `academy-qa/deploy-2027-01-01-qa13-3`). The saved formats and the backup format are unchanged.
 
+## QA14 (prepared, not deployed)
+
+- **Product P14** `0862ec50fcfe908d630eeee1a6841e231b54c365`: QA13.4 plus the fixes of pull request 243. Dates and times of the code history, of the attempts and of the Passport follow the learner's clock. Long lines of code can be read with the keyboard in Safari. Headings of Practice are in order, and areas to open are at least 24 px high. On a phone, the bottom bar no longer hides what the keyboard reaches or the end of a result.
+- **Runners unchanged in source since QA13.4:** coming from QA13.3, the Python Runner changes as said above. Deploy the three Workers together.
+- **Safari pages left open during the deployment:** close the tab and open the Academy again. Python and ATLAS may refuse to open in the old page.
+- **Rollback:** roll back the three Workers together to the version deployed before (QA13.4, or QA13.3 if QA13.4 was not deployed: rebuild `d047b7758613e66748b0331cd7e58f25c3d1184f`, tag `academy-qa/deploy-2027-01-01-qa13-3`). The saved formats and the backup format are unchanged.
+
 ## Known anomalies
 
 - **CP-014** (open/monitored): the browser test `test_project_workspace` failed once in three full local runs of `academy/tests/browser/test_python.py` (Chromium, 2026-12-16), then passed alone and in two further full runs; CI passed. Cause not established (no assertion text kept). QA5 repeated targeted passes are in `QA5-RELEASE-GATE-REPORT.md`; ten consecutive executions and the full final matrix are in `FORGE-FINAL-GATE-01-REPORT.md`. If it happens again, keep the full pytest output.
