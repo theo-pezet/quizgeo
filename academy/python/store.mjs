@@ -210,9 +210,8 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       if (head && head.kind === "autosave" && kind === "autosave" && Date.parse(at) - Date.parse(head.at) < AUTOSAVE_MERGE_MS) {
         head.code = code;
         head.at = at;
-      } else {
+      } else if (!sameRun(head, code, kind)) {
         const r = { id: uuid(), at, kind, code };
-        if (sameRun(head, code, kind)) e.revisions.splice(e.revisions.indexOf(head), 1);
         e.revisions.push(r);
         e.head = r.id;
         // Cap the history.

@@ -264,9 +264,11 @@ test("the same code run again and again never pushes the earlier versions out", 
   const s = openPythonStore(memory(), { now: () => new Date((t += 300_000)).toISOString() });
   s.save("py0.ctr", "first = 1\n", "run");
   s.save("py0.ctr", "second = 2\n", "autosave");
-  for (let i = 0; i < 60; i++) s.save("py0.ctr", "second = 2\n", i % 2 ? "test" : "run");
-  assert.deepEqual(s.revisions("py0.ctr").map((r) => [r.kind, r.code]), [["run", "first = 1\n"], ["autosave", "second = 2\n"], ["test", "second = 2\n"]]);
-  assert.equal(s.revisions("py0.ctr").at(-1).at, new Date(t).toISOString(), "the last run keeps its date");
+  s.save("py0.ctr", "second = 2\n", "run");
+  const kept = structuredClone(s.revisions("py0.ctr"));
+  for (let i = 0; i < 60; i++) assert.equal(s.save("py0.ctr", "second = 2\n", i % 2 ? "test" : "run"), true);
+  assert.deepEqual(kept.map((r) => [r.kind, r.code]), [["run", "first = 1\n"], ["autosave", "second = 2\n"], ["run", "second = 2\n"]]);
+  assert.deepEqual(s.revisions("py0.ctr"), kept, "a version already kept is never rewritten");
   assert.equal(s.code("py0.ctr"), "second = 2\n");
   // A reset is a fact of its own, and code that came back is a new version.
   s.save("py0.ctr", "first = 1\n", "reset");
@@ -277,7 +279,7 @@ test("the same code run again and again never pushes the earlier versions out", 
   const csv = "1,2\n".repeat(10_000);
   for (let i = 0; i < 60; i++) assert.deepEqual(s.saveProjectFile("demo", "data/big.csv", csv, i % 2 ? "test" : "run"), { ok: true });
   const f = s.project("demo").files["data/big.csv"];
-  assert.deepEqual(f.revisions.map((r) => r.kind), ["start", "test"]);
+  assert.deepEqual(f.revisions.map((r) => r.kind), ["start", "run"]);
   assert.equal(f.head, f.revisions[1].id);
-  assert.equal(s.project("demo").updatedAt, f.revisions[1].at);
+  assert.equal(s.project("demo").updatedAt, new Date(t).toISOString(), "the project still says when it was last used");
 });
