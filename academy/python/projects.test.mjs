@@ -158,3 +158,9 @@ test("a table saved by a spreadsheet in the old encoding is refused with what to
   await assert.rejects(unzipProject(rawZip([{ name: "main.py", data: "x = 1\n" }, { name: "sales.csv", data: old }])), /“sales\.csv” is not UTF-8 text.*CSV UTF-8/);
   await assert.rejects(unzipProject(rawZip([{ name: "main.py", data: old }])), /“main\.py” is not UTF-8 text\.$/);
 });
+
+test("an archive made heavy by an environment folder says which folder to leave out", async () => {
+  await assert.rejects(unzipProject(new ArrayBuffer(UNZIP_LIMITS.archiveBytes + 1)), /6 MB.*\.venv/);
+  const many = Array.from({ length: UNZIP_LIMITS.entries }, (_, i) => ({ name: `proj/.venv/a${i}.py`, data: "x" }));
+  await assert.rejects(unzipProject(rawZip([{ name: "proj/main.py", data: "x = 1\n" }, ...many])), /Too many entries.*\.venv/);
+});

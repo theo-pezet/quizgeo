@@ -34,11 +34,13 @@ function entryIn(text, files) {
   }
 }
 
+const LEAVE_OUT = "If the folder has a .venv, make the .zip without it.";
+
 const IGNORED = (name) => /(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db|__pycache__|\.ipynb_checkpoints|\.pytest_cache|\.venv|\.git|\.gitignore|\.vscode|\.idea)(\/|$)/.test(name) || /\.pyc$/.test(name);
 
 export async function unzipProject(buffer) {
   const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
-  if (bytes.length > UNZIP_LIMITS.archiveBytes) throw Error(`This file is larger than ${UNZIP_LIMITS.archiveBytes / 1e6} MB.`);
+  if (bytes.length > UNZIP_LIMITS.archiveBytes) throw Error(`This file is larger than ${UNZIP_LIMITS.archiveBytes / 1e6} MB. ${LEAVE_OUT}`);
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   // End of central directory: in the last 22 + 65535 bytes.
   let eocd = -1;
@@ -52,7 +54,7 @@ export async function unzipProject(buffer) {
   const cdSize = dv.getUint32(eocd + 12, true);
   const cdOffset = dv.getUint32(eocd + 16, true);
   if (count === 0xffff || cdOffset === 0xffffffff) throw Error("ZIP64 archives are not supported.");
-  if (count > UNZIP_LIMITS.entries) throw Error(`Too many entries in this archive (${count}; at most ${UNZIP_LIMITS.entries}).`);
+  if (count > UNZIP_LIMITS.entries) throw Error(`Too many entries in this archive (${count}; at most ${UNZIP_LIMITS.entries}). ${LEAVE_OUT}`);
   if (cdOffset + cdSize > eocd) throw Error("This archive is damaged.");
   const dec = new TextDecoder("utf-8", { fatal: true });
   const entries = [];
