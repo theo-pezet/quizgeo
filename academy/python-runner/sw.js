@@ -16,16 +16,32 @@
 // recovery after a failed initialization (first failure replaced, handshake
 // follows the active generation, Stop during initialization). A new cache name
 // ensures a QA9 profile (v3) or QA12 rehearsal profile (v4) fetches this runner.
-const CACHE = "skilltrail-python-runner-314.0.8-v5";
+// v6: runner.mjs and worker.mjs no longer count the arrival and start of pandas,
+// NumPy or matplotlib in the time of the learner's program.
+// v7: worker.mjs says at once that the main file of Python, or a package, was
+// lost on the way; a file cut on the way is never stored (Firefox keeps the half
+// it received, and Python could not start again).
+const CACHE = "skilltrail-python-runner-314.0.8-v7";
 const CORE = ["./", "runner.mjs", "worker.mjs", "harness.py", "pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"];
+// How a file cut on the way is seen: Pyodide's files by their size (they change
+// only with fetch-pyodide.sh), ours by their last line.
+const SIZES = { "pyodide.mjs": 17758, "pyodide.asm.mjs": 1250259, "pyodide.asm.wasm": 9597892, "python_stdlib.zip": 2545550, "pyodide-lock.json": 119077 };
 const CORE_PATHS = CORE.map((p) => new URL(p, self.registration.scope).pathname);
+
+async function store(cache, request, res) {
+  const size = SIZES[new URL(res.url).pathname.split("/").pop()];
+  const body = await res.arrayBuffer();
+  if (size ? body.byteLength !== size : !/end of file( -->)?\s*$/.test(new TextDecoder().decode(body))) throw new Error(`runner cache: ${res.url} was cut`);
+  // The bytes that were checked: Safari stored nothing from a response read through its clone.
+  await cache.put(request, new Response(body, { headers: res.headers }));
+}
 
 async function precache() {
   const cache = await caches.open(CACHE);
   for (const p of CORE) {
     const res = await fetch(p, { cache: "no-store" });
     if (!res.ok || res.redirected) throw new Error(`runner precache: ${p} answered ${res.status}${res.redirected ? " after a redirect" : ""}`);
-    await cache.put(p, res);
+    await store(cache, p, res);
   }
 }
 
@@ -46,7 +62,7 @@ self.addEventListener("fetch", (e) => {
     if (hit && !hit.redirected) return hit;
     if (hit) await cache.delete(e.request, { ignoreSearch: true });
     const res = await fetch(e.request);
-    if (res.ok && !res.redirected && CORE_PATHS.includes(url.pathname)) cache.put(e.request, res.clone());
+    if (res.ok && !res.redirected && CORE_PATHS.includes(url.pathname)) e.waitUntil(store(cache, e.request, res.clone()).catch(() => {}));
     return res;
   })());
 });

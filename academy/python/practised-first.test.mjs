@@ -36,3 +36,11 @@ test("an activity from another module is offered only when the practised ones ar
   }
   assert.ok(near > 5, String(near));
 });
+
+test("the checks of an exercise are read once: the Passport asks for them for each skill", () => {
+  let read = 0;
+  const ex = { id: "x.once", kind: "function", skill: "python.functions.write", get tests() { read++; return "def test_a():\n    pass\n"; } };
+  assert.deepEqual(objectivesOf(ex), { test_a: "python.functions.write" });
+  assert.deepEqual(objectivesOf(ex), { test_a: "python.functions.write" });
+  assert.equal(read, 1);
+});

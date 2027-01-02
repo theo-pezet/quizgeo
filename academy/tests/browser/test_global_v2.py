@@ -153,7 +153,11 @@ def reload(p):
 
 def open_backup(p):
     act(p, "backup")
-    p.wait_for_selector("#importPanel")
+    try:
+        p.wait_for_selector("#importPanel")
+    except Exception as e:  # seen twice in CI under WebKit, cause unknown: say what the page was waiting for
+        seen = p.evaluate("""async () => ({main: document.getElementById("main").innerText.slice(0, 400), warning: document.getElementById("warning").innerText, locks: await navigator.locks.query(), files: performance.getEntriesByType("resource").map((r) => r.name.split("/").pop() + " " + Math.round(r.responseEnd))})""")
+        raise AssertionError(f"Backup did not open: {seen}; errors={p.errors}") from e
 
 
 def wait_until(p, expr, timeout=20000):

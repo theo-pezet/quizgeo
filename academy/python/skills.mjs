@@ -134,8 +134,13 @@ export const OBJECTIVES = {
 };
 
 // Which skill each expected test (or question) of an exercise shows.
+// Kept: the Passport asks for it for every skill and every exercise.
+const known = new WeakMap();
 export function objectivesOf(ex) {
+  if (known.has(ex)) return known.get(ex);
   const o = OBJECTIVES[ex.id] ?? { skill: ex.skill, objectives: ex.objectives };
   const names = ex.kind === "questions" ? ex.questions.map((q) => q.id) : [...ex.tests.matchAll(/^def (test_\w+)\(/gm)].map((m) => m[1]);
-  return Object.fromEntries(names.map((n) => [n, ex.kind === "questions" ? ex.questions.find((q) => q.id === n).skill : (o.objectives?.[n] ?? o.skill)]));
+  const found = Object.fromEntries(names.map((n) => [n, ex.kind === "questions" ? ex.questions.find((q) => q.id === n).skill : (o.objectives?.[n] ?? o.skill)]));
+  known.set(ex, found);
+  return found;
 }

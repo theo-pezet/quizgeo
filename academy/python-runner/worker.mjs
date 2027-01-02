@@ -72,12 +72,22 @@ async function init(m) {
 self.onmessage = async (e) => {
   const m = e.data;
   if (m.type === "init") {
+    // A rejected promise here would not reach the page's onerror: say it.
+    const failed = (err) => post({ type: "initFailed", message: String(err?.message ?? err).slice(0, 120) });
+    // When its main file is lost on the way, Pyodide only writes a warning and
+    // waits without end: listen to the step that loads it.
+    const load = WebAssembly.instantiateStreaming;
+    WebAssembly.instantiateStreaming = (...args) => {
+      const loading = load.apply(WebAssembly, args);
+      loading.catch(failed);
+      return loading;
+    };
     try {
       await init(m);
     } catch (err) {
-      // A rejected promise here would not reach the page's onerror: say it.
-      post({ type: "initFailed", message: String(err?.message ?? err).slice(0, 120) });
+      failed(err);
     }
+    WebAssembly.instantiateStreaming = load;
     return;
   }
   if (m.type !== "run") return;
@@ -135,8 +145,15 @@ self.onmessage = async (e) => {
     if (PACKAGES.includes("tzdata") && imports.some((n) => n === "zoneinfo" || n === "pandas") && !needed.includes("tzdata")) needed.push("tzdata");
     if (needed.length) {
       const p0 = performance.now();
+      post({ type: "loading", id, names: needed });
       try {
-        await py.loadPackage(needed.map((n) => n.toLowerCase()), { messageCallback: () => {}, errorCallback: () => {} });
+        // Pyodide only reports a package lost on the way: it does not throw.
+        let lost = "";
+        await py.loadPackage(needed.map((n) => n.toLowerCase()), { messageCallback: () => {}, errorCallback: (text) => { if (/^The following error occurred while loading/.test(text)) lost = "the connection is too slow or was cut"; } });
+        if (lost) throw new Error(lost);
+        // A project file with the name of a package is the learner's: it runs in their time.
+        const own = (n) => m.project?.files.some((f) => f.path === n + ".py" || f.path.startsWith(n + "/"));
+        harness.get("preload")(py.toPy(sources), py.toPy(needed.filter((n) => !own(n))));
       } catch (err) {
         post({ type: "stderr", id, text: `ModuleNotFoundError: ${needed.join(", ")} could not be loaded here (${String(err.message ?? err).split("\n")[0].slice(0, 160)}).\n` });
         return post({ type: "error", id, error: "ModuleNotFoundError", ms: performance.now() - t0 });
@@ -223,3 +240,4 @@ function cleanTraceback(text) {
   }
   return out.join("\n").trimEnd() + "\n";
 }
+// end of file

@@ -243,6 +243,29 @@ function parsePythonSection(section, { strictBytes = false } = {}) {
   return { native, text, counts: pythonCounts(store.data) };
 }
 
+// Months of practice: the history of the code alone can pass the limit of a
+// section. The file then leaves the oldest versions on the device: only as many
+// as needed, only those of more than 30 days before the last work, and never
+// the current version, the start, a reset or the last five of an exercise or file.
+const RECENT_MS = 30 * 86_400_000;
+export function pythonWithinLimit(native, version) {
+  const size = version === VERSION_V2 ? utf8Bytes : (text) => text.length;
+  let extra = size(JSON.stringify(native)) - PY_LIMITS.importBytes;
+  if (extra <= 0) return { python: native, setAside: 0 };
+  const python = structuredClone(native);
+  const lists = [...Object.values(python.data.exercises), ...Object.values(python.data.projects ?? {}).flatMap((p) => [...Object.values(p.files), ...(p.deleted ?? []).map((d) => d.file)])];
+  const before = new Date(Date.parse(lists.flatMap((l) => l.revisions.map((r) => r.at)).sort().at(-1)) - RECENT_MS).toISOString();
+  const old = lists.flatMap((l) => l.revisions.slice(0, -5).filter((r) => r.id !== l.head && r.kind !== "start" && r.kind !== "reset" && r.at < before)).sort((a, b) => (a.at < b.at ? -1 : 1));
+  const gone = new Set();
+  for (const r of old) {
+    if (extra <= 0) break;
+    gone.add(r);
+    extra -= size(JSON.stringify(r)) + 1;
+  }
+  for (const l of lists) l.revisions = l.revisions.filter((r) => !gone.has(r));
+  return { python, setAside: gone.size };
+}
+
 function parseAtlasSection(section) {
   if (!isRecord(section) || section.format !== ATLAS_BACKUP_FORMAT) throw Error("Invalid ATLAS section: wrong format.");
   if (![ATLAS_BACKUP_VERSION_V1, ATLAS_BACKUP_VERSION].includes(section.version)) throw Error(`Unsupported ATLAS section version: ${section.version}.`);

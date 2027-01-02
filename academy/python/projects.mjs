@@ -97,6 +97,11 @@ export function newProject(id, entry, files, at, template = null) {
   return p;
 }
 
+// The same text run or tested again is the version already kept: copies of it
+// would push the earlier versions out of the history.
+const isRun = (kind) => kind === "run" || kind === "test";
+export const sameRun = (head, text, kind) => Boolean(head) && isRun(head.kind) && isRun(kind) && (head.content ?? head.code) === text;
+
 // Saves one file (same autosave rule as single-file exercises: a recent
 // autosave is replaced, other kinds are kept). Returns null or a reason.
 export function saveFile(p, path, content, kind, at, mergeMs = 120_000) {
@@ -114,7 +119,7 @@ export function saveFile(p, path, content, kind, at, mergeMs = 120_000) {
   if (head && head.kind === "autosave" && kind === "autosave" && Date.parse(at) - Date.parse(head.at) < mergeMs) {
     head.content = content;
     head.at = at;
-  } else {
+  } else if (!sameRun(head, content, kind)) {
     const r = { id: uuid(), at, kind, content };
     f.revisions.push(r);
     f.head = r.id;

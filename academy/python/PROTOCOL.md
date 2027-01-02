@@ -45,9 +45,11 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 |---|---|
 | `starting` | Sent once, at the first `hello`: the runner page is up, Python may still be loading. Lets Academy tell "the runner page never answered" from "Python is slow to load" |
 | `ready {pyodide, loadMs, isolated, interrupt}` | Python is loaded |
-| `failed {reason}` | Python could not be loaded (the worker failed twice) |
+| `failed {reason}` | Python could not be loaded (the worker failed twice). Since the runner cache `…-v7`, a cut download of `pyodide.asm.wasm` counts as a failure at once, instead of after 60 s; a package lost on the way ends the run with `ModuleNotFoundError: … could not be loaded here`; and a file cut on the way is never stored for the next starts (size of Pyodide's files, last line `end of file` of ours) |
 | `stdout` / `stderr {id, text}` | Output, in blocks of at most 16,000 characters, 100,000 per run in total, then a truncation note |
 | `tests {id, results:[{name, doc, ok, message, file?}], own}` | At most 50 results, each text field capped; `own: true` for a project's own test files (`file` names the test file) |
+| `started {id}` | Added with the runner cache `…-v6`: Python is up and the program begins. Before it, Academy waits 60 s more: each check starts a fresh Python |
+| `loading {id, names}` | Added with the runner cache `…-v6`, at most once per run: packages are on their way, then started (what the program imports from them). Their time (180 s at most) is not the learner's: `timeoutMs` starts again at `packages` |
 | `packages {id, names, ms}` | Scientific packages loaded for this run (tranche 4), and how long it took |
 | `figure {id, png}` | Base64 PNG of at most 1.5 MB, 3 per run. Displayed as `<img src="data:image/png;base64,…">`, never as HTML or SVG |
 | `written {id, files:[{path, size, text}], more}` | Added with the runner cache `…-v4`, once, after a successful run of a project's program (never its tests): the files created or changed under `/project`. At most 12 files, 200,000 characters each and 500,000 in total; `text` is `null` for a file that is too long or is not UTF-8 text; `more` counts the files left out. Same path rules as a project, any extension. Links, hidden files and `__pycache__` are left out |
@@ -83,7 +85,7 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 
 1. When the pages are cross-origin isolated (`serve-python.py --isolated`), the runner first sets the interrupt buffer, and Python raises `KeyboardInterrupt`.
 2. After a grace period of 1.5 s (or at once without isolation), the runner calls `terminate()` on the worker and starts a new one.
-3. If the runner itself stops answering, Academy gives up on the run `timeoutMs` + 15 s after it started, removes the iframe, and builds a new one on the next run.
+3. If the runner itself stops answering, Academy gives up on the run `timeoutMs` + 15 s after it started (180 s more while packages load), removes the iframe, and builds a new one on the next run.
 
 **Not guaranteed:**
 - a strict memory limit;

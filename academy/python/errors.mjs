@@ -119,6 +119,7 @@ const RULES = [
   ["AttributeError", /^'str' object has no attribute 'read'/, "json.load() takes an open file. For a text, use json.loads() with an s; for a path, open the file first."],
   ["AttributeError", /^Can only use \.dt accessor/, "This column is not made of dates yet. Convert it first: pd.to_datetime(df[\"day\"])."],
   ["AttributeError", /^Can only use \.str accessor/, "This column is not made of texts. Convert it first with .astype(str)."],
+  ["ModuleNotFoundError", /could not be loaded here/, "Your import is right: the package did not arrive. Check the connection, then press Run again."],
   ["ModuleNotFoundError", /is not installed in this copy/, "Your import is right, but this copy of the workspace does not have the package. The message says how to add it."],
   ["ImportError", /^cannot import name '(\w+)' from '([\w.]+)'/, (m) => `${m[2]} has nothing named ${m[1]}. Check the spelling; if one of your own files is also called ${m[2]}.py, rename it.`],
   // Tables: pandas, NumPy, SQL
@@ -396,6 +397,9 @@ export function explain(stderr, source = "") {
   if (!last) return null;
   const mainLines = [...stderr.matchAll(/File "main\.py", line (\d+)/g)].map((m) => Number(m[1]));
   const line = mainLines.length ? mainLines.at(-1) : null;
+  // Where it stopped in the learner's own files: a library's path starts with another "/".
+  const own = [...stderr.matchAll(/File "(?:\/project\/)?([^"/<][^"]*)", line (\d+)/g)].at(-1);
+  const at = own ? { file: own[1], line: Number(own[2]) } : null;
   const known = E[last.type];
   let detail = known?.[1] ?? "Read the last line of the traceback: it names the error and the line.";
   // A few frequent, specific cases.
@@ -409,7 +413,7 @@ export function explain(stderr, source = "") {
   }
   if (last.type === "ValueError" && /invalid literal for int\(\)/.test(last.message)) detail = "int() received text that is not a whole number (for example '12.5' or ' 12'). Use float() for decimals, and .strip() for spaces.";
   detail = byRule(last, stderr, source) ?? precise(last, stderr) ?? detail;
-  return { type: last.type, message: last.message, line, what: known?.[0] ?? WHAT[last.type] ?? `Python raised ${last.type}.`, fix: detail, mobile: known?.[2] ?? [] };
+  return { type: last.type, message: last.message, line, at, what: known?.[0] ?? WHAT[last.type] ?? `Python raised ${last.type}.`, fix: detail, mobile: known?.[2] ?? [] };
 }
 
 // The advice for a check that failed on a Python error, or null. The message is

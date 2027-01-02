@@ -143,6 +143,19 @@ if (scenario === "first-fails-second-loads") {
     newOutput: sent.filter((m) => m.text === "new output\n").length,
     r2Done: sent.find((m) => m.type === "done" && m.id === "r2") ?? null,
   });
+} else if (scenario === "packages-then-loop") {
+  host({ v: 1, type: "hello" });
+  workers[0].emit({ type: "loaded", version: "314.0.8", ms: 5 });
+  await tick(20);
+  host({ v: 1, type: "run", id: "r1", code: "import pandas\nwhile True: pass", files: [], timeoutMs: 100, tests: null });
+  await tick();
+  workers[0].emit({ type: "loading", id: "r1", names: ["pandas"] });
+  await tick(250);
+  const whileLoading = sent.map((m) => m.type);
+  workers[0].emit({ type: "packages", id: "r1", names: ["pandas"], ms: 250 });
+  workers[0].emit({ type: "loading", id: "r1", names: ["again"] }); // the learner's program cannot ask for more time
+  await tick(250);
+  Object.assign(result, { whileLoading, types: sent.map((m) => m.type), stopped: sent.find((m) => m.type === "stopped") ?? null });
 } else {
   throw Error("unknown scenario: " + scenario);
 }
