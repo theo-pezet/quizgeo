@@ -1620,7 +1620,7 @@ function renderSearchResults(query = $("globalSearchInput")?.value ?? "") {
   if (!searchIndexReady) {
     status.textContent = searchLoadError ? "Search could not be loaded." : "Preparing the local index.";
     results.innerHTML = searchLoadError
-      ? `<div class="search-empty" role="alert" id="searchLoadError"><p>${esc(searchLoadError)}</p><div class="actions">${btn("Try again", "retry-search-load", true)}</div></div>`
+      ? `<div class="search-empty" role="alert" id="searchLoadError"><p>${esc(searchLoadError)}</p>${loadAgainHtml("retry-search-load", searchContentAttempts)}</div>`
       : '<p class="search-empty tiny muted" role="status">Reading the published lessons, exercises, formulas and glossary on this device.</p>';
     return;
   }
@@ -2731,7 +2731,7 @@ function backupPage() {
     if (globalBackupError) {
       return heading("DATA & RECOVERY", "Backup & restore", "Save or restore all of your Skilltrail Academy data stored in this browser.") +
         globalJournalHtml() +
-        `<div class="section panel" id="backupLoadError" role="alert"><p class="notice">${esc(globalBackupError)}</p><p class="tiny muted">Backup files are loaded only when Backup opens. Nothing saved on this device has been changed.</p><div class="actions">${btn("Try again", "retry-global-backup", true)}</div></div>`;
+        `<div class="section panel" id="backupLoadError" role="alert"><p class="notice">${esc(globalBackupError)}</p><p class="tiny muted">Backup files are loaded only when Backup opens. Nothing saved on this device has been changed.</p>${loadAgainHtml("retry-global-backup", globalBackupAttempts)}</div>`;
     }
     return heading("DATA & RECOVERY", "Backup & restore", "Save or restore all of your Skilltrail Academy data stored in this browser.") +
       globalJournalHtml() +
@@ -3368,6 +3368,10 @@ document.addEventListener("click", (e) => {
       session = ["learn", "train", "pro"].indexOf(saved.mode);
     }
     go(saved?.page ?? "learn");
+    return;
+  }
+  if (a === "reload-page") {
+    location.reload();
     return;
   }
   if (a === "retry-global-backup") {
@@ -4216,6 +4220,13 @@ function labRetryNoticeHtml(lab) {
   const reasons = (notice.reasons ?? []).map((reason) => `<li>${esc(reason)}</li>`).join("");
   return `<div class="notice" id="labRetryKeptWork" role="status"><p><strong>Automatic reload was paused to keep your unsaved work.</strong> Reloading now could lose work that is not confirmed saved:</p><ul>${reasons}</ul><p>Nothing was reloaded and nothing was submitted automatically. Return to your work to save or submit it, then try again.</p><div class="actions">${btn("Return to my work", "retry-keep-work", true)}</div></div>`;
 }
+// A file that failed once stays failed in this page, whatever the network does
+// next: when a second try fails too, only a reload can bring it in.
+function loadAgainHtml(action, attempts) {
+  if (!attempts) return `<div class="actions">${btn("Try again", action, true)}</div>`;
+  const reasons = workAtRiskReasons().map((reason) => `<li>${esc(reason)}</li>`).join("");
+  return `<p>If your connection is back, reload the page, then come back here.${reasons ? " Reloading now could lose:" : ""}</p>${reasons ? `<ul>${reasons}</ul>` : ""}<div class="actions">${btn("Reload the page", "reload-page", true)}${btn("Try again", action)}</div>`;
+}
 function labErrorHtml(lab, error) {
   return `<div class="section panel" id="labLoadError" role="alert" data-lab="${esc(lab)}"><h1>${esc(labLabel(lab))} could not be loaded</h1><p class="notice">${esc(error || "A required file could not be loaded. Check your connection and try again.")}</p><p class="tiny muted">The files of this laboratory are loaded only when it opens. Nothing saved on this device has been changed.</p>${labRetryNoticeHtml(lab)}<div class="actions">${btn("Try again", "retry-load-lab-" + lab, true)}</div></div>`;
 }
@@ -4780,10 +4791,15 @@ document.addEventListener("change", () => scheduleSaveIndicatorUpdate());
 document.addEventListener("submit", () => queueMicrotask(scheduleSaveIndicatorUpdate));
 document.addEventListener("click", () => queueMicrotask(scheduleSaveIndicatorUpdate));
 window.addEventListener("pageshow", () => scheduleSaveIndicatorUpdate());
+let hiddenSince = Infinity;
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) return;
+  if (document.hidden) {
+    hiddenSince = Date.now();
+    return;
+  }
   scheduleSaveIndicatorUpdate();
   // Left open since another day: what is due has changed.
+  if (Date.now() - hiddenSince < 3_600_000) return;
   renderWhenPointerFree(() => {
     if (["today", "learn", "more", "review"].includes(page)) renderKeepingFocus();
   });
