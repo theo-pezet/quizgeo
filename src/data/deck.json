@@ -115,7 +115,7 @@
    "level": null,
    "term": "KPI",
    "definition": "Key Performance Indicator: A measurable value that demonstrates how effectively a company is achieving key business objectives.",
-   "example": "A Social Media Manager tracking \"Monthly Follower Growth\" as a primary success metric.",
+   "example": "An online store tracks its conversion rate every week against a target of 3%.",
    "tags": [
     "#Strategy"
    ],
@@ -175,8 +175,8 @@
    "topic": "strategy",
    "level": null,
    "term": "SaaS",
-   "definition": "Software as a Service: A software licensing and delivery model in which software is licensed on a subscription basis.",
-   "example": "Using tools like Canva, Slack, or HubSpot via a monthly paid subscription.",
+   "definition": "Software as a Service: software that you use online and pay for by subscription, instead of buying it once and installing it.",
+   "example": "Using Canva, Slack or HubSpot in the browser for a monthly fee.",
    "tags": [
     "#Strategy"
    ],
@@ -221,7 +221,7 @@
    "level": null,
    "term": "Domain Authority",
    "definition": "Moz's 0 to 100 score estimating how well a domain can rank on Google based on its link profile. A comparative prediction, not a signal Google uses.",
-   "example": "A link from the New York Times (Moz DA close to 95) is worth more than a link from a brand new personal blog (DA 5).",
+   "example": "A site at 45 compares itself with rivals at 40 and 72 before choosing which searches to aim for.",
    "tags": [
     "#SEO"
    ],
@@ -311,7 +311,7 @@
    "level": null,
    "term": "Funnel",
    "definition": "A funnel-shaped model that breaks the path to purchase into stages (awareness, consideration, conversion), with fewer people remaining at each level.",
-   "example": "Awareness (Top), Consideration (Middle), and Conversion (Bottom).",
+   "example": "10,000 people see the ad, 800 visit the site, 40 buy: each level is narrower than the one before.",
    "tags": [
     "#Strategy"
    ],
@@ -491,7 +491,7 @@
    "level": null,
    "term": "Alt Text",
    "definition": "Alternative Text: The alt attribute of an img tag that describes the image for screen readers, search engines, and display when the image fails to load.",
-   "example": "Setting alt=\"Man playing badminton\" on the img tag so a screen reader can describe the photo and Google understands what it shows.",
+   "example": "alt=\"Red bike leaning against a brick wall\" lets a screen reader describe the photo and tells Google what it shows.",
    "tags": [
     "#SEO"
    ],
@@ -521,7 +521,7 @@
    "level": null,
    "term": "Anchor Text",
    "definition": "The visible, clickable text in a hyperlink.",
-   "example": "In the sentence \"Click here for our pricing,\" the words \"Click here\" are the anchor text.",
+   "example": "In “See our repair prices”, where “repair prices” is the link, those two words tell readers and Google what comes next.",
    "tags": [
     "#SEO"
    ],
@@ -626,7 +626,7 @@
    "level": null,
    "term": "Direct Traffic",
    "definition": "Visitors who arrive on your site with no identifiable source (no referrer): a URL typed into the browser, a bookmark, or a link opened from an app or a document.",
-   "example": "A fan of your newsletter typing \"theopezet.com\" directly into Chrome.",
+   "example": "A loyal reader types the address of your site in the browser, without going through Google.",
    "tags": [
     "#Analytics"
    ],
@@ -671,7 +671,7 @@
    "level": null,
    "term": "Evergreen Content",
    "definition": "Content that remains perpetually relevant and \"fresh\" for readers over a long period of time.",
-   "example": "A guide on \"How to play Badminton\" is evergreen, while \"2024 Olympic Results\" is not.",
+   "example": "“How to choose a bike helmet” stays useful for years; “the results of the 2024 Olympics” does not.",
    "tags": [
     "#Content"
    ],
@@ -821,7 +821,7 @@
    "level": null,
    "term": "Soft Bounce",
    "definition": "A temporary delivery failure: the email reached the recipient's mail server but was refused for now, often because the inbox is full or the server is down. The send can be retried.",
-   "example": "A temporary delivery failure because the user's mailbox has no space left.",
+   "example": "“Mailbox full”: the tool tries again two hours later, and this time the email arrives.",
    "tags": [
     "#Email"
    ],
@@ -1031,7 +1031,7 @@
    "level": null,
    "term": "Long-Tail Keyword",
    "definition": "A longer, more specific search phrase. Each one is searched less often, but the need is clearer, so visitors are often closer to a decision.",
-   "example": "\"Best red badminton racket for beginners\" instead of just \"Racket\".",
+   "example": "“Waterproof running shoes for wide feet” instead of just “shoes”.",
    "tags": [
     "#SEO"
    ],
@@ -1286,7 +1286,7 @@
    "level": null,
    "term": "Persona",
    "definition": "A semi-fictional representation of your ideal customer based on market research and real data.",
-   "example": "\"Marketing Manager Marc, 35, lives in London, struggles with tracking ROI.\".",
+   "example": "A marketing manager in a small company, judged on sales, who loses hours each week gathering figures from five tools.",
    "tags": [
     "#Strategy"
    ],
@@ -1301,7 +1301,7 @@
    "level": null,
    "term": "Podcast",
    "definition": "An audio show (sometimes also video) released in regular episodes, distributed via RSS feed on platforms such as Spotify or Apple Podcasts, and listened to on demand, by streaming or download.",
-   "example": "Creating a weekly 20-minute audio show about US Rap for fans.",
+   "example": "A garden center releases a 20-minute audio show every week, with one tip for the season.",
    "tags": [
     "#Content"
    ],
@@ -1346,7 +1346,7 @@
    "level": null,
    "term": "E-book",
    "definition": "A digital book, in marketing usually a PDF of a few dozen pages that covers a topic in depth. It mostly serves as a lead magnet: offered as a download in exchange for an email address.",
-   "example": "Offering a \"Guide to Investing in S&P 500\" as a free PDF download.",
+   "example": "A bike shop offers “Choosing your first bike”, 30 pages in PDF, in exchange for an email address.",
    "tags": [
     "#Content"
    ],
@@ -1483,8 +1483,8 @@
    "topic": "growth",
    "level": null,
    "term": "AARRR Framework",
-   "definition": "A growth marketing framework that follows the customer through five stages, from the first visit to the money they bring and the friends they invite. Its name sounds like a pirate’s cry.",
-   "example": "Using the Pirate Metrics to identify that your app has great acquisition but very low retention.",
+   "definition": "A growth marketing framework in five stages: people arrive, get value for the first time, come back, invite others, and pay. Its name sounds like a pirate’s cry.",
+   "example": "The five figures of an app show that many people arrive, but that few come back: work on that stage first.",
    "tags": [
     "#Growth"
    ],
@@ -1605,7 +1605,7 @@
    "level": null,
    "term": "Social Listening",
    "definition": "The process of monitoring social media channels for mentions of your brand, competitors, product, and related keywords.",
-   "example": "A brand tracking the hashtag #Badminton to see what players are complaining about regarding their rackets.",
+   "example": "A hotel chain follows its name and the words “noisy room” to spot complaints before they spread.",
    "tags": [
     "#Social_Media"
    ],
@@ -1665,7 +1665,7 @@
    "level": null,
    "term": "Personalization",
    "definition": "The act of tailoring a service or a product to accommodate specific individuals.",
-   "example": "An app greeting you with \"Hello Théo\" and suggesting songs based on your past listens.",
+   "example": "A music app suggests songs based on what you have already listened to.",
    "tags": [
     "#Strategy"
    ],
@@ -1739,7 +1739,7 @@
    "topic": "analytics",
    "level": null,
    "term": "GTM",
-   "definition": "Google Tag Manager: A tag management system that allows you to quickly and easily update measurement codes and related code fragments.",
+   "definition": "Google Tag Manager: a free tool for adding and updating the tracking codes of a site from one interface, without changing the code of the site each time.",
    "example": "Using GTM to track button clicks without having to edit the website's HTML code.",
    "tags": [
     "#Analytics_Tech"
@@ -1755,7 +1755,7 @@
    "level": null,
    "term": "GA4",
    "definition": "Google Analytics 4: The current version of Google Analytics, which replaced Universal Analytics in 2023. Built on an event-based model, it measures websites and apps in a single property.",
-   "example": "Analyzing \"Events\" instead of \"Sessions\" to understand user behavior on a deep level.",
+   "example": "A store sees its website and its app in the same place, and learns that 12% of visitors trigger the event “add_to_cart”.",
    "tags": [
     "#Analytics"
    ],
@@ -1785,7 +1785,7 @@
    "level": null,
    "term": "Zero-Party Data",
    "definition": "Data a customer deliberately and explicitly declares to a brand (preferences, interests, intentions), rather than being inferred from their behavior.",
-   "example": "A user answering a quiz on your site saying they prefer \"Indoor Badminton\" over \"Outdoor\".",
+   "example": "In a short quiz, a customer says they have dry skin and prefer products without perfume.",
    "tags": [
     "#Data"
    ],
@@ -1953,7 +1953,7 @@
    "level": null,
    "term": "Cross-selling",
    "definition": "A sales technique used to get a customer to spend more by purchasing a product that is related to what they are already buying.",
-   "example": "Suggesting a \"Badminton Racket Bag\" to someone who just bought a racket.",
+   "example": "Suggesting a helmet and a lock to someone who has just chosen a bike.",
    "tags": [
     "#Strategy"
    ],
@@ -2002,6 +2002,9 @@
    "example": "A post seen by 100 people with 10 likes has a 10% engagement rate per reach.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "Interactions with a post divided by the number of people who really saw it."
    ]
   },
   {
@@ -2146,7 +2149,7 @@
    "level": null,
    "term": "Voice Search Optimization",
    "definition": "Adapting pages so that they answer questions asked aloud to assistants such as Siri or Alexa. In practice, clear content in natural language does the job; Google’s starter guide lists no special setting for it.",
-   "example": "Using natural, conversational phrases and long-tail keywords like \"Where is the best badminton court?\".",
+   "example": "A bike shop answers “Where can I get a flat tire fixed today?” in a full sentence, with its address and hours.",
    "tags": [
     "#SEO"
    ],
@@ -2402,7 +2405,7 @@
    "level": null,
    "term": "Market Share",
    "definition": "The portion of a market controlled by a particular company or product.",
-   "example": "If $1M is spent on Badminton rackets and your brand sells $200k, your market share is 20%.",
+   "example": "People spend €1 million a year on bicycles in a city, and your shop sells €200,000 of them: 20%.",
    "tags": [
     "#Strategy"
    ],
@@ -2420,6 +2423,9 @@
    "example": "A consultant sending an SOW to a client before starting a 3-month SEO audit.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A document that lists the tasks, the deliverables and the dates agreed for a project."
    ]
   },
   {
@@ -2564,7 +2570,7 @@
    "level": null,
    "term": "Social Proof (Testimonials)",
    "definition": "One specific form of social proof: named quotes from happy customers, with a first name, photo or job title, placed near a CTA to counter an objection and back up the promise.",
-   "example": "\"This marketing course helped me land my first internship!\" - Théo P.",
+   "example": "“I found two clients in my first month.” Sofia R., freelance designer, with her photo, next to the sign-up button.",
    "tags": [
     "#CRO"
    ],
@@ -2668,8 +2674,8 @@
    "topic": "content",
    "level": null,
    "term": "Clickbait",
-   "definition": "Content whose main purpose is to attract attention and encourage visitors to click on a link to a particular web page.",
-   "example": "\"You won't believe what happened next!\" headlines that often disappoint the user.",
+   "definition": "A headline or image that exaggerates or hides the truth to win clicks, while the page behind it does not keep the promise.",
+   "example": "“You won’t believe what happened next!” leads to a banal story, and readers feel cheated.",
    "tags": [
     "#Content"
    ],
@@ -2729,7 +2735,7 @@
    "level": null,
    "term": "LTV/CAC Ratio",
    "definition": "It compares what a customer brings in over their lifetime with what it cost to acquire them. A result of about 3:1 is considered healthy.",
-   "example": "1:1 means you are losing money after operational costs.",
+   "example": "€900 over the relationship for €300 of acquisition: 3:1. At 1:1, nothing is left to pay the other costs.",
    "tags": [
     "#Growth_Finance"
    ],
@@ -2744,13 +2750,13 @@
    "topic": "growth",
    "level": null,
    "term": "Payback Period",
-   "definition": "The time it takes for a customer to generate enough revenue to cover the cost of their acquisition.",
-   "example": "If CAC is $100 and a customer pays $10/month, the payback period is 10 months.",
+   "definition": "The time it takes for the margin earned on a customer to cover the cost of acquiring them.",
+   "example": "Winning a customer costs $100, and they bring $10 of margin a month: 10 months.",
    "tags": [
     "#Growth_Finance"
    ],
    "alts": [
-    "How long a customer takes to bring in enough to cover what it cost to acquire them."
+    "How long a customer takes to bring in enough margin to cover what it cost to win them."
    ]
   },
   {
@@ -2760,7 +2766,7 @@
    "level": null,
    "term": "Net Churn",
    "definition": "The amount of revenue lost from existing customers minus the revenue gained from expansions or upsells.",
-   "example": "A negative net churn means you are growing even without acquiring new customers.",
+   "example": "€2,500 lost and €3,000 gained from upgrades: the result is negative, so revenue grows even without new customers.",
    "tags": [
     "#Growth_Finance"
    ],
@@ -2790,11 +2796,14 @@
    "level": null,
    "term": "ARPU",
    "definition": "Average Revenue Per User: A measure of the revenue generated per user or unit. Formula: Total Revenue / Total Users.",
-   "example": "A SaaS company tracking if their ARPU increases after launching a new premium feature.",
+   "example": "€20,000 of revenue for 1,000 users in the month: €20 each.",
    "tags": [
     "#Analytics"
    ],
-   "cloze": "Average Revenue Per User: A measure of the revenue generated per user or unit. Formula: {{c1::Total Revenue / Total Users}}."
+   "cloze": "Average Revenue Per User: A measure of the revenue generated per user or unit. Formula: {{c1::Total Revenue / Total Users}}.",
+   "alts": [
+    "Total revenue divided by the number of users over the same period."
+   ]
   },
   {
    "id": "marketing-arppu",
@@ -2817,7 +2826,7 @@
    "topic": "growth",
    "level": null,
    "term": "Activation Rate",
-   "definition": "The percentage of newly acquired users who reached the \"Activation\" milestone.",
+   "definition": "The percentage of new users who reach their first moment of real value, for example by completing a key action.",
    "example": "If 100 people download your app and 20 finish the onboarding, your activation rate is 20%.",
    "tags": [
     "#Growth"
@@ -3014,7 +3023,7 @@
    "level": null,
    "term": "List Segmentation (Behavioral)",
    "definition": "Dividing your email list based on actions taken, like \"Opened last 3 emails\" or \"Clicked on Sale link\".",
-   "example": "Sending a special discount only to \"Engaged Non-Buyers\".",
+   "example": "Sending a first-order offer only to people who click every week but have never bought.",
    "tags": [
     "#Email"
    ],
@@ -3058,8 +3067,8 @@
    "topic": "paid",
    "level": null,
    "term": "Performance Max (PMax)",
-   "definition": "A goal-based campaign type that allows performance advertisers to access all of their Google Ads inventory from a single campaign.",
-   "example": "Letting AI decide whether to show your ad on YouTube, Search, or Gmail for the best ROI.",
+   "definition": "A Google Ads campaign type built around a goal: a single campaign shows your ads on Search, YouTube, Display, Discover, Gmail and Maps, and Google’s AI chooses where and to whom.",
+   "example": "A furniture store gives a target cost of €40 per sale, photos and texts; Google then decides between YouTube, Search and Gmail.",
    "tags": [
     "#Paid_Ads"
    ],
@@ -3074,7 +3083,7 @@
    "level": null,
    "term": "Broad Match",
    "definition": "The widest keyword match type: your ad can show on any search related to the topic of your keyword, even with no words in common. Written without punctuation: tennis shoes.",
-   "example": "Targeting \"badminton\" might show your ad for \"shuttlecock reviews\" or \"sports shoes\".",
+   "example": "Targeting \"hiking boots\" might also show your ad for \"waterproof shoes for the mountains\".",
    "tags": [
     "#Paid_Ads"
    ],
@@ -3150,7 +3159,7 @@
    "level": null,
    "term": "Impression Share",
    "definition": "The percentage of impressions that your ads receive compared to the total number of impressions that your ads could get.",
-   "example": "If you have a 50% impression share, you are missing out on half the potential audience.",
+   "example": "At 50%, your ad was shown one time out of two when it could have been: budget or ad quality held it back the rest of the time.",
    "tags": [
     "#Paid_Ads"
    ],
@@ -3195,7 +3204,7 @@
    "level": null,
    "term": "CAPI",
    "definition": "Conversions API: Meta's tool that sends events (purchase, lead, sign-up) directly from your server to Meta's servers, alongside the browser pixel, to keep tracking reliable despite ad blockers and iOS.",
-   "example": "Tracking sales even when a user has an AdBlocker or uses iOS 14+.",
+   "example": "A customer who accepted tracking uses an ad blocker: the browser pixel stays silent, but the shop’s server still reports the purchase.",
    "tags": [
     "#Paid_Ads_Tech"
    ],
@@ -3300,7 +3309,7 @@
    "level": null,
    "term": "Data-Driven Attribution (DDA)",
    "definition": "An attribution model that uses machine learning on your own conversion paths to credit each touchpoint. The default in GA4 and Google Ads.",
-   "example": "Google’s default model that analyzes thousands of paths to see what truly drives sales.",
+   "example": "Over 3,000 journeys, people who watched the video buy more often: the video receives part of the credit, even without the last click.",
    "tags": [
     "#Analytics"
    ],
@@ -3360,7 +3369,7 @@
    "level": null,
    "term": "Share of Voice (SOV)",
    "definition": "SOV: Share of Voice. The share your brand holds of a category's total visibility: mentions, impressions or ad spend, compared with all competitors combined. Not to be confused with market share, which measures sales.",
-   "example": "If there are 1,000 mentions of \"Badminton\" and 300 mention your brand, your SOV is 30%.",
+   "example": "1,000 posts talk about running shoes this month and 300 of them mention your brand: 30%.",
    "tags": [
     "#Branding"
    ],
@@ -3375,7 +3384,7 @@
    "level": null,
    "term": "Employee Advocacy",
    "definition": "When employees use their personal social media accounts to promote their company's news and products.",
-   "example": "Théo posting about his company's new AI features on his personal LinkedIn.",
+   "example": "An engineer explains on their own LinkedIn account how the company solved a difficult problem.",
    "tags": [
     "#Social_Media"
    ],
@@ -3435,7 +3444,7 @@
    "level": null,
    "term": "TF-IDF",
    "definition": "Term Frequency-Inverse Document Frequency: A numerical statistic that reflects how important a word is to a document in a collection.",
-   "example": "A tool telling you to use the word \"Algorithm\" more often to rank for the keyword \"AI Marketing\".",
+   "example": "In a set of cooking articles, “saffron” scores high in the one about paella; “recipe”, present everywhere, scores low.",
    "tags": [
     "#SEO_Technical"
    ],
@@ -3768,6 +3777,9 @@
    "example": "Your 2022 \"Best AI tools\" article dropped from 5,000 to 800 organic visits a month by 2026: that is content decay, and you refresh it to climb back.",
    "tags": [
     "#Content"
+   ],
+   "alts": [
+    "The slow loss of search traffic of an article whose information is getting old."
    ]
   },
   {
@@ -3852,7 +3864,7 @@
    "level": null,
    "term": "Revenue Churn",
    "definition": "The amount of recurring revenue lost when customers cancel or downgrade, without subtracting expansion (gross churn). Measured in money, not in number of customers.",
-   "example": "Tracking if you are losing your \"Big Spenders\" or just \"Small Spenders\".",
+   "example": "Out of €50,000 of monthly subscriptions, €2,000 are canceled and €500 lost to cheaper plans: €2,500, so 5%.",
    "tags": [
     "#Growth"
    ],
@@ -4347,7 +4359,7 @@
    "level": null,
    "term": "Social identity",
    "definition": "Theory from Tajfel and Turner: people define part of who they are through the groups they belong to. A brand that becomes a group marker earns strong loyalty.",
-   "example": "Creating a \"Tribe\" of badminton players who all use the same brand.",
+   "example": "Owners of the same motorcycle brand greet each other on the road and wear its logo.",
    "tags": [
     "#Branding"
    ],
@@ -4377,7 +4389,7 @@
    "level": null,
    "term": "Brand Salience",
    "definition": "The degree to which your brand is thought about or noticed when a customer is in a buying situation.",
-   "example": "Being the first brand someone thinks of when they need \"Badminton shoes\".",
+   "example": "On a hot day, thinking of one precise lemonade before reaching the shop.",
    "tags": [
     "#Branding"
    ],
@@ -4512,7 +4524,7 @@
    "level": null,
    "term": "TAM",
    "definition": "Total Addressable Market: The total revenue opportunity that is available to a product or service.",
-   "example": "The total amount spent on \"Badminton gear\" worldwide annually.",
+   "example": "For a maker of bike helmets: all the money spent on bike helmets in the world each year.",
    "tags": [
     "#Strategy"
    ],
@@ -4527,7 +4539,7 @@
    "level": null,
    "term": "SAM",
    "definition": "Serviceable Addressable Market: The portion of TAM your offer can actually serve, given your geographic reach, your channels and regulatory constraints.",
-   "example": "The total amount spent on \"Badminton gear\" in France specifically.",
+   "example": "The same maker sells only in France: the money spent on bike helmets in France each year.",
    "tags": [
     "#Strategy"
    ],
@@ -4542,7 +4554,7 @@
    "level": null,
    "term": "SOM",
    "definition": "Serviceable Obtainable Market: The portion of SAM that you can actually capture.",
-   "example": "The realistic percentage of French badminton players you can reach with your current budget.",
+   "example": "With its current shops and budget, the maker can hope for 3% of helmet sales in France in the next few years.",
    "tags": [
     "#Strategy"
    ],
@@ -4587,7 +4599,7 @@
    "level": null,
    "term": "Pivot",
    "definition": "A fundamental change in a business's strategy when its current products or services are not meeting the market's needs.",
-   "example": "A company shifting from a \"Badminton App\" to a \"General Sports Tracking App\".",
+   "example": "A team launches an online game that nobody plays, but its internal chat tool is loved: it sells the chat tool instead.",
    "tags": [
     "#Strategy"
    ],
@@ -4951,7 +4963,7 @@
    "level": null,
    "term": "Contextual Advertising",
    "definition": "An advertising approach where the ad is chosen based on the topic of the page it appears on, not on the visitor's profile or browsing history. Works without cookies or personal data.",
-   "example": "Showing an ad for \"Badminton rackets\" on a news article about the Olympic Badminton finals.",
+   "example": "A news article about a marathon shows an ad for running shoes, whoever reads it.",
    "tags": [
     "#Paid_Ads"
    ],
@@ -5010,8 +5022,8 @@
    "topic": "paid",
    "level": null,
    "term": "Ad Exchange",
-   "definition": "An open digital marketplace where advertisers' DSPs and publishers' SSPs trade impressions through real-time auctions (e.g., Google AdX, OpenX, Xandr).",
-   "example": "The \"Stock Exchange\" of digital ads (e.g., Google AdX, OpenX).",
+   "definition": "A digital marketplace where the tools of advertisers (DSPs) and of publishers (SSPs) trade ad impressions through real-time auctions, such as Google AdX or OpenX.",
+   "example": "A reader opens an article: in a fraction of a second, a car brand and a bank bid for the same banner, and the best offer is shown.",
    "tags": [
     "#Paid_Ads_Tech"
    ],
@@ -5070,7 +5082,7 @@
    "topic": "paid",
    "level": null,
    "term": "Native placement",
-   "definition": "The concrete placement format a platform offers to insert an ad into its content stream: a sponsored post in a feed, a Promoted Tweet, a sponsored search result, a \"recommended for you\" widget.",
+   "definition": "An ad space shaped like the content around it: a sponsored post in a feed, a sponsored search result, a “recommended for you” box under an article.",
    "example": "An ad that looks just like a regular post in your Instagram feed.",
    "tags": [
     "#Paid_Ads"
@@ -5191,7 +5203,7 @@
    "level": null,
    "term": "Contextual Keyword Targeting",
    "definition": "A targeting setting where you supply a list of keywords and your ads only show on pages whose text contains those words.",
-   "example": "Showing ads for \"Badminton coaching\" only on websites that mention the word \"Badminton\".",
+   "example": "A kitchen brand lists “bread recipe” and “sourdough”: its ads appear only on pages that contain those words.",
    "tags": [
     "#Paid_Ads"
    ],
@@ -5206,7 +5218,7 @@
    "level": null,
    "term": "Interest Targeting",
    "definition": "Targeting users based on their long-term interests and hobbies.",
-   "example": "Targeting people who have shown a consistent interest in \"American Rap\" and \"Sneakers\".",
+   "example": "A sports brand shows its ads to people who have long followed running and healthy cooking.",
    "tags": [
     "#Paid_Ads"
    ],
@@ -5464,6 +5476,9 @@
    "example": "Setting up one data stream for your website and another for your iOS app.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "The source that sends data from one site or one app into a Google Analytics property."
    ]
   },
   {
@@ -5502,8 +5517,8 @@
    "topic": "analytics",
    "level": null,
    "term": "BigQuery",
-   "definition": "Google's serverless, highly scalable data warehouse that allows for super-fast SQL queries of large datasets.",
-   "example": "Exporting your GA4 data to BigQuery to perform advanced data science analysis.",
+   "definition": "Google’s cloud data warehouse. It stores very large tables and answers SQL queries on them in seconds, with no server to manage.",
+   "example": "Exporting raw GA4 data every day, then joining it with the sales of the stores.",
    "tags": [
     "#Analytics_Tech"
    ],
@@ -5668,7 +5683,7 @@
    "level": null,
    "term": "Net Revenue Retention (NRR)",
    "definition": "The percentage of recurring revenue retained from existing customers over a given period. Formula: (Starting MRR + Expansion - Contraction - Churn) / Starting MRR.",
-   "example": "An NRR over 100% means your business is growing even without new customers.",
+   "example": "€100,000 at the start, €15,000 of upgrades, €8,000 lost: 107%. Above 100%, revenue grows even without new customers.",
    "tags": [
     "#Growth_Finance"
    ],
@@ -5684,7 +5699,7 @@
    "level": null,
    "term": "Gross Revenue Retention (GRR)",
    "definition": "The percentage of recurring revenue retained from existing customers, excluding expansion. Formula: (Starting MRR - Churn - Contraction) / Starting MRR.",
-   "example": "GRR can never be higher than 100%.",
+   "example": "€100,000 at the start, €8,000 lost: 92%. It can never go above 100%, since upgrades are not counted.",
    "tags": [
     "#Growth_Finance"
    ],
@@ -5762,7 +5777,7 @@
    "level": null,
    "term": "Contribution Margin",
    "definition": "The selling price per unit minus the variable cost per unit.",
-   "example": "Knowing how much money is \"left over\" to pay for marketing after you pay for the product.",
+   "example": "A lamp sells for €50 and costs €30 in parts, parcel and payment fees: each sale leaves €20.",
    "tags": [
     "#Growth_Finance"
    ],
@@ -5777,7 +5792,7 @@
    "level": null,
    "term": "Break-even Point",
    "definition": "The point at which total cost and total revenue are equal, meaning there is no net loss or gain.",
-   "example": "With $10,000 in fixed costs and a $50 margin per racket (price minus variable cost), you break even at 200 rackets sold.",
+   "example": "Fixed costs of €10,000 and €50 left on each bicycle sold: 200 bicycles are needed to lose nothing.",
    "tags": [
     "#Strategy_Finance"
    ],
@@ -5795,6 +5810,9 @@
    "example": "If you spend your $1,000 budget on SEO, the opportunity cost is the sales you could have made with Google Ads.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "What you give up by choosing one option instead of the next best one."
    ]
   },
   {
@@ -5864,7 +5882,7 @@
    "level": null,
    "term": "Market Maturity",
    "definition": "The stage in a product's life cycle when it is well established, growth slows and sales plateau, with competition shifting mostly to price and customer retention.",
-   "example": "Selling \"Standard shuttlecocks\" in a market where everyone already knows what they are.",
+   "example": "Washing machines: nearly every home has one, and brands fight over price and replacement sales.",
    "tags": [
     "#Strategy"
    ],
@@ -5878,8 +5896,8 @@
    "topic": "strategy",
    "level": null,
    "term": "Early Adopters",
-   "definition": "A group of consumers who are the first to use a new product or technology before it becomes popular with the general public.",
-   "example": "The first people to use AI for marketing back in 2022.",
+   "definition": "People who take up a new product well before the majority, just after the innovators, and whose opinion helps convince others.",
+   "example": "They bought an electric car when charging stations were still rare, and their neighbors asked them questions.",
    "tags": [
     "#Strategy"
    ],
@@ -5924,7 +5942,7 @@
    "level": null,
    "term": "Co-creation",
    "definition": "An approach where a brand designs or improves its product together with its own customers (ideas, votes, tests) to strengthen the relationship and the customer experience.",
-   "example": "Asking your LinkedIn followers to vote on the next flavor of your protein powder.",
+   "example": "A toy brand lets fans submit models, and produces those that get the most votes.",
    "tags": [
     "#Strategy"
    ],
@@ -6044,7 +6062,7 @@
    "level": null,
    "term": "OKR",
    "definition": "Objectives and Key Results: A goal-setting framework used by companies like Google. Objective: where do we want to go? Key Result: how do we know we got there?",
-   "example": "Objective: \"Become the #1 Badminton brand\". Key Result: \"Reach $1M in sales by December\".",
+   "example": "Objective: become the favorite bakery of the town. Measured by: 500 new loyalty cards before June.",
    "tags": [
     "#Strategy"
    ],
@@ -6064,7 +6082,10 @@
    "tags": [
     "#Strategy"
    ],
-   "cloze": "KPIs track health and performance; OKRs track growth and {{c1::ambitious goals}}."
+   "cloze": "KPIs track health and performance; OKRs track growth and {{c1::ambitious goals}}.",
+   "alts": [
+    "A figure watched all year to check an activity, compared with an ambitious goal set for a quarter."
+   ]
   },
   {
    "id": "marketing-s-m-a-r-t-goals",
@@ -6209,7 +6230,7 @@
    "level": "debutant",
    "term": "Text-to-Image",
    "definition": "A type of AI model that generates visual images from a written text description.",
-   "example": "Using Stable Diffusion to create an oil painting of a badminton match.",
+   "example": "Typing “a harbor at sunrise, oil painting style” and receiving four pictures.",
    "tags": [
     "#AI_Easy"
    ],
@@ -6614,7 +6635,7 @@
    "level": "intermediaire",
    "term": "Small Language Model (SLM)",
    "definition": "A more compact version of an LLM that can run on a phone or laptop instead of a massive server.",
-   "example": "Google's Gemini Nano or Microsoft's Phi-4.",
+   "example": "A phone keyboard runs one to suggest replies, without sending your messages to a server.",
    "tags": [
     "#AI_Medium"
    ],
@@ -6734,7 +6755,7 @@
    "level": "intermediaire",
    "term": "Hyperparameter",
    "definition": "A setting that is defined before the training process begins (like Learning Rate).",
-   "example": "Adjusting hyperparameters to make an AI learn faster or more accurately.",
+   "example": "Learning rate 0.001, batches of 32, 10 epochs: you choose these three values, the training does not.",
    "tags": [
     "#AI_Medium"
    ],
@@ -6824,7 +6845,7 @@
    "level": "avance",
    "term": "Loss Function",
    "definition": "A mathematical formula that measures how \"wrong\" an AI's prediction was during training.",
-   "example": "The goal of training is to \"minimize the loss function\".",
+   "example": "The right answer was “cat”. The model gave it 90%: small error. It gave it 5%: large error.",
    "tags": [
     "#AI_Hard"
    ],
@@ -6889,7 +6910,7 @@
     "#AI_Hard"
    ],
    "alts": [
-    "The size that a request cannot exceed."
+    "The maximum size of a request and its answer together, beyond which the model cannot go."
    ]
   },
   {
@@ -6919,7 +6940,7 @@
     "#AI_Hard"
    ],
    "alts": [
-    "A multi-step process where the model itself decides which tools to use and in what order."
+    "A process in several steps where a model carries out part of the work, whether or not it chooses the next step itself."
    ]
   },
   {
@@ -6989,7 +7010,7 @@
    "level": "avance",
    "term": "Inference Cost",
    "definition": "The money and energy spent each time a model answers. For a popular product, it can exceed the cost of training over time.",
-   "example": "Large companies trying to optimize their models to lower their massive inference costs.",
+   "example": "One answer costs $0.002 to compute; with 10 million answers a day, that makes $20,000 every day.",
    "tags": [
     "#AI_Hard"
    ],
@@ -7108,8 +7129,8 @@
    "topic": "code",
    "level": "debutant",
    "term": "Browser",
-   "definition": "A software application for accessing information on the World Wide Web (e.g., Chrome, Safari, Firefox).",
-   "example": "Testing if your newsletter looks the same in Outlook as it does in a web browser.",
+   "definition": "The application that downloads web pages and displays them, such as Chrome, Safari or Firefox.",
+   "example": "The same page can look slightly different in Firefox on a computer and in Safari on a phone.",
    "tags": [
     "#Code_Easy"
    ],
@@ -7142,6 +7163,9 @@
    "example": "Checking your developer's GitHub to see the progress on the new landing page template.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "A Microsoft website where teams store their code, review changes and discuss problems."
    ]
   },
   {
@@ -7166,9 +7190,12 @@
    "level": "intermediaire",
    "term": "Variable",
    "definition": "A symbolic name for (or a container for) a value that can change.",
-   "example": "Defining a variable “user_name” to personalize a greeting on your website.",
+   "example": "let price = 20; price = 25; the name stays the same, its content changes.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "A name that holds a value, which the program can read and replace."
    ]
   },
   {
@@ -7178,7 +7205,7 @@
    "level": "intermediaire",
    "term": "Function",
    "definition": "A block of organized, reusable code that is used to perform a single, related action.",
-   "example": "Creating a function to calculate the total price including tax in a shopping cart.",
+   "example": "function total(price) { return price * 1.2; } then total(100) gives 120.",
    "tags": [
     "#Code_Medium"
    ],
@@ -7226,6 +7253,9 @@
    "example": "Using a JavaScript library to create a smooth image slider on your homepage.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "Ready-made functions that your code calls when it needs them, and that impose no structure."
    ]
   },
   {
@@ -7403,6 +7433,9 @@
    "example": "Using SSR to make a heavy JavaScript site more SEO-friendly for Googlebot.",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "The HTML is built on the machine that hosts the site, each time a visitor asks for the page."
    ]
   },
   {
@@ -7517,7 +7550,7 @@
    "level": "avance",
    "term": "Slug",
    "definition": "The last part of a URL path, in readable words separated by hyphens, that identifies a specific page (e.g. /local-seo-guide). No question mark, no parameters.",
-   "example": "In “theopezet.com/ai-marketing-newsletter”, the slug is “ai-marketing-newsletter”.",
+   "example": "In “bikeworkshop.com/choose-a-helmet”, it is “choose-a-helmet”.",
    "tags": [
     "#Code_Hard"
    ],
@@ -7678,7 +7711,7 @@
    "level": null,
    "term": "Niche Market",
    "definition": "A small, specialized section of the population that a specific product or service is focused on.",
-   "example": "Selling high-end, eco-friendly badminton strings rather than general sports equipment.",
+   "example": "Shoes for people who walk all day at work, such as nurses, rather than shoes for everybody.",
    "tags": [],
    "alts": [
     "A small, well-defined slice of a market with specific needs, served by a focused offer."
@@ -7704,7 +7737,7 @@
    "level": null,
    "term": "Micro-Influencer",
    "definition": "An influencer with a smaller but highly engaged following, typically between 10,000 and 100,000 followers (below that, they are called nano-influencers).",
-   "example": "A badminton coach with 25,000 followers who are all extremely active and interested in his racket reviews.",
+   "example": "A baker with 25,000 followers whose recipes get hundreds of questions and comments.",
    "tags": [],
    "alts": [
     "A creator with roughly 10,000 to 100,000 engaged followers."
@@ -7874,7 +7907,10 @@
    "term": "CPL",
    "definition": "Cost Per Lead. A metric that measures how much it costs your business to acquire one new lead.",
    "example": "Spending $1,000 on a Facebook campaign that results in 20 people signing up for your webinar ($50 CPL).",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Advertising spend divided by the number of new contacts who left their details."
+   ]
   },
   {
    "id": "marketing-cpe",
@@ -7948,7 +7984,7 @@
    "level": null,
    "term": "Customer Profiling",
    "definition": "Analyzing real data to describe a group of existing customers by their shared traits and behaviors (age, location, buying habits), without creating a character.",
-   "example": "Finding out that most of your coaching clients are men aged 25-35 who live in big cities.",
+   "example": "The sales data of a garden center show that most regular buyers are over 50 and live within 10 km.",
    "tags": [],
    "alts": [
     "Describing the buyers you already have, from the figures in your base, without inventing a person."
@@ -8065,7 +8101,7 @@
    "level": null,
    "term": "Qualitative Research",
    "definition": "Research that relies on non-numerical data like words and observations to understand concepts, thoughts, or experiences.",
-   "example": "Conducting a 30-minute interview with a customer to understand why they decided to buy your course.",
+   "example": "Thirty-minute talks with ten customers to understand why they nearly gave up before buying.",
    "tags": [],
    "alts": [
     "Research with words and observations, like interviews, to understand why people act."
@@ -8156,8 +8192,11 @@
    "level": null,
    "term": "Gross Margin",
    "definition": "The difference between revenue and the cost of goods sold (COGS), divided by revenue, expressed as a percentage.",
-   "example": "If you sell a racket for $100 and it cost you $40 to buy it, your gross margin is 60%.",
-   "tags": []
+   "example": "A chair sold for €100 and bought for €40: 60%.",
+   "tags": [],
+   "alts": [
+    "The share of the selling price that is left after paying for the product itself."
+   ]
   },
   {
    "id": "marketing-net-profit",
@@ -8166,7 +8205,7 @@
    "level": null,
    "term": "Net Profit",
    "definition": "The actual profit left after operating expenses, taxes, and interest have been paid.",
-   "example": "The money left in your bank account at the end of the year after paying for your ads, software, and taxes.",
+   "example": "Sales of €200,000, and €180,000 for products, rent, salaries, ads, interest and taxes: €20,000 remain.",
    "tags": [],
    "alts": [
     "What remains after all costs, interest and taxes are paid."
@@ -8388,7 +8427,10 @@
    "term": "AOV",
    "definition": "Average Order Value. The average amount of money a customer spends every time they place an order on your website.",
    "example": "If you made $1,000 from 10 orders today, your AOV is $100.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Total sales divided by the number of orders."
+   ]
   },
   {
    "id": "marketing-retention-rate",
@@ -8631,7 +8673,7 @@
    "level": null,
    "term": "Cart Abandonment Rate",
    "definition": "The percentage of shoppers who add items to an online shopping cart but abandon it before completing the purchase.",
-   "example": "If 100 people add a racket to their cart but only 30 buy it, your cart abandonment rate is 70%.",
+   "example": "100 people put a product in the basket and 30 pay: 70%.",
    "tags": [],
    "alts": [
     "The share of shopping carts created that never become orders."
@@ -8644,7 +8686,7 @@
    "level": null,
    "term": "Repeat Purchase Rate",
    "definition": "The percentage of customers who have made more than one purchase from your store compared to the total number of customers.",
-   "example": "Seeing that 40% of your buyers come back to buy more badminton shuttlecocks every month.",
+   "example": "Out of 1,000 customers of a coffee shop online, 400 have ordered at least twice: 40%.",
    "tags": [],
    "alts": [
     "The share of customers who have bought more than once."
@@ -8736,7 +8778,10 @@
    "term": "SKU",
    "definition": "Stock Keeping Unit. A unique code assigned to a product to identify it in an inventory system.",
    "example": "Having different SKUs for the same shirt model in \"Blue-Medium\" and \"Red-Large.\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The internal code that identifies one exact version of a product, such as a size and a color."
+   ]
   },
   {
    "id": "marketing-tiered-pricing",
@@ -8940,7 +8985,7 @@
    "level": null,
    "term": "Choice Overload",
    "definition": "A psychological phenomenon where people have a difficult time making a decision when faced with too many options.",
-   "example": "Reducing the number of coaching packages from 10 to 3 to help customers choose and buy faster.",
+   "example": "A gym reduces its offers from ten to three, and more visitors sign up.",
    "tags": [],
    "alts": [
     "Too many options make people hesitate or not choose at all."
@@ -8979,7 +9024,7 @@
    "level": null,
    "term": "Bandwagon Effect",
    "definition": "A psychological phenomenon where people do something primarily because other people are doing it.",
-   "example": "Adding a \"Best Seller\" or \"Most Popular\" tag to one of your coaching programs.",
+   "example": "A “Best seller” label on one of the dishes of a menu.",
    "tags": [],
    "alts": [
     "Doing something because many others are doing it."
@@ -9031,7 +9076,7 @@
    "level": null,
    "term": "Peak-End Rule",
    "definition": "A psychological heuristic in which people judge an experience largely based on how they felt at its peak and at its end.",
-   "example": "Ensuring the last session of your coaching program is extremely high-value so the client leaves with a great final impression.",
+   "example": "A hotel offers a small breakfast bag to guests who leave early: they remember the stay better.",
    "tags": [],
    "alts": [
     "An experience is remembered mostly by its best or worst moment and its end."
@@ -9044,7 +9089,7 @@
    "level": null,
    "term": "Sunk Cost Fallacy",
    "definition": "The phenomenon where a person is reluctant to abandon a strategy or course of action because they have invested heavily in it, even if it is failing.",
-   "example": "A user continuing a course they don't like because they already paid for it, which you can use to encourage \"completion badges.\"",
+   "example": "A company keeps paying for software that nobody uses, because its installation was expensive.",
    "tags": [],
    "alts": [
     "Carrying on with a losing project because of what has already been spent on it."
@@ -9161,7 +9206,7 @@
    "level": null,
    "term": "Prestige Pricing",
    "definition": "The practice of keeping the price of a product or service artificially high in order to encourage favorable (high-quality) perceptions among buyers.",
-   "example": "Charging $2,000 for a one-day workshop so people assume it must be the \"best\" training available.",
+   "example": "A perfume sold at €180: at €30, buyers would doubt its quality.",
    "tags": [],
    "alts": [
     "Keeping prices high on purpose so the product is seen as premium."
@@ -9226,7 +9271,7 @@
    "level": null,
    "term": "Propensity score",
    "definition": "A statistical technique that predicts the likelihood that a visitor or customer will perform a specific action.",
-   "example": "Identifying which of your newsletter readers have the highest \"propensity\" (probability) to buy your premium course.",
+   "example": "The model gives one customer a 70% chance of cancelling this month, and another one 4%.",
    "tags": [],
    "alts": [
     "A probability, from 0 to 100%, that a person will do something: buy, cancel, click."
@@ -9382,7 +9427,7 @@
    "level": null,
    "term": "Privacy Sandbox",
    "definition": "Google's set of proposed Chrome APIs (2019-2025) for targeting and measuring ads without third-party cookies. Google dropped its plan to remove those cookies in 2024, then retired most of the APIs (including Topics) in late 2025.",
-   "example": "The Topics API grouped Chrome users into interests like \"badminton\" instead of tracking their identity; it was dropped in 2025.",
+   "example": "The Topics API sorted Chrome users into interests such as “travel” instead of following each person; it was dropped in 2025.",
    "tags": [],
    "alts": [
     "Google’s abandoned project to target and measure ads in Chrome without following people from site to site."
@@ -9487,7 +9532,10 @@
    "term": "Marginal CAC",
    "definition": "The cost to acquire the next additional customer. It helps determine if you can afford to scale your budget further.",
    "example": "Realizing that while your average CAC is 20, getting more customers now costs 45 each because you exhausted your best audience.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "What it costs to win one more customer, on top of those you already get."
+   ]
   },
   {
    "id": "marketing-causal-inference",
@@ -9561,7 +9609,7 @@
    "level": null,
    "term": "Retail Media Network",
    "definition": "An advertising business set up by a retailer that allows brands to show ads to shoppers on the retailer's own site.",
-   "example": "A racket brand paying a major online store to show their ad at the top of the search results for badminton.",
+   "example": "A cereal brand pays a supermarket’s site to appear first when shoppers search for breakfast.",
    "tags": [],
    "alts": [
     "The ad business of a retailer, selling slots on its site, app or stores to brands."
@@ -9574,7 +9622,7 @@
    "level": null,
    "term": "Share of Search",
    "definition": "The share of Google searches for your brand among all brand searches in your category (you plus your competitors). An awareness indicator that often leads market share.",
-   "example": "If the marketing coaches in your category get 10,000 brand searches a month in total and your name accounts for 2,000 of them, your Share of Search is 20%.",
+   "example": "Brands of mattresses get 10,000 searches a month in total, and yours gets 2,000 of them: 20%.",
    "tags": [],
    "alts": [
     "Your name’s part of all the brand queries typed in the category, often an early sign of future sales."
@@ -9691,7 +9739,7 @@
    "level": null,
    "term": "Market Basket Analysis",
    "definition": "A data mining technique used to find purchase patterns by identifying which products are frequently bought together.",
-   "example": "Discovering that people who buy rackets also buy grip tape 85% of the time, so you create a bundle offer.",
+   "example": "People who buy pasta often add tomato sauce and cheese: the store suggests the three together.",
    "tags": [],
    "alts": [
     "Finding which products are often bought together, to suggest bundles."
@@ -9756,7 +9804,7 @@
    "level": null,
    "term": "Synthetic Control",
    "definition": "A geo-testing statistical method that combines several unexposed areas (cities, regions) with weights to rebuild what the test area would have done without the campaign, then measures the gap.",
-   "example": "Using data from five cities to create a Synthetic Lyon to see how your ads changed the real Lyon.",
+   "example": "Data from five cities are mixed to imitate Lyon without ads, then compared with the real Lyon.",
    "tags": [],
    "alts": [
     "Building an artificial twin of the test area by mixing several others."
@@ -9821,7 +9869,7 @@
    "level": null,
    "term": "Blended CAC",
    "definition": "The total marketing spend divided by the total number of new customers acquired across all channels, paid and organic.",
-   "example": "Combining your LinkedIn ad spend and your organic content costs to find the true average cost of a new student.",
+   "example": "€20,000 spent in total and 400 new customers, ads and word of mouth together: €50 each.",
    "tags": [],
    "alts": [
     "All acquisition spend divided by all new customers, paid and organic together."
@@ -9834,7 +9882,7 @@
    "level": null,
    "term": "Rule of 40",
    "definition": "A SaaS metric stating that a company's combined growth rate and profit margin should exceed 40%.",
-   "example": "If your coaching business grows 30% per year and has a 15% profit margin, your score is 45, which is excellent.",
+   "example": "A software company grows by 30% a year with a 15% profit margin: 45, above the bar.",
    "tags": [],
    "alts": [
     "For a SaaS company, growth plus profit margin, added together, should reach at least forty points."
@@ -9874,7 +9922,10 @@
    "term": "Magic Number",
    "definition": "A SaaS efficiency metric: the new ARR added in a quarter, annualized, divided by the previous quarter's sales and marketing spend. Above 0.75 it is usually considered safe to invest more.",
    "example": "If you spend 100,000 euros on sales and marketing in Q1 and add 25,000 euros of quarterly ARR in Q2 (100,000 euros annualized), your Magic Number is 1.0.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The yearly value of new subscriptions compared with the sales and marketing spend that won them."
+   ]
   },
   {
    "id": "marketing-burn-multiple",
@@ -9884,7 +9935,10 @@
    "term": "Burn Multiple",
    "definition": "A startup efficiency metric: net cash burned over a period divided by the net new ARR added over the same period. Below 1 is excellent; above 2 means growth is costing too much.",
    "example": "Spending 2M euros to get 1M euros in new revenue means your Burn Multiple is 2.0.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "How much cash a start-up spends to gain one more unit of yearly recurring revenue."
+   ]
   },
   {
    "id": "marketing-customer-health-score",
@@ -10036,7 +10090,7 @@
    "level": null,
    "term": "Distinctive Brand Assets",
    "definition": "The elements other than the name itself, such as colors, the logo, a sound, a mascot or a slogan, that make customers recognize your brand instantly even when the name is not shown.",
-   "example": "A specific whistle sound at the start of your videos that people associate with your coaching.",
+   "example": "The purple of a chocolate bar, or the four notes at the end of an ad.",
    "tags": [],
    "alts": [
     "Colours, shapes, sounds or characters that people link to one brand only."
@@ -10049,7 +10103,7 @@
    "level": null,
    "term": "Category Entry Points",
    "definition": "The specific cues or situations that trigger a customer to think of a category and then a specific brand.",
-   "example": "A manager feeling overwhelmed (CEP) and immediately thinking of your AI productivity newsletter.",
+   "example": "“I have ten minutes before my train”: people think of a coffee, then of one brand of coffee.",
    "tags": [],
    "alts": [
     "The needs and moments that make people think of a category, like a snack after sport."
@@ -10062,7 +10116,7 @@
    "level": null,
    "term": "Mental Availability",
    "definition": "The probability that a buyer will notice, recognize, or think of your brand in a buying situation.",
-   "example": "Ensuring your brand is the first one that comes to mind when a company needs a digital marketing audit.",
+   "example": "When a pipe leaks on a Sunday, one plumber’s name comes to mind first.",
    "tags": [],
    "alts": [
     "The chance that buyers think of your brand in buying situations."
@@ -10075,7 +10129,7 @@
    "level": null,
    "term": "Physical Availability",
    "definition": "How easy it is for a customer to find and buy your product or service in terms of space and time.",
-   "example": "Having a Buy Now button on every page of your site and accepting all major payment methods.",
+   "example": "The drink is in every shop, station and vending machine, and always within reach.",
    "tags": [],
    "alts": [
     "How easy a product is to find and buy, in stores and online, when people want it."
@@ -10114,7 +10168,7 @@
    "level": null,
    "term": "Demand Capture",
    "definition": "The process of reaching people who are already looking to buy and converting them into customers.",
-   "example": "Running a Google Search ad on the keyword \"book badminton coach\" to find people ready to pay.",
+   "example": "A search ad on “emergency plumber near me”, shown to people who need one right now.",
    "tags": [],
    "alts": [
     "Reaching people already looking to buy, for example through search ads."
@@ -10205,7 +10259,7 @@
    "level": null,
    "term": "Marketing roadmap",
    "definition": "A high-level visual plan that communicates a brand's long-term marketing goals and the steps to achieve them.",
-   "example": "A 12-month plan showing exactly when you will launch your newsletter, your course, and your VIP program.",
+   "example": "March: new site. June: first store campaign. September: launch in Spain.",
    "tags": [],
    "alts": [
     "A one-page view of the big steps of the coming months, linked to the goals."
@@ -10270,7 +10324,7 @@
    "level": null,
    "term": "Unit Margin",
    "definition": "The amount of money you make on each single unit sold after subtracting all variable costs.",
-   "example": "Selling a 100 euro racket that costs you 40 euros to buy and 10 euros to ship, leaving a 50 euro unit margin.",
+   "example": "A bag sold at €100 costs €40 to buy and €10 to ship and pay for by card: €50 remain.",
    "tags": [],
    "alts": [
     "Selling price minus everything that this one sale costs: product, delivery, payment fees."
@@ -10296,7 +10350,7 @@
    "level": null,
    "term": "P&L Management",
    "definition": "Overseeing the whole marketing budget, including revenue, costs and expenses, to make sure that the department is profitable.",
-   "example": "Balancing your LinkedIn ad spend and software costs against the total revenue generated by your newsletter to hit a 20% profit margin.",
+   "example": "The campaign brings €90,000 of margin and costs €70,000: the department earns €20,000 on it.",
    "tags": [],
    "alts": [
     "Steering revenue, costs and expenses so the business or department stays profitable."
@@ -10335,7 +10389,7 @@
    "level": null,
    "term": "pwd",
    "definition": "Print Working Directory. Shows the full path of the folder you are currently in.",
-   "example": "Verifying exactly which marketing project subfolder you are in before running a script.",
+   "example": "pwd shows /home/lea/projects: check that you are in the right folder before you run a script.",
    "tags": [],
    "alts": [
     "The shell command that shows the full path of the folder you are in."
@@ -10348,7 +10402,7 @@
    "level": null,
    "term": "ls",
    "definition": "List. Displays the list of files and folders in your current directory.",
-   "example": "Checking if the file \"ad_spend_january.csv\" is actually in the folder before trying to open it with code.",
+   "example": "ls shows report.py and sales.csv: the file is there, so the script can open it.",
    "tags": [],
    "alts": [
     "The shell command that lists the files and folders of the current folder."
@@ -10361,7 +10415,7 @@
    "level": null,
    "term": "cd",
    "definition": "Change Directory. Allows you to move between different folders on your computer.",
-   "example": "Moving from your main root folder into the \"automation_scripts\" folder to execute a program.",
+   "example": "cd scripts enters the folder scripts.",
    "tags": [],
    "alts": [
     "The shell command to move into another folder."
@@ -10374,7 +10428,7 @@
    "level": null,
    "term": "mkdir",
    "definition": "Make Directory. Creates a new folder.",
-   "example": "Creating a folder named \"campaign_backups_2026\" to organize your data exports.",
+   "example": "mkdir backups creates an empty folder named backups.",
    "tags": [],
    "alts": [
     "Creates a new, empty folder at the place you give."
@@ -10400,7 +10454,7 @@
    "level": null,
    "term": "cp",
    "definition": "Copy. Copies a file to a new location, leaving the original in place; to copy a whole folder you must add the -r (recursive) option.",
-   "example": "Making a backup of a customer database file before performing a risky data cleaning script.",
+   "example": "cp clients.csv clients_backup.csv keeps a copy before a risky change.",
    "tags": [],
    "alts": [
     "The shell command that duplicates a file elsewhere; add -r for a folder."
@@ -10413,7 +10467,7 @@
    "level": null,
    "term": "mv",
    "definition": "Move. Moves or renames a file or folder.",
-   "example": "Renaming \"raw_data.csv\" to \"cleaned_leads_march.csv\" after finishing your analysis.",
+   "example": "mv raw.csv clean.csv renames the file; mv clean.csv archive/ moves it into a folder.",
    "tags": [],
    "alts": [
     "The shell command that moves or renames a file or folder."
@@ -10426,7 +10480,7 @@
    "level": null,
    "term": "rm",
    "definition": "Remove. Permanently deletes a file, bypassing the trash; for a folder and everything inside it you need the -r option. There is no way to recover it.",
-   "example": "Deleting temporary log files to save space after a massive data scraping session.",
+   "example": "rm old.log deletes the file at once: check the name before you press Enter.",
    "tags": [],
    "alts": [
     "The shell command that deletes a file for good, with no trash; -r for folders."
@@ -10439,7 +10493,7 @@
    "level": null,
    "term": "cat",
    "definition": "Prints the whole content of a file in the terminal, without opening an editor. Best kept for short files.",
-   "example": "Quickly reading a \"config.txt\" file to check if your API settings are correct.",
+   "example": "cat config.txt displays the settings of a small file.",
    "tags": [],
    "alts": [
     "Shows what a text file contains, straight on the screen."
@@ -10465,7 +10519,7 @@
    "level": null,
    "term": "print()",
    "definition": "Displays information or variable results in the console output.",
-   "example": "Printing \"Conversion calculation complete\" so you know where your script is in its process.",
+   "example": "print(\"Total:\", 42) displays Total: 42",
    "tags": [],
    "alts": [
     "The built-in that writes values to the console."
@@ -10478,7 +10532,7 @@
    "level": null,
    "term": "def",
    "definition": "The keyword used to define a custom, reusable function.",
-   "example": "Creating a function \"calculate_roi(cost, revenue)\" to run this specific math across 5,000 different rows.",
+   "example": "def double(n): return n * 2 creates a function that you then call with double(5).",
    "tags": [],
    "alts": [
     "The keyword that starts the creation of a reusable function."
@@ -10491,7 +10545,7 @@
    "level": null,
    "term": "return",
    "definition": "Specifies the value that a function should send back to the main program.",
-   "example": "Returning a \"Lead Quality Score\" after analyzing a prospect's behavior on your site.",
+   "example": "def net(price): return price * 0.8: the value computed goes back to the line that called net.",
    "tags": [],
    "alts": [
     "The keyword that ends a function and sends a value back to the caller."
@@ -10504,7 +10558,7 @@
    "level": null,
    "term": "if / else",
    "definition": "A conditional structure: the if block runs only when the condition is true, otherwise the else block runs instead.",
-   "example": "If the CTR is below 2%, send an alert; otherwise, log the campaign as successful.",
+   "example": "if stock > 0: print(\"Available\"), then else: print(\"Sold out\")",
    "tags": [],
    "alts": [
     "Runs one block when a condition is true, and another block when it is false."
@@ -10517,7 +10571,7 @@
    "level": null,
    "term": "for loop",
    "definition": "A loop used to repeat an action for every item in a list or collection.",
-   "example": "Looping through 500 LinkedIn profiles to check if they match your target job titles.",
+   "example": "for city in cities: print(city) displays each city in turn.",
    "tags": [],
    "alts": [
     "Repeats a block once for every item of a list or another sequence."
@@ -10530,7 +10584,7 @@
    "level": null,
    "term": "while loop",
    "definition": "Repeats an action as long as a specific condition remains true.",
-   "example": "Continuing to scrape search results as long as there is a \"Next Page\" button available.",
+   "example": "while stock > 0: sell() goes on until nothing is left.",
    "tags": [],
    "alts": [
     "Repeats a block as long as a condition stays true."
@@ -10543,7 +10597,7 @@
    "level": null,
    "term": "list []",
    "definition": "A data structure that stores an ordered collection of items.",
-   "example": "Storing your main competitors in a list: [\"BrandX\", \"BrandY\", \"BrandZ\"].",
+   "example": "cities = [\"Lyon\", \"Rome\", \"Oslo\"]; cities[0] is \"Lyon\".",
    "tags": [],
    "alts": [
     "An ordered, changeable collection of items written between square brackets."
@@ -10569,7 +10623,7 @@
    "level": null,
    "term": "type()",
    "definition": "Tells what kind of data a variable holds (text, number, list).",
-   "example": "Checking if a value from a website is a number or just text before performing a calculation.",
+   "example": "type(3.5) returns float, and type(\"3.5\") returns str.",
    "tags": [],
    "alts": [
     "The built-in that tells you what kind of data a value is, such as str or int."
@@ -10582,7 +10636,7 @@
    "level": null,
    "term": "len()",
    "definition": "Returns the number of items in a list, string, or dictionary.",
-   "example": "Counting exactly how many new leads were generated in the last 24 hours.",
+   "example": "len([\"Ana\", \"Leo\", \"Mia\"]) returns 3, and len(\"hello\") returns 5.",
    "tags": [],
    "alts": [
     "The built-in that gives the number of items in a list, string or dict."
@@ -10595,7 +10649,7 @@
    "level": null,
    "term": "int()",
    "definition": "Converts a piece of data (like text) into an integer (whole number).",
-   "example": "Converting the text \"50\" scraped from a site into a number so you can add it to your total.",
+   "example": "int(\"50\") + 1 returns 51, while \"50\" + 1 raises an error.",
    "tags": [],
    "alts": [
     "The built-in that converts a value, like the text 42, to a whole number."
@@ -10621,8 +10675,11 @@
    "level": null,
    "term": "import",
    "definition": "Loads an external library or module into your script.",
-   "example": "Using \"import requests\" to allow your script to talk to the LinkedIn or Meta APIs.",
-   "tags": []
+   "example": "import math, then math.sqrt(16) gives 4.0",
+   "tags": [],
+   "alts": [
+    "The instruction that makes the tools of another module available in your file."
+   ]
   },
   {
    "id": "python-try-except",
@@ -10631,7 +10688,7 @@
    "level": null,
    "term": "try / except",
    "definition": "Handles errors gracefully to prevent the script from crashing.",
-   "example": "Trying to connect to an API and showing a clean \"Connection Failed\" message if the internet is down.",
+   "example": "try: price = float(text), then except ValueError: price = None",
    "tags": [],
    "alts": [
     "Catches an error raised in a block so the script can react instead of crashing."
@@ -10644,7 +10701,7 @@
    "level": null,
    "term": "input()",
    "definition": "Allows the user to type data directly into the terminal while the script is running.",
-   "example": "Asking the user: \"Which month's data should I analyze today?\"",
+   "example": "name = input(\"Your name? \") waits for the answer, then stores it in name.",
    "tags": [],
    "alts": [
     "The built-in that pauses the script and reads what the user types, as text."
@@ -10669,9 +10726,12 @@
    "topic": "bases",
    "level": null,
    "term": "range()",
-   "definition": "Generates a sequence of numbers, often used to repeat a task a specific number of times.",
-   "example": "for i in range(10): send_test_email() sends exactly 10 test emails to your inbox.",
-   "tags": []
+   "definition": "Produces a series of whole numbers, from 0 up to the end you give, which is not included. Often used to repeat a task.",
+   "example": "range(4) gives 0, 1, 2, 3: four turns in a for loop.",
+   "tags": [],
+   "alts": [
+    "The built-in that gives a series of whole numbers, often used to repeat an action."
+   ]
   },
   {
    "id": "python-append",
@@ -10680,7 +10740,7 @@
    "level": null,
    "term": "append()",
    "definition": "Adds a new item to the very end of an existing list.",
-   "example": "Adding every new valid email found on a webpage into your prospecting list.",
+   "example": "cities = [\"Lyon\"]; cities.append(\"Rome\") gives [\"Lyon\", \"Rome\"].",
    "tags": [],
    "alts": [
     "The list method that adds one item at the end."
@@ -10693,7 +10753,7 @@
    "level": null,
    "term": "import pandas as pd",
    "definition": "Loads the Pandas library and gives it the shortcut \"pd\" for faster typing.",
-   "example": "The very first line of any script you write to analyze a CSV or Excel export from your CRM.",
+   "example": "import pandas as pd at the top of the file, then pd.read_csv(\"orders.csv\") further down.",
    "tags": [],
    "alts": [
     "The usual line that loads the main data table library under a short alias."
@@ -10706,7 +10766,7 @@
    "level": null,
    "term": "pd.read_csv()",
    "definition": "Loads a CSV file into a \"DataFrame\" (a powerful code-based table).",
-   "example": "Opening a 500MB file of historical ad data that is too big to open in Microsoft Excel.",
+   "example": "df = pd.read_csv(\"orders.csv\")",
    "tags": [],
    "alts": [
     "Loads a comma-separated file into a pandas table."
@@ -10719,7 +10779,7 @@
    "level": null,
    "term": "pd.read_excel()",
    "definition": "Loads an Excel file (.xlsx) into a DataFrame.",
-   "example": "Importing your monthly budget spreadsheet to automatically compare it with your actual spend.",
+   "example": "df = pd.read_excel(\"budget.xlsx\", sheet_name=\"2026\")",
    "tags": [],
    "alts": [
     "Loads a spreadsheet file in xlsx format into a pandas table."
@@ -10732,7 +10792,7 @@
    "level": null,
    "term": "df.to_csv()",
    "definition": "Saves your analyzed or cleaned data back into a CSV file.",
-   "example": "Exporting a list of \"High Value Leads\" that your script just discovered so you can upload it to an email tool.",
+   "example": "df.to_csv(\"best_clients.csv\", index=False)",
    "tags": [],
    "alts": [
     "Saves a pandas table to a comma-separated file."
@@ -10745,7 +10805,7 @@
    "level": null,
    "term": "df.head()",
    "definition": "Shows the first 5 rows of your dataset to quickly check if the data looks correct.",
-   "example": "Briefly viewing your LinkedIn ads export to ensure the columns \"Clicks\" and \"Impressions\" are there.",
+   "example": "df.head(3) displays the first three rows.",
    "tags": [],
    "alts": [
     "Shows the first rows of a table, five by default, to check the data."
@@ -10758,7 +10818,7 @@
    "level": null,
    "term": "df.info()",
    "definition": "Provides a summary of the dataset, including the number of rows and the type of data (numbers vs. text).",
-   "example": "Discovering that your \"Revenue\" column is being read as \"text,\" which explains why your calculations aren't working.",
+   "example": "df.info() shows that the column “price” is text: the calculations on it cannot work.",
    "tags": [],
    "alts": [
     "Prints a summary of a table: number of rows, column types and missing values."
@@ -10771,7 +10831,7 @@
    "level": null,
    "term": "df.describe()",
    "definition": "Generates basic statistics (mean, max, min) for all numerical columns in your table.",
-   "example": "Instantly seeing the average \"Cost Per Click\" and the highest spend across all your active campaigns.",
+   "example": "df.describe() shows at once an average basket of 42 and a maximum of 9,000: an entry to check.",
    "tags": [],
    "alts": [
     "Gives quick statistics such as mean, min and max for numeric columns."
@@ -10784,7 +10844,7 @@
    "level": null,
    "term": "df['column_name']",
    "definition": "Selects a single specific column from your table for analysis.",
-   "example": "Isolating only the \"Email\" column to prepare a clean list for a new marketing sequence.",
+   "example": "df[\"email\"] gives only the addresses.",
    "tags": [],
    "alts": [
     "Square brackets with a column name, to select that single column."
@@ -10797,7 +10857,7 @@
    "level": null,
    "term": "df.rename()",
    "definition": "Changes the names of columns (or rows) from a {old: new} dictionary passed to columns=. Returns a new DataFrame; the original is left untouched unless inplace=True.",
-   "example": "Changing a column name from \"utm_source_original_value\" to simply \"Source\" to make your reports easier to read.",
+   "example": "df = df.rename(columns={\"utm_source_original\": \"source\"})",
    "tags": [],
    "alts": [
     "Changes column names from an old to new mapping and returns a new table."
@@ -10810,7 +10870,7 @@
    "level": null,
    "term": "df.drop()",
    "definition": "Removes specific rows or columns from your table.",
-   "example": "Deleting sensitive columns like \"Home Address\" before sharing a marketing report with a third-party agency.",
+   "example": "df = df.drop(columns=[\"home_address\"]) before sharing the table with an agency.",
    "tags": [],
    "alts": [
     "Removes chosen rows or columns from a table."
@@ -10823,7 +10883,7 @@
    "level": null,
    "term": "df.dropna()",
    "definition": "Removes all rows that contain missing or empty data.",
-   "example": "Cleaning your lead list by deleting any row where the \"Phone Number\" or \"Email\" field is empty.",
+   "example": "df = df.dropna(subset=[\"email\"]) removes the contacts without an address.",
    "tags": [],
    "alts": [
     "Removes the rows that contain missing values."
@@ -10836,7 +10896,7 @@
    "level": null,
    "term": "df.fillna()",
    "definition": "Fills empty cells with a specific value (like 0 or \"Unknown\").",
-   "example": "Setting the \"Spend\" to 0 for any day where no ads were running, instead of leaving it blank.",
+   "example": "df[\"spend\"] = df[\"spend\"].fillna(0) for the days without ads.",
    "tags": [],
    "alts": [
     "Replaces missing values with a value you choose."
@@ -10849,7 +10909,7 @@
    "level": null,
    "term": "df.groupby()",
    "definition": "Groups data by a specific column to perform calculations (like sum or average) on those groups.",
-   "example": "Calculating the total revenue generated by each \"Country\" or each \"Ad Set.\"",
+   "example": "df.groupby(\"country\")[\"revenue\"].sum() gives one total per country.",
    "tags": [],
    "alts": [
     "Splits a table into groups by a column to compute totals or averages per group."
@@ -10862,7 +10922,7 @@
    "level": null,
    "term": "df.sum()",
    "definition": "Adds up values: on one column (df['cost'].sum()) it gives a single total, on the whole DataFrame it gives the total of each numeric column. Missing values are skipped by default.",
-   "example": "Getting the exact total amount spent on marketing across all platforms for the entire year.",
+   "example": "df[\"cost\"].sum() gives the total spent over the year.",
    "tags": [],
    "alts": [
     "Adds up the values of a column, or of each numeric column, skipping missing ones."
@@ -10875,7 +10935,7 @@
    "level": null,
    "term": "df.mean()",
    "definition": "Computes the average of the values: on one column (df['cpc'].mean()) it gives a single number, on the whole DataFrame it gives the mean of each numeric column. Missing values are skipped.",
-   "example": "Finding your average \"Conversion Rate\" over the last 6 months to set a new performance benchmark.",
+   "example": "df[\"basket\"].mean() gives the average order value.",
    "tags": [],
    "alts": [
     "Computes the average of a column, or of each numeric column, skipping missing ones."
@@ -10888,7 +10948,7 @@
    "level": null,
    "term": "df.sort_values()",
    "definition": "Sorts your table based on the values in one or more columns.",
-   "example": "Ranking your LinkedIn posts from \"Most Engaging\" to \"Least Engaging\" to see what content works best.",
+   "example": "df.sort_values(\"likes\", ascending=False) puts the most popular posts first.",
    "tags": [],
    "alts": [
     "Orders the rows of a table by one or more columns."
@@ -10901,7 +10961,7 @@
    "level": null,
    "term": "df.loc[]",
    "definition": "Accesses a specific group of rows and columns by labels or a boolean (True/False) condition.",
-   "example": "Filtering your table to only show rows where \"ROI\" is greater than 5.0.",
+   "example": "df.loc[df[\"roi\"] > 5, [\"campaign\", \"roi\"]] keeps two columns of the best campaigns.",
    "tags": [],
    "alts": [
     "Selects rows and columns by their labels or by a True and False condition."
@@ -10914,7 +10974,7 @@
    "level": null,
    "term": "df.iloc[]",
    "definition": "Accesses specific rows and columns by their numerical index (position).",
-   "example": "Selecting exactly the first 100 rows of your dataset to run a small test analysis.",
+   "example": "df.iloc[:100] takes the first 100 rows.",
    "tags": [],
    "alts": [
     "Selects rows and columns by their numeric positions."
@@ -10927,7 +10987,7 @@
    "level": null,
    "term": "df.apply()",
    "definition": "Applies a custom function to each column of the DataFrame or, with axis=1, to each row. On a single column (df['email'].apply(f)), the function runs on every value.",
-   "example": "Automatically changing all emails to lowercase to ensure there are no duplicates in your CRM.",
+   "example": "df[\"size\"] = df[\"weight\"].apply(lambda w: \"big\" if w > 10 else \"small\")",
    "tags": [],
    "alts": [
     "Runs a function on each value of a column, or on each row with axis=1."
@@ -10940,7 +11000,7 @@
    "level": null,
    "term": "pd.merge()",
    "definition": "Joins two different tables together based on a common column (like a VLOOKUP in Excel).",
-   "example": "Connecting a list of \"Lead IDs\" from Facebook with a list of \"Sales\" from your internal database.",
+   "example": "pd.merge(orders, clients, on=\"client_id\") adds the name of the client to each order.",
    "tags": [],
    "alts": [
     "Combines two tables on a shared column, like a lookup in a spreadsheet."
@@ -10953,7 +11013,7 @@
    "level": null,
    "term": "df['col'].unique()",
    "definition": "Returns an array of the distinct values of one column, without repetition and in order of appearance. It is a Series method: on a whole DataFrame you use drop_duplicates() instead.",
-   "example": "Getting a list of all the unique \"Job Titles\" that have clicked on your B2B ads this month.",
+   "example": "df[\"job_title\"].unique() lists each job title once.",
    "tags": [],
    "alts": [
     "Gives the distinct values of one column, without repeats."
@@ -10966,7 +11026,7 @@
    "level": null,
    "term": "df.value_counts()",
    "definition": "Counts how many times each value appears in a column (df['source'].value_counts()), sorted from most to least frequent. On a whole DataFrame, it counts identical row combinations.",
-   "example": "Seeing exactly how many leads came from \"LinkedIn\" vs \"Google\" vs \"Instagram.\"",
+   "example": "df[\"source\"].value_counts() shows google 120, linkedin 45, email 30.",
    "tags": [],
    "alts": [
     "Tells how often each value appears in a column, most frequent first."
@@ -10979,7 +11039,7 @@
    "level": null,
    "term": "df.astype()",
    "definition": "Changes the data type of a column (e.g., from text to a decimal number).",
-   "example": "Converting the \"Price\" column into a \"float\" so you can perform math calculations on it.",
+   "example": "df[\"price\"] = df[\"price\"].astype(float)",
    "tags": [],
    "alts": [
     "Converts a column to another data kind, such as text to decimal numbers."
@@ -10992,7 +11052,7 @@
    "level": null,
    "term": "df.pivot_table()",
    "definition": "Creates a summary table that reorganizes and summarizes selected columns (exactly like an Excel Pivot Table).",
-   "example": "Comparing \"Device Type\" (Mobile vs Desktop) against \"Conversion Rate\" for each month of the year.",
+   "example": "df.pivot_table(index=\"month\", columns=\"device\", values=\"sales\", aggfunc=\"sum\")",
    "tags": [],
    "alts": [
     "Builds a summary table with rows, columns and an aggregate, like in a spreadsheet."
@@ -11005,7 +11065,7 @@
    "level": null,
    "term": "requests.get()",
    "definition": "Sends a request to a website or API to retrieve data.",
-   "example": "Asking the Google Ads API to send you the performance data for your active campaigns.",
+   "example": "r = requests.get(\"https://api.example.com/products\", timeout=10)",
    "tags": [],
    "alts": [
     "The call that fetches data from a URL or an API."
@@ -11018,7 +11078,7 @@
    "level": null,
    "term": "requests.post()",
    "definition": "Sends data to a server or API to create or update something.",
-   "example": "Sending a new lead's information from your website directly into your CRM via an API.",
+   "example": "requests.post(url, json={\"name\": \"Ana\", \"email\": \"ana@example.com\"}, timeout=10)",
    "tags": [],
    "alts": [
     "The call that sends data to a server to create or update something."
@@ -11031,7 +11091,7 @@
    "level": null,
    "term": "response.status_code",
    "definition": "A number that tells you if your API request was successful (200) or failed (e.g., 404 or 500).",
-   "example": "Writing a script that only continues if it receives a \"200 OK\" from the server.",
+   "example": "if r.status_code == 200: the data can be read; 404 means that the address leads nowhere.",
    "tags": [],
    "alts": [
     "The number in a reply that says whether the call worked, like 200, 404 or 500."
@@ -11044,7 +11104,7 @@
    "level": null,
    "term": "response.json()",
    "definition": "Decodes the JSON body of an API response into Python objects (dict, list, str, numbers) you can work with directly, without going through the json module.",
-   "example": "Turning a long string of technical API data into a readable list of \"Likes\" and \"Comments.\"",
+   "example": "data = r.json(), then data[\"products\"][0][\"name\"]",
    "tags": [],
    "alts": [
     "The method that decodes the body of a reply into dicts and lists."
@@ -11057,7 +11117,7 @@
    "level": null,
    "term": "headers={}",
    "definition": "A dictionary of extra information (like API keys) sent with your request to prove you have permission.",
-   "example": "Including your \"Bearer Token\" so LinkedIn knows you are authorized to see your company's analytics.",
+   "example": "requests.get(url, headers={\"Authorization\": f\"Bearer {token}\"})",
    "tags": [],
    "alts": [
     "A dict of extra information, such as a token, sent along with a call."
@@ -11070,7 +11130,7 @@
    "level": null,
    "term": "params={}",
    "definition": "A dictionary of filters sent with a GET request to narrow down the results.",
-   "example": "Asking an API for data only between \"2026-01-01\" and \"2026-01-31.\"",
+   "example": "requests.get(url, params={\"start\": \"2026-01-01\", \"end\": \"2026-01-31\"})",
    "tags": [],
    "alts": [
     "A dict of query values added to the URL of a GET call to filter results."
@@ -11083,7 +11143,7 @@
    "level": null,
    "term": "time.sleep()",
    "definition": "Pauses your script for a specific number of seconds.",
-   "example": "Waiting 2 seconds between each request so you don't get blocked for \"spamming\" an API.",
+   "example": "time.sleep(2) at the end of each turn of the loop avoids flooding an API with requests.",
    "tags": [],
    "alts": [
     "Pauses the script for a given number of seconds."
@@ -11096,7 +11156,7 @@
    "level": null,
    "term": "open()",
    "definition": "Gives access to a file on your computer, to read its content or write new data to it.",
-   "example": "Opening a \"template.html\" file to automatically insert a user's name before sending an email.",
+   "example": "f = open(\"template.html\", encoding=\"utf-8\")",
    "tags": [],
    "alts": [
     "The built-in that gives access to a file on disk for reading or writing."
@@ -11109,7 +11169,7 @@
    "level": null,
    "term": "with open(...) as f:",
    "definition": "A safer way to open files that ensures the file is properly closed even if an error occurs.",
-   "example": "The standard way to write a script that updates your local marketing logs every day.",
+   "example": "with open(\"notes.txt\", encoding=\"utf-8\") as f: text = f.read()",
    "tags": [],
    "alts": [
     "The safe way to work with a file: it is closed automatically, even after an error."
@@ -11122,7 +11182,7 @@
    "level": null,
    "term": ".write()",
    "definition": "Puts a string of text into an open file.",
-   "example": "Saving the results of a web scraping session into a new text file called \"competitor_prices.txt.\"",
+   "example": "f.write(\"Report ready\\n\") adds one line to the open file.",
    "tags": [],
    "alts": [
     "The file method that puts a string into a file."
@@ -11135,7 +11195,7 @@
    "level": null,
    "term": "os.listdir()",
    "definition": "Returns the list of names of everything inside a folder (files and subfolders), in no guaranteed order. For richer traversal you can also use pathlib.Path.iterdir() or glob.",
-   "example": "Automatically finding every CSV file in your \"Downloads\" folder to combine them into one master report.",
+   "example": "os.listdir(\"exports\") returns [\"may.csv\", \"june.csv\", \"archive\"].",
    "tags": [],
    "alts": [
     "Gives the names of everything inside a folder, in no set order."
@@ -11161,7 +11221,7 @@
    "level": null,
    "term": "x - y",
    "definition": "Subtracts the second number from the first one to find the difference.",
-   "example": "Calculating how many days are left until a specific deadline.",
+   "example": "5000 - 3200 gives 1800: what is left before the goal.",
    "tags": [],
    "alts": [
     "Subtraction: the first number minus the second."
@@ -11174,7 +11234,7 @@
    "level": null,
    "term": "x * y",
    "definition": "Multiplies two numbers to find the total product.",
-   "example": "Calculating the total cost of 5 tickets for a sporting event.",
+   "example": "5 * 12 gives 60: the price of five tickets at €12.",
    "tags": [],
    "alts": [
     "Multiplication of two numbers."
@@ -11187,7 +11247,7 @@
    "level": null,
    "term": "x / y",
    "definition": "Divides the first number by the second to get a decimal result.",
-   "example": "Splitting a restaurant bill equally between a group of friends.",
+   "example": "7 / 2 gives 3.5, and 6 / 2 gives 3.0.",
    "tags": [],
    "alts": [
     "True division, which always gives a decimal result, like 7 then 2 giving 3.5."
@@ -11200,7 +11260,7 @@
    "level": null,
    "term": "x // y",
    "definition": "Floor division: returns the quotient rounded down to a whole number, with no remainder. 7 // 2 is 3, and -7 // 2 is -4 (rounded down, not simply truncated).",
-   "example": "Determining how many full boxes you can fill with a certain number of items.",
+   "example": "17 // 5 gives 3: three full boxes of five.",
    "tags": [],
    "alts": [
     "Division rounded down to a whole number: 7 and 2 give 3."
@@ -11213,7 +11273,7 @@
    "level": null,
    "term": "x % y",
    "definition": "Returns the remainder left over after dividing one number by another.",
-   "example": "Checking if a number is even or odd by dividing it by 2 and looking for a remainder.",
+   "example": "17 % 5 gives 2: two items do not fit in the boxes of five.",
    "tags": [],
    "alts": [
     "The modulo operator: what is left after division, like 7 and 2 giving 1."
@@ -11408,7 +11468,7 @@
    "level": null,
    "term": ".isalpha()",
    "definition": "Checks if the text contains only letters (no numbers, no spaces).",
-   "example": "\"Theo\".isalpha() returns True",
+   "example": "\"Anna\".isalpha() returns True; \"Anna2\".isalpha() returns False",
    "tags": [],
    "alts": [
     "The string method that checks whether every character is a letter."
@@ -11434,7 +11494,7 @@
    "level": null,
    "term": ".format()",
    "definition": "String method that inserts values in place of the curly braces {} in a text. The older way of formatting, still common; f-strings have largely replaced it.",
-   "example": "\"Hello {}!\".format(\"Theo\") returns \"Hello Theo!\"",
+   "example": "\"Hello {}!\".format(\"Anna\") returns \"Hello Anna!\"",
    "tags": [],
    "alts": [
     "The older string method that fills curly braces in a text with values."
@@ -11499,7 +11559,7 @@
    "level": null,
    "term": "max()",
    "definition": "Returns the largest item in a list or group of numbers.",
-   "example": "max(5, 10, 2) returns 10 (your best performing day).",
+   "example": "max([120, 340, 95]) returns 340, the best day of sales.",
    "tags": [],
    "alts": [
     "The built-in that gives the largest value of a list."
@@ -11564,7 +11624,7 @@
    "level": null,
    "term": "TypeError",
    "definition": "You are using the wrong type of data for an action.",
-   "example": "Trying to add a number and a text: 10 + \"emails\".",
+   "example": "10 + \"emails\" mixes a number and a text, and Python refuses.",
    "tags": [],
    "alts": [
     "The error raised when an operation gets the wrong kind of value, like adding text to a number."
@@ -11577,7 +11637,7 @@
    "level": null,
    "term": "ValueError",
    "definition": "The type is correct, but the value is not possible.",
-   "example": "Trying to convert text into a number: int(\"apple\").",
+   "example": "int(\"apple\") receives a text, as expected, but this text is not a number.",
    "tags": [],
    "alts": [
     "The error raised when the kind of value is right but its content is not, like int of abc."

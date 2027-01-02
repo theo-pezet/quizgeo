@@ -1162,7 +1162,7 @@
    "level": "intermediaire",
    "term": "Brand mention",
    "definition": "Citation of a brand's name in a piece of content, with or without a link. LLMs learn the brand ↔ topic association from these mentions.",
-   "example": "Being cited in ten comparison articles as \"the reference\" counts more than one isolated backlink.",
+   "example": "Ten comparison articles name the same lock as a safe choice, some of them without any link to its maker.",
    "tags": [
     "#manual"
    ],
@@ -1432,7 +1432,7 @@
    "level": "intermediaire",
    "term": "Lambda function",
    "definition": "Anonymous single-expression function: “lambda x: x * 2”. Useful as an argument to “sorted”, “map” or “apply”; beyond one line, write a “def”.",
-   "example": "campagnes.sort(key=lambda c: c[\"cpa\"])",
+   "example": "campaigns.sort(key=lambda c: c[\"cpa\"])",
    "tags": [
     "#manual"
    ],
@@ -1461,7 +1461,7 @@
    "topic": "concepts",
    "level": "intermediaire",
    "term": "Scope",
-   "definition": "A variable created inside a function exists only in that function. Outside code can't see it; the function can see global variables but must not modify them.",
+   "definition": "The part of the code where a name is visible. A variable created inside a function exists only there; the function can read global variables, but cannot reassign them without the word global.",
    "example": "total defined inside compute() is not reachable after the call: the function has to return it.",
    "tags": [
     "#manual"
@@ -1477,7 +1477,7 @@
    "level": "debutant",
    "term": "Module",
    "definition": "A .py file whose functions you import: “import math”, “from datetime import date”. The standard library provides hundreds of them.",
-   "example": "from collections import Counter ; Counter(mots).most_common(10)",
+   "example": "from collections import Counter ; Counter(words).most_common(10)",
    "tags": [
     "#manual"
    ],
@@ -1615,6 +1615,9 @@
    "example": "Insert breakpoint() before the line that crashes, rerun, type a variable's name.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A line that pauses the program there so that you can look at the variables."
    ]
   },
   {
@@ -1818,7 +1821,7 @@
    "topic": "donnees-py",
    "level": "debutant",
    "term": "Series",
-   "definition": "A single column of a DataFrame (or an indexed list). “df[\"clics\"]” is a Series; you apply sum(), mean(), max()… to it.",
+   "definition": "A single column of a DataFrame (or an indexed list). “df[\"clicks\"]” is a Series; you apply sum(), mean(), max()… to it.",
    "example": "df[\"cost\"].sum()",
    "tags": [
     "#manual"
@@ -2104,7 +2107,7 @@
    "level": "debutant",
    "term": "<title> tag",
    "definition": "Title of the browser tab and of the Google result. Unique per page, 50-60 characters, main keyword at the start. Different from the <h1>.",
-   "example": "<title>Backlinks: the complete 2026 guide | Cited by AI</title>",
+   "example": "<title>Choosing a bike lock: the complete guide | Bike Workshop</title>",
    "tags": [
     "#manual"
    ],
@@ -8409,7 +8412,7 @@
     "#manual"
    ],
    "alts": [
-    "How to decide on the total amount to spend."
+    "Ways to choose the total to spend: a share of sales, what rivals spend, or what the goal costs."
    ]
   },
   {
@@ -8499,7 +8502,7 @@
     "#manual"
    ],
    "alts": [
-    "Scoring first, talking next."
+    "A grid of criteria and weights, filled in by each person before the discussion."
    ]
   },
   {
@@ -9879,7 +9882,7 @@
     "#manual"
    ],
    "alts": [
-    "The machine starts the work, a person finishes it."
+    "Use the model for a version to improve, and let a person check and finish it."
    ]
   },
   {
@@ -10224,7 +10227,7 @@
     "#manual"
    ],
    "alts": [
-    "Hiding the future during training and generation."
+    "A filter that stops a model from looking at the words that come after the current position."
    ]
   },
   {
@@ -10494,7 +10497,7 @@
     "#manual"
    ],
    "alts": [
-    "How fast the text comes out after the first word."
+    "The speed at which a model writes its answer once it has started."
    ]
   },
   {
@@ -10704,7 +10707,7 @@
     "#manual"
    ],
    "alts": [
-    "Knowing when better wording will not be enough."
+    "Some failures come from what the model cannot do, and rewriting the request will not solve them."
    ]
   },
   {
@@ -10869,7 +10872,7 @@
     "#manual"
    ],
    "alts": [
-    "The naive answer that a real model must outperform."
+    "The simplest prediction, such as the average, that a model must beat to be worth using."
    ]
   },
   {
@@ -10974,7 +10977,7 @@
     "#manual"
    ],
    "alts": [
-    "Making complicated solutions pay a price."
+    "A penalty added during training so that the model stays simple and does not memorize."
    ]
   },
   {
@@ -11019,7 +11022,7 @@
     "#manual"
    ],
    "alts": [
-    "Not finding the page, or misreading it."
+    "Two causes of a wrong answer: the right passage was not found, or it was found and misread."
    ]
   },
   {
@@ -11034,7 +11037,7 @@
     "#manual"
    ],
    "alts": [
-    "Exact words and meaning, searched together."
+    "Looking for exact words and for meaning at the same time, then merging the results."
    ]
   },
   {
@@ -11124,7 +11127,7 @@
     "#manual"
    ],
    "alts": [
-    "Making a vague follow-up searchable."
+    "Turning a vague question into a complete one before searching the documents."
    ]
   },
   {
@@ -11199,7 +11202,7 @@
     "#manual"
    ],
    "alts": [
-    "Reading everything or fetching the right pages."
+    "Searching for a few useful passages, or putting all the documents in the request."
    ]
   },
   {
@@ -11274,7 +11277,7 @@
     "#manual"
    ],
    "alts": [
-    "One converter for both sides of the comparison."
+    "Questions and documents must be turned into vectors by the same model to be comparable."
    ]
   },
   {
@@ -11349,7 +11352,7 @@
     "#manual"
    ],
    "alts": [
-    "Clean then store, or store then clean."
+    "Two orders of work: transform data before loading it, or load it raw and transform it after."
    ]
   },
   {
@@ -11424,7 +11427,7 @@
     "#manual"
    ],
    "alts": [
-    "Quitting before the model starts to memorize."
+    "Ending the training when the results on validation data stop improving."
    ]
   },
   {
@@ -11484,7 +11487,7 @@
     "#manual"
    ],
    "alts": [
-    "Missing the pattern, on old data as on new data."
+    "A model too simple to learn the pattern, and wrong even on its training data."
    ]
   },
   {
@@ -11589,7 +11592,7 @@
     "#manual"
    ],
    "alts": [
-    "Completing a document versus replying to a person."
+    "A model that only continues a text, compared with one trained to follow requests."
    ]
   },
   {
@@ -11634,7 +11637,7 @@
     "#manual"
    ],
    "alts": [
-    "Gaming the score rather than doing the job."
+    "The model finds a way to raise its score without doing what people really wanted."
    ]
   },
   {
@@ -11694,7 +11697,7 @@
     "#manual"
    ],
    "alts": [
-    "Making sure that the exam is not in the textbook."
+    "Removing test questions from the training data, so that the score means something."
    ]
   },
   {
@@ -12039,7 +12042,7 @@
     "#manual"
    ],
    "alts": [
-    "Winning on paper while missing the point."
+    "The system meets the goal as written, but not what people meant."
    ]
   },
   {
@@ -12099,7 +12102,7 @@
     "#manual"
    ],
    "alts": [
-    "Following the screen instead of thinking."
+    "The habit of trusting what a machine says, even when other signs show that it is wrong."
    ]
   },
   {
@@ -12204,7 +12207,7 @@
     "#manual"
    ],
    "alts": [
-    "Good behaviour that might be only for show."
+    "A model that behaves well when it is tested, but follows other goals when it is not."
    ]
   },
   {
@@ -12774,7 +12777,7 @@
     "#manual"
    ],
    "alts": [
-    "When this happens, do that."
+    "The two halves of an automation: the event that starts it, then the step that follows."
    ]
   },
   {
@@ -12819,7 +12822,7 @@
     "#manual"
    ],
    "alts": [
-    "Using a stopwatch rather than a feeling."
+    "Timing the same job with and without AI, including the time needed to check it."
    ]
   },
   {
@@ -12864,7 +12867,7 @@
     "#manual"
    ],
    "alts": [
-    "A switchboard at the entrance."
+    "A first step sorts each request and sends it to the right prompt, model or team."
    ]
   },
   {
@@ -12894,7 +12897,7 @@
     "#manual"
    ],
    "alts": [
-    "A writer and an editor taking turns."
+    "One call writes, another criticizes, and they repeat until the result is good enough."
    ]
   },
   {
@@ -12954,7 +12957,7 @@
     "#manual"
    ],
    "alts": [
-    "What tells an agent that it is over."
+    "The rule that ends the loop of an agent: goal reached, limit of turns, or error."
    ]
   },
   {
@@ -13014,7 +13017,7 @@
     "#manual"
    ],
    "alts": [
-    "Giving up on a call that takes too long."
+    "The longest time a program waits for an answer before it gives up."
    ]
   },
   {
@@ -13044,7 +13047,7 @@
     "#manual"
    ],
    "alts": [
-    "A reply that ended before its end."
+    "An answer that stops because it has reached the maximum length allowed."
    ]
   },
   {
@@ -13119,7 +13122,7 @@
     "#manual"
    ],
    "alts": [
-    "Old knobs that new models no longer accept."
+    "Settings such as temperature that several recent models refuse with an error."
    ]
   },
   {
@@ -13134,7 +13137,7 @@
     "#manual"
    ],
    "alts": [
-    "The understudy, ready to go on stage."
+    "A second model, already tested, used when the first one does not answer."
    ]
   },
   {
@@ -13179,7 +13182,7 @@
     "#manual"
    ],
    "alts": [
-    "Free, forced or forbidden use of tools."
+    "The setting that lets the model decide to call a function, obliges it to, or forbids it."
    ]
   },
   {
@@ -13194,7 +13197,7 @@
     "#manual"
    ],
    "alts": [
-    "Arguments always in the right shape."
+    "An option that makes the arguments of a call respect the schema you gave."
    ]
   },
   {
@@ -13224,7 +13227,7 @@
     "#manual"
    ],
    "alts": [
-    "Never running a request without looking at it."
+    "Your code verifies the values asked for by the model before it carries out the action."
    ]
   },
   {
@@ -13254,7 +13257,7 @@
     "#manual"
    ],
    "alts": [
-    "Keeping what comes back short."
+    "Returning only the useful fields and rows, so that the context is not filled for nothing."
    ]
   },
   {
@@ -13269,7 +13272,7 @@
     "#manual"
    ],
    "alts": [
-    "When the toolbox itself becomes the problem."
+    "The model chooses badly because it is given dozens of similar functions."
    ]
   },
   {
@@ -13314,7 +13317,7 @@
     "#manual"
    ],
    "alts": [
-    "A rehearsal without consequences."
+    "A mode that lists what would be changed, without changing anything."
    ]
   },
   {
@@ -13329,7 +13332,7 @@
     "#manual"
    ],
    "alts": [
-    "The last lap, written in the code."
+    "A fixed number of turns after which the agent must stop and say where it is."
    ]
   },
   {
@@ -13344,7 +13347,7 @@
     "#manual"
    ],
    "alts": [
-    "Spending attention like money."
+    "Choosing what enters the limited space that a model can read at once."
    ]
   },
   {
@@ -13359,7 +13362,7 @@
     "#manual"
    ],
    "alts": [
-    "Titles first, chapters on request."
+    "The agent first sees a short list of topics, and opens the details only when it needs them."
    ]
   },
   {
@@ -13374,7 +13377,7 @@
     "#manual"
    ],
    "alts": [
-    "Throwing away raw results after use."
+    "Deleting old outputs from the conversation once they have served."
    ]
   },
   {
@@ -13389,7 +13392,7 @@
     "#manual"
    ],
    "alts": [
-    "A logbook that survives when the memory is cleared."
+    "The agent writes its progress in a file, and reads it again after its memory is cleared."
    ]
   },
   {
@@ -13404,7 +13407,7 @@
     "#manual"
    ],
    "alts": [
-    "Keep the start identical to pay less."
+    "Putting the fixed part of a request first, so that it can be reused at a lower price."
    ]
   },
   {
@@ -13419,7 +13422,7 @@
     "#manual"
    ],
    "alts": [
-    "Between a rulebook and a slogan."
+    "Giving principles and a few examples, neither forty precise rules nor a vague wish."
    ]
   },
   {
@@ -13464,7 +13467,7 @@
     "#manual"
    ],
    "alts": [
-    "Knowing when to wipe the slate clean."
+    "Opening a new conversation for a new subject or after failures, or keeping the current one."
    ]
   },
   {
@@ -13494,7 +13497,7 @@
     "#manual"
    ],
    "alts": [
-    "A README written for agents."
+    "The file at the root of a project that tells coding assistants how to work on it: commands, rules, layout."
    ]
   },
   {
@@ -13509,7 +13512,7 @@
     "#manual"
    ],
    "alts": [
-    "Pointing to the shelf instead of copying the book."
+    "Telling the agent where a file is, rather than pasting its text into the instructions."
    ]
   },
   {
@@ -13524,7 +13527,7 @@
     "#manual"
    ],
    "alts": [
-    "Understand before you touch."
+    "The agent reads and proposes a method before it writes anything."
    ]
   },
   {
@@ -13539,7 +13542,7 @@
     "#manual"
    ],
    "alts": [
-    "Setting the target before shooting."
+    "The checks are written before the code, and the agent works until they pass."
    ]
   },
   {
@@ -13554,7 +13557,7 @@
     "#manual"
    ],
    "alts": [
-    "See it fail, then see it succeed."
+    "Making an error happen on demand before you try to correct it."
    ]
   },
   {
@@ -13584,7 +13587,7 @@
     "#manual"
    ],
    "alts": [
-    "Two desks for the same project."
+    "A second folder of the same repository, open on another branch."
    ]
   },
   {
@@ -13599,7 +13602,7 @@
     "#manual"
    ],
    "alts": [
-    "The agent’s degree of freedom."
+    "The setting that says what an agent may do without asking you."
    ]
   },
   {
@@ -13629,7 +13632,7 @@
     "#manual"
    ],
    "alts": [
-    "Green lights for the wrong reason."
+    "The agent makes the checks pass without solving the problem."
    ]
   },
   {
@@ -13705,7 +13708,7 @@
     "#manual"
    ],
    "alts": [
-    "Testing the examiner itself."
+    "Checking that an AI examiner gives the same marks as people do, and correcting it until it does."
    ]
   },
   {
@@ -13720,7 +13723,7 @@
     "#manual"
    ],
    "alts": [
-    "Being favoured by the order of presentation."
+    "An AI judge prefers an answer because of where it is placed, often the first one."
    ]
   },
   {
@@ -13735,7 +13738,7 @@
     "#manual"
    ],
    "alts": [
-    "A duel rather than a grade."
+    "Asking which of two answers is better, rather than giving a mark to each."
    ]
   },
   {
@@ -13750,7 +13753,7 @@
     "#manual"
    ],
    "alts": [
-    "One success is enough, or none may fail."
+    "The chance of at least one success in several tries, compared with the chance that all succeed."
    ]
   },
   {
@@ -13765,7 +13768,7 @@
     "#manual"
    ],
    "alts": [
-    "The destination or the route."
+    "Grading where the agent ended up, or grading each step it took to get there."
    ]
   },
   {
@@ -13795,7 +13798,7 @@
     "#manual"
    ],
    "alts": [
-    "Testing what goes off the beaten track."
+    "Unusual inputs added to a test set: empty, very long, off topic, in another language."
    ]
   },
   {
@@ -13810,7 +13813,7 @@
     "#manual"
    ],
    "alts": [
-    "In the laboratory, then in the street."
+    "Measuring on prepared cases before release, then on real use after release."
    ]
   },
   {
@@ -13825,7 +13828,7 @@
     "#manual"
    ],
    "alts": [
-    "Every incident becomes an exam question."
+    "Each real failure is added to the test set so that it cannot come back unseen."
    ]
   },
   {
@@ -13840,7 +13843,7 @@
     "#manual"
    ],
    "alts": [
-    "An exam that has become too easy."
+    "Almost every case passes, so the test set no longer shows any progress."
    ]
   },
   {
@@ -13915,7 +13918,7 @@
     "#manual"
    ],
    "alts": [
-    "A visitor’s pass rather than a master key."
+    "An access that expires after a few minutes or hours and covers a single task."
    ]
   },
   {
@@ -13930,7 +13933,7 @@
     "#manual"
    ],
    "alts": [
-    "Giving a robot its own badge."
+    "A separate account for each automated assistant, so that you know what it did and can block it alone."
    ]
   },
   {
@@ -13945,7 +13948,7 @@
     "#manual"
    ],
    "alts": [
-    "Clicking accept out of weariness."
+    "People accept every request without reading, because there are too many of them."
    ]
   },
   {
@@ -14020,7 +14023,7 @@
     "#manual"
    ],
    "alts": [
-    "The emergency stop."
+    "A control that stops an agent at once and removes its access."
    ]
   },
   {
@@ -15595,7 +15598,7 @@
     "#manual"
    ],
    "alts": [
-    "An if and else that fit inside an assignment."
+    "A choice between two values, written on a single line with if and else."
    ]
   },
   {
@@ -18100,7 +18103,7 @@
     "#manual"
    ],
    "alts": [
-    "What a reader wastes time on, since it never runs."
+    "Lines that can never run, and that should be removed."
    ]
   },
   {
@@ -19525,7 +19528,7 @@
     "#manual"
    ],
    "alts": [
-    "The two ways to end a transaction."
+    "To end a transaction, one makes all its changes permanent, the other cancels them all."
    ]
   },
   {
@@ -21281,7 +21284,7 @@
     "#manual"
    ],
    "alts": [
-    "The roads, and one kind of traffic on them."
+    "The network that connects machines, compared with the linked pages that travel on it."
    ]
   },
   {
@@ -21386,7 +21389,7 @@
     "#manual"
    ],
    "alts": [
-    "Why a secret in a page is not a secret."
+    "HTML, CSS and JavaScript sent to the browser can be read by anyone, secrets included."
    ]
   },
   {
@@ -21431,7 +21434,7 @@
     "#manual"
    ],
    "alts": [
-    "Why colleagues do not see the change that you see."
+    "The files on your computer are not those on the server: you must publish to see a change."
    ]
   },
   {
@@ -21461,7 +21464,7 @@
     "#manual"
    ],
    "alts": [
-    "The label on the jar, and the jam."
+    "Information about a page for machines and search engines, compared with what visitors read."
    ]
   },
   {
@@ -21581,7 +21584,7 @@
     "#manual"
    ],
    "alts": [
-    "The fluorescent pen of HTML."
+    "The tag that makes a few words stand out, like a highlighter pen on paper."
    ]
   },
   {
@@ -21611,7 +21614,7 @@
     "#manual"
    ],
    "alts": [
-    "What chemistry and square meters need."
+    "Two tags that lower or raise small characters, as in a formula or a square meter."
    ]
   },
   {
@@ -21671,7 +21674,7 @@
     "#manual"
    ],
    "alts": [
-    "One word that turns opening into saving."
+    "A word added to a link so that the browser saves the file instead of opening it."
    ]
   },
   {
@@ -21701,7 +21704,7 @@
     "#manual"
    ],
    "alts": [
-    "The spell checker of markup."
+    "A spell checker for markup: it finds the tags that you forgot to close."
    ]
   },
   {
@@ -21716,7 +21719,7 @@
     "#manual"
    ],
    "alts": [
-    "Why wrong markup shows no message."
+    "Browsers repair wrong HTML by guessing, without showing any error."
    ]
   },
   {
@@ -21801,7 +21804,7 @@
    "level": "debutant",
    "term": "Checkbox versus radio",
    "definition": "The first allows several answers, the second only one inside the group.",
-   "example": "Interests, and size S, M or L.",
+   "example": "Several boxes for your interests, but a single choice for the size: S, M or L.",
    "tags": [
     "#manual"
    ],
@@ -21911,7 +21914,7 @@
     "#manual"
    ],
    "alts": [
-    "The container for the reason why people came."
+    "The tag that holds the principal content of a page, used only once."
    ]
   },
   {
@@ -22406,7 +22409,7 @@
     "#manual"
    ],
    "alts": [
-    "The typing mistake that makes two lines disappear at once."
+    "The typing mistake that merges two lines of a rule and makes both useless."
    ]
   },
   {
@@ -22706,7 +22709,7 @@
     "#manual"
    ],
    "alts": [
-    "A mix-up between the note signs of two languages."
+    "Writing a note with the signs of HTML in a style sheet, where it does not work."
    ]
   },
   {
@@ -22781,7 +22784,7 @@
     "#manual"
    ],
    "alts": [
-    "Which of the two names should carry your styles?"
+    "One name can be reused on many elements, the other designates a single place on the page."
    ]
   },
   {
@@ -22841,7 +22844,7 @@
     "#manual"
    ],
    "alts": [
-    "Glued without a space, they mean AND."
+    "A tag name followed at once by a dot and a name: the element must have both."
    ]
   },
   {
@@ -22856,7 +22859,7 @@
     "#manual"
    ],
    "alts": [
-    "The tiny blank that breaks so many selectors."
+    "Written together, two names describe one element; separated, they describe a parent and a descendant."
    ]
   },
   {
@@ -22901,7 +22904,7 @@
     "#manual"
    ],
    "alts": [
-    "Why a dot is stronger than a tag name."
+    "A style written for a name with a dot wins over a style written for a tag."
    ]
   },
   {
@@ -22976,7 +22979,7 @@
     "#manual"
    ],
    "alts": [
-    "Which side does the third number belong to?"
+    "The sequence of four values in a margin: top, right, bottom, left."
    ]
   },
   {
@@ -22991,7 +22994,7 @@
     "#manual"
    ],
    "alts": [
-    "Vertical, then horizontal."
+    "With two numbers, the first sets top and bottom, the second sets left and right."
    ]
   },
   {
@@ -23066,7 +23069,7 @@
     "#manual"
    ],
    "alts": [
-    "Gone, as if it had never been written."
+    "The element is removed from the page and leaves no empty space."
    ]
   },
   {
@@ -23081,7 +23084,7 @@
     "#manual"
    ],
    "alts": [
-    "The invisible guest whose chair stays at the table."
+    "The element is not shown, but the space it takes stays empty."
    ]
   },
   {
@@ -23171,7 +23174,7 @@
     "#manual"
    ],
    "alts": [
-    "The C of CSS."
+    "How the browser decides between several rules that compete for the same property."
    ]
   },
   {
@@ -23411,7 +23414,7 @@
     "#manual"
    ],
    "alts": [
-    "Fill everything, or show everything."
+    "One setting chooses the picture behind a box, the other says whether it covers the box or fits inside."
    ]
   },
   {
@@ -23456,7 +23459,7 @@
     "#manual"
    ],
    "alts": [
-    "The question can you do this? asked in CSS."
+    "A CSS block applied only if the browser understands a given property."
    ]
   },
   {
@@ -23546,7 +23549,7 @@
     "#manual"
    ],
    "alts": [
-    "The measure that means: the rest of the room."
+    "A grid measure that takes a share of the space left over."
    ]
   },
   {
@@ -23591,7 +23594,7 @@
     "#manual"
    ],
    "alts": [
-    "Start with the phone, enrich for the computer."
+    "You write the styles for small screens, then add those for wider ones."
    ]
   },
   {
@@ -23726,7 +23729,7 @@
     "#manual"
    ],
    "alts": [
-    "Why your badge flew to the top of the page."
+    "The element is placed from its nearest ancestor with a position set, or else from the page."
    ]
   },
   {
@@ -23741,7 +23744,7 @@
     "#manual"
    ],
    "alts": [
-    "How to keep the headings of a long table in sight."
+    "The element scrolls with the page, then stays fixed once it reaches a given edge."
    ]
   },
   {
@@ -23756,7 +23759,7 @@
     "#manual"
    ],
    "alts": [
-    "Why z-index: 9999 stays behind a simple menu."
+    "A closed group of layers: whatever its number, a child stays at the level of its group."
    ]
   },
   {
@@ -23771,7 +23774,7 @@
     "#manual"
    ],
    "alts": [
-    "The preference to respect before any big animation."
+    "A system preference that asks sites to limit movement, to be tested in a media query."
    ]
   },
   {
@@ -23846,7 +23849,7 @@
     "#manual"
    ],
    "alts": [
-    "Turn then move, or move then turn?"
+    "The functions are applied one after another, so moving then turning is not turning then moving."
    ]
   },
   {
@@ -23906,7 +23909,7 @@
     "#manual"
    ],
    "alts": [
-    "All the width, minus the menu."
+    "A function that computes a size from several units, such as 100% minus 200 pixels."
    ]
   },
   {
@@ -23936,7 +23939,7 @@
     "#manual"
    ],
    "alts": [
-    "Start and end, in place of left and right."
+    "Sizes and margins named after the start and the end of the text, not after left and right."
    ]
   },
   {
@@ -24056,7 +24059,7 @@
     "#manual"
    ],
    "alts": [
-    "The dead weight that nobody dares to delete."
+    "Rules that visitors download although no page uses them any more."
    ]
   },
   {
@@ -24071,7 +24074,7 @@
     "#manual"
    ],
    "alts": [
-    "The quick answer to: can I use this today?"
+    "A label that tells whether a web feature works in all the major browsers."
    ]
   },
   {
@@ -24146,7 +24149,7 @@
     "#manual"
    ],
    "alts": [
-    "The full stop of a line of code."
+    "The punctuation mark that closes an instruction in JavaScript."
    ]
   },
   {
@@ -24206,7 +24209,7 @@
     "#manual"
    ],
    "alts": [
-    "The door through which code enters a page."
+    "The HTML element that holds code or loads it from a file."
    ]
   },
   {
@@ -24236,7 +24239,7 @@
     "#manual"
    ],
    "alts": [
-    "The error that appears before anything has run."
+    "The error shown when the code is badly written, so that nothing runs."
    ]
   },
   {
@@ -24251,7 +24254,7 @@
     "#manual"
    ],
    "alts": [
-    "The message: I do not know this name."
+    "The error shown when the code uses a name that does not exist."
    ]
   },
   {
@@ -24326,7 +24329,7 @@
     "#manual"
    ],
    "alts": [
-    "Why x = x + 1 is not absurd in code."
+    "The new content is calculated from the old one, then takes its place."
    ]
   },
   {
@@ -24431,7 +24434,7 @@
     "#manual"
    ],
    "alts": [
-    "Why the screen shows a word in place of a number."
+    "The same word can be a plain text or the name of a stored value: two marks make the difference."
    ]
   },
   {
@@ -24492,7 +24495,7 @@
     "#manual"
    ],
    "alts": [
-    "How a small oversight lets two functions step on each other."
+    "A name assigned without any declaration becomes shared by the whole page."
    ]
   },
   {
@@ -24612,7 +24615,7 @@
     "#manual"
    ],
    "alts": [
-    "Why a cart of 5 and 1 shows 51."
+    "A text and a number joined by a plus sign are glued together, not added."
    ]
   },
   {
@@ -24702,7 +24705,7 @@
     "#manual"
    ],
    "alts": [
-    "The simplest search in a sentence."
+    "A method that says whether a word or a piece of a word is present in a string."
    ]
   },
   {
@@ -24732,7 +24735,7 @@
     "#manual"
    ],
    "alts": [
-    "The comparison that is too kind."
+    "A comparison that converts the types first, so that a text and a number can be equal."
    ]
   },
   {
@@ -24762,7 +24765,7 @@
     "#manual"
    ],
    "alts": [
-    "Why nobody ever gets the gold discount."
+    "In a chain of tests, the strictest must come first, or it is never reached."
    ]
   },
   {
@@ -24792,7 +24795,7 @@
     "#manual"
    ],
    "alts": [
-    "What happens for the customer who is exactly 18?"
+    "The exact limit of a test, where you must decide if it is included."
    ]
   },
   {
@@ -24822,7 +24825,7 @@
     "#manual"
    ],
    "alts": [
-    "The sentence that works in English but not in code."
+    "A test that forgets to repeat the comparison after the OR, and is therefore always true."
    ]
   },
   {
@@ -24837,7 +24840,7 @@
     "#manual"
    ],
    "alts": [
-    "How to say between two values."
+    "How to check that a number lies between a minimum and a maximum."
    ]
   },
   {
@@ -24957,7 +24960,7 @@
     "#manual"
    ],
    "alts": [
-    "Why undefined shows up at the end of a loop."
+    "Reading a place that does not exist in a list gives undefined, without any error."
    ]
   },
   {
@@ -25002,7 +25005,7 @@
     "#manual"
    ],
    "alts": [
-    "The question: is it in there?"
+    "A method that says whether a value is present in a list."
    ]
   },
   {
@@ -25017,7 +25020,7 @@
     "#manual"
    ],
    "alts": [
-    "Where is it? The answer can be a negative number."
+    "A method that gives the position of a value in a list, or -1 if it is absent."
    ]
   },
   {
@@ -25062,7 +25065,7 @@
     "#manual"
    ],
    "alts": [
-    "Keep going until something changes."
+    "A repetition that goes on as long as a condition is true."
    ]
   },
   {
@@ -25077,7 +25080,7 @@
     "#manual"
    ],
    "alts": [
-    "Why the page does not answer any more."
+    "A repetition whose condition never becomes false, so that the page freezes."
    ]
   },
   {
@@ -25137,7 +25140,7 @@
     "#manual"
    ],
    "alts": [
-    "From a list to a sentence, and back."
+    "One builds a text from a list, the other cuts a text into a list."
    ]
   },
   {
@@ -25152,7 +25155,7 @@
     "#manual"
    ],
    "alts": [
-    "Hand over the recipe, or cook the dish?"
+    "Giving a function to someone else to run later, rather than running it now."
    ]
   },
   {
@@ -25212,7 +25215,7 @@
     "#manual"
    ],
    "alts": [
-    "Give back, or just display."
+    "One gives a value to the calling code, the other only displays it for the developer."
    ]
   },
   {
@@ -25242,7 +25245,7 @@
     "#manual"
    ],
    "alts": [
-    "The dead lines at the bottom of a block."
+    "Lines placed below the one that gives the result of a function, which never run."
    ]
   },
   {
@@ -25257,7 +25260,7 @@
     "#manual"
    ],
    "alts": [
-    "The line break that loses your result."
+    "If the value is on the next line, JavaScript stops before it and gives undefined."
    ]
   },
   {
@@ -25272,7 +25275,7 @@
     "#manual"
    ],
    "alts": [
-    "The bouncer at the entrance of a function."
+    "Leaving a function at its first lines when the case is simple or invalid."
    ]
   },
   {
@@ -25332,7 +25335,7 @@
     "#manual"
    ],
    "alts": [
-    "What lets you put behavior in a box, like a number."
+    "A block of code stored under a name, like any other value, then run with parentheses."
    ]
   },
   {
@@ -25362,7 +25365,7 @@
     "#manual"
    ],
    "alts": [
-    "The atoms of the language."
+    "The simple kinds of value of the language, such as a text, a number, or true and false."
    ]
   },
   {
@@ -25377,7 +25380,7 @@
     "#manual"
    ],
    "alts": [
-    "The question: what are you?"
+    "The word to write in front of a value to ask what kind of value it is."
    ]
   },
   {
@@ -25407,7 +25410,7 @@
     "#manual"
    ],
    "alts": [
-    "Empty by choice, or never filled in."
+    "One is an emptiness chosen by the developer, the other means that no value was ever given."
    ]
   },
   {
@@ -25437,7 +25440,7 @@
     "#manual"
    ],
    "alts": [
-    "Why no results found never appears."
+    "A list with nothing in it still counts as true in an if, so you must test its length."
    ]
   },
   {
@@ -25482,7 +25485,7 @@
     "#manual"
    ],
    "alts": [
-    "Tolerant or strict: two ways to convert a text."
+    "Two conversions: one reads the digits at the start of a text, the other wants a text that is only a number."
    ]
   },
   {
@@ -25497,7 +25500,7 @@
     "#manual"
    ],
    "alts": [
-    "What to do with a very long identifier."
+    "Whole numbers above a certain size become inexact, unless you write them with a final n."
    ]
   },
   {
@@ -25527,7 +25530,7 @@
     "#manual"
    ],
    "alts": [
-    "Why some code seems to be used before it exists."
+    "Declarations are registered before the script runs, so a function can be called above its definition."
    ]
   },
   {
@@ -25542,7 +25545,7 @@
     "#manual"
    ],
    "alts": [
-    "The no-go area just before a declaration."
+    "The part of a block where a let name exists but cannot be read yet, because its line comes later."
    ]
   },
   {
@@ -25572,7 +25575,7 @@
     "#manual"
    ],
    "alts": [
-    "The lazy side of the logical operators."
+    "The right side of && or || is not read when the left side is enough to decide."
    ]
   },
   {
@@ -25617,7 +25620,7 @@
     "#manual"
    ],
    "alts": [
-    "Why your meeting is one month late."
+    "In the old date object, January is number 0 and December is number 11."
    ]
   },
   {
@@ -25662,7 +25665,7 @@
     "#manual"
    ],
    "alts": [
-    "How to choose the field while the program runs."
+    "Reading a field whose name is only known while the program runs, which a dot cannot do."
    ]
   },
   {
@@ -25707,7 +25710,7 @@
     "#manual"
    ],
    "alts": [
-    "Why some objects seem to have keys without values."
+    "Writing a name only once in an object when the field and the variable are called the same."
    ]
   },
   {
@@ -25767,7 +25770,7 @@
     "#manual"
    ],
    "alts": [
-    "Where the methods of a simple list come from."
+    "When a method is missing in an object, JavaScript looks for it in the model of that object."
    ]
   },
   {
@@ -25828,7 +25831,7 @@
     "#manual"
    ],
    "alts": [
-    "Do you need the result, or just the action?"
+    "One builds a new list from the results, the other only does an action on each item."
    ]
   },
   {
@@ -25843,7 +25846,7 @@
     "#manual"
    ],
    "alts": [
-    "Why your transformed list contains nothing."
+    "The function between braces gives nothing back, so the new list only contains undefined."
    ]
   },
   {
@@ -25858,7 +25861,7 @@
     "#manual"
    ],
    "alts": [
-    "The small 0 that saves an empty cart."
+    "Without a starting point, adding up an empty list stops with an error."
    ]
   },
   {
@@ -25873,7 +25876,7 @@
     "#manual"
    ],
    "alts": [
-    "The side effect hidden in a very common method."
+    "The method that orders a list moves the items of the list itself; it does not make a copy."
    ]
   },
   {
@@ -25903,7 +25906,7 @@
     "#manual"
    ],
    "alts": [
-    "How to make piles by category in one line."
+    "A function that files the items of a list under keys, such as orders by country."
    ]
   },
   {
@@ -25963,7 +25966,7 @@
     "#manual"
    ],
    "alts": [
-    "One result, or all of them?"
+    "Two ways to search a page with a CSS selector: take only the first match, or every match."
    ]
   },
   {
@@ -26038,7 +26041,7 @@
     "#manual"
    ],
    "alts": [
-    "Why 2 plus 1 gives 21 with a form."
+    "What a visitor types in a form arrives as text, even digits, and must be converted before adding."
    ]
   },
   {
@@ -26083,7 +26086,7 @@
     "#manual"
    ],
    "alts": [
-    "The two directions of the exchange format of APIs."
+    "Two functions: one turns a received text into an object, the other turns an object into text."
    ]
   },
   {
@@ -26098,7 +26101,7 @@
     "#manual"
    ],
    "alts": [
-    "Why [object Promise] is displayed on the page."
+    "You get a promise instead of its value, because one word is missing before the slow call."
    ]
   },
   {
@@ -26113,7 +26116,7 @@
     "#manual"
    ],
    "alts": [
-    "Why silence is the worst answer to an error."
+    "In a catch, treat only the failure you expect and let all the others continue."
    ]
   },
   {
@@ -26143,7 +26146,7 @@
     "#manual"
    ],
    "alts": [
-    "Who goes first: a promise or a timer?"
+    "The current code runs first, then the promises that are ready, then the timers."
    ]
   },
   {
@@ -26248,7 +26251,7 @@
     "#manual"
    ],
    "alts": [
-    "The end of the forgotten close()."
+    "A resource declared with this word is closed automatically at the end of the block."
    ]
   },
   {
@@ -26288,12 +26291,12 @@
    "level": "debutant",
    "term": "Clone, commit, push, pull",
    "definition": "Four gestures with a project: copy it to your machine, record a step, send your steps, get those of the others.",
-   "example": "Morning: the last one. Evening: the second and the third.",
+   "example": "In the morning, you get the work of your colleagues; in the evening, you record yours and send it.",
    "tags": [
     "#manual"
    ],
    "alts": [
-    "The daily vocabulary of a team that shares code."
+    "Four actions: copy a project, record a step, send your steps, and receive those of others."
    ]
   },
   {
@@ -26398,7 +26401,7 @@
     "#manual"
    ],
    "alts": [
-    "The private rehearsal of a website."
+    "A program that serves your site on your own computer while you build it."
    ]
   },
   {
@@ -26428,7 +26431,7 @@
     "#manual"
    ],
    "alts": [
-    "What has moved since the last recorded step?"
+    "Two commands: one lists the files changed, the other shows the lines changed."
    ]
   },
   {
@@ -26458,7 +26461,7 @@
     "#manual"
    ],
    "alts": [
-    "The you are here sign of a repository."
+    "The name of the commit you are on now, which may not belong to any branch."
    ]
   },
   {
@@ -26473,7 +26476,7 @@
     "#manual"
    ],
    "alts": [
-    "The golden rule before tidying up commits."
+    "Do not rewrite commits that colleagues have already received."
    ]
   },
   {
@@ -26488,7 +26491,7 @@
     "#manual"
    ],
    "alts": [
-    "The simplest union of two branches."
+    "The main branch has not moved, so Git only moves its pointer to the last commit."
    ]
   },
   {
@@ -26534,7 +26537,7 @@
     "#manual"
    ],
    "alts": [
-    "The eraser for the most recent step."
+    "A command that replaces the last commit, for example to correct its message."
    ]
   },
   {
@@ -26579,7 +26582,7 @@
     "#manual"
    ],
    "alts": [
-    "The bookmark that never moves, unlike a branch."
+    "Fixed names placed on commits to find delivered versions again."
    ]
   },
   {
@@ -26594,7 +26597,7 @@
     "#manual"
    ],
    "alts": [
-    "The careful version of a dangerous order."
+    "Overwrites the remote branch only if nobody has added anything to it since your last look."
    ]
   },
   {
@@ -26609,7 +26612,7 @@
     "#manual"
    ],
    "alts": [
-    "Replace everything, or correct one line?"
+    "One sends the whole resource again, the other sends only the fields to change."
    ]
   },
   {
@@ -26619,7 +26622,7 @@
    "level": "intermediaire",
    "term": "401 versus 403",
    "definition": "Who are you? against I know who you are, and it is no.",
-   "example": "Not logged in; logged in but not an administrator.",
+   "example": "A visitor who is not logged in gets the first; a logged-in customer who opens the admin page gets the second.",
    "tags": [
     "#manual"
    ],
@@ -26634,7 +26637,7 @@
    "level": "intermediaire",
    "term": "404, 409 and 422",
    "definition": "Does not exist, conflicts with the current state, is understood but not valid.",
-   "example": "Unknown order; email already used; age of -3.",
+   "example": "Three cases in this order: an unknown order, an email already used, an age of -3.",
    "tags": [
     "#manual"
    ],
@@ -26654,7 +26657,7 @@
     "#manual"
    ],
    "alts": [
-    "The label on the parcel."
+    "The line of a request or a response that says whether its body is JSON, HTML, an image or a form."
    ]
   },
   {
@@ -26729,7 +26732,7 @@
     "#manual"
    ],
    "alts": [
-    "How to insist politely with a server in trouble."
+    "Trying again after a longer and longer wait, then stopping after a few attempts."
    ]
   },
   {
@@ -26774,7 +26777,7 @@
     "#manual"
    ],
    "alts": [
-    "Two alternatives to a series of classic requests."
+    "In one, the client chooses the fields it receives; in the other, the server calls you when something happens."
    ]
   },
   {
@@ -26879,7 +26882,7 @@
     "#manual"
    ],
    "alts": [
-    "How a single heavy request freezes everybody."
+    "A long calculation prevents the server from answering anybody else."
    ]
   },
   {
@@ -26894,7 +26897,7 @@
     "#manual"
    ],
    "alts": [
-    "The conveyor belt, in place of the warehouse."
+    "Reading a big file piece by piece, without loading it whole into memory."
    ]
   },
   {
@@ -26954,7 +26957,7 @@
     "#manual"
    ],
    "alts": [
-    "The forgotten failure that kills the process."
+    "An asynchronous failure that nobody catches, and that stops the whole program."
    ]
   },
   {
@@ -27044,7 +27047,7 @@
     "#manual"
    ],
    "alts": [
-    "How to make impossible states impossible to write."
+    "Several object shapes told apart by a field that they all have, such as a status."
    ]
   },
   {
@@ -27074,7 +27077,7 @@
     "#manual"
    ],
    "alts": [
-    "A promise made to the compiler, not a conversion."
+    "You tell the compiler what a value is, without any check and without changing the value."
    ]
   },
   {
@@ -27269,7 +27272,7 @@
     "#manual"
    ],
    "alts": [
-    "How to avoid ten timers running at the same time."
+    "The list that says when to run again, and the function that stops what was started."
    ]
   },
   {
@@ -27284,7 +27287,7 @@
     "#manual"
    ],
    "alts": [
-    "The most frequent useless useEffect."
+    "What can be calculated from existing data should be calculated during display, not stored separately."
    ]
   },
   {
@@ -27314,7 +27317,7 @@
     "#manual"
    ],
    "alts": [
-    "Where does this piece of interface run?"
+    "Some parts of the interface run only on the host and send no code, others run in the browser."
    ]
   },
   {
@@ -27329,7 +27332,7 @@
     "#manual"
    ],
    "alts": [
-    "The playpen for content that you do not control."
+    "An attribute that removes the rights of an embedded page, then gives back only those you list."
    ]
   },
   {
@@ -27359,7 +27362,7 @@
     "#manual"
    ],
    "alts": [
-    "Fewer bytes on the road, without touching the code."
+    "The server shrinks text files before sending them, and the browser expands them again."
    ]
   },
   {
@@ -27384,7 +27387,7 @@
    "level": "intermediaire",
    "term": "no-cache versus no-store",
    "definition": "The first means: keep it, but ask before using it again. The second means: do not keep it at all.",
-   "example": "The HTML page; a bank statement.",
+   "example": "A home page can be kept if the browser checks it each time; a bank statement should never be kept.",
    "tags": [
     "#manual"
    ],
@@ -27464,7 +27467,7 @@
     "#manual"
    ],
    "alts": [
-    "What makes a page look loaded but deaf."
+    "More than 50 ms of continuous work that keeps the page from answering clicks."
    ]
   },
   {
@@ -27494,7 +27497,7 @@
     "#manual"
    ],
    "alts": [
-    "Cook everything in advance, serve at once."
+    "The pages are all produced in advance, then sent to each visitor as ready-made files."
    ]
   },
   {
@@ -27509,7 +27512,7 @@
     "#manual"
    ],
    "alts": [
-    "Waking up a page that arrived already drawn."
+    "JavaScript attaches itself to HTML that is already displayed, so that buttons start to work."
    ]
   },
   {
@@ -27524,7 +27527,7 @@
     "#manual"
    ],
    "alts": [
-    "The warning of React when the two versions differ."
+    "The HTML made by the server differs from what the browser draws, and the framework complains."
    ]
   },
   {
@@ -27539,7 +27542,7 @@
     "#manual"
    ],
    "alts": [
-    "A site that behaves like a program."
+    "The site loads once, then changes its content without loading a new document."
    ]
   },
   {
@@ -27569,7 +27572,7 @@
     "#manual"
    ],
    "alts": [
-    "The exception to the rule that delays pictures."
+    "The large picture at the top should load at once, without the attribute that delays images."
    ]
   },
   {
@@ -27579,12 +27582,12 @@
    "level": "intermediaire",
    "term": "301 versus 302",
    "definition": "The first says: moved for good, forget the old address. The second says: elsewhere for now, come back later.",
-   "example": "Redesign; page under maintenance.",
+   "example": "A new address after a redesign is a permanent move; a page shown elsewhere during works is a temporary one.",
    "tags": [
     "#manual"
    ],
    "alts": [
-    "Permanent or temporary: what you tell Google."
+    "One redirect says that the move is final, the other that it is only for a while."
    ]
   },
   {
@@ -27599,7 +27602,7 @@
     "#manual"
    ],
    "alts": [
-    "The treasure hunt imposed on your visitors."
+    "Several moved addresses in a row before the right page, each one costing time."
    ]
   },
   {
@@ -27674,7 +27677,7 @@
     "#manual"
    ],
    "alts": [
-    "The end of: it worked yesterday."
+    "Fixed versions of everything, so that the same code gives the same files every time."
    ]
   },
   {
@@ -27764,7 +27767,7 @@
     "#manual"
    ],
    "alts": [
-    "The pulse taken by the host every few seconds."
+    "An address that the host calls regularly to know if the application still works."
    ]
   },
   {
@@ -27779,7 +27782,7 @@
     "#manual"
    ],
    "alts": [
-    "Changing the engine while the plane is flying."
+    "Publishing a new version without any moment when the site is unavailable."
    ]
   },
   {
@@ -27794,7 +27797,7 @@
     "#manual"
    ],
    "alts": [
-    "Separate the day you publish from the day you show."
+    "A setting that shows or hides a new function without publishing the code again."
    ]
   },
   {
@@ -27809,7 +27812,7 @@
     "#manual"
    ],
    "alts": [
-    "How to rename a column without an outage."
+    "Add the new column, use it, then delete the old one, so that every version of the code works."
    ]
   },
   {
@@ -27869,7 +27872,7 @@
     "#manual"
    ],
    "alts": [
-    "The address that your eye corrects by itself."
+    "A web address that imitates a real one, with one letter changed or added."
    ]
   },
   {
@@ -27884,7 +27887,7 @@
     "#manual"
    ],
    "alts": [
-    "The signal that should make you slow down."
+    "Pressure to act at once, with an order that seems to come from someone important."
    ]
   },
   {
@@ -27989,7 +27992,7 @@
     "#manual"
    ],
    "alts": [
-    "The invoice that you were not expecting."
+    "A file received by message that installs a program when it is opened."
    ]
   },
   {
@@ -28169,7 +28172,7 @@
     "#manual"
    ],
    "alts": [
-    "The key made for one precise broken lock."
+    "The method or the program that uses a weakness to attack for real."
    ]
   },
   {
@@ -28244,7 +28247,7 @@
     "#manual"
    ],
    "alts": [
-    "It works very well, so why replace it?"
+    "The day when the maker stops publishing security fixes for a product."
    ]
   },
   {
@@ -28274,7 +28277,7 @@
     "#manual"
    ],
    "alts": [
-    "The key under the doormat."
+    "Hoping that attackers will not find something, instead of protecting it."
    ]
   },
   {
@@ -28289,7 +28292,7 @@
     "#manual"
    ],
    "alts": [
-    "What should the door do when the power is cut?"
+    "When a check breaks down, access is refused rather than granted."
    ]
   },
   {
@@ -28319,7 +28322,7 @@
     "#manual"
    ],
    "alts": [
-    "Why a scam can also show a secure connection."
+    "The padlock proves that the connection is private; it says nothing about who runs the site."
    ]
   },
   {
@@ -28349,7 +28352,7 @@
     "#manual"
    ],
    "alts": [
-    "What happens before the page is even requested?"
+    "The first exchange of a secure connection, in which the server proves its identity."
    ]
   },
   {
@@ -28694,7 +28697,7 @@
     "#manual"
    ],
    "alts": [
-    "The long text that starts with ey."
+    "A signed text in three parts separated by dots, often used to prove who is logged in."
    ]
   },
   {
@@ -28739,7 +28742,7 @@
     "#manual"
    ],
    "alts": [
-    "Never let the visitor choose the lock."
+    "An attacker changes how a ticket must be checked, because the server accepts the method it announces."
    ]
   },
   {
@@ -28814,7 +28817,7 @@
     "#manual"
    ],
    "alts": [
-    "How do you lend a key to only one room?"
+    "A standard that lets an app use part of your account elsewhere without your password."
    ]
   },
   {
@@ -28874,7 +28877,7 @@
     "#manual"
    ],
    "alts": [
-    "What links the way out to the way back?"
+    "A random value sent at the start of a login and compared when the visitor comes back."
    ]
   },
   {
@@ -29084,7 +29087,7 @@
     "#manual"
    ],
    "alts": [
-    "Two protections, at two different moments."
+    "One checks that a value makes sense when it arrives, the other makes it harmless where it is shown."
    ]
   },
   {
@@ -29144,7 +29147,7 @@
     "#manual"
    ],
    "alts": [
-    "Why does the page answer 49?"
+    "What a visitor types is treated as part of the page model and calculated by the server."
    ]
   },
   {
@@ -29189,7 +29192,7 @@
     "#manual"
    ],
    "alts": [
-    "The trap is in the address, not in the database."
+    "Malicious code placed in a link, that the server copies into the page it sends back."
    ]
   },
   {
@@ -29444,7 +29447,7 @@
     "#manual"
    ],
    "alts": [
-    "Taking the place of a neighbor, or of the boss."
+    "Seeing the data of another user of the same level, or obtaining the powers of a higher level."
    ]
   },
   {
@@ -29904,7 +29907,7 @@
    "level": "intermediaire",
    "term": "Encoding, encryption, hashing",
    "definition": "Three different jobs: changing the way something is written, hiding it with a key, or making a fingerprint that cannot be undone.",
-   "example": "Base64, then AES, then SHA-256.",
+   "example": "Base64 is the first kind, AES the second, SHA-256 the third.",
    "tags": [
     "#manual"
    ],
@@ -30059,7 +30062,7 @@
     "#manual"
    ],
    "alts": [
-    "Two moments in the life of data, two protections."
+    "Protecting data on the disk, and protecting it while it travels on the network."
    ]
   },
   {
@@ -30374,7 +30377,7 @@
     "#manual"
    ],
    "alts": [
-    "The list of ingredients on the packet."
+    "The full parts list of a program, like the ingredients printed on a packet of food."
    ]
   },
   {
@@ -30479,7 +30482,7 @@
     "#manual"
    ],
    "alts": [
-    "The cloud is secure, so are you?"
+    "The cloud host secures its machines; you secure your settings, accounts and data."
    ]
   },
   {
@@ -30689,7 +30692,7 @@
     "#manual"
    ],
    "alts": [
-    "Which category covers a hacked npm package?"
+    "The OWASP family for problems that come from code and tools made by others."
    ]
   },
   {
@@ -30749,7 +30752,7 @@
     "#manual"
    ],
    "alts": [
-    "Where do you file an account opened with 123456?"
+    "The OWASP family for logins that can be guessed, stolen or bypassed."
    ]
   },
   {
@@ -30899,7 +30902,7 @@
     "#manual"
    ],
    "alts": [
-    "Why does a chatbot suddenly obey a visitor?"
+    "A text given to a model contains an order, and the model obeys it instead of its own rules."
    ]
   },
   {
@@ -31049,7 +31052,7 @@
     "#manual"
    ],
    "alts": [
-    "What if the attacker writes in the textbook?"
+    "False content is slipped into what a model learns from, to change its answers."
    ]
   },
   {
@@ -31094,7 +31097,7 @@
     "#manual"
    ],
    "alts": [
-    "The assistant is working hard, but for whom?"
+    "An attacker replaces the mission of an autonomous assistant while it is working."
    ]
   },
   {
@@ -31109,7 +31112,7 @@
     "#manual"
    ],
    "alts": [
-    "No permission was broken, so what went wrong?"
+    "An assistant uses something that it is allowed to use, but in a harmful way."
    ]
   },
   {
@@ -31154,7 +31157,7 @@
     "#manual"
    ],
    "alts": [
-    "Where do you let generated code run?"
+    "A closed space where an assistant can run code without reaching your files or your keys."
    ]
   },
   {
@@ -31304,7 +31307,7 @@
     "#manual"
    ],
    "alts": [
-    "Three figures that save a company."
+    "Three copies of the data, on two types of storage, with one kept elsewhere."
    ]
   },
   {
@@ -31409,7 +31412,7 @@
     "#manual"
    ],
    "alts": [
-    "The cheapest protection against a leak."
+    "Collecting and keeping only the information that is really needed."
    ]
   },
   {
@@ -31484,7 +31487,7 @@
     "#manual"
    ],
    "alts": [
-    "How does an honest finder know who to write to?"
+    "A public file at a fixed address that tells where to report a weakness."
    ]
   },
   {
