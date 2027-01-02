@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   repeat:
-    name: repeat ${{ matrix.ref }} ${{ matrix.n }}
+    name: repeat ${{ matrix.server }} ${{ matrix.n }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
@@ -16,22 +16,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [0862ec50fcfe908d630eeee1a6841e231b54c365, b827d483b47ef81554838f823b8821d9b821123f]
+        server: [asis, backlog, keepalive]
         n: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: diag
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ matrix.ref }}
-          path: tree
-      - run: python3 -m pip install --break-system-packages -r tree/academy/tests/requirements.txt
+      - run: python3 -m pip install --break-system-packages -r academy/tests/requirements.txt
       - name: Repeat
         env:
           PY_BROWSERS: webkit
+          PYTHONPATH: plug
         run: |
-          cp diag/academy/tests/browser/test_global_v2.py tree/academy/tests/browser/test_global_v2.py
-          cd tree
-          for i in 1 2 3 4 5 6; do python3 -m pytest academy/tests/browser/test_global_v2.py -q -p no:cacheprovider --tb=short || echo "RUN $i FAILED" | tee -a ../failed.txt; done
-          test ! -s ../failed.txt
+          mkdir plug
+          echo "" > plug/asis.py
+          echo "import socketserver; socketserver.TCPServer.request_queue_size = 128" > plug/backlog.py
+          echo "import http.server; http.server.SimpleHTTPRequestHandler.protocol_version = 'HTTP/1.1'" > plug/keepalive.py
+          cat /proc/sys/net/ipv4/ip_local_port_range /proc/sys/net/ipv4/tcp_max_tw_buckets
+          for i in 1 2 3 4 5 6 7 8; do
+            python3 -m pytest -p ${{ matrix.server }} academy/tests/browser/test_global_v2.py -q -p no:cacheprovider --tb=short || echo "RUN $i FAILED" | tee -a failed.txt
+            echo "AFTER $i $(grep TCP: /proc/net/sockstat) $(grep -A1 ListenOverflows /proc/net/netstat | awk 'NR==1{for(i=1;i<=NF;i++)if($i=="ListenOverflows")c=i} NR==2{print "overflows", $c}') $(df --output=avail /tmp | tail -1) $(free -m | awk '/Mem/{print $7}')"
+          done
+          test ! -s failed.txt
