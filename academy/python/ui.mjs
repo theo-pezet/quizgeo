@@ -43,6 +43,7 @@ import { longDate, longTime, withLastPractised } from "../ui-kit.mjs";
 
 
 
+const count = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`;
 export function createPythonUI(ctx) {
   const { esc, btn, heading } = ctx;
   let store = null;
@@ -1306,6 +1307,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     const host = document.createElement("div");
     host.className = "cm-host";
     ta.before(host);
+    const typing = document.activeElement === ta && { anchor: ta.selectionStart, head: ta.selectionEnd };
     ta.hidden = true;
     editor = editorModule.createEditor({
       parent: host,
@@ -1318,6 +1320,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       },
       onRun: () => runProject(false),
     });
+    if (typing) editor.view.dispatch({ selection: typing }), editor.focus(); // it arrived while the learner was writing
     document.getElementById("pyKeys").textContent = "Tab indents · Shift+Tab unindents · Ctrl/⌘+F searches · Ctrl/⌘+Enter runs · Esc then Tab leaves the editor";
   }
 
@@ -1354,10 +1357,9 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     const t = TEMPLATES[key], n = MODULES.findIndex((m) => m.id === PROJECT_AFTER[key]);
     const mine = mineFrom(key)[0];
     const { files, written, finished } = mine ? stateOf(mine) : projectState(t, (path) => t.files[path]);
-    const count = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`;
     return `<details class="pydocs guide" id="guide-${key}"${pj.guide === key ? " open" : ""}><summary><strong>${esc(guideTitle(key))}</strong><span class="tiny muted">${finished ? "✓ Finished, by your own assessment" : mine ? `Started · ${written} of ${count(files.length, "file")} written` : `After Module ${n}: ${esc(MODULES[n].title)}`}</span><span class="small">${esc(PROJECT_GOALS[key])}</span></summary>
 <p>${count(files.length, "file")} to write${writtenAnswer(t) ? ", then your conclusions in a few lines" : ""}. The rest is ready: data, tests and a model answer to compare with.${mine ? "" : " Nothing is created before you start."}</p>
-<div class="actions">${btn(mine ? "Continue" : "Start this project", "py-pjguide-" + key, !mine)}</div>
+<div class="actions">${btn(mine ? "Continue" : "Start this project", "py-pjguide-" + key, !mine)}</div>${pj.notStarted?.key === key ? `<p class="tiny" role="alert">${esc(pj.notStarted.why)}</p>` : ""}
 <h3>Instructions</h3>${instructionsHtml(t.files["README.md"])}</details>`;
   }
   function guideLinks(module) {
@@ -1372,7 +1374,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>` +
       heading("PYTHON PROJECTS", "Your projects", "Several files, one entry point, your own tests. Saved on this device with their history.") +
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
-      `<div class="section"><div class="rows">${list.length ? list.map((p) => `<button class="listrow" data-action="py-pjopen-${esc(p.id)}"><span class="grow"><strong>${esc(p.id)}</strong><small>${Object.keys(p.files).length} files · runs ${esc(p.entry)}${TEMPLATES[p.template]?.grid && stateOf(p).finished ? " · finished" : ""}</small></span><span aria-hidden="true">›</span></button>`).join("") : `<p class="muted">No project yet.</p>`}</div></div>` +
+      `<div class="section"><div class="rows">${list.length ? list.map((p) => `<button class="listrow" data-action="py-pjopen-${esc(p.id)}"><span class="grow"><strong>${esc(p.id)}</strong><small>${count(Object.keys(p.files).length, "file")} · runs ${esc(p.entry)}${TEMPLATES[p.template]?.grid && stateOf(p).finished ? " · finished" : ""}</small></span><span aria-hidden="true">›</span></button>`).join("") : `<p class="muted">No project yet.</p>`}</div></div>` +
       `<div class="section" id="pyGuides"><h2>Guided projects</h2><p class="muted">A question to answer, several files, tests that tell you where you are. Open one to read what it asks.</p>${Object.keys(PROJECT_AFTER).map(guideHtml).join("")}</div>` +
       `<div class="section"><h2>New project</h2><p class="muted">For your own idea, or a second copy of a guided project.</p><div class="actions"><label>Name <input id="pyNewName" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="campaign-report"></label><label>Start from <select id="pyNewTemplate">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join("")}</select></label>${btn("Create", "py-pjnew", true)}</div><p class="tiny" id="pyProjectResult" role="status">${esc(pj.message)}</p></div>` +
       `<div class="section"><h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .html, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label></div>` +
@@ -1778,13 +1780,21 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     ctx.go("python:project:" + pj.id, focus);
   }
 
-  async function createProject(name, key) {
+  async function createProject(name, key, guide = null) {
+    pj.notStarted = null;
     const t = { ...(TEMPLATES[key] ?? TEMPLATES.empty), id: TEMPLATES[key]?.grid ? key : null };
     try {
       const data = await loadDataFiles(t.dataFiles);
+      if (!document.getElementById("pyGuides")) return; // the learner left while the data was on its way
       st().startProject(name, t.entry, { ...t.files, ...data }, t.id ?? null);
     } catch (e) {
-      return (pj.message = "Not created: " + e.message), ctx.go("python:projects");
+      if (!document.getElementById("pyGuides")) return;
+      const why = "Not created: " + e.message;
+      if (!guide) return (pj.message = why), ctx.go("python:projects", "#pyNewName");
+      pj.guide = guide;
+      pj.notStarted = { key: guide, why };
+      await ctx.go("python:projects", "#pyTitle");
+      return showGuide(document.querySelector(`#guide-${CSS.escape(guide)} summary`));
     }
     pj.message = "";
     pyPane = "brief";
@@ -1803,11 +1813,12 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     switch (verb) {
       case "projects":
         pj.message = "";
-        pj.guide = null;
+        pj.guide = pj.notStarted = null;
         return ctx.go("python:projects", "#pyTitle");
       case "pjshow": // from a module or a case: this project, unfolded
         pj.message = "";
         pj.guide = PROJECT_AFTER[arg] ? arg : null;
+        pj.notStarted = null;
         await ctx.go("python:projects", "#pyTitle");
         return void showGuide(document.querySelector(`#guide-${CSS.escape(arg)} summary`));
       case "pjguide": {
@@ -1816,7 +1827,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
         if (mine) return projectClick("pjopen", mine.id);
         let name = arg;
         for (let n = 2; s.project(name); n++) name = `${arg}-${n}`;
-        return createProject(name, arg);
+        return createProject(name, arg, arg);
       }
       case "pjwritten": {
         const f = writtenFiles[Number(arg)];
@@ -1918,14 +1929,13 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
   async function importProject(fileName, bytes) {
     const s = st();
     try {
-      const { files, root, skipped } = await unzipProject(bytes);
-      delete files["skilltrail-project.json"];
-      let entry = files["main.py"] !== undefined ? "main.py" : Object.keys(files).find((p) => p.endsWith(".py") && !/(^|\/)test_/.test(p) && !p.startsWith("tests/"));
+      const { files, root, skipped, entry: chosen } = await unzipProject(bytes);
+      const entry = chosen ?? (files["main.py"] !== undefined ? "main.py" : Object.keys(files).find((p) => p.endsWith(".py") && !/(^|\/)test_/.test(p) && !p.startsWith("tests/")));
       if (!entry) throw Error("No .py file to run in this archive.");
       let name = slug(root || fileName.replace(/\.zip$/i, "")) || "imported";
       for (let i = 2; s.project(name); i++) name = slug(root || "imported").slice(0, 36) + "-" + i;
       await savedOrUndone(() => s.startProject(name, entry, files));
-      pj.message = `Imported as ${name}: ${Object.keys(files).length} files${skipped.length ? `, ${skipped.length} system files skipped` : ""}. Entry point: ${entry}.`;
+      pj.message = `Imported as ${name}: ${count(Object.keys(files).length, "file")}${skipped.length ? `, ${count(skipped.length, "system file")} skipped` : ""}. Entry point: ${entry}.`;
       return ctx.go("python:project:" + name, "#pyTitle");
     } catch (e) {
       pj.message = "Nothing imported: " + e.message;
@@ -2411,5 +2421,15 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     }
     return { state: "saved", text: "Saved on this device", ...fields };
   }
+  // The last keys wait half a second before they are saved: not when the learner
+  // goes to another application, which a phone may close.
+  // shortcut: a tab closed on a computer within that half second can lose them, until a write no longer reads first.
+  const saveBeforeLeaving = () => {
+    try {
+      if (backing) flushAutosavePending();
+    } catch {}
+  };
+  globalThis.addEventListener?.("pagehide", saveBeforeLeaving);
+  globalThis.document?.addEventListener?.("visibilitychange", () => document.visibilityState === "hidden" && saveBeforeLeaving());
   return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, addLocalCopy, keepLocalCopyAside, continueWithLocalCopy, copyStatus, localCopyText: () => readLocalCopy(ctx.storage()), keepDraft, pendingSessionDraft, storageReport: () => (backing ? { ...(backing.report ?? {}), ...currentHealth() } : null), storageHealth: () => currentHealth(), saveStatus, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }

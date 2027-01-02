@@ -253,7 +253,7 @@ export function pythonWithinLimit(native, version) {
   let extra = size(JSON.stringify(native)) - PY_LIMITS.importBytes;
   if (extra <= 0) return { python: native, setAside: 0 };
   const python = structuredClone(native);
-  const lists = [...Object.values(python.data.exercises), ...Object.values(python.data.projects ?? {}).flatMap((p) => Object.values(p.files))];
+  const lists = [...Object.values(python.data.exercises), ...Object.values(python.data.projects ?? {}).flatMap((p) => [...Object.values(p.files), ...(p.deleted ?? []).map((d) => d.file)])];
   const before = new Date(Date.parse(lists.flatMap((l) => l.revisions.map((r) => r.at)).sort().at(-1)) - RECENT_MS).toISOString();
   const old = lists.flatMap((l) => l.revisions.slice(0, -5).filter((r) => r.id !== l.head && r.kind !== "start" && r.kind !== "reset" && r.at < before)).sort((a, b) => (a.at < b.at ? -1 : 1));
   const gone = new Set();

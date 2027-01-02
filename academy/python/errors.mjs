@@ -119,6 +119,7 @@ const RULES = [
   ["AttributeError", /^'str' object has no attribute 'read'/, "json.load() takes an open file. For a text, use json.loads() with an s; for a path, open the file first."],
   ["AttributeError", /^Can only use \.dt accessor/, "This column is not made of dates yet. Convert it first: pd.to_datetime(df[\"day\"])."],
   ["AttributeError", /^Can only use \.str accessor/, "This column is not made of texts. Convert it first with .astype(str)."],
+  ["ModuleNotFoundError", /could not be loaded here/, "Your import is right: the package did not arrive. Check the connection, then press Run again."],
   ["ModuleNotFoundError", /is not installed in this copy/, "Your import is right, but this copy of the workspace does not have the package. The message says how to add it."],
   ["ImportError", /^cannot import name '(\w+)' from '([\w.]+)'/, (m) => `${m[2]} has nothing named ${m[1]}. Check the spelling; if one of your own files is also called ${m[2]}.py, rename it.`],
   // Tables: pandas, NumPy, SQL

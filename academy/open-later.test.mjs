@@ -76,3 +76,13 @@ test("a backup of a newer version is readable, and what waits travels with it", 
   assert.deepEqual(Object.keys(target.pending), [known]);
   assert.deepEqual(target.openLater, { [later]: s.pending[later] });
 });
+
+test("an open exercise filed under another mode is refused: every lesson would stop on it", () => {
+  const s = P.load({}).state;
+  P.begin(s, "pro");
+  assert.doesNotThrow(() => P.validate(s));
+  s.pending.pro.mode = "other";
+  assert.throws(() => P.validate(s), /pending attempt/);
+  delete s.pending.pro.mode; // older saves do not name it
+  assert.doesNotThrow(() => P.validate(s));
+});

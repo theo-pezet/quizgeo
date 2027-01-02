@@ -350,3 +350,4 @@ def restore_baseline():
     for folder in ("/tmp", "/home/learner"):
         shutil.rmtree(folder, ignore_errors=True)
         os.makedirs(folder, exist_ok=True)
+# end of file
