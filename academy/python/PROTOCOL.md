@@ -45,7 +45,7 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 |---|---|
 | `starting` | Sent once, at the first `hello`: the runner page is up, Python may still be loading. Lets Academy tell "the runner page never answered" from "Python is slow to load" |
 | `ready {pyodide, loadMs, isolated, interrupt}` | Python is loaded |
-| `failed {reason}` | Python could not be loaded (the worker failed twice). Since the runner cache `…-v7`, a cut download of `pyodide.asm.wasm` counts as a failure at once, instead of after 60 s |
+| `failed {reason}` | Python could not be loaded (the worker failed twice). Since the runner cache `…-v7`, a cut download of `pyodide.asm.wasm` counts as a failure at once, instead of after 60 s; a package lost on the way ends the run with `ModuleNotFoundError: … could not be loaded here`; and a file cut on the way is never stored for the next starts (size of Pyodide's files, last line `end of file` of ours) |
 | `stdout` / `stderr {id, text}` | Output, in blocks of at most 16,000 characters, 100,000 per run in total, then a truncation note |
 | `tests {id, results:[{name, doc, ok, message, file?}], own}` | At most 50 results, each text field capped; `own: true` for a project's own test files (`file` names the test file) |
 | `started {id}` | Added with the runner cache `…-v6`: Python is up and the program begins. Before it, Academy waits 60 s more: each check starts a fresh Python |

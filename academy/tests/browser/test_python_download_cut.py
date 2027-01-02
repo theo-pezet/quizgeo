@@ -1,22 +1,49 @@
 """The biggest file of Python is lost on the way: say so at once, and Try again works when the network is back."""
+import http.server
+import os
+import socket
+
+import pytest
+
 from conftest import act
 from test_python import origins, pybrowser, wait_until  # noqa: F401
 from test_python_first_lines import open_python
 
+WASM = "/pyodide/pyodide.asm.wasm"
 
-def test_a_cut_download_is_said_and_can_be_tried_again(pybrowser, origins):  # noqa: F811
+
+# Half: Firefox takes it for the whole file, and must not keep it for the next starts.
+@pytest.mark.parametrize("lost, sent", [(WASM, "nothing"), (WASM, "half"), ("/harness.py", "half")])
+def test_a_cut_download_is_said_and_can_be_tried_again(pybrowser, origins, monkeypatch, lost, sent):  # noqa: F811
+    serve = http.server.SimpleHTTPRequestHandler.do_GET
+
+    def cut(self):  # by the server itself: a route of Playwright can miss the requests of a worker
+        if not self.path.startswith(lost):
+            return serve(self)
+        if sent == "half":
+            path = self.translate_path(self.path)
+            size = os.path.getsize(path)
+            self.send_response(200)
+            self.send_header("Content-Type", self.guess_type(path))
+            self.send_header("Content-Length", str(size))
+            self.end_headers()
+            with open(path, "rb") as f:
+                self.wfile.write(f.read(size // 2))
+        self.connection.shutdown(socket.SHUT_RDWR)
+        self.close_connection = True
+
     ctx = pybrowser.new_context()
     try:
         p = ctx.new_page()
         p.set_default_timeout(20000)
-        ctx.route("**/pyodide.asm.wasm*", lambda route: route.abort())
+        monkeypatch.setattr(http.server.SimpleHTTPRequestHandler, "do_GET", cut)
         p.goto(origins[0] + "/")
         p.wait_for_selector("#nav button")
         open_python(p)
         act(p, "py-open-py0.first-print")
-        wait_until(p, "document.getElementById('pyStatus')?.textContent === 'Python did not start'", 25000)
+        wait_until(p, "document.getElementById('pyStatus')?.textContent === 'Python did not start'", 30000)
         assert "Python could not be loaded" in p.inner_text("#pyExplain")
-        ctx.unroute("**/pyodide.asm.wasm*")
+        monkeypatch.undo()
         act(p, "py-retry")
         wait_until(p, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
     finally:
