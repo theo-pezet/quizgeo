@@ -18,8 +18,8 @@ import type { Feedback } from './useSession';
 /** Couleurs de la barre du bas selon la réponse (fond, bordure, texte). */
 export function feedbackTone(colors: ReturnType<typeof useColors>, correct: boolean) {
   return correct
-    ? { background: colors.successSoft, border: colors.success, text: colors.success }
-    : { background: colors.dangerSoft, border: colors.danger, text: colors.danger };
+    ? { background: colors.successSoft, border: colors.success, text: colors.successText }
+    : { background: colors.dangerSoft, border: colors.danger, text: colors.dangerText };
 }
 
 /**
@@ -189,7 +189,7 @@ function AskRow({ feedback, exercise, unitTitle, tint }: { feedback: Feedback; e
             accessibilityRole="button"
             hitSlop={8}
             style={[styles.askBtn, { borderColor: reason === 'ban' ? colors.danger : colors.border }]}>
-            <Text variant="small" style={{ color: reason === 'ban' ? colors.danger : colors.textSecondary, fontWeight: '700' }}>
+            <Text variant="small" style={{ color: reason === 'ban' ? colors.dangerText : colors.textSecondary, fontWeight: '700' }}>
               {t(`session.aside.${reason}`)}
             </Text>
           </Pressable>

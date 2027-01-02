@@ -1,15 +1,16 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { duelsFor } from '@/content/duels';
 import { useContent } from '@/content/useContent';
 import { applyDuel, countGuided, creditStudy, guidedLeft, toDayKey, withLimit } from '@/game';
+import { exitSession } from '@/features/session/exit';
 import { useT } from '@/i18n';
 import { haptics } from '@/lib/haptics';
 import { sounds } from '@/lib/sounds';
 import { useProgress } from '@/store/progress';
-import { Button, FadeUp, Icon, ProgressBar, Screen, Text, radius, space, tint, useColors } from '@/ui';
+import { Button, FadeUp, Icon, ProgressBar, Screen, Text, ink, radius, soft, space, useColors, useIsDark } from '@/ui';
 
 /**
  * Les duels : deux notions que l'apprenant confond, un indice, un choix,
@@ -17,6 +18,7 @@ import { Button, FadeUp, Icon, ProgressBar, Screen, Text, radius, space, tint, u
  */
 export default function DuelsRoute() {
   const colors = useColors();
+  const dark = useIsDark();
   const t = useT();
   const { CARD_BY_ID, SUBJECT_BY_ID } = useContent();
   const today = toDayKey(new Date());
@@ -38,7 +40,7 @@ export default function DuelsRoute() {
   if (!item) {
     const done = index > 0;
     return (
-      <Screen footer={<Button label={t('common.back')} onPress={() => router.back()} />}>
+      <Screen footer={<Button label={t('common.back')} onPress={exitSession} />}>
         <View style={styles.center}>
           <Text style={styles.big}>{done ? '🥊' : '🌿'}</Text>
           <Text variant="h2" style={styles.centerText}>
@@ -82,7 +84,7 @@ export default function DuelsRoute() {
   return (
     <Screen footer={answered ? <Button label={t('common.continue')} color={accent} onPress={next} /> : undefined}>
       <View style={styles.top}>
-        <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.close')}>
+        <Pressable onPress={exitSession} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.close')}>
           <Icon name="close" size={26} color={colors.textSecondary} />
         </Pressable>
         <View style={styles.bar}>
@@ -93,7 +95,7 @@ export default function DuelsRoute() {
         </Text>
       </View>
 
-      <Text variant="small" style={{ color: accent }}>
+      <Text variant="small" style={{ color: ink(accent, dark) }}>
         {t('duels.tag')}
       </Text>
       <Text variant="h2">{t(item.source === 'example' ? 'duels.prompt.example' : 'duels.prompt.definition')}</Text>
@@ -129,11 +131,11 @@ export default function DuelsRoute() {
 
       {answered && (
         <FadeUp style={styles.compare}>
-          <Text variant="bodyBold" style={{ color: correct ? colors.success : colors.danger }}>
+          <Text variant="bodyBold" style={{ color: correct ? colors.successText : colors.dangerText }}>
             {correct ? t('duels.right') : t('duels.wrong')}
           </Text>
           {[item.target, item.other].map((card) => (
-            <View key={card.id} style={[styles.side, { backgroundColor: tint(card.id === item.target.id ? colors.success : accent, 0.92), borderLeftColor: card.id === item.target.id ? colors.success : accent }]}>
+            <View key={card.id} style={[styles.side, { backgroundColor: soft(card.id === item.target.id ? colors.success : accent, dark), borderLeftColor: card.id === item.target.id ? colors.success : accent }]}>
               <Text variant="bodyBold">{card.term}</Text>
               <Text variant="small">{card.definition}</Text>
               {card.example ? (

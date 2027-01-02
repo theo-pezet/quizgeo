@@ -45,7 +45,7 @@ export function StudyPlanCard({ study, subjects, onPick }: { study: StudyState; 
             {t('study.detail', { done: Math.min(done, target), target })}
           </Text>
           {study.debtMinutes > 0 && !met && (
-            <Text variant="small" style={{ color: colors.danger }}>
+            <Text variant="small" style={{ color: colors.dangerText }}>
               {t('study.debt', { n: study.debtMinutes })}
             </Text>
           )}
@@ -64,7 +64,7 @@ export function StudyPlanCard({ study, subjects, onPick }: { study: StudyState; 
               <Text variant="small" style={styles.lineLabel}>
                 {info.emoji} {info.title}
               </Text>
-              <Text variant="small" style={{ color: ok ? colors.success : colors.textSecondary }}>
+              <Text variant="small" style={{ color: ok ? colors.successText : colors.textSecondary }}>
                 {t('study.line', { done: Math.min(line.doneMinutes, line.targetMinutes), target: line.targetMinutes })}
               </Text>
             </View>

@@ -1,8 +1,9 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { Preview } from '@/features/sandbox/Preview';
+import { exitSession } from '@/features/session/exit';
 import { useT, type Key } from '@/i18n';
 import { buildSandboxDoc, type SandboxLang } from '@/lib/sandbox';
 import { Button, Icon, Screen, Text, font, radius, space, useColors } from '@/ui';
@@ -44,7 +45,7 @@ export default function SandboxRoute() {
   return (
     <Screen>
       <View style={styles.top}>
-        <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.close')}>
+        <Pressable onPress={exitSession} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.close')}>
           <Icon name="close" size={26} color={colors.textSecondary} />
         </Pressable>
         <Text variant="h2" style={styles.grow}>

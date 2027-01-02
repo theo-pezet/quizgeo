@@ -5,6 +5,9 @@
 export const en = {
   'common.continue': 'Continue',
   'common.back': 'Back',
+  'notFound.title': 'This page does not exist',
+  'notFound.body': 'The link may be old or incomplete. Your progress is safe.',
+  'notFound.home': 'Back to my path',
   'common.close': 'Close',
   'common.ok': 'OK',
   'common.cancel': 'Cancel',

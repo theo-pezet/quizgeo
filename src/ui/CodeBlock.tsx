@@ -34,8 +34,8 @@ export function CodeBlock({ code, output }: { code: CodeBlockType; output?: stri
       </Text>
       {output !== undefined && (
         <View style={[styles.out, { borderTopColor: colors.border }]}>
-          <Text style={[styles.lang, { color: colors.success }]}>{'>'} {t('session.code.output')}</Text>
-          <Text style={[mono, { color: colors.success }]} selectable>
+          <Text style={[styles.lang, { color: colors.successText }]}>{'>'} {t('session.code.output')}</Text>
+          <Text style={[mono, { color: colors.successText }]} selectable>
             {output}
           </Text>
         </View>

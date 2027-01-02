@@ -32,7 +32,7 @@ export function ClozeView({ exercise, onAnswer, locked }: Props) {
         <Text
           variant="bodyBold"
           style={{
-            color: locked ? (picked === exercise.answer ? colors.success : colors.danger) : colors.primary,
+            color: locked ? (picked === exercise.answer ? colors.successText : colors.dangerText) : colors.primary,
             textDecorationLine: 'underline',
           }}>
           {picked ?? '______'}
@@ -40,7 +40,7 @@ export function ClozeView({ exercise, onAnswer, locked }: Props) {
         {after}
       </Text>
       {locked && picked !== exercise.answer && (
-        <Text variant="small" style={{ color: colors.success }}>
+        <Text variant="small" style={{ color: colors.successText }}>
           {t('session.cloze.answer', { answer: exercise.answer })}
         </Text>
       )}

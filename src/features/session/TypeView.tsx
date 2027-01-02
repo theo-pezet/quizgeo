@@ -41,7 +41,7 @@ export function TypeView({ exercise, onAnswer, locked }: Props) {
 
   return (
     <View style={styles.wrap}>
-      <Text variant="small" style={{ color: colors.gold }}>
+      <Text variant="small" style={{ color: colors.goldText }}>
         {t('session.typed.mode')}
       </Text>
       <Text variant="h2">{exercise.prompt}</Text>
@@ -71,7 +71,7 @@ export function TypeView({ exercise, onAnswer, locked }: Props) {
         ]}
       />
       {(doubt || (locked && !correct)) && (
-        <Text variant="bodyBold" style={{ color: colors.success }}>
+        <Text variant="bodyBold" style={{ color: colors.successText }}>
           {t('session.typed.expected', { answer: exercise.typed.answer })}
         </Text>
       )}

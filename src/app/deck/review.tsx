@@ -1,4 +1,4 @@
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
 
@@ -8,13 +8,14 @@ import { useContent } from '@/content/useContent';
 import { useActiveSubjects } from '@/content/useSubjects';
 import { DAILY_DECK_CAP, DAILY_NEW_CARDS, DECK_THINK_MS, applyCardReview, applySessionEnd, composeDeckSession, guidedLeft, interleaveBy, pickCardFace, previewIntervals, shouldRelearn, toDayKey, withLimit, type CardFace, type Grade } from '@/game';
 import { AskButtons } from '@/features/session/AskButtons';
+import { exitSession } from '@/features/session/exit';
 import { useT, type Key, type T } from '@/i18n';
 import { buildCardPrompt, deviceLocale } from '@/lib/askClaude';
 import { looksLikeCode } from '@/lib/code';
 import { confirm } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
 import { useProgress } from '@/store/progress';
-import { Button, Card, FadeUp, Icon, ProgressBar, Screen, Text, radius, shade, space, tint, useColors } from '@/ui';
+import { Button, Card, FadeUp, Icon, ProgressBar, Screen, Text, ink, radius, shade, soft, space, tint, useColors, useIsDark } from '@/ui';
 
 function intervalLabel(t: T, days: number): string {
   if (days === 0) return t('deck.interval.today');
@@ -25,6 +26,7 @@ function intervalLabel(t: T, days: number): string {
 
 export default function DeckReviewRoute() {
   const colors = useColors();
+  const dark = useIsDark();
   const t = useT();
   const { CARD_BY_ID, EXERCISES, SUBJECT_BY_ID, cardIdsOf } = useContent();
   const active = useActiveSubjects();
@@ -119,7 +121,7 @@ export default function DeckReviewRoute() {
   const quit = () => {
     const done = index;
     if (done === 0) {
-      router.back();
+      exitSession();
       return;
     }
     confirm(t('deck.stop.title'), t('deck.stop.body', { count: done }), () => finish(done, done - counts.again));
@@ -144,7 +146,7 @@ export default function DeckReviewRoute() {
     const total = queue.length;
     const reviewed = counts.again + counts.hard + counts.good + counts.easy;
     return (
-      <Screen footer={<Button label={t('deck.done.back')} onPress={() => router.back()} />}>
+      <Screen footer={<Button label={t('deck.done.back')} onPress={() => exitSession()} />}>
         <View style={styles.hero}>
           <Text style={styles.big}>🃏</Text>
           <Text variant="title" style={styles.term}>
@@ -167,7 +169,7 @@ export default function DeckReviewRoute() {
   if (!card || !preview) {
     const capped = guidedLeft(useProgress.getState().progress, today).deck === 0;
     return (
-      <Screen footer={<Button label={t('common.back')} onPress={() => router.back()} />}>
+      <Screen footer={<Button label={t('common.back')} onPress={() => exitSession()} />}>
         <Text variant="h2">{t(capped ? 'deck.capped.title' : 'deck.empty.title')}</Text>
         <Text variant="small" secondary>
           {capped ? t('deck.capped.body', { n: DAILY_DECK_CAP }) : t('deck.empty.body')}
@@ -198,10 +200,10 @@ export default function DeckReviewRoute() {
               onPress={() => grade(g)}
               style={({ pressed }) => [
                 styles.grade,
-                { backgroundColor: tint(tones[g], 0.88), borderColor: tones[g], borderBottomColor: shade(tones[g]) },
+                { backgroundColor: soft(tones[g], dark), borderColor: tones[g], borderBottomColor: shade(tones[g]) },
                 pressed && styles.pressed,
               ]}>
-              <Text variant="bodyBold" numberOfLines={1} style={{ color: shade(tones[g], 0.1) }}>
+              <Text variant="bodyBold" numberOfLines={1} style={{ color: dark ? tint(tones[g], 0.35) : shade(tones[g], 0.35) }}>
                 {t(`deck.grade.${g}`)}
               </Text>
               <Text variant="small" numberOfLines={1} secondary>
@@ -236,7 +238,7 @@ export default function DeckReviewRoute() {
         style={[styles.flash, { backgroundColor: colors.surface, borderColor: colors.border, borderBottomColor: colors.borderStrong }]}>
         <View style={styles.pills}>
           <View style={[styles.pill, { backgroundColor: tint(accent, 0.88) }]}>
-            <Text variant="small" style={[styles.pillText, { color: accent }]}>
+            <Text variant="small" style={[styles.pillText, { color: ink(accent, false) }]}>
               {subject ? `${subject.emoji} ${subject.title}` : card.subject}
             </Text>
           </View>
@@ -275,7 +277,7 @@ export default function DeckReviewRoute() {
           <FadeUp style={styles.back}>
             <View style={[styles.rule, { backgroundColor: colors.border }]} />
             {face === 'cloze' && material?.cloze && (
-              <Text variant="bodyBold" style={{ color: accent }}>
+              <Text variant="bodyBold" style={{ color: ink(accent, dark) }}>
                 {t('deck.face.missing', { answer: material.cloze.answer })}
               </Text>
             )}
@@ -284,7 +286,7 @@ export default function DeckReviewRoute() {
             </Text>
             {face === 'duel' && material?.duel && (
               <View style={[styles.example, { backgroundColor: colors.surfaceAlt, borderLeftColor: colors.danger }]}>
-                <Text variant="small" style={[styles.pillText, { color: colors.danger }]}>
+                <Text variant="small" style={[styles.pillText, { color: colors.dangerText }]}>
                   {t('deck.face.rival')}
                 </Text>
                 <Text variant="bodyBold">{material.duel.rival.term}</Text>
@@ -295,7 +297,7 @@ export default function DeckReviewRoute() {
             )}
             {card.example ? (
               <View style={[styles.example, { backgroundColor: colors.surfaceAlt, borderLeftColor: accent }]}>
-                <Text variant="small" style={[styles.pillText, { color: accent }]}>
+                <Text variant="small" style={[styles.pillText, { color: ink(accent, dark) }]}>
                   {t('deck.review.example')}
                 </Text>
                 <Text variant={looksLikeCode(card.example) ? 'mono' : 'small'} style={styles.exampleText}>
@@ -317,7 +319,8 @@ export default function DeckReviewRoute() {
 function FaceFront({ face, material, card, accent }: { face: CardFace; material: ReturnType<typeof faceMaterial> | null; card: { term: string }; accent: string }) {
   const t = useT();
   const colors = useColors();
-  const prompt = <Text variant="small" style={[styles.pillText, styles.term, { color: accent }]}>{t(`deck.face.${face}` as Key)}</Text>;
+  const dark = useIsDark();
+  const prompt = <Text variant="small" style={[styles.pillText, styles.term, { color: ink(accent, dark) }]}>{t(`deck.face.${face}` as Key)}</Text>;
   if (face === 'definition' && material?.definition) {
     return (
       <>

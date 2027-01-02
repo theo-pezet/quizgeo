@@ -106,6 +106,9 @@ const MIN_TERM_PROMPT = 40;
 const MAX_TYPED = 30;
 /** Longueur visée d'une définition dans une association. */
 const MATCH_MAX = 90;
+/** Longueurs acceptées pour une autre formulation de la définition. */
+const MATCH_ALT_MIN = 25;
+const MATCH_ALT_MAX = 120;
 
 /** « Terme : définition » selon la langue : espace insécable avant « : » en français, pas d'espace en anglais et en espagnol. */
 export function head(term: string, text: string, lang: CardLang = 'en'): string {
@@ -163,9 +166,20 @@ export function shownDefinition(card: Card, lang: CardLang = 'en', use: Definiti
   return d;
 }
 
-/** La définition raccourcie d'une carte, pour une association. */
+/**
+ * La définition d'une carte, pour une association : le début s'il forme une
+ * phrase entière, sinon son autre formulation, plus courte. Une phrase coupée
+ * au milieu (« … ») se comprend mal : dernier recours.
+ */
 export function matchDefinition(card: Card, lang: CardLang = 'en'): string {
-  return truncate(shownDefinition(card, lang).text, MATCH_MAX);
+  const full = shownDefinition(card, lang).text;
+  const short = truncate(full, MATCH_MAX);
+  if (!short.endsWith('…')) return short;
+  for (const alt of card.alts ?? []) {
+    const text = shownDefinition({ ...card, definition: alt }, lang).text;
+    if (usefulLength(text) >= MATCH_ALT_MIN && text.length <= MATCH_ALT_MAX && !mentionsTerm(text, variantsOf(card, lang))) return text;
+  }
+  return short;
 }
 
 /**

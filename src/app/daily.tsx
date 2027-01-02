@@ -31,6 +31,7 @@ import {
   type GuidedBlock,
   type GuidedPlan,
 } from '@/game';
+import { exitSession } from '@/features/session/exit';
 import { useT } from '@/i18n';
 import { useProgress } from '@/store/progress';
 import { useVisibleProgress } from '@/store/useVisibleProgress';
@@ -196,7 +197,7 @@ export default function DailyRoute() {
       <Screen
         footer={
           <View style={styles.footer}>
-            <Button label={t('guided.recap.finish')} onPress={() => router.back()} />
+            <Button label={t('guided.recap.finish')} onPress={exitSession} />
             {block.kind !== 'done' && <Button label={t('guided.recap.more')} tone="secondary" onPress={() => setRecapOpen(false)} />}
           </View>
         }>
@@ -236,14 +237,14 @@ export default function DailyRoute() {
           onPress={start}
         />
       )}
-      <Button label={t('guided.stop')} tone="secondary" onPress={() => (worked ? setRecapOpen(true) : router.back())} />
+      <Button label={t('guided.stop')} tone="secondary" onPress={() => (worked ? setRecapOpen(true) : exitSession())} />
     </View>
   );
 
   return (
     <Screen footer={footer}>
       <View style={styles.top}>
-        <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.close')}>
+        <Pressable onPress={exitSession} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.close')}>
           <Icon name="close" size={26} color={colors.textSecondary} />
         </Pressable>
         <Text variant="title">{t('guided.title')}</Text>

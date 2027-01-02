@@ -61,7 +61,7 @@ export function OrderView({ exercise, onAnswer, locked }: Props) {
       </View>
       {locked && !isCorrect && (
         <View style={[styles.solution, { backgroundColor: colors.successSoft }]}>
-          <Text variant="small" style={{ color: colors.success }}>
+          <Text variant="small" style={{ color: colors.successText }}>
             {t('session.order.solution')}
           </Text>
           {exercise.steps.map((s, i) => (

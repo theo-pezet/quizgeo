@@ -169,7 +169,7 @@ export default function PathScreen() {
         {picked.description}
       </Text>
       {(traitsFull[picked.id] ?? 0) > pickedTraits && (
-        <Text variant="small" style={{ color: colors.danger }}>
+        <Text variant="small" style={{ color: colors.dangerText }}>
           {t('path.unit.cracked')}
         </Text>
       )}
@@ -196,7 +196,7 @@ export default function PathScreen() {
         />
       ) : (
         <>
-          <Text variant="small" style={{ color: colors.danger }}>
+          <Text variant="small" style={{ color: colors.dangerText }}>
             {t('path.unit.locked')}
           </Text>
           <Button label={t('path.unit.skipButton')} tone="secondary" onPress={() => startUnit(picked, true)} />

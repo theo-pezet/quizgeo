@@ -218,7 +218,7 @@ export default function BlitzRoute() {
         <View style={styles.bar}>
           <ProgressBar ratio={left / BLITZ_SECONDS} color={left <= 10 ? colors.danger : color} height={14} />
         </View>
-        <Text variant="bodyBold" style={{ color: left <= 10 ? colors.danger : colors.text }}>
+        <Text variant="bodyBold" style={{ color: left <= 10 ? colors.dangerText : colors.text }}>
           {t('common.seconds', { value: Math.max(0, left) })}
         </Text>
       </View>

@@ -249,7 +249,7 @@ function Extras({ result: r, streak }: { result: SessionEndResult; streak: numbe
             {row.gems !== undefined && (
               <>
                 <Icon name="diamond" size={14} color={colors.gem} />
-                <Text variant="small" style={{ color: colors.gem }}>
+                <Text variant="small">
                   {row.gems}
                 </Text>
               </>

@@ -346,7 +346,7 @@ export default function ProfileScreen() {
           })}
         </View>
         {lastSubjectWarning && (
-          <Text variant="small" style={{ color: colors.danger }} accessibilityLiveRegion="polite">
+          <Text variant="small" style={{ color: colors.dangerText }} accessibilityLiveRegion="polite">
             {t('profile.subjects.last')}
           </Text>
         )}

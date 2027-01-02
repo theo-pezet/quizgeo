@@ -9,7 +9,7 @@ export { ProgressBar } from './ProgressBar';
 export { Screen } from './Screen';
 export { Stat } from './Stat';
 export { Text } from './Text';
-export { font, fonts, ink, palette, radius, shade, space, tint, useColors, useIsDark } from './tokens';
+export { font, fonts, ink, palette, radius, shade, soft, space, tint, useColors, useIsDark } from './tokens';
 export { Tutorial } from './Tutorial';
 export { MonthlyCard } from './MonthlyCard';
 export { StudyPlanCard, StudyReportCard } from './StudyPlanCard';

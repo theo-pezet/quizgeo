@@ -7,7 +7,7 @@ import { STUDY_GOAL_CHOICES, setStudyGoal } from '@/game';
 import { useT } from '@/i18n';
 import { requestReminderPermission } from '@/lib/notifications';
 import { useProgress, useSettings } from '@/store/progress';
-import { Button, FadeUp, Icon, Pop, ProgressBar, Screen, Text, radius, shade, space, tint, useColors, useIsDark } from '@/ui';
+import { Button, FadeUp, Icon, Pop, ProgressBar, Screen, Text, radius, soft, space, useColors, useIsDark } from '@/ui';
 
 const HOURS = [8, 12, 19, 21];
 const STEPS = 5;
@@ -26,7 +26,7 @@ export default function OnboardingScreen() {
   const dark = useIsDark();
   // Fond d'une carte choisie : teinte claire en thème clair, teinte sombre en
   // thème sombre (sinon texte clair sur fond clair, illisible).
-  const selected = (c: string) => (dark ? shade(c, 0.65) : tint(c, 0.88));
+  const selected = (c: string) => soft(c, dark);
   const t = useT();
   const { replay } = useLocalSearchParams<{ replay?: string }>();
   const isReplay = replay === '1';

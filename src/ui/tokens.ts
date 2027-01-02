@@ -20,6 +20,10 @@ export interface Colors {
   primary: string;
   primaryText: string;
   success: string;
+  /** Les mêmes, assez contrastées pour du petit texte. */
+  successText: string;
+  dangerText: string;
+  goldText: string;
   successSoft: string;
   danger: string;
   dangerSoft: string;
@@ -42,6 +46,9 @@ export const palette: Record<'light' | 'dark', Colors> = {
     primary: '#2E2A6B',
     primaryText: '#FFFFFF',
     success: '#1FA463',
+    successText: '#177B4A',
+    dangerText: '#AA3345',
+    goldText: '#8A6700',
     successSoft: '#DDF6E8',
     danger: '#E2445C',
     dangerSoft: '#FCE3E8',
@@ -62,6 +69,9 @@ export const palette: Record<'light' | 'dark', Colors> = {
     primary: '#9C93FF',
     primaryText: '#14131C',
     success: '#3DD68C',
+    successText: '#3DD68C',
+    dangerText: '#FF6B84',
+    goldText: '#FFC933',
     successSoft: '#123B27',
     danger: '#FF6B84',
     dangerSoft: '#4A1C27',
@@ -94,6 +104,11 @@ export function useIsDark(): boolean {
  */
 export function ink(hex: string, dark: boolean): string {
   return dark ? tint(hex, 0.35) : shade(hex, 0.2);
+}
+
+/** Une couleur vive employée comme FOND doux sous du texte : pâle en thème clair, profonde en thème sombre. */
+export function soft(hex: string, dark: boolean): string {
+  return dark ? shade(hex, 0.65) : tint(hex, 0.88);
 }
 
 /** Une teinte plus sombre de la même couleur, pour le relief des boutons. */

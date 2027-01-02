@@ -45,7 +45,7 @@ export function QuestsCard({ quests }: { quests: Quest[] }) {
             </Text>
             <View style={styles.reward}>
               <Icon name="diamond" size={13} color={colors.gem} />
-              <Text variant="small" style={{ color: colors.gem }}>
+              <Text variant="small">
                 {q.reward}
               </Text>
             </View>

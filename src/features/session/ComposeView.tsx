@@ -72,7 +72,7 @@ export function ComposeView({ exercise, onAnswer, locked }: Props) {
       </View>
       {locked && !isCorrect && (
         <View style={[styles.solution, { backgroundColor: colors.successSoft }]}>
-          <Text variant="small" style={{ color: colors.success }}>
+          <Text variant="small" style={{ color: colors.successText }}>
             {t('session.compose.solution')}
           </Text>
           <Text style={[font.mono, { color: colors.text }]}>{joined(exercise.tokens)}</Text>
