@@ -32029,6 +32029,66 @@
    "alts": [
     "Estimating the effect of posters, radio or TV, where nobody clicks."
    ]
+  },
+  {
+   "id": "marketing-x-aeo",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "AEO (Answer Engine Optimization)",
+   "definition": "Preparing content so that it is used as a direct answer. Many people treat it as a synonym of GEO; others keep it for short answers, such as the box at the top of a results page.",
+   "example": "A plumber’s page on leaks opens with “Shut off the main valve first”, then gives the details.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Shaping pages so that a search engine or an AI tool can take a short, direct reply from them."
+   ]
+  },
+  {
+   "id": "marketing-x-llmo-and-aio",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "LLMO and AIO",
+   "definition": "Two other names for being visible in what AI tools write, close to GEO. Neither has an official definition. The second can also refer to Google’s AI summaries, so ask what the person has in mind.",
+   "example": "A client reads one of these names in an offer and asks: is it for all AI tools, or only for the summaries on Google?",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Two labels for the work of being picked up by language models. One of them is also used for Google’s AI summaries."
+   ]
+  },
+  {
+   "id": "marketing-x-cro",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "debutant",
+   "term": "CRO (Conversion Rate Optimization)",
+   "definition": "Work that aims to get a larger share of visitors to act, for example to buy or sign up. It relies on the traffic you already have: find what blocks people, fix it, then test.",
+   "example": "With 10,000 visits a month, a shop goes from 200 to 250 orders after making delivery costs clear. It bought no extra ads.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Getting more sales or signups from the same number of visitors, by removing what stops them."
+   ]
+  },
+  {
+   "id": "marketing-x-sxo",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "intermediaire",
+   "term": "SXO (Search Experience Optimization)",
+   "definition": "Handling SEO, ease of use and conversion together, so that people find you, get what they came for and take the next step easily. There is no official definition of this term.",
+   "example": "A hotel ranks 2nd on Google, but people leave because the price is hidden. It shows the price first, and bookings rise.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Looking after the whole path of a visitor, from the results page to the final action, and not only the ranking."
+   ]
   }
  ]
 }

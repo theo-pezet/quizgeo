@@ -7,6 +7,7 @@
 
 import addedKeysV1_5 from './data/added-keys-v1.5.json';
 import addedKeysV1_8 from './data/added-keys-v1.8.json';
+import addedKeysAcronyms from './data/added-keys-acronyms.json';
 import addedKeysGeo from './data/added-keys-geo.json';
 import addedKeysIa from './data/added-keys-ia.json';
 import addedKeysMarketing from './data/added-keys-marketing.json';
@@ -114,6 +115,9 @@ export const ADDED_KEYS_REPAIR: Readonly<Record<string, readonly string[]>> = ad
 /** v15 : les cartes en double retirées du Deck, ancienne carte → carte gardée (liste FIGÉE à la sortie). */
 export const MERGED_CARDS: Readonly<Record<string, string>> = mergedCards;
 
+/** v16 : les cartes AEO, LLMO et AIO, CRO et SXO (liste FIGÉE à la sortie). */
+export const ADDED_KEYS_ACRONYMS: Readonly<Record<string, readonly string[]>> = addedKeysAcronyms;
+
 /** La mémoire d'une carte en double passe à la carte gardée, si celle-ci n'a encore rien. */
 export function mergeCards(progress: Progress, merged: Readonly<Record<string, string>>): Progress {
   const from = Object.keys(merged).filter((id) => progress.cards[id] !== undefined);
@@ -218,5 +222,6 @@ export function migratePersistedProgress(raw: unknown, fromVersion: number): Pro
   if (fromVersion < 13) progress = grandfatherNewExercises(progress, ADDED_KEYS_SECU);
   if (fromVersion < 14) progress = keepCrownsV14(progress);
   if (fromVersion < 15) progress = mergeCards(grandfatherNewExercises(progress, ADDED_KEYS_REPAIR), MERGED_CARDS);
+  if (fromVersion < 16) progress = grandfatherNewExercises(progress, ADDED_KEYS_ACRONYMS);
   return progress;
 }

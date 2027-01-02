@@ -9746,6 +9746,7 @@
 "marketing-x-ai-content-review",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
 "marketing-x-stage-conversion",
@@ -10788,6 +10789,7 @@
 "marketing-view-through-conversion",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
 "marketing-x-stage-conversion",
@@ -10804,6 +10806,7 @@
 "marketing-view-through-conversion",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
 "marketing-x-stage-conversion",
@@ -10820,6 +10823,7 @@
 "marketing-view-through-conversion",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
 "marketing-x-stage-conversion",
@@ -11337,11 +11341,14 @@
 "marketing-programmatic-creative",
 "marketing-spo-supply-path-optimization",
 "marketing-voice-search-optimization",
+"marketing-x-aeo",
 "marketing-x-aso",
 "marketing-x-creative-as-targeting",
 "marketing-x-creative-testing",
+"marketing-x-cro",
 "marketing-x-liste-dynamique",
-"marketing-x-product-page-optimization"
+"marketing-x-product-page-optimization",
+"marketing-x-sxo"
 ],
 "marketing-dynamic-pricing": [
 "marketing-dynamic-content",
@@ -11805,6 +11812,7 @@
 "marketing-view-through-conversion",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
 "marketing-x-stage-conversion",
@@ -12536,6 +12544,7 @@
 "marketing-view-through-conversion",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
 "marketing-x-stage-conversion",
@@ -12757,6 +12766,7 @@
 "marketing-view-through-conversion",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-eaa-exemption",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-micro-segmentation-limits",
@@ -14133,8 +14143,11 @@
 "marketing-conversion-path",
 "marketing-dynamic-creative-optimization-dco",
 "marketing-voice-search-optimization",
+"marketing-x-aeo",
 "marketing-x-aso",
-"marketing-x-product-page-optimization"
+"marketing-x-cro",
+"marketing-x-product-page-optimization",
+"marketing-x-sxo"
 ],
 "marketing-sponsorship": [
 "marketing-x-renew-or-leave-sponsorship",
@@ -14447,6 +14460,7 @@
 "marketing-x-blended-view",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-four-cs",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
@@ -14485,11 +14499,14 @@
 "marketing-share-of-voice-sov",
 "marketing-spo-supply-path-optimization",
 "marketing-voice-of-the-customer-voc",
+"marketing-x-aeo",
 "marketing-x-ai-share-of-voice",
 "marketing-x-aso",
+"marketing-x-cro",
 "marketing-x-esov-excess-share-of-voice",
 "marketing-x-product-page-optimization",
 "marketing-x-share-of-voice-rule",
+"marketing-x-sxo",
 "marketing-x-tone-of-voice"
 ],
 "marketing-webhook": [
@@ -14685,6 +14702,27 @@
 "marketing-robots-txt",
 "marketing-x-llms-txt"
 ],
+"marketing-x-aeo": [
+"marketing-dynamic-creative-optimization-dco",
+"marketing-spo-supply-path-optimization",
+"marketing-voice-search-optimization",
+"marketing-x-ai-answer-eligibility",
+"marketing-x-ai-share-of-voice",
+"marketing-x-answer-engines-compared",
+"marketing-x-answer-first",
+"marketing-x-aso",
+"marketing-x-clear-headings-and-answers",
+"marketing-x-cro",
+"marketing-x-geo-aeo",
+"marketing-x-images-and-video",
+"marketing-x-keyword-stuffing-in-ai-answers",
+"marketing-x-llmo-and-aio",
+"marketing-x-missing-answers-gap",
+"marketing-x-no-fixed-rank",
+"marketing-x-nosnippet-and-ai-answers",
+"marketing-x-product-page-optimization",
+"marketing-x-sxo"
+],
 "marketing-x-affiliate-creators": [
 "marketing-affiliate-commission",
 "marketing-affiliate-marketing",
@@ -14724,6 +14762,7 @@
 "marketing-x-phone-prospecting-2026"
 ],
 "marketing-x-ai-answer-eligibility": [
+"marketing-x-aeo",
 "marketing-x-ai-share-of-voice",
 "marketing-x-answer-engines-compared",
 "marketing-x-answer-first",
@@ -14757,6 +14796,7 @@
 "marketing-share-of-voice-sov",
 "marketing-voice-of-the-customer-voc",
 "marketing-voice-search-optimization",
+"marketing-x-aeo",
 "marketing-x-ai-answer-eligibility",
 "marketing-x-answer-engines-compared",
 "marketing-x-answer-first",
@@ -14813,6 +14853,7 @@
 "marketing-x-bcg-matrix"
 ],
 "marketing-x-answer-engines-compared": [
+"marketing-x-aeo",
 "marketing-x-ai-answer-eligibility",
 "marketing-x-ai-share-of-voice",
 "marketing-x-answer-first",
@@ -14832,6 +14873,7 @@
 "marketing-first-price-auction",
 "marketing-first-principles-thinking",
 "marketing-mobile-first-indexing",
+"marketing-x-aeo",
 "marketing-x-ai-answer-eligibility",
 "marketing-x-ai-share-of-voice",
 "marketing-x-answer-engines-compared",
@@ -15032,6 +15074,7 @@
 "marketing-dynamic-creative-optimization-dco",
 "marketing-spo-supply-path-optimization",
 "marketing-voice-search-optimization",
+"marketing-x-aeo",
 "marketing-x-app-icon",
 "marketing-x-app-install-campaigns",
 "marketing-x-app-name",
@@ -15040,6 +15083,7 @@
 "marketing-x-app-subtitle",
 "marketing-x-app-tracking-transparency",
 "marketing-x-brand-and-generic-app-searches",
+"marketing-x-cro",
 "marketing-x-custom-store-listings",
 "marketing-x-in-app-events",
 "marketing-x-play-store-vs-app-store",
@@ -15052,7 +15096,8 @@
 "marketing-x-store-listing-experiments",
 "marketing-x-store-localization",
 "marketing-x-store-ratings",
-"marketing-x-store-screenshots"
+"marketing-x-store-screenshots",
+"marketing-x-sxo"
 ],
 "marketing-x-asset-fame-uniqueness": [
 "marketing-ad-extensions-assets",
@@ -16297,6 +16342,7 @@
 "marketing-branding-vs-direct-response",
 "marketing-direct-mail",
 "marketing-direct-traffic",
+"marketing-x-aeo",
 "marketing-x-ai-answer-eligibility",
 "marketing-x-ai-share-of-voice",
 "marketing-x-answer-engines-compared",
@@ -16516,6 +16562,7 @@
 "marketing-micro-conversion",
 "marketing-view-through-conversion",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
 "marketing-x-stage-conversion",
@@ -16531,6 +16578,7 @@
 "marketing-micro-conversion",
 "marketing-view-through-conversion",
 "marketing-x-conversion-lift-test",
+"marketing-x-cro",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
 "marketing-x-stage-conversion",
@@ -16901,6 +16949,29 @@
 ],
 "marketing-x-critical-obstacle": [
 "marketing-x-critical-dependency"
+],
+"marketing-x-cro": [
+"marketing-assisted-conversion",
+"marketing-conversion",
+"marketing-conversion-path",
+"marketing-conversion-rate",
+"marketing-dynamic-creative-optimization-dco",
+"marketing-freemium-conversion-rate",
+"marketing-macro-conversion",
+"marketing-micro-conversion",
+"marketing-spo-supply-path-optimization",
+"marketing-view-through-conversion",
+"marketing-voice-search-optimization",
+"marketing-x-aeo",
+"marketing-x-aso",
+"marketing-x-conversion-lift-test",
+"marketing-x-conversion-values",
+"marketing-x-micro-goal-and-main-goal",
+"marketing-x-modeled-conversions",
+"marketing-x-product-page-optimization",
+"marketing-x-stage-conversion",
+"marketing-x-store-conversion-rate",
+"marketing-x-sxo"
 ],
 "marketing-x-cross-sell-upsell": [
 "marketing-ad-inventory",
@@ -17981,10 +18052,12 @@
 "marketing-x-social-media-reporting"
 ],
 "marketing-x-geo-aeo": [
+"marketing-x-aeo",
 "marketing-x-geo-blocking-rule",
 "marketing-x-geo-holdout-test",
 "marketing-x-geo-method",
 "marketing-x-geo-promises",
+"marketing-x-llmo-and-aio",
 "marketing-x-pages-locales",
 "marketing-x-seo-versus-geo"
 ],
@@ -18435,6 +18508,7 @@
 "marketing-x-youtube-seo"
 ],
 "marketing-x-images-and-video": [
+"marketing-x-aeo",
 "marketing-x-ai-answer-eligibility",
 "marketing-x-ai-share-of-voice",
 "marketing-x-answer-engines-compared",
@@ -18685,6 +18759,7 @@
 "marketing-long-tail-keyword",
 "marketing-lsi-keywords",
 "marketing-negative-keywords",
+"marketing-x-aeo",
 "marketing-x-ai-answer-eligibility",
 "marketing-x-ai-share-of-voice",
 "marketing-x-answer-engines-compared",
@@ -18905,6 +18980,10 @@
 "marketing-x-flux-google-shopping",
 "marketing-x-live-selling-basics",
 "marketing-x-training-versus-live-search"
+],
+"marketing-x-llmo-and-aio": [
+"marketing-x-aeo",
+"marketing-x-geo-aeo"
 ],
 "marketing-x-llms-txt": [
 "marketing-robots-txt",
@@ -19405,6 +19484,7 @@
 "marketing-view-through-conversion",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-eaa-exemption",
 "marketing-x-french-retail-players",
 "marketing-x-micro-segmentation-limits",
@@ -19450,6 +19530,7 @@
 "marketing-curiosity-gap",
 "marketing-keyword-gap-analysis",
 "marketing-order-gap-analysis",
+"marketing-x-aeo",
 "marketing-x-ai-answer-eligibility",
 "marketing-x-ai-share-of-voice",
 "marketing-x-answer-engines-compared",
@@ -19492,6 +19573,7 @@
 "marketing-view-through-conversion",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-stage-conversion",
 "marketing-x-store-conversion-rate"
@@ -19671,6 +19753,7 @@
 "marketing-x-no-fixed-rank": [
 "marketing-ad-rank",
 "marketing-keyword-ranking",
+"marketing-x-aeo",
 "marketing-x-ai-answer-eligibility",
 "marketing-x-ai-share-of-voice",
 "marketing-x-answer-engines-compared",
@@ -19691,6 +19774,7 @@
 "marketing-api-rate-limiting",
 "marketing-featured-snippet",
 "marketing-x-accessibility-overlay-limits",
+"marketing-x-aeo",
 "marketing-x-ai-answer-eligibility",
 "marketing-x-ai-share-of-voice",
 "marketing-x-answer-engines-compared",
@@ -19944,6 +20028,9 @@
 "marketing-x-accessibility-statement",
 "marketing-x-holding-statement",
 "marketing-x-positioning-statement"
+],
+"marketing-x-page-experience": [
+"marketing-x-sxo"
 ],
 "marketing-x-page-indexing-report": [
 "marketing-mobile-first-indexing",
@@ -20690,7 +20777,10 @@
 "marketing-dynamic-creative-optimization-dco",
 "marketing-spo-supply-path-optimization",
 "marketing-voice-search-optimization",
-"marketing-x-aso"
+"marketing-x-aeo",
+"marketing-x-aso",
+"marketing-x-cro",
+"marketing-x-sxo"
 ],
 "marketing-x-product-photos": [
 "marketing-x-business-profile-photos"
@@ -22403,6 +22493,7 @@
 "marketing-x-conversion-values",
 "marketing-x-country-distance",
 "marketing-x-credited-to-the-right-brand",
+"marketing-x-cro",
 "marketing-x-direct-and-indirect-channels",
 "marketing-x-employer-brand",
 "marketing-x-etapes-du-cycle-de-vie",
@@ -22478,6 +22569,7 @@
 "marketing-x-aso",
 "marketing-x-conversion-lift-test",
 "marketing-x-conversion-values",
+"marketing-x-cro",
 "marketing-x-custom-store-listings",
 "marketing-x-micro-goal-and-main-goal",
 "marketing-x-modeled-conversions",
@@ -22695,6 +22787,16 @@
 "marketing-x-plain-text-versus-designed-email",
 "marketing-x-prepared-way-back",
 "marketing-x-switching-costs"
+],
+"marketing-x-sxo": [
+"marketing-dynamic-creative-optimization-dco",
+"marketing-spo-supply-path-optimization",
+"marketing-voice-search-optimization",
+"marketing-x-aeo",
+"marketing-x-aso",
+"marketing-x-cro",
+"marketing-x-page-experience",
+"marketing-x-product-page-optimization"
 ],
 "marketing-x-tag-trigger-variable": [
 "marketing-behavioral-trigger",

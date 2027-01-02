@@ -44,7 +44,9 @@ Relecture : 5 et 6 par ChatGPT, les 6 autres deux fois par Claude. Les 8 correct
 
 L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données, d'après la presse) a inspiré un cas inventé de `sec-api-1` (extraction en masse), qui ne la nomme pas. Le chiffre de 35 millions de propriétaires n'est pas confirmé. impots.gouv.fr n'était pas annoncé comme touché ; sa fermeture du 31 décembre au 4 janvier était une maintenance prévue.
 
-**Bouton « Ask » (IA) dans les révisions de cartes : codé et essayé dans le navigateur le 2 janvier 2027, pas publié.** Demandé par le propriétaire. Il apparaît une fois la carte retournée, avec « Share » (`AskButtons`, partagé avec les leçons ; message : `buildCardPrompt`). Reste à faire : publier, seulement quand il écrit « Publie » pour ce travail, puis l'essayer sur son téléphone.
+**Bouton « Ask » (IA) dans les révisions de cartes : sur `main` et sur le site depuis le 2 janvier 2027 (`e7dd2e3`).** Demandé par le propriétaire. Il apparaît une fois la carte retournée, avec « Share » (`AskButtons`, partagé avec les leçons ; message : `buildCardPrompt`). Reste à faire : « Mise à jour à distance » (vérifier dans l'onglet Actions), puis l'essayer sur son téléphone.
+
+**Quatre cartes de sigles : écrites et contrôlées le 2 janvier 2027, pas publiées.** AEO, LLMO et AIO à la fin de `mkt-geo-1` ; CRO et SXO à la fin de `mkt-cro-1`. Aucun de ces sigles n'a de définition officielle, sauf l'usage courant de CRO : les cartes le disent. La progression passe en version 16 (`added-keys-acronyms.json`) pour que les couronnes acquises ne baissent pas. Publier seulement quand le propriétaire écrit « Publie » pour ce travail, après lui avoir conseillé une sauvegarde (Profile, Backup, Save to a file).
 
 **Idées proposées, pas demandées** : bannière « mise à jour prête », rappel de sauvegarde régulier, mise à jour des dépendances (`npm audit` : 22 alertes, surtout des outils de construction), page « introuvable » aux couleurs de l'app, effets de bord dans le `setState` de `useSession.next`, sessions de cartes commencées avant minuit (`startedAt` non transmis).
 

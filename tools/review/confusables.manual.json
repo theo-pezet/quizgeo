@@ -739,5 +739,10 @@
  [
   "python-x-exception",
   "python-x-runtime-error"
+ ],
+ [
+  "marketing-x-aeo",
+  "marketing-x-geo-aeo",
+  "marketing-x-llmo-and-aio"
  ]
 ]

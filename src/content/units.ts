@@ -76,7 +76,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-keyword-ranking', 'marketing-x-branded-and-non-branded-queries', 'marketing-x-seo-change-log', 'marketing-x-seo-forecast',
     'marketing-x-content-pruning',
   ] },
-  { id: 'mkt-geo-1', subjectId: 'marketing', title: 'GEO: how AI engines pick sources', description: 'How ChatGPT, Google, Perplexity, Claude and Copilot find pages, what makes a good source, and the myths to forget', cards: [
+  { id: 'mkt-geo-1', subjectId: 'marketing', title: 'GEO: how AI engines pick sources', description: 'How ChatGPT, Google, Perplexity, Claude and Copilot find pages, what makes a good source, the myths to forget, and the other names of GEO', cards: [
     'marketing-x-geo-aeo', 'marketing-x-seo-versus-geo', 'marketing-x-training-versus-live-search', 'marketing-x-grounding',
     'marketing-x-query-fan-out', 'marketing-x-ai-overviews', 'marketing-x-ai-mode', 'marketing-x-answer-engines-compared',
     'marketing-x-citation-versus-mention', 'marketing-x-fewer-clicks', 'marketing-x-information-gain', 'marketing-x-statistics-and-quotations',
@@ -84,6 +84,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-x-specific-claims', 'marketing-x-locked-content', 'marketing-x-fresh-and-accurate-facts', 'marketing-x-images-and-video',
     'marketing-x-product-and-business-data', 'marketing-x-brand-mentions', 'marketing-x-fake-mentions', 'marketing-x-one-page-per-variation',
     'marketing-x-structured-data-and-ai', 'marketing-x-llms-txt',
+    'marketing-x-aeo', 'marketing-x-llmo-and-aio',
   ] },
   { id: 'mkt-geo-2', subjectId: 'marketing', title: 'GEO: access and measurement', description: 'Which robots to allow, how to leave AI answers without leaving Google, and how to measure your presence honestly', cards: [
     'marketing-x-ai-answer-eligibility', 'marketing-x-search-generative-ai-control', 'marketing-x-nosnippet-and-ai-answers', 'marketing-x-google-extended',
@@ -156,13 +157,14 @@ export const UNITS: readonly Unit[] = [
     'ia-first-party-data', 'ia-zero-party-data',
   ] },
   { id: 'mkt-case-3', subjectId: 'marketing', title: 'Case studies: Ads and analytics', description: 'Falling ROAS, numbers that don’t add up, an A/B test too good to be true, a profit hidden behind a ROAS, a campaign cut too soon', cards: [] },
-  { id: 'mkt-cro-1', subjectId: 'marketing', title: 'Conversion and landing pages', description: 'Conversion rate, one page and one goal, value proposition, form length, visual hierarchy, trust, testimonials, exit intent and thank you pages', cards: [
+  { id: 'mkt-cro-1', subjectId: 'marketing', title: 'Conversion and landing pages', description: 'Conversion rate, one page and one goal, value proposition, form length, visual hierarchy, trust, testimonials, exit intent, thank you pages, CRO and SXO', cards: [
     'marketing-conversion-rate', 'marketing-landing-page', 'marketing-cta', 'marketing-call-to-value',
     'marketing-x-attention-ratio', 'marketing-x-value-proposition-test', 'marketing-micro-conversion', 'marketing-macro-conversion',
     'marketing-friction', 'marketing-x-form-length', 'marketing-above-the-fold', 'marketing-below-the-fold',
     'marketing-x-visual-hierarchy', 'marketing-f-pattern', 'marketing-x-trust-signals', 'marketing-social-proof-testimonials',
     'marketing-exit-intent', 'marketing-squeeze-page', 'marketing-thank-you-page',
     'marketing-fitts-law',
+    'marketing-x-cro', 'marketing-x-sxo',
   ] },
   { id: 'mkt-cro-2', subjectId: 'marketing', title: 'Testing seriously', description: 'Research, session recordings, user tests, hypotheses, significance, power, sample size, peeking, sample ratio mismatch, novelty and guardrails', cards: [
     'marketing-x-research-before-testing', 'marketing-heatmap', 'marketing-x-session-recording', 'marketing-x-user-testing',
