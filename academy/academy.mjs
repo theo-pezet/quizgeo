@@ -131,6 +131,10 @@ const labLoadState = { python: { status: "idle", error: null }, atlas: { status:
 const labFailure = { python: null, atlas: null };
 let activeErrorLab = null;
 let passportLoadPromise = null;
+// The visit (navEpoch) that already asked for the missing labs: the page is
+// drawn again after a failure, and must not ask again by itself.
+let passportAsked = null;
+let learnAtlasAsked = null;
 
 // Sentier V2 navigation (Lot 2). Visible buttons keep the historical action
 // names where existing journeys/tests rely on them (lab, mission, skill, book,
@@ -4375,6 +4379,8 @@ function loadFailurePage(lab, failure) {
 }
 function ensurePassportSections() {
   if (passportLoadPromise) return passportLoadPromise;
+  if (passportAsked === navEpoch) return Promise.resolve();
+  passportAsked = navEpoch;
   const jobs = [];
   if (!pythonRuntime) jobs.push(loadPythonRuntime());
   if (atlasUI && !atlasRuntime) jobs.push(loadAtlasRuntime());
@@ -4389,7 +4395,8 @@ function ensurePassportSections() {
 }
 function ensureLearnAtlas() {
   if (!atlasUI || atlasRuntime) return;
-  if (labLoadState.atlas.status === "loading") return;
+  if (labLoadState.atlas.status === "loading" || learnAtlasAsked === navEpoch) return;
+  learnAtlasAsked = navEpoch;
   labLoadState.atlas = { status: "loading", error: null };
   const redraw = () => renderWhenPointerFree(() => {
     if (page === "learn" && learnTab === "atlas") renderKeepingFocus();
