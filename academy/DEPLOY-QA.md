@@ -237,6 +237,12 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - **Safari pages left open during this deployment:** close the tab and open the Academy again. The repair works from the next deployment on.
 - **Rollback:** roll back the three Workers together to the version deployed before (from QA13.3: rebuild `d047b7758613e66748b0331cd7e58f25c3d1184f`, tag `academy-qa/deploy-2027-01-01-qa13-3`). The saved formats and the backup format are unchanged.
 
+## QA16 (prepared, not deployed)
+
+- **Product P16** `6b475c521e8a9f730f1958560deb9461ca536a94`: QA15 plus the fixes of pull request 247. What goes wrong is said and can be repaired: laboratories, Python and packages lost on the way, a whole backup that is refused, projects exported and imported back, pages left open for days.
+- **The Python Runner changes** (`index.html`, `runner.mjs`, `worker.mjs`, `harness.py`, `sw.js`): cache `skilltrail-python-runner-314.0.8-v7`. Deploy the three Workers together. The new cache also repairs a Firefox browser that kept half a file of Python. The offline copy refuses a Pyodide file whose size differs from `SIZES` in `sw.js`: change these sizes with the Pyodide version.
+- **Rollback:** roll back the three Workers together to the version deployed before. The saved formats and the backup format are unchanged.
+
 ## Known anomalies
 
 - **CP-014** (open/monitored): the browser test `test_project_workspace` failed once in three full local runs of `academy/tests/browser/test_python.py` (Chromium, 2026-12-16), then passed alone and in two further full runs; CI passed. Cause not established (no assertion text kept). QA5 repeated targeted passes are in `QA5-RELEASE-GATE-REPORT.md`; ten consecutive executions and the full final matrix are in `FORGE-FINAL-GATE-01-REPORT.md`. If it happens again, keep the full pytest output.
