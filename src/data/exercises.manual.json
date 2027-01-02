@@ -803,7 +803,7 @@
       "The store is wrong: GA4 is the most reliable source"
      ],
      "answer": 0,
-     "feedback": "The source of truth for sales is the back office. GA4 is a sample, useful for proportions, not for the total."
+     "feedback": "The source of truth for sales is the back office. GA4 only sees part of the visits: useful for proportions, not for the total."
     },
     {
      "prompt": "And why do Meta + Google (440) exceed the real total (410)?",
@@ -828,7 +828,7 @@
      "feedback": "You stop asking \"who is right\": you decide with real sales and experiments, and use the platforms to optimize within their own scope."
     }
    ],
-   "explain": "GA4 samples, platforms double-count, the truth is in the till and in the tests."
+   "explain": "GA4 misses some visits, platforms double-count, the truth is in the till and in the tests."
   },
   {
    "kind": "case",
@@ -1226,9 +1226,9 @@
      "prompt": "Where do developers often go to download open models and datasets?",
      "choices": [
       "Hugging Face",
-      "Doctolib",
-      "Leboncoin",
-      "Qonto"
+      "Google Analytics",
+      "Canva",
+      "Figma"
      ],
      "answer": 0
     }
@@ -3439,7 +3439,7 @@
    "explain": "how=\"inner\" keeps only the shared ids (1 and 2). With how=\"left\", we would keep all 3 campaigns, with NaN for the third.",
    "code": {
     "lang": "python",
-    "src": "campaigns = pd.DataFrame({\"id\": [1, 2, 3]})\ncosts = pd.DataFrame({\"id\": [1, 2], \"cost\": [10, 20]})\nprint(len(pd.merge(campaigns, costs, on=\"id\", how=\"inner\")))"
+    "src": "import pandas as pd\ncampaigns = pd.DataFrame({\"id\": [1, 2, 3]})\ncosts = pd.DataFrame({\"id\": [1, 2], \"cost\": [10, 20]})\nprint(len(pd.merge(campaigns, costs, on=\"id\", how=\"inner\")))"
    },
    "variants": [
     {
@@ -3489,7 +3489,7 @@
    "explain": "mean() ignores NaN: (10 + 30) / 2 = 20. If we had filled the NaN with 0 using fillna, the mean would be 13.3.",
    "code": {
     "lang": "python",
-    "src": "import numpy as np\ns = pd.Series([10, np.nan, 30])\nprint(s.mean())"
+    "src": "import numpy as np\nimport pandas as pd\ns = pd.Series([10, np.nan, 30])\nprint(s.mean())"
    },
    "variants": [
     {
@@ -26197,12 +26197,12 @@
    "kind": "qcm",
    "key": "py-start-1:x:17",
    "unitId": "py-start-1",
-   "prompt": "Which line prints: It’s late",
+   "prompt": "Which line prints: It's late",
    "choices": [
-    "print(\"It’s late\")",
-    "print('It’s late')",
-    "print(It’s late)",
-    "print(\"It’s late')"
+    "print(\"It's late\")",
+    "print('It's late')",
+    "print(It's late)",
+    "print(\"It's late')"
    ],
    "answer": 0,
    "explain": "Inside double quotes, an apostrophe is an ordinary character. Inside single quotes it would close the text too early.",
@@ -34964,10 +34964,10 @@
    "unitId": "js-start-1",
    "prompt": "Which line works?",
    "choices": [
-    "console.log(\"It’s late\");",
-    "console.log('It’s late');",
-    "console.log(\"It’s late');",
-    "console.log(It’s late);"
+    "console.log(\"It's late\");",
+    "console.log('It's late');",
+    "console.log(\"It's late');",
+    "console.log(It's late);"
    ],
    "answer": 0,
    "explain": "In the second line, the apostrophe closes the text after It. Double quotes around the text avoid that.",
@@ -42565,7 +42565,7 @@
      "prompt": "What is the main weakness of a quasi-experiment?",
      "choices": [
       "The groups may differ for another reason",
-      "It takes over a year and requires a laboratory",
+      "It requires a laboratory and special equipment",
       "It cannot use sales figures",
       "It always takes over a year"
      ],
@@ -43186,7 +43186,7 @@
      "prompt": "In which case is a classic, all-in-one CDP simpler?",
      "choices": [
       "A small team with no warehouse and no data engineer",
-      "A bank with a large data team",
+      "A bank that forbids any data to leave its warehouse",
       "A company with a large data team, and all of its data already in BigQuery",
       "A group that forbids any copy of data"
      ],
@@ -44095,7 +44095,7 @@
     "Opening it to 5% first, with a way to turn it off",
     "Announcing it by email the day before, with a tutorial video",
     "Putting it online on a Friday evening",
-    "Adding a tutorial video"
+    "Testing it on the office computers only"
    ],
    "answer": 0,
    "explain": "A gradual opening shows problems on few people, and going back takes a second.",
@@ -44239,7 +44239,7 @@
      "prompt": "Two rival brands belong to the same group after a purchase. What is a classic marketing mistake?",
      "choices": [
       "Merging them at once, and losing the customers of one",
-      "Comparing their customer bases, then keeping two different targets",
+      "Keeping two brands with two different targets",
       "Sharing the factories",
       "Comparing their customer bases"
      ],
@@ -44564,7 +44564,7 @@
      "choices": [
       "When it surprises without helping the customer",
       "When rivals do not like it",
-      "When it is easy to explain",
+      "When the press talks about it",
       "When it is easy to explain and makes buying simpler"
      ],
      "answer": 0,
