@@ -44,6 +44,8 @@ Relecture : 5 et 6 par ChatGPT, les 6 autres deux fois par Claude. Les 8 correct
 
 L'attaque de cadastre.gouv.fr (nuit du 23 au 24 décembre 2026, vol de données, d'après la presse) a inspiré un cas inventé de `sec-api-1` (extraction en masse), qui ne la nomme pas. Le chiffre de 35 millions de propriétaires n'est pas confirmé. impots.gouv.fr n'était pas annoncé comme touché ; sa fermeture du 31 décembre au 4 janvier était une maintenance prévue.
 
+**À faire, demandé par le propriétaire le 2 janvier 2027 : le bouton « Ask » (IA) dans les révisions de cartes.** Il existe après une question de leçon (`AskRow`, `src/features/session/FeedbackPanel.tsx`), pas sur l'écran des cartes du jour (`src/app/deck/review.tsx`), où certaines notions restent incomprises. L'afficher une fois la carte retournée, avec l'IA choisie dans le profil et un message déjà écrit : terme, définition, exemple, et la carte jumelle pour un duel. `buildAskPrompt` attend un exercice : prévoir un message pour une carte dans `src/lib/askClaude.ts`, avec son test. Ne change ni la note, ni la progression. Pas commencé.
+
 **Idées proposées, pas demandées** : bannière « mise à jour prête », rappel de sauvegarde régulier, mise à jour des dépendances (`npm audit` : 22 alertes, surtout des outils de construction), page « introuvable » aux couleurs de l'app, effets de bord dans le `setState` de `useSession.next`, sessions de cartes commencées avant minuit (`startedAt` non transmis).
 
 **Plus tard seulement** : images dans les cas, badge d'expert en tout dernier, Play Store, relecture juridique des chapitres IA 9 et 10 et de l'accessibilité, bouton Gemini par-dessus l'app (demanderait sans doute un nouvel APK, non essayé). **Lier l'app au SaaS : pas maintenant.**
