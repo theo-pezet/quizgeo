@@ -55,6 +55,13 @@ Contrôlé sans défaut : historique JavaScript d'ATLAS rempli, réserve de Fina
 
 **Test WebKit instable, cause non trouvée.** `test_global_v2_partial_failures_per_engine_recover_after_reload` a échoué une fois dans la PR 244 et une fois dans la PR 246 : la page Backup ne s'est pas ouverte en 20 s. Les mêmes commits (`b827d483`, `f57510b7`) sont verts dans leur autre passage de CI. Pas reproduit ici : 110 séries de rechargements rapides, 16 séries avec données, 2 passages du test. Depuis QA16, un nouvel échec dira ce que la page affichait. Les PR 244 et 246 restent donc rouges : rien n'a été relancé. Lundi, relancer le contrôle en échec de la PR 246 avant de la fusionner ; s'il échoue encore, chercher la cause d'abord.
 
+**2 janvier, 10 h, tâche planifiée (arrêtée : la session principale avait repris le verrou).**
+
+- Échec réel de la CI sur `3518df34` (`test_review_snt_ws_001…`) : relancer un code inchangé réécrivait une version déjà gardée. Corrigé et poussé, `387278a3` : rien n'est ajouté ni réécrit. CI de ce commit pas encore lue. `academy/qa16-backup-way-out` part d'avant ce commit : le reprendre.
+- Test WebKit : la page Backup affichait « Importing a module script failed ». Séries de 8 passages en CI (run 53276057978) : serveur de test actuel, 1 lot en échec sur 4 ; file d'attente agrandie, 1 sur 4 ; connexions gardées ouvertes (`protocol_version = "HTTP/1.1"`), 0 sur 4. Indice en faveur du serveur de test, pas une preuve (1 sur 4 est trop rare) : à répéter avant de changer `conftest.py`.
+- Défaut réel, présent en ligne : si une **dépendance** de Backup ou de Search échoue une fois (essai : `atlas/css.mjs`, `python/content/module0.mjs`), « Try again » échoue toujours, jusqu'au rechargement. `6b981659` ne couvre que `global-backup.mjs` lui-même. Proposition sur `academy/qa16-reload-offer` (sans PR) : après une seconde tentative ratée, « Reload the page », avec la liste du travail non enregistré. Chromium 5 sur 5 ; WebKit non vérifié.
+- Même branche : Today et Reviews ne se redessinent qu'après une heure d'absence. `fb4b64db` le fait à chaque retour sur l'onglet : choisir l'un des deux.
+
 Autre échec corrigé (test seulement) : `test_a_laboratory_opens_after_an_update` lisait la page pendant son rechargement.
 
 Pistes restantes : gros fichiers supprimés récents (toujours comptés dans la sauvegarde complète) ; fichier de projet très accentué proche de 2 Mo (la limite du zip compte des octets, celle du projet des caractères).
