@@ -30,9 +30,10 @@ const CORE_PATHS = CORE.map((p) => new URL(p, self.registration.scope).pathname)
 
 async function store(cache, request, res) {
   const size = SIZES[new URL(res.url).pathname.split("/").pop()];
-  const body = await res.clone().blob();
-  if (size ? body.size !== size : !/end of file( -->)?\s*$/.test(await body.text())) throw new Error(`runner cache: ${res.url} was cut`);
-  await cache.put(request, res);
+  const body = await res.arrayBuffer();
+  if (size ? body.byteLength !== size : !/end of file( -->)?\s*$/.test(new TextDecoder().decode(body))) throw new Error(`runner cache: ${res.url} was cut`);
+  // The bytes that were checked: Safari stored nothing from a response read through its clone.
+  await cache.put(request, new Response(body, { headers: res.headers }));
 }
 
 async function precache() {

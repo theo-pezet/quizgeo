@@ -48,3 +48,23 @@ def test_a_cut_download_is_said_and_can_be_tried_again(pybrowser, origins, monke
         wait_until(p, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
     finally:
         ctx.close()
+
+
+def test_the_next_start_asks_for_no_file_again(pybrowser, origins, monkeypatch):  # noqa: F811
+    serve, asked = http.server.SimpleHTTPRequestHandler.do_GET, []
+    monkeypatch.setattr(http.server.SimpleHTTPRequestHandler, "do_GET", lambda self: (asked.append(self.path), serve(self)))
+    ctx = pybrowser.new_context()
+    try:
+        p = ctx.new_page()
+        p.set_default_timeout(20000)
+        for start in (1, 2):
+            asked.clear()
+            p.goto(origins[0] + "/")
+            p.wait_for_selector("#nav button")
+            open_python(p)
+            act(p, "py-open-py0.first-print")
+            wait_until(p, "document.getElementById('pyStatus')?.textContent.includes('ready')", 60000)
+            p.wait_for_timeout(4000)  # the offline copy fills up after the first start
+        assert not [a for a in asked if a.startswith(WASM)], asked
+    finally:
+        ctx.close()
