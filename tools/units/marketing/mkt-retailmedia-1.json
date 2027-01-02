@@ -257,7 +257,7 @@
       "Inside the app, from videos, lives or the shop tab",
       "Only on the website of the brand, after clicking a link",
       "Only by calling the brand",
-      "Only on the website of the brand"
+      "Only in the physical shops of the brand"
      ],
      "explain": "TikTok Shop lets viewers buy without leaving the app: from videos, from live streams or from the shop tab."
     },
@@ -281,7 +281,7 @@
     {
      "prompt": "A creator paid by commission on sales must still label the content as advertising under French law.",
      "isTrue": true,
-     "explain": "True. Commission is payment. The influencer law and its Publicite or Collaboration commerciale mention still apply."
+     "explain": "True. Commission is payment. The influencer law and its Publicité or Collaboration commerciale mention still apply."
     },
     {
      "prompt": "Affiliate creators are outside the French influencer law because they get no fixed fee.",

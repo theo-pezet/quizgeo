@@ -42,7 +42,7 @@
    "slug": "end-cap",
    "level": "debutant",
    "term": "End cap and POS displays",
-   "definition": "An end cap (tete de gondole) is the display at the end of an aisle, the most visible spot of a store; brands pay for it, usually with a promotion. POS materials (PLV in French) are the signs, stands and stickers around products.",
+   "definition": "An end cap is the display at the end of an aisle, the most visible spot of a store; brands pay for it, usually with a promotion. POS materials are the signs, stands and stickers around products.",
    "example": "A two-week end cap for a new chocolate bar, with a stand and a price promotion.",
    "alts": [
     "The paid display at the end of an aisle, the most visible place in a store, often with a promotion and signs."
@@ -52,7 +52,7 @@
    "slug": "private-label",
    "level": "debutant",
    "term": "Private labels",
-   "definition": "Brands owned by the retailer (Reflets de France, Marque Repere, U) sold next to national brands, usually cheaper. They are both a competitor and a customer for many manufacturers.",
+   "definition": "Brands owned by the retailer, such as Carrefour Bio or Monoprix Gourmet, sold next to national brands, usually cheaper. They are both a competitor and a customer for many manufacturers.",
    "example": "A dairy makes yoghurts under its own brand and under a retailer private label.",
    "alts": [
     "Brands owned by a retailer and sold next to national brands, usually cheaper, often made by manufacturers."
@@ -163,7 +163,7 @@
     "The area near the checkout, reserved for small impulse items",
     "The back room where the stock is kept"
    ],
-   "explain": "End caps (tetes de gondole) are paid for and usually come with a promotion. They can multiply weekly sales.",
+   "explain": "End caps are paid for and usually come with a promotion. They can multiply weekly sales.",
    "variants": [
     {
      "prompt": "A brand pays for a display with a promotion at the end of a supermarket aisle. Where is it?",
@@ -187,7 +187,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "What are Reflets de France and Marque Repere?",
+   "prompt": "What are Reflets de France and Monoprix Gourmet?",
    "choices": [
     "Private labels owned by retailers",
     "National brands of food groups",
@@ -290,7 +290,7 @@
     "Minus 60 percent on the whole range",
     "Free product for every customer"
    ],
-   "explain": "Promotions are capped at 34 percent of the price: the third free is about 33 percent, one free for one bought is 50 percent.",
+   "explain": "Food promotions are capped at 34 percent of the price: the third free is about 33 percent, one free for one bought is 50 percent.",
    "variants": [
     {
      "prompt": "Which promotion breaks the French cap on a detergent?",
@@ -317,17 +317,17 @@
    "kind": "vf",
    "prompt": "Promotion caps in France apply only to food, never to shampoo or detergent.",
    "isTrue": false,
-   "explain": "False. Since March 2024 they also cover hygiene, cleaning and beauty products, and they were extended to April 2028.",
+   "explain": "False. Since March 2024 they also cover hygiene, cleaning and beauty products. Their cap has been 40 percent since 2025, until April 2028.",
    "variants": [
     {
      "prompt": "French promotion caps also cover hygiene, cleaning and beauty products.",
      "isTrue": true,
-     "explain": "True. Since March 2024 the caps of 34 percent in value and 25 percent in volume apply to these products as well as to food."
+     "explain": "True. They have been covered since March 2024. Since 2025, their cap is 40 percent of the price, against 34 percent for food."
     },
     {
      "prompt": "A shampoo can be sold at minus 60 percent in a French supermarket since caps cover only food.",
      "isTrue": false,
-     "explain": "False. Hygiene, cleaning and beauty products are capped at 34 percent too."
+     "explain": "False. Hygiene, cleaning and beauty products have their own cap: 40 percent of the price since 2025."
     }
    ]
   },
@@ -381,7 +381,7 @@
     {
      "prompt": "For the launch, marketing wants buy one get one free. What do you answer?",
      "choices": [
-      "Not allowed: cap at 34 percent, for example the third free",
+      "Not allowed: food is capped at 34 percent, so offer the third free",
       "Fine, launches are exempt from the caps",
       "Fine, as long as the promotion lasts only a week or two",
       "Fine, if the price is shown before VAT"

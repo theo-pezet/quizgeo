@@ -33,7 +33,7 @@
    "level": "avance",
    "term": "Gabor-Granger method",
    "definition": "Show a price and ask if the person would buy, then repeat at other prices. You get a demand curve for your product alone, without rivals in view.",
-   "example": "70% say yes at €20, 50% at €25, 30% at €30: the best revenue is near €20 to €25.",
+   "example": "70% would buy at €20, 50% at €25, 30% at €30. Out of 100 people, that makes €1,400, €1,250 and €900: €20 brings the most.",
    "alts": [
     "Asking for a yes or no at several prices, to draw how many buyers each one keeps."
    ]

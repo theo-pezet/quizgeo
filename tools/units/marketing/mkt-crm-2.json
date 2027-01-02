@@ -15,7 +15,7 @@
    "definition": "Giving each lead points for who they are (fit: job, company size, sector) and what they do (engagement: visits, downloads, demo request). Above a threshold, the lead goes to sales.",
    "example": "Plus 20 for a marketing director, plus 30 for a pricing page visit, minus 50 for a student email.",
    "alts": [
-    "Rating leads on two axes, how well they match your ideal customer and how much interest they show, then passing the best ones to sales."
+    "Points for how well a lead matches your ideal customer, plus points for the interest it shows."
    ]
   },
   {
@@ -317,7 +317,7 @@
       "Instant routing plus a 1 hour follow-up rule for hot leads",
       "A weekly meeting where both teams share out the new leads",
       "A rule to call every lead on Fridays",
-      "Extra forms fields to slow down sign-ups"
+      "Extra form fields to slow down sign-ups"
      ],
      "feedback": "Speed to lead: route hot leads instantly and agree on a short SLA. Warm leads can go to nurturing emails."
     },

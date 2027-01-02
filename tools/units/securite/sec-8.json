@@ -139,7 +139,7 @@
     "Software supply chain failures",
     "Injection",
     "Broken access control",
-    "Injection of untrusted input data"
+    "Security misconfiguration"
    ],
    "explain": "It grew out of the old vulnerable components category, after many attacks through packages and build tools. Mishandling of exceptional conditions is the other newcomer.",
    "variants": [
@@ -203,7 +203,7 @@
     "Mishandling of exceptional conditions",
     "Security logging and alerting failures",
     "Security misconfiguration",
-    "Logging and alerting failures"
+    "Injection of user input"
    ],
    "explain": "This is failing open. On an error, security checks must fail closed: refuse, then retry or alert.",
    "variants": [
@@ -215,7 +215,7 @@
       "Retry forever",
       "Hide the error and continue"
      ],
-     "explain": "A security check that errors must fail closed: refuse, then retry or alert. Letting the payment through is failing open."
+     "explain": "A security check that hits an error must fail closed: refuse, then retry or alert. Letting the payment through is failing open."
     },
     {
      "prompt": "An error page shows a full stack trace to visitors. Which category also applies?",

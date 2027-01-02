@@ -64,7 +64,8 @@ export const useProgress = create<ProgressStore>()(
       // v14 : couronnes 4 et 5 au rappel espacé (voir keepCrownsV14).
       // v15 : sujets marketing ajoutés, cartes en double fusionnées.
       // v16 : cartes AEO, LLMO et AIO, CRO et SXO.
-      version: 16,
+      // v17 : cartes d'actualité de janvier 2027.
+      version: 17,
       storage: createJSONStorage(() => bigStorage),
       partialize: (state) => ({ progress: state.progress }),
       // Appelé par zustand seulement quand la version stockée diffère : les

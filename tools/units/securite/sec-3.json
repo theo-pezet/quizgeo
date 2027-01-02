@@ -227,7 +227,7 @@
      "explain": "Trying many passwords on one account is brute force. Credential stuffing reuses real email and password pairs leaked from other sites."
     },
     {
-     "prompt": "Why does credential stuffing work so often?",
+     "prompt": "Credential stuffing works so often because many people do what?",
      "choices": [
       "Reuse the same password on several sites",
       "Choose passwords with only lowercase words",

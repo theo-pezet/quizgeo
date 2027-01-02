@@ -318,6 +318,8 @@ term:account	secu-x-accounts-joined-by-email	secu-x-two-accounts-to-test
 term:account	secu-x-two-accounts-to-test	secu-x-walls-between-accounts
 term:account	secu-x-accounts-joined-by-email	secu-x-walls-between-accounts
 term:account,email	secu-x-accounts-joined-by-email	secu-x-email-account-comes-first
+term:act	marketing-x-ai-act-labels	marketing-x-digital-fairness-act
+term:act	marketing-x-digital-fairness-act	marketing-x-eaa
 term:act	marketing-x-ai-act-labels	marketing-x-eaa
 term:act	ia-x-ai-act	ia-x-ai-act-timeline
 term:act	ia-x-ai-act	ia-x-ai-act-fines
@@ -2197,6 +2199,7 @@ term:busines,profile	marketing-x-business-profile-photos	marketing-x-profile-per
 term:busines,profile	marketing-x-gbp-posts	marketing-x-google-business-profile
 term:busines,profile	marketing-x-google-business-profile	marketing-x-profile-performance
 term:busines,profile	marketing-x-gbp-posts	marketing-x-profile-performance
+term:button	marketing-x-back-button-hijacking	marketing-x-online-withdrawal-button
 term:button	html-x-button-submit	html-x-link-or-button
 term:button	html-x-button-submit	html-x-button-that-reveals
 term:button	html-x-button-that-reveals	html-x-link-or-button
@@ -2237,6 +2240,8 @@ term:calendar	marketing-content-calendar	marketing-x-media-laydown-and-seasonali
 term:calendar	marketing-content-calendar	marketing-x-brand-reading-calendar
 term:calendar	marketing-x-brand-reading-calendar	marketing-x-media-laydown-and-seasonality
 term:call	marketing-call-to-value	marketing-x-discovery-call
+term:call	marketing-call-to-value	marketing-x-call-only-ads
+term:call	marketing-x-call-only-ads	marketing-x-discovery-call
 term:call	ia-x-parallel-tool-calls	ia-x-tool-call-id
 term:call	ia-x-api-call	ia-x-tool-call-id
 term:call	ia-x-awkward-reference-call	ia-x-tool-call-id
@@ -2725,8 +2730,11 @@ term:comment	html-x-comments-are-public	html-x-html-comment
 term:comment	python-x-hash-comment	python-x-why-comments
 term:comment	css-x-css-comment	css-x-html-comment-in-css
 term:commerce	marketing-headless-e-commerce	marketing-x-social-commerce
+term:commerce	marketing-headless-e-commerce	marketing-x-agentic-commerce
 term:commerce	marketing-headless-e-commerce	marketing-x-ecom-revenue-equation
+term:commerce	marketing-x-agentic-commerce	marketing-x-social-commerce
 term:commerce	marketing-x-ecom-revenue-equation	marketing-x-social-commerce
+term:commerce	marketing-x-agentic-commerce	marketing-x-ecom-revenue-equation
 term:commit	ia-x-explore-plan-code-commit	ia-x-git-commit
 term:commit	js-x-clone-commit-push-pull	js-x-git-commit-amend
 term:commit	js-x-clone-commit-push-pull	js-x-commit-message
@@ -4432,6 +4440,7 @@ term:fake	marketing-x-fake-brand-control	marketing-x-fake-followers
 term:fake	marketing-x-fake-brand-control	marketing-x-fake-reviews
 term:fallback	ia-x-fallback-model	ia-x-independent-fallback
 term:falsy	js-x-list-of-falsy-values	js-x-truthy-and-falsy-basics
+term:fast	marketing-x-fast-follower	marketing-x-ultra-fast-fashion-ads
 term:fast	js-x-fast-code-slow-proof	js-x-fast-forward-merge
 term:fastapi	python-x-fastapi	python-x-query-param
 term:feature	marketing-feature-flags	marketing-serp-features
@@ -7150,6 +7159,7 @@ term:one,order,two	html-x-two-clicks-one-order	html-x-two-orders-in-one-page
 term:one,time	python-x-one-change	python-x-one-time-iterator
 term:one,time	python-x-one-change	python-x-one-major-step
 term:one,time	python-x-one-major-step	python-x-one-time-iterator
+term:only	marketing-x-call-only-ads	marketing-x-writing-for-ai-only
 term:only	python-x-keyword-only	python-x-read-fewer-columns
 term:only	python-x-keyword-only	python-x-load-only-the-new
 term:only	python-x-load-only-the-new	python-x-read-fewer-columns
@@ -7677,6 +7687,7 @@ term:persona	marketing-x-negative-persona	marketing-x-persona-mistakes
 term:persona	ia-persona-ai	ia-x-role-persona
 term:persona	ia-persona-ai	ia-x-persona-synthetique
 term:persona	ia-x-persona-synthetique	ia-x-role-persona
+term:personalized	marketing-x-less-personalized-ads	marketing-x-personalized-price-notice
 term:phishing	secu-x-phishing	secu-x-spear-phishing
 term:phishing	secu-x-oauth-consent-phishing	secu-x-phishing
 term:phishing	secu-x-oauth-consent-phishing	secu-x-spear-phishing
@@ -7828,6 +7839,7 @@ term:preview	html-x-gtm-preview-mode	html-x-social-preview-cache
 term:price	marketing-first-price-auction	marketing-price-elasticity
 term:price	marketing-first-price-auction	marketing-price-skimming
 term:price	marketing-first-price-auction	marketing-x-price-increase
+term:price	marketing-first-price-auction	marketing-x-personalized-price-notice
 term:price	marketing-first-price-auction	marketing-x-price-reduction-30-days
 term:price	marketing-first-price-auction	marketing-x-price-lever
 term:price	marketing-first-price-auction	marketing-x-margin-elasticity-rule
@@ -7843,6 +7855,7 @@ term:price	marketing-first-price-auction	marketing-x-resale-price-rule
 term:price	marketing-price-elasticity	marketing-second-price-auction
 term:price	marketing-price-skimming	marketing-second-price-auction
 term:price	marketing-second-price-auction	marketing-x-price-increase
+term:price	marketing-second-price-auction	marketing-x-personalized-price-notice
 term:price	marketing-second-price-auction	marketing-x-price-reduction-30-days
 term:price	marketing-second-price-auction	marketing-x-margin-elasticity-rule
 term:price	marketing-second-price-auction	marketing-x-price-test-design
@@ -7856,6 +7869,7 @@ term:price	marketing-second-price-auction	marketing-x-price-of-exclusivity
 term:price	marketing-second-price-auction	marketing-x-resale-price-rule
 term:price	marketing-price-elasticity	marketing-price-skimming
 term:price	marketing-price-elasticity	marketing-x-price-increase
+term:price	marketing-price-elasticity	marketing-x-personalized-price-notice
 term:price	marketing-price-elasticity	marketing-x-price-reduction-30-days
 term:price	marketing-price-elasticity	marketing-x-price-lever
 term:price	marketing-price-elasticity	marketing-x-margin-elasticity-rule
@@ -7869,6 +7883,7 @@ term:price	marketing-price-elasticity	marketing-x-price-gap-between-countries
 term:price	marketing-price-elasticity	marketing-x-price-of-exclusivity
 term:price	marketing-price-elasticity	marketing-x-resale-price-rule
 term:price	marketing-price-skimming	marketing-x-price-increase
+term:price	marketing-price-skimming	marketing-x-personalized-price-notice
 term:price	marketing-price-skimming	marketing-x-price-reduction-30-days
 term:price	marketing-price-skimming	marketing-x-price-lever
 term:price	marketing-price-skimming	marketing-x-margin-elasticity-rule
@@ -7881,6 +7896,7 @@ term:price	marketing-price-skimming	marketing-x-segment-price-response
 term:price	marketing-price-skimming	marketing-x-price-gap-between-countries
 term:price	marketing-price-skimming	marketing-x-price-of-exclusivity
 term:price	marketing-price-skimming	marketing-x-resale-price-rule
+term:price	marketing-x-personalized-price-notice	marketing-x-price-increase
 term:price	marketing-x-price-increase	marketing-x-price-reduction-30-days
 term:price	marketing-x-price-increase	marketing-x-price-lever
 term:price	marketing-x-margin-elasticity-rule	marketing-x-price-increase
@@ -7893,6 +7909,18 @@ term:price	marketing-x-price-increase	marketing-x-segment-price-response
 term:price	marketing-x-price-gap-between-countries	marketing-x-price-increase
 term:price	marketing-x-price-increase	marketing-x-price-of-exclusivity
 term:price	marketing-x-price-increase	marketing-x-resale-price-rule
+term:price	marketing-x-personalized-price-notice	marketing-x-price-reduction-30-days
+term:price	marketing-x-personalized-price-notice	marketing-x-price-lever
+term:price	marketing-x-margin-elasticity-rule	marketing-x-personalized-price-notice
+term:price	marketing-x-personalized-price-notice	marketing-x-price-test-design
+term:price	marketing-x-delayed-price-effect	marketing-x-personalized-price-notice
+term:price	marketing-x-personalized-price-notice	marketing-x-price-waterfall
+term:price	marketing-x-personalized-price-notice	marketing-x-price-fence
+term:price	marketing-x-personalized-price-notice	marketing-x-price-metric
+term:price	marketing-x-personalized-price-notice	marketing-x-segment-price-response
+term:price	marketing-x-personalized-price-notice	marketing-x-price-gap-between-countries
+term:price	marketing-x-personalized-price-notice	marketing-x-price-of-exclusivity
+term:price	marketing-x-personalized-price-notice	marketing-x-resale-price-rule
 term:price	marketing-x-price-lever	marketing-x-price-reduction-30-days
 term:price	marketing-x-price-reduction-30-days	marketing-x-price-test-design
 term:price	marketing-x-delayed-price-effect	marketing-x-price-reduction-30-days
@@ -11414,6 +11442,7 @@ term:visible	html-x-client-code-is-visible	html-x-visible-focus
 term:vision	ia-vision-language-model	ia-x-vision-transformer
 term:vision	ia-vision-language-model	ia-x-vision-par-ordinateur
 term:vision	ia-x-vision-par-ordinateur	ia-x-vision-transformer
+term:visit	marketing-x-ai-agent-visits	marketing-x-user-triggered-visits
 term:visitor	js-x-slow-visitors-count	js-x-visitors-who-changed
 term:visitor	js-x-module-shared-by-visitors	js-x-slow-visitors-count
 term:visitor	js-x-module-shared-by-visitors	js-x-visitors-who-changed

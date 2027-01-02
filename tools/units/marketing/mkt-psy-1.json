@@ -15,7 +15,7 @@
    "definition": "Seven levers from Robert Cialdini: reciprocity, commitment and consistency, social proof, authority, liking, scarcity, and unity (shared identity, added in 2016).",
    "example": "A free audit (reciprocity), 2,000 clients served (social proof), places left this month (scarcity).",
    "alts": [
-    "Seven persuasion levers: giving first, staying consistent, following others, trusting experts, liking, fearing to miss out, and shared identity."
+    "Seven levers of persuasion, among them giving first, trusting experts and fearing to miss out."
    ]
   },
   {
@@ -35,7 +35,7 @@
    "definition": "Interface tricks that push users against their interest: fake countdowns, hidden costs, hard-to-find cancellation, pre-ticked boxes. Banned by the EU Digital Services Act and consumer law, and they destroy trust.",
    "example": "A timer that restarts at 10 minutes each time the page reloads.",
    "alts": [
-    "Deceptive design that tricks users into choices they would not make, such as hidden fees, fake timers or hard cancellation."
+    "Design that tricks people: hidden fees, false timers, a cancel button nobody can find."
    ]
   }
  ],
@@ -276,7 +276,7 @@
     {
      "prompt": "Hiding the cancel button deep in the settings is a smart retention tactic.",
      "isTrue": false,
-     "explain": "False. It is a dark pattern. EU rules require cancelling to be as easy as subscribing, and it breeds anger and complaints."
+     "explain": "False. It is a dark pattern. French law, for example, requires a simple way to cancel online, and hiding it breeds anger and complaints."
     }
    ]
   },

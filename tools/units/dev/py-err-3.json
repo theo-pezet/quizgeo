@@ -130,7 +130,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "Which error does this code raise the second time it runs?",
+   "prompt": "The exports folder does not exist yet. Which error does this code raise?",
    "code": {
     "lang": "python",
     "src": "import os\nos.mkdir(\"exports\")\nos.mkdir(\"exports\")"

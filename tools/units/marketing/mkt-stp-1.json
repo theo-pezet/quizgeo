@@ -25,7 +25,7 @@
    "definition": "The four families: geographic (country, city, climate), demographic (age, income, job, company size in B2B), psychographic (values, lifestyle) and behavioural (usage, loyalty, benefit sought, purchase moment).",
    "example": "Behavioural: heavy users who order every week versus occasional buyers who order twice a year.",
    "alts": [
-    "The four families used to split a market: where people live, who they are, what they value, and how they buy and use the product."
+    "Where people live, who they are, what they value and how they buy: four ways to split a market."
    ]
   },
   {
@@ -35,7 +35,7 @@
    "definition": "A useful segment is measurable, large enough to be profitable, reachable through your channels, and it reacts differently from other segments to your offer.",
    "example": "Left-handed golfers are measurable, reachable through clubs and forums, and need different equipment: a good segment.",
    "alts": [
-    "A group of buyers that can be measured, is big enough to pay off, can be reached through your channels and responds to the offer in its own way."
+    "A group you can measure and reach, big enough to pay off, and with its own reaction to your offer."
    ]
   },
   {
@@ -45,7 +45,7 @@
    "definition": "Undifferentiated (one offer for everyone), differentiated (a specific offer per segment), concentrated (one niche, served very well) and micro-marketing (offers tailored to small groups or individuals).",
    "example": "A small brand of gluten-free pasta chooses a concentrated strategy instead of fighting Barilla on every shelf.",
    "alts": [
-    "The choice between one offer for everyone, an offer per group, a single niche served very well, or offers tailored to very small groups."
+    "One offer for everyone, one offer per group, or a single niche served very well."
    ]
   },
   {
@@ -55,7 +55,7 @@
    "definition": "An internal sentence that fixes the strategy: For (target) who (need), our (brand) is the (category) that (main benefit), unlike (alternative), because (proof).",
    "example": "For busy parents who hate meal planning, Quitoque is the meal kit that removes the daily what do we eat question, unlike supermarkets, because recipes and exact quantities arrive at your door.",
    "alts": [
-    "An internal sentence naming the target, its need, the category, the main benefit, the alternative and the proof that makes the claim believable."
+    "One internal sentence: for whom, which need, which benefit, against which alternative, with which proof."
    ]
   },
   {
@@ -65,7 +65,7 @@
    "definition": "A chart placing brands on two axes that matter to buyers (for example price and modernity) as customers perceive them. Empty zones can reveal an opportunity, or a place nobody wants.",
    "example": "Placing car brands on cheap to premium and practical to sporty, to see where a new model could stand out.",
    "alts": [
-    "A two-axis chart showing where buyers place competing brands on criteria that matter to them, such as price and modernity."
+    "A chart with two axes that shows how buyers see competing brands."
    ]
   },
   {
@@ -288,7 +288,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "Which element is missing from this statement? For busy parents, Quitoque is the meal kit that removes daily menu planning.",
+   "prompt": "Which element is missing from this statement? For busy parents, HelloFresh is the meal kit that removes daily menu planning.",
    "choices": [
     "The alternative and the proof that make it credible",
     "The founding date of the company",

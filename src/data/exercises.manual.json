@@ -1116,7 +1116,7 @@
    "explain": "Mistral AI (Paris, 2023) releases open-weights models such as Mistral 7B or Mixtral. Hugging Face has French founders but was born in New York in 2016, and it is above all a model-hosting platform.",
    "variants": [
     {
-     "prompt": "Le Chat is the assistant of which French company?",
+     "prompt": "Vibe, called Le Chat until May 2026, is the assistant of which French company?",
      "choices": [
       "Mistral AI",
       "Hugging Face",
@@ -1124,7 +1124,7 @@
       "Orange"
      ],
      "answer": 0,
-     "explain": "Le Chat is the assistant of Mistral AI, founded in Paris in 2023 and known for its open-weights models. Hugging Face is a model-hosting platform born in New York."
+     "explain": "Vibe is the assistant of Mistral AI, founded in Paris in 2023 and known for its open-weights models. Hugging Face is a model-hosting platform born in New York."
     }
    ]
   },
@@ -14952,7 +14952,7 @@
    "kind": "qcm",
    "key": "mkt-analytics-4:x:4",
    "unitId": "mkt-analytics-4",
-   "prompt": "In 2026, what is true about third-party cookies?",
+   "prompt": "What is true about third-party cookies today?",
    "choices": [
     "Safari and Firefox block them, Chrome keeps them",
     "They have been removed from every browser",
@@ -14963,7 +14963,7 @@
    "explain": "Google dropped its plan to remove them from Chrome. Many old articles still announce their end.",
    "variants": [
     {
-     "prompt": "Someone says: “Third-party cookies are dead everywhere.” What is the accurate answer in 2026?",
+     "prompt": "Someone says: “Third-party cookies are dead everywhere.” What is the accurate answer?",
      "choices": [
       "They are blocked in Safari and Firefox, not in Chrome",
       "They were removed from Chrome in 2024, and Safari still accepts them",
@@ -14971,7 +14971,7 @@
       "They only work on iPhones now"
      ],
      "answer": 0,
-     "explain": "Google gave up removing them from Chrome in 2024-2025. Consent is still required in Europe in every browser."
+     "explain": "Google gave up removing them from Chrome in 2025. Consent is still required in Europe in every browser."
     }
    ]
   },

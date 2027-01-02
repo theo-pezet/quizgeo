@@ -43,7 +43,7 @@
    "level": "debutant",
    "term": "pytest.raises",
    "definition": "Checks that a piece of code raises the expected exception: with pytest.raises(ValueError): parse_price(\"abc\").",
-   "example": "Testing that an empty email is refused.",
+   "example": "with pytest.raises(ValueError): create_lead(\"\") passes only if an empty email is refused.",
    "alts": [
     "A pytest helper that checks a block raises the expected exception."
    ]
@@ -317,7 +317,7 @@
     "To isolate package versions between projects",
     "To make Python run twice as fast",
     "To hide the code from other users",
-    "To keep the code hidden from other projects"
+    "To save a copy of the code every day"
    ],
    "explain": "Project A can use pandas 2 while project B still needs pandas 1, without conflicts.",
    "variants": [

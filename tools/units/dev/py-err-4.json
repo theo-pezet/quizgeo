@@ -228,7 +228,7 @@
     "except KeyError or IndexError:",
     "except KeyError and IndexError:"
    ],
-   "explain": "Several exception types go in a tuple, with round brackets. A list is refused, and or or and keeps only one of the two types.",
+   "explain": "Several exception types go in a tuple, with round brackets. A list is refused, and writing \"or\" or \"and\" keeps only one of the two types.",
    "variants": [
     {
      "prompt": "Which single except catches both KeyError and IndexError?",

@@ -15,7 +15,7 @@
    "definition": "EU directive 2019/882, applied since 28 June 2025: e-commerce sites and apps, banking, transport ticketing, e-books, audiovisual media and some devices sold to consumers must be accessible to people with disabilities. Existing e-commerce sites are covered too.",
    "example": "An online shop must let a blind customer find a product, add it to the cart and pay with a screen reader.",
    "alts": [
-    "The EU directive applied since June 2025 that requires online shops, banking and other consumer services to be accessible."
+    "The EU rule that obliges online shops, banks and transport ticketing to serve people with disabilities."
    ]
   },
   {
@@ -185,7 +185,7 @@
     "Photo of a product",
     "Best coat ever, buy it now"
    ],
-   "explain": "Describe what a sighted user learns from the image. Keywords stuffing and file names do not help.",
+   "explain": "Describe what a sighted user learns from the image. Keyword stuffing and file names do not help.",
    "variants": [
     {
      "prompt": "Which alt text is best for a product photo of shoes?",

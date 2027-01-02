@@ -52,7 +52,7 @@
    "slug": "green-claims",
    "level": "debutant",
    "term": "Green claims",
-   "definition": "Environmental claims must be precise and proven. EU directive 2024/825 applies from 27 September 2026 and bans generic claims such as eco-friendly or green without proof of recognized excellent performance; France was still finishing its transposition in autumn 2026, but misleading green claims were already sanctioned.",
+   "definition": "Environmental claims must be precise and proven. EU directive 2024/825 applies from 27 September 2026 and bans generic claims such as eco-friendly or green without proof of recognized excellent performance; France was still finishing its transposition in autumn 2026, but misleading ones were already sanctioned.",
    "example": "Replace eco-friendly bottle with bottle made of 50 percent recycled plastic.",
    "alts": [
     "Environmental claims must be precise and proven; vague ones like eco-friendly are banned from September 2026 without proof."
@@ -289,7 +289,7 @@
     "Bottle weight reduced by 20 percent since 2023",
     "Product made in our factory in Lyon"
    ],
-   "explain": "Generic claims (eco-friendly, green, natural friend) are targeted by EU directive 2024/825. Precise, verifiable claims are the way.",
+   "explain": "Generic claims (eco-friendly, green, good for nature) are targeted by EU directive 2024/825. Precise, verifiable claims are the way.",
    "variants": [
     {
      "prompt": "Under the EU rules applying from September 2026, which green claim is the safest?",

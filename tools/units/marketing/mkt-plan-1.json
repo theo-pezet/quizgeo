@@ -295,7 +295,7 @@
     {
      "prompt": "Marketing mix modeling works from aggregated data like spend and sales, without tracking each user.",
      "isTrue": true,
-     "explain": "True. MMM estimates each channel contribution from totals over time, so it does not need cookies."
+     "explain": "True. MMM estimates each channel's contribution from totals over time, so it does not need cookies."
     },
     {
      "prompt": "Marketing mix modeling stops working when cookies disappear.",
@@ -306,10 +306,10 @@
   },
   {
    "kind": "qcm",
-   "prompt": "With zero-base budgeting, how is next year budget built?",
+   "prompt": "With zero-base budgeting, how is next year's budget built?",
    "choices": [
     "Every line restarts at zero and must be justified",
-    "Each line keeps last year amount, adjusted for inflation",
+    "Each line keeps last year's amount, adjusted for inflation",
     "Half of what the CEO asks for",
     "The same amount as the main competitor"
    ],

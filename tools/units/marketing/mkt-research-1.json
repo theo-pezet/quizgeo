@@ -25,7 +25,7 @@
    "definition": "Ways a survey misleads: leading questions, people saying what is socially expected, only motivated people answering, or asking about future behaviour, which people predict badly.",
    "example": "Would you buy an eco-friendly product? gets 80 percent yes; actual sales are far lower.",
    "alts": [
-    "Ways a questionnaire distorts reality: leading wording, socially expected answers, self-selected respondents and questions about future behaviour."
+    "Anything in a questionnaire that distorts the answers, such as a leading question."
    ]
   },
   {
@@ -350,7 +350,7 @@
       "The sample is big but not representative",
       "100,000 answers is far too few",
       "The answers were never counted",
-      "100,000 answers are still far too few"
+      "The questions were sent on a weekend"
      ],
      "explain": "Readers of one magazine are not the voting population, however many there are. Representativeness matters more than size."
     },

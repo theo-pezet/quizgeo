@@ -35,7 +35,7 @@
    "definition": "No advertising or other non-exempt tracker before consent; simply continuing to browse is not consent; refusing must be as easy as accepting (a Refuse all button next to Accept all); the CNIL recommends keeping the choice about 6 months before asking again; trackers live 13 months at most.",
    "example": "A banner with a big Accept button and Refuse hidden in a second screen is not compliant.",
    "alts": [
-    "No ad tracker before a clear yes, refusing as easy as accepting, choice kept about 6 months, trackers kept 13 months at most."
+    "No advertising tracker before a clear yes, and saying no must be as easy as saying yes."
    ]
   },
   {
@@ -55,7 +55,7 @@
    "definition": "In France, promotional emails and SMS to private individuals need prior consent (opt-in), with one exception: existing customers can receive offers for similar products if they were told and could object when their address was collected (soft opt-in). Every message needs an easy unsubscribe.",
    "example": "A pre-ticked box does not count as consent; an unticked box the visitor ticks does.",
    "alts": [
-    "Promotional emails to private individuals need prior opt-in, except similar offers to existing customers who could object."
+    "Promotional messages to private people need their agreement first, with one exception for existing customers."
    ]
   },
   {
@@ -325,7 +325,7 @@
     "No, any message can be sent to a pro",
     "Yes, unless you call her first"
    ],
-   "explain": "B2B prospecting is opt-out, provided the offer relates to the person role and an easy objection is offered.",
+   "explain": "B2B prospecting is opt-out, provided the offer relates to the person's role and an easy objection is offered.",
    "variants": [
     {
      "prompt": "You email a marketing director at her work address about a marketing tool. What is required?",

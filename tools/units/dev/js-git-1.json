@@ -165,7 +165,7 @@
     "Delete the repository and clone it again",
     "Edit the files by hand without committing"
    ],
-   "explain": "revert adds a new commit that cancels the old one, so nobody history is rewritten. Force pushing a reset on shared work breaks others.",
+   "explain": "revert adds a new commit that cancels the old one, so nobody's history is rewritten. Force pushing a reset on shared work breaks others.",
    "variants": [
     {
      "prompt": "Your last commit, not yet pushed, has a typo in the message. Which command fixes it?",

@@ -216,7 +216,7 @@
    "topic": "acteurs",
    "level": "debutant",
    "term": "Mistral AI",
-   "definition": "French lab founded in Paris in 2023, known for its open-weights models (Mistral 7B, Mixtral) and its assistant Le Chat.",
+   "definition": "French lab founded in Paris in 2023, known for its open-weights models (Mistral 7B, Mixtral) and its assistant Vibe (called Le Chat until May 2026).",
    "example": "It is Europe's main answer to the American labs.",
    "tags": [
     "#manual"
@@ -7041,7 +7041,7 @@
    "topic": "ecommerce",
    "level": "debutant",
    "term": "Return policy",
-   "definition": "The conditions for sending a product back. In the European Union, online buyers have 14 days to change their mind, with some exceptions. Clear conditions reassure and help sales.",
+   "definition": "The conditions for sending a product back. In the European Union, online buyers have 14 days to change their mind, with some exceptions, and a cancel button online since June 2026. Clear conditions reassure and help sales.",
    "example": "“30 days to change your mind, free label”, written next to the price.",
    "tags": [
     "#manual"
@@ -8076,7 +8076,7 @@
    "topic": "accessibilite",
    "level": "avance",
    "term": "RGAA 5",
-   "definition": "The next version of the French reference, prepared to take WCAG 2.2 into account. The State announced its publication for the end of 2026 and a binding decree in 2027. Until then, version 4.1.2 remains the reference.",
+   "definition": "The next version of the French reference, prepared to take WCAG 2.2 into account. A test version is online, but it does not apply yet: a decree is expected in 2027. Until then, version 4.1.2 remains the reference.",
    "example": "An audit planned this month is done with 4.1.2, not postponed.",
    "tags": [
     "#manual"
@@ -31828,7 +31828,7 @@
    "topic": "paid",
    "level": "intermediaire",
    "term": "Demand Gen campaigns",
-   "definition": "Google campaigns with images and videos on YouTube, Discover, Gmail and partner sites, aimed at people who are not searching yet. They replaced Discovery campaigns.",
+   "definition": "Google campaigns with images and videos on YouTube, Discover, Gmail and partner sites, aimed at people who are not searching yet. They replaced Discovery campaigns, and Google is now moving Display campaigns into them.",
    "example": "A sofa brand shows its new range in the YouTube feed to people interested in decoration.",
    "tags": [
     "#manual"
@@ -32091,6 +32091,156 @@
    ],
    "alts": [
     "Looking after the whole path of a visitor, from the results page to the final action, and not only the ranking."
+   ]
+  },
+  {
+   "id": "marketing-x-ads-in-chatgpt",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Ads in ChatGPT",
+   "definition": "Labeled ads that OpenAI shows to adults on its Free and Go plans. In Europe, since August 2026, they follow the subject of the conversation, without personal targeting. OpenAI says that they do not change the answers.",
+   "example": "Someone asks the assistant how to plan a weekend by bike. Below the answer, a bike rental shop appears with an advertising label.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Paid messages near the answers of an AI assistant, matched in Europe to the current conversation only."
+   ]
+  },
+  {
+   "id": "marketing-x-ads-in-ai-mode",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Ads in AI Mode",
+   "definition": "Sponsored results placed inside Google’s conversational search. You do not create a special campaign: Performance Max, Shopping and Search campaigns can appear there. Countries and formats are still growing.",
+   "example": "Someone asks Google for a quiet hotel for a family, then asks about parking. A sponsored hotel can appear under the second answer.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Sponsored results in Google’s conversational search, reached through campaigns you already have."
+   ]
+  },
+  {
+   "id": "marketing-x-call-only-ads",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Call-only ads",
+   "definition": "A Google format where a tap starts a phone call instead of opening a site. It is ending: no new ones since February 2026, and the last ones stop in February 2027. A search ad with a phone number replaces it.",
+   "example": "A plumber who still uses them creates search ads with a phone number before February, to keep receiving requests.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A Google format that only dials a number, and that stops in February 2027."
+   ]
+  },
+  {
+   "id": "marketing-x-less-personalized-ads",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Less personalized ads",
+   "definition": "Since January 2026, Meta lets its users in the EU choose ads based on what they are looking at, with little data such as age, place and gender. For these people, precise targeting works less well.",
+   "example": "A shop sees its retargeting weaken in Europe. It relies more on a clear message and a broad audience.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "An option given to Facebook and Instagram users in Europe, which leaves advertisers with much less data."
+   ]
+  },
+  {
+   "id": "marketing-x-agentic-commerce",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Agentic commerce",
+   "definition": "An AI assistant searches, compares and sometimes buys for a person. At the end of 2026, paying inside the chat exists in a few countries, such as the United States. Elsewhere, the order ends on the shop’s site.",
+   "example": "A parent asks an assistant for a waterproof coat under €60. It can only suggest shops whose prices, sizes and stock it can read.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Shopping where an AI assistant compares offers, and sometimes places the order, for the customer."
+   ]
+  },
+  {
+   "id": "marketing-x-online-withdrawal-button",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Withdrawal button",
+   "definition": "Since 19 June 2026, online shops in the EU must let people cancel an order within the legal period with a free, easy function on the site. The shop then confirms by email, with the date and time.",
+   "example": "A customer clicks “Withdraw from contract here”, gives the order number and confirms. An email arrives at once.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A free function that EU online shops must offer so that people can cancel within the legal period."
+   ]
+  },
+  {
+   "id": "marketing-x-ultra-fast-fashion-ads",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Ultra-fast fashion ad ban",
+   "definition": "A French law of July 2026 forbids advertising brands that release a huge number of clothes with little reason to repair them, even through influencers. It starts on 1 January 2027, but a decree must still set the thresholds.",
+   "example": "A creator receives free dresses from a very low-cost brand with thousands of new items a day. Before posting, she checks whether the brand is covered.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The French ban on promoting brands that launch huge numbers of very cheap clothes, influencers included."
+   ]
+  },
+  {
+   "id": "marketing-x-digital-fairness-act",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "avance",
+   "term": "Digital Fairness Act",
+   "definition": "A proposal by the European Commission, dated November 2026, against manipulative design, unclear influencer posts and subscriptions that are hard to leave. It is not a law yet: Parliament and the member states must agree.",
+   "example": "A subscription site removes its false “only 2 left” message now, without waiting for the text: it is already misleading.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A proposed EU text on manipulative design, influencers and subscriptions, still under discussion."
+   ]
+  },
+  {
+   "id": "marketing-x-personalized-price-notice",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Personalized price notice",
+   "definition": "In the EU, a seller that lets a program set a price for one person, based on their profile, must say so before the purchase. A price that changes for everybody, with demand for example, is not concerned.",
+   "example": "A travel site shows a higher fare to a regular customer because of past purchases. It must tell them that the fare was adapted to them.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The EU duty to say that an amount was adapted to one person by an automated decision."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-agent-visits",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "avance",
+   "term": "AI agent visits",
+   "definition": "Visits made by an assistant that browses in place of a person. Many look like normal Chrome visits, so Google Analytics often counts them as people. Compare with real orders and leads before you conclude.",
+   "example": "Visits to the price page rise by 20%, but orders do not move. Part of them may come from assistants that compare offers.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Traffic from assistants that open pages for someone, often counted as human by analytics tools."
    ]
   }
  ]

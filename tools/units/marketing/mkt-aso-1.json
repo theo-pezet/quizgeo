@@ -15,7 +15,7 @@
    "definition": "The order of results in Apple’s store. It rests on text relevance (app name, subtitle, keywords, primary category) and on user behavior such as downloads, ratings and reviews.",
    "example": "An app with the right words but few downloads can still sit below a popular rival for the same query.",
    "alts": [
-    "A mix of matching text and user behavior, such as downloads and ratings, that decides which apps come first in Apple’s results."
+    "The order of apps in Apple’s results, decided by matching words and by downloads and ratings."
    ],
    "source": "https://developer.apple.com/app-store/search/",
    "checked": "2026-12-22"

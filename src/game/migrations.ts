@@ -11,6 +11,7 @@ import addedKeysAcronyms from './data/added-keys-acronyms.json';
 import addedKeysGeo from './data/added-keys-geo.json';
 import addedKeysIa from './data/added-keys-ia.json';
 import addedKeysMarketing from './data/added-keys-marketing.json';
+import addedKeysNews2027 from './data/added-keys-news-2027.json';
 import addedKeysPython from './data/added-keys-python.json';
 import addedKeysRepair from './data/added-keys-repair.json';
 import addedKeysSeo from './data/added-keys-seo.json';
@@ -118,6 +119,9 @@ export const MERGED_CARDS: Readonly<Record<string, string>> = mergedCards;
 /** v16 : les cartes AEO, LLMO et AIO, CRO et SXO (liste FIGÉE à la sortie). */
 export const ADDED_KEYS_ACRONYMS: Readonly<Record<string, readonly string[]>> = addedKeysAcronyms;
 
+/** v17 : les cartes d'actualité de janvier 2027 (liste FIGÉE à la sortie). */
+export const ADDED_KEYS_NEWS_2027: Readonly<Record<string, readonly string[]>> = addedKeysNews2027;
+
 /** La mémoire d'une carte en double passe à la carte gardée, si celle-ci n'a encore rien. */
 export function mergeCards(progress: Progress, merged: Readonly<Record<string, string>>): Progress {
   const from = Object.keys(merged).filter((id) => progress.cards[id] !== undefined);
@@ -223,5 +227,6 @@ export function migratePersistedProgress(raw: unknown, fromVersion: number): Pro
   if (fromVersion < 14) progress = keepCrownsV14(progress);
   if (fromVersion < 15) progress = mergeCards(grandfatherNewExercises(progress, ADDED_KEYS_REPAIR), MERGED_CARDS);
   if (fromVersion < 16) progress = grandfatherNewExercises(progress, ADDED_KEYS_ACRONYMS);
+  if (fromVersion < 17) progress = grandfatherNewExercises(progress, ADDED_KEYS_NEWS_2027);
   return progress;
 }

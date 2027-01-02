@@ -102,6 +102,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-lookalike-audience', 'marketing-x-campaign-ad-group-ad', 'marketing-x-account-learning-phase', 'marketing-x-viewability',
     'marketing-x-ad-policies', 'marketing-x-landing-page-match',
     'marketing-interstitial-ad', 'marketing-contextual-advertising',
+    'marketing-x-ads-in-chatgpt',
   ] },
   { id: 'mkt-paid-2', subjectId: 'marketing', title: 'Auctions and programmatic', description: 'Ad Rank, Quality Score, actual CPC, auctions, DSP and SSP, private deals, ads.txt, fraud, brand safety and ad fatigue', cards: [
     'marketing-ad-rank', 'marketing-quality-score', 'marketing-quality-score-components', 'marketing-x-actual-cpc',
@@ -117,6 +118,8 @@ export const UNITS: readonly Unit[] = [
     'marketing-x-smart-bidding', 'marketing-tcpa', 'marketing-troas', 'marketing-x-enhanced-cpc-retirement',
     'marketing-impression-share', 'marketing-x-conversion-values', 'marketing-x-budget-pacing',
     'marketing-x-demand-gen-campaigns',
+    'marketing-x-ads-in-ai-mode',
+    'marketing-x-call-only-ads',
   ] },
   { id: 'mkt-paid-4', subjectId: 'marketing', title: 'Targeting, creative and social ads', description: 'Audiences, Conversions API and deduplication, iOS consent, broad targeting, retargeting, dynamic creative and how to test an ad', cards: [
     'marketing-custom-audience', 'marketing-capi', 'marketing-x-event-deduplication', 'marketing-interest-targeting',
@@ -124,6 +127,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-x-app-tracking-transparency', 'marketing-geofencing', 'marketing-hyperlocal-targeting', 'marketing-dayparting',
     'marketing-frequency-capping', 'marketing-sequential-retargeting', 'marketing-dynamic-remarketing', 'marketing-programmatic-creative',
     'marketing-dynamic-creative-optimization-dco', 'marketing-x-creative-testing', 'marketing-x-creative-as-targeting', 'marketing-x-ad-relevance-diagnostics',
+    'marketing-x-less-personalized-ads',
   ] },
   { id: 'mkt-analytics-1', subjectId: 'marketing', title: 'Measuring: the metrics', description: 'Sessions, users, CTR, CPA, traffic sources, averages that mislead, percentage points, seasonality and Simpson’s paradox', cards: [
     'marketing-session', 'marketing-x-users-new-and-active', 'marketing-page-view', 'marketing-ctr',
@@ -155,6 +159,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-cross-device-tracking', 'marketing-deterministic-tracking', 'marketing-probabilistic-tracking', 'marketing-cookieless-tracking',
     'marketing-server-side-tracking', 'marketing-fingerprinting', 'marketing-consent-mode-v2', 'marketing-x-modeled-conversions',
     'ia-first-party-data', 'ia-zero-party-data',
+    'marketing-x-ai-agent-visits',
   ] },
   { id: 'mkt-case-3', subjectId: 'marketing', title: 'Case studies: Ads and analytics', description: 'Falling ROAS, numbers that don’t add up, an A/B test too good to be true, a profit hidden behind a ROAS, a campaign cut too soon', cards: [] },
   { id: 'mkt-cro-1', subjectId: 'marketing', title: 'Conversion and landing pages', description: 'Conversion rate, one page and one goal, value proposition, form length, visual hierarchy, trust, testimonials, exit intent, thank you pages, CRO and SXO', cards: [

@@ -10412,6 +10412,7 @@
 "marketing-payback-period-formula"
 ],
 "marketing-call-to-value": [
+"marketing-x-call-only-ads",
 "marketing-x-discovery-call"
 ],
 "marketing-canonical-conflict": [
@@ -11721,6 +11722,7 @@
 "marketing-x-making-the-first-offer",
 "marketing-x-margin-elasticity-rule",
 "marketing-x-one-country-first",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -12007,6 +12009,7 @@
 "marketing-cms"
 ],
 "marketing-headless-e-commerce": [
+"marketing-x-agentic-commerce",
 "marketing-x-ecom-revenue-equation",
 "marketing-x-social-commerce"
 ],
@@ -13379,6 +13382,7 @@
 "marketing-x-delayed-price-effect",
 "marketing-x-elasticity-from-history",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -13397,6 +13401,7 @@
 "marketing-second-price-auction",
 "marketing-x-delayed-price-effect",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -13902,6 +13907,7 @@
 "marketing-x-delayed-price-effect",
 "marketing-x-hook-3-secondes",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -14753,13 +14759,22 @@
 "marketing-x-in-house-versus-agency",
 "marketing-x-scorecard"
 ],
+"marketing-x-agentic-commerce": [
+"marketing-headless-e-commerce",
+"marketing-x-ecom-revenue-equation",
+"marketing-x-social-commerce"
+],
 "marketing-x-aha-moment": [
 "marketing-x-moments-of-truth"
 ],
 "marketing-x-ai-act-labels": [
 "marketing-x-app-tracking-transparency",
+"marketing-x-digital-fairness-act",
 "marketing-x-eaa",
 "marketing-x-phone-prospecting-2026"
+],
+"marketing-x-ai-agent-visits": [
+"marketing-x-user-triggered-visits"
 ],
 "marketing-x-ai-answer-eligibility": [
 "marketing-x-aeo",
@@ -15198,6 +15213,7 @@
 "marketing-x-back-button-hijacking": [
 "marketing-customer-win-back-campaign",
 "marketing-x-back-margin-and-front-margin",
+"marketing-x-online-withdrawal-button",
 "marketing-x-prepared-way-back",
 "marketing-x-win-back-timing"
 ],
@@ -16067,6 +16083,11 @@
 "marketing-x-channel-conflict",
 "marketing-x-channel-margin",
 "marketing-x-distribution-channel"
+],
+"marketing-x-call-only-ads": [
+"marketing-call-to-value",
+"marketing-x-discovery-call",
+"marketing-x-writing-for-ai-only"
 ],
 "marketing-x-call-to-action-in-one-line": [
 "marketing-next-best-action",
@@ -17175,6 +17196,7 @@
 "marketing-x-margin-elasticity-rule",
 "marketing-x-minimum-detectable-effect",
 "marketing-x-novelty-effect",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -17207,6 +17229,10 @@
 "marketing-x-needs-wants-demand",
 "marketing-x-search-display-social-video",
 "marketing-x-spontaneous-foreign-demand"
+],
+"marketing-x-digital-fairness-act": [
+"marketing-x-ai-act-labels",
+"marketing-x-eaa"
 ],
 "marketing-x-digital-shelf": [
 "marketing-x-on-shelf-availability",
@@ -17275,7 +17301,8 @@
 "marketing-x-discount-break-even"
 ],
 "marketing-x-discovery-call": [
-"marketing-call-to-value"
+"marketing-call-to-value",
+"marketing-x-call-only-ads"
 ],
 "marketing-x-distribution-before-broadcast": [
 "marketing-x-ad-pretest",
@@ -17339,7 +17366,8 @@
 ],
 "marketing-x-eaa": [
 "marketing-x-accessibility-statement",
-"marketing-x-ai-act-labels"
+"marketing-x-ai-act-labels",
+"marketing-x-digital-fairness-act"
 ],
 "marketing-x-eaa-exemption": [
 "marketing-micro-conversion",
@@ -17373,6 +17401,7 @@
 "marketing-net-revenue-retention-nrr",
 "marketing-recurring-revenue",
 "marketing-revenue-churn",
+"marketing-x-agentic-commerce",
 "marketing-x-bookings-billings-revenue",
 "marketing-x-revenue-per-email",
 "marketing-x-social-commerce"
@@ -17762,7 +17791,8 @@
 "marketing-x-team-result-first"
 ],
 "marketing-x-fast-follower": [
-"marketing-x-fake-followers"
+"marketing-x-fake-followers",
+"marketing-x-ultra-fast-fashion-ads"
 ],
 "marketing-x-fear-of-mistake": [
 "marketing-buyer-intent",
@@ -18924,6 +18954,9 @@
 "marketing-interest-targeting",
 "marketing-x-interests-behind-positions"
 ],
+"marketing-x-less-personalized-ads": [
+"marketing-x-personalized-price-notice"
+],
 "marketing-x-leviers-panier-moyen": [
 "marketing-aov",
 "marketing-x-budget-or-target"
@@ -19240,6 +19273,7 @@
 "marketing-x-geo-blocking-rule",
 "marketing-x-good-better-best",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-personalized-price-notice",
 "marketing-x-pre-committed-stop-rule",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
@@ -19942,6 +19976,9 @@
 "marketing-x-regular-one-to-one",
 "marketing-x-writing-for-ai-only"
 ],
+"marketing-x-online-withdrawal-button": [
+"marketing-x-back-button-hijacking"
+],
 "marketing-x-opportunity": [
 "marketing-deal-size",
 "marketing-opportunity-cost",
@@ -20160,6 +20197,26 @@
 "marketing-x-persona-mistakes": [
 "marketing-persona",
 "marketing-x-negative-persona"
+],
+"marketing-x-personalized-price-notice": [
+"marketing-first-price-auction",
+"marketing-price-elasticity",
+"marketing-price-skimming",
+"marketing-second-price-auction",
+"marketing-x-delayed-price-effect",
+"marketing-x-less-personalized-ads",
+"marketing-x-margin-elasticity-rule",
+"marketing-x-price-fence",
+"marketing-x-price-gap-between-countries",
+"marketing-x-price-increase",
+"marketing-x-price-lever",
+"marketing-x-price-metric",
+"marketing-x-price-of-exclusivity",
+"marketing-x-price-reduction-30-days",
+"marketing-x-price-test-design",
+"marketing-x-price-waterfall",
+"marketing-x-resale-price-rule",
+"marketing-x-segment-price-response"
 ],
 "marketing-x-phased-repair": [
 "marketing-x-fix-priority",
@@ -20487,6 +20544,7 @@
 "marketing-second-price-auction",
 "marketing-x-delayed-price-effect",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
 "marketing-x-price-lever",
@@ -20511,6 +20569,7 @@
 "marketing-x-direct-and-indirect-channels",
 "marketing-x-margin-elasticity-rule",
 "marketing-x-missing-answers-gap",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-increase",
 "marketing-x-price-lever",
@@ -20532,6 +20591,7 @@
 "marketing-second-price-auction",
 "marketing-x-delayed-price-effect",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-lever",
@@ -20551,6 +20611,7 @@
 "marketing-x-delayed-price-effect",
 "marketing-x-hook-3-secondes",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -20579,6 +20640,7 @@
 "marketing-x-guardrail-metric",
 "marketing-x-margin-elasticity-rule",
 "marketing-x-metric-definition",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -20597,6 +20659,7 @@
 "marketing-second-price-auction",
 "marketing-x-delayed-price-effect",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -20637,6 +20700,7 @@
 "marketing-x-geo-blocking-rule",
 "marketing-x-margin-elasticity-rule",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-personalized-price-notice",
 "marketing-x-pre-committed-stop-rule",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
@@ -20658,6 +20722,7 @@
 "marketing-second-price-auction",
 "marketing-x-delayed-price-effect",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -20677,6 +20742,7 @@
 "marketing-second-price-auction",
 "marketing-x-delayed-price-effect",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -21291,6 +21357,7 @@
 "marketing-x-geo-blocking-rule",
 "marketing-x-margin-elasticity-rule",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-personalized-price-notice",
 "marketing-x-pre-committed-stop-rule",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
@@ -21946,6 +22013,7 @@
 "marketing-x-good-segment",
 "marketing-x-liste-dynamique",
 "marketing-x-margin-elasticity-rule",
+"marketing-x-personalized-price-notice",
 "marketing-x-price-fence",
 "marketing-x-price-gap-between-countries",
 "marketing-x-price-increase",
@@ -22335,6 +22403,7 @@
 ],
 "marketing-x-social-commerce": [
 "marketing-headless-e-commerce",
+"marketing-x-agentic-commerce",
 "marketing-x-ecom-revenue-equation"
 ],
 "marketing-x-social-media-reporting": [
@@ -23142,6 +23211,9 @@
 "marketing-x-createur-ugc",
 "marketing-x-sponsored-ugc"
 ],
+"marketing-x-ultra-fast-fashion-ads": [
+"marketing-x-fast-follower"
+],
 "marketing-x-upstream-cause": [
 "marketing-x-cause-of-underperformance"
 ],
@@ -23182,6 +23254,9 @@
 "marketing-multivariate-testing-mvt",
 "marketing-x-creative-testing",
 "marketing-x-research-before-testing"
+],
+"marketing-x-user-triggered-visits": [
+"marketing-x-ai-agent-visits"
 ],
 "marketing-x-users-new-and-active": [
 "marketing-x-liste-dynamique",
@@ -23433,6 +23508,7 @@
 "marketing-x-needs-wants-demand"
 ],
 "marketing-x-writing-for-ai-only": [
+"marketing-x-call-only-ads",
 "marketing-x-one-reader"
 ],
 "marketing-x-written-contract": [

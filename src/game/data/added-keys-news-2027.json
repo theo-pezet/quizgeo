@@ -1,0 +1,27 @@
+{
+ "mkt-price-1": [
+  "mkt-price-1:def:marketing-x-personalized-price-notice"
+ ],
+ "mkt-paid-1": [
+  "mkt-paid-1:def:marketing-x-ads-in-chatgpt"
+ ],
+ "mkt-paid-3": [
+  "mkt-paid-3:def:marketing-x-ads-in-ai-mode",
+  "mkt-paid-3:term:marketing-x-call-only-ads"
+ ],
+ "mkt-paid-4": [
+  "mkt-paid-4:def:marketing-x-less-personalized-ads"
+ ],
+ "mkt-analytics-4": [
+  "mkt-analytics-4:def:marketing-x-ai-agent-visits",
+  "mkt-analytics-4:match:5"
+ ],
+ "mkt-ecom-1": [
+  "mkt-ecom-1:def:marketing-x-agentic-commerce",
+  "mkt-ecom-1:term:marketing-x-online-withdrawal-button"
+ ],
+ "mkt-law-2": [
+  "mkt-law-2:def:marketing-x-ultra-fast-fashion-ads",
+  "mkt-law-2:term:marketing-x-digital-fairness-act"
+ ]
+}

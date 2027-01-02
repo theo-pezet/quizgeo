@@ -15,7 +15,7 @@
    "definition": "A model to judge how attractive an industry is: rivalry between competitors, threat of new entrants, threat of substitutes, bargaining power of buyers and bargaining power of suppliers.",
    "example": "Food delivery apps face strong rivalry, restaurants with growing power and customers who switch for 2 euros: low profits.",
    "alts": [
-    "A model judging how profitable an industry can be: rivalry, new entrants, substitutes, and the bargaining power of buyers and of suppliers."
+    "Judging an industry by its rivals, newcomers, substitutes, customers and suppliers."
    ]
   },
   {
@@ -25,7 +25,7 @@
    "definition": "A portfolio grid crossing market growth and relative market share: Stars (high, high), Cash cows (low growth, high share), Question marks (high growth, low share) and Dogs (low, low).",
    "example": "A cash cow product funds the marketing of a question mark that might become a star.",
    "alts": [
-    "A grid crossing market growth with relative market share to sort products into stars, cash cows, question marks and dogs."
+    "A grid that sorts products into stars, cash cows, question marks and dogs."
    ]
   },
   {
@@ -35,7 +35,7 @@
    "definition": "Four growth paths: market penetration (existing product, existing market), product development (new product, existing market), market development (existing product, new market) and diversification (new product, new market, the riskiest).",
    "example": "A French meal kit brand launching in Belgium is market development.",
    "alts": [
-    "A growth grid crossing existing or new products with existing or new markets: penetration, product development, market development, diversification."
+    "A growth grid that crosses existing or new products with existing or new markets."
    ]
   },
   {
@@ -126,7 +126,7 @@
   },
   {
    "kind": "qcm",
-   "prompt": "Which of these is NOT one of Porter five forces?",
+   "prompt": "Which of these is NOT one of Porter's five forces?",
    "choices": [
     "The size of your marketing budget",
     "The threat of substitutes",
@@ -136,7 +136,7 @@
    "explain": "The five forces describe the industry, not your own resources: rivalry, entrants, substitutes, buyers and suppliers.",
    "variants": [
     {
-     "prompt": "Which of these IS one of Porter five forces?",
+     "prompt": "Which of these IS one of Porter's five forces?",
      "choices": [
       "The bargaining power of suppliers",
       "The quality of your logo",
@@ -146,7 +146,7 @@
      "explain": "The supplier's bargaining power is one of Porter's five forces, with rivalry, new entrants, substitutes and buyer power. Your own logo or staff are internal."
     },
     {
-     "prompt": "What do Porter five forces describe?",
+     "prompt": "What do Porter's five forces describe?",
      "choices": [
       "How attractive and profitable an industry is",
       "The internal culture of one company",
@@ -207,7 +207,7 @@
       "Question mark",
       "Cash cow",
       "Star",
-      "Dog (low, low)"
+      "Dog, or pet"
      ]
     },
     {

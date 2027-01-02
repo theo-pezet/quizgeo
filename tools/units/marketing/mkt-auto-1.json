@@ -25,7 +25,7 @@
    "definition": "Since 2024, senders of more than 5,000 emails a day to Gmail or Yahoo must authenticate with SPF, DKIM and DMARC, offer one-click unsubscribe and keep spam complaints below 0.3 percent.",
    "example": "A newsletter without DMARC starts landing in spam at Gmail.",
    "alts": [
-    "The 2024 rules for anyone sending over 5,000 emails a day to Gmail or Yahoo: full authentication, one-click unsubscribe, spam rate under 0.3 percent."
+    "What two big mail services have asked since 2024 of anyone who writes to them in large volumes."
    ]
   },
   {

@@ -15,7 +15,7 @@
    "definition": "The path a product takes to the customer. Direct: the brand sells itself (site, own shops). Indirect: through intermediaries such as wholesalers, retailers or marketplaces, who take a margin in exchange for reach.",
    "example": "Nespresso sells in its own boutiques and site (direct) and its machines in electronics stores (indirect).",
    "alts": [
-    "The route an offer takes to reach buyers: sold by the brand itself, or through intermediaries such as wholesalers, retailers and platforms."
+    "The route an offer takes to reach buyers: sold by the brand itself, or through intermediaries."
    ]
   },
   {
@@ -25,7 +25,7 @@
    "definition": "Intensive: everywhere possible (soda, gum). Selective: a chosen network of retailers (good electronics, cosmetics). Exclusive: a few outlets per area, often for luxury or high-service products.",
    "example": "Coca-Cola is intensive; Apple products in approved resellers are selective; a Ferrari dealer per region is exclusive.",
    "alts": [
-    "How widely a product is made available: everywhere possible, through a chosen network, or through very few outlets per area."
+    "How widely a product is sold: everywhere, through a chosen network, or in very few places."
    ]
   },
   {
@@ -35,7 +35,7 @@
    "definition": "A platform where third-party sellers sell to buyers in exchange for a commission (Amazon, Cdiscount, Vinted, Back Market). Huge reach, but the platform owns the customer relationship and the data.",
    "example": "A small brand sells on Amazon for volume and pushes repeat buyers to its own site with a card in the parcel.",
    "alts": [
-    "A platform where many independent sellers reach buyers in exchange for a commission, while the platform keeps the customer relationship."
+    "A platform where many independent sellers meet buyers, and which takes a commission on each sale."
    ]
   },
   {
