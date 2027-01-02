@@ -1307,6 +1307,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     const host = document.createElement("div");
     host.className = "cm-host";
     ta.before(host);
+    const typing = document.activeElement === ta && { anchor: ta.selectionStart, head: ta.selectionEnd };
     ta.hidden = true;
     editor = editorModule.createEditor({
       parent: host,
@@ -1319,6 +1320,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       },
       onRun: () => runProject(false),
     });
+    if (typing) editor.view.dispatch({ selection: typing }), editor.focus(); // it arrived while the learner was writing
     document.getElementById("pyKeys").textContent = "Tab indents · Shift+Tab unindents · Ctrl/⌘+F searches · Ctrl/⌘+Enter runs · Esc then Tab leaves the editor";
   }
 
@@ -1357,7 +1359,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     const { files, written, finished } = mine ? stateOf(mine) : projectState(t, (path) => t.files[path]);
     return `<details class="pydocs guide" id="guide-${key}"${pj.guide === key ? " open" : ""}><summary><strong>${esc(guideTitle(key))}</strong><span class="tiny muted">${finished ? "✓ Finished, by your own assessment" : mine ? `Started · ${written} of ${count(files.length, "file")} written` : `After Module ${n}: ${esc(MODULES[n].title)}`}</span><span class="small">${esc(PROJECT_GOALS[key])}</span></summary>
 <p>${count(files.length, "file")} to write${writtenAnswer(t) ? ", then your conclusions in a few lines" : ""}. The rest is ready: data, tests and a model answer to compare with.${mine ? "" : " Nothing is created before you start."}</p>
-<div class="actions">${btn(mine ? "Continue" : "Start this project", "py-pjguide-" + key, !mine)}</div>
+<div class="actions">${btn(mine ? "Continue" : "Start this project", "py-pjguide-" + key, !mine)}</div>${pj.notStarted?.key === key ? `<p class="tiny" role="alert">${esc(pj.notStarted.why)}</p>` : ""}
 <h3>Instructions</h3>${instructionsHtml(t.files["README.md"])}</details>`;
   }
   function guideLinks(module) {
@@ -1778,13 +1780,21 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     ctx.go("python:project:" + pj.id, focus);
   }
 
-  async function createProject(name, key) {
+  async function createProject(name, key, guide = null) {
+    pj.notStarted = null;
     const t = { ...(TEMPLATES[key] ?? TEMPLATES.empty), id: TEMPLATES[key]?.grid ? key : null };
     try {
       const data = await loadDataFiles(t.dataFiles);
+      if (!document.getElementById("pyGuides")) return; // the learner left while the data was on its way
       st().startProject(name, t.entry, { ...t.files, ...data }, t.id ?? null);
     } catch (e) {
-      return (pj.message = "Not created: " + e.message), ctx.go("python:projects");
+      if (!document.getElementById("pyGuides")) return;
+      const why = "Not created: " + e.message;
+      if (!guide) return (pj.message = why), ctx.go("python:projects", "#pyNewName");
+      pj.guide = guide;
+      pj.notStarted = { key: guide, why };
+      await ctx.go("python:projects", "#pyTitle");
+      return showGuide(document.querySelector(`#guide-${CSS.escape(guide)} summary`));
     }
     pj.message = "";
     pyPane = "brief";
@@ -1803,11 +1813,12 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     switch (verb) {
       case "projects":
         pj.message = "";
-        pj.guide = null;
+        pj.guide = pj.notStarted = null;
         return ctx.go("python:projects", "#pyTitle");
       case "pjshow": // from a module or a case: this project, unfolded
         pj.message = "";
         pj.guide = PROJECT_AFTER[arg] ? arg : null;
+        pj.notStarted = null;
         await ctx.go("python:projects", "#pyTitle");
         return void showGuide(document.querySelector(`#guide-${CSS.escape(arg)} summary`));
       case "pjguide": {
@@ -1816,7 +1827,7 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
         if (mine) return projectClick("pjopen", mine.id);
         let name = arg;
         for (let n = 2; s.project(name); n++) name = `${arg}-${n}`;
-        return createProject(name, arg);
+        return createProject(name, arg, arg);
       }
       case "pjwritten": {
         const f = writtenFiles[Number(arg)];
