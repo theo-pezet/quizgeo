@@ -4776,7 +4776,12 @@ document.addEventListener("submit", () => queueMicrotask(scheduleSaveIndicatorUp
 document.addEventListener("click", () => queueMicrotask(scheduleSaveIndicatorUpdate));
 window.addEventListener("pageshow", () => scheduleSaveIndicatorUpdate());
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) scheduleSaveIndicatorUpdate();
+  if (document.hidden) return;
+  scheduleSaveIndicatorUpdate();
+  // Left open since another day: what is due has changed.
+  renderWhenPointerFree(() => {
+    if (["today", "learn", "more", "review"].includes(page)) renderKeepingFocus();
+  });
 });
 // Chrome offers to translate the page to a learner who reads another language:
 // "print" must not become "imprimer" in an example, an output or a sheet.
