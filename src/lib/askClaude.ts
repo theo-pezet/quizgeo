@@ -28,9 +28,19 @@ export interface AskContext {
   locale?: string;
 }
 
+interface CardText {
+  term: string;
+  definition: string;
+  example?: string;
+}
+
 function clip(text: string, max = MAX_BLOCK): string {
   const t = text.trim();
   return t.length <= max ? t : `${t.slice(0, max - 1).trimEnd()}…`;
+}
+
+function replyIn(locale: string): string {
+  return `Please reply in the language of the "${locale}" locale, and keep the technical terms in English.`;
 }
 
 /** L'énoncé et la bonne réponse, selon le type d'exercice. */
@@ -82,7 +92,22 @@ export function buildAskPrompt(ctx: AskContext): string {
   lines.push(`Correct answer: ${answer}`);
   if (ctx.whyWrong) lines.push(`The app says my answer is wrong because: ${clip(ctx.whyWrong)}`);
   if (ctx.exercise.explain) lines.push(`The app's explanation: ${clip(ctx.exercise.explain)}`);
-  if (ctx.locale) lines.push('', `Please reply in the language of the "${ctx.locale}" locale, and keep the technical terms in English.`);
+  if (ctx.locale) lines.push('', replyIn(ctx.locale));
+  return clip(lines.join('\n'), MAX_PROMPT);
+}
+
+/** Le message pour une carte du deck ; `rival` : la notion jumelle, quand la carte demandait de les départager. */
+export function buildCardPrompt({ card, subject, rival, locale }: { card: CardText; subject?: string; rival?: CardText; locale?: string }): string {
+  const lines = [
+    'I am reviewing flashcards in a learning app and I do not really understand this one.',
+    `I am a beginner: explain simply, step by step, with a small concrete example${rival ? ', and tell me how to tell the two terms apart' : ''}.`,
+    '',
+  ];
+  if (subject) lines.push(`Subject: ${subject}`);
+  lines.push(`Term: ${card.term}`, `Definition: ${clip(card.definition)}`);
+  if (card.example) lines.push(`Example: ${clip(card.example)}`);
+  if (rival) lines.push(`Often confused with: ${rival.term}`, `Its definition: ${clip(rival.definition)}`);
+  if (locale) lines.push('', replyIn(locale));
   return clip(lines.join('\n'), MAX_PROMPT);
 }
 

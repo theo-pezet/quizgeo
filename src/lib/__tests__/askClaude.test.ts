@@ -1,6 +1,6 @@
 import type { Exercise } from '@/game';
 
-import { buildAskPrompt, claudeUrl } from '../askClaude';
+import { buildAskPrompt, buildCardPrompt, claudeUrl } from '../askClaude';
 
 const qcm: Exercise = {
   kind: 'qcm',
@@ -57,6 +57,21 @@ describe('Ask Claude', () => {
     const p = buildAskPrompt({ exercise: long, correct: false });
     expect(p.length).toBeLessThanOrEqual(3500);
     expect(p).toContain('…');
+  });
+
+  it('écrit le terme, la définition et l’exemple d’une carte, et sa jumelle pour un duel', () => {
+    const card = { term: 'Recall', definition: 'Share of real positives found.', example: '8 of 10 = 80%' };
+    const alone = buildCardPrompt({ card, subject: 'AI', locale: 'fr-FR' });
+    expect(alone).toContain('Subject: AI\nTerm: Recall\nDefinition: Share of real positives found.\nExample: 8 of 10 = 80%');
+    expect(alone).toContain('"fr-FR"');
+    expect(alone).not.toContain('confused');
+
+    const duel = buildCardPrompt({ card: { ...card, example: '' }, rival: { term: 'Precision', definition: 'Share of alerts that are right.' } });
+    expect(duel).toContain('tell the two terms apart');
+    expect(duel).toContain('Often confused with: Precision\nIts definition: Share of alerts that are right.');
+    expect(duel).not.toMatch(/Example:|Subject:|locale/);
+
+    expect(buildCardPrompt({ card: { ...card, definition: 'd'.repeat(5000) } }).length).toBeLessThan(1500);
   });
 
   it('encode le message dans un lien claude.ai', () => {

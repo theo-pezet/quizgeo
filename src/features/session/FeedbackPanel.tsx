@@ -1,21 +1,18 @@
-import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Platform, Pressable, ScrollView, Share, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
 
 import { contentFor } from '@/content';
 import { useContent } from '@/content/useContent';
 import type { Exercise } from '@/game';
 import { useT } from '@/i18n';
 import { buildAskPrompt, deviceLocale } from '@/lib/askClaude';
-import { ASSISTANTS, assistantId } from '@/lib/assistants';
-import { copyText } from '@/lib/copyText';
 import { ASIDE_REASONS, isFixed, shownForm, signature } from '@/lib/reports';
 import { sandboxSource } from '@/lib/sandbox';
-import { useSettings } from '@/store/progress';
 import { useReports } from '@/store/reports';
 import { Button, FadeUp, Icon, Shake, Text, fonts, radius, space, useColors } from '@/ui';
 
+import { AskButtons } from './AskButtons';
 import type { Feedback } from './useSession';
 
 /** Couleurs de la barre du bas selon la réponse (fond, bordure, texte). */
@@ -148,17 +145,10 @@ export function FeedbackPanel({
   );
 }
 
-/**
- * « Ask Claude » (ou Gemini, ou ChatGPT : réglage du profil) ouvre l'IA avec
- * la question, la réponse donnée, la bonne réponse et l'explication déjà
- * écrites, ou copiées si l'IA n'accepte pas de lien (voir assistants.ts). « Share » envoie le
- * même texte où l'on veut (copier, une autre IA, un ami) ; sur le web, sans
- * partage natif, il est copié dans le presse-papiers.
- */
+/** Sous le verdict : demander à l'IA, partager, signaler la question, essayer le code. */
 function AskRow({ feedback, exercise, unitTitle, tint }: { feedback: Feedback; exercise: Exercise; unitTitle?: string; tint: string }) {
   const t = useT();
   const colors = useColors();
-  const [copied, setCopied] = useState(false);
   const { lang, EXERCISE_BY_KEY } = useContent();
   // Le contenu complet : la question mise de côté n'est plus dans l'autre.
   const all = contentFor(lang).EXERCISE_BY_KEY;
@@ -168,41 +158,6 @@ function AskRow({ feedback, exercise, unitTitle, tint }: { feedback: Feedback; e
   const [choosing, setChoosing] = useState(false);
   const aside = item !== undefined && !isFixed(item, all);
   const prompt = () => buildAskPrompt({ exercise, unitTitle, correct: feedback.correct, given: feedback.given, whyWrong: feedback.whyWrong, locale: deviceLocale() });
-
-  const assistant = ASSISTANTS[assistantId(useSettings((s) => s.assistant))];
-  const [askNote, setAskNote] = useState<string | null>(null);
-  const openAssistant = async () => {
-    const text = prompt();
-    const url = assistant.url(text);
-    // Copier d'abord : une fois l'IA ouverte, l'app n'a plus la main.
-    if (assistant.copy) {
-      const ok = await copyText(text);
-      setAskNote(t(ok ? 'session.ask.paste' : 'session.ask.copyFailed', { name: assistant.name }));
-    }
-    // Web : un nouvel onglet, sinon on quitte la leçon en cours.
-    if (Platform.OS === 'web') {
-      (globalThis as { open?: (url: string, target: string, features: string) => unknown }).open?.(url, '_blank', 'noopener');
-      return;
-    }
-    void Linking.openURL(url).catch(() => undefined);
-  };
-  const share = async () => {
-    const text = prompt();
-    if (Platform.OS !== 'web') {
-      await Share.share({ message: text }).catch(() => undefined);
-      return;
-    }
-    const nav = (globalThis as { navigator?: { share?: (d: { text: string }) => Promise<void>; clipboard?: { writeText: (s: string) => Promise<void> } } }).navigator;
-    if (nav?.share) {
-      await nav.share({ text }).catch(() => undefined);
-    } else if (nav?.clipboard) {
-      const ok = await nav.clipboard.writeText(text).then(
-        () => true,
-        () => false,
-      );
-      setCopied(ok);
-    }
-  };
 
   const sandbox = sandboxSource(exercise);
   if (aside) {
@@ -247,23 +202,7 @@ function AskRow({ feedback, exercise, unitTitle, tint }: { feedback: Feedback; e
   }
   return (
     <View style={styles.ask}>
-      {askNote && (
-        <Text variant="small" secondary style={styles.askNote} accessibilityLiveRegion="polite">
-          {askNote}
-        </Text>
-      )}
-      <Pressable onPress={() => void openAssistant()} accessibilityRole="link" accessibilityHint={t(assistant.copy ? 'session.ask.hintCopy' : 'session.ask.hint', { name: assistant.name })} hitSlop={8} style={[styles.askBtn, { borderColor: tint }]}>
-        <Icon name="sparkles" size={16} color={tint} />
-        <Text variant="small" style={{ color: tint, fontWeight: '800' }}>
-          {t('session.ask', { name: assistant.name })}
-        </Text>
-      </Pressable>
-      <Pressable onPress={() => void share()} accessibilityRole="button" accessibilityLabel={t('session.ask.share')} hitSlop={8} style={[styles.askBtn, { borderColor: colors.border }]}>
-        <Icon name={copied ? 'checkmark' : 'share-outline'} size={16} color={colors.textSecondary} />
-        <Text variant="small" secondary style={{ fontWeight: '700' }}>
-          {copied ? t('session.ask.copied') : t('session.ask.share')}
-        </Text>
-      </Pressable>
+      <AskButtons prompt={prompt} tint={tint} />
       {/* Pas au prétest : la même question est déjà prévue plus loin dans la leçon. */}
       {!feedback.pretest && (
         <Pressable onPress={() => setChoosing(true)} accessibilityRole="button" accessibilityHint={t('session.report.hint')} hitSlop={8} style={[styles.askBtn, { borderColor: colors.border }]}>
@@ -294,7 +233,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   ask: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   askBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 2, borderRadius: 999, paddingVertical: 4, paddingHorizontal: space.sm },
-  askNote: { width: '100%' },
   asideText: { flex: 1, fontWeight: '700' },
   panel: { gap: space.md },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },

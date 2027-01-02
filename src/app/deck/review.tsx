@@ -7,7 +7,9 @@ import { faceAvailability, faceMaterial } from '@/content/faces';
 import { useContent } from '@/content/useContent';
 import { useActiveSubjects } from '@/content/useSubjects';
 import { DAILY_DECK_CAP, DAILY_NEW_CARDS, DECK_THINK_MS, applyCardReview, applySessionEnd, composeDeckSession, guidedLeft, interleaveBy, pickCardFace, previewIntervals, shouldRelearn, toDayKey, withLimit, type CardFace, type Grade } from '@/game';
+import { AskButtons } from '@/features/session/AskButtons';
 import { useT, type Key, type T } from '@/i18n';
+import { buildCardPrompt, deviceLocale } from '@/lib/askClaude';
 import { looksLikeCode } from '@/lib/code';
 import { confirm } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
@@ -180,6 +182,12 @@ export default function DeckReviewRoute() {
   const tones = gradeTones(colors);
   const footer = flipped ? (
     <View style={styles.grid}>
+      <View key={index} style={styles.ask}>
+        <AskButtons
+          prompt={() => buildCardPrompt({ card, subject: subject?.title, rival: face === 'duel' ? material?.duel?.rival : undefined, locale: deviceLocale() })}
+          tint={colors.primary}
+        />
+      </View>
       {GRADE_ROWS.map((row) => (
         <View key={row.join('-')} style={styles.gridRow}>
           {row.map((g) => (
@@ -386,6 +394,7 @@ const styles = StyleSheet.create({
   example: { borderLeftWidth: 3, borderRadius: radius.sm, padding: space.md, gap: space.xs },
   exampleText: { lineHeight: 20 },
   grid: { gap: space.sm },
+  ask: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   gridRow: { flexDirection: 'row', gap: space.sm },
   grade: { flex: 1, borderWidth: 2, borderBottomWidth: 5, borderRadius: radius.md, paddingVertical: space.sm, paddingHorizontal: space.xs, alignItems: 'center', gap: 1 },
   pressed: { transform: [{ translateY: 2 }], borderBottomWidth: 3 },

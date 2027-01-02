@@ -463,7 +463,8 @@ d'Android 15+).
   dès 3 couronnes, les QCM typables se tapent (TypeView, comparaison
   tolérante dans src/lib/text.ts). SessionScreen affiche la barre, l'exercice
   (ExerciseView → Qcm/Cloze/Match/Order/Case/TypeView) et le retour
-  (FeedbackPanel). SessionEnd : une page par événement (récap en tuiles,
+  (FeedbackPanel ; AskButtons : « Ask » et « Share », aussi sur les cartes
+  du deck). SessionEnd : une page par événement (récap en tuiles,
   test de sortie, niveau, couronne + unités ouvertes, monde terminé, quête,
   badge, défi du mois, série), bouton fixe en bas.
 - session/blitz.tsx : 60 secondes de QCM sans correction, XP ×2, record par
