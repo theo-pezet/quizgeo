@@ -143,3 +143,18 @@ test("CodeMirror bundle: pinned, reproducible, MIT notices kept, no eval", async
     assert.ok(licences.includes(`==== ${name} `), name + " notice kept");
   }
 });
+
+test("a project worked on at home comes back: what pytest, Git and the editors leave is set aside", async () => {
+  const left = ["proj/.pytest_cache/README.md", "proj/.pytest_cache/v/cache/nodeids", "proj/.pytest_cache/CACHEDIR.TAG", "proj/.vscode/settings.json", "proj/.idea/workspace.xml", "proj/.git/config", "proj/.gitignore", "proj/.venv/pyvenv.cfg"];
+  const r = await unzipProject(rawZip([{ name: "proj/main.py", data: "x = 1\n" }, ...left.map((name) => ({ name, data: "x" }))]));
+  assert.deepEqual(Object.keys(r.files), ["main.py"]);
+  assert.equal(r.skipped.length, left.length);
+  // Any other hidden file is still refused, with its name.
+  await assert.rejects(unzipProject(rawZip([{ name: "main.py", data: "x = 1\n" }, { name: ".env", data: "KEY=1" }])), /\.env/);
+});
+
+test("a table saved by a spreadsheet in the old encoding is refused with what to do", async () => {
+  const old = new Uint8Array([0xc9, 0x74, 0xe9, 0x3b, 0x31, 0x0a]); // “Été;1” as Excel's plain “CSV” writes it
+  await assert.rejects(unzipProject(rawZip([{ name: "main.py", data: "x = 1\n" }, { name: "sales.csv", data: old }])), /“sales\.csv” is not UTF-8 text.*CSV UTF-8/);
+  await assert.rejects(unzipProject(rawZip([{ name: "main.py", data: old }])), /“main\.py” is not UTF-8 text\.$/);
+});

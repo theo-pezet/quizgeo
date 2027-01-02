@@ -34,7 +34,7 @@ function entryIn(text, files) {
   }
 }
 
-const IGNORED = (name) => /(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db|__pycache__|\.ipynb_checkpoints)(\/|$)/.test(name) || /\.pyc$/.test(name);
+const IGNORED = (name) => /(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db|__pycache__|\.ipynb_checkpoints|\.pytest_cache|\.venv|\.git|\.gitignore|\.vscode|\.idea)(\/|$)/.test(name) || /\.pyc$/.test(name);
 
 export async function unzipProject(buffer) {
   const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
@@ -123,7 +123,7 @@ export async function unzipProject(buffer) {
       if (path === MANIFEST) manifest = text;
       else files[path] = text;
     } catch {
-      throw Error(`“${path}” is not UTF-8 text.`);
+      throw Error(`“${path}” is not UTF-8 text.${path.endsWith(".csv") ? " In your spreadsheet, save it again as “CSV UTF-8”, then make the .zip again." : ""}`);
     }
   }
   if (!Object.keys(files).length) throw Error("No project file found in this archive.");
