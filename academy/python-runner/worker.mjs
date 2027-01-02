@@ -72,12 +72,18 @@ async function init(m) {
 self.onmessage = async (e) => {
   const m = e.data;
   if (m.type === "init") {
+    // A rejected promise here would not reach the page's onerror: say it.
+    const failed = (err) => post({ type: "initFailed", message: String(err?.message ?? err).slice(0, 120) });
+    // Pyodide waits without end for its main file when the download is cut: only
+    // this event tells.
+    const lost = (e) => failed(e.reason);
+    self.addEventListener("unhandledrejection", lost);
     try {
       await init(m);
     } catch (err) {
-      // A rejected promise here would not reach the page's onerror: say it.
-      post({ type: "initFailed", message: String(err?.message ?? err).slice(0, 120) });
+      failed(err);
     }
+    self.removeEventListener("unhandledrejection", lost);
     return;
   }
   if (m.type !== "run") return;

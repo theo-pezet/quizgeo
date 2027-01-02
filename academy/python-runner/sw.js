@@ -18,7 +18,8 @@
 // ensures a QA9 profile (v3) or QA12 rehearsal profile (v4) fetches this runner.
 // v6: runner.mjs and worker.mjs no longer count the arrival and start of pandas,
 // NumPy or matplotlib in the time of the learner's program.
-const CACHE = "skilltrail-python-runner-314.0.8-v6";
+// v7: worker.mjs says at once that the main file of Python was lost on the way.
+const CACHE = "skilltrail-python-runner-314.0.8-v7";
 const CORE = ["./", "runner.mjs", "worker.mjs", "harness.py", "pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"];
 const CORE_PATHS = CORE.map((p) => new URL(p, self.registration.scope).pathname);
 
