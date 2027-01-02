@@ -1,6 +1,6 @@
 # Skilltrail — passation technique
 
-État au 1er janvier 2027. À lire en premier par toute nouvelle session. Ce fichier donne l'état et les règles ; en cas d'écart, le dépôt et les consignes les plus récentes de Théo font foi. À mettre à jour après chaque étape importante.
+État au 2 janvier 2027, 15 h 30. À lire en premier par toute nouvelle session. Ce fichier donne l'état et les règles ; en cas d'écart, le dépôt et les consignes les plus récentes de Théo font foi. À mettre à jour après chaque étape importante.
 
 ## 1. Qui fait quoi
 
@@ -27,10 +27,10 @@
 |---|---|---|
 | QA13.4 | [PR 241](https://github.com/theo-pezet/quizgeo/pull/241), paquet [PR 242](https://github.com/theo-pezet/quizgeo/pull/242) | prêt, CI verte |
 | QA14 | Accessibilité et finitions : [PR 243](https://github.com/theo-pezet/quizgeo/pull/243) (46 sur 46), paquet [PR 245](https://github.com/theo-pezet/quizgeo/pull/245) | prêt, CI verte (48 sur 48) |
-| QA15 | Usage long : [PR 244](https://github.com/theo-pezet/quizgeo/pull/244), paquet [PR 246](https://github.com/theo-pezet/quizgeo/pull/246) | prêt, mais un test WebKit instable (voir plus bas) |
-| QA16 | Suite des audits : [PR 247](https://github.com/theo-pezet/quizgeo/pull/247), branche `academy/qa16-audits`. Pas de paquet avant la fin du lot | en cours |
+| QA15 | Usage long : [PR 244](https://github.com/theo-pezet/quizgeo/pull/244), paquet [PR 246](https://github.com/theo-pezet/quizgeo/pull/246) | prêt, CI verte (48 sur 48) |
+| QA16 | Quand quelque chose se passe mal : [PR 247](https://github.com/theo-pezet/quizgeo/pull/247) (`6b475c52`, 46 sur 46), paquet [PR 248](https://github.com/theo-pezet/quizgeo/pull/248) | paquet poussé, CI à lire |
 
-**Lundi, le plus simple :** fusionner seulement la PR 246 (elle contient QA13.4, QA14 et QA15), un tag, une mise en ligne. Fermer puis rouvrir les onglets Safari déjà ouverts.
+**Lundi, le plus simple :** fusionner seulement la PR 246 (elle contient QA13.4, QA14 et QA15), un tag, une mise en ligne. Ou seulement la PR 248, qui contient aussi QA16, si sa CI est entièrement verte : elle répare des défauts présents en ligne (Python bloqué dans Firefox après une coupure, labo redemandé sans fin). Au choix de Théo. Fermer puis rouvrir les onglets Safari déjà ouverts.
 
 QA15 devait vérifier la justesse des exercices. L'audit n'a rien trouvé de bloquant (45 600 tirages calculés, 524 réécritures de 205 solutions Python), le lot est donc devenu « usage long » :
 
@@ -42,7 +42,7 @@ Contrôlé sans défaut : agrandissement à 400 %, texte à 200 %, contrastes fo
 
 À décider, non changé : trois fautes d'accord dans des corrigés calculés (« 1 people » `bud.cost-forecast`, « 1 weeks » `exec.flow-time`, « 1 hours » `exec.incident-cost`) ; plus de 5 Mo de Python écrits en moins de 30 jours : sauvegarde complète toujours refusée.
 
-Suite du week-end : lire la CI (`ci.sh` dans les outils, avec les SHA), corriger les vrais échecs, puis continuer QA16 sur `academy/qa16-audits`. Un contrôle « test » en échec avec « browser: cancelled » n'est pas un échec : un envoi plus récent a annulé le précédent. Ne plus rien ajouter à QA15, sauf échec de la CI : le paquet épingle sa tête. `repin.py` (outils) fait l'épinglage ; dossiers des paquets : `qa14pkg` et `qa15pkg` dans les outils. Déjà audité : balises piégées à l'import, horloge fausse, compte très rempli (Firefox, WebKit). Les pistes notées le 1er janvier (projets Python, zip, formulaires et JavaScript d'ATLAS, réserve de Finance pleine) ont été regardées dans la nuit du 1er au 2 : voir ci-dessous.
+Suite du week-end : lire la CI (`ci.sh` dans les outils, avec les SHA), corriger les vrais échecs, puis continuer les audits dans un lot QA17, sur une branche neuve posée sur `academy/qa16-audits`. Un contrôle « test » en échec avec « browser: cancelled » n'est pas un échec : un envoi plus récent a annulé le précédent. Ne plus rien ajouter à QA15 ni à QA16, sauf échec de la CI : les paquets épinglent leur tête. `repin.py` (outils) fait l'épinglage ; dossiers des paquets : `qa14pkg`, `qa15pkg` et `qa16pkg` dans les outils. Déjà audité : balises piégées à l'import, horloge fausse, compte très rempli (Firefox, WebKit). Les pistes notées le 1er janvier (projets Python, zip, formulaires et JavaScript d'ATLAS, réserve de Finance pleine) ont été regardées dans la nuit du 1er au 2 : voir ci-dessous.
 
 **QA16, fait dans la nuit du 1er au 2 janvier :**
 
@@ -53,14 +53,16 @@ Suite du week-end : lire la CI (`ci.sh` dans les outils, avec les SHA), corriger
 
 Contrôlé sans défaut : historique JavaScript d'ATLAS rempli, réserve de Finance pleine (Chromium et WebKit : l'erreur est affichée et l'export contient le dernier essai), règles de noms entre projets et lanceur Python.
 
-**Test WebKit instable, cause non trouvée.** `test_global_v2_partial_failures_per_engine_recover_after_reload` a échoué une fois dans la PR 244 et une fois dans la PR 246 : la page Backup ne s'est pas ouverte en 20 s. Les mêmes commits (`b827d483`, `f57510b7`) sont verts dans leur autre passage de CI. Pas reproduit ici : 110 séries de rechargements rapides, 16 séries avec données, 2 passages du test. Depuis QA16, un nouvel échec dira ce que la page affichait. Les PR 244 et 246 restent donc rouges : rien n'a été relancé. Lundi, relancer le contrôle en échec de la PR 246 avant de la fusionner ; s'il échoue encore, chercher la cause d'abord.
+**QA16, fait le 2 janvier :** la liste complète est dans la PR 247. Les plus graves :
 
-**2 janvier, 10 h, tâche planifiée (arrêtée : la session principale avait repris le verrou).**
+- Firefox garde la moitié d'un fichier coupé comme s'il était entier : la réserve hors ligne du Runner la resservait, et Python ne démarrait plus jusqu'à la version suivante. `sw.js` contrôle la taille des fichiers de Pyodide (`SIZES`, à changer avec la version) et la dernière ligne des nôtres (`end of file`) ;
+- un labo qui ne se charge pas n'est plus redemandé sans fin ; « Reload the page » après deux échecs (`academy/qa16-reload-offer` et `academy/qa16-backup-way-out` sont intégrées) ;
+- pandas perdu en route : la page le dit, au lieu de conseiller de vérifier l'orthographe ;
+- téléphone : passer à une autre application enregistre tout de suite.
 
-- Échec réel de la CI sur `3518df34` (`test_review_snt_ws_001…`) : relancer un code inchangé réécrivait une version déjà gardée. Corrigé et poussé, `387278a3` : rien n'est ajouté ni réécrit. CI de ce commit pas encore lue. `academy/qa16-backup-way-out` part d'avant ce commit : le reprendre.
-- Test WebKit : la page Backup affichait « Importing a module script failed ». Séries de 8 passages en CI (run 53276057978) : serveur de test actuel, 1 lot en échec sur 4 ; file d'attente agrandie, 1 sur 4 ; connexions gardées ouvertes (`protocol_version = "HTTP/1.1"`), 0 sur 4. Indice en faveur du serveur de test, pas une preuve (1 sur 4 est trop rare) : à répéter avant de changer `conftest.py`.
-- Défaut réel, présent en ligne : si une **dépendance** de Backup ou de Search échoue une fois (essai : `atlas/css.mjs`, `python/content/module0.mjs`), « Try again » échoue toujours, jusqu'au rechargement. `6b981659` ne couvre que `global-backup.mjs` lui-même. Proposition sur `academy/qa16-reload-offer` (sans PR) : après une seconde tentative ratée, « Reload the page », avec la liste du travail non enregistré. Chromium 5 sur 5 ; WebKit non vérifié.
-- Même branche : Today et Reviews ne se redessinent qu'après une heure d'absence. `fb4b64db` le fait à chaque retour sur l'onglet : choisir l'un des deux.
+Contrôlé sans défaut : 1 056 réponses JavaScript écrites autrement, 10 projets exportés sur 14 avec un vrai Python sous Windows (les 4 autres demandent pandas), usage au hasard sur un mauvais réseau.
+
+**Test WebKit instable, expliqué en partie.** `test_global_v2_partial_failures_per_engine_recover_after_reload` a échoué une fois dans les PR 244 et 246. La page affichait « Importing a module script failed » : une connexion au serveur de test s'était perdue. Le contrôle a été relancé, les deux PR sont vertes. Essais avec connexions gardées ouvertes : 1 échec sur 128, contre 2 sur 64 sans. Non concluant, serveur de test non changé. La branche `academy/diag-backup-webkit` a servi à cet essai : ne jamais la fusionner ; la supprimer demande l'accord de Théo.
 
 Autre échec corrigé (test seulement) : `test_a_laboratory_opens_after_an_update` lisait la page pendant son rechargement.
 
