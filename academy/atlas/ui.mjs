@@ -2106,6 +2106,8 @@ export function createAtlasUI(ctx) {
     };
     globalThis.addEventListener("pagehide", flushOnLeave);
     globalThis.addEventListener("beforeunload", flushOnLeave);
+    // Another application on a phone: the page may never come back.
+    globalThis.document?.addEventListener?.("visibilitychange", () => document.visibilityState === "hidden" && flushOnLeave());
   }
 
   return {

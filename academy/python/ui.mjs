@@ -2421,5 +2421,15 @@ ${writtenFiles.map((f, i) => (f.text === null ? `<p class="small"><strong>${esc(
     }
     return { state: "saved", text: "Saved on this device", ...fields };
   }
+  // The last keys wait half a second before they are saved: not when the learner
+  // goes to another application, which a phone may close.
+  // shortcut: a tab closed on a computer within that half second can lose them, until a write no longer reads first.
+  const saveBeforeLeaving = () => {
+    try {
+      if (backing) flushAutosavePending();
+    } catch {}
+  };
+  globalThis.addEventListener?.("pagehide", saveBeforeLeaving);
+  globalThis.document?.addEventListener?.("visibilitychange", () => document.visibilityState === "hidden" && saveBeforeLeaving());
   return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, addLocalCopy, keepLocalCopyAside, continueWithLocalCopy, copyStatus, localCopyText: () => readLocalCopy(ctx.storage()), keepDraft, pendingSessionDraft, storageReport: () => (backing ? { ...(backing.report ?? {}), ...currentHealth() } : null), storageHealth: () => currentHealth(), saveStatus, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }
