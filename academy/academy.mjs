@@ -4038,7 +4038,12 @@ function loadAtlasRuntime() {
 function ensureGlobalBackup() {
   if (globalBackup) return Promise.resolve(globalBackup);
   if (!globalBackupPromise) {
-    globalBackupPromise = importLazy("./global-backup.mjs", globalBackupAttempts).then((m) => {
+    globalBackupPromise = importLazy("./global-backup.mjs", globalBackupAttempts).catch(async (e) => {
+      // One request lost on the way: when the file answers now, load it once more,
+      // under a new name since the browser may remember the failure.
+      if (e instanceof SyntaxError || !(await fetch(new URL("global-backup.mjs", import.meta.url)).then((r) => r.ok, () => false))) throw e;
+      return importLazy("./global-backup.mjs", `${globalBackupAttempts}b`);
+    }).then((m) => {
       globalBackup = m;
       globalBackupError = "";
       MAX_GLOBAL_BACKUP_BYTES = m.MAX_GLOBAL_BACKUP_BYTES;
