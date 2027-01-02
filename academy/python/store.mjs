@@ -12,7 +12,7 @@
 
 import { freshCorrection } from "./evidence.mjs";
 import { uuid, canonical } from "../ids.mjs";
-import { validateProject, newProject, saveFile, deleteFile, restoreDeleted, setEntry, restoreRevision } from "./projects.mjs";
+import { validateProject, newProject, saveFile, deleteFile, restoreDeleted, setEntry, restoreRevision, sameRun } from "./projects.mjs";
 import { isReferenceKey, referenceKey } from "./referentials.mjs";
 
 export const KEY = "skilltrail.python.v1";
@@ -210,7 +210,7 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       if (head && head.kind === "autosave" && kind === "autosave" && Date.parse(at) - Date.parse(head.at) < AUTOSAVE_MERGE_MS) {
         head.code = code;
         head.at = at;
-      } else {
+      } else if (!sameRun(head, code, kind)) {
         const r = { id: uuid(), at, kind, code };
         e.revisions.push(r);
         e.head = r.id;

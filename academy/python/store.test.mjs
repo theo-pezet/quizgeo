@@ -258,3 +258,28 @@ test("whatever the learner does, a Python skill never goes back down", () => {
     }
   }
 });
+
+test("the same code run again and again never pushes the earlier versions out", () => {
+  let t = Date.parse("2027-01-01T10:00:00.000Z");
+  const s = openPythonStore(memory(), { now: () => new Date((t += 300_000)).toISOString() });
+  s.save("py0.ctr", "first = 1\n", "run");
+  s.save("py0.ctr", "second = 2\n", "autosave");
+  s.save("py0.ctr", "second = 2\n", "run");
+  const kept = structuredClone(s.revisions("py0.ctr"));
+  for (let i = 0; i < 60; i++) assert.equal(s.save("py0.ctr", "second = 2\n", i % 2 ? "test" : "run"), true);
+  assert.deepEqual(kept.map((r) => [r.kind, r.code]), [["run", "first = 1\n"], ["autosave", "second = 2\n"], ["run", "second = 2\n"]]);
+  assert.deepEqual(s.revisions("py0.ctr"), kept, "a version already kept is never rewritten");
+  assert.equal(s.code("py0.ctr"), "second = 2\n");
+  // A reset is a fact of its own, and code that came back is a new version.
+  s.save("py0.ctr", "first = 1\n", "reset");
+  s.save("py0.ctr", "first = 1\n", "run");
+  assert.deepEqual(s.revisions("py0.ctr").slice(-2).map((r) => r.kind), ["reset", "run"]);
+
+  s.startProject("demo", "main.py", { "main.py": "print(1)\n", "data/big.csv": "a\n" });
+  const csv = "1,2\n".repeat(10_000);
+  for (let i = 0; i < 60; i++) assert.deepEqual(s.saveProjectFile("demo", "data/big.csv", csv, i % 2 ? "test" : "run"), { ok: true });
+  const f = s.project("demo").files["data/big.csv"];
+  assert.deepEqual(f.revisions.map((r) => r.kind), ["start", "run"]);
+  assert.equal(f.head, f.revisions[1].id);
+  assert.equal(s.project("demo").updatedAt, new Date(t).toISOString(), "the project still says when it was last used");
+});
